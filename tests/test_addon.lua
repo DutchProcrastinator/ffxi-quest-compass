@@ -11,9 +11,10 @@ windower = {
     ffxi = {
         get_info = function() return {logged_in = logged_in, zone = 87} end,
         get_mob_by_target = function() return {x = -80, y = -125.3, z = -4, facing = 1.5} end,
-        get_player = function() return logged_in and {id = 7} or nil end,
+        get_player = function() return logged_in and {id = 7, main_job_id = 3, main_job_level = 99, sub_job_id = 4, sub_job_level = 49} or nil end,
+        get_spells = function() return {[122] = true, [123] = false, [1] = true} end,
         get_key_items = function() return {919, 5} end,
-        get_items = function() return inventory end,
+        get_items = function(bag) return bag == 0 and inventory or bag == 10 and {{id = 26177, count = 1}, {id = 500, count = 1}} or nil end,
     },
 }
 _addon = {}
@@ -28,10 +29,25 @@ handlers['incoming chunk'](0x056, '\0\0\0\0' .. '\0\16' .. ('\0'):rep(30) .. '\1
 local function choice(automated) return ('\0'):rep(14) .. string.char(automated, 0, 88, 0, 3, 0) end
 handlers['outgoing chunk'](0x05B, choice(1))
 handlers['outgoing chunk'](0x05B, choice(0))
+-- Menus: the packets hold 32 bytes of numbers. An arbiter answers only after the teleport choice.
+local function menu(zone, id, first) return ('\0'):rep(8) .. first .. ('\0'):rep(31) .. '\0\0' .. string.char(zone, 0, id % 256, math.floor(id / 256)) .. ('\0'):rep(6) end
+local function update(first) return '\0\0\0\0' .. first .. ('\0'):rep(31) end
+local function ask(option) return ('\0'):rep(8) .. string.char(option, 0, 0, 0, 0, 0, 1, 0, 87, 0, 202, 1) end
+handlers['incoming chunk'](0x034, menu(50, 101, '\1'))
+handlers['incoming chunk'](0x034, menu(50, 102, '\2'))
+handlers['incoming chunk'](0x05C, update('\3'))
+handlers['outgoing chunk'](0x05B, ask(7)); handlers['incoming chunk'](0x05C, update('\4'))
+handlers['outgoing chunk'](0x05B, ask(50)); handlers['incoming chunk'](0x05C, update('\5')); handlers['incoming chunk'](0x05C, update('\6'))
+handlers['incoming chunk'](0x061, ('\0'):rep(88) .. '\38' .. ('\0'):rep(20))
 handlers.prerender()
 same(read('position.json'), '{"logged_in":true,"zone":87,"x":-80.00,"y":-125.30,"z":-4.00,"facing":1.500}')
-same(read('progress.json'), '{"character":7,"key_items":[5,919],"items":{"2521":3},"quests":{"136":"0010' .. ('00'):rep(30) .. '"},"events":["88:3"],"teleports":"03' .. ('00'):rep(63) .. '"}')
+same(read('progress.json'), '{"character":7,"key_items":[5,919],"items":{"2521":3},"quests":{"136":"0010' .. ('00'):rep(30) .. '"},"events":["88:3"],"teleports":"03' .. ('00'):rep(63)
+    .. '","menus":{"50:101":"01' .. ('00'):rep(31) .. '","87:458":"05' .. ('00'):rep(31) .. '"},"jobs":{"3":99,"4":49},"gear":[26177],"spells":[122],"unity":true}')
 logged_in = false; now = 110
 handlers.logout(); handlers.prerender()
 same(read('position.json'), '{"logged_in":false,"zone":87}')
+-- After a new login the menus come back from the file, for this character only.
+logged_in = true; now = 120; handlers.prerender()
+assert(read('progress.json'):find('"87:458":"05', 1, true))
+assert(not read('progress.json'):find('unity', 1, true))
 print('add-on ok')

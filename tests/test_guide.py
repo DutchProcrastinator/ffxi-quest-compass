@@ -157,11 +157,60 @@ class GuideTest(unittest.TestCase):
         self.assertEqual(owned["home-0"], (True, False))
         self.assertEqual(owned["home-1"], (False, False))
         self.assertEqual(owned["home-2"], (False, True))
-        self.assertEqual(owned["spell-holla"], (None, False))       # crystal, but can you cast it?
+        self.assertEqual(owned["spell-holla"], (None, False))       # crystal, but an older add-on doesn't tell the spells
         self.assertEqual(owned["spell-dem"], (False, True))
         self.assertEqual(owned["ship-bastok_jeuno_airship"], (True, True))
         self.assertEqual(self.guide.ways.owned({}, {})["home-0"], (None, False))
         self.assertEqual(self.guide.ways.owned({}, {"warp": "nonsense"})["warp"][0], None)
+
+    def test_owned_waypoints_and_maws(self):
+        raw = bytearray(64)
+        raw[32 + 18 // 8] |= 1 << 18 % 8        # Ceizak Battlegrounds comes before Yahse here, not in the menu
+        raw[52] = 0b00111100
+        owned = self.guide.ways.owned({"teleports": raw.hex()}, {"maw-0": True})
+        self.assertEqual([p for p, o in owned.items() if p.startswith("waypoint") and o == (True, True)], ["waypoint-41"])
+        self.assertEqual([p for p, o in owned.items() if p.startswith("maw") and o[0]], [f"maw-{i}" for i in (0, 2, 3, 4, 5)])
+        self.assertEqual(owned["maw-1"], (False, True))
+
+    def test_owned_menus(self):
+        def have(kind, menus, **more):
+            owned = self.guide.ways.owned({"menus": menus} | more, {})
+            return {p: o[0] for p, o in owned.items() if p.startswith(kind)}
+
+        def menu(at, value):
+            data = bytearray(32)
+            data[at:at + 4] = value.to_bytes(4, "little")
+            return data
+        self.assertEqual(set(have("campaign", {}).values()), {None})
+        self.assertEqual([p for p, o in have("campaign", {"87:458": menu(0, 1 << 9 | 1 << 20).hex()}).items() if o], ["campaign-9", "campaign-20"])
+        self.assertEqual([p for p, o in have("runic", {"50:101": menu(4, 1 << 1 | 1 << 6).hex()}).items() if o], ["runic-azouph_sp", "runic-nyzul_sp"])
+        # Outposts: a bit means closed, and only your own nation's teleporter counts.
+        closed = menu(28, 0x3FFFFFFF & ~(1 << 5 | 1 << 23))
+        closed[20:22] = 1, 1
+        self.assertEqual([p for p, o in have("outpost", {"234:581": closed.hex()}).items() if o], ["outpost-ronfaure", "outpost-tavnazian_archipelago"])
+        closed[21] = 2
+        self.assertEqual(set(have("outpost", {"240:552": closed.hex()}).values()), {None})
+        # Unity: being in one, and the places that open later.
+        self.assertEqual(set(have("unity", {}, unity=False).values()), {False})
+        self.assertEqual(have("unity", {}, unity=True)["unity"], True)
+        self.assertEqual(have("unity", {}, unity=True)["unity-gate-1"], None)
+        gates = have("unity", {"235:598": menu(24, 1 << 1).hex()}, unity=True)
+        self.assertEqual((gates["unity-gate-1"], gates["unity-gate-2"]), (True, False))
+        self.assertEqual(self.guide.ways.owned({"unity": True}, {"unity": False})["unity-gate-1"][0], False)
+
+    def test_owned_spells(self):
+        def holla(name="spell-holla", **more):
+            return self.guide.ways.owned({"key_items": [352], "spells": [122], "jobs": {"3": 99}} | more, {})[name][0]
+        self.assertTrue(holla())
+        self.assertFalse(holla(jobs={"4": 99, "3": 35}))
+        self.assertFalse(holla(spells=[]))
+        self.assertTrue(holla(spells=[], gear=[14661]))
+        self.assertTrue(holla(spells=[], items={"14661": 1}))
+        self.assertFalse(holla(key_items=[]))
+        self.assertTrue(holla(key_items=[], gear=[26176]))      # the dimensional ring needs no crystal
+        retrace = next(p["id"] for p in self.guide.ways.by_kind["spell"] if p["label"] == "Retrace")
+        self.assertFalse(holla(retrace))
+        self.assertIsNone(holla(retrace, items={"5428": 1}))
 
     def test_warp(self):
         ways = self.guide.travel(102, 87, {"x": 0, "y": 0}, None, {"key_items": []}, {"warp": "home-69"})

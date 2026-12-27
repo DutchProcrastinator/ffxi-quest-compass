@@ -1,19 +1,38 @@
 -- Quest Compass: tells the desktop app where you are and how far your quests are.
--- Read-only: it sends nothing to the game or the server, only writes two files in its data folder.
+-- Read-only: it sends nothing to the game or the server, only writes files in its data folder.
 -- License: GPL-3.0-or-later.
 _addon.name = 'QuestCompass'
 _addon.author = 'quest-compass'
-_addon.version = '0.2'
+_addon.version = '0.3'
 _addon.commands = {'questcompass', 'qc'}
 
 local POSITION_DELAY, HEARTBEAT, PROGRESS_DELAY = 0.2, 2, 1
 local QUEST_LOG, DIALOG_CHOICE, STATUS_DATA, TELEPORTS = 0x056, 0x05B, 0x063, 6
+local MENU, MENU_UPDATE, CHARACTER = 0x034, 0x05C, 0x061
+local BELONGINGS_DELAY = 10
+
+-- Teleporters that show what is open only in their menu, as zone:menu. The player opens it, the add-on reads along.
+local MENUS = {
+    ['50:101'] = true,                                                                  -- Runic Portal
+    ['231:716'] = true, ['234:581'] = true, ['240:552'] = true,                         -- outposts
+    ['230:3529'] = true, ['235:598'] = true, ['239:879'] = true, ['241:879'] = true, ['256:5149'] = true,   -- Unity
+}
+local ARBITERS = {['80:458'] = true, ['87:458'] = true, ['94:458'] = true}              -- these send it after a choice
+local ARBITER_TELEPORT = 50
+local SPELLS = {81, 82, 83, 120, 121, 122, 123, 124, 139, 241}                          -- teleport, recall, retrace
+local RINGS = {[14661] = true, [14662] = true, [14663] = true, [14664] = true, [14665] = true, [14666] = true,
+               [15841] = true, [15842] = true, [15843] = true, [26176] = true, [26177] = true, [26178] = true}
+local WARDROBES = {8, 10, 11, 12, 13, 14, 15, 16}
 
 local folder = windower.addon_path .. 'data/'
 local quests, events = {}, {}       -- quest log type -> hex flags; finished cutscenes in order
 local teleports = ''                -- which home points and survival guides are open, as hex
+local unity                         -- in a Unity? nil when not known yet
+local menus, menus_of = {}, nil     -- zone:menu -> what it showed, as hex; and of which character
+local asked                         -- the arbiter's menu that is about to answer
+local spells, gear = nil, {}
 local last_position, last_progress
-local next_position, next_beat, next_progress = 0, 0, 0
+local next_position, next_beat, next_progress, next_belongings = 0, 0, 0, 0
 
 local function write(name, text)
     local file = io.open(folder .. name, 'w')
@@ -27,6 +46,46 @@ end
 local function u16(data, at)
     local low, high = data:byte(at, at + 1)
     return low + high * 256
+end
+
+-- What a menu showed is kept for the next session, one file per character.
+local function load_menus()
+    local player = windower.ffxi.get_player()
+    if not player or menus_of == player.id then return player ~= nil end
+    menus, menus_of = {}, player.id
+    local file = io.open(folder .. 'menus-' .. player.id .. '.txt', 'r')
+    if file then
+        for line in file:lines() do
+            local key, value = line:match('^(%d+:%d+) (%x+)')
+            if key and (MENUS[key] or ARBITERS[key]) and #value == 64 then menus[key] = value end
+        end
+        file:close()
+    end
+    return true
+end
+
+local function save_menu(key, value)
+    if #value ~= 64 or not load_menus() or menus[key] == value then return end
+    menus[key] = value
+    local lines = {}
+    for name, text in pairs(menus) do lines[#lines + 1] = name .. ' ' .. text .. '\n' end
+    table.sort(lines)
+    write('menus-' .. menus_of .. '.txt', table.concat(lines))
+end
+
+-- Teleport spells, and teleport rings in the wardrobes. The inventory is written whole.
+local function read_belongings()
+    local known = windower.ffxi.get_spells()
+    spells, gear = known and {} or nil, {}
+    for _, id in ipairs(known and SPELLS or {}) do
+        if known[id] then spells[#spells + 1] = id end
+    end
+    for _, bag in ipairs(WARDROBES) do
+        for _, item in pairs(windower.ffxi.get_items(bag) or {}) do
+            if type(item) == 'table' and RINGS[item.id] then gear[#gear + 1] = item.id end
+        end
+    end
+    table.sort(gear)
 end
 
 local function position()
@@ -65,9 +124,26 @@ local function progress()
     local seen = {}
     for _, event in ipairs(events) do seen[#seen + 1] = '"' .. event .. '"' end
 
-    return ('{"character":%d,"key_items":[%s],"items":{%s},"quests":{%s},"events":[%s],"teleports":"%s"}'):format(
+    load_menus()
+    local keys, shown = {}, {}
+    for key in pairs(menus) do keys[#keys + 1] = key end
+    table.sort(keys)
+    for _, key in ipairs(keys) do shown[#shown + 1] = ('"%s":"%s"'):format(key, menus[key]) end
+
+    local jobs = {}
+    if player.main_job_id then jobs[1] = ('"%d":%d'):format(player.main_job_id, player.main_job_level or 0) end
+    if player.sub_job_id and player.sub_job_id ~= player.main_job_id then
+        jobs[#jobs + 1] = ('"%d":%d'):format(player.sub_job_id, player.sub_job_level or 0)
+    end
+
+    local more = ''
+    if spells then more = more .. (',"spells":[%s]'):format(table.concat(spells, ',')) end
+    if unity ~= nil then more = more .. ',"unity":' .. tostring(unity) end
+
+    return ('{"character":%d,"key_items":[%s],"items":{%s},"quests":{%s},"events":[%s],"teleports":"%s","menus":{%s},"jobs":{%s},"gear":[%s]%s}'):format(
         player.id, table.concat(key_items, ','), table.concat(items, ','),
-        table.concat(logs, ','), table.concat(seen, ','), teleports)
+        table.concat(logs, ','), table.concat(seen, ','), teleports,
+        table.concat(shown, ','), table.concat(jobs, ','), table.concat(gear, ','), more)
 end
 
 local function hex(data)
@@ -85,28 +161,52 @@ local function read_teleports(data)
     teleports = hex(data:sub(9, 72))
 end
 
+local function read_menu(data)
+    if #data < 46 then return end
+    local key = u16(data, 43) .. ':' .. u16(data, 45)
+    if MENUS[key] then save_menu(key, hex(data:sub(9, 40))) end
+end
+
+local function read_menu_update(data)
+    if asked and #data >= 36 then save_menu(asked, hex(data:sub(5, 36))) end
+    asked = nil
+end
+
+local function read_character(data)
+    if #data >= 92 then unity = data:byte(89) % 32 > 0 end
+end
+
 windower.register_event('load', function()
     if not windower.dir_exists(folder) then windower.create_dir(folder) end
     local data = windower.packets.last_incoming(QUEST_LOG)
     if data then read_quest_log(data) end
     data = windower.packets.last_incoming(STATUS_DATA)
     if data then read_teleports(data) end
+    data = windower.packets.last_incoming(CHARACTER)
+    if data then read_character(data) end
 end)
 
 windower.register_event('incoming chunk', function(id, data)
     if id == QUEST_LOG then read_quest_log(data)
-    elseif id == STATUS_DATA then read_teleports(data) end
+    elseif id == STATUS_DATA then read_teleports(data)
+    elseif id == MENU then read_menu(data)
+    elseif id == MENU_UPDATE then read_menu_update(data)
+    elseif id == CHARACTER then read_character(data) end
 end)
 
 -- The game answers a cutscene or menu when it ends. Automated answers come halfway.
 windower.register_event('outgoing chunk', function(id, data)
-    if id ~= DIALOG_CHOICE or #data < 20 or data:byte(15) ~= 0 then return end
-    events[#events + 1] = ('%d:%d'):format(u16(data, 17), u16(data, 19))
+    if id ~= DIALOG_CHOICE or #data < 20 then return end
+    local key = ('%d:%d'):format(u16(data, 17), u16(data, 19))
+    asked = ARBITERS[key] and u16(data, 9) == ARBITER_TELEPORT and key or nil
+    if data:byte(15) ~= 0 then return end
+    events[#events + 1] = key
     if #events > 50 then table.remove(events, 1) end
 end)
 
 windower.register_event('logout', function()
     quests, events, teleports, last_progress = {}, {}, '', nil
+    unity, menus, menus_of, asked, spells, gear, next_belongings = nil, {}, nil, nil, nil, {}, 0
 end)
 
 windower.register_event('prerender', function()
@@ -121,6 +221,10 @@ windower.register_event('prerender', function()
     end
     if now >= next_progress then
         next_progress = now + PROGRESS_DELAY
+        if now >= next_belongings and windower.ffxi.get_player() then
+            next_belongings = now + BELONGINGS_DELAY
+            read_belongings()
+        end
         local text = progress()
         if text and text ~= last_progress and write('progress.json', text) then last_progress = text end
     end

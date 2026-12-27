@@ -9,7 +9,7 @@ A live quest guide for Final Fantasy XI on Linux, in a window you can dock besid
 - Ticks off quest steps by itself, from your key items, inventory, quest and mission log and finished cutscenes. You can also tick a step by hand.
 - Follows the story in order: missions and Bastok's quests, each when the game allows it. When one is finished it moves on to the next. You can also choose one yourself.
 - Draws a route to the next target. When it is in another zone, it lists the fastest ways there, with time, cost and every step.
-- Only counts on teleporters you have. Home points, survival guides, gate crystals and airship passes are read from the game; mark the others under My teleporters. When an unmarked one would be much faster, it asks if you have it.
+- Only counts on teleporters you have. Most are read from the game: home points, survival guides, waypoints, Cavernous Maws, teleport spells and rings, Unity, warp runes and airship passes. Runic Portals, Campaign Arbiters, outposts and some Unity places are read when you open their menu once. Your own marks under My teleporters count first. When an unmarked one would be much faster, it asks if you have it.
 - Links quests, zones, people and items to their BG Wiki pages, which open in your browser.
 - Adapts to its size: one column when narrow, steps and travel beside the map when wide. It remembers its size.
 
@@ -34,9 +34,12 @@ Try it without the game: `./quest-compass --demo`
 On GNOME, snap it with Super+Left or Super+Right, or drop it in a tile of an extension such as Tiling Shell. It can be as narrow as 320 pixels. To keep it above other windows, right-click its title bar and choose Always on Top. An app can't place itself on Wayland, so docking is done by the desktop.
 
 ## How it works
-The add-on writes `position.json` (up to 5 times a second, only on changes) and `progress.json` to its own `data` folder. It sends nothing to the game or the server. The app reads those files and the map table in `FFXiMain.dll`, which turns world positions into map positions.
+The add-on writes `position.json` (up to 5 times a second, only on changes) and `progress.json` to its own `data` folder, and remembers there what teleporter menus showed (`menus-….txt`, one per character). It sends nothing to the game or the server. The app reads those files and the map table in `FFXiMain.dll`, which turns world positions into map positions.
 
 ## Limits
+- Which bit stands for which teleporter comes from an emulator and another add-on. If one is wrong under My teleporters, mark it yourself.
+- After you open a new Runic Portal, Campaign or outpost destination, open that menu again. With assault orders the Runic Portal doesn't show its list.
+- Charges left on teleport rings are not known.
 - Routes follow walkable ground in every zone with a quest spot, but were not walked in the game. In other zones the line is straight. The first bit, from you to the nearest line, is straight too and can cross a rock or a ledge.
 - Routes know a few drops and lifts, but not closed gates or monsters.
 - Travel times are estimates. The app knows zone lines, but not closed gates, drops or missions you need for a zone.
@@ -51,7 +54,7 @@ The add-on writes `position.json` (up to 5 times a second, only on changes) and 
 The maps are game images and are not included.
 
 ## Credits
-Quest and mission event numbers, character positions, teleporters and zone lines come from [LandSandBoat](https://github.com/LandSandBoat/server) (GPL-3.0). Walking routes are computed from its navigation meshes, [xiNavmeshes](https://github.com/LandSandBoat/xiNavmeshes) (GPL-2.0), which are not included. The layout of the unlock packet is documented in [XiPackets](https://github.com/atom0s/XiPackets). Final Fantasy XI belongs to Square Enix, which is not involved in this project.
+Quest and mission event numbers, character positions, teleporters and zone lines come from [LandSandBoat](https://github.com/LandSandBoat/server) (GPL-3.0). Walking routes are computed from its navigation meshes, [xiNavmeshes](https://github.com/LandSandBoat/xiNavmeshes) (GPL-2.0), which are not included. The layout of the unlock packet is documented in [XiPackets](https://github.com/atom0s/XiPackets). How the Campaign, Runic Portal and Unity menus list what is open comes from [Superwarp](https://github.com/AkadenTK/superwarp). Final Fantasy XI belongs to Square Enix, which is not involved in this project.
 
 ## Project notes
 `AGENTS.md` (rules), `TASKS.md` (to do), `DECISIONS.md` (choices), `HANDOFF.md` (where work stopped).

@@ -24,10 +24,17 @@ SHIPS = [("port_san_doria", "sandoria_jeuno_airship", "port_jeuno", "jeuno_sando
          ("selbina", "selbina_mhaura_boat", "mhaura", "mhaura_selbina_boat", "Boat", None),
          ("mhaura", "mhaura_whitegate_boat", "aht_urhgan_whitegate", "whitegate_mhaura_boat", "Boat", None),
          ("aht_urhgan_whitegate", "whitegate_nashmau_boat", "nashmau", "nashmau_whitegate_boat", "Boat", None)]
-SPELLS = [("HOLLA", "Teleport-Holla", "holla"), ("DEM", "Teleport-Dem", "dem"), ("MEA", "Teleport-Mea", "mea"),
-          ("VAHZL", "Teleport-Vahzl", "vahzl"), ("YHOAT", "Teleport-Yhoat", "yhoator"), ("ALTEP", "Teleport-Altep", "altepa"),
-          ("JUGNER", "Recall-Jugner", "jugner"), ("PASHH", "Recall-Pashh", "pashhow"), ("MERIPH", "Recall-Meriph", "meriphataud"),
-          ("SOUTHERN_SAN_DORIA_S", "Retrace", None), ("BASTOK_MARKETS_S", "Retrace", None), ("WINDURST_WATERS_S", "Retrace", None)]
+# name, label, gate crystal, spell, job, level, items that do the same, items that do it without the crystal
+WHM, BLM = 3, 4
+SPELLS = [("HOLLA", "Teleport-Holla", "holla", 122, WHM, 36, [14661], [26176]), ("DEM", "Teleport-Dem", "dem", 123, WHM, 36, [14662], [26177]),
+          ("MEA", "Teleport-Mea", "mea", 124, WHM, 36, [14663], [26178]), ("VAHZL", "Teleport-Vahzl", "vahzl", 139, WHM, 42, [14664], []),
+          ("YHOAT", "Teleport-Yhoat", "yhoator", 120, WHM, 38, [14665], []), ("ALTEP", "Teleport-Altep", "altepa", 121, WHM, 38, [14666], []),
+          ("JUGNER", "Recall-Jugner", "jugner", 81, WHM, 53, [15841], []), ("PASHH", "Recall-Pashh", "pashhow", 82, WHM, 53, [15842], []),
+          ("MERIPH", "Recall-Meriph", "meriphataud", 83, WHM, 53, [15843], []),
+          *((city, "Retrace", None, 241, BLM, 55, [5428], []) for city in ("SOUTHERN_SAN_DORIA_S", "BASTOK_MARKETS_S", "WINDURST_WATERS_S"))]
+# Unity warps that need something more, with their bit in the menu. From the Superwarp add-on.
+GATES = {"lufaise_meadows": 1, "misareaux_coast": 2, "den_of_rancor": 3, "bostaunieux_oubliette": 4, "wajaom_woodlands": 5,
+         "mount_zhayolm": 5, "alzadaal_undersea_ruins": 6, "caedarva_mire": 6, "aydeewa_subterrane": 7}
 RUNIC = [("AZOUPH_SP", "Azouph Isle"), ("DVUCCA_SP", "Dvucca Isle"), ("MAMOOL_SP", "Mamool Ja"),
          ("HALVUNG_SP", "Halvung"), ("ILRUSI_SP", "Ilrusi Atoll"), ("NYZUL_SP", "Nyzul Isle")]
 DESKS = [("campaign", "southern_san_doria_s", "Scarlette_CA"), ("campaign", "bastok_markets_s", "Narkissa_CA"),
@@ -67,42 +74,45 @@ def main(source, target):
 
     text = script("waypoint.lua")
     runes = [keys[name.lower()] for name in re.findall(r"xi\.keyItem\.(\w+_WARP_RUNE)", text)]
-    for m in re.finditer(r"\[(\d+)\] = \{[^{]*?(\d+|nil), (?:\d+|nil), " + SPOT + r".*?\}, -- (.*)", text):
+    for m in re.finditer(r"\[(\d+)\] = \{[^{]*?(\d+|nil), (?:\d+|nil), " + SPOT + r"(?:,\s*(\d+))?.*?\}, -- (.*)", text):
         number = int(m[1])
         if number == 100:
             point("waypoint", 100, m[7], m[3], m[5], label="Lower Jeuno", free=True)
         elif 200 <= number < 300:
             point("rune", number, m[7], m[3], m[5], key=runes[number - 200])
         elif number < 100 or number >= 300:
-            point("waypoint", number, m[7], m[3], m[5], label="Enigmatic Device" if number >= 300 else m[8].strip())
+            point("waypoint", number, m[7], m[3], m[5], label="Enigmatic Device" if number >= 300 else m[9].strip(), bit=int(m[8]))
 
     for m in re.finditer(r"\[xi\.zone\.(\w+)\]\s*= \{ bit = (\d+), .*?dest = \{" + ",".join([NUMBER] * 5) + r"\}", script("maws.lua")):
-        point("maw", m[2], int(m[7]), m[3], m[5], other=zones[m[1].lower()])
+        point("maw", m[2], int(m[7]), m[3], m[5], other=zones[m[1].lower()], bit=int(m[2]))
 
     text = script("teleports.lua")
     single = {m[1]: m for m in re.finditer(r"\[ids\.(\w+)\]\s*= \{" + ",".join([NUMBER] * 5) + r"\}", text)}
-    for name, label, crystal in SPELLS:
+    for name, label, crystal, spell, job, level, items, free in SPELLS:
         m = single[name]
-        point("spell", name.lower(), int(m[6]), m[2], m[4], label=label, **({"key": keys[crystal + "_gate_crystal"]} if crystal else {}))
-    for name, label in RUNIC:
+        point("spell", name.lower(), int(m[6]), m[2], m[4], label=label, **({"key": keys[crystal + "_gate_crystal"]} if crystal else {}),
+              spell=spell, job=job, level=level, items=items, **({"no_key": free} if free else {}))
+    for bit, (name, label) in enumerate(RUNIC, 1):
         m = single[name]
-        point("runic", name.lower(), int(m[6]), m[2], m[4], label=label)
+        point("runic", name.lower(), int(m[6]), m[2], m[4], label=label, bit=bit)
     campaign = text.split("campaignDestinations =")[1].split("\n}")[0]
     for m in re.finditer(r"\[\s*(\d+)\] = \{" + ",".join([NUMBER] * 5) + r"\}", campaign):
         if not 15 <= int(m[1]) <= 17:       # the cities themselves
-            point("campaign", m[1], int(m[6]), m[2], m[4])
+            point("campaign", m[1], int(m[6]), m[2], m[4], bit=int(m[1]))
 
+    regions = data("enums/region.yaml")["values"]
     fees = {m[1]: (int(m[2]), int(m[3])) for m in re.finditer(r"\[xi\.region\.(\w+)\]\s*= \{ zone = .*?lvl = (\d+), fee = (\d+)", script("conquest.lua"))}
     for m in re.finditer(r"\[xi\.region\.(\w+)\]\s*= \{" + ",".join([NUMBER] * 5) + r"\}", text.split("outpostDestinations =")[1].split("\n}")[0]):
         if m[1] != "TULIA":                 # not obtainable in the real game
             level, fee = fees[m[1]]
-            point("outpost", m[1].lower(), int(m[6]), m[2], m[4], level=level, cost=fee)
+            point("outpost", m[1].lower(), int(m[6]), m[2], m[4], level=level, cost=fee, bit=regions[m[1].lower()] + 5)
 
     seen = set()
     for m in re.finditer(r"\[\s*(\d+)\] = " + SPOT, script("unity.lua")):
         if m[6] not in seen:
             seen.add(m[6])
-            point("unity", m[1], m[6], m[2], m[4], own="unity")
+            gate = GATES.get(m[6].lower())
+            point("unity", m[1], m[6], m[2], m[4], **({"own": f"unity-gate-{gate}", "bit": gate} if gate else {"own": "unity"}))
 
     docks = {}
     for folder in sorted((source / "data/zones").iterdir()):

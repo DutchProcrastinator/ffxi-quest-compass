@@ -132,8 +132,8 @@ function drawPorts() {
   if (!ports) return;
   const focused = document.activeElement?.dataset?.key, words = $("filter").value.trim().toLowerCase();
   $("portsnote").textContent = "Routes only count on what you have. " + (ports.read
-    ? "Home points and survival guides are read from the game; mark the others yourself."
-    : "The game has not sent your home points and survival guides yet. Change zones once, or mark them yourself.");
+    ? "Most are read from the game, some only after you open the teleporter's menu once. Your own marks count first."
+    : "The game has not sent your teleporters yet. Change zones once, or mark them yourself.");
   part("warp", [ports.homes, ports.warp], () => {
     $("warp").replaceChildren(...[["Not set", ""], ...ports.homes].map(([name, id]) => { const o = make("option", name); o.value = id; return o; }));
     $("warp").value = ports.warp;

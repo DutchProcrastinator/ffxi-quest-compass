@@ -20,3 +20,5 @@
 - [2026-12-27] Routes come from navigation meshes — LandSandBoat's meshes match the maps, know heights and cover every zone. `tools/build_roads.py` turns them into a small network of lines per zone.
 - [2026-12-27] The meshes stay out of the repository, only the computed lines are in it — 610 MB, and their licence file is GPL-2.0 without saying "or later".
 - [2026-12-27] Ledges you can only drop off are left out of the routes; the few that are needed, and lifts, are listed by hand in the tool (`JOINS`) — a wrong drop costs the player more than a detour.
+- [2026-12-27] Runic Portals, Campaign Arbiters, outposts and later Unity places are read from the menu when the player opens it, and the add-on keeps them per character — the game sends them at no other time, and asking for them would mean sending packets.
+- [2026-12-27] A teleport spell counts only when it can be used now: gate crystal, and the spell on the current job or a teleport ring — a route you can't take is worse than none. Retrace stays unknown, because the nation it leads to is not known.

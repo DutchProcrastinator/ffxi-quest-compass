@@ -18,14 +18,18 @@ KINDS = {
     "waypoint": ("Waypoints", "Waypoint"), "rune": ("Warp runes", "Warp rune"),
     "unity": ("Unity", "Unity warp"), "runic": ("Runic Portals", "Runic Portal"), "ship": ("Airships and boats", ""),
 }
+# Menus the add-on saves when the player opens them: zone, menu, and where the list of open places starts.
+MENUS = {"runic": ({"50:101"}, 4), "campaign": ({"80:458", "87:458", "94:458"}, 0),
+         "outpost": ({"231:716", "234:581", "240:552"}, 28), "unity": ({"230:3529", "235:598", "239:879", "241:879", "256:5149"}, 24)}
 ABOUT = {
     "home": "Read from the game.", "guide": "Read from the game.",
-    "spell": "Without the gate crystal the app knows you can't. Mark what you can use yourself: spell, ring or scroll.",
-    "maw": "Mark the pairs you have opened.", "campaign": "From a city of the past. Costs Allied Notes.",
-    "outpost": "From your nation's teleporter. Costs gil, more when another nation holds the region.",
-    "waypoint": "Adoulin and its fields. Costs kinetic units.", "rune": "One way, from any waypoint. Read from your key items.",
-    "unity": "One mark for all: you are in a Unity and can use its warps. Costs accolades, and higher areas need higher levels.",
-    "runic": "From Aht Urhgan Whitegate, and back.", "ship": "Airships are read from your key items. Waiting times are averages.",
+    "spell": "Read from the game: the gate crystal, and the spell on your current job or a teleport ring you carry. Retrace leads to your own nation of the past: mark that one.",
+    "maw": "Read from the game.",
+    "campaign": "From a city of the past. Costs Allied Notes. Read from the game when you ask a Campaign Arbiter there for a teleport. Do it again after a new place opens.",
+    "outpost": "From your nation's teleporter. Costs gil, more when another nation holds the region. Read from the game when you talk to that teleporter: what you can use at your level. Do it again after a supply run.",
+    "waypoint": "Adoulin and its fields. Costs kinetic units. Read from the game.", "rune": "One way, from any waypoint. Read from your key items.",
+    "unity": "Read from the game: if you are in a Unity. Some places open later; the app reads those when you talk to a Unity teleporter in a city. Costs accolades, and higher areas need higher levels.",
+    "runic": "From Aht Urhgan Whitegate, and back. Read from the game when you use the Runic Portal in Whitegate without assault orders.", "ship": "Airships are read from your key items. Waiting times are averages.",
 }
 
 
@@ -92,7 +96,8 @@ class Travel:
     def owned(self, progress, marks):
         """{own id: (True, False or None when unknown, read from the game?)}"""
         raw, held = bytes.fromhex(progress.get("teleports", "")), progress.get("key_items")
-        masks = {"home": raw[0:16], "guide": raw[16:32]}
+        masks = {"home": raw[0:16], "guide": raw[16:32], "waypoint": raw[32:48], "maw": raw[52:56]} | self._menus(progress.get("menus", {}))
+        unity = marks["unity"] if isinstance(marks.get("unity"), bool) else progress.get("unity")
         out = {}
         for p in [*self.points.values(), *self.ships]:
             own, state = p["own"], None
@@ -100,18 +105,46 @@ class Travel:
                 continue
             if p.get("free"):
                 state = True
-            elif p["kind"] in masks and masks[p["kind"]]:
+            elif p["kind"] == "unity" and ("bit" not in p or not unity):
+                state = False if unity is False else True if unity and "bit" not in p else None
+            elif p["kind"] == "spell":
+                state = self._spell(p, progress)
+            elif "bit" in p and masks.get(p["kind"]):
                 state = bool(masks[p["kind"]][p["bit"] // 8] >> p["bit"] % 8 & 1)
             elif "key" in p and held is not None:
                 state = p["key"] in held
-                if state and p["kind"] == "spell":
-                    state = None        # the crystal is there, but can you cast it?
             elif p["kind"] == "ship" and "key" not in p:
                 state = True
             out[own] = (marks[own], False) if isinstance(marks.get(own), bool) else (state, state is not None)
         home = marks.get(WARP)
         out[WARP] = (home in self.arrive or None, False)
         return out
+
+    def _menus(self, menus):
+        """{kind: bits of the open places} from the menus the player opened."""
+        out = {}
+        for kind, (keys, start) in MENUS.items():
+            for data in (bytes.fromhex(menus[k]) for k in sorted(keys) if k in menus):
+                if len(data) < 32 or kind == "outpost" and data[20] != data[21]:    # another nation's teleporter
+                    continue
+                # For outposts a bit means closed.
+                out[kind] = bytes(255 - b for b in data[start:]) if kind == "outpost" else data[start:]
+        return out
+
+    def _spell(self, p, progress):
+        """Can this character use a teleport spell now? None when the game doesn't tell."""
+        held, spells = progress.get("key_items"), progress.get("spells")
+        items = {*progress.get("gear", []), *(int(i) for i in progress.get("items", {}))}
+        if items & set(p.get("no_key", [])):
+            return True
+        if held is not None and "key" in p and p["key"] not in held:
+            return False
+        if spells is None or held is None:      # an older add-on, or not logged in
+            return None
+        jobs = progress.get("jobs", {})
+        if not (items & set(p["items"]) or p["spell"] in spells and jobs.get(str(p["job"]), 0) >= p["level"]):
+            return False
+        return True if "key" in p else None     # Retrace: the spell is there, but to which nation?
 
     def title(self, p, place=True):
         zone = self.zone_name(p["zone"]) if "zone" in p else ""
@@ -120,7 +153,10 @@ class Travel:
         if p["kind"] == "maw":
             return f"{self.zone_name(p['other'])} – {zone}"
         if p["kind"] == "unity":
-            return "Unity warps"
+            if p["own"] == "unity":
+                return "Unity warps"
+            zones = {q["zone"]: None for q in self.by_kind["unity"] if q["own"] == p["own"]}
+            return "Unity warps: " + ", ".join(self.zone_name(z) for z in zones)
         label = p.get("label", "")
         if p["kind"] == "spell":
             return f"{label} ({zone})"
