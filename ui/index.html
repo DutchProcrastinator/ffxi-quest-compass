@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="style.css"></head><body>
 <p id="notice" role="status" hidden></p>
 <main>
-<section id="todo"><p id="finished" role="status" hidden></p><div id="trip" hidden><span>Your own route</span><button id="tripback">Back to the quest</button></div><h1 id="head"></h1><p id="text"></p><figure id="quote" hidden></figure><p id="noquote" hidden>No BG Wiki text for this step. This is Quest Compass's own.</p><p id="bring"></p><div id="claims" role="status" hidden></div></section>
+<section id="todo"><p id="finished" role="status" hidden></p><div id="trip" hidden><span>Your own route</span><button id="tripback">Back to the quest</button></div><h1 id="head"></h1><div id="wait" hidden><b></b><span></span></div><p id="text"></p><figure id="quote" hidden></figure><p id="noquote" hidden>No BG Wiki text for this step. This is Quest Compass's own.</p><p id="bring"></p><div id="claims" role="status" hidden></div></section>
 <section id="map">
 <svg id="svg" viewBox="0 0 512 512" role="img">
 <image id="img" width="512" height="512"/>
@@ -18,7 +18,7 @@
 <div id="tools"><button id="fit">Zoom to route</button><select id="floor" aria-label="Map of this zone" hidden></select></div>
 </section>
 <section id="travel" hidden></section>
-<section id="quest"><label class="field">Show<select id="pick"></select></label><h2 id="name"></h2><p id="about"></p><p id="needs" hidden></p><ol id="steps"></ol>
+<section id="quest"><label class="field">Show<select id="pick"></select></label><p id="legend"></p><h2 id="name"></h2><p id="about"></p><p id="needs" hidden></p><p id="ahead" hidden></p><ol id="steps"></ol>
 <div class="row"><button id="undo">Undo tick</button><button id="tick">Tick this step</button></div></section>
 </main>
 <section id="ports" hidden aria-labelledby="portshead">

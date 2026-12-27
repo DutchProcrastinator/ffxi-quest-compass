@@ -14,6 +14,7 @@
      "zone": 87, "spot": "blatherix",
      "head": "Talk to Blatherix", "text": "You get an Elixir. Make room for it first: with a full inventory you don't get it, and the quest does not move on. If that happens, make room and talk again."},
     {"title": "Enter Bastok Markets [S] on a new game day", "note": "From North Gustaberg [S], J-9. Cutscene on arrival.",
+     "wait": {"day": "game", "zone": true},
      "done": [{"active": true}],
      "zone": 88, "spot": "bastok",
      "head": "Walk into Bastok Markets [S]", "text": "Wait until the next game day, then come in on foot from North Gustaberg [S]. A teleporter doesn't work. If no cutscene plays, the new day has not started yet: go out and try again later."},

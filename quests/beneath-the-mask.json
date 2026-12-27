@@ -14,6 +14,7 @@
   "finished": "You received a Super Reraiser. Next is What Price Loyalty.",
   "steps": [
     {"title": "Talk to Gentle Tiger", "note": "Bastok Markets [S], H-6. Starts the quest.",
+     "wait": {"day": "game", "zone": true, "after": "honor-under-fire"},
      "done": [{"active": true}],
      "zone": 87, "spot": "tiger",
      "head": "Speak to Gentle Tiger to begin", "text": "Talk to Gentle Tiger at H-6 in Bastok Markets [S] to start the quest. If nothing happens, wait one game day and change zones after finishing Honor Under Fire."},

@@ -27,7 +27,7 @@ from questcompass import gamemaps   # noqa: E402
 LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 NEAR, NEAR_EXIT = 8, 15         # yalms a spot may be from a person or thing (some mark where to stand), and from a zone line
 LEAVE = (10000, 32001)          # events that end an instance or a battlefield
-STEP_KEYS = {"title", "note", "done", "zone", "spot", "places", "from", "head", "text", "after"}
+STEP_KEYS = {"title", "note", "done", "zone", "spot", "places", "from", "head", "text", "after", "wait"}
 TESTS = {"active", "completed", "key_item", "not_key_item", "item", "not_item", "event"}
 
 
@@ -136,6 +136,8 @@ class Check:
             where = f"step {number}"
             if strange := set(step) - STEP_KEYS:
                 self.error(f"{where}: unknown fields {sorted(strange)}")
+            if "wait" in step:
+                self.wait(where, step["wait"])
             for test in step["done"]:
                 if test and all(k.startswith("not_") for k in test):
                     self.error(f"{where}: {test} alone is also true before the player ever had it, and ticks off the steps before it; add an event")
@@ -151,10 +153,18 @@ class Check:
         for zone, numbers in matter.items():
             if script and (rest := sorted(numbers - {n for z, n in used if z == zone})):
                 self.look(f"events in the script that no step uses, zone {zone}: {', '.join(map(str, rest))}")
+        if re.search(r"VanadielUniqueDay|NextConquestTally|JstMidnight", script) and not any("wait" in s for s in quest["steps"]):
+            self.look("the script counts days, but no step has a wait (right when that is only after losing or a wrong trade, or for the next quest)")
         given = set(re.findall(r"(?:giveKeyItem|addKeyItem)\(\s*player,\s*(?:\{\s*)?xi\.keyItem\.(\w+)", script)) - named
         if given:
             self.look(f"key items the script gives that no step uses: {', '.join(sorted(given))}")
         return self.found
+
+    def wait(self, where, wait):
+        if wait.get("day") not in ("game", "earth") or set(wait) - {"day", "zone", "after"}:
+            self.error(f"{where}: wait should be day (game or earth), and zone and after where they apply")
+        if "after" in wait and wait["after"] not in self.files:
+            self.error(f"{where}: wait counts from {wait['after']}, which has no file")
 
     def numbers(self, quest):
         """The log numbers; returns the server's script."""

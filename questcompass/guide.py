@@ -3,6 +3,7 @@ import heapq
 import itertools
 import json
 import math
+import time
 from collections import Counter
 from pathlib import Path
 
@@ -12,6 +13,17 @@ from .wiki import links, texts, url
 
 LIFT = 3       # yalms: some zone lines stand a little below the ground
 MENU_PATH = ("home", "guide")      # teleporters worded as the path through their menu: Survival Guide > Norvallen > Batallia Downs
+
+# What a step can wait for: name, seconds, and how to say the length. Both start counting at midnight in Japan, 1 January 2002.
+DAYS = {"game": ("game day", 3456, "A game day lasts about 58 minutes."),
+        "earth": ("real day", 86400, "It starts at midnight in Japan.")}
+DAY_ZERO = 1009810800
+
+
+def until(day, now):
+    """How long until the next game day or real day, in words."""
+    minutes = math.ceil((DAYS[day][1] - (now - DAY_ZERO) % DAYS[day][1]) / 60)
+    return f"{minutes // 60} h {minutes % 60} min" if minutes >= 60 else f"{minutes} min"
 
 
 def has_bit(quests, log, bit):
@@ -422,10 +434,32 @@ class Guide:
         text = page["steps"][number] if page and number < len(page["steps"]) else ""
         return {"text": text, "page": page["page"], "url": url(page["page"]), "changed": page["changed"], "licence": self.licence} if text else None
 
+    # Waiting for a new day
+
+    def wait(self, quest, number, now):
+        """The warning for a step that needs a new day, None when it doesn't."""
+        wait = quest["steps"][number].get("wait") if number < len(quest["steps"]) else None
+        if not wait:
+            return None
+        name, _, length = DAYS[wait["day"]]
+        since = f"finishing {self.by_id[wait['after']]['name']}" if "after" in wait else "the step before this one"
+        return {"head": f"Needs a new {name}" + (" and a zone change" if wait.get("zone") else ""),
+                "text": f"Counted from {since}. The next {name} starts in {until(wait['day'], now)}. {length}"}
+
+    def ahead(self, quest, current, progress):
+        """Waits still to come: in later steps of this quest, and in quests that count from finishing this one."""
+        def need(wait):
+            return f"a new {DAYS[wait['day']][0]}" + (" and a zone change" if wait.get("zone") else "")
+        out = [f"step {i + 1} needs {need(s['wait'])}" for i, s in enumerate(quest["steps"]) if i > current and "wait" in s]
+        out += [f"after this quest, {q['name']} needs {need(s['wait'])}" for q in self.quests for s in q["steps"]
+                if s.get("wait", {}).get("after") == quest["id"] and not self.passed(q, progress)]
+        return f"Wait ahead: {'; '.join(out)}." if out else ""
+
     # Everything the window needs
 
-    def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None, destination=None, wording=None, undone=(), floor=None):
-        """floor: the map the player is on, None when not known. number: the map the player chose to look at.
+    def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None, destination=None, wording=None, undone=(), floor=None, now=None):
+        """now: seconds since 1970, for the time until a new day; the clock when left out.
+        floor: the map the player is on, None when not known. number: the map the player chose to look at.
         wording: "wiki" shows BG Wiki's words for the step where there are any.
         quest: id of the quest to show. None follows the story.
         destination: (zone, spot name, teleporter id or None) the player asked a route to, instead of the current step's."""
@@ -461,13 +495,15 @@ class Guide:
 
         out = {
             "id": quest["id"], "picked": picked in self.by_id, "label": quest["label"], "wiki": url(quest["name"]),
-            "list": [{"id": q["id"], "name": f"{q['label']}: {q['name']}", "done": self.completed(q, progress)} for q in self.quests],
+            "list": [{"id": q["id"], "name": f"{q['label']}: {q['name']}", "done": self.completed(q, progress),
+                      "wait": next((s["wait"]["day"] for s in q["steps"] if "wait" in s), "")} for q in self.quests],
+            "wait": None if destination else self.wait(quest, current, time.time() if now is None else now), "ahead": self.ahead(quest, current, progress),
             "needs": [self.by_id[r]["name"] for r in quest.get("requires", []) if not self.passed(self.by_id[r], progress)]
             if current == 0 and ("mission" in quest or not self.active(quest, progress.get("quests", {}))) else [],
             "quest": quest["name"], "about": quest["about"] + ("" if quest.get("checked", True) else " Not checked in the game yet."), "zone": zone, "zoneName": self.name(zone) if zone else "",
             "maps": len(maps), "map": chosen, "me": me, "cell": cell, "target": None, "route": [], "guess": False, "box": None, "travel": None,
             "current": current, "undo": current > 0 and not self.completed(quest, progress), "destination": label if destination else "",
-            "steps": [{"title": s["title"], "note": s["note"],
+            "steps": [{"title": s["title"], "note": s["note"], "wait": s.get("wait", {}).get("day", ""),
                        "state": "done" if i in done else "now" if i == current else ""} for i, s in enumerate(steps)],
             "bring": [{"name": b["name"], "count": progress.get("items", {}).get(str(b["item"]), 0)} for b in quest.get("bring", []) if current <= b["until"]],
             "claims": self.claims(zone, progress, marks or {}, destination, chosen),

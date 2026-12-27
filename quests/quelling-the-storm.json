@@ -15,6 +15,7 @@
   "finished": "You received a Goblin Belt. Next is Honor Under Fire.",
   "steps": [
     {"title": "Enter Bastok Markets [S] from North Gustaberg [S]", "note": "North Gustaberg [S], J-9. Cutscene starts the quest.",
+     "wait": {"day": "game", "zone": true, "after": "fire-in-the-hole"},
      "done": [{"active": true}],
      "zone": 88, "spot": "bastok",
      "head": "Walk into Bastok Markets [S] from North Gustaberg [S]", "text": "Enter Bastok Markets [S] on foot from North Gustaberg [S] at J-9. A teleporter does not start the cutscene. If nothing happens, wait one game day after Fire in the Hole and re-zone, and make sure you received an Elixir from Blatherix after Burden of Suspicion."},

@@ -1,6 +1,30 @@
 # HANDOFF.md
 
-## Resume here
+## Now: the missions of Rhapsodies of Vana'diel
+Written 2026-12-27. The owner asked: "now do the missions for Rhapsodies of Vanadiel with neon low too" (Gemini Neon Low through `agy`, as below). Only looked into so far: no RoV file written, no code changed.
+
+**Watch out:** the checkout had uncommitted changes that this work did not make (a `wait` field for new game days, in `guide.py`, `ui/`, `check_quest.py`, tests and 11 quest files), probably from another session. Run `git status` first and leave them alone.
+
+**Found out:**
+- 94 missions: 1-1 to 1-18, 2-1 to 2-41, 3-1 to 3-35. BG Wiki has a page for each, titled "Rhapsodies of Vanadiel Mission 2-14"; the pages by name are only redirects and not in the local copy. The list, with what is needed from other expansions, is "Category:Rhapsodies of Vanadiel Missions".
+- The emulator has scripts only for 1-1 to 2-25, without 2-8 (`scripts/missions/rov/1_01_*.lua` and so on, 42 files; already added to the checkout in `/tmp/qc-lsb.1dGS/server`). The other 52 have no event numbers: wiki only, with positions from `npcs.yaml`.
+- Mission numbers: table `log_id.ROV` in `scripts/globals/missions.lua`, 0 to 226 **with gaps**. So a mission is current from its number up to the next one's. Whether the in-between numbers are parts of a mission is not known.
+- The game sends it in log 65535 (0xFFFF): a 4-byte number at byte 28 of the stored flags, which is the mission's number + 108. Checked against the owner's real progress file: it gives a mission that fits the owner's other progress. 0 means the start was declined. There are no "completed" bits: finished means that the number has passed. What it becomes after the last mission is not known. The add-on already passes log 65535 on.
+- `Escha_ZiTah`, `Escha_RuAun` and the `Reisenjima` meshes are in `~/.local/share/xi-navmeshes`.
+
+**Has to change in the code first:** `current_mission`, `active` and `completed` in `guide.py` know only the Wings log and look at `quest["completed"]` bits; `check_quest.py` has the Wings table, logs and script folders fixed in it; `test_story_order` counts on one mission series; `docs/adding-quests.md` names only the Wings logs.
+
+**Ideas, not decided or tried:**
+- Put RoV after Wings in the story (`order` from 72), but let a chosen RoV mission be followed by the next RoV mission: now `follow` in `app.py` goes back to the first unfinished one in the story. 2-14 needs *Cait Sith* to be the current Wings mission, 2-16 *In the Name of the Father*.
+- Mission names become links in all texts (`links` in `wiki.py`), so names like Sin, Sacrifice, Banished or The Beginning would link ordinary words, and *Escha - Ru'Aun* is also a zone. Point names to their "Rhapsodies of Vanadiel Mission N-N" page through `PAGES`.
+- "Eddies of Despair" exists twice (1-10 and 2-35); the server calls them `EDDIES_OF_DESPAIR_I` and `_II`.
+- A step without a known event could have `"done": []`, so that the player ticks it or a later step does. The last step stays `{"completed": true}`.
+
+**Pipeline of the last batch,** in `/tmp/qc-wotg/tools` (gone after a restart): `plan.py` makes the list (`plan.json`), `prompt.py` the prompt for one mission, `run.sh ID` runs `agy` in its own copy, `show.py` prints the results for reading, `merge.py` collects quest files, spots and terms, `spot.py` gives the map and square of a position. `fix.py` and `docs.py` were for that batch only. Paths, folders and log numbers in them are for Wings: copy them for RoV.
+
+**Next step:** make the code changes with tests, then plan, run a few missions of both kinds (with and without a script) as a trial, read them, then the rest six at a time. After that roads (`DRAWN`), checks, a look at the demo, and the notes.
+
+## Before that: quests by another agent
 Written 2026-12-27.
 
 **Goal:** the owner wants another agent to write the quests, to save Claude's tokens, and prefers cheap settings: "High" used too much.
@@ -67,6 +91,7 @@ Written 2026-12-27.
 **Looking at the window without disturbing the desktop:** run `gnome-shell --headless --wayland-display=NAME --no-x11 --virtual-monitor 2560x1440` inside `dbus-run-session`, with its own `XDG_RUNTIME_DIR`, `XDG_CONFIG_HOME`, `XDG_STATE_HOME` and `XDG_CACHE_HOME`, start the app in it, and save the page with WebKit's `get_snapshot`. Wait about 2 seconds for the map image to load. The scripts used were temporary (`/tmp/qc-shot2.py`, `/tmp/qc-head2.*/run.sh`) and may be gone.
 
 ## Completed (2026-12-27)
+- Waits for a new day: `wait` in the quest files, `DAYS`, `until`, `Guide.wait` and `Guide.ahead` in `questcompass/guide.py`, `WAITS` in `ui/app.js`. A game day is 3456 seconds, counted from midnight in Japan, 1 January 2002; that count was not compared with the game's clock. Looked at in demo mode at 360 and 1500 pixels; the mark for a real day was not, as no quest has one.
 - Places by floor: `quests/travel.json` has heights (`z`, `to_z`, and the last two numbers of a zone line); `Guide.map_of` asks the ground for the map, once per place, and tries `LIFT` yalms higher when there is no ground. Checked against BG Wiki's page Survival Guide: the 35 guides with a known map in zones with more maps all have the wiki's square. Looked at in a headless window in Tavnazian Safehold at 330, 480 and 1500 pixels. `walks.json` and `roads.json` were not made again: no position changed.
 - Map by floor: `questcompass/floors.py` reads the ground (block kind 0x1C) of a zone file, `GameMaps.floor` gives the map, `Window.update` keeps the last one when it is unknown. The number is in the flags at byte 164 of a piece's place: bits 3-5, and bits 26-27 above those; 0 mostly means no map. The numbers were compared with the map table for all 92 zones with more maps, and the ground was drawn over the three maps of Tavnazian Safehold: it fits. The window itself was not looked at after this change.
 - First version, built from a mock-up the owner approved: add-on, window, map reader, one quest (*Better Part of Valor*), demo and tests.

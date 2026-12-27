@@ -95,6 +95,36 @@ class GuideTest(unittest.TestCase):
         self.assertEqual(len(self.guide.view({"zone": 87}, progress(), quest=VALOR)["bring"]), 1)
         self.assertEqual(self.guide.view({"zone": 87}, progress([919]), quest=VALOR)["bring"], [])
 
+    def test_until_a_new_day(self):
+        self.assertEqual(guide.until("game", guide.DAY_ZERO), "58 min")
+        self.assertEqual(guide.until("game", guide.DAY_ZERO + 3456 * 9 + 3400), "1 min")
+        self.assertEqual(guide.until("earth", 1766847600 - 5400), "1 h 30 min")       # 2025-12-28 00:00 in Japan
+        self.assertEqual(guide.until("game", 1766847600), "58 min")                    # 25 game days in a real one
+
+    def test_wait(self):
+        """A step that needs a new day says so, and the quest before it warns."""
+        state = {"quests": logs(1, (), (7,))}
+        def view(quest, **more):
+            return self.guide.view({"zone": 87}, state, quest=quest, now=guide.DAY_ZERO, **more)
+        self.assertIsNone(view(VALOR)["wait"])
+        self.assertEqual(view(VALOR)["ahead"], "Wait ahead: after this quest, Fires of Discontent needs a new game day and a zone change.")
+        wait = view("fires-of-discontent")["wait"]
+        self.assertEqual(wait["head"], "Needs a new game day and a zone change")
+        self.assertIn("Counted from finishing Better Part of Valor. The next game day starts in 58 min.", wait["text"])
+        self.assertIsNone(view("fires-of-discontent", manual=1)["wait"])
+        self.assertIsNone(view("fires-of-discontent", destination=(88, None, None)[:2])["wait"])
+        self.assertIn("step 2 needs a new game day", view("storm-on-the-horizon")["ahead"])
+        self.assertIn("the step before this one", view("storm-on-the-horizon", manual=1)["wait"]["text"])
+        marks = {q["id"]: q["wait"] for q in view(VALOR)["list"]}
+        self.assertEqual((marks[VALOR], marks["fires-of-discontent"], marks["storm-on-the-horizon"]), ("", "game", "game"))
+
+    def test_waits_count_from_an_earlier_quest(self):
+        for quest in self.guide.quests:
+            for number, step in enumerate(quest["steps"]):
+                if "wait" in step:
+                    after = step["wait"].get("after")
+                    self.assertTrue(number if after is None else self.guide.by_id[after]["order"] < quest["order"], quest["id"])
+
     def test_unknown_log(self):
         view = self.guide.view({"zone": 87}, {})
         self.assertFalse(view["logKnown"])

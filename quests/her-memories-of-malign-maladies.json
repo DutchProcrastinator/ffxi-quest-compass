@@ -30,6 +30,7 @@
      "zone": 89, "spot": "fey-blossoms",
      "head": "Trade the Philosopher's Stone to Fey Blossoms", "text": "Head to Witchfire Glen in Grauberg [S] at F-5. You can take the Survival Guide or Campaign Arbiter warp to Grauberg [S] and run northwest, or if you have the Lightsworm key item, use a blue ??? near a Cavernous Maw around Jeuno to enter Walk of Echoes and take the center Conflux straight to Witchfire Glen. Trade exactly one Philosopher's Stone to the Fey Blossoms."},
     {"title": "Wait a game day, then check Fey Blossoms", "note": "Grauberg [S], F-5. You get the Fey stone.",
+     "wait": {"day": "game", "zone": true},
      "done": [{"event": "89:32"}, {"key_item": 1607}],
      "zone": 89, "spot": "fey-blossoms",
      "head": "Zone out, wait a game day, and return to Fey Blossoms", "text": "Zone out of Grauberg [S] (you can use the Veridical Conflux if unlocked) and wait until the next Vana'diel day. Return to the Fey Blossoms at F-5 and examine them to receive the Fey stone key item."},

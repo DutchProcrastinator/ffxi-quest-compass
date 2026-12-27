@@ -42,6 +42,7 @@ A step has:
 - `title`: the action, short. `note`: place with map square, and what happens or what you get.
 - `head`: the action as an instruction. `text`: two to five sentences of help, see "Texts".
 - `zone` and `spot`: where to go. Or `places`, `[[zone, "spot"], ...]`, when any of them will do. Leave both out when there is no one place. `from`, `{"zone": "spot"}`: which exit to take when the player is in that zone.
+- `wait`: only when the step can't be done before a new day. `{"day": "game", "zone": true, "after": "quest-file"}`. `day` is `game` (Vana'diel day: `VanadielUniqueDay` in the script, "game day" on the wiki) or `earth` (real day, midnight in Japan). `zone` when a zone change is needed too. `after` is the quest whose end starts the wait; leave it out when it is the step before. Not for a wait that only comes after losing or a wrong trade: say that in the `text`. The wait of a next quest goes in that quest's file.
 - `done`: a list of tests; the step is finished when **one** of them is true. Within one `{}`, **all** must be true:
   - `{"event": "zone:number"}`: a cutscene or talk has ended. The most used.
   - `{"active": true}`: the quest is in the log. For the step that starts it.

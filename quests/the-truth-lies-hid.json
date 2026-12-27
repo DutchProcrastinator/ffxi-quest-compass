@@ -11,6 +11,7 @@
   "finished": "You received a Sanctus Rosary. Next: Bonds of Mythril.",
   "steps": [
     {"title": "Speak to Gentle Tiger", "note": "Bastok Markets [S], H-6",
+     "wait": {"day": "game", "zone": true, "after": "what-price-loyalty"},
      "done": [{"active": true}],
      "zone": 87, "spot": "tiger",
      "head": "Talk to Gentle Tiger", "text": "Talk to Gentle Tiger at H-6 in Bastok Markets [S] to start the quest. If nothing happens, wait one game day after finishing What Price Loyalty and change zones."},

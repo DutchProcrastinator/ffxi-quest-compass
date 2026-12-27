@@ -130,8 +130,16 @@ function write(id, text) {
   part(id, text, () => $(id).replaceChildren(...linked(text)));
 }
 
+// Marks for quests and steps that need a new day.
+const WAITS = {game: ["⏳", "= you have to wait for a new game day"], earth: ["📅", "= you have to wait for a new real day (midnight in Japan)"]};
+
 function drawText(v) {
   write("head", v.head);
+  $("wait").hidden = !v.wait;
+  if (v.wait) {
+    $("wait").firstChild.textContent = `⏳ ${v.wait.head}`;
+    $("wait").lastChild.textContent = v.wait.text;
+  }
   write("text", v.text);
   $("noquote").hidden = !v.noQuote;
   $("quote").hidden = !v.quote;
@@ -157,9 +165,12 @@ function drawText(v) {
   $("finished").textContent = v.finished;
   $("needs").hidden = !v.needs.length;
   write("needs", `First finish: ${v.needs.join(", ")}.`);
+  $("ahead").hidden = !v.ahead;
+  write("ahead", v.ahead);
+  $("legend").textContent = Object.entries(WAITS).filter(([day]) => v.list.some(q => q.wait === day && !q.done)).map(([, w]) => `${w[0]} ${w[1]}`).join(". ");
   part("pick", [v.list, v.picked, v.id], () => {
     $("pick").replaceChildren(...[{id: "", name: "The story, in order"}, ...v.list].map(q => {
-      const option = make("option", (q.done ? "✓ " : "") + q.name);
+      const option = make("option", (q.done ? "✓ " : q.wait ? `${WAITS[q.wait][0]} ` : "") + q.name);
       option.value = q.id;
       return option;
     }));
@@ -171,7 +182,7 @@ function drawText(v) {
     const row = make("li", undefined, s.state), words = make("span"), note = make("small");
     if (s.state === "now") row.setAttribute("aria-current", "step");
     note.append(...linked(s.note));
-    words.append(...linked(s.title), note);
+    words.append(s.wait && s.state !== "done" ? `${WAITS[s.wait][0]} ` : "", ...linked(s.title), note);
     row.append(make("i", s.state === "done" ? "✓" : i + 1), words);
     return row;
   })));

@@ -10,6 +10,7 @@
   "finished": "You received an Adaman Ingot. The next quest needs a zone change and a new game day.",
   "steps": [
     {"title": "Talk to Gentle Tiger", "note": "Bastok Markets [S], H-6",
+     "wait": {"day": "game", "zone": true, "after": "fires-of-discontent"},
      "done": [{"active": true}],
      "zone": 87, "spot": "tiger",
      "head": "Talk to Gentle Tiger", "text": "This starts the quest. If there is nothing new to hear, change zones and wait until the next game day. Bring 5,000 gil: you need it two steps from now."},

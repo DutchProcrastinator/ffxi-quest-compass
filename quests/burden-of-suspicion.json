@@ -10,6 +10,7 @@
   "finished": "Mission 4 is open now, though the game may make you wait a day.",
   "steps": [
     {"title": "Talk to Gentle Tiger", "note": "Bastok Markets [S], H-6",
+     "wait": {"day": "game", "zone": true, "after": "light-in-the-darkness"},
      "done": [{"active": true}],
      "zone": 87, "spot": "tiger",
      "head": "Talk to Gentle Tiger", "text": "This starts the quest. It needs a zone change and a new game day since Light in the Darkness. If there is nothing new to hear, one of those two is still missing."},

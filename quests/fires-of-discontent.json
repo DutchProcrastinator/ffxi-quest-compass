@@ -10,6 +10,7 @@
   "finished": "You received 10,000 gil. Mission 2 is open now, though the game may make you wait a day.",
   "steps": [
     {"title": "Talk to Engelhart", "note": "Bastok Markets [S], K-10, in the music shop",
+     "wait": {"day": "game", "zone": true, "after": "better-part-of-valor"},
      "done": [{"active": true}],
      "zone": 87, "spot": "engelhart",
      "head": "Talk to Engelhart", "text": "This starts the quest. Engelhart is in the music shop at K-10. If there is nothing new to hear, leave the zone, come back and try again."},
