@@ -16,9 +16,9 @@ Written 2026-12-27.
 
 **Since then:** Neon Low wrote missions 11 to 54, Bastok quests 8 to 13 and four *Her Memories* quests, six at a time, each in its own copy of the project. All files were read through and merged with a script; the 54 files took about 10% of the weekly Gemini limit. Checker and tests pass. Nothing was checked in the game.
 
-**Open question, asked and not answered:** replace our `quests/fire-in-the-hole.json` with Neon Low's version? Ours says to destroy the turrets; BG Wiki says to protect Adelheid, and to wait a game day for a new key after losing. Neon Low's file is kept in `work/neon-low/fire-in-the-hole.json` (local only, not in git). It has the same six steps, so `bg-wiki/` still fits.
+**Answered:** `quests/fire-in-the-hole.json` is now Neon Low's version: protect Adelheid, as BG Wiki says.
 
-**Next step:** get the owner's answer. If yes: copy the file, run `tools/check_quest.py SERVER fire-in-the-hole` and the tests, commit and push. The next work is `TASKS.md`, steps 16 and 17. The LandSandBoat checkout and five navigation meshes of the trial are in `/tmp/qc-lsb.1dGS/server` and `/tmp/qc-lsb.1dGS/nav`; gone after a restart, then clone them again as `docs/adding-quests.md` says.
+**Next step:** The next work is `TASKS.md`, steps 16 and 17. The LandSandBoat checkout and five navigation meshes of the trial are in `/tmp/qc-lsb.1dGS/server` and `/tmp/qc-lsb.1dGS/nav`; gone after a restart, then clone them again as `docs/adding-quests.md` says.
 
 ## The app itself
 **Goal:** a live quest guide the owner docks beside the game. Now: test it live with the first missions and quests of Wings of the Goddess.
@@ -86,6 +86,6 @@ Written 2026-12-27.
 - 627 of 661 map entries match an image file; the other 34 were not looked into.
 
 ## Making a quest file
-Follow `docs/adding-quests.md`; it also says how to start another agent for it. In the trial Gemini's *Fire in the Hole* had better battle advice than ours: BG Wiki says to protect an NPC and to wait a game day for a new key, ours says to destroy turrets.
+Follow `docs/adding-quests.md`; it also says how to start another agent for it.
 
 Copy `quests/better-part-of-valor.json`, or `quests/cait-sith.json` for a mission. `order` is the place in the story, `requires` what comes first, `instead` other quests that make it unnecessary. A step can have `places` (any of these) or `from` (a target in another zone). In `places.json` a spot has `at` (map pixels) or `world` (game position, with `map` for a zone with more maps). Quest log bits: `log` is the packet type in Windower's `quest_mission_log`, `bit` the quest's number.
