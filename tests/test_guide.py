@@ -300,6 +300,17 @@ class GuideTest(unittest.TestCase):
         self.assertEqual(view(0, (83, None))["head"], "Go to Vunkerl Inlet [S]")
         self.assertEqual(self.guide.view({"zone": 87}, progress([918]), quest=VALOR)["destination"], "")
 
+    def test_spawn_maps(self):
+        spawns = self.guide.spawns
+        self.assertEqual(set(spawns), {"Decrepit Gnole", "Lobison", "Wandering Saplings"})    # this test has no map of zone 137
+        self.assertTrue(set(spawns) <= set(self.guide.links))
+        gnole, = spawns["Decrepit Gnole"]
+        self.assertEqual((gnole["zone"], gnole["route"]), (82, ["Decrepit Gnole", 0]))
+        self.assertIn("H-10", gnole["squares"])
+        self.assertEqual([p["zone"] for p in spawns["Lobison"]], [82])      # nor one of zone 85
+        for place in (p for found in spawns.values() for p in found):
+            self.assertTrue(all(0 <= v <= 512 for dot in place["dots"] for v in dot))
+
     def test_other_floor_hides_target(self):
         view = self.guide.view({"zone": 105, "x": 0, "y": 0}, progress([918]), number=1, quest=VALOR)
         self.assertEqual((view["maps"], view["map"], view["target"]), (2, 1, None))

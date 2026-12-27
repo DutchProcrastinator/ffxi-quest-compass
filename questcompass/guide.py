@@ -2,6 +2,7 @@
 import heapq
 import json
 import math
+from collections import Counter
 from pathlib import Path
 
 from .gamemaps import cell_name, to_map
@@ -92,11 +93,12 @@ class Guide:
         roads = json.loads((Path(folder) / "roads.json").read_text(encoding="utf8"))["zones"]
         self.roads = {int(zone): Roads(**lines) for zone, lines in roads.items()}
         files = sorted(Path(folder).glob("*.json"))
-        self.quests = [json.loads(f.read_text(encoding="utf8")) | {"id": f.stem} for f in files if f.name not in ("places.json", "roads.json", "travel.json")]
+        self.quests = [json.loads(f.read_text(encoding="utf8")) | {"id": f.stem} for f in files if f.name not in ("places.json", "roads.json", "spawns.json", "travel.json")]
         self.quests.sort(key=lambda q: q["order"])
         self.by_id = {q["id"]: q for q in self.quests}
         self.links = links([*names.values(), *(q["name"] for q in self.quests)])
         self.routes = self.destinations(places["sources"])
+        self.spawns = self.spawn_maps(json.loads((Path(folder) / "spawns.json").read_text(encoding="utf8")))
         self.licence, self.wiki = texts(Path(folder).parent / "bg-wiki")
 
     def name(self, zone):
@@ -113,6 +115,25 @@ class Guide:
         for item, spots in sources.items():
             out[item] = [(zone, name) for zone, name in spots if self.spot(zone, name)]
         return {name: found for name, found in out.items() if found}
+
+    def spawn_maps(self, monsters):
+        """{link name: [a map for each zone it appears in]}. Not for zones with more maps: we don't know which one."""
+        out = {}
+        for name, found in monsters.items():
+            for place in found:
+                zone = place["zone"]
+                maps = self.zones.get(zone, [])
+                if len(maps) != 1:
+                    continue
+                dots = [to_map(maps[0], *at[:2]) for at in place["at"]]
+                squares = [cell for cell, _ in Counter(cell_name(*dot) for dot in dots).most_common(3) if cell]
+                # The known spot in this zone, or else the zone itself.
+                spot = next((i for i, to in enumerate(self.routes.get(name, [])) if to[0] == zone), None)
+                route = [name, spot] if spot is not None else [self.name(zone), 0] if self.name(zone) in self.routes else None
+                out.setdefault(name, []).append({
+                    "zone": zone, "zoneName": self.name(zone), "level": place["level"], "dots": dots, "squares": squares,
+                    "route": route, "to": self.destination_label(*self.routes[route[0]][route[1]]) if route else ""})
+        return out
 
     def destination_label(self, zone, name):
         return f"{self.spot(zone, name)['label']}, {self.name(zone)}" if name else self.name(zone)

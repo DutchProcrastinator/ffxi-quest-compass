@@ -13,11 +13,13 @@
 7. Check the claim warning in-game (the owner): in a zone with an unclaimed survival guide or home point, is the orange diamond in the right place, and does the warning go away after claiming, at once or only after a zone change?
 8. Check the regions in-game (the owner): is each place under the region the route names, in the menus of survival guides, home points and outposts?
 9. Check the "?" beside "Do you have ...?" in-game (the owner): does doing what it says make the question go away, and is the advice for checking it yourself right?
+10. Check the spawn maps in-game (the owner): click Decrepit Gnole in *Better Part of Valor*. Are there gnoles where the dots are, and does your arrow move on that map?
 
 ## Active Bugs / Blockers
 - None known.
 
 ## Recently Completed
+- [2026-12-27] A click on a monster opens a map with its spawn points: Decrepit Gnole, Fusty Gnole, Lobison and Wandering Saplings. Not checked in the game.
 - [2026-12-27] Survival guides and home points are written as the path through their menu: "Survival Guide > Norvallen > Batallia Downs". Not checked in the game.
 - [2026-12-27] A "?" beside "Do you have ...?" that explains, per kind of teleporter, how to let the app check it and how to check it yourself. Not checked in the game.
 - [2026-12-27] Fixed: the app took Jugner Forest's Cavernous Maw for open while it was closed. The emulator's order of the maws was wrong.

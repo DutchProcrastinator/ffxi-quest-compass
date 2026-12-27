@@ -28,6 +28,14 @@
 <label class="field">Search<input id="filter" type="search" placeholder="Place or teleporter"></label>
 <div id="groups"></div>
 </section>
+<dialog id="spawns" aria-labelledby="spawnhead">
+<h2 id="spawnhead"></h2><p id="spawntext"></p>
+<label class="field" id="spawnpick">Zone<select id="spawnzone"></select></label>
+<svg id="spawnmap" viewBox="0 0 512 512" role="img"><image id="spawnimg" width="512" height="512"/><g id="spawndots"></g>
+<g id="spawnme"><path d="M0-9 6 7 0 3.3-6 7Z"/></g></svg>
+<p id="spawnnomap" hidden>No map of this zone.</p>
+<div class="row"><button id="spawnroute"></button><a id="spawnwiki">Open BG Wiki</a><button id="spawnclose">Close</button></div>
+</dialog>
 <div id="menu" popover aria-label="What to do with this link"></div>
 <div id="tip" popover="manual" role="tooltip"></div>
 <script src="app.js"></script></body></html>

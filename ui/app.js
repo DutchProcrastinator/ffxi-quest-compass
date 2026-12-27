@@ -18,17 +18,24 @@ function make(tag, text, className) {
   return node;
 }
 
-// Names with a BG Wiki page become links. The app opens them in the browser, or shows the way when it knows the place.
-let links = {}, routes = {}, known = null;
-window.setLinks = (list, places) => {
+// Names with a BG Wiki page become links. The app opens them in the browser, or shows the way when it knows the place, or a map of where a monster appears.
+let links = {}, routes = {}, spawns = {}, known = null;
+window.setLinks = (list, places, monsters) => {
   links = list;
   routes = places;
+  spawns = monsters;
   const names = Object.keys(list).sort((a, b) => b.length - a.length).map(n => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace("\\[S\\]", "(?:\\[S\\]|\\(S\\))"));
   known = new RegExp(`(?<![\\w'])(${names.join("|")})(?!\\w| \\[S\\]| \\(S\\))`, "g");
 };
 function anchor(text, address, name = text) {
   const a = make("a", text);
   a.href = address;
+  if (Object.hasOwn(spawns, name)) {
+    a.title = "Show where it appears";
+    a.setAttribute("aria-haspopup", "dialog");
+    a.onclick = event => { event.preventDefault(); openSpawns(name, address); };
+    return a;
+  }
   if (!Object.hasOwn(routes, name)) {
     a.title = "Open on BG Wiki";
     return a;
@@ -37,6 +44,46 @@ function anchor(text, address, name = text) {
   a.setAttribute("aria-haspopup", "true");
   a.onclick = event => { event.preventDefault(); openMenu(a, name, address); };
   return a;
+}
+// A map of every place where a monster appears.
+let hunt = null;
+function openSpawns(name, address) {
+  const places = spawns[name];
+  $("spawnhead").textContent = name;
+  $("spawnwiki").href = address;
+  $("spawnpick").hidden = places.length < 2;
+  $("spawnzone").replaceChildren(...places.map((p, i) => { const o = make("option", p.zoneName); o.value = i; return o; }));
+  // Start with the zone you are in.
+  drawSpawns(name, Math.max(0, places.findIndex(p => p.zone === view?.zone)));
+  $("spawns").showModal();
+  markSpawns();
+}
+function drawSpawns(name, number) {
+  const place = hunt = spawns[name][number], [low, high] = place.level;
+  $("spawnzone").value = number;
+  $("spawnzone").onchange = event => { drawSpawns(name, Number(event.target.value)); markSpawns(); };
+  $("spawntext").textContent = `${place.zoneName}, level ${low === high ? low : `${low} to ${high}`}. ${place.dots.length} spawn points, most at ${place.squares.join(", ")}. Not checked in the game.`;
+  $("spawnmap").setAttribute("aria-label", `Map of ${place.zoneName} with ${place.dots.length} spawn points`);
+  $("spawnmap").style.display = "";
+  $("spawnnomap").hidden = true;
+  $("spawnimg").setAttribute("href", `map/${place.zone}-0.png`);
+  $("spawndots").replaceChildren(...place.dots.map(([x, y]) => {
+    const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    dot.setAttribute("cx", x);
+    dot.setAttribute("cy", y);
+    return dot;
+  }));
+  $("spawnroute").hidden = !place.route;
+  $("spawnroute").textContent = `Route to ${place.to}`;
+  $("spawnroute").onclick = () => { $("spawns").close(); send({destination: place.route}); document.querySelector("main").scrollTop = 0; };
+}
+// Dots and your arrow keep their size on screen. The arrow follows you while the map is open.
+function markSpawns() {
+  if (!$("spawns").open) return;
+  const scale = 512 / ($("spawnmap").clientWidth || 512), me = view?.zone === hunt.zone && view.me;
+  $("spawndots").style.setProperty("--scale", scale);
+  $("spawnme").style.display = me ? "" : "none";
+  if (me) $("spawnme").setAttribute("transform", `translate(${me.at.join(" ")}) rotate(${me.turn}) scale(${scale})`);
 }
 function openMenu(link, name, address) {
   const menu = $("menu"), wiki = make("a", "Open BG Wiki");
@@ -342,6 +389,7 @@ window.show = v => {
   drawClaims(v);
   drawTravel(v);
   drawMap(v);
+  markSpawns();
 };
 $("fit").onclick = () => { fit = !fit; jump(); if (view) zoom(view); };
 $("floor").onchange = event => send({map: Number(event.target.value)});
@@ -356,5 +404,8 @@ $("menu").onkeydown = event => {
 $("portsback").onclick = () => send({ports: false});
 $("warp").onchange = event => send({marks: {warp: event.target.value || null}});
 $("filter").oninput = drawPorts;
-window.onresize = () => { if (view) zoom(view); };
+window.onresize = () => { if (view) zoom(view); markSpawns(); };
+$("spawnclose").onclick = $("spawnwiki").onclick = () => $("spawns").close();
+$("spawns").onclick = event => { if (event.target === $("spawns")) $("spawns").close(); };      // a click beside it
+$("spawnimg").onerror = () => { $("spawnmap").style.display = "none"; $("spawnnomap").hidden = false; };
 send({ready: true});

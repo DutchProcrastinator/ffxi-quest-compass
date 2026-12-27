@@ -169,7 +169,7 @@ class Window(Adw.ApplicationWindow):
         if message.get("ready"):
             self.ready, self.last, self.ports_shown = True, None, None
             routes = {name: [self.guide.destination_label(*to) for to in found] for name, found in self.guide.routes.items()}
-            self.web.evaluate_javascript(f"setLinks({json.dumps(self.guide.links)}, {json.dumps(routes)})", -1, None, None, None, None)
+            self.web.evaluate_javascript(f"setLinks({json.dumps(self.guide.links)}, {json.dumps(routes)}, {json.dumps(self.guide.spawns)})", -1, None, None, None, None)
         if "option" in message:
             self.option = str(message["option"])
         if "destination" in message and self.maps:

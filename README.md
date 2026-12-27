@@ -12,6 +12,7 @@ A live quest guide for Final Fantasy XI on Linux, in a window you can dock besid
 - Only counts on teleporters you have. Most are read from the game: home points, survival guides, waypoints, Cavernous Maws, teleport spells and rings, Unity, warp runes and airship passes. Runic Portals, Campaign Arbiters, outposts and some Unity places are read when you open their menu once. Your own marks under My teleporters count first. When an unmarked one would be much faster, it asks if you have it; the "?" beside the question explains how to let the app check, or how to check it yourself.
 - Warns when the zone you are in has a teleporter you can claim and don't have yet, and marks it on the map: home points, survival guides, waypoints, telepoints, Runic Portals and, from the past, Cavernous Maws.
 - Links quests, zones, people and items to their BG Wiki pages, which open in your browser. Click a place, or something with a known place, to choose between that page and a route: the ways to get there, then the walk on the map.
+- Shows where a monster appears: click a monster that drops something you need, such as Decrepit Gnole, for a map with all its spawn points, and your own position when you are in that zone. A route and the BG Wiki page are one click further.
 - Shows each step in its own words or in BG Wiki's: choose under Step text in the menu.
 - Adapts to its size: one column when narrow, steps and travel beside the map when wide. It remembers its size.
 
@@ -39,6 +40,7 @@ On GNOME, snap it with Super+Left or Super+Right, or drop it in a tile of an ext
 The add-on writes `position.json` (up to 5 times a second, only on changes) and `progress.json` to its own `data` folder, and remembers there what teleporter menus showed (`menus-….txt`, one per character). It sends nothing to the game or the server. The app reads those files and the map table in `FFXiMain.dll`, which turns world positions into map positions.
 
 ## Limits
+- Spawn points come from an emulator and were not checked in the game. A dot is the middle of the small area where one monster appears.
 - Which bit stands for which teleporter comes from an emulator and another add-on. If one is wrong under My teleporters, mark it yourself.
 - After you open a new Runic Portal, Campaign or outpost destination, open that menu again. With assault orders the Runic Portal doesn't show its list.
 - A teleporter you just claimed can stay in the warning until the game sends its list again, at the latest expected after a zone change. For a Runic Portal, open the menu in Whitegate again. Or press "I have it".
@@ -58,7 +60,7 @@ The add-on writes `position.json` (up to 5 times a second, only on changes) and 
 The maps are game images and are not included.
 
 ## Credits
-Quest and mission event numbers, character positions, teleporters and zone lines come from [LandSandBoat](https://github.com/LandSandBoat/server) (GPL-3.0). Walking routes are computed from its navigation meshes, [xiNavmeshes](https://github.com/LandSandBoat/xiNavmeshes) (GPL-2.0), which are not included. The layout of the unlock packet is documented in [XiPackets](https://github.com/atom0s/XiPackets). How the Campaign, Runic Portal and Unity menus list what is open comes from [Superwarp](https://github.com/AkadenTK/superwarp). Text from [BG Wiki](https://www.bg-wiki.com/ffxi/) stays under its own Creative Commons licence (attribution, noncommercial, share alike), see `bg-wiki/README.md`; it is taken from [Chronicle](https://github.com/jintawk/ffxi-chronicle)'s copy. Final Fantasy XI belongs to Square Enix, which is not involved in this project.
+Quest and mission event numbers, character positions, spawn points, teleporters and zone lines come from [LandSandBoat](https://github.com/LandSandBoat/server) (GPL-3.0). Walking routes are computed from its navigation meshes, [xiNavmeshes](https://github.com/LandSandBoat/xiNavmeshes) (GPL-2.0), which are not included. The layout of the unlock packet is documented in [XiPackets](https://github.com/atom0s/XiPackets). How the Campaign, Runic Portal and Unity menus list what is open comes from [Superwarp](https://github.com/AkadenTK/superwarp). Text from [BG Wiki](https://www.bg-wiki.com/ffxi/) stays under its own Creative Commons licence (attribution, noncommercial, share alike), see `bg-wiki/README.md`; it is taken from [Chronicle](https://github.com/jintawk/ffxi-chronicle)'s copy. Final Fantasy XI belongs to Square Enix, which is not involved in this project.
 
 ## Project notes
 `AGENTS.md` (rules), `TASKS.md` (to do), `DECISIONS.md` (choices), `HANDOFF.md` (where work stopped).
