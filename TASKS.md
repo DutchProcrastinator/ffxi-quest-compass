@@ -34,6 +34,9 @@
     - Another window: `questcompass/app.py` uses GTK 4, libadwaita and WebKitGTK. Find out first whether these run on Windows; if not, show the same `ui/` page in another web view (such as WebView2). The other modules have no GUI code.
     - First start: `questcompass/setup.py` looks for the game in Wine and Lumoria folders and makes a Linux app menu entry. On Windows: find the game's and Windower's own folders, and make a Start menu entry.
     - A Windows package in the release (`.github/workflows/build.yml`, `tools/build_release.sh`), and a test on a real Windows PC with the game.
+22. Check if the game can report its own day and time, so the app shows how long you have to wait for a new game day (asked by the owner). The app already shows that wait, but works it out from the PC's clock (`until` in `questcompass/guide.py`), never compared with the game's: step 18.
+    - Look first at `windower.ffxi.get_info()`, which the add-on already calls in `position()`: Windower should give `time` (minutes into the game day) and `day` there. From memory, not checked.
+    - If it does: write it to the add-on's output, count down from it, and keep the PC's clock for when the game is not running. Raise `_addon.version`.
 
 ## Active Bugs / Blockers
 - None known.
