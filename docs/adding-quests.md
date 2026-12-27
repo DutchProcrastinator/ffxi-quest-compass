@@ -27,12 +27,12 @@ When they differ, numbers come from LandSandBoat and what the player experiences
 ## The quest file
 | Field | What |
 |---|---|
-| `name`, `label`, `about` | The exact name; "Bastok quest 3" or "Mission 4"; one short sentence. |
+| `name`, `label`, `about` | The exact name; "Bastok quest 3" or "Mission 4", counting on from the files here (the number in the script's name starts at 0); one short sentence. |
 | `order` | Place in the story, a whole number no other file uses. |
 | `checked` | Always `false`: only the owner changes it, after playing it. |
 | `mission` | Missions only: the number in `scripts/globals/missions.lua` (counted from 0). |
 | `current`, `completed` | Quest: `{"log": 136, "bit": N}` and `{"log": 200, "bit": N}`, N from `scripts/globals/quests.lua`. Mission: `{"log": 128}` and `{"log": 216, "bit": 64 + mission}`. |
-| `requires` | The quest files that must be finished first: see `check` in the script's first section. |
+| `requires` | The quest files that must be finished first: see `check` in the script's first section. `getCurrentMission(...) >= X` means the mission before X. |
 | `instead` | Optional: other nations' quests that do the same job, as a list of `{"log", "bit"}`. |
 | `bring` | Optional: `[{"item": id, "name": "...", "until": step}]`. `until` is the last step, counted from 0, at which the player still needs it. |
 | `finished` | What the player received and what comes next. |
@@ -46,6 +46,7 @@ A step has:
   - `{"event": "zone:number"}`: a cutscene or talk has ended. The most used.
   - `{"active": true}`: the quest is in the log. For the step that starts it.
   - `{"key_item": id}`, `{"not_key_item": id}`, `{"item": id}`, `{"not_item": id}`: what the player holds.
+    Never use a `not_` test alone: it is also true before the player ever had the thing, and then the guide skips to that step. Put the event before it in the same `{}`: `{"event": "zone:number", "not_item": id}`.
   - `{"completed": true}`: only for the last step, and then as the only test.
 
 `until` counts steps from 0; the checker counts them from 1 in its messages.
@@ -53,6 +54,9 @@ A step has:
 ### Choosing events
 - Take the event that moves the script on (`setVar`, `setMissionStatus`, `quest:begin`), not the one that only repeats a hint.
 - Events that follow each other by themselves (`startEvent` inside `onEventFinish`) are one step.
+- An item the player must find is a step of its own, just before the one that uses it: who drops it, where, and at what level. Its `done` is `[{"item": id}, {"event": "..."}]`, with the event of the step that uses it.
+- If a step gives a key item, test that too, as a second `{}`: the app forgets events, but a key item stays.
+- A battle: use the cutscene after winning, not the event that ends the battle (10000 or 32001), which may also come after losing.
 - `quest:begin` in an event means `{"active": true}`; `quest:complete` means the last step.
 - A finished step also ticks off all the steps before it, except a step that tests an `item`.
 
@@ -89,7 +93,7 @@ In the tests you may only change the counts in `test_story_order` (missions, que
 - The script is missing, or a stage in the wiki is not in it.
 - `build_roads.py` prints that it can't reach a spot, or you would need a `JOINS`, `WALLS`, `avoid` or `hints` entry.
 - A zone with several maps or floors, or one the player can enter at several places.
-- You would have to change anything other than: the quest file, `places.json`, `roads.json` (by the tool), `TERMS`, `NAMES`, and the counts named above.
+- You would have to change anything other than: the quest file, `places.json`, `roads.json` and `walks.json` (by the tool), `TERMS`, `NAMES`, and the counts named above.
 
 Don't commit. Leave `bg-wiki/`, `spawns.json` and `travel.json` alone: their tools make them.
 
@@ -99,7 +103,7 @@ Short: files changed, what the checks printed, each `LOOK` explained, where the 
 ## Starting an agent
 For the owner. An agent in a sandbox may not see folders outside the project. With `agy`, give them by name:
 ```
-agy --mode auto --add-dir ~/.local/share/bg-wiki --add-dir ~/.config/quest-compass --add-dir SERVER --add-dir NAVMESHES --add-dir DRIVE_C \
+agy --model gemini-4-neon-low --mode auto --add-dir ~/.local/share/bg-wiki --add-dir ~/.config/quest-compass --add-dir SERVER --add-dir NAVMESHES --add-dir DRIVE_C \
   -p 'Read AGENTS.md and docs/adding-quests.md and follow them to add one quest: "Quest Name". SERVER is ..., the navigation meshes are in ...'
 ```
-`DRIVE_C` is the folder with the game, as chosen in the app; without it map squares are not checked.
+`DRIVE_C` is the folder with the game, as chosen in the app; without it map squares are not checked. In a trial on 2026-12-27 Gemini Neon Low did this well in about two minutes per quest; Hydrogen Low made mistakes in the order of the steps, and Neon High was stopped after four minutes without a file.

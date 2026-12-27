@@ -24,6 +24,7 @@
 - None known.
 
 ## Recently Completed
+- [2026-12-27] Instructions for other agents to add quests (`docs/adding-quests.md`) and a checker for the numbers (`tools/check_quest.py`), tried with `agy` on two quests we already had.
 - [2026-12-27] The map follows the floor you are on, in zones with more than one map. Not checked in the game.
 - [2026-12-27] The way between zones uses real walking distances in 21 zones (`quests/walks.json`), and a line that is only a guess is drawn with long dashes. Not checked in the game.
 - [2026-12-27] The Warp Ring is suggested when it is not on cooldown (add-on 0.4, reads the time from the item). Not checked in the game.

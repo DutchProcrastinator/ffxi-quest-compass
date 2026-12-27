@@ -26,6 +26,7 @@ from questcompass import gamemaps   # noqa: E402
 
 LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 NEAR, NEAR_EXIT = 8, 15         # yalms a spot may be from a person or thing (some mark where to stand), and from a zone line
+LEAVE = (10000, 32001)          # events that end an instance or a battlefield
 STEP_KEYS = {"title", "note", "done", "zone", "spot", "places", "from", "head", "text", "after"}
 TESTS = {"active", "completed", "key_item", "not_key_item", "item", "not_item", "event"}
 
@@ -116,6 +117,7 @@ class Check:
             return json.loads((ROOT / "quests" / name).read_text(encoding="utf8"))
         self.places = load("places.json")["zones"]
         self.exits = exits(load("travel.json"))
+        self.files = {path.stem for path in (ROOT / "quests").glob("*.json")}
         self.found = []
 
     def error(self, text):
@@ -128,11 +130,17 @@ class Check:
         self.found = []
         script = self.numbers(quest)
         known, matter = events(script, self.server.zones)
+        self.needs(quest, script)
         used, named = set(), set()
         for number, step in enumerate(quest["steps"], 1):
             where = f"step {number}"
             if strange := set(step) - STEP_KEYS:
                 self.error(f"{where}: unknown fields {sorted(strange)}")
+            for test in step["done"]:
+                if test and all(k.startswith("not_") for k in test):
+                    self.error(f"{where}: {test} alone is also true before the player ever had it, and ticks off the steps before it; add an event")
+                if any(int(v.split(":")[1]) in LEAVE for k, v in test.items() if k == "event"):
+                    self.look(f"{where}: {test} comes when a battle ends; does it also come when the player loses? Better: the cutscene after winning")
             for test in [*step["done"], {k: v for k, v in step.get("after", {}).items() if k in TESTS}]:
                 self.test(where, test, known, used, named, script)
             self.step_places(where, step)
@@ -163,6 +171,17 @@ class Check:
         if not script:
             self.look("the server has no script for it: no event could be checked")
         return script
+
+    def needs(self, quest, script):
+        """Quests and missions that the script's first section asks for, and that have a file here."""
+        first = script.partition("sections")[2].partition("[xi.zone.")[0]
+        wanted = set(re.findall(r"hasCompleted(?:Quest|Mission)\([^)]*\.(\w+)\)", first))
+        for name in re.findall(r"getCurrentMission\([^)]*\)\s*>=\s*xi\.mission\.id\.wotg\.(\w+)", first):
+            wanted |= {before for number, before in self.server.missions.items() if self.server.missions.get(number + 1) == name}
+        for name in sorted(wanted):
+            file = name.lower().replace("_", "-")
+            if file in self.files and file not in quest.get("requires", []) and file != quest.get("id"):
+                self.look(f"the script wants {name} finished first, and requires doesn't name {file}")
 
     def test(self, where, test, known, used, named, script):
         for what, value in test.items():

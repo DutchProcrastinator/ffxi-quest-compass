@@ -47,7 +47,7 @@ class CheckTest(unittest.TestCase):
 
     def test_wrong(self):
         for wrong in ({"done": [{"event": "1:5"}]}, {"done": [{"event": "2:77"}]}, {"done": [{"key_item": 11}]}, {"done": [{"key_item": 12}]},
-                      {"done": [{"seen": True}]}, {"spot": "woman"}, {"spot_": "man"}, {"spot": "man", "zone": 2}):
+                      {"done": [{"seen": True}]}, {"done": [{"not_key_item": 10}]}, {"spot": "woman"}, {"spot_": "man"}, {"spot": "man", "zone": 2}):
             self.assertEqual(len(self.errors(**wrong)), 1, wrong)
         self.assertEqual(len(self.errors(at=(100, -3, 50))), 1)       # height and north swapped
         self.assertTrue(self.errors(bit=5))

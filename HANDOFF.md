@@ -57,4 +57,6 @@ Written 2026-12-27.
 - 627 of 661 map entries match an image file; the other 34 were not looked into.
 
 ## Making a quest file
+Follow `docs/adding-quests.md`; it also says how to start another agent for it. In the trial Gemini's *Fire in the Hole* had better battle advice than ours: BG Wiki says to protect an NPC and to wait a game day for a new key, ours says to destroy turrets.
+
 Copy `quests/better-part-of-valor.json`, or `quests/cait-sith.json` for a mission. `order` is the place in the story, `requires` what comes first, `instead` other quests that make it unnecessary. A step can have `places` (any of these) or `from` (a target in another zone). In `places.json` a spot has `at` (map pixels) or `world` (game position, with `map` for a zone with more maps). Quest log bits: `log` is the packet type in Windower's `quest_mission_log`, `bit` the quest's number.
