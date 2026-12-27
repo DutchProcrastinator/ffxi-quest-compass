@@ -13,6 +13,6 @@
     {"title": "Leave Southern San d'Oria [S] on foot", "note": "Exit at L-10. Cutscene on arrival in East Ronfaure [S].",
      "done": [{"completed": true}],
      "zone": 80, "spot": "ronfaure",
-     "head": "Walk out to East Ronfaure [S]", "text": "The cutscene only plays when you come from the city."}
+     "head": "Walk out to East Ronfaure [S]", "text": "The cutscene only plays when you walk out of Southern San d'Oria [S] into East Ronfaure [S]. If you left by teleporter, go back into the city and take the exit at L-10. The cutscene is the whole mission."}
   ]
 }

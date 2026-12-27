@@ -241,6 +241,7 @@ class GuideTest(unittest.TestCase):
             self.assertTrue(all(r in self.guide.by_id for r in quest.get("requires", [])), quest["id"])
             self.assertEqual(quest["steps"][-1]["done"], [{"completed": True}], quest["id"])
             for step in quest["steps"]:
+                self.assertTrue(all(step[k].strip() for k in ("title", "note", "head", "text")), f"{quest['id']}: {step['title']}")
                 places = step.get("places") or [[step["zone"], step["spot"]]] if "zone" in step or "places" in step else []
                 for zone, spot in [*places, *step.get("from", {}).items()]:
                     self.assertIn(spot, self.raw["zones"][str(zone)]["spots"], quest["id"])

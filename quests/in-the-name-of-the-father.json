@@ -13,6 +13,6 @@
     {"title": "Examine the door of the Lion Springs", "note": "Southern San d'Oria [S], K-6",
      "done": [{"completed": true}],
      "zone": 80, "spot": "lion-springs",
-     "head": "Examine the door of the Lion Springs", "text": "If nothing happens, wait until the next game day."}
+     "head": "Examine the door of the Lion Springs", "text": "The cutscene at the door is the whole mission. Fire in the Hole must be finished first. If nothing happens, wait until the next game day and try again."}
   ]
 }

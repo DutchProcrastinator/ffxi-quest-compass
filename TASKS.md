@@ -15,6 +15,7 @@
 - None known.
 
 ## Recently Completed
+- [2026-12-27] Every step of all 17 quests and missions has a fuller explanation: what triggers it, what to bring, the battles, and what to do if nothing happens. Not checked in the game.
 - [2026-12-27] Walking routes from navigation meshes for all 20 zones with a quest spot. The way into the Eldieme Necropolis [S] was wrong (J-11 is an island) and is now J-10.
 - [2026-12-27] Links to BG Wiki in the texts. Only the address form was checked, not every page: if a link misses, put the right page name under `PAGES` in `questcompass/wiki.py`.
 - [2026-12-27] Wings of the Goddess missions 1 to 10 and seven Bastok quests, with a choice of what to show.

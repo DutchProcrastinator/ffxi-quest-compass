@@ -15,7 +15,7 @@
 - [2026-12-27] The app follows one story order of missions and quests and moves on by itself; a choice by the player holds until that one is finished — no clicking while playing.
 - [2026-12-27] A later quest that is under way proves the earlier ones, a mission does not — a mission becomes current before the quests it waits for are done.
 - [2026-12-27] Cutscenes that play on entering a zone send the player to the zone before it — arriving by teleporter doesn't start them.
-- [2026-12-27] Steps stay in own words, with links to BG Wiki that open in the browser — the owner wanted the wiki's exact text and links; copying the text into a public repository is not ours to do, and the links lead to it.
+- [2026-12-27] Steps stay in own words, with links to BG Wiki that open in the browser — the owner wanted the wiki's exact text and links; copying the text into a public repository is not ours to do, and the links lead to it. The same goes for other guides. The steps were made fuller instead, from facts.
 - [2026-12-27] Routes come from navigation meshes — LandSandBoat's meshes match the maps, know heights and cover every zone. `tools/build_roads.py` turns them into a small network of lines per zone.
 - [2026-12-27] The meshes stay out of the repository, only the computed lines are in it — 610 MB, and their licence file is GPL-2.0 without saying "or later".
 - [2026-12-27] Ledges you can only drop off are left out of the routes; the few that are needed, and lifts, are listed by hand in the tool (`JOINS`) — a wrong drop costs the player more than a detour.

@@ -13,6 +13,6 @@
     {"title": "Examine a Cavernous Maw", "note": "In Batallia, Rolanberry or Sauromugue, past or present",
      "done": [{"completed": true}],
      "places": [[84, "maw"], [91, "maw"], [98, "maw"], [105, "maw"], [110, "maw"], [120, "maw"]],
-     "head": "Examine the Cavernous Maw", "text": "The maws of Batallia Downs, Rolanberry Fields and Sauromugue Champaign all work, in the past and in the present. If nothing happens, wait until the next game day."}
+     "head": "Examine the Cavernous Maw", "text": "The maws of Batallia Downs, Rolanberry Fields and Sauromugue Champaign all work, in the past and in the present, so take the nearest one. Fires of Discontent must be finished first. If nothing happens, wait until the next game day and try again."}
   ]
 }

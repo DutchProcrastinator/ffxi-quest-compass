@@ -14,6 +14,7 @@ Written 2026-12-27.
 **Not certain in the quest data:**
 - "Nation quests" was read as Bastok's; the owner has not confirmed it.
 - Which of the two Grauberg [S] exits to Pashhow Marshlands [S] is best is unknown (J-3 was chosen, L-4 also exists).
+- The step texts were rewritten in own words from the emulator's quest logic. Needed inventory space, exact trades, zone changes and game-day waits come from there and may differ in the real game.
 - Battle advice, the answers for Gentle Tiger and the bulb's drop places come from search summaries of walkthroughs; the emulator has no battle for *Fire in the Hole*.
 - WebSearch gives usable summaries of wiki pages that refuse direct reading.
 
