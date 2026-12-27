@@ -20,6 +20,7 @@ Read `HANDOFF.md`, `TASKS.md` and `DECISIONS.md` before exploring or editing.
 - Never write to the game's folders, except the add-on's own folder through `questcompass/setup.py`, after the player chose the game folder. Raise `_addon.version` with every change to the add-on: the app doesn't replace a higher version.
 - The add-on must stay read-only: no injected packets, no commands to the game.
 - Mark quest data and routes that were not checked in-game as such.
+- Always add BG Wiki's words with a new quest or mission: run `tools/build_wiki.py <name>` (more than one step: fill in its lines in `LOCAL` first) and put `bg-wiki/<name>.json` in the same change. No wiki page or local copy: say so, don't skip it silently.
 - BG Wiki text may be used, under its licence (see below). Text from other wikis and guides: write it in own words.
 - Keep this file under 60 lines.
 
