@@ -17,7 +17,7 @@
 - None known.
 
 ## Recently Completed
-- [2026-12-27] A choice between our step text and BG Wiki's exact words, for all 17 quests and missions. One step has no wiki text (*Storm on the Horizon*, step 1). The files are only on the owner's computer.
+- [2026-12-27] A choice between our step text and BG Wiki's exact words, for all 17 quests and missions. One step has no wiki text (*Storm on the Horizon*, step 1).
 - [2026-12-27] Routes name every stop ("Survival Guide to Davoi, then Cavernous Maw"), also on the map, and the region to look under in the menu. Regions not checked in the game.
 - [2026-12-27] A warning for teleporters to claim in the current zone, with a mark on the map. Not checked in the game.
 - [2026-12-27] A click on a link offers a route as well as BG Wiki: to every zone, to people and monsters with a known spot, and from the Gnole Claw to the four gnoles that drop it. Gnole spots come from FFXIDB's recorded positions. Not checked in the game.

@@ -2,8 +2,6 @@
 
 This folder is for text copied from [BG Wiki](https://www.bg-wiki.com/ffxi/). That text is **not** under this repository's GPL-3.0. It stays under BG Wiki's own Creative Commons licence: [Attribution, NonCommercial, ShareAlike 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). BG Wiki does not endorse this project.
 
-The texts are not in this repository, only on the computer where they were made.
-
 `tools/build_wiki.py` makes them from the pages in the Windower add-on [Chronicle](https://github.com/jintawk/ffxi-chronicle), which carries BG Wiki's walkthroughs with every visible word kept. Which lines go with which step is in its `PICK` table.
 
 ## One file per quest

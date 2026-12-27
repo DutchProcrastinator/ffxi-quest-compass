@@ -13,6 +13,3 @@ __pycache__/
 *.jpg
 *.webp
 addon/questcompass/data/
-# BG Wiki text stays local
-bg-wiki/*.json
-!bg-wiki/licence.json

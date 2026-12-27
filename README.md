@@ -12,7 +12,7 @@ A live quest guide for Final Fantasy XI on Linux, in a window you can dock besid
 - Only counts on teleporters you have. Most are read from the game: home points, survival guides, waypoints, Cavernous Maws, teleport spells and rings, Unity, warp runes and airship passes. Runic Portals, Campaign Arbiters, outposts and some Unity places are read when you open their menu once. Your own marks under My teleporters count first. When an unmarked one would be much faster, it asks if you have it.
 - Warns when the zone you are in has a teleporter you can claim and don't have yet, and marks it on the map: home points, survival guides, waypoints, telepoints, Runic Portals and, from the past, Cavernous Maws.
 - Links quests, zones, people and items to their BG Wiki pages, which open in your browser. Click a place, or something with a known place, to choose between that page and a route: the ways to get there, then the walk on the map.
-- Shows each step in its own words or in BG Wiki's: choose under Step text in the menu. The wiki's text is not in this repository; `tools/build_wiki.py` makes it from the Chronicle add-on, if you have that.
+- Shows each step in its own words or in BG Wiki's: choose under Step text in the menu.
 - Adapts to its size: one column when narrow, steps and travel beside the map when wide. It remembers its size.
 
 ## Needs
@@ -63,4 +63,4 @@ Quest and mission event numbers, character positions, teleporters and zone lines
 ## Project notes
 `AGENTS.md` (rules), `TASKS.md` (to do), `DECISIONS.md` (choices), `HANDOFF.md` (where work stopped).
 
-License: GPL-3.0-or-later
+License: GPL-3.0-or-later, except the texts in `bg-wiki/`: [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)
