@@ -30,6 +30,8 @@
 - Look at the sidebar (the owner): are the expansions and the two icons where you want them, and is the slim bar worth its 56 pixels in a narrow, docked window?
 - For later, asked by the owner: a search field in the sidebar that completes what you type, for zones, monsters, people and more. The names that already have a route or a spawn map are in `Guide.routes` and `Guide.spawns`.
 
+- Check the saved maps (the owner): play in a few zones, close the game and disconnect its drive, then start the app. Do you see the last zone's map and the saved-maps notice?
+
 ## Active Bugs / Blockers
 - None known.
 
@@ -41,6 +43,7 @@ Only when nothing is left above: no open steps, tests in the game included, and 
   - Pull request to the `dev` branch of `Windower/Lua`. They want add-ons small and clean, and maintain them after accepting. Rules: https://github.com/Windower/Lua/wiki/Writing-Addons
 
 ## Recently Completed
+- [2026-12-27] Maps of visited zones are saved compressed, and shown when the game's folder is not there. Tested in a hidden window with the real map files, not while playing.
 - [2026-12-27] The app icon shows in the app menu, also when an old icon cache used to hide it. GTK finds it; not looked at in the desktop itself.
 - [2026-12-27] First start in the app instead of `install.sh`: finds the game, copies or updates the add-on, adds the menu entry, shows how to load it. Clicked through in a hidden window with a stand-in for Windower, not in the game.
 - [2026-12-27] Rhapsodies of Vana'diel, missions 1-1 to 2-40, 58 files written by Gemini Neon Low and read through, and routes through the portals to Escha and Reisenjima. Not checked in the game.

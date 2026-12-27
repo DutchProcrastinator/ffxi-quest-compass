@@ -1,9 +1,12 @@
 """Read the game's own map table and map images. Nothing is written to the game folder."""
 import io
+import json
 import os
 import re
+import shutil
 import struct
 import sys
+import threading
 import zlib
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -18,6 +21,8 @@ IMAGE = re.compile(rb"m_(.{3})_(\d\d)\x28\0\0\0", re.S)
 ANCHOR = re.compile(rb"\x57\0\0\x01\x01\x04.{8}\x58\0\0\x01\x01\x01", re.S)
 ENTRY = 14
 FILE_BASES = (53295, 5312)
+QUALITY = 90            # of saved maps; those up to SMALL pixels wide, the game's own, are kept exact
+SMALL = 1024
 
 
 def find_map_table(dll):
@@ -88,8 +93,74 @@ def find_ignoring_case(root, relative):
     return path
 
 
+def write(target, data):
+    """Never leaves half a file behind."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    part = target.with_name(target.name + ".part")
+    part.write_bytes(data)
+    os.replace(part, target)
+
+
+class SavedMaps:
+    """Maps kept compressed on this computer, with what is needed to show them without the game's folder."""
+    def __init__(self, folder):
+        self.folder, self.lock = Path(folder), threading.Lock()
+        self.table = self.folder / "zones.json"
+
+    def find(self, zone, number):
+        return next(self.folder.glob(f"{zone}-{number}-*.webp"), None)
+
+    def add(self, zone, number, source):
+        """The saved map, made again when the game shows another file for it."""
+        stamp = zlib.crc32(f"{source}{source.stat().st_mtime_ns}".encode())
+        target = self.folder / f"{zone}-{number}-{stamp:08x}.webp"
+        with self.lock:
+            if not target.exists():
+                image, data = decode(source.read_bytes()), io.BytesIO()
+                image.save(data, "WEBP", lossless=image.width <= SMALL, quality=QUALITY)
+                write(target, data.getvalue())
+                for old in self.folder.glob(f"{zone}-{number}-*.webp"):
+                    if old != target:
+                        old.unlink()
+        return target
+
+    def keep_table(self, zones, names):
+        data = json.dumps({"zones": zones, "names": names}).encode()
+        if not self.table.exists() or self.table.read_bytes() != data:
+            write(self.table, data)
+
+    def keep_reports(self, folder):
+        """The add-on's last files, so the last known place can be shown too. They keep their time."""
+        for name in ("position.json", "progress.json"):
+            if (folder / name).exists():
+                self.folder.mkdir(parents=True, exist_ok=True)
+                part = self.folder / f"{name}.part"
+                shutil.copy2(folder / name, part)
+                os.replace(part, self.folder / name)
+
+
+class OfflineMaps:
+    """Stands in for GameMaps while the game's folder is not there."""
+    def __init__(self, saved):
+        self.saved = saved
+        table = json.loads(saved.table.read_text(encoding="utf8"))
+        self.zones = {int(zone): [tuple(entry) for entry in entries] for zone, entries in table["zones"].items()}
+        self.names = {int(zone): name for zone, name in table["names"].items()}
+
+    def floor(self, *_):
+        return None         # the ground is in the game's files
+
+    def image(self, zone, number):
+        return self.saved.find(zone, number)
+
+    def save_zone(self, zone):
+        pass
+
+
 class GameMaps:
-    def __init__(self, drive_c, cache):
+    def __init__(self, drive_c, cache, saved=None):
+        """saved: the SavedMaps to keep maps in, or None to only use the cache."""
+        self.saved, self.shown = saved, {}      # shown: (zone, map number) to the saved file, once checked against the game's
         self.root = Path(drive_c)
         self.game = self.root / GAME
         self.cache = Path(cache)
@@ -165,11 +236,23 @@ class GameMaps:
         return None
 
     def image(self, zone, number):
-        """PNG of a map, made once per version of the file."""
+        """Picture of a map, made once per version of the file: a saved one, or a PNG in the cache."""
         entry = self.zones[zone][number]
+        if self.saved:
+            path = self.shown.get((zone, number))
+            if path and path.exists():
+                return path
         source = self.file_for(zone, entry)
         if not source:
-            return None
+            return self.saved and self.saved.find(zone, number)
+        if self.saved:
+            try:
+                path = self.shown[zone, number] = self.saved.add(zone, number, source)
+                for old in self.cache.glob(f"{zone}-{number}-*.png"):
+                    old.unlink()
+                return path
+            except (OSError, KeyError) as error:        # no room, or Pillow without WebP
+                print(f"Can't save the map of zone {zone}: {error!r}", file=sys.stderr)
         target = self.cache / f"{zone}-{number}-{zlib.crc32(f"{source}{source.stat().st_mtime_ns}".encode()):08x}.png"
         if not target.exists():
             self.cache.mkdir(parents=True, exist_ok=True)
@@ -177,3 +260,14 @@ class GameMaps:
                 old.unlink()
             decode(source.read_bytes()).save(target, compress_level=1)
         return target
+
+    def save_zone(self, zone):
+        """Saves all maps of a zone in the background, also those of floors not looked at."""
+        def work():
+            for number in range(len(self.zones.get(zone, []))):
+                try:
+                    self.image(zone, number)
+                except (OSError, ValueError, AttributeError, struct.error) as error:
+                    print(f"Map {number + 1} of zone {zone}: {error!r}", file=sys.stderr)
+        if self.saved:
+            threading.Thread(target=work, daemon=True).start()

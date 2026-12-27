@@ -14,7 +14,7 @@ gi.require_version("WebKit", "6.0")
 from gi.repository import Adw, Gio, GLib, Gtk, WebKit   # noqa: E402
 
 from . import demo, setup   # noqa: E402
-from .gamemaps import ADDON_DATA, GameMaps   # noqa: E402
+from .gamemaps import ADDON_DATA, GAME, GameMaps, OfflineMaps, SavedMaps   # noqa: E402
 from .collect import DEFAULT   # noqa: E402
 from .guide import EXPANSIONS, Guide   # noqa: E402
 from .travel import CLAIM, WARP   # noqa: E402
@@ -25,8 +25,9 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG = Path(GLib.get_user_config_dir()) / "quest-compass" / "config.json"
 STATE = Path(GLib.get_user_state_dir()) / "quest-compass" / "state.json"
 CACHE = Path(GLib.get_user_cache_dir()) / "quest-compass"
-TICK_MS, SILENT_AFTER = 200, 8
-TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".png": "image/png"}
+SAVED = Path(GLib.get_user_data_dir()) / "quest-compass" / "maps"
+TICK_MS, SILENT_AFTER, LOOK_AGAIN = 200, 8, 5      # seconds, the last two
+TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".webp": "image/webp"}
 
 
 def load(path):
@@ -76,6 +77,7 @@ class Window(Adw.ApplicationWindow):
         self.destination = None     # (zone, spot or teleporter) of a route the player asked for
         self.left = None            # which progress file was there at the title screen: the character before
         self.ready = False
+        self.saved, self.offline, self.looked = SavedMaps(SAVED), False, 0      # offline: the game's folder is not there
         self.running, self.finished = None, None    # the quest under way; the one just finished
         self.set_default_size(self.state.get("width", 480), self.state.get("height", 1000))
         if self.state.get("maximized"):
@@ -90,6 +92,7 @@ class Window(Adw.ApplicationWindow):
         wording.append("Quest Compass's own", "win.wording::own")
         wording.append("BG Wiki's exact words", "win.wording::wiki")
         menu.append_section("Step text", wording)
+        menu.append("Save maps for offline use", "win.savemaps")
         header.pack_end(Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=menu, tooltip_text="Menu"))
         action = Gio.SimpleAction(name="folder")
         action.connect("activate", self.choose_folder)
@@ -98,6 +101,10 @@ class Window(Adw.ApplicationWindow):
         now = "wiki" if self.state.get("wording") == "wiki" else "own"
         action = Gio.SimpleAction.new_stateful("wording", GLib.VariantType("s"), GLib.Variant("s", now))
         action.connect("activate", self.choose_wording)
+        self.add_action(action)
+
+        action = Gio.SimpleAction.new_stateful("savemaps", None, GLib.Variant("b", self.saving()))
+        action.connect("activate", self.choose_saving)
         self.add_action(action)
 
         self.web = WebKit.WebView(vexpand=True)
@@ -196,23 +203,74 @@ class Window(Adw.ApplicationWindow):
         return done == "new"
 
     def open_game(self):
-        self.maps, problem = None, None
+        self.maps, self.offline, problem = None, False, None
         folder = self.config.get("drive_c")
         if folder:
             try:
-                self.maps = GameMaps(folder, CACHE)
+                self.maps = GameMaps(folder, CACHE, self.saved if self.saving() else None)
             except (OSError, ValueError) as error:
                 problem = f"This folder doesn't work: {error}."
+                if isinstance(error, OSError) and not self.is_demo:
+                    self.open_saved()
         if self.maps:
             self.guide = Guide(ROOT / "quests", self.maps.zones, self.maps.names)
             self.guide.floor = self.maps.floor
-            self.files = GameFiles(Path(folder) / ADDON_DATA)
+            self.files = GameFiles(SAVED if self.offline else Path(folder) / ADDON_DATA)
+            self.keep_table()
             self.trip = self.seen = None
             self.web.load_uri("compass://app/index.html")
-            new = not self.is_demo and self.install_addon()
+            new = not self.is_demo and not self.offline and self.install_addon()
             self.stack.set_visible_child_name("loading" if new else "guide")
         else:
             self.ask_folder(problem)
+
+    # Maps for when the game's folder is not there
+
+    def saving(self):
+        """On unless the player turned it off. The demo saves nothing."""
+        return not self.is_demo and self.state.get("save_maps", True) is not False
+
+    def choose_saving(self, action, _value):
+        on = not action.get_state().get_boolean()
+        action.set_state(GLib.Variant("b", on))
+        self.state["save_maps"] = on
+        self.keep()
+        if isinstance(self.maps, GameMaps):
+            self.maps.saved = self.saved if self.saving() else None
+            self.keep_table()
+            if self.place:
+                self.maps.save_zone(self.place[0])
+
+    def open_saved(self):
+        """Shows the saved maps and the last known state."""
+        try:
+            self.maps = OfflineMaps(self.saved)
+        except (OSError, ValueError, KeyError):
+            return          # nothing saved yet
+        self.offline = True
+        self.floor = tuple(self.state.get("floor", (None, None)))
+
+    def keep_table(self):
+        if self.saving() and not self.offline:
+            try:
+                self.saved.keep_table(self.maps.zones, self.maps.names)
+            except OSError as error:
+                print(f"Can't save the zones: {error}", file=sys.stderr)
+
+    def keep_reports(self):
+        if self.maps and self.saving() and not self.offline:
+            try:
+                self.saved.keep_reports(self.files.folder)
+            except OSError as error:
+                print(f"Can't save the last state: {error}", file=sys.stderr)
+
+    def look_for_game(self):
+        """Goes back to the game's own files as soon as they are there again."""
+        if time.monotonic() - self.looked > LOOK_AGAIN:
+            self.looked = time.monotonic()
+            if (Path(self.config["drive_c"]) / GAME / "FFXiMain.dll").exists():
+                self.ready = False
+                self.open_game()
 
     def choose_folder(self, *_):
         def chosen(dialog, result):
@@ -397,6 +455,8 @@ class Window(Adw.ApplicationWindow):
         return quest
 
     def tick(self):
+        if self.offline:
+            self.look_for_game()
         if self.maps and self.ready:
             self.update()
         return True
@@ -440,12 +500,16 @@ class Window(Adw.ApplicationWindow):
                 self.finished = None
             if not self.place or place[0] != self.place[0]:
                 self.number = None
+                self.maps.save_zone(place[0])
+                self.keep_reports()
             self.place, self.option = place, None
         floor = self.maps.floor(place[0], *(position[k] for k in "xyz")) if all(k in position for k in "xyz") else None
         if floor is None and self.floor[0] == place[0]:
             floor = self.floor[1]       # between floors, or on ground without a map: stay on the last one
         if (place[0], floor) != self.floor:
             self.floor, self.number = (place[0], floor), None
+            if not self.is_demo:
+                self.state["floor"] = list(self.floor)
         view = self.guide.view(position, progress, events, manual, self.option, self.number, memory.get("marks"), quest["id"], destination,
                                self.state.get("wording"), undone, floor)
         view["picked"] = memory.get("quest") == quest["id"]
@@ -463,6 +527,7 @@ class Window(Adw.ApplicationWindow):
         view["image"] = f"map/{place[0]}-{view['map']}.png" if view["maps"] and self.map_file(place[0], view["map"]) else None
         view["notice"] = (
             "Demo: a made-up trip, not your game." if self.is_demo else
+            "The game's folder is not there. These are your saved maps and the last known state." if self.offline else
             "Waiting for the game. In FFXI, type: //lua load questcompass" if not self.files.stamps.get("position") else
             "The game stopped reporting. This is the last known state." if not alive else
             "Log in to a character to start." if not place[0] else
@@ -487,6 +552,7 @@ class Window(Adw.ApplicationWindow):
         if self.is_demo:
             self.state.get("characters", {}).pop("demo", None)
         save(STATE, self.state)
+        self.keep_reports()
         return False
 
 

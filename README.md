@@ -26,6 +26,7 @@ The screenshots show the demo. The maps in them are Final Fantasy XI's, © Squar
 - Shows where a monster appears: click a monster that drops something you need, such as Decrepit Gnole, for a map with all its spawn points, and your own position when you are in that zone. A route and the BG Wiki page are one click further.
 - Has a sidebar on the left: choose an expansion to see its next quest or mission and your progress in it. The icons at the bottom open the teleports route and My teleporters. In a narrow window it is a slim bar.
 - Shows each step in its own words or in BG Wiki's: choose under Step text in the menu.
+- Saves the maps of the zones you visit, compressed (about 1 MB each), so they open faster and you can still see them, with your last known place, when the game's folder is not there, such as on a drive that is not connected. On by default: Save maps for offline use in the menu. They are in `~/.local/share/quest-compass/maps`; delete that folder to remove them.
 - Adapts to its size: one column when narrow, steps and travel beside the map when wide. It remembers its size.
 
 ## Needs
@@ -90,7 +91,7 @@ The add-on writes `position.json` (up to 5 times a second, only on changes) and 
 - After you undo a tick the app made by itself, the same key item, item or cutscene doesn't tick that step again. Tick it by hand, or go on: a later step the game confirms ticks it too. A quest the game reports as finished can't be undone.
 
 ## No maps in this repository
-The maps are game images and are not included: the app reads them from your own game. Only the screenshots above show some.
+The maps are game images and are not included: the app reads them from your own game, and saves copies only on your own computer. Only the screenshots above show some.
 
 ## Credits
 Quest and mission event numbers, character positions, spawn points, teleporters and zone lines come from [LandSandBoat](https://github.com/LandSandBoat/server) (GPL-3.0). Walking routes are computed from its navigation meshes, [xiNavmeshes](https://github.com/LandSandBoat/xiNavmeshes) (GPL-2.0), which are not included. The layout of the unlock packet is documented in [XiPackets](https://github.com/atom0s/XiPackets). How the Campaign, Runic Portal and Unity menus list what is open comes from [Superwarp](https://github.com/AkadenTK/superwarp). Text from [BG Wiki](https://www.bg-wiki.com/ffxi/) stays under its own Creative Commons licence (attribution, noncommercial, share alike), see `bg-wiki/README.md`; it is taken from [Chronicle](https://github.com/jintawk/ffxi-chronicle)'s copy. Final Fantasy XI belongs to Square Enix, which is not involved in this project.
