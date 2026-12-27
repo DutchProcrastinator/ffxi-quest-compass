@@ -8,6 +8,8 @@ from .gamemaps import cell_name, to_map
 from .travel import CLAIM, KINDS, UNSURE, WARP, Travel
 from .wiki import links, texts, url
 
+MENU_PATH = ("home", "guide")      # teleporters worded as the path through their menu: Survival Guide > Norvallen > Batallia Downs
+
 
 def has_bit(quests, log, bit):
     """True or False, or None while the game has not sent this quest log."""
@@ -216,15 +218,19 @@ class Guide:
                     sign = self.ways.signs.get(node, KINDS[kind][1])
                     label = f" {point['label']}" if point.get("label") else ""
                     region = self.ways.region(kind, there)
-                    region = f", under {region}" if region else ""
-                    text = f"{sign}{spot_text}, choose {self.name(there)}{label}{region}. You arrive{' at' + arrive[1:] if arrive else ''}."
+                    if kind in MENU_PATH:
+                        # What to pick in the menu, in order: region, then place.
+                        choose = path = (f" > {region}" if region else "") + f" > {self.name(there)}{label}"
+                    else:
+                        choose = f", choose {self.name(there)}{label}" + (f", under {region}" if region else "")
+                    text = f"{sign}{spot_text}{choose}. You arrive{' at' + arrive[1:] if arrive else ''}."
                     text = text.replace("You arrive.", "").strip()
                 if number == 0 and node != "start":
                     to_zone = "" if kind in ("line", "ship", "maw") else f" to {self.name(there)}"
                     target = self.spot_at(zone, node, f"{sign}{to_zone}, {place}")
                 if kind != "line":
                     # A stop on the way is named, or it reads as if the teleporter goes straight to the goal.
-                    stop = f" to {self.name(there)}" if kind != "ship" and there != goal else ""
+                    stop = path if kind in MENU_PATH else f" to {self.name(there)}" if kind != "ship" and there != goal else ""
                     names.append((sign if kind in ("spell", WARP, "ship") else KINDS[kind][1]) + stop)
                 lines.append([self.name(here), text[0].upper() + text[1:]])
             minutes = max(1, round(way["seconds"] / 60))

@@ -43,7 +43,7 @@ Written 2026-12-27.
 - Claim warning: `Travel.claimable` in `questcompass/travel.py` picks the teleporters, `Guide.claims` words them, `drawClaims` in `ui/app.js` shows them. Looked at in demo mode at 330, 480 and 1500 pixels; the "I have it" button was not clicked in the window.
 - Routes from links: `Guide.destinations` in `questcompass/guide.py` makes the list. A spot counts when its label starts with a name in `wiki.py`; an item needs a line under `sources` in `places.json`.
 
-- Stops and regions in routes: worded in `Guide.travel`, regions under `regions` in `quests/travel.json` (made by `tools/build_travel.py`, which now also needs `src/map/utils` of the server). Checked against the owner's real progress file and in a browser at 330 and 1126 pixels, not in the app's own window.
+- Stops and regions in routes: worded in `Guide.travel` (survival guides and home points as a menu path, `MENU_PATH`), regions under `regions` in `quests/travel.json` (made by `tools/build_travel.py`, which now also needs `src/map/utils` of the server). Checked against the owner's real progress file and in a browser at 330 and 1126 pixels, not in the app's own window.
 - Tooltip at "Do you have ...?": texts under `CHECK` in `questcompass/travel.py`, shown by `help` in `ui/app.js`. Looked at in demo mode at 330, 480 and 1500 pixels (the demo asks about Retrace at ticks 345 to 360); the other texts were not looked at in the window.
 
 ## Current State

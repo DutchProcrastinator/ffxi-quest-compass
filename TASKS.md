@@ -18,10 +18,11 @@
 - None known.
 
 ## Recently Completed
+- [2026-12-27] Survival guides and home points are written as the path through their menu: "Survival Guide > Norvallen > Batallia Downs". Not checked in the game.
 - [2026-12-27] A "?" beside "Do you have ...?" that explains, per kind of teleporter, how to let the app check it and how to check it yourself. Not checked in the game.
 - [2026-12-27] Fixed: the app took Jugner Forest's Cavernous Maw for open while it was closed. The emulator's order of the maws was wrong.
 - [2026-12-27] A choice between our step text and BG Wiki's exact words, for all 17 quests and missions. One step has no wiki text (*Storm on the Horizon*, step 1).
-- [2026-12-27] Routes name every stop ("Survival Guide to Davoi, then Cavernous Maw"), also on the map, and the region to look under in the menu. Regions not checked in the game.
+- [2026-12-27] Routes name every stop, also on the map, and the region to look under in the menu. Regions not checked in the game.
 - [2026-12-27] A warning for teleporters to claim in the current zone, with a mark on the map. Not checked in the game.
 - [2026-12-27] A click on a link offers a route as well as BG Wiki: to every zone, to people and monsters with a known spot, and from the Gnole Claw to the four gnoles that drop it. Gnole spots come from FFXIDB's recorded positions. Not checked in the game.
 - [2026-12-27] Teleporters read from the game (add-on 0.3): waypoints, maws, spells, rings and Unity by themselves; Runic Portals, Campaign Arbiters and outposts when their menu is opened.

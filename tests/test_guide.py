@@ -135,7 +135,7 @@ class GuideTest(unittest.TestCase):
         # One zone line beats any teleporter.
         self.assertEqual(ways(87, 88, everything)[0]["name"], "On foot")
         # Only what this character has.
-        self.assertEqual(ways(87, 83, everything)[0]["name"], "Survival Guide")
+        self.assertEqual(ways(87, 83, everything)[0]["name"], "Survival Guide > The Derfland Front > Vunkerl Inlet [S]")
         self.assertEqual(ways(87, 83, everything)[0]["cost"], "1,000 gil")
         self.assertEqual(ways(87, 83, everything | {"key_items": [2884]})[0]["cost"], "200 gil")
         walk = ways(87, 83, nothing, all_no)
@@ -153,20 +153,24 @@ class GuideTest(unittest.TestCase):
         self.assertIsNone(yes["ask"])
         # The player's mark wins over the game.
         names = [w["name"] for w in ways(87, 83, everything, all_no | {"guide-65": False})]
-        self.assertNotIn("Survival Guide", names)
+        self.assertFalse(any(n.startswith("Survival Guide") and n.endswith("Vunkerl Inlet [S]") for n in names))
 
     def test_teleport_names_the_stop_and_region(self):
         """Without the guide of the goal itself, the way says where the other guide leads and under which region it is."""
         marks = {p["own"]: False for p in self.guide.ways.points.values()} | {"guide-36": True, "maw-3": True}
         way = self.guide.travel(88, 82, {"x": -200, "y": 540}, None, {}, marks)[0]
         there = self.guide.name(149)
-        self.assertEqual(way["name"], f"Survival Guide to {there}, then Cavernous Maw")
-        self.assertIn(f"choose {there}, under Norvallen.", way["legs"][0][1])
+        self.assertEqual(way["name"], f"Survival Guide > Norvallen > {there}, then Cavernous Maw")
+        self.assertRegex(way["legs"][0][1], rf"^Survival Guide at \w-\d+ > Norvallen > {there}\.")
         self.assertTrue(way["target"]["label"].startswith(f"Survival Guide to {there}, "))
-        # Straight to the goal: the heading already names it.
+        # Straight to the goal: the same path.
         way = self.guide.travel(88, 82, {"x": -200, "y": 540}, None, {}, marks | {"guide-64": True})[0]
-        self.assertEqual(way["name"], "Survival Guide")
-        self.assertIn("under The Norvallen Front.", way["legs"][0][1])
+        self.assertEqual(way["name"], f"Survival Guide > The Norvallen Front > {self.guide.name(82)}")
+        self.assertIn(f" > The Norvallen Front > {self.guide.name(82)}.", way["legs"][0][1])
+        # A home point keeps its number; a place without a known region leaves the region out.
+        marks = {p: False for p in marks}
+        way = self.guide.travel(88, 230, {"x": -200, "y": 540}, None, {}, marks | {"home-1": True})
+        self.assertTrue(any(w["name"].endswith(f" > {self.guide.name(230)} #2") and w["name"].startswith("Home Point > ") for w in way), way)
 
     def test_owned(self):
         state = {"teleports": "02" + "00" * 63, "key_items": [352, 8]}
