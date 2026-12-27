@@ -19,11 +19,11 @@
 13. Check the Warp Ring in-game (the owner): type `//lua reload questcompass`, set Warp takes me to under My teleporters, and stand far from the goal. Is the ring offered, does it disappear within about 10 seconds after using it, and does it come back when the game says it is ready?
 14. Check the walking times in the newly measured zones in-game (the owner): is a way the app calls quick really open? Where it sends you far round while you can walk straight, say from where to where.
 15. Check the new travel choices in-game (the owner): is the first way in the list really the quickest, and is the time about right? Try it from the north-east of Jugner Forest [S] to the Survival Guide at G-11: the walk round should say about 17 minutes. If times are off everywhere, change `PATH` in `questcompass/travel.py`.
-17. Check the new missions in-game (the owner), above all where the sources are thin: see "Not certain in the quest data" in `HANDOFF.md`.
+17. Check the new missions in-game (the owner), above all where the sources are thin: see "Not certain in the quest data" in `docs/notes.md`.
 18. Check the waits in-game (the owner): does the time until the next game day match the game's clock, and do the 11 marked quests and missions really wait? Missions 2, 4 and 8 say "wait until the next game day" if nothing happens, but neither source names a wait, so they have no mark: do they wait?
 
 - Check the fastest missing teleports route in-game (the owner): menu, Fastest missing teleports route, Start. Is the list what you miss, does it go on to the next stop after claiming (else press "I have it"), and is the order sensible? Say which stops you couldn't get into.
-19. Finish Rhapsodies of Vana'diel: missions 2-41 to 3-35, see `HANDOFF.md`.
+19. Finish Rhapsodies of Vana'diel: missions 2-41 to 3-35, see `HANDOFF.md` and `docs/notes.md`.
 20. Check Rhapsodies in-game (the owner): choose your current Rhapsodies mission under Show. Is it the one the game says, and does the app move on to the next one when it is finished? Does the way to Escha and Reisenjima go through the portals?
 
 - Look at the sidebar (the owner): are the expansions and the two icons where you want them, and is the slim bar worth its 56 pixels in a narrow, docked window?
