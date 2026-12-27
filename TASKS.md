@@ -29,6 +29,7 @@
 - None known.
 
 ## Recently Completed
+- [2026-12-27] The fastest missing teleports route can be planned after logging out, from the character's last place. Tested in a hidden window with made-up game files, not in the game.
 - [2026-12-27] A download for users: every push is tested and packed on GitHub, and a push to `main` replaces the package in the `latest` release.
 - [2026-12-27] The fastest missing teleports route, with a choice of kinds and stops to skip. Looked at in demo mode at 330, 480 and 1500 pixels. Not checked in the game.
 - [2026-12-27] Waits for a new game day: a warning at the step with the time left, a line in the quest before it, and a mark in the Show list, for 11 quests and missions. None of them needs a real day; the app can show that too. Not checked in the game.

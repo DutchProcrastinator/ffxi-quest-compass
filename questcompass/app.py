@@ -74,6 +74,7 @@ class Window(Adw.ApplicationWindow):
         self.page, self.page_shown = "", None       # "ports", "tour" or "" for the main page, and what it showed last
         self.tour_key, self.tour_plan, self.tour_to = None, None, None      # what the plan was made for; (rows, lost); its next stop
         self.destination = None     # (zone, spot or teleporter) of a route the player asked for
+        self.left = None            # which progress file was there at the title screen: the character before
         self.ready = False
         self.running, self.finished = None, None    # the quest under way; the one just finished
         self.set_default_size(self.state.get("width", 480), self.state.get("height", 1000))
@@ -267,13 +268,14 @@ class Window(Adw.ApplicationWindow):
         stops = [p for p in missing if p["kind"] in choice["kinds"] and p["id"] not in choice["skip"]]
         have = frozenset(name for name, (state, _) in guide.ways.owned(progress, marks).items() if state)
         key = getattr(self, "character", None), frozenset(p["id"] for p in stops), have
-        if key != self.tour_key and position.get("zone"):
+        start = self.start(position)
+        if key != self.tour_key and start:
             if self.tour_key and self.tour_key[0] == key[0] and self.tour_plan:
                 self.tour_plan = tuple([r for r in part if (r[0] if isinstance(r, tuple) else r)["id"] in key[1]] for part in self.tour_plan)
             else:
                 self.tour_plan = None
             self.tour_key = key
-            order = guide.collector.prepare((position["zone"], position.get("x"), position.get("y")), stops, progress, marks)
+            order = guide.collector.prepare(start, stops, progress, marks)
 
             def ready(found):
                 if key is self.tour_key:        # else something changed meanwhile, and a newer plan is on its way
@@ -281,6 +283,23 @@ class Window(Adw.ApplicationWindow):
                     self.tick()
             threading.Thread(target=lambda: GLib.idle_add(ready, order.best()), daemon=True).start()
         return missing
+
+    def start(self, position):
+        """(zone, x, north) to plan from: where the player is, or was before logging out. None when never seen."""
+        if position.get("zone") and position.get("logged_in") is not False:
+            return position["zone"], position.get("x"), position.get("y")
+        last = self.memory().get("last")
+        return tuple(last) if last else None
+
+    def remember_place(self, position, memory):
+        """Keeps where this character is, for planning after a logout. Written on a new zone, and when the window closes."""
+        written = self.files.stamps.get("progress")
+        if position.get("logged_in") is False:
+            self.left = written
+        elif position.get("zone") and "x" in position and written and written != self.left:   # else the file may still be another character's
+            before, memory["last"] = memory.get("last"), [position["zone"], position["x"], position["y"]]
+            if not before or before[0] != position["zone"]:
+                save(STATE, self.state)
 
     def memory(self, character=None):
         """What the game does not keep: finished cutscenes, steps ticked by hand and ticks taken back."""
@@ -323,6 +342,7 @@ class Window(Adw.ApplicationWindow):
         else:
             position, progress, alive = self.files.read()
             memory = self.memory(progress.get("character"))
+            self.remember_place(position, memory)
             events = memory["events"]
             new = [e for e in progress.get("events", []) if e not in events]
             if new:
