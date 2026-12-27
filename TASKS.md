@@ -49,6 +49,10 @@
     - The checkmark can come from `Guide.completed` in `questcompass/guide.py`. No checkmark when it is not completed or not known.
     - A name alone is not enough: Cait Sith is a mission and also a character. *Cauterize* wants *Cait Sith* as the current mission, not completed, so think of a mark for "you are on it" too.
     - It should work in our own step texts and in BG Wiki's words.
+27. Only show "Wait ahead: after this quest, ..." if the very next quest or mission has the wait, not one a few further on (asked by the owner).
+    - Now: `ahead` in `questcompass/guide.py` names every quest that counts from finishing this one, however far on. That is too early for *Fires of Discontent* (the wait is 3 further on), *Fire in the Hole* (8), *Honor Under Fire* (12) and *What Price Loyalty* (13).
+    - "Next" is the next one in the story (`order`) that is not finished. The wait stays at the step itself and in the Show list. Waits in later steps of the same quest also stay: the owner only named quests.
+    - Add a test beside `test_wait` in `tests/test_guide.py`, and update the line on waits in `DECISIONS.md`.
 
 ## Active Bugs / Blockers
 - None known.
