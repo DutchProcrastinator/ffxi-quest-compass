@@ -48,9 +48,14 @@ function drawTravel(v) {
       const button = make("button", undefined, "opt");
       button.dataset.option = i;
       button.setAttribute("aria-pressed", i === t.chosen);
-      button.append(make("b", o.name), make("span", o.note), make("span", o.cost));
-      button.onclick = () => send({option: i});
+      button.append(make("b", o.name), make("span", `${o.note}. ${o.cost}.`));
+      button.onclick = () => send({option: o.id});
       nodes.push(button);
+      if (o.ask) {
+        const ask = make("div", undefined, "ask");
+        ask.append(make("span", `Do you have ${o.ask.name}?`), choice(o.ask.id, null, o.ask.name));
+        nodes.push(ask);
+      }
     });
     const legs = t.options[t.chosen]?.legs;
     if (legs) {
@@ -59,9 +64,74 @@ function drawTravel(v) {
       list.append(...legs.map(([where, what]) => { const li = make("li"); li.append(make("b", where), ": " + what); return li; }));
       nodes.push(list);
     }
+    const mine = make("button", "My teleporters");
+    mine.onclick = () => send({ports: true});
+    nodes.push(mine);
     $("travel").replaceChildren(...nodes);
     if (focused !== undefined) $("travel").querySelector(`[data-option="${focused}"]`)?.focus();
   });
+}
+
+// Two buttons. Pressing the pressed one again forgets the answer.
+function choice(id, have, name, marked = true) {
+  const box = make("span", undefined, "choice");
+  [["Have", true], ["Don't have", false]].forEach(([text, value]) => {
+    const button = make("button", text);
+    button.setAttribute("aria-pressed", have === value);
+    button.setAttribute("aria-label", `${text}: ${name}`);
+    button.dataset.key = `${id} ${value}`;
+    button.onclick = () => send({marks: {[id]: have === value && marked ? null : value}});
+    box.append(button);
+  });
+  return box;
+}
+
+let ports = null;
+const opened = new Set();
+window.openPorts = on => {
+  $("ports").hidden = !on;
+  document.querySelector("main").hidden = on;
+  if (on) $("portsback").focus();
+  else if (view) { jump(); zoom(view); }
+};
+window.showPorts = list => { ports = list; drawPorts(); };
+function drawPorts() {
+  if (!ports) return;
+  const focused = document.activeElement?.dataset?.key, words = $("filter").value.trim().toLowerCase();
+  $("portsnote").textContent = "Routes only count on what you have. " + (ports.read
+    ? "Home points and survival guides are read from the game; mark the others yourself."
+    : "The game has not sent your home points and survival guides yet. Change zones once, or mark them yourself.");
+  part("warp", [ports.homes, ports.warp], () => {
+    $("warp").replaceChildren(...[["Not set", ""], ...ports.homes].map(([name, id]) => { const o = make("option", name); o.value = id; return o; }));
+    $("warp").value = ports.warp;
+  });
+  $("groups").replaceChildren(...ports.groups.flatMap(g => {
+    const rows = g.rows.filter(r => !words || `${g.name} ${r.name}`.toLowerCase().includes(words));
+    if (!rows.length) return [];
+    const box = make("details"), head = make("summary"), have = g.rows.filter(r => r.have).length, open = g.rows.filter(r => r.have === null).length;
+    head.dataset.key = g.kind;
+    head.append(make("b", g.name), make("span", `${have} of ${g.rows.length}` + (open ? `, ${open} not marked` : "")));
+    box.open = Boolean(words) || opened.has(g.kind);
+    head.onclick = () => { if (!words) opened[box.open ? "delete" : "add"](g.kind); };
+    const all = make("div", undefined, "row");
+    if (!words && rows.length > 1) [["Have all", true], ["Have none", false], ["Clear marks", null]].forEach(([text, value]) => {
+      const button = make("button", text);
+      button.dataset.key = `${g.kind} ${text}`;
+      button.onclick = () => send({marks: Object.fromEntries(g.rows.map(r => [r.id, value]))});
+      all.append(button);
+    });
+    const list = make("ul");
+    list.append(...rows.map(r => {
+      const row = make("li"), name = make("span", r.name);
+      if (r.game) name.append(make("small", "From the game"));
+      row.append(name, choice(r.id, r.have, r.name, !r.game));
+      return row;
+    }));
+    box.append(head, make("p", g.about), all, list);
+    return [box];
+  }));
+  if (!$("groups").children.length) $("groups").replaceChildren(make("p", "Nothing found."));
+  if (focused) document.querySelector(`#groups [data-key="${CSS.escape(focused)}"]`)?.focus();
 }
 
 function drawMap(v) {
@@ -141,5 +211,8 @@ $("fit").onclick = () => { fit = !fit; jump(); if (view) zoom(view); };
 $("floor").onchange = event => send({map: Number(event.target.value)});
 $("tick").onclick = () => send({manual: view.current + 1});
 $("undo").onclick = () => send({manual: 0});
+$("portsback").onclick = () => send({ports: false});
+$("warp").onchange = event => send({marks: {warp: event.target.value || null}});
+$("filter").oninput = drawPorts;
 window.onresize = () => { if (view) zoom(view); };
 send({ready: true});

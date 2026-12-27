@@ -2,12 +2,13 @@
 
 A live quest guide for Final Fantasy XI on Linux, in a window you can dock beside the game. It follows your character: it shows what to do next, where that is on the map, how to walk there, and which ways there are to travel to another zone.
 
-**Status: early.** It knows one quest, *Better Part of Valor*. The window, the map positions and the add-on were tested without the game; nothing is checked in-game yet.
+**Status: early.** It knows one quest, *Better Part of Valor*, and the teleporters and zone lines of the whole world. The window, the map positions and the add-on were tested without the game; nothing is checked in-game yet.
 
 ## What it does
 - Shows your position and direction on the zone's map. It uses your own game's maps, including XIPivot overlays such as Remapster.
 - Ticks off quest steps by itself, from your key items, inventory, quest log and finished cutscenes. You can also tick a step by hand.
-- Draws a route to the next target, and lists ways to travel when it is in another zone.
+- Draws a route to the next target. When it is in another zone, it lists the fastest ways there, with time, cost and every step.
+- Only counts on teleporters you have. Home points, survival guides, gate crystals and airship passes are read from the game; mark the others under My teleporters. When an unmarked one would be much faster, it asks if you have it.
 - Adapts to its size: one column when narrow, steps and travel beside the map when wide. It remembers its size.
 
 ## Needs
@@ -34,7 +35,9 @@ On GNOME, snap it with Super+Left or Super+Right, or drop it in a tile of an ext
 The add-on writes `position.json` (up to 5 times a second, only on changes) and `progress.json` to its own `data` folder. It sends nothing to the game or the server. The app reads those files and the map table in `FFXiMain.dll`, which turns world positions into map positions.
 
 ## Limits
-- Routes were traced by hand on the maps, and not walked in the game.
+- Roads on the map were traced by hand for three zones, and not walked in the game. Elsewhere the line is straight.
+- Travel times are estimates. The app knows zone lines, but not closed gates, drops or missions you need for a zone.
+- Known teleporters: home points, survival guides, teleport spells, Warp, Cavernous Maws, Campaign Arbiters, outposts, waypoints, warp runes, Unity, Runic Portals, airships and boats. Not Abyssea, Escha, Voidwatch or teleport earrings.
 - In zones with more than one map, you choose the map yourself.
 - If the add-on starts while you are logged in, the quest log is known after the next zone change.
 - Finished cutscenes are only seen while the add-on runs. Tick such a step by hand if needed.
@@ -43,7 +46,7 @@ The add-on writes `position.json` (up to 5 times a second, only on changes) and 
 The maps are game images and are not included.
 
 ## Credits
-Quest event numbers and character positions were looked up in [LandSandBoat](https://github.com/LandSandBoat/server). Final Fantasy XI belongs to Square Enix, which is not involved in this project.
+Quest event numbers, character positions, teleporters and zone lines come from [LandSandBoat](https://github.com/LandSandBoat/server) (GPL-3.0). The layout of the unlock packet is documented in [XiPackets](https://github.com/atom0s/XiPackets). Final Fantasy XI belongs to Square Enix, which is not involved in this project.
 
 ## Project notes
 `AGENTS.md` (rules), `TASKS.md` (to do), `DECISIONS.md` (choices), `HANDOFF.md` (where work stopped).

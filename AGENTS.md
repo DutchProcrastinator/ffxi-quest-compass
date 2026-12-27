@@ -7,8 +7,8 @@ Read `HANDOFF.md`, `TASKS.md` and `DECISIONS.md` before exploring or editing.
 
 ## Layout
 - `addon/questcompass/`: the add-on. Read-only towards the game: it never sends anything.
-- `questcompass/gamemaps.py`: the game's map table and map images. `guide.py`: progress, routes, travel; no GUI code. `app.py`: the window. `demo.py`: made-up trip.
-- `quests/`: one JSON file per quest, and `places.json` (spots, roads, zone exits, warps).
+- `questcompass/gamemaps.py`: the game's map table and map images. `guide.py`: progress and the view; `travel.py`: fastest ways and owned teleporters; no GUI code in either. `app.py`: the window. `demo.py`: made-up trip.
+- `quests/`: one JSON file per quest, `places.json` (spots, roads, hints, zone lines to avoid) and `travel.json` (teleporters, zone lines; made by `tools/build_travel.py`, don't edit by hand).
 - `ui/`: the page inside the window.
 
 ## Rules

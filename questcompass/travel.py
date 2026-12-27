@@ -1,0 +1,260 @@
+"""The fastest way to another zone, over zone lines and the teleporters this character has. No GUI code."""
+import heapq
+import json
+import math
+from itertools import count
+from pathlib import Path
+
+RUN = 5 / 1.4               # yalms per second, with a margin because paths are never straight
+LINE, MENU, CAST = 10, 45, 40   # seconds for a zone line, a teleporter with its menu, a spell or scroll
+UNSURE = 180                # an unconfirmed teleporter must save this much to be suggested first
+HASSLE = 60                 # and each extra teleport this much, or it isn't worth the bother
+RHAPSODY = 2884             # key item: 80% off home points and survival guides
+WARP = "warp"
+KINDS = {
+    "home": ("Home Points", "Home Point"), "guide": ("Survival Guides", "Survival Guide"),
+    "spell": ("Teleport spells", ""), "maw": ("Cavernous Maws", "Cavernous Maw"),
+    "campaign": ("Campaign Arbiters", "Campaign Arbiter"), "outpost": ("Outposts", "Outpost teleporter"),
+    "waypoint": ("Waypoints", "Waypoint"), "rune": ("Warp runes", "Warp rune"),
+    "unity": ("Unity", "Unity warp"), "runic": ("Runic Portals", "Runic Portal"), "ship": ("Airships and boats", ""),
+}
+ABOUT = {
+    "home": "Read from the game.", "guide": "Read from the game.",
+    "spell": "Without the gate crystal the app knows you can't. Mark what you can use yourself: spell, ring or scroll.",
+    "maw": "Mark the pairs you have opened.", "campaign": "From a city of the past. Costs Allied Notes.",
+    "outpost": "From your nation's teleporter. Costs gil, more when another nation holds the region.",
+    "waypoint": "Adoulin and its fields. Costs kinetic units.", "rune": "One way, from any waypoint. Read from your key items.",
+    "unity": "One mark for all: you are in a Unity and can use its warps. Costs accolades, and higher areas need higher levels.",
+    "runic": "From Aht Urhgan Whitegate, and back.", "ship": "Airships are read from your key items. Waiting times are averages.",
+}
+
+
+class Travel:
+    def __init__(self, folder, names, avoid=()):
+        data = json.loads((Path(folder) / "travel.json").read_text(encoding="utf8"))
+        self.names, self.points, self.ships = names, {}, data["ships"]
+        self.avoid = {tuple(a) for a in avoid}
+        self.nodes, self.by_zone, self.edges = [], {}, {}   # node: (zone, x, north)
+        self.desks, self.arrive = {}, {}                    # kind -> nodes; point id -> node
+        self.signs = {}                                     # node -> what the player looks for there
+        for p in data["points"]:
+            # Both ends of a maw share an id, as do all Unity warps: you have them or you don't.
+            p["own"] = p.get("own", p["id"])
+            node = self._node(p["zone"], p["at"])
+            if p["kind"] == "maw":
+                self._edge(self._node(p["other"], p["at"]), node, "maw", p)
+                self.points.setdefault(p["id"], p)
+                continue
+            self.points[p["id"]], self.arrive[p["id"]] = p, node
+            if p["kind"] in ("home", "guide", "waypoint"):
+                self.desks.setdefault(p["kind"], []).append(node)
+                self.signs[node] = f"{KINDS[p['kind']][1]} {p['label'] if p['kind'] == 'home' else ''}".strip()
+        for d in data["desks"]:
+            node = self._node(d["zone"], d["at"])
+            self.desks.setdefault(d["kind"], []).append(node)
+            self.signs[node] = d["name"]
+            if d["kind"] == "runic":
+                for p in self.points.values():
+                    if p["kind"] == "runic":
+                        self._edge(self.arrive[p["id"]], node, "runic", p)
+        self.desks["rune"] = self.desks["waypoint"]
+        self.desk_of = {}
+        for kind, nodes in self.desks.items():
+            for node in nodes:
+                self.desk_of.setdefault(node, []).append(kind)
+        for s in self.ships:
+            s["kind"], s["own"] = "ship", s["id"]
+            a, b = self._node(s["from"], s["at"]), self._node(s["to"], s["to_at"])
+            self._edge(a, b, "ship", s)
+            self._edge(b, a, "ship", s)
+        for a, ax, ay, b, bx, by in data["lines"]:
+            if (a, b) not in self.avoid:
+                self._edge(self._node(a, (ax, ay)), self._node(b, (bx, by)), "line", None)
+        self.by_kind = {}
+        for p in self.points.values():
+            if p["id"] in self.arrive:
+                self.by_kind.setdefault(p["kind"], []).append(p)
+        self.cache = {}
+
+    def _node(self, zone, at):
+        self.nodes.append((zone, *at))
+        self.by_zone.setdefault(zone, []).append(len(self.nodes) - 1)
+        return len(self.nodes) - 1
+
+    def _edge(self, a, b, kind, point):
+        self.edges.setdefault(a, []).append((b, kind, point))
+
+    def zone_name(self, zone):
+        return self.names.get(zone, f"Zone {zone}")
+
+    # What this character has
+
+    def owned(self, progress, marks):
+        """{own id: (True, False or None when unknown, read from the game?)}"""
+        raw, held = bytes.fromhex(progress.get("teleports", "")), progress.get("key_items")
+        masks = {"home": raw[0:16], "guide": raw[16:32]}
+        out = {}
+        for p in [*self.points.values(), *self.ships]:
+            own, state = p["own"], None
+            if own in out:
+                continue
+            if p.get("free"):
+                state = True
+            elif p["kind"] in masks and masks[p["kind"]]:
+                state = bool(masks[p["kind"]][p["bit"] // 8] >> p["bit"] % 8 & 1)
+            elif "key" in p and held is not None:
+                state = p["key"] in held
+                if state and p["kind"] == "spell":
+                    state = None        # the crystal is there, but can you cast it?
+            elif p["kind"] == "ship" and "key" not in p:
+                state = True
+            out[own] = (marks[own], False) if isinstance(marks.get(own), bool) else (state, state is not None)
+        home = marks.get(WARP)
+        out[WARP] = (home in self.arrive or None, False)
+        return out
+
+    def title(self, p, place=True):
+        zone = self.zone_name(p["zone"]) if "zone" in p else ""
+        if p["kind"] == "ship":
+            return f"{p['name']}: {self.zone_name(p['from'])} – {self.zone_name(p['to'])}"
+        if p["kind"] == "maw":
+            return f"{self.zone_name(p['other'])} – {zone}"
+        if p["kind"] == "unity":
+            return "Unity warps"
+        label = p.get("label", "")
+        if p["kind"] == "spell":
+            return f"{label} ({zone})"
+        return f"{zone} {label}" if p["kind"] == "home" else f"{zone}, {label}" if label else zone
+
+    def listing(self, progress, marks):
+        """Every teleporter by kind, for the page where the player marks them."""
+        owned, groups, seen = self.owned(progress, marks), [], set()
+        for kind, (name, _) in KINDS.items():
+            rows = []
+            for p in [*self.points.values(), *self.ships]:
+                if p["kind"] == kind and p["own"] not in seen and not p.get("free"):
+                    seen.add(p["own"])
+                    state, game = owned[p["own"]]
+                    rows.append({"id": p["own"], "name": self.title(p), "have": state, "game": game})
+            groups.append({"kind": kind, "name": name, "about": ABOUT[kind], "rows": sorted(rows, key=lambda r: r["name"])})
+        homes = sorted(((self.title(p), p["id"]) for p in self.by_kind["home"]))
+        return {"groups": groups, "warp": marks.get(WARP, ""), "homes": homes}
+
+    # Finding the way
+
+    def _search(self, start, goal, allowed, marks, banned):
+        """Shortest time from start to goal, both (zone, x, north) with x None when unknown."""
+        def far(a, b):
+            return 0 if a[1] is None or b[1] is None else math.hypot(a[1] - b[1], a[2] - b[2]) / RUN
+
+        # Teleporters of a kind lead to one hub, and the hub to every place this character has.
+        order, queue, done = count(), [(0, 0, "start", None, None)], {}
+        while queue:
+            cost, _, node, previous, how = heapq.heappop(queue)
+            if node in done:
+                continue
+            done[node] = (previous, how, cost)
+            if node == "goal":
+                break
+            def go(to, seconds, way):
+                if to not in done:
+                    heapq.heappush(queue, (cost + seconds, next(order), to, node, way))
+            if isinstance(node, tuple):         # a hub
+                for p in self.by_kind[node[0]]:
+                    if allowed(p):
+                        go(self.arrive[p["id"]], MENU, (node[0], p))
+                continue
+            here = start if node == "start" else self.nodes[node]
+            if here[0] == goal[0]:
+                go("goal", far(here, goal), ("walk", None))
+            if node == "start":
+                if "spell" not in banned:
+                    for p in self.by_kind["spell"]:
+                        if allowed(p):
+                            go(self.arrive[p["id"]], CAST, ("spell", p))
+                if marks.get(WARP) in self.arrive and WARP not in banned:
+                    go(self.arrive[marks[WARP]], CAST, (WARP, self.points[marks[WARP]]))
+            if how is None or how[0] != "walk":
+                for other in self.by_zone.get(here[0], ()):
+                    if other != node and (other in self.edges or other in self.desk_of):
+                        go(other, far(here, self.nodes[other]), ("walk", None))
+            if node == "start":
+                continue
+            for kind in self.desk_of.get(node, ()):
+                if kind not in banned:
+                    go((kind,), 0, ("desk", None))
+            for to, kind, p in self.edges.get(node, ()):
+                if kind == "line":
+                    go(to, LINE, ("line", None))
+                elif kind not in banned and allowed(p):
+                    go(to, p["wait"] + p["ride"] if kind == "ship" else MENU, (kind, p))
+        if "goal" not in done:
+            return None
+        path, node = [], "goal"
+        while node != "start":
+            previous, how, _ = done[node]
+            path.append((previous, how, node))
+            node = previous
+        return done["goal"][2], path[::-1]
+
+    def _legs(self, path):
+        """[(from node, kind, point, to node)], without walking and hubs."""
+        legs, at = [], None
+        for a, (kind, p), b in path:
+            if kind == "desk":
+                at = a
+            elif kind != "walk":
+                legs.append((at if isinstance(a, tuple) else a, kind, p, b))
+        return legs
+
+    def options(self, start, goal, progress, marks):
+        """Different ways to go, the best one first. Each: id, legs, seconds, unsure teleporter or None."""
+        owned = self.owned(progress, marks)
+        rough = (start[0], *(None if v is None else round(v / 15) * 15 for v in start[1:]))
+        key = (rough, goal, tuple(owned.values()), marks.get(WARP))
+        if key in self.cache:
+            return self.cache[key]
+        found = {}
+        for sure in (True, False):
+            allowed = (lambda p: owned[p["own"]][0]) if sure else (lambda p: owned[p["own"]][0] is not False)
+            banned = set()
+            while len(banned) < 6:
+                result = self._search(rough, goal, allowed, marks, banned)
+                if not result:
+                    break
+                seconds, legs = result[0], self._legs(result[1])
+                unsure = next((p for _, k, p, _ in legs if p and k != WARP and owned[p["own"]][0] is None), None)
+                name = ">".join(p["id"] if p else str(n) for _, _, p, n in legs)
+                found.setdefault(name, {"id": name, "legs": legs, "seconds": seconds, "unsure": unsure})
+                first = next((k for _, k, _, _ in legs if k != "line"), None)
+                if not first:
+                    break
+                banned.add(first)
+        ways = sorted(found.values(), key=lambda o: o["seconds"] + (UNSURE if o["unsure"] else 0) + HASSLE * sum(k != "line" for _, k, _, _ in o["legs"]))
+        sure = [o for o in ways if not o["unsure"]]
+        # Asking about a teleporter is only worth it when it would beat what is certain.
+        limit = sure[0]["seconds"] if sure else math.inf
+        maybe = [o for o in ways if o["unsure"] and o["seconds"] < limit * 0.8][:2]
+        best = [o for o in ways if o in maybe or o in sure[:4]]
+        if len(self.cache) > 200:
+            self.cache.clear()
+        self.cache[key] = best
+        return best
+
+    def cost(self, legs, progress):
+        """What the trip costs, in words."""
+        cheap = 5 if RHAPSODY in progress.get("key_items", []) else 1
+        gil, more = 0, []
+        for a, kind, p, _ in legs:
+            if kind == "home":
+                group = next((q["group"] for q in self.by_kind["home"] if self.arrive[q["id"]] == a), 0)
+                gil += 0 if p["group"] and p["group"] == group else p["cost"] // cheap
+            elif kind == "guide":
+                gil += 1000 // cheap
+            elif kind == "outpost":
+                more.append(f"{p['cost']} gil, or {p['cost'] * 3} if another nation holds the region")
+            else:
+                more.append({"campaign": "Allied Notes", "waypoint": "Kinetic units", "rune": "Kinetic units", "unity": "Unity accolades",
+                             "runic": "Permit or Imperial Standing", "ship": "Fare", "spell": "Spell, ring or scroll", WARP: "Spell, ring or scroll"}.get(kind))
+        words = ([f"{gil:,} gil"] if gil else []) + [m for m in dict.fromkeys(more) if m]
+        return " + ".join(words) or "Free"

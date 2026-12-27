@@ -2,10 +2,10 @@
 import heapq
 import json
 import math
-from collections import deque
 from pathlib import Path
 
-from .gamemaps import cell_center, cell_name, to_map
+from .gamemaps import cell_name, to_map
+from .travel import KINDS, WARP, Travel
 
 PIXEL = 512 / 1400      # places.json uses maps of 1400x1400
 
@@ -59,13 +59,14 @@ class Guide:
     def __init__(self, folder, zones, names):
         self.zones, self.names = zones, names
         places = json.loads((Path(folder) / "places.json").read_text(encoding="utf8"))
-        self.places, self.exits, self.warps = places["zones"], places["exits"], places["warps"]
+        self.places, self.hints = places["zones"], places["hints"]
+        self.ways = Travel(folder, names, places["avoid"])
         for place in self.places.values():
             place["roads"] = [[(x * PIXEL, y * PIXEL) for x, y in road] for road in place["roads"]]
             for spot in place["spots"].values():
                 spot["at"] = tuple(v * PIXEL for v in spot["at"])
         files = sorted(Path(folder).glob("*.json"))
-        self.quests = [json.loads(f.read_text(encoding="utf8")) for f in files if f.name != "places.json"]
+        self.quests = [json.loads(f.read_text(encoding="utf8")) for f in files if f.name not in ("places.json", "travel.json")]
 
     def name(self, zone):
         return self.names.get(zone, f"Zone {zone}")
@@ -97,45 +98,71 @@ class Guide:
 
     # Travel
 
-    def walk(self, start, goal):
-        """Zone exits to take on foot, or None if this way is not in places.json."""
-        queue, seen = deque([(start, [])]), {start}
-        while queue:
-            zone, legs = queue.popleft()
-            if zone == goal:
-                return legs
-            for leg in self.exits:
-                if leg["from"] == zone and leg["to"] not in seen:
-                    seen.add(leg["to"])
-                    queue.append((leg["to"], legs + [leg]))
-        return None
+    def cell(self, zone, at):
+        """Map square of a world position. Not for zones with more maps: we don't know which one."""
+        maps = self.zones.get(zone, [])
+        return cell_name(*to_map(maps[0], *at)) if len(maps) == 1 else ""
 
-    def travel(self, zone, goal):
-        options = []
-        for warp in self.warps.get(str(goal), []):
-            here = warp.get("spot") and self.places.get(str(zone), {}).get("spots", {}).get(warp["spot"])
-            options.append({"name": warp["name"], "note": warp["note"], "cost": warp["cost"], "target": here or None})
-        legs = self.walk(zone, goal)
-        if legs:
-            first = legs[0]
-            if "spot" in first:
-                target = self.places[str(zone)]["spots"][first["spot"]]
-            else:
-                target = {"at": cell_center(first["cell"]), "label": f"Exit, {first['cell']}"}
-            lines = []
-            for leg in legs:
-                spot = leg.get("cell") or self.places[str(leg["from"])]["spots"][leg["spot"]]["label"].split(", ")[-1]
-                way = f"{leg['way']}, exit" if "way" in leg and "." not in leg["way"] else "exit"
-                extra = f". {leg['way'].split('. ', 1)[1]}." if "." in leg.get("way", "") else ""
-                lines.append([self.name(leg["from"]), f"{way} at {spot} to {self.name(leg['to'])}{extra}"])
-            count = f"{len(legs)} zone line{'s' if len(legs) > 1 else ''}."
-            option = {"name": "Walk or ride", "note": count, "cost": "Free", "target": target, "legs": lines}
-            options.insert(0 if len(legs) == 1 else len(options), option)
-        return options
+    def world(self, zone, spot):
+        """World position of a spot on the zone's first map."""
+        if not spot or not self.zones.get(zone):
+            return None, None
+        _, scale, dx, dy, _ = self.zones[zone][0]
+        return (spot["at"][0] + dx) / scale, -(spot["at"][1] + dy) / scale
+
+    def spot_at(self, zone, node, label):
+        """A place on the map to walk to. Uses the traced spot when there is one, so the roads reach it."""
+        if not self.cell(zone, self.ways.nodes[node][1:]):
+            return None
+        at = to_map(self.zones[zone][0], *self.ways.nodes[node][1:])
+        spots = self.places.get(str(zone), {}).get("spots", {}).values()
+        near = min((s["at"] for s in spots), key=lambda s: math.dist(s, at), default=at)
+        return {"at": near if math.dist(near, at) < 14 else at, "label": label}
+
+    def travel(self, zone, goal, position, spot, progress, marks):
+        start = (zone, position.get("x"), position.get("y"))
+        out = []
+        for way in self.ways.options(start, (goal, *self.world(goal, spot)), progress, marks):
+            lines, target, names = [], None, []
+            for number, (node, kind, point, to) in enumerate(way["legs"]):
+                here, there = zone if node == "start" else self.ways.nodes[node][0], self.ways.nodes[to][0]
+                place = "" if node == "start" else self.cell(here, self.ways.nodes[node][1:])
+                spot_text, arrive = f" at {place}" if place else "", self.cell(there, self.ways.nodes[to][1:])
+                arrive = f", {arrive}" if arrive else ""
+                if kind == "line":
+                    sign = "Exit"
+                    hint = next((h["text"] for h in self.hints if (h["from"], h["to"]) == (here, there)), "")
+                    text = f"exit{spot_text} to {self.name(there)}. {hint}".strip()
+                elif kind == "ship":
+                    sign = f"{point['name']} to {self.name(there)}"
+                    text = f"{point['name'].lower()}{spot_text} to {self.name(there)}, about {round((point['wait'] + point['ride']) / 60)} min with waiting."
+                elif kind == "maw":
+                    sign = "Cavernous Maw"
+                    text = f"Cavernous Maw{spot_text} to {self.name(there)}."
+                elif kind in ("spell", WARP):
+                    sign = point["label"] if kind == "spell" else "Warp"
+                    text = f"{sign} to {self.name(there)}{arrive}."
+                else:
+                    sign = self.ways.signs.get(node, KINDS[kind][1])
+                    label = f" {point['label']}" if point.get("label") else ""
+                    text = f"{sign}{spot_text}, choose {self.name(there)}{label}. You arrive{' at' + arrive[1:] if arrive else ''}."
+                    text = text.replace("You arrive.", "").strip()
+                if number == 0 and node != "start":
+                    target = self.spot_at(zone, node, f"{sign}, {place}")
+                if kind != "line":
+                    names.append(sign if kind in ("spell", WARP, "ship") else KINDS[kind][1])
+                lines.append([self.name(here), text[0].upper() + text[1:]])
+            minutes = max(1, round(way["seconds"] / 60))
+            unsure = way["unsure"]
+            out.append({
+                "id": way["id"], "name": ", then ".join(names) or "On foot", "note": f"About {minutes} min",
+                "cost": self.ways.cost(way["legs"], progress), "legs": lines, "target": target,
+                "ask": unsure and {"id": unsure["own"], "name": f"{KINDS[unsure['kind']][1]}: {self.ways.title(unsure)}".removeprefix(": ")}})
+        return out
 
     # Everything the window needs
 
-    def view(self, position, progress, events=(), manual=0, option=0, number=None):
+    def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None):
         quest = self.quests[0]
         zone = position.get("zone", 0)
         maps = self.zones.get(zone, [])
@@ -170,8 +197,9 @@ class Guide:
         if zone == goal or str(zone) in step.get("from", {}):
             target = spots.get(step.get("from", {}).get(str(zone), step["spot"]))
         else:
-            options = self.travel(zone, goal)
-            option = min(option, max(0, len(options) - 1))
+            spot = self.places.get(str(goal), {}).get("spots", {}).get(step["spot"])
+            options = self.travel(zone, goal, position, spot, progress, marks or {})
+            option = next((i for i, o in enumerate(options) if o["id"] == option), 0)
             out["head"] = f"Go to {self.name(goal)}"
             out["text"] = f"{words['head']} there. " + words["text"] if options else words["text"]
             out["travel"] = {"to": self.name(goal), "chosen": option,

@@ -1,5 +1,5 @@
 {
-  "about": "Points and roads are pixels on a map of 1400x1400. Roads were traced by hand on the maps, not measured in the game.",
+  "about": "Avoid: zone lines that lead to the wrong side. Points and roads are pixels on a map of 1400x1400. Roads were traced by hand on the maps, not measured in the game.",
   "zones": {
     "87": {
       "spots": {
@@ -14,7 +14,6 @@
     "88": {
       "spots": {
         "falls": {"at": [553, 664], "label": "???, F-8"},
-        "guide": {"at": [528, 722], "label": "Survival Guide, F-8"},
         "bastok": {"at": [905, 792], "label": "To Bastok, J-9"},
         "grauberg": {"at": [523, 590], "label": "To Grauberg, F-7"}},
       "roads": [
@@ -28,24 +27,9 @@
       "roads": [
         [[470, 625], [448, 665], [480, 705], [500, 737], [545, 775], [582, 775], [600, 738], [650, 735], [690, 722], [728, 692], [785, 685], [803, 650], [803, 605], [832, 575], [835, 549]]]}
   },
-  "exits": [
-    {"from": 87, "to": 88, "spot": "bridge"},
-    {"from": 88, "to": 87, "spot": "bastok"},
-    {"from": 88, "to": 89, "spot": "grauberg"},
-    {"from": 89, "to": 90, "cell": "J-3", "way": "go north"},
-    {"from": 90, "to": 91, "cell": "K-4", "way": "go north-east"},
-    {"from": 91, "to": 84, "cell": "I-4", "way": "go north. The shorter entrance has a drop you can't climb back up"},
-    {"from": 84, "to": 82, "cell": "F-9", "way": "go west"},
-    {"from": 82, "to": 83, "cell": "L-6", "way": "keep left"}
-  ],
-  "warps": {
-    "87": [
-      {"name": "Survival Guide", "cost": "1,000 gil or 50 tabs", "note": "Arrives at G-4 by Rye Bridge.", "spot": "guide"},
-      {"name": "Warp", "cost": "Spell, ring or scroll", "note": "Only if your home point is set in Bastok Markets [S]."}],
-    "88": [
-      {"name": "Survival Guide", "cost": "1,000 gil or 50 tabs", "note": "Arrives near the waterfall.", "spot": "guide"}],
-    "83": [
-      {"name": "Survival Guide", "cost": "1,000 gil or 50 tabs", "note": "Arrives at E-7, then go east.", "spot": "guide"},
-      {"name": "Campaign Arbiter", "cost": "Campaign warp", "note": "Arrives south of Leadavox, a shorter ride. The arbiter is in Bastok Markets [S]."}]
-  }
+  "avoid": [[91, 83]],
+  "hints": [
+    {"from": 91, "to": 84, "text": "The shorter entrance to Vunkerl Inlet [S] has a drop you can't climb back up."},
+    {"from": 82, "to": 83, "text": "Keep left."}
+  ]
 }

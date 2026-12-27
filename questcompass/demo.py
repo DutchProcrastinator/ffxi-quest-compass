@@ -3,6 +3,7 @@ import math
 
 CURRENT, COMPLETED, BIT = "136", "200", "00" * 1 + "10" + "00" * 30
 NONE = "00" * 32
+PORTS = "ff" * 14 + "0000" + "ff" * 8 + "fdffffff01" + "00" * 35     # all home points and survival guides but one
 # zone, key items, events, claw, completed, path as map pixels (1400x1400)
 TRIP = [
     (87, [], [], 0, 0, [(690, 385), (650, 385), (650, 315)]),
@@ -22,7 +23,7 @@ def states(zones, speed=9):
     """Yield (position, progress) for each tick of the trip."""
     for zone, key_items, events, claw, completed, path in TRIP:
         _, scale, dx, dy, _ = zones[zone][0]
-        progress = {"character": 0, "key_items": key_items, "items": {"2521": claw} if claw else {}, "events": events,
+        progress = {"character": 0, "key_items": key_items, "items": {"2521": claw} if claw else {}, "events": events, "teleports": PORTS,
                     "quests": {CURRENT: BIT if key_items or events else NONE, COMPLETED: BIT if completed else NONE}}
         for a, b in zip(path, path[1:]):
             count = max(1, int(math.dist(a, b) / speed))

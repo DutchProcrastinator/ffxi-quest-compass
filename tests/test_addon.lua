@@ -22,13 +22,15 @@ local function read(name) local f = assert(io.open(folder .. 'data/' .. name)); 
 local function same(a, b) if a ~= b then error(('\n got %s\nwant %s'):format(a, b), 2) end end
 
 handlers.load()
+handlers['incoming chunk'](0x063, '\0\0\0\0\5\0\0\0' .. ('\9'):rep(64))
+handlers['incoming chunk'](0x063, '\0\0\0\0\6\0\68\0' .. '\3' .. ('\0'):rep(63))
 handlers['incoming chunk'](0x056, '\0\0\0\0' .. '\0\16' .. ('\0'):rep(30) .. '\136\0\0\0')
 local function choice(automated) return ('\0'):rep(14) .. string.char(automated, 0, 88, 0, 3, 0) end
 handlers['outgoing chunk'](0x05B, choice(1))
 handlers['outgoing chunk'](0x05B, choice(0))
 handlers.prerender()
 same(read('position.json'), '{"logged_in":true,"zone":87,"x":-80.00,"y":-125.30,"z":-4.00,"facing":1.500}')
-same(read('progress.json'), '{"character":7,"key_items":[5,919],"items":{"2521":3},"quests":{"136":"0010' .. ('00'):rep(30) .. '"},"events":["88:3"]}')
+same(read('progress.json'), '{"character":7,"key_items":[5,919],"items":{"2521":3},"quests":{"136":"0010' .. ('00'):rep(30) .. '"},"events":["88:3"],"teleports":"03' .. ('00'):rep(63) .. '"}')
 logged_in = false; now = 110
 handlers.logout(); handlers.prerender()
 same(read('position.json'), '{"logged_in":false,"zone":87}')

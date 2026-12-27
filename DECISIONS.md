@@ -8,3 +8,6 @@
 - [2026-12-27] A cutscene counts as finished when the game answers it, not when it starts — a cancelled one would tick a step too early.
 - [2026-12-27] Routes follow roads traced by hand per zone — the game has no path data that the app can use.
 - [2026-12-27] Public repository with GPL-3.0 — the owner's default.
+- [2026-12-27] Teleporters and zone lines come from LandSandBoat through a script — BG Wiki refuses automated reading, and the server data has coordinates, so the fastest way can be computed instead of written per zone.
+- [2026-12-27] A teleporter is had, not had or unknown; the player's mark wins over the game — asked by the owner. Unknown ones are asked about only when they would be much faster.
+- [2026-12-27] Waypoints and Cavernous Maws are marked by hand although the packet has masks for them — the bit order is not confirmed, and a wrong guess sends the player the wrong way.

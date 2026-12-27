@@ -15,6 +15,7 @@ from gi.repository import Adw, Gio, GLib, Gtk, WebKit   # noqa: E402
 from . import demo   # noqa: E402
 from .gamemaps import ADDON_DATA, GameMaps   # noqa: E402
 from .guide import Guide   # noqa: E402
+from .travel import WARP   # noqa: E402
 
 APP_ID = "io.github.quest_compass.QuestCompass"
 ROOT = Path(__file__).resolve().parent.parent
@@ -65,7 +66,8 @@ class Window(Adw.ApplicationWindow):
         super().__init__(application=app, title="Quest Compass")
         self.config, self.is_demo = config, is_demo
         self.state = load(STATE)
-        self.option, self.number, self.place, self.last = 0, None, None, None
+        self.option, self.number, self.place, self.last = None, None, None, None
+        self.ports, self.ports_shown = False, None
         self.ready = False
         self.set_default_size(self.state.get("width", 480), self.state.get("height", 1000))
         if self.state.get("maximized"):
@@ -75,10 +77,14 @@ class Window(Adw.ApplicationWindow):
         self.heading = Adw.WindowTitle(title="Quest Compass")
         header = Adw.HeaderBar(title_widget=self.heading)
         menu = Gio.Menu()
+        menu.append("My teleporters", "win.teleporters")
         menu.append("Choose game folder…", "win.folder")
         header.pack_end(Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=menu, tooltip_text="Menu"))
         action = Gio.SimpleAction(name="folder")
         action.connect("activate", self.choose_folder)
+        self.add_action(action)
+        action = Gio.SimpleAction(name="teleporters")
+        action.connect("activate", lambda *_: self.show_ports(True))
         self.add_action(action)
 
         self.web = WebKit.WebView(vexpand=True)
@@ -141,9 +147,13 @@ class Window(Adw.ApplicationWindow):
     def on_message(self, _manager, value):
         message = json.loads(value.to_string())
         if message.get("ready"):
-            self.ready, self.last = True, None
+            self.ready, self.last, self.ports_shown = True, None, None
         if "option" in message:
-            self.option = int(message["option"])
+            self.option = str(message["option"])
+        if "ports" in message:
+            self.show_ports(bool(message["ports"]))
+        if "marks" in message and self.maps:
+            self.mark(message["marks"])
         if "map" in message:
             self.number = int(message["map"])
         if "manual" in message and self.maps:
@@ -151,6 +161,24 @@ class Window(Adw.ApplicationWindow):
             if not self.is_demo:
                 save(STATE, self.state)
         self.tick()
+
+    def mark(self, changes):
+        """Remember which teleporters the player has. None goes back to what the game says."""
+        marks = self.memory().setdefault("marks", {})
+        known = {p["own"] for p in [*self.guide.ways.points.values(), *self.guide.ways.ships]}
+        for name, value in changes.items():
+            if name == WARP and value in self.guide.ways.arrive or name in known and isinstance(value, bool):
+                marks[name] = value
+            elif value in (None, ""):
+                marks.pop(name, None)
+        if not self.is_demo:
+            save(STATE, self.state)
+
+    def show_ports(self, on):
+        self.ports, self.ports_shown = on, None
+        if self.maps and self.ready:
+            self.web.evaluate_javascript(f"openPorts({json.dumps(on)})", -1, None, None, None, None)
+            self.tick()
 
     def memory(self, character=None):
         """What the game does not keep: finished cutscenes and steps ticked by hand."""
@@ -187,8 +215,14 @@ class Window(Adw.ApplicationWindow):
         if place != self.place:
             if not self.place or place[0] != self.place[0]:
                 self.number = None
-            self.place, self.option = place, 0
-        view = self.guide.view(position, progress, events, memory["manual"], self.option, self.number)
+            self.place, self.option = place, None
+        view = self.guide.view(position, progress, events, memory["manual"], self.option, self.number, memory.get("marks"))
+        if self.ports:
+            listing = self.guide.ways.listing(progress, memory.get("marks", {}))
+            listing["read"] = bool(progress.get("teleports"))
+            if listing != self.ports_shown:
+                self.ports_shown = listing
+                self.web.evaluate_javascript(f"showPorts({json.dumps(listing)})", -1, None, None, None, None)
         view["image"] = f"map/{place[0]}-{view['map']}.png" if view["maps"] and self.map_file(place[0], view["map"]) else None
         view["notice"] = (
             "Demo: a made-up trip, not your game." if self.is_demo else

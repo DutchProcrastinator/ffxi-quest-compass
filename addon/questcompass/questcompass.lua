@@ -3,14 +3,15 @@
 -- License: GPL-3.0-or-later.
 _addon.name = 'QuestCompass'
 _addon.author = 'quest-compass'
-_addon.version = '0.1'
+_addon.version = '0.2'
 _addon.commands = {'questcompass', 'qc'}
 
 local POSITION_DELAY, HEARTBEAT, PROGRESS_DELAY = 0.2, 2, 1
-local QUEST_LOG, DIALOG_CHOICE = 0x056, 0x05B
+local QUEST_LOG, DIALOG_CHOICE, STATUS_DATA, TELEPORTS = 0x056, 0x05B, 0x063, 6
 
 local folder = windower.addon_path .. 'data/'
 local quests, events = {}, {}       -- quest log type -> hex flags; finished cutscenes in order
+local teleports = ''                -- which home points and survival guides are open, as hex
 local last_position, last_progress
 local next_position, next_beat, next_progress = 0, 0, 0
 
@@ -64,24 +65,37 @@ local function progress()
     local seen = {}
     for _, event in ipairs(events) do seen[#seen + 1] = '"' .. event .. '"' end
 
-    return ('{"character":%d,"key_items":[%s],"items":{%s},"quests":{%s},"events":[%s]}'):format(
+    return ('{"character":%d,"key_items":[%s],"items":{%s},"quests":{%s},"events":[%s],"teleports":"%s"}'):format(
         player.id, table.concat(key_items, ','), table.concat(items, ','),
-        table.concat(logs, ','), table.concat(seen, ','))
+        table.concat(logs, ','), table.concat(seen, ','), teleports)
+end
+
+local function hex(data)
+    return (data:gsub('.', function(c) return ('%02x'):format(c:byte()) end))
 end
 
 local function read_quest_log(data)
     if #data < 38 then return end
-    quests[u16(data, 37)] = data:sub(5, 36):gsub('.', function(c) return ('%02x'):format(c:byte()) end)
+    quests[u16(data, 37)] = hex(data:sub(5, 36))
+end
+
+-- 16 bytes each for home points, survival guides and waypoints, then 4 smaller masks.
+local function read_teleports(data)
+    if #data < 72 or u16(data, 5) ~= TELEPORTS then return end
+    teleports = hex(data:sub(9, 72))
 end
 
 windower.register_event('load', function()
     if not windower.dir_exists(folder) then windower.create_dir(folder) end
     local data = windower.packets.last_incoming(QUEST_LOG)
     if data then read_quest_log(data) end
+    data = windower.packets.last_incoming(STATUS_DATA)
+    if data then read_teleports(data) end
 end)
 
 windower.register_event('incoming chunk', function(id, data)
-    if id == QUEST_LOG then read_quest_log(data) end
+    if id == QUEST_LOG then read_quest_log(data)
+    elseif id == STATUS_DATA then read_teleports(data) end
 end)
 
 -- The game answers a cutscene or menu when it ends. Automated answers come halfway.
@@ -92,7 +106,7 @@ windower.register_event('outgoing chunk', function(id, data)
 end)
 
 windower.register_event('logout', function()
-    quests, events, last_progress = {}, {}, nil
+    quests, events, teleports, last_progress = {}, {}, '', nil
 end)
 
 windower.register_event('prerender', function()

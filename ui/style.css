@@ -45,6 +45,23 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto}
 #steps .now{color:var(--ink);background:var(--raise);margin-inline:-8px;padding:10px 8px;border-radius:8px}
 #steps .now i{background:var(--go);border-color:var(--go);color:#2a0d05;font-weight:700}
 #steps small{display:block;color:var(--mute);font-size:13px}
+.ask{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;margin:-2px 0 12px;padding-left:12px;border-left:2px solid var(--go);font-size:13.5px}
+.choice{display:inline-flex;gap:4px;flex:none}.choice button{padding:3px 9px;font-size:13px}
+.choice button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#10241a;font-weight:600}
+.choice button:last-child[aria-pressed=true]{background:var(--mute);border-color:var(--mute);color:var(--bg)}
+#ports{flex:1;min-height:0;overflow-y:auto;padding:14px 16px;background:var(--panel)}
+#ports>*{max-width:720px;margin-inline:auto}
+#portsbar{display:flex;gap:12px;align-items:center}#portsnote,#ports details p{color:var(--mute);margin-block:8px}
+.field{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:8px}
+.field>*{min-width:0;width:100%}input{font:inherit;color:inherit;background:var(--raise);border:1px solid var(--line);border-radius:6px;padding:5px 11px}
+input:focus-visible,summary:focus-visible{outline:2px solid var(--me);outline-offset:2px}
+#groups details{border-top:1px solid var(--line)}
+#groups summary{display:flex;justify-content:space-between;gap:10px;padding:11px 2px;cursor:default}
+#groups summary::before{content:"›";color:var(--mute);flex:none;width:10px;transition:transform .15s}#groups details[open] summary::before{transform:rotate(90deg)}
+#groups summary b{flex:1;font-weight:600}#groups summary span{color:var(--mute);font-size:13px}
+#groups ul{list-style:none;margin:8px 0 12px;padding:0}
+#groups li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)}
+#groups small{display:block;color:var(--mute);font-size:12px}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 /* Wide: steps beside the map. Wider: ways to travel on the other side. */
 @media(min-width:760px){

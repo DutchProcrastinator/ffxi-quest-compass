@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Make quests/travel.json from a LandSandBoat checkout (GPL-3.0).
+
+  git clone --depth 1 --filter=blob:none --sparse https://github.com/LandSandBoat/server.git FOLDER
+  git -C FOLDER sparse-checkout set data scripts/globals
+  python3 -I tools/build_travel.py FOLDER quests/travel.json
+
+Needs PyYAML. Only numbers and place names are taken. It is an emulator: details can differ from the real game.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+import yaml
+
+NUMBER = r"\s*(-?[\d.]+)\s*"
+SPOT = r"\{" + ",".join([NUMBER] * 4) + r",\s*xi\.zone\.(\w+)\s*\}"      # x, height, north, turn, zone
+AIRSHIP, BOAT = (432, 300), (576, 900)      # average wait and ride in seconds; the rides are estimates
+SHIPS = [("port_san_doria", "sandoria_jeuno_airship", "port_jeuno", "jeuno_sandoria_airship", "Airship", 8),
+         ("port_bastok", "bastok_jeuno_airship", "port_jeuno", "jeuno_bastok_airship", "Airship", 8),
+         ("port_windurst", "windurst_jeuno_airship", "port_jeuno", "jeuno_windurst_airship", "Airship", 8),
+         ("kazham", "kazham_jeuno_airship", "port_jeuno", "jeuno_kazham_airship", "Airship", 9),
+         ("selbina", "selbina_mhaura_boat", "mhaura", "mhaura_selbina_boat", "Boat", None),
+         ("mhaura", "mhaura_whitegate_boat", "aht_urhgan_whitegate", "whitegate_mhaura_boat", "Boat", None),
+         ("aht_urhgan_whitegate", "whitegate_nashmau_boat", "nashmau", "nashmau_whitegate_boat", "Boat", None)]
+SPELLS = [("HOLLA", "Teleport-Holla", "holla"), ("DEM", "Teleport-Dem", "dem"), ("MEA", "Teleport-Mea", "mea"),
+          ("VAHZL", "Teleport-Vahzl", "vahzl"), ("YHOAT", "Teleport-Yhoat", "yhoator"), ("ALTEP", "Teleport-Altep", "altepa"),
+          ("JUGNER", "Recall-Jugner", "jugner"), ("PASHH", "Recall-Pashh", "pashhow"), ("MERIPH", "Recall-Meriph", "meriphataud"),
+          ("SOUTHERN_SAN_DORIA_S", "Retrace", None), ("BASTOK_MARKETS_S", "Retrace", None), ("WINDURST_WATERS_S", "Retrace", None)]
+RUNIC = [("AZOUPH_SP", "Azouph Isle"), ("DVUCCA_SP", "Dvucca Isle"), ("MAMOOL_SP", "Mamool Ja"),
+         ("HALVUNG_SP", "Halvung"), ("ILRUSI_SP", "Ilrusi Atoll"), ("NYZUL_SP", "Nyzul Isle")]
+DESKS = [("campaign", "southern_san_doria_s", "Scarlette_CA"), ("campaign", "bastok_markets_s", "Narkissa_CA"),
+         ("campaign", "windurst_waters_s", "Wenonah_CA"), ("outpost", "northern_san_doria", "Jeanvirgaud"),
+         ("outpost", "bastok_mines", "Conrad"), ("outpost", "port_windurst", "Rottata"),
+         ("unity", "southern_san_doria", "Urbiolaine"), ("unity", "bastok_markets", "Igsli"),
+         ("unity", "windurst_woods", "Yonolala"), ("unity", "western_adoulin", "Nunaarl_Bthtrogg"),
+         ("runic", "aht_urhgan_whitegate", "Runic_Portal")]
+
+
+def main(source, target):
+    source = Path(source)
+
+    def data(path):
+        return yaml.load((source / "data" / path).read_text(encoding="utf8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
+
+    def script(name):
+        return (source / "scripts/globals" / name).read_text(encoding="utf8")
+
+    zones, keys = data("enums/zone.yaml")["values"], data("enums/key_item.yaml")["values"]
+    points, lines, desks, ships = [], [], [], []
+
+    def at(x, north):
+        return [round(float(x), 1), round(float(north), 1)]
+
+    def point(kind, number, zone, x, north, **more):
+        zone = zone if isinstance(zone, int) else zones[zone.lower()]
+        points.append({"id": f"{kind}-{number}", "kind": kind, "zone": zone, "at": at(x, north)} | more)
+
+    for m in re.finditer(r"\[\s*(\d+)\] = \{ group = (\d+), fee = (\d+), dest = " + SPOT + r" \}, -- (.*)", script("homepoint.lua")):
+        if "DOESN'T" not in m[9]:
+            point("home", m[1], m[8], m[4], m[6], bit=int(m[1]), group=int(m[2]), cost=500 * int(m[3]), label="#" + m[9].rsplit("#", 1)[1].strip())
+
+    for m in re.finditer(r"zoneId = xi\.zone\.(\w+),\s*group = (\d+),.*?groupIndex = (\d+),\s*posX = (.*?),\s*posY = .*?,\s*posZ = (.*?),", script("teleports/survival_guide_map.lua"), re.S):
+        bit = (int(m[2]) - 1) * 32 + int(m[3]) - 1
+        point("guide", bit, m[1], m[4], m[5], bit=bit)
+
+    text = script("waypoint.lua")
+    runes = [keys[name.lower()] for name in re.findall(r"xi\.keyItem\.(\w+_WARP_RUNE)", text)]
+    for m in re.finditer(r"\[(\d+)\] = \{[^{]*?(\d+|nil), (?:\d+|nil), " + SPOT + r".*?\}, -- (.*)", text):
+        number = int(m[1])
+        if number == 100:
+            point("waypoint", 100, m[7], m[3], m[5], label="Lower Jeuno", free=True)
+        elif 200 <= number < 300:
+            point("rune", number, m[7], m[3], m[5], key=runes[number - 200])
+        elif number < 100 or number >= 300:
+            point("waypoint", number, m[7], m[3], m[5], label="Enigmatic Device" if number >= 300 else m[8].strip())
+
+    for m in re.finditer(r"\[xi\.zone\.(\w+)\]\s*= \{ bit = (\d+), .*?dest = \{" + ",".join([NUMBER] * 5) + r"\}", script("maws.lua")):
+        point("maw", m[2], int(m[7]), m[3], m[5], other=zones[m[1].lower()])
+
+    text = script("teleports.lua")
+    single = {m[1]: m for m in re.finditer(r"\[ids\.(\w+)\]\s*= \{" + ",".join([NUMBER] * 5) + r"\}", text)}
+    for name, label, crystal in SPELLS:
+        m = single[name]
+        point("spell", name.lower(), int(m[6]), m[2], m[4], label=label, **({"key": keys[crystal + "_gate_crystal"]} if crystal else {}))
+    for name, label in RUNIC:
+        m = single[name]
+        point("runic", name.lower(), int(m[6]), m[2], m[4], label=label)
+    campaign = text.split("campaignDestinations =")[1].split("\n}")[0]
+    for m in re.finditer(r"\[\s*(\d+)\] = \{" + ",".join([NUMBER] * 5) + r"\}", campaign):
+        if not 15 <= int(m[1]) <= 17:       # the cities themselves
+            point("campaign", m[1], int(m[6]), m[2], m[4])
+
+    fees = {m[1]: (int(m[2]), int(m[3])) for m in re.finditer(r"\[xi\.region\.(\w+)\]\s*= \{ zone = .*?lvl = (\d+), fee = (\d+)", script("conquest.lua"))}
+    for m in re.finditer(r"\[xi\.region\.(\w+)\]\s*= \{" + ",".join([NUMBER] * 5) + r"\}", text.split("outpostDestinations =")[1].split("\n}")[0]):
+        if m[1] != "TULIA":                 # not obtainable in the real game
+            level, fee = fees[m[1]]
+            point("outpost", m[1].lower(), int(m[6]), m[2], m[4], level=level, cost=fee)
+
+    seen = set()
+    for m in re.finditer(r"\[\s*(\d+)\] = " + SPOT, script("unity.lua")):
+        if m[6] not in seen:
+            seen.add(m[6])
+            point("unity", m[1], m[6], m[2], m[4], own="unity")
+
+    docks = {}
+    for folder in sorted((source / "data/zones").iterdir()):
+        if not (folder / "zone.yaml").exists() or folder.name not in zones:
+            continue
+        zone = data(f"zones/{folder.name}/zone.yaml")
+        for line in (zone.get("zonelines") or {}).values():
+            if line["to"] in zones and line["to"] != folder.name:
+                lines.append([zones[folder.name], *at(line["from"][0], line["from"][2]), zones[line["to"]], *at(line["at"][0], line["at"][2])])
+        for name, run in ((zone.get("transport") or {}).get("runs") or {}).items():
+            if "dock" in run:
+                docks[name] = at(run["dock"][0], run["dock"][2])
+    for start, run, end, back, name, key in SHIPS:
+        wait, ride = AIRSHIP if name == "Airship" else BOAT
+        ships.append({"id": f"ship-{run}", "name": name, "from": zones[start], "at": docks[run], "to": zones[end], "to_at": docks[back],
+                      "wait": wait, "ride": ride} | ({"key": key} if key else {}))
+    for kind, zone, name in DESKS:
+        npc = next(n for n in data(f"zones/{zone}/npcs.yaml")["npcs"].values() if n.get("script") == name and "at" in n)
+        desks.append({"kind": kind, "zone": zones[zone], "at": at(npc["at"][0], npc["at"][2]), "name": name.replace("_CA", ", C.A.").replace("_", " ")})
+
+    about = "Made by tools/build_travel.py from LandSandBoat, a server emulator. Positions are world x and north. Not checked in the game."
+    rows = lambda items: "[\n" + ",\n".join("  " + json.dumps(i) for i in items) + "\n ]"
+    Path(target).write_text("{\n" + f' "about": {json.dumps(about)},\n "points": {rows(points)},\n "desks": {rows(desks)},\n "ships": {rows(ships)},\n "lines": {rows(lines)}\n' + "}\n", encoding="utf8")
+    counts = {}
+    for p in points:
+        counts[p["kind"]] = counts.get(p["kind"], 0) + 1
+    print(counts, len(lines), "zone lines")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:])
