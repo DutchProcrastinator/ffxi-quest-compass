@@ -27,14 +27,12 @@ Written 2026-12-27.
 
 **In progress:** nothing. `quests/roads.json` is computed from GPL-2.0 meshes; how that licence applies to it is not certain, and the owner chose to publish it. The owner is still making upscaled maps in another project and will say when they are done.
 
-**Next step:** walking distances for the other 181 zones, `TASKS.md` step 14. Nothing of it is made yet:
-- Run `python3 -I tools/build_roads.py ~/.local/share/xi-navmeshes [zone ...]`. It uses every core; try a few zones first for the time and the size.
-- `NAMES` in that tool needs the 181 zones. The file is the zone's name with `_` for spaces and without `'`. Seven differ: 13 `Mine_Shaft_2716`, 16 `Promyvion-Holla`, 18 `Promyvion-Dem`, 20 `Promyvion-Mea`, 22 `Promyvion-Vahzl`, 29 `Riverne-Site_B01`, 30 `Riverne-Site_A01`.
-- `targets` and `arrivals` there use x and north only. In zones with more floors, use the heights now in `travel.json` to pick the right floor, but keep the keys in `walks.json` as x and north: `Travel.seconds` looks them up that way.
-- The tool prints targets it can't reach: lifts and drops need a line in `JOINS`, closed gates one in `WALLS`.
-- Decide with the owner whether `roads.json` covers these zones too: it would grow to a few MB. `walks.json` alone is enough for the travel times.
+**Walking distances:** done for all 202 zones with a teleporter or zone line (`quests/walks.json`). `python3 -I tools/build_roads.py ~/.local/share/xi-navmeshes [zone ...]` takes about 35 seconds for everything.
+- Lines to draw (`roads.json`) are made only for the 21 zones in `DRAWN`. The others show a dashed straight line. All zones would be a few MB: ask the owner first. For a new quest, add its zones to `DRAWN` and run the tool for those only.
+- About a third of the pairs inside a zone have no way (they cost 10 minutes extra, `GAP`). Many are real: separate wings, arenas, Ru'Aun's islands. About 1 in 12 of them opened up when drops off ledges were allowed (counted before touching parts were joined); those are not listed one by one yet. Fix one with `JOINS` when the owner sees a wrong detour.
+- Two places have no ground near them and keep the straight line: a spot in Aydeewa Subterrane and waypoint 301 in Cirdas Caverns.
 
-**After that:** the owner tests in-game, see `TASKS.md`, steps 1 to 3, 6 and 7. Ask what they saw: the right quest after a zone change, steps ticking off, moving on when one is finished. Fix wrong event numbers in `quests/*.json`; progress logic is in `questcompass/guide.py`, following the story in `questcompass/app.py` (`follow`).
+**Next step:** the owner tests in-game, see `TASKS.md`, steps 1 to 3, 6 and 7. Ask what they saw: the right quest after a zone change, steps ticking off, moving on when one is finished. Fix wrong event numbers in `quests/*.json`; progress logic is in `questcompass/guide.py`, following the story in `questcompass/app.py` (`follow`).
 
 **Not certain in the quest data:**
 - "Nation quests" was read as Bastok's; the owner has not confirmed it.
@@ -43,7 +41,7 @@ Written 2026-12-27.
 - Battle advice, the answers for Gentle Tiger and the bulb's drop places come from search summaries of walkthroughs; the emulator has no battle for *Fire in the Hole*.
 - WebSearch gives usable summaries of wiki pages that refuse direct reading.
 
-**How travel decides:** time estimates plus penalties, constants at the top of `questcompass/travel.py`. `Travel.seconds` gives each walk: `quests/walks.json` between known places, else `Roads.length` in `questcompass/guide.py` along the lines, else a straight line. `tools/build_roads.py` makes both files in one run, about 11 seconds for the 21 zones. The owner's wish: recommend quick teleports, and let the player mark each one as had or not had. Left out on purpose: Abyssea, Escha, Voidwatch, teleport earrings, exact Allied Notes prices.
+**How travel decides:** time estimates plus penalties, constants at the top of `questcompass/travel.py`. `Travel.seconds` gives each walk: `quests/walks.json` between known places, else `Roads.length` in `questcompass/guide.py` along the lines, else a straight line. `tools/build_roads.py` makes both files in one run, about 35 seconds for all zones. The owner's wish: recommend quick teleports, and let the player mark each one as had or not had. Left out on purpose: Abyssea, Escha, Voidwatch, teleport earrings, exact Allied Notes prices.
 
 **Found out, useful for the next quests:**
 - FFXIDB (`https://www.ffxidb.com/items/<item id>`) lists who drops an item, with kill counts; `/zones/<zone>/<monster>` has recorded positions as [x, north, height]. Data from 2015.
@@ -59,7 +57,7 @@ Written 2026-12-27.
 - Mission 1 is current before anything was started, and a mission is current while it still waits for a quest.
 - The Eldieme Necropolis [S]: enter at J-10 in Batallia Downs [S] and drop into the middle hole of the southern room, G-9. The entrance at J-11 is on an island that is only reached from inside. Both from wikis, and the meshes agree.
 - Closed gates are not in the meshes. For another zone like Jugner Forest [S], add lines to `WALLS` (and one-way bridges to `JOINS`) in `tools/build_roads.py` and run it for that zone only. The lines must reach past the walkable ground; a polygon belongs to the side its middle is on. `Guide.reaches` and `Travel._walk` then send the player round by another zone.
-- Walking routes: `tools/build_roads.py` reads LandSandBoat's navigation meshes (`xiNavmeshes`, Recast/Detour, one `.nav` per zone, 0.3 to 10 MB). It takes about 10 seconds for 20 zones and prints targets it can't reach. A new zone needs its file name in `NAMES`; a lift, or a drop you must take, goes in `JOINS`. Checked by computer: routes from random points are mostly within 10% of the shortest walk. About one in seven starts with a straight bit over unwalkable ground.
+- Walking routes: `tools/build_roads.py` reads LandSandBoat's navigation meshes (`xiNavmeshes`, Recast/Detour, one `.nav` per zone, 0.3 to 10 MB). It prints targets it can't reach. A new zone with a quest spot goes in `DRAWN`; a lift, or a drop you must take, goes in `JOINS`. Checked by computer: routes from random points are mostly within 10% of the shortest walk. About one in seven starts with a straight bit over unwalkable ground.
 
 **Looking at the window without disturbing the desktop:** run `gnome-shell --headless --wayland-display=NAME --no-x11 --virtual-monitor 2560x1440` inside `dbus-run-session`, with its own `XDG_RUNTIME_DIR`, `XDG_CONFIG_HOME`, `XDG_STATE_HOME` and `XDG_CACHE_HOME`, start the app in it, and save the page with WebKit's `get_snapshot`. Wait about 2 seconds for the map image to load. The scripts used were temporary (`/tmp/qc-shot2.py`, `/tmp/qc-head2.*/run.sh`) and may be gone.
 

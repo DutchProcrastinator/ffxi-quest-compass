@@ -198,20 +198,29 @@ class GuideTest(unittest.TestCase):
         self.assertIsNone(guide.Roads().length((0, 0), (1, 1)))
 
     def test_walks_file(self):
-        """Measured walks are never shorter than a straight line, fit the drawn lines, and cover what a trip needs."""
+        """Measured walks are never shorter than a straight line, fit the drawn lines, and cover what a trip needs, in every zone."""
         ways, ratios = self.guide.ways, []
-        self.assertEqual(set(ways.measured), set(self.guide.roads))
+        OFF_THE_MESH = {(9.5, 87.5), (-108.3, -12.4)}       # no ground near: Aydeewa Subterrane, a waypoint in Cirdas Caverns
+        self.assertEqual(set(ways.measured), set(ways.by_zone))
+        self.assertLessEqual(set(self.guide.roads), set(ways.measured))
         for zone, walks in ways.measured.items():
             for (a, b), yalms in walks.items():
                 self.assertGreater(yalms + 15, math.dist(a, b), (zone, a, b))
-                if 60 < yalms < math.inf:
+                if 60 < yalms < math.inf and zone in self.guide.roads:
                     ratios.append(self.guide.roads[zone].length(a, b) / yalms)
-            starts, goals = ({pair[i] for pair in walks} for i in (0, 1))
+            starts, goals = ({pair[i] for pair in walks} | OFF_THE_MESH for i in (0, 1))
             leaves = [n for n in ways.by_zone[zone] if n in ways.edges or n in ways.desk_of]
             self.assertLessEqual({ways.nodes[n][1:] for n in leaves}, goals, zone)
             arrived = {ways.nodes[to][1:] for edges in ways.edges.values() for to, _, _ in edges if ways.nodes[to][0] == zone}
             self.assertLessEqual(arrived | {ways.nodes[n][1:] for p, n in ways.arrive.items() if ways.nodes[n][0] == zone}, starts, zone)
         self.assertGreater(sum(0.9 < r < 1.25 for r in ratios) / len(ratios), 0.95)
+
+    def test_walks_between_parts_of_a_mesh(self):
+        """Meshes have small gaps where you can walk in the game: a dock, two floors, a pass."""
+        yalms = self.guide.ways.measured
+        self.assertLess(yalms[236][(-36.5, -77.3), (-193.5, -84.0)], 600)       # Port Bastok, from the airship to Bastok Markets
+        self.assertLess(yalms[166][(-145.2, -298.8), (305.9, 258.0)], 2000)     # right through Ranguemont Pass
+        self.assertEqual(yalms[54][(-560.0, 380.0), (-420.0, -276.4)], math.inf)        # Arrapago Reef has separate parts
 
     def test_view_draws_the_route(self):
         state = progress([918])

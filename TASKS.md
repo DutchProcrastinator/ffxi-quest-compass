@@ -1,7 +1,6 @@
 # TASKS.md — Project State & Continuity Tracker
 
 ## Current Focus
-- Real walking distances for the other 181 zones (step 14).
 - A first test in the game of the missions, quests and travel routes.
 
 ## Immediate Next Steps
@@ -18,13 +17,14 @@
 11. Check the way round in Jugner Forest [S] (the owner): from the north-east part to the Survival Guide at G-11, out at L-6 and through Vunkerl Inlet [S] to its exit at D-10. Is that whole walk possible? Vunkerl Inlet [S] has a river and one-way spots too, which were not checked.
 12. Check Undo tick in-game (the owner): press it a few steps into a quest. Does it go back one step each time, stay there, and move on again with the next thing the game reports?
 13. Check the Warp Ring in-game (the owner): type `//lua reload questcompass`, set Warp takes me to under My teleporters, and stand far from the goal. Is the ring offered, does it disappear within about 10 seconds after using it, and does it come back when the game says it is ready?
-14. Next up (the owner agreed): measure the walks in the other 181 zones with a teleporter or zone line; 21 are done, the rest still count as a straight line. The navigation meshes are downloaded, all of them, in `~/.local/share/xi-navmeshes` (commit e8ca9f0), and every zone has its file. What to do is under "Next step" in `HANDOFF.md`.
+14. Check the walking times in the newly measured zones in-game (the owner): is a way the app calls quick really open? Where it sends you far round while you can walk straight, say from where to where.
 15. Check the new travel choices in-game (the owner): is the first way in the list really the quickest, and is the time about right? Try it from the north-east of Jugner Forest [S] to the Survival Guide at G-11: the walk round should say about 17 minutes. If times are off everywhere, change `PATH` in `questcompass/travel.py`.
 
 ## Active Bugs / Blockers
 - None known.
 
 ## Recently Completed
+- [2026-12-27] Real walking distances in all 202 zones with a teleporter or zone line, using heights to pick the floor. Also fixed: touching parts of a mesh are joined (Port Bastok's airship dock, Ranguemont Pass), and exits that shared an east-west position no longer replace each other. Not checked in the game.
 - [2026-12-27] Teleporters and exits are marked in zones with more than one map, with the map in their name, and have a Route button. 617 of 682 places have a known map; the other 65 (lifts, and spots with no ground right below) stay unmarked. Not checked in the game.
 - [2026-12-27] Instructions for other agents to add quests (`docs/adding-quests.md`) and a checker for the numbers (`tools/check_quest.py`), tried with `agy` on two quests we already had.
 - [2026-12-27] The map follows the floor you are on, in zones with more than one map. Not checked in the game.

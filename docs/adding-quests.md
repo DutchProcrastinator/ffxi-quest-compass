@@ -19,7 +19,7 @@ When they differ, numbers come from LandSandBoat and what the player experiences
 2. Read the wiki page. Match every line of its walkthrough with a stage of the script.
 3. Write `quests/<name-in-lowercase-with-dashes>.json`. Use `quests/better-part-of-valor.json` as the example for a quest, `quests/cait-sith.json` for a mission.
 4. Add missing spots to `quests/places.json`.
-5. If you added a spot, run `tools/build_roads.py` for its zone (see the top of that file; a new zone needs its name in `NAMES`).
+5. If you added a spot, run `tools/build_roads.py` for its zone (see the top of that file; a new zone goes in `DRAWN`, to get lines to draw).
 6. Add new people, monsters and items named in your texts to `TERMS` in `questcompass/wiki.py`, if they have a wiki page.
 7. Run the checks below and fix what they find.
 8. Report.
@@ -93,7 +93,7 @@ In the tests you may only change the counts in `test_story_order` (missions, que
 - The script is missing, or a stage in the wiki is not in it.
 - `build_roads.py` prints that it can't reach a spot, or you would need a `JOINS`, `WALLS`, `avoid` or `hints` entry.
 - A zone with several maps or floors, or one the player can enter at several places.
-- You would have to change anything other than: the quest file, `places.json`, `roads.json` and `walks.json` (by the tool), `TERMS`, `NAMES`, and the counts named above.
+- You would have to change anything other than: the quest file, `places.json`, `roads.json` and `walks.json` (by the tool), `TERMS`, `DRAWN`, and the counts named above.
 
 Don't commit. Leave `bg-wiki/`, `spawns.json` and `travel.json` alone: their tools make them.
 

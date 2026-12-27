@@ -6,7 +6,7 @@ navigation meshes LandSandBoat uses.
   cd FOLDER; git checkout HEAD -- 'North_Gustaberg_[[]S].nav' ...     (or everything, 610 MB)
   python3 -I tools/build_roads.py FOLDER [zone number ...]
 
-It covers every zone in NAMES, or only the zones given; the others keep what they have. The meshes
+It covers every zone in NAMES, or only the zones given; the others keep what they have. Lines are made for DRAWN only. The meshes
 (GPL-2.0) stay out of this repository. They are Recast/Detour tile sets: convex polygons with links to their neighbours.
 In them the axes are x, height (up) and minus north; the game counts height downwards.
 
@@ -25,6 +25,7 @@ from multiprocessing import Pool
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+WORKERS = 8             # zones at a time; a large one can take over 1 GB of memory
 NONE, DISABLED, LEDGE = 0xFFFFFFFF, 0x10, 1.05      # no link; polygon switched off; higher than this is a drop
 STRETCH = 1.2           # a route may be this much longer than the shortest one
 DETOUR = 1.08           # how wide the search for lines to join is
@@ -32,6 +33,7 @@ DETOUR = 1.08           # how wide the search for lines to join is
 FIELD, TOWN = (60, 60, 6), (12, 14, 1)
 SNAP = 12               # a target on a loose bit of ground belongs to the main ground when that is this near
 SEAM = 1.7              # parts of a mesh this near each other touch in the game
+SHIP_ENDS = ("from", "at", "z"), ("to", "to_at", "to_z")
 TOWN_SIZE = 700         # a zone smaller than this counts as a town
 # What the meshes lack: (from, to, one way?), as x, north, height down.
 JOINS = {
@@ -48,11 +50,44 @@ WALLS = {
         [(75, 77), (119, 84), (165, 82), (175, 26), (175, -77), (144, -154), (144, -218), (206, -307), (239, -410), (280, -471), (295, -532), (308, -589)],   # the river
         [(27, 205), (27, 115)],                                                                         # the locked gate at H-7
         [(247, -90), (211, -143)], [(-188, 294), (-188, 192)], [(-27, -133), (16, -179), (96, -261), (126, -287)], [(-611, -384), (-611, -499)]]}
-NAMES = {               # file names of the zones; the add-on's zone names with _ for spaces and without '
-    80: "Southern_San_dOria_[S]", 81: "East_Ronfaure_[S]", 82: "Jugner_Forest_[S]", 83: "Vunkerl_Inlet_[S]", 84: "Batallia_Downs_[S]",
-    85: "La_Vaule_[S]", 87: "Bastok_Markets_[S]", 88: "North_Gustaberg_[S]", 89: "Grauberg_[S]", 90: "Pashhow_Marshlands_[S]",
-    91: "Rolanberry_Fields_[S]", 98: "Sauromugue_Champaign_[S]", 104: "Jugner_Forest", 105: "Batallia_Downs", 110: "Rolanberry_Fields",
-    120: "Sauromugue_Champaign", 137: "Xarcabard_[S]", 175: "The_Eldieme_Necropolis_[S]", 230: "Southern_San_dOria", 237: "Metalworks", 244: "Upper_Jeuno"}
+NAMES = {               # file names of the zones; the add-on's zone names with _ for spaces and without ', but for a few
+    2: "Carpenters_Landing", 4: "Bibiki_Bay", 5: "Uleguerand_Range", 6: "Bearclaw_Pinnacle", 7: "Attohwa_Chasm", 8: "Boneyard_Gully", 9: "PsoXja",
+    10: "The_Shrouded_Maw", 11: "Oldton_Movalpolos", 12: "Newton_Movalpolos", 13: "Mine_Shaft_2716", 16: "Promyvion-Holla", 17: "Spire_of_Holla",
+    18: "Promyvion-Dem", 19: "Spire_of_Dem", 20: "Promyvion-Mea", 21: "Spire_of_Mea", 22: "Promyvion-Vahzl", 23: "Spire_of_Vahzl", 24: "Lufaise_Meadows",
+    25: "Misareaux_Coast", 26: "Tavnazian_Safehold", 27: "Phomiuna_Aqueducts", 28: "Sacrarium", 29: "Riverne-Site_B01", 30: "Riverne-Site_A01",
+    32: "Sealions_Den", 33: "AlTaieu", 34: "Grand_Palace_of_HuXzoi", 35: "The_Garden_of_RuHmet", 37: "Temenos", 48: "Al_Zahbi",
+    50: "Aht_Urhgan_Whitegate", 51: "Wajaom_Woodlands", 52: "Bhaflau_Thickets", 53: "Nashmau", 54: "Arrapago_Reef", 57: "Talacca_Cove",
+    61: "Mount_Zhayolm", 62: "Halvung", 64: "Navukgo_Execution_Chamber", 65: "Mamook", 67: "Jade_Sepulcher", 68: "Aydeewa_Subterrane",
+    72: "Alzadaal_Undersea_Ruins", 78: "Hazhalm_Testing_Grounds", 79: "Caedarva_Mire", 80: "Southern_San_dOria_[S]", 81: "East_Ronfaure_[S]",
+    82: "Jugner_Forest_[S]", 83: "Vunkerl_Inlet_[S]", 84: "Batallia_Downs_[S]", 85: "La_Vaule_[S]", 87: "Bastok_Markets_[S]", 88: "North_Gustaberg_[S]",
+    89: "Grauberg_[S]", 90: "Pashhow_Marshlands_[S]", 91: "Rolanberry_Fields_[S]", 92: "Beadeaux_[S]", 94: "Windurst_Waters_[S]",
+    95: "West_Sarutabaruta_[S]", 96: "Fort_Karugo-Narugo_[S]", 97: "Meriphataud_Mountains_[S]", 98: "Sauromugue_Champaign_[S]", 99: "Castle_Oztroja_[S]",
+    100: "West_Ronfaure", 101: "East_Ronfaure", 102: "La_Theine_Plateau", 103: "Valkurm_Dunes", 104: "Jugner_Forest", 105: "Batallia_Downs",
+    106: "North_Gustaberg", 107: "South_Gustaberg", 108: "Konschtat_Highlands", 109: "Pashhow_Marshlands", 110: "Rolanberry_Fields",
+    111: "Beaucedine_Glacier", 112: "Xarcabard", 113: "Cape_Teriggan", 114: "Eastern_Altepa_Desert", 115: "West_Sarutabaruta", 116: "East_Sarutabaruta",
+    117: "Tahrongi_Canyon", 118: "Buburimu_Peninsula", 119: "Meriphataud_Mountains", 120: "Sauromugue_Champaign", 121: "The_Sanctuary_of_ZiTah",
+    122: "RoMaeve", 123: "Yuhtunga_Jungle", 124: "Yhoator_Jungle", 125: "Western_Altepa_Desert", 126: "Qufim_Island", 127: "Behemoths_Dominion",
+    128: "Valley_of_Sorrows", 130: "RuAun_Gardens", 136: "Beaucedine_Glacier_[S]", 137: "Xarcabard_[S]", 138: "Castle_Zvahl_Baileys_[S]",
+    139: "Horlais_Peak", 140: "Ghelsba_Outpost", 141: "Fort_Ghelsba", 142: "Yughott_Grotto", 143: "Palborough_Mines", 144: "Waughroon_Shrine",
+    145: "Giddeus", 146: "Balgas_Dais", 147: "Beadeaux", 148: "Qulun_Dome", 149: "Davoi", 150: "Monastic_Cavern", 151: "Castle_Oztroja",
+    152: "Altar_Room", 153: "The_Boyahda_Tree", 154: "Dragons_Aery", 155: "Castle_Zvahl_Keep_[S]", 156: "Throne_Room_[S]", 158: "Upper_Delkfutts_Tower",
+    159: "Temple_of_Uggalepih", 160: "Den_of_Rancor", 161: "Castle_Zvahl_Baileys", 162: "Castle_Zvahl_Keep", 163: "Sacrificial_Chamber",
+    164: "Garlaige_Citadel_[S]", 165: "Throne_Room", 166: "Ranguemont_Pass", 167: "Bostaunieux_Oubliette", 168: "Chamber_of_Oracles",
+    169: "Toraimarai_Canal", 170: "Full_Moon_Fountain", 171: "Crawlers_Nest_[S]", 172: "Zeruhn_Mines", 173: "Korroloka_Tunnel", 174: "Kuftal_Tunnel",
+    175: "The_Eldieme_Necropolis_[S]", 176: "Sea_Serpent_Grotto", 177: "VeLugannon_Palace", 178: "The_Shrine_of_RuAvitau", 180: "LaLoff_Amphitheater",
+    181: "The_Celestial_Nexus", 184: "Lower_Delkfutts_Tower", 190: "King_Ranperres_Tomb", 191: "Dangruf_Wadi", 192: "Inner_Horutoto_Ruins",
+    193: "Ordelles_Caves", 194: "Outer_Horutoto_Ruins", 195: "The_Eldieme_Necropolis", 196: "Gusgen_Mines", 197: "Crawlers_Nest",
+    198: "Maze_of_Shakhrami", 200: "Garlaige_Citadel", 201: "Cloister_of_Gales", 202: "Cloister_of_Storms", 203: "Cloister_of_Frost", 204: "FeiYin",
+    205: "Ifrits_Cauldron", 206: "QuBia_Arena", 207: "Cloister_of_Flames", 208: "Quicksand_Caves", 209: "Cloister_of_Tremors", 211: "Cloister_of_Tides",
+    212: "Gustav_Tunnel", 213: "Labyrinth_of_Onzozo", 230: "Southern_San_dOria", 231: "Northern_San_dOria", 232: "Port_San_dOria",
+    233: "Chateau_dOraguille", 234: "Bastok_Mines", 235: "Bastok_Markets", 236: "Port_Bastok", 237: "Metalworks", 238: "Windurst_Waters",
+    239: "Windurst_Walls", 240: "Port_Windurst", 241: "Windurst_Woods", 243: "RuLude_Gardens", 244: "Upper_Jeuno", 245: "Lower_Jeuno", 246: "Port_Jeuno",
+    247: "Rabao", 248: "Selbina", 249: "Mhaura", 250: "Kazham", 251: "Hall_of_the_Gods", 252: "Norg", 256: "Western_Adoulin", 257: "Eastern_Adoulin",
+    258: "Rala_Waterways", 260: "Yahse_Hunting_Grounds", 261: "Ceizak_Battlegrounds", 262: "Foret_de_Hennetiel", 263: "Yorcia_Weald",
+    265: "Morimar_Basalt_Fields", 266: "Marjami_Ravine", 267: "Kamihr_Drifts", 268: "Sih_Gates", 269: "Moh_Gates", 270: "Cirdas_Caverns",
+    272: "Dho_Gates", 273: "Woh_Gates", 274: "Outer_RaKaznar", 276: "RaKaznar_Inner_Court", 281: "Leafallia"}
+# The zones that get lines to draw too. The others only get distances: lines for all would be several MB.
+DRAWN = {80, 81, 82, 83, 84, 85, 87, 88, 89, 90, 91, 98, 104, 105, 110, 120, 137, 175, 230, 237, 244}
 
 
 def cross(o, a, b):
@@ -356,23 +391,23 @@ class Network:
 
 
 def targets(zone, places, travel):
-    """{name: position} of everything the guide can send you to in this zone."""
+    """{name: position} of everything the guide can send you to in this zone, with the height where it is known."""
     out = {name: spot["world"] for name, spot in places["zones"].get(str(zone), {}).get("spots", {}).items()}
-    out |= {f"to {line[3]}, {line[1]}": line[1:3] for line in travel["lines"] if line[0] == zone and [zone, line[3]] not in places["avoid"]}
-    out |= {point["id"]: point["at"] for point in travel["points"] if point["zone"] == zone and point["kind"] in ("home", "guide", "waypoint", "maw", "runic")}
-    out |= {point["id"]: point["at"] for point in travel["points"] if point.get("other") == zone}
-    out |= {desk["name"]: desk["at"] for desk in travel["desks"] if desk["zone"] == zone}
-    out |= {ship["id"]: ship[at] for ship in travel["ships"] for end, at in (("from", "at"), ("to", "to_at")) if ship[end] == zone}
+    out |= {f"to {line[3]}, {line[1]}, {line[2]}": [*line[1:3], line[6]] for line in travel["lines"] if line[0] == zone and [zone, line[3]] not in places["avoid"]}
+    out |= {point["id"]: [*point["at"], point["z"]] for point in travel["points"]
+            if point["zone"] == zone and point["kind"] in ("home", "guide", "waypoint", "maw", "runic") or point.get("other") == zone}
+    out |= {desk["name"]: [*desk["at"], desk["z"]] for desk in travel["desks"] if desk["zone"] == zone}
+    out |= {ship["id"]: [*ship[at], ship[z]] for ship in travel["ships"] for end, at, z in SHIP_ENDS if ship[end] == zone}
     return out
 
 
 def arrivals(zone, travel):
-    """Every position (x, north) where a trip can put you in this zone, or that it can start walking from."""
-    out = [line[4:6] for line in travel["lines"] if line[3] == zone]
-    out += [point["at"] for point in travel["points"] if zone in (point["zone"], point.get("other"))]
-    out += [ship[at] for ship in travel["ships"] for end, at in (("from", "at"), ("to", "to_at")) if ship[end] == zone]
-    out += [desk["at"] for desk in travel["desks"] if desk["zone"] == zone]
-    return sorted({tuple(at) for at in out})
+    """Every position (x, north, height) where a trip can put you in this zone, or that it can start walking from."""
+    out = [(*line[4:6], line[7]) for line in travel["lines"] if line[3] == zone]
+    out += [(*point["at"], point["z"]) for point in travel["points"] if zone in (point["zone"], point.get("other"))]
+    out += [(*ship[at], ship[z]) for ship in travel["ships"] for end, at, z in SHIP_ENDS if ship[end] == zone]
+    out += [(*desk["at"], desk["z"]) for desk in travel["desks"] if desk["zone"] == zone]
+    return sorted({at[:2]: at for at in out}.values())
 
 
 def measure(paths, shortest, find, starts, wanted, same):
@@ -388,7 +423,7 @@ def measure(paths, shortest, find, starts, wanted, same):
         for name in names:
             way = min((d + shortest[same[name]][p] for d, p in near if p in shortest[same[name]]), default=None)
             row.append(None if way is None else round(way))
-        used.append(start)
+        used.append(start[:2])
         rows.append(row)
     return {"from": used, "to": [wanted[n][:2] for n in names], "yalms": rows}
 
@@ -438,10 +473,7 @@ def build(job):
         if same[name] == len(goals):
             goals[name] = ref, spot
 
-    for loose in {part[ref] for ref, _ in goals.values()} - {main}:
-        for ends in seams(mesh, part, loose, main):
-            joined.append((*ends, False))
-            notes.append(f"joined two parts of the mesh at {[round(v) for v in ends[0][1]]}")
+    joined += [(*ends, False) for ends in seams(mesh, part, {part[ref] for ref, _ in goals.values()})]
 
     paths = Paths(mesh, list(goals.values()), 4 if grid > 20 else 2, joined)
     shortest = [paths.distances(goal) for goal in paths.goals]
@@ -450,6 +482,9 @@ def build(job):
         if lost:
             notes.append(f"{name}: no way from {lost} of the {len(goals) - 1} others")
     walks = measure(paths, shortest, find, starts, wanted, same)
+    if zone not in DRAWN:
+        notes.insert(0, f"{file.stem}: {len(goals)} targets, {time.time() - began:.0f} s")
+        return zone, None, walks, notes
     network = Network(paths, shortest, reach)
     starts, seen = [], set()
     for point, at in enumerate(paths.points):
@@ -471,22 +506,34 @@ def build(job):
     return zone, {"roads": lines} | ({"drops": drops} if drops else {}) | ({"walls": WALLS[zone]} if zone in WALLS else {}), walks, notes
 
 
-def seams(mesh, part, one, other):
-    """Places where two parts of a mesh touch, 25 yalms or more from each other: [(end on one, end on other), ...]."""
-    corners, found, out = defaultdict(list), [], []
+def seams(mesh, part, wanted):
+    """Places where two parts of a mesh touch, for the same two parts 25 yalms or more from each other: [(end on one, end on other), ...].
+    Only parts that are wanted, or lie between those."""
+    if len(wanted) < 2:
+        return []
+    corners, found, out = defaultdict(list), [], defaultdict(list)
     for ref in part:
-        if part[ref] == other:
-            for c in mesh.polygons[ref]:
-                corners[c[0] // 4, c[1] // 4].append((ref, c))
-    for ref in part:
-        if part[ref] == one:
-            for c in mesh.polygons[ref]:
-                near = (end for i in (-1, 0, 1) for j in (-1, 0, 1) for end in corners.get((c[0] // 4 + i, c[1] // 4 + j), ()))
-                found += [(math.dist(c, end[1]), (ref, c), end) for end in near if math.dist(c, end[1]) <= SEAM and not mesh.shut(ref, end[0])]
+        for c in mesh.polygons[ref]:
+            corners[c[0] // 4, c[1] // 4].append((ref, c))
+    for (i, j), ends in corners.items():
+        around = [end for a in (-1, 0, 1) for b in (-1, 0, 1) for end in corners.get((i + a, j + b), ())]
+        for ref, c in ends:
+            for other, d in around:
+                if part[ref] < part[other] and math.dist(c, d) <= SEAM and not mesh.shut(ref, other):
+                    found.append((math.dist(c, d), (ref, c), (other, d)))
     for _, a, b in sorted(found):
-        if all(math.dist(a[1], other[1]) >= 25 for other, _ in out):
-            out.append((a, b))
-    return out
+        spots = out[part[a[0]], part[b[0]]]
+        if all(math.dist(a[1], other[1]) >= 25 for other, _ in spots):
+            spots.append((a, b))
+    while True:         # leave out dead ends
+        beside = defaultdict(set)
+        for a, b in out:
+            beside[a].add(b)
+            beside[b].add(a)
+        dead = {p for p, others in beside.items() if len(others) < 2} - wanted
+        if not dead:
+            return [ends for spots in out.values() for ends in spots]
+        out = {pair: spots for pair, spots in out.items() if not dead & set(pair)}
 
 
 def main(folder, *only):
@@ -494,9 +541,12 @@ def main(folder, *only):
     files = [ROOT / "quests" / name for name in ("roads.json", "walks.json")]
     kept = [json.loads(file.read_text(encoding="utf8"))["zones"] if file.exists() else {} for file in files]
     jobs = [(int(z), Path(folder) / f"{NAMES[int(z)]}.nav", targets(int(z), places, travel), arrivals(int(z), travel)) for z in only or NAMES]
-    with Pool() as pool:
+    jobs.sort(key=lambda job: -job[1].stat().st_size)       # the slowest first
+    with Pool(WORKERS) as pool:
         for zone, roads, walks, notes in pool.imap_unordered(build, jobs):
-            kept[0][str(zone)], kept[1][str(zone)] = roads, walks
+            kept[1][str(zone)] = walks
+            if roads:
+                kept[0][str(zone)] = roads
             print("\n  ".join(notes), flush=True)
     source = "Made by tools/build_roads.py from the navigation meshes of LandSandBoat, a server emulator (LandSandBoat/xiNavmeshes, GPL-2.0). "
     about = ("Per zone: lines of [x, north, height down]; drops go one way only, walls can't be crossed. Not checked in the game.",
