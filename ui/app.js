@@ -23,19 +23,19 @@ let links = {}, routes = {}, known = null;
 window.setLinks = (list, places) => {
   links = list;
   routes = places;
-  const names = Object.keys(list).sort((a, b) => b.length - a.length).map(n => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  known = new RegExp(`(?<![\\w'])(${names.join("|")})(?!\\w| \\[S\\])`, "g");
+  const names = Object.keys(list).sort((a, b) => b.length - a.length).map(n => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace("\\[S\\]", "(?:\\[S\\]|\\(S\\))"));
+  known = new RegExp(`(?<![\\w'])(${names.join("|")})(?!\\w| \\[S\\]| \\(S\\))`, "g");
 };
-function anchor(text, address) {
+function anchor(text, address, name = text) {
   const a = make("a", text);
   a.href = address;
-  if (!Object.hasOwn(routes, text)) {
+  if (!Object.hasOwn(routes, name)) {
     a.title = "Open on BG Wiki";
     return a;
   }
   a.title = "Route or BG Wiki";
   a.setAttribute("aria-haspopup", "true");
-  a.onclick = event => { event.preventDefault(); openMenu(a, text, address); };
+  a.onclick = event => { event.preventDefault(); openMenu(a, name, address); };
   return a;
 }
 function openMenu(link, name, address) {
@@ -56,7 +56,8 @@ function openMenu(link, name, address) {
   menu.firstChild.focus();
 }
 function linked(text) {
-  return known ? text.split(known).map((piece, i) => i % 2 ? anchor(piece, links[piece]) : piece) : [text];
+  const link = piece => { const name = piece.replace("(S)", "[S]"); return anchor(piece, links[name], name); };     // the wiki writes (S)
+  return known ? text.split(known).map((piece, i) => i % 2 ? link(piece) : piece) : [text];
 }
 function write(id, text) {
   part(id, text, () => $(id).replaceChildren(...linked(text)));
@@ -70,11 +71,16 @@ function drawText(v) {
   part("quote", v.quote, () => {
     const q = v.quote;
     if (!q) return;
-    const words = make("blockquote"), credit = make("figcaption"), page = make("a", q.page), licence = make("a", q.licence.name);
-    words.append(...linked(q.text));
+    const words = make("blockquote"), credit = make("figcaption"), page = make("a", q.page), licence = make(q.licence.url ? "a" : "span", q.licence.name);
+    words.append(...q.text.split("\n").map(line => {
+      const row = make("div"), depth = line.match(/^\u2003*/)[0].length;
+      row.append(...linked(line.slice(depth)));
+      if (line[depth] === "•") { row.style.paddingLeft = `${depth * 1.2 + 0.8}em`; row.style.textIndent = "-0.8em"; }
+      return row;
+    }));
     page.href = q.url;
-    licence.href = q.licence.url;
-    credit.append("From BG Wiki: ", page, ", ", licence, q.changed ? `. Changed: ${q.changed}` : ". Not changed.");
+    if (q.licence.url) licence.href = q.licence.url;
+    credit.append("From BG Wiki: ", page, ", ", licence, q.changed ? `. Changed: ${q.changed}.` : ". Not changed.");
     $("quote").replaceChildren(words, credit);
   });
   $("trip").hidden = !v.destination;

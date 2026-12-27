@@ -12,6 +12,7 @@ A live quest guide for Final Fantasy XI on Linux, in a window you can dock besid
 - Only counts on teleporters you have. Most are read from the game: home points, survival guides, waypoints, Cavernous Maws, teleport spells and rings, Unity, warp runes and airship passes. Runic Portals, Campaign Arbiters, outposts and some Unity places are read when you open their menu once. Your own marks under My teleporters count first. When an unmarked one would be much faster, it asks if you have it.
 - Warns when the zone you are in has a teleporter you can claim and don't have yet, and marks it on the map: home points, survival guides, waypoints, telepoints, Runic Portals and, from the past, Cavernous Maws.
 - Links quests, zones, people and items to their BG Wiki pages, which open in your browser. Click a place, or something with a known place, to choose between that page and a route: the ways to get there, then the walk on the map.
+- Shows each step in its own words or in BG Wiki's: choose under Step text in the menu. The wiki's text is not in this repository yet; `tools/build_wiki.py` makes it from the Chronicle add-on, if you have that.
 - Adapts to its size: one column when narrow, steps and travel beside the map when wide. It remembers its size.
 
 ## Needs
@@ -57,7 +58,7 @@ The add-on writes `position.json` (up to 5 times a second, only on changes) and 
 The maps are game images and are not included.
 
 ## Credits
-Quest and mission event numbers, character positions, teleporters and zone lines come from [LandSandBoat](https://github.com/LandSandBoat/server) (GPL-3.0). Walking routes are computed from its navigation meshes, [xiNavmeshes](https://github.com/LandSandBoat/xiNavmeshes) (GPL-2.0), which are not included. The layout of the unlock packet is documented in [XiPackets](https://github.com/atom0s/XiPackets). How the Campaign, Runic Portal and Unity menus list what is open comes from [Superwarp](https://github.com/AkadenTK/superwarp). Final Fantasy XI belongs to Square Enix, which is not involved in this project.
+Quest and mission event numbers, character positions, teleporters and zone lines come from [LandSandBoat](https://github.com/LandSandBoat/server) (GPL-3.0). Walking routes are computed from its navigation meshes, [xiNavmeshes](https://github.com/LandSandBoat/xiNavmeshes) (GPL-2.0), which are not included. The layout of the unlock packet is documented in [XiPackets](https://github.com/atom0s/XiPackets). How the Campaign, Runic Portal and Unity menus list what is open comes from [Superwarp](https://github.com/AkadenTK/superwarp). Text from [BG Wiki](https://www.bg-wiki.com/ffxi/) stays under its own Creative Commons licence (attribution, noncommercial, share alike), see `bg-wiki/README.md`; it is taken from [Chronicle](https://github.com/jintawk/ffxi-chronicle)'s copy. Final Fantasy XI belongs to Square Enix, which is not involved in this project.
 
 ## Project notes
 `AGENTS.md` (rules), `TASKS.md` (to do), `DECISIONS.md` (choices), `HANDOFF.md` (where work stopped).

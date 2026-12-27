@@ -25,8 +25,6 @@ def links(names):
 
 
 def texts(folder):
-    """(licence, {quest id: its file}) of the texts copied from BG Wiki. None without the licence's address: they can't be shown without it."""
+    """(licence, {quest id: its file}) of the texts copied from BG Wiki."""
     licence = json.loads((Path(folder) / "licence.json").read_text(encoding="utf8"))
-    if not licence["url"].startswith(LICENCE):
-        return licence, {}
     return licence, {f.stem: json.loads(f.read_text(encoding="utf8")) for f in Path(folder).glob("*.json") if f.name != "licence.json"}

@@ -12,11 +12,13 @@
 6. Check the walking routes in-game (the owner): do they follow paths you can really walk, first in North Gustaberg [S], and in the Eldieme Necropolis [S] through the middle hole at G-9?
 7. Check the claim warning in-game (the owner): in a zone with an unclaimed survival guide or home point, is the orange diamond in the right place, and does the warning go away after claiming, at once or only after a zone change?
 8. Check the regions in-game (the owner): is each place under the region the route names, in the menus of survival guides, home points and outposts?
+9. BG Wiki's text: ask the owner for the licence link at the foot of a BG Wiki page. Put it in `bg-wiki/licence.json`, take the two lines about `bg-wiki` out of `.git/info/exclude`, correct the "not in this repository yet" lines in `README.md` and `bg-wiki/README.md`, and commit the 17 files.
 
 ## Active Bugs / Blockers
 - None known.
 
 ## Recently Completed
+- [2026-12-27] A choice between our step text and BG Wiki's exact words, for all 17 quests and missions. One step has no wiki text (*Storm on the Horizon*, step 1). The files are only on the owner's computer until the licence link is known.
 - [2026-12-27] Routes name every stop ("Survival Guide to Davoi, then Cavernous Maw"), also on the map, and the region to look under in the menu. Regions not checked in the game.
 - [2026-12-27] A warning for teleporters to claim in the current zone, with a mark on the map. Not checked in the game.
 - [2026-12-27] A click on a link offers a route as well as BG Wiki: to every zone, to people and monsters with a known spot, and from the Gnole Claw to the four gnoles that drop it. Gnole spots come from FFXIDB's recorded positions. Not checked in the game.

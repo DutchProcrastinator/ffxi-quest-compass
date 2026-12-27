@@ -9,6 +9,7 @@ Read `HANDOFF.md`, `TASKS.md` and `DECISIONS.md` before exploring or editing.
 - `addon/questcompass/`: the add-on. Read-only towards the game: it never sends anything.
 - `questcompass/gamemaps.py`: the game's map table and map images. `guide.py`: progress and the view; `travel.py`: fastest ways and owned teleporters; no GUI code in either. `app.py`: the window. `demo.py`: made-up trip.
 - `quests/`: one JSON file per quest or mission (`order` is the place in the story), `places.json` (spots, roads, hints, zone lines to avoid) and `travel.json` (teleporters, zone lines; made by `tools/build_travel.py`, don't edit by hand). `roads.json`: lines to walk along, made by `tools/build_roads.py`; run it again after adding a spot.
+- `bg-wiki/`: BG Wiki's words for each step, one file per quest, made by `tools/build_wiki.py` from the add-on Chronicle (don't edit by hand). Not GPL.
 - `ui/`: the page inside the window.
 
 ## Rules

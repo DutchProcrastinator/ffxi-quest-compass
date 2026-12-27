@@ -1,8 +1,8 @@
 """Run: python3 -B -m unittest discover tests   (needs no game files)"""
 import json
 import math
+import subprocess
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 
@@ -374,21 +374,15 @@ class GuideTest(unittest.TestCase):
         self.assertFalse(view(progress([920], completed=True), wording="wiki")["noQuote"])
 
     def test_wiki_files(self):
-        """Text from BG Wiki needs its licence, its page, and one entry for each step."""
-        folder = ROOT / "bg-wiki"
-        files = [f for f in folder.glob("*.json") if f.name != "licence.json"]
-        licence, found = wiki.texts(folder)
-        self.assertEqual(len(found), len(files), "no licence address in licence.json")
+        """Text from BG Wiki has its page and one entry for each step, and is published only with the licence's address."""
+        licence, found = wiki.texts(ROOT / "bg-wiki")
         for name, page in found.items():
             self.assertEqual(len(page["steps"]), len(self.guide.by_id[name]["steps"]), name)
             self.assertTrue(page["page"] and page["taken"] and isinstance(page["changed"], str), name)
-
-    def test_wiki_needs_a_licence(self):
-        with tempfile.TemporaryDirectory() as folder:
-            for address, count in (("", 0), (wiki.LICENCE + "0.0/", 1)):
-                (Path(folder) / "licence.json").write_text(json.dumps({"name": "CC", "url": address}), encoding="utf8")
-                (Path(folder) / "quest.json").write_text("{}", encoding="utf8")
-                self.assertEqual(len(wiki.texts(folder)[1]), count)
+            self.assertNotRegex("".join(page["steps"]), r"[{}\\]|\*\*|\.jpg|\.png", name)
+        if not licence["url"].startswith(wiki.LICENCE):
+            listed = subprocess.run(["git", "ls-files", "bg-wiki/*.json"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+            self.assertLessEqual(set(listed), {"bg-wiki/licence.json"})
 
     def test_one_of_several_places(self):
         maws = self.guide.by_id["cavernous-maws"]["steps"][0]
