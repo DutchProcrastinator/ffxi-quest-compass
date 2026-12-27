@@ -40,6 +40,10 @@
 23. Also say on which page of the teleporter's menu the option is, for example: The Gustaberg Front is on page 2 (asked by the owner). The route now names only the region and the stop.
     - Find out first where the page numbers can come from (the local BG Wiki, LandSandBoat or the game), and if they are the same for every player or change with what is unlocked. If they change, don't show a fixed number.
     - Regions are under `regions` in `quests/travel.json`, made by `tools/build_travel.py`: add the pages there, not by hand. Check them in the game (the owner).
+24. Send a system notification when a new game day starts, if the current quest or mission is waiting for it (asked by the owner).
+    - Only when the player is at a step with such a wait, once per wait, and not for other quests.
+    - The app already works out when the wait ends (`until` in `questcompass/guide.py`). Step 22 may give a more exact time from the game, and step 18 checks which quests really wait.
+    - It should also arrive while the game has the focus or the app's window is hidden.
 
 ## Active Bugs / Blockers
 - None known.
