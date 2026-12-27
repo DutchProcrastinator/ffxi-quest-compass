@@ -4,6 +4,14 @@ A live quest guide for Final Fantasy XI on Linux, in a window you can dock besid
 
 **Status: early.** It knows Wings of the Goddess missions 1 to 10, the first seven Crystal War quests of Bastok, and the teleporters and zone lines of the whole world. The window, the map positions and the add-on were tested without the game; nothing is checked in-game yet.
 
+![The window when wide: quest steps, the walking route on the map, and the ways to the next zone](docs/screenshots/travel.png)
+
+| Narrow, docked beside the game | Where a monster appears |
+|---|---|
+| <img src="docs/screenshots/narrow.png" width="300" alt="The window when narrow: the next step, the map and the quest below each other"> | <img src="docs/screenshots/spawns.png" width="480" alt="Spawn points of Decrepit Gnole on the map of Jugner Forest [S]"> |
+
+The screenshots show the demo. The map in them is a drawing made from this project's own route lines; in the app you see your game's map.
+
 ## What it does
 - Shows your position and direction on the zone's map. It uses your own game's maps, including XIPivot overlays such as Remapster.
 - Ticks off quest steps by itself, from your key items, inventory, quest and mission log and finished cutscenes. You can also tick a step by hand, and undo ticks one step at a time, also the app's own.
@@ -59,7 +67,7 @@ The add-on writes `position.json` (up to 5 times a second, only on changes) and 
 - After you undo a tick the app made by itself, the same key item, item or cutscene doesn't tick that step again. Tick it by hand, or go on: a later step the game confirms ticks it too. A quest the game reports as finished can't be undone.
 
 ## No maps in this repository
-The maps are game images and are not included.
+The maps are game images and are not included, also not in the screenshots.
 
 ## Credits
 Quest and mission event numbers, character positions, spawn points, teleporters and zone lines come from [LandSandBoat](https://github.com/LandSandBoat/server) (GPL-3.0). Walking routes are computed from its navigation meshes, [xiNavmeshes](https://github.com/LandSandBoat/xiNavmeshes) (GPL-2.0), which are not included. The layout of the unlock packet is documented in [XiPackets](https://github.com/atom0s/XiPackets). How the Campaign, Runic Portal and Unity menus list what is open comes from [Superwarp](https://github.com/AkadenTK/superwarp). Text from [BG Wiki](https://www.bg-wiki.com/ffxi/) stays under its own Creative Commons licence (attribution, noncommercial, share alike), see `bg-wiki/README.md`; it is taken from [Chronicle](https://github.com/jintawk/ffxi-chronicle)'s copy. Final Fantasy XI belongs to Square Enix, which is not involved in this project.
