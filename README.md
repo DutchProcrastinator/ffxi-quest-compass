@@ -32,11 +32,11 @@ The screenshots show the demo. The maps in them are Final Fantasy XI's, © Squar
 - Python 3, PyGObject, GTK 4, libadwaita, WebKitGTK 6.0 and Pillow. On Fedora: `sudo dnf install python3-gobject gtk4 libadwaita webkitgtk6.0 python3-pillow`
 
 ## Install
-Download [quest-compass.tar.gz](https://github.com/DutchProcrastinator/quest-compass/releases/latest/download/quest-compass.tar.gz) from the [latest release](https://github.com/DutchProcrastinator/quest-compass/releases/latest). It is built again after every push to `main`. Unpack it where it can stay, because the app runs from that folder, and install it:
+Download [quest-compass.zip](https://github.com/DutchProcrastinator/quest-compass/releases/latest/download/quest-compass.zip) from the [latest release](https://github.com/DutchProcrastinator/quest-compass/releases/latest). It is built again after every push to `main`. Unpack it where it can stay, because the app runs from that folder, and install it:
 
 ```bash
 mkdir -p ~/.local/opt
-tar xzf ~/Downloads/quest-compass.tar.gz -C ~/.local/opt
+unzip ~/Downloads/quest-compass.zip -d ~/.local/opt
 ~/.local/opt/quest-compass/install.sh /path/to/prefix/drive_c
 ```
 To update, delete the folder `~/.local/opt/quest-compass` and do the same again with the new download; your settings and progress are kept elsewhere. `VERSION` in the folder says which one you have.

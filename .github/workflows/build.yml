@@ -36,7 +36,7 @@ jobs:
       - name: Try the package
         run: |
           T=$(mktemp -d); mkdir -p "$T/drive_c/Windower4/addons"
-          tar xzf dist/quest-compass.tar.gz -C "$T"
+          unzip -q dist/quest-compass.zip -d "$T"
           HOME=$T XDG_CONFIG_HOME=$T/config XDG_DATA_HOME=$T/share "$T/quest-compass/install.sh" "$T/drive_c"
           test -s "$T/drive_c/Windower4/addons/questcompass/questcompass.lua"
           "$T/quest-compass/quest-compass" --help
@@ -69,7 +69,7 @@ jobs:
           cat > notes.md <<NOTES
           Built by itself from the last commit on main ($GITHUB_SHA). Early: not everything was checked in the game.
 
-          Download \`quest-compass.tar.gz\`, unpack it where it can stay, and run \`./install.sh /path/to/prefix/drive_c\` in it. What you need is in the [README](https://github.com/$GH_REPO#needs).
+          Download \`quest-compass.zip\`, unpack it where it can stay, and run \`./install.sh /path/to/prefix/drive_c\` in it. What you need is in the [README](https://github.com/$GH_REPO#needs).
           NOTES
           if gh release view latest > /dev/null 2>&1; then
             gh api -X PATCH "repos/$GH_REPO/git/refs/tags/latest" -f sha="$GITHUB_SHA" -F force=true > /dev/null
