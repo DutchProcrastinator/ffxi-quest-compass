@@ -28,7 +28,7 @@
 20. Check Rhapsodies in-game (the owner): choose your current Rhapsodies mission under Show. Is it the one the game says, and does the app move on to the next one when it is finished? Does the way to Escha and Reisenjima go through the portals?
 
 - Look at the sidebar (the owner): are the expansions and the two icons where you want them, and is the slim bar worth its 56 pixels in a narrow, docked window?
-- For later, asked by the owner: a search field in the sidebar that completes what you type, for zones, monsters, people and more. The names that already have a route or a spawn map are in `Guide.routes` and `Guide.spawns`.
+- Try the search in the game (the owner): search a monster or NPC you know. Are the dots in the right places, does Route lead there, and in a dungeon, is it the right map? Items are not in the search: which monster drops what is in the emulator's data, if wanted.
 
 - Check the saved maps (the owner): play in a few zones, close the game and disconnect its drive, then start the app. Do you see the last zone's map and the saved-maps notice?
 
@@ -47,6 +47,7 @@ Only when nothing is left above: no open steps, tests in the game included, and 
 - [2026-12-27] The app icon shows in the app menu, also when an old icon cache used to hide it. GTK finds it; not looked at in the desktop itself.
 - [2026-12-27] First start in the app instead of `install.sh`: finds the game, copies or updates the add-on, adds the menu entry, shows how to load it. Clicked through in a hidden window with a stand-in for Windower, not in the game.
 - [2026-12-27] Rhapsodies of Vana'diel, missions 1-1 to 2-40, 58 files written by Gemini Neon Low and read through, and routes through the portals to Escha and Reisenjima. Not checked in the game.
+- [2026-12-27] A search field for zones, monsters, NPCs and quests, with a map and a route. Looked at in demo mode at 330, 900, 1250 and 1500 pixels.
 - [2026-12-27] A sidebar to choose the expansion, with icons for the teleports route and My teleporters. Looked at in demo mode at 330, 900, 1250 and 1500 pixels.
 - [2026-12-27] The teleports route no longer stays on "Planning the route…" when the last place was never saved: it starts at any home point or survival guide, and plans again after a login. Tested in a hidden window with the real game files, logged out; the login was made up.
 - [2026-12-27] The fastest missing teleports route can be planned after logging out, from the character's last place. Tested in a hidden window with made-up game files, not in the game.

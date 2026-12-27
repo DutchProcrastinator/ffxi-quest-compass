@@ -17,7 +17,7 @@ a:focus-visible{outline:2px solid var(--me);outline-offset:2px;border-radius:2px
 #notice{padding:9px 16px;background:#4a3417;color:#ffe3b0}
 #shell{flex:1;min-height:0;display:flex}
 #side{flex:none;width:56px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:8px 6px;overflow-y:auto;border-right:1px solid var(--line)}
-#games,#apps{display:flex;flex-direction:column;gap:4px}
+#top,#games,#apps{display:flex;flex-direction:column;gap:4px}
 #side button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:4px 0;border-color:transparent;background:none;color:var(--mute)}
 #side button:hover{color:var(--ink);background:var(--panel)}
 #side [aria-current]{color:var(--ink);background:var(--raise);box-shadow:inset 3px 0 var(--go)}
@@ -47,10 +47,16 @@ main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;overflow
 #menu>*{display:block;width:100%;padding:7px 10px;border:0;border-radius:5px;text-align:left;text-decoration:none;color:inherit;background:none}
 #menu>:hover,#menu>:focus-visible{background:var(--line)}
 #spawns{width:min(680px,calc(100vw - 24px),calc(100vh - 190px));min-width:min(290px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 16px);padding:14px 16px;color:var(--ink);background:var(--panel);border:1px solid var(--mute);border-radius:10px}
-#spawns::backdrop{background:#000a}
+#spawns::backdrop,#find::backdrop{background:#000a}
 #spawntext{margin:4px 0 10px;color:var(--mute)}
 #spawnmap{display:block;width:100%;aspect-ratio:1;margin-bottom:12px;background:#0e1114}
 #spawndots circle{r:calc(4px*var(--scale,1));fill:#d9341c;fill-opacity:.85;stroke:#fff;stroke-width:calc(1.2px*var(--scale,1))}
+#find{width:min(560px,calc(100vw - 24px));margin-top:min(9vh,80px);padding:10px;color:var(--ink);background:var(--panel);border:1px solid var(--mute);border-radius:10px}
+#findtext{width:100%;padding:9px 12px;font-size:16px}
+#findrows{list-style:none;margin:8px 0 0;padding:0;max-height:min(60vh,520px);overflow-y:auto}
+#findrows li{padding:7px 12px;border-radius:6px}#findrows [aria-selected=true]{background:var(--raise);box-shadow:inset 3px 0 var(--go)}
+#findrows b,#findrows small{display:block}#findrows b{font-weight:600}#findrows small{color:var(--mute);font-size:13px}
+#findnone{margin:10px 12px 4px;color:var(--mute)}#findnone:empty{display:none}
 #spawnme path{fill:#1668c7;stroke:#fff;stroke-width:1.8;stroke-linejoin:round}
 #spawns .row{align-items:center}#spawnwiki{padding:5px 6px}#spawnclose{margin-left:auto}
 #tip{position:fixed;margin:0;width:max-content;max-width:min(320px,calc(100vw - 16px));padding:9px 12px;color:var(--ink);background:var(--raise);border:1px solid var(--mute);border-radius:8px;box-shadow:0 6px 20px #0008;font-size:13.5px;pointer-events:none}
@@ -128,6 +134,7 @@ main:has(#travel:not([hidden])){grid-template:"quest todo todo" auto "quest map 
 /* Room for the expansions' names. The tools stay icons, side by side. */
 @media(min-width:1400px){
 #side{width:212px;padding:12px 10px}#games button{justify-content:flex-start;padding:7px 12px;text-align:left}
+#side #gofind{justify-content:flex-start;min-height:36px;margin-bottom:8px;padding:4px 10px;background:var(--raise);border-color:var(--line)}
 #side .short{display:none}#side .long{display:block}#side b,#side small{display:block}#side b{font-weight:600}#side small{color:var(--mute);font-size:12.5px}
 #apps{flex-direction:row}#apps button{width:44px}#apps [aria-current]{box-shadow:inset 0 -3px var(--go)}}
 @media(prefers-reduced-motion:reduce){.ping{animation:none;r:12px;opacity:.7}#me{transition:none}}

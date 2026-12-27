@@ -4,7 +4,10 @@
 <p id="notice" role="status" hidden></p>
 <div id="shell">
 <nav id="side" aria-label="Expansions and tools">
+<div id="top">
+<button id="gofind" title="Search (Ctrl+F)" aria-label="Search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="long">Search</span></button>
 <div id="games"></div>
+</div>
 <div id="apps">
 <button id="gotour" title="Fastest missing teleports route" aria-label="Fastest missing teleports route"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><path d="M8.5 18.5H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5" transform="translate(0 .5)"/></svg></button>
 <button id="goports" title="My teleporters" aria-label="My teleporters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 17.5 9 12 21.5 6.5 9ZM6.5 9h11M12 2.5 10 9l2 12.5L14 9Z"/></svg></button>
@@ -47,9 +50,15 @@
 <div id="tourrest"></div>
 </section>
 </div>
+<dialog id="find" aria-label="Search">
+<input id="findtext" type="text" role="combobox" aria-label="Zone, monster, NPC or quest" aria-expanded="false" aria-controls="findrows" aria-autocomplete="list" placeholder="Zone, monster, NPC or quest" autocomplete="off" spellcheck="false">
+<ul id="findrows" role="listbox" aria-label="Found"></ul>
+<p id="findnone" role="status"></p>
+</dialog>
 <dialog id="spawns" aria-labelledby="spawnhead">
 <h2 id="spawnhead"></h2><p id="spawntext"></p>
 <label class="field" id="spawnpick">Zone<select id="spawnzone"></select></label>
+<label class="field" id="spawnfloorpick">Map<select id="spawnfloor"></select></label>
 <svg id="spawnmap" viewBox="0 0 512 512" role="img"><image id="spawnimg" width="512" height="512"/><g id="spawndots"></g>
 <g id="spawnme"><path d="M0-9 6 7 0 3.3-6 7Z"/></g></svg>
 <p id="spawnnomap" hidden>No map of this zone.</p>

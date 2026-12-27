@@ -45,45 +45,121 @@ function anchor(text, address, name = text) {
   a.onclick = event => { event.preventDefault(); openMenu(a, name, address); };
   return a;
 }
-// A map of every place where a monster appears.
+// The window with a map: every place where a monster appears, or what the player searched for.
 let hunt = null;
 function openSpawns(name, address) {
   const places = spawns[name];
-  $("spawnhead").textContent = name;
-  $("spawnwiki").href = address;
-  $("spawnpick").hidden = places.length < 2;
-  $("spawnzone").replaceChildren(...places.map((p, i) => { const o = make("option", p.zoneName); o.value = i; return o; }));
+  const draw = number => {
+    const place = places[number], [low, high] = place.level;
+    drawSpawns({...place, map: 0, text: `${place.zoneName}, level ${low === high ? low : `${low} to ${high}`}. ${place.dots.length} spawn points, most at ${place.squares.join(", ")}. Not checked in the game.`,
+      send: place.route && {destination: place.route}});
+  };
   // Start with the zone you are in.
-  drawSpawns(name, Math.max(0, places.findIndex(p => p.zone === view?.zone)));
-  $("spawns").showModal();
-  markSpawns();
+  const first = Math.max(0, places.findIndex(p => p.zone === view?.zone));
+  options("spawnzone", places.map((p, i) => [p.zoneName, i]), first, draw);
+  options("spawnfloor", [], 0);
+  startSpawns(name, address);
+  draw(first);
 }
-function drawSpawns(name, number) {
-  const place = hunt = spawns[name][number], [low, high] = place.level;
-  $("spawnzone").value = number;
-  $("spawnzone").onchange = event => { drawSpawns(name, Number(event.target.value)); markSpawns(); };
-  $("spawntext").textContent = `${place.zoneName}, level ${low === high ? low : `${low} to ${high}`}. ${place.dots.length} spawn points, most at ${place.squares.join(", ")}. Not checked in the game.`;
-  $("spawnmap").setAttribute("aria-label", `Map of ${place.zoneName} with ${place.dots.length} spawn points`);
-  $("spawnmap").style.display = "";
-  $("spawnnomap").hidden = true;
-  $("spawnimg").setAttribute("href", `map/${place.zone}-0.png`);
+// Something from the search. The app sends one zone at a time.
+window.showPlace = found => {
+  const draw = number => {
+    const m = found.maps[number];
+    drawSpawns({...m, zone: found.zone, zoneName: found.zones.find(([id]) => id === found.zone)[1], to: m.route?.label,
+      send: m.route && {go: m.route.to, ...page && {page: ""}}});
+  };
+  options("spawnzone", found.zones.map(([id, name]) => [name, id]), found.zone, zone => send({look: [found.kind, found.name, zone]}));
+  // Start with the map you are on.
+  const first = Math.max(0, found.maps.findIndex(m => view?.zone === found.zone && m.map === view.map));
+  options("spawnfloor", found.maps.map((m, i) => [m.title, i]), first, draw);
+  startSpawns(found.name, found.wiki);
+  draw(first);
+};
+function options(id, rows, value, change) {
+  $(`${id.replace("zone", "")}pick`).hidden = rows.length < 2;
+  $(id).replaceChildren(...rows.map(([text, v]) => { const o = make("option", text); o.value = v; return o; }));
+  $(id).value = value;
+  $(id).onchange = event => change(Number(event.target.value));
+}
+function startSpawns(name, address) {
+  $("spawnhead").textContent = name;
+  $("spawnwiki").hidden = !address;
+  if (address) $("spawnwiki").href = address;
+  if (!$("spawns").open) $("spawns").showModal();
+}
+function drawSpawns(place) {
+  hunt = place;
+  $("spawntext").textContent = place.text;
+  $("spawnmap").setAttribute("aria-label", `Map of ${place.zoneName}` + (place.dots.length ? ` with ${place.dots.length} places` : ""));
+  $("spawnmap").style.display = place.map === null ? "none" : "";
+  $("spawnnomap").hidden = place.map !== null;
+  $("spawnimg").removeAttribute("href");      // so a missing image is noticed again
+  if (place.map !== null) $("spawnimg").setAttribute("href", `map/${place.zone}-${place.map}.png`);
   $("spawndots").replaceChildren(...place.dots.map(([x, y]) => {
     const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
     dot.setAttribute("cx", x);
     dot.setAttribute("cy", y);
     return dot;
   }));
-  $("spawnroute").hidden = !place.route;
+  $("spawnroute").hidden = !place.send;
   $("spawnroute").textContent = `Route to ${place.to}`;
-  $("spawnroute").onclick = () => { $("spawns").close(); send({destination: place.route}); document.querySelector("main").scrollTop = 0; };
+  $("spawnroute").onclick = () => { $("spawns").close(); send(place.send); document.querySelector("main").scrollTop = 0; };
+  markSpawns();
 }
 // Dots and your arrow keep their size on screen. The arrow follows you while the map is open.
 function markSpawns() {
   if (!$("spawns").open) return;
-  const scale = 512 / ($("spawnmap").clientWidth || 512), me = view?.zone === hunt.zone && view.me;
+  const scale = 512 / ($("spawnmap").clientWidth || 512), me = view?.zone === hunt.zone && view.map === hunt.map && view.me;
   $("spawndots").style.setProperty("--scale", scale);
   $("spawnme").style.display = me ? "" : "none";
   if (me) $("spawnme").setAttribute("transform", `translate(${me.at.join(" ")}) rotate(${me.turn}) scale(${scale})`);
+}
+
+// The search: the app sends the names that fit what was typed so far.
+let rows = [], at = 0, shown = null, eager = false;      // shown: the text the rows belong to; eager: Enter came before they did
+function openFind() {
+  if (document.querySelector("dialog[open]")) return;
+  $("find").showModal();
+  $("findtext").select();
+  ask();
+}
+function ask() {
+  eager = false;
+  send({search: $("findtext").value});
+}
+window.showFound = (text, found) => {
+  if (text !== $("findtext").value) return;     // more was typed meanwhile
+  rows = found;
+  shown = text;
+  $("findrows").replaceChildren(...rows.map((r, i) => {
+    const row = make("li");
+    row.id = `found${i}`;
+    row.setAttribute("role", "option");
+    row.append(make("b", r.name), make("small", r.note));
+    row.onclick = () => choose(i);
+    row.onmousemove = () => { if (at !== i) mark(i); };
+    return row;
+  }));
+  $("findrows").hidden = !rows.length;
+  $("findtext").setAttribute("aria-expanded", rows.length > 0);
+  $("findnone").textContent = rows.length ? "" : text.trim() ? "Nothing found." : "Type a part of a name.";
+  mark(0);
+  $("findrows").scrollTop = 0;
+  if (eager) choose(0);
+};
+function mark(number) {
+  at = number;
+  [...$("findrows").children].forEach((row, i) => row.setAttribute("aria-selected", i === at));
+  if (rows.length) $("findtext").setAttribute("aria-activedescendant", `found${at}`);
+  else $("findtext").removeAttribute("aria-activedescendant");
+}
+function choose(number) {
+  const r = rows[number];
+  if (!r) return;
+  $("find").close();
+  if (r.kind !== "quest") return send({look: [r.kind, r.key, null]});
+  send({quest: r.key, ...page && {page: ""}});
+  document.querySelector("main").scrollTop = 0;
 }
 function openMenu(link, name, address) {
   const menu = $("menu"), wiki = make("a", "Open BG Wiki");
@@ -533,4 +609,27 @@ window.onresize = () => { if (view) zoom(view); markSpawns(); };
 $("spawnclose").onclick = $("spawnwiki").onclick = () => $("spawns").close();
 $("spawns").onclick = event => { if (event.target === $("spawns")) $("spawns").close(); };      // a click beside it
 $("spawnimg").onerror = () => { $("spawnmap").style.display = "none"; $("spawnnomap").hidden = false; };
+$("gofind").onclick = openFind;
+$("findtext").oninput = ask;
+$("findtext").onkeydown = event => {
+  const step = {ArrowDown: 1, ArrowUp: -1}[event.key];
+  if (event.isComposing || !step && event.key !== "Enter") return;
+  event.preventDefault();
+  if (step && rows.length) {
+    mark((at + step + rows.length) % rows.length);
+    $("findrows").children[at].scrollIntoView({block: "nearest"});
+  }
+  if (event.key === "Enter") {
+    if (shown === $("findtext").value) choose(at);
+    else eager = true;
+  }
+};
+$("find").onclick = event => { if (event.target === $("find")) $("find").close(); };
+document.addEventListener("keydown", event => {
+  const typing = event.target.matches?.("input, select");
+  if (event.ctrlKey && event.key.toLowerCase() === "f" || event.key === "/" && !typing && !event.ctrlKey && !event.altKey) {
+    event.preventDefault();
+    openFind();
+  }
+});
 send({ready: true});

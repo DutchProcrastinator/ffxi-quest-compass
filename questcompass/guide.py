@@ -9,6 +9,7 @@ from pathlib import Path
 
 from .collect import Collector
 from .gamemaps import cell_name, to_map
+from .search import Search
 from .travel import CLAIM, KINDS, UNSURE, WARP, Travel
 from .wiki import links, texts, url
 
@@ -197,7 +198,7 @@ class Guide:
         self.known = {}         # place in a zone with more maps -> its map
         self.ways.length = lambda zone, start, goal: self.roads[zone].length(start, goal) if zone in self.roads else None
         files = sorted(Path(folder).glob("*.json"))
-        self.quests = [json.loads(f.read_text(encoding="utf8")) | {"id": f.stem} for f in files if f.name not in ("places.json", "roads.json", "spawns.json", "travel.json", "walks.json")]
+        self.quests = [json.loads(f.read_text(encoding="utf8")) | {"id": f.stem} for f in files if f.name not in ("places.json", "roads.json", "search.json", "spawns.json", "travel.json", "walks.json")]
         self.quests.sort(key=lambda q: q["order"])
         self.by_id = {q["id"]: q for q in self.quests}
         # A mission's numbers run up to the next one's: those of Rhapsodies have gaps.
@@ -209,6 +210,7 @@ class Guide:
         self.links = links([*names.values(), *(q["name"] for q in self.quests if "page" not in q)])
         self.routes = self.destinations(places["sources"])
         self.spawns = self.spawn_maps(json.loads((Path(folder) / "spawns.json").read_text(encoding="utf8")))
+        self.search = Search(folder, self)
         self.licence, self.wiki = texts(Path(folder).parent / "bg-wiki")
 
     def name(self, zone):
@@ -481,7 +483,7 @@ class Guide:
         return out
 
     def spot(self, zone, name):
-        return self.places.get(str(zone), {}).get("spots", {}).get(name) or self.claim_spot(zone, name)
+        return self.places.get(str(zone), {}).get("spots", {}).get(name) or self.claim_spot(zone, name) or (self.search.spot(zone, name) if name and ":" in name else None)
 
     def goal(self, step, zone, position, progress, marks):
         """(zone, spot name) of a step. With more places to choose from: this zone, or else the quickest to reach."""

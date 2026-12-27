@@ -303,6 +303,16 @@ class Window(Adw.ApplicationWindow):
             self.ready, self.last, self.page_shown = True, None, None
             routes = {name: [self.guide.destination_label(*to) for to in found] for name, found in self.guide.routes.items()}
             self.web.evaluate_javascript(f"setLinks({json.dumps(self.guide.links)}, {json.dumps(routes)}, {json.dumps(self.guide.spawns)})", -1, None, None, None, None)
+        if "search" in message and self.maps:       # needs nothing from the rest of the page
+            text = str(message["search"])
+            self.call("showFound", text, self.guide.search.find(text, self.place and self.place[0]))
+            return
+        if "look" in message and self.maps:
+            kind, name, zone = message["look"]
+            found = self.guide.search.show(kind, name, zone, self.place and self.place[0])
+            if found:
+                self.call("showPlace", found)
+            return
         if "option" in message:
             self.option = str(message["option"])
         if "destination" in message and self.maps:
@@ -312,6 +322,10 @@ class Window(Adw.ApplicationWindow):
                 self.keep()
             self.destination = self.guide.routes[name][number] if name in self.guide.routes else None
             self.option, self.number = None, None
+        if "go" in message and self.maps:           # a place from the search
+            zone, name = message["go"]
+            if zone in self.guide.ways.by_zone and (name is None or self.guide.search.spot(zone, name)):
+                self.destination, self.option, self.number = (zone, name), None, None
         if "claim" in message and self.maps:
             zone, name = message["claim"]
             self.destination = (zone, name) if self.guide.claim_spot(zone, name) else None
@@ -344,6 +358,10 @@ class Window(Adw.ApplicationWindow):
             if not self.is_demo:
                 save(STATE, self.state)
         self.tick()
+
+    def call(self, function, *values):
+        """Runs a function of the page."""
+        self.web.evaluate_javascript(f"{function}({', '.join(map(json.dumps, values))})", -1, None, None, None, None)
 
     def mark(self, changes):
         """Remember which teleporters the player has. None goes back to what the game says."""
