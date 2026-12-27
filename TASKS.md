@@ -37,6 +37,9 @@
 22. Check if the game can report its own day and time, so the app shows how long you have to wait for a new game day (asked by the owner). The app already shows that wait, but works it out from the PC's clock (`until` in `questcompass/guide.py`), never compared with the game's: step 18.
     - Look first at `windower.ffxi.get_info()`, which the add-on already calls in `position()`: Windower should give `time` (minutes into the game day) and `day` there. From memory, not checked.
     - If it does: write it to the add-on's output, count down from it, and keep the PC's clock for when the game is not running. Raise `_addon.version`.
+23. Also say on which page of the teleporter's menu the option is, for example: The Gustaberg Front is on page 2 (asked by the owner). The route now names only the region and the stop.
+    - Find out first where the page numbers can come from (the local BG Wiki, LandSandBoat or the game), and if they are the same for every player or change with what is unlocked. If they change, don't show a fixed number.
+    - Regions are under `regions` in `quests/travel.json`, made by `tools/build_travel.py`: add the pages there, not by hand. Check them in the game (the owner).
 
 ## Active Bugs / Blockers
 - None known.
