@@ -168,10 +168,10 @@ class Travel:
         return out
 
     def claimable(self, zone, progress, marks):
-        """Teleporters in this zone the player can claim and surely doesn't have. Maws: only from the past, where that always works."""
+        """Teleporters in this zone, or anywhere when it is None, that the player can claim and surely doesn't have. Maws: only from the past, where that always works."""
         owned, held, out = self.owned(progress, marks), progress.get("key_items"), []
         for p in self.points.values():
-            if p["zone"] != zone or p["kind"] not in CLAIM:
+            if zone not in (None, p["zone"]) or p["kind"] not in CLAIM:
                 continue
             if p["kind"] == "spell":            # only the crystal is claimed here, not the spell
                 missing = "key" in p and held is not None and p["key"] not in held and marks.get(p["own"]) is not True

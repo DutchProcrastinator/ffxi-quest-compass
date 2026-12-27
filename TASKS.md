@@ -23,10 +23,13 @@
 17. Check the new missions in-game (the owner), above all where the sources are thin: see "Not certain in the quest data" in `HANDOFF.md`.
 18. Check the waits in-game (the owner): does the time until the next game day match the game's clock, and do the 11 marked quests and missions really wait? Missions 2, 4 and 8 say "wait until the next game day" if nothing happens, but neither source names a wait, so they have no mark: do they wait?
 
+- Check the fastest missing teleports route in-game (the owner): menu, Fastest missing teleports route, Start. Is the list what you miss, does it go on to the next stop after claiming (else press "I have it"), and is the order sensible? Say which stops you couldn't get into.
+
 ## Active Bugs / Blockers
 - None known.
 
 ## Recently Completed
+- [2026-12-27] The fastest missing teleports route, with a choice of kinds and stops to skip. Looked at in demo mode at 330, 480 and 1500 pixels. Not checked in the game.
 - [2026-12-27] Waits for a new game day: a warning at the step with the time left, a line in the quest before it, and a mark in the Show list, for 11 quests and missions. None of them needs a real day; the app can show that too. Not checked in the game.
 - [2026-12-27] All 54 Wings of the Goddess missions, Bastok quests 8 to 13 and four *Her Memories* quests, 54 files written by Gemini Neon Low (`docs/adding-quests.md`) and read through. Not checked in the game.
 - [2026-12-27] Fixed: finding the current quest took ever longer with more quests in the story, 300 ms per update with 71 of them.

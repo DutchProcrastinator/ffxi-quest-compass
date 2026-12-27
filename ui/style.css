@@ -28,6 +28,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto}
 #legend{color:var(--mute);font-size:13px;margin-bottom:10px}#legend:empty{display:none}
 #finished{margin-bottom:10px;padding:8px 12px;border-left:3px solid var(--ok);background:var(--panel)}
 #trip{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;margin-bottom:10px;padding:6px 12px;border-left:3px solid var(--me);background:var(--panel)}
+#tripname{flex:1 1 220px;min-width:0}#tripname p{color:var(--mute)}#trip button{padding:3px 9px;font-size:13px}
 #claims{margin-top:10px;padding:8px 12px;border-left:3px solid var(--claim);background:var(--panel);max-height:26vh;overflow-y:auto}
 #claims h2{font:600 14.5px/1.45 var(--ui);color:var(--claim)}#claims ul{list-style:none;margin:0;padding:0}
 #claims li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between;padding:4px 0;color:var(--mute)}
@@ -83,12 +84,22 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto}
 .choice{display:inline-flex;gap:4px;flex:none}.choice button{padding:3px 9px;font-size:13px}
 .choice button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#10241a;font-weight:600}
 .choice button:last-child[aria-pressed=true]{background:var(--mute);border-color:var(--mute);color:var(--bg)}
-#ports{flex:1;min-height:0;overflow-y:auto;padding:14px 16px;background:var(--panel)}
-#ports>*{max-width:720px;margin-inline:auto}
-#portsbar{display:flex;gap:12px;align-items:center}#portsnote,#ports details p{color:var(--mute);margin-block:8px}
+.page{flex:1;min-height:0;overflow-y:auto;padding:14px 16px;background:var(--panel)}
+.page>*{max-width:720px;margin-inline:auto}
+.bar{display:flex;gap:12px;align-items:center}.note,#ports details p,#tourrest p{color:var(--mute);margin-block:8px}
 .field{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:8px}
 .field>*{min-width:0;width:100%}input{font:inherit;color:inherit;background:var(--raise);border:1px solid var(--line);border-radius:6px;padding:5px 11px}
 input:focus-visible,summary:focus-visible{outline:2px solid var(--me);outline-offset:2px}
+#portstour{display:block;margin-bottom:12px}
+#tour input{width:auto;margin:3px 0 0}
+#tourkinds{margin-block:12px;padding:8px 12px;border:1px solid var(--line);border-radius:6px}#tourkinds legend{padding:0 6px;color:var(--mute)}
+#tourkinds label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:5px 0}#tourkinds b{font-weight:600}
+#tour small{display:block;color:var(--mute);font-size:12.5px}
+#toursum{margin-bottom:10px;font-weight:600}
+#tour ol,#tour ul{margin-block:14px;padding:0;list-style:none;counter-reset:stop}
+#tour li{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}#tour li>span{flex:1;min-width:0}
+#tour ol li::before{counter-increment:stop;content:counter(stop);min-width:1.8em;color:var(--mute);font-variant-numeric:tabular-nums}
+#tour li button{padding:3px 9px;font-size:13px}
 #groups details{border-top:1px solid var(--line)}
 #groups summary{display:flex;justify-content:space-between;gap:10px;padding:11px 2px;cursor:default}
 #groups summary::before{content:"›";color:var(--mute);flex:none;width:10px;transition:transform .15s}#groups details[open] summary::before{transform:rotate(90deg)}

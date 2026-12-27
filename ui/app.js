@@ -158,7 +158,7 @@ function drawText(v) {
     credit.append("From BG Wiki: ", page, ", ", licence, q.changed ? `. Changed: ${q.changed}.` : ". Not changed.");
     $("quote").replaceChildren(words, credit);
   });
-  $("trip").hidden = !v.destination;
+  drawTrip(v);
   part("name", [v.label, v.quest], () => $("name").replaceChildren(`${v.label}: `, anchor(v.quest, v.wiki)));
   $("about").textContent = v.about;
   $("finished").hidden = !v.finished;
@@ -188,6 +188,21 @@ function drawText(v) {
   })));
   $("undo").hidden = !v.undo;
   $("tick").disabled = v.current >= v.steps.length;
+}
+
+// The bar above the target, while a route the player asked for replaces the quest's.
+function drawTrip(v) {
+  const t = v.tour && !v.tour.aside ? v.tour : null;
+  $("trip").hidden = !v.destination && !t;
+  part("trip", [t, Boolean(v.tour)], () => {
+    $("tripname").replaceChildren(...t ? [make("b", "Fastest missing teleports route"), make("span", ` ${t.text}`), make("p", t.next)] : ["Your own route"]);
+    $("triphave").hidden = !t?.mark;
+    $("tripskip").hidden = !t?.id;
+    $("triplist").hidden = !t;
+    $("tripback").textContent = v.tour && !t ? "Back to the teleports route" : "Back to the quest";
+    $("triphave").onclick = () => send({marks: {[t.own]: true}});
+    $("tripskip").onclick = () => send({tour: {skip: t.id}});
+  });
 }
 
 // Teleporters in this zone the player does not have yet.
@@ -242,7 +257,7 @@ function drawTravel(v) {
     if (!t.options.length) nodes.push(make("p", "No route known from here yet."));
     if (t.warp) {
       const warp = make("div", undefined, "ask"), set = make("button", "Set it");
-      set.onclick = () => { send({ports: true}); };
+      set.onclick = () => { send({page: "ports"}); };
       warp.append(make("span", t.warp), set);
       nodes.push(warp);
     }
@@ -272,7 +287,7 @@ function drawTravel(v) {
       nodes.push(list);
     }
     const mine = make("button", "My teleporters");
-    mine.onclick = () => send({ports: true});
+    mine.onclick = () => send({page: "ports"});
     nodes.push(mine);
     $("travel").replaceChildren(...nodes);
     if (helped) $("travel").querySelector(`[data-key="${CSS.escape(helped)}"]`)?.focus();
@@ -296,10 +311,11 @@ function choice(id, have, name, marked = true) {
 
 let ports = null;
 const opened = new Set();
-window.openPorts = on => {
-  $("ports").hidden = !on;
-  document.querySelector("main").hidden = on;
-  if (on) $("portsback").focus();
+window.openPage = page => {
+  $("ports").hidden = page !== "ports";
+  $("tour").hidden = page !== "tour";
+  document.querySelector("main").hidden = Boolean(page);
+  if (page) $(`${page}back`).focus();
   else if (view) { jump(); zoom(view); }
 };
 window.showPorts = list => { ports = list; drawPorts(); };
@@ -341,6 +357,53 @@ function drawPorts() {
   if (!$("groups").children.length) $("groups").replaceChildren(make("p", "Nothing found."));
   if (focused) document.querySelector(`#groups [data-key="${CSS.escape(focused)}"]`)?.focus();
 }
+
+// The page of the fastest missing teleports route.
+window.showTour = t => {
+  const focused = document.activeElement?.dataset?.key;
+  part("tourkinds", t.kinds, () => {
+    $("tourkinds").replaceChildren($("tourkinds").querySelector("legend"), ...t.kinds.map(k => {
+      const label = make("label"), box = make("input"), words = make("span");
+      box.type = "checkbox";
+      box.checked = k.on;
+      box.dataset.key = `kind ${k.kind}`;
+      box.onchange = () => send({tour: {kind: k.kind, value: box.checked}});
+      words.append(make("b", k.name), ` ${k.missing} missing${k.unknown ? `, ${k.unknown} not read from the game yet` : ""}`, make("small", k.how));
+      label.append(box, words);
+      return label;
+    }));
+  });
+  const chosen = t.kinds.filter(k => k.on), unread = chosen.some(k => k.unknown);
+  $("toursum").textContent = !chosen.length ? "Choose at least one kind." : t.busy ? "Planning the route…"
+    : t.rows.length ? `${t.rows.length} ${t.rows.length > 1 ? "stops" : "stop"}, about ${t.total} of travel.`
+    : t.lost.length || t.skipped.length ? "No stops left with a known way." : unread ? "Nothing known to be missing yet. Change zones once, so the game sends your teleporters." : "You have all of these.";
+  $("tourstart").textContent = t.on ? "Stop this route" : "Start";
+  $("tourstart").disabled = !t.on && !t.rows.length;
+  $("tourstart").onclick = () => { send({tour: {on: !t.on}}); if (!t.on) send({page: ""}); };
+  $("touragain").disabled = t.busy || !t.rows.length;
+  const line = (r, action, text, message) => {
+    const row = make("li"), name = make("span", r.name), button = make("button", text);
+    name.append(make("small", r.time ? `${r.kind}, ${r.time}` : r.kind));
+    button.dataset.key = `${action} ${r.id}`;
+    button.setAttribute("aria-label", `${text}: ${r.kind}, ${r.name}`);
+    button.onclick = () => send({tour: message});
+    row.append(name, button);
+    return row;
+  };
+  part("tourrows", t.rows, () => $("tourrows").replaceChildren(...t.rows.map(r => line(r, "skip", "Skip", {skip: r.id}))));
+  part("tourrest", [t.lost, t.skipped], () => {
+    const box = (rows, head, note, action, text, message) => {
+      if (!rows.length) return [];
+      const list = make("ul");
+      list.append(...rows.map(r => line(r, action, text, message(r))));
+      return [make("h3", `${head} (${rows.length})`), make("p", note), list];
+    };
+    $("tourrest").replaceChildren(
+      ...box(t.lost, "No known way", "The app knows no way there with the teleporters you have. It tries again after each one you claim.", "skip", "Skip", r => ({skip: r.id})),
+      ...box(t.skipped, "Skipped", "Not in the route until you put them back.", "unskip", "Put back", r => ({unskip: [r.id]})));
+  });
+  if (focused) $("tour").querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus();
+};
 
 function drawMap(v) {
   const hasMap = Boolean(v.image);
@@ -432,7 +495,9 @@ $("menu").onkeydown = event => {
   const next = {ArrowDown: "nextElementSibling", ArrowUp: "previousElementSibling"}[event.key];
   if (next) { event.preventDefault(); document.activeElement[next]?.focus(); }
 };
-$("portsback").onclick = () => send({ports: false});
+$("portsback").onclick = $("tourback").onclick = () => send({page: ""});
+$("portstour").onclick = $("triplist").onclick = () => send({page: "tour"});
+$("touragain").onclick = () => send({tour: {again: true}});
 $("warp").onchange = event => send({marks: {warp: event.target.value || null}});
 $("filter").oninput = drawPorts;
 window.onresize = () => { if (view) zoom(view); markSpawns(); };

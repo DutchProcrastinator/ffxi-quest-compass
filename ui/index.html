@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="style.css"></head><body>
 <p id="notice" role="status" hidden></p>
 <main>
-<section id="todo"><p id="finished" role="status" hidden></p><div id="trip" hidden><span>Your own route</span><button id="tripback">Back to the quest</button></div><h1 id="head"></h1><div id="wait" hidden><b></b><span></span></div><p id="text"></p><figure id="quote" hidden></figure><p id="noquote" hidden>No BG Wiki text for this step. This is Quest Compass's own.</p><p id="bring"></p><div id="claims" role="status" hidden></div></section>
+<section id="todo"><p id="finished" role="status" hidden></p><div id="trip" hidden><div id="tripname"></div><div class="row"><button id="triphave">I have it</button><button id="tripskip">Skip</button><button id="triplist">All stops</button><button id="tripback"></button></div></div><h1 id="head"></h1><div id="wait" hidden><b></b><span></span></div><p id="text"></p><figure id="quote" hidden></figure><p id="noquote" hidden>No BG Wiki text for this step. This is Quest Compass's own.</p><p id="bring"></p><div id="claims" role="status" hidden></div></section>
 <section id="map">
 <svg id="svg" viewBox="0 0 512 512" role="img">
 <image id="img" width="512" height="512"/>
@@ -21,12 +21,22 @@
 <section id="quest"><label class="field">Show<select id="pick"></select></label><p id="legend"></p><h2 id="name"></h2><p id="about"></p><p id="needs" hidden></p><p id="ahead" hidden></p><ol id="steps"></ol>
 <div class="row"><button id="undo">Undo tick</button><button id="tick">Tick this step</button></div></section>
 </main>
-<section id="ports" hidden aria-labelledby="portshead">
-<div id="portsbar"><button id="portsback">Back</button><h1 id="portshead">My teleporters</h1></div>
-<p id="portsnote"></p>
+<section id="ports" class="page" hidden aria-labelledby="portshead">
+<div class="bar"><button id="portsback">Back</button><h1 id="portshead">My teleporters</h1></div>
+<p id="portsnote" class="note"></p>
+<button id="portstour">Fastest missing teleports route</button>
 <label class="field">Warp takes me to<select id="warp"></select></label>
 <label class="field">Search<input id="filter" type="search" placeholder="Place or teleporter"></label>
 <div id="groups"></div>
+</section>
+<section id="tour" class="page" hidden aria-labelledby="tourhead">
+<div class="bar"><button id="tourback">Back</button><h1 id="tourhead">Fastest missing teleports route</h1></div>
+<p class="note">The quickest order to claim the teleporters you don't have yet. What you claim on the way counts as a way to travel for the stops after it.</p>
+<fieldset id="tourkinds"><legend>Claim these</legend></fieldset>
+<div id="toursum" role="status"></div>
+<div class="row"><button id="tourstart"></button><button id="touragain">Plan again from here</button></div>
+<ol id="tourrows"></ol>
+<div id="tourrest"></div>
 </section>
 <dialog id="spawns" aria-labelledby="spawnhead">
 <h2 id="spawnhead"></h2><p id="spawntext"></p>

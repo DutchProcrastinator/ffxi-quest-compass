@@ -7,6 +7,7 @@ import time
 from collections import Counter
 from pathlib import Path
 
+from .collect import Collector
 from .gamemaps import cell_name, to_map
 from .travel import CLAIM, KINDS, UNSURE, WARP, Travel
 from .wiki import links, texts, url
@@ -26,16 +27,26 @@ def until(day, now):
     return f"{minutes // 60} h {minutes % 60} min" if minutes >= 60 else f"{minutes} min"
 
 
+def duration(seconds):
+    minutes = max(1, round(seconds / 60))
+    return f"{minutes // 60} h {minutes % 60} min" if minutes >= 60 else f"{minutes} min"
+
+
 def has_bit(quests, log, bit):
     """True or False, or None while the game has not sent this quest log."""
     flags = quests.get(str(log))
     return None if flags is None else bool(int(flags[bit // 8 * 2:bit // 8 * 2 + 2], 16) >> bit % 8 & 1)
 
 
+# Where the current mission of a series stands in its log: first byte, and what the game adds to the number.
+SERIES = {128: (24, 0),         # Wings of the Goddess
+          65535: (28, 108)}     # Rhapsodies of Vana'diel; 0 in the log means not started, so below every mission
+
+
 def current_mission(quests, log):
-    """Number of the current Wings of the Goddess mission, counted from 0, or None while unknown."""
-    flags = quests.get(str(log))
-    return None if flags is None else int.from_bytes(bytes.fromhex(flags)[24:28], "little")
+    """Number of the current mission of the series in this log, or None while unknown."""
+    flags, (at, more) = quests.get(str(log)), SERIES[log]
+    return None if flags is None else int.from_bytes(bytes.fromhex(flags)[at:at + 4], "little") - more
 
 
 def crossing(a, b, c, d):
@@ -178,13 +189,20 @@ class Guide:
         self.roads = {int(zone): Roads(**lines) for zone, lines in roads.items()}
         self.ways.reaches = self.reaches
         self.floor = lambda zone, x, north, height: None        # which map a position is on; the app sets it
+        self.collector = Collector(self.ways)
         self.known = {}         # place in a zone with more maps -> its map
         self.ways.length = lambda zone, start, goal: self.roads[zone].length(start, goal) if zone in self.roads else None
         files = sorted(Path(folder).glob("*.json"))
         self.quests = [json.loads(f.read_text(encoding="utf8")) | {"id": f.stem} for f in files if f.name not in ("places.json", "roads.json", "spawns.json", "travel.json", "walks.json")]
         self.quests.sort(key=lambda q: q["order"])
         self.by_id = {q["id"]: q for q in self.quests}
-        self.links = links([*names.values(), *(q["name"] for q in self.quests)])
+        # A mission's numbers run up to the next one's: those of Rhapsodies have gaps.
+        for log in SERIES:
+            series = [q for q in self.quests if "mission" in q and q["current"]["log"] == log]
+            for quest, later in itertools.zip_longest(series, series[1:]):
+                quest["next"] = later["mission"] if later else quest["mission"] + 1
+        # Missions with a page of their own name are left out: "Sin" or "Banished" would link ordinary words.
+        self.links = links([*names.values(), *(q["name"] for q in self.quests if "page" not in q)])
         self.routes = self.destinations(places["sources"])
         self.spawns = self.spawn_maps(json.loads((Path(folder) / "spawns.json").read_text(encoding="utf8")))
         self.licence, self.wiki = texts(Path(folder).parent / "bg-wiki")
@@ -232,13 +250,14 @@ class Guide:
         """True or False, or None while the game has not sent this log."""
         if "mission" in quest:
             number = current_mission(logs, quest["current"]["log"])
-            return None if number is None else number == quest["mission"]
+            return None if number is None else quest["mission"] <= number < quest["next"]
         return has_bit(logs, **quest["current"])
 
     def completed(self, quest, progress):
         logs = progress.get("quests", {})
         number = current_mission(logs, quest["current"]["log"]) if "mission" in quest else None
-        return has_bit(logs, **quest["completed"]) is True or number is not None and number > quest["mission"]
+        # Rhapsodies has no list of finished missions, only the current one.
+        return "completed" in quest and has_bit(logs, **quest["completed"]) is True or number is not None and number >= quest["next"]
 
     def passed(self, quest, progress, known=None):
         """Completed, or not needed any more: another nation's quest did the job, or a later one is under way.
@@ -257,6 +276,13 @@ class Guide:
         """The first quest or mission in the story that is still to do; the last one when all are done."""
         known = {}
         return next((q for q in self.quests if not self.passed(q, progress, known)), self.quests[-1])
+
+    def following(self, quest, progress):
+        """The next Rhapsodies mission to do, after one the player chose. None for the rest: there the story decides."""
+        if quest["current"]["log"] != 65535:
+            return None
+        series = [q for q in self.quests if q["current"]["log"] == 65535 and q["order"] > quest["order"]]
+        return next((q for q in series if not self.completed(q, progress)), None)
 
     def _met(self, quest, test, progress, events):
         logs, held = progress.get("quests", {}), progress.get("key_items", [])
@@ -356,6 +382,33 @@ class Guide:
             out.append({"id": p["own"], "name": self.claim_name(p), "how": CLAIM[p["kind"]], "at": spot["at"] if spot and spot["map"] == shown else None, "mark": p["kind"] != "spell",
                         "to": [zone, p["id"]] if spot else None, "going": bool(destination) and tuple(destination) == (zone, p["id"])})
         return out
+
+    # Collecting missing teleporters
+
+    def tour_page(self, choice, stops, plan, progress, marks):
+        """The page of the fastest missing teleports route. stops: all that are missing, of every kind. plan: rows and lost, or None while planning."""
+        names = {"spell": "Telepoints"}
+        more = {"maw": " Only from the past.", "waypoint": " You need the geomagnetron first." if self.collector.needs_geomagnetron(progress) else ""}
+        def row(p, seconds=None):
+            return {"id": p["id"], "name": self.ways.title(p), "kind": "Telepoint" if p["kind"] == "spell" else KINDS[p["kind"]][1],
+                    "time": "" if seconds is None else duration(seconds)}
+        rows, lost = plan or ([], [])
+        return {
+            "on": choice["on"], "busy": plan is None, "total": duration(sum(s for _, s in rows)),
+            "kinds": [{"kind": k, "name": names.get(k, KINDS[k][0]), "how": CLAIM[k] + more.get(k, ""), "on": k in choice["kinds"],
+                       "missing": sum(p["kind"] == k for p in stops), "unknown": self.collector.unknown((k,), progress, marks)} for k in CLAIM],
+            "rows": [row(*r) for r in rows], "lost": [row(p) for p in lost],
+            "skipped": [row(p) for p in stops if p["kind"] in choice["kinds"] and p["id"] in choice["skip"]]}
+
+    def tour_stop(self, plan):
+        """What the main page says about the route: the next stop, and what is left."""
+        rows, lost = plan or ([], [])
+        if not rows:
+            text = "Planning the route…" if plan is None else f"No known way to the last {len(lost)}." if lost else "Nothing left to claim, as far as the game has told."
+            return {"text": text, "next": "", "to": None}
+        p = rows[0][0]
+        return {"text": f"{len(rows)} left, about {duration(sum(s for _, s in rows))}", "next": f"Next: {self.claim_name(p)} in {self.name(p['zone'])}. {CLAIM[p['kind']]}",
+                "id": p["id"], "own": p["own"], "mark": p["kind"] != "spell", "to": (p["zone"], p["id"] if self.claim_spot(p["zone"], p["id"]) else None)}
 
     def travel(self, zone, goal, position, spot, progress, marks):
         start = (zone, position.get("x"), position.get("y"))
@@ -494,7 +547,7 @@ class Guide:
             me, cell = None, cell_name(*to_map(maps[floor], position["x"], position["y"]))
 
         out = {
-            "id": quest["id"], "picked": picked in self.by_id, "label": quest["label"], "wiki": url(quest["name"]),
+            "id": quest["id"], "picked": picked in self.by_id, "label": quest["label"], "wiki": url(quest.get("page", quest["name"])),
             "list": [{"id": q["id"], "name": f"{q['label']}: {q['name']}", "done": self.completed(q, progress),
                       "wait": next((s["wait"]["day"] for s in q["steps"] if "wait" in s), "")} for q in self.quests],
             "wait": None if destination else self.wait(quest, current, time.time() if now is None else now), "ahead": self.ahead(quest, current, progress),

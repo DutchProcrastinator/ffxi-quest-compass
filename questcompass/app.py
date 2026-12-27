@@ -3,6 +3,7 @@ import argparse
 import json
 import os
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -14,8 +15,9 @@ from gi.repository import Adw, Gio, GLib, Gtk, WebKit   # noqa: E402
 
 from . import demo   # noqa: E402
 from .gamemaps import ADDON_DATA, GameMaps   # noqa: E402
+from .collect import DEFAULT   # noqa: E402
 from .guide import Guide   # noqa: E402
-from .travel import WARP   # noqa: E402
+from .travel import CLAIM, WARP   # noqa: E402
 from .wiki import BASE, LICENCE   # noqa: E402
 
 APP_ID = "io.github.quest_compass.QuestCompass"
@@ -69,7 +71,8 @@ class Window(Adw.ApplicationWindow):
         self.state = load(STATE)
         self.option, self.number, self.place, self.last = None, None, None, None
         self.floor = None, None     # zone, and which of its maps the player is on
-        self.ports, self.ports_shown = False, None
+        self.page, self.page_shown = "", None       # "ports", "tour" or "" for the main page, and what it showed last
+        self.tour_key, self.tour_plan, self.tour_to = None, None, None      # what the plan was made for; (rows, lost); its next stop
         self.destination = None     # (zone, spot or teleporter) of a route the player asked for
         self.ready = False
         self.running, self.finished = None, None    # the quest under way; the one just finished
@@ -82,6 +85,7 @@ class Window(Adw.ApplicationWindow):
         header = Adw.HeaderBar(title_widget=self.heading)
         menu = Gio.Menu()
         menu.append("My teleporters", "win.teleporters")
+        menu.append("Fastest missing teleports route", "win.tour")
         menu.append("Choose game folder…", "win.folder")
         wording = Gio.Menu()
         wording.append("Quest Compass's own", "win.wording::own")
@@ -91,9 +95,10 @@ class Window(Adw.ApplicationWindow):
         action = Gio.SimpleAction(name="folder")
         action.connect("activate", self.choose_folder)
         self.add_action(action)
-        action = Gio.SimpleAction(name="teleporters")
-        action.connect("activate", lambda *_: self.show_ports(True))
-        self.add_action(action)
+        for name, page in (("teleporters", "ports"), ("tour", "tour")):
+            action = Gio.SimpleAction(name=name)
+            action.connect("activate", lambda *_, page=page: self.show_page(page))
+            self.add_action(action)
 
         now = "wiki" if self.state.get("wording") == "wiki" else "own"
         action = Gio.SimpleAction.new_stateful("wording", GLib.VariantType("s"), GLib.Variant("s", now))
@@ -169,21 +174,26 @@ class Window(Adw.ApplicationWindow):
     def on_message(self, _manager, value):
         message = json.loads(value.to_string())
         if message.get("ready"):
-            self.ready, self.last, self.ports_shown = True, None, None
+            self.ready, self.last, self.page_shown = True, None, None
             routes = {name: [self.guide.destination_label(*to) for to in found] for name, found in self.guide.routes.items()}
             self.web.evaluate_javascript(f"setLinks({json.dumps(self.guide.links)}, {json.dumps(routes)}, {json.dumps(self.guide.spawns)})", -1, None, None, None, None)
         if "option" in message:
             self.option = str(message["option"])
         if "destination" in message and self.maps:
             name, number = message["destination"] or (None, 0)
+            if name is None and not self.destination:       # back from the teleports route, not from a route asked during it
+                self.tour()["on"] = False
+                self.keep()
             self.destination = self.guide.routes[name][number] if name in self.guide.routes else None
             self.option, self.number = None, None
         if "claim" in message and self.maps:
             zone, name = message["claim"]
             self.destination = (zone, name) if self.guide.claim_spot(zone, name) else None
             self.option, self.number = None, None
-        if "ports" in message:
-            self.show_ports(bool(message["ports"]))
+        if "page" in message:
+            self.show_page(message["page"])
+        if "tour" in message and self.maps:
+            self.change_tour(message["tour"])
         if "marks" in message and self.maps:
             self.mark(message["marks"])
         if "map" in message:
@@ -200,6 +210,7 @@ class Window(Adw.ApplicationWindow):
                 save(STATE, self.state)
         if "quest" in message and self.maps:
             self.memory()["quest"] = message["quest"] if message["quest"] in self.guide.by_id else None
+            self.tour()["on"] = False
             self.running, self.finished, self.destination = None, None, None
             if not self.is_demo:
                 save(STATE, self.state)
@@ -217,11 +228,59 @@ class Window(Adw.ApplicationWindow):
         if not self.is_demo:
             save(STATE, self.state)
 
-    def show_ports(self, on):
-        self.ports, self.ports_shown = on, None
+    def show_page(self, page):
+        self.page, self.page_shown = page if page in ("ports", "tour") else "", None
+        if self.page == "tour" and self.maps and not self.tour()["on"]:
+            self.tour_key = None        # from where the player is now
         if self.maps and self.ready:
-            self.web.evaluate_javascript(f"openPorts({json.dumps(on)})", -1, None, None, None, None)
+            self.web.evaluate_javascript(f"openPage({json.dumps(self.page)})", -1, None, None, None, None)
             self.tick()
+
+    def keep(self):
+        if not self.is_demo:
+            save(STATE, self.state)
+
+    # The fastest missing teleports route
+
+    def tour(self):
+        """The player's choices for it, per character."""
+        return self.memory().setdefault("tour", {"on": False, "kinds": list(DEFAULT), "skip": []})
+
+    def change_tour(self, change):
+        choice = self.tour()
+        if "on" in change:
+            choice["on"], self.destination = bool(change["on"]), None
+        if change.get("kind") in CLAIM:
+            choice["kinds"] = [k for k in CLAIM if (change["value"] if k == change["kind"] else k in choice["kinds"])]
+        if change.get("skip") in self.guide.ways.points:
+            choice["skip"] = [*choice["skip"], change["skip"]]
+        if "unskip" in change:
+            choice["skip"] = [i for i in choice["skip"] if i not in change["unskip"]]
+        if "again" in change:
+            self.tour_key = None
+        self.keep()
+
+    def plan_tour(self, position, progress, marks):
+        """Every missing teleporter. Makes a new plan when what is missing, chosen or owned changed; until it is ready the old one goes on."""
+        guide, choice = self.guide, self.tour()
+        missing = guide.collector.missing(CLAIM, progress, marks)
+        stops = [p for p in missing if p["kind"] in choice["kinds"] and p["id"] not in choice["skip"]]
+        have = frozenset(name for name, (state, _) in guide.ways.owned(progress, marks).items() if state)
+        key = getattr(self, "character", None), frozenset(p["id"] for p in stops), have
+        if key != self.tour_key and position.get("zone"):
+            if self.tour_key and self.tour_key[0] == key[0] and self.tour_plan:
+                self.tour_plan = tuple([r for r in part if (r[0] if isinstance(r, tuple) else r)["id"] in key[1]] for part in self.tour_plan)
+            else:
+                self.tour_plan = None
+            self.tour_key = key
+            order = guide.collector.prepare((position["zone"], position.get("x"), position.get("y")), stops, progress, marks)
+
+            def ready(found):
+                if key is self.tour_key:        # else something changed meanwhile, and a newer plan is on its way
+                    self.tour_plan = [(stops[i], seconds) for i, seconds in found[0]], [stops[i] for i in found[1]]
+                    self.tick()
+            threading.Thread(target=lambda: GLib.idle_add(ready, order.best()), daemon=True).start()
+        return missing
 
     def memory(self, character=None):
         """What the game does not keep: finished cutscenes, steps ticked by hand and ticks taken back."""
@@ -239,7 +298,8 @@ class Window(Adw.ApplicationWindow):
         """The quest to show: the player's choice until it is finished, else the next one in the story."""
         guide = self.guide
         if self.running and memory.get("quest") == self.running and guide.completed(guide.by_id[self.running], progress):
-            memory["quest"] = None
+            after = guide.following(guide.by_id[self.running], progress)
+            memory["quest"] = after and after["id"]
         quest = guide.by_id.get(memory.get("quest")) or guide.current(progress)
         if self.running and self.running != quest["id"] and guide.completed(guide.by_id[self.running], progress):
             self.finished = guide.by_id[self.running]
@@ -273,6 +333,12 @@ class Window(Adw.ApplicationWindow):
             position = {"zone": 0}
         if self.destination and not self.guide.to_claim(self.destination, progress, memory.get("marks", {})):
             self.destination, self.option, self.number = None, None, None      # claimed: back to the quest
+        marks, choice = memory.get("marks", {}), self.tour()
+        missing = self.plan_tour(position, progress, marks) if choice["on"] or self.page == "tour" else []
+        stop = self.guide.tour_stop(self.tour_plan) if choice["on"] else None
+        destination = self.destination or stop and stop["to"]
+        if (stop and stop["to"]) != self.tour_to:
+            self.tour_to, self.option, self.number = stop and stop["to"], None, None
         before = self.running
         quest = self.follow(progress, memory)
         self.seen = progress, events
@@ -290,16 +356,20 @@ class Window(Adw.ApplicationWindow):
             floor = self.floor[1]       # between floors, or on ground without a map: stay on the last one
         if (place[0], floor) != self.floor:
             self.floor, self.number = (place[0], floor), None
-        view = self.guide.view(position, progress, events, manual, self.option, self.number, memory.get("marks"), quest["id"], self.destination,
+        view = self.guide.view(position, progress, events, manual, self.option, self.number, memory.get("marks"), quest["id"], destination,
                                self.state.get("wording"), undone, floor)
         view["picked"] = memory.get("quest") == quest["id"]
         view["finished"] = f"{self.finished['name']} is finished. {self.finished['finished']}" if self.finished else ""
-        if self.ports:
-            listing = self.guide.ways.listing(progress, memory.get("marks", {}))
-            listing["read"] = bool(progress.get("teleports"))
-            if listing != self.ports_shown:
-                self.ports_shown = listing
-                self.web.evaluate_javascript(f"showPorts({json.dumps(listing)})", -1, None, None, None, None)
+        view["tour"] = stop and stop | {"aside": bool(self.destination)}
+        if self.page:
+            if self.page == "tour":
+                listing = self.guide.tour_page(choice, missing, self.tour_plan, progress, marks)
+            else:
+                listing = self.guide.ways.listing(progress, marks)
+                listing["read"] = bool(progress.get("teleports"))
+            if listing != self.page_shown:
+                self.page_shown = listing
+                self.web.evaluate_javascript(f"show{self.page.title()}({json.dumps(listing)})", -1, None, None, None, None)
         view["image"] = f"map/{place[0]}-{view['map']}.png" if view["maps"] and self.map_file(place[0], view["map"]) else None
         view["notice"] = (
             "Demo: a made-up trip, not your game." if self.is_demo else
