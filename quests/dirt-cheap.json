@@ -17,15 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Mano-Amano",
+      "note": "Mano-Amano, J-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Mano-Amano",
+      "text": "",
+      "zone": 263,
+      "spot": "mano-amano"
     }
   ]
 }

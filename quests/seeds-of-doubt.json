@@ -17,15 +17,17 @@
   "finished": "Next is The Tomatoes of Wrath.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Chalvava",
+      "note": "Chalvava, F-11.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Chalvava",
+      "text": "",
+      "zone": 258,
+      "spot": "chalvava"
     }
   ]
 }

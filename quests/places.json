@@ -202,7 +202,8 @@
       "qm": {"world": [-47.0, -419.4, -40.0], "label": "???, H-10"},
       "qm-portal-15": {"world": [-1.3, -603.5, -54.0], "label": "???, H-12"}}},
     "291": {"spots": {
-      "etched-rock": {"world": [259.6, 53.4, -89.0], "label": "Etched Rock, K-9"}}},
+      "etched-rock": {"world": [259.6, 53.4, -89.0], "label": "Etched Rock, K-9"},
+      "qm": {"world": [-160.0, 636.0, -72.0], "label": "???, H-5"}}},
     "245": {"spots": {
       "darcia": {"world": [-38.6, -14.5, -1.0], "label": "Darcia, H-7"}}},
     "256": {"spots": {
@@ -222,7 +223,11 @@
       "alienor": {"world": [-112.0, -11.4, 3.9], "label": "Alienor, E-8"},
       "clautaire": {"world": [44.5, -159.3, 4.0], "label": "Clautaire, I-12"},
       "sylvie": {"world": [78.1, 135.7, 32.0], "label": "Sylvie, I-5"},
-      "octavernost": {"world": [126.0, -31.5, 3.9], "label": "Octavernost, K-9"}}},
+      "octavernost": {"world": [126.0, -31.5, 3.9], "label": "Octavernost, K-9"},
+      "port-storage": {"world": [85.6, 180.6, 30.5], "label": "Port Storage, J-3"},
+      "door-svenjas-manor": {"world": [51.9, 11.1, -0.9], "label": "Door: Svenja's Manor, I-8"},
+      "mischief-marker": {"world": [93.5, -121.7, 2.4], "label": "Mischief Marker, J-11"},
+      "gaddiux": {"world": [89.2, -63.5, -0.7], "label": "Gaddiux, J-10"}}},
     "257": {"spots": {
       "ploh-trishbahk": {"world": [100.6, -63.8, -40.1], "label": "Ploh Trishbahk, K-9"},
       "oscairn": {"world": [-80.2, 30.7, -0.1], "label": "Oscairn, G-7"},
@@ -243,12 +248,18 @@
       "behsa-alehgo": {"world": [66.6, 9.3, -40.1], "label": "Behsa Alehgo, J-7"},
       "rigobertine": {"world": [68.0, 10.7, -40.1], "label": "Rigobertine, J-7"},
       "nhili-uvolep": {"world": [24.1, 34.5, -22.0], "label": "Nhili Uvolep, I-7"},
-      "octavien": {"world": [2.4, -16.6, -11.4], "label": "Octavien, I-8"}}},
+      "octavien": {"world": [2.4, -16.6, -11.4], "label": "Octavien, I-8"},
+      "door-boarding-house": {"world": [-38.9, -38.0, -1.9], "label": "Door: Boarding House, H-9"},
+      "patient-snake": {"world": [-112.6, -60.6, -0.7], "label": "Patient Snake, F-9"}}},
     "258": {"spots": {
       "augural-conveyor": {"world": [-588.0, 20.0, -7.5], "label": "Augural Conveyor, B-6"},
       "yeggha-dolashi": {"world": [260.0, 60.0, -5.8], "label": "Yeggha Dolashi, M-6"},
       "saldinor": {"world": [-338.9, -308.3, -1.0], "label": "Saldinor, E-10"},
-      "chalvava": {"world": [-318.0, -318.0, -1.0], "label": "Chalvava, F-11"}}},
+      "chalvava": {"world": [-318.0, -318.0, -1.0], "label": "Chalvava, F-11"},
+      "sluice-gate": {"world": [-558.2, 60.1, -7.0], "label": "Sluice Gate, C-6"},
+      "storage-container": {"world": [-150.2, 29.0, -7.1], "label": "Storage Container, H-6"},
+      "royal-sepulcher": {"world": [319.0, -300.0, -7.5], "label": "Royal Sepulcher, N-10"},
+      "entrance-coliseum": {"world": [262.6, 60.0, -8.2], "label": "Entrance: Coliseum, M-6"}}},
     "260": {"spots": {
       "rumin-flumin": {"world": [-160.5, -276.5, 0.0], "label": "Rumin-Flumin, H-9"},
       "leautiere": {"world": [-286.7, 45.7, -0.3], "label": "Leautiere, G-7"},
@@ -272,13 +283,28 @@
       "orsa-porsa": {"world": [442.5, -312.4, -16.0], "label": "Orsa-Porsa, K-10"}}},
     "266": {"spots": {
       "toppled-tree": {"world": [356.3, 150.0, -59.7], "label": "Toppled Tree, L-7"},
-      "udip-ferawoh": {"world": [369.9, 139.7, -58.9], "label": "Udip Ferawoh, M-7"}}},
+      "udip-ferawoh": {"world": [369.9, 139.7, -58.9], "label": "Udip Ferawoh, M-7"},
+      "veldeth": {"world": [350.6, 137.5, -61.4], "label": "Veldeth, L-7"},
+      "jhen-durheka": {"world": [329.9, -81.5, -20.1], "label": "Jhen Durheka, L-10"}}},
     "267": {"spots": {
-      "traiffeaux": {"world": [437.5, -290.5, 63.0], "label": "Traiffeaux, K-10"}}},
+      "traiffeaux": {"world": [437.5, -290.5, 63.0], "label": "Traiffeaux, K-10"},
+      "crawling-cave": {"world": [-349.3, -379.8, 40.3], "label": "Crawling Cave, F-11"},
+      "hollowed-pathway": {"world": [-215.4, -446.4, 39.0], "label": "Hollowed Pathway, G-11"},
+      "alpine-trail": {"world": [-13.5, 488.9, -1.0], "label": "Alpine Trail, H-5"},
+      "liseran-door-entrance": {"world": [-286.5, 59.9, 17.5], "label": "Liseran Door: Entrance, F-8"},
+      "blockaded-path": {"world": [-222.8, -410.5, 40.6], "label": "Blockaded Path, G-11"},
+      "peppe-aleppe": {"world": [431.5, -284.7, 65.0], "label": "Peppe-Aleppe, K-10"}}},
     "270": {"spots": {
       "ergon-locus": {"world": [455.6, 93.2, 8.2], "label": "Ergon Locus, M-9"}}},
     "274": {"spots": {
-      "lerene": {"world": [-46.9, -28.6, -179.3], "label": "Lerene, N-7"}}}
+      "lerene": {"world": [-46.9, -28.6, -179.3], "label": "Lerene, N-7"}}},
+    "251": {"spots": {
+      "cermet-grate": {"world": [0.0, 50.2, -14.3], "label": "Cermet Grate, H-6"}}},
+    "263": {"spots": {
+      "mano-amano": {"world": [357.9, 154.6, 0.1], "label": "Mano-Amano, J-8"}}},
+    "281": {"spots": {
+      "aged-stump": {"world": [-27.2, 33.5, -2.0], "label": "Aged Stump, H-8"},
+      "heroic-footprints": {"world": [-19.4, 17.5, -0.4], "label": "Heroic Footprints, H-8"}}}
   },
   "sources": {"Gnole Claw": [[82, "decrepit-gnole"], [82, "lobison"], [137, "fusty-gnole"], [83, "gnole"]]},
   "avoid": [[91, 83]],

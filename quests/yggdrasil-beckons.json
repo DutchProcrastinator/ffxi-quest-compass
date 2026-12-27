@@ -17,15 +17,16 @@
   "finished": "Next is Returning to the Trees.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
+      "title": "Go to Cirdas Caverns",
       "note": "BG Wiki says what to do.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Cirdas Caverns",
+      "text": "",
+      "zone": 270
     }
   ]
 }

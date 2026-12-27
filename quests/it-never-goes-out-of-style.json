@@ -17,15 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Veldeth",
+      "note": "Veldeth, L-7.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Veldeth",
+      "text": "",
+      "zone": 266,
+      "spot": "veldeth"
     }
   ]
 }

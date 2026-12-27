@@ -17,15 +17,16 @@
   "finished": "Next is Heartwings and the Kindhearted.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
+      "title": "Go to Lower Jeuno",
       "note": "BG Wiki says what to do.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Lower Jeuno",
+      "text": "",
+      "zone": 245
     }
   ]
 }

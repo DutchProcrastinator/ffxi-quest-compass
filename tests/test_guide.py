@@ -733,9 +733,17 @@ class GuideTest(unittest.TestCase):
             for step in quest["steps"]:
                 own = ("title", "note", "head") if quest.get("stub") else ("title", "note", "head", "text")
                 self.assertTrue(all(step[k].strip() for k in own), f"{quest['id']}: {step['title']}")
+                if quest.get("stub") and "zone" in step and "spot" not in step:
+                    continue
                 places = step.get("places") or [[step["zone"], step["spot"]]] if "zone" in step or "places" in step else []
                 for zone, spot in [*places, *step.get("from", {}).items()]:
                     self.assertIn(spot, self.raw["zones"][str(zone)]["spots"], quest["id"])
+
+    def test_step_with_only_a_zone(self):
+        quest = next(q for q in self.guide.quests if q.get("stub") and "zone" in q["steps"][0] and "spot" not in q["steps"][0])
+        zone = quest["steps"][0]["zone"]
+        here = self.guide.view({"zone": zone}, progress(), quest=quest["id"])
+        self.assertEqual((here["travel"], here["target"], here["head"]), (None, None, quest["steps"][0]["title"]))
 
     def test_wiki_wording(self):
         def view(progress_, **kw):

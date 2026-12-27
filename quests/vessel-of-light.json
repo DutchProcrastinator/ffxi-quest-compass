@@ -16,15 +16,16 @@
   "finished": "Next is The Lifestream of Reisenjima.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
+      "title": "Go to Reisenjima Sanctorium",
       "note": "BG Wiki says what to do.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Reisenjima Sanctorium",
+      "text": "",
+      "zone": 293
     }
   ]
 }

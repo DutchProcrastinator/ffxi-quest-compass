@@ -17,15 +17,17 @@
   "finished": "Next is The Sacred Sapling.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Liseran Door: Entrance",
+      "note": "Liseran Door: Entrance, F-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Liseran Door: Entrance",
+      "text": "",
+      "zone": 267,
+      "spot": "liseran-door-entrance"
     }
   ]
 }

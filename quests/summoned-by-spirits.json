@@ -17,15 +17,16 @@
   "finished": "Next is Evil Entities.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
+      "title": "Go to Celennia Memorial Library",
       "note": "BG Wiki says what to do.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Celennia Memorial Library",
+      "text": "",
+      "zone": 284
     }
   ]
 }

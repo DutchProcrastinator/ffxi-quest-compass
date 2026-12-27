@@ -17,15 +17,17 @@
   "finished": "Next is Blood for Blood.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Entrance: Coliseum",
+      "note": "Entrance: Coliseum, M-6.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Entrance: Coliseum",
+      "text": "",
+      "zone": 258,
+      "spot": "entrance-coliseum"
     }
   ]
 }

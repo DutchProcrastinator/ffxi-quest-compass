@@ -17,15 +17,16 @@
   "finished": "Next is Summoned by Spirits.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
+      "title": "Go to Ceizak Battlegrounds",
       "note": "BG Wiki says what to do.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Ceizak Battlegrounds",
+      "text": "",
+      "zone": 261
     }
   ]
 }

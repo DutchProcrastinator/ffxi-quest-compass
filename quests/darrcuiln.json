@@ -17,15 +17,16 @@
   "finished": "Next is The Gates.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
+      "title": "Go to Woh Gates",
       "note": "BG Wiki says what to do.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Woh Gates",
+      "text": "",
+      "zone": 273
     }
   ]
 }

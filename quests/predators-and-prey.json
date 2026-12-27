@@ -17,15 +17,17 @@
   "finished": "Next is Behind the Sluices.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Sluice Gate",
+      "note": "Sluice Gate, C-6.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Sluice Gate",
+      "text": "",
+      "zone": 258,
+      "spot": "sluice-gate"
     }
   ]
 }

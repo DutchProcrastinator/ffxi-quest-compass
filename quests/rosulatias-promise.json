@@ -17,15 +17,17 @@
   "finished": "Next is The Lightsland.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Heroic Footprints",
+      "note": "Heroic Footprints, H-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Heroic Footprints",
+      "text": "",
+      "zone": 281,
+      "spot": "heroic-footprints"
     }
   ]
 }

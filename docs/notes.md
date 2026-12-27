@@ -8,7 +8,8 @@ What was found out and how things work, moved from `HANDOFF.md` on 2026-12-27, w
 
 ## Stubs
 2026-12-28. `tools/import_wiki.py SERVER rov soa adoulin` made one-step files (`"stub": true`) for the missions and quests without one: 36 Rhapsodies missions, 105 Adoulin missions, 97 Adoulin quests. `tools/build_wiki.py` adds their words; it rewrites the date in every file, so `git checkout` the unchanged ones. SERVER needs `scripts/missions/soa` too.
-- No spot (only the wiki's words): 33 Rhapsodies, 66 Adoulin missions, 27 quests. A spot is the person the wiki's first line (or the quest's "Start") names; not read through one by one.
+- Places: 158 stubs have a spot, 52 only a zone (the route leads there, no point on the map), 28 nothing (15 Rhapsodies, 10 Adoulin missions, 3 quests). The importer takes what the walkthrough's first line (or the quest's "Start") names: a person or thing of that zone, the wiki's map square choosing between namesakes; the second line only after "enter" or "zone into". The wiki's lines were compared with the result once, by eye; not checked in the game.
+- *Gone but Not Forgotten* was changed by hand: its barrel is behind the Sluice Gate, where no walking line reaches, so it points at the gate. Importing that file again would undo it.
 - Not imported: *The Silent Forest* and *Winds of Eternity* (no number on the server), and Coalition assignments.
 - Seekers of Adoulin's current mission is in log 65535 at byte 24, as number * 2 + 110 (emulator). Its quests are logs 240 (current) and 248 (finished). Not checked in the game.
 - A stub has no tests of its own: a mission moves on by the mission number, a quest by the log of finished quests. Items, waits and most prerequisites are only in the wiki's words; `requires` is the previous mission or quest.

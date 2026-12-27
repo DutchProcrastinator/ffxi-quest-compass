@@ -16,15 +16,16 @@
   "finished": "Next is The Winds of Time.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
+      "title": "Go to Empyreal Paradox",
       "note": "BG Wiki says what to do.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Empyreal Paradox",
+      "text": "",
+      "zone": 36
     }
   ]
 }

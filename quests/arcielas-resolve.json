@@ -17,15 +17,17 @@
   "finished": "Next is Balamor's Ruse.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Royal Sepulcher",
+      "note": "Royal Sepulcher, N-10.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Royal Sepulcher",
+      "text": "",
+      "zone": 258,
+      "spot": "royal-sepulcher"
     }
   ]
 }

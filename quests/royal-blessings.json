@@ -17,15 +17,17 @@
   "finished": "Next is Arboreal Rumors.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Levil",
+      "note": "Levil, E-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Levil",
+      "text": "",
+      "zone": 256,
+      "spot": "levil"
     }
   ]
 }

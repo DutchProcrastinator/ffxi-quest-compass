@@ -17,15 +17,17 @@
   "finished": "Next is Glimmer of Portent.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Crawling Cave",
+      "note": "Crawling Cave, F-11.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Crawling Cave",
+      "text": "",
+      "zone": 267,
+      "spot": "crawling-cave"
     }
   ]
 }

@@ -19,15 +19,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Peladi Shalmohr",
+      "note": "Peladi Shalmohr, G-10.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Peladi Shalmohr",
+      "text": "",
+      "zone": 256,
+      "spot": "peladi-shalmohr"
     }
   ]
 }

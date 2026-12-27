@@ -17,15 +17,17 @@
   "finished": "Next is Courier Catastrophe.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Port Storage",
+      "note": "Port Storage, J-3.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Port Storage",
+      "text": "",
+      "zone": 256,
+      "spot": "port-storage"
     }
   ]
 }

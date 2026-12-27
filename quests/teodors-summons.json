@@ -17,15 +17,16 @@
   "finished": "Next is The Seventh Guardian.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
+      "title": "Go to Kamihr Drifts",
       "note": "BG Wiki says what to do.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Kamihr Drifts",
+      "text": "",
+      "zone": 267
     }
   ]
 }

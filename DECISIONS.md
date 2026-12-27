@@ -70,4 +70,5 @@
 - [2026-12-27] Gil counts as time when ways are compared (`GIL` in `questcompass/travel.py`: 10 gil is one second) — the owner prefers the free home point inside a city over one a few seconds faster that costs gil. The times shown stay the real ones.
 - [2026-12-28] Teleport steps show Superwarp's command, only when that add-on is in the player's Windower — asked by the owner. It is shown, never sent: the app and our add-on stay read-only. Where Superwarp names a place differently from our data, its name is used (`SUPERWARP` in `questcompass/travel.py`), because its commands are made for the real game.
 - [2026-12-28] Missions and quests come first as stubs: one step, BG Wiki's words, shown also when the player chose our own text — asked by the owner: all quests from BG Wiki, our own descriptions later with `agy`.
+- [2026-12-28] A stub step may name only a zone: the route leads there and nothing is marked — better than no route, and no invented point.
 - [2026-12-28] Adoulin quests are ordered after all Adoulin missions, each after the quest the wiki names as previous — side quests must not hold up the story.

@@ -16,15 +16,17 @@
   "finished": "Next is Become Something More.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Cermet Grate",
+      "note": "Cermet Grate, H-6.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Cermet Grate",
+      "text": "",
+      "zone": 251,
+      "spot": "cermet-grate"
     }
   ]
 }

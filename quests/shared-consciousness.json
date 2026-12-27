@@ -17,15 +17,17 @@
   "finished": "Next is Clear Skies.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Door: Boarding House",
+      "note": "Door: Boarding House, H-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Door: Boarding House",
+      "text": "",
+      "zone": 257,
+      "spot": "door-boarding-house"
     }
   ]
 }

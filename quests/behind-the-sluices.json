@@ -17,15 +17,17 @@
   "finished": "Next is The Leafkin Monarch.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Storage Container",
+      "note": "Storage Container, H-6.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Storage Container",
+      "text": "",
+      "zone": 258,
+      "spot": "storage-container"
     }
   ]
 }

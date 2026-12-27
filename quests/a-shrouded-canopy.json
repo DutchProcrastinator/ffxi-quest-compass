@@ -17,15 +17,17 @@
   "finished": "Next is Leafallia.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Blockaded Path",
+      "note": "Blockaded Path, G-11.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Blockaded Path",
+      "text": "",
+      "zone": 267,
+      "spot": "blockaded-path"
     }
   ]
 }

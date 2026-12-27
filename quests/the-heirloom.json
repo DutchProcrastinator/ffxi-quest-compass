@@ -17,15 +17,16 @@
   "finished": "Next is An Aimless Journey.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
+      "title": "Go to Eastern Adoulin",
       "note": "BG Wiki says what to do.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Eastern Adoulin",
+      "text": "",
+      "zone": 257
     }
   ]
 }

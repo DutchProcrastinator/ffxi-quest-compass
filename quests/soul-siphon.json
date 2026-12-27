@@ -17,15 +17,17 @@
   "finished": "Next is Stonewalled.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Hollowed Pathway",
+      "note": "Hollowed Pathway, G-11.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Hollowed Pathway",
+      "text": "",
+      "zone": 267,
+      "spot": "hollowed-pathway"
     }
   ]
 }

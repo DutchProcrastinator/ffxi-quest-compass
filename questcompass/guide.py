@@ -633,7 +633,8 @@ class Guide:
             out["noQuote"] = not out["quote"]
             own = "" if out["quote"] else own
         out |= {"head": words["head"], "text": own}
-        if not goal or not zone or destination and arrived:
+        # A step can name only its zone: once there, there is nowhere to point.
+        if not goal or not zone or destination and arrived or goal == zone and not spot:
             return out
         if not here:
             options = self.travel(zone, goal, position, self.spot(goal, spot), progress, marks or {})

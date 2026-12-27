@@ -17,15 +17,17 @@
   "finished": "Next is Yggdrasil Beckons.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Aged Stump",
+      "note": "Aged Stump, H-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Aged Stump",
+      "text": "",
+      "zone": 281,
+      "spot": "aged-stump"
     }
   ]
 }
