@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 
 from .gamemaps import cell_name, to_map
-from .travel import KINDS, WARP, Travel
+from .travel import KINDS, UNSURE, WARP, Travel
 
 PIXEL = 512 / 1400      # places.json uses maps of 1400x1400
 
@@ -14,6 +14,12 @@ def has_bit(quests, log, bit):
     """True or False, or None while the game has not sent this quest log."""
     flags = quests.get(str(log))
     return None if flags is None else bool(int(flags[bit // 8 * 2:bit // 8 * 2 + 2], 16) >> bit % 8 & 1)
+
+
+def current_mission(quests, log):
+    """Number of the current Wings of the Goddess mission, counted from 0, or None while unknown."""
+    flags = quests.get(str(log))
+    return None if flags is None else int.from_bytes(bytes.fromhex(flags)[24:28], "little")
 
 
 def route(roads, start, goal):
@@ -61,26 +67,59 @@ class Guide:
         places = json.loads((Path(folder) / "places.json").read_text(encoding="utf8"))
         self.places, self.hints = places["zones"], places["hints"]
         self.ways = Travel(folder, names, places["avoid"])
-        for place in self.places.values():
-            place["roads"] = [[(x * PIXEL, y * PIXEL) for x, y in road] for road in place["roads"]]
-            for spot in place["spots"].values():
-                spot["at"] = tuple(v * PIXEL for v in spot["at"])
+        for zone, place in self.places.items():
+            place["roads"] = [[(x * PIXEL, y * PIXEL) for x, y in road] for road in place.get("roads", [])]
+            for name, spot in list(place["spots"].items()):
+                if "at" in spot:
+                    spot["at"] = tuple(v * PIXEL for v in spot["at"])
+                elif len(zones.get(int(zone), [])) > spot.get("map", 0):
+                    spot["at"] = to_map(zones[int(zone)][spot.get("map", 0)], *spot["world"])
+                else:
+                    del place["spots"][name]
         files = sorted(Path(folder).glob("*.json"))
-        self.quests = [json.loads(f.read_text(encoding="utf8")) for f in files if f.name not in ("places.json", "travel.json")]
+        self.quests = [json.loads(f.read_text(encoding="utf8")) | {"id": f.stem} for f in files if f.name not in ("places.json", "travel.json")]
+        self.quests.sort(key=lambda q: q["order"])
+        self.by_id = {q["id"]: q for q in self.quests}
 
     def name(self, zone):
         return self.names.get(zone, f"Zone {zone}")
 
     # Progress
 
+    def active(self, quest, logs):
+        """True or False, or None while the game has not sent this log."""
+        if "mission" in quest:
+            number = current_mission(logs, quest["current"]["log"])
+            return None if number is None else number == quest["mission"]
+        return has_bit(logs, **quest["current"])
+
+    def completed(self, quest, progress):
+        logs = progress.get("quests", {})
+        number = current_mission(logs, quest["current"]["log"]) if "mission" in quest else None
+        return has_bit(logs, **quest["completed"]) is True or number is not None and number > quest["mission"]
+
+    def passed(self, quest, progress):
+        """Completed, or not needed any more: another nation's quest did the job, or a later one is under way."""
+        logs = progress.get("quests", {})
+        # A mission becomes the current one before the quests it waits for are done, so only a quest proves those.
+        def proves(q):
+            return "mission" not in q and self.active(q, logs) or self.passed(q, progress)
+        return (self.completed(quest, progress) or any(has_bit(logs, **other) for other in quest.get("instead", []))
+                or any(quest["id"] in q.get("requires", []) and proves(q) for q in self.quests))
+
+    def current(self, progress):
+        """The first quest or mission in the story that is still to do; the last one when all are done."""
+        return next((q for q in self.quests if not self.passed(q, progress)), self.quests[-1])
+
     def _met(self, quest, test, progress, events):
         logs, held = progress.get("quests", {}), progress.get("key_items", [])
         checks = {
-            "active": lambda v: has_bit(logs, **quest["current"]) is True,
-            "completed": lambda v: has_bit(logs, **quest["completed"]) is True,
+            "active": lambda v: self.active(quest, logs) is True,
+            "completed": lambda v: self.completed(quest, progress),
             "key_item": lambda v: v in held,
             "not_key_item": lambda v: v not in held,
             "item": lambda v: progress.get("items", {}).get(str(v), 0) > 0,
+            "not_item": lambda v: "items" in progress and str(v) not in progress["items"],
             "event": lambda v: v in events,
         }
         return all(checks[key](value) for key, value in test.items())
@@ -104,10 +143,10 @@ class Guide:
         return cell_name(*to_map(maps[0], *at)) if len(maps) == 1 else ""
 
     def world(self, zone, spot):
-        """World position of a spot on the zone's first map."""
+        """World position of a spot on its map, the zone's first unless the spot says otherwise."""
         if not spot or not self.zones.get(zone):
             return None, None
-        _, scale, dx, dy, _ = self.zones[zone][0]
+        _, scale, dx, dy, _ = self.zones[zone][spot.get("map", 0)]
         return (spot["at"][0] + dx) / scale, -(spot["at"][1] + dy) / scale
 
     def spot_at(self, zone, node, label):
@@ -160,52 +199,71 @@ class Guide:
                 "ask": unsure and {"id": unsure["own"], "name": f"{KINDS[unsure['kind']][1]}: {self.ways.title(unsure)}".removeprefix(": ")}})
         return out
 
+    def spot(self, zone, name):
+        return self.places.get(str(zone), {}).get("spots", {}).get(name)
+
+    def goal(self, step, zone, position, progress, marks):
+        """(zone, spot name) of a step. With more places to choose from: this zone, or else the quickest to reach."""
+        places = step.get("places") or [[step.get("zone"), step.get("spot")]]
+        if len(places) == 1 or not zone:
+            return places[0]
+        start = (zone, position.get("x"), position.get("y"))
+
+        def seconds(place):
+            ways = self.ways.options(start, (place[0], *self.world(place[0], self.spot(*place))), progress, marks)
+            return ways[0]["seconds"] + (UNSURE if ways[0]["unsure"] else 0) if ways else math.inf
+        return next((p for p in places if p[0] == zone), None) or min(places, key=seconds)
+
     # Everything the window needs
 
-    def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None):
-        quest = self.quests[0]
+    def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None):
+        """quest: id of the quest to show. None follows the story."""
+        picked, quest = quest, self.by_id.get(quest) or self.current(progress)
         zone = position.get("zone", 0)
         maps = self.zones.get(zone, [])
-        chosen = number if number is not None and number < len(maps) else 0
+        steps = quest["steps"]
+        current, done = self.step(quest, progress, events, manual)
+        step = steps[current] if current < len(steps) else {}
+        goal, spot = self.goal(step, zone, position, progress, marks or {})
+        # Here already, or in a zone where the step has its own target.
+        here = spot if zone == goal else step.get("from", {}).get(str(zone))
+        target = self.spot(zone, here) if here else None
+        chosen = number if number is not None and number < len(maps) else target.get("map", 0) if target else 0
         entry = maps[chosen] if maps else None
         me = None
         if entry and "x" in position:
             px, py = to_map(entry, position["x"], position["y"])
             me = {"at": (px, py), "turn": math.degrees(position.get("facing", 0)) + 90, "cell": cell_name(px, py)}
 
-        steps = quest["steps"]
-        current, done = self.step(quest, progress, events, manual)
         out = {
-            "quest": quest["name"], "about": quest["about"], "zone": zone, "zoneName": self.name(zone) if zone else "",
+            "id": quest["id"], "picked": picked in self.by_id, "label": quest["label"],
+            "list": [{"id": q["id"], "name": f"{q['label']}: {q['name']}", "done": self.completed(q, progress)} for q in self.quests],
+            "needs": [self.by_id[r]["name"] for r in quest.get("requires", []) if not self.passed(self.by_id[r], progress)]
+            if current == 0 and ("mission" in quest or not self.active(quest, progress.get("quests", {}))) else [],
+            "quest": quest["name"], "about": quest["about"] + ("" if quest.get("checked", True) else " Not checked in the game yet."), "zone": zone, "zoneName": self.name(zone) if zone else "",
             "maps": len(maps), "map": chosen, "me": me, "target": None, "route": [], "box": None, "travel": None,
             "current": current, "manual": manual,
             "steps": [{"title": s["title"], "note": s["note"],
                        "state": "done" if i in done else "now" if i == current else ""} for i, s in enumerate(steps)],
-            "bring": [{"name": b["name"], "count": progress.get("items", {}).get(str(b["item"]), 0)} for b in quest["bring"] if current <= b["until"]],
-            "logKnown": has_bit(progress.get("quests", {}), **quest["current"]) is not None,
+            "bring": [{"name": b["name"], "count": progress.get("items", {}).get(str(b["item"]), 0)} for b in quest.get("bring", []) if current <= b["until"]],
+            "logKnown": self.active(quest, progress.get("quests", {})) is not None,
         }
         if current == len(steps):
             return out | {"head": "Quest complete", "text": quest["finished"], "bring": []}
 
-        step = steps[current]
         words = step["after"] if "after" in step and step["after"]["event"] in events else step
         out |= {"head": words["head"], "text": words["text"]}
-        goal, target = step.get("zone"), None
         if not goal or not zone:
             return out
-        spots = self.places.get(str(zone), {}).get("spots", {})
-        if zone == goal or str(zone) in step.get("from", {}):
-            target = spots.get(step.get("from", {}).get(str(zone), step["spot"]))
-        else:
-            spot = self.places.get(str(goal), {}).get("spots", {}).get(step["spot"])
-            options = self.travel(zone, goal, position, spot, progress, marks or {})
+        if not here:
+            options = self.travel(zone, goal, position, self.spot(goal, spot), progress, marks or {})
             option = next((i for i, o in enumerate(options) if o["id"] == option), 0)
             out["head"] = f"Go to {self.name(goal)}"
             out["text"] = f"{words['head']} there. " + words["text"] if options else words["text"]
             out["travel"] = {"to": self.name(goal), "chosen": option,
                              "options": [{k: v for k, v in o.items() if k != "target"} for o in options]}
             target = options[option]["target"] if options else None
-        if target and chosen == 0:
+        if target and chosen == target.get("map", 0):
             goal_at = tuple(target["at"])
             column, row = int((goal_at[0] - 16) // 32), int((goal_at[1] - 16) // 32)
             out["target"] = {"at": goal_at, "label": target["label"]}

@@ -1,0 +1,22 @@
+{
+  "name": "Purple, The New Black",
+  "label": "Mission 7",
+  "order": 12,
+  "about": "Wings of the Goddess mission.",
+  "checked": false,
+  "mission": 6,
+  "current": {"log": 128},
+  "completed": {"log": 216, "bit": 70},
+  "requires": ["a-timeswept-butterfly"],
+  "finished": "Mission 8 waits for Bastok's quest Fire in the Hole.",
+  "steps": [
+    {"title": "Examine the Reinforced Gateway", "note": "La Vaule [S], F-9",
+     "done": [{"event": "85:2"}],
+     "zone": 85, "spot": "gateway",
+     "head": "Examine the Reinforced Gateway", "text": "Orcs of around level 80 are on the way."},
+    {"title": "Defeat Galarhigg", "note": "The same gate, La Vaule [S], F-9. Up to 6 players, 30 minutes.",
+     "done": [{"completed": true}],
+     "zone": 85, "spot": "gateway",
+     "head": "Examine the gate again and defeat Galarhigg", "text": "Trusts are allowed. Galarhigg can paralyse, poison and petrify. Holy Water may help."}
+  ]
+}

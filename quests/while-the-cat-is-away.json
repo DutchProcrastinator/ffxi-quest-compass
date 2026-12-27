@@ -1,0 +1,18 @@
+{
+  "name": "While the Cat is Away",
+  "label": "Mission 5",
+  "order": 10,
+  "about": "Wings of the Goddess mission.",
+  "checked": false,
+  "mission": 4,
+  "current": {"log": 128},
+  "completed": {"log": 216, "bit": 68},
+  "requires": ["the-queen-of-the-dance"],
+  "finished": "Next: La Vaule [S].",
+  "steps": [
+    {"title": "Leave Southern San d'Oria [S] on foot", "note": "Exit at L-10. Cutscene on arrival in East Ronfaure [S].",
+     "done": [{"completed": true}],
+     "zone": 80, "spot": "ronfaure",
+     "head": "Walk out to East Ronfaure [S]", "text": "The cutscene only plays when you come from the city."}
+  ]
+}

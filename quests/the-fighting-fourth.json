@@ -1,0 +1,33 @@
+{
+  "name": "The Fighting Fourth",
+  "label": "Bastok quest 1",
+  "order": 2,
+  "about": "Crystal War quest of Bastok.",
+  "checked": false,
+  "current": {"log": 136, "bit": 7},
+  "completed": {"log": 200, "bit": 7},
+  "instead": [{"log": 200, "bit": 8}, {"log": 200, "bit": 9}],
+  "finished": "You are now allied with Bastok. If you had no allegiance yet, you also received Sprinter's Shoes and the bronze ribbon of service.",
+  "steps": [
+    {"title": "Enlist with Adelbrecht", "note": "Bastok Markets [S], E-8, in the auction house",
+     "done": [{"active": true}],
+     "zone": 87, "spot": "adelbrecht",
+     "head": "Enlist with Adelbrecht", "text": "Accept to join the Fighting Fourth. This allies you with Bastok. A recommendation letter from another recruiter is not needed. You get battle rations."},
+    {"title": "Bring the rations to Gebhardt", "note": "North Gustaberg [S], I-6",
+     "done": [{"event": "88:102"}],
+     "zone": 88, "spot": "gebhardt",
+     "head": "Bring the rations to Gebhardt", "text": ""},
+    {"title": "Talk to Roderich", "note": "North Gustaberg [S], E-11",
+     "done": [{"event": "88:104"}],
+     "zone": 88, "spot": "roderich",
+     "head": "Talk to Roderich", "text": "They are in the far southwest."},
+    {"title": "Examine the Barricade", "note": "North Gustaberg [S], E-7",
+     "done": [{"event": "88:106"}],
+     "zone": 88, "spot": "barricade",
+     "head": "Examine the Barricade", "text": "It is north of the creek, in the northwest."},
+    {"title": "Report to Adelbrecht", "note": "Bastok Markets [S], E-8",
+     "done": [{"completed": true}],
+     "zone": 87, "spot": "adelbrecht",
+     "head": "Report to Adelbrecht", "text": ""}
+  ]
+}

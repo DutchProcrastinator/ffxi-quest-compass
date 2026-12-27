@@ -69,6 +69,7 @@ class Window(Adw.ApplicationWindow):
         self.option, self.number, self.place, self.last = None, None, None, None
         self.ports, self.ports_shown = False, None
         self.ready = False
+        self.running, self.finished = None, None    # the quest under way; the one just finished
         self.set_default_size(self.state.get("width", 480), self.state.get("height", 1000))
         if self.state.get("maximized"):
             self.maximize()
@@ -157,7 +158,12 @@ class Window(Adw.ApplicationWindow):
         if "map" in message:
             self.number = int(message["map"])
         if "manual" in message and self.maps:
-            self.memory()["manual"] = int(message["manual"])
+            self.memory()["manual"][self.shown] = int(message["manual"])
+            if not self.is_demo:
+                save(STATE, self.state)
+        if "quest" in message and self.maps:
+            self.memory()["quest"] = message["quest"] if message["quest"] in self.guide.by_id else None
+            self.running, self.finished = None, None
             if not self.is_demo:
                 save(STATE, self.state)
         self.tick()
@@ -182,10 +188,26 @@ class Window(Adw.ApplicationWindow):
 
     def memory(self, character=None):
         """What the game does not keep: finished cutscenes and steps ticked by hand."""
-        if character is not None:
+        if character is not None and str(character) != getattr(self, "character", None):
             self.character = str(character)
+            self.running, self.finished = None, None
         key = "demo" if self.is_demo else getattr(self, "character", "0")
-        return self.state.setdefault("characters", {}).setdefault(key, {"events": [], "manual": 0})
+        memory = self.state.setdefault("characters", {}).setdefault(key, {"events": [], "manual": {}})
+        if not isinstance(memory["manual"], dict):      # before 2026-12-27 there was one quest
+            memory["manual"] = {"better-part-of-valor": memory["manual"]}
+        return memory
+
+    def follow(self, progress, memory):
+        """The quest to show: the player's choice until it is finished, else the next one in the story."""
+        guide = self.guide
+        if self.running and memory.get("quest") == self.running and guide.completed(guide.by_id[self.running], progress):
+            memory["quest"] = None
+        quest = guide.by_id.get(memory.get("quest")) or guide.current(progress)
+        if self.running and self.running != quest["id"] and guide.completed(guide.by_id[self.running], progress):
+            self.finished = guide.by_id[self.running]
+        self.running = None if guide.completed(quest, progress) else quest["id"]
+        self.shown = quest["id"]
+        return quest
 
     def tick(self):
         if self.maps and self.ready:
@@ -211,12 +233,20 @@ class Window(Adw.ApplicationWindow):
 
         if alive and position.get("logged_in") is False:
             position = {"zone": 0}
-        place = (position.get("zone"), self.guide.step(self.guide.quests[0], progress, events, memory["manual"])[0])
+        before = self.running
+        quest = self.follow(progress, memory)
+        manual = memory["manual"].get(quest["id"], 0)
+        place = (position.get("zone"), quest["id"], self.guide.step(quest, progress, events, manual)[0])
         if place != self.place:
+            # What you got for the last quest stays in view until the first step of the next one is done.
+            if self.place and place[1:] != self.place[1:] and before == quest["id"]:
+                self.finished = None
             if not self.place or place[0] != self.place[0]:
                 self.number = None
             self.place, self.option = place, None
-        view = self.guide.view(position, progress, events, memory["manual"], self.option, self.number, memory.get("marks"))
+        view = self.guide.view(position, progress, events, manual, self.option, self.number, memory.get("marks"), quest["id"])
+        view["picked"] = memory.get("quest") == quest["id"]
+        view["finished"] = f"{self.finished['name']} is finished. {self.finished['finished']}" if self.finished else ""
         if self.ports:
             listing = self.guide.ways.listing(progress, memory.get("marks", {}))
             listing["read"] = bool(progress.get("teleports"))

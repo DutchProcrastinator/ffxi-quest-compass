@@ -1,4 +1,5 @@
 """Run: python3 -B -m unittest discover tests   (needs no game files)"""
+import json
 import math
 import sys
 import unittest
@@ -10,9 +11,19 @@ from questcompass import demo, gamemaps, guide   # noqa: E402
 
 ZONES = {87: [(0, .8, -424, -208, 156)], 88: [(0, .2, -248, -328, 157)], 83: [(0, .2, -264, -264, 152)],
          89: [(0, .2, -224, -288, 158)], 105: [(0, .2, 0, 0, 1), (1, .4, 0, 0, 2)]}
+ZONES[175] = [(1, .4, -160, -256, 197), (2, .4, -304, -336, 198), (3, .4, -144, -176, 199)]
 ZONES[82] = [(0, .2, -264, -256, 151)]
 NAMES = {87: "Bastok Markets [S]", 88: "North Gustaberg [S]", 83: "Vunkerl Inlet [S]", 89: "Grauberg [S]"}
 ON, OFF = "0010" + "00" * 30, "00" * 32
+VALOR = "better-part-of-valor"
+
+
+def logs(mission=1, active=(), completed=()):
+    """Logs as the game sends them. mission: how many missions are done."""
+    def flags(bits):
+        return sum(1 << b for b in bits).to_bytes(32, "little").hex()
+    return {"128": (bytes(24) + mission.to_bytes(4, "little") + bytes(4)).hex(), "136": flags(active), "200": flags(completed),
+            "216": flags(range(64, 64 + mission))}
 
 
 def progress(key_items=(), claw=0, active=True, completed=False):
@@ -23,7 +34,8 @@ def progress(key_items=(), claw=0, active=True, completed=False):
 class GuideTest(unittest.TestCase):
     def setUp(self):
         self.guide = guide.Guide(ROOT / "quests", ZONES, NAMES)
-        self.quest = self.guide.quests[0]
+        self.raw = json.loads((ROOT / "quests" / "places.json").read_text(encoding="utf8"))
+        self.quest = self.guide.by_id[VALOR]
 
     def step(self, *args, events=(), manual=0, **kw):
         return self.guide.step(self.quest, progress(*args, **kw), events, manual)[0]
@@ -46,8 +58,8 @@ class GuideTest(unittest.TestCase):
         self.assertEqual(self.step(claw=1, manual=3), 4)
 
     def test_bring_ends_after_the_trade(self):
-        self.assertEqual(len(self.guide.view({"zone": 87}, progress())["bring"]), 1)
-        self.assertEqual(self.guide.view({"zone": 87}, progress([919]))["bring"], [])
+        self.assertEqual(len(self.guide.view({"zone": 87}, progress(), quest=VALOR)["bring"]), 1)
+        self.assertEqual(self.guide.view({"zone": 87}, progress([919]), quest=VALOR)["bring"], [])
 
     def test_unknown_log(self):
         view = self.guide.view({"zone": 87}, {})
@@ -69,6 +81,8 @@ class GuideTest(unittest.TestCase):
     def test_every_spot_has_a_route(self):
         for zone, place in self.guide.places.items():
             for name, spot in place["spots"].items():
+                if "world" in spot:      # no road traced to it
+                    continue
                 self.assertIn(spot["at"], [p for road in place["roads"] for p in road], f"{zone} {name}")
 
     def test_travel(self):
@@ -121,15 +135,15 @@ class GuideTest(unittest.TestCase):
         self.assertTrue(all(g["rows"] for g in listing["groups"]))
 
     def test_view_picks_the_chosen_way(self):
-        view = self.guide.view({"zone": 87, "x": -300, "y": -100}, progress([], 1) | {"teleports": "ff" * 32 + "00" * 32}, ["88:3"])
+        view = self.guide.view({"zone": 87, "x": -300, "y": -100}, progress([], 1) | {"teleports": "ff" * 32 + "00" * 32}, ["88:3"], quest=VALOR)
         ids = [o["id"] for o in view["travel"]["options"]]
         self.assertEqual(view["travel"]["chosen"], 0)
-        again = self.guide.view({"zone": 87, "x": -300, "y": -100}, progress([], 1) | {"teleports": "ff" * 32 + "00" * 32}, ["88:3"], option=ids[-1])
+        again = self.guide.view({"zone": 87, "x": -300, "y": -100}, progress([], 1) | {"teleports": "ff" * 32 + "00" * 32}, ["88:3"], option=ids[-1], quest=VALOR)
         self.assertEqual(again["travel"]["chosen"], len(ids) - 1)
         self.assertTrue(again["target"]["label"].startswith("Exit"))
 
     def test_other_floor_hides_target(self):
-        view = self.guide.view({"zone": 105, "x": 0, "y": 0}, progress([918]), number=1)
+        view = self.guide.view({"zone": 105, "x": 0, "y": 0}, progress([918]), number=1, quest=VALOR)
         self.assertEqual((view["maps"], view["map"], view["target"]), (2, 1, None))
 
     def test_demo_reaches_every_step(self):
@@ -137,9 +151,71 @@ class GuideTest(unittest.TestCase):
         for position, state in demo.states(ZONES):
             view = self.guide.view(position, state, state["events"])
             self.assertTrue(view["me"]["cell"])
-            if not seen or seen[-1] != view["current"]:
-                seen.append(view["current"])
-        self.assertEqual(seen, [0, 1, 2, 4, 5, 6])
+            now = (view["id"], view["current"])
+            if not seen or seen[-1] != now:
+                seen.append(now)
+        self.assertEqual(seen, [(VALOR, i) for i in (0, 1, 2, 4, 5)] + [("fires-of-discontent", 0)])
+
+    def test_story_order(self):
+        """Finish everything in turn: the guide always moves on to the next one that can be started."""
+        mission, completed, seen = 0, [], []
+        for quest in self.guide.quests:
+            state = {"quests": logs(mission, (), completed), "key_items": [], "items": {}}
+            self.assertEqual(self.guide.current(state)["id"], quest["id"])
+            self.assertEqual(self.guide.view({"zone": 87}, state)["needs"], [], quest["id"])
+            seen.append(quest["label"])
+            if "mission" in quest:
+                self.assertEqual(quest["mission"], mission)
+                self.assertIs(self.guide.active(quest, state["quests"]), True)
+                mission += 1
+            else:
+                completed.append(quest["completed"]["bit"])
+        self.assertEqual((mission, len(completed)), (10, 7))
+        self.assertEqual(len(set(seen)), 17)
+
+    def test_passed(self):
+        def now(*args):
+            return self.guide.current({"quests": logs(*args)})["id"]
+        self.assertEqual(now(1, (), (9,)), VALOR)                       # Steamed Rams, another nation's first quest
+        self.assertEqual(now(1, (12,), ()), VALOR)                      # under way, so the first one is behind us
+        self.assertEqual(now(3, (), (7, 12, 13)), "light-in-the-darkness")      # mission 4 is current, but waits for quests
+        view = self.guide.view({"zone": 87}, {"quests": logs(3, (), (7, 12, 13))}, quest="the-queen-of-the-dance")
+        self.assertEqual(view["needs"], ["Burden of Suspicion"])
+
+    def test_mission_steps(self):
+        knight = self.guide.by_id["daughter-of-a-knight"]
+        def step(events, items=(), key_items=()):
+            state = {"quests": logs(9), "items": {str(i): 1 for i in items}, "key_items": list(key_items)}
+            return self.guide.step(knight, state, events)[0]
+        self.assertEqual(step([]), 0)
+        self.assertEqual(step(["230:935"]), 1)
+        self.assertEqual(step(["230:935"], [2728]), 2)
+        self.assertEqual(step(["230:935", "230:937"], [2728]), 3)
+        self.assertEqual(step(["230:935", "230:937"]), 4)       # planted
+        self.assertEqual(step(["104:33"]), 5)
+        self.assertEqual(step([], key_items=[1061]), 6)
+        self.assertEqual(self.guide.step(knight, {"quests": logs(10)}, [])[0], 8)
+
+    def test_quest_files(self):
+        for quest in self.guide.quests:
+            self.assertTrue(all(r in self.guide.by_id for r in quest.get("requires", [])), quest["id"])
+            self.assertEqual(quest["steps"][-1]["done"], [{"completed": True}], quest["id"])
+            for step in quest["steps"]:
+                places = step.get("places") or [[step["zone"], step["spot"]]] if "zone" in step or "places" in step else []
+                for zone, spot in [*places, *step.get("from", {}).items()]:
+                    self.assertIn(spot, self.raw["zones"][str(zone)]["spots"], quest["id"])
+
+    def test_one_of_several_places(self):
+        maws = self.guide.by_id["cavernous-maws"]["steps"][0]
+        self.assertEqual(self.guide.goal(maws, 110, {}, {}, {})[0], 110)
+        self.assertEqual(self.guide.goal(maws, 104, {"x": 580, "y": 550}, {"teleports": "00" * 64, "key_items": []}, {})[0], 105)
+
+    def test_spot_on_another_map(self):
+        state = {"quests": logs(3, (20,), (7, 12, 13, 19)), "key_items": [], "items": {}}
+        view = self.guide.view({"zone": 175, "x": 436, "y": -300}, state, ["87:32"])
+        self.assertEqual((view["id"], view["current"], view["map"], view["target"]["label"]), ("burden-of-suspicion", 2, 2, "Sarcophagus, I-7"))
+        self.assertIsNone(self.guide.view({"zone": 175, "x": 436, "y": -300}, state, ["87:32"], number=0)["target"])
+        self.assertEqual(self.guide.view({"zone": 87}, state, ["87:32"])["travel"]["to"], self.guide.name(84))
 
     def test_map_table(self):
         import struct

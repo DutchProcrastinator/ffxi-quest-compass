@@ -1,0 +1,26 @@
+{
+  "name": "Dancers in Distress",
+  "label": "Mission 9",
+  "order": 16,
+  "about": "Wings of the Goddess mission.",
+  "checked": false,
+  "mission": 8,
+  "current": {"log": 128},
+  "completed": {"log": 216, "bit": 72},
+  "requires": ["in-the-name-of-the-father"],
+  "finished": "Next: Amaura in Southern San d'Oria, in the present.",
+  "steps": [
+    {"title": "Talk to Raustigne", "note": "Southern San d'Oria [S], I-7",
+     "done": [{"event": "80:86"}],
+     "zone": 80, "spot": "raustigne",
+     "head": "Talk to Raustigne", "text": ""},
+    {"title": "Examine the Elegant Footprints", "note": "Jugner Forest [S], I-6. A quiz.",
+     "done": [{"event": "82:2"}],
+     "zone": 82, "spot": "footprints",
+     "head": "Examine the Elegant Footprints", "text": "Any answers will do. At the end you are asked for one item: Lynx Meat, a Gold Beastcoin or a Nyumomo Doll. Remember which one."},
+    {"title": "Trade the item you were asked for", "note": "The same footprints, Jugner Forest [S], I-6",
+     "done": [{"completed": true}],
+     "zone": 82, "spot": "footprints",
+     "head": "Trade the item to the Elegant Footprints", "text": "Lynx Meat, a Gold Beastcoin or a Nyumomo Doll: examine the footprints to see which. Change zones once before you trade."}
+  ]
+}

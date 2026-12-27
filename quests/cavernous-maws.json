@@ -1,0 +1,17 @@
+{
+  "name": "Cavernous Maws",
+  "label": "Mission 1",
+  "order": 1,
+  "about": "Wings of the Goddess mission.",
+  "checked": false,
+  "mission": 0,
+  "current": {"log": 128},
+  "completed": {"log": 216, "bit": 64},
+  "finished": "You received the pure white feather and can now travel to the past. Bastok's quests come next, before mission 2.",
+  "steps": [
+    {"title": "Examine a Cavernous Maw", "note": "Batallia Downs H-5, Rolanberry Fields G-6 or Sauromugue Champaign K-9",
+     "done": [{"completed": true}],
+     "places": [[105, "maw"], [110, "maw"], [120, "maw"]],
+     "head": "Examine the Cavernous Maw", "text": "Any of the three starts the story: Batallia Downs, Rolanberry Fields or Sauromugue Champaign. Afterwards you are in the past, at a maw that may not be the one you used."}
+  ]
+}

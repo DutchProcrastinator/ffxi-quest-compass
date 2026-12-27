@@ -1,0 +1,33 @@
+{
+  "name": "Storm on the Horizon",
+  "label": "Bastok quest 6",
+  "order": 13,
+  "about": "Crystal War quest of Bastok.",
+  "checked": false,
+  "current": {"log": 136, "bit": 35},
+  "completed": {"log": 200, "bit": 35},
+  "requires": ["burden-of-suspicion"],
+  "finished": "You received an Icarus Wing.",
+  "steps": [
+    {"title": "Talk to Blatherix", "note": "Bastok Markets [S], F-8",
+     "done": [{"event": "87:37"}],
+     "zone": 87, "spot": "blatherix",
+     "head": "Talk to Blatherix", "text": "You get an Elixir. Make room for it in your inventory."},
+    {"title": "Enter Bastok Markets [S] on a new game day", "note": "From North Gustaberg [S], J-9. Cutscene on arrival.",
+     "done": [{"active": true}],
+     "zone": 88, "spot": "bastok",
+     "head": "Walk into Bastok Markets [S]", "text": "Wait until the next game day, then come in from North Gustaberg [S]. A teleporter doesn't work."},
+    {"title": "Talk to Gentle Tiger", "note": "Bastok Markets [S], H-6",
+     "done": [{"event": "87:57"}],
+     "zone": 87, "spot": "tiger",
+     "head": "Talk to Gentle Tiger", "text": ""},
+    {"title": "Examine the Monument", "note": "North Gustaberg [S], J-7, on Zegham Hill",
+     "done": [{"event": "88:4"}],
+     "zone": 88, "spot": "monument",
+     "head": "Examine the Monument", "text": ""},
+    {"title": "Examine the ??? in Grauberg", "note": "Grauberg [S], I-6",
+     "done": [{"completed": true}],
+     "zone": 89, "spot": "qm",
+     "head": "Examine the ??? to finish", "text": "It is at I-6, the same spot as in Fires of Discontent."}
+  ]
+}

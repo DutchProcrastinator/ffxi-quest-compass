@@ -21,8 +21,20 @@ function make(tag, text, className) {
 function drawText(v) {
   $("head").textContent = v.head;
   $("text").textContent = v.text;
-  $("name").textContent = v.quest;
+  $("name").textContent = `${v.label}: ${v.quest}`;
   $("about").textContent = v.about;
+  $("finished").hidden = !v.finished;
+  $("finished").textContent = v.finished;
+  $("needs").hidden = !v.needs.length;
+  $("needs").textContent = `First finish: ${v.needs.join(", ")}.`;
+  part("pick", [v.list, v.picked, v.id], () => {
+    $("pick").replaceChildren(...[{id: "", name: "The story, in order"}, ...v.list].map(q => {
+      const option = make("option", (q.done ? "✓ " : "") + q.name);
+      option.value = q.id;
+      return option;
+    }));
+    $("pick").value = v.picked ? v.id : "";
+  });
   part("bring", v.bring, () => $("bring").replaceChildren(...v.bring.flatMap(b => [
     "Bring: ", make("b", b.name), " ", b.count ? make("span", `✓ ${b.count} in your inventory`, "ok") : make("span", "not in your inventory")])));
   part("steps", v.steps, () => $("steps").replaceChildren(...v.steps.map((s, i) => {
@@ -209,6 +221,7 @@ window.show = v => {
 };
 $("fit").onclick = () => { fit = !fit; jump(); if (view) zoom(view); };
 $("floor").onchange = event => send({map: Number(event.target.value)});
+$("pick").onchange = event => send({quest: event.target.value});
 $("tick").onclick = () => send({manual: view.current + 1});
 $("undo").onclick = () => send({manual: 0});
 $("portsback").onclick = () => send({ports: false});

@@ -3,6 +3,8 @@ import math
 
 CURRENT, COMPLETED, BIT = "136", "200", "00" * 1 + "10" + "00" * 30
 NONE = "00" * 32
+DONE_BEFORE, DONE_AFTER = "80" + "00" * 31, "8010" + "00" * 30      # The Fighting Fourth; and this quest
+MISSIONS = {"128": "00" * 24 + "01000000" + "00" * 4, "216": "00" * 8 + "01" + "00" * 23}      # mission 1 is done
 PORTS = "ff" * 14 + "0000" + "ff" * 8 + "fdffffff01" + "00" * 35     # all home points and survival guides but one
 # zone, key items, events, claw, completed, path as map pixels (1400x1400)
 TRIP = [
@@ -24,7 +26,7 @@ def states(zones, speed=9):
     for zone, key_items, events, claw, completed, path in TRIP:
         _, scale, dx, dy, _ = zones[zone][0]
         progress = {"character": 0, "key_items": key_items, "items": {"2521": claw} if claw else {}, "events": events, "teleports": PORTS,
-                    "quests": {CURRENT: BIT if key_items or events else NONE, COMPLETED: BIT if completed else NONE}}
+                    "quests": {CURRENT: BIT if key_items or events else NONE, COMPLETED: DONE_AFTER if completed else DONE_BEFORE} | MISSIONS}
         for a, b in zip(path, path[1:]):
             count = max(1, int(math.dist(a, b) / speed))
             for i in range(count):

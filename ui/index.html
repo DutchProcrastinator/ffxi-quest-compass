@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="style.css"></head><body>
 <p id="notice" role="status" hidden></p>
 <main>
-<section id="todo"><h1 id="head"></h1><p id="text"></p><p id="bring"></p></section>
+<section id="todo"><p id="finished" role="status" hidden></p><h1 id="head"></h1><p id="text"></p><p id="bring"></p></section>
 <section id="map">
 <svg id="svg" viewBox="0 0 512 512" role="img">
 <image id="img" width="512" height="512"/>
@@ -17,7 +17,7 @@
 <div id="tools"><button id="fit">Zoom to route</button><select id="floor" aria-label="Map of this zone" hidden></select></div>
 </section>
 <section id="travel" hidden></section>
-<section id="quest"><h2 id="name"></h2><p id="about"></p><ol id="steps"></ol>
+<section id="quest"><label class="field">Show<select id="pick"></select></label><h2 id="name"></h2><p id="about"></p><p id="needs" hidden></p><ol id="steps"></ol>
 <div class="row"><button id="undo">Undo tick</button><button id="tick">Tick this step</button></div></section>
 </main>
 <section id="ports" hidden aria-labelledby="portshead">
