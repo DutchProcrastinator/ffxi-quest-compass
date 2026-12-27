@@ -40,7 +40,7 @@ Only when nothing is left above: no open steps, tests in the game included, and 
   - The owner must agree to the BSD 3-clause licence for `questcompass.lua`; its text goes at the top of that file instead of GPL-3.0. The rest of the app stays GPL.
   - Add a `readme.md` to the add-on's folder and an entry in `addons/addons.xml` (name, author, description, bug tracker), with no personal details.
   - Pull request to the `dev` branch of `Windower/Lua`. They want add-ons small and clean, and maintain them after accepting. Rules: https://github.com/Windower/Lua/wiki/Writing-Addons
-  - AI-written code (checked 2026-12-27): no written rule found for or against it in their wiki page, repository or recent pull requests; their Discord was not checked. Fixes that a Windower member found with Gemini were merged (Windower/Lua#2600); reviewers do question unproven claims ("did you use AI?", #2526). So say in the pull request that AI wrote it, test in the game first, and keep it small. Ask on their Discord before preparing it.
+  - AI-written code (checked 2026-12-27): no written rule found for or against it in their wiki page, repository or recent pull requests; their Discord was not checked. Byrth, who can merge there, merged fixes found with Gemini (Windower/Lua#2600); reviewers do question unproven claims ("did you use AI?", #2526). So say in the pull request that AI wrote it, test in the game first, and keep it small. Ask on their Discord before preparing it.
 
 ## Recently Completed
 - [2026-12-27] Maps of visited zones are saved compressed, and shown when the game's folder is not there. Tested in a hidden window with the real map files, not while playing.
