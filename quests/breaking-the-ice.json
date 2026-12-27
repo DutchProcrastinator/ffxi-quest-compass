@@ -1,0 +1,33 @@
+{
+  "name": "Breaking the Ice",
+  "label": "Adoulin quest",
+  "order": 2064,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 54
+  },
+  "completed": {
+    "log": 248,
+    "bit": 54
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Traiffeaux",
+      "note": "Traiffeaux, K-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Traiffeaux",
+      "text": "",
+      "zone": 267,
+      "spot": "traiffeaux"
+    }
+  ]
+}

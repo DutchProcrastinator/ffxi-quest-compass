@@ -1,0 +1,30 @@
+{
+  "name": "Exploring the Ruins",
+  "label": "Rhapsodies 3-12",
+  "page": "Rhapsodies of Vanadiel Mission 3-12",
+  "order": 142,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 166,
+  "current": {
+    "log": 65535
+  },
+  "requires": [
+    "eyes-on-you"
+  ],
+  "finished": "Next is Become Something More.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

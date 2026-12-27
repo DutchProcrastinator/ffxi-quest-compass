@@ -1,0 +1,30 @@
+{
+  "name": "A Deep Sleep",
+  "label": "Rhapsodies 3-30",
+  "page": "Rhapsodies of Vanadiel Mission 3-30",
+  "order": 160,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 216,
+  "current": {
+    "log": 65535
+  },
+  "requires": [
+    "an-unending-song"
+  ],
+  "finished": "Next is Guardians.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

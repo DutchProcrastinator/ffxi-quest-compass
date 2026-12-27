@@ -1,0 +1,31 @@
+{
+  "name": "Reckoning",
+  "label": "Adoulin 5-4",
+  "page": "Seekers of Adoulin Mission 5-4",
+  "order": 1101,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 121,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "blood-for-blood"
+  ],
+  "finished": "Next is Abomination.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

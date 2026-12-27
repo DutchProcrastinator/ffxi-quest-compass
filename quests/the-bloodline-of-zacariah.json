@@ -1,0 +1,35 @@
+{
+  "name": "The Bloodline of Zacariah",
+  "label": "Adoulin quest",
+  "order": 2085,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 37
+  },
+  "completed": {
+    "log": 248,
+    "bit": 37
+  },
+  "requires": [
+    "for-whom-the-bell-tolls"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Sylvie",
+      "note": "Sylvie, I-5.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Sylvie",
+      "text": "",
+      "zone": 256,
+      "spot": "sylvie"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "A Stone's Throw Away",
+  "label": "Adoulin quest",
+  "order": 2071,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 56
+  },
+  "completed": {
+    "log": 248,
+    "bit": 56
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Apolliane",
+      "note": "Apolliane, K-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Apolliane",
+      "text": "",
+      "zone": 265,
+      "spot": "apolliane"
+    }
+  ]
+}

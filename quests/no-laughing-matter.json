@@ -1,0 +1,33 @@
+{
+  "name": "No Laughing Matter",
+  "label": "Adoulin quest",
+  "order": 2006,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 102
+  },
+  "completed": {
+    "log": 248,
+    "bit": 102
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Peladi Shalmohr",
+      "note": "Peladi Shalmohr, G-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Peladi Shalmohr",
+      "text": "",
+      "zone": 256,
+      "spot": "peladi-shalmohr"
+    }
+  ]
+}

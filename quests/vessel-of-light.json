@@ -1,0 +1,30 @@
+{
+  "name": "Vessel of Light",
+  "label": "Rhapsodies 3-20",
+  "page": "Rhapsodies of Vanadiel Mission 3-20",
+  "order": 150,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 190,
+  "current": {
+    "log": 65535
+  },
+  "requires": [
+    "penance"
+  ],
+  "finished": "Next is The Lifestream of Reisenjima.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

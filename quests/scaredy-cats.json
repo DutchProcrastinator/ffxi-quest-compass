@@ -1,0 +1,33 @@
+{
+  "name": "Scaredy-Cats",
+  "label": "Adoulin quest",
+  "order": 2008,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 72
+  },
+  "completed": {
+    "log": 248,
+    "bit": 72
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Eamonn",
+      "note": "Eamonn, E-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Eamonn",
+      "text": "",
+      "zone": 256,
+      "spot": "eamonn"
+    }
+  ]
+}

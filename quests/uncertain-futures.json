@@ -1,0 +1,30 @@
+{
+  "name": "Uncertain Futures",
+  "label": "Rhapsodies 2-41",
+  "page": "Rhapsodies of Vanadiel Mission 2-41",
+  "order": 130,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 144,
+  "current": {
+    "log": 65535
+  },
+  "requires": [
+    "the-man-behind-the-mask"
+  ],
+  "finished": "Next is Darkness Beckons.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

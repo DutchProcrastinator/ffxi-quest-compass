@@ -1,0 +1,30 @@
+{
+  "name": "The River Runs Red",
+  "label": "Rhapsodies 3-3",
+  "page": "Rhapsodies of Vanadiel Mission 3-3",
+  "order": 133,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 152,
+  "current": {
+    "log": 65535
+  },
+  "requires": [
+    "the-brewing-storm"
+  ],
+  "finished": "Next is The Crucible.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

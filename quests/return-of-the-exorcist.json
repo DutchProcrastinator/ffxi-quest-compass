@@ -1,0 +1,31 @@
+{
+  "name": "Return of the Exorcist",
+  "label": "Adoulin 3-1",
+  "page": "Seekers of Adoulin Mission 3-1",
+  "order": 1027,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 37,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "yggdrasil"
+  ],
+  "finished": "Next is The Merciless One.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

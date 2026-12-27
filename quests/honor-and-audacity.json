@@ -1,0 +1,33 @@
+{
+  "name": "Honor and Audacity",
+  "label": "Adoulin 2-4",
+  "page": "Seekers of Adoulin Mission 2-4",
+  "order": 1015,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 18,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "the-twin-world-trees"
+  ],
+  "finished": "Next is The Watergarden Coliseum.",
+  "steps": [
+    {
+      "title": "Go to Arciela",
+      "note": "Arciela, H-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Arciela",
+      "text": "",
+      "zone": 257,
+      "spot": "arciela"
+    }
+  ]
+}

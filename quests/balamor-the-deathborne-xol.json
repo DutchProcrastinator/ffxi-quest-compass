@@ -1,0 +1,33 @@
+{
+  "name": "Balamor, the Deathborne Xol",
+  "label": "Adoulin 4-5",
+  "page": "Seekers of Adoulin Mission 4-5",
+  "order": 1082,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 99,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "an-emergency-convocation"
+  ],
+  "finished": "Next is Anagnorisis.",
+  "steps": [
+    {
+      "title": "Go to Ploh Trishbahk",
+      "note": "Ploh Trishbahk, K-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ploh Trishbahk",
+      "text": "",
+      "zone": 257,
+      "spot": "ploh-trishbahk"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "The Twin World Trees",
+  "label": "Adoulin 2-3",
+  "page": "Seekers of Adoulin Mission 2-3",
+  "order": 1014,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 17,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "in-the-presence-of-royalty"
+  ],
+  "finished": "Next is Honor and Audacity.",
+  "steps": [
+    {
+      "title": "Go to Oscairn",
+      "note": "Oscairn, G-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Oscairn",
+      "text": "",
+      "zone": 257,
+      "spot": "oscairn"
+    }
+  ]
+}

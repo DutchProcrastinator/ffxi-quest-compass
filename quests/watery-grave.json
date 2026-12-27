@@ -1,0 +1,31 @@
+{
+  "name": "Watery Grave",
+  "label": "Adoulin 5-3-2",
+  "page": "Seekers of Adoulin Mission 5-3-2",
+  "order": 1099,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 118,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "the-seventh-guardian"
+  ],
+  "finished": "Next is Blood for Blood.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

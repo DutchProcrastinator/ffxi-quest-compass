@@ -1,0 +1,35 @@
+{
+  "name": "Eye of the Beholder",
+  "label": "Adoulin quest",
+  "order": 2049,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 137
+  },
+  "completed": {
+    "log": 248,
+    "bit": 137
+  },
+  "requires": [
+    "the-secret-to-success"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Behsa Alehgo",
+      "note": "Behsa Alehgo, J-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Behsa Alehgo",
+      "text": "",
+      "zone": 257,
+      "spot": "behsa-alehgo"
+    }
+  ]
+}

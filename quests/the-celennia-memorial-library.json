@@ -1,0 +1,33 @@
+{
+  "name": "The Celennia Memorial Library",
+  "label": "Adoulin 2-5-1",
+  "page": "Seekers of Adoulin Mission 2-5-1",
+  "order": 1018,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 21,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "friction-and-fissures"
+  ],
+  "finished": "Next is For Whom Do We Toil?.",
+  "steps": [
+    {
+      "title": "Go to Eppel-Treppel",
+      "note": "Eppel-Treppel, F-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Eppel-Treppel",
+      "text": "",
+      "zone": 257,
+      "spot": "eppel-treppel"
+    }
+  ]
+}

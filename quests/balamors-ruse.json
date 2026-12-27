@@ -1,0 +1,31 @@
+{
+  "name": "Balamor's Ruse",
+  "label": "Adoulin 4-6",
+  "page": "Seekers of Adoulin Mission 4-6",
+  "order": 1087,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 104,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "arcielas-resolve"
+  ],
+  "finished": "Next is The Charlatan.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

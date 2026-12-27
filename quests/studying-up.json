@@ -1,0 +1,31 @@
+{
+  "name": "Studying Up",
+  "label": "Adoulin 4-2-2",
+  "page": "Seekers of Adoulin Mission 4-2-2",
+  "order": 1064,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 79,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "sajjaka"
+  ],
+  "finished": "Next is A Vow of Truth.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

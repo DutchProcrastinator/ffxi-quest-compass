@@ -1,0 +1,29 @@
+{
+  "name": "Rumors from the West",
+  "label": "Adoulin 1-1",
+  "page": "Seekers of Adoulin Mission 1-1",
+  "order": 1000,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 0,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [],
+  "finished": "Next is The Geomagnetron.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Friction and Fissures",
+  "label": "Adoulin 2-5",
+  "page": "Seekers of Adoulin Mission 2-5",
+  "order": 1017,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 20,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "the-watergarden-coliseum"
+  ],
+  "finished": "Next is The Celennia Memorial Library.",
+  "steps": [
+    {
+      "title": "Go to Levil",
+      "note": "Levil, E-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Levil",
+      "text": "",
+      "zone": 256,
+      "spot": "levil"
+    }
+  ]
+}

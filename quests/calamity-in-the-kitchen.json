@@ -1,0 +1,31 @@
+{
+  "name": "Calamity in the Kitchen",
+  "label": "Adoulin 2-6-1",
+  "page": "Seekers of Adoulin Mission 2-6-1",
+  "order": 1021,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 27,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "aiming-for-ygnas"
+  ],
+  "finished": "Next is Arciela's Promise.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

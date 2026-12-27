@@ -1,0 +1,33 @@
+{
+  "name": "Budding Prospects",
+  "label": "Adoulin 2-1",
+  "page": "Seekers of Adoulin Mission 2-1",
+  "order": 1008,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 11,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "arciela-appears-again"
+  ],
+  "finished": "Next is The Light Shining in Your Eyes.",
+  "steps": [
+    {
+      "title": "Go to Levil",
+      "note": "Levil, E-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Levil",
+      "text": "",
+      "zone": 256,
+      "spot": "levil"
+    }
+  ]
+}

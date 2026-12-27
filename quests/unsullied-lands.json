@@ -1,0 +1,33 @@
+{
+  "name": "Unsullied Lands",
+  "label": "Adoulin quest",
+  "order": 2063,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 12
+  },
+  "completed": {
+    "log": 248,
+    "bit": 12
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Inmot-Pinmot",
+      "note": "Inmot-Pinmot, J-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Inmot-Pinmot",
+      "text": "",
+      "zone": 262,
+      "spot": "inmot-pinmot"
+    }
+  ]
+}

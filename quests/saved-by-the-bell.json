@@ -1,0 +1,35 @@
+{
+  "name": "Saved by the Bell",
+  "label": "Adoulin quest",
+  "order": 2088,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 131
+  },
+  "completed": {
+    "log": 248,
+    "bit": 131
+  },
+  "requires": [
+    "the-communion"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Nhili Uvolep",
+      "note": "Nhili Uvolep, I-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Nhili Uvolep",
+      "text": "",
+      "zone": 257,
+      "spot": "nhili-uvolep"
+    }
+  ]
+}

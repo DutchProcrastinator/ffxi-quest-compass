@@ -1,0 +1,33 @@
+{
+  "name": "Geomancerrific",
+  "label": "Adoulin quest",
+  "order": 2084,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 134
+  },
+  "completed": {
+    "log": 248,
+    "bit": 134
+  },
+  "requires": [
+    "elementary-my-dear-sylvie"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

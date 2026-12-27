@@ -1,0 +1,30 @@
+{
+  "name": "Iroha in Distress",
+  "label": "Rhapsodies 3-32",
+  "page": "Rhapsodies of Vanadiel Mission 3-32",
+  "order": 162,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 220,
+  "current": {
+    "log": 65535
+  },
+  "requires": [
+    "guardians"
+  ],
+  "finished": "Next is Absolute Trust.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

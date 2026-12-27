@@ -1,0 +1,33 @@
+{
+  "name": "A Geothermal Expedition",
+  "label": "Adoulin quest",
+  "order": 2070,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 18
+  },
+  "completed": {
+    "log": 248,
+    "bit": 18
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Fallion",
+      "note": "Fallion, I-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Fallion",
+      "text": "",
+      "zone": 265,
+      "spot": "fallion"
+    }
+  ]
+}

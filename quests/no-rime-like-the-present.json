@@ -1,0 +1,33 @@
+{
+  "name": "No Rime Like the Present",
+  "label": "Adoulin quest",
+  "order": 2072,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 16
+  },
+  "completed": {
+    "log": 248,
+    "bit": 16
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Hegnor",
+      "note": "Hegnor, K-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Hegnor",
+      "text": "",
+      "zone": 265,
+      "spot": "hegnor"
+    }
+  ]
+}

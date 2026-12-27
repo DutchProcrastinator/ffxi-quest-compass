@@ -1,0 +1,31 @@
+{
+  "name": "Shared Consciousness",
+  "label": "Adoulin 3-3-4",
+  "page": "Seekers of Adoulin Mission 3-3-4",
+  "order": 1039,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 49,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "the-disappearance-of-nyline"
+  ],
+  "finished": "Next is Clear Skies.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Just the Thing",
+  "label": "Adoulin 4-5-2",
+  "page": "Seekers of Adoulin Mission 4-5-2",
+  "order": 1084,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 101,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "anagnorisis"
+  ],
+  "finished": "Next is Sugarcoated Salvation.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

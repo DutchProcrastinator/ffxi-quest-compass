@@ -1,0 +1,33 @@
+{
+  "name": "Lerene's Lament",
+  "label": "Adoulin quest",
+  "order": 2074,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 126
+  },
+  "completed": {
+    "log": 248,
+    "bit": 126
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Lerene",
+      "note": "Lerene, N-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Lerene",
+      "text": "",
+      "zone": 274,
+      "spot": "lerene"
+    }
+  ]
+}

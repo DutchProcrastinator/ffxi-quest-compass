@@ -1,0 +1,30 @@
+{
+  "name": "Tackling the Problem",
+  "label": "Rhapsodies 3-24",
+  "page": "Rhapsodies of Vanadiel Mission 3-24",
+  "order": 154,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 198,
+  "current": {
+    "log": 65535
+  },
+  "requires": [
+    "good-things-come-in-threes"
+  ],
+  "finished": "Next is Way to Divinity.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

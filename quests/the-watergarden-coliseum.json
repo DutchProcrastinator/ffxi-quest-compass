@@ -1,0 +1,33 @@
+{
+  "name": "The Watergarden Coliseum",
+  "label": "Adoulin 2-4-1",
+  "page": "Seekers of Adoulin Mission 2-4-1",
+  "order": 1016,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 19,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "honor-and-audacity"
+  ],
+  "finished": "Next is Friction and Fissures.",
+  "steps": [
+    {
+      "title": "Go to Yeggha Dolashi",
+      "note": "Yeggha Dolashi, M-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Yeggha Dolashi",
+      "text": "",
+      "zone": 258,
+      "spot": "yeggha-dolashi"
+    }
+  ]
+}

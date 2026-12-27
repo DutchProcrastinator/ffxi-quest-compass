@@ -1,0 +1,33 @@
+{
+  "name": "Ministerial Whispers",
+  "label": "Adoulin 4-1-4",
+  "page": "Seekers of Adoulin Mission 4-1-4",
+  "order": 1060,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 75,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "done-and-delivered"
+  ],
+  "finished": "Next is A Day in the Life of a Pioneer.",
+  "steps": [
+    {
+      "title": "Go to Levil",
+      "note": "Levil, E-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Levil",
+      "text": "",
+      "zone": 256,
+      "spot": "levil"
+    }
+  ]
+}

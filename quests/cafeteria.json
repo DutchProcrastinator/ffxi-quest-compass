@@ -1,0 +1,33 @@
+{
+  "name": "Cafe...teria",
+  "label": "Adoulin quest",
+  "order": 2038,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 94
+  },
+  "completed": {
+    "log": 248,
+    "bit": 94
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Yocile",
+      "note": "Yocile, G-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Yocile",
+      "text": "",
+      "zone": 257,
+      "spot": "yocile"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "A Vow of Truth",
+  "label": "Adoulin 4-2-3",
+  "page": "Seekers of Adoulin Mission 4-2-3",
+  "order": 1065,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 80,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "studying-up"
+  ],
+  "finished": "Next is Darrcuiln.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

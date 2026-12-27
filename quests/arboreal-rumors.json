@@ -1,0 +1,33 @@
+{
+  "name": "Arboreal Rumors",
+  "label": "Adoulin 5-1",
+  "page": "Seekers of Adoulin Mission 5-1",
+  "order": 1090,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 108,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "royal-blessings"
+  ],
+  "finished": "Next is Arciela's Missive.",
+  "steps": [
+    {
+      "title": "Go to Ploh Trishbahk",
+      "note": "Ploh Trishbahk, K-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ploh Trishbahk",
+      "text": "",
+      "zone": 257,
+      "spot": "ploh-trishbahk"
+    }
+  ]
+}

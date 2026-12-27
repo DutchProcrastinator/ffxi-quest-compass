@@ -1,0 +1,33 @@
+{
+  "name": "Granddaddy Dearest",
+  "label": "Adoulin quest",
+  "order": 2013,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 26
+  },
+  "completed": {
+    "log": 248,
+    "bit": 26
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Alienor",
+      "note": "Alienor, E-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Alienor",
+      "text": "",
+      "zone": 256,
+      "spot": "alienor"
+    }
+  ]
+}

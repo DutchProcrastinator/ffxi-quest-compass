@@ -1,0 +1,31 @@
+{
+  "name": "Returning to the Trees",
+  "label": "Adoulin 5-2-1",
+  "page": "Seekers of Adoulin Mission 5-2-1",
+  "order": 1095,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 113,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "yggdrasil-beckons"
+  ],
+  "finished": "Next is The Key to the Turris.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

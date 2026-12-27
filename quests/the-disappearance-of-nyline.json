@@ -1,0 +1,33 @@
+{
+  "name": "The Disappearance of Nyline",
+  "label": "Adoulin 3-3-3",
+  "page": "Seekers of Adoulin Mission 3-3-3",
+  "order": 1038,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 48,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "adoulin-calling"
+  ],
+  "finished": "Next is Shared Consciousness.",
+  "steps": [
+    {
+      "title": "Go to Ergon Locus",
+      "note": "Ergon Locus, K-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ergon Locus",
+      "text": "",
+      "zone": 262,
+      "spot": "ergon-locus"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "A Grave Mistake",
+  "label": "Adoulin 4-4-3",
+  "page": "Seekers of Adoulin Mission 4-4-3",
+  "order": 1080,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 96,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "the-tomatoes-of-wrath"
+  ],
+  "finished": "Next is An Emergency Convocation.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

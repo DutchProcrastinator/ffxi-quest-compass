@@ -1,0 +1,31 @@
+{
+  "name": "Behind the Sluices",
+  "label": "Adoulin 2-7-1",
+  "page": "Seekers of Adoulin Mission 2-7-1",
+  "order": 1024,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 31,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "predators-and-prey"
+  ],
+  "finished": "Next is The Leafkin Monarch.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

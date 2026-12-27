@@ -1,0 +1,33 @@
+{
+  "name": "One Good Turn...",
+  "label": "Adoulin quest",
+  "order": 2047,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 28
+  },
+  "completed": {
+    "log": 248,
+    "bit": 28
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Chelidoine",
+      "note": "Chelidoine, J-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Chelidoine",
+      "text": "",
+      "zone": 257,
+      "spot": "chelidoine"
+    }
+  ]
+}

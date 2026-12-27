@@ -1,0 +1,33 @@
+{
+  "name": "Done and Delivered",
+  "label": "Adoulin 4-1-3",
+  "page": "Seekers of Adoulin Mission 4-1-3",
+  "order": 1059,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 74,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "courier-catastrophe"
+  ],
+  "finished": "Next is Ministerial Whispers.",
+  "steps": [
+    {
+      "title": "Go to Kipligg",
+      "note": "Kipligg, G-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Kipligg",
+      "text": "",
+      "zone": 256,
+      "spot": "kipligg"
+    }
+  ]
+}

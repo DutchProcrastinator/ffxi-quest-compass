@@ -1,0 +1,33 @@
+{
+  "name": "To Catch a Predator",
+  "label": "Adoulin quest",
+  "order": 2058,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 1
+  },
+  "completed": {
+    "log": 248,
+    "bit": 1
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Lucretia",
+      "note": "Lucretia, H-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Lucretia",
+      "text": "",
+      "zone": 261,
+      "spot": "lucretia"
+    }
+  ]
+}

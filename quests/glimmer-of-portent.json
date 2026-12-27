@@ -1,0 +1,33 @@
+{
+  "name": "Glimmer of Portent",
+  "label": "Adoulin 3-6-5",
+  "page": "Seekers of Adoulin Mission 3-6-5",
+  "order": 1055,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 70,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "salvation"
+  ],
+  "finished": "Next is ...Into the Fire.",
+  "steps": [
+    {
+      "title": "Go to Levil",
+      "note": "Levil, E-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Levil",
+      "text": "",
+      "zone": 256,
+      "spot": "levil"
+    }
+  ]
+}

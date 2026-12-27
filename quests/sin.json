@@ -1,0 +1,30 @@
+{
+  "name": "Sin",
+  "label": "Rhapsodies 3-18",
+  "page": "Rhapsodies of Vanadiel Mission 3-18",
+  "order": 148,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 184,
+  "current": {
+    "log": 65535
+  },
+  "requires": [
+    "no-time-like-the-future"
+  ],
+  "finished": "Next is Penance.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

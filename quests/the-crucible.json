@@ -1,0 +1,30 @@
+{
+  "name": "The Crucible",
+  "label": "Rhapsodies 3-4",
+  "page": "Rhapsodies of Vanadiel Mission 3-4",
+  "order": 134,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 154,
+  "current": {
+    "log": 65535
+  },
+  "requires": [
+    "the-river-runs-red"
+  ],
+  "finished": "Next is Forward Thinking.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

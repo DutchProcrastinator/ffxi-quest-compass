@@ -1,0 +1,35 @@
+{
+  "name": "Legacies Lost and Found",
+  "label": "Adoulin quest",
+  "order": 2093,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 24
+  },
+  "completed": {
+    "log": 248,
+    "bit": 24
+  },
+  "requires": [
+    "forging-new-bonds"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Octavien",
+      "note": "Octavien, I-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Octavien",
+      "text": "",
+      "zone": 257,
+      "spot": "octavien"
+    }
+  ]
+}

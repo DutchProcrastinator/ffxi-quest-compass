@@ -1,0 +1,31 @@
+{
+  "name": "Salvation",
+  "label": "Adoulin 3-6-4",
+  "page": "Seekers of Adoulin Mission 3-6-4",
+  "order": 1054,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 69,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "stonewalled"
+  ],
+  "finished": "Next is Glimmer of Portent.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Kumhau, the Flashfrost Naakual",
+  "label": "Adoulin 3-6-1",
+  "page": "Seekers of Adoulin Mission 3-6-1",
+  "order": 1051,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 63,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "drifting-northwest"
+  ],
+  "finished": "Next is Soul Siphon.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

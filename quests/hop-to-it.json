@@ -1,0 +1,33 @@
+{
+  "name": "Hop to It",
+  "label": "Adoulin quest",
+  "order": 2078,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 6
+  },
+  "completed": {
+    "log": 248,
+    "bit": 6
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Chya Mindorah",
+      "note": "Chya Mindorah, I-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Chya Mindorah",
+      "text": "",
+      "zone": 260,
+      "spot": "chya-mindorah"
+    }
+  ]
+}

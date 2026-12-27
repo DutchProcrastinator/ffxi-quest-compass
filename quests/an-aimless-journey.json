@@ -1,0 +1,33 @@
+{
+  "name": "An Aimless Journey",
+  "label": "Adoulin 2-2",
+  "page": "Seekers of Adoulin Mission 2-2",
+  "order": 1011,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 14,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "the-heirloom"
+  ],
+  "finished": "Next is Ortharsyne.",
+  "steps": [
+    {
+      "title": "Go to Ergon Locus",
+      "note": "Ergon Locus, M-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ergon Locus",
+      "text": "",
+      "zone": 270,
+      "spot": "ergon-locus"
+    }
+  ]
+}

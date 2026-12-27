@@ -1,0 +1,33 @@
+{
+  "name": "Twitherym Dust",
+  "label": "Adoulin quest",
+  "order": 2059,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 0
+  },
+  "completed": {
+    "log": 248,
+    "bit": 0
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Gurren-Murren",
+      "note": "Gurren-Murren, K-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Gurren-Murren",
+      "text": "",
+      "zone": 261,
+      "spot": "gurren-murren"
+    }
+  ]
+}

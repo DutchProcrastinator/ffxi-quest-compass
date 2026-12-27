@@ -1,0 +1,33 @@
+{
+  "name": "I'm on a Boat",
+  "label": "Adoulin quest",
+  "order": 2060,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 55
+  },
+  "completed": {
+    "log": 248,
+    "bit": 55
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Choubollet",
+      "note": "Choubollet, J-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Choubollet",
+      "text": "",
+      "zone": 262,
+      "spot": "choubollet"
+    }
+  ]
+}

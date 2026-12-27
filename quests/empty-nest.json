@@ -1,0 +1,33 @@
+{
+  "name": "Empty Nest",
+  "label": "Adoulin quest",
+  "order": 2056,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 2
+  },
+  "completed": {
+    "log": 248,
+    "bit": 2
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Bataron",
+      "note": "Bataron, H-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Bataron",
+      "text": "",
+      "zone": 261,
+      "spot": "bataron"
+    }
+  ]
+}

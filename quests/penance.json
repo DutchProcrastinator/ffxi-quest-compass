@@ -1,0 +1,30 @@
+{
+  "name": "Penance",
+  "label": "Rhapsodies 3-19",
+  "page": "Rhapsodies of Vanadiel Mission 3-19",
+  "order": 149,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 188,
+  "current": {
+    "log": 65535
+  },
+  "requires": [
+    "sin"
+  ],
+  "finished": "Next is Vessel of Light.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

@@ -50,19 +50,28 @@ def has_bit(quests, log, bit):
     return None if flags is None else bool(int(flags[bit // 8 * 2:bit // 8 * 2 + 2], 16) >> bit % 8 & 1)
 
 
-# Where the current mission of a series stands in its log: first byte, and what the game adds to the number.
-SERIES = {128: (24, 0),         # Wings of the Goddess
-          65535: (28, 108)}     # Rhapsodies of Vana'diel; 0 in the log means not started, so below every mission
+# Where the current mission of a series stands: log, first byte, and what the game adds to the number and multiplies it by.
+# 0 in log 65535 means not started, so below every mission.
+SERIES = {128: (128, 24, 0, 1),             # Wings of the Goddess
+          65535: (65535, 28, 108, 1),       # Rhapsodies of Vana'diel
+          "soa": (65535, 24, 110, 2)}       # Seekers of Adoulin
 
-# The expansions in the sidebar: id, name, short name, and the quest logs that belong to it.
+# The expansions in the sidebar: id, name, short name, and the series and quest logs that belong to it.
 EXPANSIONS = [("wotg", "Wings of the Goddess", "WotG", (128, 136)),
-              ("rov", "Rhapsodies of Vana'diel", "RoV", (65535,))]
+              ("rov", "Rhapsodies of Vana'diel", "RoV", (65535,)),
+              ("soa", "Seekers of Adoulin", "SoA", ("soa", 240))]
 
 
-def current_mission(quests, log):
-    """Number of the current mission of the series in this log, or None while unknown."""
-    flags, (at, more) = quests.get(str(log)), SERIES[log]
-    return None if flags is None else int.from_bytes(bytes.fromhex(flags)[at:at + 4], "little") - more
+def series_of(quest):
+    """The series of a mission, the log of a quest."""
+    return quest["current"].get("series", quest["current"]["log"])
+
+
+def current_mission(quests, series):
+    """Number of the current mission of this series, or None while unknown."""
+    log, at, more, times = SERIES[series]
+    flags = quests.get(str(log))
+    return None if flags is None else (int.from_bytes(bytes.fromhex(flags)[at:at + 4], "little") - more) // times
 
 
 def crossing(a, b, c, d):
@@ -222,9 +231,13 @@ class Guide:
         self.quests = [json.loads(f.read_text(encoding="utf8")) | {"id": f.stem} for f in files if f.name not in ("places.json", "roads.json", "search.json", "spawns.json", "travel.json", "walks.json")]
         self.quests.sort(key=lambda q: q["order"])
         self.by_id = {q["id"]: q for q in self.quests}
+        self.needed_by = {}     # quest id -> the quests that require it
+        for quest in self.quests:
+            for need in quest.get("requires", []):
+                self.needed_by.setdefault(need, []).append(quest)
         # A mission's numbers run up to the next one's: those of Rhapsodies have gaps.
-        for log in SERIES:
-            series = [q for q in self.quests if "mission" in q and q["current"]["log"] == log]
+        for name in SERIES:
+            series = [q for q in self.quests if "mission" in q and series_of(q) == name]
             for quest, later in itertools.zip_longest(series, series[1:]):
                 quest["next"] = later["mission"] if later else quest["mission"] + 1
         # Missions with a page of their own name are left out: "Sin" or "Banished" would link ordinary words.
@@ -276,13 +289,13 @@ class Guide:
     def active(self, quest, logs):
         """True or False, or None while the game has not sent this log."""
         if "mission" in quest:
-            number = current_mission(logs, quest["current"]["log"])
+            number = current_mission(logs, series_of(quest))
             return None if number is None else quest["mission"] <= number < quest["next"]
         return has_bit(logs, **quest["current"])
 
     def completed(self, quest, progress):
         logs = progress.get("quests", {})
-        number = current_mission(logs, quest["current"]["log"]) if "mission" in quest else None
+        number = current_mission(logs, series_of(quest)) if "mission" in quest else None
         # Rhapsodies has no list of finished missions, only the current one.
         return "completed" in quest and has_bit(logs, **quest["completed"]) is True or number is not None and number >= quest["next"]
 
@@ -296,11 +309,11 @@ class Guide:
             def proves(q):
                 return "mission" not in q and self.active(q, logs) or self.passed(q, progress, known)
             known[quest["id"]] = (self.completed(quest, progress) or any(has_bit(logs, **other) for other in quest.get("instead", []))
-                                  or any(quest["id"] in q.get("requires", []) and proves(q) for q in self.quests))
+                                  or any(proves(q) for q in self.needed_by.get(quest["id"], ())))
         return known[quest["id"]]
 
     def expansion(self, quest):
-        return next(i for i, _, _, logs in EXPANSIONS if quest["current"]["log"] in logs)
+        return next(i for i, _, _, logs in EXPANSIONS if series_of(quest) in logs)
 
     def current(self, progress, expansion=None):
         """The first quest or mission that is still to do, in the whole story or one expansion; the last one when all are done."""
@@ -320,9 +333,9 @@ class Guide:
 
     def following(self, quest, progress):
         """The next Rhapsodies mission to do, after one the player chose. None for the rest: there the story decides."""
-        if quest["current"]["log"] != 65535:
+        if series_of(quest) != 65535:
             return None
-        series = [q for q in self.quests if q["current"]["log"] == 65535 and q["order"] > quest["order"]]
+        series = [q for q in self.quests if series_of(q) == 65535 and q["order"] > quest["order"]]
         return next((q for q in series if not self.completed(q, progress)), None)
 
     def _met(self, quest, test, progress, events):
@@ -557,7 +570,7 @@ class Guide:
     def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None, destination=None, wording=None, undone=(), floor=None, now=None):
         """now: seconds since 1970, for the time until a new day; the clock when left out.
         floor: the map the player is on, None when not known. number: the map the player chose to look at.
-        wording: "wiki" shows BG Wiki's words for the step where there are any.
+        wording: "wiki" shows BG Wiki's words for the step where there are any; so does a step without text of its own.
         quest: id of the quest to show. None follows the story.
         destination: (zone, spot name, teleporter id or None) the player asked a route to, instead of the current step's."""
         now = time.time() if now is None else now
@@ -614,7 +627,8 @@ class Guide:
 
         words = step["after"] if "after" in step and step["after"]["event"] in events else step
         own = words["text"]
-        if wording == "wiki" and not destination:
+        # A step nobody has written yet ("stub") has only the wiki's words.
+        if (wording == "wiki" or not own) and not destination:
             out["quote"] = self.quote(quest, current)
             out["noQuote"] = not out["quote"]
             own = "" if out["quote"] else own

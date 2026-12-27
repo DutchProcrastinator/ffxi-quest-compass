@@ -1,0 +1,33 @@
+{
+  "name": "Don't Clam Up on Me Now",
+  "label": "Adoulin quest",
+  "order": 2077,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 5
+  },
+  "completed": {
+    "log": 248,
+    "bit": 5
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Oblor",
+      "note": "Oblor, K-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Oblor",
+      "text": "",
+      "zone": 260,
+      "spot": "oblor"
+    }
+  ]
+}

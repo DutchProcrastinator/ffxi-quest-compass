@@ -1,0 +1,30 @@
+{
+  "name": "From West to East",
+  "label": "Rhapsodies 3-22",
+  "page": "Rhapsodies of Vanadiel Mission 3-22",
+  "order": 152,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 194,
+  "current": {
+    "log": 65535
+  },
+  "requires": [
+    "the-lifestream-of-reisenjima"
+  ],
+  "finished": "Next is Good Things Come in Threes.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

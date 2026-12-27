@@ -1,0 +1,33 @@
+{
+  "name": "Aiming for Ygnas",
+  "label": "Adoulin 2-6",
+  "page": "Seekers of Adoulin Mission 2-6",
+  "order": 1020,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 26,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "for-whom-do-we-toil"
+  ],
+  "finished": "Next is Calamity in the Kitchen.",
+  "steps": [
+    {
+      "title": "Go to Ploh Trishbahk",
+      "note": "Ploh Trishbahk, K-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ploh Trishbahk",
+      "text": "",
+      "zone": 257,
+      "spot": "ploh-trishbahk"
+    }
+  ]
+}

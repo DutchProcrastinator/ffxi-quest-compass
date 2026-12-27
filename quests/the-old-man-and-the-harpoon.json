@@ -1,0 +1,33 @@
+{
+  "name": "The Old Man and the Harpoon",
+  "label": "Adoulin quest",
+  "order": 2009,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 77
+  },
+  "completed": {
+    "log": 248,
+    "bit": 77
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Jorin",
+      "note": "Jorin, J-4.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Jorin",
+      "text": "",
+      "zone": 256,
+      "spot": "jorin"
+    }
+  ]
+}

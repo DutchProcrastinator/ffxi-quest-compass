@@ -88,7 +88,8 @@ NAMES = {               # file names of the zones; the add-on's zone names with 
     272: "Dho_Gates", 273: "Woh_Gates", 274: "Outer_RaKaznar", 276: "RaKaznar_Inner_Court", 281: "Leafallia", 288: "Escha_ZiTah", 289: "Escha_RuAun", 291: "Reisenjima"}
 # The zones that get lines to draw too. The others only get distances: lines for all would be several MB.
 DRAWN = {25, 50, 80, 81, 82, 83, 84, 85, 87, 88, 89, 90, 91, 94, 98, 101, 102, 104, 105, 108, 110, 117, 120, 123, 126, 136, 137,
-         138, 155, 159, 175, 176, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 243, 244, 246, 248, 249, 252, 289, 291}
+         138, 155, 159, 175, 176, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 243, 244, 245, 246, 248, 249, 252,
+         256, 257, 258, 260, 261, 262, 265, 266, 267, 270, 274, 289, 291}
 
 
 def cross(o, a, b):

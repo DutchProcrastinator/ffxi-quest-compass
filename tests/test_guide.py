@@ -25,12 +25,15 @@ PADS = {("155", "throne-room"), ("155", "qm"), ("155", "block")}
 ISLANDS = {("289", "qm-portal-15")}
 
 
-def logs(mission=1, active=(), completed=(), rhapsodies=None):
-    """Logs as the game sends them. mission: how many missions are done. rhapsodies: number of the current one, as the server counts."""
+def logs(mission=1, active=(), completed=(), rhapsodies=None, adoulin=None, quests=()):
+    """Logs as the game sends them. mission: how many missions are done. rhapsodies, adoulin: number of the current mission, as the server counts.
+    quests: finished quests of Adoulin."""
     def flags(bits):
         return sum(1 << b for b in bits).to_bytes(32, "little").hex()
     return {"128": (bytes(24) + mission.to_bytes(4, "little") + bytes(4)).hex(), "136": flags(active), "200": flags(completed),
-            "216": flags(range(64, 64 + mission)), "65535": (bytes(28) + (0 if rhapsodies is None else rhapsodies + 108).to_bytes(4, "little")).hex()}
+            "216": flags(range(64, 64 + mission)), "248": flags(quests),
+            "65535": (bytes(24) + (0 if adoulin is None else adoulin * 2 + 110).to_bytes(4, "little")
+                      + (0 if rhapsodies is None else rhapsodies + 108).to_bytes(4, "little")).hex()}
 
 
 def progress(key_items=(), claw=0, active=True, completed=False):
@@ -620,27 +623,34 @@ class GuideTest(unittest.TestCase):
 
     def test_story_order(self):
         """Finish everything in turn: the guide always moves on to the next one that can be started."""
-        mission, completed, seen, rhapsodies = 0, [], [], 0
+        mission, completed, seen, rhapsodies, adoulin, quests = 0, [], [], 0, 0, []
         for quest in self.guide.quests:
-            state = {"quests": logs(mission, (), completed, rhapsodies), "key_items": [], "items": {}}
+            state = {"quests": logs(mission, (), completed, rhapsodies, adoulin, quests), "key_items": [], "items": {}}
             self.assertEqual(self.guide.current(state)["id"], quest["id"])
-            self.assertEqual(self.guide.view({"zone": 87}, state)["needs"], [], quest["id"])
-            seen.append(quest["label"])
-            if quest["current"]["log"] == 65535:
-                self.assertIs(self.guide.active(quest, state["quests"]), True)
-                rhapsodies = quest["next"]
-            elif "mission" in quest:
-                self.assertEqual(quest["mission"], mission)
-                self.assertIs(self.guide.active(quest, state["quests"]), True)
-                mission += 1
+            if not quest.get("stub"):       # nobody checked yet what a stub needs
+                self.assertEqual(self.guide.view({"zone": 87}, state)["needs"], [], quest["id"])
+            seen.append(quest["id"])
+            expansion = self.guide.expansion(quest)
+            if "mission" in quest:
+                self.assertIs(self.guide.active(quest, state["quests"]), True, quest["id"])
+                if expansion == "rov":
+                    rhapsodies = quest["next"]
+                elif expansion == "soa":
+                    adoulin = quest["next"]
+                else:
+                    self.assertEqual(quest["mission"], mission)
+                    mission += 1
             else:
-                completed.append(quest["completed"]["bit"])
+                (completed if expansion == "wotg" else quests).append(quest["completed"]["bit"])
         self.assertEqual((mission, len(completed)), (54, 17))
-        self.assertEqual(len(set(seen)), 71 + 58)
+        counts = {e: sum(self.guide.expansion(q) == e for q in self.guide.quests) for e in ("wotg", "rov", "soa")}
+        self.assertEqual(counts, {"wotg": 71, "rov": 94, "soa": len(self.guide.quests) - 165})
+        self.assertEqual(len(set(seen)), len(self.guide.quests))
 
     def test_rhapsodies(self):
         """Its log has only the current mission, with numbers that skip some."""
-        guide_, last = self.guide, self.guide.quests[-1]
+        guide_ = self.guide
+        last = [q for q in guide_.quests if guide_.expansion(q) == "rov"][-1]
         def state(number, mission=1):
             return {"quests": logs(mission, (), (), number)}
         first, cauterize, sacrifice = (guide_.by_id[i] for i in ("rhapsodies-of-vanadiel", "cauterize", "sacrifice"))
@@ -660,7 +670,7 @@ class GuideTest(unittest.TestCase):
         self.assertEqual(guide_.view({}, state(83), quest="sacrifice")["wiki"], wiki.BASE + "Rhapsodies_of_Vanadiel_Mission_2-17")
         self.assertEqual(sacrifice["next"], 86)
         for quest in guide_.quests:
-            if quest["current"]["log"] == 65535:
+            if guide_.expansion(quest) == "rov":
                 self.assertTrue(quest["page"].endswith(quest["label"].split()[1]), quest["id"])
                 self.assertNotIn("completed", quest, quest["id"])
 
@@ -721,7 +731,8 @@ class GuideTest(unittest.TestCase):
             self.assertTrue(all(r in self.guide.by_id for r in quest.get("requires", [])), quest["id"])
             self.assertEqual(quest["steps"][-1]["done"], [{"completed": True}], quest["id"])
             for step in quest["steps"]:
-                self.assertTrue(all(step[k].strip() for k in ("title", "note", "head", "text")), f"{quest['id']}: {step['title']}")
+                own = ("title", "note", "head") if quest.get("stub") else ("title", "note", "head", "text")
+                self.assertTrue(all(step[k].strip() for k in own), f"{quest['id']}: {step['title']}")
                 places = step.get("places") or [[step["zone"], step["spot"]]] if "zone" in step or "places" in step else []
                 for zone, spot in [*places, *step.get("from", {}).items()]:
                     self.assertIn(spot, self.raw["zones"][str(zone)]["spots"], quest["id"])

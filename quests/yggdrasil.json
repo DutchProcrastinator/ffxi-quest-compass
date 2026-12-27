@@ -1,0 +1,33 @@
+{
+  "name": "Yggdrasil",
+  "label": "Adoulin 2-7-3",
+  "page": "Seekers of Adoulin Mission 2-7-3",
+  "order": 1026,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 35,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "the-leafkin-monarch"
+  ],
+  "finished": "Next is Return of the Exorcist.",
+  "steps": [
+    {
+      "title": "Go to Levil",
+      "note": "Levil, E-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Levil",
+      "text": "",
+      "zone": 256,
+      "spot": "levil"
+    }
+  ]
+}

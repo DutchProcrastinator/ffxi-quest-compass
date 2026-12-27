@@ -1,0 +1,30 @@
+{
+  "name": "Gone but Not Forgotten",
+  "label": "Rhapsodies 3-8",
+  "page": "Rhapsodies of Vanadiel Mission 3-8",
+  "order": 138,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 160,
+  "current": {
+    "log": 65535
+  },
+  "requires": [
+    "what-he-left-behind"
+  ],
+  "finished": "Next is August Artifacts.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

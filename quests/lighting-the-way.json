@@ -1,0 +1,31 @@
+{
+  "name": "Lighting the Way",
+  "label": "Adoulin 4-2",
+  "page": "Seekers of Adoulin Mission 4-2",
+  "order": 1062,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 77,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "a-day-in-the-life-of-a-pioneer"
+  ],
+  "finished": "Next is Sajj'aka.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

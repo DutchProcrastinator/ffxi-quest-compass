@@ -1,0 +1,31 @@
+{
+  "name": "Heartwings and the Kindhearted",
+  "label": "Adoulin 1-4",
+  "page": "Seekers of Adoulin Mission 1-4",
+  "order": 1003,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 5,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "onward-to-adoulin"
+  ],
+  "finished": "Next is Pioneer Registration.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "The Lifestream of Reisenjima",
+  "label": "Rhapsodies 3-21",
+  "page": "Rhapsodies of Vanadiel Mission 3-21",
+  "order": 151,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 192,
+  "current": {
+    "log": 65535
+  },
+  "requires": [
+    "vessel-of-light"
+  ],
+  "finished": "Next is From West to East.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

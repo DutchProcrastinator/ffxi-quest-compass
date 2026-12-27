@@ -1,0 +1,30 @@
+{
+  "name": "Nary a Cloud in Sight",
+  "label": "Rhapsodies 3-28",
+  "page": "Rhapsodies of Vanadiel Mission 3-28",
+  "order": 158,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 210,
+  "current": {
+    "log": 65535
+  },
+  "requires": [
+    "calm-after-the-storm"
+  ],
+  "finished": "Next is An Unending Song.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

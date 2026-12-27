@@ -1,0 +1,33 @@
+{
+  "name": "Children of the Rune",
+  "label": "Adoulin quest",
+  "order": 2089,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 119
+  },
+  "completed": {
+    "log": 248,
+    "bit": 119
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Octavien",
+      "note": "Octavien, I-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Octavien",
+      "text": "",
+      "zone": 257,
+      "spot": "octavien"
+    }
+  ]
+}

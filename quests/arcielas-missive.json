@@ -1,0 +1,31 @@
+{
+  "name": "Arciela's Missive",
+  "label": "Adoulin 5-1-1",
+  "page": "Seekers of Adoulin Mission 5-1-1",
+  "order": 1091,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 109,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "arboreal-rumors"
+  ],
+  "finished": "Next is Heroes, Unite!.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

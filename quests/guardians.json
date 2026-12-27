@@ -1,0 +1,30 @@
+{
+  "name": "Guardians",
+  "label": "Rhapsodies 3-31",
+  "page": "Rhapsodies of Vanadiel Mission 3-31",
+  "order": 161,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 218,
+  "current": {
+    "log": 65535
+  },
+  "requires": [
+    "a-deep-sleep"
+  ],
+  "finished": "Next is Iroha in Distress.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

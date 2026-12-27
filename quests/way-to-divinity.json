@@ -1,0 +1,30 @@
+{
+  "name": "Way to Divinity",
+  "label": "Rhapsodies 3-25",
+  "page": "Rhapsodies of Vanadiel Mission 3-25",
+  "order": 155,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 200,
+  "current": {
+    "log": 65535
+  },
+  "requires": [
+    "tackling-the-problem"
+  ],
+  "finished": "Next is The Winds of Time.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

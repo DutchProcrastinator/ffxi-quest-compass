@@ -1,0 +1,30 @@
+{
+  "name": "What Remains of Hope",
+  "label": "Rhapsodies 3-15",
+  "page": "Rhapsodies of Vanadiel Mission 3-15",
+  "order": 145,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 174,
+  "current": {
+    "log": 65535
+  },
+  "requires": [
+    "unshakable-nightmares"
+  ],
+  "finished": "Next is Death Cares Not.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

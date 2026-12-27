@@ -1,0 +1,33 @@
+{
+  "name": "To Laugh Is to Love",
+  "label": "Adoulin quest",
+  "order": 2021,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 104
+  },
+  "completed": {
+    "log": 248,
+    "bit": 104
+  },
+  "requires": [
+    "all-the-way-to-the-bank"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

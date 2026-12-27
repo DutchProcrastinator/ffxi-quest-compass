@@ -77,7 +77,9 @@ LOCAL = {
     "what-price-loyalty": (15, ["0", "1-2", "3", "4", "5", "5-12", "13-14"]),
     "when-wills-collide": (14, ["0-1", "1-9"]),
 }
-ICONS = {"ki", "itemicon", "icon", "verification", "sound", "magic", "ja", "hp", "wind", "detonation", "fragmentation", "lightsc"}      # pictures, and a note to the wiki's writers
+ICONS = {"ki", "itemicon", "icon", "verification", "sound", "magic", "ja", "hp", "detonation", "fragmentation", "lightsc",      # pictures, and notes to the wiki's writers
+         "gdrop", "cdrop", "question", "reflist", "pagename", "int:show", "int:hide",
+         "fire", "ice", "wind", "earth", "lightning", "water", "light", "dark"}
 SKIP = re.compile(r"plot details", re.I)     # sections that tell the story
 
 
@@ -128,13 +130,15 @@ def wiki_clean(text):
             return plain[1 if name == "color" else 0]
         if name == "!":
             return "|"
+        if name == "information needed":
+            return "(information needed)"
         if name in ICONS or name.startswith(":"):       # {{:Page}} shows another page's box
             return ""
         raise SystemExit(f"Unknown template: {match[0]}")
     while (new := re.sub(r"\{\{([^{}]*)\}\}", template, text)) != text:
         text = new
     text = html.unescape(re.sub(r"</?\w+[^<>]*>", "", text)).replace("\xa0", " ")
-    return re.sub(r" {2,}", " ", re.sub(r"'{2,}", "", text)).strip()
+    return re.sub(r" {2,}", " ", re.sub(r"'{2,}|[{}]", "", text)).strip()      # some pages have a brace too many
 
 
 def wiki_lines(given):
@@ -144,6 +148,7 @@ def wiki_lines(given):
     out, skipped, left_out = [], 0, ["tables"] if tables or "{{:" in body else []
     if re.search(r"\[\[(?:File|Image):", body, re.I) or "<gallery" in given:
         left_out.append("pictures")
+    body = re.sub(r"\[\[(?:File|Image):(?:[^\[\]]|\[\[[^\[\]]*\]\])*\]\]", "", body, flags=re.I)       # captions have links of their own
     for line in re.sub(r"<br\s*/?>", "\n", body).splitlines():
         if heading := re.match(r"(=+)\s*(.*?)\s*=+\s*$", line):
             level, words = len(heading[1]), wiki_clean(heading[2])

@@ -1,0 +1,33 @@
+{
+  "name": "The Light Shining in Your Eyes",
+  "label": "Adoulin 2-1-1",
+  "page": "Seekers of Adoulin Mission 2-1-1",
+  "order": 1009,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 12,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "budding-prospects"
+  ],
+  "finished": "Next is The Heirloom.",
+  "steps": [
+    {
+      "title": "Go to Levil",
+      "note": "Levil, E-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Levil",
+      "text": "",
+      "zone": 256,
+      "spot": "levil"
+    }
+  ]
+}

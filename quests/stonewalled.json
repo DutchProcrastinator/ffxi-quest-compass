@@ -1,0 +1,31 @@
+{
+  "name": "Stonewalled",
+  "label": "Adoulin 3-6-3",
+  "page": "Seekers of Adoulin Mission 3-6-3",
+  "order": 1053,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 67,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "soul-siphon"
+  ],
+  "finished": "Next is Salvation.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

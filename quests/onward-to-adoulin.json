@@ -1,0 +1,31 @@
+{
+  "name": "Onward to Adoulin",
+  "label": "Adoulin 1-3",
+  "page": "Seekers of Adoulin Mission 1-3",
+  "order": 1002,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 3,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "the-geomagnetron"
+  ],
+  "finished": "Next is Heartwings and the Kindhearted.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

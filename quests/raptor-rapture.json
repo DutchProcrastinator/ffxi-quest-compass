@@ -1,0 +1,33 @@
+{
+  "name": "Raptor Rapture",
+  "label": "Adoulin quest",
+  "order": 2007,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 73
+  },
+  "completed": {
+    "log": 248,
+    "bit": 73
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Pagnelle",
+      "note": "Pagnelle, G-11.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Pagnelle",
+      "text": "",
+      "zone": 256,
+      "spot": "pagnelle"
+    }
+  ]
+}

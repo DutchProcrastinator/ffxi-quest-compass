@@ -1,0 +1,33 @@
+{
+  "name": "A Pioneer's Best (Imaginary) Friend",
+  "label": "Adoulin quest",
+  "order": 2004,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 75
+  },
+  "completed": {
+    "log": 248,
+    "bit": 75
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Merleg",
+      "note": "Merleg, H-11.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Merleg",
+      "text": "",
+      "zone": 256,
+      "spot": "merleg"
+    }
+  ]
+}

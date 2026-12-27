@@ -1,0 +1,30 @@
+{
+  "name": "The Winds of Time",
+  "label": "Rhapsodies 3-26",
+  "page": "Rhapsodies of Vanadiel Mission 3-26",
+  "order": 156,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 202,
+  "current": {
+    "log": 65535
+  },
+  "requires": [
+    "way-to-divinity"
+  ],
+  "finished": "Next is Calm After the Storm.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

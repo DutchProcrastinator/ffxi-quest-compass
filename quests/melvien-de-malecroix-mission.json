@@ -1,0 +1,31 @@
+{
+  "name": "Melvien de Malecroix (Mission)",
+  "label": "Adoulin 4-1-1",
+  "page": "Seekers of Adoulin Mission 4-1-1",
+  "order": 1057,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 72,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "into-the-fire"
+  ],
+  "finished": "Next is Courier Catastrophe.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

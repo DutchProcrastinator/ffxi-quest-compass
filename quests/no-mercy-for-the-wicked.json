@@ -1,0 +1,33 @@
+{
+  "name": "No Mercy for the Wicked",
+  "label": "Adoulin quest",
+  "order": 2051,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 128
+  },
+  "completed": {
+    "log": 248,
+    "bit": 128
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Rigobertine",
+      "note": "Rigobertine, J-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Rigobertine",
+      "text": "",
+      "zone": 257,
+      "spot": "rigobertine"
+    }
+  ]
+}

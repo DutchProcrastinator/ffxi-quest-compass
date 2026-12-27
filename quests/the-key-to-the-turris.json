@@ -1,0 +1,31 @@
+{
+  "name": "The Key to the Turris",
+  "label": "Adoulin 5-2-2",
+  "page": "Seekers of Adoulin Mission 5-2-2",
+  "order": 1096,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 114,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "returning-to-the-trees"
+  ],
+  "finished": "Next is Teodor's Summons.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

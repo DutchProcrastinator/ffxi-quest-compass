@@ -1,0 +1,33 @@
+{
+  "name": "The Whole Place Is Abuzz",
+  "label": "Adoulin quest",
+  "order": 2075,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 58
+  },
+  "completed": {
+    "log": 248,
+    "bit": 58
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Rumin-Flumin",
+      "note": "Rumin-Flumin, H-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Rumin-Flumin",
+      "text": "",
+      "zone": 260,
+      "spot": "rumin-flumin"
+    }
+  ]
+}

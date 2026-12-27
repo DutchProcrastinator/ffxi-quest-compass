@@ -1,0 +1,31 @@
+{
+  "name": "Blood for Blood",
+  "label": "Adoulin 5-3-3",
+  "page": "Seekers of Adoulin Mission 5-3-3",
+  "order": 1100,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 120,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "watery-grave"
+  ],
+  "finished": "Next is Reckoning.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "To the Victor...",
+  "label": "Adoulin 3-4-1",
+  "page": "Seekers of Adoulin Mission 3-4-1",
+  "order": 1042,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 52,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "the-man-in-black"
+  ],
+  "finished": "Next is An Extraordinary Gentleman.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

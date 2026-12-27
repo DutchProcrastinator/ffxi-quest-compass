@@ -1,0 +1,30 @@
+{
+  "name": "The Orb's Radiance",
+  "label": "Rhapsodies 3-34",
+  "page": "Rhapsodies of Vanadiel Mission 3-34",
+  "order": 164,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 224,
+  "current": {
+    "log": 65535
+  },
+  "requires": [
+    "absolute-trust"
+  ],
+  "finished": "Next is A Rhapsody for the Ages.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

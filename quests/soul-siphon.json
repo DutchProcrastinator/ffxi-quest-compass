@@ -1,0 +1,31 @@
+{
+  "name": "Soul Siphon",
+  "label": "Adoulin 3-6-2",
+  "page": "Seekers of Adoulin Mission 3-6-2",
+  "order": 1052,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 66,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "kumhau-the-flashfrost-naakual"
+  ],
+  "finished": "Next is Stonewalled.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

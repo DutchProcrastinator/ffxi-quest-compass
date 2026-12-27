@@ -1,0 +1,33 @@
+{
+  "name": "...Into the Fire",
+  "label": "Adoulin 4-1",
+  "page": "Seekers of Adoulin Mission 4-1",
+  "order": 1056,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 71,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "glimmer-of-portent"
+  ],
+  "finished": "Next is Melvien de Malecroix (Mission).",
+  "steps": [
+    {
+      "title": "Go to Kipligg",
+      "note": "Kipligg, G-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Kipligg",
+      "text": "",
+      "zone": 256,
+      "spot": "kipligg"
+    }
+  ]
+}

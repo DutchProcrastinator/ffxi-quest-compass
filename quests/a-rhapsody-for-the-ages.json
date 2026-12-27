@@ -1,0 +1,30 @@
+{
+  "name": "A Rhapsody for the Ages",
+  "label": "Rhapsodies 3-35",
+  "page": "Rhapsodies of Vanadiel Mission 3-35",
+  "order": 165,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 226,
+  "current": {
+    "log": 65535
+  },
+  "requires": [
+    "the-orbs-radiance"
+  ],
+  "finished": "This was the last mission.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

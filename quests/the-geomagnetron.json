@@ -1,0 +1,33 @@
+{
+  "name": "The Geomagnetron",
+  "label": "Adoulin 1-2",
+  "page": "Seekers of Adoulin Mission 1-2",
+  "order": 1001,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 1,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "rumors-from-the-west"
+  ],
+  "finished": "Next is Onward to Adoulin.",
+  "steps": [
+    {
+      "title": "Go to Darcia",
+      "note": "Darcia, H-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Darcia",
+      "text": "",
+      "zone": 245,
+      "spot": "darcia"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "The Gates",
+  "label": "Adoulin 4-3",
+  "page": "Seekers of Adoulin Mission 4-3",
+  "order": 1067,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 82,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "darrcuiln"
+  ],
+  "finished": "Next is Morimar.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

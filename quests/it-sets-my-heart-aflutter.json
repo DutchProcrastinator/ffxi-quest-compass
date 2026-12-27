@@ -1,0 +1,33 @@
+{
+  "name": "It Sets My Heart Aflutter",
+  "label": "Adoulin quest",
+  "order": 2030,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 79
+  },
+  "completed": {
+    "log": 248,
+    "bit": 79
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Saldinor",
+      "note": "Saldinor, E-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Saldinor",
+      "text": "",
+      "zone": 258,
+      "spot": "saldinor"
+    }
+  ]
+}

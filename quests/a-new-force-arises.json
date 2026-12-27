@@ -1,0 +1,31 @@
+{
+  "name": "A New Force Arises",
+  "label": "Adoulin 4-3-2",
+  "page": "Seekers of Adoulin Mission 4-3-2",
+  "order": 1069,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 85,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "morimar"
+  ],
+  "finished": "Next is The Sacred Sapling.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

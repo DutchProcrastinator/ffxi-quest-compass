@@ -5,6 +5,7 @@
   git -C FOLDER sparse-checkout set data/enums data/zones scripts/enum scripts/globals scripts/quests/crystalWar scripts/missions/wotg scripts/missions/rov
   python3 -B tools/check_quest.py FOLDER [quest id ...]        without a quest id: every quest
 
+Stubs (tools/import_wiki.py) are skipped: their numbers come from the emulator.
 ERROR: the emulator says something else, or doesn't know it. LOOK: a person must judge it; it isn't always wrong.
 Ends with status 1 when there is an ERROR. It can't check the texts, and the emulator itself can differ from the real game.
 Needs PyYAML. Map squares are checked only when the app has been told where the game is (or with --drive-c).
@@ -282,7 +283,7 @@ def main():
         print("The game was not found: map squares are not checked.")
     for path in sorted((ROOT / "quests").glob("*.json")):
         quest = json.loads(path.read_text(encoding="utf8"))
-        if "steps" not in quest or options.quest and path.stem not in options.quest:
+        if "steps" not in quest or quest.get("stub") or options.quest and path.stem not in options.quest:
             continue
         found = check.quest(quest)
         wrong += sum(kind == "ERROR" for kind, _ in found)

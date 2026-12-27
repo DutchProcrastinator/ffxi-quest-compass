@@ -1,0 +1,33 @@
+{
+  "name": "Sugarcoated Salvation",
+  "label": "Adoulin 4-5-3",
+  "page": "Seekers of Adoulin Mission 4-5-3",
+  "order": 1085,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 102,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "just-the-thing"
+  ],
+  "finished": "Next is Arciela's Resolve.",
+  "steps": [
+    {
+      "title": "Go to Ploh Trishbahk",
+      "note": "Ploh Trishbahk, K-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ploh Trishbahk",
+      "text": "",
+      "zone": 257,
+      "spot": "ploh-trishbahk"
+    }
+  ]
+}

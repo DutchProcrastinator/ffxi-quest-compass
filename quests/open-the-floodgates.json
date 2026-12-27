@@ -1,0 +1,33 @@
+{
+  "name": "Open the Floodgates",
+  "label": "Adoulin quest",
+  "order": 2043,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 100
+  },
+  "completed": {
+    "log": 248,
+    "bit": 100
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Risen Hackles",
+      "note": "Risen Hackles, G-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Risen Hackles",
+      "text": "",
+      "zone": 257,
+      "spot": "risen-hackles"
+    }
+  ]
+}

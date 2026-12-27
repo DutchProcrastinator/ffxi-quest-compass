@@ -1,0 +1,33 @@
+{
+  "name": "Looking For Leads",
+  "label": "Adoulin 3-5-3",
+  "page": "Seekers of Adoulin Mission 3-5-3",
+  "order": 1049,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 61,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "in-search-of-arciela"
+  ],
+  "finished": "Next is Drifting Northwest.",
+  "steps": [
+    {
+      "title": "Go to Wegellion",
+      "note": "Wegellion, F-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Wegellion",
+      "text": "",
+      "zone": 257,
+      "spot": "wegellion"
+    }
+  ]
+}

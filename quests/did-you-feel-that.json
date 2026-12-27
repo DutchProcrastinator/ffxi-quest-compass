@@ -1,0 +1,33 @@
+{
+  "name": "Did You Feel That?",
+  "label": "Adoulin quest",
+  "order": 2069,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 62
+  },
+  "completed": {
+    "log": 248,
+    "bit": 62
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Udip Ferawoh",
+      "note": "Udip Ferawoh, M-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Udip Ferawoh",
+      "text": "",
+      "zone": 266,
+      "spot": "udip-ferawoh"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Wes...Eastern Waypoints, Ho!",
+  "label": "Adoulin quest",
+  "order": 2045,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 51
+  },
+  "completed": {
+    "log": 248,
+    "bit": 51
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Sharuru",
+      "note": "Sharuru, F-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Sharuru",
+      "text": "",
+      "zone": 257,
+      "spot": "sharuru"
+    }
+  ]
+}

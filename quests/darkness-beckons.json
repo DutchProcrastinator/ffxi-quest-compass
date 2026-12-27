@@ -1,0 +1,30 @@
+{
+  "name": "Darkness Beckons",
+  "label": "Rhapsodies 3-1",
+  "page": "Rhapsodies of Vanadiel Mission 3-1",
+  "order": 131,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 146,
+  "current": {
+    "log": 65535
+  },
+  "requires": [
+    "uncertain-futures"
+  ],
+  "finished": "Next is The Brewing Storm.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

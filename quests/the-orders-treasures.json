@@ -1,0 +1,31 @@
+{
+  "name": "The Order's Treasures",
+  "label": "Adoulin 3-4-3",
+  "page": "Seekers of Adoulin Mission 3-4-3",
+  "order": 1044,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 55,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "an-extraordinary-gentleman"
+  ],
+  "finished": "Next is August's Heirloom.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

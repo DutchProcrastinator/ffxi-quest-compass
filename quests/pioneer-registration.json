@@ -1,0 +1,33 @@
+{
+  "name": "Pioneer Registration",
+  "label": "Adoulin 1-5",
+  "page": "Seekers of Adoulin Mission 1-5",
+  "order": 1004,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 6,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "heartwings-and-the-kindhearted"
+  ],
+  "finished": "Next is Life on the Frontier.",
+  "steps": [
+    {
+      "title": "Go to Brenton",
+      "note": "Brenton, E-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Brenton",
+      "text": "",
+      "zone": 256,
+      "spot": "brenton"
+    }
+  ]
+}

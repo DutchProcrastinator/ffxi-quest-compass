@@ -1,0 +1,30 @@
+{
+  "name": "Unshakable Nightmares",
+  "label": "Rhapsodies 3-14",
+  "page": "Rhapsodies of Vanadiel Mission 3-14",
+  "order": 144,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 172,
+  "current": {
+    "log": 65535
+  },
+  "requires": [
+    "become-something-more"
+  ],
+  "finished": "Next is What Remains of Hope.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Adoulin Calling",
+  "label": "Adoulin 3-3-2",
+  "page": "Seekers of Adoulin Mission 3-3-2",
+  "order": 1037,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 47,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "evil-entities"
+  ],
+  "finished": "Next is The Disappearance of Nyline.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "The Man in Black",
+  "label": "Adoulin 3-4",
+  "page": "Seekers of Adoulin Mission 3-4",
+  "order": 1041,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 51,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "clear-skies"
+  ],
+  "finished": "Next is To the Victor....",
+  "steps": [
+    {
+      "title": "Go to Masad",
+      "note": "Masad, G-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Masad",
+      "text": "",
+      "zone": 256,
+      "spot": "masad"
+    }
+  ]
+}

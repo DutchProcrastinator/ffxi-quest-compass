@@ -1,0 +1,33 @@
+{
+  "name": "Hunger Strikes",
+  "label": "Adoulin quest",
+  "order": 2000,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 76
+  },
+  "completed": {
+    "log": 248,
+    "bit": 76
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Westerly Breeze",
+      "note": "Westerly Breeze, I-5.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Westerly Breeze",
+      "text": "",
+      "zone": 256,
+      "spot": "westerly-breeze"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "F.A.I.L.ure Is Not an Option",
+  "label": "Adoulin quest",
+  "order": 2014,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 29
+  },
+  "completed": {
+    "log": 248,
+    "bit": 29
+  },
+  "requires": [
+    "a-pioneers-best-imaginary-friend"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Clautaire",
+      "note": "Clautaire, I-12.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Clautaire",
+      "text": "",
+      "zone": 256,
+      "spot": "clautaire"
+    }
+  ]
+}

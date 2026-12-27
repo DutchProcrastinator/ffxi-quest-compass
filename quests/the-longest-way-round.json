@@ -1,0 +1,33 @@
+{
+  "name": "The Longest Way Round...",
+  "label": "Adoulin quest",
+  "order": 2044,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 91
+  },
+  "completed": {
+    "log": 248,
+    "bit": 91
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Vastran",
+      "note": "Vastran, F-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Vastran",
+      "text": "",
+      "zone": 257,
+      "spot": "vastran"
+    }
+  ]
+}

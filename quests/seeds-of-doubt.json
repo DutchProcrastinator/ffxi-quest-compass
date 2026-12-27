@@ -1,0 +1,31 @@
+{
+  "name": "Seeds of Doubt",
+  "label": "Adoulin 4-4-1",
+  "page": "Seekers of Adoulin Mission 4-4-1",
+  "order": 1078,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 94,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "cries-from-the-deep"
+  ],
+  "finished": "Next is The Tomatoes of Wrath.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

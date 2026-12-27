@@ -1,0 +1,33 @@
+{
+  "name": "Arciela's Promise",
+  "label": "Adoulin 2-6-2",
+  "page": "Seekers of Adoulin Mission 2-6-2",
+  "order": 1022,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 29,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "calamity-in-the-kitchen"
+  ],
+  "finished": "Next is Predators and Prey.",
+  "steps": [
+    {
+      "title": "Go to Ploh Trishbahk",
+      "note": "Ploh Trishbahk, K-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ploh Trishbahk",
+      "text": "",
+      "zone": 257,
+      "spot": "ploh-trishbahk"
+    }
+  ]
+}

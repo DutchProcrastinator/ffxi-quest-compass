@@ -1,0 +1,31 @@
+{
+  "name": "Undying Light",
+  "label": "Adoulin 5-5",
+  "page": "Seekers of Adoulin Mission 5-5",
+  "order": 1103,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 125,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "abomination"
+  ],
+  "finished": "Next is The Light Within.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

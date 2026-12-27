@@ -1,0 +1,30 @@
+{
+  "name": "No Time like the Future",
+  "label": "Rhapsodies 3-17",
+  "page": "Rhapsodies of Vanadiel Mission 3-17",
+  "order": 147,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 180,
+  "current": {
+    "log": 65535
+  },
+  "requires": [
+    "death-cares-not"
+  ],
+  "finished": "Next is Sin.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Drifting Northwest",
+  "label": "Adoulin 3-6",
+  "page": "Seekers of Adoulin Mission 3-6",
+  "order": 1050,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 62,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "looking-for-leads"
+  ],
+  "finished": "Next is Kumhau, the Flashfrost Naakual.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

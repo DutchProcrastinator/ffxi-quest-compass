@@ -1,0 +1,32 @@
+{
+  "name": "What He Left Behind",
+  "label": "Rhapsodies 3-7",
+  "page": "Rhapsodies of Vanadiel Mission 3-7",
+  "order": 137,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 158,
+  "current": {
+    "log": 65535
+  },
+  "requires": [
+    "tears-of-the-generals"
+  ],
+  "finished": "Next is Gone but Not Forgotten.",
+  "steps": [
+    {
+      "title": "Go to Augural Conveyor",
+      "note": "Augural Conveyor, B-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Augural Conveyor",
+      "text": "",
+      "zone": 258,
+      "spot": "augural-conveyor"
+    }
+  ]
+}

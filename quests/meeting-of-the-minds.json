@@ -1,0 +1,33 @@
+{
+  "name": "Meeting of the Minds",
+  "label": "Adoulin 1-7",
+  "page": "Seekers of Adoulin Mission 1-7",
+  "order": 1006,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 8,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "life-on-the-frontier"
+  ],
+  "finished": "Next is Arciela Appears Again.",
+  "steps": [
+    {
+      "title": "Go to Ploh Trishbahk",
+      "note": "Ploh Trishbahk, K-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ploh Trishbahk",
+      "text": "",
+      "zone": 257,
+      "spot": "ploh-trishbahk"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "For Whom the Bell Tolls",
+  "label": "Adoulin quest",
+  "order": 2083,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 36
+  },
+  "completed": {
+    "log": 248,
+    "bit": 36
+  },
+  "requires": [
+    "elementary-my-dear-sylvie"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Sylvie",
+      "note": "Sylvie, I-5.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Sylvie",
+      "text": "",
+      "zone": 256,
+      "spot": "sylvie"
+    }
+  ]
+}

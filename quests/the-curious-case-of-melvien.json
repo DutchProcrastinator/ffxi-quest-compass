@@ -1,0 +1,33 @@
+{
+  "name": "The Curious Case of Melvien",
+  "label": "Adoulin quest",
+  "order": 2036,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 138
+  },
+  "completed": {
+    "log": 248,
+    "bit": 138
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Estelle",
+      "note": "Estelle, F-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Estelle",
+      "text": "",
+      "zone": 257,
+      "spot": "estelle"
+    }
+  ]
+}

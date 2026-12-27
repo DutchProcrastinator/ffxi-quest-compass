@@ -1,0 +1,31 @@
+{
+  "name": "Wildcat with a Gold Pelt",
+  "label": "Adoulin 3-5-1",
+  "page": "Seekers of Adoulin Mission 3-5-1",
+  "order": 1047,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 58,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "beauty-and-the-beast"
+  ],
+  "finished": "Next is In Search of Arciela.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

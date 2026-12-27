@@ -1,0 +1,31 @@
+{
+  "name": "Rosulatia's Promise",
+  "label": "Adoulin 4-3-7",
+  "page": "Seekers of Adoulin Mission 4-3-7",
+  "order": 1074,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 90,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "leafallia"
+  ],
+  "finished": "Next is The Lightsland.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

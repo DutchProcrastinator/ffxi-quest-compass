@@ -1,0 +1,31 @@
+{
+  "name": "Darrcuiln",
+  "label": "Adoulin 4-2-4",
+  "page": "Seekers of Adoulin Mission 4-2-4",
+  "order": 1066,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 81,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "a-vow-of-truth"
+  ],
+  "finished": "Next is The Gates.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

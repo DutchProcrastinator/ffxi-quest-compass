@@ -1,0 +1,30 @@
+{
+  "name": "Good Things Come in Threes",
+  "label": "Rhapsodies 3-23",
+  "page": "Rhapsodies of Vanadiel Mission 3-23",
+  "order": 153,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 196,
+  "current": {
+    "log": 65535
+  },
+  "requires": [
+    "from-west-to-east"
+  ],
+  "finished": "Next is Tackling the Problem.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

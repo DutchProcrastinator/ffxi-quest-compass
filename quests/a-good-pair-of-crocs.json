@@ -1,0 +1,35 @@
+{
+  "name": "A Good Pair of Crocs",
+  "label": "Adoulin quest",
+  "order": 2031,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 93
+  },
+  "completed": {
+    "log": 248,
+    "bit": 93
+  },
+  "requires": [
+    "it-sets-my-heart-aflutter"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Felmsy",
+      "note": "Felmsy, G-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Felmsy",
+      "text": "",
+      "zone": 257,
+      "spot": "felmsy"
+    }
+  ]
+}

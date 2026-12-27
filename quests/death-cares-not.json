@@ -1,0 +1,30 @@
+{
+  "name": "Death Cares Not",
+  "label": "Rhapsodies 3-16",
+  "page": "Rhapsodies of Vanadiel Mission 3-16",
+  "order": 146,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 178,
+  "current": {
+    "log": 65535
+  },
+  "requires": [
+    "what-remains-of-hope"
+  ],
+  "finished": "Next is No Time like the Future.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Tree Grafting",
+  "label": "Adoulin 4-3-4",
+  "page": "Seekers of Adoulin Mission 4-3-4",
+  "order": 1071,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 87,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "the-sacred-sapling"
+  ],
+  "finished": "Next is A Shrouded Canopy.",
+  "steps": [
+    {
+      "title": "Go to Levil",
+      "note": "Levil, E-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Levil",
+      "text": "",
+      "zone": 256,
+      "spot": "levil"
+    }
+  ]
+}

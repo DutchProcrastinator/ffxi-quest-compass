@@ -1,0 +1,35 @@
+{
+  "name": "In the Land of the Blind",
+  "label": "Adoulin quest",
+  "order": 2050,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 140
+  },
+  "completed": {
+    "log": 248,
+    "bit": 140
+  },
+  "requires": [
+    "eye-of-the-beholder"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Behsa Alehgo",
+      "note": "Behsa Alehgo, J-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Behsa Alehgo",
+      "text": "",
+      "zone": 257,
+      "spot": "behsa-alehgo"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "The Princess's Dilemma",
+  "label": "Adoulin 3-2",
+  "page": "Seekers of Adoulin Mission 3-2",
+  "order": 1032,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 42,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "the-key"
+  ],
+  "finished": "Next is Dark Clouds Ahead.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

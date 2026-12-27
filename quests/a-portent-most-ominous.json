@@ -1,0 +1,31 @@
+{
+  "name": "A Portent Most Ominous",
+  "label": "Adoulin 5-1-3",
+  "page": "Seekers of Adoulin Mission 5-1-3",
+  "order": 1093,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 111,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "heroes-unite"
+  ],
+  "finished": "Next is Yggdrasil Beckons.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

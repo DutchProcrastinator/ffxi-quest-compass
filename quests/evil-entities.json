@@ -1,0 +1,33 @@
+{
+  "name": "Evil Entities",
+  "label": "Adoulin 3-3-1",
+  "page": "Seekers of Adoulin Mission 3-3-1",
+  "order": 1036,
+  "about": "Seekers of Adoulin mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 46,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "summoned-by-spirits"
+  ],
+  "finished": "Next is Adoulin Calling.",
+  "steps": [
+    {
+      "title": "Go to Elmric",
+      "note": "Elmric, K-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Elmric",
+      "text": "",
+      "zone": 261,
+      "spot": "elmric"
+    }
+  ]
+}

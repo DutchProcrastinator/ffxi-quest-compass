@@ -1,0 +1,33 @@
+{
+  "name": "Grind to Sawdust",
+  "label": "Adoulin quest",
+  "order": 2057,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 53
+  },
+  "completed": {
+    "log": 248,
+    "bit": 53
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Elmric",
+      "note": "Elmric, K-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Elmric",
+      "text": "",
+      "zone": 261,
+      "spot": "elmric"
+    }
+  ]
+}

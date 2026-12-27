@@ -1,0 +1,33 @@
+{
+  "name": "Do Not Go Into the Light",
+  "label": "Adoulin quest",
+  "order": 2019,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 122
+  },
+  "completed": {
+    "log": 248,
+    "bit": 122
+  },
+  "requires": [
+    "flowers-for-svenja"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

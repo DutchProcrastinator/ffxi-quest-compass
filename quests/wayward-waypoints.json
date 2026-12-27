@@ -1,0 +1,35 @@
+{
+  "name": "Wayward Waypoints",
+  "label": "Adoulin quest",
+  "order": 2046,
+  "about": "Adoulin quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 240,
+    "bit": 27
+  },
+  "completed": {
+    "log": 248,
+    "bit": 27
+  },
+  "requires": [
+    "meg-alomaniac"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Sharuru",
+      "note": "Sharuru, F-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Sharuru",
+      "text": "",
+      "zone": 257,
+      "spot": "sharuru"
+    }
+  ]
+}

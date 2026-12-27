@@ -1,0 +1,32 @@
+{
+  "name": "August Artifacts",
+  "label": "Rhapsodies 3-9",
+  "page": "Rhapsodies of Vanadiel Mission 3-9",
+  "order": 139,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 161,
+  "current": {
+    "log": 65535
+  },
+  "requires": [
+    "gone-but-not-forgotten"
+  ],
+  "finished": "Next is Solemnity.",
+  "steps": [
+    {
+      "title": "Go to Augural Conveyor",
+      "note": "Augural Conveyor, B-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Augural Conveyor",
+      "text": "",
+      "zone": 258,
+      "spot": "augural-conveyor"
+    }
+  ]
+}
