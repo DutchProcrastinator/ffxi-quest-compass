@@ -1,4 +1,5 @@
 import json
+import os
 import shutil
 import tempfile
 import unittest
@@ -58,7 +59,11 @@ class Setup(unittest.TestCase):
         self.assertEqual({p.name for p in self.addon(drive).parent.iterdir()}, {"data", "questcompass.lua"})
 
     def test_menu_entry(self):
+        theme = self.home / "icons/hicolor"
+        (theme / "scalable/apps").mkdir(parents=True)
+        os.utime(theme, (1, 1))
         setup.add_menu_entry(self.home)
+        self.assertGreater(theme.stat().st_mtime, 1)  # or an old icon cache hides the icon
         entry = (self.home / f"applications/{setup.APP_ID}.desktop").read_text()
         self.assertIn(f'Exec="{setup.ROOT}/quest-compass"\n', entry)
         self.assertTrue((self.home / f"icons/hicolor/scalable/apps/{setup.APP_ID}.svg").stat().st_size)

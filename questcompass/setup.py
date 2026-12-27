@@ -83,6 +83,7 @@ def add_menu_entry(data):
     for file in icon, entry:
         file.parent.mkdir(parents=True, exist_ok=True)
     icon.write_bytes((ROOT / "ui/icon.svg").read_bytes())
+    os.utime(data / "icons/hicolor")  # an icon-theme.cache older than this folder is ignored; otherwise it hides the new icon
     entry.write_text(f"""[Desktop Entry]
 Type=Application
 Name=Quest Compass
