@@ -103,9 +103,9 @@ In the tests you may only change the counts in `test_story_order` (missions, que
 - The script is missing, or a stage in the wiki is not in it.
 - `build_roads.py` prints that it can't reach a spot, or you would need a `JOINS`, `WALLS`, `avoid` or `hints` entry.
 - A zone with several maps or floors, or one the player can enter at several places.
-- You would have to change anything other than: the quest file, `places.json`, `roads.json` and `walks.json` (by the tool), `TERMS`, `DRAWN`, and the counts named above.
+- You would have to change anything other than: the quest file, `places.json`, `roads.json` and `walks.json` (by the tool), `bg-wiki/<name>.json` (by the tool), `TERMS`, `LOCAL`, `DRAWN`, and the counts named above.
 
-Don't commit. Leave `bg-wiki/`, `spawns.json` and `travel.json` alone: their tools make them.
+Don't commit. Never edit `bg-wiki/` by hand: step 7 makes the new quest's file, and the other files there stay as they are. Leave `spawns.json` and `travel.json` alone: their tools make them.
 
 ## Report
 Short: files changed, what the checks printed, each `LOOK` explained, where the two sources differ, and what you were not sure of.
