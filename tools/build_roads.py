@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Make quests/roads.json, walkable lines for the map, from the navigation meshes LandSandBoat uses.
+"""Make quests/roads.json, walkable lines for the map, and quests/walks.json, how far apart places are on foot, from the
+navigation meshes LandSandBoat uses.
 
   git clone --depth 1 --filter=blob:none --no-checkout https://github.com/LandSandBoat/xiNavmeshes.git FOLDER
   cd FOLDER; git checkout HEAD -- 'North_Gustaberg_[[]S].nav' ...     (or everything, 610 MB)
   python3 -I tools/build_roads.py FOLDER [zone number ...]
 
-It covers every zone with a spot in quests/places.json, or only the zones given; the others keep their lines. The meshes
+It covers every zone in NAMES, or only the zones given; the others keep what they have. The meshes
 (GPL-2.0) stay out of this repository. They are Recast/Detour tile sets: convex polygons with links to their neighbours.
 In them the axes are x, height (up) and minus north; the game counts height downwards.
 
 How: a short path to every target in the zone, from points all over the walkable ground. A path
 is drawn to lines that are there already, so that a small network remains. Links that drop off a ledge are left out.
+The distances are those of the shortest paths themselves, not of the lines, from every place you can arrive at.
 """
 import heapq
 import json
@@ -357,15 +359,42 @@ def targets(zone, places, travel):
     """{name: position} of everything the guide can send you to in this zone."""
     out = {name: spot["world"] for name, spot in places["zones"].get(str(zone), {}).get("spots", {}).items()}
     out |= {f"to {line[3]}, {line[1]}": line[1:3] for line in travel["lines"] if line[0] == zone and [zone, line[3]] not in places["avoid"]}
-    out |= {point["id"]: point["at"] for point in travel["points"] if point["zone"] == zone and point["kind"] in ("home", "guide", "waypoint", "maw")}
+    out |= {point["id"]: point["at"] for point in travel["points"] if point["zone"] == zone and point["kind"] in ("home", "guide", "waypoint", "maw", "runic")}
     out |= {point["id"]: point["at"] for point in travel["points"] if point.get("other") == zone}
     out |= {desk["name"]: desk["at"] for desk in travel["desks"] if desk["zone"] == zone}
     out |= {ship["id"]: ship[at] for ship in travel["ships"] for end, at in (("from", "at"), ("to", "to_at")) if ship[end] == zone}
     return out
 
 
+def arrivals(zone, travel):
+    """Every position (x, north) where a trip can put you in this zone, or that it can start walking from."""
+    out = [line[4:6] for line in travel["lines"] if line[3] == zone]
+    out += [point["at"] for point in travel["points"] if zone in (point["zone"], point.get("other"))]
+    out += [ship[at] for ship in travel["ships"] for end, at in (("from", "at"), ("to", "to_at")) if ship[end] == zone]
+    out += [desk["at"] for desk in travel["desks"] if desk["zone"] == zone]
+    return sorted({tuple(at) for at in out})
+
+
+def measure(paths, shortest, find, starts, wanted, same):
+    """Walking distances in yalms from every start to every target; null where the mesh has no way.
+    find: position -> (distance, polygon, spot). same: name -> number of the goal that stands for it."""
+    names, rows, used = [n for n in wanted if n in same], [], []
+    for start in starts:
+        far, ref, spot = find(start)
+        if far > 15:
+            continue
+        near = [(math.dist(spot, paths.points[p]), p) for p in paths.near[ref]]
+        row = []
+        for name in names:
+            way = min((d + shortest[same[name]][p] for d, p in near if p in shortest[same[name]]), default=None)
+            row.append(None if way is None else round(way))
+        used.append(start)
+        rows.append(row)
+    return {"from": used, "to": [wanted[n][:2] for n in names], "yalms": rows}
+
+
 def build(job):
-    zone, file, wanted = job
+    zone, file, wanted, starts = job
     began = time.time()
     mesh, notes = Mesh(file.read_bytes()), []
     mesh.cut(WALLS.get(zone, []))
@@ -393,17 +422,20 @@ def build(job):
         sizes[part[ref]] += 1
     sure = {name: mesh.nearest(at) for name, at in wanted.items() if len(at) > 2}
     main = max({part[ref] for _, ref, _ in sure.values() if ref}, key=sizes.get, default=max(sizes, key=sizes.get))
-    ground, goals = {ref for ref in part if part[ref] == main}, {}
+    ground, goals, same = {ref for ref in part if part[ref] == main}, {}, {}
+
+    def find(at):
+        found = mesh.nearest(at, ground)
+        return found if found[0] <= SNAP else mesh.nearest(at)
     for name, at in wanted.items():
-        far, ref, spot = mesh.nearest(at, ground)
-        if far > SNAP:
-            far, ref, spot = mesh.nearest(at)
+        far, ref, spot = find(at)
         if far > 15:
             notes.append(f"{name}: {far:.0f} yalms from walkable ground, left out")
             continue
         if far > 4:
             notes.append(f"{name}: {far:.0f} yalms from walkable ground")
-        if all(math.dist(spot, other) > 5 for _, other in goals.values()):
+        same[name] = next((i for i, (_, other) in enumerate(goals.values()) if math.dist(spot, other) <= 5), len(goals))
+        if same[name] == len(goals):
             goals[name] = ref, spot
 
     for loose in {part[ref] for ref, _ in goals.values()} - {main}:
@@ -417,6 +449,7 @@ def build(job):
         lost = sum(goal not in far for goal in paths.goals)
         if lost:
             notes.append(f"{name}: no way from {lost} of the {len(goals) - 1} others")
+    walks = measure(paths, shortest, find, starts, wanted, same)
     network = Network(paths, shortest, reach)
     starts, seen = [], set()
     for point, at in enumerate(paths.points):
@@ -435,7 +468,7 @@ def build(job):
     lines, drops = ([[[round(v, digits or None) for v in p] for p in line] for line in some] for some in network.lines(tolerance))
     lines = [line for line in lines if any(p != line[0] for p in line)]
     notes.insert(0, f"{file.stem}: {len(goals)} targets, {len(lines)} lines, {sum(map(len, lines))} points, {time.time() - began:.0f} s")
-    return zone, {"roads": lines} | ({"drops": drops} if drops else {}) | ({"walls": WALLS[zone]} if zone in WALLS else {}), notes
+    return zone, {"roads": lines} | ({"drops": drops} if drops else {}) | ({"walls": WALLS[zone]} if zone in WALLS else {}), walks, notes
 
 
 def seams(mesh, part, one, other):
@@ -458,18 +491,20 @@ def seams(mesh, part, one, other):
 
 def main(folder, *only):
     places, travel = (json.loads((ROOT / "quests" / name).read_text(encoding="utf8")) for name in ("places.json", "travel.json"))
-    target = ROOT / "quests" / "roads.json"
-    zones = json.loads(target.read_text(encoding="utf8"))["zones"] if target.exists() else {}
-    jobs = [(int(z), Path(folder) / f"{NAMES[int(z)]}.nav", targets(int(z), places, travel)) for z in only or places["zones"]]
+    files = [ROOT / "quests" / name for name in ("roads.json", "walks.json")]
+    kept = [json.loads(file.read_text(encoding="utf8"))["zones"] if file.exists() else {} for file in files]
+    jobs = [(int(z), Path(folder) / f"{NAMES[int(z)]}.nav", targets(int(z), places, travel), arrivals(int(z), travel)) for z in only or NAMES]
     with Pool() as pool:
-        for zone, roads, notes in pool.imap_unordered(build, jobs):
-            zones[str(zone)] = roads
+        for zone, roads, walks, notes in pool.imap_unordered(build, jobs):
+            kept[0][str(zone)], kept[1][str(zone)] = roads, walks
             print("\n  ".join(notes), flush=True)
-    about = ("Made by tools/build_roads.py from the navigation meshes of LandSandBoat, a server emulator (LandSandBoat/xiNavmeshes, GPL-2.0). "
-             "Per zone: lines of [x, north, height down]; drops go one way only, walls can't be crossed. Not checked in the game.")
-    rows = ",\n".join(f'  "{z}": ' + json.dumps(zones[z], separators=(",", ":")) for z in sorted(zones, key=int))
-    target.write_text("{\n" + f' "about": {json.dumps(about)},\n "zones": {{\n{rows}\n }}\n' + "}\n", encoding="utf8")
-    print(f"{target.stat().st_size / 1024:.0f} KB")
+    source = "Made by tools/build_roads.py from the navigation meshes of LandSandBoat, a server emulator (LandSandBoat/xiNavmeshes, GPL-2.0). "
+    about = ("Per zone: lines of [x, north, height down]; drops go one way only, walls can't be crossed. Not checked in the game.",
+             "Per zone: yalms on foot from each position (x, north) to each other one; null where the mesh has no way. Not checked in the game.")
+    for file, zones, words in zip(files, kept, about):
+        rows = ",\n".join(f'  "{z}": ' + json.dumps(zones[z], separators=(",", ":")) for z in sorted(zones, key=int))
+        file.write_text("{\n" + f' "about": {json.dumps(source + words)},\n "zones": {{\n{rows}\n }}\n' + "}\n", encoding="utf8")
+        print(f"{file.name}: {file.stat().st_size / 1024:.0f} KB")
 
 
 if __name__ == "__main__":

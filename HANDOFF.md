@@ -18,7 +18,7 @@ Written 2026-12-27.
 - Battle advice, the answers for Gentle Tiger and the bulb's drop places come from search summaries of walkthroughs; the emulator has no battle for *Fire in the Hole*.
 - WebSearch gives usable summaries of wiki pages that refuse direct reading.
 
-**How travel decides:** time estimates plus penalties, constants at the top of `questcompass/travel.py`. The owner's wish: recommend quick teleports, and let the player mark each one as had or not had. Left out on purpose: Abyssea, Escha, Voidwatch, teleport earrings, exact Allied Notes prices.
+**How travel decides:** time estimates plus penalties, constants at the top of `questcompass/travel.py`. `Travel.seconds` gives each walk: `quests/walks.json` between known places, else `Roads.length` in `questcompass/guide.py` along the lines, else a straight line. `tools/build_roads.py` makes both files in one run, about 11 seconds for the 21 zones. The owner's wish: recommend quick teleports, and let the player mark each one as had or not had. Left out on purpose: Abyssea, Escha, Voidwatch, teleport earrings, exact Allied Notes prices.
 
 **Found out, useful for the next quests:**
 - FFXIDB (`https://www.ffxidb.com/items/<item id>`) lists who drops an item, with kill counts; `/zones/<zone>/<monster>` has recorded positions as [x, north, height]. Data from 2015.

@@ -52,6 +52,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto}
 #r1,#r2{fill:none;stroke-linecap:round;stroke-linejoin:round}
 #r1{stroke:#fff8e6;stroke-width:calc(4.8px*var(--scale,1));opacity:.85}
 #r2{stroke:#c22a14;stroke-width:calc(2.3px*var(--scale,1));stroke-dasharray:calc(.7px*var(--scale,1)) calc(5px*var(--scale,1))}
+#r2.guess{stroke-dasharray:calc(9px*var(--scale,1)) calc(8px*var(--scale,1))}
 .ping{fill:none;stroke:#c22a14;stroke-width:2.2;animation:ping 1.7s ease-out infinite}
 .pin{fill:#d9341c;stroke:#fff;stroke-width:1.8}
 @keyframes ping{from{r:5px;opacity:.95}to{r:21px;opacity:0}}

@@ -6,7 +6,9 @@ import time
 from itertools import count
 from pathlib import Path
 
-RUN = 5 / 1.4               # yalms per second, with a margin because paths are never straight
+RUN = 5 / 1.4               # yalms per second in a straight line, with a margin because paths are never straight
+PATH = 5 / 1.1              # and along a measured path, with a margin for steering
+GAP = 600                   # seconds extra where the measured ground has no way: no proof, but a poor bet
 LINE, MENU, CAST = 10, 45, 40   # seconds for a zone line, a teleporter with its menu, a spell or scroll
 UNSURE = 180                # an unconfirmed teleporter must save this much to be suggested first
 HASSLE = 60                 # and each extra teleport this much, or it isn't worth the bother
@@ -111,8 +113,13 @@ class Travel:
             if p["id"] in self.arrive:
                 self.by_kind.setdefault(p["kind"], []).append(p)
         self.cache = {}
+        # Yalms on foot from a to b, by zone: math.inf where the measured ground has no way. Not every zone is measured.
+        self.measured = {int(zone): {(tuple(a), tuple(b)): math.inf if yalms is None else yalms
+                                     for a, row in zip(walks["from"], walks["yalms"]) for b, yalms in zip(walks["to"], row)}
+                         for zone, walks in json.loads((Path(folder) / "walks.json").read_text(encoding="utf8"))["zones"].items()}
         self.reaches = lambda zone, a, b: True      # can you walk from a to b inside this zone? The guide knows.
-        self.walks = {}                             # its answers between nodes
+        self.length = lambda zone, a, b: None       # yalms from anywhere, over the zone's lines; None when it has none. Also the guide's.
+        self.walks = {}                             # seconds between two places
 
     def _node(self, zone, at):
         self.nodes.append((zone, *at))
@@ -248,20 +255,31 @@ class Travel:
     # Finding the way
 
     def _walk(self, a, b, start, goal):
-        """Can you walk between two nodes of a zone? "start" and "goal" are places of this trip."""
+        """Seconds to walk between two nodes of a zone, None when you can't. "start" and "goal" are places of this trip."""
         ends = [start if n == "start" else goal if n == "goal" else self.nodes[n] for n in (a, b)]
-        key = *((n, ends[i]) if isinstance(n, str) else n for i, n in enumerate((a, b))),
+        key = tuple(ends)
         if key not in self.walks:
             if len(self.walks) > 20000:
                 self.walks.clear()
-            self.walks[key] = self.reaches(ends[0][0], ends[0][1:], ends[1][1:])
+            self.walks[key] = self.seconds(ends[0][0], tuple(ends[0][1:]), tuple(ends[1][1:]))
         return self.walks[key]
 
-    def _search(self, start, goal, allowed, marks, banned, exact):
-        """Shortest time from start to goal, both (zone, x, north) with x None when unknown. exact: start, not rounded."""
-        def far(a, b):
-            return 0 if a[1] is None or b[1] is None else math.hypot(a[1] - b[1], a[2] - b[2]) / RUN
+    def seconds(self, zone, a, b):
+        """Time to walk between two points (x, north) of a zone, None when you can't: measured, else along the lines, else a guess."""
+        if None in a or None in b:
+            return 0
+        if not self.reaches(zone, a, b):
+            return None
+        yalms = self.measured.get(zone, {}).get((a, b))
+        if yalms is None:
+            yalms = self.length(zone, a, b)
+        straight = math.dist(a, b)
+        if yalms is None:
+            return straight / RUN
+        return straight / RUN + GAP if yalms == math.inf else max(yalms, straight) / PATH
 
+    def _search(self, start, goal, allowed, marks, banned):
+        """Shortest time from start to goal, both (zone, x, north) with x None when unknown."""
         # Teleporters of a kind lead to one hub, and the hub to every place this character has.
         order, queue, done = count(), [(0, 0, "start", None, None)], {}
         while queue:
@@ -280,8 +298,8 @@ class Travel:
                         go(self.arrive[p["id"]], MENU, (node[0], p))
                 continue
             here = start if node == "start" else self.nodes[node]
-            if here[0] == goal[0] and self._walk(node, "goal", exact, goal):
-                go("goal", far(here, goal), ("walk", None))
+            if here[0] == goal[0] and (seconds := self._walk(node, "goal", start, goal)) is not None:
+                go("goal", seconds, ("walk", None))
             if node == "start":
                 if "spell" not in banned:
                     for p in self.by_kind["spell"]:
@@ -291,8 +309,8 @@ class Travel:
                     go(self.arrive[marks[WARP]], CAST, (WARP, self.points[marks[WARP]]))
             if how is None or how[0] != "walk":
                 for other in self.by_zone.get(here[0], ()):
-                    if other != node and (other in self.edges or other in self.desk_of) and self._walk(node, other, exact, goal):
-                        go(other, far(here, self.nodes[other]), ("walk", None))
+                    if other != node and (other in self.edges or other in self.desk_of) and (seconds := self._walk(node, other, start, goal)) is not None:
+                        go(other, seconds, ("walk", None))
             if node == "start":
                 continue
             for kind in self.desk_of.get(node, ()):
@@ -338,7 +356,7 @@ class Travel:
             allowed = (lambda p: owned[p["own"]][0]) if sure else (lambda p: owned[p["own"]][0] is not False)
             banned = set()
             while len(banned) < 6:
-                result = self._search(rough, goal, allowed, marks, banned, start)
+                result = self._search(start, goal, allowed, marks, banned)
                 if not result:
                     break
                 seconds, legs = result[0], self._legs(result[1])

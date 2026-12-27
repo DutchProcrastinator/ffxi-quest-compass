@@ -359,6 +359,7 @@ function drawMap(v) {
   const line = v.route.length ? "M" + v.route.map(p => p.join(" ")).join("L") : "";
   $("r1").setAttribute("d", line);
   $("r2").setAttribute("d", line);
+  $("r2").classList.toggle("guess", v.guess);
   zoom(v);
 }
 

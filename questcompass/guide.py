@@ -46,6 +46,8 @@ class Roads:
             self.edges.setdefault(tuple(a), {})[tuple(b)] = math.dist(a, b)
         self.reached = {}       # point -> every point you can walk to from it
         self.starts = {}        # any position -> the point of the lines it belongs to
+        self.entries = {}       # any position -> nearest(position)
+        self.far = (None, {})   # the last start, and how far each point of the lines is from it
 
     def walled(self, a, b):
         return any(crossing(a, b, *wall) for wall in self.walls)
@@ -68,6 +70,36 @@ class Roads:
                 queue += new
             self.reached[a] = seen
         return b in self.reached[a]
+
+    def length(self, start, goal):
+        """Yalms from start to goal over the lines, math.inf when they don't connect, None without lines."""
+        if not self.segments:
+            return None
+        if len(self.entries) > 5000:
+            self.entries.clear()
+        for point in (start, goal):
+            if point not in self.entries:
+                self.entries[point] = self.nearest(point)
+        (off, enter, a, b), (rest, leave, c, d) = self.entries[start], self.entries[goal]
+        straight = math.dist(start, goal)
+        if straight <= off + rest and not self.walled(start, goal):
+            return straight
+        if self.far[0] != start:
+            far, queue = {}, [(math.dist(enter, a), a), (math.dist(enter, b), b)]
+            heapq.heapify(queue)
+            while queue:
+                cost, point = heapq.heappop(queue)
+                if point not in far:
+                    far[point] = cost
+                    for other, length in self.edges.get(point, {}).items():
+                        if other not in far:
+                            heapq.heappush(queue, (cost + length, other))
+            self.far = start, far
+        far = self.far[1]
+        ways = [far.get(end, math.inf) + math.dist(end, leave) for end in (c, d)]
+        if (a, b) == (c, d):
+            ways.append(math.dist(enter, leave))
+        return off + min(ways) + rest
 
     def nearest(self, point):
         """(distance, position on the line, its two ends). Height counts when the point has one: it tells floors apart.
@@ -131,8 +163,9 @@ class Guide:
         roads = json.loads((Path(folder) / "roads.json").read_text(encoding="utf8"))["zones"]
         self.roads = {int(zone): Roads(**lines) for zone, lines in roads.items()}
         self.ways.reaches = self.reaches
+        self.ways.length = lambda zone, start, goal: self.roads[zone].length(start, goal) if zone in self.roads else None
         files = sorted(Path(folder).glob("*.json"))
-        self.quests = [json.loads(f.read_text(encoding="utf8")) | {"id": f.stem} for f in files if f.name not in ("places.json", "roads.json", "spawns.json", "travel.json")]
+        self.quests = [json.loads(f.read_text(encoding="utf8")) | {"id": f.stem} for f in files if f.name not in ("places.json", "roads.json", "spawns.json", "travel.json", "walks.json")]
         self.quests.sort(key=lambda q: q["order"])
         self.by_id = {q["id"]: q for q in self.quests}
         self.links = links([*names.values(), *(q["name"] for q in self.quests)])
@@ -399,7 +432,7 @@ class Guide:
             "needs": [self.by_id[r]["name"] for r in quest.get("requires", []) if not self.passed(self.by_id[r], progress)]
             if current == 0 and ("mission" in quest or not self.active(quest, progress.get("quests", {}))) else [],
             "quest": quest["name"], "about": quest["about"] + ("" if quest.get("checked", True) else " Not checked in the game yet."), "zone": zone, "zoneName": self.name(zone) if zone else "",
-            "maps": len(maps), "map": chosen, "me": me, "target": None, "route": [], "box": None, "travel": None,
+            "maps": len(maps), "map": chosen, "me": me, "target": None, "route": [], "guess": False, "box": None, "travel": None,
             "current": current, "undo": current > 0 and not self.completed(quest, progress), "destination": label if destination else "",
             "steps": [{"title": s["title"], "note": s["note"],
                        "state": "done" if i in done else "now" if i == current else ""} for i, s in enumerate(steps)],
@@ -446,4 +479,5 @@ class Guide:
                 here = tuple(position[k] for k in "xyz" if k in position)
                 way = self.roads.get(zone, Roads()).route(here, tuple(target["world"]))
                 out["route"] = [to_map(entry, *point[:2]) for point in way]
+                out["guess"] = zone not in self.roads       # a straight line, because the ground here isn't known
         return out

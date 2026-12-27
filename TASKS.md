@@ -15,7 +15,7 @@
 9. Check the "?" beside "Do you have ...?" in-game (the owner): does doing what it says make the question go away, and is the advice for checking it yourself right?
 10. Check the spawn maps in-game (the owner): click Decrepit Gnole in *Better Part of Valor*. Are there gnoles where the dots are, and does your arrow move on that map?
 11. Check the way round in Jugner Forest [S] (the owner): from the north-east part to the Survival Guide at G-11, out at L-6 and through Vunkerl Inlet [S] to its exit at D-10. Is that whole walk possible? Vunkerl Inlet [S] has a river and one-way spots too, which were not checked.
-12. Not now, the owner will say when: use real walking distances to choose the way between zones. `Travel._search` in `questcompass/travel.py` still estimates each walk in a straight line, and only a zone with `WALLS` (now Jugner Forest [S]) can say "you can't walk there" (`Guide.reaches`). Measure the walk between all exits, teleporters and desks per zone once, from the navigation meshes (as `tools/build_roads.py` does, with its `WALLS` and `JOINS`), and save it in a file. Decide what to do with pairs that don't connect: a gap in a mesh is no proof (see `DECISIONS.md`), so perhaps a penalty instead of leaving them out. Closed gates are not in the meshes, so those still have to be listed by hand. The walk from the player's own position, and to a quest spot, needs an answer too. Also draw the route dashed where it is only a straight line, as in every zone without lines in `roads.json` (it has 21).
+14. Measure the walks in the other 181 zones with a teleporter or zone line; 21 are done, the rest still count as a straight line. Needs the other navigation meshes (about 490 MB, from the source in `tools/build_roads.py`) and their file names in `NAMES`. Ask the owner before downloading. Then decide if `roads.json` should cover them too: it would grow to a few MB.
 12. Check Undo tick in-game (the owner): press it a few steps into a quest. Does it go back one step each time, stay there, and move on again with the next thing the game reports?
 13. Check the Warp Ring in-game (the owner): type `//lua reload questcompass`, set Warp takes me to under My teleporters, and stand far from the goal. Is the ring offered, does it disappear within about 10 seconds after using it, and does it come back when the game says it is ready?
 
@@ -23,6 +23,7 @@
 - None known.
 
 ## Recently Completed
+- [2026-12-27] The way between zones uses real walking distances in 21 zones (`quests/walks.json`), and a line that is only a guess is drawn with long dashes. Not checked in the game.
 - [2026-12-27] The Warp Ring is suggested when it is not on cooldown (add-on 0.4, reads the time from the item). Not checked in the game.
 - [2026-12-27] Undo tick goes back one step at a time, also for steps the app ticked by itself. Not checked in the game.
 - [2026-12-27] A local copy of BG Wiki outside the repository, and `tools/search_wiki.py` to search it.

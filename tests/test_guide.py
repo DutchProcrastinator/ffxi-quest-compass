@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from questcompass import demo, gamemaps, guide, wiki   # noqa: E402
+from questcompass import demo, gamemaps, guide, travel, wiki   # noqa: E402
 
 ZONES = {87: [(0, .8, -424, -208, 156)], 88: [(0, .2, -248, -328, 157)], 83: [(0, .2, -264, -264, 152)],
          89: [(0, .2, -224, -288, 158)], 105: [(0, .2, 0, 0, 1), (1, .4, 0, 0, 2)]}
@@ -164,21 +164,64 @@ class GuideTest(unittest.TestCase):
                     path = roads.route(start, tuple(to))
                     self.assertTrue(all((a, b) in bridges or not roads.walled(a, b) for a, b in zip(path, path[1:])), (start, to))
 
-        def view(at):
-            return self.guide.view({"zone": 82, "x": at[0], "y": at[1]}, progress([918]) | {"teleports": "00" * 64}, quest=VALOR, destination=(82, "guide-64"))
+        none = {p["own"]: False for p in self.guide.ways.points.values()}
+
+        def view(at, marks=none):
+            return self.guide.view({"zone": 82, "x": at[0], "y": at[1]}, progress([918]) | {"teleports": "00" * 64}, quest=VALOR, destination=(82, "guide-64"), marks=marks)
         round_trip = view(north_east)
         self.assertEqual((round_trip["head"], round_trip["target"]["label"]), ("Go to Survival Guide, G-11", "Exit, L-6"))
         self.assertIn("can't walk there", round_trip["text"])
         self.assertEqual(round_trip["travel"]["to"], "Survival Guide, G-11")
         self.assertEqual(len(round_trip["travel"]["options"][0]["legs"]), 2)
         self.assertNotIn("Keep left", str(round_trip["travel"]))
+        # That walk is so long that the app first asks about a teleporter it isn't sure of.
+        self.assertTrue(view(north_east, {})["travel"]["options"][0]["ask"])
         self.assertEqual((view(west)["travel"], view(west)["target"]["label"]), (None, "Survival Guide, G-11"))
+
+    def test_walking_times(self):
+        """Measured where there is a mesh, over the lines from anywhere else, and a guess in the other zones."""
+        ways, inf = self.guide.ways, math.inf
+        ways.measured = {88: {((0, 0), (300, 0)): 900, ((300, 0), (0, 0)): inf}}
+        self.assertAlmostEqual(ways.seconds(88, (0, 0), (300, 0)), 900 / travel.PATH)
+        self.assertAlmostEqual(ways.seconds(88, (300, 0), (0, 0)), 300 / travel.RUN + travel.GAP)      # a gap is no proof
+        self.assertAlmostEqual(ways.seconds(105, (0, 0), (0, 100)), self.guide.roads[105].length((0, 0), (0, 100)) / travel.PATH)
+        self.assertAlmostEqual(ways.seconds(1, (0, 0), (0, 100)), 100 / travel.RUN)
+        self.assertEqual(ways.seconds(88, (None, None), (300, 0)), 0)
+        self.assertIsNone(ways.seconds(82, (257, 326), tuple(ways.points["guide-64"]["at"])))          # walls are certain
+
+    def test_length(self):
+        hill = guide.Roads([[(0, 0, 0), (0, 100, 0), (100, 100, 0), (100, 0, 0)], [(500, 0, 0), (500, 9, 0)]], [((100, 0, 0), (200, 0, 0))])
+        self.assertEqual(hill.length((5, 50), (105, 50)), 5 + 50 + 100 + 50 + 5)
+        self.assertEqual(hill.length((0, 20), (0, 80)), 60)
+        self.assertEqual(hill.length((40, 10), (60, 10)), 20)
+        self.assertEqual(hill.length((0, 0), (500, 0)), math.inf)
+        self.assertIsNone(guide.Roads().length((0, 0), (1, 1)))
+
+    def test_walks_file(self):
+        """Measured walks are never shorter than a straight line, fit the drawn lines, and cover what a trip needs."""
+        ways, ratios = self.guide.ways, []
+        self.assertEqual(set(ways.measured), set(self.guide.roads))
+        for zone, walks in ways.measured.items():
+            for (a, b), yalms in walks.items():
+                self.assertGreater(yalms + 15, math.dist(a, b), (zone, a, b))
+                if 60 < yalms < math.inf:
+                    ratios.append(self.guide.roads[zone].length(a, b) / yalms)
+            starts, goals = ({pair[i] for pair in walks} for i in (0, 1))
+            leaves = [n for n in ways.by_zone[zone] if n in ways.edges or n in ways.desk_of]
+            self.assertLessEqual({ways.nodes[n][1:] for n in leaves}, goals, zone)
+            arrived = {ways.nodes[to][1:] for edges in ways.edges.values() for to, _, _ in edges if ways.nodes[to][0] == zone}
+            self.assertLessEqual(arrived | {ways.nodes[n][1:] for p, n in ways.arrive.items() if ways.nodes[n][0] == zone}, starts, zone)
+        self.assertGreater(sum(0.9 < r < 1.25 for r in ratios) / len(ratios), 0.95)
 
     def test_view_draws_the_route(self):
         state = progress([918])
         view = self.guide.view({"zone": 88, "x": 380.1, "y": 144.1, "z": 0.7}, state, quest=VALOR)
         self.assertEqual(view["route"][0], view["me"]["at"])
         self.assertTrue(all(0 <= v <= 512 for p in view["route"] for v in p))
+        self.assertFalse(view["guess"])
+        del self.guide.roads[88]
+        view = self.guide.view({"zone": 88, "x": 380.1, "y": 144.1, "z": 0.7}, state, quest=VALOR)
+        self.assertEqual((view["guess"], len(view["route"])), (True, 2))
 
     def test_travel(self):
         def ways(zone, goal, state, marks=None, x=0, y=0):
