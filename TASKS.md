@@ -49,10 +49,6 @@
     - The checkmark can come from `Guide.completed` in `questcompass/guide.py`. No checkmark when it is not completed or not known.
     - A name alone is not enough: Cait Sith is a mission and also a character. *Cauterize* wants *Cait Sith* as the current mission, not completed, so think of a mark for "you are on it" too.
     - It should work in our own step texts and in BG Wiki's words.
-27. Only show "Wait ahead: after this quest, ..." if the very next quest or mission has the wait, not one a few further on (asked by the owner).
-    - Now: `ahead` in `questcompass/guide.py` names every quest that counts from finishing this one, however far on. That is too early for *Fires of Discontent* (the wait is 3 further on), *Fire in the Hole* (8), *Honor Under Fire* (12) and *What Price Loyalty* (13).
-    - "Next" is the next one in the story (`order`) that is not finished. The wait stays at the step itself and in the Show list. Waits in later steps of the same quest also stay: the owner only named quests.
-    - Add a test beside `test_wait` in `tests/test_guide.py`, and update the line on waits in `DECISIONS.md`.
 
 ## Active Bugs / Blockers
 - None known.
@@ -66,6 +62,7 @@ Only when nothing is left above: no open steps, tests in the game included, and 
   - AI-written code (checked 2026-12-27): no written rule found for or against it in their wiki page, repository or recent pull requests; their Discord was not checked. Byrth, who can merge there, merged fixes found with Gemini (Windower/Lua#2600); reviewers do question unproven claims ("did you use AI?", #2526). So say in the pull request that AI wrote it, test in the game first, and keep it small. Ask on their Discord before preparing it.
 
 ## Recently Completed
+- [2026-12-27] "Wait ahead" names another quest only if it is the next one still to do, no longer one a few quests on. Tested with made-up progress, not in the game.
 - [2026-12-27] Vana'diel's time is shown in the persistent sidebar, including when the game is not running. The same clock calculation is used by game-day waits; it uses the computer's clock and has not been compared with the game's clock.
 - [2026-12-27] Maps of visited zones are saved compressed, and shown when the game's folder is not there. Tested in a hidden window with the real map files, not while playing.
 - [2026-12-27] The app icon shows in the app menu, also when an old icon cache used to hide it. GTK finds it; not looked at in the desktop itself.

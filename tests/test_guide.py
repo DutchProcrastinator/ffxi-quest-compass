@@ -128,6 +128,18 @@ class GuideTest(unittest.TestCase):
         marks = {q["id"]: q["wait"] for q in view(VALOR)["list"]}
         self.assertEqual((marks[VALOR], marks["fires-of-discontent"], marks["storm-on-the-horizon"]), ("", "game", "game"))
 
+    def test_wait_ahead_only_names_the_next_quest(self):
+        """Light in the Darkness counts from Fires of Discontent, but two others come in between."""
+        def ahead():
+            return self.guide.view({"zone": 87}, {"quests": logs(1, (), (7,))}, quest="fires-of-discontent", now=guide.DAY_ZERO)["ahead"]
+        self.assertEqual(ahead(), "")
+        fires, light = (self.guide.by_id[i]["order"] for i in ("fires-of-discontent", "light-in-the-darkness"))
+        between = {q["id"] for q in self.guide.quests if fires < q["order"] < light}
+        self.assertEqual(len(between), 2)
+        passed = self.guide.passed
+        self.guide.passed = lambda q, *more: q["id"] in between or passed(q, *more)
+        self.assertEqual(ahead(), "Wait ahead: after this quest, Light in the Darkness needs a new game day and a zone change.")
+
     def test_waits_count_from_an_earlier_quest(self):
         for quest in self.guide.quests:
             for number, step in enumerate(quest["steps"]):

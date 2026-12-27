@@ -531,12 +531,14 @@ class Guide:
                 "text": f"Counted from {since}. The next {name} starts in {until(wait['day'], now)}. {length}"}
 
     def ahead(self, quest, current, progress):
-        """Waits still to come: in later steps of this quest, and in quests that count from finishing this one."""
+        """Waits still to come: in later steps of this quest, and in the next quest to do, if it counts from finishing this one."""
         def need(wait):
             return f"a new {DAYS[wait['day']][0]}" + (" and a zone change" if wait.get("zone") else "")
         out = [f"step {i + 1} needs {need(s['wait'])}" for i, s in enumerate(quest["steps"]) if i > current and "wait" in s]
-        out += [f"after this quest, {q['name']} needs {need(s['wait'])}" for q in self.quests for s in q["steps"]
-                if s.get("wait", {}).get("after") == quest["id"] and not self.passed(q, progress)]
+        known = {}
+        after = next((q for q in self.quests if q["order"] > quest["order"] and not self.passed(q, progress, known)), None)
+        out += [f"after this quest, {after['name']} needs {need(s['wait'])}" for s in (after["steps"] if after else ())
+                if s.get("wait", {}).get("after") == quest["id"]]
         return f"Wait ahead: {'; '.join(out)}." if out else ""
 
     # Everything the window needs
