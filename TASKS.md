@@ -44,6 +44,10 @@
     - Only when the player is at a step with such a wait, once per wait, and not for other quests.
     - The app already works out when the wait ends (`until` in `questcompass/guide.py`). Step 22 may give a more exact time from the game, and step 18 checks which quests really wait.
     - It should also arrive while the game has the focus or the app's window is hidden.
+25. Show the in-game time somewhere in the window, also when the game is not running (asked by the owner). Sites such as https://vana-portal.com/timers work it out too.
+    - It can be calculated from the PC's clock: `DAYS` and `until` in `questcompass/guide.py` already count game days of 3456 seconds from midnight in Japan, 1 January 2002. The time within the day follows from that: 1 game minute is 2.4 real seconds.
+    - Compare it with the game's own clock (steps 18 and 22). Use one calculation for this, the waits and the notification of step 24, so they always agree.
+    - Not decided: where it goes, also in a narrow window, and whether to show the day of the week and the moon too.
 
 ## Active Bugs / Blockers
 - None known.
