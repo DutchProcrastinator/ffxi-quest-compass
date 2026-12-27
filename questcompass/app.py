@@ -16,7 +16,7 @@ from gi.repository import Adw, Gio, GLib, Gtk, WebKit   # noqa: E402
 from . import demo, setup   # noqa: E402
 from .gamemaps import ADDON_DATA, GAME, GameMaps, OfflineMaps, SavedMaps   # noqa: E402
 from .collect import DEFAULT   # noqa: E402
-from .guide import EXPANSIONS, Guide   # noqa: E402
+from .guide import EXPANSIONS, Guide, last_seen   # noqa: E402
 from .travel import CLAIM, WARP   # noqa: E402
 from .wiki import BASE, LICENCE   # noqa: E402
 
@@ -497,7 +497,9 @@ class Window(Adw.ApplicationWindow):
                 events += new
                 save(STATE, self.state)
 
-        if alive and position.get("logged_in") is False:
+        if not alive:
+            position = last_seen(position, memory.get("last"))
+        elif position.get("logged_in") is False:
             position = {"zone": 0}
         if self.destination and not self.guide.to_claim(self.destination, progress, memory.get("marks", {})):
             self.destination, self.option, self.number = None, None, None      # claimed: back to the quest
@@ -524,9 +526,11 @@ class Window(Adw.ApplicationWindow):
         floor = self.maps.floor(place[0], *(position[k] for k in "xyz")) if all(k in position for k in "xyz") else None
         if floor is None and self.floor[0] == place[0]:
             floor = self.floor[1]       # between floors, or on ground without a map: stay on the last one
+        elif floor is None and self.state.get("floor", [None])[0] == place[0]:
+            floor = self.state["floor"][1]      # back in view after logging out
         if (place[0], floor) != self.floor:
             self.floor, self.number = (place[0], floor), None
-            if not self.is_demo:
+            if not self.is_demo and place[0]:
                 self.state["floor"] = list(self.floor)
         view = self.guide.view(position, progress, events, manual, self.option, self.number, memory.get("marks"), quest["id"], destination,
                                self.state.get("wording"), undone, floor)

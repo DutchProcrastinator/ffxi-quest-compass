@@ -189,6 +189,15 @@ class Roads:
         return straight
 
 
+def last_seen(position, last):
+    """The position to show once the game has stopped reporting: after logging out it names no zone.
+    last: where the character was, as [zone, x, north], or None."""
+    zone = position.get("zone")
+    if last and (not zone or zone == last[0] and "x" not in position):
+        return dict(zip(("zone", "x", "y"), last))
+    return position
+
+
 class Guide:
     def __init__(self, folder, zones, names):
         self.zones, self.names = zones, names

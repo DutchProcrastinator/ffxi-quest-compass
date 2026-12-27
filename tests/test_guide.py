@@ -38,6 +38,19 @@ def progress(key_items=(), claw=0, active=True, completed=False):
             "quests": {"136": ON if active else OFF, "200": ON if completed else OFF}}
 
 
+class LastSeenTest(unittest.TestCase):
+    def test_after_logging_out(self):
+        out = {"logged_in": False, "zone": 0}
+        here = {"zone": 87, "x": 1.0, "y": 2.0}
+        self.assertEqual(guide.last_seen(out, [87, 1.0, 2.0]), here)
+        self.assertEqual(guide.last_seen({}, [87, 1.0, 2.0]), here)
+        self.assertEqual(guide.last_seen({"logged_in": True, "zone": 87}, [87, 1.0, 2.0]), here)
+
+    def test_keeps_what_was_reported(self):
+        self.assertEqual(guide.last_seen({"zone": 88}, [87, 1.0, 2.0]), {"zone": 88})
+        self.assertEqual(guide.last_seen({"zone": 0}, None), {"zone": 0})
+
+
 class GuideTest(unittest.TestCase):
     def setUp(self):
         self.guide = guide.Guide(ROOT / "quests", ZONES, NAMES)
