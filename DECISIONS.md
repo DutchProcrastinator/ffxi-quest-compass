@@ -29,3 +29,4 @@
 - [2026-12-27] The player chooses between our step text and BG Wiki's exact words, in the menu — asked by the owner. Titles, notes and the travel line stay ours, because the app needs them; the wiki's words stand apart as a quote with their credit.
 - [2026-12-27] BG Wiki's text comes from the owner's copy of the add-on Chronicle — the wiki refuses automated reading, and Chronicle keeps every visible word. Which lines belong to which step is chosen by hand, and the tool stops when a page's number of lines changes.
 - [2026-12-27] The wiki files are kept out of git until the licence's address and version are known — the licence asks for that link.
+- [2026-12-27] The licence is CC BY-NC-SA 3.0, from BG Wiki's copyrights page. The texts still stay out of git — the owner said to keep them local.

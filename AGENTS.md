@@ -26,7 +26,7 @@ The owner checked BG Wiki's copyright notice (2026-12-27): a Creative Commons li
 - Attribute: name BG Wiki and link the source page, say if the text was changed, and don't suggest they endorse this project.
 - Keep it noncommercial.
 - Share alike: copied or adapted text stays under the same or a similar licence, not this repository's GPL-3.0. Keep it in its own files, marked as such.
-- Give notice: link the Creative Commons page of the licence. Its version is not recorded yet; ask the owner before the first use.
+- Give notice: link the licence, CC BY-NC-SA 3.0: https://creativecommons.org/licenses/by-nc-sa/3.0/ (BG Wiki's page BGWiki:Copyrights). The texts themselves are local only: don't commit them unless the owner says so.
 
 The notice covers the wiki's work; it doesn't change the rule on game images. BG Wiki refuses automated reading (403): don't get around it, ask the owner for the text.
 
