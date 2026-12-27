@@ -10,7 +10,7 @@
 4. Choose the map by floor in zones with more than one map (the player chooses it now). Until then, teleporters and exits are not drawn on the map there, and the route only shows on the target's map. The heights in `roads.json` can help.
 5. Use the owner's upscaled maps as the in-game maps. Waiting: the owner is still making them and will say when they are done. They stay out of this repository (game images).
 6. Check the walking routes in-game (the owner): do they follow paths you can really walk, first in North Gustaberg [S], and in the Eldieme Necropolis [S] through the middle hole at G-9?
-7. Check the claim warning in-game (the owner): in a zone with an unclaimed survival guide or home point, is the orange diamond in the right place, and does the warning go away after claiming, at once or only after a zone change?
+7. Check the claim warning in-game (the owner): in a zone with an unclaimed survival guide or home point, is the orange diamond in the right place, and does the warning go away after claiming, at once or only after a zone change? Press Route: does the line lead to it, and does the app go back to the quest after claiming?
 8. Check the regions in-game (the owner): is each place under the region the route names, in the menus of survival guides, home points and outposts?
 9. Check the "?" beside "Do you have ...?" in-game (the owner): does doing what it says make the question go away, and is the advice for checking it yourself right?
 10. Check the spawn maps in-game (the owner): click Decrepit Gnole in *Better Part of Valor*. Are there gnoles where the dots are, and does your arrow move on that map?
@@ -19,6 +19,7 @@
 - None known.
 
 ## Recently Completed
+- [2026-12-27] A Route button on each teleporter in the claim warning. Not checked in the game.
 - [2026-12-27] A click on a monster opens a map with its spawn points: Decrepit Gnole, Fusty Gnole, Lobison and Wandering Saplings. Not checked in the game.
 - [2026-12-27] Survival guides and home points are written as the path through their menu: "Survival Guide > Norvallen > Batallia Downs". Not checked in the game.
 - [2026-12-27] A "?" beside "Do you have ...?" that explains, per kind of teleporter, how to let the app check it and how to check it yourself. Not checked in the game.

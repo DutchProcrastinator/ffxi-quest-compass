@@ -69,7 +69,7 @@ class Window(Adw.ApplicationWindow):
         self.state = load(STATE)
         self.option, self.number, self.place, self.last = None, None, None, None
         self.ports, self.ports_shown = False, None
-        self.destination = None     # (zone, spot) of a route the player asked for
+        self.destination = None     # (zone, spot or teleporter) of a route the player asked for
         self.ready = False
         self.running, self.finished = None, None    # the quest under way; the one just finished
         self.set_default_size(self.state.get("width", 480), self.state.get("height", 1000))
@@ -176,6 +176,10 @@ class Window(Adw.ApplicationWindow):
             name, number = message["destination"] or (None, 0)
             self.destination = self.guide.routes[name][number] if name in self.guide.routes else None
             self.option, self.number = None, None
+        if "claim" in message and self.maps:
+            zone, name = message["claim"]
+            self.destination = (zone, name) if self.guide.claim_spot(zone, name) else None
+            self.option, self.number = None, None
         if "ports" in message:
             self.show_ports(bool(message["ports"]))
         if "marks" in message and self.maps:
@@ -258,6 +262,8 @@ class Window(Adw.ApplicationWindow):
 
         if alive and position.get("logged_in") is False:
             position = {"zone": 0}
+        if self.destination and not self.guide.to_claim(self.destination, progress, memory.get("marks", {})):
+            self.destination, self.option, self.number = None, None, None      # claimed: back to the quest
         before = self.running
         quest = self.follow(progress, memory)
         manual = memory["manual"].get(quest["id"], 0)

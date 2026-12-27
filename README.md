@@ -10,7 +10,7 @@ A live quest guide for Final Fantasy XI on Linux, in a window you can dock besid
 - Follows the story in order: missions and Bastok's quests, each when the game allows it. When one is finished it moves on to the next. You can also choose one yourself.
 - Draws a route to the next target. When it is in another zone, it lists the fastest ways there, with time, cost and every step.
 - Only counts on teleporters you have. Most are read from the game: home points, survival guides, waypoints, Cavernous Maws, teleport spells and rings, Unity, warp runes and airship passes. Runic Portals, Campaign Arbiters, outposts and some Unity places are read when you open their menu once. Your own marks under My teleporters count first. When an unmarked one would be much faster, it asks if you have it; the "?" beside the question explains how to let the app check, or how to check it yourself.
-- Warns when the zone you are in has a teleporter you can claim and don't have yet, and marks it on the map: home points, survival guides, waypoints, telepoints, Runic Portals and, from the past, Cavernous Maws.
+- Warns when the zone you are in has a teleporter you can claim and don't have yet, and marks it on the map: home points, survival guides, waypoints, telepoints, Runic Portals and, from the past, Cavernous Maws. Press Route for the way to it; once you have it, the app goes back to the quest.
 - Links quests, zones, people and items to their BG Wiki pages, which open in your browser. Click a place, or something with a known place, to choose between that page and a route: the ways to get there, then the walk on the map.
 - Shows where a monster appears: click a monster that drops something you need, such as Decrepit Gnole, for a map with all its spawn points, and your own position when you are in that zone. A route and the BG Wiki page are one click further.
 - Shows each step in its own words or in BG Wiki's: choose under Step text in the menu.
@@ -50,7 +50,7 @@ The add-on writes `position.json` (up to 5 times a second, only on changes) and 
 - Routes know a few drops and lifts, but not closed gates or monsters.
 - Travel times are estimates. The app knows zone lines, but not closed gates, drops or missions you need for a zone.
 - Known teleporters: home points, survival guides, teleport spells, Warp, Cavernous Maws, Campaign Arbiters, outposts, waypoints, warp runes, Unity, Runic Portals, airships and boats. Not Abyssea, Escha, Voidwatch or teleport earrings.
-- In zones with more than one map, you choose the map yourself, except where a quest step knows it.
+- In zones with more than one map, you choose the map yourself, except where a quest step knows it. Teleporters to claim have no Route button there.
 - Only Bastok's quests are included, not those of San d'Oria and Windurst.
 - The game doesn't report waiting times ("a new game day"), so the app only mentions them.
 - If the add-on starts while you are logged in, the quest log is known after the next zone change.

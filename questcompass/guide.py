@@ -201,15 +201,31 @@ class Guide:
         at = self.ways.nodes[node][1:]
         return {"at": to_map(self.zones[zone][0], *at), "world": at, "label": label} if self.cell(zone, at) else None
 
-    def claims(self, zone, entry, progress, marks):
+    def claim_name(self, p):
+        name = f"Telepoint ({p['label']})" if p["kind"] == "spell" else f"{KINDS[p['kind']][1]} {p.get('label', '')}".strip()
+        cell = self.cell(p["zone"], p["at"])
+        return f"{name}, {cell}" if cell else name
+
+    def claim_spot(self, zone, name):
+        """A teleporter to claim as a spot to walk to. Not in zones with more maps: we don't know which one."""
+        p = self.ways.points.get(name)
+        if not p or p["zone"] != zone or p["kind"] not in CLAIM or not self.cell(zone, p["at"]):
+            return None
+        return {"at": to_map(self.zones[zone][0], *p["at"]), "world": p["at"], "label": self.claim_name(p)}
+
+    def to_claim(self, destination, progress, marks):
+        """False when the route goes to a teleporter that is not missing any more. Other destinations stay."""
+        zone, name = destination
+        return name not in self.ways.points or any(p["id"] == name for p in self.ways.claimable(zone, progress, marks))
+
+    def claims(self, zone, progress, marks, destination=None):
         """Teleporters to claim in this zone, for the warning and the map. No place when the zone has more maps."""
         out = []
         for p in self.ways.claimable(zone, progress, marks):
-            name = f"Telepoint ({p['label']})" if p["kind"] == "spell" else f"{KINDS[p['kind']][1]} {p.get('label', '')}".strip()
-            cell = self.cell(zone, p["at"])
+            spot = self.claim_spot(zone, p["id"])
             # The add-on sees a new gate crystal at once; the rest may wait for a zone change, so the player can say it.
-            out.append({"id": p["own"], "name": f"{name}, {cell}" if cell else name, "how": CLAIM[p["kind"]],
-                        "at": to_map(entry, *p["at"]) if cell else None, "mark": p["kind"] != "spell"})
+            out.append({"id": p["own"], "name": self.claim_name(p), "how": CLAIM[p["kind"]], "at": spot and spot["at"], "mark": p["kind"] != "spell",
+                        "to": [zone, p["id"]] if spot else None, "going": bool(destination) and tuple(destination) == (zone, p["id"])})
         return out
 
     def travel(self, zone, goal, position, spot, progress, marks):
@@ -264,7 +280,7 @@ class Guide:
         return out
 
     def spot(self, zone, name):
-        return self.places.get(str(zone), {}).get("spots", {}).get(name)
+        return self.places.get(str(zone), {}).get("spots", {}).get(name) or self.claim_spot(zone, name)
 
     def goal(self, step, zone, position, progress, marks):
         """(zone, spot name) of a step. With more places to choose from: this zone, or else the quickest to reach."""
@@ -290,7 +306,7 @@ class Guide:
     def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None, destination=None, wording=None):
         """wording: "wiki" shows BG Wiki's words for the step where there are any.
         quest: id of the quest to show. None follows the story.
-        destination: (zone, spot name or None) the player asked a route to, instead of the current step's."""
+        destination: (zone, spot name, teleporter id or None) the player asked a route to, instead of the current step's."""
         picked, quest = quest, self.by_id.get(quest) or self.current(progress)
         zone = position.get("zone", 0)
         maps = self.zones.get(zone, [])
@@ -325,7 +341,7 @@ class Guide:
             "steps": [{"title": s["title"], "note": s["note"],
                        "state": "done" if i in done else "now" if i == current else ""} for i, s in enumerate(steps)],
             "bring": [{"name": b["name"], "count": progress.get("items", {}).get(str(b["item"]), 0)} for b in quest.get("bring", []) if current <= b["until"]],
-            "claims": self.claims(zone, entry, progress, marks or {}),
+            "claims": self.claims(zone, progress, marks or {}, destination),
             "logKnown": self.active(quest, progress.get("quests", {})) is not None, "quote": None, "noQuote": False,
         }
         if current == len(steps) and not destination:

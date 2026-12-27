@@ -188,15 +188,28 @@ function drawClaims(v) {
       const row = make("li"), words = make("span");
       words.append(make("b", c.name), ` ${c.how}`);
       row.append(words);
+      const buttons = make("span", undefined, "acts");
+      if (c.to) {
+        // Pressing it again goes back to the quest.
+        const button = make("button", "Route");
+        button.dataset.key = `route ${c.id}`;
+        button.setAttribute("aria-pressed", c.going);
+        button.setAttribute("aria-label", `Route to ${c.name}`);
+        button.onclick = () => { send(c.going ? {destination: null} : {claim: c.to}); document.querySelector("main").scrollTop = 0; };
+        buttons.append(button);
+      }
       if (c.mark) {
         const button = make("button", "I have it");
         button.setAttribute("aria-label", `I have it: ${c.name}`);
         button.onclick = () => send({marks: {[c.id]: true}});
-        row.append(button);
+        buttons.append(button);
       }
+      row.append(buttons);
       return row;
     }));
+    const focused = document.activeElement?.dataset?.key;
     $("claims").replaceChildren(make("h2", v.claims.length > 1 ? "Claim these teleporters while you are here" : "Claim this teleporter while you are here"), list);
+    if (focused) $("claims").querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus();
     $("spots").replaceChildren(...v.claims.filter(c => c.at).map(c => {
       const spot = document.createElementNS("http://www.w3.org/2000/svg", "path"), title = document.createElementNS("http://www.w3.org/2000/svg", "title");
       spot.setAttribute("d", "M0-7 7 0 0 7-7 0Z");

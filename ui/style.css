@@ -30,6 +30,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto}
 #claims h2{font:600 14.5px/1.45 var(--ui);color:var(--claim)}#claims ul{list-style:none;margin:0;padding:0}
 #claims li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between;padding:4px 0;color:var(--mute)}
 #claims b{color:var(--ink);font-weight:600}#claims button{padding:3px 9px;font-size:13px}
+#claims .acts{display:flex;gap:6px}#claims button[aria-pressed=true]{background:var(--claim);border-color:var(--claim);color:#2b1c00;font-weight:600}
 #spots path{fill:var(--claim);stroke:#2b1c00;stroke-width:1.8;stroke-linejoin:round}
 #menu{position:fixed;margin:0;max-width:min(340px,calc(100vw - 16px));padding:5px;color:var(--ink);background:var(--raise);border:1px solid var(--mute);border-radius:8px;box-shadow:0 6px 20px #0008}
 #menu>*{display:block;width:100%;padding:7px 10px;border:0;border-radius:5px;text-align:left;text-decoration:none;color:inherit;background:none}

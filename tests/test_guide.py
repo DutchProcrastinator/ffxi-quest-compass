@@ -262,6 +262,28 @@ class GuideTest(unittest.TestCase):
         self.assertTrue(any("Waypoint" in n for n in names(256, nothing | {"key_items": [2155]})))
         self.assertEqual(names(0, nothing), [])
 
+    def test_route_to_a_claim(self):
+        nothing = progress([918]) | {"teleports": "00" * 64}
+        def view(zone, to, state=nothing):
+            return self.guide.view({"zone": zone, "x": 0, "y": 0}, state, quest=VALOR, destination=to)
+        claims = view(82, None)["claims"]
+        self.assertEqual([c["to"] for c in claims], [[82, "guide-64"], [82, "maw-3"], [82, "spell-jugner"]])
+        for claim in claims:
+            seen = view(82, tuple(claim["to"]))
+            self.assertEqual((seen["head"], seen["target"]["at"]), (f"Go to {claim['name']}", claim["at"]))
+            self.assertGreater(len(seen["route"]), 2)
+            self.assertEqual([c["name"] for c in seen["claims"] if c["going"]], [claim["name"]])
+        # From another zone it still leads there; a zone with more maps offers no route.
+        self.assertEqual(view(87, (82, "guide-64"))["travel"]["to"], self.guide.name(82))
+        self.assertTrue(all(c["to"] is None for c in view(175, None)["claims"]))
+        self.assertIsNone(self.guide.spot(83, "guide-64"))
+        # Once claimed, or marked as had, the route is over. Other routes stay.
+        self.assertTrue(self.guide.to_claim((82, "guide-64"), nothing, {}))
+        self.assertFalse(self.guide.to_claim((82, "guide-64"), nothing | {"teleports": "ff" * 64}, {}))
+        self.assertFalse(self.guide.to_claim((82, "guide-64"), nothing, {"guide-64": True}))
+        self.assertTrue(self.guide.to_claim((82, "lobison"), nothing, {}))
+        self.assertTrue(self.guide.to_claim((82, None), nothing, {}))
+
     def test_listing(self):
         listing = self.guide.ways.listing({}, {})
         rows = [r["id"] for g in listing["groups"] for r in g["rows"]]
