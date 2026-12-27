@@ -30,6 +30,10 @@
 - Try the search in the game (the owner): search a monster or NPC you know. Are the dots in the right places, does Route lead there, and in a dungeon, is it the right map? Items are not in the search: which monster drops what is in the emulator's data, if wanted.
 
 - Check the saved maps (the owner): play in a few zones, close the game and disconnect its drive, then start the app. Do you see the last zone's map and the saved-maps notice?
+21. Make a Windows version of the companion app (asked by the owner). Not started, nothing decided. What it needs, from a look at the imports:
+    - Another window: `questcompass/app.py` uses GTK 4, libadwaita and WebKitGTK. Find out first whether these run on Windows; if not, show the same `ui/` page in another web view (such as WebView2). The other modules have no GUI code.
+    - First start: `questcompass/setup.py` looks for the game in Wine and Lumoria folders and makes a Linux app menu entry. On Windows: find the game's and Windower's own folders, and make a Start menu entry.
+    - A Windows package in the release (`.github/workflows/build.yml`, `tools/build_release.sh`), and a test on a real Windows PC with the game.
 
 ## Active Bugs / Blockers
 - None known.
