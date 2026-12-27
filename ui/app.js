@@ -388,7 +388,12 @@ function drawTravel(v) {
     if (legs) {
       const list = make("ul");
       list.id = "legs";
-      list.append(...legs.map(([where, what]) => { const li = make("li"); li.append(make("b", where), ": ", ...linked(what)); return li; }));
+      list.append(...legs.map(([where, what, command]) => {
+        const li = make("li");
+        li.append(make("b", where), ": ", ...linked(what));
+        if (command) li.append(make("code", command));
+        return li;
+      }));
       nodes.push(list);
     }
     const mine = make("button", "My teleporters");

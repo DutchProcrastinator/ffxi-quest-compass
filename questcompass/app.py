@@ -14,7 +14,7 @@ gi.require_version("WebKit", "6.0")
 from gi.repository import Adw, Gio, GLib, Gtk, WebKit   # noqa: E402
 
 from . import demo, setup   # noqa: E402
-from .gamemaps import ADDON_DATA, GAME, GameMaps, OfflineMaps, SavedMaps   # noqa: E402
+from .gamemaps import ADDON_DATA, GAME, SUPERWARP, GameMaps, OfflineMaps, SavedMaps   # noqa: E402
 from .collect import DEFAULT   # noqa: E402
 from .guide import EXPANSIONS, Guide, last_seen   # noqa: E402
 from .travel import CLAIM, WARP   # noqa: E402
@@ -215,6 +215,7 @@ class Window(Adw.ApplicationWindow):
         if self.maps:
             self.guide = Guide(ROOT / "quests", self.maps.zones, self.maps.names)
             self.guide.floor = self.maps.floor
+            self.guide.superwarp = bool(folder) and (Path(folder) / SUPERWARP).is_file()
             self.files = GameFiles(SAVED if self.offline else Path(folder) / ADDON_DATA)
             self.keep_table()
             self.trip = self.seen = None

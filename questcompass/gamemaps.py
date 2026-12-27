@@ -16,6 +16,7 @@ from .floors import KEY, Floors, zone_file
 GAME = "Program Files (x86)/PlayOnline/SquareEnix/FINAL FANTASY XI"
 XIPIVOT = "Windower4/addons/XIPivot/data"
 ADDON_DATA = "Windower4/addons/questcompass/data"
+SUPERWARP = "Windower4/addons/superwarp/superwarp.lua"    # another add-on, not ours
 IMAGE = re.compile(rb"m_(.{3})_(\d\d)\x28\0\0\0", re.S)
 # Two neighbouring entries, Bastok Markets [S] and North Gustaberg [S], mark the table.
 ANCHOR = re.compile(rb"\x57\0\0\x01\x01\x04.{8}\x58\0\0\x01\x01\x01", re.S)

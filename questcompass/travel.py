@@ -18,6 +18,12 @@ WARP = "warp"
 # Ways to warp: name, what it costs, and the item. The first one that can be used now is suggested.
 WARP_ITEMS = (("Warp Ring", "Free", "28540"), ("Warp Cudgel", "1 charge", "17040"))
 WARP_SPELL, WARP_JOB, WARP_LEVEL, WARP_SCROLL = 261, "4", 17, "4181"
+ESCHA = {288, 289, 291}       # zones that Superwarp enters and leaves at their portals
+ADOULIN = {256, 257}
+# Where Superwarp's name or number differs from travel.json's: warp runes named for the city they stand near,
+# and two home points of Ru'Aun Gardens that the emulator numbers the other way round.
+SUPERWARP = {"rune-209": "//sw wp Aht Urhgan Whitegate", "rune-210": "//sw wp Nashmau",
+             "home-60": "//sw hp Ru'Aun Gardens 2", "home-61": "//sw hp Ru'Aun Gardens 3"}
 KINDS = {
     "home": ("Home Points", "Home Point"), "guide": ("Survival Guides", "Survival Guide"),
     "spell": ("Teleport spells", ""), "maw": ("Cavernous Maws", "Cavernous Maw"),
@@ -65,6 +71,38 @@ CHECK = {
               "You have it when this place is in that list."),
     "ship": ("The app reads this by itself while you are logged in, with the add-on loaded.", "Look for the airship pass in your key items."),
 }
+
+
+def superwarp(kind, p, there, name):
+    """The command of the Superwarp add-on for one leg of a trip, or None when it has none. there: the zone arrived in, name: its name."""
+    if p and p.get("id") in SUPERWARP:
+        return SUPERWARP[p["id"]]
+    if kind == "home":
+        return f"//sw hp {name} {p['label'].lstrip('#')}"
+    if kind == "guide":
+        return f"//sw sg {name}"
+    if kind == "rune":
+        return f"//sw wp {name}"
+    if kind == "waypoint":
+        label = p["label"]
+        if label == "Enigmatic Device":
+            return f"//sw wp {name} ed"
+        if label == "Frontier Station":
+            return f"//sw wp {name} fs"
+        # In the city they are numbered in the menu's order, elsewhere they are numbered bivouacs.
+        number = int(p["id"].split("-")[1]) % 20 if there in ADOULIN else int(label.rsplit("#", 1)[1])
+        return f"//sw wp {name} {number}"
+    if kind == "runic":
+        return "//sw po return" if there == 50 else f"//sw po {p['label']}"
+    if kind == "campaign":
+        return f"//sw ca {name.removeprefix('The ')}"
+    if kind == "unity":
+        return f"//sw un {name}"
+    if kind == "maw":
+        return "//sw ca port"
+    if kind == "line" and p:        # a portal: only Escha and Reisenjima have named ones
+        return f"//sw ew {'enter' if there in ESCHA else 'exit'}"
+    return None
 
 
 class Travel:

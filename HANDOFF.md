@@ -1,8 +1,9 @@
 # HANDOFF.md
-Written 2026-12-27. How things work and what was found out: `docs/notes.md` (look up the part you need).
+Written 2026-12-28. How things work and what was found out: `docs/notes.md` (look up the part you need).
 
 ## Completed
 - After logging out the app showed no map: the add-on then reports zone 0. It now falls back to the last known position (`last_seen` in `questcompass/guide.py`). Checked headless on saved data, not after a real logout.
+- Teleport steps show Superwarp's commands (`superwarp` in `questcompass/travel.py`). The add-on is installed in the game's `Windower4/addons/superwarp` and loaded by `scripts/init.txt` (backup `init.txt.bak-superwarp`). Not used in the game.
 - Step 27: "Wait ahead" names another quest only if it is the next one still to do (`ahead` in `questcompass/guide.py`). Tested with made-up progress, not in the game.
 - Before that: step 25 in `TASKS.md`, Vana'diel's time in the persistent sidebar. It is time-only, also works offline, and shares its calculation with game-day waits.
 - The long notes of this file moved word for word to `docs/notes.md`.

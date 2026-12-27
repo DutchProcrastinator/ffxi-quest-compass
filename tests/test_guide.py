@@ -355,6 +355,26 @@ class GuideTest(unittest.TestCase):
         way = self.guide.travel(88, 230, {"x": -200, "y": 540}, None, {}, marks | {"home-1": True})
         self.assertTrue(any(w["name"].endswith(f" > {self.guide.name(230)} #2") and w["name"].startswith("Home Point > ") for w in way), way)
 
+    def test_superwarp_commands(self):
+        marks = {p["own"]: False for p in self.guide.ways.points.values()} | {"guide-36": True, "maw-3": True}
+        def legs():
+            return self.guide.travel(88, 82, {"x": -200, "y": 540}, None, {}, marks)[0]["legs"]
+        self.assertTrue(all(len(leg) == 2 for leg in legs()))      # without the add-on: no commands
+        self.guide.superwarp = True
+        self.assertEqual([leg[2] for leg in legs() if len(leg) == 3], [f"//sw sg {self.guide.name(149)}", "//sw ca port"])
+
+    def test_superwarp_names(self):
+        def command(point, name="Somewhere"):
+            p = self.guide.ways.points[point]
+            return travel.superwarp(p["kind"], p, p["zone"], name)
+        for point, expected in (("home-1", "//sw hp Somewhere 2"), ("waypoint-23", "//sw wp Somewhere 3"),
+                                ("waypoint-31", "//sw wp Somewhere fs"), ("waypoint-43", "//sw wp Somewhere 2"),
+                                ("waypoint-303", "//sw wp Somewhere ed"),
+                                ("home-60", "//sw hp Ru'Aun Gardens 2"), ("rune-209", "//sw wp Aht Urhgan Whitegate"),
+                                ("runic-halvung_sp", "//sw po Halvung"), ("outpost-ronfaure", None), ("spell-holla", None)):
+            self.assertEqual(command(point), expected, point)
+        self.assertEqual(command("campaign-1", "The Eldieme Necropolis [S]"), "//sw ca Eldieme Necropolis [S]")
+
     def test_owned(self):
         state = {"teleports": "02" + "00" * 63, "key_items": [352, 8]}
         owned = self.guide.ways.owned(state, {"home-0": True, "home-1": False})

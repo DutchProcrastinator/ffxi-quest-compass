@@ -26,6 +26,7 @@
 19. Finish Rhapsodies of Vana'diel: missions 2-41 to 3-35, see `HANDOFF.md` and `docs/notes.md`.
 20. Check Rhapsodies in-game (the owner): choose your current Rhapsodies mission under Show. Is it the one the game says, and does the app move on to the next one when it is finished? Does the way to Escha and Reisenjima go through the portals?
 
+- Check the Superwarp commands in-game (the owner): type `//lua load superwarp` (or restart the game), then use the command under a teleport step, one per kind: home point, survival guide, waypoint, `ca`, `ca port`, `un`, `po`, `ew`. Do you arrive where the step says? Least certain: the two Ru'Aun Gardens home points and the warp runes to Whitegate and Nashmau.
 - Look at the sidebar (the owner): are the expansions and the two icons where you want them, and is the slim bar worth its 56 pixels in a narrow, docked window?
 - Try the search in the game (the owner): search a monster or NPC you know. Are the dots in the right places, does Route lead there, and in a dungeon, is it the right map? Items are not in the search: which monster drops what is in the emulator's data, if wanted.
 
@@ -62,6 +63,7 @@ Only when nothing is left above: no open steps, tests in the game included, and 
   - AI-written code (checked 2026-12-27): no written rule found for or against it in their wiki page, repository or recent pull requests; their Discord was not checked. Byrth, who can merge there, merged fixes found with Gemini (Windower/Lua#2600); reviewers do question unproven claims ("did you use AI?", #2526). So say in the pull request that AI wrote it, test in the game first, and keep it small. Ask on their Discord before preparing it.
 
 ## Recently Completed
+- [2026-12-28] Teleport steps show the command of the Superwarp add-on when the player has it. All commands checked against Superwarp's own name matching; not used in the game.
 - [2026-12-27] "Wait ahead" names another quest only if it is the next one still to do, no longer one a few quests on. Tested with made-up progress, not in the game.
 - [2026-12-27] Vana'diel's time is shown in the persistent sidebar, including when the game is not running. The same clock calculation is used by game-day waits; it uses the computer's clock and has not been compared with the game's clock.
 - [2026-12-27] Maps of visited zones are saved compressed, and shown when the game's folder is not there. Tested in a hidden window with the real map files, not while playing.

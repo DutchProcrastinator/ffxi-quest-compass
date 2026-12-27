@@ -10,7 +10,7 @@ from pathlib import Path
 from .collect import Collector
 from .gamemaps import cell_name, to_map
 from .search import Search
-from .travel import CLAIM, KINDS, UNSURE, WARP, Travel
+from .travel import CLAIM, KINDS, UNSURE, WARP, Travel, superwarp
 from .wiki import links, texts, url
 
 LIFT = 3       # yalms: some zone lines stand a little below the ground
@@ -201,6 +201,7 @@ def last_seen(position, last):
 class Guide:
     def __init__(self, folder, zones, names):
         self.zones, self.names = zones, names
+        self.superwarp = False      # show the Superwarp add-on's commands: the player has it
         places = json.loads((Path(folder) / "places.json").read_text(encoding="utf8"))
         self.places, self.hints = places["zones"], places["hints"]
         self.ways = Travel(folder, names, places["avoid"])
@@ -492,7 +493,8 @@ class Guide:
                     stop = path if kind in MENU_PATH else f" to {self.name(there)}" if kind != "ship" and there != goal else ""
                     names.append((sign if kind in ("spell", WARP, "ship") else KINDS[kind][1]) + stop)
                 came = here
-                lines.append([self.name(here), text[0].upper() + text[1:]])
+                command = self.superwarp and superwarp(kind, point, there, self.name(there))
+                lines.append([self.name(here), text[0].upper() + text[1:], *([command] if command else [])])
             minutes = max(1, round(way["seconds"] / 60))
             unsure = way["unsure"]
             out.append({
