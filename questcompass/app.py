@@ -132,7 +132,7 @@ class Window(Adw.ApplicationWindow):
         if self.maps:
             self.guide = Guide(ROOT / "quests", self.maps.zones, self.maps.names)
             self.files = GameFiles(Path(folder) / ADDON_DATA)
-            self.trip = None
+            self.trip = self.seen = None
             self.web.load_uri("compass://app/index.html")
         self.stack.set_visible_child_name("guide" if self.maps else "setup")
 
@@ -190,6 +190,12 @@ class Window(Adw.ApplicationWindow):
             self.memory()["manual"][self.shown] = int(message["manual"])
             if not self.is_demo:
                 save(STATE, self.state)
+        if "undo" in message and self.maps and self.seen:
+            memory, quest = self.memory(), self.shown
+            memory["manual"][quest], memory["undone"][quest] = self.guide.undo(
+                self.guide.by_id[quest], *self.seen, memory["manual"].get(quest, 0), memory["undone"].get(quest, ()))
+            if not self.is_demo:
+                save(STATE, self.state)
         if "quest" in message and self.maps:
             self.memory()["quest"] = message["quest"] if message["quest"] in self.guide.by_id else None
             self.running, self.finished, self.destination = None, None, None
@@ -216,7 +222,7 @@ class Window(Adw.ApplicationWindow):
             self.tick()
 
     def memory(self, character=None):
-        """What the game does not keep: finished cutscenes and steps ticked by hand."""
+        """What the game does not keep: finished cutscenes, steps ticked by hand and ticks taken back."""
         if character is not None and str(character) != getattr(self, "character", None):
             self.character = str(character)
             self.running, self.finished, self.destination = None, None, None
@@ -224,6 +230,7 @@ class Window(Adw.ApplicationWindow):
         memory = self.state.setdefault("characters", {}).setdefault(key, {"events": [], "manual": {}})
         if not isinstance(memory["manual"], dict):      # before 2026-12-27 there was one quest
             memory["manual"] = {"better-part-of-valor": memory["manual"]}
+        memory.setdefault("undone", {})
         return memory
 
     def follow(self, progress, memory):
@@ -266,8 +273,9 @@ class Window(Adw.ApplicationWindow):
             self.destination, self.option, self.number = None, None, None      # claimed: back to the quest
         before = self.running
         quest = self.follow(progress, memory)
-        manual = memory["manual"].get(quest["id"], 0)
-        place = (position.get("zone"), quest["id"], self.guide.step(quest, progress, events, manual)[0])
+        self.seen = progress, events
+        manual, undone = memory["manual"].get(quest["id"], 0), memory["undone"].get(quest["id"], ())
+        place = (position.get("zone"), quest["id"], self.guide.step(quest, progress, events, manual, undone)[0])
         if place != self.place:
             # What you got for the last quest stays in view until the first step of the next one is done.
             if self.place and place[1:] != self.place[1:] and before == quest["id"]:
@@ -276,7 +284,7 @@ class Window(Adw.ApplicationWindow):
                 self.number = None
             self.place, self.option = place, None
         view = self.guide.view(position, progress, events, manual, self.option, self.number, memory.get("marks"), quest["id"], self.destination,
-                               self.state.get("wording"))
+                               self.state.get("wording"), undone)
         view["picked"] = memory.get("quest") == quest["id"]
         view["finished"] = f"{self.finished['name']} is finished. {self.finished['finished']}" if self.finished else ""
         if self.ports:

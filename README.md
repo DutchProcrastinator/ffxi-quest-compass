@@ -6,7 +6,7 @@ A live quest guide for Final Fantasy XI on Linux, in a window you can dock besid
 
 ## What it does
 - Shows your position and direction on the zone's map. It uses your own game's maps, including XIPivot overlays such as Remapster.
-- Ticks off quest steps by itself, from your key items, inventory, quest and mission log and finished cutscenes. You can also tick a step by hand.
+- Ticks off quest steps by itself, from your key items, inventory, quest and mission log and finished cutscenes. You can also tick a step by hand, and undo ticks one step at a time, also the app's own.
 - Follows the story in order: missions and Bastok's quests, each when the game allows it. When one is finished it moves on to the next. You can also choose one yourself.
 - Draws a route to the next target. When it is in another zone, it lists the fastest ways there, with time, cost and every step.
 - Only counts on teleporters you have. Most are read from the game: home points, survival guides, waypoints, Cavernous Maws, teleport spells and rings, Unity, warp runes and airship passes. Runic Portals, Campaign Arbiters, outposts and some Unity places are read when you open their menu once. Your own marks under My teleporters count first. When an unmarked one would be much faster, it asks if you have it; the "?" beside the question explains how to let the app check, or how to check it yourself.
@@ -55,6 +55,7 @@ The add-on writes `position.json` (up to 5 times a second, only on changes) and 
 - The game doesn't report waiting times ("a new game day"), so the app only mentions them.
 - If the add-on starts while you are logged in, the quest log is known after the next zone change.
 - Finished cutscenes are only seen while the add-on runs. Tick such a step by hand if needed.
+- After you undo a tick the app made by itself, the same key item, item or cutscene doesn't tick that step again. Tick it by hand, or go on: a later step the game confirms ticks it too. A quest the game reports as finished can't be undone.
 
 ## No maps in this repository
 The maps are game images and are not included.

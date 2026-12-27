@@ -217,16 +217,27 @@ class Guide:
         }
         return all(checks[key](value) for key, value in test.items())
 
-    def step(self, quest, progress, events, manual=0):
+    def step(self, quest, progress, events, manual=0, undone=()):
         """Index of the current step; the number of steps when the quest is complete.
-        manual: steps the player ticked by hand."""
+        manual: steps the player ticked by hand. undone: steps whose tick by the game the player took back."""
         if self._met(quest, {"completed": True}, progress, events):
             return len(quest["steps"]), set(range(len(quest["steps"])))
-        done = {i for i, s in enumerate(quest["steps"]) if any(self._met(quest, t, progress, events) for t in s["done"])}
+        done = {i for i in range(len(quest["steps"])) if i not in undone and self._ticked(quest, i, progress, events)}
         # A finished step proves the ones before it, except having an item, which can be ready early.
         proof = [i for i in done if not any("item" in t for t in quest["steps"][i]["done"])]
         done |= set(range(max(max(proof, default=-1) + 1, manual)))
         return next((i for i in range(len(quest["steps"])) if i not in done), len(quest["steps"])), done
+
+    def _ticked(self, quest, i, progress, events):
+        return any(self._met(quest, t, progress, events) for t in quest["steps"][i]["done"])
+
+    def undo(self, quest, progress, events, manual=0, undone=()):
+        """Take back the last tick, by hand or by the game: the new (manual, undone)."""
+        last = self.step(quest, progress, events, manual, undone)[0] - 1
+        if last < 0 or self.completed(quest, progress):
+            return manual, list(undone)
+        # The steps before it may only be proven by this one, so they stay ticked by hand.
+        return last, sorted({*undone, last} if self._ticked(quest, last, progress, events) else undone)
 
     # Travel
 
@@ -351,7 +362,7 @@ class Guide:
 
     # Everything the window needs
 
-    def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None, destination=None, wording=None):
+    def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None, destination=None, wording=None, undone=()):
         """wording: "wiki" shows BG Wiki's words for the step where there are any.
         quest: id of the quest to show. None follows the story.
         destination: (zone, spot name, teleporter id or None) the player asked a route to, instead of the current step's."""
@@ -359,7 +370,7 @@ class Guide:
         zone = position.get("zone", 0)
         maps = self.zones.get(zone, [])
         steps = quest["steps"]
-        current, done = self.step(quest, progress, events, manual)
+        current, done = self.step(quest, progress, events, manual, undone)
         step = steps[current] if current < len(steps) else {}
         if destination:
             label = self.destination_label(*destination)
@@ -389,7 +400,7 @@ class Guide:
             if current == 0 and ("mission" in quest or not self.active(quest, progress.get("quests", {}))) else [],
             "quest": quest["name"], "about": quest["about"] + ("" if quest.get("checked", True) else " Not checked in the game yet."), "zone": zone, "zoneName": self.name(zone) if zone else "",
             "maps": len(maps), "map": chosen, "me": me, "target": None, "route": [], "box": None, "travel": None,
-            "current": current, "manual": manual, "destination": label if destination else "",
+            "current": current, "undo": current > 0 and not self.completed(quest, progress), "destination": label if destination else "",
             "steps": [{"title": s["title"], "note": s["note"],
                        "state": "done" if i in done else "now" if i == current else ""} for i, s in enumerate(steps)],
             "bring": [{"name": b["name"], "count": progress.get("items", {}).get(str(b["item"]), 0)} for b in quest.get("bring", []) if current <= b["until"]],

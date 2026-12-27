@@ -175,7 +175,7 @@ function drawText(v) {
     row.append(make("i", s.state === "done" ? "✓" : i + 1), words);
     return row;
   })));
-  $("undo").hidden = !v.manual;
+  $("undo").hidden = !v.undo;
   $("tick").disabled = v.current >= v.steps.length;
 }
 
@@ -408,7 +408,7 @@ $("fit").onclick = () => { fit = !fit; jump(); if (view) zoom(view); };
 $("floor").onchange = event => send({map: Number(event.target.value)});
 $("pick").onchange = event => send({quest: event.target.value});
 $("tick").onclick = () => send({manual: view.current + 1});
-$("undo").onclick = () => send({manual: 0});
+$("undo").onclick = () => send({undo: true});
 $("tripback").onclick = () => send({destination: null});
 $("menu").onkeydown = event => {
   const next = {ArrowDown: "nextElementSibling", ArrowUp: "previousElementSibling"}[event.key];

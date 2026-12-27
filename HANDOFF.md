@@ -47,6 +47,7 @@ Written 2026-12-27.
 
 - Stops and regions in routes: worded in `Guide.travel` (survival guides and home points as a menu path, `MENU_PATH`), regions under `regions` in `quests/travel.json` (made by `tools/build_travel.py`, which now also needs `src/map/utils` of the server). Checked against the owner's real progress file and in a browser at 330 and 1126 pixels, not in the app's own window.
 - Tooltip at "Do you have ...?": texts under `CHECK` in `questcompass/travel.py`, shown by `help` in `ui/app.js`. Looked at in demo mode at 330, 480 and 1500 pixels (the demo asks about Retrace at ticks 345 to 360); the other texts were not looked at in the window.
+- Undo tick: `Guide.undo` in `questcompass/guide.py`; `undone` in the app's state lists, per quest, the steps whose tick by the game was taken back. Clicked in demo mode at 360 and 1500 pixels wide.
 
 ## Current State
 - All tests pass. Demo (with the teleporter page and its buttons), and before the travel update also live mode (with files written by the real add-on code in a stand-in for Windower) and the setup page were checked in a headless GNOME Shell, from 330 to 1500 pixels wide.

@@ -65,6 +65,29 @@ class GuideTest(unittest.TestCase):
         self.assertEqual(self.step(manual=3), 3)
         self.assertEqual(self.step(claw=1, manual=3), 4)
 
+    def test_undo(self):
+        state, events = progress([919]), ["88:3"]
+        def at(ticks):
+            return self.guide.step(self.quest, state, events, *ticks)[0]
+        ticks = (0, ())
+        for expected in (4, 3, 2, 1, 0, 0):      # one step at a time, also what the game ticked
+            ticks = self.guide.undo(self.quest, state, events, *ticks)
+            self.assertEqual(at(ticks), expected)
+        self.assertFalse(self.guide.view({}, state, events, ticks[0], quest=VALOR, undone=ticks[1])["undo"])
+        # Something new from the game moves it on again, and so does a tick by hand.
+        ticks = self.guide.undo(self.quest, state, events)
+        self.assertEqual(self.guide.step(self.quest, progress([920], completed=True), events, *ticks)[0], 6)
+        self.assertEqual(at((5, ticks[1])), 5)
+        # A tick by hand that is taken back can still be ticked by the game.
+        ticks = self.guide.undo(self.quest, progress(), [], 3)
+        self.assertEqual(ticks, (2, []))
+        self.assertEqual(self.guide.step(self.quest, progress(), events, *ticks)[0], 3)
+
+    def test_no_undo_when_the_game_says_finished(self):
+        state = progress([920], completed=True)
+        self.assertEqual(self.guide.undo(self.quest, state, []), (0, []))
+        self.assertFalse(self.guide.view({}, state, quest=VALOR)["undo"])
+
     def test_bring_ends_after_the_trade(self):
         self.assertEqual(len(self.guide.view({"zone": 87}, progress(), quest=VALOR)["bring"]), 1)
         self.assertEqual(self.guide.view({"zone": 87}, progress([919]), quest=VALOR)["bring"], [])
