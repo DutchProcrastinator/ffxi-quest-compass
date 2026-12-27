@@ -6,7 +6,7 @@ from pathlib import Path
 
 from .gamemaps import cell_name, to_map
 from .travel import CLAIM, KINDS, UNSURE, WARP, Travel
-from .wiki import links, url
+from .wiki import links, texts, url
 
 
 def has_bit(quests, log, bit):
@@ -95,6 +95,7 @@ class Guide:
         self.by_id = {q["id"]: q for q in self.quests}
         self.links = links([*names.values(), *(q["name"] for q in self.quests)])
         self.routes = self.destinations(places["sources"])
+        self.licence, self.wiki = texts(Path(folder).parent / "bg-wiki")
 
     def name(self, zone):
         return self.names.get(zone, f"Zone {zone}")
@@ -214,12 +215,17 @@ class Guide:
                 else:
                     sign = self.ways.signs.get(node, KINDS[kind][1])
                     label = f" {point['label']}" if point.get("label") else ""
-                    text = f"{sign}{spot_text}, choose {self.name(there)}{label}. You arrive{' at' + arrive[1:] if arrive else ''}."
+                    region = self.ways.region(kind, there)
+                    region = f", under {region}" if region else ""
+                    text = f"{sign}{spot_text}, choose {self.name(there)}{label}{region}. You arrive{' at' + arrive[1:] if arrive else ''}."
                     text = text.replace("You arrive.", "").strip()
                 if number == 0 and node != "start":
-                    target = self.spot_at(zone, node, f"{sign}, {place}")
+                    to_zone = "" if kind in ("line", "ship", "maw") else f" to {self.name(there)}"
+                    target = self.spot_at(zone, node, f"{sign}{to_zone}, {place}")
                 if kind != "line":
-                    names.append(sign if kind in ("spell", WARP, "ship") else KINDS[kind][1])
+                    # A stop on the way is named, or it reads as if the teleporter goes straight to the goal.
+                    stop = f" to {self.name(there)}" if kind != "ship" and there != goal else ""
+                    names.append((sign if kind in ("spell", WARP, "ship") else KINDS[kind][1]) + stop)
                 lines.append([self.name(here), text[0].upper() + text[1:]])
             minutes = max(1, round(way["seconds"] / 60))
             unsure = way["unsure"]
@@ -245,10 +251,17 @@ class Guide:
             return ways[0]["seconds"] + (UNSURE if ways[0]["unsure"] else 0) if ways else math.inf
         return next((p for p in places if p[0] == zone), None) or min(places, key=seconds)
 
+    def quote(self, quest, number):
+        """BG Wiki's words for a step, with what its licence asks to show. None when there are none."""
+        page = self.wiki.get(quest["id"])
+        text = page["steps"][number] if page and number < len(page["steps"]) else ""
+        return {"text": text, "page": page["page"], "url": url(page["page"]), "changed": page["changed"], "licence": self.licence} if text else None
+
     # Everything the window needs
 
-    def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None, destination=None):
-        """quest: id of the quest to show. None follows the story.
+    def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None, destination=None, wording=None):
+        """wording: "wiki" shows BG Wiki's words for the step where there are any.
+        quest: id of the quest to show. None follows the story.
         destination: (zone, spot name or None) the player asked a route to, instead of the current step's."""
         picked, quest = quest, self.by_id.get(quest) or self.current(progress)
         zone = position.get("zone", 0)
@@ -285,13 +298,18 @@ class Guide:
                        "state": "done" if i in done else "now" if i == current else ""} for i, s in enumerate(steps)],
             "bring": [{"name": b["name"], "count": progress.get("items", {}).get(str(b["item"]), 0)} for b in quest.get("bring", []) if current <= b["until"]],
             "claims": self.claims(zone, entry, progress, marks or {}),
-            "logKnown": self.active(quest, progress.get("quests", {})) is not None,
+            "logKnown": self.active(quest, progress.get("quests", {})) is not None, "quote": None, "noQuote": False,
         }
         if current == len(steps) and not destination:
             return out | {"head": "Quest complete", "text": quest["finished"], "bring": []}
 
         words = step["after"] if "after" in step and step["after"]["event"] in events else step
-        out |= {"head": words["head"], "text": words["text"]}
+        own = words["text"]
+        if wording == "wiki" and not destination:
+            out["quote"] = self.quote(quest, current)
+            out["noQuote"] = not out["quote"]
+            own = "" if out["quote"] else own
+        out |= {"head": words["head"], "text": own}
         if not goal or not zone or destination and arrived:
             return out
         if not here:
@@ -301,7 +319,7 @@ class Guide:
             if destination:
                 out["text"] = f"Then to {there['label']}." if there else ""
             else:
-                out["text"] = f"{words['head']} there. " + words["text"] if options else words["text"]
+                out["text"] = f"{words['head']} there. {own}".strip() if options else own
             out["travel"] = {"to": self.name(goal), "chosen": option,
                              "options": [{k: v for k, v in o.items() if k != "target"} for o in options]}
             target = options[option]["target"] if options else None

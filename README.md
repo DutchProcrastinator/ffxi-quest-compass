@@ -42,6 +42,7 @@ The add-on writes `position.json` (up to 5 times a second, only on changes) and 
 - After you open a new Runic Portal, Campaign or outpost destination, open that menu again. With assault orders the Runic Portal doesn't show its list.
 - A teleporter you just claimed can stay in the warning until the game sends its list again, at the latest expected after a zone change. For a Runic Portal, open the menu in Whitegate again. Or press "I have it".
 - Charges left on teleport rings are not known.
+- The region a teleporter's menu lists a place under comes from the emulator and was not checked in the game. It is left out for Aht Urhgan Whitegate, Bhaflau Thickets, Adoulin and its islands.
 - Routes follow walkable ground in every zone with a quest spot, but were not walked in the game. In other zones the line is straight. The first bit, from you to the nearest line, is straight too and can cross a rock or a ledge.
 - Routes know a few drops and lifts, but not closed gates or monsters.
 - Travel times are estimates. The app knows zone lines, but not closed gates, drops or missions you need for a zone.

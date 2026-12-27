@@ -65,6 +65,18 @@ function write(id, text) {
 function drawText(v) {
   write("head", v.head);
   write("text", v.text);
+  $("noquote").hidden = !v.noQuote;
+  $("quote").hidden = !v.quote;
+  part("quote", v.quote, () => {
+    const q = v.quote;
+    if (!q) return;
+    const words = make("blockquote"), credit = make("figcaption"), page = make("a", q.page), licence = make("a", q.licence.name);
+    words.append(...linked(q.text));
+    page.href = q.url;
+    licence.href = q.licence.url;
+    credit.append("From BG Wiki: ", page, ", ", licence, q.changed ? `. Changed: ${q.changed}` : ". Not changed.");
+    $("quote").replaceChildren(words, credit);
+  });
   $("trip").hidden = !v.destination;
   part("name", [v.label, v.quest], () => $("name").replaceChildren(`${v.label}: `, anchor(v.quest, v.wiki)));
   $("about").textContent = v.about;
@@ -277,8 +289,11 @@ function markers(v, [left, top, size]) {
   const [x, y] = v.target.at, width = $("tagtext").getComputedTextLength() + 10;
   $("goal").setAttribute("transform", `translate(${x} ${y}) scale(${scale})`);
   $("tagbox").setAttribute("width", width);
-  const tagX = x + (width + 14) * scale > left + size ? x - (width + 10) * scale : x + 10 * scale;
-  $("tag").setAttribute("transform", `translate(${tagX} ${Math.max(top + 14 * scale, y - 12 * scale)}) scale(${scale})`);
+  const right = x + 10 * scale, before = x - (width + 10) * scale, last = left + size - (width + 4) * scale;
+  // Beside the goal, or above it when a long label fits on neither side.
+  const above = right > last && before < left;
+  const tagX = above ? Math.max(left, last) : right > last ? before : right;
+  $("tag").setAttribute("transform", `translate(${tagX} ${Math.max(top + 14 * scale, y - (above ? 24 : 12) * scale)}) scale(${scale})`);
 }
 
 function jump() {

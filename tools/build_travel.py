@@ -2,7 +2,7 @@
 """Make quests/travel.json from a LandSandBoat checkout (GPL-3.0).
 
   git clone --depth 1 --filter=blob:none --sparse https://github.com/LandSandBoat/server.git FOLDER
-  git -C FOLDER sparse-checkout set data scripts/globals
+  git -C FOLDER sparse-checkout set data scripts/globals src/map/utils
   python3 -I tools/build_travel.py FOLDER quests/travel.json
 
 Needs PyYAML. Only numbers and place names are taken. It is an emulator: details can differ from the real game.
@@ -43,6 +43,16 @@ DESKS = [("campaign", "southern_san_doria_s", "Scarlette_CA"), ("campaign", "bas
          ("unity", "southern_san_doria", "Urbiolaine"), ("unity", "bastok_markets", "Igsli"),
          ("unity", "windurst_woods", "Yonolala"), ("unity", "western_adoulin", "Nunaarl_Bthtrogg"),
          ("runic", "aht_urhgan_whitegate", "Runic_Portal")]
+
+# The regions by which the teleporter menus are sorted, in the game's words. Left out: the server's regions
+# around Aht Urhgan Whitegate and Adoulin, because the game divides those differently.
+REGIONS = {"Sandoria": "San d'Oria", "QufimIsland": "Qufim", "Litelor": "Li'Telor", "ElshimoLowlands": "Elshimo Lowlands",
+           "ElshimoUplands": "Elshimo Uplands", "Tulia": "Tu'Lia", "TavnazianArchipelago": "Tavnazian Archipelago",
+           "TavnazianMarquisate": "Tavnazian Marquisate", "MamoolJaSavage": "Mamool Ja Savagelands", "Halvung": "Halvung Territory",
+           "Arrapago": "Arrapago Islands", "Alzadaal": "Ruins of Alzadaal",
+           **{name: name for name in ("Ronfaure", "Zulkheim", "Norvallen", "Gustaberg", "Derfland", "Sarutabaruta", "Kolshushu", "Aragoneu", "Fauregandi",
+                                      "Valdeaunia", "Kuzotz", "Vollbow", "Movalpolos", "Lumoria", "Bastok", "Windurst", "Jeuno")},
+           **{name + "Front": f"The {name} Front" for name in ("Ronfaure", "Norvallen", "Gustaberg", "Derfland", "Sarutabaruta", "Aragoneu", "Fauregandi", "Valdeaunia")}}
 
 
 def main(source, target):
@@ -133,9 +143,18 @@ def main(source, target):
         npc = next(n for n in data(f"zones/{zone}/npcs.yaml")["npcs"].values() if n.get("script") == name and "at" in n)
         desks.append({"kind": kind, "zone": zones[zone], "at": at(npc["at"][0], npc["at"][2]), "name": name.replace("_CA", ", C.A.").replace("_", " ")})
 
+    # Which region a zone is in: the server names zones without underscores there.
+    plain, areas = {name.replace("_", ""): number for name, number in zones.items()}, {}
+    text = (source / "src/map/utils/zoneutils.cpp").read_text(encoding="utf8").split("auto GetCurrentRegion(")[1].split("\n}")[0]
+    for cases, region in re.findall(r"((?:case xi::ZoneId::\w+:\s*)+)return xi::Region::(\w+);", text):
+        if region in REGIONS:
+            areas |= {plain[name.lower()]: REGIONS[region] for name in re.findall(r"ZoneId::(\w+)", cases)}
+    used = {p["zone"] for p in points if p["kind"] in ("home", "guide", "outpost")}
+    areas = {str(zone): areas[zone] for zone in sorted(areas) if zone in used}
+
     about = "Made by tools/build_travel.py from LandSandBoat, a server emulator. Positions are world x and north. Not checked in the game."
     rows = lambda items: "[\n" + ",\n".join("  " + json.dumps(i) for i in items) + "\n ]"
-    Path(target).write_text("{\n" + f' "about": {json.dumps(about)},\n "points": {rows(points)},\n "desks": {rows(desks)},\n "ships": {rows(ships)},\n "lines": {rows(lines)}\n' + "}\n", encoding="utf8")
+    Path(target).write_text("{\n" + f' "about": {json.dumps(about)},\n "points": {rows(points)},\n "desks": {rows(desks)},\n "ships": {rows(ships)},\n "lines": {rows(lines)},\n "regions": {json.dumps(areas)}\n' + "}\n", encoding="utf8")
     counts = {}
     for p in points:
         counts[p["kind"]] = counts.get(p["kind"], 0) + 1

@@ -16,7 +16,7 @@ from . import demo   # noqa: E402
 from .gamemaps import ADDON_DATA, GameMaps   # noqa: E402
 from .guide import Guide   # noqa: E402
 from .travel import WARP   # noqa: E402
-from .wiki import BASE   # noqa: E402
+from .wiki import BASE, LICENCE   # noqa: E402
 
 APP_ID = "io.github.quest_compass.QuestCompass"
 ROOT = Path(__file__).resolve().parent.parent
@@ -82,12 +82,21 @@ class Window(Adw.ApplicationWindow):
         menu = Gio.Menu()
         menu.append("My teleporters", "win.teleporters")
         menu.append("Choose game folder…", "win.folder")
+        wording = Gio.Menu()
+        wording.append("Quest Compass's own", "win.wording::own")
+        wording.append("BG Wiki's exact words", "win.wording::wiki")
+        menu.append_section("Step text", wording)
         header.pack_end(Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=menu, tooltip_text="Menu"))
         action = Gio.SimpleAction(name="folder")
         action.connect("activate", self.choose_folder)
         self.add_action(action)
         action = Gio.SimpleAction(name="teleporters")
         action.connect("activate", lambda *_: self.show_ports(True))
+        self.add_action(action)
+
+        now = "wiki" if self.state.get("wording") == "wiki" else "own"
+        action = Gio.SimpleAction.new_stateful("wording", GLib.VariantType("s"), GLib.Variant("s", now))
+        action.connect("activate", self.choose_wording)
         self.add_action(action)
 
         self.web = WebKit.WebView(vexpand=True)
@@ -139,12 +148,18 @@ class Window(Adw.ApplicationWindow):
                 save(CONFIG, self.config)
         Gtk.FileDialog(title="Choose the drive_c folder").select_folder(self, None, chosen)
 
+    def choose_wording(self, action, value):
+        action.set_state(value)
+        self.state["wording"] = value.get_string()
+        save(STATE, self.state)
+        self.tick()
+
     def on_policy(self, _web, decision, kind):
         if kind == WebKit.PolicyDecisionType.NAVIGATION_ACTION:
             uri = decision.get_navigation_action().get_request().get_uri()
             if not uri.startswith("compass://app/"):
                 decision.ignore()
-                if uri.startswith(BASE):
+                if uri.startswith((BASE, LICENCE)):
                     Gtk.UriLauncher(uri=uri).launch(self, None, None)
                 return True
         return False
@@ -254,7 +269,8 @@ class Window(Adw.ApplicationWindow):
             if not self.place or place[0] != self.place[0]:
                 self.number = None
             self.place, self.option = place, None
-        view = self.guide.view(position, progress, events, manual, self.option, self.number, memory.get("marks"), quest["id"], self.destination)
+        view = self.guide.view(position, progress, events, manual, self.option, self.number, memory.get("marks"), quest["id"], self.destination,
+                               self.state.get("wording"))
         view["picked"] = memory.get("quest") == quest["id"]
         view["finished"] = f"{self.finished['name']} is finished. {self.finished['finished']}" if self.finished else ""
         if self.ports:

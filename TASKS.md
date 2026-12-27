@@ -11,11 +11,13 @@
 5. Use the owner's upscaled maps as the in-game maps. Waiting: the owner is still making them and will say when they are done. They stay out of this repository (game images).
 6. Check the walking routes in-game (the owner): do they follow paths you can really walk, first in North Gustaberg [S], and in the Eldieme Necropolis [S] through the middle hole at G-9?
 7. Check the claim warning in-game (the owner): in a zone with an unclaimed survival guide or home point, is the orange diamond in the right place, and does the warning go away after claiming, at once or only after a zone change?
+8. Check the regions in-game (the owner): is each place under the region the route names, in the menus of survival guides, home points and outposts?
 
 ## Active Bugs / Blockers
 - None known.
 
 ## Recently Completed
+- [2026-12-27] Routes name every stop ("Survival Guide to Davoi, then Cavernous Maw"), also on the map, and the region to look under in the menu. Regions not checked in the game.
 - [2026-12-27] A warning for teleporters to claim in the current zone, with a mark on the map. Not checked in the game.
 - [2026-12-27] A click on a link offers a route as well as BG Wiki: to every zone, to people and monsters with a known spot, and from the Gnole Claw to the four gnoles that drop it. Gnole spots come from FFXIDB's recorded positions. Not checked in the game.
 - [2026-12-27] Teleporters read from the game (add-on 0.3): waypoints, maws, spells, rings and Unity by themselves; Runic Portals, Campaign Arbiters and outposts when their menu is opened.

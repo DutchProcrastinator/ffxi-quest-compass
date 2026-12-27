@@ -41,6 +41,7 @@ class Travel:
     def __init__(self, folder, names, avoid=()):
         data = json.loads((Path(folder) / "travel.json").read_text(encoding="utf8"))
         self.names, self.points, self.ships = names, {}, data["ships"]
+        self.regions = {int(zone): name for zone, name in data["regions"].items()}
         self.avoid = {tuple(a) for a in avoid}
         self.nodes, self.by_zone, self.edges = [], {}, {}   # node: (zone, x, north)
         self.desks, self.arrive = {}, {}                    # kind -> nodes; point id -> node
@@ -94,6 +95,10 @@ class Travel:
 
     def zone_name(self, zone):
         return self.names.get(zone, f"Zone {zone}")
+
+    def region(self, kind, zone):
+        """The region to look under in a teleporter's menu, or "" when it isn't sorted by region or not known."""
+        return self.regions.get(zone, "") if kind in ("home", "guide", "outpost") else ""
 
     # What this character has
 

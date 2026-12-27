@@ -2,6 +2,7 @@
 import json
 import math
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -150,6 +151,19 @@ class GuideTest(unittest.TestCase):
         # The player's mark wins over the game.
         names = [w["name"] for w in ways(87, 83, everything, all_no | {"guide-65": False})]
         self.assertNotIn("Survival Guide", names)
+
+    def test_teleport_names_the_stop_and_region(self):
+        """Without the guide of the goal itself, the way says where the other guide leads and under which region it is."""
+        marks = {p["own"]: False for p in self.guide.ways.points.values()} | {"guide-36": True, "maw-3": True}
+        way = self.guide.travel(88, 82, {"x": -200, "y": 540}, None, {}, marks)[0]
+        there = self.guide.name(149)
+        self.assertEqual(way["name"], f"Survival Guide to {there}, then Cavernous Maw")
+        self.assertIn(f"choose {there}, under Norvallen.", way["legs"][0][1])
+        self.assertTrue(way["target"]["label"].startswith(f"Survival Guide to {there}, "))
+        # Straight to the goal: the heading already names it.
+        way = self.guide.travel(88, 82, {"x": -200, "y": 540}, None, {}, marks | {"guide-64": True})[0]
+        self.assertEqual(way["name"], "Survival Guide")
+        self.assertIn("under The Norvallen Front.", way["legs"][0][1])
 
     def test_owned(self):
         state = {"teleports": "02" + "00" * 63, "key_items": [352, 8]}
@@ -339,6 +353,42 @@ class GuideTest(unittest.TestCase):
                 places = step.get("places") or [[step["zone"], step["spot"]]] if "zone" in step or "places" in step else []
                 for zone, spot in [*places, *step.get("from", {}).items()]:
                     self.assertIn(spot, self.raw["zones"][str(zone)]["spots"], quest["id"])
+
+    def test_wiki_wording(self):
+        def view(progress_, **kw):
+            return self.guide.view({"zone": 87}, progress_, quest=VALOR, **kw)
+        own = view(progress([918]))
+        self.assertEqual((own["quote"], own["noQuote"]), (None, False))
+        self.guide.wiki = {}
+        missing = view(progress([918]), wording="wiki")
+        self.assertEqual((missing["text"], missing["quote"], missing["noQuote"]), (own["text"], None, True))
+        self.guide.wiki = {VALOR: {"page": "Better Part of Valor", "taken": "", "changed": "", "steps": ["", "Made up.", "Far."]}}
+        self.assertTrue(view(progress(active=False), wording="wiki")["noQuote"])
+        here = view(progress([918]), wording="wiki")
+        self.assertEqual((here["text"], here["quote"]["text"], here["noQuote"]), ("", "Made up.", False))
+        self.assertEqual(here["quote"]["url"], wiki.url("Better Part of Valor"))
+        far = view(progress(), wording="wiki")                          # travel first: our line, then the wiki's words
+        self.assertEqual((far["text"], far["quote"]["text"]), ("Examine the ??? by the waterfall there.", "Far."))
+        self.assertIsNone(view(progress([918]))["quote"])
+        self.assertIsNone(view(progress([918]), wording="wiki", destination=(88, None))["quote"])
+        self.assertFalse(view(progress([920], completed=True), wording="wiki")["noQuote"])
+
+    def test_wiki_files(self):
+        """Text from BG Wiki needs its licence, its page, and one entry for each step."""
+        folder = ROOT / "bg-wiki"
+        files = [f for f in folder.glob("*.json") if f.name != "licence.json"]
+        licence, found = wiki.texts(folder)
+        self.assertEqual(len(found), len(files), "no licence address in licence.json")
+        for name, page in found.items():
+            self.assertEqual(len(page["steps"]), len(self.guide.by_id[name]["steps"]), name)
+            self.assertTrue(page["page"] and page["taken"] and isinstance(page["changed"], str), name)
+
+    def test_wiki_needs_a_licence(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for address, count in (("", 0), (wiki.LICENCE + "0.0/", 1)):
+                (Path(folder) / "licence.json").write_text(json.dumps({"name": "CC", "url": address}), encoding="utf8")
+                (Path(folder) / "quest.json").write_text("{}", encoding="utf8")
+                self.assertEqual(len(wiki.texts(folder)[1]), count)
 
     def test_one_of_several_places(self):
         maws = self.guide.by_id["cavernous-maws"]["steps"][0]
