@@ -17,8 +17,17 @@ Read `HANDOFF.md`, `TASKS.md` and `DECISIONS.md` before exploring or editing.
 - Never write to the game's folders, except the add-on's own folder through `install.sh`.
 - The add-on must stay read-only: no injected packets, no commands to the game.
 - Mark quest data and routes that were not checked in-game as such.
-- Don't copy text from wikis into quest files: write it in own words.
+- BG Wiki text may be used, under its licence (see below). Text from other wikis and guides: write it in own words.
 - Keep this file under 60 lines.
+
+## BG Wiki licence
+The owner checked BG Wiki's copyright notice (2026-12-27): a Creative Commons licence, Attribution, Noncommercial, Share Alike. Copying and adapting its text is fine, if you:
+- Attribute: name BG Wiki and link the source page, say if the text was changed, and don't suggest they endorse this project.
+- Keep it noncommercial.
+- Share alike: copied or adapted text stays under the same or a similar licence, not this repository's GPL-3.0. Keep it in its own files, marked as such.
+- Give notice: link the Creative Commons page of the licence. Its version is not recorded yet; ask the owner before the first use.
+
+The notice covers the wiki's work; it doesn't change the rule on game images. BG Wiki refuses automated reading (403): don't get around it, ask the owner for the text.
 
 ## Verify
 - `python3 -B -m unittest discover tests`
