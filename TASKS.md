@@ -1,6 +1,7 @@
 # TASKS.md — Project State & Continuity Tracker
 
 ## Current Focus
+- Real walking distances for the other 181 zones (step 14).
 - A first test in the game of the missions, quests and travel routes.
 
 ## Immediate Next Steps
@@ -17,7 +18,7 @@
 11. Check the way round in Jugner Forest [S] (the owner): from the north-east part to the Survival Guide at G-11, out at L-6 and through Vunkerl Inlet [S] to its exit at D-10. Is that whole walk possible? Vunkerl Inlet [S] has a river and one-way spots too, which were not checked.
 12. Check Undo tick in-game (the owner): press it a few steps into a quest. Does it go back one step each time, stay there, and move on again with the next thing the game reports?
 13. Check the Warp Ring in-game (the owner): type `//lua reload questcompass`, set Warp takes me to under My teleporters, and stand far from the goal. Is the ring offered, does it disappear within about 10 seconds after using it, and does it come back when the game says it is ready?
-14. For later (the owner put it on the list instead of doing it now): measure the walks in the other 181 zones with a teleporter or zone line; 21 are done, the rest still count as a straight line. Needs the other navigation meshes (about 490 MB, `xiNavmeshes`, see `tools/build_roads.py`) and their file names in `NAMES`. Ask the owner before downloading. Then decide if `roads.json` should cover them too: it would grow to a few MB.
+14. Next up (the owner agreed): measure the walks in the other 181 zones with a teleporter or zone line; 21 are done, the rest still count as a straight line. The navigation meshes are downloaded, all of them, in `~/.local/share/xi-navmeshes` (commit e8ca9f0), and every zone has its file. What to do is under "Next step" in `HANDOFF.md`.
 15. Check the new travel choices in-game (the owner): is the first way in the list really the quickest, and is the time about right? Try it from the north-east of Jugner Forest [S] to the Survival Guide at G-11: the walk round should say about 17 minutes. If times are off everywhere, change `PATH` in `questcompass/travel.py`.
 
 ## Active Bugs / Blockers

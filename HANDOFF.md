@@ -3,13 +3,38 @@
 ## Resume here
 Written 2026-12-27.
 
+**Goal:** the owner wants another agent to write the quests, to save Claude's tokens, and prefers cheap settings: "High" used too much.
+
+**Done** (commit 9057dec, pushed; tests pass): `docs/adding-quests.md` (instructions, with the `agy` command at the end) and `tools/check_quest.py` (checks numbers against LandSandBoat, with tests).
+
+**Trial with `agy`,** on two quests we already had, hidden from it:
+- Gemini Neon Low is the one to use: about 2 minutes and 60,000 to 75,000 tokens per quest, no mistakes found. Its harder quest (*Daughter of a Knight*) had help: the instructions then held an example with one step's answer. That example is general now, so this step was not tested fairly.
+- Hydrogen Low put steps in the wrong order: a `not_item` test alone is true from the start. The checker catches that now.
+- Neon High was stopped after 4 minutes without a file.
+- `agy`'s own sandbox hides folders outside the project, the wiki copy too. Give them with `--add-dir`.
+- Nothing from the trial was tested in the game.
+
+**In progress:** nothing. This change to `HANDOFF.md` is not committed. Another session may be working in this folder: check `git status`, commit only your own files.
+
+**Open question, asked and not answered:** replace our `quests/fire-in-the-hole.json` with Neon Low's version? Ours says to destroy the turrets; BG Wiki says to protect Adelheid, and to wait a game day for a new key after losing. Neon Low's file is kept in `work/neon-low/fire-in-the-hole.json` (local only, not in git). It has the same six steps, so `bg-wiki/` still fits.
+
+**Next step:** get the owner's answer. If yes: copy the file, run `tools/check_quest.py SERVER fire-in-the-hole` and the tests, commit and push. After that new quests can follow with Neon Low; the next Bastok one is *Quelling the Storm*, the next mission *A Spoonful of Sugar*. Not asked for yet. The LandSandBoat checkout and five navigation meshes of the trial are in `/tmp/qc-lsb.1dGS/server` and `/tmp/qc-lsb.1dGS/nav`; gone after a restart, then clone them again as `docs/adding-quests.md` says.
+
+## The app itself
 **Goal:** a live quest guide the owner docks beside the game. Now: test it live with the first missions and quests of Wings of the Goddess.
 
 **Done:** window, autoload, travel, and now missions 1 to 10 and Bastok's first seven quests (the owner asked for six; mission 8 needs the seventh). The app follows them in story order or shows the one chosen. Pushed in cc4e0ee. After that: links to BG Wiki, and walking routes from navigation meshes. Then: teleporters read from the game (add-on 0.3, installed). All 28 tests pass, and the window was looked at in demo mode at 330, 480 and 1500 pixels wide; live mode was not run again after this change. One later style fix (a wider Show list) was not looked at. The teleporter page was looked at with made-up data, and the waypoints and maws were read from the owner's real file. The owner restarts the app and types `//lua reload questcompass`.
 
 **In progress:** nothing. `quests/roads.json` is computed from GPL-2.0 meshes; how that licence applies to it is not certain, and the owner chose to publish it. The owner is still making upscaled maps in another project and will say when they are done.
 
-**Next step:** the owner tests in-game, see `TASKS.md`, steps 1 to 3, 6 and 7. Ask what they saw: the right quest after a zone change, steps ticking off, moving on when one is finished. Fix wrong event numbers in `quests/*.json`; progress logic is in `questcompass/guide.py`, following the story in `questcompass/app.py` (`follow`).
+**Next step:** walking distances for the other 181 zones, `TASKS.md` step 14. Nothing of it is made yet:
+- Run `python3 -I tools/build_roads.py ~/.local/share/xi-navmeshes [zone ...]`. It uses every core; try a few zones first for the time and the size.
+- `NAMES` in that tool needs the 181 zones. The file is the zone's name with `_` for spaces and without `'`. Seven differ: 13 `Mine_Shaft_2716`, 16 `Promyvion-Holla`, 18 `Promyvion-Dem`, 20 `Promyvion-Mea`, 22 `Promyvion-Vahzl`, 29 `Riverne-Site_B01`, 30 `Riverne-Site_A01`.
+- `targets` and `arrivals` there use x and north only. In zones with more floors, use the heights now in `travel.json` to pick the right floor, but keep the keys in `walks.json` as x and north: `Travel.seconds` looks them up that way.
+- The tool prints targets it can't reach: lifts and drops need a line in `JOINS`, closed gates one in `WALLS`.
+- Decide with the owner whether `roads.json` covers these zones too: it would grow to a few MB. `walks.json` alone is enough for the travel times.
+
+**After that:** the owner tests in-game, see `TASKS.md`, steps 1 to 3, 6 and 7. Ask what they saw: the right quest after a zone change, steps ticking off, moving on when one is finished. Fix wrong event numbers in `quests/*.json`; progress logic is in `questcompass/guide.py`, following the story in `questcompass/app.py` (`follow`).
 
 **Not certain in the quest data:**
 - "Nation quests" was read as Bastok's; the owner has not confirmed it.
