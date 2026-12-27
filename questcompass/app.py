@@ -68,6 +68,7 @@ class Window(Adw.ApplicationWindow):
         self.config, self.is_demo = config, is_demo
         self.state = load(STATE)
         self.option, self.number, self.place, self.last = None, None, None, None
+        self.floor = None, None     # zone, and which of its maps the player is on
         self.ports, self.ports_shown = False, None
         self.destination = None     # (zone, spot or teleporter) of a route the player asked for
         self.ready = False
@@ -131,6 +132,7 @@ class Window(Adw.ApplicationWindow):
                 self.setup.set_description(f"This folder doesn't work: {error}. Choose the drive_c folder with FFXI and Windower.")
         if self.maps:
             self.guide = Guide(ROOT / "quests", self.maps.zones, self.maps.names)
+            self.guide.floor = self.maps.floor
             self.files = GameFiles(Path(folder) / ADDON_DATA)
             self.trip = self.seen = None
             self.web.load_uri("compass://app/index.html")
@@ -283,8 +285,13 @@ class Window(Adw.ApplicationWindow):
             if not self.place or place[0] != self.place[0]:
                 self.number = None
             self.place, self.option = place, None
+        floor = self.maps.floor(place[0], *(position[k] for k in "xyz")) if all(k in position for k in "xyz") else None
+        if floor is None and self.floor[0] == place[0]:
+            floor = self.floor[1]       # between floors, or on ground without a map: stay on the last one
+        if (place[0], floor) != self.floor:
+            self.floor, self.number = (place[0], floor), None
         view = self.guide.view(position, progress, events, manual, self.option, self.number, memory.get("marks"), quest["id"], self.destination,
-                               self.state.get("wording"), undone)
+                               self.state.get("wording"), undone, floor)
         view["picked"] = memory.get("quest") == quest["id"]
         view["finished"] = f"{self.finished['name']} is finished. {self.finished['finished']}" if self.finished else ""
         if self.ports:
@@ -303,7 +310,7 @@ class Window(Adw.ApplicationWindow):
         if view == self.last:
             return
         self.last = view
-        cell = f" ({view['me']['cell']})" if view["me"] and view["me"]["cell"] else ""
+        cell = f" ({view['cell']})" if view["cell"] else ""
         self.heading.set_subtitle(view["zoneName"] + cell)
         self.web.evaluate_javascript(f"show({json.dumps(view)})", -1, None, None, None, None)
 

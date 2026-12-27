@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""Check the numbers in quest files against a LandSandBoat checkout (GPL-3.0), to catch wrong and made-up ones.
+
+  git clone --depth 1 --filter=blob:none --sparse https://github.com/LandSandBoat/server.git FOLDER
+  git -C FOLDER sparse-checkout set data/enums data/zones scripts/enum scripts/globals scripts/quests/crystalWar scripts/missions/wotg
+  python3 -B tools/check_quest.py FOLDER [quest id ...]        without a quest id: every quest
+
+ERROR: the emulator says something else, or doesn't know it. LOOK: a person must judge it; it isn't always wrong.
+Ends with status 1 when there is an ERROR. It can't check the texts, and the emulator itself can differ from the real game.
+Needs PyYAML. Map squares are checked only when the app has been told where the game is (or with --drive-c).
+"""
+import argparse
+import json
+import math
+import os
+import re
+import sys
+from functools import cache
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from questcompass import gamemaps   # noqa: E402
+
+LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+NEAR, NEAR_EXIT = 8, 15         # yalms a spot may be from a person or thing (some mark where to stand), and from a zone line
+STEP_KEYS = {"title", "note", "done", "zone", "spot", "places", "from", "head", "text", "after"}
+TESTS = {"active", "completed", "key_item", "not_key_item", "item", "not_item", "event"}
+
+
+def key(name):
+    """A name as in the server's lists: FIRE_IN_THE_HOLE."""
+    return re.sub(r"[^A-Z0-9]+", "_", re.sub(r"['’.]", "", name.upper())).strip("_")
+
+
+class Server:
+    def __init__(self, folder):
+        self.folder = Path(folder)
+        self.zones = {number: name for name, number in self.values("zone").items()}
+        self.key_items = {number: name.upper() for name, number in self.values("key_item").items()}
+        self.items = {int(n): name for name, n in re.findall(r"^\s*(\w+)\s*=\s*(\d+)", self.read("scripts/enum/item.lua"), re.M)}
+        self.quests = self.numbers("scripts/globals/quests.lua", "xi.questLog.CRYSTAL_WAR")
+        self.missions = self.numbers("scripts/globals/missions.lua", "xi.mission.log_id.WOTG")
+        self.scripts = {}
+        for place in ("scripts/quests/crystalWar", "scripts/missions/wotg"):
+            for path in sorted((self.folder / place).glob("*.lua")):
+                text = re.sub(r"--.*", "", path.read_text(encoding="utf8"))
+                if made := re.search(r"(Quest|Mission):new\([^,]+,\s*xi\.(?:quest|mission)\.id\.\w+\.(\w+)\)", text):
+                    self.scripts[made[1], made[2]] = path.name, text
+
+    def read(self, path):
+        return (self.folder / path).read_text(encoding="utf8")
+
+    def values(self, name):
+        return yaml.load(self.read(f"data/enums/{name}.yaml"), LOADER)["values"]
+
+    def numbers(self, path, log):
+        """{number: name} from the table of one quest log."""
+        table = re.search(re.escape(f"area[{log}]]") + r"\s*=\s*\{(.*?)\}", self.read(path), re.S)[1]
+        return {int(n): name for name, n in re.findall(r"^\s*(\w+)\s*=\s*(\d+)", table, re.M)}
+
+    @cache
+    def things(self, zone):
+        """{name in lower case: [positions as x, north, height]} of the people and things of a zone."""
+        path = self.folder / "data/zones" / self.zones.get(zone, "?") / "npcs.yaml"
+        out = {}
+        for thing in self.people(path):
+            if "at" in thing:
+                x, height, north = thing["at"][:3]
+                for name in {str(thing.get("display_name", "")).lower(), str(thing.get("script", "")).replace("_", " ").lower()}:
+                    out.setdefault(name, []).append((x, north, height))
+        return out
+
+    @staticmethod
+    def people(path):
+        """Every table with a script or display name, however deep."""
+        found, queue = [], [yaml.load(path.read_text(encoding="utf8"), LOADER)] if path.exists() else []
+        while queue:
+            entry = queue.pop()
+            if isinstance(entry, dict):
+                if "script" in entry or "display_name" in entry:
+                    found.append(entry)
+                queue += entry.values()
+            elif isinstance(entry, list):
+                queue += entry
+        return found
+
+
+def events(text, zones):
+    """({zone: every event number in its part of the script}, {zone: those that change something when they end})."""
+    numbers = {name.upper(): number for number, name in zones.items()}
+    parts = re.split(r"\[xi\.zone\.(\w+)\]\s*=", text)
+    known, matter = {}, {}
+    for name, part in zip(parts[1::2], parts[2::2]):
+        ends = set(map(int, re.findall(r"^\s*\[(\d+)\]\s*=", part, re.M)))
+        starts = set(map(int, re.findall(r"(?:[eE]vent|[cC]utscene)\w*\(\s*(\d+)", part) + re.findall(r"\breturn\s+(\d+)\s*$", part, re.M)))
+        known.setdefault(numbers.get(name), set()).update(ends | starts)
+        matter.setdefault(numbers.get(name), set()).update(ends)
+    return known, matter
+
+
+def exits(travel):
+    """{zone: [positions]} of the zone lines."""
+    out = {}
+    for zone, x, north, *_ in travel["lines"]:
+        out.setdefault(zone, []).append((x, north))
+    return out
+
+
+class Check:
+    def __init__(self, server, maps):
+        self.server, self.maps = server, maps
+        def load(name):
+            return json.loads((ROOT / "quests" / name).read_text(encoding="utf8"))
+        self.places = load("places.json")["zones"]
+        self.exits = exits(load("travel.json"))
+        self.found = []
+
+    def error(self, text):
+        self.found.append(("ERROR", text))
+
+    def look(self, text):
+        self.found.append(("LOOK", text))
+
+    def quest(self, quest):
+        self.found = []
+        script = self.numbers(quest)
+        known, matter = events(script, self.server.zones)
+        used, named = set(), set()
+        for number, step in enumerate(quest["steps"], 1):
+            where = f"step {number}"
+            if strange := set(step) - STEP_KEYS:
+                self.error(f"{where}: unknown fields {sorted(strange)}")
+            for test in [*step["done"], {k: v for k, v in step.get("after", {}).items() if k in TESTS}]:
+                self.test(where, test, known, used, named, script)
+            self.step_places(where, step)
+        for item in quest.get("bring", []):
+            self.item(f"bring {item['name']}", item["item"], script, item["name"])
+            if not 1 <= item["until"] <= len(quest["steps"]):
+                self.error(f"bring {item['name']}: there is no step {item['until']}")
+        for zone, numbers in matter.items():
+            if script and (rest := sorted(numbers - {n for z, n in used if z == zone})):
+                self.look(f"events in the script that no step uses, zone {zone}: {', '.join(map(str, rest))}")
+        given = set(re.findall(r"(?:giveKeyItem|addKeyItem)\(\s*player,\s*(?:\{\s*)?xi\.keyItem\.(\w+)", script)) - named
+        if given:
+            self.look(f"key items the script gives that no step uses: {', '.join(sorted(given))}")
+        return self.found
+
+    def numbers(self, quest):
+        """The log numbers; returns the server's script."""
+        is_mission = "mission" in quest
+        table = self.server.missions if is_mission else self.server.quests
+        number = quest["mission"] if is_mission else quest["current"].get("bit")
+        right = ({"log": 128}, {"log": 216, "bit": 64 + number}) if is_mission else ({"log": 136, "bit": number}, {"log": 200, "bit": number})
+        if (quest["current"], quest["completed"]) != right:
+            self.error(f"current and completed should be {right[0]} and {right[1]}")
+        name = table.get(number)
+        if name != key(quest["name"]):
+            self.error(f"number {number} is {name} on the server, not {key(quest['name'])}")
+        file, script = self.server.scripts.get(("Mission" if is_mission else "Quest", name), (None, ""))
+        if not script:
+            self.look("the server has no script for it: no event could be checked")
+        return script
+
+    def test(self, where, test, known, used, named, script):
+        for what, value in test.items():
+            if what not in TESTS:
+                self.error(f"{where}: unknown test {what}")
+            elif what == "event":
+                zone, number = map(int, value.split(":"))
+                used.add((zone, number))
+                if script and number not in known.get(zone, ()):
+                    self.error(f"{where}: event {value} is not in the server's script")
+            elif what.endswith("key_item"):
+                name = self.server.key_items.get(value)
+                named.add(name)
+                if not name:
+                    self.error(f"{where}: there is no key item {value}")
+                elif script and not re.search(rf"\bxi\.keyItem\.{name}\b", script):
+                    self.error(f"{where}: key item {value} is {name}, which the server's script doesn't use")
+            elif what.endswith("item"):
+                self.item(where, value, script)
+
+    def item(self, where, number, script, label=None):
+        name = self.server.items.get(number)
+        if not name:
+            self.error(f"{where}: there is no item {number}")
+        elif label and key(label) != name:
+            self.look(f"{where}: item {number} is {name} on the server")
+        elif script and not re.search(rf"\bxi\.item\.{name}\b", script):
+            self.error(f"{where}: item {number} is {name}, which the server's script doesn't use")
+
+    def step_places(self, where, step):
+        spots = step.get("places") or ([[step["zone"], step["spot"]]] if "spot" in step else [])
+        for zone, name in [*spots, *step.get("from", {}).items()]:
+            spot = self.places.get(str(zone), {}).get("spots", {}).get(name)
+            if not spot:
+                self.error(f"{where}: no spot {name} in zone {zone} of places.json")
+                continue
+            self.spot(f"{where}, spot {zone} {name}", int(zone), spot)
+
+    def spot(self, where, zone, spot):
+        who, _, square = spot["label"].partition(", ")
+        world, at_exit = spot["world"], re.match(r"(To|Exit)\b", who)
+        known = self.exits.get(zone, []) if at_exit else self.server.things(zone).get(who.lower(), [])
+        if not known:
+            self.look(f"{where}: {'no zone line known' if at_exit else who + ' is not in the server list of people and things'}")
+        else:
+            near = min(known, key=lambda at: math.dist(at[:2], world[:2]))
+            far = math.dist(near[:2], world[:2])
+            if len(world) > 2 and len(near) > 2:
+                far = max(far, abs(world[2] - near[2]))
+            if far > (NEAR_EXIT if at_exit else NEAR):
+                self.error(f"{where}: {far:.0f} yalms from the nearest {'zone line' if at_exit else who}, at {[round(v, 1) for v in near]}")
+        maps = self.maps.get(zone, [])
+        if len(maps) > spot.get("map", 0):
+            real = gamemaps.cell_name(*gamemaps.to_map(maps[spot.get("map", 0)], *world[:2]))
+            if real != square:
+                self.look(f"{where}: the game's map puts it in {real}, the label says {square or 'nothing'}")
+
+
+def map_table(folder):
+    """The game's own map table, or nothing without the game."""
+    if not folder:
+        config = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "quest-compass/config.json"
+        folder = json.loads(config.read_text(encoding="utf8")).get("drive_c") if config.exists() else None
+    dll = folder and Path(folder) / gamemaps.GAME / "FFXiMain.dll"
+    return gamemaps.find_map_table(dll.read_bytes()) if dll and dll.exists() else {}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("server", help="the LandSandBoat checkout")
+    parser.add_argument("quest", nargs="*", help="file name in quests/ without .json")
+    parser.add_argument("--drive-c", help="the folder that holds the game, as in the app")
+    options = parser.parse_args()
+    maps = map_table(options.drive_c)
+    check, wrong = Check(Server(options.server), maps), 0
+    if not maps:
+        print("The game was not found: map squares are not checked.")
+    for path in sorted((ROOT / "quests").glob("*.json")):
+        quest = json.loads(path.read_text(encoding="utf8"))
+        if "steps" not in quest or options.quest and path.stem not in options.quest:
+            continue
+        found = check.quest(quest)
+        wrong += sum(kind == "ERROR" for kind, _ in found)
+        print(f"{path.stem}: {'nothing found' if not found else ''}")
+        for kind, text in sorted(found):
+            print(f"  {kind}  {text}")
+    if missing := [q for q in options.quest if not (ROOT / "quests" / f"{q}.json").exists()]:
+        sys.exit(f"No such quest file: {', '.join(missing)}")
+    sys.exit(1 if wrong else 0)
+
+
+if __name__ == "__main__":
+    main()

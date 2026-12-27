@@ -455,6 +455,21 @@ class GuideTest(unittest.TestCase):
         view = self.guide.view({"zone": 105, "x": 0, "y": 0}, progress([918]), number=1, quest=VALOR)
         self.assertEqual((view["maps"], view["map"], view["target"]), (2, 1, None))
 
+    def test_map_follows_the_floor(self):
+        spot = self.raw["zones"]["175"]["spots"]["sarcophagus"]
+        x, y, z = spot["world"]
+        def view(floor, number=None):
+            return self.guide.view({"zone": 175, "x": x, "y": y + 5, "z": z}, {}, number=number, floor=floor, destination=(175, "sarcophagus"))
+        there = view(2)
+        self.assertEqual((there["map"], bool(there["me"]), bool(there["target"])), (2, True, True))
+        other = view(0)
+        self.assertEqual((other["map"], bool(other["me"]), other["target"]), (0, True, None))
+        self.assertIn("map 3 of 3; you are on map 1", other["text"])
+        looking = view(0, 2)            # at another floor: no arrow there, but the square stays the player's own
+        self.assertEqual((looking["map"], looking["me"], looking["cell"]), (2, None, other["cell"]))
+        self.assertTrue(looking["target"])
+        self.assertEqual(view(None)["map"], 2)
+
     def test_demo_reaches_every_step(self):
         seen = []
         for position, state in demo.states(ZONES):

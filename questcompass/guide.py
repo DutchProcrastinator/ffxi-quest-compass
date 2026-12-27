@@ -1,5 +1,6 @@
 """Turn what the game reports into what the window shows. No GUI code here."""
 import heapq
+import itertools
 import json
 import math
 from collections import Counter
@@ -163,6 +164,7 @@ class Guide:
         roads = json.loads((Path(folder) / "roads.json").read_text(encoding="utf8"))["zones"]
         self.roads = {int(zone): Roads(**lines) for zone, lines in roads.items()}
         self.ways.reaches = self.reaches
+        self.floor = lambda zone, x, north, height: None        # which map a position is on; the app sets it
         self.ways.length = lambda zone, start, goal: self.roads[zone].length(start, goal) if zone in self.roads else None
         files = sorted(Path(folder).glob("*.json"))
         self.quests = [json.loads(f.read_text(encoding="utf8")) | {"id": f.stem} for f in files if f.name not in ("places.json", "roads.json", "spawns.json", "travel.json", "walks.json")]
@@ -395,8 +397,9 @@ class Guide:
 
     # Everything the window needs
 
-    def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None, destination=None, wording=None, undone=()):
-        """wording: "wiki" shows BG Wiki's words for the step where there are any.
+    def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None, destination=None, wording=None, undone=(), floor=None):
+        """floor: the map the player is on, None when not known. number: the map the player chose to look at.
+        wording: "wiki" shows BG Wiki's words for the step where there are any.
         quest: id of the quest to show. None follows the story.
         destination: (zone, spot name, teleporter id or None) the player asked a route to, instead of the current step's."""
         picked, quest = quest, self.by_id.get(quest) or self.current(progress)
@@ -419,12 +422,15 @@ class Guide:
         apart = target is not None and not self.reaches(zone, (position.get("x"), position.get("y")), target["world"][:2])
         if apart:
             here = target = None
-        chosen = number if number is not None and number < len(maps) else target.get("map", 0) if target else 0
+        chosen = number if number is not None and number < len(maps) else floor if floor is not None else target.get("map", 0) if target else 0
         entry = maps[chosen] if maps else None
         me = None
         if entry and "x" in position:
             px, py = to_map(entry, position["x"], position["y"])
             me = {"at": (px, py), "turn": math.degrees(position.get("facing", 0)) + 90, "cell": cell_name(px, py)}
+        cell = me["cell"] if me else ""
+        if me and floor is not None and chosen != floor:       # looking at another floor
+            me, cell = None, cell_name(*to_map(maps[floor], position["x"], position["y"]))
 
         out = {
             "id": quest["id"], "picked": picked in self.by_id, "label": quest["label"], "wiki": url(quest["name"]),
@@ -432,7 +438,7 @@ class Guide:
             "needs": [self.by_id[r]["name"] for r in quest.get("requires", []) if not self.passed(self.by_id[r], progress)]
             if current == 0 and ("mission" in quest or not self.active(quest, progress.get("quests", {}))) else [],
             "quest": quest["name"], "about": quest["about"] + ("" if quest.get("checked", True) else " Not checked in the game yet."), "zone": zone, "zoneName": self.name(zone) if zone else "",
-            "maps": len(maps), "map": chosen, "me": me, "target": None, "route": [], "guess": False, "box": None, "travel": None,
+            "maps": len(maps), "map": chosen, "me": me, "cell": cell, "target": None, "route": [], "guess": False, "box": None, "travel": None,
             "current": current, "undo": current > 0 and not self.completed(quest, progress), "destination": label if destination else "",
             "steps": [{"title": s["title"], "note": s["note"],
                        "state": "done" if i in done else "now" if i == current else ""} for i, s in enumerate(steps)],
@@ -470,6 +476,13 @@ class Guide:
             warp = self.ways.warp(progress) if "warps" in progress and (marks or {}).get(WARP) not in self.ways.arrive else None
             out["travel"]["warp"] = f"{warp[0]}: ready, but the app doesn't know your home point." if warp else ""
             target = options[option]["target"] if options else None
+        if target and me and floor is not None and target.get("map", 0) != floor:
+            # On another floor: the first part of the way, up to where it leaves this map.
+            out["text"] = f"It is on map {target.get('map', 0) + 1} of {len(maps)}; you are on map {floor + 1}. {out['text']}".strip()
+            if zone in self.roads and "z" in position:
+                way = self.roads[zone].route(tuple(position[k] for k in "xyz"), tuple(target["world"]))
+                part = list(itertools.takewhile(lambda p: len(p) < 3 or self.floor(zone, *p) in (None, floor), way[1:-1]))
+                out["route"] = [to_map(entry, *p[:2]) for p in way[:1] + part] if part else []
         if target and chosen == target.get("map", 0):
             goal_at = tuple(target["at"])
             column, row = int((goal_at[0] - 16) // 32), int((goal_at[1] - 16) // 32)

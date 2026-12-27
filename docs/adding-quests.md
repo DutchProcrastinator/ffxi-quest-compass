@@ -1,0 +1,105 @@
+# Adding a quest or mission
+
+Instructions for any agent. Do one quest at a time, in this order. Read `AGENTS.md` first; its rules hold here too.
+
+**The main rule: never fill in a number or fact from memory.** Every event, item, key item, position and claim comes from one of the two sources below. If you can't find something, leave it out and report it. A missing detail is fine; an invented one sends the player the wrong way.
+
+## Sources
+1. **LandSandBoat**, a server emulator: all numbers. `SERVER` below is your checkout, outside this repository:
+   ```
+   git clone --depth 1 --filter=blob:none --sparse https://github.com/LandSandBoat/server.git SERVER
+   git -C SERVER sparse-checkout set data/enums data/zones scripts/enum scripts/globals scripts/quests/crystalWar scripts/missions/wotg
+   ```
+2. **BG Wiki**, the local copy: what the player does and what to look out for. `python3 tools/search_wiki.py --page "Quest Name"`. Also open the pages of the people, monsters and items in it. Don't fetch wikis from the web. If the tool can't find its files, **stop and say so**: a quest made without the wiki lacks half its content. The agent's own sandbox may be hiding `~/.local/share/bg-wiki`, see "Starting an agent".
+
+When they differ, numbers come from LandSandBoat and what the player experiences from BG Wiki. Name each difference in your report.
+
+## Steps
+1. Find the script in `scripts/quests/crystalWar/` or `scripts/missions/wotg/` and read all of it: each `section` is a stage. A script can say that a part is "not implemented": rely on the wiki there.
+2. Read the wiki page. Match every line of its walkthrough with a stage of the script.
+3. Write `quests/<name-in-lowercase-with-dashes>.json`. Use `quests/better-part-of-valor.json` as the example for a quest, `quests/cait-sith.json` for a mission.
+4. Add missing spots to `quests/places.json`.
+5. If you added a spot, run `tools/build_roads.py` for its zone (see the top of that file; a new zone needs its name in `NAMES`).
+6. Add new people, monsters and items named in your texts to `TERMS` in `questcompass/wiki.py`, if they have a wiki page.
+7. Run the checks below and fix what they find.
+8. Report.
+
+## The quest file
+| Field | What |
+|---|---|
+| `name`, `label`, `about` | The exact name; "Bastok quest 3" or "Mission 4"; one short sentence. |
+| `order` | Place in the story, a whole number no other file uses. |
+| `checked` | Always `false`: only the owner changes it, after playing it. |
+| `mission` | Missions only: the number in `scripts/globals/missions.lua` (counted from 0). |
+| `current`, `completed` | Quest: `{"log": 136, "bit": N}` and `{"log": 200, "bit": N}`, N from `scripts/globals/quests.lua`. Mission: `{"log": 128}` and `{"log": 216, "bit": 64 + mission}`. |
+| `requires` | The quest files that must be finished first: see `check` in the script's first section. |
+| `instead` | Optional: other nations' quests that do the same job, as a list of `{"log", "bit"}`. |
+| `bring` | Optional: `[{"item": id, "name": "...", "until": step}]`. `until` is the last step, counted from 0, at which the player still needs it. |
+| `finished` | What the player received and what comes next. |
+| `steps` | One for each thing the player does. |
+
+A step has:
+- `title`: the action, short. `note`: place with map square, and what happens or what you get.
+- `head`: the action as an instruction. `text`: two to five sentences of help, see "Texts".
+- `zone` and `spot`: where to go. Or `places`, `[[zone, "spot"], ...]`, when any of them will do. Leave both out when there is no one place. `from`, `{"zone": "spot"}`: which exit to take when the player is in that zone.
+- `done`: a list of tests; the step is finished when **one** of them is true. Within one `{}`, **all** must be true:
+  - `{"event": "zone:number"}`: a cutscene or talk has ended. The most used.
+  - `{"active": true}`: the quest is in the log. For the step that starts it.
+  - `{"key_item": id}`, `{"not_key_item": id}`, `{"item": id}`, `{"not_item": id}`: what the player holds.
+  - `{"completed": true}`: only for the last step, and then as the only test.
+
+`until` counts steps from 0; the checker counts them from 1 in its messages.
+
+### Choosing events
+- Take the event that moves the script on (`setVar`, `setMissionStatus`, `quest:begin`), not the one that only repeats a hint.
+- Events that follow each other by themselves (`startEvent` inside `onEventFinish`) are one step.
+- `quest:begin` in an event means `{"active": true}`; `quest:complete` means the last step.
+- A finished step also ticks off all the steps before it, except a step that tests an `item`.
+
+### Cutscenes on entering a zone
+If the script has `onZoneIn` with `prevZone == X`, the player must walk in from X; a teleporter doesn't start it. Then `zone` is **X, the zone before it**, and `spot` is X's exit to the other zone. Say so in the `text`.
+
+## Spots
+In `places.json`, under the zone's number: `"short-name": {"world": [x, north, height], "label": "Name, J-6"}`.
+- The position is in `data/zones/<zone>/npcs.yaml`: `at: [x, height, north, rotation]`. **Mind the order**: `world` has north before height. If a name occurs more than once, use the one that the script names in its `!pos` line.
+- For an exit, use a spot that exists, or the zone line in `quests/travel.json` (`lines`), labelled "To Bastok, J-9".
+- The label's name must be the name in `npcs.yaml`, or the checker can't find it.
+- The map square is on the wiki, and the checker compares it with the game's own map when the game is installed.
+- A zone with more maps needs `"map"`, counted from 0. If you aren't sure which one, stop and report it.
+
+## Texts
+- Simple English, short sentences, spoken to the player ("Talk to..."). Own words: never copy sentences from the wiki.
+- Say what triggers it, what to bring, what you get, what a battle is like (levels, dangers, solo or not), waits for a new game day, what to do after losing, and what to check when nothing happens.
+- Mention a free inventory slot only when the script gives an item, not for key items.
+- If a step needs an item from the Auction House, also say how to get it without.
+- The past is written with [S]: "Bastok Markets [S]", never "(S)".
+- Give only facts from the sources. No advice of your own.
+
+## Checks
+All must pass:
+```
+python3 -B tools/check_quest.py SERVER quest-name
+python3 -B -m unittest discover tests
+```
+Explain every `LOOK` in your report. An unused event is fine when it is only a hint, or belongs to another step's event; if not, a step is missing.
+
+In the tests you may only change the counts in `test_story_order` (missions, quests and their total). If another test fails, your data is wrong: never change or skip a test for it.
+
+## Stop and report instead of guessing
+- The script is missing, or a stage in the wiki is not in it.
+- `build_roads.py` prints that it can't reach a spot, or you would need a `JOINS`, `WALLS`, `avoid` or `hints` entry.
+- A zone with several maps or floors, or one the player can enter at several places.
+- You would have to change anything other than: the quest file, `places.json`, `roads.json` (by the tool), `TERMS`, `NAMES`, and the counts named above.
+
+Don't commit. Leave `bg-wiki/`, `spawns.json` and `travel.json` alone: their tools make them.
+
+## Report
+Short: files changed, what the checks printed, each `LOOK` explained, where the two sources differ, and what you were not sure of.
+
+## Starting an agent
+For the owner. An agent in a sandbox may not see folders outside the project. With `agy`, give them by name:
+```
+agy --mode auto --add-dir ~/.local/share/bg-wiki --add-dir ~/.config/quest-compass --add-dir SERVER --add-dir NAVMESHES --add-dir DRIVE_C \
+  -p 'Read AGENTS.md and docs/adding-quests.md and follow them to add one quest: "Quest Name". SERVER is ..., the navigation meshes are in ...'
+```
+`DRIVE_C` is the folder with the game, as chosen in the app; without it map squares are not checked.

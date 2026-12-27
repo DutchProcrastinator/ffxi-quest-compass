@@ -3,9 +3,12 @@ import io
 import os
 import re
 import struct
+import sys
 import zlib
 import xml.etree.ElementTree as ET
 from pathlib import Path
+
+from .floors import KEY, Floors, zone_file
 
 GAME = "Program Files (x86)/PlayOnline/SquareEnix/FINAL FANTASY XI"
 XIPIVOT = "Windower4/addons/XIPivot/data"
@@ -90,9 +93,28 @@ class GameMaps:
         self.root = Path(drive_c)
         self.game = self.root / GAME
         self.cache = Path(cache)
-        self.zones = find_map_table((self.game / "FFXiMain.dll").read_bytes())
+        dll = (self.game / "FFXiMain.dll").read_bytes()
+        self.zones = find_map_table(dll)
+        at = dll.find(KEY)
+        self.keys = dll[at:at + 256] if at >= 0 else None
+        self.floors = None, None        # zone, its ground
         self.files = self._file_table()
         self.names = self._zone_names()
+
+    def floor(self, zone, x, north, height):
+        """Which of the zone's maps belongs to this position, or None when the game's files don't say."""
+        numbers = [entry[0] for entry in self.zones.get(zone, [])]
+        if len(numbers) < 2 or not self.keys:
+            return None
+        if self.floors[0] != zone:
+            try:
+                ground = Floors((self.game / self.files[zone_file(zone)]).read_bytes(), self.keys)
+            except (KeyError, IndexError, OSError, ValueError, struct.error) as error:
+                print(f"Floors of zone {zone}: {error!r}", file=sys.stderr)
+                ground = None
+            self.floors = zone, ground
+        number = self.floors[1] and self.floors[1].at(x, north, height)
+        return numbers.index(number) if number in numbers else None
 
     def _file_table(self):
         table = {}
