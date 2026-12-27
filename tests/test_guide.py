@@ -308,6 +308,11 @@ class GuideTest(unittest.TestCase):
         names = [w["name"] for w in ways(87, 83, everything, all_no | {"guide-65": False})]
         self.assertFalse(any(n.startswith("Survival Guide") and n.endswith("Vunkerl Inlet [S]") for n in names))
 
+    def test_free_teleport_beats_a_slightly_faster_paid_one(self):
+        # From Windurst Woods the guide in Tavnazia is a few seconds quicker than Port Windurst's, but costs a home point fee.
+        way = self.guide.ways.options((241, 110, -100), (81, None, None), {"teleports": "ff" * 56, "key_items": [2884]}, {"home-68": False})[0]
+        self.assertEqual([p["id"] for _, _, p, _ in way["legs"]], ["home-23", "guide-63"])
+
     def test_teleport_names_the_stop_and_region(self):
         """Without the guide of the goal itself, the way says where the other guide leads and under which region it is."""
         marks = {p["own"]: False for p in self.guide.ways.points.values()} | {"guide-36": True, "maw-3": True}

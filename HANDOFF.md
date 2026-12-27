@@ -7,7 +7,7 @@ Written 2026-12-27. How things work and what was found out: `docs/notes.md` (loo
 - Before that, in other sessions: the sidebar, the search field and the saved maps, all merged into `main`.
 
 ## Current State
-- All 95 Python tests, the add-on test and the JavaScript syntax check pass. The demo clock was checked at 330 and 1500 pixels.
+- All 96 Python tests, the add-on test and the JavaScript syntax check pass. The demo clock was checked at 330 and 1500 pixels.
 - **In progress in another session:** the last 36 Rhapsodies missions, 2-41 to 3-35, written by Gemini Neon Low. A background job waits for the Gemini limit to reset (around 01:36 on 2026-12-28) and writes them into `/tmp/qc-rov/jobs`. Don't start them again without checking there. Scripts: `/tmp/qc-rov/tools`, copy in `~/.local/share/qc-rov-tools`.
 - The add-on, routes and quest data are mostly not tested in the real game: the owner's steps in `TASKS.md`.
 - The README screenshots in `docs/screenshots/` lack the sidebar and the search field. New ones: demo only, the game's own maps (see `DECISIONS.md`).

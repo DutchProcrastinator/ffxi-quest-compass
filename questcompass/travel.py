@@ -12,6 +12,7 @@ GAP = 600                   # seconds extra where the measured ground has no way
 LINE, MENU, CAST = 10, 45, 40   # seconds for a zone line, a teleporter with its menu, a spell or scroll
 UNSURE = 180                # an unconfirmed teleporter must save this much to be suggested first
 HASSLE = 60                 # and each extra teleport this much, or it isn't worth the bother
+GIL = 10                    # gil worth one more second on the way: a free teleport beats a slightly faster paid one
 RHAPSODY = 2884             # key item: 80% off home points and survival guides
 WARP = "warp"
 # Ways to warp: name, what it costs, and the item. The first one that can be used now is suggested.
@@ -109,6 +110,7 @@ class Travel:
         for a, ax, ay, b, bx, by, az, bz, *portal in data["lines"]:
             if (a, b) not in self.avoid:
                 self._edge(self._node(a, (ax, ay), az), self._node(b, (bx, by), bz), "line", {"name": portal[0]} if portal else None)
+        self.group = {self.arrive[p["id"]]: p["group"] for p in self.points.values() if p["kind"] == "home"}
         self.by_kind = {}
         for p in self.points.values():
             if p["id"] in self.arrive:
@@ -280,9 +282,10 @@ class Travel:
             return straight / RUN
         return straight / RUN + GAP if yalms == math.inf else max(yalms, straight) / PATH
 
-    def _search(self, start, goal, allowed, marks, banned):
-        """Shortest time from start to goal, both (zone, x, north) with x None when unknown."""
+    def _search(self, start, goal, allowed, marks, banned, cheap):
+        """Best way by time and gil from start to goal, both (zone, x, north) with x None when unknown."""
         # Teleporters of a kind lead to one hub, and the hub to every place this character has.
+        # A home point hub per group: inside a group the teleport is free.
         order, queue, done = count(), [(0, 0, "start", None, None)], {}
         while queue:
             cost, _, node, previous, how = heapq.heappop(queue)
@@ -291,13 +294,13 @@ class Travel:
             done[node] = (previous, how, cost)
             if node == "goal":
                 break
-            def go(to, seconds, way):
+            def go(to, seconds, way, gil=0):
                 if to not in done:
-                    heapq.heappush(queue, (cost + seconds, next(order), to, node, way))
+                    heapq.heappush(queue, (cost + seconds + gil / GIL, next(order), to, node, way))
             if isinstance(node, tuple):         # a hub
                 for p in self.by_kind[node[0]]:
                     if allowed(p):
-                        go(self.arrive[p["id"]], MENU, (node[0], p))
+                        go(self.arrive[p["id"]], MENU, (node[0], p), self.fare(node[0], p, node[1], cheap))
                 continue
             here = start if node == "start" else self.nodes[node]
             if here[0] == goal[0] and (seconds := self._walk(node, "goal", start, goal)) is not None:
@@ -317,12 +320,12 @@ class Travel:
                 continue
             for kind in self.desk_of.get(node, ()):
                 if kind not in banned:
-                    go((kind,), 0, ("desk", None))
+                    go((kind, self.group.get(node) if kind == "home" else None), 0, ("desk", None))
             for to, kind, p in self.edges.get(node, ()):
                 if kind == "line":
                     go(to, LINE, ("line", p))
                 elif kind not in banned and allowed(p):
-                    go(to, p["wait"] + p["ride"] if kind == "ship" else MENU, (kind, p))
+                    go(to, p["wait"] + p["ride"] if kind == "ship" else MENU, (kind, p), self.fare(kind, p, None, cheap))
         if "goal" not in done:
             return None
         path, node = [], "goal"
@@ -330,7 +333,7 @@ class Travel:
             previous, how, _ = done[node]
             path.append((previous, how, node))
             node = previous
-        return done["goal"][2], path[::-1]
+        return done["goal"][2], path[::-1]      # seconds, with the gil counted as time
 
     def _legs(self, path):
         """[(from node, kind, point, to node)], without walking and hubs."""
@@ -350,7 +353,8 @@ class Travel:
         rough = (start[0], *(None if v is None else round(v / 15) * 15 for v in start[1:]))
         # Near a wall, a rounded position can lie on the other side.
         apart = tuple(self.reaches(start[0], start[1:], self.nodes[n][1:]) for n in self.by_zone.get(start[0], ()))
-        key = (rough, apart, goal, tuple(owned.values()), marks.get(WARP))
+        cheap = self.cheap(progress)
+        key = (rough, apart, goal, tuple(owned.values()), marks.get(WARP), cheap)
         if key in self.cache:
             return self.cache[key]
         found = {}
@@ -358,18 +362,20 @@ class Travel:
             allowed = (lambda p: owned[p["own"]][0]) if sure else (lambda p: owned[p["own"]][0] is not False)
             banned = set()
             while len(banned) < 6:
-                result = self._search(start, goal, allowed, marks, banned)
+                result = self._search(start, goal, allowed, marks, banned, cheap)
                 if not result:
                     break
-                seconds, legs = result[0], self._legs(result[1])
+                legs = self._legs(result[1])
+                paid = sum(self.fare(k, p, self.group.get(a), cheap) for a, k, p, _ in legs) / GIL
+                seconds = result[0] - paid
                 unsure = next((p for _, k, p, _ in legs if p and k not in ("line", WARP) and owned[p["own"]][0] is None), None)
                 name = ">".join(p["id"] if p and k != "line" else str(n) for _, k, p, n in legs)
-                found.setdefault(name, {"id": name, "legs": legs, "seconds": seconds, "unsure": unsure})
+                found.setdefault(name, {"id": name, "legs": legs, "seconds": seconds, "paid": paid, "unsure": unsure})
                 first = next((k for _, k, _, _ in legs if k != "line"), None)
                 if not first:
                     break
                 banned.add(first)
-        ways = sorted(found.values(), key=lambda o: o["seconds"] + (UNSURE if o["unsure"] else 0) + HASSLE * sum(k != "line" for _, k, _, _ in o["legs"]))
+        ways = sorted(found.values(), key=lambda o: o["seconds"] + o["paid"] + (UNSURE if o["unsure"] else 0) + HASSLE * sum(k != "line" for _, k, _, _ in o["legs"]))
         sure = [o for o in ways if not o["unsure"]]
         # Asking about a teleporter is only worth it when it would beat what is certain.
         limit = sure[0]["seconds"] if sure else math.inf
@@ -380,16 +386,23 @@ class Travel:
         self.cache[key] = best
         return best
 
+    def cheap(self, progress):
+        """What home points and survival guides are divided by."""
+        return 5 if RHAPSODY in progress.get("key_items", []) else 1
+
+    def fare(self, kind, p, group, cheap):
+        """Gil for one teleport. group: of the home point it starts at."""
+        if kind == "home":
+            return 0 if p["group"] and p["group"] == group else p["cost"] // cheap
+        return 1000 // cheap if kind == "guide" else 0
+
     def cost(self, legs, progress):
         """What the trip costs, in words."""
-        cheap = 5 if RHAPSODY in progress.get("key_items", []) else 1
+        cheap = self.cheap(progress)
         gil, more = 0, []
         for a, kind, p, _ in legs:
-            if kind == "home":
-                group = next((q["group"] for q in self.by_kind["home"] if self.arrive[q["id"]] == a), 0)
-                gil += 0 if p["group"] and p["group"] == group else p["cost"] // cheap
-            elif kind == "guide":
-                gil += 1000 // cheap
+            if kind in ("home", "guide"):
+                gil += self.fare(kind, p, self.group.get(a), cheap)
             elif kind == "outpost":
                 more.append(f"{p['cost']} gil, or {p['cost'] * 3} if another nation holds the region")
             else:
