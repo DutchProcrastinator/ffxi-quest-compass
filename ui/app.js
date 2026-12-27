@@ -210,6 +210,10 @@ function write(id, text) {
 const WAITS = {game: ["⏳", "= you have to wait for a new game day"], earth: ["📅", "= you have to wait for a new real day (midnight in Japan)"]};
 
 function drawText(v) {
+  part("clock", v.clock, () => {
+    $("clocktime").textContent = v.clock;
+    $("clock").setAttribute("aria-label", `Vana'diel time ${v.clock}, calculated from your computer's clock`);
+  });
   write("head", v.head);
   $("wait").hidden = !v.wait;
   if (v.wait) {

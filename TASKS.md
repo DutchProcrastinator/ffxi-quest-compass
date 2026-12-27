@@ -44,10 +44,6 @@
     - Only when the player is at a step with such a wait, once per wait, and not for other quests.
     - The app already works out when the wait ends (`until` in `questcompass/guide.py`). Step 22 may give a more exact time from the game, and step 18 checks which quests really wait.
     - It should also arrive while the game has the focus or the app's window is hidden.
-25. Show the in-game time somewhere in the window, also when the game is not running (asked by the owner). Sites such as https://vana-portal.com/timers work it out too.
-    - It can be calculated from the PC's clock: `DAYS` and `until` in `questcompass/guide.py` already count game days of 3456 seconds from midnight in Japan, 1 January 2002. The time within the day follows from that: 1 game minute is 2.4 real seconds.
-    - Compare it with the game's own clock (steps 18 and 22). Use one calculation for this, the waits and the notification of step 24, so they always agree.
-    - Not decided: where it goes, also in a narrow window, and whether to show the day of the week and the moon too.
 26. Let quests and missions link to each other inside the app, in addition to BG Wiki, with a small checkmark if the one named is completed, so the player doesn't have to go and look (asked by the owner). Example: Rhapsodies 2-14, *Cauterize*, waits for the Wings of the Goddess mission *Cait Sith*, which is already in the app.
     - Now: names of quests in the texts link only to BG Wiki (`links` in `questcompass/wiki.py`, `anchor` in `ui/app.js`). A click should offer both, like the menu with Route and BG Wiki.
     - The checkmark can come from `Guide.completed` in `questcompass/guide.py`. No checkmark when it is not completed or not known.
@@ -66,6 +62,7 @@ Only when nothing is left above: no open steps, tests in the game included, and 
   - AI-written code (checked 2026-12-27): no written rule found for or against it in their wiki page, repository or recent pull requests; their Discord was not checked. Byrth, who can merge there, merged fixes found with Gemini (Windower/Lua#2600); reviewers do question unproven claims ("did you use AI?", #2526). So say in the pull request that AI wrote it, test in the game first, and keep it small. Ask on their Discord before preparing it.
 
 ## Recently Completed
+- [2026-12-27] Vana'diel's time is shown in the persistent sidebar, including when the game is not running. The same clock calculation is used by game-day waits; it uses the computer's clock and has not been compared with the game's clock.
 - [2026-12-27] Maps of visited zones are saved compressed, and shown when the game's folder is not there. Tested in a hidden window with the real map files, not while playing.
 - [2026-12-27] The app icon shows in the app menu, also when an old icon cache used to hide it. GTK finds it; not looked at in the desktop itself.
 - [2026-12-27] First start in the app instead of `install.sh`: finds the game, copies or updates the add-on, adds the menu entry, shows how to load it. Clicked through in a hidden window with a stand-in for Windower, not in the game.

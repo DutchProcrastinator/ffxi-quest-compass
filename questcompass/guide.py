@@ -22,10 +22,21 @@ DAYS = {"game": ("game day", 3456, "A game day lasts about 58 minutes."),
 DAY_ZERO = 1009810800
 
 
+def day_part(day, now):
+    """Seconds since the start of the current game or real day."""
+    return (now - DAY_ZERO) % DAYS[day][1]
+
+
 def until(day, now):
     """How long until the next game day or real day, in words."""
-    minutes = math.ceil((DAYS[day][1] - (now - DAY_ZERO) % DAYS[day][1]) / 60)
+    minutes = math.ceil((DAYS[day][1] - day_part(day, now)) / 60)
     return f"{minutes // 60} h {minutes % 60} min" if minutes >= 60 else f"{minutes} min"
+
+
+def vana_time(now):
+    """Vana'diel's clock time, calculated from the computer's clock."""
+    minute = int(day_part("game", now) * 24 * 60 / DAYS["game"][1])
+    return f"{minute // 60:02d}:{minute % 60:02d}"
 
 
 def duration(seconds):
@@ -536,6 +547,7 @@ class Guide:
         wording: "wiki" shows BG Wiki's words for the step where there are any.
         quest: id of the quest to show. None follows the story.
         destination: (zone, spot name, teleporter id or None) the player asked a route to, instead of the current step's."""
+        now = time.time() if now is None else now
         picked, quest = quest, self.by_id.get(quest) or self.current(progress)
         zone = position.get("zone", 0)
         maps = self.zones.get(zone, [])
@@ -571,7 +583,8 @@ class Guide:
             "list": [{"id": q["id"], "name": f"{q['label']}: {q['name']}", "done": self.completed(q, progress),
                       "wait": next((s["wait"]["day"] for s in q["steps"] if "wait" in s), "")} for q in self.quests if self.expansion(q) == self.expansion(quest)],
             "expansions": self.expansions(quest, progress),
-            "wait": None if destination else self.wait(quest, current, time.time() if now is None else now), "ahead": self.ahead(quest, current, progress),
+            "clock": vana_time(now),
+            "wait": None if destination else self.wait(quest, current, now), "ahead": self.ahead(quest, current, progress),
             "needs": [self.by_id[r]["name"] for r in quest.get("requires", []) if not self.passed(self.by_id[r], progress)]
             if current == 0 and ("mission" in quest or not self.active(quest, progress.get("quests", {}))) else [],
             "quest": quest["name"], "about": quest["about"] + ("" if quest.get("checked", True) else " Not checked in the game yet."), "zone": zone, "zoneName": self.name(zone) if zone else "",

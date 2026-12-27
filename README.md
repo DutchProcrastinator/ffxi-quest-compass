@@ -17,6 +17,7 @@ The screenshots show the demo. The maps in them are Final Fantasy XI's, © Squar
 - Ticks off quest steps by itself, from your key items, inventory, quest and mission log and finished cutscenes. You can also tick a step by hand, and undo ticks one step at a time, also the app's own.
 - Follows the story in order: missions and Bastok's quests, each when the game allows it. When one is finished it moves on to the next. You can also choose one yourself.
 - Draws a route to the next target. When it is in another zone, it lists the fastest ways there, with time, cost and every step.
+- Shows Vana'diel's time in the sidebar, also while the game is not running. It is calculated from your computer's clock.
 - Warns when a quest or step has to wait for a new game day (or a real day, from midnight in Japan), and how long until it starts. The quest before it says so too, so you can plan. In the list these quests have a ⏳.
 - Only counts on teleporters you have. Most are read from the game: home points, survival guides, waypoints, Cavernous Maws, teleport spells and rings, Unity, warp runes and airship passes. Runic Portals, Campaign Arbiters, outposts and some Unity places are read when you open their menu once. Your own marks under My teleporters count first. When an unmarked one would be much faster, it asks if you have it; the "?" beside the question explains how to let the app check, or how to check it yourself.
 - Suggests your Warp Ring or Warp Cudgel when it is ready to use, not while it is on cooldown, and otherwise Warp on Black Mage or a scroll of Instant Warp. Set where it takes you under My teleporters: the game doesn't tell the app your home point.
@@ -86,7 +87,7 @@ The add-on writes `position.json` (up to 5 times a second, only on changes) and 
 - Known teleporters: home points, survival guides, teleport spells, Warp, Cavernous Maws, Campaign Arbiters, outposts, waypoints, warp runes, Unity, Runic Portals, airships and boats. Not Abyssea, Escha, Voidwatch or teleport earrings.
 - In zones with more than one map, the app shows the map of the floor you are on, read from the ground in your own game files. Checked against the maps, not yet in the game. You can still look at another map; the app goes back to yours when you change floors. Teleporters and exits there are named with their map, like "H-8 (map 3)". For about one in ten the map is not known, and those are not marked.
 - Only Bastok's quests are included, not those of San d'Oria and Windurst.
-- The game doesn't report waiting times ("a new game day"), so the app only mentions them.
+- Vana'diel time and the waits for a new game day are calculated from the computer's clock. The add-on does not read the game's clock yet, so this has not been compared in the game.
 - If the add-on starts while you are logged in, the quest log is known after the next zone change.
 - Finished cutscenes are only seen while the add-on runs. Tick such a step by hand if needed.
 - After you undo a tick the app made by itself, the same key item, item or cutscene doesn't tick that step again. Tick it by hand, or go on: a later step the game confirms ticks it too. A quest the game reports as finished can't be undone.

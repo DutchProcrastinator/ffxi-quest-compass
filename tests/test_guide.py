@@ -104,6 +104,13 @@ class GuideTest(unittest.TestCase):
         self.assertEqual(guide.until("earth", 1766847600 - 5400), "1 h 30 min")       # 2025-12-28 00:00 in Japan
         self.assertEqual(guide.until("game", 1766847600), "58 min")                    # 25 game days in a real one
 
+    def test_vana_time_uses_the_waits_clock(self):
+        self.assertEqual(guide.vana_time(guide.DAY_ZERO), "00:00")
+        self.assertEqual(guide.vana_time(guide.DAY_ZERO + 60 * 2.4), "01:00")
+        self.assertEqual(guide.vana_time(guide.DAY_ZERO + 3456 - .01), "23:59")
+        self.assertEqual(guide.vana_time(guide.DAY_ZERO + 3456), "00:00")
+        self.assertEqual(self.guide.view({}, {}, now=guide.DAY_ZERO + 30 * 2.4)["clock"], "00:30")
+
     def test_wait(self):
         """A step that needs a new day says so, and the quest before it warns."""
         state = {"quests": logs(1, (), (7,))}
