@@ -23,7 +23,6 @@
 18. Check the waits in-game (the owner): does the time until the next game day match the game's clock, and do the 11 marked quests and missions really wait? Missions 2, 4 and 8 say "wait until the next game day" if nothing happens, but neither source names a wait, so they have no mark: do they wait?
 
 - Check the fastest missing teleports route in-game (the owner): menu, Fastest missing teleports route, Start. Is the list what you miss, does it go on to the next stop after claiming (else press "I have it"), and is the order sensible? Say which stops you couldn't get into.
-19. Finish Rhapsodies of Vana'diel: missions 2-41 to 3-35, see `HANDOFF.md` and `docs/notes.md`.
 20. Check Rhapsodies in-game (the owner): choose your current Rhapsodies mission under Show. Is it the one the game says, and does the app move on to the next one when it is finished? Does the way to Escha and Reisenjima go through the portals?
 
 - Check the Superwarp commands in-game (the owner): type `//lua load superwarp` (or restart the game), then use the command under a teleport step, one per kind: home point, survival guide, waypoint, `ca`, `ca port`, `un`, `po`, `ew`. Do you arrive where the step says? Least certain: the two Ru'Aun Gardens home points and the warp runes to Whitegate and Nashmau.
@@ -50,6 +49,10 @@
     - The checkmark can come from `Guide.completed` in `questcompass/guide.py`. No checkmark when it is not completed or not known.
     - A name alone is not enough: Cait Sith is a mission and also a character. *Cauterize* wants *Cait Sith* as the current mission, not completed, so think of a mark for "you are on it" too.
     - It should work in our own step texts and in BG Wiki's words.
+27. The Mission "Cait Sith" (3 for WotG) requires two quests, which are listed after the mission. The order needs to be changed. This is a mistake on BG-Wiki too. All the missions which has quests listed afwards (8, 15 etc.) seem to have this problem. The link in the mission title itself also links to BG-Wiki's Cait Sith character rather than the quest.
+28. For the teleports with "no known way". Leafallia #1 requires completion of Seekers of Adoulin Mission 4-3-5 (not included in the app yet). Outer Ra'Kaznar, Enigmatic Device should be able to be unlocked in Seekers of Adoulin Mission 4-3-2.
+29. Add all quests and missions of all expansions from BG Wiki, one step each with its words (asked by the owner); our own descriptions come later, with `agy`. Done: Rhapsodies and Seekers of Adoulin, see `docs/notes.md`, "Stubs". The owner wants to judge that before the rest is added.
+30. Write our own steps for the stubs with `agy` (`docs/adding-quests.md`), Rhapsodies first.
 
 ## Active Bugs / Blockers
 - None known.
@@ -63,6 +66,7 @@ Only when nothing is left above: no open steps, tests in the game included, and 
   - AI-written code (checked 2026-12-27): no written rule found for or against it in their wiki page, repository or recent pull requests; their Discord was not checked. Byrth, who can merge there, merged fixes found with Gemini (Windower/Lua#2600); reviewers do question unproven claims ("did you use AI?", #2526). So say in the pull request that AI wrote it, test in the game first, and keep it small. Ask on their Discord before preparing it.
 
 ## Recently Completed
+- [2026-12-28] The other 36 Rhapsodies missions and Seekers of Adoulin (missions and quests) as stubs: one step with BG Wiki's words, a place where one is known. Looked at in demo mode at 420 and 1400 pixels. Not checked in the game.
 - [2026-12-28] Teleport steps show the command of the Superwarp add-on when the player has it. All commands checked against Superwarp's own name matching; not used in the game.
 - [2026-12-27] "Wait ahead" names another quest only if it is the next one still to do, no longer one a few quests on. Tested with made-up progress, not in the game.
 - [2026-12-27] Vana'diel's time is shown in the persistent sidebar, including when the game is not running. The same clock calculation is used by game-day waits; it uses the computer's clock and has not been compared with the game's clock.

@@ -6,6 +6,15 @@ What was found out and how things work, moved from `HANDOFF.md` on 2026-12-27, w
 
 **Releases** (2026-12-27): every push is tested and packed by `.github/workflows/build.yml`; `main` replaces the `latest` release. After a push, check it with `gh run list --limit 1`.
 
+## Stubs
+2026-12-28. `tools/import_wiki.py SERVER rov soa adoulin` made one-step files (`"stub": true`) for the missions and quests without one: 36 Rhapsodies missions, 105 Adoulin missions, 97 Adoulin quests. `tools/build_wiki.py` adds their words; it rewrites the date in every file, so `git checkout` the unchanged ones. SERVER needs `scripts/missions/soa` too.
+- No spot (only the wiki's words): 33 Rhapsodies, 66 Adoulin missions, 27 quests. A spot is the person the wiki's first line (or the quest's "Start") names; not read through one by one.
+- Not imported: *The Silent Forest* and *Winds of Eternity* (no number on the server), and Coalition assignments.
+- Seekers of Adoulin's current mission is in log 65535 at byte 24, as number * 2 + 110 (emulator). Its quests are logs 240 (current) and 248 (finished). Not checked in the game.
+- A stub has no tests of its own: a mission moves on by the mission number, a quest by the log of finished quests. Items, waits and most prerequisites are only in the wiki's words; `requires` is the previous mission or quest.
+- To write one for real, replace the file (same `order`) after `docs/adding-quests.md` and leave out `stub`. The script `run.sh` of the Rhapsodies trial finds the stub in its copy: tell the agent to replace it.
+- `tools/check_quest.py` skips stubs.
+
 ## Resume here
 Written 2026-12-27. The sidebar, the search field and the saved maps are all merged into `main`; no branches or pull requests are open. Tests pass (94).
 
@@ -22,7 +31,7 @@ Written 2026-12-27. The owner asked: "now do the missions for Rhapsodies of Vana
 
 **Done:** 58 of the 94 missions, 1-1 to 2-40, written by Neon Low, read through against the scripts and merged. Code: `SERIES` in `questcompass/guide.py` (where each log has its mission number), `following` (a chosen Rhapsodies mission is followed by the next one), the checker, and portals to Escha and Reisenjima in `tools/build_travel.py` (`PORTALS`). Tests and checker pass; three missions were looked at in a headless window at 480 and 1500 pixels. Nothing was checked in the game.
 
-**In progress:** the other 36: 2-41 to 3-35. The Gemini limit was reached on 2026-12-27 around 21:40 and resets around 01:36. A background job of that session waits for it and then writes 35 of them into `/tmp/qc-rov/jobs`; *Become Something More* (3-13) is there already, from the trial.
+**2026-12-28: these 36 now have stubs (see "Stubs"); own words are still to be written.** Before that: The Gemini limit was reached on 2026-12-27 around 21:40 and resets around 01:36. A background job of that session waits for it and then writes 35 of them into `/tmp/qc-rov/jobs`; *Become Something More* (3-13) is there already, from the trial.
 
 **Next step:** read them (`sh.py ID ...`), then `merge.py --write`, `finish.py`, `tidy.py`, add new zones to `DRAWN` and run `build_roads.py` for them, change 58 to 94 in `test_story_order`, run the checks. `finish.py` takes spots to leave out as `zone:name`: instances and zones without a map get the spot of their entrance.
 - The scripts are in `/tmp/qc-rov/tools`, with a copy in `~/.local/share/qc-rov-tools` (they have fixed paths in `/tmp`). `run.sh ID` writes one mission. If `/tmp` is empty after a restart: clone the emulator again as `docs/adding-quests.md` says, run `plan.py`, then `run.sh` for the missions in `todo2.txt` and for `become-something-more`.
