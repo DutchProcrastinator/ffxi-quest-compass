@@ -20,6 +20,7 @@
 - None known.
 
 ## Recently Completed
+- [2026-12-27] A local copy of BG Wiki outside the repository, and `tools/search_wiki.py` to search it.
 - [2026-12-27] Fixed: routes in Jugner Forest [S] went through closed gates. The app now knows its three parts and goes round by Vunkerl Inlet [S]. Not checked in the game.
 - [2026-12-27] A Route button on each teleporter in the claim warning. Not checked in the game.
 - [2026-12-27] A click on a monster opens a map with its spawn points: Decrepit Gnole, Fusty Gnole, Lobison and Wandering Saplings. Not checked in the game.

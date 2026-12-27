@@ -23,7 +23,7 @@ Written 2026-12-27.
 **Found out, useful for the next quests:**
 - FFXIDB (`https://www.ffxidb.com/items/<item id>`) lists who drops an item, with kill counts; `/zones/<zone>/<monster>` has recorded positions as [x, north, height]. Data from 2015.
 - Spawn points: LandSandBoat's `data/zones/<zone>/mobs.yaml` (`spawns`, with `at` or a `region` from `regions.yaml`). For another monster, add it to `WANTED` in `tools/build_spawns.py` and run it; its name must also be a link in `questcompass/wiki.py`. The map window (`openSpawns` in `ui/app.js`) was looked at in demo mode at 360, 480 and 1300 pixels wide.
-- BG Wiki answers automated reading with 403; don't try to get around it. Use LandSandBoat, or ask the owner.
+- BG Wiki answers automated reading with 403; don't try to get around it. Search the local copy with `tools/search_wiki.py` (see `AGENTS.md`), release 2026.12.16.
 - Packet 0x063 type 6 holds what is unlocked: 16 bytes each for home points, survival guides and waypoints, then telepoints, maws, Eschan portals and one unknown, 4 bytes each. The telepoints matched the owner's gate crystals exactly. The maw bits don't follow the emulator, see `MAWS` in `tools/build_travel.py`. Waypoint bits follow the emulator's `unlockTablePos`, not the menu order.
 - Teleporter menus (`MENUS` in `questcompass/travel.py` and in the add-on): packet 0x034 has 32 bytes of numbers. Runic Portal from byte 4, Unity from byte 24, outposts from byte 28 (a bit means closed). A Campaign Arbiter sends its list in 0x05C after choice 50. Unity membership is the low 5 bits of byte 0x58 in packet 0x061.
 - `places.json` lists the zone line Rolanberry Fields [S] to Vunkerl Inlet [S] under `avoid`: it ends below a drop. More such cases will turn up in play; add them there.
