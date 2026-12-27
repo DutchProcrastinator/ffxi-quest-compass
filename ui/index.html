@@ -2,6 +2,14 @@
 <html lang="en"><head><meta charset="utf-8"><title>Quest Compass</title>
 <link rel="stylesheet" href="style.css"></head><body>
 <p id="notice" role="status" hidden></p>
+<div id="shell">
+<nav id="side" aria-label="Expansions and tools">
+<div id="games"></div>
+<div id="apps">
+<button id="gotour" title="Fastest missing teleports route" aria-label="Fastest missing teleports route"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><path d="M8.5 18.5H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5" transform="translate(0 .5)"/></svg></button>
+<button id="goports" title="My teleporters" aria-label="My teleporters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 17.5 9 12 21.5 6.5 9ZM6.5 9h11M12 2.5 10 9l2 12.5L14 9Z"/></svg></button>
+</div>
+</nav>
 <main>
 <section id="todo"><p id="finished" role="status" hidden></p><div id="trip" hidden><div id="tripname"></div><div class="row"><button id="triphave">I have it</button><button id="tripskip">Skip</button><button id="triplist">All stops</button><button id="tripback"></button></div></div><h1 id="head"></h1><div id="wait" hidden><b></b><span></span></div><p id="text"></p><figure id="quote" hidden></figure><p id="noquote" hidden>No BG Wiki text for this step. This is Quest Compass's own.</p><p id="bring"></p><div id="claims" role="status" hidden></div></section>
 <section id="map">
@@ -38,6 +46,7 @@
 <ol id="tourrows"></ol>
 <div id="tourrest"></div>
 </section>
+</div>
 <dialog id="spawns" aria-labelledby="spawnhead">
 <h2 id="spawnhead"></h2><p id="spawntext"></p>
 <label class="field" id="spawnpick">Zone<select id="spawnzone"></select></label>

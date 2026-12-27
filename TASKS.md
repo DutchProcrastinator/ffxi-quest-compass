@@ -27,11 +27,15 @@
 19. Finish Rhapsodies of Vana'diel: missions 2-41 to 3-35, see `HANDOFF.md`.
 20. Check Rhapsodies in-game (the owner): choose your current Rhapsodies mission under Show. Is it the one the game says, and does the app move on to the next one when it is finished? Does the way to Escha and Reisenjima go through the portals?
 
+- Look at the sidebar (the owner): are the expansions and the two icons where you want them, and is the slim bar worth its 56 pixels in a narrow, docked window?
+- For later, asked by the owner: a search field in the sidebar that completes what you type, for zones, monsters, people and more. The names that already have a route or a spawn map are in `Guide.routes` and `Guide.spawns`.
+
 ## Active Bugs / Blockers
 - None known.
 
 ## Recently Completed
 - [2026-12-27] Rhapsodies of Vana'diel, missions 1-1 to 2-40, 58 files written by Gemini Neon Low and read through, and routes through the portals to Escha and Reisenjima. Not checked in the game.
+- [2026-12-27] A sidebar to choose the expansion, with icons for the teleports route and My teleporters. Looked at in demo mode at 330, 900, 1250 and 1500 pixels.
 - [2026-12-27] The fastest missing teleports route can be planned after logging out, from the character's last place. Tested in a hidden window with made-up game files, not in the game.
 - [2026-12-27] A download for users: every push is tested and packed on GitHub, and a push to `main` replaces the package in the `latest` release.
 - [2026-12-27] The fastest missing teleports route, with a choice of kinds and stops to skip. Looked at in demo mode at 330, 480 and 1500 pixels. Not checked in the game.

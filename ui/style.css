@@ -15,7 +15,15 @@ a{color:inherit;text-decoration:underline dotted var(--me);text-underline-offset
 a:hover{color:var(--me);text-decoration-style:solid}
 a:focus-visible{outline:2px solid var(--me);outline-offset:2px;border-radius:2px}
 #notice{padding:9px 16px;background:#4a3417;color:#ffe3b0}
-main{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto}
+#shell{flex:1;min-height:0;display:flex}
+#side{flex:none;width:56px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:8px 6px;overflow-y:auto;border-right:1px solid var(--line)}
+#games,#apps{display:flex;flex-direction:column;gap:4px}
+#side button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:4px 0;border-color:transparent;background:none;color:var(--mute)}
+#side button:hover{color:var(--ink);background:var(--panel)}
+#side [aria-current]{color:var(--ink);background:var(--raise);box-shadow:inset 3px 0 var(--go)}
+#side .short{font:600 12px var(--place);padding-left:3px}#side .long{display:none}
+#side svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;overflow-y:auto}
 #todo{padding:14px 16px}
 #text,#about,#bring{color:var(--mute);margin-top:4px;max-width:68ch}
 #text:empty{display:none}
@@ -84,7 +92,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto}
 .choice{display:inline-flex;gap:4px;flex:none}.choice button{padding:3px 9px;font-size:13px}
 .choice button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#10241a;font-weight:600}
 .choice button:last-child[aria-pressed=true]{background:var(--mute);border-color:var(--mute);color:var(--bg)}
-.page{flex:1;min-height:0;overflow-y:auto;padding:14px 16px;background:var(--panel)}
+.page{flex:1;min-width:0;min-height:0;overflow-y:auto;padding:14px 16px;background:var(--panel)}
 .page>*{max-width:720px;margin-inline:auto}
 .bar{display:flex;gap:12px;align-items:center}.note,#ports details p,#tourrest p{color:var(--mute);margin-block:8px}
 .field{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:8px}
@@ -109,12 +117,17 @@ input:focus-visible,summary:focus-visible{outline:2px solid var(--me);outline-of
 #groups small{display:block;color:var(--mute);font-size:12px}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 /* Wide: steps beside the map. Wider: ways to travel on the other side. */
-@media(min-width:760px){
+@media(min-width:816px){
 main{display:grid;grid-template:"quest todo" auto "quest map" minmax(0,1fr) "quest travel" auto/minmax(260px,340px) minmax(0,1fr);overflow:hidden}
 #quest{grid-area:quest;overflow-y:auto;border-top:0;border-right:1px solid var(--line)}
 #todo{grid-area:todo}#quote blockquote{max-height:20vh}#map{grid-area:map;aspect-ratio:auto;max-height:none;height:100%}
 #travel{grid-area:travel;max-height:38vh;overflow-y:auto}}
-@media(min-width:1150px){
+@media(min-width:1206px){
 main:has(#travel:not([hidden])){grid-template:"quest todo todo" auto "quest map travel" minmax(0,1fr)/340px minmax(0,1fr) 330px}
 #travel{max-height:none;border-top:0;border-left:1px solid var(--line)}}
+/* Room for the expansions' names. The tools stay icons, side by side. */
+@media(min-width:1400px){
+#side{width:212px;padding:12px 10px}#games button{justify-content:flex-start;padding:7px 12px;text-align:left}
+#side .short{display:none}#side .long{display:block}#side b,#side small{display:block}#side b{font-weight:600}#side small{color:var(--mute);font-size:12.5px}
+#apps{flex-direction:row}#apps button{width:44px}#apps [aria-current]{box-shadow:inset 0 -3px var(--go)}}
 @media(prefers-reduced-motion:reduce){.ping{animation:none;r:12px;opacity:.7}#me{transition:none}}

@@ -42,6 +42,10 @@ def has_bit(quests, log, bit):
 SERIES = {128: (24, 0),         # Wings of the Goddess
           65535: (28, 108)}     # Rhapsodies of Vana'diel; 0 in the log means not started, so below every mission
 
+# The expansions in the sidebar: id, name, short name, and the quest logs that belong to it.
+EXPANSIONS = [("wotg", "Wings of the Goddess", "WotG", (128, 136)),
+              ("rov", "Rhapsodies of Vana'diel", "RoV", (65535,))]
+
 
 def current_mission(quests, log):
     """Number of the current mission of the series in this log, or None while unknown."""
@@ -272,10 +276,24 @@ class Guide:
                                   or any(quest["id"] in q.get("requires", []) and proves(q) for q in self.quests))
         return known[quest["id"]]
 
-    def current(self, progress):
-        """The first quest or mission in the story that is still to do; the last one when all are done."""
+    def expansion(self, quest):
+        return next(i for i, _, _, logs in EXPANSIONS if quest["current"]["log"] in logs)
+
+    def current(self, progress, expansion=None):
+        """The first quest or mission that is still to do, in the whole story or one expansion; the last one when all are done."""
         known = {}
-        return next((q for q in self.quests if not self.passed(q, progress, known)), self.quests[-1])
+        story = [q for q in self.quests if expansion in (None, self.expansion(q))] or self.quests
+        return next((q for q in story if not self.passed(q, progress, known)), story[-1])
+
+    def expansions(self, quest, progress):
+        """For the sidebar: how far the player is in each expansion, and which one this quest is from."""
+        out = []
+        for name, title, short, _ in EXPANSIONS:
+            story = [q for q in self.quests if self.expansion(q) == name]
+            if story:
+                out.append({"id": name, "name": title, "short": short, "on": self.expansion(quest) == name,
+                            "done": sum(self.completed(q, progress) for q in story), "total": len(story)})
+        return out
 
     def following(self, quest, progress):
         """The next Rhapsodies mission to do, after one the player chose. None for the rest: there the story decides."""
@@ -549,7 +567,8 @@ class Guide:
         out = {
             "id": quest["id"], "picked": picked in self.by_id, "label": quest["label"], "wiki": url(quest.get("page", quest["name"])),
             "list": [{"id": q["id"], "name": f"{q['label']}: {q['name']}", "done": self.completed(q, progress),
-                      "wait": next((s["wait"]["day"] for s in q["steps"] if "wait" in s), "")} for q in self.quests],
+                      "wait": next((s["wait"]["day"] for s in q["steps"] if "wait" in s), "")} for q in self.quests if self.expansion(q) == self.expansion(quest)],
+            "expansions": self.expansions(quest, progress),
             "wait": None if destination else self.wait(quest, current, time.time() if now is None else now), "ahead": self.ahead(quest, current, progress),
             "needs": [self.by_id[r]["name"] for r in quest.get("requires", []) if not self.passed(self.by_id[r], progress)]
             if current == 0 and ("mission" in quest or not self.active(quest, progress.get("quests", {}))) else [],

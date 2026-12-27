@@ -1,4 +1,5 @@
 """Run: python3 -B -m unittest discover tests   (needs no game files)"""
+import copy
 import json
 import math
 import subprocess
@@ -615,6 +616,25 @@ class GuideTest(unittest.TestCase):
             self.assertTrue(way["legs"][0][1].startswith(name), way)
             self.assertEqual((way["name"], way["ask"], way["cost"]), ("On foot", None, "Free"))
         self.assertFalse(any(self.guide.ways.nodes[n][0] == 291 for n, edges in self.guide.ways.edges.items() if edges))       # no way back known
+
+    def test_expansions(self):
+        """Each expansion has its own next quest and its own list; without a choice the whole story counts."""
+        guide_ = copy.copy(self.guide)
+        wings = [q for q in guide_.quests if guide_.expansion(q) == "wotg"]
+        made_up = [wings[0] | {"id": f"made-up-{n}", "mission": n, "next": n + 1, "current": {"log": 65535}, "requires": []} for n in (0, 1)]
+        for quest in made_up:
+            del quest["completed"]
+        guide_.quests = wings + made_up
+        guide_.by_id = {q["id"]: q for q in guide_.quests}
+        state = {"quests": logs(3) | {"65535": (bytes(28) + (1 + 108).to_bytes(4, "little")).hex()}}
+        self.assertEqual(guide_.current(state), guide_.current(state, "wotg"))
+        self.assertEqual(guide_.current(state, "rov")["id"], "made-up-1")
+        for quest, on, done, total in (("cait-sith", "wotg", 3, len(wings)), ("made-up-1", "rov", 1, 2)):
+            view = guide_.view({}, state, quest=quest)
+            self.assertEqual([(e["id"], e["done"], e["total"]) for e in view["expansions"] if e["on"]], [(on, done, total)])
+            self.assertEqual((sum(q["done"] for q in view["list"]), len(view["list"])), (done, total))
+        state["quests"]["65535"] = (bytes(28) + (2 + 108).to_bytes(4, "little")).hex()
+        self.assertEqual(guide_.current(state, "rov")["id"], "made-up-1")       # all done: the last one stays
 
     def test_passed(self):
         def now(*args):

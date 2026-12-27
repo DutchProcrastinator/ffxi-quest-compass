@@ -16,7 +16,7 @@ from gi.repository import Adw, Gio, GLib, Gtk, WebKit   # noqa: E402
 from . import demo   # noqa: E402
 from .gamemaps import ADDON_DATA, GameMaps   # noqa: E402
 from .collect import DEFAULT   # noqa: E402
-from .guide import Guide   # noqa: E402
+from .guide import EXPANSIONS, Guide   # noqa: E402
 from .travel import CLAIM, WARP   # noqa: E402
 from .wiki import BASE, LICENCE   # noqa: E402
 
@@ -85,8 +85,6 @@ class Window(Adw.ApplicationWindow):
         self.heading = Adw.WindowTitle(title="Quest Compass")
         header = Adw.HeaderBar(title_widget=self.heading)
         menu = Gio.Menu()
-        menu.append("My teleporters", "win.teleporters")
-        menu.append("Fastest missing teleports route", "win.tour")
         menu.append("Choose game folder…", "win.folder")
         wording = Gio.Menu()
         wording.append("Quest Compass's own", "win.wording::own")
@@ -96,10 +94,6 @@ class Window(Adw.ApplicationWindow):
         action = Gio.SimpleAction(name="folder")
         action.connect("activate", self.choose_folder)
         self.add_action(action)
-        for name, page in (("teleporters", "ports"), ("tour", "tour")):
-            action = Gio.SimpleAction(name=name)
-            action.connect("activate", lambda *_, page=page: self.show_page(page))
-            self.add_action(action)
 
         now = "wiki" if self.state.get("wording") == "wiki" else "own"
         action = Gio.SimpleAction.new_stateful("wording", GLib.VariantType("s"), GLib.Variant("s", now))
@@ -209,8 +203,11 @@ class Window(Adw.ApplicationWindow):
                 self.guide.by_id[quest], *self.seen, memory["manual"].get(quest, 0), memory["undone"].get(quest, ()))
             if not self.is_demo:
                 save(STATE, self.state)
-        if "quest" in message and self.maps:
-            self.memory()["quest"] = message["quest"] if message["quest"] in self.guide.by_id else None
+        if ("quest" in message or "expansion" in message) and self.maps:
+            memory = self.memory()
+            memory["quest"] = message.get("quest") if message.get("quest") in self.guide.by_id else None
+            if message.get("expansion") in [e[0] for e in EXPANSIONS]:
+                memory["expansion"] = message["expansion"]
             self.tour()["on"] = False
             self.running, self.finished, self.destination = None, None, None
             if not self.is_demo:
@@ -314,12 +311,12 @@ class Window(Adw.ApplicationWindow):
         return memory
 
     def follow(self, progress, memory):
-        """The quest to show: the player's choice until it is finished, else the next one in the story."""
+        """The quest to show: the player's choice until it is finished, else the next one in the expansion they chose, or in the whole story."""
         guide = self.guide
         if self.running and memory.get("quest") == self.running and guide.completed(guide.by_id[self.running], progress):
             after = guide.following(guide.by_id[self.running], progress)
             memory["quest"] = after and after["id"]
-        quest = guide.by_id.get(memory.get("quest")) or guide.current(progress)
+        quest = guide.by_id.get(memory.get("quest")) or guide.current(progress, memory.get("expansion"))
         if self.running and self.running != quest["id"] and guide.completed(guide.by_id[self.running], progress):
             self.finished = guide.by_id[self.running]
         self.running = None if guide.completed(quest, progress) else quest["id"]

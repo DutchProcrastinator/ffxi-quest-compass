@@ -169,7 +169,7 @@ function drawText(v) {
   write("ahead", v.ahead);
   $("legend").textContent = Object.entries(WAITS).filter(([day]) => v.list.some(q => q.wait === day && !q.done)).map(([, w]) => `${w[0]} ${w[1]}`).join(". ");
   part("pick", [v.list, v.picked, v.id], () => {
-    $("pick").replaceChildren(...[{id: "", name: "The story, in order"}, ...v.list].map(q => {
+    $("pick").replaceChildren(...[{id: "", name: "Next in the story"}, ...v.list].map(q => {
       const option = make("option", (q.done ? "✓ " : q.wait ? `${WAITS[q.wait][0]} ` : "") + q.name);
       option.value = q.id;
       return option;
@@ -188,6 +188,31 @@ function drawText(v) {
   })));
   $("undo").hidden = !v.undo;
   $("tick").disabled = v.current >= v.steps.length;
+}
+
+// The sidebar: the expansions, and which of them or of the tools below is open.
+let page = "";
+function drawSide() {
+  part("games", [view?.expansions, page], () => {
+    const focused = document.activeElement?.dataset?.key;
+    $("games").replaceChildren(...(view?.expansions ?? []).map(e => {
+      const button = make("button"), words = make("span", undefined, "long"), far = `${e.done} of ${e.total} done`;
+      button.dataset.key = `game ${e.id}`;
+      button.title = `${e.name}, ${far}`;
+      button.setAttribute("aria-label", button.title);
+      if (e.on && !page) button.setAttribute("aria-current", "page");
+      words.append(make("b", e.name), make("small", far));
+      button.append(make("span", e.short, "short"), words);
+      // The one you are in: only back from a tool's page, so your chosen quest stays.
+      button.onclick = () => { if (!e.on) send({expansion: e.id}); if (page) send({page: ""}); document.querySelector("main").scrollTop = 0; };
+      return button;
+    }));
+    if (focused) $("games").querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus();
+  });
+  for (const name of ["ports", "tour"]) {
+    if (page === name) $(`go${name}`).setAttribute("aria-current", "page");
+    else $(`go${name}`).removeAttribute("aria-current");
+  }
 }
 
 // The bar above the target, while a route the player asked for replaces the quest's.
@@ -311,7 +336,9 @@ function choice(id, have, name, marked = true) {
 
 let ports = null;
 const opened = new Set();
-window.openPage = page => {
+window.openPage = name => {
+  page = name;
+  drawSide();
   $("ports").hidden = page !== "ports";
   $("tour").hidden = page !== "tour";
   document.querySelector("main").hidden = Boolean(page);
@@ -479,6 +506,7 @@ window.show = v => {
   view = v;
   $("notice").hidden = !v.notice;
   $("notice").textContent = v.notice || "";
+  drawSide();
   drawText(v);
   drawClaims(v);
   drawTravel(v);
@@ -496,7 +524,8 @@ $("menu").onkeydown = event => {
   if (next) { event.preventDefault(); document.activeElement[next]?.focus(); }
 };
 $("portsback").onclick = $("tourback").onclick = () => send({page: ""});
-$("portstour").onclick = $("triplist").onclick = () => send({page: "tour"});
+$("goports").onclick = () => send({page: "ports"});
+$("gotour").onclick = $("portstour").onclick = $("triplist").onclick = () => send({page: "tour"});
 $("touragain").onclick = () => send({tour: {again: true}});
 $("warp").onchange = event => send({marks: {warp: event.target.value || null}});
 $("filter").oninput = drawPorts;
