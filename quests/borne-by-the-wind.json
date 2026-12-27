@@ -1,0 +1,18 @@
+{
+  "name": "Borne by the Wind",
+  "label": "Mission 13",
+  "order": 20,
+  "about": "Wings of the Goddess mission.",
+  "checked": false,
+  "mission": 12,
+  "current": {"log": 128},
+  "completed": {"log": 216, "bit": 76},
+  "requires": ["affairs-of-state"],
+  "finished": "You received the Underpass hatch key. Next is A Nation on the Brink.",
+  "steps": [
+    {"title": "Check the Bulwark Gate", "note": "Sauromugue Champaign [S], E-6. Cutscene; you receive the Underpass hatch key.",
+     "done": [{"completed": true}],
+     "zone": 98, "spot": "bulwark-gate",
+     "head": "Examine the Bulwark Gate", "text": "Examine the Bulwark Gate in Sauromugue Champaign [S] at E-6 for a cutscene. If you get a short Voidwatch cutscene instead, examine the gate again. During the cutscene, pick the first choice to move on; the second only adds a short line. If you use FastCS or run at 60 FPS, turn them off first or the scene can freeze. When it ends, you receive the Underpass hatch key and finish the mission."}
+  ]
+}

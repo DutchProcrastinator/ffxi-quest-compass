@@ -19,11 +19,15 @@
 13. Check the Warp Ring in-game (the owner): type `//lua reload questcompass`, set Warp takes me to under My teleporters, and stand far from the goal. Is the ring offered, does it disappear within about 10 seconds after using it, and does it come back when the game says it is ready?
 14. Check the walking times in the newly measured zones in-game (the owner): is a way the app calls quick really open? Where it sends you far round while you can walk straight, say from where to where.
 15. Check the new travel choices in-game (the owner): is the first way in the list really the quickest, and is the time about right? Try it from the north-east of Jugner Forest [S] to the Survival Guide at G-11: the walk round should say about 17 minutes. If times are off everywhere, change `PATH` in `questcompass/travel.py`.
+16. Add BG Wiki's exact words for the 54 new missions and quests: the choice between our text and the wiki's shows only ours there. The lines for each step are picked by hand in `PICK` in `tools/build_wiki.py`, from the add-on Chronicle.
+17. Check the new missions in-game (the owner), above all where the sources are thin: see "Not certain in the quest data" in `HANDOFF.md`.
 
 ## Active Bugs / Blockers
 - None known.
 
 ## Recently Completed
+- [2026-12-27] All 54 Wings of the Goddess missions, Bastok quests 8 to 13 and four *Her Memories* quests, 54 files written by Gemini Neon Low (`docs/adding-quests.md`) and read through. Not checked in the game.
+- [2026-12-27] Fixed: finding the current quest took ever longer with more quests in the story, 300 ms per update with 71 of them.
 - [2026-12-27] Screenshots of the demo in the README (`docs/screenshots/`), without game images.
 - [2026-12-27] Real walking distances in all 202 zones with a teleporter or zone line, using heights to pick the floor. Also fixed: touching parts of a mesh are joined (Port Bastok's airship dock, Ranguemont Pass), and exits that shared an east-west position no longer replace each other. Not checked in the game.
 - [2026-12-27] Teleporters and exits are marked in zones with more than one map, with the map in their name, and have a Route button. 617 of 682 places have a known map; the other 65 (lifts, and spots with no ground right below) stay unmarked. Not checked in the game.

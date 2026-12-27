@@ -1,0 +1,22 @@
+{
+  "name": "The Battle of Xarcabard",
+  "label": "Mission 30",
+  "order": 41,
+  "about": "Wings of the Goddess mission.",
+  "checked": false,
+  "mission": 29,
+  "current": {"log": 128},
+  "completed": {"log": 216, "bit": 93},
+  "requires": ["a-hawk-in-repose"],
+  "finished": "Next is Prelude to a Storm.",
+  "steps": [
+    {"title": "Enter Xarcabard [S]", "note": "Cutscene on arrival.",
+     "done": [{"event": "137:17"}],
+     "zone": 137, "spot": "rally-point-red",
+     "head": "Go to Xarcabard [S]", "text": "A cutscene plays as soon as you enter Xarcabard [S] by any route. If you are already in the zone, leave and come back in."},
+    {"title": "Examine Rally Point: Red", "note": "Xarcabard [S], F-8. Cutscene, mission ends.",
+     "done": [{"completed": true}],
+     "zone": 137, "spot": "rally-point-red",
+     "head": "Examine Rally Point: Red at F-8", "text": "Head to F-8 in Xarcabard [S] and examine Rally Point: Red, next to the sparkling blank target spot. The cutscene finishes the mission."}
+  ]
+}

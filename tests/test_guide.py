@@ -18,6 +18,8 @@ ZONES[82] = [(0, .2, -264, -256, 151)]
 NAMES = {87: "Bastok Markets [S]", 88: "North Gustaberg [S]", 83: "Vunkerl Inlet [S]", 89: "Grauberg [S]"}
 ON, OFF = "0010" + "00" * 30, "00" * 32
 VALOR = "better-part-of-valor"
+# Only reached over the teleporters of Castle Zvahl Keep [S], which nothing we read describes: no line leads there.
+PADS = {("155", "throne-room"), ("155", "qm"), ("155", "block")}
 
 
 def logs(mission=1, active=(), completed=()):
@@ -124,8 +126,11 @@ class GuideTest(unittest.TestCase):
                 self.assertLess(math.dist(goal[:2], end[:2]), 12, f"{zone} {name}")
                 starts = [tuple(s["world"]) for s in place["spots"].values() if math.dist(s["world"][:2], goal[:2]) > 40]
                 starts += [n[1:] for n in self.guide.ways.nodes if n[0] == int(zone) and math.dist(n[1:], goal[:2]) > 40]
+                if not starts:      # a small zone: the only exit is near
+                    starts = [n[1:] for n in self.guide.ways.nodes if n[0] == int(zone) and math.dist(n[1:], goal[:2]) > 15]
                 self.assertTrue(starts, f"{zone} {name}")
-                self.assertTrue(any(len(roads.route(start, goal)) > 2 for start in starts), f"{zone} {name}")
+                if (zone, name) not in PADS:
+                    self.assertTrue(any(len(roads.route(start, goal)) > 2 for start in starts), f"{zone} {name}")
 
     def test_known_routes(self):
         def length(zone, start, goal):
@@ -535,8 +540,8 @@ class GuideTest(unittest.TestCase):
                 mission += 1
             else:
                 completed.append(quest["completed"]["bit"])
-        self.assertEqual((mission, len(completed)), (10, 7))
-        self.assertEqual(len(set(seen)), 17)
+        self.assertEqual((mission, len(completed)), (54, 17))
+        self.assertEqual(len(set(seen)), 71)
 
     def test_passed(self):
         def now(*args):

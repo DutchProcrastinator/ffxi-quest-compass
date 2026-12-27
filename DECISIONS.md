@@ -47,3 +47,6 @@
 - [2026-12-27] Walking distances cover every zone with a teleporter or zone line, lines to draw only the zones in `DRAWN` — the distances take 87 KB and decide which way is fastest; lines for all zones would add a few MB.
 - [2026-12-27] Any two parts of a mesh that touch (`SEAM`) are joined, not only parts that touch the main one — otherwise the airship dock in Port Bastok and Ranguemont Pass were cut off. Only parts between targets count, so roofs and other loose ground stay out.
 - [2026-12-27] Screenshots show the demo with a drawing of our own route lines (`roads.json`) in place of the game's map — game images can't be in the repository. Only `docs/screenshots/*.png` is let through `.gitignore`: never put a screenshot with a real map there.
+- [2026-12-27] Only Bastok's quests are in the story, and of the *Her Memories* quests only the four a Bastok player needs — earlier choice of Bastok; the other nations' quests do the same job.
+- [2026-12-27] Battles in instances, and zones without a map (Throne Room [S], Walk of Echoes), use the spot of their entrance — the app has no map to draw there.
+- [2026-12-27] Castle Zvahl Keep [S] gets no lines over its teleporters — the emulator has none for this zone, and in the present-day one several lead to a random place. The step texts name the map.

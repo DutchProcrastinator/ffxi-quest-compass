@@ -1,0 +1,18 @@
+{
+  "name": "A Spoonful of Sugar",
+  "label": "Mission 11",
+  "order": 18,
+  "about": "Deliver the medicine at the Victory Gate in Southern San d'Oria [S].",
+  "checked": false,
+  "mission": 10,
+  "current": {"log": 128},
+  "completed": {"log": 216, "bit": 74},
+  "requires": ["daughter-of-a-knight"],
+  "finished": "Next is Affairs of State.",
+  "steps": [
+    {"title": "Talk to Raustigne", "note": "Southern San d'Oria [S], I-7. Cutscene completes the mission.",
+     "done": [{"completed": true}],
+     "zone": 80, "spot": "raustigne",
+     "head": "Talk to Raustigne", "text": "Go to the Victory Gate at I-7 in Southern San d'Oria [S] and speak to Raustigne. Watching the cutscene completes the mission and starts Affairs of State."}
+  ]
+}

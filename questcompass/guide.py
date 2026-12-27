@@ -228,18 +228,23 @@ class Guide:
         number = current_mission(logs, quest["current"]["log"]) if "mission" in quest else None
         return has_bit(logs, **quest["completed"]) is True or number is not None and number > quest["mission"]
 
-    def passed(self, quest, progress):
-        """Completed, or not needed any more: another nation's quest did the job, or a later one is under way."""
-        logs = progress.get("quests", {})
-        # A mission becomes the current one before the quests it waits for are done, so only a quest proves those.
-        def proves(q):
-            return "mission" not in q and self.active(q, logs) or self.passed(q, progress)
-        return (self.completed(quest, progress) or any(has_bit(logs, **other) for other in quest.get("instead", []))
-                or any(quest["id"] in q.get("requires", []) and proves(q) for q in self.quests))
+    def passed(self, quest, progress, known=None):
+        """Completed, or not needed any more: another nation's quest did the job, or a later one is under way.
+        known: answers so far for this progress, by quest id. Without it the long chain of quests is walked over and over."""
+        known = {} if known is None else known
+        if quest["id"] not in known:
+            logs = progress.get("quests", {})
+            # A mission becomes the current one before the quests it waits for are done, so only a quest proves those.
+            def proves(q):
+                return "mission" not in q and self.active(q, logs) or self.passed(q, progress, known)
+            known[quest["id"]] = (self.completed(quest, progress) or any(has_bit(logs, **other) for other in quest.get("instead", []))
+                                  or any(quest["id"] in q.get("requires", []) and proves(q) for q in self.quests))
+        return known[quest["id"]]
 
     def current(self, progress):
         """The first quest or mission in the story that is still to do; the last one when all are done."""
-        return next((q for q in self.quests if not self.passed(q, progress)), self.quests[-1])
+        known = {}
+        return next((q for q in self.quests if not self.passed(q, progress, known)), self.quests[-1])
 
     def _met(self, quest, test, progress, events):
         logs, held = progress.get("quests", {}), progress.get("key_items", [])

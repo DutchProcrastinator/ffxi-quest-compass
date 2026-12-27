@@ -1,0 +1,18 @@
+{
+  "name": "A Dreamy Interlude",
+  "label": "Mission 48",
+  "order": 65,
+  "about": "Wings of the Goddess mission.",
+  "checked": false,
+  "mission": 47,
+  "current": {"log": 128},
+  "completed": {"log": 216, "bit": 111},
+  "requires": ["whispers-of-dawn"],
+  "finished": "Next is Cait in the Woods.",
+  "steps": [
+    {"title": "Examine the Veridical Conflux in Grauberg [S]", "note": "At F-5. Cutscene after waiting a game day and zoning.",
+     "done": [{"completed": true}],
+     "zone": 89, "spot": "conflux",
+     "head": "Examine the Veridical Conflux", "text": "Wait until the next game day and change zones after the previous cutscene, then examine the Veridical Conflux at F-5 in Grauberg [S]. Instead of warping away, you can enter Walk of Echoes through the Veridical Conflux and come back out to Grauberg [S]. If you check too early, you get a short message instead of the mission cutscene."}
+  ]
+}

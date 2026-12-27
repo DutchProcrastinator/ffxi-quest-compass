@@ -1,0 +1,24 @@
+{
+  "name": "When Wills Collide",
+  "label": "Mission 46",
+  "order": 63,
+  "about": "Wings of the Goddess mission.",
+  "checked": false,
+  "mission": 45,
+  "current": {"log": 128},
+  "completed": {"log": 216, "bit": 109},
+  "requires": ["time-slips-away"],
+  "finished": "Next is Whispers of Dawn.",
+  "steps": [
+    {"title": "Examine the Ornate Door", "note": "Walk of Echoes, north of the Veridical Conflux. Cutscene.",
+     "done": [{"event": "182:1"}],
+     "zone": 89, "spot": "conflux",
+     "head": "Examine the Ornate Door in Walk of Echoes",
+     "text": "Enter Walk of Echoes through the Veridical Conflux in Grauberg [S] at F-5. Inside, go north to the Ornate Door and examine it for a cutscene. You need the Bottled Punch Bug key item from the previous mission to enter the portal and the battle."},
+    {"title": "Defeat the Spitewardens", "note": "Ornate Door in Walk of Echoes. Battlefield, then a cutscene finishes the mission.",
+     "done": [{"completed": true}],
+     "zone": 89, "spot": "conflux",
+     "head": "Defeat the four Spitewardens",
+     "text": "Examine the Ornate Door again to enter the battlefield against four Spitewardens: a Monk, a Paladin, a Dancer and one using your own weapon type. The Dancer can cure, remove debuffs and use a gaze Doom attack you can turn away from; the fourth uses Essence Jack at low HP. At item level the fight is easy even without Trusts. If you lose, your Bottled Punch Bug is lost: get a Punch Bug from Quadavs in Pashhow Marshlands [S] or Beadeaux [S] and trade it to the Veridical Conflux in Grauberg [S] at F-5."}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Northland Exposure",
+  "label": "Mission 17",
+  "order": 26,
+  "about": "Wings of the Goddess mission.",
+  "checked": false,
+  "mission": 16,
+  "current": {"log": 128},
+  "completed": {"log": 216, "bit": 80},
+  "requires": ["sandswept-memories"],
+  "finished": "You received the Shadow bug key item. Next is Traitor in the Midst.",
+  "steps": [
+    {"title": "Enter Beaucedine Glacier [S]", "note": "Any entrance or warp. Cutscene on arrival; gives Shadow bug.",
+     "done": [{"completed": true}],
+     "zone": 136, "spot": "batallia",
+     "head": "Go to Beaucedine Glacier [S]", "text": "Zone into Beaucedine Glacier [S] for a cutscene that completes the mission and gives you the Shadow bug key item. You can use the Survival Guide, take the Campaign Arbiter warp from Bastok Markets [S], or walk in through the tunnel at E-4 in northwestern Batallia Downs [S]."}
+  ]
+}

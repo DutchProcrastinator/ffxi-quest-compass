@@ -14,11 +14,11 @@ Written 2026-12-27.
 - `agy`'s own sandbox hides folders outside the project, the wiki copy too. Give them with `--add-dir`.
 - Nothing from the trial was tested in the game.
 
-**In progress:** nothing. This change to `HANDOFF.md` is not committed. Another session may be working in this folder: check `git status`, commit only your own files.
+**Since then:** Neon Low wrote missions 11 to 54, Bastok quests 8 to 13 and four *Her Memories* quests, six at a time, each in its own copy of the project. All files were read through and merged with a script; the 54 files took about 10% of the weekly Gemini limit. Checker and tests pass. Nothing was checked in the game.
 
 **Open question, asked and not answered:** replace our `quests/fire-in-the-hole.json` with Neon Low's version? Ours says to destroy the turrets; BG Wiki says to protect Adelheid, and to wait a game day for a new key after losing. Neon Low's file is kept in `work/neon-low/fire-in-the-hole.json` (local only, not in git). It has the same six steps, so `bg-wiki/` still fits.
 
-**Next step:** get the owner's answer. If yes: copy the file, run `tools/check_quest.py SERVER fire-in-the-hole` and the tests, commit and push. After that new quests can follow with Neon Low; the next Bastok one is *Quelling the Storm*, the next mission *A Spoonful of Sugar*. Not asked for yet. The LandSandBoat checkout and five navigation meshes of the trial are in `/tmp/qc-lsb.1dGS/server` and `/tmp/qc-lsb.1dGS/nav`; gone after a restart, then clone them again as `docs/adding-quests.md` says.
+**Next step:** get the owner's answer. If yes: copy the file, run `tools/check_quest.py SERVER fire-in-the-hole` and the tests, commit and push. The next work is `TASKS.md`, steps 16 and 17. The LandSandBoat checkout and five navigation meshes of the trial are in `/tmp/qc-lsb.1dGS/server` and `/tmp/qc-lsb.1dGS/nav`; gone after a restart, then clone them again as `docs/adding-quests.md` says.
 
 ## The app itself
 **Goal:** a live quest guide the owner docks beside the game. Now: test it live with the first missions and quests of Wings of the Goddess.
@@ -35,6 +35,11 @@ Written 2026-12-27.
 **Next step:** the owner tests in-game, see `TASKS.md`, steps 1 to 3, 6 and 7. Ask what they saw: the right quest after a zone change, steps ticking off, moving on when one is finished. Fix wrong event numbers in `quests/*.json`; progress logic is in `questcompass/guide.py`, following the story in `questcompass/app.py` (`follow`).
 
 **Not certain in the quest data:**
+- Most battles after mission 10 are not in the emulator: their texts come only from BG Wiki, and the cutscene after winning is not certain.
+- *The Truth Lies Hid*, step 4: the emulator plays the same event for a right and a wrong Elixir trade, so a wrong one ticks the step. The text says to use Undo tick.
+- *Bonds of Mythril*, step 5: no event after winning is known, so the step stays until the player talks to Gentle Tiger.
+- *Traitor in the Midst*, *Fork in the Road*, *Quelling the Storm* and *Homecoming Queen* have parts in any order, but a later step ticks off those before it. The texts say to keep the order shown.
+- Castle Zvahl Keep [S]: no walking line over its teleporters (`PADS` in the tests).
 - "Nation quests" was read as Bastok's; the owner has not confirmed it.
 - Which of the two Grauberg [S] exits to Pashhow Marshlands [S] is best is unknown (J-3 was chosen, L-4 also exists).
 - The step texts were rewritten in own words from the emulator's quest logic. Needed inventory space, exact trades, zone changes and game-day waits come from there and may differ in the real game.
