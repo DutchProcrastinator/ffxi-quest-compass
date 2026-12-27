@@ -231,6 +231,29 @@ class GuideTest(unittest.TestCase):
         self.assertEqual(again["travel"]["chosen"], len(ids) - 1)
         self.assertTrue(again["target"]["label"].startswith("Exit"))
 
+    def test_asked_route(self):
+        """A link's place replaces the target of the step, not the quest's progress."""
+        routes = self.guide.routes
+        self.assertEqual(routes["Bastok Markets [S]"], [(87, None)])
+        self.assertEqual(routes["Leadavox"], [(83, "leadavox")])
+        self.assertEqual(routes["Gnole Claw"], [(82, "decrepit-gnole"), (82, "lobison"), (83, "gnole")])   # this test has no map of zone 137
+        self.assertTrue(set(routes) <= set(self.guide.links))
+
+        def view(zone, to, **more):
+            return self.guide.view({"zone": zone, "x": 0, "y": 0}, progress([918], **more), quest=VALOR, destination=to)
+        far = view(87, (82, "decrepit-gnole"))
+        self.assertEqual((far["current"], far["travel"]["chosen"]), (1, 0))
+        self.assertTrue(far["travel"]["options"])
+        self.assertEqual(far["text"], "Then to Decrepit Gnole, H-10.")
+        near = view(82, (82, "decrepit-gnole"))
+        self.assertEqual((near["head"], near["travel"]), ("Go to Decrepit Gnole, H-10", None))
+        self.assertGreater(len(near["route"]), 2)
+        there = view(83, (83, None))
+        self.assertEqual((there["head"], there["target"], there["travel"]), ("You are in Vunkerl Inlet [S]", None, None))
+        self.assertTrue(view(87, (83, None), completed=True)["travel"]["options"])
+        self.assertEqual(view(0, (83, None))["head"], "Go to Vunkerl Inlet [S]")
+        self.assertEqual(self.guide.view({"zone": 87}, progress([918]), quest=VALOR)["destination"], "")
+
     def test_other_floor_hides_target(self):
         view = self.guide.view({"zone": 105, "x": 0, "y": 0}, progress([918]), number=1, quest=VALOR)
         self.assertEqual((view["maps"], view["map"], view["target"]), (2, 1, None))

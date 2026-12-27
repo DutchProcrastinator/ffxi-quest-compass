@@ -1,5 +1,5 @@
 {
-  "about": "Avoid: zone lines that lead to the wrong side. A spot has a position in the game: east, north and, if known, height (down), from LandSandBoat. The lines to walk to it are in roads.json, made by tools/build_roads.py: run that again after adding a spot.",
+  "about": "Avoid: zone lines that lead to the wrong side. A spot has a position in the game: east, north and, if known, height (down), from LandSandBoat. The lines to walk to it are in roads.json, made by tools/build_roads.py: run that again after adding a spot. Sources: where to get an item, as [zone, spot]; its link offers a route to each.",
   "zones": {
     "87": {
       "spots": {
@@ -23,6 +23,7 @@
     "83": {
       "spots": {
         "leadavox": {"world": [207.1, 315.5, -32.0], "label": "Leadavox, J-6"},
+        "gnole": {"world": [-492.0, 202.0, -32.0], "label": "Gnole, E-7"},
         "guide": {"world": [-521.0, 207.0, -32.5], "label": "Survival Guide, E-7"}}},
     "80": {"spots": {
       "lion-springs": {"world": [96.7, 107.3, -1.0], "label": "Lion Springs, K-6"},
@@ -32,6 +33,8 @@
       "sandoria": {"world": [79.2, 280.8, -70.1], "label": "To San d'Oria, G-6"}}},
     "82": {"spots": {
       "la-vaule": {"world": [-240.4, -597.5, -16.7], "label": "To La Vaule, G-12"},
+      "decrepit-gnole": {"world": [-22.0, -320.0, 0.0], "label": "Decrepit Gnole, H-10"},
+      "lobison": {"world": [-350.0, 206.0, 0.0], "label": "Lobison, F-7"},
       "footprints": {"world": [46.4, 318.2, 0.1], "label": "Elegant Footprints, I-6"},
       "earth": {"world": [-510.5, 289.3, 7.6], "label": "Humus-rich Earth, E-6"}}},
     "84": {"spots": {
@@ -56,6 +59,8 @@
       "maw": {"world": [-202.0, 358.0, 8.0], "label": "Cavernous Maw, G-6"}}},
     "120": {"spots": {
       "maw": {"world": [372.2, -223.7, 9.2], "label": "Cavernous Maw, K-9"}}},
+    "137": {"spots": {
+      "fusty-gnole": {"world": [200.0, 82.0, -28.0], "label": "Fusty Gnole, H-7"}}},
     "175": {"spots": {
       "sarcophagus": {"world": [346.9, -126.0, -32.4], "label": "Sarcophagus, I-7", "map": 2}}},
     "230": {"spots": {
@@ -65,6 +70,7 @@
     "244": {"spots": {
       "turlough": {"world": [-58.7, 103.6, 0.0], "label": "Turlough, G-7"}}}
   },
+  "sources": {"Gnole Claw": [[82, "decrepit-gnole"], [82, "lobison"], [137, "fusty-gnole"], [83, "gnole"]]},
   "avoid": [[91, 83]],
   "hints": [
     {"from": 91, "to": 84, "text": "The shorter entrance to Vunkerl Inlet [S] has a drop you can't climb back up."},

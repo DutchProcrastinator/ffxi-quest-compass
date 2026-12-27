@@ -69,6 +69,7 @@ class Window(Adw.ApplicationWindow):
         self.state = load(STATE)
         self.option, self.number, self.place, self.last = None, None, None, None
         self.ports, self.ports_shown = False, None
+        self.destination = None     # (zone, spot) of a route the player asked for
         self.ready = False
         self.running, self.finished = None, None    # the quest under way; the one just finished
         self.set_default_size(self.state.get("width", 480), self.state.get("height", 1000))
@@ -152,9 +153,14 @@ class Window(Adw.ApplicationWindow):
         message = json.loads(value.to_string())
         if message.get("ready"):
             self.ready, self.last, self.ports_shown = True, None, None
-            self.web.evaluate_javascript(f"setLinks({json.dumps(self.guide.links)})", -1, None, None, None, None)
+            routes = {name: [self.guide.destination_label(*to) for to in found] for name, found in self.guide.routes.items()}
+            self.web.evaluate_javascript(f"setLinks({json.dumps(self.guide.links)}, {json.dumps(routes)})", -1, None, None, None, None)
         if "option" in message:
             self.option = str(message["option"])
+        if "destination" in message and self.maps:
+            name, number = message["destination"] or (None, 0)
+            self.destination = self.guide.routes[name][number] if name in self.guide.routes else None
+            self.option, self.number = None, None
         if "ports" in message:
             self.show_ports(bool(message["ports"]))
         if "marks" in message and self.maps:
@@ -167,7 +173,7 @@ class Window(Adw.ApplicationWindow):
                 save(STATE, self.state)
         if "quest" in message and self.maps:
             self.memory()["quest"] = message["quest"] if message["quest"] in self.guide.by_id else None
-            self.running, self.finished = None, None
+            self.running, self.finished, self.destination = None, None, None
             if not self.is_demo:
                 save(STATE, self.state)
         self.tick()
@@ -194,7 +200,7 @@ class Window(Adw.ApplicationWindow):
         """What the game does not keep: finished cutscenes and steps ticked by hand."""
         if character is not None and str(character) != getattr(self, "character", None):
             self.character = str(character)
-            self.running, self.finished = None, None
+            self.running, self.finished, self.destination = None, None, None
         key = "demo" if self.is_demo else getattr(self, "character", "0")
         memory = self.state.setdefault("characters", {}).setdefault(key, {"events": [], "manual": {}})
         if not isinstance(memory["manual"], dict):      # before 2026-12-27 there was one quest
@@ -248,7 +254,7 @@ class Window(Adw.ApplicationWindow):
             if not self.place or place[0] != self.place[0]:
                 self.number = None
             self.place, self.option = place, None
-        view = self.guide.view(position, progress, events, manual, self.option, self.number, memory.get("marks"), quest["id"])
+        view = self.guide.view(position, progress, events, manual, self.option, self.number, memory.get("marks"), quest["id"], self.destination)
         view["picked"] = memory.get("quest") == quest["id"]
         view["finished"] = f"{self.finished['name']} is finished. {self.finished['finished']}" if self.finished else ""
         if self.ports:

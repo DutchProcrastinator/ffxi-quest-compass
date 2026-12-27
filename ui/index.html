@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="style.css"></head><body>
 <p id="notice" role="status" hidden></p>
 <main>
-<section id="todo"><p id="finished" role="status" hidden></p><h1 id="head"></h1><p id="text"></p><p id="bring"></p></section>
+<section id="todo"><p id="finished" role="status" hidden></p><div id="trip" hidden><span>Your own route</span><button id="tripback">Back to the quest</button></div><h1 id="head"></h1><p id="text"></p><p id="bring"></p></section>
 <section id="map">
 <svg id="svg" viewBox="0 0 512 512" role="img">
 <image id="img" width="512" height="512"/>
@@ -27,4 +27,5 @@
 <label class="field">Search<input id="filter" type="search" placeholder="Place or teleporter"></label>
 <div id="groups"></div>
 </section>
+<div id="menu" popover aria-label="What to do with this link"></div>
 <script src="app.js"></script></body></html>

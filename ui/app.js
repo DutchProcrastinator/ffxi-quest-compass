@@ -18,18 +18,42 @@ function make(tag, text, className) {
   return node;
 }
 
-// Names with a BG Wiki page become links. The app opens them in the browser.
-let links = {}, known = null;
-window.setLinks = list => {
+// Names with a BG Wiki page become links. The app opens them in the browser, or shows the way when it knows the place.
+let links = {}, routes = {}, known = null;
+window.setLinks = (list, places) => {
   links = list;
+  routes = places;
   const names = Object.keys(list).sort((a, b) => b.length - a.length).map(n => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   known = new RegExp(`(?<![\\w'])(${names.join("|")})(?!\\w| \\[S\\])`, "g");
 };
 function anchor(text, address) {
   const a = make("a", text);
   a.href = address;
-  a.title = "Open on BG Wiki";
+  if (!Object.hasOwn(routes, text)) {
+    a.title = "Open on BG Wiki";
+    return a;
+  }
+  a.title = "Route or BG Wiki";
+  a.setAttribute("aria-haspopup", "true");
+  a.onclick = event => { event.preventDefault(); openMenu(a, text, address); };
   return a;
+}
+function openMenu(link, name, address) {
+  const menu = $("menu"), wiki = make("a", "Open BG Wiki");
+  wiki.href = address;
+  wiki.onclick = () => menu.hidePopover();
+  menu.replaceChildren(...routes[name].map((label, i) => {
+    const button = make("button", `Route to ${label}`);
+    button.onclick = () => { menu.hidePopover(); send({destination: [name, i]}); document.querySelector("main").scrollTop = 0; };
+    return button;
+  }), wiki);
+  menu.showPopover();
+  // Below the link, or above it when there is no room.
+  const at = link.getClientRects()[0], box = menu.getBoundingClientRect();
+  const top = at.bottom + 4 + box.height > innerHeight - 8 ? at.top - 4 - box.height : at.bottom + 4;
+  menu.style.left = `${Math.max(8, Math.min(at.left, innerWidth - box.width - 8))}px`;
+  menu.style.top = `${Math.max(8, top)}px`;
+  menu.firstChild.focus();
 }
 function linked(text) {
   return known ? text.split(known).map((piece, i) => i % 2 ? anchor(piece, links[piece]) : piece) : [text];
@@ -41,6 +65,7 @@ function write(id, text) {
 function drawText(v) {
   write("head", v.head);
   write("text", v.text);
+  $("trip").hidden = !v.destination;
   part("name", [v.label, v.quest], () => $("name").replaceChildren(`${v.label}: `, anchor(v.quest, v.wiki)));
   $("about").textContent = v.about;
   $("finished").hidden = !v.finished;
@@ -245,6 +270,11 @@ $("floor").onchange = event => send({map: Number(event.target.value)});
 $("pick").onchange = event => send({quest: event.target.value});
 $("tick").onclick = () => send({manual: view.current + 1});
 $("undo").onclick = () => send({manual: 0});
+$("tripback").onclick = () => send({destination: null});
+$("menu").onkeydown = event => {
+  const next = {ArrowDown: "nextElementSibling", ArrowUp: "previousElementSibling"}[event.key];
+  if (next) { event.preventDefault(); document.activeElement[next]?.focus(); }
+};
 $("portsback").onclick = () => send({ports: false});
 $("warp").onchange = event => send({marks: {warp: event.target.value || null}});
 $("filter").oninput = drawPorts;

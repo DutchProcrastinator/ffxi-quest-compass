@@ -40,7 +40,7 @@ NAMES = {               # file names of the zones; the add-on's zone names with 
     80: "Southern_San_dOria_[S]", 81: "East_Ronfaure_[S]", 82: "Jugner_Forest_[S]", 83: "Vunkerl_Inlet_[S]", 84: "Batallia_Downs_[S]",
     85: "La_Vaule_[S]", 87: "Bastok_Markets_[S]", 88: "North_Gustaberg_[S]", 89: "Grauberg_[S]", 90: "Pashhow_Marshlands_[S]",
     91: "Rolanberry_Fields_[S]", 98: "Sauromugue_Champaign_[S]", 104: "Jugner_Forest", 105: "Batallia_Downs", 110: "Rolanberry_Fields",
-    120: "Sauromugue_Champaign", 175: "The_Eldieme_Necropolis_[S]", 230: "Southern_San_dOria", 237: "Metalworks", 244: "Upper_Jeuno"}
+    120: "Sauromugue_Champaign", 137: "Xarcabard_[S]", 175: "The_Eldieme_Necropolis_[S]", 230: "Southern_San_dOria", 237: "Metalworks", 244: "Upper_Jeuno"}
 
 
 def cross(o, a, b):

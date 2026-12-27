@@ -10,7 +10,7 @@ A live quest guide for Final Fantasy XI on Linux, in a window you can dock besid
 - Follows the story in order: missions and Bastok's quests, each when the game allows it. When one is finished it moves on to the next. You can also choose one yourself.
 - Draws a route to the next target. When it is in another zone, it lists the fastest ways there, with time, cost and every step.
 - Only counts on teleporters you have. Most are read from the game: home points, survival guides, waypoints, Cavernous Maws, teleport spells and rings, Unity, warp runes and airship passes. Runic Portals, Campaign Arbiters, outposts and some Unity places are read when you open their menu once. Your own marks under My teleporters count first. When an unmarked one would be much faster, it asks if you have it.
-- Links quests, zones, people and items to their BG Wiki pages, which open in your browser.
+- Links quests, zones, people and items to their BG Wiki pages, which open in your browser. Click a place, or something with a known place, to choose between that page and a route: the ways to get there, then the walk on the map.
 - Adapts to its size: one column when narrow, steps and travel beside the map when wide. It remembers its size.
 
 ## Needs

@@ -94,9 +94,25 @@ class Guide:
         self.quests.sort(key=lambda q: q["order"])
         self.by_id = {q["id"]: q for q in self.quests}
         self.links = links([*names.values(), *(q["name"] for q in self.quests)])
+        self.routes = self.destinations(places["sources"])
 
     def name(self, zone):
         return self.names.get(zone, f"Zone {zone}")
+
+    def destinations(self, sources):
+        """{link name: [(zone, spot name or None)]}: where the player can ask a route to."""
+        out = {self.name(zone): [(zone, None)] for zone in self.ways.by_zone if zone in self.names}
+        for zone, place in self.places.items():
+            for name, spot in place["spots"].items():
+                who = spot["label"].split(",")[0]
+                if who in self.links:
+                    out.setdefault(who, []).append((int(zone), name))
+        for item, spots in sources.items():
+            out[item] = [(zone, name) for zone, name in spots if self.spot(zone, name)]
+        return {name: found for name, found in out.items() if found}
+
+    def destination_label(self, zone, name):
+        return f"{self.spot(zone, name)['label']}, {self.name(zone)}" if name else self.name(zone)
 
     # Progress
 
@@ -220,14 +236,21 @@ class Guide:
 
     # Everything the window needs
 
-    def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None):
-        """quest: id of the quest to show. None follows the story."""
+    def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None, destination=None):
+        """quest: id of the quest to show. None follows the story.
+        destination: (zone, spot name or None) the player asked a route to, instead of the current step's."""
         picked, quest = quest, self.by_id.get(quest) or self.current(progress)
         zone = position.get("zone", 0)
         maps = self.zones.get(zone, [])
         steps = quest["steps"]
         current, done = self.step(quest, progress, events, manual)
         step = steps[current] if current < len(steps) else {}
+        if destination:
+            label = self.destination_label(*destination)
+            there = self.spot(*destination) if destination[1] else None
+            arrived = zone == destination[0] and not there
+            step = {"zone": destination[0], "spot": destination[1], "text": "",
+                    "head": f"You are in {label}" if arrived else f"Go to {there['label']}" if there else f"Go to {label}"}
         goal, spot = self.goal(step, zone, position, progress, marks or {})
         # Here already, or in a zone where the step has its own target.
         here = spot if zone == goal else step.get("from", {}).get(str(zone))
@@ -246,24 +269,27 @@ class Guide:
             if current == 0 and ("mission" in quest or not self.active(quest, progress.get("quests", {}))) else [],
             "quest": quest["name"], "about": quest["about"] + ("" if quest.get("checked", True) else " Not checked in the game yet."), "zone": zone, "zoneName": self.name(zone) if zone else "",
             "maps": len(maps), "map": chosen, "me": me, "target": None, "route": [], "box": None, "travel": None,
-            "current": current, "manual": manual,
+            "current": current, "manual": manual, "destination": label if destination else "",
             "steps": [{"title": s["title"], "note": s["note"],
                        "state": "done" if i in done else "now" if i == current else ""} for i, s in enumerate(steps)],
             "bring": [{"name": b["name"], "count": progress.get("items", {}).get(str(b["item"]), 0)} for b in quest.get("bring", []) if current <= b["until"]],
             "logKnown": self.active(quest, progress.get("quests", {})) is not None,
         }
-        if current == len(steps):
+        if current == len(steps) and not destination:
             return out | {"head": "Quest complete", "text": quest["finished"], "bring": []}
 
         words = step["after"] if "after" in step and step["after"]["event"] in events else step
         out |= {"head": words["head"], "text": words["text"]}
-        if not goal or not zone:
+        if not goal or not zone or destination and arrived:
             return out
         if not here:
             options = self.travel(zone, goal, position, self.spot(goal, spot), progress, marks or {})
             option = next((i for i, o in enumerate(options) if o["id"] == option), 0)
             out["head"] = f"Go to {self.name(goal)}"
-            out["text"] = f"{words['head']} there. " + words["text"] if options else words["text"]
+            if destination:
+                out["text"] = f"Then to {there['label']}." if there else ""
+            else:
+                out["text"] = f"{words['head']} there. " + words["text"] if options else words["text"]
             out["travel"] = {"to": self.name(goal), "chosen": option,
                              "options": [{k: v for k, v in o.items() if k != "target"} for o in options]}
             target = options[option]["target"] if options else None
