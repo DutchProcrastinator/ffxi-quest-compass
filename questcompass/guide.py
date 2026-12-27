@@ -285,7 +285,7 @@ class Guide:
 
     def travel(self, zone, goal, position, spot, progress, marks):
         start = (zone, position.get("x"), position.get("y"))
-        out = []
+        out, warp = [], (self.ways.warp(progress) or ("Warp",))[0]
         for way in self.ways.options(start, (goal, *(spot["world"][:2] if spot else (None, None))), progress, marks):
             lines, target, names, came = [], None, [], None
             for number, (node, kind, point, to) in enumerate(way["legs"]):
@@ -304,7 +304,7 @@ class Guide:
                     sign = "Cavernous Maw"
                     text = f"Cavernous Maw{spot_text} to {self.name(there)}."
                 elif kind in ("spell", WARP):
-                    sign = point["label"] if kind == "spell" else "Warp"
+                    sign = point["label"] if kind == "spell" else warp
                     text = f"{sign} to {self.name(there)}{arrive}."
                 else:
                     sign = self.ways.signs.get(node, KINDS[kind][1])
@@ -433,6 +433,9 @@ class Guide:
                 out["text"] = f"{words['head']} there. {own}".strip() if options else own
             out["travel"] = {"to": self.spot(goal, spot)["label"] if round_trip else self.name(goal), "chosen": option,
                              "options": [{k: v for k, v in o.items() if k != "target"} for o in options]}
+            # A warp that is ready but leads to an unknown place can't be in the list.
+            warp = self.ways.warp(progress) if "warps" in progress and (marks or {}).get(WARP) not in self.ways.arrive else None
+            out["travel"]["warp"] = f"{warp[0]}: ready, but the app doesn't know your home point." if warp else ""
             target = options[option]["target"] if options else None
         if target and chosen == target.get("map", 0):
             goal_at = tuple(target["at"])

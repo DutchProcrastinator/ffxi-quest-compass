@@ -2,6 +2,7 @@
 import heapq
 import json
 import math
+import time
 from itertools import count
 from pathlib import Path
 
@@ -11,6 +12,9 @@ UNSURE = 180                # an unconfirmed teleporter must save this much to b
 HASSLE = 60                 # and each extra teleport this much, or it isn't worth the bother
 RHAPSODY = 2884             # key item: 80% off home points and survival guides
 WARP = "warp"
+# Ways to warp: name, what it costs, and the item. The first one that can be used now is suggested.
+WARP_ITEMS = (("Warp Ring", "Free", "28540"), ("Warp Cudgel", "1 charge", "17040"))
+WARP_SPELL, WARP_JOB, WARP_LEVEL, WARP_SCROLL = 261, "4", 17, "4181"
 KINDS = {
     "home": ("Home Points", "Home Point"), "guide": ("Survival Guides", "Survival Guide"),
     "spell": ("Teleport spells", ""), "maw": ("Cavernous Maws", "Cavernous Maw"),
@@ -194,6 +198,18 @@ class Travel:
             return False
         return True if "key" in p else None     # Retrace: the spell is there, but to which nation?
 
+    def warp(self, progress):
+        """(name, cost) of what can warp this character now, None when nothing can. An older add-on doesn't tell: then just "Warp"."""
+        ready = progress.get("warps")
+        if ready is None:
+            return "Warp", "Spell, ring or scroll"
+        for name, cost, item in WARP_ITEMS:
+            if item in ready and ready[item] <= time.time():
+                return name, cost
+        if WARP_SPELL in progress.get("spells", []) and progress.get("jobs", {}).get(WARP_JOB, 0) >= WARP_LEVEL:
+            return "Warp spell", "MP"
+        return ("Scroll of Instant Warp", "1 scroll") if progress.get("items", {}).get(WARP_SCROLL) else None
+
     def check(self, p):
         """(how to let the app read whether the player has this, how to see it yourself)"""
         kind = "retrace" if p["kind"] == "spell" and "key" not in p else "member" if p["own"] == "unity" else p["kind"]
@@ -309,6 +325,8 @@ class Travel:
     def options(self, start, goal, progress, marks):
         """Different ways to go, the best one first. Each: id, legs, seconds, unsure teleporter or None."""
         owned = self.owned(progress, marks)
+        if not self.warp(progress):         # on cooldown, or nothing to warp with
+            marks = {k: v for k, v in marks.items() if k != WARP}
         rough = (start[0], *(None if v is None else round(v / 15) * 15 for v in start[1:]))
         # Near a wall, a rounded position can lie on the other side.
         apart = tuple(self.reaches(start[0], start[1:], self.nodes[n][1:]) for n in self.by_zone.get(start[0], ()))
@@ -356,6 +374,6 @@ class Travel:
                 more.append(f"{p['cost']} gil, or {p['cost'] * 3} if another nation holds the region")
             else:
                 more.append({"campaign": "Allied Notes", "waypoint": "Kinetic units", "rune": "Kinetic units", "unity": "Unity accolades",
-                             "runic": "Permit or Imperial Standing", "ship": "Fare", "spell": "Spell, ring or scroll", WARP: "Spell, ring or scroll"}.get(kind))
-        words = ([f"{gil:,} gil"] if gil else []) + [m for m in dict.fromkeys(more) if m]
+                             "runic": "Permit or Imperial Standing", "ship": "Fare", "spell": "Spell, ring or scroll", WARP: (self.warp(progress) or ("", ""))[1]}.get(kind))
+        words = ([f"{gil:,} gil"] if gil else []) + [m for m in dict.fromkeys(more) if m and m != "Free"]
         return " + ".join(words) or "Free"

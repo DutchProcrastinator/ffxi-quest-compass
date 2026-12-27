@@ -229,6 +229,12 @@ function drawTravel(v) {
     $("tip").hidePopover();
     const nodes = [make("h3", `Ways to ${t.to}`)];
     if (!t.options.length) nodes.push(make("p", "No route known from here yet."));
+    if (t.warp) {
+      const warp = make("div", undefined, "ask"), set = make("button", "Set it");
+      set.onclick = () => { send({ports: true}); };
+      warp.append(make("span", t.warp), set);
+      nodes.push(warp);
+    }
     t.options.forEach((o, i) => {
       const button = make("button", undefined, "opt");
       button.dataset.option = i;

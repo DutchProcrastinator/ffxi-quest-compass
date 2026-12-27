@@ -3,7 +3,7 @@
 -- License: GPL-3.0-or-later.
 _addon.name = 'QuestCompass'
 _addon.author = 'quest-compass'
-_addon.version = '0.3'
+_addon.version = '0.4'
 _addon.commands = {'questcompass', 'qc'}
 
 local POSITION_DELAY, HEARTBEAT, PROGRESS_DELAY = 0.2, 2, 1
@@ -19,9 +19,11 @@ local MENUS = {
 }
 local ARBITERS = {['80:458'] = true, ['87:458'] = true, ['94:458'] = true}              -- these send it after a choice
 local ARBITER_TELEPORT = 50
-local SPELLS = {81, 82, 83, 120, 121, 122, 123, 124, 139, 241}                          -- teleport, recall, retrace
+local SPELLS = {81, 82, 83, 120, 121, 122, 123, 124, 139, 241, 261}                     -- teleport, recall, retrace, warp
 local RINGS = {[14661] = true, [14662] = true, [14663] = true, [14664] = true, [14665] = true, [14666] = true,
                [15841] = true, [15842] = true, [15843] = true, [26176] = true, [26177] = true, [26178] = true}
+local WARPS = {[28540] = true, [17040] = true}                                           -- Warp Ring, Warp Cudgel
+local GAME_EPOCH = 1009810800                                                           -- 2002-01-01 in Japan: item times count from here
 local WARDROBES = {8, 10, 11, 12, 13, 14, 15, 16}
 
 local folder = windower.addon_path .. 'data/'
@@ -31,6 +33,7 @@ local unity                         -- in a Unity? nil when not known yet
 local menus, menus_of = {}, nil     -- zone:menu -> what it showed, as hex; and of which character
 local asked                         -- the arbiter's menu that is about to answer
 local spells, gear = nil, {}
+local warps = {}                    -- warp item -> when it can be used again, in Unix time
 local last_position, last_progress
 local next_position, next_beat, next_progress, next_belongings = 0, 0, 0, 0
 
@@ -73,17 +76,29 @@ local function save_menu(key, value)
     write('menus-' .. menus_of .. '.txt', table.concat(lines))
 end
 
+-- An enchanted item holds its charges in byte 2 and the time of its next use in bytes 5 to 8.
+local function read_warp(item)
+    local data = item.extdata
+    if not WARPS[item.id] or not data or #data < 8 or data:byte(1) ~= 1 or data:byte(2) == 0 then return end
+    local ready = u16(data, 5) + u16(data, 7) * 65536 + GAME_EPOCH
+    if not warps[item.id] or ready < warps[item.id] then warps[item.id] = ready end
+end
+
 -- Teleport spells, and teleport rings in the wardrobes. The inventory is written whole.
 local function read_belongings()
     local known = windower.ffxi.get_spells()
-    spells, gear = known and {} or nil, {}
+    spells, gear, warps = known and {} or nil, {}, {}
     for _, id in ipairs(known and SPELLS or {}) do
         if known[id] then spells[#spells + 1] = id end
     end
     for _, bag in ipairs(WARDROBES) do
         for _, item in pairs(windower.ffxi.get_items(bag) or {}) do
             if type(item) == 'table' and RINGS[item.id] then gear[#gear + 1] = item.id end
+            if type(item) == 'table' then read_warp(item) end
         end
+    end
+    for _, item in pairs(windower.ffxi.get_items(0) or {}) do
+        if type(item) == 'table' then read_warp(item) end
     end
     table.sort(gear)
 end
@@ -136,7 +151,11 @@ local function progress()
         jobs[#jobs + 1] = ('"%d":%d'):format(player.sub_job_id, player.sub_job_level or 0)
     end
 
-    local more = ''
+    local ready = {}
+    for id, time in pairs(warps) do ready[#ready + 1] = ('"%d":%d'):format(id, time) end
+    table.sort(ready)
+
+    local more = (',"warps":{%s}'):format(table.concat(ready, ','))
     if spells then more = more .. (',"spells":[%s]'):format(table.concat(spells, ',')) end
     if unity ~= nil then more = more .. ',"unity":' .. tostring(unity) end
 
@@ -206,7 +225,7 @@ end)
 
 windower.register_event('logout', function()
     quests, events, teleports, last_progress = {}, {}, '', nil
-    unity, menus, menus_of, asked, spells, gear, next_belongings = nil, {}, nil, nil, nil, {}, 0
+    unity, menus, menus_of, asked, spells, gear, warps, next_belongings = nil, {}, nil, nil, nil, {}, {}, 0
 end)
 
 windower.register_event('prerender', function()

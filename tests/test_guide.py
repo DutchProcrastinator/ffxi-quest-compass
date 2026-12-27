@@ -3,6 +3,7 @@ import json
 import math
 import subprocess
 import sys
+import time
 import unittest
 from pathlib import Path
 
@@ -292,6 +293,27 @@ class GuideTest(unittest.TestCase):
     def test_warp(self):
         ways = self.guide.travel(102, 87, {"x": 0, "y": 0}, None, {"key_items": []}, {"warp": "home-69"})
         self.assertEqual(ways[0]["name"], "Warp")
+
+    def test_warp_ready(self):
+        def names(**state):
+            return [(w["name"], w["cost"]) for w in self.guide.travel(102, 87, {"x": 0, "y": 0}, None, {"key_items": [], "warps": {}} | state, {"warp": "home-69"})]
+        now = time.time()
+        self.assertEqual(names(warps={"28540": now - 1})[0], ("Warp Ring", "Free"))
+        # On cooldown, or nothing to warp with: not offered. The same place again right after it is ready does offer it.
+        for state in ({"warps": {"28540": now + 300}}, {}, {"spells": [261], "jobs": {"4": 16}}):
+            self.assertFalse(any("Warp" in n for n, _ in names(**state)), state)
+        self.assertEqual(names(warps={"28540": now - 1})[0][0], "Warp Ring")
+        self.assertEqual(names(warps={"28540": now + 300, "17040": now - 1})[0], ("Warp Cudgel", "1 charge"))
+        self.assertEqual(names(warps={"28540": now + 300}, spells=[261], jobs={"4": 17})[0], ("Warp spell", "MP"))
+        self.assertEqual(names(items={"4181": 1})[0], ("Scroll of Instant Warp", "1 scroll"))
+
+    def test_warp_without_home_point(self):
+        def hint(state, marks=None):
+            return self.guide.view({"zone": 88, "x": 0, "y": 0}, progress([918]) | state, quest=VALOR, destination=(82, None), marks=marks)["travel"]["warp"]
+        self.assertIn("Warp Ring: ready", hint({"warps": {"28540": 0}}))
+        self.assertEqual(hint({"warps": {"28540": 0}}, {"warp": "home-69"}), "")
+        self.assertEqual(hint({"warps": {"28540": time.time() + 300}}), "")
+        self.assertEqual(hint({}), "")
 
     def test_claims(self):
         def names(zone, state, marks=None):

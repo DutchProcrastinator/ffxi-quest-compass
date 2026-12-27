@@ -3,6 +3,9 @@ local handlers, now = {}, 100
 local folder = os.getenv('QC_TMP') .. '/'
 os.clock = function() return now end
 local inventory = {{id = 2521, count = 1}, {id = 0, count = 0}, {id = 2521, count = 2}, max = 80}
+-- A Warp Ring that is ready again 600 seconds after 2002-01-01 in Japan, and a cudgel without charges.
+local ring = {id = 28540, count = 1, extdata = '\1\1\0\64\88\2\0\0' .. ('\0'):rep(16)}
+local cudgel = {id = 17040, count = 1, extdata = '\1\0\0\64' .. ('\0'):rep(20)}
 local logged_in = true
 windower = {
     addon_path = folder, dir_exists = function() return true end, create_dir = function() end,
@@ -14,7 +17,7 @@ windower = {
         get_player = function() return logged_in and {id = 7, main_job_id = 3, main_job_level = 99, sub_job_id = 4, sub_job_level = 49} or nil end,
         get_spells = function() return {[122] = true, [123] = false, [1] = true} end,
         get_key_items = function() return {919, 5} end,
-        get_items = function(bag) return bag == 0 and inventory or bag == 10 and {{id = 26177, count = 1}, {id = 500, count = 1}} or nil end,
+        get_items = function(bag) return bag == 0 and inventory or bag == 10 and {{id = 26177, count = 1}, {id = 500, count = 1}, ring, cudgel} or nil end,
     },
 }
 _addon = {}
@@ -42,7 +45,7 @@ handlers['incoming chunk'](0x061, ('\0'):rep(88) .. '\38' .. ('\0'):rep(20))
 handlers.prerender()
 same(read('position.json'), '{"logged_in":true,"zone":87,"x":-80.00,"y":-125.30,"z":-4.00,"facing":1.500}')
 same(read('progress.json'), '{"character":7,"key_items":[5,919],"items":{"2521":3},"quests":{"136":"0010' .. ('00'):rep(30) .. '"},"events":["88:3"],"teleports":"03' .. ('00'):rep(63)
-    .. '","menus":{"50:101":"01' .. ('00'):rep(31) .. '","87:458":"05' .. ('00'):rep(31) .. '"},"jobs":{"3":99,"4":49},"gear":[26177],"spells":[122],"unity":true}')
+    .. '","menus":{"50:101":"01' .. ('00'):rep(31) .. '","87:458":"05' .. ('00'):rep(31) .. '"},"jobs":{"3":99,"4":49},"gear":[26177],"warps":{"28540":1009811400},"spells":[122],"unity":true}')
 logged_in = false; now = 110
 handlers.logout(); handlers.prerender()
 same(read('position.json'), '{"logged_in":false,"zone":87}')
