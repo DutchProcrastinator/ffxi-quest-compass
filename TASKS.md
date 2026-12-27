@@ -29,10 +29,16 @@
 
 - Look at the sidebar (the owner): are the expansions and the two icons where you want them, and is the slim bar worth its 56 pixels in a narrow, docked window?
 - For later, asked by the owner: a search field in the sidebar that completes what you type, for zones, monsters, people and more. The names that already have a route or a spawn map are in `Guide.routes` and `Guide.spawns`.
-- Offer the add-on to Windower's own collection (waiting for the owner's go-ahead; nothing was sent). It needs: BSD 3-clause licence text at the top of the Lua file instead of GPL-3.0, a `readme.md`, an entry in `addons/addons.xml`, a pull request to `dev` of `Windower/Lua`. They want add-ons small and clean, and maintain them after accepting. Rules: https://github.com/Windower/Lua/wiki/Writing-Addons
 
 ## Active Bugs / Blockers
 - None known.
+
+## Final Task
+Only when nothing is left above: no open steps, tests in the game included, and no known bugs (asked by the owner).
+- Offer the add-on to Windower's own collection, so players can switch it on in the launcher. Prepare the files, then ask the owner before opening the pull request.
+  - The owner must agree to the BSD 3-clause licence for `questcompass.lua`; its text goes at the top of that file instead of GPL-3.0. The rest of the app stays GPL.
+  - Add a `readme.md` to the add-on's folder and an entry in `addons/addons.xml` (name, author, description, bug tracker), with no personal details.
+  - Pull request to the `dev` branch of `Windower/Lua`. They want add-ons small and clean, and maintain them after accepting. Rules: https://github.com/Windower/Lua/wiki/Writing-Addons
 
 ## Recently Completed
 - [2026-12-27] The app icon shows in the app menu, also when an old icon cache used to hide it. GTK finds it; not looked at in the desktop itself.
