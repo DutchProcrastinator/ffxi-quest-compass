@@ -38,6 +38,7 @@
 - [2026-12-27] First start in the app instead of `install.sh`: finds the game, copies or updates the add-on, adds the menu entry, shows how to load it. Clicked through in a hidden window with a stand-in for Windower, not in the game.
 - [2026-12-27] Rhapsodies of Vana'diel, missions 1-1 to 2-40, 58 files written by Gemini Neon Low and read through, and routes through the portals to Escha and Reisenjima. Not checked in the game.
 - [2026-12-27] A sidebar to choose the expansion, with icons for the teleports route and My teleporters. Looked at in demo mode at 330, 900, 1250 and 1500 pixels.
+- [2026-12-27] The teleports route no longer stays on "Planning the route…" when the last place was never saved: it starts at any home point or survival guide, and plans again after a login. Tested in a hidden window with the real game files, logged out; the login was made up.
 - [2026-12-27] The fastest missing teleports route can be planned after logging out, from the character's last place. Tested in a hidden window with made-up game files, not in the game.
 - [2026-12-27] A download for users: every push is tested and packed on GitHub, and a push to `main` replaces the package in the `latest` release.
 - [2026-12-27] The fastest missing teleports route, with a choice of kinds and stops to skip. Looked at in demo mode at 330, 480 and 1500 pixels. Not checked in the game.

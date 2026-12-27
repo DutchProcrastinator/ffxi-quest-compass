@@ -402,7 +402,7 @@ window.showTour = t => {
   });
   const chosen = t.kinds.filter(k => k.on), unread = chosen.some(k => k.unknown);
   $("toursum").textContent = !chosen.length ? "Choose at least one kind." : t.busy ? "Planning the route…"
-    : t.rows.length ? `${t.rows.length} ${t.rows.length > 1 ? "stops" : "stop"}, about ${t.total} of travel.`
+    : t.rows.length ? `${t.rows.length} ${t.rows.length > 1 ? "stops" : "stop"}, about ${t.total} of travel.${t.anywhere ? " Your last place isn't known yet, so this starts at any home point or survival guide. Once you log in, it plans again from where you are." : ""}`
     : t.lost.length || t.skipped.length ? "No stops left with a known way." : unread ? "Nothing known to be missing yet. Change zones once, so the game sends your teleporters." : "You have all of these.";
   $("tourstart").textContent = t.on ? "Stop this route" : "Start";
   $("tourstart").disabled = !t.on && !t.rows.length;

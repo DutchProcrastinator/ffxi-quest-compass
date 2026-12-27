@@ -72,6 +72,14 @@ class CollectTest(unittest.TestCase):
         self.assertTrue(all(seconds < NEVER for _, seconds in rows))
         self.assertEqual(len(rows), 3)
 
+    def test_without_a_place(self):
+        """Logged out, and never seen where: it starts at any home point or survival guide the player has."""
+        names = ["home-0", "home-1", "guide-0"]
+        state = having(self.bits(*names))
+        rows, lost = self.collector.plan(None, self.collector.missing(DEFAULT, state, {}), state, {})
+        self.assertEqual((sorted(p["id"] for p, _ in rows), lost), (sorted(names), []))
+        self.assertTrue(all(0 <= seconds < 3600 for _, seconds in rows))
+
     def test_close_to_the_best_order(self):
         pick, mine, best = random.Random(1), 0, 0
         for _ in range(12):

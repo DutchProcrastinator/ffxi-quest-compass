@@ -337,9 +337,9 @@ class Window(Adw.ApplicationWindow):
         missing = guide.collector.missing(CLAIM, progress, marks)
         stops = [p for p in missing if p["kind"] in choice["kinds"] and p["id"] not in choice["skip"]]
         have = frozenset(name for name, (state, _) in guide.ways.owned(progress, marks).items() if state)
-        key = getattr(self, "character", None), frozenset(p["id"] for p in stops), have
         start = self.start(position)
-        if key != self.tour_key and start:
+        key = getattr(self, "character", None), frozenset(p["id"] for p in stops), have, start is None      # a place that becomes known: plan again
+        if key != self.tour_key:
             if self.tour_key and self.tour_key[0] == key[0] and self.tour_plan:
                 self.tour_plan = tuple([r for r in part if (r[0] if isinstance(r, tuple) else r)["id"] in key[1]] for part in self.tour_plan)
             else:
@@ -453,7 +453,7 @@ class Window(Adw.ApplicationWindow):
         view["tour"] = stop and stop | {"aside": bool(self.destination)}
         if self.page:
             if self.page == "tour":
-                listing = self.guide.tour_page(choice, missing, self.tour_plan, progress, marks)
+                listing = self.guide.tour_page(choice, missing, self.tour_plan, progress, marks) | {"anywhere": self.start(position) is None}
             else:
                 listing = self.guide.ways.listing(progress, marks)
                 listing["read"] = bool(progress.get("teleports"))

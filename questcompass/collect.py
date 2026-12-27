@@ -32,13 +32,14 @@ class Collector:
         return held is not None and GEOMAGNETRON not in held
 
     def plan(self, start, stops, progress, marks):
-        """([(teleporter, seconds from the stop before)], [teleporters without a known way]). start: (zone, x, north), x None when unknown."""
+        """([(teleporter, seconds from the stop before)], [teleporters without a known way]). start: (zone, x, north), x None when unknown; or None when even the zone is."""
         order, lost = self.prepare(start, stops, progress, marks).best()
         return [(stops[i], seconds) for i, seconds in order], [stops[i] for i in lost]
 
     def prepare(self, start, stops, progress, marks):
-        """The travel times between the stops, as an Order that can be solved on another thread."""
+        """The travel times between the stops, as an Order that can be solved on another thread. Without a start it begins at any home point or survival guide."""
         ways, owned = self.ways, self.ways.owned(progress, marks)
+        anywhere, start = start is None, start or (None, None, None)
         have, links = (lambda p: owned[p["own"]][0] is True), {}
         nodes = [ways.nodes.index((p["zone"], *p["at"])) for p in stops]
         last = [{node: seconds for node in ways.by_zone[p["zone"]] if (seconds := ways.seconds(p["zone"], ways.nodes[node][1:], tuple(p["at"]))) is not None} for p in stops]
@@ -47,6 +48,8 @@ class Collector:
                     for node in ways.by_zone[p["zone"]]] for p, way in zip(stops, last)]
         near = {node: seconds for node in ways.by_zone.get(start[0], ()) if (seconds := ways.seconds(start[0], start[1:], ways.nodes[node][1:])) is not None}
         first = [(walk + more, to) for node, walk in near.items() for to, more in self._leave(node, have)]
+        if anywhere:
+            first += [(0, self.hubs[kind]) for kind in DEFAULT if kind in self.hubs]
         # Spells and Warp only count for the way to the first stop: later they may be used up or on cooldown.
         first += [(CAST, ways.arrive[p["id"]]) for p in ways.by_kind["spell"] if have(p)]
         if marks.get(WARP) in ways.arrive and ways.warp(progress):
