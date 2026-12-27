@@ -16,6 +16,7 @@ from . import demo   # noqa: E402
 from .gamemaps import ADDON_DATA, GameMaps   # noqa: E402
 from .guide import Guide   # noqa: E402
 from .travel import WARP   # noqa: E402
+from .wiki import BASE   # noqa: E402
 
 APP_ID = "io.github.quest_compass.QuestCompass"
 ROOT = Path(__file__).resolve().parent.parent
@@ -142,6 +143,8 @@ class Window(Adw.ApplicationWindow):
             uri = decision.get_navigation_action().get_request().get_uri()
             if not uri.startswith("compass://app/"):
                 decision.ignore()
+                if uri.startswith(BASE):
+                    Gtk.UriLauncher(uri=uri).launch(self, None, None)
                 return True
         return False
 
@@ -149,6 +152,7 @@ class Window(Adw.ApplicationWindow):
         message = json.loads(value.to_string())
         if message.get("ready"):
             self.ready, self.last, self.ports_shown = True, None, None
+            self.web.evaluate_javascript(f"setLinks({json.dumps(self.guide.links)})", -1, None, None, None, None)
         if "option" in message:
             self.option = str(message["option"])
         if "ports" in message:

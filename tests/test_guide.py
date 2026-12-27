@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from questcompass import demo, gamemaps, guide   # noqa: E402
+from questcompass import demo, gamemaps, guide, wiki   # noqa: E402
 
 ZONES = {87: [(0, .8, -424, -208, 156)], 88: [(0, .2, -248, -328, 157)], 83: [(0, .2, -264, -264, 152)],
          89: [(0, .2, -224, -288, 158)], 105: [(0, .2, 0, 0, 1), (1, .4, 0, 0, 2)]}
@@ -53,6 +53,13 @@ class GuideTest(unittest.TestCase):
         self.assertEqual(self.step(claw=1), 2)
         self.assertEqual(self.step([918], claw=1), 1)
 
+    def test_wiki_links(self):
+        self.assertEqual(self.guide.links["Bastok Markets [S]"], wiki.BASE + "Bastok_Markets_(S)")
+        self.assertEqual(wiki.url("Better Part of Valor"), wiki.BASE + "Better_Part_of_Valor")
+        for quest in self.guide.quests:
+            for item in quest.get("bring", []):
+                self.assertIn(item["name"], self.guide.links)
+
     def test_manual(self):
         self.assertEqual(self.step(manual=3), 3)
         self.assertEqual(self.step(claw=1, manual=3), 4)
@@ -69,21 +76,54 @@ class GuideTest(unittest.TestCase):
         for zone, x, y, cell in ((87, -80, -125.3, "K-10"), (88, -228.7, 426, "F-8"), (83, 207, 315.5, "J-6")):
             self.assertEqual(gamemaps.cell_name(*gamemaps.to_map(ZONES[zone][0], x, y)), cell)
 
-    def test_route_follows_roads(self):
-        place = self.guide.places["87"]
-        goal = place["spots"]["engelhart"]["at"]
-        path = guide.route(place["roads"], (650 * guide.PIXEL, 330 * guide.PIXEL), goal)
-        self.assertEqual(path[-1], goal)
-        length = sum(math.dist(a, b) for a, b in zip(path, path[1:]))
-        self.assertGreater(length, 1.3 * math.dist(path[0], goal))
-        self.assertEqual(guide.route([], (1, 1), (5, 5)), [(1, 1), (5, 5)])
+    def test_route(self):
+        def way(roads, start, goal, drops=()):
+            return guide.Roads(roads, drops).route(start, goal)
+        hill = [[(0, 0, 0), (0, 100, 0), (100, 100, 0), (100, 0, 0)]]
+        self.assertEqual(way(hill, (5, 50, 0), (105, 50, 0)), [(5, 50, 0), (0, 50, 0), (0, 100, 0), (100, 100, 0), (100, 50, 0), (105, 50, 0)])
+        self.assertEqual(way([], (1, 1), (5, 5)), [(1, 1), (5, 5)])
+        self.assertEqual(way(hill, (40, 10, 0), (60, 10, 0)), [(40, 10, 0), (60, 10, 0)])       # nearer than any line
+        self.assertEqual(way(hill, (5, 20), (5, 80))[1:-1], [(0, 20, 0), (0, 80, 0)])           # no height known, same line
+        # The height picks the floor, and a drop goes one way.
+        floors, hole = [[(0, 0, 0), (100, 0, 0)], [(0, 0, -30), (100, 0, -30)]], [((100, 0, -30), (100, 0, 0))]
+        self.assertEqual(way(floors, (0, 1, -30), (0, 1, 0), hole)[1:-1], [(0, 0, -30), (100, 0, -30), (100, 0, 0), (0, 0, 0)])
+        self.assertEqual(way(floors, (0, 1, 0), (50, 1, -30), hole), [(0, 1, 0), (50, 1, -30)])
 
     def test_every_spot_has_a_route(self):
-        for zone, place in self.guide.places.items():
+        """From every exit or teleporter of the zone, and between spots: over the lines, which end near the spot."""
+        for zone, place in self.raw["zones"].items():
+            roads = self.guide.roads[int(zone)]
             for name, spot in place["spots"].items():
-                if "world" in spot:      # no road traced to it
-                    continue
-                self.assertIn(spot["at"], [p for road in place["roads"] for p in road], f"{zone} {name}")
+                goal = tuple(spot["world"])
+                far, end, *_ = roads.nearest(goal)
+                self.assertLess(math.dist(goal[:2], end[:2]), 12, f"{zone} {name}")
+                starts = [tuple(s["world"]) for s in place["spots"].values() if math.dist(s["world"][:2], goal[:2]) > 40]
+                starts += [n[1:] for n in self.guide.ways.nodes if n[0] == int(zone) and math.dist(n[1:], goal[:2]) > 40]
+                self.assertTrue(starts, f"{zone} {name}")
+                self.assertTrue(any(len(roads.route(start, goal)) > 2 for start in starts), f"{zone} {name}")
+
+    def test_known_routes(self):
+        def length(zone, start, goal):
+            path = self.guide.roads[zone].route(start, goal)
+            return sum(math.dist(a[:2], b[:2]) for a, b in zip(path, path[1:])) / math.dist(start[:2], goal[:2])
+        spots = {int(z): {n: tuple(s["world"]) for n, s in p["spots"].items()} for z, p in self.raw["zones"].items()}
+        gustaberg = spots[88]
+        for name in ("gebhardt", "roderich", "barricade", "monument", "adit"):
+            path = self.guide.roads[88].route(gustaberg["bastok"], gustaberg[name])
+            self.assertGreater(len(path), 4, name)
+        self.assertGreater(length(88, gustaberg["gebhardt"], gustaberg["monument"]), 2)     # round and up Zegham Hill
+        self.assertGreater(length(87, spots[87]["bridge"], spots[87]["engelhart"]), 1.3)
+        # Through the hole in the southern room, and not back up.
+        entrance, sarcophagus = (420, -122, -55.8), spots[175]["sarcophagus"]
+        path = self.guide.roads[175].route(entrance, sarcophagus)
+        self.assertTrue(any(math.dist(a[:2], (180, -100)) < 12 and a[2] < -25 and b[2] > -5 for a, b in zip(path, path[1:])))
+        self.assertEqual(len(self.guide.roads[175].route(sarcophagus, entrance)), 2)
+
+    def test_view_draws_the_route(self):
+        state = progress([918])
+        view = self.guide.view({"zone": 88, "x": 380.1, "y": 144.1, "z": 0.7}, state, quest=VALOR)
+        self.assertEqual(view["route"][0], view["me"]["at"])
+        self.assertTrue(all(0 <= v <= 512 for p in view["route"] for v in p))
 
     def test_travel(self):
         def ways(zone, goal, state, marks=None, x=0, y=0):

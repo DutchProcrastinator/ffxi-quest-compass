@@ -32,7 +32,7 @@ def states(zones, speed=9):
             for i in range(count):
                 x, y = (a[k] + (b[k] - a[k]) * i / count for k in (0, 1))
                 yield {"logged_in": True, "zone": zone, "x": (x * 512 / 1400 + dx) / scale, "y": -(y * 512 / 1400 + dy) / scale,
-                       "z": 0, "facing": math.atan2(b[1] - a[1], b[0] - a[0])}, progress
+                       "facing": math.atan2(b[1] - a[1], b[0] - a[0])}, progress
         for _ in range(15):
             yield {"logged_in": True, "zone": zone, "x": (b[0] * 512 / 1400 + dx) / scale, "y": -(b[1] * 512 / 1400 + dy) / scale,
-                   "z": 0, "facing": 0}, progress
+                   "facing": 0}, progress

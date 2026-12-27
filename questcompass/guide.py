@@ -6,8 +6,7 @@ from pathlib import Path
 
 from .gamemaps import cell_name, to_map
 from .travel import KINDS, UNSURE, WARP, Travel
-
-PIXEL = 512 / 1400      # places.json uses maps of 1400x1400
+from .wiki import links, url
 
 
 def has_bit(quests, log, bit):
@@ -22,43 +21,58 @@ def current_mission(quests, log):
     return None if flags is None else int.from_bytes(bytes.fromhex(flags)[24:28], "little")
 
 
-def route(roads, start, goal):
-    """Shortest way over the traced roads, entered at the point nearest to start."""
-    edges, best = {}, None
+class Roads:
+    """Walkable lines of one zone, as [x, north, height] in the game. drops: lines that go one way."""
+    def __init__(self, roads=(), drops=()):
+        self.edges, self.segments = {}, []
+        for road in roads:
+            road = [tuple(p) for p in road]
+            for a, b in zip(road, road[1:]):
+                self.segments.append((a, b))
+                self.edges.setdefault(a, {})[b] = self.edges.setdefault(b, {})[a] = math.dist(a, b)
+        for a, b in drops:
+            self.edges.setdefault(tuple(a), {})[tuple(b)] = math.dist(a, b)
 
-    def link(a, b):
-        edges.setdefault(a, {})[b] = edges.setdefault(b, {})[a] = math.dist(a, b)
+    def nearest(self, point):
+        """(distance, position on the line, its two ends). Height counts when the point has one: it tells floors apart."""
+        size, best = len(point), (math.inf, None, None, None)
+        for a, b in self.segments:
+            length = sum((q - p) ** 2 for p, q in zip(a[:size], b))
+            t = sum((v - p) * (q - p) for v, p, q in zip(point, a, b)) / length if length else 0
+            near = tuple(p + (q - p) * min(1, max(0, t)) for p, q in zip(a, b))
+            far = math.dist(point, near[:size])
+            if far < best[0]:
+                best = far, near, a, b
+        return best
 
-    for road in roads:
-        for a, b in zip(road, road[1:]):
-            link(a, b)
-            length = math.dist(a, b) ** 2
-            t = ((start[0] - a[0]) * (b[0] - a[0]) + (start[1] - a[1]) * (b[1] - a[1])) / length if length else 0
-            t = min(1, max(0, t))
-            near = (a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]))
-            if best is None or math.dist(start, near) < best[0]:
-                best = math.dist(start, near), near, a, b
-    if not best or goal not in edges or math.dist(start, goal) <= best[0]:
-        return [start, goal]
-    _, near, a, b = best
-    if near not in (a, b):
-        link(near, a)
-        link(near, b)
-    queue, done = [(0, near, None)], {}
-    while queue:
-        cost, point, previous = heapq.heappop(queue)
-        if point in done:
-            continue
-        done[point] = previous
-        if point == goal:
-            path = [goal]
-            while done[path[-1]] is not None:
-                path.append(done[path[-1]])
-            return [start] + path[::-1]
-        for other, length in edges[point].items():
-            if other not in done:
-                heapq.heappush(queue, (cost + length, other, point))
-    return [start, goal]
+    def route(self, start, goal):
+        """Shortest way over the lines, entered and left at the nearest points. Straight when there is none."""
+        straight = [start, goal]
+        if not self.segments:
+            return straight
+        (far, enter, a, b), (rest, leave, c, d) = self.nearest(start), self.nearest(goal)
+        if math.dist(start[:len(goal)], goal[:len(start)]) <= far + rest:
+            return straight
+        extra = {enter: {a: math.dist(enter, a), b: math.dist(enter, b)}}
+        for end in (c, d):
+            extra.setdefault(end, {})[leave] = math.dist(end, leave)
+        if (a, b) == (c, d):
+            extra[enter][leave] = math.dist(enter, leave)
+        queue, done = [(0, enter, None)], {}
+        while queue:
+            cost, point, previous = heapq.heappop(queue)
+            if point in done:
+                continue
+            done[point] = previous
+            if point == leave:
+                path = [leave]
+                while done[path[-1]] is not None:
+                    path.append(done[path[-1]])
+                return [start, *path[::-1], goal]
+            for other, length in [*self.edges.get(point, {}).items(), *extra.get(point, {}).items()]:
+                if other not in done:
+                    heapq.heappush(queue, (cost + length, other, point))
+        return straight
 
 
 class Guide:
@@ -68,18 +82,18 @@ class Guide:
         self.places, self.hints = places["zones"], places["hints"]
         self.ways = Travel(folder, names, places["avoid"])
         for zone, place in self.places.items():
-            place["roads"] = [[(x * PIXEL, y * PIXEL) for x, y in road] for road in place.get("roads", [])]
             for name, spot in list(place["spots"].items()):
-                if "at" in spot:
-                    spot["at"] = tuple(v * PIXEL for v in spot["at"])
-                elif len(zones.get(int(zone), [])) > spot.get("map", 0):
-                    spot["at"] = to_map(zones[int(zone)][spot.get("map", 0)], *spot["world"])
+                if len(zones.get(int(zone), [])) > spot.get("map", 0):
+                    spot["at"] = to_map(zones[int(zone)][spot.get("map", 0)], *spot["world"][:2])
                 else:
                     del place["spots"][name]
+        roads = json.loads((Path(folder) / "roads.json").read_text(encoding="utf8"))["zones"]
+        self.roads = {int(zone): Roads(**lines) for zone, lines in roads.items()}
         files = sorted(Path(folder).glob("*.json"))
-        self.quests = [json.loads(f.read_text(encoding="utf8")) | {"id": f.stem} for f in files if f.name not in ("places.json", "travel.json")]
+        self.quests = [json.loads(f.read_text(encoding="utf8")) | {"id": f.stem} for f in files if f.name not in ("places.json", "roads.json", "travel.json")]
         self.quests.sort(key=lambda q: q["order"])
         self.by_id = {q["id"]: q for q in self.quests}
+        self.links = links([*names.values(), *(q["name"] for q in self.quests)])
 
     def name(self, zone):
         return self.names.get(zone, f"Zone {zone}")
@@ -142,26 +156,15 @@ class Guide:
         maps = self.zones.get(zone, [])
         return cell_name(*to_map(maps[0], *at)) if len(maps) == 1 else ""
 
-    def world(self, zone, spot):
-        """World position of a spot on its map, the zone's first unless the spot says otherwise."""
-        if not spot or not self.zones.get(zone):
-            return None, None
-        _, scale, dx, dy, _ = self.zones[zone][spot.get("map", 0)]
-        return (spot["at"][0] + dx) / scale, -(spot["at"][1] + dy) / scale
-
     def spot_at(self, zone, node, label):
-        """A place on the map to walk to. Uses the traced spot when there is one, so the roads reach it."""
-        if not self.cell(zone, self.ways.nodes[node][1:]):
-            return None
-        at = to_map(self.zones[zone][0], *self.ways.nodes[node][1:])
-        spots = self.places.get(str(zone), {}).get("spots", {}).values()
-        near = min((s["at"] for s in spots), key=lambda s: math.dist(s, at), default=at)
-        return {"at": near if math.dist(near, at) < 14 else at, "label": label}
+        """A place on the map to walk to."""
+        at = self.ways.nodes[node][1:]
+        return {"at": to_map(self.zones[zone][0], *at), "world": at, "label": label} if self.cell(zone, at) else None
 
     def travel(self, zone, goal, position, spot, progress, marks):
         start = (zone, position.get("x"), position.get("y"))
         out = []
-        for way in self.ways.options(start, (goal, *self.world(goal, spot)), progress, marks):
+        for way in self.ways.options(start, (goal, *(spot["world"][:2] if spot else (None, None))), progress, marks):
             lines, target, names = [], None, []
             for number, (node, kind, point, to) in enumerate(way["legs"]):
                 here, there = zone if node == "start" else self.ways.nodes[node][0], self.ways.nodes[to][0]
@@ -210,7 +213,8 @@ class Guide:
         start = (zone, position.get("x"), position.get("y"))
 
         def seconds(place):
-            ways = self.ways.options(start, (place[0], *self.world(place[0], self.spot(*place))), progress, marks)
+            spot = self.spot(*place)
+            ways = self.ways.options(start, (place[0], *(spot["world"][:2] if spot else (None, None))), progress, marks)
             return ways[0]["seconds"] + (UNSURE if ways[0]["unsure"] else 0) if ways else math.inf
         return next((p for p in places if p[0] == zone), None) or min(places, key=seconds)
 
@@ -236,7 +240,7 @@ class Guide:
             me = {"at": (px, py), "turn": math.degrees(position.get("facing", 0)) + 90, "cell": cell_name(px, py)}
 
         out = {
-            "id": quest["id"], "picked": picked in self.by_id, "label": quest["label"],
+            "id": quest["id"], "picked": picked in self.by_id, "label": quest["label"], "wiki": url(quest["name"]),
             "list": [{"id": q["id"], "name": f"{q['label']}: {q['name']}", "done": self.completed(q, progress)} for q in self.quests],
             "needs": [self.by_id[r]["name"] for r in quest.get("requires", []) if not self.passed(self.by_id[r], progress)]
             if current == 0 and ("mission" in quest or not self.active(quest, progress.get("quests", {}))) else [],
@@ -269,5 +273,7 @@ class Guide:
             out["target"] = {"at": goal_at, "label": target["label"]}
             out["box"] = (16 + column * 32, 16 + row * 32)
             if me:
-                out["route"] = route(self.places.get(str(zone), {}).get("roads", []), me["at"], goal_at)
+                here = tuple(position[k] for k in "xyz" if k in position)
+                way = self.roads.get(zone, Roads()).route(here, tuple(target["world"]))
+                out["route"] = [to_map(entry, *point[:2]) for point in way]
         return out

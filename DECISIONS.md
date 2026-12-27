@@ -6,7 +6,7 @@
 - [2026-12-27] Positions come from the map table in `FFXiMain.dll`, found by a pattern and not a fixed address — covers 231 zones and should survive game updates. Checked against three known character positions.
 - [2026-12-27] Map images are read from the player's own game and overlays — they can't be distributed.
 - [2026-12-27] A cutscene counts as finished when the game answers it, not when it starts — a cancelled one would tick a step too early.
-- [2026-12-27] Routes follow roads traced by hand per zone — the game has no path data that the app can use.
+- [2026-12-27] (replaced, see Routes come from navigation meshes) Routes follow roads traced by hand per zone — the game has no path data that the app can use.
 - [2026-12-27] Public repository with GPL-3.0 — the owner's default.
 - [2026-12-27] Teleporters and zone lines come from LandSandBoat through a script — BG Wiki refuses automated reading, and the server data has coordinates, so the fastest way can be computed instead of written per zone.
 - [2026-12-27] A teleporter is had, not had or unknown; the player's mark wins over the game — asked by the owner. Unknown ones are asked about only when they would be much faster.
@@ -15,3 +15,7 @@
 - [2026-12-27] The app follows one story order of missions and quests and moves on by itself; a choice by the player holds until that one is finished — no clicking while playing.
 - [2026-12-27] A later quest that is under way proves the earlier ones, a mission does not — a mission becomes current before the quests it waits for are done.
 - [2026-12-27] Cutscenes that play on entering a zone send the player to the zone before it — arriving by teleporter doesn't start them.
+- [2026-12-27] Steps stay in own words, with links to BG Wiki that open in the browser — the owner wanted the wiki's exact text and links; copying the text into a public repository is not ours to do, and the links lead to it.
+- [2026-12-27] Routes come from navigation meshes — LandSandBoat's meshes match the maps, know heights and cover every zone. `tools/build_roads.py` turns them into a small network of lines per zone.
+- [2026-12-27] The meshes stay out of the repository, only the computed lines are in it — 610 MB, and their licence file is GPL-2.0 without saying "or later".
+- [2026-12-27] Ledges you can only drop off are left out of the routes; the few that are needed, and lifts, are listed by hand in the tool (`JOINS`) — a wrong drop costs the player more than a detour.

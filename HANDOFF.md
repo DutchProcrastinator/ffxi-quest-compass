@@ -5,11 +5,17 @@ Written 2026-12-27.
 
 **Goal:** a live quest guide the owner docks beside the game. Now: test it live with the first missions and quests of Wings of the Goddess.
 
-**Done:** window, autoload, travel, and now missions 1 to 10 and Bastok's first seven quests (the owner asked for six; mission 8 needs the seventh). The app follows them in story order or shows the one chosen. Tested with simulated data only. The add-on did not change (0.2).
+**Done:** window, autoload, travel, and now missions 1 to 10 and Bastok's first seven quests (the owner asked for six; mission 8 needs the seventh). The app follows them in story order or shows the one chosen. Pushed in cc4e0ee. After that: links to BG Wiki, and walking routes from navigation meshes. All 25 tests pass, and the window was looked at in demo mode at 330, 480 and 1500 pixels wide; live mode was not run again after this change. One later style fix (a wider Show list) was not looked at. The add-on did not change (0.2), so the owner only restarts the app.
 
-**In progress:** nothing. The owner is still making upscaled maps in another project and will say when they are done.
+**In progress:** nothing. `quests/roads.json` is computed from GPL-2.0 meshes; how that licence applies to it is not certain, and the owner chose to publish it. The owner is still making upscaled maps in another project and will say when they are done.
 
-**Next step:** the owner tests in-game, see `TASKS.md`, steps 1 to 3.
+**Next step:** the owner tests in-game, see `TASKS.md`, steps 1 to 3 and 6. Ask what they saw: the right quest after a zone change, steps ticking off, moving on when one is finished. Fix wrong event numbers in `quests/*.json`; progress logic is in `questcompass/guide.py`, following the story in `questcompass/app.py` (`follow`).
+
+**Not certain in the quest data:**
+- "Nation quests" was read as Bastok's; the owner has not confirmed it.
+- Which of the two Grauberg [S] exits to Pashhow Marshlands [S] is best is unknown (J-3 was chosen, L-4 also exists).
+- Battle advice, the answers for Gentle Tiger and the bulb's drop places come from search summaries of walkthroughs; the emulator has no battle for *Fire in the Hole*.
+- WebSearch gives usable summaries of wiki pages that refuse direct reading.
 
 **How travel decides:** time estimates plus penalties, constants at the top of `questcompass/travel.py`. The owner's wish: recommend quick teleports, and let the player mark each one as had or not had. Left out on purpose: Abyssea, Escha, Voidwatch, teleport earrings, exact Allied Notes prices.
 
@@ -22,7 +28,8 @@ Written 2026-12-27.
 - Two map file bases are needed (53295 and 5312 in `gamemaps.py`).
 - Missions: log 128 (0x80) has the current Wings of the Goddess mission as a 4-byte number at byte 24 of the stored flags, counted from 0. Log 216 (0xD8) has the finished ones from bit 64. The add-on already passes both on.
 - Mission 1 is current before anything was started, and a mission is current while it still waits for a quest.
-- The Eldieme Necropolis [S]: by its map, only the entrance at J-11 in Batallia Downs [S] leads to the Sarcophagus (map 3).
+- The Eldieme Necropolis [S]: enter at J-10 in Batallia Downs [S] and drop into the middle hole of the southern room, G-9. The entrance at J-11 is on an island that is only reached from inside. Both from wikis, and the meshes agree.
+- Walking routes: `tools/build_roads.py` reads LandSandBoat's navigation meshes (`xiNavmeshes`, Recast/Detour, one `.nav` per zone, 0.3 to 10 MB). It takes about 10 seconds for 20 zones and prints targets it can't reach. A new zone needs its file name in `NAMES`; a lift, or a drop you must take, goes in `JOINS`. Checked by computer: routes from random points are mostly within 10% of the shortest walk. About one in seven starts with a straight bit over unwalkable ground.
 
 **Looking at the window without disturbing the desktop:** run `gnome-shell --headless --wayland-display=NAME --no-x11 --virtual-monitor 2560x1440` inside `dbus-run-session`, with its own `XDG_RUNTIME_DIR`, `XDG_CONFIG_HOME`, `XDG_STATE_HOME` and `XDG_CACHE_HOME`, start the app in it, and save the page with WebKit's `get_snapshot`. Wait about 2 seconds for the map image to load. The scripts used were temporary (`/tmp/qc-shot2.py`, `/tmp/qc-head2.*/run.sh`) and may be gone.
 

@@ -1,84 +1,69 @@
 {
-  "about": "Avoid: zone lines that lead to the wrong side. Points and roads are pixels on a map of 1400x1400; a spot with world has a position in the game instead (east, north), from LandSandBoat. Without a road to it, the line is straight. Roads were traced by hand on the maps, not measured in the game.",
+  "about": "Avoid: zone lines that lead to the wrong side. A spot has a position in the game: east, north and, if known, height (down), from LandSandBoat. The lines to walk to it are in roads.json, made by tools/build_roads.py: run that again after adding a spot.",
   "zones": {
     "87": {
       "spots": {
-        "bridge": {"at": [650, 315], "label": "Exit, G-4"},
-        "engelhart": {"at": [984, 843], "label": "Engelhart, K-10"},
-        "adelbrecht": {"at": [447, 737], "label": "Adelbrecht, E-8"},
-        "pagdako": {"at": [717, 774], "label": "Pagdako, H-9"},
-        "tiger": {"at": [713, 564], "label": "Gentle Tiger, H-6"},
-        "blatherix": {"at": [482, 662], "label": "Blatherix, F-8"},
-        "guide": {"at": [622, 376], "label": "Survival Guide, G-4"}},
-      "roads": [
-        [[690, 385], [650, 385], [650, 330], [650, 315]],
-        [[650, 385], [610, 425], [610, 505], [723, 508], [723, 632], [612, 640], [612, 715], [650, 735], [735, 737], [735, 775], [800, 778], [880, 818], [905, 832], [926, 838], [984, 843]],
-        [[610, 425], [622, 376]],
-        [[520, 785], [545, 740], [612, 715]],
-        [[723, 508], [713, 564], [723, 632]],
-        [[735, 775], [717, 774]],
-        [[612, 640], [560, 645], [482, 662], [495, 720], [447, 737]],
-        [[495, 720], [505, 770], [520, 785]]]},
+        "bridge": {"world": [-234.0, 105.0, -4.2], "label": "Exit, G-4"},
+        "engelhart": {"world": [-80.1, -125.3, -4.4], "label": "Engelhart, K-10"},
+        "adelbrecht": {"world": [-325.8, -77.0, -12.6], "label": "Adelbrecht, E-8"},
+        "pagdako": {"world": [-202.1, -93.9, -6.0], "label": "Pagdako, H-9"},
+        "tiger": {"world": [-203.9, 2.2, -10.0], "label": "Gentle Tiger, H-6"},
+        "blatherix": {"world": [-309.8, -42.8, -12.0], "label": "Blatherix, F-8"},
+        "guide": {"world": [-246.2, 94.1], "label": "Survival Guide, G-4"}}},
     "88": {
       "spots": {
-        "falls": {"at": [553, 664], "label": "???, F-8"},
-        "gebhardt": {"world": [206.3, 669.1], "label": "Gebhardt, I-6"},
-        "roderich": {"world": [-400.0, -90.4], "label": "Roderich, E-11"},
-        "barricade": {"world": [-515.0, 583.3], "label": "Barricade, E-7"},
-        "monument": {"world": [299.9, 497.3], "label": "Monument, J-7"},
-        "adit": {"world": [-434.7, 280.0], "label": "Stonehoused Adit, E-9"},
-        "bastok": {"at": [905, 792], "label": "To Bastok, J-9"},
-        "grauberg": {"at": [523, 590], "label": "To Grauberg, F-7"}},
-      "roads": [
-        [[528, 722], [540, 695], [553, 664]],
-        [[553, 664], [545, 730], [560, 775], [640, 765], [740, 745], [800, 745], [850, 745], [880, 765], [890, 770], [905, 792]],
-        [[553, 664], [525, 668], [500, 668], [500, 640], [523, 590]]]},
+        "falls": {"world": [-228.7, 426.0, 43.2], "label": "???, F-8"},
+        "gebhardt": {"world": [206.3, 669.1, -20.8], "label": "Gebhardt, I-6"},
+        "roderich": {"world": [-400.0, -90.4, 40.0], "label": "Roderich, E-11"},
+        "barricade": {"world": [-515.0, 583.3, 38.0], "label": "Barricade, E-7"},
+        "monument": {"world": [299.9, 497.3, -62.8], "label": "Monument, J-7"},
+        "adit": {"world": [-434.7, 280.0, 36.7], "label": "Stonehoused Adit, E-9"},
+        "bastok": {"world": [380.1, 144.1], "label": "To Bastok, J-9"},
+        "grauberg": {"world": [-262.3, 574.4, 32.7], "label": "To Grauberg, F-7"}}},
     "83": {
       "spots": {
-        "leadavox": {"at": [835, 549], "label": "Leadavox, J-6"},
-        "guide": {"at": [470, 625], "label": "Survival Guide, E-7"}},
-      "roads": [
-        [[470, 625], [448, 665], [480, 705], [500, 737], [545, 775], [582, 775], [600, 738], [650, 735], [690, 722], [728, 692], [785, 685], [803, 650], [803, 605], [832, 575], [835, 549]]]},
+        "leadavox": {"world": [207.1, 315.5, -32.0], "label": "Leadavox, J-6"},
+        "guide": {"world": [-521.0, 207.0, -32.5], "label": "Survival Guide, E-7"}}},
     "80": {"spots": {
-      "lion-springs": {"world": [96.7, 107.3], "label": "Lion Springs, K-6"},
-      "raustigne": {"world": [4.0, 44.5], "label": "Raustigne, I-7"},
-      "ronfaure": {"world": [113.5, -57.4], "label": "To East Ronfaure, L-10"}}},
+      "lion-springs": {"world": [96.7, 107.3, -1.0], "label": "Lion Springs, K-6"},
+      "raustigne": {"world": [4.0, 44.5, -2.0], "label": "Raustigne, I-7"},
+      "ronfaure": {"world": [113.5, -57.4, -4.1], "label": "To East Ronfaure, L-10"}}},
     "81": {"spots": {
-      "sandoria": {"world": [79.2, 280.8], "label": "To San d'Oria, G-6"}}},
+      "sandoria": {"world": [79.2, 280.8, -70.1], "label": "To San d'Oria, G-6"}}},
     "82": {"spots": {
-      "la-vaule": {"world": [-240.4, -597.5], "label": "To La Vaule, G-12"},
-      "footprints": {"world": [46.4, 318.2], "label": "Elegant Footprints, I-6"},
-      "earth": {"world": [-510.5, 289.3], "label": "Humus-rich Earth, E-6"}}},
+      "la-vaule": {"world": [-240.4, -597.5, -16.7], "label": "To La Vaule, G-12"},
+      "footprints": {"world": [46.4, 318.2, 0.1], "label": "Elegant Footprints, I-6"},
+      "earth": {"world": [-510.5, 289.3, 7.6], "label": "Humus-rich Earth, E-6"}}},
     "84": {"spots": {
-      "maw": {"world": [-51.5, 437.0], "label": "Cavernous Maw, H-5"},
-      "eldieme": {"world": [162.9, -605.3], "label": "To Eldieme, J-11"}}},
+      "maw": {"world": [-51.5, 437.0, 0.1], "label": "Cavernous Maw, H-5"},
+      "eldieme": {"world": [167.1, -407.1, 10.9], "label": "To Eldieme, J-10"}}},
     "85": {"spots": {
-      "gateway": {"world": [-114.4, -179.8], "label": "Reinforced Gateway, F-9"}}},
+      "gateway": {"world": [-114.4, -179.8, -3.6], "label": "Reinforced Gateway, F-9"}}},
     "89": {"spots": {
-      "qm": {"world": [259.8, 515.3], "label": "???, I-6"},
-      "pashhow": {"world": [489.5, 927.6], "label": "To Pashhow, J-3"}}},
+      "qm": {"world": [259.8, 515.3, 33.2], "label": "???, I-6"},
+      "pashhow": {"world": [489.5, 927.6, 71.7], "label": "To Pashhow, J-3"}}},
     "90": {"spots": {
-      "door": {"world": [-385.6, 456.4], "label": "Corroded Door, F-5"}}},
+      "door": {"world": [-385.6, 456.4, 22.0], "label": "Corroded Door, F-5"}}},
     "91": {"spots": {
-      "maw": {"world": [-196.5, 361.2], "label": "Cavernous Maw, G-6"}}},
+      "maw": {"world": [-196.5, 361.2, 8.0], "label": "Cavernous Maw, G-6"}}},
     "98": {"spots": {
-      "maw": {"world": [366.9, -228.9], "label": "Cavernous Maw, K-9"}}},
+      "maw": {"world": [366.9, -228.9, 9.2], "label": "Cavernous Maw, K-9"}}},
     "104": {"spots": {
-      "earth": {"world": [-510.5, 289.3], "label": "Humus-rich Earth, E-6"}}},
+      "earth": {"world": [-510.5, 289.3, 7.6], "label": "Humus-rich Earth, E-6"}}},
     "105": {"spots": {
-      "maw": {"world": [-45.1, 436.9], "label": "Cavernous Maw, H-5"}}},
+      "maw": {"world": [-45.1, 436.9, 0.1], "label": "Cavernous Maw, H-5"}}},
     "110": {"spots": {
-      "maw": {"world": [-202.0, 358.0], "label": "Cavernous Maw, G-6"}}},
+      "maw": {"world": [-202.0, 358.0, 8.0], "label": "Cavernous Maw, G-6"}}},
     "120": {"spots": {
-      "maw": {"world": [372.2, -223.7], "label": "Cavernous Maw, K-9"}}},
+      "maw": {"world": [372.2, -223.7, 9.2], "label": "Cavernous Maw, K-9"}}},
     "175": {"spots": {
-      "sarcophagus": {"world": [346.9, -126.0], "label": "Sarcophagus, I-7", "map": 2}}},
+      "sarcophagus": {"world": [346.9, -126.0, -32.4], "label": "Sarcophagus, I-7", "map": 2}}},
     "230": {"spots": {
-      "amaura": {"world": [-84.4, 91.1], "label": "Amaura, G-6"}}},
+      "amaura": {"world": [-84.4, 91.1, -6.9], "label": "Amaura, G-6"}}},
     "237": {"spots": {
-      "iron-eater": {"world": [92.9, 1.8], "label": "Iron Eater, J-8"}}},
+      "iron-eater": {"world": [92.9, 1.8, -19.5], "label": "Iron Eater, J-8"}}},
     "244": {"spots": {
-      "turlough": {"world": [-58.7, 103.6], "label": "Turlough, G-7"}}}
+      "turlough": {"world": [-58.7, 103.6, 0.0], "label": "Turlough, G-7"}}}
   },
   "avoid": [[91, 83]],
   "hints": [

@@ -18,15 +18,35 @@ function make(tag, text, className) {
   return node;
 }
 
+// Names with a BG Wiki page become links. The app opens them in the browser.
+let links = {}, known = null;
+window.setLinks = list => {
+  links = list;
+  const names = Object.keys(list).sort((a, b) => b.length - a.length).map(n => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  known = new RegExp(`(?<![\\w'])(${names.join("|")})(?!\\w| \\[S\\])`, "g");
+};
+function anchor(text, address) {
+  const a = make("a", text);
+  a.href = address;
+  a.title = "Open on BG Wiki";
+  return a;
+}
+function linked(text) {
+  return known ? text.split(known).map((piece, i) => i % 2 ? anchor(piece, links[piece]) : piece) : [text];
+}
+function write(id, text) {
+  part(id, text, () => $(id).replaceChildren(...linked(text)));
+}
+
 function drawText(v) {
-  $("head").textContent = v.head;
-  $("text").textContent = v.text;
-  $("name").textContent = `${v.label}: ${v.quest}`;
+  write("head", v.head);
+  write("text", v.text);
+  part("name", [v.label, v.quest], () => $("name").replaceChildren(`${v.label}: `, anchor(v.quest, v.wiki)));
   $("about").textContent = v.about;
   $("finished").hidden = !v.finished;
   $("finished").textContent = v.finished;
   $("needs").hidden = !v.needs.length;
-  $("needs").textContent = `First finish: ${v.needs.join(", ")}.`;
+  write("needs", `First finish: ${v.needs.join(", ")}.`);
   part("pick", [v.list, v.picked, v.id], () => {
     $("pick").replaceChildren(...[{id: "", name: "The story, in order"}, ...v.list].map(q => {
       const option = make("option", (q.done ? "✓ " : "") + q.name);
@@ -36,11 +56,12 @@ function drawText(v) {
     $("pick").value = v.picked ? v.id : "";
   });
   part("bring", v.bring, () => $("bring").replaceChildren(...v.bring.flatMap(b => [
-    "Bring: ", make("b", b.name), " ", b.count ? make("span", `✓ ${b.count} in your inventory`, "ok") : make("span", "not in your inventory")])));
+    "Bring: ", anchor(b.name, links[b.name]), " ", b.count ? make("span", `✓ ${b.count} in your inventory`, "ok") : make("span", "not in your inventory")])));
   part("steps", v.steps, () => $("steps").replaceChildren(...v.steps.map((s, i) => {
-    const row = make("li", undefined, s.state), words = make("span", s.title);
+    const row = make("li", undefined, s.state), words = make("span"), note = make("small");
     if (s.state === "now") row.setAttribute("aria-current", "step");
-    words.append(make("small", s.note));
+    note.append(...linked(s.note));
+    words.append(...linked(s.title), note);
     row.append(make("i", s.state === "done" ? "✓" : i + 1), words);
     return row;
   })));
@@ -73,7 +94,7 @@ function drawTravel(v) {
     if (legs) {
       const list = make("ul");
       list.id = "legs";
-      list.append(...legs.map(([where, what]) => { const li = make("li"); li.append(make("b", where), ": " + what); return li; }));
+      list.append(...legs.map(([where, what]) => { const li = make("li"); li.append(make("b", where), ": ", ...linked(what)); return li; }));
       nodes.push(list);
     }
     const mine = make("button", "My teleporters");
