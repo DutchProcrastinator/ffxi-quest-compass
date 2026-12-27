@@ -1,5 +1,6 @@
 # DECISIONS.md — Architecture Decision Log
 
+- [2026-12-27] A step that says to buy from the Auction House also says how to get the item without it — asked by the owner: not every player can use it.
 - [2026-12-27] A resizable window that the desktop docks, not an overlay in the game — asked by the owner.
 - [2026-12-27] The add-on and the app talk through two small files — works through Wine and Flatpak without network settings, and is easy to test.
 - [2026-12-27] The page is HTML in WebKitGTK — reuses the approved mock-up, and its layout adapts to the window's width.

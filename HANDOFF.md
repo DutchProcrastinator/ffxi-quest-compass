@@ -21,6 +21,7 @@ Written 2026-12-27.
 **How travel decides:** time estimates plus penalties, constants at the top of `questcompass/travel.py`. The owner's wish: recommend quick teleports, and let the player mark each one as had or not had. Left out on purpose: Abyssea, Escha, Voidwatch, teleport earrings, exact Allied Notes prices.
 
 **Found out, useful for the next quests:**
+- FFXIDB (`https://www.ffxidb.com/items/<item id>`) lists who drops an item, with kill counts; `/zones/<zone>/<monster>` has recorded positions as [x, north, height]. Data from 2015.
 - BG Wiki answers automated reading with 403; don't try to get around it. Use LandSandBoat, or ask the owner.
 - Packet 0x063 type 6 holds what is unlocked: 16 bytes each for home points, survival guides and waypoints, then telepoints, maws, Eschan portals and one unknown, 4 bytes each.
 - `places.json` lists the zone line Rolanberry Fields [S] to Vunkerl Inlet [S] under `avoid`: it ends below a drop. More such cases will turn up in play; add them there.

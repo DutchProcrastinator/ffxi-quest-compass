@@ -3,8 +3,8 @@ from urllib.parse import quote
 
 BASE = "https://www.bg-wiki.com/ffxi/"
 # People, monsters and items in the quest files. Zones and quests are added by the guide.
-TERMS = """Adelbrecht, Amaura, Blatherix, Cernunnos, Cernunnos Bulb, Elixir, Engelhart, Galarhigg, Gebhardt,
-Gentle Tiger, Gnole Claw, Gold Beastcoin, Holy Water, Iron Eater, Leadavox, Lynx Meat, Nyumomo Doll, Pagdako,
+TERMS = """Adelbrecht, Amaura, Blatherix, Cernunnos, Cernunnos Bulb, Decrepit Gnole, Elixir, Engelhart, Fusty Gnole, Galarhigg, Gebhardt,
+Gentle Tiger, Gnole Claw, Gold Beastcoin, Holy Water, Iron Eater, Leadavox, Lobison, Lynx Meat, Nyumomo Doll, Pagdako,
 Raustigne, Roderich, Solitary Ant, Turlough, Wandering Saplings, Wolfram, Cavernous Maw""".replace("\n", " ").split(", ")
 
 
