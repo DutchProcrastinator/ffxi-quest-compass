@@ -15,6 +15,7 @@
 9. Check the "?" beside "Do you have ...?" in-game (the owner): does doing what it says make the question go away, and is the advice for checking it yourself right?
 10. Check the spawn maps in-game (the owner): click Decrepit Gnole in *Better Part of Valor*. Are there gnoles where the dots are, and does your arrow move on that map?
 11. Check the way round in Jugner Forest [S] (the owner): from the north-east part to the Survival Guide at G-11, out at L-6 and through Vunkerl Inlet [S] to its exit at D-10. Is that whole walk possible? Vunkerl Inlet [S] has a river and one-way spots too, which were not checked.
+11. Not now, the owner will say when: use real walking distances to choose the way between zones. `_search` in `questcompass/travel.py` takes the straight line between two points in a zone, so it can pick an exit you can't walk to (like Rolanberry Fields [S] to Vunkerl Inlet [S], now under `avoid`). Measure the walk between all exits, teleporters and desks per zone once, from the navigation meshes (as `tools/build_roads.py` does), save it in a file, and leave out pairs that don't connect. The walk from the player's own position, and to a quest spot, needs an answer too. Also draw the route dashed where it is only a straight line: in every zone without lines in `roads.json` (it has 21).
 
 ## Active Bugs / Blockers
 - None known.
