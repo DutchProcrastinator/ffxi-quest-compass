@@ -1,0 +1,259 @@
+"""The Quest Compass window."""
+import argparse
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+import gi
+gi.require_version("Gtk", "4.0")
+gi.require_version("Adw", "1")
+gi.require_version("WebKit", "6.0")
+from gi.repository import Adw, Gio, GLib, Gtk, WebKit   # noqa: E402
+
+from . import demo   # noqa: E402
+from .gamemaps import ADDON_DATA, GameMaps   # noqa: E402
+from .guide import Guide   # noqa: E402
+
+APP_ID = "io.github.quest_compass.QuestCompass"
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG = Path(GLib.get_user_config_dir()) / "quest-compass" / "config.json"
+STATE = Path(GLib.get_user_state_dir()) / "quest-compass" / "state.json"
+CACHE = Path(GLib.get_user_cache_dir()) / "quest-compass"
+TICK_MS, SILENT_AFTER = 200, 8
+TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".png": "image/png"}
+
+
+def load(path):
+    try:
+        data = json.loads(path.read_text(encoding="utf8"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def save(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    part = path.with_suffix(".part")
+    part.write_text(json.dumps(data, indent=1), encoding="utf8")
+    os.replace(part, path)
+
+
+class GameFiles:
+    """The add-on's two files. A file caught half-written is ignored until the next look."""
+    def __init__(self, folder):
+        self.folder, self.stamps, self.data = folder, {}, {"position": {}, "progress": {}}
+
+    def read(self):
+        for name in self.data:
+            path = self.folder / f"{name}.json"
+            try:
+                stamp = path.stat().st_mtime_ns
+            except OSError:
+                continue
+            if stamp != self.stamps.get(name):
+                found = load(path)
+                if found:
+                    self.data[name], self.stamps[name] = found, stamp
+        age = time.time() - self.stamps.get("position", 0) / 1e9
+        return self.data["position"], self.data["progress"], age < SILENT_AFTER
+
+
+class Window(Adw.ApplicationWindow):
+    def __init__(self, app, config, is_demo):
+        super().__init__(application=app, title="Quest Compass")
+        self.config, self.is_demo = config, is_demo
+        self.state = load(STATE)
+        self.option, self.number, self.place, self.last = 0, None, None, None
+        self.ready = False
+        self.set_default_size(self.state.get("width", 480), self.state.get("height", 1000))
+        if self.state.get("maximized"):
+            self.maximize()
+        self.set_size_request(320, 400)
+
+        self.heading = Adw.WindowTitle(title="Quest Compass")
+        header = Adw.HeaderBar(title_widget=self.heading)
+        menu = Gio.Menu()
+        menu.append("Choose game folder…", "win.folder")
+        header.pack_end(Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=menu, tooltip_text="Menu"))
+        action = Gio.SimpleAction(name="folder")
+        action.connect("activate", self.choose_folder)
+        self.add_action(action)
+
+        self.web = WebKit.WebView(vexpand=True)
+        manager = self.web.get_user_content_manager()
+        manager.connect("script-message-received::compass", self.on_message)
+        manager.register_script_message_handler("compass", None)
+        self.web.connect("context-menu", lambda *_: True)
+        self.web.connect("decide-policy", self.on_policy)
+
+        self.setup = Adw.StatusPage(title="Where is the game?", icon_name="folder-symbolic",
+                                    description="Choose the drive_c folder of the Wine prefix with FFXI and Windower.")
+        button = Gtk.Button(label="Choose Folder…", halign=Gtk.Align.CENTER, css_classes=["pill", "suggested-action"])
+        button.connect("clicked", self.choose_folder)
+        self.setup.set_child(button)
+        self.stack = Gtk.Stack()
+        self.stack.add_named(self.setup, "setup")
+        self.stack.add_named(self.web, "guide")
+        view = Adw.ToolbarView(content=self.stack)
+        view.add_top_bar(header)
+        self.set_content(view)
+        self.connect("close-request", self.on_close)
+        self.open_game()
+        GLib.timeout_add(TICK_MS, self.tick)
+
+    def open_game(self):
+        self.maps = None
+        folder = self.config.get("drive_c")
+        if folder:
+            try:
+                self.maps = GameMaps(folder, CACHE)
+            except (OSError, ValueError) as error:
+                self.setup.set_description(f"This folder doesn't work: {error}. Choose the drive_c folder with FFXI and Windower.")
+        if self.maps:
+            self.guide = Guide(ROOT / "quests", self.maps.zones, self.maps.names)
+            self.files = GameFiles(Path(folder) / ADDON_DATA)
+            self.trip = None
+            self.web.load_uri("compass://app/index.html")
+        self.stack.set_visible_child_name("guide" if self.maps else "setup")
+
+    def choose_folder(self, *_):
+        def chosen(dialog, result):
+            try:
+                folder = dialog.select_folder_finish(result)
+            except GLib.Error:
+                return
+            self.config["drive_c"] = folder.get_path()
+            self.open_game()
+            if self.maps:
+                save(CONFIG, self.config)
+        Gtk.FileDialog(title="Choose the drive_c folder").select_folder(self, None, chosen)
+
+    def on_policy(self, _web, decision, kind):
+        if kind == WebKit.PolicyDecisionType.NAVIGATION_ACTION:
+            uri = decision.get_navigation_action().get_request().get_uri()
+            if not uri.startswith("compass://app/"):
+                decision.ignore()
+                return True
+        return False
+
+    def on_message(self, _manager, value):
+        message = json.loads(value.to_string())
+        if message.get("ready"):
+            self.ready, self.last = True, None
+        if "option" in message:
+            self.option = int(message["option"])
+        if "map" in message:
+            self.number = int(message["map"])
+        if "manual" in message and self.maps:
+            self.memory()["manual"] = int(message["manual"])
+            if not self.is_demo:
+                save(STATE, self.state)
+        self.tick()
+
+    def memory(self, character=None):
+        """What the game does not keep: finished cutscenes and steps ticked by hand."""
+        if character is not None:
+            self.character = str(character)
+        key = "demo" if self.is_demo else getattr(self, "character", "0")
+        return self.state.setdefault("characters", {}).setdefault(key, {"events": [], "manual": 0})
+
+    def tick(self):
+        if self.maps and self.ready:
+            self.update()
+        return True
+
+    def update(self):
+        if self.is_demo:
+            try:
+                position, progress = next(self.trip)
+            except (TypeError, StopIteration):
+                self.trip = demo.states(self.maps.zones)
+                position, progress = next(self.trip)
+            alive, memory, events = True, self.memory(), progress["events"]
+        else:
+            position, progress, alive = self.files.read()
+            memory = self.memory(progress.get("character"))
+            events = memory["events"]
+            new = [e for e in progress.get("events", []) if e not in events]
+            if new:
+                events += new
+                save(STATE, self.state)
+
+        if alive and position.get("logged_in") is False:
+            position = {"zone": 0}
+        place = (position.get("zone"), self.guide.step(self.guide.quests[0], progress, events, memory["manual"])[0])
+        if place != self.place:
+            if not self.place or place[0] != self.place[0]:
+                self.number = None
+            self.place, self.option = place, 0
+        view = self.guide.view(position, progress, events, memory["manual"], self.option, self.number)
+        view["image"] = f"map/{place[0]}-{view['map']}.png" if view["maps"] and self.map_file(place[0], view["map"]) else None
+        view["notice"] = (
+            "Demo: a made-up trip, not your game." if self.is_demo else
+            "Waiting for the game. In FFXI, type: //lua load questcompass" if not self.files.stamps.get("position") else
+            "The game stopped reporting. This is the last known state." if not alive else
+            "Log in to a character to start." if not place[0] else
+            "Change zones once, so the game sends your quest log." if not view["logKnown"] else "")
+        if view == self.last:
+            return
+        self.last = view
+        cell = f" ({view['me']['cell']})" if view["me"] and view["me"]["cell"] else ""
+        self.heading.set_subtitle(view["zoneName"] + cell)
+        self.web.evaluate_javascript(f"show({json.dumps(view)})", -1, None, None, None, None)
+
+    def map_file(self, zone, number):
+        try:
+            return self.maps.image(zone, number)
+        except (KeyError, IndexError, OSError, ValueError) as error:
+            print(f"Map of zone {zone}: {error}", file=sys.stderr)
+            return None
+
+    def on_close(self, *_):
+        width, height = self.get_default_size()
+        self.state |= {"width": width, "height": height, "maximized": self.is_maximized()}
+        if self.is_demo:
+            self.state.get("characters", {}).pop("demo", None)
+        save(STATE, self.state)
+        return False
+
+
+class App(Adw.Application):
+    def __init__(self, options):
+        super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.NON_UNIQUE if options.demo else Gio.ApplicationFlags.DEFAULT_FLAGS)
+        self.options, self.window = options, None
+
+    def do_startup(self):
+        Adw.Application.do_startup(self)
+        Adw.StyleManager.get_default().set_color_scheme(Adw.ColorScheme.FORCE_DARK)
+        WebKit.WebContext.get_default().register_uri_scheme("compass", self.serve)
+
+    def do_activate(self):
+        if not self.window:
+            config = load(CONFIG)
+            if self.options.drive_c:
+                config["drive_c"] = self.options.drive_c
+            self.window = Window(self, config, self.options.demo)
+        self.window.present()
+
+    def serve(self, request):
+        path = request.get_path().lstrip("/")
+        try:
+            if path.startswith("map/"):
+                zone, number = path[4:].removesuffix(".png").split("-")
+                file = self.window.map_file(int(zone), int(number))
+            else:
+                file = ROOT / "ui" / Path(path).name
+            data = file.read_bytes()
+        except (OSError, ValueError, AttributeError):
+            request.finish_error(GLib.Error(f"Not found: {path}"))
+            return
+        request.finish(Gio.MemoryInputStream.new_from_data(data), len(data), TYPES[file.suffix])
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="quest-compass", description="Live quest guide for Final Fantasy XI.")
+    parser.add_argument("--demo", action="store_true", help="show a made-up trip, without the game")
+    parser.add_argument("--drive-c", metavar="FOLDER", help="use this drive_c folder this time")
+    return App(parser.parse_args()).run([sys.argv[0]])

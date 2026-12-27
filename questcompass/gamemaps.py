@@ -1,0 +1,157 @@
+"""Read the game's own map table and map images. Nothing is written to the game folder."""
+import io
+import os
+import re
+import struct
+import zlib
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+GAME = "Program Files (x86)/PlayOnline/SquareEnix/FINAL FANTASY XI"
+XIPIVOT = "Windower4/addons/XIPivot/data"
+ADDON_DATA = "Windower4/addons/questcompass/data"
+IMAGE = re.compile(rb"m_(.{3})_(\d\d)\x28\0\0\0", re.S)
+# Two neighbouring entries, Bastok Markets [S] and North Gustaberg [S], mark the table.
+ANCHOR = re.compile(rb"\x57\0\0\x01\x01\x04.{8}\x58\0\0\x01\x01\x01", re.S)
+ENTRY = 14
+FILE_BASES = (53295, 5312)
+
+
+def find_map_table(dll):
+    """Return {zone: [(map number, scale, offset x, offset y, file index), ...]}."""
+    anchor = ANCHOR.search(dll)
+    if not anchor:
+        raise ValueError("map table not found in FFXiMain.dll")
+
+    def valid(at):
+        zone, = struct.unpack_from("<H", dll, at)
+        return 0 < zone < 400 and 0 < dll[at + 5] <= 16
+
+    start = end = anchor.start()
+    while valid(start - ENTRY):
+        start -= ENTRY
+    while valid(end):
+        end += ENTRY
+    zones = {}
+    for at in range(start, end, ENTRY):
+        zone, = struct.unpack_from("<H", dll, at)
+        index, dx, dy = struct.unpack_from("<Hhh", dll, at + 8)
+        zones.setdefault(zone, []).append((dll[at + 2], dll[at + 5] * 0.2, dx, dy, index))
+    return zones
+
+
+def to_map(entry, x, y):
+    """World position (y is north) to a position on a map of 512x512."""
+    _, scale, dx, dy, _ = entry
+    return x * scale - dx, -y * scale - dy
+
+
+def cell_name(px, py):
+    column, row = int((px - 16) // 32), int((py - 16) // 32)
+    return f"{chr(65 + column)}-{row + 1}" if 0 <= column < 15 and 0 <= row < 15 else ""
+
+
+def cell_center(name):
+    column, row = name.split("-")
+    return 32 + (ord(column) - 65) * 32, 32 + (int(row) - 1) * 32
+
+
+def decode(data):
+    from PIL import Image
+    match = IMAGE.search(data)
+    at = match.end() - 4
+    width, height = struct.unpack_from("<ii", data, at + 4)
+    at += 40
+    if data[at:at + 4] == b"3TXD":
+        size, = struct.unpack_from("<I", data, at + 4)
+        head = struct.pack("<4s7I44x", b"DDS ", 124, 0x81007, height, width, size, 0, 0)
+        head += struct.pack("<2I4s5I", 32, 4, b"DXT3", 0, 0, 0, 0, 0) + struct.pack("<5I", 0x1000, 0, 0, 0, 0)
+        return Image.open(io.BytesIO(head + data[at + 12:at + 12 + size])).convert("RGB")
+    at += 4
+    image = Image.frombytes("P", (width, height), data[at + 1024:at + 1024 + width * height])
+    image.putpalette(b"".join(bytes((data[i + 2], data[i + 1], data[i])) for i in range(at, at + 1024, 4)))
+    return image.convert("RGB").transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+
+
+def find_ignoring_case(root, relative):
+    path = Path(root)
+    for part in relative.split("/"):
+        if not (path / part).exists():
+            try:
+                part = next(n for n in os.listdir(path) if n.lower() == part.lower())
+            except (StopIteration, OSError):
+                return None
+        path /= part
+    return path
+
+
+class GameMaps:
+    def __init__(self, drive_c, cache):
+        self.root = Path(drive_c)
+        self.game = self.root / GAME
+        self.cache = Path(cache)
+        self.zones = find_map_table((self.game / "FFXiMain.dll").read_bytes())
+        self.files = self._file_table()
+        self.names = self._zone_names()
+
+    def _file_table(self):
+        table = {}
+        for number in range(1, 10):
+            suffix = str(number) if number > 1 else ""
+            folder = self.game / f"ROM{number}" if number > 1 else self.game
+            try:
+                used = (folder / f"VTABLE{suffix}.DAT").read_bytes()
+                where = (folder / f"FTABLE{suffix}.DAT").read_bytes()
+            except OSError:
+                continue
+            for index, value in enumerate(used):
+                if value == number:
+                    place, = struct.unpack_from("<H", where, index * 2)
+                    table[index] = f"ROM{suffix}/{place >> 7}/{place & 127}.DAT"
+        return table
+
+    def _zone_names(self):
+        text = (self.root / "Windower4/res/zones.lua").read_text(encoding="utf8")
+        found = re.findall(r'\{id=(\d+),en="((?:[^"\\]|\\.)*)"', text)
+        return {int(number): name.replace("\\", "") for number, name in found}
+
+    def overlays(self):
+        """XIPivot's overlay folders, the winning one first."""
+        base = self.root / XIPIVOT
+        try:
+            names = ET.fromstring((base / "settings.xml").read_text().split("?>", 1)[-1]).findtext(".//overlays") or ""
+        except (OSError, ET.ParseError):
+            return []
+        folders = (find_ignoring_case(base / "DATs", name.strip()) for name in names.split(",") if name.strip())
+        return [folder for folder in folders if folder]
+
+    def file_for(self, zone, entry):
+        """The image the game shows for this map, or None."""
+        for base in FILE_BASES:
+            relative = self.files.get(base + entry[4])
+            original = relative and self.game / relative
+            if not original or not original.exists():
+                continue
+            with original.open("rb") as file:
+                match = IMAGE.search(file.read(600))
+            if match and match[1].isdigit() and int(match[1]) == zone:
+                for overlay in self.overlays():
+                    path = find_ignoring_case(overlay, relative)
+                    if path:
+                        return path
+                return original
+        return None
+
+    def image(self, zone, number):
+        """PNG of a map, made once per version of the file."""
+        entry = self.zones[zone][number]
+        source = self.file_for(zone, entry)
+        if not source:
+            return None
+        target = self.cache / f"{zone}-{number}-{zlib.crc32(f"{source}{source.stat().st_mtime_ns}".encode()):08x}.png"
+        if not target.exists():
+            self.cache.mkdir(parents=True, exist_ok=True)
+            for old in self.cache.glob(f"{zone}-{number}-*.png"):
+                old.unlink()
+            decode(source.read_bytes()).save(target, compress_level=1)
+        return target

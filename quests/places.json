@@ -1,0 +1,51 @@
+{
+  "about": "Points and roads are pixels on a map of 1400x1400. Roads were traced by hand on the maps, not measured in the game.",
+  "zones": {
+    "87": {
+      "spots": {
+        "bridge": {"at": [650, 315], "label": "Exit, G-4"},
+        "engelhart": {"at": [984, 843], "label": "Engelhart, K-10"},
+        "guide": {"at": [622, 376], "label": "Survival Guide, G-4"}},
+      "roads": [
+        [[690, 385], [650, 385], [650, 330], [650, 315]],
+        [[650, 385], [610, 425], [610, 505], [723, 508], [723, 632], [612, 640], [612, 715], [650, 735], [735, 737], [735, 775], [800, 778], [880, 818], [905, 832], [926, 838], [984, 843]],
+        [[610, 425], [622, 376]],
+        [[520, 785], [545, 740], [612, 715]]]},
+    "88": {
+      "spots": {
+        "falls": {"at": [553, 664], "label": "???, F-8"},
+        "guide": {"at": [528, 722], "label": "Survival Guide, F-8"},
+        "bastok": {"at": [905, 792], "label": "To Bastok, J-9"},
+        "grauberg": {"at": [523, 590], "label": "To Grauberg, F-7"}},
+      "roads": [
+        [[528, 722], [540, 695], [553, 664]],
+        [[553, 664], [545, 730], [560, 775], [640, 765], [740, 745], [800, 745], [850, 745], [880, 765], [890, 770], [905, 792]],
+        [[553, 664], [525, 668], [500, 668], [500, 640], [523, 590]]]},
+    "83": {
+      "spots": {
+        "leadavox": {"at": [835, 549], "label": "Leadavox, J-6"},
+        "guide": {"at": [470, 625], "label": "Survival Guide, E-7"}},
+      "roads": [
+        [[470, 625], [448, 665], [480, 705], [500, 737], [545, 775], [582, 775], [600, 738], [650, 735], [690, 722], [728, 692], [785, 685], [803, 650], [803, 605], [832, 575], [835, 549]]]}
+  },
+  "exits": [
+    {"from": 87, "to": 88, "spot": "bridge"},
+    {"from": 88, "to": 87, "spot": "bastok"},
+    {"from": 88, "to": 89, "spot": "grauberg"},
+    {"from": 89, "to": 90, "cell": "J-3", "way": "go north"},
+    {"from": 90, "to": 91, "cell": "K-4", "way": "go north-east"},
+    {"from": 91, "to": 84, "cell": "I-4", "way": "go north. The shorter entrance has a drop you can't climb back up"},
+    {"from": 84, "to": 82, "cell": "F-9", "way": "go west"},
+    {"from": 82, "to": 83, "cell": "L-6", "way": "keep left"}
+  ],
+  "warps": {
+    "87": [
+      {"name": "Survival Guide", "cost": "1,000 gil or 50 tabs", "note": "Arrives at G-4 by Rye Bridge.", "spot": "guide"},
+      {"name": "Warp", "cost": "Spell, ring or scroll", "note": "Only if your home point is set in Bastok Markets [S]."}],
+    "88": [
+      {"name": "Survival Guide", "cost": "1,000 gil or 50 tabs", "note": "Arrives near the waterfall.", "spot": "guide"}],
+    "83": [
+      {"name": "Survival Guide", "cost": "1,000 gil or 50 tabs", "note": "Arrives at E-7, then go east.", "spot": "guide"},
+      {"name": "Campaign Arbiter", "cost": "Campaign warp", "note": "Arrives south of Leadavox, a shorter ride. The arbiter is in Bastok Markets [S]."}]
+  }
+}

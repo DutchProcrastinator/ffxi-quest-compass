@@ -1,0 +1,145 @@
+"use strict";
+const $ = id => document.getElementById(id);
+const send = message => window.webkit.messageHandlers.compass.postMessage(JSON.stringify(message));
+let fit = false, view = null, zone = null, turn = 0;
+const drawn = {};
+
+// Rebuild a part of the page only when it changed, so focus and scrolling stay put.
+function part(id, data, build) {
+  const key = JSON.stringify(data);
+  if (drawn[id] === key) return;
+  drawn[id] = key;
+  build();
+}
+function make(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function drawText(v) {
+  $("head").textContent = v.head;
+  $("text").textContent = v.text;
+  $("name").textContent = v.quest;
+  $("about").textContent = v.about;
+  part("bring", v.bring, () => $("bring").replaceChildren(...v.bring.flatMap(b => [
+    "Bring: ", make("b", b.name), " ", b.count ? make("span", `✓ ${b.count} in your inventory`, "ok") : make("span", "not in your inventory")])));
+  part("steps", v.steps, () => $("steps").replaceChildren(...v.steps.map((s, i) => {
+    const row = make("li", undefined, s.state), words = make("span", s.title);
+    if (s.state === "now") row.setAttribute("aria-current", "step");
+    words.append(make("small", s.note));
+    row.append(make("i", s.state === "done" ? "✓" : i + 1), words);
+    return row;
+  })));
+  $("undo").hidden = !v.manual;
+  $("tick").disabled = v.current >= v.steps.length;
+}
+
+function drawTravel(v) {
+  $("travel").hidden = !v.travel;
+  part("travel", v.travel, () => {
+    const t = v.travel;
+    if (!t) return;
+    const focused = document.activeElement?.dataset?.option;
+    const nodes = [make("h3", `Ways to ${t.to}`)];
+    if (!t.options.length) nodes.push(make("p", "No route known from here yet."));
+    t.options.forEach((o, i) => {
+      const button = make("button", undefined, "opt");
+      button.dataset.option = i;
+      button.setAttribute("aria-pressed", i === t.chosen);
+      button.append(make("b", o.name), make("span", o.note), make("span", o.cost));
+      button.onclick = () => send({option: i});
+      nodes.push(button);
+    });
+    const legs = t.options[t.chosen]?.legs;
+    if (legs) {
+      const list = make("ul");
+      list.id = "legs";
+      list.append(...legs.map(([where, what]) => { const li = make("li"); li.append(make("b", where), ": " + what); return li; }));
+      nodes.push(list);
+    }
+    $("travel").replaceChildren(...nodes);
+    if (focused !== undefined) $("travel").querySelector(`[data-option="${focused}"]`)?.focus();
+  });
+}
+
+function drawMap(v) {
+  const hasMap = Boolean(v.image);
+  $("svg").style.display = hasMap ? "" : "none";
+  $("nomap").hidden = hasMap;
+  $("nomap").textContent = v.zone ? "No map of this zone." : "The map appears when the game is running.";
+  $("tools").hidden = !hasMap;
+  $("svg").setAttribute("aria-label", `Map of ${v.zoneName}`);
+  if (hasMap && $("img").getAttribute("href") !== v.image) $("img").setAttribute("href", v.image);
+
+  part("floor", [v.zone, v.maps, v.map], () => {
+    $("floor").hidden = v.maps < 2;
+    $("floor").replaceChildren(...Array.from({length: v.maps}, (_, i) => { const o = make("option", `Map ${i + 1} of ${v.maps}`); o.value = i; return o; }));
+    $("floor").value = v.map;
+  });
+
+  const show = (id, on) => { $(id).style.display = on ? "" : "none"; };
+  show("me", v.me); show("goal", v.target); show("tag", v.target); show("box", v.box); show("r1", v.route.length); show("r2", v.route.length);
+  if (v.me) {
+    // Turn the short way round, and jump instead of glide on a zone change.
+    turn += ((v.me.turn - turn) % 360 + 540) % 360 - 180;
+    if (zone !== v.zone) jump();
+  }
+  zone = v.zone;
+  if (v.target) $("tagtext").textContent = v.target.label;
+  if (v.box) { $("box").setAttribute("x", v.box[0]); $("box").setAttribute("y", v.box[1]); }
+  const line = v.route.length ? "M" + v.route.map(p => p.join(" ")).join("L") : "";
+  $("r1").setAttribute("d", line);
+  $("r2").setAttribute("d", line);
+  zoom(v);
+}
+
+function zoom(v) {
+  const points = [...v.route, ...(v.me ? [v.me.at] : []), ...(v.box ? [v.box, [v.box[0] + 32, v.box[1] + 32]] : [])];
+  let box = [0, 0, 512, 512];
+  if (fit && points.length) {
+    const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
+    const left = Math.min(...xs), right = Math.max(...xs), top = Math.min(...ys), bottom = Math.max(...ys);
+    const size = Math.min(512, Math.max(right - left, bottom - top, 110) + 60);
+    const place = (a, b) => Math.max(0, Math.min(512 - size, (a + b) / 2 - size / 2));
+    box = [place(left, right), place(top, bottom), size, size];
+  }
+  $("svg").setAttribute("viewBox", box.join(" "));
+  $("fit").textContent = fit ? "Whole map" : "Zoom to route";
+  markers(v, box);
+}
+
+// Markers and lines keep their size on screen when the map is zoomed.
+function markers(v, [left, top, size]) {
+  const side = Math.min($("svg").clientWidth, $("svg").clientHeight) || 480;
+  const scale = size / side * 0.95;
+  $("svg").style.setProperty("--scale", scale);
+  if (v.me) $("me").style.transform = `translate(${v.me.at[0]}px,${v.me.at[1]}px) rotate(${turn}deg) scale(${scale})`;
+  if (!v.target) return;
+  const [x, y] = v.target.at, width = $("tagtext").getComputedTextLength() + 10;
+  $("goal").setAttribute("transform", `translate(${x} ${y}) scale(${scale})`);
+  $("tagbox").setAttribute("width", width);
+  const tagX = x + (width + 14) * scale > left + size ? x - (width + 10) * scale : x + 10 * scale;
+  $("tag").setAttribute("transform", `translate(${tagX} ${Math.max(top + 14 * scale, y - 12 * scale)}) scale(${scale})`);
+}
+
+function jump() {
+  $("me").style.transition = "none";
+  requestAnimationFrame(() => requestAnimationFrame(() => { $("me").style.transition = ""; }));
+}
+
+window.show = v => {
+  view = v;
+  $("notice").hidden = !v.notice;
+  $("notice").textContent = v.notice || "";
+  drawText(v);
+  drawTravel(v);
+  drawMap(v);
+};
+$("fit").onclick = () => { fit = !fit; jump(); if (view) zoom(view); };
+$("floor").onchange = event => send({map: Number(event.target.value)});
+$("tick").onclick = () => send({manual: view.current + 1});
+$("undo").onclick = () => send({manual: 0});
+window.onresize = () => { if (view) zoom(view); };
+send({ready: true});

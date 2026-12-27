@@ -1,0 +1,51 @@
+# quest-compass
+
+A live quest guide for Final Fantasy XI on Linux, in a window you can dock beside the game. It follows your character: it shows what to do next, where that is on the map, how to walk there, and which ways there are to travel to another zone.
+
+**Status: early.** It knows one quest, *Better Part of Valor*. The window, the map positions and the add-on were tested without the game; nothing is checked in-game yet.
+
+## What it does
+- Shows your position and direction on the zone's map. It uses your own game's maps, including XIPivot overlays such as Remapster.
+- Ticks off quest steps by itself, from your key items, inventory, quest log and finished cutscenes. You can also tick a step by hand.
+- Draws a route to the next target, and lists ways to travel when it is in another zone.
+- Adapts to its size: one column when narrow, steps and travel beside the map when wide. It remembers its size.
+
+## Needs
+- FFXI with Windower 4, in a Wine prefix (made with Lumoria)
+- Python 3, PyGObject, GTK 4, libadwaita, WebKitGTK 6.0 and Pillow. On Fedora: `sudo dnf install python3-gobject gtk4 libadwaita webkitgtk6.0 python3-pillow`
+
+## Install
+```bash
+./install.sh /path/to/prefix/drive_c
+```
+This copies the add-on into Windower and adds Quest Compass to the app menu. In the game, type:
+
+```
+//lua load questcompass
+```
+To load it at every start, add `lua load questcompass` to `Windower4/scripts/init.txt`.
+
+Try it without the game: `./quest-compass --demo`
+
+## Dock it
+On GNOME, snap it with Super+Left or Super+Right, or drop it in a tile of an extension such as Tiling Shell. It can be as narrow as 320 pixels. To keep it above other windows, right-click its title bar and choose Always on Top. An app can't place itself on Wayland, so docking is done by the desktop.
+
+## How it works
+The add-on writes `position.json` (up to 5 times a second, only on changes) and `progress.json` to its own `data` folder. It sends nothing to the game or the server. The app reads those files and the map table in `FFXiMain.dll`, which turns world positions into map positions.
+
+## Limits
+- Routes were traced by hand on the maps, and not walked in the game.
+- In zones with more than one map, you choose the map yourself.
+- If the add-on starts while you are logged in, the quest log is known after the next zone change.
+- Finished cutscenes are only seen while the add-on runs. Tick such a step by hand if needed.
+
+## No maps in this repository
+The maps are game images and are not included.
+
+## Credits
+Quest event numbers and character positions were looked up in [LandSandBoat](https://github.com/LandSandBoat/server). Final Fantasy XI belongs to Square Enix, which is not involved in this project.
+
+## Project notes
+`AGENTS.md` (rules), `TASKS.md` (to do), `DECISIONS.md` (choices), `HANDOFF.md` (where work stopped).
+
+License: GPL-3.0-or-later
