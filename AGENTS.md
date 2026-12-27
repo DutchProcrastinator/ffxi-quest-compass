@@ -12,6 +12,7 @@ Read `HANDOFF.md`, `TASKS.md` and `DECISIONS.md` before exploring or editing.
 - `docs/adding-quests.md`: how to add a quest, for any agent; follow it exactly. `tools/check_quest.py` checks a quest's numbers against LandSandBoat.
 - `bg-wiki/`: BG Wiki's words for each step, one file per quest, made by `tools/build_wiki.py` from the add-on Chronicle (don't edit by hand). Not GPL.
 - `ui/`: the page inside the window.
+- `.github/workflows/build.yml`: tests and packs every push; on `main` it replaces the `latest` release. `tools/build_release.sh` makes the package: a new top-level file or folder the app needs must be added there.
 
 ## Rules
 - Never commit game images, DATs, add-on output, character names or ids. Only exception: screenshots of the demo in `docs/screenshots/`, with the game's own maps, not an overlay's.

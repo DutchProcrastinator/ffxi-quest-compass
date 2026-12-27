@@ -1,5 +1,7 @@
 # HANDOFF.md
 
+**Releases** (2026-12-27): every push is tested and packed by `.github/workflows/build.yml`; `main` replaces the `latest` release. After a push, check it with `gh run list --limit 1`.
+
 ## Now: the missions of Rhapsodies of Vana'diel
 Written 2026-12-27. The owner asked: "now do the missions for Rhapsodies of Vanadiel with neon low too" (Gemini Neon Low through `agy`, as below). Only looked into so far: no RoV file written, no code changed.
 

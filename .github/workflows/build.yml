@@ -1,0 +1,80 @@
+# Every push: test, pack and try the package. On main it then replaces the download of the "latest" release.
+name: Build
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.pack.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install what the app needs
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends luajit python3-gi python3-pil \
+            gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-webkit-6.0
+      - name: Test
+        run: |
+          /usr/bin/python3 -B -m unittest discover tests
+          T=$(mktemp -d); mkdir "$T/data"; QC_TMP=$T luajit tests/test_addon.lua
+          node --check ui/app.js
+          bash -n install.sh
+      - name: Pack
+        id: pack
+        run: |
+          version=$(tools/build_release.sh dist)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Try the package
+        run: |
+          T=$(mktemp -d); mkdir -p "$T/drive_c/Windower4/addons"
+          tar xzf dist/quest-compass.tar.gz -C "$T"
+          HOME=$T XDG_CONFIG_HOME=$T/config XDG_DATA_HOME=$T/share "$T/quest-compass/install.sh" "$T/drive_c"
+          test -s "$T/drive_c/Windower4/addons/questcompass/questcompass.lua"
+          "$T/quest-compass/quest-compass" --help
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: quest-compass-${{ steps.pack.outputs.version }}
+          path: dist/
+
+  release:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    # One at a time; of the waiting ones only the newest runs.
+    concurrency: release
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ needs.build.outputs.version }}
+    steps:
+      - name: Get the package
+        run: gh run download "$GITHUB_RUN_ID" --name "quest-compass-$VERSION" --dir dist
+      - name: Publish
+        run: |
+          # A slower, older build must not replace a newer one.
+          if [ "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" != "$GITHUB_SHA" ]; then
+            echo "main has a newer commit; its own build publishes."; exit 0
+          fi
+          cat > notes.md <<NOTES
+          Built by itself from the last commit on main ($GITHUB_SHA). Early: not everything was checked in the game.
+
+          Download \`quest-compass.tar.gz\`, unpack it where it can stay, and run \`./install.sh /path/to/prefix/drive_c\` in it. What you need is in the [README](https://github.com/$GH_REPO#needs).
+          NOTES
+          if gh release view latest > /dev/null 2>&1; then
+            gh api -X PATCH "repos/$GH_REPO/git/refs/tags/latest" -f sha="$GITHUB_SHA" -F force=true > /dev/null
+            gh release upload latest dist/* --clobber
+            gh release edit latest --title "Quest Compass $VERSION" --notes-file notes.md --latest
+          else
+            gh release create latest dist/* --target "$GITHUB_SHA" --title "Quest Compass $VERSION" --notes-file notes.md --latest
+          fi
