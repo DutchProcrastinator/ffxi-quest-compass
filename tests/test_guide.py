@@ -216,6 +216,28 @@ class GuideTest(unittest.TestCase):
         ways = self.guide.travel(102, 87, {"x": 0, "y": 0}, None, {"key_items": []}, {"warp": "home-69"})
         self.assertEqual(ways[0]["name"], "Warp")
 
+    def test_claims(self):
+        def names(zone, state, marks=None):
+            return [c["name"] for c in self.guide.view({"zone": zone, "x": 0, "y": 0}, state, marks=marks)["claims"]]
+        nothing = {"teleports": "00" * 64, "key_items": []}
+        jugner = names(82, nothing)
+        self.assertEqual([n.split(",")[0] for n in jugner], ["Survival Guide", "Cavernous Maw", "Telepoint (Recall-Jugner)"])
+        self.assertTrue(all(", " in n for n in jugner))
+        # Have it, by the game or by the player's mark; and nothing is said while the game has not told.
+        self.assertEqual(names(82, {"teleports": "ff" * 64, "key_items": [p["key"] for p in self.guide.ways.by_kind["spell"] if "key" in p]}), [])
+        self.assertEqual(len(names(82, nothing, {"maw-3": True})), 2)
+        self.assertEqual(names(82, {}), [])
+        # A crystal without the spell is claimed all the same.
+        self.assertFalse(any("Telepoint" in n for n in names(82, nothing | {"key_items": [self.guide.ways.points["spell-jugner"]["key"]], "spells": []})))
+        # A maw is claimed from the past; a zone with more maps gives no place.
+        self.assertFalse(any("Maw" in n for n in names(104, nothing)))
+        self.assertTrue(any("Maw" in n for n in names(84, nothing)))
+        self.assertIsNone(self.guide.view({"zone": 84}, nothing)["claims"][0]["at"])
+        # Waypoints need the geomagnetron. Bought runes, outposts and Unity are never claimed on the spot.
+        self.assertEqual(names(256, nothing), [n for n in names(256, nothing) if "Home Point" in n or "Guide" in n])
+        self.assertTrue(any("Waypoint" in n for n in names(256, nothing | {"key_items": [2155]})))
+        self.assertEqual(names(0, nothing), [])
+
     def test_listing(self):
         listing = self.guide.ways.listing({}, {})
         rows = [r["id"] for g in listing["groups"] for r in g["rows"]]

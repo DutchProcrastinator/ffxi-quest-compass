@@ -21,6 +21,10 @@ KINDS = {
 # Menus the add-on saves when the player opens them: zone, menu, and where the list of open places starts.
 MENUS = {"runic": ({"50:101"}, 4), "campaign": ({"80:458", "87:458", "94:458"}, 0),
          "outpost": ({"231:716", "234:581", "240:552"}, 28), "unity": ({"230:3529", "235:598", "239:879", "241:879", "256:5149"}, 24)}
+# Teleporters the player claims by touching them there. The others are bought, earned or come with a quest.
+CLAIM = {"home": "Touch it.", "guide": "Open it once.", "waypoint": "Touch it.", "maw": "Examine it and accept.",
+         "spell": "Touch it for the gate crystal, which the teleport needs.", "runic": "Use it once. This needs the mission Immortal Sentries."}
+GEOMAGNETRON = 2155   # key item: waypoints can't be claimed without it
 ABOUT = {
     "home": "Read from the game.", "guide": "Read from the game.",
     "spell": "Read from the game: the gate crystal, and the spell on your current job or a teleport ring you carry. Retrace leads to your own nation of the past: mark that one.",
@@ -118,6 +122,20 @@ class Travel:
             out[own] = (marks[own], False) if isinstance(marks.get(own), bool) else (state, state is not None)
         home = marks.get(WARP)
         out[WARP] = (home in self.arrive or None, False)
+        return out
+
+    def claimable(self, zone, progress, marks):
+        """Teleporters in this zone the player can claim and surely doesn't have. Maws: only from the past, where that always works."""
+        owned, held, out = self.owned(progress, marks), progress.get("key_items"), []
+        for p in self.points.values():
+            if p["zone"] != zone or p["kind"] not in CLAIM:
+                continue
+            if p["kind"] == "spell":            # only the crystal is claimed here, not the spell
+                missing = "key" in p and held is not None and p["key"] not in held and marks.get(p["own"]) is not True
+            else:
+                missing = owned[p["own"]][0] is False
+            if missing and not (p["kind"] == "waypoint" and held is not None and GEOMAGNETRON not in held):
+                out.append(p)
         return out
 
     def _menus(self, menus):

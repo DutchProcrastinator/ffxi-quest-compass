@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 
 from .gamemaps import cell_name, to_map
-from .travel import KINDS, UNSURE, WARP, Travel
+from .travel import CLAIM, KINDS, UNSURE, WARP, Travel
 from .wiki import links, url
 
 
@@ -177,6 +177,17 @@ class Guide:
         at = self.ways.nodes[node][1:]
         return {"at": to_map(self.zones[zone][0], *at), "world": at, "label": label} if self.cell(zone, at) else None
 
+    def claims(self, zone, entry, progress, marks):
+        """Teleporters to claim in this zone, for the warning and the map. No place when the zone has more maps."""
+        out = []
+        for p in self.ways.claimable(zone, progress, marks):
+            name = f"Telepoint ({p['label']})" if p["kind"] == "spell" else f"{KINDS[p['kind']][1]} {p.get('label', '')}".strip()
+            cell = self.cell(zone, p["at"])
+            # The add-on sees a new gate crystal at once; the rest may wait for a zone change, so the player can say it.
+            out.append({"id": p["own"], "name": f"{name}, {cell}" if cell else name, "how": CLAIM[p["kind"]],
+                        "at": to_map(entry, *p["at"]) if cell else None, "mark": p["kind"] != "spell"})
+        return out
+
     def travel(self, zone, goal, position, spot, progress, marks):
         start = (zone, position.get("x"), position.get("y"))
         out = []
@@ -273,6 +284,7 @@ class Guide:
             "steps": [{"title": s["title"], "note": s["note"],
                        "state": "done" if i in done else "now" if i == current else ""} for i, s in enumerate(steps)],
             "bring": [{"name": b["name"], "count": progress.get("items", {}).get(str(b["item"]), 0)} for b in quest.get("bring", []) if current <= b["until"]],
+            "claims": self.claims(zone, entry, progress, marks or {}),
             "logKnown": self.active(quest, progress.get("quests", {})) is not None,
         }
         if current == len(steps) and not destination:

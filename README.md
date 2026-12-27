@@ -10,6 +10,7 @@ A live quest guide for Final Fantasy XI on Linux, in a window you can dock besid
 - Follows the story in order: missions and Bastok's quests, each when the game allows it. When one is finished it moves on to the next. You can also choose one yourself.
 - Draws a route to the next target. When it is in another zone, it lists the fastest ways there, with time, cost and every step.
 - Only counts on teleporters you have. Most are read from the game: home points, survival guides, waypoints, Cavernous Maws, teleport spells and rings, Unity, warp runes and airship passes. Runic Portals, Campaign Arbiters, outposts and some Unity places are read when you open their menu once. Your own marks under My teleporters count first. When an unmarked one would be much faster, it asks if you have it.
+- Warns when the zone you are in has a teleporter you can claim and don't have yet, and marks it on the map: home points, survival guides, waypoints, telepoints, Runic Portals and, from the past, Cavernous Maws.
 - Links quests, zones, people and items to their BG Wiki pages, which open in your browser. Click a place, or something with a known place, to choose between that page and a route: the ways to get there, then the walk on the map.
 - Adapts to its size: one column when narrow, steps and travel beside the map when wide. It remembers its size.
 
@@ -39,6 +40,7 @@ The add-on writes `position.json` (up to 5 times a second, only on changes) and 
 ## Limits
 - Which bit stands for which teleporter comes from an emulator and another add-on. If one is wrong under My teleporters, mark it yourself.
 - After you open a new Runic Portal, Campaign or outpost destination, open that menu again. With assault orders the Runic Portal doesn't show its list.
+- A teleporter you just claimed can stay in the warning until the game sends its list again, at the latest expected after a zone change. For a Runic Portal, open the menu in Whitegate again. Or press "I have it".
 - Charges left on teleport rings are not known.
 - Routes follow walkable ground in every zone with a quest spot, but were not walked in the game. In other zones the line is straight. The first bit, from you to the nearest line, is straight too and can cross a rock or a ledge.
 - Routes know a few drops and lifts, but not closed gates or monsters.

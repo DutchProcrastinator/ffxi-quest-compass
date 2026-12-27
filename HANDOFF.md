@@ -9,7 +9,7 @@ Written 2026-12-27.
 
 **In progress:** nothing. `quests/roads.json` is computed from GPL-2.0 meshes; how that licence applies to it is not certain, and the owner chose to publish it. The owner is still making upscaled maps in another project and will say when they are done.
 
-**Next step:** the owner tests in-game, see `TASKS.md`, steps 1 to 3 and 6. Ask what they saw: the right quest after a zone change, steps ticking off, moving on when one is finished. Fix wrong event numbers in `quests/*.json`; progress logic is in `questcompass/guide.py`, following the story in `questcompass/app.py` (`follow`).
+**Next step:** the owner tests in-game, see `TASKS.md`, steps 1 to 3, 6 and 7. Ask what they saw: the right quest after a zone change, steps ticking off, moving on when one is finished. Fix wrong event numbers in `quests/*.json`; progress logic is in `questcompass/guide.py`, following the story in `questcompass/app.py` (`follow`).
 
 **Not certain in the quest data:**
 - "Nation quests" was read as Bastok's; the owner has not confirmed it.
@@ -40,6 +40,7 @@ Written 2026-12-27.
 - First version, built from a mock-up the owner approved: add-on, window, map reader, one quest (*Better Part of Valor*), demo and tests.
 - Installed on the owner's machine: add-on in Windower, app menu entry. It loads at every game start, through `init.txt` (backup next to it: `init.txt.bak-questcompass`).
 - The mock-up (`quest-compass-mockup.html`, `work/`) is local only, listed in `.git/info/exclude`: it holds game images.
+- Claim warning: `Travel.claimable` in `questcompass/travel.py` picks the teleporters, `Guide.claims` words them, `drawClaims` in `ui/app.js` shows them. Looked at in demo mode at 330, 480 and 1500 pixels; the "I have it" button was not clicked in the window.
 - Routes from links: `Guide.destinations` in `questcompass/guide.py` makes the list. A spot counts when its label starts with a name in `wiki.py`; an item needs a line under `sources` in `places.json`.
 
 ## Current State

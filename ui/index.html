@@ -3,12 +3,13 @@
 <link rel="stylesheet" href="style.css"></head><body>
 <p id="notice" role="status" hidden></p>
 <main>
-<section id="todo"><p id="finished" role="status" hidden></p><div id="trip" hidden><span>Your own route</span><button id="tripback">Back to the quest</button></div><h1 id="head"></h1><p id="text"></p><p id="bring"></p></section>
+<section id="todo"><p id="finished" role="status" hidden></p><div id="trip" hidden><span>Your own route</span><button id="tripback">Back to the quest</button></div><h1 id="head"></h1><p id="text"></p><p id="bring"></p><div id="claims" role="status" hidden></div></section>
 <section id="map">
 <svg id="svg" viewBox="0 0 512 512" role="img">
 <image id="img" width="512" height="512"/>
 <rect id="box" width="32" height="32"/>
 <path id="r1"/><path id="r2"/>
+<g id="spots"></g>
 <g id="goal"><circle class="ping" r="10"/><circle class="pin" r="5"/></g>
 <g id="tag"><rect id="tagbox" y="-11" height="16" rx="2.5"/><text id="tagtext" x="5" y="1"/></g>
 <g id="me"><path d="M0-9 6 7 0 3.3-6 7Z"/></g>

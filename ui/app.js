@@ -94,6 +94,34 @@ function drawText(v) {
   $("tick").disabled = v.current >= v.steps.length;
 }
 
+// Teleporters in this zone the player does not have yet.
+function drawClaims(v) {
+  $("claims").hidden = !v.claims.length;
+  part("claims", v.claims, () => {
+    const list = make("ul");
+    list.append(...v.claims.map(c => {
+      const row = make("li"), words = make("span");
+      words.append(make("b", c.name), ` ${c.how}`);
+      row.append(words);
+      if (c.mark) {
+        const button = make("button", "I have it");
+        button.setAttribute("aria-label", `I have it: ${c.name}`);
+        button.onclick = () => send({marks: {[c.id]: true}});
+        row.append(button);
+      }
+      return row;
+    }));
+    $("claims").replaceChildren(make("h2", v.claims.length > 1 ? "Claim these teleporters while you are here" : "Claim this teleporter while you are here"), list);
+    $("spots").replaceChildren(...v.claims.filter(c => c.at).map(c => {
+      const spot = document.createElementNS("http://www.w3.org/2000/svg", "path"), title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+      spot.setAttribute("d", "M0-7 7 0 0 7-7 0Z");
+      title.textContent = c.name;
+      spot.append(title);
+      return spot;
+    }));
+  });
+}
+
 function drawTravel(v) {
   $("travel").hidden = !v.travel;
   part("travel", v.travel, () => {
@@ -244,6 +272,7 @@ function markers(v, [left, top, size]) {
   const scale = size / side * 0.95;
   $("svg").style.setProperty("--scale", scale);
   if (v.me) $("me").style.transform = `translate(${v.me.at[0]}px,${v.me.at[1]}px) rotate(${turn}deg) scale(${scale})`;
+  v.claims.filter(c => c.at).forEach((c, i) => $("spots").children[i].setAttribute("transform", `translate(${c.at[0]} ${c.at[1]}) scale(${scale})`));
   if (!v.target) return;
   const [x, y] = v.target.at, width = $("tagtext").getComputedTextLength() + 10;
   $("goal").setAttribute("transform", `translate(${x} ${y}) scale(${scale})`);
@@ -262,6 +291,7 @@ window.show = v => {
   $("notice").hidden = !v.notice;
   $("notice").textContent = v.notice || "";
   drawText(v);
+  drawClaims(v);
   drawTravel(v);
   drawMap(v);
 };
