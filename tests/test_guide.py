@@ -691,6 +691,7 @@ class GuideTest(unittest.TestCase):
     def test_wiki_files(self):
         """Text from BG Wiki has its page and one entry for each step, and is published only with the licence's address."""
         licence, found = wiki.texts(ROOT / "bg-wiki")
+        self.assertEqual(set(self.guide.by_id) - set(found), set(), "run tools/build_wiki.py")
         for name, page in found.items():
             self.assertEqual(len(page["steps"]), len(self.guide.by_id[name]["steps"]), name)
             self.assertTrue(page["page"] and page["taken"] and isinstance(page["changed"], str), name)

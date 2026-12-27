@@ -1,20 +1,28 @@
 #!/usr/bin/env python3
-"""Make bg-wiki/<quest>.json: BG Wiki's words for each step, from the pages in the Windower add-on Chronicle.
+"""Make bg-wiki/<quest>.json: BG Wiki's words for each step, from the local copy of BG Wiki (see AGENTS.md).
 
-    tools/build_wiki.py CHRONICLE_FOLDER            write the files
-    tools/build_wiki.py CHRONICLE_FOLDER --lines    print the numbered lines of every page, to fill in PICK
+    tools/build_wiki.py                       write the files from the local copy
+    tools/build_wiki.py --lines [QUEST ...]   print the numbered lines of the pages, to fill in LOCAL
+    tools/build_wiki.py --chronicle FOLDER    the quests in PICK, from the Windower add-on Chronicle (also with --lines)
+
+A quest with one step gets its whole page, unless LOCAL picks lines. One with more steps needs its lines in LOCAL.
 
 BG Wiki refuses automated reading. Chronicle (https://github.com/jintawk/ffxi-chronicle) carries its walkthroughs
-with every visible word kept; only its markup is taken out here. The words stay under BG Wiki's licence, see bg-wiki/README.md.
+with every visible word kept. Only the markup is taken out here. The words stay under BG Wiki's licence, see bg-wiki/README.md.
 """
 import argparse
+import html
 import json
 import re
+import sys
 from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-# quest: (number of lines on the page, [the lines for each step, as "3-5 8"])
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from search_wiki import FOLDER, pages   # noqa: E402
+
+# From Chronicle. quest: (number of lines on the page, [the lines for each step, as "3-5 8"])
 PICK = {
     "cavernous-maws": (11, ["1-10"]),
     "the-fighting-fourth": (9, ["1-3", "4", "5", "6", "7"]),
@@ -34,6 +42,43 @@ PICK = {
     "dancers-in-distress": (15, ["2", "3-4", "5-12 14"]),
     "daughter-of-a-knight": (22, ["2-4", "5", "6-7", "8-11", "12-14", "15-16", "17-18", "19-21"]),
 }
+# From the local copy, in the same way.
+LOCAL = {
+    "a-hawk-in-repose": (5, ["0", "1-3", "4"]),
+    "a-nation-on-the-brink": (20, ["0-1", "3-12 14-19"]),
+    "a-token-of-troth": (2, ["0", "1"]),
+    "affairs-of-state": (4, ["0-1", "0 2-3"]),
+    "another-world": (5, ["0", "1-4"]),
+    "beneath-the-mask": (14, ["0-1", "2-3", "4", "5-6", "7", "7", "7-8", "9", "10", "11-13"]),
+    "betrayal-at-beaucedine": (5, ["0", "1-4"]),
+    "bonds-of-mythril": (18, ["0", "1", "2-6", "7", "8-14", "15-17"]),
+    "darkness-descends": (9, ["0-1", "2-8"]),
+    "dungeons-and-dancers": (24, ["0-1", "2-23"]),
+    "escha-ruaun": (2, ["0", "1"]),
+    "fork-in-the-road": (20, ["0-3", "4-5", "6-7", "8-9", "10-11", "12-13", "14-19"]),
+    "her-memories-azure-footfalls": (6, ["0", "1", "2", "3", "4", "5"]),
+    "her-memories-homecoming-queen": (6, ["0-5", "", "", "", "", "", "", "", ""]),
+    "her-memories-of-malign-maladies": (13, ["0", "1", "2", "8", "3-8", "9-11", "12"]),
+    "her-memories-operation-cupid": (12, ["0-1", "2-4", "5-8", "9", "10-11"]),
+    "honor-under-fire": (16, ["0", "1-3", "4", "5", "6", "7-12", "13-15"]),
+    "into-the-beasts-maw": (7, ["0-2", "3", "4-6"]),
+    "maiden-of-the-dusk": (26, ["0-1", "2", "2-25"]),
+    "prelude-to-a-storm": (9, ["0", "1-8"]),
+    "pretender-to-the-throne": (6, ["0-3", "4-5"]),
+    "quelling-the-storm": (22, ["0-2", "3", "4-5", "4 6", "4 7", "8", "9-10", "11-13", "11 14", "11 15-16", "11", "17", "18-20", "21"]),
+    "set-free": (14, ["0-5 7-9", "1 6-7 10-13"]),
+    "somber-dreams": (21, ["0-5 8-18", "6-7 19-20"]),
+    "storms-crescendo": (16, ["0", "1-12", "13"]),
+    "the-battle-of-xarcabard": (2, ["0", "1"]),
+    "the-cursed-temple": (14, ["0-5", "6-13"]),
+    "the-truth-lies-hid": (17, ["0 2", "3", "1", "4-14", "15", "16"]),
+    "time-slips-away": (4, ["1", "0 2-3"]),
+    "traitor-in-the-midst": (20, ["0-5", "6-10", "6-8 11-12", "6-8 13-14", "15-18", "19"]),
+    "what-price-loyalty": (15, ["0", "1-2", "3", "4", "5", "5-12", "13-14"]),
+    "when-wills-collide": (14, ["0-1", "1-9"]),
+}
+ICONS = {"ki", "itemicon", "icon", "verification", "sound", "magic", "ja", "hp", "wind", "detonation", "fragmentation", "lightsc"}      # pictures, and a note to the wiki's writers
+SKIP = re.compile(r"plot details", re.I)     # sections that tell the story
 
 
 def clean(text):
@@ -67,28 +112,120 @@ def passage(found, spec):
     return "\n".join("\u2003" * max(0, found[n][0] - top) + ("• " if found[n][0] else "") + found[n][1] for n in numbers)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("chronicle", type=Path)
-    parser.add_argument("--lines", action="store_true")
-    options = parser.parse_args()
-    for file in sorted((ROOT / "quests").glob("*.json")):
-        quest = json.loads(file.read_text(encoding="utf8"))
-        if "steps" not in quest:
+def wiki_clean(text):
+    """The visible words of a line of wiki source text."""
+    text = re.sub(r"\[\[(?:File|Image|Category):[^\[\]]*\]\]", "", text, flags=re.I)
+    text = re.sub(r"\[\[:?(?:[^\[\]|]*\|)?([^\[\]|]*)\]\]", r"\1", text)
+    text = re.sub(r"\[https?:\S+ ([^\]]*)\]", r"\1", text)
+
+    def template(match):
+        name, *rest = match[1].split("|")
+        name, named = name.strip().lower(), dict(r.split("=", 1) for r in rest if "=" in r)
+        plain = [r for r in rest if "=" not in r]
+        if name in ("item tooltip", "tooltip"):
+            return named.get("alt") or named.get("text") or (plain[0] if plain else "")
+        if name in ("color", "imgpop"):
+            return plain[1 if name == "color" else 0]
+        if name == "!":
+            return "|"
+        if name in ICONS or name.startswith(":"):       # {{:Page}} shows another page's box
+            return ""
+        raise SystemExit(f"Unknown template: {match[0]}")
+    while (new := re.sub(r"\{\{([^{}]*)\}\}", template, text)) != text:
+        text = new
+    text = html.unescape(re.sub(r"</?\w+[^<>]*>", "", text)).replace("\xa0", " ")
+    return re.sub(r" {2,}", " ", re.sub(r"'{2,}", "", text)).strip()
+
+
+def wiki_lines(given):
+    """([(depth, words)], what was left out) of a page's source text, like lines(). The boxes at the top are not part of it."""
+    source = re.sub(r"<!--.*?-->|<gallery.*?</gallery>", "", given, flags=re.S)
+    body, tables = re.subn(r"^:*\{\|.*?^\|\}", "", source[re.search(r"^==", source, re.M).start():], flags=re.S | re.M)
+    out, skipped, left_out = [], 0, ["tables"] if tables or "{{:" in body else []
+    if re.search(r"\[\[(?:File|Image):", body, re.I) or "<gallery" in given:
+        left_out.append("pictures")
+    for line in re.sub(r"<br\s*/?>", "\n", body).splitlines():
+        if heading := re.match(r"(=+)\s*(.*?)\s*=+\s*$", line):
+            level, words = len(heading[1]), wiki_clean(heading[2])
+            if skipped and level > skipped:
+                continue
+            skipped = level if SKIP.search(words) else 0
+            if skipped:
+                left_out.append(words)
+            elif words != "Walkthrough":
+                out.append((0, words))
+            continue
+        mark, words = re.match(r"([:*#]*)(.*)", line).groups()
+        if not skipped and (words := wiki_clean(words)) and not re.fullmatch(r"-{4,}", words):
+            out.append((len(mark), words))
+    return out, left_out
+
+
+def write(name, page, changed, steps):
+    out = {"page": page, "taken": date.today().isoformat(), "changed": changed, "steps": steps}
+    (ROOT / "bg-wiki" / f"{name}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf8")
+
+
+def show(name, page, quest, found):
+    print(f"\n## {name}: {page}\n   steps: {[s['title'] for s in quest['steps']]}")
+    print("\n".join(f"{n:3} {'  ' * depth}{words}" for n, (depth, words) in enumerate(found)))
+
+
+def check(name, found, count, specs, quest):
+    if len(found) != count or len(specs) != len(quest["steps"]):
+        raise SystemExit(f"{name}: the page has {len(found)} lines, not {count}, or the steps changed. Check its lines with --lines.")
+
+
+def from_chronicle(folder, quests, only_lines):
+    for name, quest in quests.items():
+        if name not in PICK:
             continue
         place = f"missions/wotg/{quest['mission']}" if "mission" in quest else f"quests/wotg/{quest['current']['bit']}"
-        source = (options.chronicle / "pages" / f"{place}.lua").read_text(encoding="utf8")
+        source = (folder / "pages" / f"{place}.lua").read_text(encoding="utf8")
         page = re.search(r"^    page = '(.*)',$", source, re.M)[1].replace("\\'", "'")
         found = lines(re.search(r"body = \[(=*)\[\n(.*?)\]\1\]", source, re.S)[2])
-        if options.lines:
-            print(f"\n## {file.stem}: {page}\n   steps: {[s['title'] for s in quest['steps']]}")
-            print("\n".join(f"{n:3} {'  ' * depth}{words}" for n, (depth, words) in enumerate(found)))
+        if only_lines:
+            show(name, page, quest, found)
             continue
-        count, specs = PICK[file.stem]
-        if len(found) != count or len(specs) != len(quest["steps"]):
-            raise SystemExit(f"{file.stem}: the page has {len(found)} lines, not {count}. Check PICK with --lines.")
-        out = {"page": page, "taken": date.today().isoformat(), "changed": "split over the steps, shortened", "steps": [passage(found, s) for s in specs]}
-        (ROOT / "bg-wiki" / file.name).write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf8")
+        count, specs = PICK[name]
+        check(name, found, count, specs, quest)
+        write(name, page, "split over the steps, shortened", [passage(found, s) for s in specs])
+
+
+def from_copy(folder, quests, only_lines):
+    titles = {q.get("page", q["name"]).lower(): name for name, q in quests.items() if name not in PICK}
+    source = {titles[p["title"].lower()]: p for p in pages(folder) if p["title"].lower() in titles}
+    for name in titles.values():
+        if name not in source:
+            print(f"{name}: no page with this name in the local copy", file=sys.stderr)
+            continue
+        quest, page = quests[name], source[name]["title"]
+        found, left_out = wiki_lines(source[name]["wikitext"])
+        if only_lines:
+            show(name, page, quest, found)
+        elif name in LOCAL:
+            count, specs = LOCAL[name]
+            check(name, found, count, specs, quest)
+            write(name, page, "split over the steps, shortened" if len(specs) > 1 else "shortened", [passage(found, s) for s in specs])
+        elif len(quest["steps"]) == 1:
+            write(name, page, f"left out: {', '.join(left_out)}" if left_out else "", [passage(found, f"0-{len(found) - 1}")])
+        else:
+            print(f"{name}: has {len(quest['steps'])} steps, pick its lines in LOCAL", file=sys.stderr)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("quests", nargs="*", help="only these, by file name (all)")
+    parser.add_argument("--lines", action="store_true")
+    parser.add_argument("--chronicle", type=Path)
+    parser.add_argument("--folder", type=Path, default=FOLDER, help="the local copy of BG Wiki")
+    options = parser.parse_args()
+    quests = {f.stem: json.loads(f.read_text(encoding="utf8")) for f in sorted((ROOT / "quests").glob("*.json"))}
+    quests = {name: q for name, q in quests.items() if "steps" in q and (not options.quests or name in options.quests)}
+    if options.chronicle:
+        from_chronicle(options.chronicle, quests, options.lines)
+    else:
+        from_copy(options.folder, quests, options.lines)
 
 
 if __name__ == "__main__":

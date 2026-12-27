@@ -19,7 +19,6 @@
 13. Check the Warp Ring in-game (the owner): type `//lua reload questcompass`, set Warp takes me to under My teleporters, and stand far from the goal. Is the ring offered, does it disappear within about 10 seconds after using it, and does it come back when the game says it is ready?
 14. Check the walking times in the newly measured zones in-game (the owner): is a way the app calls quick really open? Where it sends you far round while you can walk straight, say from where to where.
 15. Check the new travel choices in-game (the owner): is the first way in the list really the quickest, and is the time about right? Try it from the north-east of Jugner Forest [S] to the Survival Guide at G-11: the walk round should say about 17 minutes. If times are off everywhere, change `PATH` in `questcompass/travel.py`.
-16. Add BG Wiki's exact words for the 54 new missions and quests: the choice between our text and the wiki's shows only ours there. The lines for each step are picked by hand in `PICK` in `tools/build_wiki.py`, from the add-on Chronicle.
 17. Check the new missions in-game (the owner), above all where the sources are thin: see "Not certain in the quest data" in `HANDOFF.md`.
 18. Check the waits in-game (the owner): does the time until the next game day match the game's clock, and do the 11 marked quests and missions really wait? Missions 2, 4 and 8 say "wait until the next game day" if nothing happens, but neither source names a wait, so they have no mark: do they wait?
 
@@ -46,6 +45,7 @@ Only when nothing is left above: no open steps, tests in the game included, and 
 - [2026-12-27] Maps of visited zones are saved compressed, and shown when the game's folder is not there. Tested in a hidden window with the real map files, not while playing.
 - [2026-12-27] The app icon shows in the app menu, also when an old icon cache used to hide it. GTK finds it; not looked at in the desktop itself.
 - [2026-12-27] First start in the app instead of `install.sh`: finds the game, copies or updates the add-on, adds the menu entry, shows how to load it. Clicked through in a hidden window with a stand-in for Windower, not in the game.
+- [2026-12-27] BG Wiki's exact words for all 129 quests and missions, the new ones from the local copy. Steps 2 to 9 of *Her Memories: Homecoming Queen* have none: that page only points to three other quests.
 - [2026-12-27] Rhapsodies of Vana'diel, missions 1-1 to 2-40, 58 files written by Gemini Neon Low and read through, and routes through the portals to Escha and Reisenjima. Not checked in the game.
 - [2026-12-27] A search field for zones, monsters, NPCs and quests, with a map and a route. Looked at in demo mode at 330, 900, 1250 and 1500 pixels.
 - [2026-12-27] A sidebar to choose the expansion, with icons for the teleports route and My teleporters. Looked at in demo mode at 330, 900, 1250 and 1500 pixels.

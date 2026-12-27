@@ -15,6 +15,7 @@ Written 2026-12-27. The owner asked: "now do the missions for Rhapsodies of Vana
 - The scripts are in `/tmp/qc-rov/tools`, with a copy in `~/.local/share/qc-rov-tools` (they have fixed paths in `/tmp`). `run.sh ID` writes one mission. If `/tmp` is empty after a restart: clone the emulator again as `docs/adding-quests.md` says, run `plan.py`, then `run.sh` for the missions in `todo2.txt` and for `become-something-more`.
 
 **Good to know:**
+- After merging new missions, run `tools/build_wiki.py` for BG Wiki's words; it names the ones that need their lines picked in `LOCAL`. A test fails without them.
 - BG Wiki's page is "Rhapsodies of Vanadiel Mission 2-14"; the list with what other expansions must have reached is "Category:Rhapsodies of Vanadiel Missions".
 - The emulator has scripts for 1-1 to 2-25 only, without 2-8. The rest comes from the wiki alone; a step without a known event has `"done": []` and waits for a tick by hand or for a later step.
 - Mission numbers go from 0 to 226 with gaps, so a mission is current from its number up to the next one's (`next`, computed). The game sends the number + 108 at byte 28 of log 65535; it fits the owner's real progress. 0 means not started. There are no "completed" bits. What it becomes after the last mission is not known, so 3-35 may never show as finished.
