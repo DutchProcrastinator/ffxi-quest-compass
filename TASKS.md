@@ -48,6 +48,11 @@
     - It can be calculated from the PC's clock: `DAYS` and `until` in `questcompass/guide.py` already count game days of 3456 seconds from midnight in Japan, 1 January 2002. The time within the day follows from that: 1 game minute is 2.4 real seconds.
     - Compare it with the game's own clock (steps 18 and 22). Use one calculation for this, the waits and the notification of step 24, so they always agree.
     - Not decided: where it goes, also in a narrow window, and whether to show the day of the week and the moon too.
+26. Let quests and missions link to each other inside the app, in addition to BG Wiki, with a small checkmark if the one named is completed, so the player doesn't have to go and look (asked by the owner). Example: Rhapsodies 2-14, *Cauterize*, waits for the Wings of the Goddess mission *Cait Sith*, which is already in the app.
+    - Now: names of quests in the texts link only to BG Wiki (`links` in `questcompass/wiki.py`, `anchor` in `ui/app.js`). A click should offer both, like the menu with Route and BG Wiki.
+    - The checkmark can come from `Guide.completed` in `questcompass/guide.py`. No checkmark when it is not completed or not known.
+    - A name alone is not enough: Cait Sith is a mission and also a character. *Cauterize* wants *Cait Sith* as the current mission, not completed, so think of a mark for "you are on it" too.
+    - It should work in our own step texts and in BG Wiki's words.
 
 ## Active Bugs / Blockers
 - None known.
