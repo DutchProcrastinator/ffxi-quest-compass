@@ -13,14 +13,14 @@ gi.require_version("Adw", "1")
 gi.require_version("WebKit", "6.0")
 from gi.repository import Adw, Gio, GLib, Gtk, WebKit   # noqa: E402
 
-from . import demo   # noqa: E402
+from . import demo, setup   # noqa: E402
 from .gamemaps import ADDON_DATA, GameMaps   # noqa: E402
 from .collect import DEFAULT   # noqa: E402
 from .guide import EXPANSIONS, Guide   # noqa: E402
 from .travel import CLAIM, WARP   # noqa: E402
 from .wiki import BASE, LICENCE   # noqa: E402
 
-APP_ID = "io.github.quest_compass.QuestCompass"
+APP_ID = setup.APP_ID
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = Path(GLib.get_user_config_dir()) / "quest-compass" / "config.json"
 STATE = Path(GLib.get_user_state_dir()) / "quest-compass" / "state.json"
@@ -107,36 +107,112 @@ class Window(Adw.ApplicationWindow):
         self.web.connect("context-menu", lambda *_: True)
         self.web.connect("decide-policy", self.on_policy)
 
-        self.setup = Adw.StatusPage(title="Where is the game?", icon_name="folder-symbolic",
-                                    description="Choose the drive_c folder of the Wine prefix with FFXI and Windower.")
-        button = Gtk.Button(label="Choose Folder…", halign=Gtk.Align.CENTER, css_classes=["pill", "suggested-action"])
-        button.connect("clicked", self.choose_folder)
-        self.setup.set_child(button)
+        self.setup = Adw.StatusPage(title="Where is the game?", icon_name="folder-symbolic")
         self.stack = Gtk.Stack()
         self.stack.add_named(self.setup, "setup")
+        self.stack.add_named(self.loading_page(), "loading")
         self.stack.add_named(self.web, "guide")
-        view = Adw.ToolbarView(content=self.stack)
+        self.toasts = Adw.ToastOverlay(child=self.stack)
+        view = Adw.ToolbarView(content=self.toasts)
         view.add_top_bar(header)
         self.set_content(view)
         self.connect("close-request", self.on_close)
         self.open_game()
         GLib.timeout_add(TICK_MS, self.tick)
 
+    # First start
+
+    def ask_folder(self, problem=None):
+        """Shows the games found on this computer, and a button for another folder."""
+        found = [] if self.is_demo else setup.find_games(Path.home())
+        what = "Choose the folder of the Wine prefix with FFXI and Windower."
+        if not self.is_demo:
+            what += " Quest Compass then copies its add-on to Windower4/addons/questcompass and adds itself to your app menu."
+        self.setup.set_description(GLib.markup_escape_text(f"{problem} {what}" if problem else what))
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
+        if found:
+            games = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE, css_classes=["boxed-list"])
+            for drive in found:
+                use = Gtk.Button(label="Use", valign=Gtk.Align.CENTER, css_classes=["suggested-action"])
+                use.connect("clicked", lambda _, drive=drive: self.use_folder(drive))
+                row = Adw.ActionRow(title="Found the game", subtitle=GLib.markup_escape_text(str(drive)), activatable_widget=use)
+                row.add_suffix(use)
+                games.append(row)
+            box.append(games)
+        button = Gtk.Button(label="Choose Another Folder…" if found else "Choose Folder…", halign=Gtk.Align.CENTER,
+                            css_classes=["pill"] if found else ["pill", "suggested-action"])
+        button.connect("clicked", self.choose_folder)
+        box.append(button)
+        self.setup.set_child(Adw.Clamp(child=box, maximum_size=600))
+        self.stack.set_visible_child_name("setup")
+
+    def loading_page(self):
+        """What to type in the game, shown once after the add-on was copied."""
+        lines = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE, css_classes=["boxed-list"])
+        for title, text in (("Now: type this in the game", f"//{setup.LOAD}"),
+                            ("At every start: add this line at the end of Windower4/scripts/init.txt", setup.LOAD)):
+            row = Adw.ActionRow(title=title, subtitle=text, subtitle_selectable=True, css_classes=["property"])
+            copy = Gtk.Button(icon_name="edit-copy-symbolic", valign=Gtk.Align.CENTER, tooltip_text="Copy", css_classes=["flat"])
+            copy.connect("clicked", self.copy, text)
+            row.add_suffix(copy)
+            lines.append(row)
+        go = Gtk.Button(label="Continue", halign=Gtk.Align.CENTER, css_classes=["pill", "suggested-action"])
+        go.connect("clicked", lambda *_: self.stack.set_visible_child_name("guide"))
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
+        box.append(lines)
+        box.append(go)
+        return Adw.StatusPage(title="The add-on is in Windower", icon_name="object-select-symbolic", child=Adw.Clamp(child=box, maximum_size=600),
+                              description="It tells Quest Compass where you are. It only reads: it sends nothing to the game.")
+
+    def copy(self, _button, text):
+        self.get_clipboard().set(text)
+        self.toasts.add_toast(Adw.Toast(title="Copied"))
+
+    def use_folder(self, folder):
+        """A folder the player chose: opens the game in it, and adds the app to the menu."""
+        drive = setup.drive_c(folder)
+        if not drive:
+            self.toasts.add_toast(Adw.Toast(title="No FFXI with Windower 4 in that folder"))
+            return
+        self.config["drive_c"] = str(drive)
+        self.open_game()
+        if self.maps:
+            save(CONFIG, self.config)
+            if not self.is_demo:
+                try:
+                    setup.add_menu_entry(GLib.get_user_data_dir())
+                except OSError as error:
+                    self.toasts.add_toast(Adw.Toast(title=f"No app menu entry: {error.strerror}", use_markup=False))
+
+    def install_addon(self):
+        """Puts the add-on in Windower when it is missing or old. Returns whether it is new there."""
+        try:
+            done = setup.install_addon(self.config["drive_c"])
+        except OSError as error:
+            self.toasts.add_toast(Adw.Toast(title=f"Can't copy the add-on: {error.strerror}", use_markup=False, timeout=0))
+            return False
+        if done == "updated":
+            self.toasts.add_toast(Adw.Toast(title="Add-on updated. In the game: //lua reload questcompass", timeout=0))
+        return done == "new"
+
     def open_game(self):
-        self.maps = None
+        self.maps, problem = None, None
         folder = self.config.get("drive_c")
         if folder:
             try:
                 self.maps = GameMaps(folder, CACHE)
             except (OSError, ValueError) as error:
-                self.setup.set_description(f"This folder doesn't work: {error}. Choose the drive_c folder with FFXI and Windower.")
+                problem = f"This folder doesn't work: {error}."
         if self.maps:
             self.guide = Guide(ROOT / "quests", self.maps.zones, self.maps.names)
             self.guide.floor = self.maps.floor
             self.files = GameFiles(Path(folder) / ADDON_DATA)
             self.trip = self.seen = None
             self.web.load_uri("compass://app/index.html")
-        self.stack.set_visible_child_name("guide" if self.maps else "setup")
+            new = not self.is_demo and self.install_addon()
+            self.stack.set_visible_child_name("loading" if new else "guide")
+        else:
+            self.ask_folder(problem)
 
     def choose_folder(self, *_):
         def chosen(dialog, result):
@@ -144,11 +220,8 @@ class Window(Adw.ApplicationWindow):
                 folder = dialog.select_folder_finish(result)
             except GLib.Error:
                 return
-            self.config["drive_c"] = folder.get_path()
-            self.open_game()
-            if self.maps:
-                save(CONFIG, self.config)
-        Gtk.FileDialog(title="Choose the drive_c folder").select_folder(self, None, chosen)
+            self.use_folder(folder.get_path())
+        Gtk.FileDialog(title="Choose the game folder").select_folder(self, None, chosen)
 
     def choose_wording(self, action, value):
         action.set_state(value)

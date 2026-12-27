@@ -27,7 +27,6 @@ jobs:
           /usr/bin/python3 -B -m unittest discover tests
           T=$(mktemp -d); mkdir "$T/data"; QC_TMP=$T luajit tests/test_addon.lua
           node --check ui/app.js
-          bash -n install.sh
       - name: Pack
         id: pack
         run: |
@@ -37,8 +36,9 @@ jobs:
         run: |
           T=$(mktemp -d); mkdir -p "$T/drive_c/Windower4/addons"
           unzip -q dist/quest-compass.zip -d "$T"
-          HOME=$T XDG_CONFIG_HOME=$T/config XDG_DATA_HOME=$T/share "$T/quest-compass/install.sh" "$T/drive_c"
+          PYTHONPATH=$T/quest-compass /usr/bin/python3 -B -P -c 'import sys; from questcompass import setup; setup.install_addon(sys.argv[1]); setup.add_menu_entry(sys.argv[2])' "$T/drive_c" "$T/share"
           test -s "$T/drive_c/Windower4/addons/questcompass/questcompass.lua"
+          test -s "$T/share/applications/io.github.quest_compass.QuestCompass.desktop"
           "$T/quest-compass/quest-compass" --help
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -69,7 +69,7 @@ jobs:
           cat > notes.md <<NOTES
           Built by itself from the last commit on main ($GITHUB_SHA). Early: not everything was checked in the game.
 
-          Download \`quest-compass.zip\`, unpack it where it can stay, and run \`./install.sh /path/to/prefix/drive_c\` in it. What you need is in the [README](https://github.com/$GH_REPO#needs).
+          Download \`quest-compass.zip\`, unpack it where it can stay, and start \`quest-compass\` in it: it asks for the game folder and does the rest. What you need is in the [README](https://github.com/$GH_REPO#needs).
           NOTES
           if gh release view latest > /dev/null 2>&1; then
             gh api -X PATCH "repos/$GH_REPO/git/refs/tags/latest" -f sha="$GITHUB_SHA" -F force=true > /dev/null

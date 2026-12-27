@@ -1,5 +1,7 @@
 # HANDOFF.md
 
+**First start** (2026-12-27): `questcompass/setup.py` replaced `install.sh`; the app installs and updates the add-on itself. Lumoria's list of prefixes: `~/.var/app/net.windower.Lumoria/config/lumoria/prefixes.json`.
+
 **Releases** (2026-12-27): every push is tested and packed by `.github/workflows/build.yml`; `main` replaces the `latest` release. After a push, check it with `gh run list --limit 1`.
 
 ## Now: the missions of Rhapsodies of Vana'diel

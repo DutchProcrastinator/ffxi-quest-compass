@@ -33,21 +33,34 @@ The screenshots show the demo. The maps in them are Final Fantasy XI's, © Squar
 - Python 3, PyGObject, GTK 4, libadwaita, WebKitGTK 6.0 and Pillow. On Fedora: `sudo dnf install python3-gobject gtk4 libadwaita webkitgtk6.0 python3-pillow`
 
 ## Install
-Download [quest-compass.zip](https://github.com/DutchProcrastinator/quest-compass/releases/latest/download/quest-compass.zip) from the [latest release](https://github.com/DutchProcrastinator/quest-compass/releases/latest). It is built again after every push to `main`. Unpack it where it can stay, because the app runs from that folder, and install it:
+Download [quest-compass.zip](https://github.com/DutchProcrastinator/quest-compass/releases/latest/download/quest-compass.zip) from the [latest release](https://github.com/DutchProcrastinator/quest-compass/releases/latest). It is built again after every push to `main`. Unpack it where it can stay, because the app runs from that folder:
 
 ```bash
 mkdir -p ~/.local/opt
 unzip ~/Downloads/quest-compass.zip -d ~/.local/opt
-~/.local/opt/quest-compass/install.sh /path/to/prefix/drive_c
+~/.local/opt/quest-compass/quest-compass
 ```
-To update, delete the folder `~/.local/opt/quest-compass` and do the same again with the new download; your settings and progress are kept elsewhere. `VERSION` in the folder says which one you have.
+Or unpack it in your file manager and start the file `quest-compass` in it; in GNOME Files, right-click it and choose Run as a Program.
 
-The last command copies the add-on into Windower and adds Quest Compass to the app menu. In the game, type:
+The first time, the app asks where the game is. It shows the games it finds in the usual places of Lumoria, Wine, Bottles and Steam; for another place, choose the folder of the Wine prefix. It then copies its add-on to `Windower4/addons/questcompass` and adds Quest Compass to your app menu. Now type in the game:
 
 ```
 //lua load questcompass
 ```
-To load it at every start, add `lua load questcompass` to `Windower4/scripts/init.txt`.
+
+To update, delete the folder `~/.local/opt/quest-compass`, unpack the new download in the same place and start it. It updates the add-on in Windower too, and says so. Your settings and progress are kept elsewhere. `VERSION` in the folder says which one you have.
+
+### Load the add-on at every start
+Windower runs the commands in `init.txt` each time the game starts. Add the add-on there once:
+
+1. Open `Windower4/scripts/init.txt` in a text editor. It is in the `drive_c` folder of your Wine prefix. If there is no such file, make it.
+2. Add this line at the end, without the `//` you type in the game:
+   ```
+   lua load questcompass
+   ```
+3. Save it and start the game again. To check it, look at Quest Compass: once your character is in the game, it no longer says it is waiting.
+
+The Addons tab of Windower's launcher can't do this: it only lists add-ons from Windower's own collection, and this one is not in it.
 
 Try it without the game: `~/.local/opt/quest-compass/quest-compass --demo`
 

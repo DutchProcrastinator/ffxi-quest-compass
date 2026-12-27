@@ -29,11 +29,13 @@
 
 - Look at the sidebar (the owner): are the expansions and the two icons where you want them, and is the slim bar worth its 56 pixels in a narrow, docked window?
 - For later, asked by the owner: a search field in the sidebar that completes what you type, for zones, monsters, people and more. The names that already have a route or a spawn map are in `Guide.routes` and `Guide.spawns`.
+- Offer the add-on to Windower's own collection (waiting for the owner's go-ahead; nothing was sent). It needs: BSD 3-clause licence text at the top of the Lua file instead of GPL-3.0, a `readme.md`, an entry in `addons/addons.xml`, a pull request to `dev` of `Windower/Lua`. They want add-ons small and clean, and maintain them after accepting. Rules: https://github.com/Windower/Lua/wiki/Writing-Addons
 
 ## Active Bugs / Blockers
 - None known.
 
 ## Recently Completed
+- [2026-12-27] First start in the app instead of `install.sh`: finds the game, copies or updates the add-on, adds the menu entry, shows how to load it. Clicked through in a hidden window with a stand-in for Windower, not in the game.
 - [2026-12-27] Rhapsodies of Vana'diel, missions 1-1 to 2-40, 58 files written by Gemini Neon Low and read through, and routes through the portals to Escha and Reisenjima. Not checked in the game.
 - [2026-12-27] A sidebar to choose the expansion, with icons for the teleports route and My teleporters. Looked at in demo mode at 330, 900, 1250 and 1500 pixels.
 - [2026-12-27] The fastest missing teleports route can be planned after logging out, from the character's last place. Tested in a hidden window with made-up game files, not in the game.

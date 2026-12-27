@@ -8,6 +8,6 @@ version=$(TZ=UTC git log -1 --date=format-local:%Y.%m.%d --format=%cd-%h --abbre
 mkdir -p "$out"
 git archive --format=zip --prefix=quest-compass/ --add-virtual-file="quest-compass/VERSION:$version" \
     -o "$out/quest-compass.zip" HEAD \
-    addon questcompass quests bg-wiki ui install.sh quest-compass README.md LICENSE
+    addon questcompass quests bg-wiki ui quest-compass README.md LICENSE
 (cd "$out" && sha256sum quest-compass.zip > quest-compass.zip.sha256)
 echo "$version"

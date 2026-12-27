@@ -7,7 +7,7 @@ Read `HANDOFF.md`, `TASKS.md` and `DECISIONS.md` before exploring or editing.
 
 ## Layout
 - `addon/questcompass/`: the add-on. Read-only towards the game: it never sends anything.
-- `questcompass/gamemaps.py`: the game's map table and map images; `floors.py`: which map a position is on. `guide.py`: progress and the view; `travel.py`: fastest ways and owned teleporters; `collect.py`: the order to claim missing teleporters; no GUI code in any. `app.py`: the window. `demo.py`: made-up trip.
+- `questcompass/gamemaps.py`: the game's map table and map images; `floors.py`: which map a position is on. `guide.py`: progress and the view; `travel.py`: fastest ways and owned teleporters; `collect.py`: the order to claim missing teleporters; no GUI code in any. `app.py`: the window. `demo.py`: made-up trip. `setup.py`: first start (finds the game, copies the add-on, app menu entry).
 - `quests/`: one JSON file per quest or mission (`order` is the place in the story), `places.json` (spots, roads, hints, zone lines to avoid) and `travel.json` (teleporters, zone lines; made by `tools/build_travel.py`, don't edit by hand). `spawns.json`: where monsters appear, made by `tools/build_spawns.py`. `roads.json` (lines to walk along) and `walks.json` (yalms on foot between places), made by `tools/build_roads.py`; run it again after adding a spot.
 - `docs/adding-quests.md`: how to add a quest, for any agent; follow it exactly. `tools/check_quest.py` checks a quest's numbers against LandSandBoat.
 - `bg-wiki/`: BG Wiki's words for each step, one file per quest, made by `tools/build_wiki.py` from the add-on Chronicle (don't edit by hand). Not GPL.
@@ -17,7 +17,7 @@ Read `HANDOFF.md`, `TASKS.md` and `DECISIONS.md` before exploring or editing.
 ## Rules
 - Never commit game images, DATs, add-on output, character names or ids. Only exception: screenshots of the demo in `docs/screenshots/`, with the game's own maps, not an overlay's.
 - No names, usernames or home folder paths in committed files: use `~` or an argument.
-- Never write to the game's folders, except the add-on's own folder through `install.sh`.
+- Never write to the game's folders, except the add-on's own folder through `questcompass/setup.py`, after the player chose the game folder. Raise `_addon.version` with every change to the add-on: the app doesn't replace a higher version.
 - The add-on must stay read-only: no injected packets, no commands to the game.
 - Mark quest data and routes that were not checked in-game as such.
 - BG Wiki text may be used, under its licence (see below). Text from other wikis and guides: write it in own words.
@@ -41,7 +41,7 @@ The notice covers the wiki's work; it doesn't change the rule on game images. BG
 ## Verify
 - `python3 -B -m unittest discover tests`
 - `T=$(mktemp -d); mkdir "$T/data"; QC_TMP=$T luajit tests/test_addon.lua`
-- `node --check ui/app.js; bash -n install.sh`
+- `node --check ui/app.js`
 - By eye: `./quest-compass --demo`, at a narrow and a wide size.
 
 ## Wrap-up
