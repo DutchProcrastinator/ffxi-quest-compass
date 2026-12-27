@@ -180,11 +180,14 @@ class GuideTest(unittest.TestCase):
     def test_owned_waypoints_and_maws(self):
         raw = bytearray(64)
         raw[32 + 18 // 8] |= 1 << 18 % 8        # Ceizak Battlegrounds comes before Yahse here, not in the menu
-        raw[52] = 0b00111100
-        owned = self.guide.ways.owned({"teleports": raw.hex()}, {"maw-0": True})
+        raw[52] = 0b00111100                    # a real player's list: Batallia, North Gustaberg, Pashhow, Rolanberry
+        owned = self.guide.ways.owned({"teleports": raw.hex()}, {"maw-2": True})
         self.assertEqual([p for p, o in owned.items() if p.startswith("waypoint") and o == (True, True)], ["waypoint-41"])
-        self.assertEqual([p for p, o in owned.items() if p.startswith("maw") and o[0]], [f"maw-{i}" for i in (0, 2, 3, 4, 5)])
-        self.assertEqual(owned["maw-1"], (False, True))
+        self.assertEqual([p for p, o in owned.items() if p.startswith("maw") and o[0]], [f"maw-{i}" for i in (0, 1, 2, 4, 7)])
+        self.assertEqual(owned["maw-3"], (False, True))
+        # Jugner's maw is closed from the present until it was used in the past.
+        ways = self.guide.travel(104, 82, {"x": -120, "y": -519}, None, {"teleports": raw.hex(), "key_items": []}, {})
+        self.assertFalse(any(w["name"] == "Cavernous Maw" for w in ways))
 
     def test_owned_menus(self):
         def have(kind, menus, **more):

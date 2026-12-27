@@ -5,7 +5,7 @@
 
 ## Immediate Next Steps
 1. Test in-game (the owner): start the game (the add-on loads by itself), then check that the arrow follows you, points the right way, and that steps tick off. Check the event numbers: 87:116, 88:3 and 83:101 come from a server emulator.
-2. Check teleporters in-game (the owner): type `//lua reload questcompass`, change zones once, then look at My teleporters. Are the waypoints and Cavernous Maws right? Then use the Runic Portal in Whitegate, ask a Campaign Arbiter for a teleport, and talk to your nation's outpost teleporter and a Unity teleporter: each list should fill in. Outposts are the least certain, they come only from the emulator.
+2. Check teleporters in-game (the owner): type `//lua reload questcompass`, change zones once, then look at My teleporters. Are the waypoints right, and are the open Cavernous Maws the ones you used from the past? Then use the Runic Portal in Whitegate, ask a Campaign Arbiter for a teleport, and talk to your nation's outpost teleporter and a Unity teleporter: each list should fill in. Outposts are the least certain, they come only from the emulator.
 3. Check the missions and quests in-game (the owner): does the app pick the right one after a zone change (mission number from log 0x80, finished missions from 0xD8), does it move on when one is finished, and do steps tick off? All event numbers come from the emulator. Set `checked` to true in a quest file, or remove it, once it was played.
 4. Choose the map by floor in zones with more than one map (the player chooses it now). Until then, teleporters and exits are not drawn on the map there, and the route only shows on the target's map. The heights in `roads.json` can help.
 5. Use the owner's upscaled maps as the in-game maps. Waiting: the owner is still making them and will say when they are done. They stay out of this repository (game images).
@@ -17,6 +17,7 @@
 - None known.
 
 ## Recently Completed
+- [2026-12-27] Fixed: the app took Jugner Forest's Cavernous Maw for open while it was closed. The emulator's order of the maws was wrong.
 - [2026-12-27] A choice between our step text and BG Wiki's exact words, for all 17 quests and missions. One step has no wiki text (*Storm on the Horizon*, step 1).
 - [2026-12-27] Routes name every stop ("Survival Guide to Davoi, then Cavernous Maw"), also on the map, and the region to look under in the menu. Regions not checked in the game.
 - [2026-12-27] A warning for teleporters to claim in the current zone, with a mark on the map. Not checked in the game.

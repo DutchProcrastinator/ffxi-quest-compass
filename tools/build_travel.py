@@ -37,6 +37,10 @@ GATES = {"lufaise_meadows": 1, "misareaux_coast": 2, "den_of_rancor": 3, "bostau
          "mount_zhayolm": 5, "alzadaal_undersea_ruins": 6, "caedarva_mire": 6, "aydeewa_subterrane": 7}
 RUNIC = [("AZOUPH_SP", "Azouph Isle"), ("DVUCCA_SP", "Dvucca Isle"), ("MAMOOL_SP", "Mamool Ja"),
          ("HALVUNG_SP", "Halvung"), ("ILRUSI_SP", "Ilrusi Atoll"), ("NYZUL_SP", "Nyzul Isle")]
+# Which bit of the game's list belongs to which maw. The server has another order, and that one is wrong: the game numbers
+# its own maw cameras like this, and a player's list fits it (Jugner Forest's maw was closed, North Gustaberg's open).
+MAWS = ["EAST_RONFAURE", "JUGNER_FOREST", "BATALLIA_DOWNS", "NORTH_GUSTABERG", "PASHHOW_MARSHLANDS", "ROLANBERRY_FIELDS",
+        "WEST_SARUTABARUTA", "MERIPHATAUD_MOUNTAINS", "SAUROMUGUE_CHAMPAIGN"]
 DESKS = [("campaign", "southern_san_doria_s", "Scarlette_CA"), ("campaign", "bastok_markets_s", "Narkissa_CA"),
          ("campaign", "windurst_waters_s", "Wenonah_CA"), ("outpost", "northern_san_doria", "Jeanvirgaud"),
          ("outpost", "bastok_mines", "Conrad"), ("outpost", "port_windurst", "Rottata"),
@@ -93,8 +97,9 @@ def main(source, target):
         elif number < 100 or number >= 300:
             point("waypoint", number, m[7], m[3], m[5], label="Enigmatic Device" if number >= 300 else m[9].strip(), bit=int(m[8]))
 
+    # The id keeps the server's number, because the player's marks use it; the bit is the game's own.
     for m in re.finditer(r"\[xi\.zone\.(\w+)\]\s*= \{ bit = (\d+), .*?dest = \{" + ",".join([NUMBER] * 5) + r"\}", script("maws.lua")):
-        point("maw", m[2], int(m[7]), m[3], m[5], other=zones[m[1].lower()], bit=int(m[2]))
+        point("maw", m[2], int(m[7]), m[3], m[5], other=zones[m[1].lower()], bit=MAWS.index(m[1].removesuffix("_S")))
 
     text = script("teleports.lua")
     single = {m[1]: m for m in re.finditer(r"\[ids\.(\w+)\]\s*= \{" + ",".join([NUMBER] * 5) + r"\}", text)}
