@@ -146,6 +146,9 @@ class GuideTest(unittest.TestCase):
         # An unmarked teleporter is asked about; the answer settles it.
         asked = next(w for w in ways(87, 83, nothing) if w["ask"])
         self.assertEqual(asked["ask"]["id"], "campaign-9")
+        self.assertIn("Campaign Arbiter", asked["ask"]["check"][0])
+        # Every teleporter the app can ask about says how to check it.
+        self.assertTrue(all(len(self.guide.ways.check(p)) == 2 for p in [*self.guide.ways.points.values(), *self.guide.ways.ships]))
         yes = next(w for w in ways(87, 83, nothing, all_no | {"campaign-9": True}) if w["name"] == "Campaign Arbiter")
         self.assertIsNone(yes["ask"])
         # The player's mark wins over the game.

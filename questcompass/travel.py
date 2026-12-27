@@ -36,6 +36,29 @@ ABOUT = {
     "runic": "From Aht Urhgan Whitegate, and back. Read from the game when you use the Runic Portal in Whitegate without assault orders.", "ship": "Airships are read from your key items. Waiting times are averages.",
 }
 
+# For a teleporter the app isn't sure of: what makes the app read it, and how the player can see it in the game.
+ZONING = "The app reads this by itself after you change zones once, with the add-on loaded."
+CHECK = {
+    "home": (ZONING, "Touch any home point and look for this place in its list."),
+    "guide": (ZONING, "Open any survival guide and look for this place in its list."),
+    "waypoint": (ZONING, "Touch any waypoint and look for this place in its list."),
+    "maw": (ZONING, "Examine the maw: you have it when it offers to take you to the other side."),
+    "spell": ("The app reads this by itself while you are logged in, with the add-on loaded.",
+              "You need the gate crystal (key items), and the spell on your current job or its teleport ring."),
+    "retrace": ("The app can't read which nation Retrace takes you to.", "It is the nation of the past you have your allegiance with. Not sure? Cast it once and see where you arrive. Mark only that one."),
+    "campaign": ("In a city of the past, ask a Campaign Arbiter for a teleport. The app reads the list when it opens; you don't have to go anywhere.",
+                 "You have it when this place is in that list."),
+    "outpost": ("Talk to your own nation's outpost teleporter. The app reads the list when it opens; you don't have to go anywhere.",
+                "You have it when you can choose this place there."),
+    "rune": ("The app reads this by itself while you are logged in, with the add-on loaded.", "Look for this place's warp rune in your key items."),
+    "unity": ("Talk to a Unity teleporter in a city. The app reads the list when it opens; you don't have to go anywhere.",
+              "You have it when this place is in that list."),
+    "member": (ZONING, "You have these when you are in a Unity."),
+    "runic": ("Use the Runic Portal in Aht Urhgan Whitegate, without assault orders. The app reads the list when it opens; you don't have to go anywhere.",
+              "You have it when this place is in that list."),
+    "ship": ("The app reads this by itself while you are logged in, with the add-on loaded.", "Look for the airship pass in your key items."),
+}
+
 
 class Travel:
     def __init__(self, folder, names, avoid=()):
@@ -168,6 +191,11 @@ class Travel:
         if not (items & set(p["items"]) or p["spell"] in spells and jobs.get(str(p["job"]), 0) >= p["level"]):
             return False
         return True if "key" in p else None     # Retrace: the spell is there, but to which nation?
+
+    def check(self, p):
+        """(how to let the app read whether the player has this, how to see it yourself)"""
+        kind = "retrace" if p["kind"] == "spell" and "key" not in p else "member" if p["own"] == "unity" else p["kind"]
+        return CHECK[kind]
 
     def title(self, p, place=True):
         zone = self.zone_name(p["zone"]) if "zone" in p else ""

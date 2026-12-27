@@ -48,12 +48,32 @@ function openMenu(link, name, address) {
     return button;
   }), wiki);
   menu.showPopover();
-  // Below the link, or above it when there is no room.
-  const at = link.getClientRects()[0], box = menu.getBoundingClientRect();
-  const top = at.bottom + 4 + box.height > innerHeight - 8 ? at.top - 4 - box.height : at.bottom + 4;
-  menu.style.left = `${Math.max(8, Math.min(at.left, innerWidth - box.width - 8))}px`;
-  menu.style.top = `${Math.max(8, top)}px`;
+  beside(menu, link);
   menu.firstChild.focus();
+}
+// Below the link or button, or above it when there is no room.
+function beside(popover, node) {
+  const at = node.getClientRects()[0], box = popover.getBoundingClientRect();
+  const top = at.bottom + 4 + box.height > innerHeight - 8 ? at.top - 4 - box.height : at.bottom + 4;
+  popover.style.left = `${Math.max(8, Math.min(at.left, innerWidth - box.width - 8))}px`;
+  popover.style.top = `${Math.max(8, top)}px`;
+}
+
+// A small "?" that explains how to find out if you have a teleporter: on hover, focus or click.
+function help(ask) {
+  const button = make("button", "?", "help"), hide = () => $("tip").hidePopover();
+  button.dataset.key = `help ${ask.id}`;
+  button.setAttribute("aria-label", `How to check: ${ask.name}`);
+  button.setAttribute("aria-describedby", "tip");
+  button.onmouseenter = button.onfocus = button.onclick = () => {
+    const [read, look] = ask.check;
+    $("tip").replaceChildren(make("b", "Let the app check"), make("p", read), make("b", "Check it yourself"), make("p", look));
+    $("tip").showPopover();
+    beside($("tip"), button);
+  };
+  button.onmouseleave = button.onblur = hide;
+  button.onkeydown = event => { if (event.key === "Escape") hide(); };
+  return button;
 }
 function linked(text) {
   const link = piece => { const name = piece.replace("(S)", "[S]"); return anchor(piece, links[name], name); };     // the wiki writes (S)
@@ -145,7 +165,8 @@ function drawTravel(v) {
   part("travel", v.travel, () => {
     const t = v.travel;
     if (!t) return;
-    const focused = document.activeElement?.dataset?.option;
+    const focused = document.activeElement?.dataset?.option, helped = document.activeElement?.dataset?.key;
+    $("tip").hidePopover();
     const nodes = [make("h3", `Ways to ${t.to}`)];
     if (!t.options.length) nodes.push(make("p", "No route known from here yet."));
     t.options.forEach((o, i) => {
@@ -157,7 +178,12 @@ function drawTravel(v) {
       nodes.push(button);
       if (o.ask) {
         const ask = make("div", undefined, "ask");
-        ask.append(make("span", `Do you have ${o.ask.name}?`), choice(o.ask.id, null, o.ask.name));
+        // The "?" button stays on the line of the last word.
+        const words = `Do you have ${o.ask.name}?`, cut = words.lastIndexOf(" ") + 1, last = make("span", words.slice(cut), "last");
+        const question = make("span", words.slice(0, cut));
+        last.append(help(o.ask));
+        question.append(last);
+        ask.append(question, choice(o.ask.id, null, o.ask.name));
         nodes.push(ask);
       }
     });
@@ -172,6 +198,7 @@ function drawTravel(v) {
     mine.onclick = () => send({ports: true});
     nodes.push(mine);
     $("travel").replaceChildren(...nodes);
+    if (helped) $("travel").querySelector(`[data-key="${CSS.escape(helped)}"]`)?.focus();
     if (focused !== undefined) $("travel").querySelector(`[data-option="${focused}"]`)?.focus();
   });
 }

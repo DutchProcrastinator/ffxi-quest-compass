@@ -232,7 +232,8 @@ class Guide:
             out.append({
                 "id": way["id"], "name": ", then ".join(names) or "On foot", "note": f"About {minutes} min",
                 "cost": self.ways.cost(way["legs"], progress), "legs": lines, "target": target,
-                "ask": unsure and {"id": unsure["own"], "name": f"{KINDS[unsure['kind']][1]}: {self.ways.title(unsure)}".removeprefix(": ")}})
+                "ask": unsure and {"id": unsure["own"], "name": f"{KINDS[unsure['kind']][1]}: {self.ways.title(unsure)}".removeprefix(": "),
+                                   "check": self.ways.check(unsure)}})
         return out
 
     def spot(self, zone, name):
