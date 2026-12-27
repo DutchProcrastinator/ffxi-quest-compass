@@ -24,10 +24,19 @@ def current_mission(quests, log):
     return None if flags is None else int.from_bytes(bytes.fromhex(flags)[24:28], "little")
 
 
+def crossing(a, b, c, d):
+    """Do two line pieces cross?"""
+    def side(o, p, q):
+        return (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0])
+    return side(a, b, c) * side(a, b, d) < 0 and side(c, d, a) * side(c, d, b) < 0
+
+
 class Roads:
-    """Walkable lines of one zone, as [x, north, height] in the game. drops: lines that go one way."""
-    def __init__(self, roads=(), drops=()):
+    """Walkable lines of one zone, as [x, north, height] in the game. drops: lines that go one way.
+    walls: lines that can't be crossed. They split the zone into areas."""
+    def __init__(self, roads=(), drops=(), walls=()):
         self.edges, self.segments = {}, []
+        self.walls = [pair for wall in walls for pair in zip(wall, wall[1:])]
         for road in roads:
             road = [tuple(p) for p in road]
             for a, b in zip(road, road[1:]):
@@ -35,16 +44,45 @@ class Roads:
                 self.edges.setdefault(a, {})[b] = self.edges.setdefault(b, {})[a] = math.dist(a, b)
         for a, b in drops:
             self.edges.setdefault(tuple(a), {})[tuple(b)] = math.dist(a, b)
+        self.reached = {}       # point -> every point you can walk to from it
+        self.starts = {}        # any position -> the point of the lines it belongs to
+
+    def walled(self, a, b):
+        return any(crossing(a, b, *wall) for wall in self.walls)
+
+    def reaches(self, start, goal):
+        """Can you walk from start to goal inside this zone? Only a zone with walls can say no."""
+        if not self.walls or None in start or None in goal:
+            return True
+        if len(self.starts) > 5000:
+            self.starts.clear()
+        for point in (start, goal):
+            if point not in self.starts:
+                self.starts[point] = self.nearest(point)[2]
+        a, b = self.starts[start], self.starts[goal]
+        if a not in self.reached:
+            seen, queue = {a}, [a]
+            while queue:
+                new = [p for p in self.edges.get(queue.pop(), ()) if p not in seen]
+                seen.update(new)
+                queue += new
+            self.reached[a] = seen
+        return b in self.reached[a]
 
     def nearest(self, point):
-        """(distance, position on the line, its two ends). Height counts when the point has one: it tells floors apart."""
+        """(distance, position on the line, its two ends). Height counts when the point has one: it tells floors apart.
+        Not through a wall, unless there is no other line."""
+        best = self._nearest(point, True) if self.walls else (math.inf, None, None, None)
+        return best if best[1] else self._nearest(point, False)
+
+    def _nearest(self, point, walls):
         size, best = len(point), (math.inf, None, None, None)
         for a, b in self.segments:
             length = sum((q - p) ** 2 for p, q in zip(a[:size], b))
             t = sum((v - p) * (q - p) for v, p, q in zip(point, a, b)) / length if length else 0
             near = tuple(p + (q - p) * min(1, max(0, t)) for p, q in zip(a, b))
             far = math.dist(point, near[:size])
-            if far < best[0]:
+            if far < best[0] and not (walls and self.walled(point, near)):
                 best = far, near, a, b
         return best
 
@@ -54,7 +92,7 @@ class Roads:
         if not self.segments:
             return straight
         (far, enter, a, b), (rest, leave, c, d) = self.nearest(start), self.nearest(goal)
-        if math.dist(start[:len(goal)], goal[:len(start)]) <= far + rest:
+        if math.dist(start[:len(goal)], goal[:len(start)]) <= far + rest and not self.walled(start, goal):
             return straight
         extra = {enter: {a: math.dist(enter, a), b: math.dist(enter, b)}}
         for end in (c, d):
@@ -92,6 +130,7 @@ class Guide:
                     del place["spots"][name]
         roads = json.loads((Path(folder) / "roads.json").read_text(encoding="utf8"))["zones"]
         self.roads = {int(zone): Roads(**lines) for zone, lines in roads.items()}
+        self.ways.reaches = self.reaches
         files = sorted(Path(folder).glob("*.json"))
         self.quests = [json.loads(f.read_text(encoding="utf8")) | {"id": f.stem} for f in files if f.name not in ("places.json", "roads.json", "spawns.json", "travel.json")]
         self.quests.sort(key=lambda q: q["order"])
@@ -196,6 +235,11 @@ class Guide:
         maps = self.zones.get(zone, [])
         return cell_name(*to_map(maps[0], *at)) if len(maps) == 1 else ""
 
+    def reaches(self, zone, start, goal):
+        """Can you walk between two points (x, north) of a zone, without leaving it? True when we don't know better."""
+        roads = self.roads.get(zone)
+        return roads is None or roads.reaches(tuple(start), tuple(goal))
+
     def spot_at(self, zone, node, label):
         """A place on the map to walk to."""
         at = self.ways.nodes[node][1:]
@@ -232,7 +276,7 @@ class Guide:
         start = (zone, position.get("x"), position.get("y"))
         out = []
         for way in self.ways.options(start, (goal, *(spot["world"][:2] if spot else (None, None))), progress, marks):
-            lines, target, names = [], None, []
+            lines, target, names, came = [], None, [], None
             for number, (node, kind, point, to) in enumerate(way["legs"]):
                 here, there = zone if node == "start" else self.ways.nodes[node][0], self.ways.nodes[to][0]
                 place = "" if node == "start" else self.cell(here, self.ways.nodes[node][1:])
@@ -240,7 +284,7 @@ class Guide:
                 arrive = f", {arrive}" if arrive else ""
                 if kind == "line":
                     sign = "Exit"
-                    hint = next((h["text"] for h in self.hints if (h["from"], h["to"]) == (here, there)), "")
+                    hint = next((h["text"] for h in self.hints if (h["from"], h["to"]) == (here, there) and h.get("after", came) == came), "")
                     text = f"exit{spot_text} to {self.name(there)}. {hint}".strip()
                 elif kind == "ship":
                     sign = f"{point['name']} to {self.name(there)}"
@@ -269,6 +313,7 @@ class Guide:
                     # A stop on the way is named, or it reads as if the teleporter goes straight to the goal.
                     stop = path if kind in MENU_PATH else f" to {self.name(there)}" if kind != "ship" and there != goal else ""
                     names.append((sign if kind in ("spell", WARP, "ship") else KINDS[kind][1]) + stop)
+                came = here
                 lines.append([self.name(here), text[0].upper() + text[1:]])
             minutes = max(1, round(way["seconds"] / 60))
             unsure = way["unsure"]
@@ -293,7 +338,10 @@ class Guide:
             spot = self.spot(*place)
             ways = self.ways.options(start, (place[0], *(spot["world"][:2] if spot else (None, None))), progress, marks)
             return ways[0]["seconds"] + (UNSURE if ways[0]["unsure"] else 0) if ways else math.inf
-        return next((p for p in places if p[0] == zone), None) or min(places, key=seconds)
+        def near(place):
+            spot = self.spot(*place)
+            return place[0] == zone and (not spot or self.reaches(zone, start[1:], spot["world"][:2]))
+        return next((p for p in places if near(p)), None) or min(places, key=seconds)
 
     def quote(self, quest, number):
         """BG Wiki's words for a step, with what its licence asks to show. None when there are none."""
@@ -323,6 +371,10 @@ class Guide:
         # Here already, or in a zone where the step has its own target.
         here = spot if zone == goal else step.get("from", {}).get(str(zone))
         target = self.spot(zone, here) if here else None
+        # Some zones fall apart in areas: then the way leads through another zone.
+        apart = target is not None and not self.reaches(zone, (position.get("x"), position.get("y")), target["world"][:2])
+        if apart:
+            here = target = None
         chosen = number if number is not None and number < len(maps) else target.get("map", 0) if target else 0
         entry = maps[chosen] if maps else None
         me = None
@@ -360,11 +412,15 @@ class Guide:
             options = self.travel(zone, goal, position, self.spot(goal, spot), progress, marks or {})
             option = next((i for i, o in enumerate(options) if o["id"] == option), 0)
             out["head"] = f"Go to {self.name(goal)}"
-            if destination:
+            round_trip = apart and goal == zone
+            if round_trip:
+                out["head"] = words["head"]
+                out["text"] = f"You can't walk there from this part of {self.name(zone)}: go round, as below. {own}".strip()
+            elif destination:
                 out["text"] = f"Then to {there['label']}." if there else ""
             else:
                 out["text"] = f"{words['head']} there. {own}".strip() if options else own
-            out["travel"] = {"to": self.name(goal), "chosen": option,
+            out["travel"] = {"to": self.spot(goal, spot)["label"] if round_trip else self.name(goal), "chosen": option,
                              "options": [{k: v for k, v in o.items() if k != "target"} for o in options]}
             target = options[option]["target"] if options else None
         if target and chosen == target.get("map", 0):

@@ -33,9 +33,19 @@ SEAM = 1.7              # parts of a mesh this near each other touch in the game
 TOWN_SIZE = 700         # a zone smaller than this counts as a town
 # What the meshes lack: (from, to, one way?), as x, north, height down.
 JOINS = {
+    82: [((155, 20), (201, 20), True), ((185, -305), (231, -305), True), ((257, -527), (318, -527), True)],      # bridges over the river, one way
     83: [((99.8, -485.8, -46.8), (102.2, -485.6, -41.8), True)],            # the drop before the exit to Rolanberry Fields [S]
     175: [((180, -100, -30), (180, -100, -0.6), True)],                     # the middle hole in the southern room, G-9
     237: [((-60.5, 12, 0), (-51.5, 12, -10), False), ((-60.5, -12, 0), (-51.5, -12, -10), False)]}      # the two lifts
+# Walls and closed gates the meshes lack: lines of (x, north) that can't be crossed on foot. They reach past the walkable ground.
+# A zone listed here gets its walls in roads.json too, and the guide then goes round by another zone where it must.
+WALLS = {
+    82: [       # three parts, from player-made maps: north-east, west, and east of the river with East Ronfaure
+        [(29, 640), (21, 550), (11, 435), (52, 358), (106, 297), (152, 256)],                           # the lake and I-6
+        [(206, 154), (234, 123), (326, 31), (357, 0)], [(313, 215), (349, 179), (426, 102), (472, 56)],     # J-7, K-7
+        [(75, 77), (119, 84), (165, 82), (175, 26), (175, -77), (144, -154), (144, -218), (206, -307), (239, -410), (280, -471), (295, -532), (308, -589)],   # the river
+        [(27, 205), (27, 115)],                                                                         # the locked gate at H-7
+        [(247, -90), (211, -143)], [(-188, 294), (-188, 192)], [(-27, -133), (16, -179), (96, -261), (126, -287)], [(-611, -384), (-611, -499)]]}
 NAMES = {               # file names of the zones; the add-on's zone names with _ for spaces and without '
     80: "Southern_San_dOria_[S]", 81: "East_Ronfaure_[S]", 82: "Jugner_Forest_[S]", 83: "Vunkerl_Inlet_[S]", 84: "Batallia_Downs_[S]",
     85: "La_Vaule_[S]", 87: "Bastok_Markets_[S]", 88: "North_Gustaberg_[S]", 89: "Grauberg_[S]", 90: "Pashhow_Marshlands_[S]",
@@ -51,12 +61,18 @@ def lerp(a, b, t):
     return tuple(p + (q - p) * t for p, q in zip(a, b))
 
 
+def meet(a, b, c, d):
+    """Do two line pieces cross?"""
+    return cross(a, b, c) * cross(a, b, d) < 0 and cross(c, d, a) * cross(c, d, b) < 0
+
+
 class Mesh:
     """Polygons as lists of (x, north, height down), and per polygon the portals to its neighbours."""
     def __init__(self, data):
         magic, version, tiles = struct.unpack_from("<3i", data)
         if (magic, version) != (0x4D534554, 1):
             raise ValueError("not a mesh set of version 1")
+        self.shut = lambda ref, other: False        # is there a wall between two polygons?
         self.polygons, self.portals, links, steps = {}, defaultdict(list), [], []
         at = 40
         for _ in range(tiles):
@@ -103,6 +119,20 @@ class Mesh:
             for i in range(int(min(xs) // 16), int(max(xs) // 16) + 1):
                 for j in range(int(min(ys) // 16), int(max(ys) // 16) + 1):
                     self.cells[i, j].append(ref)
+
+    def cut(self, walls):
+        """Close the ways through walls. A polygon belongs to the side its middle is on."""
+        if not walls:
+            return
+        lines = [pair for wall in walls for pair in zip(wall, wall[1:])]
+        middle = {ref: tuple(sum(c[k] for c in corners) / len(corners) for k in (0, 1)) for ref, corners in self.polygons.items()}
+
+        def shut(ref, other):
+            return any(meet(middle[ref], middle[other], *line) for line in lines)
+        self.shut = shut
+        for ref in self.portals:
+            self.portals[ref] = [p for p in self.portals[ref] if not shut(ref, p[0])]
+        self.steps = [ends for ends in self.steps if not shut(ends[0][1], ends[1][1])]
 
     def nearest(self, point, allowed=None):
         """(distance, polygon, position) of the walkable spot nearest to a point of 2 or 3 numbers."""
@@ -338,6 +368,7 @@ def build(job):
     zone, file, wanted = job
     began = time.time()
     mesh, notes = Mesh(file.read_bytes()), []
+    mesh.cut(WALLS.get(zone, []))
     xs, ys = ([c[k] for corners in mesh.polygons.values() for c in corners] for k in (0, 1))
     grid, reach, tolerance = TOWN if max(max(xs) - min(xs), max(ys) - min(ys)) < TOWN_SIZE else FIELD
 
@@ -404,7 +435,7 @@ def build(job):
     lines, drops = ([[[round(v, digits or None) for v in p] for p in line] for line in some] for some in network.lines(tolerance))
     lines = [line for line in lines if any(p != line[0] for p in line)]
     notes.insert(0, f"{file.stem}: {len(goals)} targets, {len(lines)} lines, {sum(map(len, lines))} points, {time.time() - began:.0f} s")
-    return zone, {"roads": lines} | ({"drops": drops} if drops else {}), notes
+    return zone, {"roads": lines} | ({"drops": drops} if drops else {}) | ({"walls": WALLS[zone]} if zone in WALLS else {}), notes
 
 
 def seams(mesh, part, one, other):
@@ -418,7 +449,7 @@ def seams(mesh, part, one, other):
         if part[ref] == one:
             for c in mesh.polygons[ref]:
                 near = (end for i in (-1, 0, 1) for j in (-1, 0, 1) for end in corners.get((c[0] // 4 + i, c[1] // 4 + j), ()))
-                found += [(math.dist(c, end[1]), (ref, c), end) for end in near if math.dist(c, end[1]) <= SEAM]
+                found += [(math.dist(c, end[1]), (ref, c), end) for end in near if math.dist(c, end[1]) <= SEAM and not mesh.shut(ref, end[0])]
     for _, a, b in sorted(found):
         if all(math.dist(a[1], other[1]) >= 25 for other, _ in out):
             out.append((a, b))
@@ -435,7 +466,7 @@ def main(folder, *only):
             zones[str(zone)] = roads
             print("\n  ".join(notes), flush=True)
     about = ("Made by tools/build_roads.py from the navigation meshes of LandSandBoat, a server emulator (LandSandBoat/xiNavmeshes, GPL-2.0). "
-             "Per zone: lines of [x, north, height down]; drops go one way only. Not checked in the game.")
+             "Per zone: lines of [x, north, height down]; drops go one way only, walls can't be crossed. Not checked in the game.")
     rows = ",\n".join(f'  "{z}": ' + json.dumps(zones[z], separators=(",", ":")) for z in sorted(zones, key=int))
     target.write_text("{\n" + f' "about": {json.dumps(about)},\n "zones": {{\n{rows}\n }}\n' + "}\n", encoding="utf8")
     print(f"{target.stat().st_size / 1024:.0f} KB")

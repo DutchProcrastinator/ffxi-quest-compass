@@ -120,6 +120,36 @@ class GuideTest(unittest.TestCase):
         self.assertTrue(any(math.dist(a[:2], (180, -100)) < 12 and a[2] < -25 and b[2] > -5 for a, b in zip(path, path[1:])))
         self.assertEqual(len(self.guide.roads[175].route(sarcophagus, entrance)), 2)
 
+    def test_walls(self):
+        """Jugner Forest [S] is three areas. From the north-east one, everything else is reached through Vunkerl Inlet [S]."""
+        north_east, west, east = (257, 326), (60, 56), (541.9, -140.3)
+        guide_64, roads = tuple(self.guide.ways.points["guide-64"]["at"]), self.guide.roads[82]
+        exits = {to: at for zone, *at, to in ((82, 591.9, 560.1, 84), (82, 625.8, 298.4, 83), (82, -340.9, 465.8, 81), (82, -240.4, -597.5, 85))}
+        reached = {n: [to for to, at in exits.items() if roads.reaches(p, tuple(at))] for n, p in (("ne", north_east), ("w", west), ("e", east))}
+        self.assertEqual(reached, {"ne": [84, 83], "w": [81, 85], "e": [81]})       # one-way bridges lead from the west to the east
+        self.assertFalse(roads.reaches(east, guide_64))
+        self.assertTrue(roads.reaches((None, None), guide_64))
+        self.assertTrue(self.guide.reaches(88, north_east, west))                   # a zone without walls
+
+        # No route crosses a wall, apart from the bridges.
+        bridges = {(tuple(a), tuple(b)) for a, b in json.loads((ROOT / "quests" / "roads.json").read_text())["zones"]["82"]["drops"]}
+        self.assertEqual(len(bridges), 3)
+        for start in (north_east, west, east):
+            for to in exits.values():
+                if roads.reaches(start, tuple(to)):
+                    path = roads.route(start, tuple(to))
+                    self.assertTrue(all((a, b) in bridges or not roads.walled(a, b) for a, b in zip(path, path[1:])), (start, to))
+
+        def view(at):
+            return self.guide.view({"zone": 82, "x": at[0], "y": at[1]}, progress([918]) | {"teleports": "00" * 64}, quest=VALOR, destination=(82, "guide-64"))
+        round_trip = view(north_east)
+        self.assertEqual((round_trip["head"], round_trip["target"]["label"]), ("Go to Survival Guide, G-11", "Exit, L-6"))
+        self.assertIn("can't walk there", round_trip["text"])
+        self.assertEqual(round_trip["travel"]["to"], "Survival Guide, G-11")
+        self.assertEqual(len(round_trip["travel"]["options"][0]["legs"]), 2)
+        self.assertNotIn("Keep left", str(round_trip["travel"]))
+        self.assertEqual((view(west)["travel"], view(west)["target"]["label"]), (None, "Survival Guide, G-11"))
+
     def test_view_draws_the_route(self):
         state = progress([918])
         view = self.guide.view({"zone": 88, "x": 380.1, "y": 144.1, "z": 0.7}, state, quest=VALOR)

@@ -107,6 +107,8 @@ class Travel:
             if p["id"] in self.arrive:
                 self.by_kind.setdefault(p["kind"], []).append(p)
         self.cache = {}
+        self.reaches = lambda zone, a, b: True      # can you walk from a to b inside this zone? The guide knows.
+        self.walks = {}                             # its answers between nodes
 
     def _node(self, zone, at):
         self.nodes.append((zone, *at))
@@ -229,8 +231,18 @@ class Travel:
 
     # Finding the way
 
-    def _search(self, start, goal, allowed, marks, banned):
-        """Shortest time from start to goal, both (zone, x, north) with x None when unknown."""
+    def _walk(self, a, b, start, goal):
+        """Can you walk between two nodes of a zone? "start" and "goal" are places of this trip."""
+        ends = [start if n == "start" else goal if n == "goal" else self.nodes[n] for n in (a, b)]
+        key = *((n, ends[i]) if isinstance(n, str) else n for i, n in enumerate((a, b))),
+        if key not in self.walks:
+            if len(self.walks) > 20000:
+                self.walks.clear()
+            self.walks[key] = self.reaches(ends[0][0], ends[0][1:], ends[1][1:])
+        return self.walks[key]
+
+    def _search(self, start, goal, allowed, marks, banned, exact):
+        """Shortest time from start to goal, both (zone, x, north) with x None when unknown. exact: start, not rounded."""
         def far(a, b):
             return 0 if a[1] is None or b[1] is None else math.hypot(a[1] - b[1], a[2] - b[2]) / RUN
 
@@ -252,7 +264,7 @@ class Travel:
                         go(self.arrive[p["id"]], MENU, (node[0], p))
                 continue
             here = start if node == "start" else self.nodes[node]
-            if here[0] == goal[0]:
+            if here[0] == goal[0] and self._walk(node, "goal", exact, goal):
                 go("goal", far(here, goal), ("walk", None))
             if node == "start":
                 if "spell" not in banned:
@@ -263,7 +275,7 @@ class Travel:
                     go(self.arrive[marks[WARP]], CAST, (WARP, self.points[marks[WARP]]))
             if how is None or how[0] != "walk":
                 for other in self.by_zone.get(here[0], ()):
-                    if other != node and (other in self.edges or other in self.desk_of):
+                    if other != node and (other in self.edges or other in self.desk_of) and self._walk(node, other, exact, goal):
                         go(other, far(here, self.nodes[other]), ("walk", None))
             if node == "start":
                 continue
@@ -298,7 +310,9 @@ class Travel:
         """Different ways to go, the best one first. Each: id, legs, seconds, unsure teleporter or None."""
         owned = self.owned(progress, marks)
         rough = (start[0], *(None if v is None else round(v / 15) * 15 for v in start[1:]))
-        key = (rough, goal, tuple(owned.values()), marks.get(WARP))
+        # Near a wall, a rounded position can lie on the other side.
+        apart = tuple(self.reaches(start[0], start[1:], self.nodes[n][1:]) for n in self.by_zone.get(start[0], ()))
+        key = (rough, apart, goal, tuple(owned.values()), marks.get(WARP))
         if key in self.cache:
             return self.cache[key]
         found = {}
@@ -306,7 +320,7 @@ class Travel:
             allowed = (lambda p: owned[p["own"]][0]) if sure else (lambda p: owned[p["own"]][0] is not False)
             banned = set()
             while len(banned) < 6:
-                result = self._search(rough, goal, allowed, marks, banned)
+                result = self._search(rough, goal, allowed, marks, banned, start)
                 if not result:
                     break
                 seconds, legs = result[0], self._legs(result[1])

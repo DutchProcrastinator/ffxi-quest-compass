@@ -14,11 +14,13 @@
 8. Check the regions in-game (the owner): is each place under the region the route names, in the menus of survival guides, home points and outposts?
 9. Check the "?" beside "Do you have ...?" in-game (the owner): does doing what it says make the question go away, and is the advice for checking it yourself right?
 10. Check the spawn maps in-game (the owner): click Decrepit Gnole in *Better Part of Valor*. Are there gnoles where the dots are, and does your arrow move on that map?
+11. Check the way round in Jugner Forest [S] (the owner): from the north-east part to the Survival Guide at G-11, out at L-6 and through Vunkerl Inlet [S] to its exit at D-10. Is that whole walk possible? Vunkerl Inlet [S] has a river and one-way spots too, which were not checked.
 
 ## Active Bugs / Blockers
 - None known.
 
 ## Recently Completed
+- [2026-12-27] Fixed: routes in Jugner Forest [S] went through closed gates. The app now knows its three parts and goes round by Vunkerl Inlet [S]. Not checked in the game.
 - [2026-12-27] A Route button on each teleporter in the claim warning. Not checked in the game.
 - [2026-12-27] A click on a monster opens a map with its spawn points: Decrepit Gnole, Fusty Gnole, Lobison and Wandering Saplings. Not checked in the game.
 - [2026-12-27] Survival guides and home points are written as the path through their menu: "Survival Guide > Norvallen > Batallia Downs". Not checked in the game.

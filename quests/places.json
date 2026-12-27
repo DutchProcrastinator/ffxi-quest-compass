@@ -74,6 +74,6 @@
   "avoid": [[91, 83]],
   "hints": [
     {"from": 91, "to": 84, "text": "The shorter entrance to Vunkerl Inlet [S] has a drop you can't climb back up."},
-    {"from": 82, "to": 83, "text": "Keep left."}
+    {"after": 84, "from": 82, "to": 83, "text": "Keep left."}
   ]
 }
