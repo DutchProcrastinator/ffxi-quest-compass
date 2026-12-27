@@ -7,7 +7,7 @@
 1. Test in-game (the owner): start the game (the add-on loads by itself), then check that the arrow follows you, points the right way, and that steps tick off. Check the event numbers: 87:116, 88:3 and 83:101 come from a server emulator.
 2. Check teleporters in-game (the owner): type `//lua reload questcompass`, change zones once, then look at My teleporters. Are the waypoints right, and are the open Cavernous Maws the ones you used from the past? Then use the Runic Portal in Whitegate, ask a Campaign Arbiter for a teleport, and talk to your nation's outpost teleporter and a Unity teleporter: each list should fill in. Outposts are the least certain, they come only from the emulator.
 3. Check the missions and quests in-game (the owner): does the app pick the right one after a zone change (mission number from log 0x80, finished missions from 0xD8), does it move on when one is finished, and do steps tick off? All event numbers come from the emulator. Set `checked` to true in a quest file, or remove it, once it was played.
-4. Check the map by floor in-game (the owner): in Tavnazian Safehold, does the map change when you take a ramp, and is it the one the game shows? Still to do: teleporters and exits are not drawn in zones with more than one map, because `travel.json` has no heights for them. With heights, `GameMaps.floor` gives their map.
+4. Check the map by floor in-game (the owner): in Tavnazian Safehold, does the map change when you take a ramp, and is it the one the game shows? Are the home points and the exits there marked on the right map, and does Route lead to them?
 5. Use the owner's upscaled maps as the in-game maps. Waiting: the owner is still making them and will say when they are done. They stay out of this repository (game images).
 6. Check the walking routes in-game (the owner): do they follow paths you can really walk, first in North Gustaberg [S], and in the Eldieme Necropolis [S] through the middle hole at G-9?
 7. Check the claim warning in-game (the owner): in a zone with an unclaimed survival guide or home point, is the orange diamond in the right place, and does the warning go away after claiming, at once or only after a zone change? Press Route: does the line lead to it, and does the app go back to the quest after claiming?
@@ -24,6 +24,7 @@
 - None known.
 
 ## Recently Completed
+- [2026-12-27] Teleporters and exits are marked in zones with more than one map, with the map in their name, and have a Route button. 617 of 682 places have a known map; the other 65 (lifts, and spots with no ground right below) stay unmarked. Not checked in the game.
 - [2026-12-27] Instructions for other agents to add quests (`docs/adding-quests.md`) and a checker for the numbers (`tools/check_quest.py`), tried with `agy` on two quests we already had.
 - [2026-12-27] The map follows the floor you are on, in zones with more than one map. Not checked in the game.
 - [2026-12-27] The way between zones uses real walking distances in 21 zones (`quests/walks.json`), and a line that is only a guess is drawn with long dashes. Not checked in the game.

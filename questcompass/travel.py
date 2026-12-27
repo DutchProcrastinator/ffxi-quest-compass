@@ -73,14 +73,15 @@ class Travel:
         self.regions = {int(zone): name for zone, name in data["regions"].items()}
         self.avoid = {tuple(a) for a in avoid}
         self.nodes, self.by_zone, self.edges = [], {}, {}   # node: (zone, x, north)
+        self.heights = []                                   # height down of each node
         self.desks, self.arrive = {}, {}                    # kind -> nodes; point id -> node
         self.signs = {}                                     # node -> what the player looks for there
         for p in data["points"]:
             # Both ends of a maw share an id, as do all Unity warps: you have them or you don't.
             p["own"] = p.get("own", p["id"])
-            node = self._node(p["zone"], p["at"])
+            node = self._node(p["zone"], p["at"], p["z"])
             if p["kind"] == "maw":
-                self._edge(self._node(p["other"], p["at"]), node, "maw", p)
+                self._edge(self._node(p["other"], p["at"], p["z"]), node, "maw", p)
                 self.points.setdefault(p["id"], p)
                 continue
             self.points[p["id"]], self.arrive[p["id"]] = p, node
@@ -88,7 +89,7 @@ class Travel:
                 self.desks.setdefault(p["kind"], []).append(node)
                 self.signs[node] = f"{KINDS[p['kind']][1]} {p['label'] if p['kind'] == 'home' else ''}".strip()
         for d in data["desks"]:
-            node = self._node(d["zone"], d["at"])
+            node = self._node(d["zone"], d["at"], d["z"])
             self.desks.setdefault(d["kind"], []).append(node)
             self.signs[node] = d["name"]
             if d["kind"] == "runic":
@@ -102,12 +103,12 @@ class Travel:
                 self.desk_of.setdefault(node, []).append(kind)
         for s in self.ships:
             s["kind"], s["own"] = "ship", s["id"]
-            a, b = self._node(s["from"], s["at"]), self._node(s["to"], s["to_at"])
+            a, b = self._node(s["from"], s["at"], s["z"]), self._node(s["to"], s["to_at"], s["to_z"])
             self._edge(a, b, "ship", s)
             self._edge(b, a, "ship", s)
-        for a, ax, ay, b, bx, by in data["lines"]:
+        for a, ax, ay, b, bx, by, az, bz in data["lines"]:
             if (a, b) not in self.avoid:
-                self._edge(self._node(a, (ax, ay)), self._node(b, (bx, by)), "line", None)
+                self._edge(self._node(a, (ax, ay), az), self._node(b, (bx, by), bz), "line", None)
         self.by_kind = {}
         for p in self.points.values():
             if p["id"] in self.arrive:
@@ -121,8 +122,9 @@ class Travel:
         self.length = lambda zone, a, b: None       # yalms from anywhere, over the zone's lines; None when it has none. Also the guide's.
         self.walks = {}                             # seconds between two places
 
-    def _node(self, zone, at):
+    def _node(self, zone, at, height):
         self.nodes.append((zone, *at))
+        self.heights.append(height)
         self.by_zone.setdefault(zone, []).append(len(self.nodes) - 1)
         return len(self.nodes) - 1
 

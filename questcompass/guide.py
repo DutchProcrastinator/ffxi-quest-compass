@@ -10,6 +10,7 @@ from .gamemaps import cell_name, to_map
 from .travel import CLAIM, KINDS, UNSURE, WARP, Travel
 from .wiki import links, texts, url
 
+LIFT = 3       # yalms: some zone lines stand a little below the ground
 MENU_PATH = ("home", "guide")      # teleporters worded as the path through their menu: Survival Guide > Norvallen > Batallia Downs
 
 
@@ -165,6 +166,7 @@ class Guide:
         self.roads = {int(zone): Roads(**lines) for zone, lines in roads.items()}
         self.ways.reaches = self.reaches
         self.floor = lambda zone, x, north, height: None        # which map a position is on; the app sets it
+        self.known = {}         # place in a zone with more maps -> its map
         self.ways.length = lambda zone, start, goal: self.roads[zone].length(start, goal) if zone in self.roads else None
         files = sorted(Path(folder).glob("*.json"))
         self.quests = [json.loads(f.read_text(encoding="utf8")) | {"id": f.stem} for f in files if f.name not in ("places.json", "roads.json", "spawns.json", "travel.json", "walks.json")]
@@ -276,10 +278,31 @@ class Guide:
 
     # Travel
 
-    def cell(self, zone, at):
-        """Map square of a world position. Not for zones with more maps: we don't know which one."""
+    def map_of(self, zone, at, height):
+        """Which map of its zone a teleporter or exit is on; None when there is none, or the ground doesn't say."""
         maps = self.zones.get(zone, [])
-        return cell_name(*to_map(maps[0], *at)) if len(maps) == 1 else ""
+        if len(maps) < 2:
+            return 0 if maps else None
+        key = zone, *at, height
+        if key not in self.known:
+            number = self.floor(*key)
+            self.known[key] = self.floor(zone, *at, height - LIFT) if number is None else number
+        return self.known[key]
+
+    def cell(self, zone, at, height):
+        """Map square of a teleporter or exit, with the map in zones that have more. "" when not known."""
+        number = self.map_of(zone, at, height)
+        square = "" if number is None else cell_name(*to_map(self.zones[zone][number], *at))
+        return f"{square} (map {number + 1})" if square and len(self.zones[zone]) > 1 else square
+
+    def place(self, zone, at, height, label):
+        """A teleporter or exit as a spot to walk to, None when its map is not known."""
+        if not self.cell(zone, at, height):
+            return None
+        number = self.map_of(zone, at, height)
+        # The height tells floors apart, so it only counts where there are more.
+        world = [*at, height] if len(self.zones[zone]) > 1 else list(at)
+        return {"at": to_map(self.zones[zone][number], *at), "world": world, "map": number, "label": label}
 
     def reaches(self, zone, start, goal):
         """Can you walk between two points (x, north) of a zone, without leaving it? True when we don't know better."""
@@ -288,33 +311,32 @@ class Guide:
 
     def spot_at(self, zone, node, label):
         """A place on the map to walk to."""
-        at = self.ways.nodes[node][1:]
-        return {"at": to_map(self.zones[zone][0], *at), "world": at, "label": label} if self.cell(zone, at) else None
+        return self.place(zone, self.ways.nodes[node][1:], self.ways.heights[node], label)
 
     def claim_name(self, p):
         name = f"Telepoint ({p['label']})" if p["kind"] == "spell" else f"{KINDS[p['kind']][1]} {p.get('label', '')}".strip()
-        cell = self.cell(p["zone"], p["at"])
+        cell = self.cell(p["zone"], p["at"], p["z"])
         return f"{name}, {cell}" if cell else name
 
     def claim_spot(self, zone, name):
-        """A teleporter to claim as a spot to walk to. Not in zones with more maps: we don't know which one."""
+        """A teleporter to claim as a spot to walk to."""
         p = self.ways.points.get(name)
-        if not p or p["zone"] != zone or p["kind"] not in CLAIM or not self.cell(zone, p["at"]):
+        if not p or p["zone"] != zone or p["kind"] not in CLAIM:
             return None
-        return {"at": to_map(self.zones[zone][0], *p["at"]), "world": p["at"], "label": self.claim_name(p)}
+        return self.place(zone, p["at"], p["z"], self.claim_name(p))
 
     def to_claim(self, destination, progress, marks):
         """False when the route goes to a teleporter that is not missing any more. Other destinations stay."""
         zone, name = destination
         return name not in self.ways.points or any(p["id"] == name for p in self.ways.claimable(zone, progress, marks))
 
-    def claims(self, zone, progress, marks, destination=None):
-        """Teleporters to claim in this zone, for the warning and the map. No place when the zone has more maps."""
+    def claims(self, zone, progress, marks, destination=None, shown=0):
+        """Teleporters to claim in this zone, for the warning and the map. shown: the map to mark them on; those on another map have no mark."""
         out = []
         for p in self.ways.claimable(zone, progress, marks):
             spot = self.claim_spot(zone, p["id"])
             # The add-on sees a new gate crystal at once; the rest may wait for a zone change, so the player can say it.
-            out.append({"id": p["own"], "name": self.claim_name(p), "how": CLAIM[p["kind"]], "at": spot and spot["at"], "mark": p["kind"] != "spell",
+            out.append({"id": p["own"], "name": self.claim_name(p), "how": CLAIM[p["kind"]], "at": spot["at"] if spot and spot["map"] == shown else None, "mark": p["kind"] != "spell",
                         "to": [zone, p["id"]] if spot else None, "going": bool(destination) and tuple(destination) == (zone, p["id"])})
         return out
 
@@ -325,8 +347,8 @@ class Guide:
             lines, target, names, came = [], None, [], None
             for number, (node, kind, point, to) in enumerate(way["legs"]):
                 here, there = zone if node == "start" else self.ways.nodes[node][0], self.ways.nodes[to][0]
-                place = "" if node == "start" else self.cell(here, self.ways.nodes[node][1:])
-                spot_text, arrive = f" at {place}" if place else "", self.cell(there, self.ways.nodes[to][1:])
+                place = "" if node == "start" else self.cell(here, self.ways.nodes[node][1:], self.ways.heights[node])
+                spot_text, arrive = f" at {place}" if place else "", self.cell(there, self.ways.nodes[to][1:], self.ways.heights[to])
                 arrive = f", {arrive}" if arrive else ""
                 if kind == "line":
                     sign = "Exit"
@@ -443,7 +465,7 @@ class Guide:
             "steps": [{"title": s["title"], "note": s["note"],
                        "state": "done" if i in done else "now" if i == current else ""} for i, s in enumerate(steps)],
             "bring": [{"name": b["name"], "count": progress.get("items", {}).get(str(b["item"]), 0)} for b in quest.get("bring", []) if current <= b["until"]],
-            "claims": self.claims(zone, progress, marks or {}, destination),
+            "claims": self.claims(zone, progress, marks or {}, destination, chosen),
             "logKnown": self.active(quest, progress.get("quests", {})) is not None, "quote": None, "noQuote": False,
         }
         if current == len(steps) and not destination:
@@ -478,7 +500,8 @@ class Guide:
             target = options[option]["target"] if options else None
         if target and me and floor is not None and target.get("map", 0) != floor:
             # On another floor: the first part of the way, up to where it leaves this map.
-            out["text"] = f"It is on map {target.get('map', 0) + 1} of {len(maps)}; you are on map {floor + 1}. {out['text']}".strip()
+            what = "It" if here else target["label"].split(",")[0]
+            out["text"] = f"{what} is on map {target.get('map', 0) + 1} of {len(maps)}; you are on map {floor + 1}. {out['text']}".strip()
             if zone in self.roads and "z" in position:
                 way = self.roads[zone].route(tuple(position[k] for k in "xyz"), tuple(target["world"]))
                 part = list(itertools.takewhile(lambda p: len(p) < 3 or self.floor(zone, *p) in (None, floor), way[1:-1]))

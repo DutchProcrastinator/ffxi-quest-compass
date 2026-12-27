@@ -402,6 +402,38 @@ class GuideTest(unittest.TestCase):
         self.assertTrue(self.guide.to_claim((82, "lobison"), nothing, {}))
         self.assertTrue(self.guide.to_claim((82, None), nothing, {}))
 
+    def test_places_on_more_maps(self):
+        """The ground tells which map a teleporter or exit is on."""
+        nothing, asked = {"teleports": "00" * 64, "key_items": [], "spells": [], "unity": False}, []
+        guide_id = next(p["id"] for p in self.guide.ways.by_kind["guide"] if p["zone"] == 175)
+        def floor(zone, x, north, height):
+            asked.append(zone)
+            return 1
+        def view(number, on, **more):
+            return self.guide.view({"zone": 175, "x": 0, "y": 0, "z": 0}, nothing, number=number, floor=on, quest=VALOR, **more)
+        self.guide.floor = floor
+        claim, = (c for c in view(1, 1)["claims"] if c["to"] == [175, guide_id])
+        self.assertIn("(map 2)", claim["name"])
+        self.assertTrue(claim["at"])
+        self.assertIsNone(next(c for c in view(0, 1)["claims"] if c["to"] == [175, guide_id])["at"])     # looking at another map
+        count = len(asked)
+        view(1, 1)
+        self.assertEqual(len(asked), count)         # the ground is read once per place
+        there = view(None, 1, destination=(175, guide_id))
+        self.assertEqual(there["target"]["at"], claim["at"])
+        other = view(None, 0, destination=(175, guide_id))
+        self.assertIsNone(other["target"])
+        self.assertIn("is on map 2 of 3; you are on map 1", other["text"])
+        leaving = view(None, 1, destination=(87, None))
+        self.assertIn("(map 2)", leaving["travel"]["options"][0]["legs"][0][1])
+        self.assertTrue(leaving["target"])
+
+    def test_ground_just_above_a_zone_line(self):
+        self.guide.floor = lambda zone, x, north, height: 2 if height <= 7 else None
+        self.assertEqual(self.guide.map_of(175, (0, 0), 9), 2)
+        self.assertIsNone(self.guide.map_of(175, (0, 0), 11))
+        self.assertEqual(self.guide.cell(175, (0, 0), 11), "")
+
     def test_listing(self):
         listing = self.guide.ways.listing({}, {})
         rows = [r["id"] for g in listing["groups"] for r in g["rows"]]
