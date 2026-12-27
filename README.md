@@ -10,7 +10,7 @@ A live quest guide for Final Fantasy XI on Linux, in a window you can dock besid
 |---|---|
 | <img src="docs/screenshots/narrow.png" width="300" alt="The window when narrow: the next step, the map and the quest below each other"> | <img src="docs/screenshots/spawns.png" width="480" alt="Spawn points of Decrepit Gnole on the map of Jugner Forest [S]"> |
 
-The screenshots show the demo. The map in them is a drawing made from this project's own route lines; in the app you see your game's map.
+The screenshots show the demo. The maps in them are Final Fantasy XI's, © Square Enix, and don't fall under this project's licence.
 
 ## What it does
 - Shows your position and direction on the zone's map. It uses your own game's maps, including XIPivot overlays such as Remapster.
@@ -68,7 +68,7 @@ The add-on writes `position.json` (up to 5 times a second, only on changes) and 
 - After you undo a tick the app made by itself, the same key item, item or cutscene doesn't tick that step again. Tick it by hand, or go on: a later step the game confirms ticks it too. A quest the game reports as finished can't be undone.
 
 ## No maps in this repository
-The maps are game images and are not included, also not in the screenshots.
+The maps are game images and are not included: the app reads them from your own game. Only the screenshots above show some.
 
 ## Credits
 Quest and mission event numbers, character positions, spawn points, teleporters and zone lines come from [LandSandBoat](https://github.com/LandSandBoat/server) (GPL-3.0). Walking routes are computed from its navigation meshes, [xiNavmeshes](https://github.com/LandSandBoat/xiNavmeshes) (GPL-2.0), which are not included. The layout of the unlock packet is documented in [XiPackets](https://github.com/atom0s/XiPackets). How the Campaign, Runic Portal and Unity menus list what is open comes from [Superwarp](https://github.com/AkadenTK/superwarp). Text from [BG Wiki](https://www.bg-wiki.com/ffxi/) stays under its own Creative Commons licence (attribution, noncommercial, share alike), see `bg-wiki/README.md`; it is taken from [Chronicle](https://github.com/jintawk/ffxi-chronicle)'s copy. Final Fantasy XI belongs to Square Enix, which is not involved in this project.
@@ -76,4 +76,4 @@ Quest and mission event numbers, character positions, spawn points, teleporters 
 ## Project notes
 `AGENTS.md` (rules), `TASKS.md` (to do), `DECISIONS.md` (choices), `HANDOFF.md` (where work stopped).
 
-License: GPL-3.0-or-later, except the texts in `bg-wiki/`: [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)
+License: GPL-3.0-or-later, except the maps in `docs/screenshots/` (© Square Enix) and the texts in `bg-wiki/`: [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)

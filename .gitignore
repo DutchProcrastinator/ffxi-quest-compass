@@ -12,6 +12,6 @@ __pycache__/
 *.png
 *.jpg
 *.webp
-# Screenshots of the demo, with a drawn stand-in for the game's map
+# Except screenshots of the demo
 !docs/screenshots/*.png
 addon/questcompass/data/

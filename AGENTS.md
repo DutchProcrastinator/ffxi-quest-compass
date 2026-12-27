@@ -14,7 +14,7 @@ Read `HANDOFF.md`, `TASKS.md` and `DECISIONS.md` before exploring or editing.
 - `ui/`: the page inside the window.
 
 ## Rules
-- Never commit game images, DATs, add-on output, character names or ids.
+- Never commit game images, DATs, add-on output, character names or ids. Only exception: screenshots of the demo in `docs/screenshots/`, with the game's own maps, not an overlay's.
 - No names, usernames or home folder paths in committed files: use `~` or an argument.
 - Never write to the game's folders, except the add-on's own folder through `install.sh`.
 - The add-on must stay read-only: no injected packets, no commands to the game.
