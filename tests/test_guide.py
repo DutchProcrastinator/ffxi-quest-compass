@@ -20,14 +20,16 @@ ON, OFF = "0010" + "00" * 30, "00" * 32
 VALOR = "better-part-of-valor"
 # Only reached over the teleporters of Castle Zvahl Keep [S], which nothing we read describes: no line leads there.
 PADS = {("155", "throne-room"), ("155", "qm"), ("155", "block")}
+# On an island of Escha - Ru'Aun that you only reach over Eschan Portals, which we leave out.
+ISLANDS = {("289", "qm-portal-15")}
 
 
-def logs(mission=1, active=(), completed=()):
-    """Logs as the game sends them. mission: how many missions are done."""
+def logs(mission=1, active=(), completed=(), rhapsodies=None):
+    """Logs as the game sends them. mission: how many missions are done. rhapsodies: number of the current one, as the server counts."""
     def flags(bits):
         return sum(1 << b for b in bits).to_bytes(32, "little").hex()
     return {"128": (bytes(24) + mission.to_bytes(4, "little") + bytes(4)).hex(), "136": flags(active), "200": flags(completed),
-            "216": flags(range(64, 64 + mission))}
+            "216": flags(range(64, 64 + mission)), "65535": (bytes(28) + (0 if rhapsodies is None else rhapsodies + 108).to_bytes(4, "little")).hex()}
 
 
 def progress(key_items=(), claw=0, active=True, completed=False):
@@ -151,6 +153,8 @@ class GuideTest(unittest.TestCase):
         for zone, place in self.raw["zones"].items():
             roads = self.guide.roads[int(zone)]
             for name, spot in place["spots"].items():
+                if (zone, name) in ISLANDS:
+                    continue
                 goal = tuple(spot["world"])
                 far, end, *_ = roads.nearest(goal)
                 self.assertLess(math.dist(goal[:2], end[:2]), 12, f"{zone} {name}")
@@ -558,20 +562,59 @@ class GuideTest(unittest.TestCase):
 
     def test_story_order(self):
         """Finish everything in turn: the guide always moves on to the next one that can be started."""
-        mission, completed, seen = 0, [], []
+        mission, completed, seen, rhapsodies = 0, [], [], 0
         for quest in self.guide.quests:
-            state = {"quests": logs(mission, (), completed), "key_items": [], "items": {}}
+            state = {"quests": logs(mission, (), completed, rhapsodies), "key_items": [], "items": {}}
             self.assertEqual(self.guide.current(state)["id"], quest["id"])
             self.assertEqual(self.guide.view({"zone": 87}, state)["needs"], [], quest["id"])
             seen.append(quest["label"])
-            if "mission" in quest:
+            if quest["current"]["log"] == 65535:
+                self.assertIs(self.guide.active(quest, state["quests"]), True)
+                rhapsodies = quest["next"]
+            elif "mission" in quest:
                 self.assertEqual(quest["mission"], mission)
                 self.assertIs(self.guide.active(quest, state["quests"]), True)
                 mission += 1
             else:
                 completed.append(quest["completed"]["bit"])
         self.assertEqual((mission, len(completed)), (54, 17))
-        self.assertEqual(len(set(seen)), 71)
+        self.assertEqual(len(set(seen)), 71 + 58)
+
+    def test_rhapsodies(self):
+        """Its log has only the current mission, with numbers that skip some."""
+        guide_, last = self.guide, self.guide.quests[-1]
+        def state(number, mission=1):
+            return {"quests": logs(mission, (), (), number)}
+        first, cauterize, sacrifice = (guide_.by_id[i] for i in ("rhapsodies-of-vanadiel", "cauterize", "sacrifice"))
+        self.assertEqual((guide_.active(first, state(None)["quests"]), guide_.completed(first, state(None))), (False, False))       # not started
+        self.assertIsNone(guide_.active(first, {}))
+        for number, active, done in ((71, False, False), (72, True, False), (77, True, False), (78, False, True), (226, False, True)):
+            self.assertEqual((guide_.active(cauterize, state(number)["quests"]), guide_.completed(cauterize, state(number))), (active, done), number)
+        self.assertFalse(guide_.completed(last, state(last["mission"])))
+        self.assertTrue(guide_.completed(last, state(last["next"])))
+        # A chosen mission is followed by the next one to do, also when more were finished at once. The story decides for the rest.
+        self.assertEqual(guide_.following(cauterize, state(78))["id"], "uncertain-destinations")
+        self.assertEqual(guide_.following(cauterize, state(80))["id"], "ganged-up-on")
+        self.assertIsNone(guide_.following(last, state(last["next"])))
+        self.assertIsNone(guide_.following(guide_.by_id["cait-sith"], state(80, 3)))
+        # Mission names are ordinary words, so they are no links; the page has another name.
+        self.assertNotIn("Sacrifice", guide_.links)
+        self.assertEqual(guide_.view({}, state(83), quest="sacrifice")["wiki"], wiki.BASE + "Rhapsodies_of_Vanadiel_Mission_2-17")
+        self.assertEqual(sacrifice["next"], 86)
+        for quest in guide_.quests:
+            if quest["current"]["log"] == 65535:
+                self.assertTrue(quest["page"].endswith(quest["label"].split()[1]), quest["id"])
+                self.assertNotIn("completed", quest, quest["id"])
+
+    def test_portals(self):
+        """Escha and Reisenjima are reached through a portal, which is named in the route."""
+        for zone, goal, name in ((126, 288, "Undulating Confluence"), (25, 289, "Undulating Confluence"), (102, 291, "Dimensional Portal")):
+            node = next(n for n, edges in self.guide.ways.edges.items() for to, _, p in edges if p and p.get("name") == name and self.guide.ways.nodes[n][0] == zone)
+            _, x, north = self.guide.ways.nodes[node]
+            way = self.guide.travel(zone, goal, {"x": x + 5, "y": north}, None, {}, {})[0]
+            self.assertTrue(way["legs"][0][1].startswith(name), way)
+            self.assertEqual((way["name"], way["ask"], way["cost"]), ("On foot", None, "Free"))
+        self.assertFalse(any(self.guide.ways.nodes[n][0] == 291 for n, edges in self.guide.ways.edges.items() if edges))       # no way back known
 
     def test_passed(self):
         def now(*args):

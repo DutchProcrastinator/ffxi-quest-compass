@@ -421,9 +421,9 @@ class Guide:
                 spot_text, arrive = f" at {place}" if place else "", self.cell(there, self.ways.nodes[to][1:], self.ways.heights[to])
                 arrive = f", {arrive}" if arrive else ""
                 if kind == "line":
-                    sign = "Exit"
+                    sign = point["name"] if point else "Exit"
                     hint = next((h["text"] for h in self.hints if (h["from"], h["to"]) == (here, there) and h.get("after", came) == came), "")
-                    text = f"exit{spot_text} to {self.name(there)}. {hint}".strip()
+                    text = f"{sign if point else 'exit'}{spot_text} to {self.name(there)}. {hint}".strip()
                 elif kind == "ship":
                     sign = f"{point['name']} to {self.name(there)}"
                     text = f"{point['name'].lower()}{spot_text} to {self.name(there)}, about {round((point['wait'] + point['ride']) / 60)} min with waiting."

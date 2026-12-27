@@ -48,6 +48,12 @@ DESKS = [("campaign", "southern_san_doria_s", "Scarlette_CA"), ("campaign", "bas
          ("unity", "windurst_woods", "Yonolala"), ("unity", "western_adoulin", "Nunaarl_Bthtrogg"),
          ("runic", "aht_urhgan_whitegate", "Runic_Portal")]
 
+# Portals you examine to go to another zone: (from, name there, to, name on the other side, does it lead back?). The one in Reisenjima
+# counts as one way, because which crag it leads back to is not in the data.
+PORTALS = [("qufim_island", "Undulating_Confluence", "escha_zitah", "Undulating_Confluence", True),
+           ("misareaux_coast", "Undulating_Confluence", "escha_ruaun", "Undulating_Confluence", True),
+           *((crag, "Dimensional_Portal", "reisenjima", "Dimensional_Portal", False) for crag in ("la_theine_plateau", "konschtat_highlands", "tahrongi_canyon"))]
+
 # The regions by which the teleporter menus are sorted, in the game's words. Left out: the server's regions
 # around Aht Urhgan Whitegate and Adoulin, because the game divides those differently.
 REGIONS = {"Sandoria": "San d'Oria", "QufimIsland": "Qufim", "Litelor": "Li'Telor", "ElshimoLowlands": "Elshimo Lowlands",
@@ -146,8 +152,16 @@ def main(source, target):
         ships.append({"id": f"ship-{run}", "name": name, "from": zones[start], "at": docks[run][0], "z": docks[run][1],
                       "to": zones[end], "to_at": docks[back][0], "to_z": docks[back][1],
                       "wait": wait, "ride": ride} | ({"key": key} if key else {}))
+
+    def person(zone, name):
+        return next(n for n in data(f"zones/{zone}/npcs.yaml")["npcs"].values() if n.get("script") == name and "at" in n)
+
+    for start, name, end, other, back in PORTALS:
+        a, b = ([zones[zone], *(round(float(v), 1) for v in person(zone, who)["at"][:3])] for zone, who in ((start, name), (end, other)))
+        for (here, x, height, north), (there, to_x, to_height, to_north) in ((a, b), (b, a))[:1 + back]:
+            lines.append([here, x, north, there, to_x, to_north, height, to_height, name.replace("_", " ")])
     for kind, zone, name in DESKS:
-        npc = next(n for n in data(f"zones/{zone}/npcs.yaml")["npcs"].values() if n.get("script") == name and "at" in n)
+        npc = person(zone, name)
         desks.append({"kind": kind, "zone": zones[zone], "at": at(npc["at"][0], npc["at"][2]), "z": round(float(npc["at"][1]), 1), "name": name.replace("_CA", ", C.A.").replace("_", " ")})
 
     # Which region a zone is in: the server names zones without underscores there.
@@ -159,7 +173,7 @@ def main(source, target):
     used = {p["zone"] for p in points if p["kind"] in ("home", "guide", "outpost")}
     areas = {str(zone): areas[zone] for zone in sorted(areas) if zone in used}
 
-    about = "Made by tools/build_travel.py from LandSandBoat, a server emulator. Positions are world x and north, z is the height (down); a zone line ends with both heights. Not checked in the game."
+    about = "Made by tools/build_travel.py from LandSandBoat, a server emulator. Positions are world x and north, z is the height (down); a zone line ends with both heights, and the name when it is a portal. Not checked in the game."
     rows = lambda items: "[\n" + ",\n".join("  " + json.dumps(i) for i in items) + "\n ]"
     Path(target).write_text("{\n" + f' "about": {json.dumps(about)},\n "points": {rows(points)},\n "desks": {rows(desks)},\n "ships": {rows(ships)},\n "lines": {rows(lines)},\n "regions": {json.dumps(areas)}\n' + "}\n", encoding="utf8")
     counts = {}

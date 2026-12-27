@@ -1,0 +1,18 @@
+{
+  "name": "Rhapsodies of Vanadiel",
+  "label": "Rhapsodies 1-1",
+  "page": "Rhapsodies of Vanadiel Mission 1-1",
+  "order": 72,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "mission": 0,
+  "current": {"log": 65535},
+  "requires": [],
+  "finished": "You now have access to Escha - Zi'Tah and Escha - Ru'Aun. Next is Resonance.",
+  "steps": [
+    {"title": "Enter any starter city", "note": "Bastok, San d'Oria or Windurst at level 3 or higher. Cutscene on arrival.",
+     "done": [{"completed": true}],
+     "places": [[234, "tales-beginning"], [235, "tales-beginning"], [236, "tales-beginning"], [230, "tales-beginning"], [231, "tales-beginning"], [232, "tales-beginning"], [238, "tales-beginning"], [239, "tales-beginning"], [240, "tales-beginning"], [241, "tales-beginning"]],
+     "head": "Enter Bastok, San d'Oria or Windurst", "text": "Zone into any starter city area with your main job at level 3 or higher (not from inside a Mog House) to trigger the opening cutscene. If nothing happens because you chose to watch it later, check a Tales' Beginning in any of those areas. The cutscene is the whole mission."}
+  ]
+}

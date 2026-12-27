@@ -1,0 +1,18 @@
+{
+  "name": "What Lies Beyond",
+  "label": "Rhapsodies 1-13",
+  "page": "Rhapsodies of Vanadiel Mission 1-13",
+  "order": 84,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "mission": 30,
+  "current": {"log": 65535},
+  "requires": ["fates-call"],
+  "finished": "Next is The Ties That Bind.",
+  "steps": [
+    {"title": "Examine the Oaken Door in Norg", "note": "Oaken Door at K-8. Cutscene.",
+     "done": [{"completed": true}],
+     "zone": 252, "spot": "oaken-door",
+     "head": "Examine the Oaken Door in Norg", "text": "Go to Norg and examine the Oaken Door at K-8. If you have not started Rise of the Zilart yet, you will first see a cutscene for The New Frontier when you enter Norg. The cutscene at the Oaken Door finishes the mission."}
+  ]
+}

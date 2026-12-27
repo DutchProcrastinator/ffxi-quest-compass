@@ -1,0 +1,22 @@
+{
+  "name": "Escha - Ru'Aun",
+  "label": "Rhapsodies 2-29",
+  "page": "Rhapsodies of Vanadiel Mission 2-29",
+  "order": 118,
+  "about": "Rhapsodies of Vana'diel mission. Follow reports of two Sirens to Misareaux Coast and Escha - Ru'Aun.",
+  "checked": false,
+  "mission": 110,
+  "current": {"log": 65535},
+  "requires": ["to-the-skies"],
+  "finished": "Next is The Decisive Heroine.",
+  "steps": [
+    {"title": "Inspect the Undulating Confluence", "note": "Misareaux Coast, G-5. Cutscene.",
+     "done": [],
+     "zone": 25, "spot": "undulating-confluence",
+     "head": "Inspect the Undulating Confluence", "text": "Go to the Undulating Confluence at G-5 in Misareaux Coast for a cutscene. The Misareaux Coast Home Point takes you straight to G-5."},
+    {"title": "Enter Escha - Ru'Aun", "note": "Undulating Confluence at G-5. Cutscene on arrival.",
+     "done": [{"completed": true}],
+     "zone": 25, "spot": "undulating-confluence",
+     "head": "Inspect the Undulating Confluence again", "text": "Inspect the Undulating Confluence at G-5 in Misareaux Coast again to enter Escha - Ru'Aun. A cutscene plays when you arrive and finishes the mission."}
+  ]
+}

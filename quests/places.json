@@ -35,7 +35,8 @@
       "lion-springs": {"world": [96.7, 107.3, -1.0], "label": "Lion Springs, K-6"},
       "raustigne": {"world": [4.0, 44.5, -2.0], "label": "Raustigne, I-7"},
       "ronfaure": {"world": [113.5, -57.4, -4.1], "label": "To East Ronfaure, L-10"},
-      "blank-fork": {"world": [89.3, 99.8, 1.0], "label": "Blank Target, K-6"}}},
+      "blank-fork": {"world": [89.3, 99.8, 1.0], "label": "Blank Target, K-6"},
+      "mystic-retriever": {"world": [144.8, 121.2, -2.0], "label": "Mystic Retriever, M-5"}}},
     "81": {"spots": {
       "sandoria": {"world": [79.2, 280.8, -70.1], "label": "To San d'Oria, G-6"},
       "blank-cait": {"world": [221.9, 176.2, -49.2], "label": "Blank Target, H-7"}}},
@@ -58,7 +59,9 @@
       "qm": {"world": [259.8, 515.3, 33.2], "label": "???, I-6"},
       "pashhow": {"world": [489.5, 927.6, 71.7], "label": "To Pashhow, J-3"},
       "fey-blossoms": {"world": [-141.3, 564.4, -6.8], "label": "Fey Blossoms, F-5"},
-      "conflux": {"world": [-142.3, 585.2, -6.7], "label": "Veridical Conflux, F-5"}}},
+      "conflux": {"world": [-142.3, 585.2, -6.7], "label": "Veridical Conflux, F-5"},
+      "qm-cetus": {"world": [-127.1, 600.2, -7.8], "label": "???, F-5"},
+      "qm-conflux": {"world": [-140.6, 583.3, -6.8], "label": "???, F-5"}}},
     "90": {"spots": {
       "door": {"world": [-385.6, 456.4, 22.0], "label": "Corroded Door, F-5"},
       "beadeaux": {"world": [578.8, -376.7, 23.4], "label": "To Beadeaux [S], L-11"}}},
@@ -90,13 +93,15 @@
       "sarcophagus": {"world": [346.9, -126.0, -32.4], "label": "Sarcophagus, I-7", "map": 2},
       "red-axe": {"world": [304.6, 14.0, -27.5], "label": "Red Axe, I-8"}}},
     "230": {"spots": {
-      "amaura": {"world": [-84.4, 91.1, -6.9], "label": "Amaura, G-6"}}},
+      "amaura": {"world": [-84.4, 91.1, -6.9], "label": "Amaura, G-6"},
+      "tales-beginning": {"world": [-35.7, 32.0, 0.0], "label": "Tales' Beginning, H-8"}}},
     "237": {"spots": {
       "iron-eater": {"world": [92.9, 1.8, -19.5], "label": "Iron Eater, J-8"}}},
     "244": {"spots": {
       "turlough": {"world": [-58.7, 103.6, 0.0], "label": "Turlough, G-7"},
       "areebah": {"world": [-39.4, 138.0, -1.2], "label": "Areebah, H-6"},
-      "monberaux": {"world": [-42.4, -1.9, -0.5], "label": "Monberaux, G-10"}}},
+      "monberaux": {"world": [-42.4, -1.9, -0.5], "label": "Monberaux, G-10"},
+      "marble-bridge": {"world": [-97.8, 90.8, -1.7], "label": "Door:\"Marble Bridge\", F-7"}}},
     "94": {"spots": {
       "velda-galda": {"world": [138.6, 61.7, -2.1], "label": "Velda-Galda, K-9"}}},
     "101": {"spots": {
@@ -128,13 +133,76 @@
       "baileys": {"world": [64.9, -20.0, -4.5], "label": "To Castle Zvahl Baileys [S], I-8"}}},
     "231": {"spots": {
       "abioleget": {"world": [128.8, 118.5, 0.0], "label": "Abioleget, M-7"},
-      "bertenont": {"world": [-165.4, 226.4, 0.0], "label": "Bertenont, E-4"}}},
+      "bertenont": {"world": [-165.4, 226.4, 0.0], "label": "Bertenont, E-4"},
+      "tales-beginning": {"world": [16.9, -19.3, -0.2], "label": "Tales' Beginning, J-10"}}},
     "232": {"spots": {
-      "thierride": {"world": [-67.4, -28.8, -5.5], "label": "Thierride, G-7"}}},
+      "thierride": {"world": [-67.4, -28.8, -5.5], "label": "Thierride, G-7"},
+      "tales-beginning": {"world": [-7.6, -106.6, -14.0], "label": "Tales' Beginning, H-9"}}},
     "233": {"spots": {
       "halver": {"world": [2.4, 2.0, 0.0], "label": "Halver, I-9"}}},
     "238": {"spots": {
-      "library-book": {"world": [-16.2, 112.3, -6.2], "label": "Library book, G-7"}}}
+      "library-book": {"world": [-16.2, 112.3, -6.2], "label": "Library book, G-7"},
+      "tales-beginning": {"world": [-44.5, 210.8, -5.4], "label": "Tales' Beginning, F-5"}}},
+    "25": {"spots": {
+      "qm-rov2-20": {"world": [-44.7, 568.5, -23.8], "label": "???, G-5"},
+      "undulating-confluence": {"world": [-49.0, 572.5, -23.3], "label": "Undulating Confluence, G-5"}}},
+    "50": {"spots": {
+      "home-point-1": {"world": [-21.1, -20.9, 0.0], "label": "Home Point #1, H-9"},
+      "al-zahbi": {"world": [-158.1, 0.0, 0.0], "label": "To Al Zahbi, E-9"},
+      "imperial-whitegate": {"world": [154.3, 0.0, -4.2], "label": "Imperial Whitegate, L-9"},
+      "runic-portal": {"world": [125.0, 64.4, -4.2], "label": "Runic Portal, L-7"},
+      "nadeey": {"world": [80.0, 55.1, -0.3], "label": "Nadeey, K-7"},
+      "shararat-teahouse": {"world": [75.4, -136.6, -6.0], "label": "Shararat Teahouse, J-12"}}},
+    "102": {"spots": {
+      "shattered-telepoint": {"world": [340.0, -60.0, 19.1], "label": "Shattered Telepoint, J-8"},
+      "dimensional-portal": {"world": [420.0, -140.0, 19.1], "label": "Dimensional Portal, K-9"}}},
+    "108": {"spots": {
+      "shattered-telepoint": {"world": [140.0, 220.0, 19.1], "label": "Shattered Telepoint, I-7"},
+      "dimensional-portal": {"world": [220.0, 140.0, 19.1], "label": "Dimensional Portal, I-7"}}},
+    "117": {"spots": {
+      "shattered-telepoint": {"world": [180.0, 260.0, 35.2], "label": "Shattered Telepoint, I-6"},
+      "dimensional-portal": {"world": [260.0, 340.0, 35.2], "label": "Dimensional Portal, J-6"}}},
+    "123": {"spots": {
+      "qm11": {"world": [-409.6, -380.6, 17.4], "label": "???, F-11"}}},
+    "126": {"spots": {
+      "confluence": {"world": [-204.5, 75.3, -20.0], "label": "Undulating Confluence, G-8"},
+      "delkfutt": {"world": [-289.9, 320.0, -26.7], "label": "To Lower Delkfutt's Tower, F-6"}}},
+    "159": {"spots": {
+      "granite-door": {"world": [340.0, 331.7, -1.9], "label": "Granite Door, J-6", "map": 2}}},
+    "176": {"spots": {
+      "qm7": {"world": [110.9, -6.9, 9.1], "label": "???, J-12"}}},
+    "234": {"spots": {
+      "tales-beginning": {"world": [21.3, -96.9, 0.0], "label": "Tales' Beginning, I-9"}}},
+    "235": {"spots": {
+      "tales-beginning": {"world": [-174.4, -69.9, -4.0], "label": "Tales' Beginning, I-8"}}},
+    "236": {"spots": {
+      "tales-beginning": {"world": [-175.2, -17.6, -6.0], "label": "Tales' Beginning, D-7"}}},
+    "239": {"spots": {
+      "tales-beginning": {"world": [-182.6, 143.5, -2.5], "label": "Tales' Beginning, C-6"},
+      "shantotto": {"world": [122.6, 113.6, -3.0], "label": "Shantotto, K-7"}}},
+    "240": {"spots": {
+      "tales-beginning": {"world": [-211.2, 194.8, -8.2], "label": "Tales' Beginning, B-5"}}},
+    "241": {"spots": {
+      "tales-beginning": {"world": [90.3, -32.0, -4.5], "label": "Tales' Beginning, J-10"}}},
+    "243": {"spots": {
+      "mystic-retriever": {"world": [2.8, 31.0, 2.0], "label": "Mystic Retriever, H-7"}}},
+    "246": {"spots": {
+      "mystic-retriever": {"world": [-143.8, -6.4, -1.0], "label": "Mystic Retriever, F-8"}}},
+    "248": {"spots": {
+      "home-point": {"world": [36.1, 34.6, -10.7], "label": "Home Point #1, I-8"},
+      "naillina": {"world": [-66.8, -0.8, -11.3], "label": "Naillina, F-9"},
+      "abelard": {"world": [-52.1, -13.1, -11.3], "label": "Abelard, G-9"}}},
+    "249": {"spots": {
+      "home-point": {"world": [-12.8, 87.3, -15.8], "label": "Home Point #1, H-8"},
+      "numi-adaligo": {"world": [-80.3, 34.8, -24.1], "label": "Numi Adaligo, F-9"},
+      "ekokoko": {"world": [-77.9, 28.0, -24.6], "label": "Ekokoko, F-9"}}},
+    "252": {"spots": {
+      "oaken-door": {"world": [102.0, -12.0, -8.6], "label": "Oaken Door, K-8"}}},
+    "289": {"spots": {
+      "qm": {"world": [-47.0, -419.4, -40.0], "label": "???, H-10"},
+      "qm-portal-15": {"world": [-1.3, -603.5, -54.0], "label": "???, H-12"}}},
+    "291": {"spots": {
+      "etched-rock": {"world": [259.6, 53.4, -89.0], "label": "Etched Rock, K-9"}}}
   },
   "sources": {"Gnole Claw": [[82, "decrepit-gnole"], [82, "lobison"], [137, "fusty-gnole"], [83, "gnole"]]},
   "avoid": [[91, 83]],

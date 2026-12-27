@@ -24,7 +24,7 @@ SCRIPT = """
 
 class Server:
     zones, key_items, items = {1: "town", 2: "field"}, {10: "OLD_KEY", 11: "RED_BALLOON"}, {}
-    quests, missions, scripts = {4: "A_KNIGHTS_TEST"}, {}, {("Quest", "A_KNIGHTS_TEST"): ("test.lua", SCRIPT)}
+    quests, missions, scripts = {4: "A_KNIGHTS_TEST"}, {"WOTG": {}, "ROV": {8: "A_NEW_TEST_I"}}, {("Quest", "A_KNIGHTS_TEST"): ("test.lua", SCRIPT)}
 
     def things(self, zone):
         return {"old man": [(100.0, 50.0, -3.0)]}
@@ -41,6 +41,19 @@ class CheckTest(unittest.TestCase):
     def test_events(self):
         known, matter = check_quest.events(SCRIPT, Server.zones)
         self.assertEqual((known, matter), ({1: {60, 77}, 2: {5}}, {1: {60, 77}, 2: set()}))
+
+    def test_shared_events(self):
+        script = "local zones = { xi.zone.TOWN }\nlocal seen = { onZoneIn = function() return 30 end, onEventFinish = {\n [30] = done } }\n" + SCRIPT
+        self.assertEqual(check_quest.events(script, Server.zones)[0], {1: {30, 60, 77}, 2: {30, 5}})
+
+    def test_rhapsodies(self):
+        def errors(**change):
+            check = check_quest.Check(Server(), {})
+            quest = {"name": "A New Test", "mission": 8, "current": {"log": 65535}, "steps": [{"done": []}, {"done": [{"completed": True}]}]} | change
+            return [text for kind, text in check.quest(quest) if kind == "ERROR"]
+        self.assertEqual(errors(), [])
+        for wrong in ({"mission": 9}, {"completed": {"log": 216, "bit": 72}}, {"name": "Another Test"}):
+            self.assertEqual(len(errors(**wrong)), 1, wrong)
 
     def test_right(self):
         self.assertEqual(self.errors(), [])

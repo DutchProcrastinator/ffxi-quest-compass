@@ -1,0 +1,18 @@
+{
+  "name": "Numbering Days",
+  "label": "Rhapsodies 2-4",
+  "page": "Rhapsodies of Vanadiel Mission 2-4",
+  "order": 93,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "mission": 50,
+  "current": {"log": 65535},
+  "requires": ["call-to-serve"],
+  "finished": "Next is Inescapable Binds.",
+  "steps": [
+    {"title": "Examine the Marble Bridge door", "note": "Upper Jeuno, F-7. Cutscene.",
+     "done": [{"completed": true}],
+     "zone": 244, "spot": "marble-bridge",
+     "head": "Examine the Marble Bridge door in Upper Jeuno", "text": "Go to Upper Jeuno and examine Door:\"Marble Bridge\" at F-7 for a cutscene. You do not need to be eligible to enter the Marble Bridge to get the cutscene. The cutscene is the whole mission."}
+  ]
+}

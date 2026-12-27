@@ -1,0 +1,18 @@
+{
+  "name": "Where Divinities Collide",
+  "label": "Rhapsodies 2-26",
+  "page": "Rhapsodies of Vanadiel Mission 2-26",
+  "order": 115,
+  "about": "Rhapsodies of Vana'diel mission. Head to one of the crags to enter the Hall of Transference.",
+  "checked": false,
+  "mission": 104,
+  "current": {"log": 65535},
+  "requires": ["wisdom-of-our-forefathers"],
+  "finished": "Next is Visions of Dread.",
+  "steps": [
+    {"title": "Enter the Hall of Transference", "note": "Shattered Telepoint at La Theine J-8, Konschtat I-7, or Tahrongi I-6. Cutscene on arrival.",
+     "done": [{"completed": true}],
+     "places": [[102, "shattered-telepoint"], [108, "shattered-telepoint"], [117, "shattered-telepoint"]],
+     "head": "Use a Shattered Telepoint", "text": "Go to the Crag of Holla in La Theine Plateau (J-8), the Crag of Dem in Konschtat Highlands (I-7), or the Crag of Mea in Tahrongi Canyon (I-6). Examine the Shattered Telepoint to enter the Hall of Transference for a cutscene. You need to be on or past Chains of Promathia mission 1-2 to use a Shattered Telepoint. The cutscene is the whole mission."}
+  ]
+}

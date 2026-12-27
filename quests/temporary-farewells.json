@@ -1,0 +1,18 @@
+{
+  "name": "Temporary Farewells",
+  "label": "Rhapsodies 2-20",
+  "page": "Rhapsodies of Vanadiel Mission 2-20",
+  "order": 109,
+  "about": "Rhapsodies of Vana'diel mission. Investigate the new vortex in Misareaux Coast.",
+  "checked": false,
+  "mission": 94,
+  "current": {"log": 65535},
+  "requires": ["of-light-and-darkness"],
+  "finished": "Next is Brushing Up.",
+  "steps": [
+    {"title": "Examine the ??? in Misareaux Coast", "note": "G-5, next to the Undulating Confluence. Cutscene.",
+     "done": [{"completed": true}],
+     "zone": 25, "spot": "qm-rov2-20",
+     "head": "Check the sparkling ??? in Misareaux Coast", "text": "Go to Misareaux Coast (G-5) and examine the sparkling ??? next to the Undulating Confluence. The fastest way there is the Misareaux Coast Home Point, then walking up the riverbank toward the bridge; you can also use the Survival Guide and walk north. The cutscene is the whole mission."}
+  ]
+}

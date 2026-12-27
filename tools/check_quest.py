@@ -2,7 +2,7 @@
 """Check the numbers in quest files against a LandSandBoat checkout (GPL-3.0), to catch wrong and made-up ones.
 
   git clone --depth 1 --filter=blob:none --sparse https://github.com/LandSandBoat/server.git FOLDER
-  git -C FOLDER sparse-checkout set data/enums data/zones scripts/enum scripts/globals scripts/quests/crystalWar scripts/missions/wotg
+  git -C FOLDER sparse-checkout set data/enums data/zones scripts/enum scripts/globals scripts/quests/crystalWar scripts/missions/wotg scripts/missions/rov
   python3 -B tools/check_quest.py FOLDER [quest id ...]        without a quest id: every quest
 
 ERROR: the emulator says something else, or doesn't know it. LOOK: a person must judge it; it isn't always wrong.
@@ -28,6 +28,7 @@ LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 NEAR, NEAR_EXIT = 8, 15         # yalms a spot may be from a person or thing (some mark where to stand), and from a zone line
 LEAVE = (10000, 32001)          # events that end an instance or a battlefield
 STEP_KEYS = {"title", "note", "done", "zone", "spot", "places", "from", "head", "text", "after", "wait"}
+SERIES = {128: "WOTG", 65535: "ROV"}     # the log with the current mission, and the server's name for the series
 TESTS = {"active", "completed", "key_item", "not_key_item", "item", "not_item", "event"}
 
 
@@ -43,9 +44,9 @@ class Server:
         self.key_items = {number: name.upper() for name, number in self.values("key_item").items()}
         self.items = {int(n): name for name, n in re.findall(r"^\s*(\w+)\s*=\s*(\d+)", self.read("scripts/enum/item.lua"), re.M)}
         self.quests = self.numbers("scripts/globals/quests.lua", "xi.questLog.CRYSTAL_WAR")
-        self.missions = self.numbers("scripts/globals/missions.lua", "xi.mission.log_id.WOTG")
+        self.missions = {name: self.numbers("scripts/globals/missions.lua", f"xi.mission.log_id.{name}") for name in SERIES.values()}
         self.scripts = {}
-        for place in ("scripts/quests/crystalWar", "scripts/missions/wotg"):
+        for place in ("scripts/quests/crystalWar", "scripts/missions/wotg", "scripts/missions/rov"):
             for path in sorted((self.folder / place).glob("*.lua")):
                 text = re.sub(r"--.*", "", path.read_text(encoding="utf8"))
                 if made := re.search(r"(Quest|Mission):new\([^,]+,\s*xi\.(?:quest|mission)\.id\.\w+\.(\w+)\)", text):
@@ -94,6 +95,11 @@ def events(text, zones):
     numbers = {name.upper(): number for number, name in zones.items()}
     parts = re.split(r"\[xi\.zone\.(\w+)\]\s*=", text)
     known, matter = {}, {}
+    # Functions before the first zone are shared by the zones the script names.
+    pattern = r"(?:[eE]vent|[cC]utscene)\w*\(\s*(\d+)|\breturn\s+(\d+)\s*$|^\s*\[(\d+)\]\s*="
+    shared = {int(n) for found in re.findall(pattern, parts[0], re.M) for n in found if n}
+    if shared:
+        known = {numbers.get(name): set(shared) for name in re.findall(r"xi\.zone\.(\w+)", text)}
     for name, part in zip(parts[1::2], parts[2::2]):
         ends = set(map(int, re.findall(r"^\s*\[(\d+)\]\s*=", part, re.M)))
         starts = set(map(int, re.findall(r"(?:[eE]vent|[cC]utscene)\w*\(\s*(\d+)", part) + re.findall(r"\breturn\s+(\d+)\s*$", part, re.M)))
@@ -136,6 +142,8 @@ class Check:
             where = f"step {number}"
             if strange := set(step) - STEP_KEYS:
                 self.error(f"{where}: unknown fields {sorted(strange)}")
+            if not step["done"]:
+                self.look(f"{where}: no test, so only the player or a later step ticks it" + (", but the server has a script" if script else ""))
             if "wait" in step:
                 self.wait(where, step["wait"])
             for test in step["done"]:
@@ -169,13 +177,15 @@ class Check:
     def numbers(self, quest):
         """The log numbers; returns the server's script."""
         is_mission = "mission" in quest
-        table = self.server.missions if is_mission else self.server.quests
+        series = SERIES.get(quest["current"]["log"], "WOTG")
+        table = self.server.missions[series] if is_mission else self.server.quests
         number = quest["mission"] if is_mission else quest["current"].get("bit")
-        right = ({"log": 128}, {"log": 216, "bit": 64 + number}) if is_mission else ({"log": 136, "bit": number}, {"log": 200, "bit": number})
-        if (quest["current"], quest["completed"]) != right:
+        right = (({"log": 65535}, None) if series == "ROV" else ({"log": 128}, {"log": 216, "bit": 64 + number}) if is_mission
+                 else ({"log": 136, "bit": number}, {"log": 200, "bit": number}))
+        if (quest["current"], quest.get("completed")) != right:
             self.error(f"current and completed should be {right[0]} and {right[1]}")
         name = table.get(number)
-        if name != key(quest["name"]):
+        if re.sub("_I+$", "", name or "") != key(quest["name"]):
             self.error(f"number {number} is {name} on the server, not {key(quest['name'])}")
         file, script = self.server.scripts.get(("Mission" if is_mission else "Quest", name), (None, ""))
         if not script:
@@ -187,7 +197,8 @@ class Check:
         first = script.partition("sections")[2].partition("[xi.zone.")[0]
         wanted = set(re.findall(r"hasCompleted(?:Quest|Mission)\([^)]*\.(\w+)\)", first))
         for name in re.findall(r"getCurrentMission\([^)]*\)\s*>=\s*xi\.mission\.id\.wotg\.(\w+)", first):
-            wanted |= {before for number, before in self.server.missions.items() if self.server.missions.get(number + 1) == name}
+            wotg = self.server.missions["WOTG"]
+            wanted |= {before for number, before in wotg.items() if wotg.get(number + 1) == name}
         for name in sorted(wanted):
             file = name.lower().replace("_", "-")
             if file in self.files and file not in quest.get("requires", []) and file != quest.get("id"):

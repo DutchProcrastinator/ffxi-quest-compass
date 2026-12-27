@@ -1,0 +1,18 @@
+{
+  "name": "Brushing Up",
+  "label": "Rhapsodies 2-21",
+  "page": "Rhapsodies of Vanadiel Mission 2-21",
+  "order": 110,
+  "about": "Rhapsodies of Vana'diel mission. Speak with Iroha in Misareaux Coast.",
+  "checked": false,
+  "mission": 96,
+  "current": {"log": 65535},
+  "requires": ["temporary-farewells"],
+  "finished": "You receive the title Abyssal Purveyor. Next is Keep On Giving.",
+  "steps": [
+    {"title": "Examine the ??? in Misareaux Coast", "note": "G-5, next to the Undulating Confluence. Cutscene.",
+     "done": [{"completed": true}],
+     "zone": 25, "spot": "qm-rov2-20",
+     "head": "Examine the ??? next to the Undulating Confluence", "text": "Examine the ??? next to the Undulating Confluence at G-5 in Misareaux Coast to speak with Iroha. The cutscene is the whole mission."}
+  ]
+}

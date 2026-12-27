@@ -1,0 +1,18 @@
+{
+  "name": "Resonance",
+  "label": "Rhapsodies 1-2",
+  "page": "Rhapsodies of Vanadiel Mission 1-2",
+  "order": 73,
+  "about": "Rhapsodies of Vana'diel mission. Look for clues in Selbina or Mhaura.",
+  "checked": false,
+  "mission": 2,
+  "current": {"log": 65535},
+  "requires": ["rhapsodies-of-vanadiel"],
+  "finished": "Next is Emissary from the Seas.",
+  "steps": [
+    {"title": "Enter Selbina or Mhaura", "note": "Cutscene on arrival.",
+     "done": [{"completed": true}],
+     "places": [[248, "home-point"], [249, "home-point"]],
+     "head": "Zone into Selbina or Mhaura", "text": "Go to either Selbina or Mhaura to trigger the cutscene. Whichever town you choose decides whether the next mission has you farm an item near the crag in Konschtat or Tahrongi. The cutscene is the whole mission."}
+  ]
+}

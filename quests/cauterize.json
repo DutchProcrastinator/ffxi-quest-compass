@@ -1,0 +1,18 @@
+{
+  "name": "Cauterize",
+  "label": "Rhapsodies 2-14",
+  "page": "Rhapsodies of Vanadiel Mission 2-14",
+  "order": 103,
+  "about": "Rhapsodies of Vana'diel mission. Seek out Cait Sith at a Cavernous Maw.",
+  "checked": false,
+  "mission": 72,
+  "current": {"log": 65535},
+  "requires": ["from-the-ruins", "back-to-the-beginning"],
+  "finished": "You receive the Lightsworm key item, unless you already finished Wings of the Goddess. Next is Uncertain Destinations.",
+  "steps": [
+    {"title": "Check the ??? at a Cavernous Maw", "note": "Batallia Downs H-5, Rolanberry Fields G-6 or Sauromugue Champaign K-9 (present or [S]). Cutscene and Lightsworm.",
+     "done": [{"completed": true}],
+     "places": [[105, "maw"], [110, "maw"], [120, "maw"], [84, "maw"], [91, "maw"], [98, "maw"]],
+     "head": "Examine the blue sparkling ??? next to a Cavernous Maw", "text": "You need to progress in Wings of the Goddess until your current mission is Cait Sith. Go to the Cavernous Maw in Batallia Downs (H-5), Rolanberry Fields (G-6) or Sauromugue Champaign (K-9), in the present or the past [S], and check the blue sparkling ??? next to it for a cutscene. If nothing happens, Cait Sith is unavailable during the first two and final three Wings of the Goddess missions, as well as Champion of the Dawn and A Forbidden Reunion. You receive the Lightsworm key item, unless you have already finished Wings of the Goddess."}
+  ]
+}

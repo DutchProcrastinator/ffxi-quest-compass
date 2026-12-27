@@ -1,0 +1,18 @@
+{
+  "name": "Ring My Bell",
+  "label": "Rhapsodies 1-18",
+  "page": "Rhapsodies of Vanadiel Mission 1-18",
+  "order": 89,
+  "about": "Rhapsodies of Vana'diel mission. Check back with Gilgamesh in Norg.",
+  "checked": false,
+  "mission": 42,
+  "current": {"log": 65535},
+  "requires": ["volto-oscuro"],
+  "finished": "Next is Spirits Awoken.",
+  "steps": [
+    {"title": "Check the Oaken Door in Norg", "note": "Oaken Door at K-8. Cutscene finishes the mission.",
+     "done": [{"completed": true}],
+     "zone": 252, "spot": "oaken-door",
+     "head": "Examine the Oaken Door in Norg", "text": "Examine the Oaken Door to Gilgamesh's room at K-8 for a cutscene that finishes the mission. If nothing happens, try examining the door again or going inside to talk to Gilgamesh. You cannot get this cutscene while on certain Chains of Promathia missions: Desires of Emptiness, The Warrior's Path, Garden of Antiquity, When Angels Fall, or Dawn. If you have started The Warrior's Path, you must finish through the final Dawn cutscenes in Lufaise Meadows, which includes a Japanese midnight wait."}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "The Man Behind the Mask",
+  "label": "Rhapsodies 2-40",
+  "page": "Rhapsodies of Vanadiel Mission 2-40",
+  "order": 129,
+  "about": "Rhapsodies of Vana'diel mission. Meet your allies in Norg.",
+  "checked": false,
+  "mission": 142,
+  "current": {"log": 65535},
+  "requires": ["both-paths-taken"],
+  "finished": "You receive the key item \"Rhapsody in Mauve\". Next is Uncertain Futures.",
+  "steps": [
+    {"title": "Examine the Oaken Door in Norg", "note": "K-8. Cutscene, and you receive \"Rhapsody in Mauve\".",
+     "done": [{"completed": true}],
+     "zone": 252, "spot": "oaken-door",
+     "head": "Examine the Oaken Door in Norg", "text": "Go back to Norg and examine the Oaken Door at K-8. The cutscene is the whole mission, and it gives you the key item \"Rhapsody in Mauve\"."}
+  ]
+}

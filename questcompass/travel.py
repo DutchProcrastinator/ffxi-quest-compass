@@ -106,9 +106,9 @@ class Travel:
             a, b = self._node(s["from"], s["at"], s["z"]), self._node(s["to"], s["to_at"], s["to_z"])
             self._edge(a, b, "ship", s)
             self._edge(b, a, "ship", s)
-        for a, ax, ay, b, bx, by, az, bz in data["lines"]:
+        for a, ax, ay, b, bx, by, az, bz, *portal in data["lines"]:
             if (a, b) not in self.avoid:
-                self._edge(self._node(a, (ax, ay), az), self._node(b, (bx, by), bz), "line", None)
+                self._edge(self._node(a, (ax, ay), az), self._node(b, (bx, by), bz), "line", {"name": portal[0]} if portal else None)
         self.by_kind = {}
         for p in self.points.values():
             if p["id"] in self.arrive:
@@ -320,7 +320,7 @@ class Travel:
                     go((kind,), 0, ("desk", None))
             for to, kind, p in self.edges.get(node, ()):
                 if kind == "line":
-                    go(to, LINE, ("line", None))
+                    go(to, LINE, ("line", p))
                 elif kind not in banned and allowed(p):
                     go(to, p["wait"] + p["ride"] if kind == "ship" else MENU, (kind, p))
         if "goal" not in done:
@@ -362,8 +362,8 @@ class Travel:
                 if not result:
                     break
                 seconds, legs = result[0], self._legs(result[1])
-                unsure = next((p for _, k, p, _ in legs if p and k != WARP and owned[p["own"]][0] is None), None)
-                name = ">".join(p["id"] if p else str(n) for _, _, p, n in legs)
+                unsure = next((p for _, k, p, _ in legs if p and k not in ("line", WARP) and owned[p["own"]][0] is None), None)
+                name = ">".join(p["id"] if p and k != "line" else str(n) for _, k, p, n in legs)
                 found.setdefault(name, {"id": name, "legs": legs, "seconds": seconds, "unsure": unsure})
                 first = next((k for _, k, _, _ in legs if k != "line"), None)
                 if not first:

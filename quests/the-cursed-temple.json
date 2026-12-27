@@ -1,0 +1,22 @@
+{
+  "name": "The Cursed Temple",
+  "label": "Rhapsodies 2-24",
+  "page": "Rhapsodies of Vanadiel Mission 2-24",
+  "order": 113,
+  "about": "Rhapsodies of Vana'diel mission. Follow Gilgamesh's lead to the Temple of Uggalepih.",
+  "checked": false,
+  "mission": 102,
+  "current": {"log": 65535},
+  "requires": ["past-imperfect"],
+  "finished": "Next is Wisdom of Our Forefathers.",
+  "steps": [
+    {"title": "Enter Temple of Uggalepih", "note": "From Yhoator Jungle (J-11) or the Survival Guide. Cutscene on arrival.",
+     "done": [{"event": "159:93"}],
+     "zone": 159, "spot": "granite-door",
+     "head": "Enter Temple of Uggalepih", "text": "You must progress in Rise of the Zilart until your current mission is Headstone Pilgrimage (after completing The Temple of Uggalepih). Enter Temple of Uggalepih from Yhoator Jungle at J-11, or use the Survival Guide inside, for a cutscene. If you have Den of Rancor Home Point #1, Escape puts you right outside the temple entrance. Some players do not get this cutscene, and can still continue to the Granite Door."},
+    {"title": "Check the Granite Door", "note": "Temple of Uggalepih, Map 3 (J-6). Cutscene.",
+     "done": [{"completed": true}],
+     "zone": 159, "spot": "granite-door",
+     "head": "Examine the Granite Door", "text": "From the Yhoator Jungle (J-11) entrance, turn left after the stairs, left again, and go through the Granite Door at J-7 into the hidden area (the Voidwatch warp puts you here). Follow it up the stairs at J-3 and zone out to Yhoator Jungle at J-9, then take each right that does not dead-end to zone back into the temple. Watch out for high-level Tonberries and bees here that aggro by sight even at level 99. Keep left until you reach the Granite Door at J-6 and examine it for a cutscene."}
+  ]
+}
