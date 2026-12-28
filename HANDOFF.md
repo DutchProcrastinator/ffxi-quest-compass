@@ -25,7 +25,7 @@ Written 2026-12-28. How things work and what was found out: `docs/notes.md` (loo
 - The LandSandBoat checkout was `/tmp/qc-soa.zla5/server`; `/tmp` may be gone, then clone again.
 
 ## Installed copy
-The owner runs the app from `~/.local/opt/quest-compass`, a release package. After a change they should see: `tools/build_release.sh FOLDER`, unpack over it (keep the old one aside), ask them to restart the app.
+The owner runs the app from `~/.local/opt/quest-compass`, a release package. After a change they should see: `tools/build_release.sh FOLDER`, unpack over it with `unzip` (keep the old one aside; Python's `zipfile` drops the launcher's executable bit and the app then won't start), check `test -x ~/.local/opt/quest-compass/quest-compass`, ask them to restart the app.
 
 ## Next Step
 Step 22: does `windower.ffxi.get_info()` give the game's time and day?
