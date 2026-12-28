@@ -718,6 +718,7 @@ window.showTour = t => {
   const line = (r, action, text, message) => {
     const row = make("li"), name = make("span", r.name), button = make("button", text);
     name.append(make("small", r.time ? `${r.kind}, ${r.time}` : r.kind));
+    if (r.why) name.append(make("small", r.why));
     button.dataset.key = `${action} ${r.id}`;
     button.setAttribute("aria-label", `${text}: ${r.kind}, ${r.name}`);
     button.onclick = () => send({tour: message});

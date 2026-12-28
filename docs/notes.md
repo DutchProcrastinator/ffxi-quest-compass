@@ -170,4 +170,6 @@ The quest logs (0x056) are sent only on a zone change, so the add-on keeps them 
 
 Dangers on the map: `Search.dangers`, the levels and places of `quests/search.json` and its `notorious` list (`notorious` in `tools/build_search.py`: BG Wiki's category or `Class=NM`; added to the existing file without a new server checkout).
 
+Story doors: `entrances` in `quests/places.json`, opened through `Guide.entered`; `Travel.open` holds those usable now. After changing one, run `tools/build_roads.py` for both zones.
+
 Incoming packets 0x113 (Currencies, 252 bytes) and 0x118 (Currencies 2, 160 bytes), sent when the menu is opened. The add-on writes them as hex to `progress.json` (`currencies`: menu number to [Unix time, packet]) and keeps them in `data/currencies-<character>.txt`. `questcompass/currencies.json` says where each amount stands; make it again with `tools/build_currencies.py FOLDER-OF-WINDOWER` after a Windower update. The amounts matched the game. Not checked: whether the game sends these packets at other times.

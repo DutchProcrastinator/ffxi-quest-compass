@@ -368,7 +368,8 @@ class Guide:
         self.superwarp = False      # show the Superwarp add-on's commands: the player has it
         places = json.loads((Path(folder) / "places.json").read_text(encoding="utf8"))
         self.places, self.hints = places["zones"], places["hints"]
-        self.ways = Travel(folder, names, places["avoid"])
+        self.ways = Travel(folder, names, places["avoid"], places["entrances"])
+        self.ways.opened = lambda progress: frozenset(e["name"] for e in self.ways.entrances if self.entered(e, progress))
         for zone, place in self.places.items():
             for name, spot in list(place["spots"].items()):
                 if len(zones.get(int(zone), [])) > spot.get("map", 0):
@@ -474,6 +475,19 @@ class Guide:
         number = current_mission(logs, series_of(quest)) if "mission" in quest else None
         # Rhapsodies has no list of finished missions, only the current one.
         return "completed" in quest and has_bit(logs, **quest["completed"]) is True or number is not None and number >= quest["next"]
+
+    def entered(self, entrance, progress):
+        """Whether the story has opened a door: once its mission is finished ("after"), or else from when it is under way."""
+        quest = self.by_id[entrance["quest"]]
+        return self.completed(quest, progress) or not entrance["after"] and self.active(quest, progress.get("quests", {})) is True
+
+    def locked(self, zone, progress):
+        """What the story still has to open before there is a way into this zone, "" when nothing."""
+        for e in self.ways.entrances:
+            if e["to"] == zone and not self.entered(e, progress):
+                quest = self.by_id[e["quest"]]
+                return f"The {e['name']} opens {'after' if e['after'] else 'in'} {quest['label']}, {quest['name']}."
+        return ""
 
     def passed(self, quest, progress, known=None):
         """Completed, or not needed any more: another nation's quest did the job, or a later one is under way.
@@ -653,7 +667,7 @@ class Guide:
             "on": choice["on"], "busy": plan is None, "total": duration(sum(s for _, s in rows)),
             "kinds": [{"kind": k, "name": names.get(k, KINDS[k][0]), "how": CLAIM[k] + more.get(k, ""), "on": k in choice["kinds"],
                        "missing": sum(p["kind"] == k for p in stops), "unknown": self.collector.unknown((k,), progress, marks)} for k in CLAIM],
-            "rows": [row(*r) for r in rows], "lost": [row(p) for p in lost],
+            "rows": [row(*r) for r in rows], "lost": [row(p) | {"why": self.locked(p["zone"], progress)} for p in lost],
             "skipped": [row(p) for p in stops if p["kind"] in choice["kinds"] and p["id"] in choice["skip"]]}
 
     def tour_stop(self, plan):

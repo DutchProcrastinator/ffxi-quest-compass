@@ -904,6 +904,10 @@
   },
   "sources": {"Gnole Claw": [[82, "decrepit-gnole"], [82, "lobison"], [137, "fusty-gnole"], [83, "gnole"]]},
   "avoid": [[91, 83]],
+  "entrances": [
+    {"name": "Liseran Door: Entrance", "from": 267, "at": [-286.5, 59.9, 17.5], "to": 274, "arrive": [-46.9, -28.6, -179.3], "quest": "a-new-force-arises", "after": false},
+    {"name": "Blockaded Path", "from": 267, "at": [-222.8, -410.5, 40.6], "to": 281, "arrive": [19.4, -43.0, -5.0], "quest": "a-shrouded-canopy", "after": true}
+  ],
   "hints": [
     {"from": 91, "to": 84, "text": "The shorter entrance to Vunkerl Inlet [S] has a drop you can't climb back up."},
     {"after": 84, "from": 82, "to": 83, "text": "Keep left."}

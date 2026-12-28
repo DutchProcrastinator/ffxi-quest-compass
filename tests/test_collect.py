@@ -44,6 +44,21 @@ class CollectTest(unittest.TestCase):
         self.assertTrue(all(0 <= seconds < 3600 for _, seconds in rows))
         self.assertEqual(self.collector.plan((230, None, None), [], state, {}), ([], []))
 
+    def test_doors_of_the_story(self):
+        """Leafallia and Outer Ra'Kaznar have no way in until the Adoulin missions have opened it."""
+        state = having(self.bits("home-112", "waypoint-303"))
+        stops = self.collector.missing(("home",), state, {})
+        self.assertEqual(self.collector.plan((267, None, None), stops, state, {})[0], [])
+        self.assertIn("A Shrouded Canopy", self.guide.locked(281, state))
+        def at(mission):
+            return state | {"quests": {"65535": (bytes(24) + (mission * 2 + 110).to_bytes(4, "little") + bytes(4)).hex()}}
+        self.assertEqual(self.guide.ways.opened(at(85)), {"Liseran Door: Entrance"})
+        self.assertEqual(self.guide.ways.opened(at(89)), {"Liseran Door: Entrance", "Blockaded Path"})
+        self.assertEqual(len(self.collector.plan((267, None, None), stops, at(89), {})[0]), 1)
+        self.assertEqual(self.guide.locked(281, at(89)), "")
+        ways = self.guide.ways.options((267, 0.0, 0.0), (274, -148.0, 27.0), at(85), {})
+        self.assertTrue(any(leg[2] and leg[2].get("name") == "Liseran Door: Entrance" for leg in ways[0]["legs"]))
+
     def test_times_agree_with_the_route(self):
         """The time to the first stop is that of the quickest way the main page offers, with teleporters it is sure of."""
         for name, zone in (("guide-0", 230), ("home-52", 234), ("guide-60", 100)):

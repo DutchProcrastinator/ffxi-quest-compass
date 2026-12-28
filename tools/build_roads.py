@@ -401,15 +401,17 @@ def targets(zone, places, travel):
             if point["zone"] == zone and point["kind"] in ("home", "guide", "waypoint", "maw", "runic") or point.get("other") == zone}
     out |= {desk["name"]: [*desk["at"], desk["z"]] for desk in travel["desks"] if desk["zone"] == zone}
     out |= {ship["id"]: [*ship[at], ship[z]] for ship in travel["ships"] for end, at, z in SHIP_ENDS if ship[end] == zone}
+    out |= {door["name"]: door["at"] for door in places["entrances"] if door["from"] == zone}
     return out
 
 
-def arrivals(zone, travel):
+def arrivals(zone, places, travel):
     """Every position (x, north, height) where a trip can put you in this zone, or that it can start walking from."""
     out = [(*line[4:6], line[7]) for line in travel["lines"] if line[3] == zone]
     out += [(*point["at"], point["z"]) for point in travel["points"] if zone in (point["zone"], point.get("other"))]
     out += [(*ship[at], ship[z]) for ship in travel["ships"] for end, at, z in SHIP_ENDS if ship[end] == zone]
     out += [(*desk["at"], desk["z"]) for desk in travel["desks"] if desk["zone"] == zone]
+    out += [tuple(door["arrive"]) for door in places["entrances"] if door["to"] == zone]
     return sorted({at[:2]: at for at in out}.values())
 
 
@@ -543,7 +545,7 @@ def main(folder, *only):
     places, travel = (json.loads((ROOT / "quests" / name).read_text(encoding="utf8")) for name in ("places.json", "travel.json"))
     files = [ROOT / "quests" / name for name in ("roads.json", "walks.json")]
     kept = [json.loads(file.read_text(encoding="utf8"))["zones"] if file.exists() else {} for file in files]
-    jobs = [(int(z), Path(folder) / f"{NAMES[int(z)]}.nav", targets(int(z), places, travel), arrivals(int(z), travel)) for z in only or NAMES]
+    jobs = [(int(z), Path(folder) / f"{NAMES[int(z)]}.nav", targets(int(z), places, travel), arrivals(int(z), places, travel)) for z in only or NAMES]
     jobs.sort(key=lambda job: -job[1].stat().st_size)       # the slowest first
     with Pool(WORKERS) as pool:
         for zone, roads, walks, notes in pool.imap_unordered(build, jobs):

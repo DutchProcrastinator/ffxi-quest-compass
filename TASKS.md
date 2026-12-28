@@ -27,7 +27,7 @@
     - Looked (2026-12-28): the local BG Wiki names no pages (its Home Point page lists the regions in the menu's order), and LandSandBoat only tells the game which places are unlocked; the game draws the menu itself. So it needs the owner: for each kind of teleporter, which regions are on which page, and whether a region with nothing unlocked still takes a place.
     - If the pages move with what is unlocked, don't show a fixed number.
     - Regions are under `regions` in `quests/travel.json`, made by `tools/build_travel.py`: add the pages there, not by hand. Check them in the game (the owner).
-28. For the teleports with "no known way". Leafallia #1 requires completion of Seekers of Adoulin Mission 4-3-5 (not included in the app yet). Outer Ra'Kaznar, Enigmatic Device should be able to be unlocked in Seekers of Adoulin Mission 4-3-2.
+28. Check the two story doors in-game (the owner): does the Blockaded Path still lead into Leafallia after Adoulin 4-3-5, and the Liseran Door into Outer Ra'Kaznar from 4-3-2 on? Where you arrive in Ra'Kaznar is taken to be near Lerene.
 29. Stubs for all quests and missions (asked by the owner): all imported with the game's data. Left: look at the sidebar with 12 entries, and check in the game that the nation, add-on, town and Crystal War logs are read right (the owner). Not known: how the game reports The Voracious Resurgence, and an add-on's finished story.
 35. Test the Zilart and Chains of Promathia steps with a server emulator, later (task 31): do they tick off, above all *Headstone Pilgrimage*, *The Road Forks* and *Three Paths*, where the order is free?
 30. Write our own steps for the stubs with `agy` (`docs/adding-quests.md`). Done: the Zilart and CoP missions (Claude), Rhapsodies and the Adoulin missions and 59 Adoulin quests (`agy`; not checked in the game, texts not read through). Left: 38 Adoulin quests (the `agy` run stopped at its quota; ask the owner before starting it again, see `HANDOFF.md`), and the other series.
@@ -47,6 +47,7 @@ Only when nothing is left above: no open steps, tests in the game included, and 
   - AI-written code (checked 2026-12-27): no written rule found for or against it in their wiki page, repository or recent pull requests; their Discord was not checked. Byrth, who can merge there, merged fixes found with Gemini (Windower/Lua#2600); reviewers do question unproven claims ("did you use AI?", #2526). So say in the pull request that AI wrote it, test in the game first, and keep it small. Ask on their Discord before preparing it.
 
 ## Recently Completed
+- [2026-12-28] Routes to Leafallia and Outer Ra'Kaznar through the Blockaded Path and Liseran Door, and why there is no way while they are closed (asked by the owner). Tested with made-up progress, not in the game.
 - [2026-12-28] Notorious Monsters and monsters above your level are marked on the map (asked by the owner). Looked at in demo mode at 480 pixels. Not checked in the game.
 - [2026-12-28] A reload of the add-on keeps the quest logs (add-on 0.10, asked by the owner), and nothing is written while zoning, when the bags can read as empty. Tested with the Windower stand-in only.
 - [2026-12-28] The owner checked the Character, Inventories and Equipment pages in the game: no problems reported.

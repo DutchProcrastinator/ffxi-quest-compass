@@ -78,6 +78,8 @@ CHECK = {
 
 def superwarp(kind, p, there, name):
     """The command of the Superwarp add-on for one leg of a trip, or None when it has none. there: the zone arrived in, name: its name."""
+    if p and "quest" in p:            # a door you examine yourself
+        return None
     if p and p.get("id") in SUPERWARP:
         system, name, number = SUPERWARP[p["id"]]
     elif kind == "home":
@@ -112,7 +114,7 @@ def superwarp(kind, p, there, name):
 
 
 class Travel:
-    def __init__(self, folder, names, avoid=()):
+    def __init__(self, folder, names, avoid=(), entrances=()):
         data = json.loads((Path(folder) / "travel.json").read_text(encoding="utf8"))
         self.names, self.points, self.ships = names, {}, data["ships"]
         self.regions = {int(zone): name for zone, name in data["regions"].items()}
@@ -154,6 +156,12 @@ class Travel:
         for a, ax, ay, b, bx, by, az, bz, *portal in data["lines"]:
             if (a, b) not in self.avoid:
                 self._edge(self._node(a, (ax, ay), az), self._node(b, (bx, by), bz), "line", {"name": portal[0]} if portal else None)
+        # Ways in that the story opens, which the server's zone lines lack.
+        self.entrances = list(entrances)
+        for e in self.entrances:
+            self._edge(self._node(e["from"], e["at"][:2], e["at"][2]), self._node(e["to"], e["arrive"][:2], e["arrive"][2]), "line", e)
+        self.opened = lambda progress: frozenset()      # names of the entrances this character can use. The guide knows.
+        self.open = frozenset()
         self.group = {self.arrive[p["id"]]: p["group"] for p in self.points.values() if p["kind"] == "home"}
         self.by_kind = {}
         for p in self.points.values():
@@ -304,6 +312,10 @@ class Travel:
 
     # Finding the way
 
+    def passable(self, line):
+        """Whether a zone line can be taken: the doors that the story opens only once it has."""
+        return not line or "quest" not in line or line["name"] in self.open
+
     def _walk(self, a, b, start, goal):
         """Seconds to walk between two nodes of a zone, None when you can't. "start" and "goal" are places of this trip."""
         ends = [start if n == "start" else goal if n == "goal" else self.nodes[n] for n in (a, b)]
@@ -369,7 +381,8 @@ class Travel:
                     go((kind, self.group.get(node) if kind == "home" else None), 0, ("desk", None))
             for to, kind, p in self.edges.get(node, ()):
                 if kind == "line":
-                    go(to, LINE, ("line", p))
+                    if self.passable(p):
+                        go(to, LINE, ("line", p))
                 elif kind not in banned and allowed(p):
                     go(to, p["wait"] + p["ride"] if kind == "ship" else MENU, (kind, p), self.fare(kind, p, None, cheap))
         if "goal" not in done:
@@ -394,13 +407,14 @@ class Travel:
     def options(self, start, goal, progress, marks):
         """Different ways to go, the best one first. Each: id, legs, seconds, unsure teleporter or None."""
         owned = self.owned(progress, marks)
+        self.open = self.opened(progress)
         if not self.warp(progress):         # on cooldown, or nothing to warp with
             marks = {k: v for k, v in marks.items() if k != WARP}
         rough = (start[0], *(None if v is None else round(v / 15) * 15 for v in start[1:]))
         # Near a wall, a rounded position can lie on the other side.
         apart = tuple(self.reaches(start[0], start[1:], self.nodes[n][1:]) for n in self.by_zone.get(start[0], ()))
         cheap = self.cheap(progress)
-        key = (rough, apart, goal, tuple(owned.values()), marks.get(WARP), cheap)
+        key = (rough, apart, goal, tuple(owned.values()), marks.get(WARP), cheap, self.open)
         if key in self.cache:
             return self.cache[key]
         found = {}

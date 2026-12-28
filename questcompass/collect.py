@@ -39,6 +39,7 @@ class Collector:
     def prepare(self, start, stops, progress, marks):
         """The travel times between the stops, as an Order that can be solved on another thread. Without a start it begins at any home point or survival guide."""
         ways, owned = self.ways, self.ways.owned(progress, marks)
+        ways.open = ways.opened(progress)
         anywhere, start = start is None, start or (None, None, None)
         have, links = (lambda p: owned[p["own"]][0] is True), {}
         nodes = [ways.nodes.index((p["zone"], *p["at"])) for p in stops]
@@ -78,7 +79,8 @@ class Collector:
         out = [(self.hubs[kind], 0) for kind in self.ways.desk_of.get(node, ())]
         for to, kind, p in self.ways.edges.get(node, ()):
             if kind == "line":
-                out.append((to, LINE))
+                if self.ways.passable(p):
+                    out.append((to, LINE))
             elif have(p):
                 out.append((to, p["wait"] + p["ride"] if kind == "ship" else MENU))
         return out
