@@ -19,16 +19,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Upper Jeuno",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Laila",
+      "note": "Laila, G-7.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Upper Jeuno",
+      "head": "Go to Laila",
       "text": "",
-      "zone": 244
+      "zone": 244,
+      "spot": "laila"
     }
   ]
 }

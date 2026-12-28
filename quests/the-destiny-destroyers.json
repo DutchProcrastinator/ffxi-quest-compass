@@ -15,16 +15,17 @@
   "finished": "Next is Kupipi's Dilemma.",
   "steps": [
     {
-      "title": "Go to Bastok Mines",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Gumbah",
+      "note": "Gumbah, J-7.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Bastok Mines",
+      "head": "Go to Gumbah",
       "text": "",
-      "zone": 234
+      "zone": 234,
+      "spot": "gumbah"
     }
   ]
 }

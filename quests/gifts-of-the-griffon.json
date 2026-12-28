@@ -19,16 +19,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Southern San d'Oria (S)",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Louxiard",
+      "note": "Louxiard, G-7.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Southern San d'Oria (S)",
+      "head": "Go to Louxiard",
       "text": "",
-      "zone": 80
+      "zone": 80,
+      "spot": "louxiard"
     }
   ]
 }

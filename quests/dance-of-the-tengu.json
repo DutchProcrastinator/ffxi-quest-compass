@@ -15,16 +15,17 @@
   "finished": "Next is Raebrimm's Rebirth.",
   "steps": [
     {
-      "title": "Go to Reisenjima",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Reikuu",
+      "note": "Reikuu, K-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Reisenjima",
+      "head": "Go to Reikuu",
       "text": "",
-      "zone": 291
+      "zone": 291,
+      "spot": "reikuu"
     }
   ]
 }

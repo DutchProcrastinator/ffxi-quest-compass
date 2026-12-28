@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Tavnazian Safehold",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Ferchinne",
+      "note": "Ferchinne, G-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Tavnazian Safehold",
+      "head": "Go to Ferchinne",
       "text": "",
-      "zone": 26
+      "zone": 26,
+      "spot": "ferchinne"
     }
   ]
 }

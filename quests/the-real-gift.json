@@ -19,16 +19,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Selbina",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Oswald",
+      "note": "Oswald, I-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Selbina",
+      "head": "Go to Oswald",
       "text": "",
-      "zone": 248
+      "zone": 248,
+      "spot": "oswald"
     }
   ]
 }

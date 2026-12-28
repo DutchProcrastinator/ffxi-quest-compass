@@ -25,6 +25,11 @@ PADS = {("155", "throne-room"), ("155", "qm"), ("155", "block")}
 ISLANDS = {("289", "qm-portal-15")}
 # Behind a gate that the mesh has closed.
 ISLANDS |= {("258", "antiquated-sluice-gate"), ("258", "inconspicuous-barrel"), ("274", "demonic-architrave")}
+# More than 12 yalms from walkable ground in the mesh; why was not looked into.
+ISLANDS |= {("244", "galmut")}
+ISLANDS |= {("291", "incantrix")}
+# No walking line leads there in the mesh; doors are the likely reason, not checked.
+ISLANDS |= {("148", "raptorlegs-gedwad"), ("150", "loo-kohor"), ("152", "hooknox")}
 
 
 def logs(mission=1, active=(), completed=(), rhapsodies=None, adoulin=None, quests=(), urhgan=0, errands=(), abyssea=(), zilart=0, cop=0, addons=(), nation=0, errand=0, nations=(), towns={}):

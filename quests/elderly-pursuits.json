@@ -19,16 +19,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Tavnazian Safehold",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Despachiaire",
+      "note": "Despachiaire, K-10.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Tavnazian Safehold",
+      "head": "Go to Despachiaire",
       "text": "",
-      "zone": 26
+      "zone": 26,
+      "spot": "despachiaire"
     }
   ]
 }

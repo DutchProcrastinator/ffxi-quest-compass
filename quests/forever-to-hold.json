@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Port Bastok",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Qiji",
+      "note": "Qiji, I-7.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Port Bastok",
+      "head": "Go to Qiji",
       "text": "",
-      "zone": 236
+      "zone": 236,
+      "spot": "qiji"
     }
   ]
 }

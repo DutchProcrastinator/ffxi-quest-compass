@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Norg",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Edal-Tahdal",
+      "note": "Edal-Tahdal, H-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Norg",
+      "head": "Go to Edal-Tahdal",
       "text": "",
-      "zone": 252
+      "zone": 252,
+      "spot": "edal-tahdal"
     }
   ]
 }

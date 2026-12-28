@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Eastern Altepa Desert",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Lokpix",
+      "note": "Lokpix, G-7.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Eastern Altepa Desert",
+      "head": "Go to Lokpix",
       "text": "",
-      "zone": 114
+      "zone": 114,
+      "spot": "lokpix"
     }
   ]
 }

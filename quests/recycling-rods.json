@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Mhaura",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Keshab-Menjab",
+      "note": "Keshab-Menjab, H-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Mhaura",
+      "head": "Go to Keshab-Menjab",
       "text": "",
-      "zone": 249
+      "zone": 249,
+      "spot": "keshab-menjab"
     }
   ]
 }

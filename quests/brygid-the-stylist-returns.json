@@ -19,16 +19,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Bastok Markets",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Brygid",
+      "note": "Brygid, K-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Bastok Markets",
+      "head": "Go to Brygid",
       "text": "",
-      "zone": 235
+      "zone": 235,
+      "spot": "brygid"
     }
   ]
 }

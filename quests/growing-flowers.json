@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Northern San d'Oria",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Kuu Mohzolhi",
+      "note": "Kuu Mohzolhi, F-7.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Northern San d'Oria",
+      "head": "Go to Kuu Mohzolhi",
       "text": "",
-      "zone": 231
+      "zone": 231,
+      "spot": "kuu-mohzolhi"
     }
   ]
 }

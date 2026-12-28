@@ -18,16 +18,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Port San d'Oria",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Joulet",
+      "note": "Joulet, H-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Port San d'Oria",
+      "head": "Go to Joulet",
       "text": "",
-      "zone": 232
+      "zone": 232,
+      "spot": "joulet"
     }
   ]
 }

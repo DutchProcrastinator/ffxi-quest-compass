@@ -19,16 +19,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Port Bastok",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Ronan",
+      "note": "Ronan, K-6.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Port Bastok",
+      "head": "Go to Ronan",
       "text": "",
-      "zone": 236
+      "zone": 236,
+      "spot": "ronan"
     }
   ]
 }

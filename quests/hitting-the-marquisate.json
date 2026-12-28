@@ -19,16 +19,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Windurst Woods",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Nanaa Mihgo",
+      "note": "Nanaa Mihgo, J-3.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Windurst Woods",
+      "head": "Go to Nanaa Mihgo",
       "text": "",
-      "zone": 241
+      "zone": 241,
+      "spot": "nanaa-mihgo"
     }
   ]
 }

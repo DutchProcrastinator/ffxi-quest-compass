@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Metalworks",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Mighty Fist",
+      "note": "Mighty Fist, G-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Metalworks",
+      "head": "Go to Mighty Fist",
       "text": "",
-      "zone": 237
+      "zone": 237,
+      "spot": "mighty-fist"
     }
   ]
 }

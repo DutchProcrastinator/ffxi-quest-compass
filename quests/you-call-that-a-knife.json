@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Kazham",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Mhebi Juhbily",
+      "note": "Mhebi Juhbily, I-11.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Kazham",
+      "head": "Go to Mhebi Juhbily",
       "text": "",
-      "zone": 250
+      "zone": 250,
+      "spot": "mhebi-juhbily"
     }
   ]
 }

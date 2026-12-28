@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Windurst Walls",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Ambrosius",
+      "note": "Ambrosius, J-12.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Windurst Walls",
+      "head": "Go to Ambrosius",
       "text": "",
-      "zone": 239
+      "zone": 239,
+      "spot": "ambrosius"
     }
   ]
 }

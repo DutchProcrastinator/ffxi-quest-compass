@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Bostaunieux Oubliette",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Novalmauge",
+      "note": "Novalmauge, F-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Bostaunieux Oubliette",
+      "head": "Go to Novalmauge",
       "text": "",
-      "zone": 167
+      "zone": 167,
+      "spot": "novalmauge"
     }
   ]
 }

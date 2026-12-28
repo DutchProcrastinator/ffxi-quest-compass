@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Rabao",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Agado-Pugado",
+      "note": "Agado-Pugado, G-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Rabao",
+      "head": "Go to Agado-Pugado",
       "text": "",
-      "zone": 247
+      "zone": 247,
+      "spot": "agado-pugado"
     }
   ]
 }

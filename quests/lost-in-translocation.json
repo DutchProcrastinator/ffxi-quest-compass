@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Batallia Downs (S)",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Thorben",
+      "note": "Thorben, J-10.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Batallia Downs (S)",
+      "head": "Go to Thorben",
       "text": "",
-      "zone": 84
+      "zone": 84,
+      "spot": "thorben"
     }
   ]
 }

@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Windurst Waters (S)",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Miah Riyuh",
+      "note": "Miah Riyuh, H-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Windurst Waters (S)",
+      "head": "Go to Miah Riyuh",
       "text": "",
-      "zone": 94
+      "zone": 94,
+      "spot": "miah-riyuh"
     }
   ]
 }

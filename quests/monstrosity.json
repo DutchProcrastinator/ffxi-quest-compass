@@ -18,16 +18,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Pashhow Marshlands",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Suspicious Hume",
+      "note": "Suspicious Hume, E-12.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Pashhow Marshlands",
+      "head": "Go to Suspicious Hume",
       "text": "",
-      "zone": 109
+      "zone": 109,
+      "spot": "suspicious-hume"
     }
   ]
 }

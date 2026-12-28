@@ -17,16 +17,17 @@
   "finished": "Next is Magicite.",
   "steps": [
     {
-      "title": "Go to Metalworks",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Lucius",
+      "note": "Lucius, I-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Metalworks",
+      "head": "Go to Lucius",
       "text": "",
-      "zone": 237
+      "zone": 237,
+      "spot": "lucius"
     }
   ],
   "completed": {

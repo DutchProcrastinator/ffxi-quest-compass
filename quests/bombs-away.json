@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Uleguerand Range",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Buffalostalker Dodzbraz",
+      "note": "Buffalostalker Dodzbraz, F-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Uleguerand Range",
+      "head": "Go to Buffalostalker Dodzbraz",
       "text": "",
-      "zone": 5
+      "zone": 5,
+      "spot": "buffalostalker-dodzbraz"
     }
   ]
 }

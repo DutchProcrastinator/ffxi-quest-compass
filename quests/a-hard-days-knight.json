@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Tavnazian Safehold",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Quelveuiat",
+      "note": "Quelveuiat, I-10.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Tavnazian Safehold",
+      "head": "Go to Quelveuiat",
       "text": "",
-      "zone": 26
+      "zone": 26,
+      "spot": "quelveuiat"
     }
   ]
 }

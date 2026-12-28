@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Rabao",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Alfesar",
+      "note": "Alfesar, H-7.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Rabao",
+      "head": "Go to Alfesar",
       "text": "",
-      "zone": 247
+      "zone": 247,
+      "spot": "alfesar"
     }
   ]
 }

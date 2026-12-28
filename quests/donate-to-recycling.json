@@ -17,15 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Romeo",
+      "note": "Romeo, H-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Romeo",
+      "text": "",
+      "zone": 248,
+      "spot": "romeo"
     }
   ]
 }

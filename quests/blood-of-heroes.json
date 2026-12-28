@@ -19,16 +19,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Xarcabard (S)",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Animal Spoor",
+      "note": "Animal Spoor, J-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Xarcabard (S)",
+      "head": "Go to Animal Spoor",
       "text": "",
-      "zone": 137
+      "zone": 137,
+      "spot": "animal-spoor"
     }
   ]
 }

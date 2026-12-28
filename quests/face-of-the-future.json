@@ -19,16 +19,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Batallia Downs (S)",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Metallic Hodgepodge",
+      "note": "Metallic Hodgepodge, F-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Batallia Downs (S)",
+      "head": "Go to Metallic Hodgepodge",
       "text": "",
-      "zone": 84
+      "zone": 104,
+      "spot": "metallic-hodgepodge"
     }
   ]
 }

@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Port Bastok",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Powhatan",
+      "note": "Powhatan, E-6.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Port Bastok",
+      "head": "Go to Powhatan",
       "text": "",
-      "zone": 236
+      "zone": 236,
+      "spot": "powhatan"
     }
   ]
 }

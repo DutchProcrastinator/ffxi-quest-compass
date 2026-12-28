@@ -15,16 +15,17 @@
   "finished": "Next is Duke Alloces's Decision.",
   "steps": [
     {
-      "title": "Go to Oldton Movalpolos",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Tarnotik",
+      "note": "Tarnotik, K-10.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Oldton Movalpolos",
+      "head": "Go to Tarnotik",
       "text": "",
-      "zone": 11
+      "zone": 11,
+      "spot": "tarnotik"
     }
   ]
 }

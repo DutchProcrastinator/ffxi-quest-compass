@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Kazham",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Rauteinot",
+      "note": "Rauteinot, G-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Kazham",
+      "head": "Go to Rauteinot",
       "text": "",
-      "zone": 250
+      "zone": 250,
+      "spot": "rauteinot"
     }
   ]
 }

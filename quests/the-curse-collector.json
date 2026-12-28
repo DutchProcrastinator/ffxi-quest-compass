@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Bastok Markets",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Zon-Fobun",
+      "note": "Zon-Fobun, G-5.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Bastok Markets",
+      "head": "Go to Zon-Fobun",
       "text": "",
-      "zone": 235
+      "zone": 235,
+      "spot": "zon-fobun"
     }
   ]
 }

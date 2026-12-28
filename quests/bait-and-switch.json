@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Metalworks",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Salim",
+      "note": "Salim, G-7.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Metalworks",
+      "head": "Go to Salim",
       "text": "",
-      "zone": 237
+      "zone": 237,
+      "spot": "salim"
     }
   ]
 }

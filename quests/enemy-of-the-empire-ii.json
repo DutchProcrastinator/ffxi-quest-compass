@@ -17,16 +17,17 @@
   "finished": "Next is Sugar-coated Subterfuge.",
   "steps": [
     {
-      "title": "Go to Gustav Tunnel",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Outcropping",
+      "note": "Outcropping, F-10.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Gustav Tunnel",
+      "head": "Go to Outcropping",
       "text": "",
-      "zone": 212
+      "zone": 212,
+      "spot": "outcropping"
     }
   ]
 }

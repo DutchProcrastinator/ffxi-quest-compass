@@ -19,16 +19,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Windurst Waters (S)",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Dhea Prandoleh",
+      "note": "Dhea Prandoleh, H-10.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Windurst Waters (S)",
+      "head": "Go to Dhea Prandoleh",
       "text": "",
-      "zone": 94
+      "zone": 94,
+      "spot": "dhea-prandoleh"
     }
   ]
 }

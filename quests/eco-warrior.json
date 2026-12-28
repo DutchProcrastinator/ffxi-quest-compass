@@ -18,16 +18,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Southern San d'Oria",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Norejaie",
+      "note": "Norejaie, K-6.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Southern San d'Oria",
+      "head": "Go to Norejaie",
       "text": "",
-      "zone": 230
+      "zone": 230,
+      "spot": "norejaie"
     }
   ]
 }

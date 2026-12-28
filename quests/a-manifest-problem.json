@@ -19,16 +19,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Fort Karugo-Narugo (S)",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Rotih Moalghett",
+      "note": "Rotih Moalghett, I-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Fort Karugo-Narugo (S)",
+      "head": "Go to Rotih Moalghett",
       "text": "",
-      "zone": 96
+      "zone": 96,
+      "spot": "rotih-moalghett"
     }
   ]
 }

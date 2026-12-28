@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Rabao",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Irmilant",
+      "note": "Irmilant, G-7.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Rabao",
+      "head": "Go to Irmilant",
       "text": "",
-      "zone": 247
+      "zone": 247,
+      "spot": "irmilant"
     }
   ]
 }

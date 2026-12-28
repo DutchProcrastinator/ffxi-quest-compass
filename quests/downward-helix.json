@@ -19,16 +19,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to The Eldieme Necropolis (S)",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Erlene",
+      "note": "Erlene, J-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to The Eldieme Necropolis (S)",
+      "head": "Go to Erlene",
       "text": "",
-      "zone": 175
+      "zone": 175,
+      "spot": "erlene"
     }
   ]
 }

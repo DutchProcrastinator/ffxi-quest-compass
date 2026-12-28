@@ -15,16 +15,17 @@
   "finished": "Next is The Brygid Cup.",
   "steps": [
     {
-      "title": "Go to Zeruhn Mines",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Disturbed Dirt",
+      "note": "Disturbed Dirt, K-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Zeruhn Mines",
+      "head": "Go to Disturbed Dirt",
       "text": "",
-      "zone": 172
+      "zone": 172,
+      "spot": "disturbed-dirt"
     }
   ]
 }

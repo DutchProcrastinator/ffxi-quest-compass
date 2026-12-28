@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Carpenters' Landing",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Anguenet",
+      "note": "Anguenet, J-10.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Carpenters' Landing",
+      "head": "Go to Anguenet",
       "text": "",
-      "zone": 2
+      "zone": 2,
+      "spot": "anguenet"
     }
   ]
 }

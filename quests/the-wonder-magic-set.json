@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Lower Jeuno",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Panta-Putta",
+      "note": "Panta-Putta, G-10.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Lower Jeuno",
+      "head": "Go to Panta-Putta",
       "text": "",
-      "zone": 245
+      "zone": 245,
+      "spot": "panta-putta"
     }
   ]
 }

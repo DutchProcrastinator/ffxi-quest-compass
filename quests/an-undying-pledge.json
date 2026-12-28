@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Norg",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Stray Cloud",
+      "note": "Stray Cloud, H-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Norg",
+      "head": "Go to Stray Cloud",
       "text": "",
-      "zone": 252
+      "zone": 252,
+      "spot": "stray-cloud"
     }
   ]
 }

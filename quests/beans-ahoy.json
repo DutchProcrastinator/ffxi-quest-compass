@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Southern San d'Oria (S)",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Thierride",
+      "note": "Thierride, F-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Southern San d'Oria (S)",
+      "head": "Go to Thierride",
       "text": "",
-      "zone": 80
+      "zone": 80,
+      "spot": "thierride"
     }
   ]
 }

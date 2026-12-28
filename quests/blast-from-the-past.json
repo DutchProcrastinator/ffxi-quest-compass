@@ -19,16 +19,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Windurst Walls",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Koru-Moru",
+      "note": "Koru-Moru, E-7.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Windurst Walls",
+      "head": "Go to Koru-Moru",
       "text": "",
-      "zone": 239
+      "zone": 239,
+      "spot": "koru-moru"
     }
   ]
 }

@@ -17,15 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Ropunono",
+      "note": "Ropunono, F-7.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Ropunono",
+      "text": "",
+      "zone": 238,
+      "spot": "ropunono"
     }
   ]
 }

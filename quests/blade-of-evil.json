@@ -19,16 +19,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Beadeaux",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Zeid",
+      "note": "Zeid, D-7.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Beadeaux",
+      "head": "Go to Zeid",
       "text": "",
-      "zone": 147
+      "zone": 147,
+      "spot": "zeid"
     }
   ]
 }

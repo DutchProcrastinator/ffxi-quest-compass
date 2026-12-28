@@ -19,16 +19,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Port Windurst",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Kuroido-Moido",
+      "note": "Kuroido-Moido, E-7.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Port Windurst",
+      "head": "Go to Kuroido-Moido",
       "text": "",
-      "zone": 240
+      "zone": 240,
+      "spot": "kuroido-moido"
     }
   ]
 }

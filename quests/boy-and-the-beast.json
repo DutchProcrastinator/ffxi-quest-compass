@@ -19,16 +19,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Southern San d'Oria (S)",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Raustigne",
+      "note": "Raustigne, I-7.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Southern San d'Oria (S)",
+      "head": "Go to Raustigne",
       "text": "",
-      "zone": 80
+      "zone": 80,
+      "spot": "raustigne"
     }
   ]
 }

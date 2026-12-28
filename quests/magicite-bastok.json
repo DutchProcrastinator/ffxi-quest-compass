@@ -17,16 +17,17 @@
   "finished": "Next is Darkness Rising.",
   "steps": [
     {
-      "title": "Go to Ru'Lude Gardens",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Goggehn",
+      "note": "Goggehn, H-10.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Ru'Lude Gardens",
+      "head": "Go to Goggehn",
       "text": "",
-      "zone": 243
+      "zone": 243,
+      "spot": "goggehn"
     }
   ],
   "completed": {

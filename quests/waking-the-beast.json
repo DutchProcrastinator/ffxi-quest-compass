@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to La Theine Plateau",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Carbuncle",
+      "note": "Carbuncle, G-6.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to La Theine Plateau",
+      "head": "Go to Carbuncle",
       "text": "",
-      "zone": 102
+      "zone": 102,
+      "spot": "carbuncle"
     }
   ]
 }

@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Qulun Dome",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Raptorlegs Gedwad",
+      "note": "Raptorlegs Gedwad, F-7.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Qulun Dome",
+      "head": "Go to Raptorlegs Gedwad",
       "text": "",
-      "zone": 148
+      "zone": 148,
+      "spot": "raptorlegs-gedwad"
     }
   ]
 }

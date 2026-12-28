@@ -17,16 +17,17 @@
   "finished": "Next is Vain.",
   "steps": [
     {
-      "title": "Go to Windurst Waters",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Leepe-Hoppe",
+      "note": "Leepe-Hoppe, J-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Windurst Waters",
+      "head": "Go to Leepe-Hoppe",
       "text": "",
-      "zone": 238
+      "zone": 238,
+      "spot": "leepe-hoppe"
     }
   ],
   "completed": {

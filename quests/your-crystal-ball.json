@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Lower Jeuno",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Kurou-Morou",
+      "note": "Kurou-Morou, I-7.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Lower Jeuno",
+      "head": "Go to Kurou-Morou",
       "text": "",
-      "zone": 245
+      "zone": 245,
+      "spot": "kurou-morou"
     }
   ]
 }

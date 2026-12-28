@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Northern San d'Oria",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Secodiand",
+      "note": "Secodiand, E-6.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Northern San d'Oria",
+      "head": "Go to Secodiand",
       "text": "",
-      "zone": 231
+      "zone": 231,
+      "spot": "secodiand"
     }
   ]
 }

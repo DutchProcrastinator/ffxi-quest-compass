@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Port Jeuno",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Zona Shodhun",
+      "note": "Zona Shodhun, E-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Port Jeuno",
+      "head": "Go to Zona Shodhun",
       "text": "",
-      "zone": 246
+      "zone": 246,
+      "spot": "zona-shodhun"
     }
   ]
 }

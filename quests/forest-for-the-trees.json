@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Northern San d'Oria",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Ramua",
+      "note": "Ramua, E-3.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Northern San d'Oria",
+      "head": "Go to Ramua",
       "text": "",
-      "zone": 231
+      "zone": 231,
+      "spot": "ramua"
     }
   ]
 }

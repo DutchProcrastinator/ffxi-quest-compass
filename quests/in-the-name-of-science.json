@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Tavnazian Safehold",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Yurim",
+      "note": "Yurim, J-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Tavnazian Safehold",
+      "head": "Go to Yurim",
       "text": "",
-      "zone": 26
+      "zone": 26,
+      "spot": "yurim"
     }
   ]
 }

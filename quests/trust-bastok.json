@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Port Bastok",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Clarion Star",
+      "note": "Clarion Star, K-7.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Port Bastok",
+      "head": "Go to Clarion Star",
       "text": "",
-      "zone": 236
+      "zone": 236,
+      "spot": "clarion-star"
     }
   ]
 }

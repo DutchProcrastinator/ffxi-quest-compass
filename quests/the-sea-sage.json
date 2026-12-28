@@ -15,16 +15,17 @@
   "finished": "Next is Sky, Moon, Incantrix.",
   "steps": [
     {
-      "title": "Go to Arrapago Reef",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Apkallu Guide",
+      "note": "Apkallu Guide, F-7.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Arrapago Reef",
+      "head": "Go to Apkallu Guide",
       "text": "",
-      "zone": 54
+      "zone": 54,
+      "spot": "apkallu-guide"
     }
   ]
 }

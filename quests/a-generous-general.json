@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Oldton Movalpolos",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Gu'Zho Thunderblade",
+      "note": "Gu'Zho Thunderblade, E-13.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Oldton Movalpolos",
+      "head": "Go to Gu'Zho Thunderblade",
       "text": "",
-      "zone": 11
+      "zone": 11,
+      "spot": "guzho-thunderblade"
     }
   ]
 }

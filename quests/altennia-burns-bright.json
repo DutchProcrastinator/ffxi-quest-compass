@@ -15,16 +15,17 @@
   "finished": "Next is Maat on the Rampage.",
   "steps": [
     {
-      "title": "Go to Chateau d'Oraguille",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Halver",
+      "note": "Halver, I-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Chateau d'Oraguille",
+      "head": "Go to Halver",
       "text": "",
-      "zone": 233
+      "zone": 233,
+      "spot": "halver"
     }
   ]
 }

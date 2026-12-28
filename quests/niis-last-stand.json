@@ -15,15 +15,17 @@
   "finished": "Next is Dance of the Tengu.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Incantrix",
+      "note": "Incantrix, G-14.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Incantrix",
+      "text": "",
+      "zone": 291,
+      "spot": "incantrix"
     }
   ]
 }

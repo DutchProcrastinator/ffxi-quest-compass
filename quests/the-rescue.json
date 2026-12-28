@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Selbina",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Thunder Hawk",
+      "note": "Thunder Hawk, F-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Selbina",
+      "head": "Go to Thunder Hawk",
       "text": "",
-      "zone": 248
+      "zone": 248,
+      "spot": "thunder-hawk"
     }
   ]
 }

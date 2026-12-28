@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Windurst Waters",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Maysoon",
+      "note": "Maysoon, E-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Windurst Waters",
+      "head": "Go to Maysoon",
       "text": "",
-      "zone": 238
+      "zone": 238,
+      "spot": "maysoon"
     }
   ]
 }

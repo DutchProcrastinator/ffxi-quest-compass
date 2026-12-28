@@ -15,16 +15,17 @@
   "finished": "Next is To Movalpolos!.",
   "steps": [
     {
-      "title": "Go to Leafallia",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Odyssean Passage",
+      "note": "Odyssean Passage, H-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Leafallia",
+      "head": "Go to Odyssean Passage",
       "text": "",
-      "zone": 281
+      "zone": 281,
+      "spot": "odyssean-passage"
     }
   ]
 }

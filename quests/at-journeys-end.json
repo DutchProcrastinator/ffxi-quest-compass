@@ -19,16 +19,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Castle Oztroja (S)",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Mithran Bivouac",
+      "note": "Mithran Bivouac, I-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Castle Oztroja (S)",
+      "head": "Go to Mithran Bivouac",
       "text": "",
-      "zone": 99
+      "zone": 97,
+      "spot": "mithran-bivouac"
     }
   ]
 }

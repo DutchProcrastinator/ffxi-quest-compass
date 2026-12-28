@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Altar Room",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Hooknox",
+      "note": "Hooknox, H-10.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Altar Room",
+      "head": "Go to Hooknox",
       "text": "",
-      "zone": 152
+      "zone": 152,
+      "spot": "hooknox"
     }
   ]
 }

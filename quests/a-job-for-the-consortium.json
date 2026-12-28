@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Port San d'Oria",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Portaure",
+      "note": "Portaure, H-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Port San d'Oria",
+      "head": "Go to Portaure",
       "text": "",
-      "zone": 232
+      "zone": 232,
+      "spot": "portaure"
     }
   ]
 }

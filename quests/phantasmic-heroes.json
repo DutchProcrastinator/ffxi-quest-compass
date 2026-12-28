@@ -15,16 +15,17 @@
   "finished": "Next is Skokkr Undrborn's Temptation.",
   "steps": [
     {
-      "title": "Go to Western Adoulin",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Marjoirelle",
+      "note": "Marjoirelle, H-12.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Western Adoulin",
+      "head": "Go to Marjoirelle",
       "text": "",
-      "zone": 256
+      "zone": 256,
+      "spot": "marjoirelle"
     }
   ]
 }

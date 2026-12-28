@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Windurst Walls",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Raamimi",
+      "note": "Raamimi, F-7.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Windurst Walls",
+      "head": "Go to Raamimi",
       "text": "",
-      "zone": 239
+      "zone": 239,
+      "spot": "raamimi"
     }
   ]
 }

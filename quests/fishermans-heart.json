@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Mhaura",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Katsunaga",
+      "note": "Katsunaga, G-10.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Mhaura",
+      "head": "Go to Katsunaga",
       "text": "",
-      "zone": 249
+      "zone": 249,
+      "spot": "katsunaga"
     }
   ]
 }

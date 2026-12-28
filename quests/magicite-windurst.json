@@ -17,16 +17,17 @@
   "finished": "Next is The Final Seal.",
   "steps": [
     {
-      "title": "Go to Ru'Lude Gardens",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Pakh Jatalfih",
+      "note": "Pakh Jatalfih, I-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Ru'Lude Gardens",
+      "head": "Go to Pakh Jatalfih",
       "text": "",
-      "zone": 243
+      "zone": 243,
+      "spot": "pakh-jatalfih"
     }
   ],
   "completed": {

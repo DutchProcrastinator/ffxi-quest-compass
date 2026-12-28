@@ -17,16 +17,17 @@
   "finished": "Next is Smash! A Malevolent Menace.",
   "steps": [
     {
-      "title": "Go to Castle Zvahl Baileys",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Shadowy Pillar",
+      "note": "Shadowy Pillar, J-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Castle Zvahl Baileys",
+      "head": "Go to Shadowy Pillar",
       "text": "",
-      "zone": 161
+      "zone": 161,
+      "spot": "shadowy-pillar"
     }
   ]
 }

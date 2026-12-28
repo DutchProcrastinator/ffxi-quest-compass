@@ -18,16 +18,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Windurst Walls",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Yoran-Oran",
+      "note": "Yoran-Oran, E-5.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Windurst Walls",
+      "head": "Go to Yoran-Oran",
       "text": "",
-      "zone": 239
+      "zone": 239,
+      "spot": "yoran-oran"
     }
   ]
 }

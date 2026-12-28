@@ -15,16 +15,17 @@
   "finished": "Next is The Prime Weapons.",
   "steps": [
     {
-      "title": "Go to Eastern Adoulin",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Glowing Hearth",
+      "note": "Glowing Hearth, H-6.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Eastern Adoulin",
+      "head": "Go to Glowing Hearth",
       "text": "",
-      "zone": 257
+      "zone": 257,
+      "spot": "glowing-hearth"
     }
   ]
 }

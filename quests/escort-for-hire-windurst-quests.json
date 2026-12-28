@@ -18,16 +18,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Port Windurst",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Dehn Harzhapan",
+      "note": "Dehn Harzhapan, G-6.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Port Windurst",
+      "head": "Go to Dehn Harzhapan",
       "text": "",
-      "zone": 240
+      "zone": 240,
+      "spot": "dehn-harzhapan"
     }
   ]
 }

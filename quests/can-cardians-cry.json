@@ -19,16 +19,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Windurst Woods",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Apururu",
+      "note": "Apururu, H-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Windurst Woods",
+      "head": "Go to Apururu",
       "text": "",
-      "zone": 241
+      "zone": 241,
+      "spot": "apururu"
     }
   ]
 }

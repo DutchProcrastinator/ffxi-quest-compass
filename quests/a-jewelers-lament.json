@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Bastok Markets (S)",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Wahid",
+      "note": "Wahid, J-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Bastok Markets (S)",
+      "head": "Go to Wahid",
       "text": "",
-      "zone": 87
+      "zone": 87,
+      "spot": "wahid"
     }
   ]
 }

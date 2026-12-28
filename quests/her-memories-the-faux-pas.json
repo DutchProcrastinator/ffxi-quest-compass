@@ -19,16 +19,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Northern San d'Oria",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Abioleget",
+      "note": "Abioleget, M-7.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Northern San d'Oria",
+      "head": "Go to Abioleget",
       "text": "",
-      "zone": 231
+      "zone": 231,
+      "spot": "abioleget"
     }
   ]
 }

@@ -17,16 +17,17 @@
   "finished": "Next is Enemy of the Empire (II).",
   "steps": [
     {
-      "title": "Go to Norg",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Andrause",
+      "note": "Andrause, I-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Norg",
+      "head": "Go to Andrause",
       "text": "",
-      "zone": 252
+      "zone": 252,
+      "spot": "andrause"
     }
   ]
 }

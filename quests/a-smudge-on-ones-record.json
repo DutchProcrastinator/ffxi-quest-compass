@@ -19,16 +19,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Windurst Waters",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Hariga-Origa",
+      "note": "Hariga-Origa, F-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Windurst Waters",
+      "head": "Go to Hariga-Origa",
       "text": "",
-      "zone": 238
+      "zone": 238,
+      "spot": "hariga-origa"
     }
   ]
 }

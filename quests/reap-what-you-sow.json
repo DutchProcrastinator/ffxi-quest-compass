@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Windurst Waters",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Mashuu-Ajuu",
+      "note": "Mashuu-Ajuu, K-6.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Windurst Waters",
+      "head": "Go to Mashuu-Ajuu",
       "text": "",
-      "zone": 238
+      "zone": 238,
+      "spot": "mashuu-ajuu"
     }
   ]
 }

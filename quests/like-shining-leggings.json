@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Norg",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Heizo",
+      "note": "Heizo, H-7.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Norg",
+      "head": "Go to Heizo",
       "text": "",
-      "zone": 252
+      "zone": 252,
+      "spot": "heizo"
     }
   ]
 }

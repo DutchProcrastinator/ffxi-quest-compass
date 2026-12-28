@@ -17,15 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Keal",
+      "note": "Keal, H-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Go to Keal",
+      "text": "",
+      "zone": 252,
+      "spot": "keal"
     }
   ]
 }

@@ -19,16 +19,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Garlaige Citadel (S)",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Diordinne",
+      "note": "Diordinne, I-6.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Garlaige Citadel (S)",
+      "head": "Go to Diordinne",
       "text": "",
-      "zone": 164
+      "zone": 164,
+      "spot": "diordinne"
     }
   ]
 }

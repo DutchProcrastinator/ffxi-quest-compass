@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Tavnazian Safehold",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Ondieulix",
+      "note": "Ondieulix, I-7.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Tavnazian Safehold",
+      "head": "Go to Ondieulix",
       "text": "",
-      "zone": 26
+      "zone": 26,
+      "spot": "ondieulix"
     }
   ]
 }

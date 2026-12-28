@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Tavnazian Safehold",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Frescheque",
+      "note": "Frescheque, H-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Tavnazian Safehold",
+      "head": "Go to Frescheque",
       "text": "",
-      "zone": 26
+      "zone": 26,
+      "spot": "frescheque"
     }
   ]
 }

@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Bastok Markets",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Arawn",
+      "note": "Arawn, J-10.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Bastok Markets",
+      "head": "Go to Arawn",
       "text": "",
-      "zone": 235
+      "zone": 235,
+      "spot": "arawn"
     }
   ]
 }

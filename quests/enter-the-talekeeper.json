@@ -17,16 +17,17 @@
   "finished": "Next is The Salt of the Earth.",
   "steps": [
     {
-      "title": "Go to Zeruhn Mines",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Drake Fang",
+      "note": "Drake Fang, H-6.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Zeruhn Mines",
+      "head": "Go to Drake Fang",
       "text": "",
-      "zone": 172
+      "zone": 172,
+      "spot": "drake-fang"
     }
   ],
   "completed": {

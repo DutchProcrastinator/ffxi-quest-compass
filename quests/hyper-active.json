@@ -19,16 +19,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Metalworks",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Raibaht",
+      "note": "Raibaht, G-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Metalworks",
+      "head": "Go to Raibaht",
       "text": "",
-      "zone": 237
+      "zone": 237,
+      "spot": "raibaht"
     }
   ]
 }

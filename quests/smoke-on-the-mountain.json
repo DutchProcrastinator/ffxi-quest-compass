@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Metalworks",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Hungry Wolf",
+      "note": "Hungry Wolf, G-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Metalworks",
+      "head": "Go to Hungry Wolf",
       "text": "",
-      "zone": 237
+      "zone": 237,
+      "spot": "hungry-wolf"
     }
   ]
 }

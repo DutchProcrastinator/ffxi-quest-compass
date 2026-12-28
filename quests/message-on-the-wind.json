@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Metalworks",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Romualdo",
+      "note": "Romualdo, K-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Metalworks",
+      "head": "Go to Romualdo",
       "text": "",
-      "zone": 237
+      "zone": 237,
+      "spot": "romualdo"
     }
   ]
 }

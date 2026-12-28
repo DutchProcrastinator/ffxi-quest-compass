@@ -19,16 +19,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Chateau d'Oraguille",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Pieuje",
+      "note": "Pieuje, H-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Chateau d'Oraguille",
+      "head": "Go to Pieuje",
       "text": "",
-      "zone": 233
+      "zone": 233,
+      "spot": "pieuje"
     }
   ]
 }

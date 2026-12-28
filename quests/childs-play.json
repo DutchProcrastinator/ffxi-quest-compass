@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Port Jeuno",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Karl",
+      "note": "Karl, H-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Port Jeuno",
+      "head": "Go to Karl",
       "text": "",
-      "zone": 246
+      "zone": 246,
+      "spot": "karl"
     }
   ]
 }

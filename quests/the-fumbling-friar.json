@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Garlaige Citadel (S)",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Fondactiont",
+      "note": "Fondactiont, I-6.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Garlaige Citadel (S)",
+      "head": "Go to Fondactiont",
       "text": "",
-      "zone": 164
+      "zone": 164,
+      "spot": "fondactiont"
     }
   ]
 }

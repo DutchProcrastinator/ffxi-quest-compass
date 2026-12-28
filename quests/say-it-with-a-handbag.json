@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Windurst Waters (S)",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Hampu-Kampu",
+      "note": "Hampu-Kampu, G-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Windurst Waters (S)",
+      "head": "Go to Hampu-Kampu",
       "text": "",
-      "zone": 94
+      "zone": 94,
+      "spot": "hampu-kampu"
     }
   ]
 }

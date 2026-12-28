@@ -18,16 +18,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Bastok Markets",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Salimah",
+      "note": "Salimah, L-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Bastok Markets",
+      "head": "Go to Salimah",
       "text": "",
-      "zone": 235
+      "zone": 235,
+      "spot": "salimah"
     }
   ]
 }

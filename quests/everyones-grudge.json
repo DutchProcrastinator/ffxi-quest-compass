@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Norg",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Magephaud",
+      "note": "Magephaud, I-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Norg",
+      "head": "Go to Magephaud",
       "text": "",
-      "zone": 252
+      "zone": 252,
+      "spot": "magephaud"
     }
   ]
 }

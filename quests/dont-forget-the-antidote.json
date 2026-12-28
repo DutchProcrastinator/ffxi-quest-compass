@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Rabao",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Edigey",
+      "note": "Edigey, F-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Rabao",
+      "head": "Go to Edigey",
       "text": "",
-      "zone": 247
+      "zone": 247,
+      "spot": "edigey"
     }
   ]
 }

@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Port Bastok",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Valah Molkot",
+      "note": "Valah Molkot, J-12.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Port Bastok",
+      "head": "Go to Valah Molkot",
       "text": "",
-      "zone": 236
+      "zone": 236,
+      "spot": "valah-molkot"
     }
   ]
 }

@@ -19,16 +19,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Port San d'Oria",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Thierride",
+      "note": "Thierride, G-7.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Port San d'Oria",
+      "head": "Go to Thierride",
       "text": "",
-      "zone": 232
+      "zone": 232,
+      "spot": "thierride"
     }
   ]
 }

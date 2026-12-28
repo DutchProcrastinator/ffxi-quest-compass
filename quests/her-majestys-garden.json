@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Chateau d'Oraguille",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Chalvatot",
+      "note": "Chalvatot, F-7.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Chateau d'Oraguille",
+      "head": "Go to Chalvatot",
       "text": "",
-      "zone": 233
+      "zone": 233,
+      "spot": "chalvatot"
     }
   ]
 }

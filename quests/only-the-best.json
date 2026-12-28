@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Selbina",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Melyon",
+      "note": "Melyon, I-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Selbina",
+      "head": "Go to Melyon",
       "text": "",
-      "zone": 248
+      "zone": 248,
+      "spot": "melyon"
     }
   ]
 }

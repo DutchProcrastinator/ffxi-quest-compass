@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Tavnazian Safehold",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Justinius",
+      "note": "Justinius, J-6.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Tavnazian Safehold",
+      "head": "Go to Justinius",
       "text": "",
-      "zone": 26
+      "zone": 26,
+      "spot": "justinius"
     }
   ]
 }

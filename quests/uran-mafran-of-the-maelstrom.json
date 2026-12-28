@@ -15,16 +15,17 @@
   "finished": "Next is Koru-Moru's Hypothesis.",
   "steps": [
     {
-      "title": "Go to Rabao",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Dancing Wolf",
+      "note": "Dancing Wolf, G-6.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Rabao",
+      "head": "Go to Dancing Wolf",
       "text": "",
-      "zone": 247
+      "zone": 247,
+      "spot": "dancing-wolf"
     }
   ]
 }

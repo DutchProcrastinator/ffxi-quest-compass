@@ -19,16 +19,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Pashhow Marshlands (S)",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Veridical Conflux",
+      "note": "Veridical Conflux, J-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Pashhow Marshlands (S)",
+      "head": "Go to Veridical Conflux",
       "text": "",
-      "zone": 90
+      "zone": 90,
+      "spot": "veridical-conflux"
     }
   ]
 }

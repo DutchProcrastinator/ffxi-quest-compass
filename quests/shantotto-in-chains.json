@@ -17,16 +17,17 @@
   "finished": "Next is Fountain of Trouble.",
   "steps": [
     {
-      "title": "Go to Ro'Maeve",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Ensorcelled Door",
+      "note": "Ensorcelled Door, B-10.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Ro'Maeve",
+      "head": "Go to Ensorcelled Door",
       "text": "",
-      "zone": 122
+      "zone": 122,
+      "spot": "ensorcelled-door"
     }
   ]
 }

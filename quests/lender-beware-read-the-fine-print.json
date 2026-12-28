@@ -17,16 +17,17 @@
   "finished": "Next is Rescue! A Moogle's Labor of Love.",
   "steps": [
     {
-      "title": "Go to Sea Serpent Grotto",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Shady Sconce",
+      "note": "Shady Sconce, C-5.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Sea Serpent Grotto",
+      "head": "Go to Shady Sconce",
       "text": "",
-      "zone": 176
+      "zone": 176,
+      "spot": "shady-sconce"
     }
   ]
 }

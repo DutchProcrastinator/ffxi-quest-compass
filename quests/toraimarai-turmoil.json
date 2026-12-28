@@ -19,16 +19,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Windurst Waters",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Ohbiru-Dohbiru",
+      "note": "Ohbiru-Dohbiru, J-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Windurst Waters",
+      "head": "Go to Ohbiru-Dohbiru",
       "text": "",
-      "zone": 238
+      "zone": 238,
+      "spot": "ohbiru-dohbiru"
     }
   ]
 }

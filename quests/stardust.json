@@ -18,16 +18,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Metalworks",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Baldric",
+      "note": "Baldric, G-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Metalworks",
+      "head": "Go to Baldric",
       "text": "",
-      "zone": 237
+      "zone": 237,
+      "spot": "baldric"
     }
   ]
 }

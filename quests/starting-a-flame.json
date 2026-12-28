@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Southern San d'Oria",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Legata",
+      "note": "Legata, K-6.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Southern San d'Oria",
+      "head": "Go to Legata",
       "text": "",
-      "zone": 230
+      "zone": 230,
+      "spot": "legata"
     }
   ]
 }

@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Kazham",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Hari Pakhroib",
+      "note": "Hari Pakhroib, I-11.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Kazham",
+      "head": "Go to Hari Pakhroib",
       "text": "",
-      "zone": 250
+      "zone": 250,
+      "spot": "hari-pakhroib"
     }
   ]
 }

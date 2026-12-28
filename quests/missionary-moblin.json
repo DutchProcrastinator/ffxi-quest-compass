@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Oldton Movalpolos",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Koblakiq",
+      "note": "Koblakiq, H-11.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Oldton Movalpolos",
+      "head": "Go to Koblakiq",
       "text": "",
-      "zone": 11
+      "zone": 11,
+      "spot": "koblakiq"
     }
   ]
 }

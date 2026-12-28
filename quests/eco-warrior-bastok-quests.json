@@ -18,16 +18,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Port Bastok",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Raifa",
+      "note": "Raifa, D-6.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Port Bastok",
+      "head": "Go to Raifa",
       "text": "",
-      "zone": 236
+      "zone": 236,
+      "spot": "raifa"
     }
   ]
 }

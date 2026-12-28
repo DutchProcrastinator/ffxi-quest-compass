@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Norg",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Mamaulabion",
+      "note": "Mamaulabion, G-6.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Norg",
+      "head": "Go to Mamaulabion",
       "text": "",
-      "zone": 252
+      "zone": 252,
+      "spot": "mamaulabion"
     }
   ]
 }

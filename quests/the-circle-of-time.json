@@ -19,16 +19,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Port Jeuno",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Imasuke",
+      "note": "Imasuke, E-6.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Port Jeuno",
+      "head": "Go to Imasuke",
       "text": "",
-      "zone": 246
+      "zone": 246,
+      "spot": "imasuke"
     }
   ]
 }

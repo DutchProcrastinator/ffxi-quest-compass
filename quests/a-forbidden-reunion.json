@@ -17,16 +17,17 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Walk of Echoes",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to Veridical Conflux",
+      "note": "Veridical Conflux, J-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Walk of Echoes",
+      "head": "Go to Veridical Conflux",
       "text": "",
-      "zone": 182
+      "zone": 90,
+      "spot": "veridical-conflux"
     }
   ]
 }
