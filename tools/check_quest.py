@@ -28,6 +28,9 @@ from questcompass import gamemaps   # noqa: E402
 LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 NEAR, NEAR_EXIT = 8, 15         # yalms a spot may be from a person or thing (some mark where to stand), and from a zone line
 LEAVE = (10000, 32001)          # events that end an instance or a battlefield
+# Missions the server names unlike the wiki and the game.
+SERVER_NAMES = {"MELVIEN_DE_MALECROIX": "Melvien de Malecroix (Mission)", "PREDATOR_AND_PREY": "Predators and Prey",
+                "THE_LIGHT_OF_DAWN_COMES": "The Light of Dawn Comes from the East"}
 STEP_KEYS = {"title", "note", "done", "zone", "spot", "places", "from", "head", "text", "after", "wait", "any_order"}
 SERIES = ("WOTG", "ROV", "SOA", "ZILART", "COP")         # the server's names of the mission series
 QUEST_LOGS = {136: 200, 240: 248}       # Crystal War and Adoulin quests: log of the current ones, log of the finished ones
@@ -202,7 +205,7 @@ class Check:
             name = table[min(n for n in table if n > number)]
         # Doubled letters aside: the server writes Chieftainess, the wiki and the game Chieftainness.
         single = lambda words: re.sub(r"(.)\1", r"\1", words.replace("_", ""))
-        if single(re.sub("_I+$", "", name or "")) != single(key(quest["name"])):
+        if quest["name"] != SERVER_NAMES.get(name) and single(re.sub("_I+$", "", name or "")) != single(key(quest["name"])):
             self.error(f"number {number} is {name} on the server, not {key(quest['name'])}")
         file, script = self.server.scripts.get(("Mission" if is_mission else "Quest", name), (None, ""))
         if not script:
