@@ -3,7 +3,7 @@
 -- License: GPL-3.0-or-later.
 _addon.name = 'QuestCompass'
 _addon.author = 'quest-compass'
-_addon.version = '0.8'
+_addon.version = '0.9'
 _addon.commands = {'questcompass', 'qc'}
 
 local POSITION_DELAY, HEARTBEAT, PROGRESS_DELAY = 0.2, 2, 1
@@ -36,6 +36,7 @@ local WARDROBES = {8, 10, 11, 12, 13, 14, 15, 16}
 local folder = windower.addon_path .. 'data/'
 local quests, events = {}, {}       -- quest log type -> hex flags; finished cutscenes in order
 local teleports = ''                -- which home points and survival guides are open, as hex
+local teleports_kept                -- character and hex as they are in the file
 local unity                         -- in a Unity? nil when not known yet
 local menus, menus_of = {}, nil     -- zone:menu -> what it showed, as hex; and of which character
 local asked                         -- the arbiter's menu that is about to answer
@@ -112,6 +113,21 @@ local function save_menu(key, value)
     write('menus-' .. menus_of .. '.txt', table.concat(lines))
 end
 
+-- The game may not send the teleporters again for a while (after a reload of the add-on), so they are kept per character too.
+local function keep_teleports(id)
+    local name = 'teleports-' .. id .. '.txt'
+    if teleports == '' then
+        local file = io.open(folder .. name, 'r')
+        if not file then return end
+        local text = file:read('*a'):match('^%x+')
+        file:close()
+        if not text or #text ~= 128 then return end
+        teleports, teleports_kept = text, id .. ':' .. text
+    elseif teleports_kept ~= id .. ':' .. teleports and write(name, teleports) then
+        teleports_kept = id .. ':' .. teleports
+    end
+end
+
 -- The game sends currencies only when their menu is opened, so what it showed is kept like the teleporter menus.
 local function load_money()
     local player = windower.ffxi.get_player()
@@ -182,6 +198,7 @@ end
 local function progress()
     local player = windower.ffxi.get_player()
     if not player then return end
+    keep_teleports(player.id)
 
     local key_items = {}
     for _, id in ipairs(windower.ffxi.get_key_items() or {}) do key_items[#key_items + 1] = id end
