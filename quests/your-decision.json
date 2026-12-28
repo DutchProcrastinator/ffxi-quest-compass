@@ -1,0 +1,29 @@
+{
+  "name": "Your Decision",
+  "label": "Voracious Resurgence 11-3",
+  "page": "The Voracious Resurgence Mission 11-3",
+  "order": 8345,
+  "about": "The Voracious Resurgence mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 45,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "This was the last mission.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

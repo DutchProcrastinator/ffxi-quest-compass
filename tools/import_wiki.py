@@ -31,9 +31,11 @@ MISSIONS = {
     "acp": ("ACP", "Category:Crystalline Missions", "Crystalline Mission {}", "Crystalline Prophecy", 8000, {"log": 65535, "series": "acp"}),
     "amk": ("AMK", "Category:A Moogle Kupo d'Etat Missions", "Kupo Mission {}", "Moogle Kupo d'Etat", 8100, {"log": 65535, "series": "amk"}),
     "asa": ("ASA", "Category:A Shantotto Ascension Missions", "A Shantotto Ascension Mission {}", "Shantotto Ascension", 8200, {"log": 65535, "series": "asa"}),
+    # The server has no number for the current one yet: port 0xFFFE of the quest log packet, its value unknown.
+    "tvr": ("TVR", "Category:The Voracious Resurgence Missions", "The Voracious Resurgence Mission {}", "Voracious Resurgence", 8300, {"log": 65534, "series": "tvr"}),
 }
 ABOUT = {"zilart": "Rise of the Zilart mission.", "cop": "Chains of Promathia mission.", "toau": "Treasures of Aht Urhgan mission.", "rov": "Rhapsodies of Vana'diel mission.", "soa": "Seekers of Adoulin mission.",
-         "acp": "A Crystalline Prophecy mission.", "amk": "A Moogle Kupo d'Etat mission.", "asa": "A Shantotto Ascension mission."}
+         "acp": "A Crystalline Prophecy mission.", "amk": "A Moogle Kupo d'Etat mission.", "asa": "A Shantotto Ascension mission.", "tvr": "The Voracious Resurgence mission."}
 # series: (server's quest log, order of the first quest, the logs of current and completed quests, label)
 QUEST_LOGS = {
     "adoulin": ("ADOULIN", 2000, 240, 248, "Adoulin quest"),
@@ -209,8 +211,10 @@ class Import:
         table = self.server.numbers("scripts/globals/missions.lua", f"xi.mission.log_id.{log}")
         rows = re.findall(r"^\|(?:[^|\[\n]*\|)?[ \t]*(\d+(?:-\d+)*)[ \t]*\n\|(?:[^|\[\n]*\|)?[ \t]*\[\[([^\]|]*)(?:\|([^\]]*))?\]\]", self.page(category), re.M)
         # What the game reports after the last one, or before any: not a mission.
-        rows = [row for row in rows if (row[2] or row[1]).strip() != "The Last Verse"]
+        rows = [row for row in rows if (row[2] or row[1]).strip() not in ("The Last Verse", "Epilogue Quests")]
         table = {number: name for number, name in table.items() if name not in ("NONE", "THE_LAST_VERSE") or series not in ("zilart", "cop")}
+        if series == "tvr":     # its epilogue is a set of quests, not a mission
+            table = {number: name for number, name in table.items() if name != "EPILOGUE"}
         if series == "cop":     # the server also has the chapters' titles and the parts of a mission
             named = {key((shown or target).strip()) for _, target, shown in rows}
             numbers = sorted(table)
@@ -241,7 +245,7 @@ class Import:
             after = rows[i + 1] if i + 1 < len(rows) else None
             quest = {"name": name, "label": f"{label} {number}", "page": page, "order": first + i, "about": ABOUT[series],
                      "checked": False, "stub": True, "mission": mission, "current": current,
-                     "requires": [previous] if previous else [],
+                     "requires": [previous] if previous and series != "tvr" else [],     # tvr: nothing would ever show it done
                      "finished": f"Next is {(after[2] or after[1]).strip()}." if after else "This was the last mission.",
                      "steps": [self.step(*self.walk(text))]}
             self.write(ident, quest)

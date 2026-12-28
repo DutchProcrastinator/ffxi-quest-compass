@@ -713,7 +713,10 @@ class GuideTest(unittest.TestCase):
             if quest.get("open"):       # its end is never seen: only its own expansion stops there
                 if quest is not self.guide.quests[-1]:      # else it is the last resort
                     self.assertNotEqual(self.guide.current(state)["id"], quest["id"])
-                self.assertEqual(self.guide.current(state, expansion)["id"], quest["id"])
+                if expansion == "tvr":     # not even the current one is known
+                    self.assertIsNone(self.guide.active(quest, state["quests"]))
+                else:
+                    self.assertEqual(self.guide.current(state, expansion)["id"], quest["id"])
                 seen.append(quest["id"])
                 continue
             self.assertEqual(self.guide.current(state)["id"], quest["id"])
@@ -740,8 +743,8 @@ class GuideTest(unittest.TestCase):
             else:
                 {"wotg": completed, "soa": quests, "toau": errands, "abyssea": abyssea}[expansion].append(quest["completed"]["bit"])
         self.assertEqual((mission, len(completed)), (54, 95))
-        counts = {e: sum(self.guide.expansion(q) == e for q in self.guide.quests) for e in ("zilart", "cop", "toau", "wotg", "acp", "amk", "asa", "rov", "soa", "abyssea")}
-        self.assertEqual(counts, {"zilart": 17, "cop": 33, "toau": 118, "wotg": 149, "acp": 12, "amk": 15, "asa": 15, "rov": 94, "soa": 202, "abyssea": 192})
+        counts = {e: sum(self.guide.expansion(q) == e for q in self.guide.quests) for e in ("zilart", "cop", "toau", "wotg", "acp", "amk", "asa", "rov", "soa", "abyssea", "tvr")}
+        self.assertEqual(counts, {"zilart": 17, "cop": 33, "toau": 118, "wotg": 149, "acp": 12, "amk": 15, "asa": 15, "rov": 94, "soa": 202, "abyssea": 192, "tvr": 46})
         self.assertEqual(len(set(seen)), len(self.guide.quests))
 
     def test_addons(self):

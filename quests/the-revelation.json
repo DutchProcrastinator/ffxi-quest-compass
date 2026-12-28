@@ -1,0 +1,30 @@
+{
+  "name": "The Revelation",
+  "label": "Voracious Resurgence 5-2",
+  "page": "The Voracious Resurgence Mission 5-2",
+  "order": 8319,
+  "about": "The Voracious Resurgence mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 19,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is Tateeya's Worries.",
+  "steps": [
+    {
+      "title": "Go to Aht Urhgan Whitegate",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Aht Urhgan Whitegate",
+      "text": "",
+      "zone": 50
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Naja the Ambitious",
+  "label": "Voracious Resurgence 4-3",
+  "page": "The Voracious Resurgence Mission 4-3",
+  "order": 8316,
+  "about": "The Voracious Resurgence mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 16,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is Raubahn the Blue.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

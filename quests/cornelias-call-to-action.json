@@ -1,0 +1,30 @@
+{
+  "name": "Cornelia's Call to Action",
+  "label": "Voracious Resurgence 4-2",
+  "page": "The Voracious Resurgence Mission 4-2",
+  "order": 8315,
+  "about": "The Voracious Resurgence mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 15,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is Naja the Ambitious.",
+  "steps": [
+    {
+      "title": "Go to Metalworks",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Metalworks",
+      "text": "",
+      "zone": 237
+    }
+  ]
+}

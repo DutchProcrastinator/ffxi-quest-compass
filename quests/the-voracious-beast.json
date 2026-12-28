@@ -1,0 +1,30 @@
+{
+  "name": "The Voracious Beast",
+  "label": "Voracious Resurgence 11-2",
+  "page": "The Voracious Resurgence Mission 11-2",
+  "order": 8344,
+  "about": "The Voracious Resurgence mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 44,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is Your Decision.",
+  "steps": [
+    {
+      "title": "Go to Xarcabard",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Xarcabard",
+      "text": "",
+      "zone": 112
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Magh Bihu on the Prowl",
+  "label": "Voracious Resurgence 10-2",
+  "page": "The Voracious Resurgence Mission 10-2",
+  "order": 8338,
+  "about": "The Voracious Resurgence mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 38,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is 101 Dazbogs.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

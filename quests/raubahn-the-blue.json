@@ -1,0 +1,29 @@
+{
+  "name": "Raubahn the Blue",
+  "label": "Voracious Resurgence 4-4",
+  "page": "The Voracious Resurgence Mission 4-4",
+  "order": 8317,
+  "about": "The Voracious Resurgence mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 17,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is Ghatsad's Quandary.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

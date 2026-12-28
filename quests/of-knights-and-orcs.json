@@ -1,0 +1,30 @@
+{
+  "name": "Of Knights and Orcs",
+  "label": "Voracious Resurgence 3-5",
+  "page": "The Voracious Resurgence Mission 3-5",
+  "order": 8313,
+  "about": "The Voracious Resurgence mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 13,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is Best Served Cold.",
+  "steps": [
+    {
+      "title": "Go to Fei'Yin",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Fei'Yin",
+      "text": "",
+      "zone": 204
+    }
+  ]
+}

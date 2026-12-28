@@ -1,0 +1,29 @@
+{
+  "name": "Run, Excenmille, Run!",
+  "label": "Voracious Resurgence 3-4",
+  "page": "The Voracious Resurgence Mission 3-4",
+  "order": 8312,
+  "about": "The Voracious Resurgence mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 12,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is Of Knights and Orcs.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

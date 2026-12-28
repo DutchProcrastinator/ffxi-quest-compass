@@ -1,0 +1,30 @@
+{
+  "name": "Uran-Mafran of the Maelstrom",
+  "label": "Voracious Resurgence 7-2",
+  "page": "The Voracious Resurgence Mission 7-2",
+  "order": 8327,
+  "about": "The Voracious Resurgence mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 27,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is Koru-Moru's Hypothesis.",
+  "steps": [
+    {
+      "title": "Go to Rabao",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Rabao",
+      "text": "",
+      "zone": 247
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Kupipi's Dilemma",
+  "label": "Voracious Resurgence 2-1",
+  "page": "The Voracious Resurgence Mission 2-1",
+  "order": 8304,
+  "about": "The Voracious Resurgence mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 4,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is The Cardian's Duty.",
+  "steps": [
+    {
+      "title": "Go to Heavens Tower",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Heavens Tower",
+      "text": "",
+      "zone": 242
+    }
+  ]
+}

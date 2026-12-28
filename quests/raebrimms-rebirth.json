@@ -1,0 +1,30 @@
+{
+  "name": "Raebrimm's Rebirth",
+  "label": "Voracious Resurgence 7-1",
+  "page": "The Voracious Resurgence Mission 7-1",
+  "order": 8326,
+  "about": "The Voracious Resurgence mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 26,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is Uran-Mafran of the Maelstrom.",
+  "steps": [
+    {
+      "title": "Go to Bastok Mines",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Bastok Mines",
+      "text": "",
+      "zone": 234
+    }
+  ]
+}

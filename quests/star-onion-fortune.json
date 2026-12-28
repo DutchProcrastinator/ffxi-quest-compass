@@ -1,0 +1,29 @@
+{
+  "name": "Star Onion Fortune",
+  "label": "Voracious Resurgence 2-4",
+  "page": "The Voracious Resurgence Mission 2-4",
+  "order": 8307,
+  "about": "The Voracious Resurgence mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 7,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is The Doll Whisperer.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Dance of the Tengu",
+  "label": "Voracious Resurgence 6-3",
+  "page": "The Voracious Resurgence Mission 6-3",
+  "order": 8325,
+  "about": "The Voracious Resurgence mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 25,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is Raebrimm's Rebirth.",
+  "steps": [
+    {
+      "title": "Go to Reisenjima",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Reisenjima",
+      "text": "",
+      "zone": 291
+    }
+  ]
+}

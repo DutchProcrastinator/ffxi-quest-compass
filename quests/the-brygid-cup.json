@@ -1,0 +1,30 @@
+{
+  "name": "The Brygid Cup",
+  "label": "Voracious Resurgence 1-3",
+  "page": "The Voracious Resurgence Mission 1-3",
+  "order": 8302,
+  "about": "The Voracious Resurgence mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 2,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is The Destiny Destroyers.",
+  "steps": [
+    {
+      "title": "Go to Bastok Mines",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Bastok Mines",
+      "text": "",
+      "zone": 234
+    }
+  ]
+}

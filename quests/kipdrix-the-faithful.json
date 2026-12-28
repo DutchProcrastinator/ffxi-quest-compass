@@ -1,0 +1,30 @@
+{
+  "name": "Kipdrix the Faithful",
+  "label": "Voracious Resurgence 10-4",
+  "page": "The Voracious Resurgence Mission 10-4",
+  "order": 8340,
+  "about": "The Voracious Resurgence mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 40,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is Duke Alloces's Decision.",
+  "steps": [
+    {
+      "title": "Go to Oldton Movalpolos",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Oldton Movalpolos",
+      "text": "",
+      "zone": 11
+    }
+  ]
+}

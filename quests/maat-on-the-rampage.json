@@ -1,0 +1,30 @@
+{
+  "name": "Maat on the Rampage",
+  "label": "Voracious Resurgence 8-1",
+  "page": "The Voracious Resurgence Mission 8-1",
+  "order": 8330,
+  "about": "The Voracious Resurgence mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 30,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is Not Just a Pretty Face.",
+  "steps": [
+    {
+      "title": "Go to Ru'Lude Gardens",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ru'Lude Gardens",
+      "text": "",
+      "zone": 243
+    }
+  ]
+}

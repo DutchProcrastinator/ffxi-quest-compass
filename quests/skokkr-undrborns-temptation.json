@@ -1,0 +1,30 @@
+{
+  "name": "Skokkr Undrborn's Temptation",
+  "label": "Voracious Resurgence 9-3",
+  "page": "The Voracious Resurgence Mission 9-3",
+  "order": 8335,
+  "about": "The Voracious Resurgence mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 35,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is The Prime Weapons.",
+  "steps": [
+    {
+      "title": "Go to Eastern Adoulin",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Eastern Adoulin",
+      "text": "",
+      "zone": 257
+    }
+  ]
+}

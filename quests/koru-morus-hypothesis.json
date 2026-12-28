@@ -1,0 +1,30 @@
+{
+  "name": "Koru-Moru's Hypothesis",
+  "label": "Voracious Resurgence 7-3",
+  "page": "The Voracious Resurgence Mission 7-3",
+  "order": 8328,
+  "about": "The Voracious Resurgence mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 28,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is Altennia Burns Bright.",
+  "steps": [
+    {
+      "title": "Go to Windurst Walls",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Windurst Walls",
+      "text": "",
+      "zone": 239
+    }
+  ]
+}

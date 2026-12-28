@@ -1,0 +1,30 @@
+{
+  "name": "Delkfutt the Great",
+  "label": "Voracious Resurgence 8-3",
+  "page": "The Voracious Resurgence Mission 8-3",
+  "order": 8332,
+  "about": "The Voracious Resurgence mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 32,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is Oshasha Violation.",
+  "steps": [
+    {
+      "title": "Go to Port Jeuno",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Port Jeuno",
+      "text": "",
+      "zone": 246
+    }
+  ]
+}

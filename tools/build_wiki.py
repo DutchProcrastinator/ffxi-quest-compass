@@ -191,11 +191,13 @@ def wiki_clean(text):
             return named.get("alt") or named.get("text") or (plain[0] if plain else "")
         if name in ("color", "imgpop"):
             return plain[1 if name == "color" else 0]
+        if name == "h:text":        # text with more in a tooltip
+            return plain[-1]
         if name == "!":
             return "|"
         if name == "information needed":
             return "(information needed)"
-        if name in ("true sight", "true sound", "sight", "links", "slashing", "ranged", "piercing", "blunt"):
+        if name in ("true sight", "true sound", "sight", "links", "slashing", "ranged", "piercing", "blunt", "magical"):
             return name.title()
         if name in ICONS or name.startswith(":"):       # {{:Page}} shows another page's box
             return ""

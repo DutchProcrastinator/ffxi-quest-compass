@@ -1,0 +1,30 @@
+{
+  "name": "Duke Alloces's Decision",
+  "label": "Voracious Resurgence 10-5",
+  "page": "The Voracious Resurgence Mission 10-5",
+  "order": 8341,
+  "about": "The Voracious Resurgence mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 41,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is Odin's Eye.",
+  "steps": [
+    {
+      "title": "Go to Xarcabard",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Xarcabard",
+      "text": "",
+      "zone": 112
+    }
+  ]
+}

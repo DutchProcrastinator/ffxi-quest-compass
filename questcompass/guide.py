@@ -145,7 +145,8 @@ SERIES = {"toau": (128, 20, 0, 1),          # Treasures of Aht Urhgan
           "cop": (65535, 12, 0, 1),         # Chains of Promathia
           "acp": (65535, 20, 0, 1),         # the three add-ons share a number, four bits each (NIBBLES)
           "amk": (65535, 20, 0, 1),
-          "asa": (65535, 20, 0, 1)}
+          "asa": (65535, 20, 0, 1),
+          "tvr": None}                      # The Voracious Resurgence: how the game reports it is not known
 NIBBLES = {"acp": 0, "amk": 4, "asa": 8}    # where their four bits start
 
 # The expansions in the sidebar, in order of release: id, name, short name, and the series and quest logs that belong to it.
@@ -158,7 +159,8 @@ EXPANSIONS = [("zilart", "Rise of the Zilart", "RoZ", ("zilart",)),
               ("asa", "A Shantotto Ascension", "ASA", ("asa",)),
               ("abyssea", "Abyssea", "Aby", (224,)),
               ("soa", "Seekers of Adoulin", "SoA", ("soa", 240)),
-              ("rov", "Rhapsodies of Vana'diel", "RoV", (65535,))]
+              ("rov", "Rhapsodies of Vana'diel", "RoV", (65535,)),
+              ("tvr", "The Voracious Resurgence", "TVR", ("tvr",))]
 
 
 def series_of(quest):
@@ -171,6 +173,8 @@ def series_of(quest):
 
 def current_mission(quests, series):
     """Number of the current mission of this series, or None while unknown."""
+    if SERIES[series] is None:
+        return None
     log, at, more, times = SERIES[series]
     flags = quests.get(str(log))
     if flags is None:
@@ -348,7 +352,7 @@ class Guide:
             for quest, later in itertools.zip_longest(series, series[1:]):
                 quest["next"] = later["mission"] if later else quest["mission"] + 1
                 # An add-on's last mission stays current after the story, so its end is never seen.
-                quest["open"] = later is None and name in NIBBLES
+                quest["open"] = SERIES[name] is None or later is None and name in NIBBLES
         # Missions with a page of their own name are left out: "Sin" or "Banished" would link ordinary words.
         self.links = links([*names.values(), *(q["name"] for q in self.quests if "page" not in q)])
         self.routes = self.destinations(places["sources"])

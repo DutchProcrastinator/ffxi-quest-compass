@@ -1,0 +1,29 @@
+{
+  "name": "Curilla Unleashed",
+  "label": "Voracious Resurgence 3-3",
+  "page": "The Voracious Resurgence Mission 3-3",
+  "order": 8311,
+  "about": "The Voracious Resurgence mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 11,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is Run, Excenmille, Run!.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

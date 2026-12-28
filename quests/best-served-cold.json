@@ -1,0 +1,30 @@
+{
+  "name": "Best Served Cold",
+  "label": "Voracious Resurgence 4-1",
+  "page": "The Voracious Resurgence Mission 4-1",
+  "order": 8314,
+  "about": "The Voracious Resurgence mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 14,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is Cornelia's Call to Action.",
+  "steps": [
+    {
+      "title": "Go to Bastok Mines",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Bastok Mines",
+      "text": "",
+      "zone": 234
+    }
+  ]
+}

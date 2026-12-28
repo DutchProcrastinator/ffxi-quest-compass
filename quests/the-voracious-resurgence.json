@@ -1,0 +1,30 @@
+{
+  "name": "The Voracious Resurgence",
+  "label": "Voracious Resurgence 1-1",
+  "page": "The Voracious Resurgence Mission 1-1",
+  "order": 8300,
+  "about": "The Voracious Resurgence mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 0,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is The Gloom Phantom's Approach.",
+  "steps": [
+    {
+      "title": "Go to Bastok Mines",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Bastok Mines",
+      "text": "",
+      "zone": 234
+    }
+  ]
+}

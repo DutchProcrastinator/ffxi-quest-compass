@@ -1,0 +1,30 @@
+{
+  "name": "Phantasmic Heroes",
+  "label": "Voracious Resurgence 9-2",
+  "page": "The Voracious Resurgence Mission 9-2",
+  "order": 8334,
+  "about": "The Voracious Resurgence mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 34,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is Skokkr Undrborn's Temptation.",
+  "steps": [
+    {
+      "title": "Go to Western Adoulin",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Western Adoulin",
+      "text": "",
+      "zone": 256
+    }
+  ]
+}

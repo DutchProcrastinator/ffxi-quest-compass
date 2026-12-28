@@ -1,0 +1,30 @@
+{
+  "name": "The Prime Weapons",
+  "label": "Voracious Resurgence 9-4",
+  "page": "The Voracious Resurgence Mission 9-4",
+  "order": 8336,
+  "about": "The Voracious Resurgence mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 36,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is To Movalpolos!.",
+  "steps": [
+    {
+      "title": "Go to Leafallia",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Leafallia",
+      "text": "",
+      "zone": 281
+    }
+  ]
+}
