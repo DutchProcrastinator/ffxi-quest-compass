@@ -505,9 +505,23 @@ class Guide:
         for name, title, short, _ in EXPANSIONS:
             story = [q for q in self.quests if self.expansion(q) == name and not other_nation(q, progress.get("quests", {}))]
             if story:
+                done = {q["id"] for q in story if self.completed(q, progress)}
+                required = self.required(story)
                 out.append({"id": name, "name": title, "short": short, "on": self.expansion(quest) == name,
-                            "done": sum(self.completed(q, progress) for q in story), "total": len(story)})
+                            "done": len(done), "total": len(story), "required": len(required), "met": len(done & required)})
         return out
+
+    def required(self, story):
+        """Ids of what finishes these quests and missions' story: the missions, and every quest they wait for.
+        Missions whose end the game never shows are left out: they could never count. Empty where there are no missions."""
+        ids = {q["id"] for q in story}
+        todo, out = [q for q in story if "mission" in q], set()
+        while todo:
+            quest = todo.pop()
+            if quest["id"] not in out:
+                out.add(quest["id"])
+                todo += [self.by_id[r] for r in quest.get("requires", []) if r in ids]
+        return {i for i in out if not self.by_id[i].get("open")}
 
     def following(self, quest, progress):
         """The next Rhapsodies mission to do, after one the player chose. None for the rest: there the story decides."""

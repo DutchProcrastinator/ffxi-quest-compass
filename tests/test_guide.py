@@ -845,6 +845,14 @@ class GuideTest(unittest.TestCase):
             self.assertEqual((way["name"], way["ask"], way["cost"]), ("On foot", None, "Free"))
         self.assertFalse(any(self.guide.ways.nodes[n][0] == 291 for n, edges in self.guide.ways.edges.items() if edges))       # no way back known
 
+    def test_required_for_completion(self):
+        """The missions and the quests they wait for, not the other quests or a mission whose end never shows."""
+        made = {"a": {"mission": 0, "requires": ["b"]}, "b": {"requires": ["c"]}, "c": {}, "side": {}, "fin": {"mission": 1, "open": True}}
+        guide_ = copy.copy(self.guide)
+        guide_.by_id = {i: q | {"id": i} for i, q in made.items()}
+        self.assertEqual(guide_.required(list(guide_.by_id.values())), {"a", "b", "c"})
+        self.assertEqual(guide_.required([guide_.by_id["c"], guide_.by_id["side"]]), set())
+
     def test_expansions(self):
         """Each expansion has its own next quest and its own list; without a choice the whole story counts."""
         guide_ = copy.copy(self.guide)

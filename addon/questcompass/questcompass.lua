@@ -3,13 +3,14 @@
 -- License: GPL-3.0-or-later.
 _addon.name = 'QuestCompass'
 _addon.author = 'quest-compass'
-_addon.version = '0.6'
+_addon.version = '0.7'
 _addon.commands = {'questcompass', 'qc'}
 
 local POSITION_DELAY, HEARTBEAT, PROGRESS_DELAY = 0.2, 2, 1
 local QUEST_LOG, DIALOG_CHOICE, STATUS_DATA, TELEPORTS = 0x056, 0x05B, 0x063, 6
 local MENU, MENU_UPDATE, CHARACTER = 0x034, 0x05C, 0x061
 local BELONGINGS_DELAY = 10
+local CURRENCIES = {[0x113] = 1, [0x118] = 2}                                          -- the game's two Currencies menus
 
 -- Teleporters that show what is open only in their menu, as zone:menu. The player opens it, the add-on reads along.
 local MENUS = {
@@ -32,6 +33,7 @@ local teleports = ''                -- which home points and survival guides are
 local unity                         -- in a Unity? nil when not known yet
 local menus, menus_of = {}, nil     -- zone:menu -> what it showed, as hex; and of which character
 local asked                         -- the arbiter's menu that is about to answer
+local money, money_of = {}, nil     -- Currencies menu -> {when seen, packet as hex}; and of which character
 local spells, gear = nil, {}
 local gil, bag                      -- gil, and {used, size} of the inventory
 local experience                    -- {job, EXP, EXP needed for the next level}
@@ -76,6 +78,32 @@ local function save_menu(key, value)
     for name, text in pairs(menus) do lines[#lines + 1] = name .. ' ' .. text .. '\n' end
     table.sort(lines)
     write('menus-' .. menus_of .. '.txt', table.concat(lines))
+end
+
+-- The game sends currencies only when their menu is opened, so what it showed is kept like the teleporter menus.
+local function load_money()
+    local player = windower.ffxi.get_player()
+    if not player or money_of == player.id then return player ~= nil end
+    money, money_of = {}, player.id
+    local file = io.open(folder .. 'currencies-' .. player.id .. '.txt', 'r')
+    if file then
+        for line in file:lines() do
+            local menu, at, packet = line:match('^([12]) (%d+) (%x+)')
+            if menu then money[tonumber(menu)] = {tonumber(at), packet} end
+        end
+        file:close()
+    end
+    return true
+end
+
+local function save_money(menu, packet)
+    if not load_money() then return end
+    money[menu] = {os.time(), packet}
+    local lines = {}
+    for number = 1, 2 do
+        if money[number] then lines[#lines + 1] = ('%d %d %s\n'):format(number, money[number][1], money[number][2]) end
+    end
+    write('currencies-' .. money_of .. '.txt', table.concat(lines))
 end
 
 -- An enchanted item holds its charges in byte 2 and the time of its next use in bytes 5 to 8.
@@ -169,6 +197,12 @@ local function progress()
     if experience and experience[1] == player.main_job_id then
         more = more .. (',"exp":[%d,%d]'):format(experience[2], experience[3])
     end
+    load_money()
+    local held = {}
+    for number = 1, 2 do
+        if money[number] then held[#held + 1] = ('"%d":[%d,"%s"]'):format(number, money[number][1], money[number][2]) end
+    end
+    if #held > 0 then more = more .. (',"currencies":{%s}'):format(table.concat(held, ',')) end
     if unity ~= nil then more = more .. ',"unity":' .. tostring(unity) end
 
     return ('{"character":%d,"key_items":[%s],"items":{%s},"quests":{%s},"events":[%s],"teleports":"%s","menus":{%s},"jobs":{%s},"gear":[%s]%s}'):format(
@@ -223,7 +257,8 @@ windower.register_event('incoming chunk', function(id, data)
     elseif id == STATUS_DATA then read_teleports(data)
     elseif id == MENU then read_menu(data)
     elseif id == MENU_UPDATE then read_menu_update(data)
-    elseif id == CHARACTER then read_character(data) end
+    elseif id == CHARACTER then read_character(data)
+    elseif CURRENCIES[id] then save_money(CURRENCIES[id], hex(data)) end
 end)
 
 -- The game answers a cutscene or menu when it ends. Automated answers come halfway.
@@ -240,6 +275,7 @@ windower.register_event('logout', function()
     quests, events, teleports, last_progress = {}, {}, '', nil
     unity, menus, menus_of, asked, spells, gear, warps, next_belongings = nil, {}, nil, nil, nil, {}, {}, 0
     gil, bag, experience = nil, nil, nil
+    money, money_of = {}, nil
 end)
 
 windower.register_event('prerender', function()

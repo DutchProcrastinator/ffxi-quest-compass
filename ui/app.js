@@ -342,8 +342,12 @@ function drawBar(v) {
     $("barmoonshort").textContent = `${short}${short.startsWith("Moon") ? "" : " "}${t.percent}%`;
     $("bartime").setAttribute("aria-label", `Vana'diel time ${v.clock}, ${t.day}, ${t.moon} ${t.percent}%. Show what is coming`);
     for (const name of ["job", "gil", "exp", "bag"]) $(`bar${name}`).textContent = v.stats[name];
-    $("barstory").textContent = story ? `${story.short} ${story.done}/${story.total}` : "";
-    $("barstory").title = story ? `${story.name}: ${story.done} of ${story.total} done` : "";
+    // Done of what finishes the story, then everything. Without missions there is nothing required.
+    const counts = story && (story.required ? [story.met, story.required, story.total] : [story.done, story.total]);
+    $("barstory").textContent = story ? `${story.short}: ${counts.join("/")}` : "";
+    $("barstory").title = !story ? "" : story.required
+      ? `${story.name}: ${story.met} of the ${story.required} needed to finish it are done. ${story.done} of all ${story.total} are done.`
+      : `${story.name}: ${story.done} of ${story.total} done`;
   });
 }
 
@@ -389,7 +393,7 @@ function drawSide() {
     }));
     if (focused) $("games").querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus();
   });
-  for (const name of ["ports", "tour", "settings"]) {
+  for (const name of ["ports", "tour", "currencies", "settings"]) {
     if (page === name) $(`go${name}`).setAttribute("aria-current", "page");
     else $(`go${name}`).removeAttribute("aria-current");
   }
@@ -527,6 +531,7 @@ window.openPage = name => {
   $("ports").hidden = page !== "ports";
   $("tour").hidden = page !== "tour";
   $("settings").hidden = page !== "settings";
+  $("currencies").hidden = page !== "currencies";
   document.querySelector("main").hidden = Boolean(page);
   if (page) $(`${page}back`).focus();
   else if (view) { jump(); zoom(view); }
@@ -536,6 +541,30 @@ window.showSettings = now => {
   $("notify").checked = now.notify;
   $("savemaps").checked = now.saveMaps;
 };
+// What the character has, as of the last time the game's menus were opened.
+let currencies = null;
+window.showCurrencies = list => { currencies = list; drawCurrencies(); };
+function drawCurrencies() {
+  if (!currencies) return;
+  $("currenciesseen").textContent = currencies.seen.map(m => `${m.menu}: ${m.at ? `seen ${m.at}` : "not seen yet"}`).join(" · ");
+  const all = $("currenciesall").checked;
+  const table = (name, rows) => {
+    const box = make("table"), body = make("tbody");
+    for (const [what, amount] of rows) {
+      const row = make("tr");
+      row.append(make("td", what), make("td", amount.toLocaleString("en")));
+      body.append(row);
+    }
+    box.append(make("caption", name), body);
+    return box;
+  };
+  const tables = currencies.gil === null ? [] : [table("Money", [["Gil", currencies.gil]])];
+  for (const g of currencies.groups) {
+    const rows = g.rows.filter(([, amount]) => all || amount);
+    if (rows.length) tables.push(table(g.name, rows));
+  }
+  $("currencieslist").replaceChildren(...tables);
+}
 window.showPorts = list => { ports = list; drawPorts(); };
 function drawPorts() {
   if (!ports) return;
@@ -716,7 +745,9 @@ $("menu").onkeydown = event => {
   const next = {ArrowDown: "nextElementSibling", ArrowUp: "previousElementSibling"}[event.key];
   if (next) { event.preventDefault(); document.activeElement[next]?.focus(); }
 };
-$("portsback").onclick = $("tourback").onclick = $("settingsback").onclick = () => send({page: ""});
+$("portsback").onclick = $("tourback").onclick = $("currenciesback").onclick = $("settingsback").onclick = () => send({page: ""});
+$("gocurrencies").onclick = () => send({page: "currencies"});
+$("currenciesall").onchange = drawCurrencies;
 $("goports").onclick = () => send({page: "ports"});
 $("gosettings").onclick = () => send({page: "settings"});
 $("wording").onchange = event => send({settings: {wording: event.target.value}});

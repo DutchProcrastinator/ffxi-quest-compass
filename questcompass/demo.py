@@ -1,6 +1,23 @@
 """A made-up trip through the quest, to try the window without the game."""
 import math
 
+from .currencies import TABLE
+
+# Made-up amounts for the currencies page.
+AMOUNTS = {"Conquest Points (Bastok)": 48210, "Beastman Seals": 37, "Guild Points (Cooking)": 12500, "Sparks of Eminence": 84300,
+           "Unity Accolades": 9120, "Cruor": 156000, "Fire Crystals": 240, "Bayld": 30500, "Escha Silt": 7800}
+
+
+def currencies():
+    """The two packets as the add-on would write them, seen on a made-up day."""
+    out = {}
+    for menu, rows in TABLE["menus"].items():
+        data = bytearray(max(at + size for at, size, *_ in rows))
+        for at, size, name, _ in rows:
+            data[at:at + size] = AMOUNTS.get(name, 0).to_bytes(size, "little")
+        out[menu] = [1700000000, data.hex()]
+    return out
+
 CURRENT, COMPLETED, BIT = "136", "200", "00" * 1 + "10" + "00" * 30
 NONE = "00" * 32
 DONE_BEFORE, DONE_AFTER = "80" + "00" * 31, "8010" + "00" * 30      # The Fighting Fourth; and this quest
@@ -25,7 +42,7 @@ def states(zones, speed=9):
     """Yield (position, progress) for each tick of the trip."""
     for zone, key_items, events, claw, completed, path in TRIP:
         _, scale, dx, dy, _ = zones[zone][0]
-        progress = {"character": 0, "key_items": key_items, "items": {"2521": claw} if claw else {}, "events": events, "teleports": PORTS, "jobs": {"1": 75, "13": 37}, "gil": 1234567, "bag": [61, 80], "exp": [39800, 44000], "warps": {"28540": 0},
+        progress = {"character": 0, "key_items": key_items, "items": {"2521": claw} if claw else {}, "events": events, "teleports": PORTS, "jobs": {"1": 75, "13": 37}, "gil": 1234567, "bag": [61, 80], "exp": [39800, 44000], "warps": {"28540": 0}, "currencies": currencies(),
                     "quests": {CURRENT: BIT if key_items or events else NONE, COMPLETED: DONE_AFTER if completed else DONE_BEFORE} | MISSIONS}
         for a, b in zip(path, path[1:]):
             count = max(1, int(math.dist(a, b) / speed))

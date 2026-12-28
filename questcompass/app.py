@@ -13,7 +13,7 @@ gi.require_version("Adw", "1")
 gi.require_version("WebKit", "6.0")
 from gi.repository import Adw, Gio, GLib, Gtk, WebKit   # noqa: E402
 
-from . import demo, setup   # noqa: E402
+from . import currencies, demo, setup   # noqa: E402
 from .gamemaps import ADDON_DATA, GAME, SUPERWARP, GameMaps, OfflineMaps, SavedMaps   # noqa: E402
 from .collect import DEFAULT   # noqa: E402
 from .guide import EXPANSIONS, Guide, last_seen, set_game_clock   # noqa: E402
@@ -73,7 +73,7 @@ class Window(Adw.ApplicationWindow):
         self.state = load(STATE)
         self.option, self.number, self.place, self.last = None, None, None, None
         self.floor = None, None     # zone, and which of its maps the player is on
-        self.page, self.page_shown = "", None       # "ports", "tour", "settings" or "" for the main page, and what it showed last
+        self.page, self.page_shown = "", None       # "ports", "tour", "currencies", "settings" or "" for the main page, and what it showed last
         self.tour_key, self.tour_plan, self.tour_to = None, None, None      # what the plan was made for; (rows, lost); its next stop
         self.destination = None     # (zone, spot or teleporter) of a route the player asked for
         self.peek = None            # index of a step the player is reading, not the current one
@@ -377,7 +377,7 @@ class Window(Adw.ApplicationWindow):
             save(STATE, self.state)
 
     def show_page(self, page):
-        self.page, self.page_shown = page if page in ("ports", "tour", "settings") else "", None
+        self.page, self.page_shown = page if page in ("ports", "tour", "currencies", "settings") else "", None
         if self.page == "tour" and self.maps and not self.tour()["on"]:
             self.tour_key = None        # from where the player is now
         if self.maps and self.ready:
@@ -554,6 +554,8 @@ class Window(Adw.ApplicationWindow):
                 listing = self.guide.tour_page(choice, missing, self.tour_plan, progress, marks) | {"anywhere": self.start(position) is None}
             elif self.page == "settings":
                 listing = self.settings()
+            elif self.page == "currencies":
+                listing = currencies.listing(progress)
             else:
                 listing = self.guide.ways.listing(progress, marks)
                 listing["read"] = bool(progress.get("teleports"))

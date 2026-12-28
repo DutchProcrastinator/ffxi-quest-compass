@@ -4,6 +4,7 @@
 - The checks in the game that are still open; old expansions wait for a server emulator.
 
 ## Immediate Next Steps
+40. Check the currencies in-game (the owner): type `//lua reload questcompass`, open Currencies and Currencies 2 under Status, and compare the amounts on the app's Currencies page. Does "seen" show the time you opened them? Are the amounts still there after logging out?
 2. Check the teleporter menus in-game (the owner): use the Runic Portal in Whitegate, ask a Campaign Arbiter for a teleport, and talk to your nation's outpost teleporter and a Unity teleporter: each list under My teleporters should fill in. Outposts are the least certain, they come only from the emulator. Not tested yet; the rest of this check was (2026-12-28).
 3. Test the missions and quests of expansions the owner already finished with a server emulator, later (task 31): they can't be played again. Does the app pick the right one, move on when it is finished, and do steps tick off? Set `checked` to true in a quest file, or remove it, once it was played.
 5. Use the owner's upscaled maps as the in-game maps. Waiting: the owner is still making them and will say when they are done. They stay out of this repository (game images).
@@ -27,15 +28,12 @@
     - Looked (2026-12-28): the local BG Wiki names no pages (its Home Point page lists the regions in the menu's order), and LandSandBoat only tells the game which places are unlocked; the game draws the menu itself. So it needs the owner: for each kind of teleporter, which regions are on which page, and whether a region with nothing unlocked still takes a place.
     - If the pages move with what is unlocked, don't show a fixed number.
     - Regions are under `regions` in `quests/travel.json`, made by `tools/build_travel.py`: add the pages there, not by hand. Check them in the game (the owner).
-26. Check the quest links with your own character (the owner): click a quest or mission named in a text; does the menu open it, and are the ✓ (completed) and ◆ (you are on it) marks right?
 28. For the teleports with "no known way". Leafallia #1 requires completion of Seekers of Adoulin Mission 4-3-5 (not included in the app yet). Outer Ra'Kaznar, Enigmatic Device should be able to be unlocked in Seekers of Adoulin Mission 4-3-2.
 29. Stubs for all quests and missions (asked by the owner): all imported with the game's data. Left: look at the sidebar with 12 entries, and check in the game that the nation, add-on, town and Crystal War logs are read right (the owner). Not known: how the game reports The Voracious Resurgence, and an add-on's finished story.
 35. Test the Zilart and Chains of Promathia steps with a server emulator, later (task 31): do they tick off, above all *Headstone Pilgrimage*, *The Road Forks* and *Three Paths*, where the order is free?
 30. Write our own steps for the stubs with `agy` (`docs/adding-quests.md`). Done: the Zilart and CoP missions (Claude), Rhapsodies and the Adoulin missions and 59 Adoulin quests (`agy`; not checked in the game, texts not read through). Left: 38 Adoulin quests (the `agy` run stopped at its quota; ask the owner before starting it again, see `HANDOFF.md`), and the other series.
 31. Test real-time with the server emulator (asked by the owner). Not started, nothing decided.
 32. Show dangerous enemies on the map, those above your level or NM (asked by the owner). Not started, nothing decided.
-38. Add a sidebar icon to track currencies (asked by the owner). Not started, nothing decided. Remember what the player had when the currencies can't be read (game not running, or not logged in), as the saved maps do.
-39. Bottom bar: show the quest and mission counter as Expansion: current/required for completion/total, instead of only current/total (asked by the owner). Not started, nothing decided.
 
 ## Active Bugs / Blockers
 - None known.
@@ -49,6 +47,9 @@ Only when nothing is left above: no open steps, tests in the game included, and 
   - AI-written code (checked 2026-12-27): no written rule found for or against it in their wiki page, repository or recent pull requests; their Discord was not checked. Byrth, who can merge there, merged fixes found with Gemini (Windower/Lua#2600); reviewers do question unproven claims ("did you use AI?", #2526). So say in the pull request that AI wrote it, test in the game first, and keep it small. Ask on their Discord before preparing it.
 
 ## Recently Completed
+- [2026-12-28] A Currencies page behind a coins icon in the sidebar (step 38, add-on 0.7). Looked at in demo mode at 420 and 1500 pixels. Not checked in the game.
+- [2026-12-28] The bottom bar counts as `WotG: done/required/total` (step 39).
+- [2026-12-28] The owner checked the quest links and their marks in the game: they work (step 26).
 - [2026-12-28] The owner checked the game's clock (step 22): the app's time matches the game's.
 - [2026-12-28] New README screenshots, with the sidebar and the bottom bar. In a narrow window 940 high the sidebar scrolls to reach Settings.
 - [2026-12-28] Names of quests and missions in the texts open them in the app, marked ✓ when completed and ◆ while you are on them (step 26). Looked at in demo mode at 1280 pixels. Not checked in the game.

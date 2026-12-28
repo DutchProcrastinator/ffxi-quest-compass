@@ -158,3 +158,6 @@ Copy `quests/better-part-of-valor.json`, or `quests/cait-sith.json` for a missio
 
 ## The bottom bar
 `stats` in `questcompass/guide.py`, `drawBar` in `ui/app.js`. The add-on sends `gil` and `bag` (used, size) every 10 seconds and `exp` (have, needed for the next level) from incoming packet 0x061: main job at byte 13, EXP at 17, needed at 19 (counted from 1). Not checked in the game, nor that the game sends it again after every EXP gain. `exp` is left out while its job is not the main job.
+
+## Currencies
+Incoming packets 0x113 (Currencies, 252 bytes) and 0x118 (Currencies 2, 160 bytes), sent when the menu is opened. The add-on writes them as hex to `progress.json` (`currencies`: menu number to [Unix time, packet]) and keeps them in `data/currencies-<character>.txt`. `questcompass/currencies.json` says where each amount stands; make it again with `tools/build_currencies.py FOLDER-OF-WINDOWER` after a Windower update. Not checked in the game, also not whether the game sends these packets at other times.

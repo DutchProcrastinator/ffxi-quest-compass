@@ -43,10 +43,14 @@ handlers['incoming chunk'](0x05C, update('\3'))
 handlers['outgoing chunk'](0x05B, ask(7)); handlers['incoming chunk'](0x05C, update('\4'))
 handlers['outgoing chunk'](0x05B, ask(50)); handlers['incoming chunk'](0x05C, update('\5')); handlers['incoming chunk'](0x05C, update('\6'))
 handlers['incoming chunk'](0x061, ('\0'):rep(12) .. '\3\99\4\49' .. '\16\39' .. '\32\78' .. ('\0'):rep(68) .. '\38' .. ('\0'):rep(20))
+local clock = os.time
+os.time = function() return 1700000000 end
+handlers['incoming chunk'](0x118, '\24\1\0\0\5\0\0\0')
+os.time = clock
 handlers.prerender()
 same(read('position.json'), '{"logged_in":true,"zone":87,"x":-80.00,"y":-125.30,"z":-4.00,"facing":1.500,"time":754}')
 same(read('progress.json'), '{"character":7,"key_items":[5,919],"items":{"2521":3},"quests":{"136":"0010' .. ('00'):rep(30) .. '"},"events":["88:3"],"teleports":"03' .. ('00'):rep(63)
-    .. '","menus":{"50:101":"01' .. ('00'):rep(31) .. '","87:458":"05' .. ('00'):rep(31) .. '"},"jobs":{"3":99,"4":49},"gear":[26177],"warps":{"28540":1009811400},"spells":[122],"gil":1234567,"bag":[2,80],"exp":[10000,20000],"unity":true}')
+    .. '","menus":{"50:101":"01' .. ('00'):rep(31) .. '","87:458":"05' .. ('00'):rep(31) .. '"},"jobs":{"3":99,"4":49},"gear":[26177],"warps":{"28540":1009811400},"spells":[122],"gil":1234567,"bag":[2,80],"exp":[10000,20000],"currencies":{"2":[1700000000,"1801000005000000"]},"unity":true}')
 logged_in = false; now = 110
 handlers.logout(); handlers.prerender()
 same(read('position.json'), '{"logged_in":false,"zone":87}')
@@ -54,4 +58,5 @@ same(read('position.json'), '{"logged_in":false,"zone":87}')
 logged_in = true; now = 120; handlers.prerender()
 assert(read('progress.json'):find('"87:458":"05', 1, true))
 assert(not read('progress.json'):find('unity', 1, true))
+assert(read('progress.json'):find('"currencies":{"2":[1700000000,', 1, true))
 print('add-on ok')
