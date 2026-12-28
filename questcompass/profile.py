@@ -30,8 +30,8 @@ def unescape(text):
 
 class Resources:
     """Windower's lists, read when first asked for."""
-    def __init__(self, drive_c):
-        self.folder, self.lists = Path(drive_c) / "Windower4/res", {}
+    def __init__(self, windower):
+        self.folder, self.lists = Path(windower) / "res", {}
 
     def __call__(self, name):
         if name not in self.lists:

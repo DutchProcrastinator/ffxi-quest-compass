@@ -16,3 +16,4 @@ __pycache__/
 !docs/screenshots/*.png
 addon/questcompass/data/
 dist/
+build/

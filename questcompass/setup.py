@@ -4,7 +4,7 @@ import os
 import re
 from pathlib import Path
 
-from .gamemaps import ADDON_DATA, GAME
+from .gamemaps import ADDON_DATA, GAME, WINDOWER
 
 ROOT = Path(__file__).resolve().parent.parent
 APP_ID = "io.github.quest_compass.QuestCompass"
@@ -46,15 +46,25 @@ def find_games(home):
     return list(found.values())
 
 
+def installed(config):
+    """(the game's folder, Windower's folder) as the config names them, or None. drive_c: a Wine prefix; else both, as on Windows."""
+    if config.get("drive_c"):
+        drive = Path(config["drive_c"])
+        return drive / GAME, drive / WINDOWER
+    if config.get("game") and config.get("windower"):
+        return Path(config["game"]), Path(config["windower"])
+    return None
+
+
 def version(text):
     found = re.search(rb"_addon\.version\s*=\s*'([\d.]+)'", text)
     return tuple(int(n) for n in found[1].split(b".") if n) if found else ()
 
 
-def install_addon(drive):
+def install_addon(windower):
     """Puts the app's add-on in Windower. Says "new", "updated", or None when it was there; a newer one is left alone."""
     ours = (ROOT / ADDON).read_bytes()
-    folder = (Path(drive) / ADDON_DATA).parent
+    folder = (Path(windower) / ADDON_DATA).parent
     target = folder / ADDON.name
     try:
         there = target.read_bytes()

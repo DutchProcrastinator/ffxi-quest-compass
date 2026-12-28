@@ -44,20 +44,22 @@ class Setup(unittest.TestCase):
 
     def test_installs_and_updates_addon(self):
         drive = self.game("drive_c")
+        windower = drive / "Windower4"
         ours = (setup.ROOT / setup.ADDON).read_bytes()
         self.assertTrue(setup.version(ours))
-        self.assertEqual(setup.install_addon(drive), "new")
+        self.assertEqual(setup.install_addon(windower), "new")
         self.assertEqual(self.addon(drive).read_bytes(), ours)
         self.assertTrue((self.addon(drive).parent / "data").is_dir())
-        self.assertIsNone(setup.install_addon(drive))
+        self.assertIsNone(setup.install_addon(windower))
         self.addon(drive).write_text("_addon.version = '0.1'")
-        self.assertEqual(setup.install_addon(drive), "updated")
+        self.assertEqual(setup.install_addon(windower), "updated")
         self.assertEqual(self.addon(drive).read_bytes(), ours)
         self.addon(drive).write_text("_addon.version = '99.10'")
-        self.assertIsNone(setup.install_addon(drive))
+        self.assertIsNone(setup.install_addon(windower))
         self.assertIn("99.10", self.addon(drive).read_text())
         self.assertEqual({p.name for p in self.addon(drive).parent.iterdir()}, {"data", "questcompass.lua"})
 
+    @unittest.skipIf(os.name == "nt", "the Linux app menu")
     def test_menu_entry(self):
         theme = self.home / "icons/hicolor"
         (theme / "scalable/apps").mkdir(parents=True)

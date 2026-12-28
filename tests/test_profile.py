@@ -24,7 +24,7 @@ class ProfileTest(unittest.TestCase):
         lists.mkdir(parents=True)
         for name, rows in LISTS.items():
             (lists / f"{name}.lua").write_text(f"return {{\n    {rows}\n}}\n", encoding="utf8")
-        self.res = profile.Resources(folder.name)
+        self.res = profile.Resources(Path(folder.name) / "Windower4")
 
     def test_profile(self):
         about = demo.about("profile") | {"skills": {"hand_to_hand": 5, "fishing": 42}}

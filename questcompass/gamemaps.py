@@ -14,9 +14,11 @@ from pathlib import Path
 from .floors import KEY, Floors, zone_file
 
 GAME = "Program Files (x86)/PlayOnline/SquareEnix/FINAL FANTASY XI"
-XIPIVOT = "Windower4/addons/XIPivot/data"
-ADDON_DATA = "Windower4/addons/questcompass/data"
-SUPERWARP = "Windower4/addons/superwarp/superwarp.lua"    # another add-on, not ours
+# Below Windower's folder. In a Wine prefix that is drive_c/WINDOWER, and the game is drive_c/GAME.
+WINDOWER = "Windower4"
+XIPIVOT = "addons/XIPivot/data"
+ADDON_DATA = "addons/questcompass/data"
+SUPERWARP = "addons/superwarp/superwarp.lua"    # another add-on, not ours
 IMAGE = re.compile(rb"m_(.{3})_(\d\d)\x28\0\0\0", re.S)
 # Two neighbouring entries, Bastok Markets [S] and North Gustaberg [S], mark the table.
 ANCHOR = re.compile(rb"\x57\0\0\x01\x01\x04.{8}\x58\0\0\x01\x01\x01", re.S)
@@ -159,11 +161,11 @@ class OfflineMaps:
 
 
 class GameMaps:
-    def __init__(self, drive_c, cache, saved=None):
+    def __init__(self, game, windower, cache, saved=None):
         """saved: the SavedMaps to keep maps in, or None to only use the cache."""
         self.saved, self.shown = saved, {}      # shown: (zone, map number) to the saved file, once checked against the game's
-        self.root = Path(drive_c)
-        self.game = self.root / GAME
+        self.windower = Path(windower)
+        self.game = Path(game)
         self.cache = Path(cache)
         dll = (self.game / "FFXiMain.dll").read_bytes()
         self.zones = find_map_table(dll)
@@ -205,15 +207,15 @@ class GameMaps:
         return table
 
     def _zone_names(self):
-        text = (self.root / "Windower4/res/zones.lua").read_text(encoding="utf8")
+        text = (self.windower / "res/zones.lua").read_text(encoding="utf8")
         found = re.findall(r'\{id=(\d+),en="((?:[^"\\]|\\.)*)"', text)
         return {int(number): name.replace("\\", "") for number, name in found}
 
     def overlays(self):
         """XIPivot's overlay folders, the winning one first."""
-        base = self.root / XIPIVOT
+        base = self.windower / XIPIVOT
         try:
-            names = ET.fromstring((base / "settings.xml").read_text().split("?>", 1)[-1]).findtext(".//overlays") or ""
+            names = ET.fromstring((base / "settings.xml").read_text(encoding="utf-8-sig", errors="replace").split("?>", 1)[-1]).findtext(".//overlays") or ""
         except (OSError, ET.ParseError):
             return []
         folders = (find_ignoring_case(base / "DATs", name.strip()) for name in names.split(",") if name.strip())

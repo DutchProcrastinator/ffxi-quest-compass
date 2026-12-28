@@ -109,7 +109,7 @@ class Import:
         self.pages = {}
         for page in pages(FOLDER):
             self.pages[page["title"].lower()] = page["wikitext"]
-        self.maps = gamemaps.GameMaps(drive_c, tempfile.mkdtemp()) if drive_c else None
+        self.maps = gamemaps.GameMaps(Path(drive_c) / gamemaps.GAME, Path(drive_c) / gamemaps.WINDOWER, tempfile.mkdtemp()) if drive_c else None
         self.zones = {key(name): number for number, name in server.zones.items()}
         # As the wiki writes them, for the title of a step that only knows its zone.
         self.names = {self.zones[key(m[1])]: m[1].strip() for text in self.pages.values() for m in LINK.finditer(text) if key(m[1]) in self.zones}

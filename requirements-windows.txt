@@ -1,0 +1,4 @@
+# What the Windows package is built from (tools/build_windows.py).
+pywebview==6.2.1
+pyinstaller==6.22.3
+pillow==13.0.0
