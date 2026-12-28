@@ -1,6 +1,7 @@
 """The fastest way to another zone, over zone lines and the teleporters this character has. No GUI code."""
 import heapq
 import json
+import re
 import math
 import time
 from itertools import count
@@ -22,8 +23,10 @@ ESCHA = {288, 289, 291}       # zones that Superwarp enters and leaves at their 
 ADOULIN = {256, 257}
 # Where Superwarp's name or number differs from travel.json's: warp runes named for the city they stand near,
 # and two home points of Ru'Aun Gardens that the emulator numbers the other way round.
-SUPERWARP = {"rune-209": "//sw wp Aht Urhgan Whitegate", "rune-210": "//sw wp Nashmau",
-             "home-60": "//sw hp Ru'Aun Gardens 2", "home-61": "//sw hp Ru'Aun Gardens 3"}
+SUPERWARP = {"rune-209": ("wp", "Aht Urhgan Whitegate", None), "rune-210": ("wp", "Nashmau", None),
+             "home-60": ("hp", "Ru'Aun Gardens", 2), "home-61": ("hp", "Ru'Aun Gardens", 3)}
+# The shortest part of each zone name that Superwarp knows it by, made by tools/build_superwarp.py.
+SHORT = json.loads(Path(__file__).with_name("superwarp.json").read_text(encoding="utf8"))
 KINDS = {
     "home": ("Home Points", "Home Point"), "guide": ("Survival Guides", "Survival Guide"),
     "spell": ("Teleport spells", ""), "maw": ("Cavernous Maws", "Cavernous Maw"),
@@ -76,33 +79,36 @@ CHECK = {
 def superwarp(kind, p, there, name):
     """The command of the Superwarp add-on for one leg of a trip, or None when it has none. there: the zone arrived in, name: its name."""
     if p and p.get("id") in SUPERWARP:
-        return SUPERWARP[p["id"]]
-    if kind == "home":
-        return f"//sw hp {name} {p['label'].lstrip('#')}"
-    if kind == "guide":
-        return f"//sw sg {name}"
-    if kind == "rune":
-        return f"//sw wp {name}"
-    if kind == "waypoint":
-        label = p["label"]
-        if label == "Enigmatic Device":
-            return f"//sw wp {name} ed"
-        if label == "Frontier Station":
-            return f"//sw wp {name} fs"
-        # In the city they are numbered in the menu's order, elsewhere they are numbered bivouacs.
-        number = int(p["id"].split("-")[1]) % 20 if there in ADOULIN else int(label.rsplit("#", 1)[1])
-        return f"//sw wp {name} {number}"
-    if kind == "runic":
-        return "//sw po return" if there == 50 else f"//sw po {p['label']}"
-    if kind == "campaign":
-        return f"//sw ca {name.removeprefix('The ')}"
-    if kind == "unity":
-        return f"//sw un {name}"
-    if kind == "maw":
-        return "//sw ca port"
-    if kind == "line" and p:        # a portal: only Escha and Reisenjima have named ones
-        return f"//sw ew {'enter' if there in ESCHA else 'exit'}"
-    return None
+        system, name, number = SUPERWARP[p["id"]]
+    elif kind == "home":
+        system, number = "hp", p["label"].lstrip("#")
+    elif kind == "guide":
+        system, number = "sg", None
+    elif kind == "rune":
+        system, number = "wp", None
+    elif kind == "waypoint":
+        system, label = "wp", p["label"]
+        if label in ("Enigmatic Device", "Frontier Station"):
+            number = "ed" if label == "Enigmatic Device" else "fs"
+        else:    # in the city they are numbered in the menu's order, elsewhere they are numbered bivouacs
+            number = int(p["id"].split("-")[1]) % 20 if there in ADOULIN else int(label.rsplit("#", 1)[1])
+    elif kind == "runic":
+        if there == 50:
+            return "//po return"
+        system, name, number = "po", p["label"], None
+    elif kind == "campaign":
+        system, name, number = "ca", name.removeprefix("The "), None
+    elif kind == "unity":
+        system, number = "un", None
+    elif kind == "maw":
+        return "//ca port"
+    elif kind == "line" and p:        # a portal: only Escha and Reisenjima have named ones
+        return f"//ew {'enter' if there in ESCHA else 'exit'}"
+    else:
+        return None
+    # Superwarp takes part of a name; a zone with one point needs no number.
+    short, one = SHORT[system].get(re.sub(r"[^a-z0-9\s]", "", name.lower()), (name, False))
+    return f"//{system} {short}" + ("" if number is None or one else f" {number}")
 
 
 class Travel:
