@@ -2,7 +2,7 @@
 Written 2026-12-28. How things work and what was found out: `docs/notes.md` (look up the part you need).
 
 ## Completed
-- Game clock (add-on 0.6, step 22), quest links with ✓/◆ (step 26), checker knows three server names, new README screenshots, installed copy updated. Tests passed; links looked at in demo mode; nothing of this checked in the game.
+- Game clock (add-on 0.6, step 22), quest links with ✓/◆ (step 26), checker knows three server names, new README screenshots, installed copy updated. Tests passed; links looked at in demo mode; of this only the clock's time was checked in the game (it matches).
 - The owner checked the bar at the bottom: it works (step 37).
 
 ## Current State
@@ -16,4 +16,4 @@ Written 2026-12-28. How things work and what was found out: `docs/notes.md` (loo
 - The stubs job (`/root/quest-compass-stubs/`) is finished and merged.
 
 ## Next Step
-The owner's in-game checks in `TASKS.md`: the game clock (22) and quest links (26). Step 23 waits for the owner to say which regions are on which menu page.
+The owner's in-game checks in `TASKS.md`: quest links (26). Step 23 waits for the owner to say which regions are on which menu page.

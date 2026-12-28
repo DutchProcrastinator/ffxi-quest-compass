@@ -23,7 +23,6 @@
     - Another window: `questcompass/app.py` uses GTK 4, libadwaita and WebKitGTK. Find out first whether these run on Windows; if not, show the same `ui/` page in another web view (such as WebView2). The other modules have no GUI code.
     - First start: `questcompass/setup.py` looks for the game in Wine and Lumoria folders and makes a Linux app menu entry. On Windows: find the game's and Windower's own folders, and make a Start menu entry.
     - A Windows package in the release (`.github/workflows/build.yml`, `tools/build_release.sh`), and a test on a real Windows PC with the game.
-22. Check the game's clock in-game (the owner): type `//lua reload questcompass` with the updated add-on; does the app's Vana'diel time match the game's (`//time` or the compass), also after a few minutes? Do the day and waits follow it?
 23. Also say on which page of the teleporter's menu the option is, for example: The Gustaberg Front is on page 2 (asked by the owner). The route now names only the region and the stop.
     - Looked (2026-12-28): the local BG Wiki names no pages (its Home Point page lists the regions in the menu's order), and LandSandBoat only tells the game which places are unlocked; the game draws the menu itself. So it needs the owner: for each kind of teleporter, which regions are on which page, and whether a region with nothing unlocked still takes a place.
     - If the pages move with what is unlocked, don't show a fixed number.
@@ -50,6 +49,7 @@ Only when nothing is left above: no open steps, tests in the game included, and 
   - AI-written code (checked 2026-12-27): no written rule found for or against it in their wiki page, repository or recent pull requests; their Discord was not checked. Byrth, who can merge there, merged fixes found with Gemini (Windower/Lua#2600); reviewers do question unproven claims ("did you use AI?", #2526). So say in the pull request that AI wrote it, test in the game first, and keep it small. Ask on their Discord before preparing it.
 
 ## Recently Completed
+- [2026-12-28] The owner checked the game's clock (step 22): the app's time matches the game's.
 - [2026-12-28] New README screenshots, with the sidebar and the bottom bar. In a narrow window 940 high the sidebar scrolls to reach Settings.
 - [2026-12-28] Names of quests and missions in the texts open them in the app, marked ✓ when completed and ◆ while you are on them (step 26). Looked at in demo mode at 1280 pixels. Not checked in the game.
 - [2026-12-28] The app follows the game's own clock while you play (add-on 0.6, step 22). Tested with made-up times, not in the game.
