@@ -1,0 +1,31 @@
+{
+  "name": "Smash! A Malevolent Menace",
+  "label": "Moogle Kupo d'Etat 14",
+  "page": "Kupo Mission 14",
+  "order": 8113,
+  "about": "A Moogle Kupo d'Etat mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 13,
+  "current": {
+    "log": 65535,
+    "series": "amk"
+  },
+  "requires": [
+    "a-challenge-you-could-be-a-winner"
+  ],
+  "finished": "Next is A Moogle Kupo d'Etat (Fin.).",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

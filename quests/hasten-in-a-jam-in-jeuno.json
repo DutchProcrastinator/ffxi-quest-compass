@@ -1,0 +1,32 @@
+{
+  "name": "Hasten! In a Jam in Jeuno?",
+  "label": "Moogle Kupo d'Etat 3",
+  "page": "Kupo Mission 3",
+  "order": 8102,
+  "about": "A Moogle Kupo d'Etat mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 2,
+  "current": {
+    "log": 65535,
+    "series": "amk"
+  },
+  "requires": [
+    "drenched-it-began-with-a-raindrop"
+  ],
+  "finished": "Next is Welcome! To My Decrepit Domicile.",
+  "steps": [
+    {
+      "title": "Go to Upper Jeuno",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Upper Jeuno",
+      "text": "",
+      "zone": 244
+    }
+  ]
+}

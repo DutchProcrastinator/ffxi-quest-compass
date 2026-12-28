@@ -1,0 +1,32 @@
+{
+  "name": "Those Who Lurk in Shadows (I)",
+  "label": "Crystalline Prophecy 5",
+  "page": "Crystalline Mission 5",
+  "order": 8004,
+  "about": "A Crystalline Prophecy mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 4,
+  "current": {
+    "log": 65535,
+    "series": "acp"
+  },
+  "requires": [
+    "gatherer-of-light-ii"
+  ],
+  "finished": "Next is Those Who Lurk in Shadows (II).",
+  "steps": [
+    {
+      "title": "Go to Fei'Yin",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Fei'Yin",
+      "text": "",
+      "zone": 204
+    }
+  ]
+}

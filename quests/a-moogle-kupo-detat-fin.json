@@ -1,0 +1,32 @@
+{
+  "name": "A Moogle Kupo d'Etat (Fin.)",
+  "label": "Moogle Kupo d'Etat 15",
+  "page": "Kupo Mission 15",
+  "order": 8114,
+  "about": "A Moogle Kupo d'Etat mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 14,
+  "current": {
+    "log": 65535,
+    "series": "amk"
+  },
+  "requires": [
+    "smash-a-malevolent-menace"
+  ],
+  "finished": "This was the last mission.",
+  "steps": [
+    {
+      "title": "Go to Lower Jeuno",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Lower Jeuno",
+      "text": "",
+      "zone": 245
+    }
+  ]
+}

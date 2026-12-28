@@ -1,0 +1,32 @@
+{
+  "name": "Relief! A Triumphant Return",
+  "label": "Moogle Kupo d'Etat 11",
+  "page": "Kupo Mission 11",
+  "order": 8110,
+  "about": "A Moogle Kupo d'Etat mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 10,
+  "current": {
+    "log": 65535,
+    "series": "amk"
+  },
+  "requires": [
+    "roar-a-cat-burglar-bares-her-fangs"
+  ],
+  "finished": "Next is Joy! Summoned to a Fabulous Fete.",
+  "steps": [
+    {
+      "title": "Go to Upper Jeuno",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Upper Jeuno",
+      "text": "",
+      "zone": 244
+    }
+  ]
+}

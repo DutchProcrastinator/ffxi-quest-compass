@@ -1,0 +1,31 @@
+{
+  "name": "Banishing the Echo",
+  "label": "Crystalline Prophecy 10",
+  "page": "Crystalline Mission 10",
+  "order": 8009,
+  "about": "A Crystalline Prophecy mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 9,
+  "current": {
+    "log": 65535,
+    "series": "acp"
+  },
+  "requires": [
+    "born-of-her-nightmares"
+  ],
+  "finished": "Next is Ode of Life Bestowing.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "That Which Curdles Blood",
+  "label": "Shantotto Ascension 3",
+  "page": "A Shantotto Ascension Mission 3",
+  "order": 8202,
+  "about": "A Shantotto Ascension mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 2,
+  "current": {
+    "log": 65535,
+    "series": "asa"
+  },
+  "requires": [
+    "burgeoning-dread"
+  ],
+  "finished": "Next is Sugar-coated Directive.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

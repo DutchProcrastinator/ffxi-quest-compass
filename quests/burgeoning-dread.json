@@ -1,0 +1,32 @@
+{
+  "name": "Burgeoning Dread",
+  "label": "Shantotto Ascension 2",
+  "page": "A Shantotto Ascension Mission 2",
+  "order": 8201,
+  "about": "A Shantotto Ascension mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 1,
+  "current": {
+    "log": 65535,
+    "series": "asa"
+  },
+  "requires": [
+    "a-shantotto-ascension"
+  ],
+  "finished": "Next is That Which Curdles Blood.",
+  "steps": [
+    {
+      "title": "Go to East Sarutabaruta",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to East Sarutabaruta",
+      "text": "",
+      "zone": 116
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Fountain of Trouble",
+  "label": "Shantotto Ascension 9",
+  "page": "A Shantotto Ascension Mission 9",
+  "order": 8208,
+  "about": "A Shantotto Ascension mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 8,
+  "current": {
+    "log": 65535,
+    "series": "asa"
+  },
+  "requires": [
+    "shantotto-in-chains"
+  ],
+  "finished": "Next is Battaru Royale.",
+  "steps": [
+    {
+      "title": "Go to Toraimarai Canal",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Toraimarai Canal",
+      "text": "",
+      "zone": 169
+    }
+  ]
+}

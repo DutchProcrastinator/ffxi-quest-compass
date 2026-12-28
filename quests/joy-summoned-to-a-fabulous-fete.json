@@ -1,0 +1,32 @@
+{
+  "name": "Joy! Summoned to a Fabulous Fete",
+  "label": "Moogle Kupo d'Etat 12",
+  "page": "Kupo Mission 12",
+  "order": 8111,
+  "about": "A Moogle Kupo d'Etat mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 11,
+  "current": {
+    "log": 65535,
+    "series": "amk"
+  },
+  "requires": [
+    "relief-a-triumphant-return"
+  ],
+  "finished": "Next is A Challenge! You Could Be a Winner.",
+  "steps": [
+    {
+      "title": "Go to Castle Zvahl Baileys",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Castle Zvahl Baileys",
+      "text": "",
+      "zone": 161
+    }
+  ]
+}

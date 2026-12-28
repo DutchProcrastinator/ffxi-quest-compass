@@ -1,0 +1,31 @@
+{
+  "name": "Rescue! A Moogle's Labor of Love",
+  "label": "Moogle Kupo d'Etat 9",
+  "page": "Kupo Mission 9",
+  "order": 8108,
+  "about": "A Moogle Kupo d'Etat mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 8,
+  "current": {
+    "log": 65535,
+    "series": "amk"
+  },
+  "requires": [
+    "lender-beware-read-the-fine-print"
+  ],
+  "finished": "Next is Roar! A Cat Burglar Bares Her Fangs.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

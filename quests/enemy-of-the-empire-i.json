@@ -1,0 +1,32 @@
+{
+  "name": "Enemy of the Empire (I)",
+  "label": "Shantotto Ascension 5",
+  "page": "A Shantotto Ascension Mission 5",
+  "order": 8204,
+  "about": "A Shantotto Ascension mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 4,
+  "current": {
+    "log": 65535,
+    "series": "asa"
+  },
+  "requires": [
+    "sugar-coated-directive"
+  ],
+  "finished": "Next is Enemy of the Empire (II).",
+  "steps": [
+    {
+      "title": "Go to Norg",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Norg",
+      "text": "",
+      "zone": 252
+    }
+  ]
+}

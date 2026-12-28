@@ -1,0 +1,30 @@
+{
+  "name": "A Crystalline Prophecy",
+  "label": "Crystalline Prophecy 1",
+  "page": "Crystalline Mission 1",
+  "order": 8000,
+  "about": "A Crystalline Prophecy mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 0,
+  "current": {
+    "log": 65535,
+    "series": "acp"
+  },
+  "requires": [],
+  "finished": "Next is The Echo Awakens.",
+  "steps": [
+    {
+      "title": "Go to Lower Jeuno",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Lower Jeuno",
+      "text": "",
+      "zone": 245
+    }
+  ]
+}

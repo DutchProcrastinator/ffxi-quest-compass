@@ -1,0 +1,31 @@
+{
+  "name": "Drenched! It Began with a Raindrop",
+  "label": "Moogle Kupo d'Etat 2",
+  "page": "Kupo Mission 2",
+  "order": 8101,
+  "about": "A Moogle Kupo d'Etat mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 1,
+  "current": {
+    "log": 65535,
+    "series": "amk"
+  },
+  "requires": [
+    "a-moogle-kupo-detat"
+  ],
+  "finished": "Next is Hasten! In a Jam in Jeuno?.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

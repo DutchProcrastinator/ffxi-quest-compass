@@ -1,0 +1,32 @@
+{
+  "name": "A Shantotto Ascension (Fin)",
+  "label": "Shantotto Ascension 15",
+  "page": "A Shantotto Ascension Mission 15",
+  "order": 8214,
+  "about": "A Shantotto Ascension mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 14,
+  "current": {
+    "log": 65535,
+    "series": "asa"
+  },
+  "requires": [
+    "an-uneasy-peace"
+  ],
+  "finished": "This was the last mission.",
+  "steps": [
+    {
+      "title": "Go to Lower Jeuno",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Lower Jeuno",
+      "text": "",
+      "zone": 245
+    }
+  ]
+}

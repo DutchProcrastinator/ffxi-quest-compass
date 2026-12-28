@@ -1,0 +1,32 @@
+{
+  "name": "Those Who Lurk in Shadows (III)",
+  "label": "Crystalline Prophecy 7",
+  "page": "Crystalline Mission 7",
+  "order": 8006,
+  "about": "A Crystalline Prophecy mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 6,
+  "current": {
+    "log": 65535,
+    "series": "acp"
+  },
+  "requires": [
+    "those-who-lurk-in-shadows-ii"
+  ],
+  "finished": "Next is Remember Me in Your Dreams.",
+  "steps": [
+    {
+      "title": "Go to Qu'Bia Arena",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Qu'Bia Arena",
+      "text": "",
+      "zone": 206
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Ode of Life Bestowing",
+  "label": "Crystalline Prophecy 11",
+  "page": "Crystalline Mission 11",
+  "order": 8010,
+  "about": "A Crystalline Prophecy mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 10,
+  "current": {
+    "log": 65535,
+    "series": "acp"
+  },
+  "requires": [
+    "banishing-the-echo"
+  ],
+  "finished": "Next is A Crystalline Prophecy (Fin.).",
+  "steps": [
+    {
+      "title": "Go to Stellar Fulcrum",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Stellar Fulcrum",
+      "text": "",
+      "zone": 179
+    }
+  ]
+}

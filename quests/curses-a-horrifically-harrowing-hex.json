@@ -1,0 +1,32 @@
+{
+  "name": "Curses! A Horrifically Harrowing Hex",
+  "label": "Moogle Kupo d'Etat 5",
+  "page": "Kupo Mission 5",
+  "order": 8104,
+  "about": "A Moogle Kupo d'Etat mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 4,
+  "current": {
+    "log": 65535,
+    "series": "amk"
+  },
+  "requires": [
+    "welcome-to-my-decrepit-domicile"
+  ],
+  "finished": "Next is An Errand! The Professor's Price.",
+  "steps": [
+    {
+      "title": "Go to Windurst Walls",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Windurst Walls",
+      "text": "",
+      "zone": 239
+    }
+  ]
+}

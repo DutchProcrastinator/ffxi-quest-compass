@@ -1,0 +1,32 @@
+{
+  "name": "Welcome! To My Decrepit Domicile",
+  "label": "Moogle Kupo d'Etat 4",
+  "page": "Kupo Mission 4",
+  "order": 8103,
+  "about": "A Moogle Kupo d'Etat mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 3,
+  "current": {
+    "log": 65535,
+    "series": "amk"
+  },
+  "requires": [
+    "hasten-in-a-jam-in-jeuno"
+  ],
+  "finished": "Next is Curses! A Horrifically Harrowing Hex.",
+  "steps": [
+    {
+      "title": "Go to Gusgen Mines",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Gusgen Mines",
+      "text": "",
+      "zone": 196
+    }
+  ]
+}

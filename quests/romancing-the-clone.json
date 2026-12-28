@@ -1,0 +1,32 @@
+{
+  "name": "Romancing the Clone",
+  "label": "Shantotto Ascension 11",
+  "page": "A Shantotto Ascension Mission 11",
+  "order": 8210,
+  "about": "A Shantotto Ascension mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 10,
+  "current": {
+    "log": 65535,
+    "series": "asa"
+  },
+  "requires": [
+    "battaru-royale"
+  ],
+  "finished": "Next is Sisters in Arms.",
+  "steps": [
+    {
+      "title": "Go to Lower Jeuno",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Lower Jeuno",
+      "text": "",
+      "zone": 245
+    }
+  ]
+}

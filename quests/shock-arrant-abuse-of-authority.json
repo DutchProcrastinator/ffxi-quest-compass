@@ -1,0 +1,31 @@
+{
+  "name": "Shock! Arrant Abuse of Authority",
+  "label": "Moogle Kupo d'Etat 7",
+  "page": "Kupo Mission 7",
+  "order": 8106,
+  "about": "A Moogle Kupo d'Etat mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 6,
+  "current": {
+    "log": 65535,
+    "series": "amk"
+  },
+  "requires": [
+    "an-errand-the-professors-price"
+  ],
+  "finished": "Next is Lender Beware! Read the Fine Print.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

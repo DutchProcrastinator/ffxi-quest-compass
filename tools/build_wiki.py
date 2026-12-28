@@ -142,7 +142,7 @@ LOCAL = {
 }
 ICONS = {"zone map", "ki", "itemicon", "icon", "verification", "sound", "magic", "ja", "hp", "detonation", "fragmentation", "lightsc",      # pictures, and notes to the wiki's writers
          "gdrop", "cdrop", "physical", "rdrop", "clear", "udrop", "aug", "ex", "disambiguation", "question", "reflist", "pagename", "int:show", "int:hide",
-         "fire", "ice", "wind", "earth", "lightning", "water", "light", "dark"}
+         "fire", "ice", "wind", "earth", "lightning", "thunder", "water", "light", "dark"}
 SKIP = re.compile(r"plot details", re.I)     # sections that tell the story
 
 
@@ -195,7 +195,7 @@ def wiki_clean(text):
             return "|"
         if name == "information needed":
             return "(information needed)"
-        if name in ("true sight", "true sound"):
+        if name in ("true sight", "true sound", "sight", "links", "slashing", "ranged", "piercing", "blunt"):
             return name.title()
         if name in ICONS or name.startswith(":"):       # {{:Page}} shows another page's box
             return ""
@@ -235,6 +235,9 @@ def wiki_lines(given, unwrap=False):
     if re.search(r"\[\[(?:File|Image):", body, re.I) or "<gallery" in given:
         left_out.append("pictures")
     body = re.sub(r"\[\[(?:File|Image):(?:[^\[\]]|\[\[[^\[\]]*\]\])*\]\]", "", body, flags=re.I)       # captions have links of their own
+    # Maps drawn with templates over several lines: nothing in them is text.
+    while (new := re.sub(r"\{\{Map(?: Overlay)?\s*\n\|[^{}]*\}\}", "", body)) != body:
+        body, left_out = new, [*left_out, "maps"] if "maps" not in left_out else left_out
     for line in re.sub(r"<br\s*/?>", "\n", body).splitlines():
         if heading := re.match(r"(=+)\s*(.*?)\s*=+\s*$", line):
             level, words = len(heading[1]), wiki_clean(heading[2])

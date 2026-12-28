@@ -1,0 +1,31 @@
+{
+  "name": "Gatherer of Light (II)",
+  "label": "Crystalline Prophecy 4",
+  "page": "Crystalline Mission 4",
+  "order": 8003,
+  "about": "A Crystalline Prophecy mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 3,
+  "current": {
+    "log": 65535,
+    "series": "acp"
+  },
+  "requires": [
+    "gatherer-of-light-i"
+  ],
+  "finished": "Next is Those Who Lurk in Shadows (I).",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "An Errand! The Professor's Price",
+  "label": "Moogle Kupo d'Etat 6",
+  "page": "Kupo Mission 6",
+  "order": 8105,
+  "about": "A Moogle Kupo d'Etat mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 5,
+  "current": {
+    "log": 65535,
+    "series": "amk"
+  },
+  "requires": [
+    "curses-a-horrifically-harrowing-hex"
+  ],
+  "finished": "Next is Shock! Arrant Abuse of Authority.",
+  "steps": [
+    {
+      "title": "Go to Outer Horutoto Ruins",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Outer Horutoto Ruins",
+      "text": "",
+      "zone": 194
+    }
+  ]
+}

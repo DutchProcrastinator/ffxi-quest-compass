@@ -1,0 +1,32 @@
+{
+  "name": "An Uneasy Peace",
+  "label": "Shantotto Ascension 14",
+  "page": "A Shantotto Ascension Mission 14",
+  "order": 8213,
+  "about": "A Shantotto Ascension mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 13,
+  "current": {
+    "log": 65535,
+    "series": "asa"
+  },
+  "requires": [
+    "project-shantottofication"
+  ],
+  "finished": "Next is A Shantotto Ascension (Fin).",
+  "steps": [
+    {
+      "title": "Go to Windurst Walls",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Windurst Walls",
+      "text": "",
+      "zone": 239
+    }
+  ]
+}

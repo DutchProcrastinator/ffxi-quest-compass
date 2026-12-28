@@ -28,8 +28,12 @@ MISSIONS = {
     "toau": ("TOAU", "Category:Aht Urhgan Missions", "Aht Urhgan Mission {}", "Aht Urhgan", 3000, {"log": 128, "series": "toau"}),
     "rov": ("ROV", "Category:Rhapsodies of Vanadiel Missions", "Rhapsodies of Vanadiel Mission {}", "Rhapsodies", 72, {"log": 65535}),
     "soa": ("SOA", "Category:Seekers of Adoulin Missions", "Seekers of Adoulin Mission {}", "Adoulin", 1000, {"log": 65535, "series": "soa"}),
+    "acp": ("ACP", "Category:Crystalline Missions", "Crystalline Mission {}", "Crystalline Prophecy", 8000, {"log": 65535, "series": "acp"}),
+    "amk": ("AMK", "Category:A Moogle Kupo d'Etat Missions", "Kupo Mission {}", "Moogle Kupo d'Etat", 8100, {"log": 65535, "series": "amk"}),
+    "asa": ("ASA", "Category:A Shantotto Ascension Missions", "A Shantotto Ascension Mission {}", "Shantotto Ascension", 8200, {"log": 65535, "series": "asa"}),
 }
-ABOUT = {"zilart": "Rise of the Zilart mission.", "cop": "Chains of Promathia mission.", "toau": "Treasures of Aht Urhgan mission.", "rov": "Rhapsodies of Vana'diel mission.", "soa": "Seekers of Adoulin mission."}
+ABOUT = {"zilart": "Rise of the Zilart mission.", "cop": "Chains of Promathia mission.", "toau": "Treasures of Aht Urhgan mission.", "rov": "Rhapsodies of Vana'diel mission.", "soa": "Seekers of Adoulin mission.",
+         "acp": "A Crystalline Prophecy mission.", "amk": "A Moogle Kupo d'Etat mission.", "asa": "A Shantotto Ascension mission."}
 # series: (server's quest log, order of the first quest, the logs of current and completed quests, label)
 QUEST_LOGS = {
     "adoulin": ("ADOULIN", 2000, 240, 248, "Adoulin quest"),

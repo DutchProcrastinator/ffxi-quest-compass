@@ -1,0 +1,29 @@
+{
+  "name": "A Moogle Kupo d'Etat",
+  "label": "Moogle Kupo d'Etat 1",
+  "page": "Kupo Mission 1",
+  "order": 8100,
+  "about": "A Moogle Kupo d'Etat mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 0,
+  "current": {
+    "log": 65535,
+    "series": "amk"
+  },
+  "requires": [],
+  "finished": "Next is Drenched! It Began with a Raindrop.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

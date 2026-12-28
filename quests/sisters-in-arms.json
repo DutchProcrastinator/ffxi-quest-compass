@@ -1,0 +1,32 @@
+{
+  "name": "Sisters in Arms",
+  "label": "Shantotto Ascension 12",
+  "page": "A Shantotto Ascension Mission 12",
+  "order": 8211,
+  "about": "A Shantotto Ascension mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 11,
+  "current": {
+    "log": 65535,
+    "series": "asa"
+  },
+  "requires": [
+    "romancing-the-clone"
+  ],
+  "finished": "Next is Project: Shantottofication.",
+  "steps": [
+    {
+      "title": "Go to Sacrificial Chamber",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Sacrificial Chamber",
+      "text": "",
+      "zone": 163
+    }
+  ]
+}

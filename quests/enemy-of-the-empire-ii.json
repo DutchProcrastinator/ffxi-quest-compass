@@ -1,0 +1,32 @@
+{
+  "name": "Enemy of the Empire (II)",
+  "label": "Shantotto Ascension 6",
+  "page": "A Shantotto Ascension Mission 6",
+  "order": 8205,
+  "about": "A Shantotto Ascension mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 5,
+  "current": {
+    "log": 65535,
+    "series": "asa"
+  },
+  "requires": [
+    "enemy-of-the-empire-i"
+  ],
+  "finished": "Next is Sugar-coated Subterfuge.",
+  "steps": [
+    {
+      "title": "Go to Gustav Tunnel",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Gustav Tunnel",
+      "text": "",
+      "zone": 212
+    }
+  ]
+}

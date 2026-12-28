@@ -1,0 +1,32 @@
+{
+  "name": "Roar! A Cat Burglar Bares Her Fangs",
+  "label": "Moogle Kupo d'Etat 10",
+  "page": "Kupo Mission 10",
+  "order": 8109,
+  "about": "A Moogle Kupo d'Etat mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 9,
+  "current": {
+    "log": 65535,
+    "series": "amk"
+  },
+  "requires": [
+    "rescue-a-moogles-labor-of-love"
+  ],
+  "finished": "Next is Relief! A Triumphant Return.",
+  "steps": [
+    {
+      "title": "Go to Chamber of Oracles",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Chamber of Oracles",
+      "text": "",
+      "zone": 168
+    }
+  ]
+}

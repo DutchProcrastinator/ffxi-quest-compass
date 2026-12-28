@@ -1,0 +1,32 @@
+{
+  "name": "A Challenge! You Could Be a Winner",
+  "label": "Moogle Kupo d'Etat 13",
+  "page": "Kupo Mission 13",
+  "order": 8112,
+  "about": "A Moogle Kupo d'Etat mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 12,
+  "current": {
+    "log": 65535,
+    "series": "amk"
+  },
+  "requires": [
+    "joy-summoned-to-a-fabulous-fete"
+  ],
+  "finished": "Next is Smash! A Malevolent Menace.",
+  "steps": [
+    {
+      "title": "Go to Castle Zvahl Baileys",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Castle Zvahl Baileys",
+      "text": "",
+      "zone": 161
+    }
+  ]
+}

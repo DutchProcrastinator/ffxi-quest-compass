@@ -142,13 +142,20 @@ SERIES = {"toau": (128, 20, 0, 1),          # Treasures of Aht Urhgan
           65535: (65535, 28, 108, 1),       # Rhapsodies of Vana'diel
           "soa": (65535, 24, 110, 2),       # Seekers of Adoulin
           "zilart": (65535, 8, 0, 1),       # Rise of the Zilart
-          "cop": (65535, 12, 0, 1)}         # Chains of Promathia
+          "cop": (65535, 12, 0, 1),         # Chains of Promathia
+          "acp": (65535, 20, 0, 1),         # the three add-ons share a number, four bits each (NIBBLES)
+          "amk": (65535, 20, 0, 1),
+          "asa": (65535, 20, 0, 1)}
+NIBBLES = {"acp": 0, "amk": 4, "asa": 8}    # where their four bits start
 
 # The expansions in the sidebar, in order of release: id, name, short name, and the series and quest logs that belong to it.
 EXPANSIONS = [("zilart", "Rise of the Zilart", "RoZ", ("zilart",)),
               ("cop", "Chains of Promathia", "CoP", ("cop",)),
               ("toau", "Treasures of Aht Urhgan", "ToAU", ("toau", 128)),
               ("wotg", "Wings of the Goddess", "WotG", ("wotg", 136)),
+              ("acp", "A Crystalline Prophecy", "ACP", ("acp",)),
+              ("amk", "A Moogle Kupo d'Etat", "AMK", ("amk",)),
+              ("asa", "A Shantotto Ascension", "ASA", ("asa",)),
               ("abyssea", "Abyssea", "Aby", (224,)),
               ("soa", "Seekers of Adoulin", "SoA", ("soa", 240)),
               ("rov", "Rhapsodies of Vana'diel", "RoV", (65535,))]
@@ -166,7 +173,12 @@ def current_mission(quests, series):
     """Number of the current mission of this series, or None while unknown."""
     log, at, more, times = SERIES[series]
     flags = quests.get(str(log))
-    return None if flags is None else (int.from_bytes(bytes.fromhex(flags)[at:at + 4], "little") - more) // times
+    if flags is None:
+        return None
+    value = int.from_bytes(bytes.fromhex(flags)[at:at + 4], "little")
+    if series in NIBBLES:
+        value = value >> NIBBLES[series] & 15
+    return (value - more) // times
 
 
 def crossing(a, b, c, d):
@@ -335,6 +347,8 @@ class Guide:
             series = [q for q in self.quests if "mission" in q and series_of(q) == name]
             for quest, later in itertools.zip_longest(series, series[1:]):
                 quest["next"] = later["mission"] if later else quest["mission"] + 1
+                # An add-on's last mission stays current after the story, so its end is never seen.
+                quest["open"] = later is None and name in NIBBLES
         # Missions with a page of their own name are left out: "Sin" or "Banished" would link ordinary words.
         self.links = links([*names.values(), *(q["name"] for q in self.quests if "page" not in q)])
         self.routes = self.destinations(places["sources"])
@@ -411,10 +425,11 @@ class Guide:
         return next(i for i, _, _, logs in EXPANSIONS if series_of(quest) in logs)
 
     def current(self, progress, expansion=None):
-        """The first quest or mission that is still to do, in the whole story or one expansion; the last one when all are done."""
+        """The first quest or mission that is still to do, in the whole story or one expansion; the last one when all are done.
+        The whole story passes over those whose end the game never shows ("open"): they would hold up everything after them."""
         known = {}
         story = [q for q in self.quests if expansion in (None, self.expansion(q))] or self.quests
-        return next((q for q in story if not self.passed(q, progress, known)), story[-1])
+        return next((q for q in story if not (expansion is None and q.get("open")) and not self.passed(q, progress, known)), story[-1])
 
     def expansions(self, quest, progress):
         """For the sidebar: how far the player is in each expansion, and which one this quest is from."""
