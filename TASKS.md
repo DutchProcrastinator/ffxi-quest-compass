@@ -30,6 +30,7 @@
 31. Test real-time with the server emulator (asked by the owner). Not started, nothing decided.
 32. Check the dangers on the map in-game (the owner): do the marks match where the monsters are, and are there too many in any zone?
 33. Check add-on 0.10 in-game (the owner): after `//lua reload questcompass` the app keeps showing your quests, with a banner until you change zones. Do steps with "you no longer have the item" stay unticked while zoning?
+34. Warn when a ring's buff runs out or expires (for example XP or CP), with a warning on top of the quest app to notify you (asked by the owner). Not started, nothing decided.
 
 40. Check the Windows version beside the game (someone with Windows; the owner can't): does it find the game and Windower, does the add-on load and does the window follow, do the maps show (also with XIPivot), does a new-day notification arrive with the app closed, and is the window's size and place kept?
 
