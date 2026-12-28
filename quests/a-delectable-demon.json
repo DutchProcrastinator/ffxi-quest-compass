@@ -1,0 +1,35 @@
+{
+  "name": "A Delectable Demon",
+  "label": "Abyssea quest",
+  "order": 5004,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 144,
+    "bit": 173
+  },
+  "completed": {
+    "log": 208,
+    "bit": 173
+  },
+  "requires": [
+    "dawn-of-death"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Cavernous Maw",
+      "note": "Cavernous Maw, I-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Cavernous Maw",
+      "text": "",
+      "zone": 103,
+      "spot": "cavernous-maw"
+    }
+  ]
+}

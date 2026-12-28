@@ -1,0 +1,35 @@
+{
+  "name": "The Wyrm God",
+  "label": "Abyssea quest",
+  "order": 5186,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 144,
+    "bit": 184
+  },
+  "completed": {
+    "log": 208,
+    "bit": 184
+  },
+  "requires": [
+    "beneath-a-blood-red-sky"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Transcendental Radiance",
+      "note": "Transcendental Radiance, F-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Transcendental Radiance",
+      "text": "",
+      "zone": 126,
+      "spot": "transcendental-radiance"
+    }
+  ]
+}

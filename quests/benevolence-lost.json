@@ -1,0 +1,34 @@
+{
+  "name": "Benevolence Lost",
+  "label": "Abyssea quest",
+  "order": 5032,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 144,
+    "bit": 58
+  },
+  "completed": {
+    "log": 208,
+    "bit": 58
+  },
+  "requires": [
+    "voices-from-beyond"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Abyssea - Grauberg",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Abyssea - Grauberg",
+      "text": "",
+      "zone": 254
+    }
+  ]
+}

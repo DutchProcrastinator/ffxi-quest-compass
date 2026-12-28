@@ -1,0 +1,32 @@
+{
+  "name": "Addled Mind, Undying Dreams",
+  "label": "Abyssea quest",
+  "order": 5021,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 144,
+    "bit": 16
+  },
+  "completed": {
+    "log": 208,
+    "bit": 16
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Abyssea - Konschtat",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Abyssea - Konschtat",
+      "text": "",
+      "zone": 15
+    }
+  ]
+}

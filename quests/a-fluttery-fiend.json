@@ -1,0 +1,35 @@
+{
+  "name": "A Fluttery Fiend",
+  "label": "Abyssea quest",
+  "order": 5005,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 144,
+    "bit": 174
+  },
+  "completed": {
+    "log": 208,
+    "bit": 174
+  },
+  "requires": [
+    "dawn-of-death"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Cavernous Maw",
+      "note": "Cavernous Maw, F-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Cavernous Maw",
+      "text": "",
+      "zone": 118,
+      "spot": "cavernous-maw"
+    }
+  ]
+}

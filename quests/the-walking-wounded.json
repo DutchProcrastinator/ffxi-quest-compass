@@ -1,0 +1,34 @@
+{
+  "name": "The Walking Wounded",
+  "label": "Abyssea quest",
+  "order": 5160,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 144,
+    "bit": 14
+  },
+  "completed": {
+    "log": 208,
+    "bit": 14
+  },
+  "requires": [
+    "full-of-himself-alchemist"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Rashid",
+      "note": "Rashid, F-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Rashid",
+      "text": "",
+      "zone": 15
+    }
+  ]
+}

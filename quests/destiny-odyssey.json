@@ -1,0 +1,34 @@
+{
+  "name": "Destiny Odyssey",
+  "label": "Abyssea quest",
+  "order": 5057,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 144,
+    "bit": 50
+  },
+  "completed": {
+    "log": 208,
+    "bit": 50
+  },
+  "requires": [
+    "i-dream-of-flowers"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Abyssea - Misareaux",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Abyssea - Misareaux",
+      "text": "",
+      "zone": 216
+    }
+  ]
+}

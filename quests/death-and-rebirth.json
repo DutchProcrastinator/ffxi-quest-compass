@@ -1,0 +1,35 @@
+{
+  "name": "Death and Rebirth",
+  "label": "Abyssea quest",
+  "order": 5183,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 144,
+    "bit": 181
+  },
+  "completed": {
+    "log": 208,
+    "bit": 181
+  },
+  "requires": [
+    "a-sea-dogs-summons"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Joachim",
+      "note": "Joachim, H-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Joachim",
+      "text": "",
+      "zone": 246,
+      "spot": "joachim"
+    }
+  ]
+}

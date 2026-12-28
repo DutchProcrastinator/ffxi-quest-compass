@@ -1,0 +1,32 @@
+{
+  "name": "Smoke over The Coast",
+  "label": "Abyssea quest",
+  "order": 5150,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 144,
+    "bit": 53
+  },
+  "completed": {
+    "log": 208,
+    "bit": 53
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Abyssea - Misareaux",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Abyssea - Misareaux",
+      "text": "",
+      "zone": 216
+    }
+  ]
+}

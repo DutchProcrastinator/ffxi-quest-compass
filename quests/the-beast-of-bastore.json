@@ -1,0 +1,35 @@
+{
+  "name": "The Beast of Bastore",
+  "label": "Abyssea quest",
+  "order": 5154,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 144,
+    "bit": 172
+  },
+  "completed": {
+    "log": 208,
+    "bit": 172
+  },
+  "requires": [
+    "dawn-of-death"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Cavernous Maw",
+      "note": "Cavernous Maw, J-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Cavernous Maw",
+      "text": "",
+      "zone": 104,
+      "spot": "cavernous-maw"
+    }
+  ]
+}

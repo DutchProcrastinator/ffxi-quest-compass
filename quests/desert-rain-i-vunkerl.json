@@ -1,0 +1,32 @@
+{
+  "name": "Desert Rain I (Vunkerl)",
+  "label": "Abyssea quest",
+  "order": 5052,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 144,
+    "bit": 132
+  },
+  "completed": {
+    "log": 208,
+    "bit": 132
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Abyssea - Vunkerl",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Abyssea - Vunkerl",
+      "text": "",
+      "zone": 217
+    }
+  ]
+}

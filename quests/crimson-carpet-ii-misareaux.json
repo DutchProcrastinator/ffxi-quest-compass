@@ -1,0 +1,32 @@
+{
+  "name": "Crimson Carpet II (Misareaux)",
+  "label": "Abyssea quest",
+  "order": 5048,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 144,
+    "bit": 140
+  },
+  "completed": {
+    "log": 208,
+    "bit": 140
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Abyssea - Misareaux",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Abyssea - Misareaux",
+      "text": "",
+      "zone": 216
+    }
+  ]
+}

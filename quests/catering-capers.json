@@ -1,0 +1,32 @@
+{
+  "name": "Catering Capers",
+  "label": "Abyssea quest",
+  "order": 5038,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 144,
+    "bit": 0
+  },
+  "completed": {
+    "log": 208,
+    "bit": 0
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Abyssea - La Theine",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Abyssea - La Theine",
+      "text": "",
+      "zone": 132
+    }
+  ]
+}

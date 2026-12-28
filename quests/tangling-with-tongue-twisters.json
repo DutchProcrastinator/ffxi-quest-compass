@@ -1,0 +1,34 @@
+{
+  "name": "Tangling with Tongue-twisters",
+  "label": "Abyssea quest",
+  "order": 5152,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 144,
+    "bit": 29
+  },
+  "completed": {
+    "log": 208,
+    "bit": 29
+  },
+  "requires": [
+    "cleansing-the-canyon"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Abyssea - Tahrongi",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Abyssea - Tahrongi",
+      "text": "",
+      "zone": 45
+    }
+  ]
+}

@@ -32,6 +32,8 @@ ABOUT = {"toau": "Treasures of Aht Urhgan mission.", "rov": "Rhapsodies of Vana'
 QUEST_LOGS = {
     "adoulin": ("ADOULIN", 2000, 240, 248, "Adoulin quest"),
     "ahturhgan": ("AHT_URHGAN", 4000, 128, 192, "Aht Urhgan quest"),
+    # 144 and 208 are not checked: they follow Aht Urhgan (128, 192) and Crystal War (136, 200) by 8 per log.
+    "abyssea": ("ABYSSEA", 5000, 144, 208, "Abyssea quest"),
 }
 AHT_URHGAN = re.compile(r"\[\[Category:(?:Aht Urhgan|Aht Urhgan Whitegate|Al Zahbi|Nashmau) Quests\]\]")
 LINK = re.compile(r"\[\[:?([^\]|{}]+)(?:(?:\||\{\{!\}\})([^\]]*))?\]\]")
@@ -219,6 +221,10 @@ class Import:
         """Names of the quests BG Wiki lists for this log. Adoulin has one list, Aht Urhgan has categories on the pages."""
         if series == "adoulin":
             return [field(row, "Name") for row in re.findall(r"\{\{Quest List Row(.*?)\n\}\}", self.page("Category:Adoulin Quests"), re.S)]
+        if series == "abyssea":
+            # The category lists the quests, and the zones' and storyline's own pages, which are not quests.
+            return sorted({m[1].strip() for m in LINK.finditer(self.page("Category:Abyssea Quests"))
+                           if not m[1].startswith(("Category:", "Image:", "File:", "Abyssea", "Fame#")) and not m[1].startswith(":")})
         found = {p["title"] for p in pages(FOLDER) if not p["title"].startswith("Category:") and AHT_URHGAN.search(p["wikitext"])}
         # Some pages lack their category; the three zones' lists name them.
         have = {key(name) for name in found}

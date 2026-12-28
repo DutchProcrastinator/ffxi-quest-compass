@@ -61,7 +61,8 @@ SERIES = {"toau": (128, 20, 0, 1),          # Treasures of Aht Urhgan
 EXPANSIONS = [("toau", "Treasures of Aht Urhgan", "ToAU", ("toau", 128)),
               ("wotg", "Wings of the Goddess", "WotG", ("wotg", 136)),
               ("rov", "Rhapsodies of Vana'diel", "RoV", (65535,)),
-              ("soa", "Seekers of Adoulin", "SoA", ("soa", 240))]
+              ("soa", "Seekers of Adoulin", "SoA", ("soa", 240)),
+              ("abyssea", "Abyssea", "Aby", (144,))]    # log 144 not checked in the game, see tools/import_wiki.py
 
 
 def series_of(quest):

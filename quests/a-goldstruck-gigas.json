@@ -1,0 +1,32 @@
+{
+  "name": "A Goldstruck Gigas",
+  "label": "Abyssea quest",
+  "order": 5006,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 144,
+    "bit": 163
+  },
+  "completed": {
+    "log": 208,
+    "bit": 163
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Cavernous Maw",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Cavernous Maw",
+      "text": "",
+      "zone": 102
+    }
+  ]
+}

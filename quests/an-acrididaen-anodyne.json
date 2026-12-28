@@ -1,0 +1,34 @@
+{
+  "name": "An Acrididaen Anodyne",
+  "label": "Abyssea quest",
+  "order": 5023,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 144,
+    "bit": 45
+  },
+  "completed": {
+    "log": 208,
+    "bit": 45
+  },
+  "requires": [
+    "something-in-the-air"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Abyssea - Attohwa",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Abyssea - Attohwa",
+      "text": "",
+      "zone": 215
+    }
+  ]
+}

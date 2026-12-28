@@ -1,0 +1,35 @@
+{
+  "name": "Tenuous Existence",
+  "label": "Abyssea quest",
+  "order": 5180,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 144,
+    "bit": 170
+  },
+  "completed": {
+    "log": 208,
+    "bit": 170
+  },
+  "requires": [
+    "heart-of-madness"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Joachim",
+      "note": "Joachim, H-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Joachim",
+      "text": "",
+      "zone": 246,
+      "spot": "joachim"
+    }
+  ]
+}

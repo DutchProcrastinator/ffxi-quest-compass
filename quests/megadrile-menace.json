@@ -1,0 +1,33 @@
+{
+  "name": "Megadrile Menace",
+  "label": "Abyssea quest",
+  "order": 5127,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 144,
+    "bit": 165
+  },
+  "completed": {
+    "log": 208,
+    "bit": 165
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Cavernous Maw",
+      "note": "Cavernous Maw, H-12.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Cavernous Maw",
+      "text": "",
+      "zone": 117,
+      "spot": "cavernous-maw"
+    }
+  ]
+}

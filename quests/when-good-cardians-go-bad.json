@@ -1,0 +1,34 @@
+{
+  "name": "When Good Cardians Go Bad",
+  "label": "Abyssea quest",
+  "order": 5175,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 144,
+    "bit": 28
+  },
+  "completed": {
+    "log": 208,
+    "bit": 28
+  },
+  "requires": [
+    "his-box-his-beloved"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Abyssea - Tahrongi",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Abyssea - Tahrongi",
+      "text": "",
+      "zone": 45
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Sisters in Crime",
+  "label": "Abyssea quest",
+  "order": 5146,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 144,
+    "bit": 27
+  },
+  "completed": {
+    "log": 208,
+    "bit": 27
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Abyssea - Tahrongi",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Abyssea - Tahrongi",
+      "text": "",
+      "zone": 45
+    }
+  ]
+}

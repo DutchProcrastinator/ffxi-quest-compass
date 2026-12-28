@@ -1,0 +1,34 @@
+{
+  "name": "Imperial Espionage II",
+  "label": "Abyssea quest",
+  "order": 5119,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 144,
+    "bit": 71
+  },
+  "completed": {
+    "log": 208,
+    "bit": 71
+  },
+  "requires": [
+    "imperial-espionage"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Abyssea - Uleguerand",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Abyssea - Uleguerand",
+      "text": "",
+      "zone": 253
+    }
+  ]
+}

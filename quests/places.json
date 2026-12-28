@@ -72,7 +72,8 @@
       "maw": {"world": [366.9, -228.9, 9.2], "label": "Cavernous Maw, K-9"},
       "bulwark-gate": {"world": [-447.2, 342.4, -1.8], "label": "Bulwark Gate, E-6"}}},
     "104": {"spots": {
-      "earth": {"world": [-510.5, 289.3, 7.6], "label": "Humus-rich Earth, E-6"}}},
+      "earth": {"world": [-510.5, 289.3, 7.6], "label": "Humus-rich Earth, E-6"},
+      "cavernous-maw": {"world": [246.3, 5.7, -0.7], "label": "Cavernous Maw, J-8"}}},
     "105": {"spots": {
       "maw": {"world": [-45.1, 436.9, 0.1], "label": "Cavernous Maw, H-5"},
       "gravestone": {"world": [149.7, -395.1, -5.1], "label": "Weathered Gravestone, I-10"}}},
@@ -180,15 +181,18 @@
       "dimensional-portal": {"world": [420.0, -140.0, 19.1], "label": "Dimensional Portal, K-9"}}},
     "108": {"spots": {
       "shattered-telepoint": {"world": [140.0, 220.0, 19.1], "label": "Shattered Telepoint, I-7"},
-      "dimensional-portal": {"world": [220.0, 140.0, 19.1], "label": "Dimensional Portal, I-7"}}},
+      "dimensional-portal": {"world": [220.0, 140.0, 19.1], "label": "Dimensional Portal, I-7"},
+      "cavernous-maw": {"world": [96.3, -580.0, -69.1], "label": "Cavernous Maw, I-12"}}},
     "117": {"spots": {
       "shattered-telepoint": {"world": [180.0, 260.0, 35.2], "label": "Shattered Telepoint, I-6"},
-      "dimensional-portal": {"world": [260.0, 340.0, 35.2], "label": "Dimensional Portal, J-6"}}},
+      "dimensional-portal": {"world": [260.0, 340.0, 35.2], "label": "Dimensional Portal, J-6"},
+      "cavernous-maw": {"world": [-28.6, -685.8, 46.1], "label": "Cavernous Maw, H-12"}}},
     "123": {"spots": {
       "qm11": {"world": [-409.6, -380.6, 17.4], "label": "???, F-11"}}},
     "126": {"spots": {
       "confluence": {"world": [-204.5, 75.3, -20.0], "label": "Undulating Confluence, G-8"},
-      "delkfutt": {"world": [-289.9, 320.0, -26.7], "label": "To Lower Delkfutt's Tower, F-6"}}},
+      "delkfutt": {"world": [-289.9, 320.0, -26.7], "label": "To Lower Delkfutt's Tower, F-6"},
+      "transcendental-radiance": {"world": [-259.4, 220.5, -21.6], "label": "Transcendental Radiance, F-7"}}},
     "159": {"spots": {
       "granite-door": {"world": [340.0, 331.7, -1.9], "label": "Granite Door, J-6", "map": 2}}},
     "176": {"spots": {
@@ -210,7 +214,8 @@
     "243": {"spots": {
       "mystic-retriever": {"world": [2.8, 31.0, 2.0], "label": "Mystic Retriever, H-7"}}},
     "246": {"spots": {
-      "mystic-retriever": {"world": [-143.8, -6.4, -1.0], "label": "Mystic Retriever, F-8"}}},
+      "mystic-retriever": {"world": [-143.8, -6.4, -1.0], "label": "Mystic Retriever, F-8"},
+      "joachim": {"world": [-52.8, -10.0, 0.0], "label": "Joachim, H-8"}}},
     "248": {"spots": {
       "home-point": {"world": [36.1, 34.6, -10.7], "label": "Home Point #1, I-8"},
       "naillina": {"world": [-66.8, -0.8, -11.3], "label": "Naillina, F-9"},
@@ -341,7 +346,15 @@
       "kakkaroon": {"world": [13.2, -25.3, 0.0], "label": "Kakkaroon, H-8"},
       "halshaob": {"world": [28.5, -85.2, -6.0], "label": "Halshaob, H-10"},
       "totoroon": {"world": [-13.5, -24.8, 0.0], "label": "Totoroon, G-8"},
-      "tsetseroon": {"world": [-13.0, 69.0, -6.0], "label": "Tsetseroon, G-6"}}}
+      "tsetseroon": {"world": [-13.0, 69.0, -6.0], "label": "Tsetseroon, G-6"}}},
+    "103": {"spots": {
+      "cavernous-maw": {"world": [369.0, -119.9, -0.4], "label": "Cavernous Maw, I-9"}}},
+    "107": {"spots": {
+      "cavernous-maw": {"world": [340.0, -680.0, -0.5], "label": "Cavernous Maw, J-10"}}},
+    "112": {"spots": {
+      "cavernous-maw": {"world": [270.0, -70.0, -9.0], "label": "Cavernous Maw, H-8"}}},
+    "118": {"spots": {
+      "cavernous-maw": {"world": [-344.4, 52.6, -24.9], "label": "Cavernous Maw, F-7"}}}
   },
   "sources": {"Gnole Claw": [[82, "decrepit-gnole"], [82, "lobison"], [137, "fusty-gnole"], [83, "gnole"]]},
   "avoid": [[91, 83]],

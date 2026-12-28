@@ -1,0 +1,35 @@
+{
+  "name": "Heart of Madness",
+  "label": "Abyssea quest",
+  "order": 5179,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 144,
+    "bit": 169
+  },
+  "completed": {
+    "log": 208,
+    "bit": 169
+  },
+  "requires": [
+    "an-officer-and-a-pirate"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Joachim",
+      "note": "Joachim, H-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Joachim",
+      "text": "",
+      "zone": 246,
+      "spot": "joachim"
+    }
+  ]
+}

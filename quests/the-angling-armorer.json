@@ -1,0 +1,32 @@
+{
+  "name": "The Angling Armorer",
+  "label": "Abyssea quest",
+  "order": 5153,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 144,
+    "bit": 6
+  },
+  "completed": {
+    "log": 208,
+    "bit": 6
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Abyssea - La Theine",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Abyssea - La Theine",
+      "text": "",
+      "zone": 132
+    }
+  ]
+}

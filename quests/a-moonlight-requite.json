@@ -1,0 +1,34 @@
+{
+  "name": "A Moonlight Requite",
+  "label": "Abyssea quest",
+  "order": 5188,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 144,
+    "bit": 186
+  },
+  "completed": {
+    "log": 208,
+    "bit": 186
+  },
+  "requires": [
+    "meanwhile-back-on-abyssea"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Abyssea - Empyreal Paradox",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Abyssea - Empyreal Paradox",
+      "text": "",
+      "zone": 255
+    }
+  ]
+}

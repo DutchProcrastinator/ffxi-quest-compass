@@ -1,0 +1,33 @@
+{
+  "name": "To Paste a Peiste",
+  "label": "Abyssea quest",
+  "order": 5162,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 144,
+    "bit": 164
+  },
+  "completed": {
+    "log": 208,
+    "bit": 164
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Cavernous Maw",
+      "note": "Cavernous Maw, I-12.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Cavernous Maw",
+      "text": "",
+      "zone": 108,
+      "spot": "cavernous-maw"
+    }
+  ]
+}

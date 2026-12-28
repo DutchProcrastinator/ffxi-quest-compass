@@ -1,0 +1,34 @@
+{
+  "name": "Beneath a Blood-red Sky",
+  "label": "Abyssea quest",
+  "order": 5185,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 144,
+    "bit": 183
+  },
+  "completed": {
+    "log": 208,
+    "bit": 183
+  },
+  "requires": [
+    "emissaries-of-god"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Qufim Island",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Qufim Island",
+      "text": "",
+      "zone": 126
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "A Beaked Blusterer",
+  "label": "Abyssea quest",
+  "order": 5003,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 144,
+    "bit": 176
+  },
+  "completed": {
+    "log": 208,
+    "bit": 176
+  },
+  "requires": [
+    "dawn-of-death"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Cavernous Maw",
+      "note": "Cavernous Maw, J-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Cavernous Maw",
+      "text": "",
+      "zone": 107,
+      "spot": "cavernous-maw"
+    }
+  ]
+}
