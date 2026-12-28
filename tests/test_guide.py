@@ -118,11 +118,11 @@ class GuideTest(unittest.TestCase):
 
     def test_reading_a_step_keeps_the_progress(self):
         state = progress()
-        view = self.guide.view({"zone": 87}, state, peek=4)
+        view = self.guide.view({}, state, quest=VALOR, peek=4)
         self.assertEqual((view["current"], view["peek"], view["head"]), (2, 4, self.quest["steps"][4]["head"]))
         self.assertTrue(view["steps"][4]["read"])
         for peek in (2, 99, None):
-            self.assertIsNone(self.guide.view({"zone": 87}, state, peek=peek)["peek"])
+            self.assertIsNone(self.guide.view({"zone": 87}, state, quest=VALOR, peek=peek)["peek"])
 
     def test_timers(self):
         start = guide.DAY_ZERO      # the first day of year 886
