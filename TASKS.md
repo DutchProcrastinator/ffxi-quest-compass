@@ -51,8 +51,6 @@
 30. Write our own steps for the stubs with `agy` (`docs/adding-quests.md`), Rhapsodies first. Done: the Zilart and CoP missions (Claude), the 36 Rhapsodies and 81 Adoulin missions (not checked in the game, texts not read through). The run for the rest is stopped, see `HANDOFF.md`.
 31. Test real-time with the server emulator (asked by the owner). Not started, nothing decided.
 32. Show dangerous enemies on the map, those above your level or NM (asked by the owner). Not started, nothing decided.
-33. Click any step in a quest or mission to read it ahead, or go back a few steps (asked by the owner). Not started, nothing decided.
-34. Clicking the time shows more info, such as the day, moon phase and so on, like https://vana-portal.com/timers (asked by the owner). Not started, nothing decided.
 36. A bar at the bottom of the window with character stats (gil, level, progress). The time, day and moon phase can go there too, with other useful info (asked by the owner). Not started, nothing decided.
 
 ## Active Bugs / Blockers
@@ -67,6 +65,7 @@ Only when nothing is left above: no open steps, tests in the game included, and 
   - AI-written code (checked 2026-12-27): no written rule found for or against it in their wiki page, repository or recent pull requests; their Discord was not checked. Byrth, who can merge there, merged fixes found with Gemini (Windower/Lua#2600); reviewers do question unproven claims ("did you use AI?", #2526). So say in the pull request that AI wrote it, test in the game first, and keep it small. Ask on their Discord before preparing it.
 
 ## Recently Completed
+- [2026-12-28] A click on a step reads it, with Continue from here to go on from it; a click on the time shows the day, date, moon, coming days and resets (tasks 33 and 34). Looked at in demo mode at 420 and 1500 pixels. Check in-game (the owner): do the day and moon match the game's `/clock`?
 - [2026-12-28] A desktop notification when the new day the current step waits for starts, also with the app closed (task 24). A test notification was sent through the timer; not seen with a real wait. Check in-game (the owner): finish a quest with a wait after it, close the app, and see if the notification comes within 58 minutes.
 - [2026-12-28] A passed wait shows "A new day has dawned" instead of the warning (task 34). Check in-game (the owner): finish a quest with a wait after it, wait 58 minutes, also with the app closed.
 - [2026-12-28] Abyssea quests, and Rise of the Zilart and Chains of Promathia missions, as stubs, in the sidebar. Looked at in demo mode. Not checked in the game.
