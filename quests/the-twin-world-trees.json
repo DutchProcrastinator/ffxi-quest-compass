@@ -3,31 +3,16 @@
   "label": "Adoulin 2-3",
   "page": "Seekers of Adoulin Mission 2-3",
   "order": 1014,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Check in near the Peacekeepers' Coalition in Eastern Adoulin.",
   "checked": false,
-  "stub": true,
   "mission": 17,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "in-the-presence-of-royalty"
-  ],
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["in-the-presence-of-royalty"],
   "finished": "Next is Honor and Audacity.",
   "steps": [
-    {
-      "title": "Go to Oscairn",
-      "note": "Oscairn, G-7.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Oscairn",
-      "text": "",
-      "zone": 257,
-      "spot": "oscairn"
-    }
+    {"title": "Approach Oscairn", "note": "Eastern Adoulin, G-7. Cutscene after waiting a game day.",
+     "done": [{"completed": true}], "wait": {"day": "game", "after": "in-the-presence-of-royalty"},
+     "zone": 257, "spot": "oscairn",
+     "head": "Approach Oscairn", "text": "Wait until the next game day after finishing In the Presence of Royalty. Then walk up to Oscairn at G-7 in Eastern Adoulin, just northeast of the Peacekeepers' Coalition entrance, for a cutscene that finishes the mission."}
   ]
 }

@@ -3,31 +3,16 @@
   "label": "Adoulin 4-3-8",
   "page": "Seekers of Adoulin Mission 4-3-8",
   "order": 1075,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Return to Adoulin Castle to report back after the ritual.",
   "checked": false,
-  "stub": true,
   "mission": 91,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "rosulatias-promise"
-  ],
-  "finished": "Next is The Light of Dawn Comes from the East.",
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["rosulatias-promise"],
+  "finished": "You receive your chosen necklace and the title Radiance of Daybreak. Next is The Light of Dawn Comes from the East.",
   "steps": [
-    {
-      "title": "Go to Ploh Trishbahk",
-      "note": "Ploh Trishbahk, K-9.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Ploh Trishbahk",
-      "text": "",
-      "zone": 257,
-      "spot": "ploh-trishbahk"
-    }
+    {"title": "Talk to Ploh Trishbahk", "note": "Eastern Adoulin, K-9. Cutscene and reward necklace.",
+     "done": [{"completed": true}],
+     "zone": 257, "spot": "ploh-trishbahk",
+     "head": "Talk to Ploh Trishbahk at the Adoulin Castle gates", "text": "Leave at least one free inventory slot before talking to her. During the cutscene, choose one of three necklaces: Adoulin's Refuge, Arciela's Grace, or Ygnas's Resolve. You must pick a necklace to progress, and if you do not take one right away, talk to her again to choose it. Your choice here does not limit which +1 necklace you can pick later."}
   ]
 }

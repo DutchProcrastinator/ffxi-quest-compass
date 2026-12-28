@@ -3,29 +3,16 @@
   "label": "Adoulin 4-1-2",
   "page": "Seekers of Adoulin Mission 4-1-2",
   "order": 1058,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Deliver crafting materials for the Couriers' Coalition to the waterfront warehouse.",
   "checked": false,
-  "stub": true,
   "mission": 73,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "melvien-de-malecroix-mission"
-  ],
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["melvien-de-malecroix-mission"],
   "finished": "Next is Done and Delivered.",
   "steps": [
-    {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
-    }
+    {"title": "Trade to Port Storage", "note": "Port Storage, J-3. Trade the requested item.",
+     "done": [{"completed": true}],
+     "zone": 256, "spot": "port-storage",
+     "head": "Trade the requested materials to Port Storage", "text": "Bring the material Guilberien asked for in the previous cutscene to Port Storage (J-3) in Western Adoulin. Depending on your bond with Arciela, it is one of: 5 Eft Skin, 4 Manticore Hair, 1 Buffalo Horn, 1 Manticore Leather, or 1 Buffalo Leather. Check the Port Storage door if you forgot which one you need. Trade the requested item to the door for a cutscene that completes the mission."}
   ]
 }

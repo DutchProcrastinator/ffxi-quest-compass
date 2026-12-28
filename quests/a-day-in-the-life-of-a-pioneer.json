@@ -3,31 +3,16 @@
   "label": "Adoulin 4-1-5",
   "page": "Seekers of Adoulin Mission 4-1-5",
   "order": 1061,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Check in with Levil at the Pioneers' Coalition.",
   "checked": false,
-  "stub": true,
   "mission": 76,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "ministerial-whispers"
-  ],
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["ministerial-whispers"],
   "finished": "Next is Lighting the Way.",
   "steps": [
-    {
-      "title": "Go to Levil",
-      "note": "Levil, E-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Levil",
-      "text": "",
-      "zone": 256,
-      "spot": "levil"
-    }
+    {"title": "Talk to Levil", "note": "Western Adoulin (E-8), Pioneers' Coalition. Cutscene.",
+     "done": [{"completed": true}], "wait": {"day": "game", "zone": true, "after": "ministerial-whispers"},
+     "zone": 256, "spot": "levil",
+     "head": "Talk to Levil at the Pioneers' Coalition", "text": "Change zones and wait for the next Vana'diel day after finishing Ministerial Whispers. Talk to Levil inside the Pioneers' Coalition at E-8 in Western Adoulin for a cutscene. Choose \"What happened after that?\" to continue and finish the mission."}
   ]
 }

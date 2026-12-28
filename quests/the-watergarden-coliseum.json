@@ -3,31 +3,16 @@
   "label": "Adoulin 2-4-1",
   "page": "Seekers of Adoulin Mission 2-4-1",
   "order": 1016,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Visit the coliseum in Rala Waterways.",
   "checked": false,
-  "stub": true,
   "mission": 19,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "honor-and-audacity"
-  ],
-  "finished": "Next is Friction and Fissures.",
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["honor-and-audacity"],
+  "finished": "Next is Friction and Fissures, after the next game day.",
   "steps": [
-    {
-      "title": "Go to Yeggha Dolashi",
-      "note": "Yeggha Dolashi, M-6.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Yeggha Dolashi",
-      "text": "",
-      "zone": 258,
-      "spot": "yeggha-dolashi"
-    }
+    {"title": "Talk to Yeggha Dolashi", "note": "Rala Waterways, M-6. Cutscene ends the mission.",
+     "done": [{"completed": true}],
+     "zone": 258, "spot": "yeggha-dolashi",
+     "head": "Talk to Yeggha Dolashi in Rala Waterways", "text": "Enter Rala Waterways from Eastern Adoulin at F-7, which is the closest entrance. Go to the room in the center of M-6 and talk to Yeggha Dolashi for a cutscene. The cutscene finishes the mission."}
   ]
 }

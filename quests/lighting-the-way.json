@@ -3,31 +3,16 @@
   "label": "Adoulin 4-2",
   "page": "Seekers of Adoulin Mission 4-2",
   "order": 1062,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Find a path up Mount Kamihr through Kamihr Drifts.",
   "checked": false,
-  "stub": true,
   "mission": 77,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "a-day-in-the-life-of-a-pioneer"
-  ],
-  "finished": "Next is Sajj'aka.",
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["a-day-in-the-life-of-a-pioneer"],
+  "finished": "You receive the title Knower of Untruths. Next is Sajj'aka.",
   "steps": [
-    {
-      "title": "Go to Alpine Trail",
-      "note": "Alpine Trail, H-5.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Alpine Trail",
-      "text": "",
-      "zone": 267,
-      "spot": "alpine-trail"
-    }
+    {"title": "Examine the Alpine Trail", "note": "Kamihr Drifts, H-5. Cutscene on Mount Kamihr.",
+     "done": [{"completed": true}],
+     "zone": 267, "spot": "alpine-trail",
+     "head": "Examine the Alpine Trail in Kamihr Drifts", "text": "Check the Alpine Trail at H-5, at the northern middle edge of Kamihr Drifts, and choose to proceed for a cutscene on Mount Kamihr. From Frontier Bivouac #3, take the northern tunnel and follow the left wall north; the Home Point is also nearby. You are returned to Kamihr Drifts afterward and the mission finishes. Avoid using FastCS here, as it disconnects you from the server."}
   ]
 }

@@ -3,31 +3,16 @@
   "label": "Adoulin 1-5",
   "page": "Seekers of Adoulin Mission 1-5",
   "order": 1004,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Register with the Pioneers' Coalition in Western Adoulin.",
   "checked": false,
-  "stub": true,
   "mission": 6,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "heartwings-and-the-kindhearted"
-  ],
-  "finished": "Next is Life on the Frontier.",
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["heartwings-and-the-kindhearted"],
+  "finished": "You received the Pioneer's Badge, Map of Adoulin and 1000 Bayld. Next is Life on the Frontier.",
   "steps": [
-    {
-      "title": "Go to Brenton",
-      "note": "Brenton, E-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Brenton",
-      "text": "",
-      "zone": 256,
-      "spot": "brenton"
-    }
+    {"title": "Talk to Brenton", "note": "Western Adoulin, E-8 (Pioneers' Coalition). Cutscene; finishes the mission.",
+     "done": [{"completed": true}],
+     "zone": 256, "spot": "brenton",
+     "head": "Talk to Brenton at the Pioneers' Coalition", "text": "Go to the Pioneers' Coalition in Western Adoulin at E-8 and talk to Brenton for a cutscene. You receive the Pioneer's Badge, Map of Adoulin and 1000 Bayld, and this finishes the mission. Afterwards, talk to a Task Delegator so you start gaining imprimaturs."}
   ]
 }

@@ -3,31 +3,32 @@
   "label": "Adoulin 3-1-2",
   "page": "Seekers of Adoulin Mission 3-1-2",
   "order": 1029,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Gather four items in Adoulin to help break the curse.",
   "checked": false,
-  "stub": true,
   "mission": 39,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "the-merciless-one"
-  ],
-  "finished": "Next is The Purgation.",
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["the-merciless-one"],
+  "finished": "You received the Weather vane wings. Next is The Purgation.",
   "steps": [
-    {
-      "title": "Go to Ploh Trishbahk",
-      "note": "Ploh Trishbahk, K-9.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Ploh Trishbahk",
-      "text": "",
-      "zone": 257,
-      "spot": "ploh-trishbahk"
-    }
+    {"title": "Talk to Ploh Trishbahk", "note": "Eastern Adoulin, K-9; list of items.",
+     "done": [{"event": "257:1519"}],
+     "zone": 257, "spot": "ploh-trishbahk",
+     "head": "Talk to Ploh Trishbahk in Eastern Adoulin", "text": "Talk to Ploh Trishbahk at K-9 in Eastern Adoulin. You get a list of the four items you need to collect."},
+    {"title": "Talk to Rigobertine", "note": "Eastern Adoulin, J-7; Eternal flame.",
+     "done": [{"event": "257:1521"}, {"key_item": 2456}],
+     "zone": 257, "spot": "rigobertine",
+     "head": "Talk to Rigobertine in Eastern Adoulin", "text": "Talk to Rigobertine in the southeast corner of J-7 in Eastern Adoulin, up the northern alley from the Coronal Esplanade. You get the Eternal flame and hints for the other items. You must watch this cutscene before you can collect the rest."},
+    {"title": "Check Fontis Xanira", "note": "Western Adoulin, H-8; Vial of untainted holy water.",
+     "done": [{"key_item": 2455}],
+     "zone": 256, "spot": "fontis-xanira",
+     "head": "Check Fontis Xanira in Western Adoulin", "text": "Go to Platea Triumphus in Western Adoulin and check Fontis Xanira, the water fountain on the H-8 and H-9 border. You receive the Vial of untainted holy water. You can do this step and the next one in either order."},
+    {"title": "Check Sunrise Beacon", "note": "Western Adoulin, J-4; Piece of a stone wall.",
+     "done": [{"key_item": 2454}],
+     "zone": 256, "spot": "sunrise-beacon",
+     "head": "Check Sunrise Beacon in Western Adoulin", "text": "Go to the Waterfront at J-4 in Western Adoulin and check the Sunrise Beacon on the tower. You receive the Piece of a stone wall."},
+    {"title": "Talk to Erminold", "note": "Eastern Adoulin, J-10; Weather vane wings.",
+     "done": [{"completed": true}],
+     "zone": 257, "spot": "erminold",
+     "head": "Talk to Erminold in Eastern Adoulin", "text": "Talk to Erminold at J-10 near the Castle Adoulin Gates in Eastern Adoulin. You need both the Vial of untainted holy water and the Piece of a stone wall first. You receive the Weather vane wings and move on to The Purgation."}
   ]
 }

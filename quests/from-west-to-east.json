@@ -3,28 +3,16 @@
   "label": "Rhapsodies 3-22",
   "page": "Rhapsodies of Vanadiel Mission 3-22",
   "order": 152,
-  "about": "Rhapsodies of Vana'diel mission.",
+  "about": "Clear eleven panopts in Reisenjima with your allies.",
   "checked": false,
-  "stub": true,
   "mission": 194,
-  "current": {
-    "log": 65535
-  },
-  "requires": [
-    "the-lifestream-of-reisenjima"
-  ],
+  "current": {"log": 65535},
+  "requires": ["the-lifestream-of-reisenjima"],
   "finished": "Next is Good Things Come in Threes.",
   "steps": [
-    {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
-    }
+    {"title": "Defeat 11 Obstreperous Panopts", "note": "Reisenjima, F-11, north of Ethereal Ingress #1. Do not zone out.",
+     "done": [{"completed": true}],
+     "zone": 291, "spot": "ethereal-ingress-1",
+     "head": "Defeat 11 Obstreperous Panopts", "text": "Go to Reisenjima around F-11, just north of Ethereal Ingress #1, and defeat 11 Obstreperous Panopts. Buy a Mollifier from Shiftrix at F-12 for 500 Escha Silt first so Ascended Panopt does not spawn when you kill them. Watch out for other aggressive monsters in the area, and do not leave the zone or your kill count resets. Holding Rhapsody in Fuchsia lowers claimed Obstreperous Panopts from level 122-124 to 112 during this mission."}
   ]
 }

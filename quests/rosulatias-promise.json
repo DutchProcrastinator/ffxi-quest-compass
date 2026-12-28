@@ -3,31 +3,16 @@
   "label": "Adoulin 4-3-7",
   "page": "Seekers of Adoulin Mission 4-3-7",
   "order": 1074,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Examine the Heroic Footprints in Leafallia.",
   "checked": false,
-  "stub": true,
   "mission": 90,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "leafallia"
-  ],
-  "finished": "Next is The Lightsland.",
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["leafallia"],
+  "finished": "You lose the World Tree sapling and receive the title Keeper of Ulbuka. Next is The Lightsland.",
   "steps": [
-    {
-      "title": "Go to Heroic Footprints",
-      "note": "Heroic Footprints, H-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Heroic Footprints",
-      "text": "",
-      "zone": 281,
-      "spot": "heroic-footprints"
-    }
+    {"title": "Check Heroic Footprints", "note": "Heroic Footprints, H-8. Cutscene.",
+     "done": [{"completed": true}],
+     "zone": 281, "spot": "heroic-footprints",
+     "head": "Check the Heroic Footprints", "text": "Check the Heroic Footprints (H-8) next to a tree in Leafallia, across the small river behind the Aged Stump, for a long cutscene. This uses up the World Tree sapling and finishes the mission."}
   ]
 }

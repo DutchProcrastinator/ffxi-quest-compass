@@ -3,28 +3,15 @@
   "label": "Rhapsodies 3-17",
   "page": "Rhapsodies of Vanadiel Mission 3-17",
   "order": 147,
-  "about": "Rhapsodies of Vana'diel mission.",
+  "about": "Face the weakened god of darkness in Desuetia - Empyreal Paradox.",
   "checked": false,
-  "stub": true,
   "mission": 180,
-  "current": {
-    "log": 65535
-  },
-  "requires": [
-    "death-cares-not"
-  ],
+  "current": {"log": 65535},
+  "requires": ["death-cares-not"],
   "finished": "Next is Sin.",
   "steps": [
-    {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
-    }
+    {"title": "Defeat Sempurne", "note": "Desuetia - Empyreal Paradox, Transcendental Radiance; battlefield.",
+     "done": [{"completed": true}],
+     "head": "Examine Transcendental Radiance and defeat Sempurne", "text": "Examine Transcendental Radiance in Desuetia - Empyreal Paradox to enter the No Time Like the Future battlefield (30-minute limit, uncapped, up to 6 players). You fight Sempurne, a weakened version of Shinryu that uses its abilities without absorbing damage while readying TP moves or casting magic; an item-level job can solo it with Trusts. If you lose, get another Cait Sith's whisker from Cait Sith outside the battlefield."}
   ]
 }

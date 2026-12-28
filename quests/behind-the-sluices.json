@@ -3,31 +3,28 @@
   "label": "Adoulin 2-7-1",
   "page": "Seekers of Adoulin Mission 2-7-1",
   "order": 1024,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Retrieve a crank and confront the assassins behind the sluice gate in Rala Waterways.",
   "checked": false,
-  "stub": true,
   "mission": 31,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "predators-and-prey"
-  ],
-  "finished": "Next is The Leafkin Monarch.",
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["predators-and-prey"],
+  "finished": "You earn the title Princess's Partisan. Next is The Leafkin Monarch.",
   "steps": [
-    {
-      "title": "Go to Storage Container",
-      "note": "Storage Container, H-6.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Storage Container",
-      "text": "",
-      "zone": 258,
-      "spot": "storage-container"
-    }
+    {"title": "Get the Waterway facility crank", "note": "Storage Container, H-6. Key item.",
+     "done": [{"key_item": 2450}],
+     "zone": 258, "spot": "storage-container",
+     "head": "Check the Storage Container in Rala Waterways", "text": "Check the Storage Container at H-6 to get the Waterway facility crank key item. If you are already at the Sluice Gate from the last mission, you can run straight there with Sneak; Invisible is not needed. From town, the fastest way is via the Big Bridge Waypoint in Western Adoulin (K-8)."},
+    {"title": "Return to the Sluice Gate", "note": "Sluice Gate, C-6. Cutscene.",
+     "done": [{"event": "258:359"}],
+     "zone": 258, "spot": "sluice-gate",
+     "head": "Check the Sluice Gate for a cutscene", "text": "Bring the Waterway facility crank back to the Sluice Gate at C-6 and examine it for a cutscene."},
+    {"title": "Pass through the Sluice Gate", "note": "Sluice Gate, C-6. Enter the area behind the gate.",
+     "done": [{"event": "258:361"}],
+     "zone": 258, "spot": "sluice-gate",
+     "head": "Examine the Sluice Gate to enter", "text": "Check the Sluice Gate at C-6 again and choose to go through into the area behind it."},
+    {"title": "Win the battlefield", "note": "Antiquated Sluice Gate, C-6. Four enemies; keep Arciela alive.",
+     "done": [{"completed": true}],
+     "zone": 258, "spot": "antiquated-sluice-gate",
+     "head": "Examine the Antiquated Sluice Gate to start the fight", "text": "Examine the Antiquated Sluice Gate to enter the battlefield against four enemies: The Keeper, Mistdagger, and two Briars. Trusts can be summoned, and at item level 119 with five Trusts the fight is straightforward; save The Keeper for last since he takes less damage. You fight alongside Arciela, who engages once you draw your weapon, and you lose if she dies. All four enemies run to random targets for weapon skills regardless of hate, and if you fail you must get another Waterway facility crank from the Storage Container at H-6."}
   ]
 }

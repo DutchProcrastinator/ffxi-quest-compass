@@ -3,29 +3,15 @@
   "label": "Rhapsodies 3-13",
   "page": "Rhapsodies of Vanadiel Mission 3-13",
   "order": 143,
-  "about": "Rhapsodies of Vana'diel mission.",
+  "about": "Return to Reisenjima Sanctorium to consult with Selh'teus.",
   "checked": false,
-  "stub": true,
   "mission": 170,
-  "current": {
-    "log": 65535
-  },
-  "requires": [
-    "exploring-the-ruins"
-  ],
-  "finished": "Next is Unshakable Nightmares.",
+  "current": {"log": 65535},
+  "requires": ["exploring-the-ruins"],
+  "finished": "You receive the Dimensional compass key item. Next is Unshakable Nightmares.",
   "steps": [
-    {
-      "title": "Go to Reisenjima Sanctorium",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Reisenjima Sanctorium",
-      "text": "",
-      "zone": 293
-    }
+    {"title": "Return to Reisenjima Sanctorium", "note": "Reisenjima Sanctorium (from Reisenjima, K-9). Cutscene on arrival; gives the Dimensional compass.",
+     "done": [{"completed": true}],
+     "head": "Enter Reisenjima Sanctorium", "text": "Return to Reisenjima Sanctorium from Reisenjima (K-9) for a cutscene that completes the mission and gives you the Dimensional compass key item. You can reach Reisenjima through the Dimensional Portal at the Crag of Holla, Crag of Dem, or Crag of Mea. With Rhapsody in Fuchsia, the Curio Vendor Moogle next to the Mog House Home Point in Port Bastok sells Dim. Ring (Dem) under Scrolls/Materials (Port San d'Oria sells Holla and Port Windurst sells Mea), which teleports you straight to that portal every 10 minutes."}
   ]
 }

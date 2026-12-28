@@ -3,31 +3,16 @@
   "label": "Adoulin 4-3-3",
   "page": "Seekers of Adoulin Mission 4-3-3",
   "order": 1070,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Seek answers about the sapling at Castle Adoulin.",
   "checked": false,
-  "stub": true,
   "mission": 86,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "a-new-force-arises"
-  ],
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["a-new-force-arises"],
   "finished": "Next is Tree Grafting.",
   "steps": [
-    {
-      "title": "Go to Ploh Trishbahk",
-      "note": "Ploh Trishbahk, K-9.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Ploh Trishbahk",
-      "text": "",
-      "zone": 257,
-      "spot": "ploh-trishbahk"
-    }
+    {"title": "Talk to Ploh Trishbahk", "note": "Ploh Trishbahk, K-9, for a cutscene.",
+     "done": [{"completed": true}],
+     "zone": 257, "spot": "ploh-trishbahk",
+     "head": "Talk to Ploh Trishbahk", "text": "Talk to Ploh Trishbahk at the Castle Gates in Eastern Adoulin (K-9) for a cutscene. Choose \"Tree Grafting.\" when prompted to finish the mission and move on to Tree Grafting."}
   ]
 }

@@ -3,28 +3,15 @@
   "label": "Rhapsodies 3-18",
   "page": "Rhapsodies of Vanadiel Mission 3-18",
   "order": 148,
-  "about": "Rhapsodies of Vana'diel mission.",
+  "about": "Examine the Transcendental Radiance in Desuetia - Empyreal Paradox after the battle.",
   "checked": false,
-  "stub": true,
   "mission": 184,
-  "current": {
-    "log": 65535
-  },
-  "requires": [
-    "no-time-like-the-future"
-  ],
+  "current": {"log": 65535},
+  "requires": ["no-time-like-the-future"],
   "finished": "Next is Penance.",
   "steps": [
-    {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
-    }
+    {"title": "Examine the Transcendental Radiance", "note": "Desuetia - Empyreal Paradox, for a cutscene",
+     "done": [{"completed": true}],
+     "head": "Examine the Transcendental Radiance", "text": "After clearing the battlefield in No Time like the Future, examine the Transcendental Radiance in Desuetia - Empyreal Paradox again for a long cutscene. If you left the area, return from Walk of Echoes through the white ??? to the northeast of the entrance. You can replay the flash-forward cutscene later at the Goblin Footprints in Reisenjima under the listing Penance."}
   ]
 }

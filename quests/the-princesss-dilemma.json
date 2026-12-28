@@ -3,30 +3,15 @@
   "label": "Adoulin 3-2",
   "page": "Seekers of Adoulin Mission 3-2",
   "order": 1032,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Find out what has been bothering Arciela at the Celennia Memorial Library.",
   "checked": false,
-  "stub": true,
   "mission": 42,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "the-key"
-  ],
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["the-key"],
   "finished": "Next is Dark Clouds Ahead.",
   "steps": [
-    {
-      "title": "Go to Celennia Memorial Library",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Celennia Memorial Library",
-      "text": "",
-      "zone": 284
-    }
+    {"title": "Enter Celennia Memorial Library", "note": "From Eastern Adoulin (F-10). Cutscene on arrival.",
+     "done": [{"completed": true}],
+     "head": "Enter Celennia Memorial Library", "text": "Go to Celennia Memorial Library from Eastern Adoulin at F-10 for a cutscene with Arciela. Choose the second option, \"What kind of sweets do you like?\", to finish the mission."}
   ]
 }

@@ -3,31 +3,16 @@
   "label": "Adoulin 3-6-2",
   "page": "Seekers of Adoulin Mission 3-6-2",
   "order": 1052,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Follow the trail into Kamihr Drifts.",
   "checked": false,
-  "stub": true,
   "mission": 66,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "kumhau-the-flashfrost-naakual"
-  ],
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["kumhau-the-flashfrost-naakual"],
   "finished": "Next is Stonewalled.",
   "steps": [
-    {
-      "title": "Go to Hollowed Pathway",
-      "note": "Hollowed Pathway, G-11.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Hollowed Pathway",
-      "text": "",
-      "zone": 267,
-      "spot": "hollowed-pathway"
-    }
+    {"title": "Check Hollowed Pathway", "note": "Kamihr Drifts, G-11. Cutscene.",
+     "done": [{"completed": true}],
+     "zone": 267, "spot": "hollowed-pathway",
+     "head": "Check the Hollowed Pathway", "text": "Go to the southwest corner of G-11 in Kamihr Drifts and check the Hollowed Pathway. Choose Proceed to watch the cutscene. This does not start a battle."}
   ]
 }

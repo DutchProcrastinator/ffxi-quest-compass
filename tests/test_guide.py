@@ -23,6 +23,8 @@ VALOR = "better-part-of-valor"
 PADS = {("155", "throne-room"), ("155", "qm"), ("155", "block")}
 # On an island of Escha - Ru'Aun that you only reach over Eschan Portals, which we leave out.
 ISLANDS = {("289", "qm-portal-15")}
+# Behind a gate that the mesh has closed.
+ISLANDS |= {("258", "antiquated-sluice-gate"), ("258", "inconspicuous-barrel"), ("274", "demonic-architrave")}
 
 
 def logs(mission=1, active=(), completed=(), rhapsodies=None, adoulin=None, quests=(), urhgan=0, errands=(), abyssea=(), zilart=0, cop=0):

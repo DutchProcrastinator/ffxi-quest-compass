@@ -3,30 +3,16 @@
   "label": "Adoulin 3-6",
   "page": "Seekers of Adoulin Mission 3-6",
   "order": 1050,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Head into Kamihr Drifts to pick up the trail.",
   "checked": false,
-  "stub": true,
   "mission": 62,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "looking-for-leads"
-  ],
-  "finished": "Next is Kumhau, the Flashfrost Naakual.",
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["looking-for-leads"],
+  "finished": "You lose the Tintinnabulum key item and earn the title Weatherer of Brumal Climes. Next is Kumhau, the Flashfrost Naakual.",
   "steps": [
-    {
-      "title": "Go to Kamihr Drifts",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Kamihr Drifts",
-      "text": "",
-      "zone": 267
-    }
+    {"title": "Enter Kamihr Drifts", "note": "Cutscene on arrival.",
+     "done": [{"completed": true}],
+     "zone": 267, "spot": "bivouac-2",
+     "head": "Enter Kamihr Drifts", "text": "Zone into Kamihr Drifts for a cutscene. You can walk in from Woh Gates, or warp there with a Home Point or waypoint. Frontier Bivouac #2 is the closest warp to your next stop. The cutscene is the whole mission."}
   ]
 }

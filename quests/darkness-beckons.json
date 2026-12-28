@@ -3,29 +3,20 @@
   "label": "Rhapsodies 3-1",
   "page": "Rhapsodies of Vanadiel Mission 3-1",
   "order": 131,
-  "about": "Rhapsodies of Vana'diel mission.",
+  "about": "Rhapsodies of Vana'diel mission. Travel through a Dimensional Portal to Reisenjima and find the Etched Rock.",
   "checked": false,
-  "stub": true,
   "mission": 146,
-  "current": {
-    "log": 65535
-  },
-  "requires": [
-    "uncertain-futures"
-  ],
+  "current": {"log": 65535},
+  "requires": ["uncertain-futures"],
   "finished": "Next is The Brewing Storm.",
   "steps": [
-    {
-      "title": "Go to Reisenjima",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Reisenjima",
-      "text": "",
-      "zone": 291
-    }
+    {"title": "Enter Reisenjima", "note": "Dimensional Portal at La Theine K-9, Konschtat I-7, or Tahrongi J-6. Cutscene on arrival.",
+     "done": [],
+     "places": [[102, "dimensional-portal"], [108, "dimensional-portal"], [117, "dimensional-portal"]],
+     "head": "Use a Dimensional Portal", "text": "Go to the Crag of Holla in La Theine Plateau (K-9), the Crag of Dem in Konschtat Highlands (I-7), or the Crag of Mea in Tahrongi Canyon (J-6). Examine the Dimensional Portal and choose to travel to Reisenjima for a brief cutscene. By the entrance, you can talk to Shiftrix to unlock augmenting and buy the Map of Reisenjima (50 Silt) and a Mollifier (500 Silt) for the next mission."},
+    {"title": "Examine the Etched Rock", "note": "Reisenjima, K-9. Cutscene.",
+     "done": [{"completed": true}],
+     "zone": 291, "spot": "etched-rock",
+     "head": "Examine the Etched Rock", "text": "Follow the path through Reisenjima to the Etched Rock at (K-9) for a cutscene. Most monsters in the zone aggro, and some have True Sight or True Sound. There is no shortcut unless you use a Cumulus Masque +1, which warps you near Ethereal Ingress #6 (touch #1 first so you can return). Touch the Ethereal Ingress points along the way to unlock fast travel."}
   ]
 }

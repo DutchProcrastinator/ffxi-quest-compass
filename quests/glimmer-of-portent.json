@@ -3,31 +3,16 @@
   "label": "Adoulin 3-6-5",
   "page": "Seekers of Adoulin Mission 3-6-5",
   "order": 1055,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Check in with Levil at the Pioneers' Coalition after Salvation.",
   "checked": false,
-  "stub": true,
   "mission": 70,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "salvation"
-  ],
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["salvation"],
   "finished": "Next is ...Into the Fire.",
   "steps": [
-    {
-      "title": "Go to Levil",
-      "note": "Levil, E-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Levil",
-      "text": "",
-      "zone": 256,
-      "spot": "levil"
-    }
+    {"title": "Talk to Levil", "note": "Levil, E-8 (next game day). Cutscene.",
+     "done": [{"completed": true}], "wait": {"day": "game", "after": "salvation"},
+     "zone": 256, "spot": "levil",
+     "head": "Talk to Levil", "text": "Wait until the next Vana'diel day after Salvation, then talk to Levil at the Pioneers' Coalition in Western Adoulin (E-8). A cutscene plays and finishes the mission."}
   ]
 }

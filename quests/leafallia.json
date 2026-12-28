@@ -3,31 +3,16 @@
   "label": "Adoulin 4-3-6",
   "page": "Seekers of Adoulin Mission 4-3-6",
   "order": 1073,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Explore Leafallia while waiting for Arciela.",
   "checked": false,
-  "stub": true,
   "mission": 89,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "a-shrouded-canopy"
-  ],
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["a-shrouded-canopy"],
   "finished": "Next is Rosulatia's Promise.",
   "steps": [
-    {
-      "title": "Go to Aged Stump",
-      "note": "Aged Stump, H-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Aged Stump",
-      "text": "",
-      "zone": 281,
-      "spot": "aged-stump"
-    }
+    {"title": "Examine Aged Stump", "note": "Leafallia, H-8, for a cutscene.",
+     "done": [{"completed": true}],
+     "zone": 281, "spot": "aged-stump",
+     "head": "Examine the Aged Stump", "text": "Examine the Aged Stump at H-8 in Leafallia for a cutscene. This completes the mission."}
   ]
 }

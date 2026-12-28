@@ -3,30 +3,16 @@
   "label": "Adoulin 4-4",
   "page": "Seekers of Adoulin Mission 4-4",
   "order": 1077,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Check on Arciela at Adoulin Castle.",
   "checked": false,
-  "stub": true,
   "mission": 93,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "the-light-of-dawn-comes-from-the-east"
-  ],
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["the-light-of-dawn-comes-from-the-east"],
   "finished": "Next is Seeds of Doubt.",
   "steps": [
-    {
-      "title": "Go to Eastern Adoulin",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Eastern Adoulin",
-      "text": "",
-      "zone": 257
-    }
+    {"title": "Approach the Adoulin Castle gates", "note": "Eastern Adoulin, K-9, cutscene.",
+     "done": [{"completed": true}],
+     "zone": 257, "spot": "ploh-trishbahk",
+     "head": "Approach the Adoulin Castle gates", "text": "Go to Eastern Adoulin and walk up to the Adoulin Castle gates at K-9. Two cutscenes play one after the other and finish the mission."}
   ]
 }

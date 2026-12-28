@@ -3,31 +3,16 @@
   "label": "Adoulin 3-2-1",
   "page": "Seekers of Adoulin Mission 3-2-1",
   "order": 1033,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Report back to the Pioneers' Coalition in Western Adoulin.",
   "checked": false,
-  "stub": true,
   "mission": 43,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "the-princesss-dilemma"
-  ],
-  "finished": "Next is The Smallest of Favors.",
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["the-princesss-dilemma"],
+  "finished": "Next is The Smallest of Favors, after the next Vana'diel day.",
   "steps": [
-    {
-      "title": "Go to Levil",
-      "note": "Levil, E-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Levil",
-      "text": "",
-      "zone": 256,
-      "spot": "levil"
-    }
+    {"title": "Talk to Levil", "note": "Western Adoulin, E-8 (Pioneers' Coalition). Cutscene.",
+     "done": [{"completed": true}],
+     "zone": 256, "spot": "levil",
+     "head": "Talk to Levil", "text": "Return to the Pioneers' Coalition in Western Adoulin (E-8) and talk to Levil for a cutscene. This completes the mission and opens The Smallest of Favors."}
   ]
 }

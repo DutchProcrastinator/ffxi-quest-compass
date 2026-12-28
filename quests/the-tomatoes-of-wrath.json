@@ -3,31 +3,16 @@
   "label": "Adoulin 4-4-2",
   "page": "Seekers of Adoulin Mission 4-4-2",
   "order": 1079,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Return to Castle Adoulin to hear what Arciela has to share.",
   "checked": false,
-  "stub": true,
   "mission": 95,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "seeds-of-doubt"
-  ],
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["seeds-of-doubt"],
   "finished": "Next is A Grave Mistake.",
   "steps": [
-    {
-      "title": "Go to Ploh Trishbahk",
-      "note": "Ploh Trishbahk, K-9.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Ploh Trishbahk",
-      "text": "",
-      "zone": 257,
-      "spot": "ploh-trishbahk"
-    }
+    {"title": "Talk to Ploh Trishbahk", "note": "Eastern Adoulin, K-9, cutscene with Arciela.",
+     "done": [{"completed": true}],
+     "zone": 257, "spot": "ploh-trishbahk",
+     "head": "Talk to Ploh Trishbahk at Castle Adoulin", "text": "Go to Eastern Adoulin (K-9) and talk to Ploh Trishbahk at the gates of Castle Adoulin. Watch the long cutscene with Arciela and the Order of Renaye. The mission ends when the cutscene finishes."}
   ]
 }

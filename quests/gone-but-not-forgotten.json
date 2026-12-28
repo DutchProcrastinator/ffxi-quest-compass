@@ -3,30 +3,16 @@
   "label": "Rhapsodies 3-8",
   "page": "Rhapsodies of Vanadiel Mission 3-8",
   "order": 138,
-  "about": "Rhapsodies of Vana'diel mission.",
+  "about": "Search Rala Waterways for a relic of the founder king.",
   "checked": false,
-  "stub": true,
   "mission": 160,
-  "current": {
-    "log": 65535
-  },
-  "requires": [
-    "what-he-left-behind"
-  ],
-  "finished": "Next is August Artifacts.",
+  "current": {"log": 65535},
+  "requires": ["what-he-left-behind"],
+  "finished": "You received the Founder king's orb key item. Next is August Artifacts.",
   "steps": [
-    {
-      "title": "Go to Sluice Gate",
-      "note": "Sluice Gate, C-6.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Sluice Gate",
-      "text": "",
-      "zone": 258,
-      "spot": "sluice-gate"
-    }
+    {"title": "Examine Inconspicuous Barrel", "note": "Rala Waterways, C-6 (secret hideout). Key item: Founder king's orb.",
+     "done": [{"completed": true}],
+     "zone": 258, "spot": "inconspicuous-barrel",
+     "head": "Examine the Inconspicuous Barrel in the Rala Waterways secret hideout", "text": "You must have reached Seekers of Adoulin Mission 2-7-1 (Behind the Sluices) up to entering the sluice so you can use the Sluice Gate. Enter Rala Waterways from Western Adoulin at F-5, near the Adoulin Waterfront Waypoint. Select the Sluice Gate at C-6 to enter the secret hideout, then examine the Inconspicuous Barrel just to the right inside. You receive the Founder king's orb key item and finish the mission."}
   ]
 }

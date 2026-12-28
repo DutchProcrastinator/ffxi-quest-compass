@@ -3,31 +3,16 @@
   "label": "Adoulin 3-5-2",
   "page": "Seekers of Adoulin Mission 3-5-2",
   "order": 1048,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Check in at the Pioneers' Coalition about the search for Arciela.",
   "checked": false,
-  "stub": true,
   "mission": 59,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "wildcat-with-a-gold-pelt"
-  ],
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["wildcat-with-a-gold-pelt"],
   "finished": "Next is Looking For Leads.",
   "steps": [
-    {
-      "title": "Go to Levil",
-      "note": "Levil, E-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Levil",
-      "text": "",
-      "zone": 256,
-      "spot": "levil"
-    }
+    {"title": "Talk to Levil", "note": "Levil, E-8, Pioneers' Coalition. Cutscene.",
+     "done": [{"completed": true}],
+     "zone": 256, "spot": "levil",
+     "head": "Talk to Levil", "text": "Go to the Pioneers' Coalition in Western Adoulin at E-8 and talk to Levil for a cutscene. This completes the mission and starts Looking For Leads."}
   ]
 }

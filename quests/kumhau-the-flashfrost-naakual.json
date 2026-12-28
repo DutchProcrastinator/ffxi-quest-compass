@@ -3,31 +3,16 @@
   "label": "Adoulin 3-6-1",
   "page": "Seekers of Adoulin Mission 3-6-1",
   "order": 1051,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Follow the trail into the southwest of Kamihr Drifts.",
   "checked": false,
-  "stub": true,
   "mission": 63,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "drifting-northwest"
-  ],
-  "finished": "Next is Soul Siphon.",
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["drifting-northwest"],
+  "finished": "You received the Aureate ball of fur. Next is Soul Siphon.",
   "steps": [
-    {
-      "title": "Go to Crawling Cave",
-      "note": "Crawling Cave, F-11.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Crawling Cave",
-      "text": "",
-      "zone": 267,
-      "spot": "crawling-cave"
-    }
+    {"title": "Check Crawling Cave", "note": "Kamihr Drifts, F-11. Cutscene and Aureate ball of fur.",
+     "done": [{"completed": true}],
+     "zone": 267, "spot": "crawling-cave",
+     "head": "Examine Crawling Cave", "text": "Reach the west side of Kamihr Drifts by starting from Bivouac #2. Leave the cave through the west tunnel, turn north to the inlet at the top of G-10, and follow the slope down through the cave. Head southwest to the Crawling Cave point at F-11 and examine it for a long cutscene that finishes the mission and gives you the Aureate ball of fur."}
   ]
 }

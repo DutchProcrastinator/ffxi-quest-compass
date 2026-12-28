@@ -3,29 +3,15 @@
   "label": "Rhapsodies 3-30",
   "page": "Rhapsodies of Vanadiel Mission 3-30",
   "order": 160,
-  "about": "Rhapsodies of Vana'diel mission.",
+  "about": "Rhapsodies of Vana'diel mission. Head to Reisenjima Sanctorium.",
   "checked": false,
-  "stub": true,
   "mission": 216,
-  "current": {
-    "log": 65535
-  },
-  "requires": [
-    "an-unending-song"
-  ],
+  "current": {"log": 65535},
+  "requires": ["an-unending-song"],
   "finished": "Next is Guardians.",
   "steps": [
-    {
-      "title": "Go to Reisenjima Sanctorium",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Reisenjima Sanctorium",
-      "text": "",
-      "zone": 293
-    }
+    {"title": "Go to Reisenjima Sanctorium", "note": "Reisenjima Sanctorium. Cutscene on entry.",
+     "done": [{"completed": true}],
+     "head": "Enter Reisenjima Sanctorium", "text": "Go to Reisenjima Sanctorium for a cutscene. If you have completed the Chains of Promathia missions or are on the final battle Dawn, you can use the Home Point in The Garden of Ru'Hmet, take the elevator down to Empyreal Paradox, and use the Dimensional Portal there to teleport to Reisenjima Sanctorium."}
   ]
 }

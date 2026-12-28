@@ -76,6 +76,15 @@ LOCAL = {
     "traitor-in-the-midst": (20, ["0-5", "6-10", "6-8 11-12", "6-8 13-14", "15-18", "19"]),
     "what-price-loyalty": (15, ["0", "1-2", "3", "4", "5", "5-12", "13-14"]),
     "when-wills-collide": (14, ["0-1", "1-9"]),
+    "a-curse-from-the-past": (8, ["0", "1-2", "3", "4", "5-7"]),
+    "a-grave-mistake": (8, ["0-3", "2 4", "2 5-6", "7"]),
+    "a-new-force-arises": (13, ["0-3 8", "4-5", "6 8", "7-10", "11"]),
+    "behind-the-sluices": (39, ["0-2", "3", "4-5", "6-38"]),
+    "darkness-beckons": (12, ["1-6", "0 7-11"]),
+    "for-whom-do-we-toil": (10, ["0-1", "2-9"]),
+    "in-the-presence-of-royalty": (14, ["0-7 12-13", "8-11"]),
+    "the-celennia-memorial-library": (5, ["0-3", "4"]),
+    "the-geomagnetron": (56, ["0-22 24-40", "23-25"]),
 }
 ICONS = {"zone map", "ki", "itemicon", "icon", "verification", "sound", "magic", "ja", "hp", "detonation", "fragmentation", "lightsc",      # pictures, and notes to the wiki's writers
          "gdrop", "cdrop", "physical", "rdrop", "clear", "udrop", "aug", "ex", "disambiguation", "question", "reflist", "pagename", "int:show", "int:hide",

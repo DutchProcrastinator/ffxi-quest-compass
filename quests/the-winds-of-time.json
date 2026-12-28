@@ -3,29 +3,15 @@
   "label": "Rhapsodies 3-26",
   "page": "Rhapsodies of Vanadiel Mission 3-26",
   "order": 156,
-  "about": "Rhapsodies of Vana'diel mission.",
+  "about": "Battle Metus in Empyreal Paradox.",
   "checked": false,
-  "stub": true,
   "mission": 202,
-  "current": {
-    "log": 65535
-  },
-  "requires": [
-    "way-to-divinity"
-  ],
+  "current": {"log": 65535},
+  "requires": ["way-to-divinity"],
   "finished": "Next is Calm After the Storm.",
   "steps": [
-    {
-      "title": "Go to Empyreal Paradox",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Empyreal Paradox",
-      "text": "",
-      "zone": 36
-    }
+    {"title": "Defeat Metus in Empyreal Paradox", "note": "Transcendental Radiance. Battlefield, then a cutscene.",
+     "done": [{"completed": true}],
+     "head": "Check the Transcendental Radiance and defeat Metus", "text": "The Reisen Crystal in Reisenjima Sanctorium can teleport you to Empyreal Paradox. Check the Transcendental Radiance to enter the battlefield The Winds of Time and fight Metus, with Trust NPCs allowed. Watch out for Promathia's TP moves, Osmotic Wave, Censure, and Meteor. If you lose, use the Reisen Crystal in Reisenjima Sanctorium to return to Empyreal Paradox for a cutscene, take the Dimensional Portal by the entrance back, then check the Reisen Crystal again for the Extradimensional scar to retry."}
   ]
 }

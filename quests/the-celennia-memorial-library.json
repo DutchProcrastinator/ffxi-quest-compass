@@ -3,31 +3,20 @@
   "label": "Adoulin 2-5-1",
   "page": "Seekers of Adoulin Mission 2-5-1",
   "order": 1018,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Research the unrest in Adoulin at the Celennia Memorial Library.",
   "checked": false,
-  "stub": true,
   "mission": 21,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "friction-and-fissures"
-  ],
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["friction-and-fissures"],
   "finished": "Next is For Whom Do We Toil?.",
   "steps": [
-    {
-      "title": "Go to Eppel-Treppel",
-      "note": "Eppel-Treppel, F-10.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Eppel-Treppel",
-      "text": "",
-      "zone": 257,
-      "spot": "eppel-treppel"
-    }
+    {"title": "Read History in the library", "note": "Eppel-Treppel, F-10, to enter the library.",
+     "done": [{"event": "284:1003"}],
+     "zone": 257, "spot": "eppel-treppel",
+     "head": "Enter the library and read History", "text": "Talk to Eppel-Treppel at Eastern Adoulin (F-10) to enter the Celennia Memorial Library. Inside, check the History bookshelf between Yefafa and Vainrachault and read all three options. If you cannot read the books, you must first complete Order Up from Reja Ygridhi inside the library. To start it, buy a Celennia Memorial Library card for 1,000 Bayld from Patient Snake at Eastern Adoulin (F-9), at the end of the path into the Scouts' Coalition."},
+    {"title": "Return to Levil", "note": "Levil, E-8.",
+     "done": [{"completed": true}],
+     "zone": 256, "spot": "levil",
+     "head": "Return to Levil", "text": "Go back to Levil in the Pioneers' Coalition at Western Adoulin (E-8) for a cutscene that finishes the mission."}
   ]
 }

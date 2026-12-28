@@ -3,30 +3,16 @@
   "label": "Adoulin 3-5",
   "page": "Seekers of Adoulin Mission 3-5",
   "order": 1046,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Search Ceizak Battlegrounds for any trace of Arciela.",
   "checked": false,
-  "stub": true,
   "mission": 57,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "augusts-heirloom"
-  ],
-  "finished": "Next is Wildcat with a Gold Pelt.",
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["augusts-heirloom"],
+  "finished": "You receive the Pristine hair ribbon key item. Next is Wildcat with a Gold Pelt.",
   "steps": [
-    {
-      "title": "Go to Ceizak Battlegrounds",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Ceizak Battlegrounds",
-      "text": "",
-      "zone": 261
-    }
+    {"title": "Check the Signs of a Struggle", "note": "Ceizak Battlegrounds I-7/J-8, cutscene and Pristine hair ribbon",
+     "done": [{"completed": true}],
+     "zone": 261, "spot": "signs-of-a-struggle",
+     "head": "Inspect the Signs of a Struggle", "text": "Go to Ceizak Battlegrounds and head southwest from the Frontier Station to the intersection at I-7/J-8. Follow the wall into the narrow path just before the Bight Uragnite; the target sits by a tree near some Twigtrip Lapinion. Click the Signs of a Struggle for a cutscene and the Pristine hair ribbon key item."}
   ]
 }

@@ -3,31 +3,16 @@
   "label": "Adoulin 3-3-1",
   "page": "Seekers of Adoulin Mission 3-3-1",
   "order": 1036,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Return to Ceizak Battlegrounds to check on the girl you found earlier.",
   "checked": false,
-  "stub": true,
   "mission": 46,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "summoned-by-spirits"
-  ],
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["summoned-by-spirits"],
   "finished": "Next is Adoulin Calling.",
   "steps": [
-    {
-      "title": "Go to Elmric",
-      "note": "Elmric, K-7.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Elmric",
-      "text": "",
-      "zone": 261,
-      "spot": "elmric"
-    }
+    {"title": "Talk to Elmric", "note": "Ceizak Battlegrounds, K-7. Cutscene; completes the mission.",
+     "done": [{"completed": true}],
+     "zone": 261, "spot": "elmric",
+     "head": "Talk to Elmric", "text": "Go to the Frontier Station in Ceizak Battlegrounds at K-7 and talk to Elmric for a cutscene. This completes the mission and starts Adoulin Calling."}
   ]
 }

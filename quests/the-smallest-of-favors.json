@@ -3,30 +3,16 @@
   "label": "Adoulin 3-2-2",
   "page": "Seekers of Adoulin Mission 3-2-2",
   "order": 1034,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Walk out of Western Adoulin to continue the Seekers of Adoulin story.",
   "checked": false,
-  "stub": true,
   "mission": 44,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "dark-clouds-ahead"
-  ],
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["dark-clouds-ahead"],
   "finished": "Next is Summoned by Spirits.",
   "steps": [
-    {
-      "title": "Go to Ceizak Battlegrounds",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Ceizak Battlegrounds",
-      "text": "",
-      "zone": 261
-    }
+    {"title": "Enter Ceizak Battlegrounds from Western Adoulin", "note": "The exit at C-9, after a new game day. Cutscene on arrival.",
+     "done": [{"completed": true}], "wait": {"day": "game", "after": "dark-clouds-ahead"},
+     "zone": 256, "spot": "ceizak",
+     "head": "Walk into Ceizak Battlegrounds", "text": "Wait until a new game day has started since Dark Clouds Ahead. Then walk into Ceizak Battlegrounds from Western Adoulin at C-9; a Waypoint will not start the cutscene. The cutscene is the whole mission."}
   ]
 }

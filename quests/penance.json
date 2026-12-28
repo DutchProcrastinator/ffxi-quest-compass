@@ -3,28 +3,15 @@
   "label": "Rhapsodies 3-19",
   "page": "Rhapsodies of Vanadiel Mission 3-19",
   "order": 149,
-  "about": "Rhapsodies of Vana'diel mission.",
+  "about": "The extended cutscene from Sin concludes with a new Rhapsody key item.",
   "checked": false,
-  "stub": true,
   "mission": 188,
-  "current": {
-    "log": 65535
-  },
-  "requires": [
-    "sin"
-  ],
-  "finished": "Next is Vessel of Light.",
+  "current": {"log": 65535},
+  "requires": ["sin"],
+  "finished": "You receive the Rhapsody in Puce key item and the title The Decider. Next is Vessel of Light.",
   "steps": [
-    {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
-    }
+    {"title": "Watch the cutscene from Sin", "note": "Completes during the extended cutscene from Sin. You receive Rhapsody in Puce.",
+     "done": [{"completed": true}],
+     "head": "Watch the cutscene", "text": "This mission completes automatically during the extended cutscene from Sin. Once the cutscene ends, you receive the Rhapsody in Puce key item and the title The Decider."}
   ]
 }

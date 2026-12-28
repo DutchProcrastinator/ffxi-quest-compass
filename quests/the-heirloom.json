@@ -3,30 +3,16 @@
   "label": "Adoulin 2-1-2",
   "page": "Seekers of Adoulin Mission 2-1-2",
   "order": 1010,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Look for Arciela at Castle Adoulin.",
   "checked": false,
-  "stub": true,
   "mission": 13,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "the-light-shining-in-your-eyes"
-  ],
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["the-light-shining-in-your-eyes"],
   "finished": "Next is An Aimless Journey.",
   "steps": [
-    {
-      "title": "Go to Eastern Adoulin",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Eastern Adoulin",
-      "text": "",
-      "zone": 257
-    }
+    {"title": "Approach the Castle Gate", "note": "Eastern Adoulin, K-9 (by Ploh Trishbahk). Cutscene.",
+     "done": [{"completed": true}],
+     "zone": 257, "spot": "ploh-trishbahk",
+     "head": "Approach the Castle Gate in Eastern Adoulin", "text": "Walk up to the Castle Gate by Ploh Trishbahk at K-9 in Eastern Adoulin. A cutscene starts as you approach and finishes the mission."}
   ]
 }

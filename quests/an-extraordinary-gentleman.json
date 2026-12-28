@@ -3,31 +3,16 @@
   "label": "Adoulin 3-4-2",
   "page": "Seekers of Adoulin Mission 3-4-2",
   "order": 1043,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Ask at the Pioneers' Coalition about the blade Ortharsyne.",
   "checked": false,
-  "stub": true,
   "mission": 53,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "to-the-victor"
-  ],
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["to-the-victor"],
   "finished": "Next is The Order's Treasures.",
   "steps": [
-    {
-      "title": "Go to Levil",
-      "note": "Levil, E-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Levil",
-      "text": "",
-      "zone": 256,
-      "spot": "levil"
-    }
+    {"title": "Talk to Levil", "note": "Western Adoulin, E-8 (Pioneers' Coalition).",
+     "done": [{"completed": true}],
+     "zone": 256, "spot": "levil",
+     "head": "Talk to Levil at the Pioneers' Coalition", "text": "Go to the Pioneers' Coalition in Western Adoulin (E-8) and talk to Levil. Choose the first option, \"Ortharsyne\", for a cutscene that finishes the mission. If nothing happens, go back to Masad at G-10 and talk to him again to make sure the previous cutscene finished, then return to Levil."}
   ]
 }

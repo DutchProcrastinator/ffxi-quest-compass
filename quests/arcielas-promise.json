@@ -3,31 +3,16 @@
   "label": "Adoulin 2-6-2",
   "page": "Seekers of Adoulin Mission 2-6-2",
   "order": 1022,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Return to the gates of Castle Adoulin to deliver the tomatoes to Arciela.",
   "checked": false,
-  "stub": true,
   "mission": 29,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "calamity-in-the-kitchen"
-  ],
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["calamity-in-the-kitchen"],
   "finished": "Next is Predators and Prey.",
   "steps": [
-    {
-      "title": "Go to Ploh Trishbahk",
-      "note": "Ploh Trishbahk, K-9.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Ploh Trishbahk",
-      "text": "",
-      "zone": 257,
-      "spot": "ploh-trishbahk"
-    }
+    {"title": "Talk to Ploh Trishbahk", "note": "Ploh Trishbahk, K-9; cutscene.",
+     "done": [{"completed": true}],
+     "zone": 257, "spot": "ploh-trishbahk",
+     "head": "Talk to Ploh Trishbahk at the Castle Adoulin gates", "text": "Return to the Castle Adoulin gates in Eastern Adoulin (K-9) and talk to Ploh Trishbahk. A cutscene plays and finishes the mission."}
   ]
 }

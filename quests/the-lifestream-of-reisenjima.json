@@ -3,30 +3,16 @@
   "label": "Rhapsodies 3-21",
   "page": "Rhapsodies of Vanadiel Mission 3-21",
   "order": 151,
-  "about": "Rhapsodies of Vana'diel mission.",
+  "about": "Set the disrupted lifestream in Reisenjima back on its proper course.",
   "checked": false,
-  "stub": true,
   "mission": 192,
-  "current": {
-    "log": 65535
-  },
-  "requires": [
-    "vessel-of-light"
-  ],
+  "current": {"log": 65535},
+  "requires": ["vessel-of-light"],
   "finished": "Next is From West to East.",
   "steps": [
-    {
-      "title": "Go to ???",
-      "note": "???, H-5.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to ???",
-      "text": "",
-      "zone": 291,
-      "spot": "qm"
-    }
+    {"title": "Examine the ??? at H-5", "note": "Reisenjima, H-5. Cutscene.",
+     "done": [{"completed": true}],
+     "zone": 291, "spot": "qm",
+     "head": "Examine the ??? in Reisenjima", "text": "Return to Reisenjima and examine the ??? on the hill right next to the large ruins at H-5 for a cutscene. Warp to Ethereal Ingress #5 and run west along the path, watching out for True Sight Hippogryph enemies. If you get a message about a Tribulens, you checked the wrong ??? further down the hill. The cutscene will not trigger if you are on Promathia Mission 8-1 (Garden of Antiquity), Promathia Mission 8-4 (Dawn, before its final cutscenes), or possibly other Tenzen missions."}
   ]
 }

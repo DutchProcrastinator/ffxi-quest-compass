@@ -3,30 +3,16 @@
   "label": "Adoulin 2-6-1",
   "page": "Seekers of Adoulin Mission 2-6-1",
   "order": 1021,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Look into the castle's missing provisions from the Civic Arboretum.",
   "checked": false,
-  "stub": true,
   "mission": 27,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "aiming-for-ygnas"
-  ],
-  "finished": "Next is Arciela's Promise.",
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["aiming-for-ygnas"],
+  "finished": "You receive the Box of Adoulinian tomatoes key item. Next is Arciela's Promise.",
   "steps": [
-    {
-      "title": "Go to Rala Waterways",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Rala Waterways",
-      "text": "",
-      "zone": 258
-    }
+    {"title": "Talk to Chalvava", "note": "Rala Waterways, F-11. Cutscene, Box of Adoulinian tomatoes.",
+     "done": [{"completed": true}],
+     "zone": 258, "spot": "chalvava",
+     "head": "Talk to Chalvava in Rala Waterways", "text": "Enter Rala Waterways from Western Adoulin at I-12, near the Rent-a-Room Waypoint and Home Point #2, for the shortest route to Chalvava at F-11. Talk to Chalvava and accept during the cutscene to receive the Box of Adoulinian tomatoes key item. If you decline, talk to Chalvava again and accept."}
   ]
 }

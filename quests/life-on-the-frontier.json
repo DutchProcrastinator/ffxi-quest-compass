@@ -3,29 +3,16 @@
   "label": "Adoulin 1-6",
   "page": "Seekers of Adoulin Mission 1-6",
   "order": 1005,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Earn standing with Adoulin's coalitions and check back in with Brenton.",
   "checked": false,
-  "stub": true,
   "mission": 7,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "pioneer-registration"
-  ],
-  "finished": "Next is Meeting of the Minds.",
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["pioneer-registration"],
+  "finished": "You received the Dinner invitation and can now buy key items for Wildskeeper Reives from Dimmian in Eastern Adoulin (E-6). Next is Meeting of the Minds.",
   "steps": [
-    {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
-    }
+    {"title": "Talk to Brenton", "note": "Western Adoulin, E-8. Cutscene and Dinner invitation.",
+     "done": [{"completed": true}],
+     "zone": 256, "spot": "brenton",
+     "head": "Talk to Brenton", "text": "First, spend 15 or more Imprimaturs on completed Coalition Assignments; higher Adoulin fame lowers the number needed, and enough fame lets you skip spending them. Then talk to Brenton at E-8 in Western Adoulin for a cutscene to finish the mission and receive the Dinner invitation. This also unlocks buying Wildskeeper Reive key items from Dimmian in Eastern Adoulin (E-6)."}
   ]
 }

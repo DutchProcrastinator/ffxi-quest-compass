@@ -3,30 +3,16 @@
   "label": "Adoulin 2-7-2",
   "page": "Seekers of Adoulin Mission 2-7-2",
   "order": 1025,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Return to Adoulin Castle to see what has Arciela worried.",
   "checked": false,
-  "stub": true,
   "mission": 34,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "behind-the-sluices"
-  ],
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["behind-the-sluices"],
   "finished": "Next is Yggdrasil.",
   "steps": [
-    {
-      "title": "Go to Eastern Adoulin",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Eastern Adoulin",
-      "text": "",
-      "zone": 257
-    }
+    {"title": "Go to Adoulin Castle gates", "note": "Eastern Adoulin, K-9: cutscene near the castle gates.",
+     "done": [{"completed": true}],
+     "zone": 257, "spot": "ploh-trishbahk",
+     "head": "Walk up to the Adoulin Castle gates", "text": "Walk near the Adoulin Castle gates by Ploh Trishbahk in Eastern Adoulin (K-9) for a cutscene. Using the waypoint to the gates triggers the cutscene right away. This finishes the mission and starts Yggdrasil."}
   ]
 }

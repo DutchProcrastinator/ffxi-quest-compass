@@ -3,29 +3,16 @@
   "label": "Adoulin 3-4-1",
   "page": "Seekers of Adoulin Mission 3-4-1",
   "order": 1042,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Teodor challenges you to a best-of-five game of chance in Western Adoulin.",
   "checked": false,
-  "stub": true,
   "mission": 52,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "the-man-in-black"
-  ],
-  "finished": "Next is An Extraordinary Gentleman.",
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["the-man-in-black"],
+  "finished": "You earn the title Boomy and Busty. Next is An Extraordinary Gentleman.",
   "steps": [
-    {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
-    }
+    {"title": "Beat Teodor at Boom or Bust", "note": "Masad, G-10 in Western Adoulin. Win 3 rounds, or skip with Card Jailer Teodor.",
+     "done": [{"completed": true}],
+     "zone": 256, "spot": "masad",
+     "head": "Talk to Masad and beat Teodor at Boom or Bust", "text": "Talk to Masad at the Mummers' Coalition in Western Adoulin to play Boom or Bust against Teodor. Win 3 rounds to finish the mission; each round you can shoot to get close to 11 without going over, stay, fold, or use one trick (peeking, swapping, or crooked cards). If you lose, talk to Masad again to retry. If you hold Rhapsody in Azure, you can buy the key item Card Jailer Teodor from a Curio Vendor Moogle for 1,000 gil and talk to Masad to win automatically."}
   ]
 }

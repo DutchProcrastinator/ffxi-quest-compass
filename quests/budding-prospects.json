@@ -3,31 +3,16 @@
   "label": "Adoulin 2-1",
   "page": "Seekers of Adoulin Mission 2-1",
   "order": 1008,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Ask around Adoulin about the rumored leafkin queen.",
   "checked": false,
-  "stub": true,
   "mission": 11,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "arciela-appears-again"
-  ],
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["arciela-appears-again"],
   "finished": "Next is The Light Shining in Your Eyes.",
   "steps": [
-    {
-      "title": "Go to Levil",
-      "note": "Levil, E-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Levil",
-      "text": "",
-      "zone": 256,
-      "spot": "levil"
-    }
+    {"title": "Talk to Masad", "note": "Masad, G-10. Cutscene.",
+     "done": [{"completed": true}],
+     "zone": 256, "spot": "masad",
+     "head": "Talk to Masad at the Mummers' Coalition", "text": "If you have not started Flavors of Our Lives and met Teodor yet, first talk to Berghent at J-9 near the Big Bridge in Western Adoulin, then talk to Masad at the Mummers' Coalition (G-10), wait until the next Vana'diel day, and zone. Talk to Masad at G-10 in Western Adoulin for the cutscene. You may need to talk to him twice after the day changes and you zone."}
   ]
 }

@@ -3,30 +3,15 @@
   "label": "Adoulin 3-4-3",
   "page": "Seekers of Adoulin Mission 3-4-3",
   "order": 1044,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Look for more information at Celennia Memorial Library.",
   "checked": false,
-  "stub": true,
   "mission": 55,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "an-extraordinary-gentleman"
-  ],
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["an-extraordinary-gentleman"],
   "finished": "Next is August's Heirloom.",
   "steps": [
-    {
-      "title": "Go to Celennia Memorial Library",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Celennia Memorial Library",
-      "text": "",
-      "zone": 284
-    }
+    {"title": "Enter Celennia Memorial Library", "note": "Entered from Eastern Adoulin (F-10). Cutscene on arrival.",
+     "done": [{"completed": true}],
+     "head": "Enter Celennia Memorial Library", "text": "Go to Eastern Adoulin (F-10) and enter Celennia Memorial Library. A cutscene plays as soon as you zone in and completes the mission."}
   ]
 }

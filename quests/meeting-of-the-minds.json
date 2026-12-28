@@ -3,31 +3,16 @@
   "label": "Adoulin 1-7",
   "page": "Seekers of Adoulin Mission 1-7",
   "order": 1006,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Present your dinner invitation at the gates of Castle Adoulin.",
   "checked": false,
-  "stub": true,
   "mission": 8,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "life-on-the-frontier"
-  ],
-  "finished": "Next is Arciela Appears Again.",
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["life-on-the-frontier"],
+  "finished": "Next is Arciela Appears Again. You can also continue The Crucible.",
   "steps": [
-    {
-      "title": "Go to Ploh Trishbahk",
-      "note": "Ploh Trishbahk, K-9.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Ploh Trishbahk",
-      "text": "",
-      "zone": 257,
-      "spot": "ploh-trishbahk"
-    }
+    {"title": "Talk to Ploh Trishbahk", "note": "Eastern Adoulin, K-9, 15:00-22:00. Cutscene.",
+     "done": [{"completed": true}],
+     "zone": 257, "spot": "ploh-trishbahk",
+     "head": "Talk to Ploh Trishbahk at the castle gates", "text": "Talk to Ploh Trishbahk at the Gates of Castle Adoulin in Eastern Adoulin (K-9) between 15:00 and 22:00 game time. You will hand over your Dinner invitation and watch a cutscene that completes this mission. Outside those hours, she turns you away until dinner time. Starting the quest Flavors of Our Lives until Teodor is introduced avoids an extra game day wait in the next mission."}
   ]
 }

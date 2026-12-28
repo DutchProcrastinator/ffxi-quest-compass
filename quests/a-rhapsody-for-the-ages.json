@@ -3,28 +3,15 @@
   "label": "Rhapsodies 3-35",
   "page": "Rhapsodies of Vanadiel Mission 3-35",
   "order": 165,
-  "about": "Rhapsodies of Vana'diel mission.",
+  "about": "The ending of Rhapsodies of Vana'diel.",
   "checked": false,
-  "stub": true,
   "mission": 226,
-  "current": {
-    "log": 65535
-  },
-  "requires": [
-    "the-orbs-radiance"
-  ],
-  "finished": "This was the last mission.",
+  "current": {"log": 65535},
+  "requires": ["the-orbs-radiance"],
+  "finished": "Rhapsodies of Vana'diel is complete. You can now begin The Voracious Resurgence missions.",
   "steps": [
-    {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
-    }
+    {"title": "Watch the ending cutscene", "note": "Plays after The Orb's Radiance.",
+     "done": [{"completed": true}],
+     "head": "Watch the ending cutscene", "text": "This mission is the ending cutscene of Rhapsodies of Vana'diel. It plays after you finish The Orb's Radiance, and completes the story. Once it ends, you can begin The Voracious Resurgence missions."}
   ]
 }

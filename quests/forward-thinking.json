@@ -3,29 +3,16 @@
   "label": "Rhapsodies 3-5",
   "page": "Rhapsodies of Vanadiel Mission 3-5",
   "order": 135,
-  "about": "Rhapsodies of Vana'diel mission.",
+  "about": "Rhapsodies of Vana'diel mission. Travel to Ceizak Battlegrounds to learn more.",
   "checked": false,
-  "stub": true,
   "mission": 155,
-  "current": {
-    "log": 65535
-  },
-  "requires": [
-    "the-crucible"
-  ],
-  "finished": "Next is Tears of the Generals.",
+  "current": {"log": 65535},
+  "requires": ["the-crucible"],
+  "finished": "Your Reisenjima Sanctorium orb is exchanged for a Drained orb. Next is Tears of the Generals.",
   "steps": [
-    {
-      "title": "Go to Ceizak Battlegrounds",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Ceizak Battlegrounds",
-      "text": "",
-      "zone": 261
-    }
+    {"title": "Enter Ceizak Battlegrounds", "note": "Ceizak Battlegrounds. Cutscene on arrival; Reisenjima Sanctorium orb becomes Drained orb.",
+     "done": [{"completed": true}],
+     "zone": 261, "spot": "elmric",
+     "head": "Go to Ceizak Battlegrounds", "text": "Zone into Ceizak Battlegrounds by any route for a cutscene that finishes the mission. During the cutscene, your Reisenjima Sanctorium orb is exchanged for a Drained orb."}
   ]
 }

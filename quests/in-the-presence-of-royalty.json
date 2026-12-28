@@ -3,29 +3,20 @@
   "label": "Adoulin 2-2-2",
   "page": "Seekers of Adoulin Mission 2-2-2",
   "order": 1013,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Find a Yorcia's tear in Yorcia Weald and bring it to a pure spring.",
   "checked": false,
-  "stub": true,
   "mission": 16,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "ortharsyne"
-  ],
-  "finished": "Next is The Twin World Trees.",
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["ortharsyne"],
+  "finished": "You received the key item Rosulatia's pome and the title Queen's Confidante. Next is The Twin World Trees.",
   "steps": [
-    {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
-    }
+    {"title": "Get Yorcia's tear in Yorcia Weald", "note": "Ergon Locus ???, south I-8 (or harvest with a Sickle). Gives Yorcia's tear.",
+     "done": [{"key_item": 2385}],
+     "zone": 263, "spot": "ergon-locus-qm",
+     "head": "Check the Ergon Locus ???", "text": "Check the Ergon Locus ??? in southern I-8 of Yorcia Weald to get the key item Yorcia's tear. Enter I-8 from the west; a wall sometimes blocks the path and opens at 21:00. Stand on the Suspicious Place and face north-east to see the right Ergon Locus ???, not the ones in northern I-8. You can also harvest a Harvesting Point with a Sickle, though sickles can break and points despawn."},
+    {"title": "Check Pellucid Afflusion in Yorcia Weald", "note": "Pellucid Afflusion, G-6. Cutscene, ends the mission.",
+     "done": [{"completed": true}],
+     "zone": 263, "spot": "pellucid-afflusion",
+     "head": "Check the Pellucid Afflusion", "text": "Go to the pond at G-6 in Yorcia Weald and check the Pellucid Afflusion for a cutscene. A moving bush at the corner of G-5/6 and H-5/6 can block the way for five to ten minutes. After the cutscene you get the key item Rosulatia's pome and the title Queen's Confidante."}
   ]
 }

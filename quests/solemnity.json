@@ -3,29 +3,15 @@
   "label": "Rhapsodies 3-10",
   "page": "Rhapsodies of Vanadiel Mission 3-10",
   "order": 140,
-  "about": "Rhapsodies of Vana'diel mission.",
+  "about": "Visit Celennia Memorial Library for the next part of the story.",
   "checked": false,
-  "stub": true,
   "mission": 162,
-  "current": {
-    "log": 65535
-  },
-  "requires": [
-    "august-artifacts"
-  ],
+  "current": {"log": 65535},
+  "requires": ["august-artifacts"],
   "finished": "Next is Eyes on You.",
   "steps": [
-    {
-      "title": "Go to Celennia Memorial Library",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Celennia Memorial Library",
-      "text": "",
-      "zone": 284
-    }
+    {"title": "Enter Celennia Memorial Library", "note": "Eastern Adoulin, F-10. Cutscene on entering.",
+     "done": [{"completed": true}],
+     "head": "Enter Celennia Memorial Library", "text": "Go to Eastern Adoulin and enter Celennia Memorial Library at F-10 for a cutscene. This completes the mission."}
   ]
 }

@@ -3,29 +3,16 @@
   "label": "Rhapsodies 3-31",
   "page": "Rhapsodies of Vanadiel Mission 3-31",
   "order": 161,
-  "about": "Rhapsodies of Vana'diel mission.",
+  "about": "Seek the avatars' help at the stone circle in La Theine Plateau.",
   "checked": false,
-  "stub": true,
   "mission": 218,
-  "current": {
-    "log": 65535
-  },
-  "requires": [
-    "a-deep-sleep"
-  ],
-  "finished": "Next is Iroha in Distress.",
+  "current": {"log": 65535},
+  "requires": ["a-deep-sleep"],
+  "finished": "You receive the Breath of the avatars key item and the title Blessed by the Avatars. Next is Iroha in Distress.",
   "steps": [
-    {
-      "title": "Go to La Theine Plateau",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to La Theine Plateau",
-      "text": "",
-      "zone": 102
-    }
+    {"title": "Examine the ??? at the Stone Circle", "note": "La Theine Plateau, G-6. Cutscene, Breath of the avatars.",
+     "done": [{"completed": true}],
+     "zone": 102, "spot": "stone-circle",
+     "head": "Examine the ??? at the Stone Circle", "text": "Travel to the Stone Circle at G-6 in La Theine Plateau and examine the ??? for a cutscene. A Level 99 Unity Warp drops you nearby. You receive the Breath of the avatars key item and the title Blessed by the Avatars."}
   ]
 }

@@ -3,31 +3,16 @@
   "label": "Adoulin 4-2-2",
   "page": "Seekers of Adoulin Mission 4-2-2",
   "order": 1064,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Return to Mount Kamihr to speak with Sajj'aka again.",
   "checked": false,
-  "stub": true,
   "mission": 79,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "sajjaka"
-  ],
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["sajjaka"],
   "finished": "Next is A Vow of Truth.",
   "steps": [
-    {
-      "title": "Go to Alpine Trail",
-      "note": "Alpine Trail, H-5.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Alpine Trail",
-      "text": "",
-      "zone": 267,
-      "spot": "alpine-trail"
-    }
+    {"title": "Check Alpine Trail", "note": "Alpine Trail, H-5. Cutscene in Mount Kamihr.",
+     "done": [{"completed": true}],
+     "zone": 267, "spot": "alpine-trail",
+     "head": "Check the Alpine Trail", "text": "Go to the Alpine Trail at H-5 in Kamihr Drifts, north of Bivouac #3, and choose to ascend to Mount Kamihr for a cutscene with Sajj'aka. Answer the questions in order: \"Yorcia Weald\", \"Morimar\", \"The Serpentine Labyrinth.\", \"Yes it does.\", \"Who are 'They'?\", \"Unleash a feral scream.\", and \"What are you proposing?\". Using FastCS during this cutscene can disconnect you, though the mission still completes when you reconnect."}
   ]
 }

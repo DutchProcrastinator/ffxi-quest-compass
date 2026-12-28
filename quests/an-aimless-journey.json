@@ -3,31 +3,16 @@
   "label": "Adoulin 2-2",
   "page": "Seekers of Adoulin Mission 2-2",
   "order": 1011,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Follow Arciela to an Ergon Locus in Cirdas Caverns.",
   "checked": false,
-  "stub": true,
   "mission": 14,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "the-heirloom"
-  ],
-  "finished": "Next is Ortharsyne.",
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["the-heirloom"],
+  "finished": "Next is Ortharsyne. You can also continue Tears of the Generals (Rhapsodies 3-6).",
   "steps": [
-    {
-      "title": "Go to Ergon Locus",
-      "note": "Ergon Locus, M-9.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Ergon Locus",
-      "text": "",
-      "zone": 270,
-      "spot": "ergon-locus"
-    }
+    {"title": "Approach the Ergon Locus", "note": "Cirdas Caverns, E-9. Cutscene on approach.",
+     "done": [{"completed": true}],
+     "zone": 270, "spot": "ergon-locus-e9",
+     "head": "Go to the Ergon Locus in Cirdas Caverns", "text": "Head to the Ergon Locus at E-9 in Cirdas Caverns; approaching it starts the cutscene that finishes the mission. A Colonization Reive blocks the way and requires Logging to clear. You can reach Cirdas Caverns from Ceizak Battlegrounds via Sih Gates, from Foret de Hennetiel via Dho Gates, or from Yorcia Weald, or warp to J-3 with a waypoint if you have unlocked the Augural Conveyor."}
   ]
 }

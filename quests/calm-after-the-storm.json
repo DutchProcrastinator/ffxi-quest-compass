@@ -3,28 +3,15 @@
   "label": "Rhapsodies 3-27",
   "page": "Rhapsodies of Vanadiel Mission 3-27",
   "order": 157,
-  "about": "Rhapsodies of Vana'diel mission.",
+  "about": "Watch the cutscene after the battle in Empyreal Paradox.",
   "checked": false,
-  "stub": true,
   "mission": 206,
-  "current": {
-    "log": 65535
-  },
-  "requires": [
-    "the-winds-of-time"
-  ],
+  "current": {"log": 65535},
+  "requires": ["the-winds-of-time"],
   "finished": "Next is Nary a Cloud in Sight.",
   "steps": [
-    {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
-    }
+    {"title": "Watch the cutscene in Empyreal Paradox", "note": "Empyreal Paradox. Cutscene after the battle, or Resume Point if interrupted.",
+     "done": [{"completed": true}],
+     "head": "Watch the cutscene in Empyreal Paradox", "text": "Watch the cutscene that begins right after the battle in Empyreal Paradox. If Tenzen is occupied in a Chains of Promathia mission (for example, if you are on Dawn and have not seen its final cutscenes), you cannot continue until he is free. Once he is free, examine the Resume Point in Empyreal Paradox to continue and finish the mission."}
   ]
 }

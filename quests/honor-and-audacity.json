@@ -3,31 +3,16 @@
   "label": "Adoulin 2-4",
   "page": "Seekers of Adoulin Mission 2-4",
   "order": 1015,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Head to the Watergarden Coliseum for a sanctioned fight.",
   "checked": false,
-  "stub": true,
   "mission": 18,
-  "current": {
-    "log": 65535,
-    "series": "soa"
-  },
-  "requires": [
-    "the-twin-world-trees"
-  ],
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["the-twin-world-trees"],
   "finished": "Next is The Watergarden Coliseum.",
   "steps": [
-    {
-      "title": "Go to Arciela",
-      "note": "Arciela, H-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Arciela",
-      "text": "",
-      "zone": 257,
-      "spot": "arciela"
-    }
+    {"title": "Enter Rala Waterways", "note": "Eastern Adoulin, F-7; cutscene with Arciela.",
+     "done": [{"completed": true}],
+     "zone": 257, "spot": "to-rala-waterways",
+     "head": "Enter Rala Waterways from Eastern Adoulin", "text": "Walk into Rala Waterways from Eastern Adoulin at F-7. Entering triggers a cutscene with Arciela and completes the mission."}
   ]
 }
