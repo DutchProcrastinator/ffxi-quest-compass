@@ -33,7 +33,6 @@
 30. Write our own steps for the stubs with `agy` (`docs/adding-quests.md`). Done: the Zilart and CoP missions (Claude), Rhapsodies and the Adoulin missions and 59 Adoulin quests (`agy`; not checked in the game, texts not read through). Left: 38 Adoulin quests (the `agy` run stopped at its quota; ask the owner before starting it again, see `HANDOFF.md`), and the other series.
 31. Test real-time with the server emulator (asked by the owner). Not started, nothing decided.
 32. Show dangerous enemies on the map, those above your level or NM (asked by the owner). Not started, nothing decided.
-40. Check the Character, Inventories and Equipment pages in-game (the owner), after `//lua reload questcompass` and one zone change: do job and master levels, skills, merit points, play time (compare `/playtime`) and Trust Ascension slots match the game? Is every bag there with the right items and icons, and does Equipment follow a gear change within about 10 seconds?
 
 ## Active Bugs / Blockers
 - None known.
@@ -47,7 +46,8 @@ Only when nothing is left above: no open steps, tests in the game included, and 
   - AI-written code (checked 2026-12-27): no written rule found for or against it in their wiki page, repository or recent pull requests; their Discord was not checked. Byrth, who can merge there, merged fixes found with Gemini (Windower/Lua#2600); reviewers do question unproven claims ("did you use AI?", #2526). So say in the pull request that AI wrote it, test in the game first, and keep it small. Ask on their Discord before preparing it.
 
 ## Recently Completed
-- [2026-12-28] Character, Inventories and Equipment pages with the game's item icons (add-on 0.8, asked by the owner). Looked at in demo mode at 420 and 1500 pixels. Not checked in the game.
+- [2026-12-28] The owner checked the Character, Inventories and Equipment pages in the game: no problems reported.
+- [2026-12-28] Character, Inventories and Equipment pages with the game's item icons (add-on 0.8, asked by the owner). Looked at in demo mode at 420 and 1500 pixels.
 - [2026-12-28] The owner checked the Currencies page in the game: the amounts match.
 - [2026-12-28] A Currencies page behind a coins icon in the sidebar (step 38, add-on 0.7). Looked at in demo mode at 420 and 1500 pixels. Not checked in the game.
 - [2026-12-28] The bottom bar counts as `WotG: done/required/total` (step 39).
