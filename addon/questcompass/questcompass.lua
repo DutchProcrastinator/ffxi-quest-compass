@@ -3,7 +3,7 @@
 -- License: GPL-3.0-or-later.
 _addon.name = 'QuestCompass'
 _addon.author = 'quest-compass'
-_addon.version = '0.10'
+_addon.version = '0.11'
 _addon.commands = {'questcompass', 'qc'}
 
 local POSITION_DELAY, HEARTBEAT, PROGRESS_DELAY = 0.2, 2, 1
@@ -18,6 +18,7 @@ local BAGS = {'inventory', 'safe', 'safe2', 'storage', 'locker', 'satchel', 'sac
               'wardrobe3', 'wardrobe4', 'wardrobe5', 'wardrobe6', 'wardrobe7', 'wardrobe8', 'temporary'}
 local SLOTS = {'main', 'sub', 'range', 'ammo', 'head', 'neck', 'left_ear', 'right_ear', 'body', 'hands', 'left_ring',
                'right_ring', 'back', 'waist', 'legs', 'feet'}
+local BONUSES = {[249] = true, [579] = true}                                          -- Dedication (EXP), Commitment (capacity points)
 local FIRST_TRUST = 896                                                                 -- the spell ids of alter egos start here
 
 -- Teleporters that show what is open only in their menu, as zone:menu. The player opens it, the add-on reads along.
@@ -273,7 +274,13 @@ local function progress()
     for id, time in pairs(warps) do ready[#ready + 1] = ('"%d":%d'):format(id, time) end
     table.sort(ready)
 
-    local more = (',"warps":{%s}'):format(table.concat(ready, ','))
+    local bonus = {}
+    for _, id in ipairs(player.buffs or {}) do
+        if BONUSES[id] then bonus[#bonus + 1] = id end
+    end
+    table.sort(bonus)
+
+    local more = (',"warps":{%s},"bonus":[%s]'):format(table.concat(ready, ','), table.concat(bonus, ','))
     if spells then more = more .. (',"spells":[%s]'):format(table.concat(spells, ',')) end
     if gil then more = more .. (',"gil":%d'):format(gil) end
     if bag then more = more .. (',"bag":[%d,%d]'):format(bag[1], bag[2]) end

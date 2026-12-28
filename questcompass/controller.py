@@ -20,6 +20,8 @@ from .travel import CLAIM, WARP
 
 ROOT = Path(__file__).resolve().parent.parent
 TICK_MS, SILENT_AFTER, LOOK_AGAIN = 200, 8, 5      # seconds, the last two
+BONUSES = {249: "experience point", 579: "capacity point"}     # the game's status effects for them: Dedication, Commitment
+GONE_AFTER = 10                                                 # seconds: after a zone change the game may send the effects late
 PAGES = ("ports", "tour", "currencies", "settings", "profile", "inventory", "equipment")
 TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".webp": "image/webp"}
 
@@ -87,6 +89,7 @@ class Controller:
         self.ready = False
         self.saved, self.offline, self.looked = SavedMaps(dirs.saved), False, 0      # offline: the game's folder is not there
         self.running, self.finished = None, None    # the quest under way; the one just finished
+        self.gone = {}              # (character, bonus) -> since when it is missing
         self.notifier = notifier
         self.maps, self.install = None, None
 
@@ -252,6 +255,9 @@ class Controller:
             self.change_tour(message["tour"])
         if "settings" in message:
             self.change_settings(message["settings"])
+        if "bonusSeen" in message and self.maps:
+            self.memory()["lost"] = []
+            self.keep()
         if message.get("folder"):
             self.front.choose_folder()
         if "marks" in message and self.maps:
@@ -380,6 +386,26 @@ class Controller:
         memory.setdefault("undone", {})
         return memory
 
+    def watch_bonus(self, progress, memory, playing):
+        """The warning for a ring's bonus that ran out, or "". Also one that ran out while the app was closed."""
+        had, lost = set(memory.get("bonus", [])), set(memory.get("lost", []))
+        if playing and "bonus" in progress:     # else an older add-on, or nobody is playing: nothing can be told
+            have = set(progress["bonus"]) & BONUSES.keys()
+            now, before = time.monotonic(), (had, lost)
+            gone = {(self.character, b): self.gone.get((self.character, b), now) for b in had - have}
+            ended = {b for (_, b), since in gone.items() if now - since >= GONE_AFTER}
+            self.gone = gone
+            had, lost = had - ended | have, lost | ended - have
+            lost -= have
+            if (had, lost) != before:
+                memory["bonus"], memory["lost"] = sorted(had), sorted(lost)
+                self.keep()
+        else:
+            self.gone = {}
+        names = " and ".join(BONUSES[b] for b in sorted(lost))
+        ran = "bonuses have" if len(lost) > 1 else "bonus has"
+        return f"Your {names} {ran} run out. Use your ring again if you want it." if names else ""
+
     def follow(self, progress, memory):
         """The quest to show: the player's choice until it is finished, else the next one in the expansion they chose, or in the whole story."""
         guide = self.guide
@@ -420,6 +446,8 @@ class Controller:
                 events += new
                 save(self.dirs.state, self.state)
 
+        playing = alive and not self.is_demo and bool(position.get("zone")) and position.get("logged_in") is not False
+        bonus = self.watch_bonus(progress, memory, playing)
         if not alive:
             position = last_seen(position, memory.get("last"))
         elif position.get("logged_in") is False:
@@ -467,6 +495,7 @@ class Controller:
                                None if self.peek is not None else destination, self.state.get("wording"), undone, floor, times=times, peek=self.peek,
                                dangers=self.state.get("dangers", True) is not False)
         view["picked"] = memory.get("quest") == quest["id"]
+        view["bonus"] = bonus
         view["finished"] = f"{self.finished['name']} is finished. {self.finished['finished']}" if self.finished else ""
         view["tour"] = None if self.peek is not None else stop and stop | {"aside": bool(self.destination)}
         if self.page:

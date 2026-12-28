@@ -182,3 +182,7 @@ Incoming packets 0x113 (Currencies, 252 bytes) and 0x118 (Currencies 2, 160 byte
 - Notifications are `ScheduledToastNotification`s set through Windows PowerShell; the script gets its texts in environment variables.
 - `tools/check_windows.py` runs on Windows only: the build uploads its reports and screenshots as the artifact `windows-check`.
 - `tools/fake_game.py FOLDER` makes a made-up game and Windower for the demo and the tests.
+
+## Ring bonus warning
+
+The add-on writes `bonus` to `progress.json`: which of the status effects 249 (Dedication, experience points) and 579 (Commitment, capacity points) you have, from `get_player().buffs`. `Controller.watch_bonus` warns when one has been missing for 10 seconds while you play (the game may send effects late after a zone change), also when it ran out with the app closed. Not checked in the game: whether any zone takes the effect away for a while, which would warn wrongly.

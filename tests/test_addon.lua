@@ -14,7 +14,7 @@ windower = {
     ffxi = {
         get_info = function() return {logged_in = logged_in, zone = 87, time = 754} end,
         get_mob_by_target = function() return {x = -80, y = -125.3, z = -4, facing = 1.5} end,
-        get_player = function() return logged_in and {id = 7, name = 'Tester "x"', jobs = {WHM = 99}, main_job_id = 3, main_job_level = 99, sub_job_id = 4, sub_job_level = 49} or nil end,
+        get_player = function() return logged_in and {id = 7, name = 'Tester "x"', jobs = {WHM = 99}, main_job_id = 3, main_job_level = 99, sub_job_id = 4, sub_job_level = 49, buffs = {579, 33, 249}} or nil end,
         get_spells = function() return {[122] = true, [123] = false, [1] = true, [900] = true} end,
         get_key_items = function() return {919, 5} end,
         get_bag_info = function() return {count = 2, max = bag_size} end,
@@ -57,7 +57,7 @@ os.time = clock
 handlers.prerender()
 same(read('position.json'), '{"logged_in":true,"zone":87,"x":-80.00,"y":-125.30,"z":-4.00,"facing":1.500,"time":754}')
 same(read('progress.json'), '{"character":7,"key_items":[5,919],"items":{"2521":3},"quests":{"136":"0010' .. ('00'):rep(30) .. '"},"events":["88:3"],"teleports":"03' .. ('00'):rep(63)
-    .. '","menus":{"50:101":"01' .. ('00'):rep(31) .. '","87:458":"05' .. ('00'):rep(31) .. '"},"jobs":{"3":99,"4":49},"gear":[26177],"warps":{"28540":1009811400},"spells":[122],"gil":1234567,"bag":[2,80],"exp":[10000,20000],"currencies":{"2":[1700000000,"1801000005000000"]},"unity":true}')
+    .. '","menus":{"50:101":"01' .. ('00'):rep(31) .. '","87:458":"05' .. ('00'):rep(31) .. '"},"jobs":{"3":99,"4":49},"gear":[26177],"warps":{"28540":1009811400},"bonus":[249,579],"spells":[122],"gil":1234567,"bag":[2,80],"exp":[10000,20000],"currencies":{"2":[1700000000,"1801000005000000"]},"unity":true}')
 logged_in = false; now = 110
 handlers.logout(); handlers.prerender()
 same(read('position.json'), '{"logged_in":false,"zone":87}')

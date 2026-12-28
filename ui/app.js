@@ -858,6 +858,8 @@ window.show = v => {
   view = v;
   $("notice").hidden = !v.notice;
   $("notice").textContent = v.notice || "";
+  $("bonus").hidden = !v.bonus;
+  write("bonustext", v.bonus || "");
   drawSide();
   drawText(v);
   drawClaims(v);
@@ -865,6 +867,7 @@ window.show = v => {
   drawMap(v);
   markSpawns();
 };
+$("bonus").lastElementChild.onclick = () => send({bonusSeen: true});
 $("fit").onclick = () => { fit = !fit; jump(); if (view) zoom(view); };
 $("floor").onchange = event => send({map: Number(event.target.value)});
 $("pick").onchange = event => send({quest: event.target.value});

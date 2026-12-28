@@ -1,5 +1,6 @@
 # DECISIONS.md — Architecture Decision Log
 
+- [2026-12-29] The ring warning is a banner in the app, shown until OK or until the bonus is back, without a desktop notification — the owner asked for a warning on top of the quest app.
 - [2026-12-27] A step that says to buy from the Auction House also says how to get the item without it — asked by the owner: not every player can use it.
 - [2026-12-27] A resizable window that the desktop docks, not an overlay in the game — asked by the owner.
 - [2026-12-27] The add-on and the app talk through two small files — works through Wine and Flatpak without network settings, and is easy to test.

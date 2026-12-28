@@ -7,6 +7,7 @@ import unittest
 import urllib.error
 import urllib.request
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
@@ -117,6 +118,26 @@ class WholeApp(Folders):
         self.assertEqual(kind, "image/webp")
         control.close(width=500, height=800, maximized=False)
         self.assertEqual(json.loads(control.dirs.state.read_text())["width"], 500)
+
+    def test_warns_when_a_ring_bonus_runs_out(self):
+        front, control = self.controller({"windower": str(self.windower), "game": str(self.game)})
+        control.open_game()
+        data = self.windower / "addons/questcompass/data"
+        (data / "position.json").write_text(json.dumps({"logged_in": True, "zone": 87, "x": 0, "y": 0, "z": 0, "facing": 0}))
+        control.on_message({"ready": True})
+        progress = {"character": 1, "bonus": [249]}
+        memory = control.memory(1)
+        with mock.patch("time.monotonic", return_value=100):
+            self.assertEqual(control.watch_bonus(progress, memory, True), "")
+            progress["bonus"] = []
+            self.assertEqual(control.watch_bonus(progress, memory, True), "")      # perhaps only late
+        with mock.patch("time.monotonic", return_value=111):
+            self.assertEqual(control.watch_bonus(progress, memory, False), "")     # nobody playing
+            self.assertEqual(control.watch_bonus(progress, memory, True), "")      # so the wait starts again
+        with mock.patch("time.monotonic", return_value=122):
+            self.assertIn("experience point bonus has run out", control.watch_bonus(progress, memory, True))
+        control.on_message({"bonusSeen": True})
+        self.assertEqual(control.watch_bonus(progress, control.memory(), True), "")
 
     def test_demo(self):
         front, control = self.controller({"windower": str(self.windower), "game": str(self.game)}, is_demo=True)
