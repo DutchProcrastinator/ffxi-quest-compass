@@ -1,0 +1,35 @@
+{
+  "name": "Promotion: Chief Sergeant",
+  "label": "Aht Urhgan quest",
+  "order": 4047,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 96
+  },
+  "completed": {
+    "log": 192,
+    "bit": 96
+  },
+  "requires": [
+    "promotion-sergeant-major"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Abquhbah",
+      "note": "Abquhbah, I-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Abquhbah",
+      "text": "",
+      "zone": 50,
+      "spot": "abquhbah"
+    }
+  ]
+}

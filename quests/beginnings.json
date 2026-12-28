@@ -1,0 +1,33 @@
+{
+  "name": "Beginnings",
+  "label": "Aht Urhgan quest",
+  "order": 4013,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 21
+  },
+  "completed": {
+    "log": 192,
+    "bit": 21
+  },
+  "requires": [
+    "an-empty-vessel"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

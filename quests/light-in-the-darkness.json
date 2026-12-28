@@ -1,7 +1,7 @@
 {
   "name": "Light in the Darkness",
   "label": "Bastok quest 4",
-  "order": 7,
+  "order": 6,
   "about": "Crystal War quest of Bastok.",
   "checked": false,
   "current": {"log": 136, "bit": 19},

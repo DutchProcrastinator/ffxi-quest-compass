@@ -1,0 +1,33 @@
+{
+  "name": "Ghosts of the Past",
+  "label": "Aht Urhgan 16",
+  "page": "Aht Urhgan Mission 16",
+  "order": 3015,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 15,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "the-black-coffin"
+  ],
+  "finished": "Next is Guests of the Empire.",
+  "steps": [
+    {
+      "title": "Go to Naja Salaheem",
+      "note": "Naja Salaheem, I-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Naja Salaheem",
+      "text": "",
+      "zone": 50,
+      "spot": "naja-salaheem"
+    }
+  ]
+}

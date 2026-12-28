@@ -1,0 +1,34 @@
+{
+  "name": "Soothing Waters",
+  "label": "Aht Urhgan quest",
+  "order": 4023,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 47
+  },
+  "completed": {
+    "log": 192,
+    "bit": 47
+  },
+  "requires": [
+    "ode-to-the-serpents"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Aht Urhgan Whitegate",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Aht Urhgan Whitegate",
+      "text": "",
+      "zone": 50
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Royal Puppeteer",
+  "label": "Aht Urhgan 12",
+  "page": "Aht Urhgan Mission 12",
+  "order": 3011,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 11,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "imperial-schemes"
+  ],
+  "finished": "Next is Lost Kingdom.",
+  "steps": [
+    {
+      "title": "Go to Salaheem's Sentinels",
+      "note": "Salaheem's Sentinels, I-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Salaheem's Sentinels",
+      "text": "",
+      "zone": 50,
+      "spot": "salaheems-sentinels"
+    }
+  ]
+}

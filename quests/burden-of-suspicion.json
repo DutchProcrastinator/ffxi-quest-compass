@@ -1,13 +1,13 @@
 {
   "name": "Burden of Suspicion",
   "label": "Bastok quest 5",
-  "order": 8,
+  "order": 7,
   "about": "Crystal War quest of Bastok.",
   "checked": false,
   "current": {"log": 136, "bit": 20},
   "completed": {"log": 200, "bit": 20},
   "requires": ["light-in-the-darkness"],
-  "finished": "Mission 4 is open now, though the game may make you wait a day.",
+  "finished": "Next, mission 3: walk into Southern San d'Oria [S] from East Ronfaure [S].",
   "steps": [
     {"title": "Talk to Gentle Tiger", "note": "Bastok Markets [S], H-6",
      "wait": {"day": "game", "zone": true, "after": "light-in-the-darkness"},

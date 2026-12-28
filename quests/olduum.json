@@ -1,0 +1,33 @@
+{
+  "name": "Olduum",
+  "label": "Aht Urhgan quest",
+  "order": 4037,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 2
+  },
+  "completed": {
+    "log": 192,
+    "bit": 2
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Dkhaaya",
+      "note": "Dkhaaya, G-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Dkhaaya",
+      "text": "",
+      "zone": 50,
+      "spot": "dkhaaya"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Passing Glory",
+  "label": "Aht Urhgan 18",
+  "page": "Aht Urhgan Mission 18",
+  "order": 3017,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 17,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "guests-of-the-empire"
+  ],
+  "finished": "Next is Sweets for the Soul.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

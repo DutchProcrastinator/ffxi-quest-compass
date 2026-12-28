@@ -1,0 +1,33 @@
+{
+  "name": "The Prankster",
+  "label": "Aht Urhgan quest",
+  "order": 4063,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 60
+  },
+  "completed": {
+    "log": 192,
+    "bit": 60
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ahaadah",
+      "note": "Ahaadah, G-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ahaadah",
+      "text": "",
+      "zone": 50,
+      "spot": "ahaadah"
+    }
+  ]
+}

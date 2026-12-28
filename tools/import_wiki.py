@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Add the missions and quests that have no file yet, one step each, from the local copy of BG Wiki and LandSandBoat.
 
-    tools/import_wiki.py SERVER [--drive-c FOLDER] rov soa adoulin     then: tools/build_wiki.py
+    tools/import_wiki.py SERVER [--drive-c FOLDER] toau ahturhgan rov soa adoulin     then: tools/build_wiki.py
 
-SERVER is a checkout as in tools/check_quest.py, with scripts/missions/soa too. Names, order and the start come from
+SERVER is a checkout as in tools/check_quest.py, with scripts/missions/soa and toau too. Names, order and the start come from
 BG Wiki, all numbers from the server. The files are marked "stub": the app shows BG Wiki's words until someone writes
 our own steps (docs/adding-quests.md). Files that exist are never changed. Without the game (--drive-c, or the folder
 chosen in the app) no spots are added, because their map square is not known.
@@ -23,11 +23,17 @@ from search_wiki import FOLDER, pages       # noqa: E402
 QUESTS = ROOT / "quests"
 # series: (server's mission log, category page, page of one mission, label, order of the first, the "current" field)
 MISSIONS = {
+    "toau": ("TOAU", "Category:Aht Urhgan Missions", "Aht Urhgan Mission {}", "Aht Urhgan", 3000, {"log": 128, "series": "toau"}),
     "rov": ("ROV", "Category:Rhapsodies of Vanadiel Missions", "Rhapsodies of Vanadiel Mission {}", "Rhapsodies", 72, {"log": 65535}),
     "soa": ("SOA", "Category:Seekers of Adoulin Missions", "Seekers of Adoulin Mission {}", "Adoulin", 1000, {"log": 65535, "series": "soa"}),
 }
-ABOUT = {"rov": "Rhapsodies of Vana'diel mission.", "soa": "Seekers of Adoulin mission."}
-ADOULIN = 2000, 240, 248        # order of the first quest, the logs of current and completed quests
+ABOUT = {"toau": "Treasures of Aht Urhgan mission.", "rov": "Rhapsodies of Vana'diel mission.", "soa": "Seekers of Adoulin mission."}
+# series: (server's quest log, order of the first quest, the logs of current and completed quests, label)
+QUEST_LOGS = {
+    "adoulin": ("ADOULIN", 2000, 240, 248, "Adoulin quest"),
+    "ahturhgan": ("AHT_URHGAN", 4000, 128, 192, "Aht Urhgan quest"),
+}
+AHT_URHGAN = re.compile(r"\[\[Category:(?:Aht Urhgan|Aht Urhgan Whitegate|Al Zahbi|Nashmau) Quests\]\]")
 LINK = re.compile(r"\[\[:?([^\]|{}]+)(?:(?:\||\{\{!\}\})([^\]]*))?\]\]")
 WALK = "Follow BG Wiki's walkthrough"
 TRAVEL = {"Waypoint", "Home Point", "Survival Guide", "Dimensional Portal"}        # named as the way there, not the goal
@@ -179,7 +185,7 @@ class Import:
     def missions(self, series):
         log, category, page_name, label, first, current = MISSIONS[series]
         table = self.server.numbers("scripts/globals/missions.lua", f"xi.mission.log_id.{log}")
-        rows = re.findall(r"^\|[ \t]*(\d(?:-\d+)+)[ \t]*\n\|[ \t]*\[\[([^\]|]*)(?:\|([^\]]*))?\]\]", self.page(category), re.M)
+        rows = re.findall(r"^\|[ \t]*(\d+(?:-\d+)*)[ \t]*\n\|[ \t]*\[\[([^\]|]*)(?:\|([^\]]*))?\]\]", self.page(category), re.M)
         if len(rows) != len(table):
             sys.exit(f"{series}: {len(rows)} missions on the wiki, {len(table)} on the server")
         have = {q["mission"]: ident for ident, q in self.files.items() if "mission" in q and q["current"] == current}
@@ -209,28 +215,43 @@ class Import:
             self.write(ident, quest)
             previous = ident
 
-    def adoulin(self):
-        first, current, completed = ADOULIN
-        table = {name.replace("_", ""): bit for bit, name in self.server.numbers("scripts/globals/quests.lua", "xi.questLog.ADOULIN").items()}
-        listed = re.findall(r"\{\{Quest List Row(.*?)\n\}\}", self.page("Category:Adoulin Quests"), re.S)
+    def listed(self, series):
+        """Names of the quests BG Wiki lists for this log. Adoulin has one list, Aht Urhgan has categories on the pages."""
+        if series == "adoulin":
+            return [field(row, "Name") for row in re.findall(r"\{\{Quest List Row(.*?)\n\}\}", self.page("Category:Adoulin Quests"), re.S)]
+        found = {p["title"] for p in pages(FOLDER) if not p["title"].startswith("Category:") and AHT_URHGAN.search(p["wikitext"])}
+        # Some pages lack their category; the three zones' lists name them.
+        have = {key(name) for name in found}
+        for zone in ("Aht Urhgan Whitegate", "Al Zahbi", "Nashmau"):
+            found |= {m[1].strip() for m in LINK.finditer(self.page(f"Category:{zone} Quests"))
+                      if not m[1].startswith("Category") and key(m[1]) not in have}
+        return sorted(found)
+
+    def quests(self, series):
+        log, first, current, completed, label = QUEST_LOGS[series]
+        table = {name.replace("_", ""): bit for bit, name in self.server.numbers("scripts/globals/quests.lua", f"xi.questLog.{log}").items()}
         rows = []
-        for row in listed:
-            name = field(row, "Name")
+        names = self.listed(series)
+        # A few pages are in no list of this log (job artifact quests): take those titled like a quest of the server.
+        unnamed = set(table) - {key(name).replace("_", "") for name in names}
+        titles = {m[1].strip() for text in self.pages.values() for m in LINK.finditer(text) if key(m[1]).replace("_", "") in unnamed}
+        names += sorted({key(t): t for t in titles if self.page(t)}.values())
+        for name in names:
             bit = table.pop(key(name).replace("_", ""), None)
             if bit is None:
-                self.notes.append(f"adoulin: no server number for {name}")
+                self.notes.append(f"{series}: no server number for {name}")
             elif not self.page(name):
-                self.notes.append(f"adoulin: no wiki page for {name}")
+                self.notes.append(f"{series}: no wiki page for {name}")
             else:
                 rows.append((name, bit))
-        self.notes += [f"adoulin: not in the wiki's list: {name}" for name in table]
-        have = {q["current"]["bit"]: ident for ident, q in self.files.items() if q.get("current", {}).get("log") == current}
+        self.notes += [f"{series}: not in the wiki's list: {name}" for name in table]
+        have = {q["current"]["bit"]: ident for ident, q in self.files.items() if "mission" not in q and q.get("current", {}).get("log") == current}
         idents, taken = {}, set(self.files)
         for name, bit in rows:
             ident = have.get(bit)
             if not ident:
                 ident = slug(name)
-                ident = f"{ident}-adoulin" if ident in taken else ident
+                ident = f"{ident}-{series}" if ident in taken else ident
                 taken.add(ident)
             idents[name.lower()] = ident
         # The list is sorted by zone and fame; the story needs each quest after the one before it.
@@ -256,7 +277,7 @@ class Import:
             if not found[1]:
                 walked = self.walk(text)
                 found = walked if walked[1] or not found[0] else found
-            quest = {"name": name, "label": "Adoulin quest", "order": first + i, "about": "Adoulin quest.", "checked": False, "stub": True,
+            quest = {"name": name, "label": label, "order": first + i, "about": f"{label}.", "checked": False, "stub": True,
                      "current": {"log": current, "bit": bit}, "completed": {"log": completed, "bit": bit},
                      "requires": before[:1], "finished": "Quest complete.", "steps": [self.step(*found)]}
             self.write(idents[name.lower()], quest)
@@ -289,7 +310,7 @@ class Import:
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("server", type=Path)
-    parser.add_argument("series", nargs="+", choices=[*MISSIONS, "adoulin"])
+    parser.add_argument("series", nargs="+", choices=[*MISSIONS, *QUEST_LOGS])
     parser.add_argument("--drive-c", type=Path)
     options = parser.parse_args()
     drive_c = options.drive_c
@@ -299,7 +320,7 @@ def main():
         drive_c = Path(found) if found else None
     made = Import(Server(options.server), drive_c)
     for series in options.series:
-        made.adoulin() if series == "adoulin" else made.missions(series)
+        made.quests(series) if series in QUEST_LOGS else made.missions(series)
     made.save()
     print("\n".join(made.notes))
     steps = [made.files[i]["steps"][0] for i in made.made]

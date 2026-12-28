@@ -1,0 +1,33 @@
+{
+  "name": "Not Meant to Be",
+  "label": "Aht Urhgan quest",
+  "order": 4036,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 64
+  },
+  "completed": {
+    "log": 192,
+    "bit": 64
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Fhe Maksojha",
+      "note": "Fhe Maksojha, H-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Fhe Maksojha",
+      "text": "",
+      "zone": 53,
+      "spot": "fhe-maksojha"
+    }
+  ]
+}

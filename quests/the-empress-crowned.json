@@ -1,0 +1,31 @@
+{
+  "name": "The Empress Crowned",
+  "label": "Aht Urhgan 47",
+  "page": "Aht Urhgan Mission 47",
+  "order": 3046,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 46,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "imperial-coronation"
+  ],
+  "finished": "Next is Eternal Mercenary.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

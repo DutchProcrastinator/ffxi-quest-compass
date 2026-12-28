@@ -1,0 +1,33 @@
+{
+  "name": "Knight of Gold",
+  "label": "Aht Urhgan 4",
+  "page": "Aht Urhgan Mission 4",
+  "order": 3003,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 3,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "president-salaheem"
+  ],
+  "finished": "Next is Confessions of Royalty.",
+  "steps": [
+    {
+      "title": "Go to Cacaroon",
+      "note": "Cacaroon, G-11.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Cacaroon",
+      "text": "",
+      "zone": 50,
+      "spot": "cacaroon"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Coming Full Circle",
+  "label": "Aht Urhgan quest",
+  "order": 4017,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 73
+  },
+  "completed": {
+    "log": 192,
+    "bit": 73
+  },
+  "requires": [
+    "forging-a-new-myth"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Nyzul Isle",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Nyzul Isle",
+      "text": "",
+      "zone": 77
+    }
+  ]
+}

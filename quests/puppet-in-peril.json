@@ -1,0 +1,32 @@
+{
+  "name": "Puppet in Peril",
+  "label": "Aht Urhgan 29",
+  "page": "Aht Urhgan Mission 29",
+  "order": 3028,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 28,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "bastion-of-knowledge"
+  ],
+  "finished": "Next is Prevalence of Pirates.",
+  "steps": [
+    {
+      "title": "Go to Jade Sepulcher",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Jade Sepulcher",
+      "text": "",
+      "zone": 67
+    }
+  ]
+}

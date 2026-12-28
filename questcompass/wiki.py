@@ -11,7 +11,7 @@ Gentle Tiger, Gnole Claw, Gold Beastcoin, Holy Water, Iron Eater, Leadavox, Lobi
 Raustigne, Roderich, Solitary Ant, Turlough, Wandering Saplings, Wolfram, Cavernous Maw, Count Borel's letter, Radford,
 Velda-Galda, Underpass hatch key, Jeunoan Flag, One-eyed Gwajboj, Biggorf, Dabih Jajalioh, Goblin Belt, Goblin Mess Tin, Goblin
 Mushpot, Goblin Skirmisher, Paul, Pawkrix, Twinkle Powder, Upih Khachla, Wilhelmina, Arch Ahriman, Elixir Tank, Five Moons,
-Flare grenade, Volker, Shadow bug, Cait Sith Aon, Cait Sith Ceithir, Cait Sith Coig, Cait Sith Naoi, Cait Sith Seachd, Cait Sith
+Flare grenade, Volker, Shadow bug, Cait Sith, Cait Sith Aon, Cait Sith Ceithir, Cait Sith Coig, Cait Sith Naoi, Cait Sith Seachd, Cait Sith
 Tri, Lilisette, Portia, Count Halphas, Dark Demon, Aurfet, Corseihaut, Farouel, Oxblood Orb, Rongelouts N Distaud, Vichauxdat,
 Aroma bug, Firesand, Goblin Reaver, Ratstail Explosive, Umbra bug, Beeswax, Hoarfang, Red Axe, Red Textile Dye, Super Reraiser,
 Fourth Staff, Halver, Areebah, Lilac, Magelight signal flare, Vile Elixir, Vile Elixir +1, Powder Boots, Count Bifrons, Distress
@@ -33,7 +33,7 @@ in Mauve""".replace("\n", " ").split(", ")
 
 
 # Where the page has another name.
-PAGES = {"Wandering Saplings": "Wandering Sapling", "Philosopher's Stone": "Phil. Stone", "Mandragora Dewdrop": "Mandra. Dewdrop",
+PAGES = {"Cait Sith": "Cait Sith (Character)", "Wandering Saplings": "Wandering Sapling", "Philosopher's Stone": "Phil. Stone", "Mandragora Dewdrop": "Mandra. Dewdrop",
          "Siren": "Siren (Notorious Monster)", "Rhapsody in Azure": '"Rhapsody in Azure"', "Gilgamesh": "Gilgamesh (Character)",
          "Rhapsody in White": '"Rhapsody in White"', "Rhapsody in Umber": '"Rhapsody in Umber"',
          "Rhapsody in Emerald": '"Rhapsody in Emerald"', "Rhapsody in Mauve": '"Rhapsody in Mauve"',

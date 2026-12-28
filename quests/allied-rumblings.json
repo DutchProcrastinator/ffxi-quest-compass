@@ -1,0 +1,32 @@
+{
+  "name": "Allied Rumblings",
+  "label": "Aht Urhgan 39",
+  "page": "Aht Urhgan Mission 39",
+  "order": 3038,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 38,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "stirrings-of-war"
+  ],
+  "finished": "Next is Unraveling Reason.",
+  "steps": [
+    {
+      "title": "Go to Ru'Lude Gardens",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ru'Lude Gardens",
+      "text": "",
+      "zone": 243
+    }
+  ]
+}

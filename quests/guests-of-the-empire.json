@@ -1,0 +1,31 @@
+{
+  "name": "Guests of the Empire",
+  "label": "Aht Urhgan 17",
+  "page": "Aht Urhgan Mission 17",
+  "order": 3016,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 16,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "ghosts-of-the-past"
+  ],
+  "finished": "Next is Passing Glory.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

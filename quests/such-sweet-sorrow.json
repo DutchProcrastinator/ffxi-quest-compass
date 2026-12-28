@@ -1,0 +1,33 @@
+{
+  "name": "Such Sweet Sorrow",
+  "label": "Aht Urhgan quest",
+  "order": 4057,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 13
+  },
+  "completed": {
+    "log": 192,
+    "bit": 13
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Dabhuh",
+      "note": "Dabhuh, K-11.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Dabhuh",
+      "text": "",
+      "zone": 50,
+      "spot": "dabhuh"
+    }
+  ]
+}

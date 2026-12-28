@@ -1,0 +1,32 @@
+{
+  "name": "Rock Bottom",
+  "label": "Aht Urhgan quest",
+  "order": 4053,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 20
+  },
+  "completed": {
+    "log": 192,
+    "bit": 20
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Mount Zhayolm",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Mount Zhayolm",
+      "text": "",
+      "zone": 61
+    }
+  ]
+}

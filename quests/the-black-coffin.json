@@ -1,0 +1,32 @@
+{
+  "name": "The Black Coffin",
+  "label": "Aht Urhgan 15",
+  "page": "Aht Urhgan Mission 15",
+  "order": 3014,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 14,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "the-dolphin-crest"
+  ],
+  "finished": "Next is Ghosts of the Past.",
+  "steps": [
+    {
+      "title": "Go to Arrapago Reef",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Arrapago Reef",
+      "text": "",
+      "zone": 54
+    }
+  ]
+}

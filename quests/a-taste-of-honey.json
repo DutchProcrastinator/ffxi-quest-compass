@@ -1,0 +1,35 @@
+{
+  "name": "A Taste of Honey",
+  "label": "Aht Urhgan quest",
+  "order": 4005,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 12
+  },
+  "completed": {
+    "log": 192,
+    "bit": 12
+  },
+  "requires": [
+    "vanishing-act"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Qutiba",
+      "note": "Qutiba, J-12.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Qutiba",
+      "text": "",
+      "zone": 50,
+      "spot": "qutiba"
+    }
+  ]
+}

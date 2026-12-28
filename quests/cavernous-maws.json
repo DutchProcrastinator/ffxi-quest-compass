@@ -2,6 +2,7 @@
   "name": "Cavernous Maws",
   "label": "Mission 1",
   "order": 1,
+  "page": "Cavernous Maws (Mission)",
   "about": "Wings of the Goddess mission.",
   "checked": false,
   "mission": 0,

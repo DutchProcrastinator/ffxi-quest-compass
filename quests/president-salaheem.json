@@ -1,0 +1,31 @@
+{
+  "name": "President Salaheem",
+  "label": "Aht Urhgan 3",
+  "page": "Aht Urhgan Mission 3",
+  "order": 3002,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 2,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "immortal-sentries"
+  ],
+  "finished": "Next is Knight of Gold.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Undersea Scouting",
+  "label": "Aht Urhgan 9",
+  "page": "Aht Urhgan Mission 9",
+  "order": 3008,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 8,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "a-mercenary-life"
+  ],
+  "finished": "Next is Astral Waves.",
+  "steps": [
+    {
+      "title": "Go to Aht Urhgan Whitegate",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Aht Urhgan Whitegate",
+      "text": "",
+      "zone": 50
+    }
+  ]
+}

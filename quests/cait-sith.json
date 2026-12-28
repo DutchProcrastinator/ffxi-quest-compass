@@ -1,14 +1,15 @@
 {
   "name": "Cait Sith",
   "label": "Mission 3",
-  "order": 6,
+  "order": 8,
+  "page": "Cait Sith (Mission)",
   "about": "Wings of the Goddess mission.",
   "checked": false,
   "mission": 2,
   "current": {"log": 128},
   "completed": {"log": 216, "bit": 66},
-  "requires": ["back-to-the-beginning"],
-  "finished": "Next is Light in the Darkness, with Gentle Tiger in Bastok Markets [S].",
+  "requires": ["back-to-the-beginning", "burden-of-suspicion"],
+  "finished": "Mission 4 is open now, though the game may make you wait a day.",
   "steps": [
     {"title": "Enter Southern San d'Oria [S] from East Ronfaure [S]", "note": "The exit at G-6. Cutscene on arrival.",
      "done": [{"completed": true}],

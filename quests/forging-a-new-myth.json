@@ -1,0 +1,34 @@
+{
+  "name": "Forging a New Myth",
+  "label": "Aht Urhgan quest",
+  "order": 4016,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 72
+  },
+  "completed": {
+    "log": 192,
+    "bit": 72
+  },
+  "requires": [
+    "duties-tasks-and-deeds"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Aht Urhgan Whitegate",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Aht Urhgan Whitegate",
+      "text": "",
+      "zone": 50
+    }
+  ]
+}

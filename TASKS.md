@@ -49,11 +49,11 @@
     - The checkmark can come from `Guide.completed` in `questcompass/guide.py`. No checkmark when it is not completed or not known.
     - A name alone is not enough: Cait Sith is a mission and also a character. *Cauterize* wants *Cait Sith* as the current mission, not completed, so think of a mark for "you are on it" too.
     - It should work in our own step texts and in BG Wiki's words.
-27. The Mission "Cait Sith" (3 for WotG) requires two quests, which are listed after the mission. The order needs to be changed. This is a mistake on BG-Wiki too. All the missions which has quests listed afwards (8, 15 etc.) seem to have this problem. The link in the mission title itself also links to BG-Wiki's Cait Sith character rather than the quest.
 28. For the teleports with "no known way". Leafallia #1 requires completion of Seekers of Adoulin Mission 4-3-5 (not included in the app yet). Outer Ra'Kaznar, Enigmatic Device should be able to be unlocked in Seekers of Adoulin Mission 4-3-2.
-29. Add all quests and missions of all expansions from BG Wiki, one step each with its words (asked by the owner); our own descriptions come later, with `agy`. Done: Rhapsodies and Seekers of Adoulin, see `docs/notes.md`, "Stubs". The owner wants to judge that before the rest is added.
+29. Add all quests and missions of all expansions from BG Wiki, one step each with its words (asked by the owner); our own descriptions come later, with `agy`. Done: Treasures of Aht Urhgan, Rhapsodies and Seekers of Adoulin, see `docs/notes.md`, "Stubs". The owner wants to judge that before the rest is added.
 30. Write our own steps for the stubs with `agy` (`docs/adding-quests.md`), Rhapsodies first.
 31. Test real-time with the server emulator (asked by the owner). Not started, nothing decided.
+32. Show dangerous enemies on the map, those above your level or NM (asked by the owner). Not started, nothing decided.
 
 ## Active Bugs / Blockers
 - None known.
@@ -67,6 +67,8 @@ Only when nothing is left above: no open steps, tests in the game included, and 
   - AI-written code (checked 2026-12-27): no written rule found for or against it in their wiki page, repository or recent pull requests; their Discord was not checked. Byrth, who can merge there, merged fixes found with Gemini (Windower/Lua#2600); reviewers do question unproven claims ("did you use AI?", #2526). So say in the pull request that AI wrote it, test in the game first, and keep it small. Ask on their Discord before preparing it.
 
 ## Recently Completed
+- [2026-12-28] Treasures of Aht Urhgan as stubs: 48 missions and 70 quests, in the sidebar as ToAU. Looked at in demo mode. Not checked in the game.
+- [2026-12-28] Step 27: the two Bastok quests *Cait Sith* waits for are now listed before it, and the titles of *Cait Sith* and *Cavernous Maws* link to the mission's page. The other missions already had their quests before them.
 - [2026-12-28] The other 36 Rhapsodies missions and Seekers of Adoulin (missions and quests) as stubs: one step with BG Wiki's words, a place where one is known. Looked at in demo mode at 420 and 1400 pixels. Not checked in the game.
 - [2026-12-28] More places for those stubs: 158 with a spot, 52 with only a zone, 28 without. Zone-only steps tested, not looked at in the window. Not checked in the game.
 - [2026-12-28] Teleport steps show the command of the Superwarp add-on when the player has it. All commands checked against Superwarp's own name matching; not used in the game.

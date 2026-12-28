@@ -1,0 +1,33 @@
+{
+  "name": "Confessions of Royalty",
+  "label": "Aht Urhgan 5",
+  "page": "Aht Urhgan Mission 5",
+  "order": 3004,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 4,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "knight-of-gold"
+  ],
+  "finished": "Next is Easterly Winds.",
+  "steps": [
+    {
+      "title": "Go to Halver",
+      "note": "Halver, I-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Halver",
+      "text": "",
+      "zone": 233,
+      "spot": "halver"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Duties, Tasks, and Deeds",
+  "label": "Aht Urhgan quest",
+  "order": 4015,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 71
+  },
+  "completed": {
+    "log": 192,
+    "bit": 71
+  },
+  "requires": [
+    "an-imperial-heist"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Paparoon",
+      "note": "Paparoon, G-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Paparoon",
+      "text": "",
+      "zone": 53,
+      "spot": "paparoon"
+    }
+  ]
+}

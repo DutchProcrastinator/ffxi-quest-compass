@@ -1,0 +1,35 @@
+{
+  "name": "The Beast Within",
+  "label": "Aht Urhgan quest",
+  "order": 4061,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 40
+  },
+  "completed": {
+    "log": 192,
+    "bit": 40
+  },
+  "requires": [
+    "transformations"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Waoud",
+      "note": "Waoud, J-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Waoud",
+      "text": "",
+      "zone": 50,
+      "spot": "waoud"
+    }
+  ]
+}

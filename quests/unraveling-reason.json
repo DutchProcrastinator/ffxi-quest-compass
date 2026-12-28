@@ -1,0 +1,33 @@
+{
+  "name": "Unraveling Reason",
+  "label": "Aht Urhgan 40",
+  "page": "Aht Urhgan Mission 40",
+  "order": 3039,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 39,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "allied-rumblings"
+  ],
+  "finished": "Next is Light of Judgment.",
+  "steps": [
+    {
+      "title": "Go to Leypoint",
+      "note": "Leypoint, G-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Leypoint",
+      "text": "",
+      "zone": 51,
+      "spot": "leypoint"
+    }
+  ]
+}

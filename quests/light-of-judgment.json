@@ -1,0 +1,33 @@
+{
+  "name": "Light of Judgment",
+  "label": "Aht Urhgan 41",
+  "page": "Aht Urhgan Mission 41",
+  "order": 3040,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 40,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "unraveling-reason"
+  ],
+  "finished": "Next is Path of Darkness.",
+  "steps": [
+    {
+      "title": "Go to Rodin-Comidin",
+      "note": "Rodin-Comidin, I-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Rodin-Comidin",
+      "text": "",
+      "zone": 50,
+      "spot": "rodin-comidin"
+    }
+  ]
+}

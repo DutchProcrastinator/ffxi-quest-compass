@@ -1,0 +1,33 @@
+{
+  "name": "What Friends Are For",
+  "label": "Aht Urhgan quest",
+  "order": 4068,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 19
+  },
+  "completed": {
+    "log": 192,
+    "bit": 19
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Tsetseroon",
+      "note": "Tsetseroon, G-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Tsetseroon",
+      "text": "",
+      "zone": 53,
+      "spot": "tsetseroon"
+    }
+  ]
+}

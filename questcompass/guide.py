@@ -52,19 +52,24 @@ def has_bit(quests, log, bit):
 
 # Where the current mission of a series stands: log, first byte, and what the game adds to the number and multiplies it by.
 # 0 in log 65535 means not started, so below every mission.
-SERIES = {128: (128, 24, 0, 1),             # Wings of the Goddess
+SERIES = {"toau": (128, 20, 0, 1),          # Treasures of Aht Urhgan
+          "wotg": (128, 24, 0, 1),          # Wings of the Goddess
           65535: (65535, 28, 108, 1),       # Rhapsodies of Vana'diel
           "soa": (65535, 24, 110, 2)}       # Seekers of Adoulin
 
 # The expansions in the sidebar: id, name, short name, and the series and quest logs that belong to it.
-EXPANSIONS = [("wotg", "Wings of the Goddess", "WotG", (128, 136)),
+EXPANSIONS = [("toau", "Treasures of Aht Urhgan", "ToAU", ("toau", 128)),
+              ("wotg", "Wings of the Goddess", "WotG", ("wotg", 136)),
               ("rov", "Rhapsodies of Vana'diel", "RoV", (65535,)),
               ("soa", "Seekers of Adoulin", "SoA", ("soa", 240))]
 
 
 def series_of(quest):
-    """The series of a mission, the log of a quest."""
-    return quest["current"].get("series", quest["current"]["log"])
+    """The series of a mission, the log of a quest. Log 128 holds Aht Urhgan's quests and two series of missions."""
+    log = quest["current"]["log"]
+    if "mission" not in quest:
+        return log
+    return quest["current"].get("series", "wotg" if log == 128 else log)
 
 
 def current_mission(quests, series):

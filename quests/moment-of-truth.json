@@ -1,0 +1,35 @@
+{
+  "name": "Moment of Truth",
+  "label": "Aht Urhgan quest",
+  "order": 4034,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 30
+  },
+  "completed": {
+    "log": 192,
+    "bit": 30
+  },
+  "requires": [
+    "give-peace-a-chance"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Mishhar",
+      "note": "Mishhar, H-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Mishhar",
+      "text": "",
+      "zone": 50,
+      "spot": "mishhar"
+    }
+  ]
+}

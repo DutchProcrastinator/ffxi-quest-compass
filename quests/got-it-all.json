@@ -1,0 +1,33 @@
+{
+  "name": "Got It All",
+  "label": "Aht Urhgan quest",
+  "order": 4031,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 3
+  },
+  "completed": {
+    "log": 192,
+    "bit": 3
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Tehf Kimasnahya",
+      "note": "Tehf Kimasnahya, F-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Tehf Kimasnahya",
+      "text": "",
+      "zone": 50,
+      "spot": "tehf-kimasnahya"
+    }
+  ]
+}

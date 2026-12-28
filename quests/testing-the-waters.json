@@ -1,0 +1,31 @@
+{
+  "name": "Testing the Waters",
+  "label": "Aht Urhgan 34",
+  "page": "Aht Urhgan Mission 34",
+  "order": 3033,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 33,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "sentinels-honor"
+  ],
+  "finished": "Next is Legacy of the Lost.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

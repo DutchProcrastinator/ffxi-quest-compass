@@ -1,0 +1,35 @@
+{
+  "name": "Three Men and a Closet",
+  "label": "Aht Urhgan quest",
+  "order": 4065,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 31
+  },
+  "completed": {
+    "log": 192,
+    "bit": 31
+  },
+  "requires": [
+    "got-it-all"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Kubhe Ijyuhla",
+      "note": "Kubhe Ijyuhla, I-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Kubhe Ijyuhla",
+      "text": "",
+      "zone": 50,
+      "spot": "kubhe-ijyuhla"
+    }
+  ]
+}

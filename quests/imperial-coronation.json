@@ -1,0 +1,31 @@
+{
+  "name": "Imperial Coronation",
+  "label": "Aht Urhgan 46",
+  "page": "Aht Urhgan Mission 46",
+  "order": 3045,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 45,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "ragnarok"
+  ],
+  "finished": "Next is The Empress Crowned.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

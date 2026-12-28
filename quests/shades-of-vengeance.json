@@ -1,0 +1,32 @@
+{
+  "name": "Shades of Vengeance",
+  "label": "Aht Urhgan 31",
+  "page": "Aht Urhgan Mission 31",
+  "order": 3030,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 30,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "prevalence-of-pirates"
+  ],
+  "finished": "Next is In the Blood.",
+  "steps": [
+    {
+      "title": "Go to Caedarva Mire",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Caedarva Mire",
+      "text": "",
+      "zone": 79
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Path of Blood",
+  "label": "Aht Urhgan 37",
+  "page": "Aht Urhgan Mission 37",
+  "order": 3036,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 36,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "gaze-of-the-saboteur"
+  ],
+  "finished": "Next is Stirrings of War.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

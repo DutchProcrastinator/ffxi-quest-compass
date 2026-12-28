@@ -77,7 +77,7 @@ LOCAL = {
     "what-price-loyalty": (15, ["0", "1-2", "3", "4", "5", "5-12", "13-14"]),
     "when-wills-collide": (14, ["0-1", "1-9"]),
 }
-ICONS = {"ki", "itemicon", "icon", "verification", "sound", "magic", "ja", "hp", "detonation", "fragmentation", "lightsc",      # pictures, and notes to the wiki's writers
+ICONS = {"zone map", "ki", "itemicon", "icon", "verification", "sound", "magic", "ja", "hp", "detonation", "fragmentation", "lightsc",      # pictures, and notes to the wiki's writers
          "gdrop", "cdrop", "question", "reflist", "pagename", "int:show", "int:hide",
          "fire", "ice", "wind", "earth", "lightning", "water", "light", "dark"}
 SKIP = re.compile(r"plot details", re.I)     # sections that tell the story

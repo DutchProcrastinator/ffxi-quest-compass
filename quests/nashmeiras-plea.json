@@ -1,0 +1,31 @@
+{
+  "name": "Nashmeira's Plea",
+  "label": "Aht Urhgan 44",
+  "page": "Aht Urhgan Mission 44",
+  "order": 3043,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 43,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "fangs-of-the-lion"
+  ],
+  "finished": "Next is Ragnarok.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Promotion: Sergeant Major",
+  "label": "Aht Urhgan quest",
+  "order": 4046,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 95
+  },
+  "completed": {
+    "log": 192,
+    "bit": 95
+  },
+  "requires": [
+    "promotion-sergeant"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Naja Salaheem",
+      "note": "Naja Salaheem, I-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Naja Salaheem",
+      "text": "",
+      "zone": 50,
+      "spot": "naja-salaheem"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Five Seconds of Fame",
+  "label": "Aht Urhgan quest",
+  "order": 4029,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 32
+  },
+  "completed": {
+    "log": 192,
+    "bit": 32
+  },
+  "requires": [
+    "get-the-picture"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Balakaf",
+      "note": "Balakaf, I-5.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Balakaf",
+      "text": "",
+      "zone": 50,
+      "spot": "balakaf"
+    }
+  ]
+}
