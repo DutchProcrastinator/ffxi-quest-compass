@@ -6,11 +6,15 @@ Written 2026-12-28. How things work and what was found out: `docs/notes.md` (loo
 - Task 29, first part: stubs for Rise of the Zilart, Chains of Promathia, Treasures of Aht Urhgan, Rhapsodies, Seekers of Adoulin and Abyssea (`docs/notes.md`, "Stubs").
 
 ## Current State
-- **Uncommitted, not from the settings session, left alone:** `docs/adding-quests.md` and `tools/check_quest.py` (Seekers of Adoulin support in the checker). Not run or reviewed; maybe another session is at work on it.
 - 111 tests passed at `ecb21ad`. Settings page looked at in demo mode at 420 and 1440 pixels; "Choose game folder…" was not clicked. Stubs not checked in the game.
 - The Gemini job for Rhapsodies 2-41 to 3-35 (`/tmp/qc-rov`) did not run after the limit reset, as far as seen at 00:45 on 2026-12-28.
 - The README screenshots in `docs/screenshots/` lack the sidebar and the search field.
 - With more than one session at work, make each change in its own git worktree and rebase it on `main`.
+
+## The `agy` queue on the small-scripts container (retrieve it)
+Started 2026-12-28 02:02 CET: Gemini Neon Low (`gemini-4-neon-low`) writes real steps for the 36 Rhapsodies and then the 202 Adoulin stubs, three at a time, in one 5-hour window. It stops at the quota and does not restart by itself. The owner asked for RoV and SoA only.
+- Where: `/root/quest-compass-agy/` there (`tools/run.py`, `queue.log`, `jobs/<quest>/` = a copy of the project per quest, `jobs/<quest>.json` = the report; `repo/` = the base, `24cd3c7`: don't pull before merging). A copy of the script: `~/.local/share/qc-agy-queue/run.py`. Running: `systemctl is-active qc-agy-queue`. To go on after the quota resets: `systemd-run --unit=qc-agy-queue --collect --working-directory=/root/quest-compass-agy /usr/bin/python3 -B tools/run.py`.
+- Retrieving: read each finished job (`jobs/<quest>/quests/<quest>.json` without `"stub"`) and its report, then merge its quest file, `bg-wiki/<quest>.json`, new spots in `places.json`, and `TERMS`, `PAGES`, `LOCAL` in `questcompass/wiki.py`, against `repo/`. The earlier `merge.py`, `finish.py`, `tidy.py` in `~/.local/share/qc-rov-tools` do most of it (fixed paths, adapt them). Then `tools/build_roads.py`, `tools/check_quest.py` here (the container has no game, so map squares and `map` numbers were not checked) and the tests.
 
 ## Task 29 (all quests and missions as stubs, own descriptions later with `agy`)
 - Open question, asked and not answered: next the three nations' missions, or routes into the Abyssea zones (no teleporter or zone line leads there, so those steps show no route)?
