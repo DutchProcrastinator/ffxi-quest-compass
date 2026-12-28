@@ -25,7 +25,7 @@ def states(zones, speed=9):
     """Yield (position, progress) for each tick of the trip."""
     for zone, key_items, events, claw, completed, path in TRIP:
         _, scale, dx, dy, _ = zones[zone][0]
-        progress = {"character": 0, "key_items": key_items, "items": {"2521": claw} if claw else {}, "events": events, "teleports": PORTS, "warps": {"28540": 0},
+        progress = {"character": 0, "key_items": key_items, "items": {"2521": claw} if claw else {}, "events": events, "teleports": PORTS, "jobs": {"1": 75, "13": 37}, "gil": 1234567, "bag": [61, 80], "exp": [39800, 44000], "warps": {"28540": 0},
                     "quests": {CURRENT: BIT if key_items or events else NONE, COMPLETED: DONE_AFTER if completed else DONE_BEFORE} | MISSIONS}
         for a, b in zip(path, path[1:]):
             count = max(1, int(math.dist(a, b) / speed))

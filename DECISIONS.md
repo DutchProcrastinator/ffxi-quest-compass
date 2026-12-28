@@ -84,3 +84,4 @@
 - [2026-12-28] Settings are a page behind a cog in the sidebar, not a menu in the header bar — asked by the owner.
 - [2026-12-28] A click on a step only reads it; progress changes with "Continue from here" — one stray click must not undo what the game ticked. Reading ends by itself when the quest moves on.
 - [2026-12-28] The window behind the time has only what the computer's clock gives: day, date, moon, resets. vana-portal.com also shows conquest standings, the fishing contest and the next version update; those would need an outside server. The moon follows LandSandBoat's formula, with BG Wiki's phase names; it matched vana-portal.com on this day.
+- [2026-12-28] The bottom bar shows jobs, gil, story progress, EXP to the next level and inventory besides time, day and moon, and the sidebar keeps its clock. In a narrow window it wraps to two lines and nothing is left out; only the moon's name becomes an arrow — all chosen by the owner, except the arrow.

@@ -3,7 +3,7 @@
 -- License: GPL-3.0-or-later.
 _addon.name = 'QuestCompass'
 _addon.author = 'quest-compass'
-_addon.version = '0.4'
+_addon.version = '0.5'
 _addon.commands = {'questcompass', 'qc'}
 
 local POSITION_DELAY, HEARTBEAT, PROGRESS_DELAY = 0.2, 2, 1
@@ -33,6 +33,8 @@ local unity                         -- in a Unity? nil when not known yet
 local menus, menus_of = {}, nil     -- zone:menu -> what it showed, as hex; and of which character
 local asked                         -- the arbiter's menu that is about to answer
 local spells, gear = nil, {}
+local gil, bag                      -- gil, and {used, size} of the inventory
+local experience                    -- {job, EXP, EXP needed for the next level}
 local warps = {}                    -- warp item -> when it can be used again, in Unix time
 local last_position, last_progress
 local next_position, next_beat, next_progress, next_belongings = 0, 0, 0, 0
@@ -101,6 +103,9 @@ local function read_belongings()
         if type(item) == 'table' then read_warp(item) end
     end
     table.sort(gear)
+    gil = (windower.ffxi.get_items() or {}).gil
+    local info = windower.ffxi.get_bag_info(0)
+    bag = info and {info.count, info.max}
 end
 
 local function position()
@@ -157,6 +162,12 @@ local function progress()
 
     local more = (',"warps":{%s}'):format(table.concat(ready, ','))
     if spells then more = more .. (',"spells":[%s]'):format(table.concat(spells, ',')) end
+    if gil then more = more .. (',"gil":%d'):format(gil) end
+    if bag then more = more .. (',"bag":[%d,%d]'):format(bag[1], bag[2]) end
+    -- Only while it is about the job you have now: the game sends it again after a job change.
+    if experience and experience[1] == player.main_job_id then
+        more = more .. (',"exp":[%d,%d]'):format(experience[2], experience[3])
+    end
     if unity ~= nil then more = more .. ',"unity":' .. tostring(unity) end
 
     return ('{"character":%d,"key_items":[%s],"items":{%s},"quests":{%s},"events":[%s],"teleports":"%s","menus":{%s},"jobs":{%s},"gear":[%s]%s}'):format(
@@ -192,6 +203,7 @@ local function read_menu_update(data)
 end
 
 local function read_character(data)
+    if #data >= 20 then experience = {data:byte(13), u16(data, 17), u16(data, 19)} end
     if #data >= 92 then unity = data:byte(89) % 32 > 0 end
 end
 
@@ -226,6 +238,7 @@ end)
 windower.register_event('logout', function()
     quests, events, teleports, last_progress = {}, {}, '', nil
     unity, menus, menus_of, asked, spells, gear, warps, next_belongings = nil, {}, nil, nil, nil, {}, {}, 0
+    gil, bag, experience = nil, nil, nil
 end)
 
 windower.register_event('prerender', function()

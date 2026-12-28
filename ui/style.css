@@ -138,6 +138,16 @@ input:focus-visible,summary:focus-visible{outline:2px solid var(--me);outline-of
 #groups li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)}
 #groups small{display:block;color:var(--mute);font-size:12px}
 .row{display:flex;gap:8px;flex-wrap:wrap}
+/* The bar: two groups, side by side when there is room, else on two lines. */
+#bar{flex:none;display:flex;flex-wrap:wrap;gap:2px 24px;padding:4px 12px;border-top:1px solid var(--line);font-size:12.5px;font-variant-numeric:tabular-nums}
+#bar>div{flex:1 1 auto;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;justify-content:space-between}
+#bar>div:last-child{color:var(--mute)}
+#bar span:empty{display:none}
+#bartime{display:flex;gap:10px;align-items:center;padding:0;border:0;background:none}
+#bartime time{font-weight:650}#bartime:hover{color:var(--me)}
+#barmoonshort{display:none}
+@media(max-width:400px){#barmoon{display:none}#barmoonshort{display:inline}#bar{padding:4px 8px;font-size:11.5px}#bar>div,#bartime{column-gap:7px}}
+@media(min-width:816px){#bar{justify-content:space-between}#bar>div{flex:0 0 auto;justify-content:flex-start}}
 /* Wide: steps beside the map. Wider: ways to travel on the other side. */
 @media(min-width:816px){
 main{display:grid;grid-template:"quest todo" auto "quest map" minmax(0,1fr) "quest travel" auto/minmax(260px,340px) minmax(0,1fr);overflow:hidden}

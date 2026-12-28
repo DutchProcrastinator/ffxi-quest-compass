@@ -49,6 +49,23 @@ def vana_time(now):
     return f"{minute // 60:02d}:{minute % 60:02d}"
 
 
+JOBS = "WAR MNK WHM BLM RDM THF PLD DRK BST BRD RNG SAM NIN DRG SMN BLU COR PUP DNC SCH GEO RUN".split()
+TOP_LEVEL = 99          # no EXP to a next level from here
+
+
+def stats(progress):
+    """What the bar at the bottom says about the character. What the add-on hasn't sent is left out."""
+    jobs = list(progress.get("jobs", {}).items())       # the add-on writes the main job first
+    out = {"job": "/".join(f"{JOBS[int(job) - 1]}{level}" for job, level in jobs if 0 < int(job) <= len(JOBS)),
+           "gil": f"{progress['gil']:,} gil" if "gil" in progress else "",
+           "bag": "Bag {}/{}".format(*progress["bag"]) if "bag" in progress else "", "exp": ""}
+    if "exp" in progress and jobs and jobs[0][1] < TOP_LEVEL:
+        have, need = progress["exp"]
+        if need > have:
+            out["exp"] = f"{need - have:,} EXP to {jobs[0][1] + 1}"
+    return out
+
+
 # Vana'diel's eight days, each with its element.
 WEEK = [("Firesday", "fire"), ("Earthsday", "earth"), ("Watersday", "water"), ("Windsday", "wind"),
         ("Iceday", "ice"), ("Lightningday", "lightning"), ("Lightsday", "light"), ("Darksday", "dark")]
@@ -749,7 +766,7 @@ class Guide:
             "list": [{"id": q["id"], "name": f"{q['label']}: {q['name']}", "done": self.completed(q, progress),
                       "wait": self.waits_for(q, times, now)} for q in self.quests if self.expansion(q) == self.expansion(quest)],
             "expansions": self.expansions(quest, progress),
-            "clock": vana_time(now), "timers": timers(now),
+            "clock": vana_time(now), "timers": timers(now), "stats": stats(progress),
             "wait": None if destination else self.wait(quest, shown, times, now), "peek": peek, "ahead": self.ahead(quest, current, progress),
             "needs": [self.by_id[r]["name"] for r in quest.get("requires", []) if not self.passed(self.by_id[r], progress)]
             if current == 0 and ("mission" in quest or not self.active(quest, progress.get("quests", {}))) else [],

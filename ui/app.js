@@ -215,6 +215,7 @@ function drawText(v) {
     $("clock").setAttribute("aria-label", `Vana'diel time ${v.clock}. Show the day and moon`);
   });
   drawTimes(v.timers);
+  drawBar(v);
   write("head", v.head);
   $("wait").hidden = !v.wait;
   if (v.wait) {
@@ -293,6 +294,24 @@ function drawText(v) {
   $("undo").hidden = !v.undo || reading;
   $("tick").hidden = reading;
   $("tick").disabled = v.current >= v.steps.length;
+}
+
+// The bar at the bottom: time and character. What isn't known yet takes no room.
+function drawBar(v) {
+  const t = v.timers, story = v.expansions.find(e => e.on);
+  part("bar", [v.clock, t.day, t.moon, t.percent, v.stats, story], () => {
+    $("barclock").textContent = v.clock;
+    $("barday").textContent = t.day;
+    $("barday").dataset.element = t.element;
+    $("barmoon").textContent = `${t.moon} ${t.percent}%`;
+    // Narrow windows have no room for the phase's name: an arrow says whether the moon grows.
+    const short = /^(Full|New)/.exec(t.moon)?.[1] ?? (/^(Waxing|First)/.test(t.moon) ? "Moon ↑" : "Moon ↓");
+    $("barmoonshort").textContent = `${short}${short.startsWith("Moon") ? "" : " "}${t.percent}%`;
+    $("bartime").setAttribute("aria-label", `Vana'diel time ${v.clock}, ${t.day}, ${t.moon} ${t.percent}%. Show what is coming`);
+    for (const name of ["job", "gil", "exp", "bag"]) $(`bar${name}`).textContent = v.stats[name];
+    $("barstory").textContent = story ? `${story.short} ${story.done}/${story.total}` : "";
+    $("barstory").title = story ? `${story.name}: ${story.done} of ${story.total} done` : "";
+  });
 }
 
 // The window behind the clock: day, moon, what comes next and the real resets.
@@ -680,7 +699,7 @@ $("spawnclose").onclick = $("spawnwiki").onclick = () => $("spawns").close();
 $("spawns").onclick = event => { if (event.target === $("spawns")) $("spawns").close(); };      // a click beside it
 $("spawnimg").onerror = () => { $("spawnmap").style.display = "none"; $("spawnnomap").hidden = false; };
 $("gofind").onclick = openFind;
-$("clock").onclick = () => $("times").showModal();
+$("clock").onclick = $("bartime").onclick = () => $("times").showModal();
 $("timesclose").onclick = () => $("times").close();
 $("times").onclick = event => { if (event.target === $("times")) $("times").close(); };
 $("findtext").oninput = ask;

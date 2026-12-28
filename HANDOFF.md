@@ -8,6 +8,7 @@ Written 2026-12-28. How things work and what was found out: `docs/notes.md` (loo
 - **Next step:** when the owner asks, see "The `agy` queue" below: check `queue.log`, merge the finished jobs, and check their step counts against the wiki (the splitting rule is untested).
 
 ## Completed
+- 2026-12-28: bar at the bottom of the window (add-on 0.5: `gil`, `bag`, `exp`; `questcompass/guide.py` `stats`; `ui/`). 118 tests, add-on and JS checks passed; looked at in demo mode at 330, 480 and 1440 pixels. In-game check is step 37 in `TASKS.md`.
 - Settings moved from the header bar menu to a page behind a cog in the sidebar (`ecb21ad`: `questcompass/app.py`, `ui/`, `README.md`, `DECISIONS.md`). Pushed, installed copy updated; the running app needs a restart.
 - Task 29, first part: stubs for Rise of the Zilart, Chains of Promathia, Treasures of Aht Urhgan, Rhapsodies, Seekers of Adoulin and Abyssea (`docs/notes.md`, "Stubs").
 

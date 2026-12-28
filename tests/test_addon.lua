@@ -17,7 +17,8 @@ windower = {
         get_player = function() return logged_in and {id = 7, main_job_id = 3, main_job_level = 99, sub_job_id = 4, sub_job_level = 49} or nil end,
         get_spells = function() return {[122] = true, [123] = false, [1] = true} end,
         get_key_items = function() return {919, 5} end,
-        get_items = function(bag) return bag == 0 and inventory or bag == 10 and {{id = 26177, count = 1}, {id = 500, count = 1}, ring, cudgel} or nil end,
+        get_bag_info = function() return {count = 2, max = 80} end,
+        get_items = function(bag) if not bag then return {gil = 1234567} end return bag == 0 and inventory or bag == 10 and {{id = 26177, count = 1}, {id = 500, count = 1}, ring, cudgel} or nil end,
     },
 }
 _addon = {}
@@ -41,11 +42,11 @@ handlers['incoming chunk'](0x034, menu(50, 102, '\2'))
 handlers['incoming chunk'](0x05C, update('\3'))
 handlers['outgoing chunk'](0x05B, ask(7)); handlers['incoming chunk'](0x05C, update('\4'))
 handlers['outgoing chunk'](0x05B, ask(50)); handlers['incoming chunk'](0x05C, update('\5')); handlers['incoming chunk'](0x05C, update('\6'))
-handlers['incoming chunk'](0x061, ('\0'):rep(88) .. '\38' .. ('\0'):rep(20))
+handlers['incoming chunk'](0x061, ('\0'):rep(12) .. '\3\99\4\49' .. '\16\39' .. '\32\78' .. ('\0'):rep(68) .. '\38' .. ('\0'):rep(20))
 handlers.prerender()
 same(read('position.json'), '{"logged_in":true,"zone":87,"x":-80.00,"y":-125.30,"z":-4.00,"facing":1.500}')
 same(read('progress.json'), '{"character":7,"key_items":[5,919],"items":{"2521":3},"quests":{"136":"0010' .. ('00'):rep(30) .. '"},"events":["88:3"],"teleports":"03' .. ('00'):rep(63)
-    .. '","menus":{"50:101":"01' .. ('00'):rep(31) .. '","87:458":"05' .. ('00'):rep(31) .. '"},"jobs":{"3":99,"4":49},"gear":[26177],"warps":{"28540":1009811400},"spells":[122],"unity":true}')
+    .. '","menus":{"50:101":"01' .. ('00'):rep(31) .. '","87:458":"05' .. ('00'):rep(31) .. '"},"jobs":{"3":99,"4":49},"gear":[26177],"warps":{"28540":1009811400},"spells":[122],"gil":1234567,"bag":[2,80],"exp":[10000,20000],"unity":true}')
 logged_in = false; now = 110
 handlers.logout(); handlers.prerender()
 same(read('position.json'), '{"logged_in":false,"zone":87}')

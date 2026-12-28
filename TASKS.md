@@ -1,33 +1,22 @@
 # TASKS.md — Project State & Continuity Tracker
 
 ## Current Focus
-- A first test in the game of the missions, quests and travel routes.
+- The checks in the game that are still open; old expansions wait for a server emulator.
 
 ## Immediate Next Steps
-1. Test in-game (the owner): start the game (the add-on loads by itself), then check that the arrow follows you, points the right way, and that steps tick off. Check the event numbers: 87:116, 88:3 and 83:101 come from a server emulator.
-2. Check teleporters in-game (the owner): type `//lua reload questcompass`, change zones once, then look at My teleporters. Are the waypoints right, and are the open Cavernous Maws the ones you used from the past? Then use the Runic Portal in Whitegate, ask a Campaign Arbiter for a teleport, and talk to your nation's outpost teleporter and a Unity teleporter: each list should fill in. Outposts are the least certain, they come only from the emulator.
-3. Check the missions and quests in-game (the owner): does the app pick the right one after a zone change (mission number from log 0x80, finished missions from 0xD8), does it move on when one is finished, and do steps tick off? All event numbers come from the emulator. Set `checked` to true in a quest file, or remove it, once it was played.
-4. Check the map by floor in-game (the owner): in Tavnazian Safehold, does the map change when you take a ramp, and is it the one the game shows? Are the home points and the exits there marked on the right map, and does Route lead to them?
+2. Check the teleporter menus in-game (the owner): use the Runic Portal in Whitegate, ask a Campaign Arbiter for a teleport, and talk to your nation's outpost teleporter and a Unity teleporter: each list under My teleporters should fill in. Outposts are the least certain, they come only from the emulator. Not tested yet; the rest of this check was (2026-12-28).
+3. Test the missions and quests of expansions the owner already finished with a server emulator, later (task 31): they can't be played again. Does the app pick the right one, move on when it is finished, and do steps tick off? Set `checked` to true in a quest file, or remove it, once it was played.
 5. Use the owner's upscaled maps as the in-game maps. Waiting: the owner is still making them and will say when they are done. They stay out of this repository (game images).
-6. Check the walking routes in-game (the owner): do they follow paths you can really walk, first in North Gustaberg [S], and in the Eldieme Necropolis [S] through the middle hole at G-9?
-7. Check the claim warning in-game (the owner): in a zone with an unclaimed survival guide or home point, is the orange diamond in the right place, and does the warning go away after claiming, at once or only after a zone change? Press Route: does the line lead to it, and does the app go back to the quest after claiming?
 8. Check the regions in-game (the owner): is each place under the region the route names, in the menus of survival guides, home points and outposts?
 9. Check the "?" beside "Do you have ...?" in-game (the owner): does doing what it says make the question go away, and is the advice for checking it yourself right?
-10. Check the spawn maps in-game (the owner): click Decrepit Gnole in *Better Part of Valor*. Are there gnoles where the dots are, and does your arrow move on that map?
 11. Check the way round in Jugner Forest [S] (the owner): from the north-east part to the Survival Guide at G-11, out at L-6 and through Vunkerl Inlet [S] to its exit at D-10. Is that whole walk possible? Vunkerl Inlet [S] has a river and one-way spots too, which were not checked.
-12. Check Undo tick in-game (the owner): press it a few steps into a quest. Does it go back one step each time, stay there, and move on again with the next thing the game reports?
-13. Check the Warp Ring in-game (the owner): type `//lua reload questcompass`, set Warp takes me to under My teleporters, and stand far from the goal. Is the ring offered, does it disappear within about 10 seconds after using it, and does it come back when the game says it is ready?
-14. Check the walking times in the newly measured zones in-game (the owner): is a way the app calls quick really open? Where it sends you far round while you can walk straight, say from where to where.
-15. Check the new travel choices in-game (the owner): is the first way in the list really the quickest, and is the time about right? Try it from the north-east of Jugner Forest [S] to the Survival Guide at G-11: the walk round should say about 17 minutes. If times are off everywhere, change `PATH` in `questcompass/travel.py`.
 17. Check the new missions in-game (the owner), above all where the sources are thin: see "Not certain in the quest data" in `docs/notes.md`.
 18. Check the waits in-game (the owner): does the time until the next game day match the game's clock, and do the 11 marked quests and missions really wait? Missions 2, 4 and 8 say "wait until the next game day" if nothing happens, but neither source names a wait, so they have no mark: do they wait?
 
 - Check the fastest missing teleports route in-game (the owner): menu, Fastest missing teleports route, Start. Is the list what you miss, does it go on to the next stop after claiming (else press "I have it"), and is the order sensible? Say which stops you couldn't get into.
 20. Check Rhapsodies in-game (the owner): choose your current Rhapsodies mission under Show. Is it the one the game says, and does the app move on to the next one when it is finished? Does the way to Escha and Reisenjima go through the portals?
 
-- Check the Superwarp commands in-game (the owner): type `//lua load superwarp` (or restart the game), then use the command under a teleport step, one per kind: home point, survival guide, waypoint, `ca`, `ca port`, `un`, `po`, `ew`. Do you arrive where the step says? Least certain: the two Ru'Aun Gardens home points and the warp runes to Whitegate and Nashmau.
 - Look at the sidebar (the owner): are the expansions and the two icons where you want them, and is the slim bar worth its 56 pixels in a narrow, docked window?
-- Try the search in the game (the owner): search a monster or NPC you know. Are the dots in the right places, does Route lead there, and in a dungeon, is it the right map? Items are not in the search: which monster drops what is in the emulator's data, if wanted.
 
 - Check the saved maps (the owner): play in a few zones, close the game and disconnect its drive, then start the app. Do you see the last zone's map and the saved-maps notice?
 21. Make a Windows version of the companion app (asked by the owner). Not started, nothing decided. What it needs, from a look at the imports:
@@ -47,11 +36,11 @@
     - It should work in our own step texts and in BG Wiki's words.
 28. For the teleports with "no known way". Leafallia #1 requires completion of Seekers of Adoulin Mission 4-3-5 (not included in the app yet). Outer Ra'Kaznar, Enigmatic Device should be able to be unlocked in Seekers of Adoulin Mission 4-3-2.
 29. Add all quests and missions of all expansions from BG Wiki, one step each with its words (asked by the owner); our own descriptions come later, with `agy`. Done: Rise of the Zilart, Chains of Promathia, Treasures of Aht Urhgan, Rhapsodies, Seekers of Adoulin and Abyssea, see `docs/notes.md`, "Stubs". Left: the three nations' missions, the add-ons (ACP, AMK, ASA), The Voracious Resurgence, the quests of the towns, outlands and other areas, and the Crystal War quests without a file.
-35. Check the Zilart and Chains of Promathia steps in-game (the owner): do they tick off, above all *Headstone Pilgrimage*, *The Road Forks* and *Three Paths*, where the order is free?
+35. Test the Zilart and Chains of Promathia steps with a server emulator, later (task 31): do they tick off, above all *Headstone Pilgrimage*, *The Road Forks* and *Three Paths*, where the order is free?
 30. Write our own steps for the stubs with `agy` (`docs/adding-quests.md`), Rhapsodies first. Done: the Zilart and CoP missions (Claude), the 36 Rhapsodies and 81 Adoulin missions (not checked in the game, texts not read through). The run for the rest is stopped, see `HANDOFF.md`.
 31. Test real-time with the server emulator (asked by the owner). Not started, nothing decided.
 32. Show dangerous enemies on the map, those above your level or NM (asked by the owner). Not started, nothing decided.
-36. A bar at the bottom of the window with character stats (gil, level, progress). The time, day and moon phase can go there too, with other useful info (asked by the owner). Not started, nothing decided.
+37. Check the bar at the bottom in-game (the owner): type `//lua reload questcompass`, change zones once. Are gil and the inventory count right (within 10 seconds), and the jobs? Does "EXP to" match the game, also after killing something and after changing jobs?
 
 ## Active Bugs / Blockers
 - None known.
@@ -65,9 +54,11 @@ Only when nothing is left above: no open steps, tests in the game included, and 
   - AI-written code (checked 2026-12-27): no written rule found for or against it in their wiki page, repository or recent pull requests; their Discord was not checked. Byrth, who can merge there, merged fixes found with Gemini (Windower/Lua#2600); reviewers do question unproven claims ("did you use AI?", #2526). So say in the pull request that AI wrote it, test in the game first, and keep it small. Ask on their Discord before preparing it.
 
 ## Recently Completed
-- [2026-12-28] A click on a step reads it, with Continue from here to go on from it; a click on the time shows the day, date, moon, coming days and resets (tasks 33 and 34). Looked at in demo mode at 420 and 1500 pixels. Check in-game (the owner): do the day and moon match the game's `/clock`?
-- [2026-12-28] A desktop notification when the new day the current step waits for starts, also with the app closed (task 24). A test notification was sent through the timer; not seen with a real wait. Check in-game (the owner): finish a quest with a wait after it, close the app, and see if the notification comes within 58 minutes.
-- [2026-12-28] A passed wait shows "A new day has dawned" instead of the warning (task 34). Check in-game (the owner): finish a quest with a wait after it, wait 58 minutes, also with the app closed.
+- [2026-12-28] The owner tested in the game, no problems reported: arrow and ticking, Undo tick, maps by floor, spawn maps, walking routes and travel choices, claim warning, Warp Ring, Superwarp commands, search, clock and wait notification.
+- [2026-12-28] A bar at the bottom with Vana'diel's time, day and moon, jobs, gil, story progress, EXP to the next level and inventory (task 36). Looked at in demo mode at 330, 480 and 1440 pixels. Not checked in the game.
+- [2026-12-28] A click on a step reads it, with Continue from here to go on from it; a click on the time shows the day, date, moon, coming days and resets (tasks 33 and 34). Looked at in demo mode at 420 and 1500 pixels. Tested in the game by the owner.
+- [2026-12-28] A desktop notification when the new day the current step waits for starts, also with the app closed (task 24). A test notification was sent through the timer; not seen with a real wait. Tested in the game by the owner.
+- [2026-12-28] A passed wait shows "A new day has dawned" instead of the warning (task 34). Tested in the game by the owner.
 - [2026-12-28] Abyssea quests, and Rise of the Zilart and Chains of Promathia missions, as stubs, in the sidebar. Looked at in demo mode. Not checked in the game.
 - [2026-12-28] Treasures of Aht Urhgan as stubs: 48 missions and 70 quests, in the sidebar as ToAU. Looked at in demo mode. Not checked in the game.
 - [2026-12-28] Step 27: the two Bastok quests *Cait Sith* waits for are now listed before it, and the titles of *Cait Sith* and *Cavernous Maws* link to the mission's page. The other missions already had their quests before them.
