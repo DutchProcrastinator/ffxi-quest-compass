@@ -797,6 +797,12 @@ class GuideTest(unittest.TestCase):
         here = self.guide.view({"zone": zone}, progress(), quest=quest["id"])
         self.assertEqual((here["travel"], here["target"], here["head"]), (None, None, quest["steps"][0]["title"]))
 
+    def test_stub_without_a_place(self):
+        quest = next(q for q in self.guide.quests if q.get("stub") and "zone" not in q["steps"][0])
+        view = self.guide.view({"zone": 87}, progress(), quest=quest["id"])
+        self.assertEqual((view["head"], view["text"], view["bare"], len(view["steps"])), ("", "", True, 1))
+        self.assertTrue(view["quote"]["text"])
+
     def test_wiki_wording(self):
         def view(progress_, **kw):
             return self.guide.view({"zone": 87}, progress_, quest=VALOR, **kw)

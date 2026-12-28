@@ -676,6 +676,13 @@ class Guide:
             "claims": self.claims(zone, progress, marks or {}, destination, chosen),
             "logKnown": self.active(quest, progress.get("quests", {})) is not None, "quote": None, "noQuote": False,
         }
+        # A stub without a place has nothing of its own to say: only BG Wiki's words are shown.
+        if quest.get("stub"):
+            out["steps"] = [s | {"note": ""} if s["note"] == "BG Wiki says what to do." else s for s in out["steps"]]
+            if "zone" not in steps[0] and not destination:
+                out["bare"] = True      # no list of one empty step
+                if current < len(steps):
+                    return out | {"head": "", "text": "", "quote": self.quote(quest, current)}
         if current == len(steps) and not destination:
             return out | {"head": "Quest complete", "text": quest["finished"], "bring": []}
 

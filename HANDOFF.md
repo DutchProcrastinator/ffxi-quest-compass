@@ -4,11 +4,15 @@ Written 2026-12-28. How things work and what was found out: `docs/notes.md` (loo
 ## Resume here
 Written 2026-12-28.
 
-**Goal (task 29):** add all quests and missions of all expansions from BG Wiki; own descriptions come later with `agy`.
+**Goal (task 29):** add all quests and missions of all expansions from BG Wiki, as stubs; own descriptions come later with `agy`. The owner's latest request: "continue with the quests and missions".
 
-**Done:** stubs for Rise of the Zilart, Chains of Promathia, Treasures of Aht Urhgan, Rhapsodies, Seekers of Adoulin and Abyssea (`docs/notes.md`, "Stubs"). 104 tests pass; looked at in demo mode, nothing checked in the game.
+**Done:** stubs for Rise of the Zilart, Chains of Promathia, Treasures of Aht Urhgan, Rhapsodies, Seekers of Adoulin and Abyssea (`docs/notes.md`, "Stubs"), committed and pushed (`a69f2cb`). 104 tests passed, looked at in demo mode at 420 and 1400 pixels, installed copy updated (`2026.12.28-a69f2cb`). Nothing checked in the game.
 
-**Next step:** the rest listed in task 29. To add one: `tools/import_wiki.py`, then `tools/build_wiki.py` (it stops at an unknown template; it rewrites every date, so `git checkout` the files that changed only there) and `tools/build_roads.py` for zones with new spots. The LandSandBoat checkout was in `/tmp/qc-soa.zla5/server`; navigation meshes in `~/.local/share/xi-navmeshes`.
+**Open question, asked and not answered:** next the three nations' missions, or routes into the Abyssea zones (no teleporter or zone line leads there yet, so those steps show no route)?
+
+**Also left (task 29):** ACP, AMK, ASA, The Voracious Resurgence, town, outland and other-area quests, the other Crystal War quests.
+
+**To add a series:** `tools/import_wiki.py SERVER <series>` (support for a new series goes in there, in `SERIES`/`EXPANSIONS` of `questcompass/guide.py` and in the counts of `tests/test_guide.py`), then `tools/build_wiki.py` (it stops at an unknown template; it rewrites every date, so `git checkout` the files where only that changed), `tools/build_roads.py ~/.local/share/xi-navmeshes <zones>` for new spots (new zones go in `DRAWN`; a zone without any teleporter or zone line can't have spots). The LandSandBoat checkout was `/tmp/qc-soa.zla5/server`; `/tmp` may be gone, then clone again.
 
 **Installed copy:** the owner runs the app from `~/.local/opt/quest-compass`, a release package, not this folder. A push does not change it: after a change they should see, build with `tools/build_release.sh FOLDER`, unpack over it (keep the old one aside) and ask them to restart the app.
 

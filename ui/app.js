@@ -259,6 +259,7 @@ function drawText(v) {
   });
   part("bring", v.bring, () => $("bring").replaceChildren(...v.bring.flatMap(b => [
     "Bring: ", anchor(b.name, links[b.name]), " ", b.count ? make("span", `✓ ${b.count} in your inventory`, "ok") : make("span", "not in your inventory")])));
+  $("steps").hidden = !!v.bare;
   part("steps", v.steps, () => $("steps").replaceChildren(...v.steps.map((s, i) => {
     const row = make("li", undefined, s.state), words = make("span"), note = make("small");
     if (s.state === "now") row.setAttribute("aria-current", "step");
