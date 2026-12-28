@@ -456,14 +456,17 @@ function drawClaims(v) {
   });
 }
 
+// Only the chosen way is shown (the fastest, unless you picked another), until "More routes" is pressed.
+let allRoutes = false, routesTo = null;
 function drawTravel(v) {
   $("travel").hidden = !v.travel;
-  part("travel", v.travel, () => {
+  if (v.travel && v.travel.to !== routesTo) { routesTo = v.travel.to; allRoutes = false; }
+  part("travel", v.travel && [v.travel, allRoutes], () => {
     const t = v.travel;
     if (!t) return;
     const focused = document.activeElement?.dataset?.option, helped = document.activeElement?.dataset?.key;
     $("tip").hidePopover();
-    const nodes = [make("h3", `Ways to ${t.to}`)];
+    const nodes = [make("h3", `${allRoutes ? "Ways" : "Way"} to ${t.to}`)];
     if (!t.options.length) nodes.push(make("p", "No route known from here yet."));
     if (t.warp) {
       const warp = make("div", undefined, "ask"), set = make("button", "Set it");
@@ -472,12 +475,28 @@ function drawTravel(v) {
       nodes.push(warp);
     }
     t.options.forEach((o, i) => {
-      const button = make("button", undefined, "opt");
-      button.dataset.option = i;
-      button.setAttribute("aria-pressed", i === t.chosen);
-      button.append(make("b", o.name), make("span", `${o.note}. ${o.cost}.`));
-      button.onclick = () => send({option: o.id});
-      nodes.push(button);
+      const chosen = i === t.chosen;
+      if (!chosen && !allRoutes) return;
+      const note = `${o.note}. ${o.cost}.`;
+      // The chosen way is spelled out; it holds links and commands, so it is no button.
+      const card = make(chosen ? "div" : "button", undefined, "opt");
+      card.dataset.option = i;
+      if (chosen) {
+        card.setAttribute("aria-current", "true");
+        card.tabIndex = -1;
+        const list = make("ul");
+        list.append(...o.legs.map(([where, what, command]) => {
+          const li = make("li");
+          li.append(make("b", where), ": ", ...linked(what));
+          if (command) li.append(" ", make("code", command));
+          return li;
+        }));
+        card.append(o.legs.length ? list : make("b", o.name), make("span", note));
+      } else {
+        card.append(make("b", o.name), make("span", note));
+        card.onclick = () => { allRoutes = false; send({option: o.id}); };
+      }
+      nodes.push(card);
       if (o.ask) {
         const ask = make("div", undefined, "ask");
         // The "?" button stays on the line of the last word.
@@ -489,21 +508,18 @@ function drawTravel(v) {
         nodes.push(ask);
       }
     });
-    const legs = t.options[t.chosen]?.legs;
-    if (legs) {
-      const list = make("ul");
-      list.id = "legs";
-      list.append(...legs.map(([where, what, command]) => {
-        const li = make("li");
-        li.append(make("b", where), ": ", ...linked(what));
-        if (command) li.append(make("code", command));
-        return li;
-      }));
-      nodes.push(list);
+    const row = make("div", undefined, "row");
+    if (t.options.length > 1) {
+      const more = make("button", allRoutes ? "Fewer routes" : `More routes (${t.options.length - 1})`);
+      more.setAttribute("aria-expanded", allRoutes);
+      more.dataset.key = "more";
+      more.onclick = () => { allRoutes = !allRoutes; drawTravel(v); };
+      row.append(more);
     }
     const mine = make("button", "My teleporters");
     mine.onclick = () => send({page: "ports"});
-    nodes.push(mine);
+    row.append(mine);
+    nodes.push(row);
     $("travel").replaceChildren(...nodes);
     if (helped) $("travel").querySelector(`[data-key="${CSS.escape(helped)}"]`)?.focus();
     if (focused !== undefined) $("travel").querySelector(`[data-option="${focused}"]`)?.focus();

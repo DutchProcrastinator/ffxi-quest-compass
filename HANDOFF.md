@@ -9,6 +9,7 @@ Written 2026-12-28. How things work and what was found out: `docs/notes.md` (loo
 - The owner checked the bar at the bottom: it works (step 37).
 
 ## Current State
+- Ways to travel: only the chosen route shows, with its steps and Superwarp commands in the card; "More routes" lists the rest. Looked at in demo mode, not in the game.
 - Add-on 0.10: quest logs survive a reload, nothing is written while zoning. Dangers on the map. Tested without the game (stand-in, demo mode). In the installed copy (restart the app, then `//lua reload questcompass`).
 - The Blockaded Path (to Leafallia) and Liseran Door (to Outer Ra'Kaznar) are in the travel data, open with the Adoulin missions. Not checked in the game.
 - No other known bugs; new stubs and quests are not checked in the game.
