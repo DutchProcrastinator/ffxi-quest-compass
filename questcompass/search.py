@@ -27,6 +27,7 @@ class Search:
         self.guide = guide
         data = json.loads((Path(folder) / "search.json").read_text(encoding="utf8"))
         self.pageless = set(data["pageless"])
+        self.notorious, self.monsters_in = set(data.get("notorious", [])), {}
         zones = {}
         for zone, name in guide.names.items():
             if zone in guide.zones or name in guide.routes:
@@ -73,6 +74,24 @@ class Search:
             known = [z[:2] for z in zones.values() if z[1] and len(z) > 2] or [z[:2] for z in zones.values() if z[1]]
             level = levels(min((z[0] for z in known), default=0), max((z[1] for z in known), default=0))
         return ", ".join(part for part in (KINDS[kind], level, where) if part)
+
+    # Dangers
+
+    def dangers(self, zone, level, number):
+        """Spawn points on one map of a zone of the Notorious Monsters, and of the monsters that can be above this level
+        (None: not known, so only the former). Those of the former come last, to be drawn on top."""
+        if zone not in self.monsters_in:
+            found = self.monsters_in[zone] = []
+            for name, zones in self.found["monster"].items():
+                for x, north, height in zones.get(zone, [])[2:]:
+                    found.append((name, zones[zone][0], zones[zone][1], (x, north), height))
+        out = []
+        for name, low, high, at, height in self.monsters_in[zone]:
+            nm = name in self.notorious
+            if (nm or level and high > level) and self.guide.map_of(zone, at, height) == number:
+                out.append({"at": to_map(self.guide.zones[zone][number], *at), "nm": nm,
+                            "label": ", ".join(part for part in (name, levels(low, high)) if part)})
+        return sorted(out, key=lambda d: d["nm"])
 
     # Showing one
 

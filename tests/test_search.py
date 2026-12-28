@@ -28,6 +28,13 @@ class SearchTest(unittest.TestCase):
         self.assertEqual(plain("Ku'Jhu  Graniteskin"), "kujhu graniteskin")
         self.assertEqual(plain("Bastok Markets [S]"), plain("bastok markets (s)"))
 
+    def test_dangers(self):
+        found = self.search.dangers(89, 1, 0)
+        self.assertTrue(any(d["nm"] for d in found) and any(not d["nm"] for d in found))
+        self.assertEqual(found, sorted(found, key=lambda d: d["nm"]))        # notorious ones on top
+        self.assertTrue(all(d["nm"] for d in self.search.dangers(89, 99999, 0)))
+        self.assertTrue(all(d["nm"] for d in self.search.dangers(89, None, 0)))
+
     def test_find_each_kind(self):
         self.assertEqual(self.first("grau"), ("zone", "Grauberg [S]"))
         self.assertEqual(self.first("decrepit"), ("monster", "Decrepit Gnole"))

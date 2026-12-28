@@ -816,14 +816,15 @@ class Guide:
 
     # Everything the window needs
 
-    def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None, destination=None, wording=None, undone=(), floor=None, now=None, times=None, peek=None):
+    def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None, destination=None, wording=None, undone=(), floor=None, now=None, times=None, peek=None, dangers=True):
         """now: seconds since 1970, for the time until a new day; the clock when left out.
         floor: the map the player is on, None when not known. number: the map the player chose to look at.
         wording: "wiki" shows BG Wiki's words for the step where there are any; so does a step without text of its own.
         quest: id of the quest to show. None follows the story.
         destination: (zone, spot name, teleporter id or None) the player asked a route to, instead of the current step's.
         times: when the start of each wait was seen, see time_waits.
-        peek: index of a step the player wants to read, instead of the current one. Progress stays as it is."""
+        peek: index of a step the player wants to read, instead of the current one. Progress stays as it is.
+        dangers: mark the Notorious Monsters and the monsters above your level on the map."""
         now, times = time.time() if now is None else now, times or {}
         picked, quest = quest, self.by_id.get(quest) or self.current(progress)
         zone = position.get("zone", 0)
@@ -858,7 +859,9 @@ class Guide:
         if me and floor is not None and chosen != floor:       # looking at another floor
             me, cell = None, cell_name(*to_map(maps[floor], position["x"], position["y"]))
 
+        level = next(iter(progress.get("jobs", {}).values()), None)     # the add-on writes the main job first
         out = {
+            "dangers": self.search.dangers(zone, level, chosen) if dangers and entry else [],
             "id": quest["id"], "picked": picked in self.by_id, "label": quest["label"], "wiki": url(quest.get("page", quest["name"])),
             "list": [{"id": q["id"], "name": f"{q['label']}: {q['name']}", "done": self.completed(q, progress),
                       "wait": self.waits_for(q, times, now)} for q in self.quests if self.expansion(q) == self.expansion(quest)],

@@ -225,11 +225,14 @@ class Window(Adw.ApplicationWindow):
     def settings(self):
         """What the settings page shows."""
         return {"wording": "wiki" if self.state.get("wording") == "wiki" else "own",
-                "saveMaps": self.state.get("save_maps", True) is not False, "notify": self.state.get("notify", True) is not False}
+                "saveMaps": self.state.get("save_maps", True) is not False, "notify": self.state.get("notify", True) is not False,
+                "dangers": self.state.get("dangers", True) is not False}
 
     def change_settings(self, change):
         if change.get("wording") in ("own", "wiki"):
             self.state["wording"] = change["wording"]
+        if "dangers" in change:
+            self.state["dangers"] = bool(change["dangers"])
         if "notify" in change:
             self.state["notify"] = bool(change["notify"])
         if "saveMaps" in change:
@@ -554,7 +557,8 @@ class Window(Adw.ApplicationWindow):
             self.notifier.update(self.state.get("notify", True) is not False, quest["id"], place[2],
                                  self.guide.due(quest, place[2], times, time.time()))
         view = self.guide.view(position, progress, events, manual, self.option, self.number, memory.get("marks"), quest["id"],
-                               None if self.peek is not None else destination, self.state.get("wording"), undone, floor, times=times, peek=self.peek)
+                               None if self.peek is not None else destination, self.state.get("wording"), undone, floor, times=times, peek=self.peek,
+                               dangers=self.state.get("dangers", True) is not False)
         view["picked"] = memory.get("quest") == quest["id"]
         view["finished"] = f"{self.finished['name']} is finished. {self.finished['finished']}" if self.finished else ""
         view["tour"] = None if self.peek is not None else stop and stop | {"aside": bool(self.destination)}

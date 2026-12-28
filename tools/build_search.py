@@ -5,8 +5,8 @@
   git -C FOLDER sparse-checkout set data
   python3 -I tools/build_search.py FOLDER quests/search.json [WIKI]
 
-Needs PyYAML. WIKI: folder with the local copy of BG Wiki (see AGENTS.md); only its page titles are used, for the right spelling
-(the server writes KuJhu for Ku'Jhu) and to know which names have a page. It is an emulator: places can differ from the real game.
+Needs PyYAML. WIKI: folder with the local copy of BG Wiki (see AGENTS.md); used are its page titles, for the right spelling
+(the server writes KuJhu for Ku'Jhu) and to know which names have a page, and which pages are of a Notorious Monster. It is an emulator: places can differ from the real game.
 """
 import gzip
 import json
@@ -46,6 +46,17 @@ def wiki_titles(folder):
                 if ":" not in title and "/" not in title:
                     out.setdefault(key(title), title)
     return out
+
+
+def notorious(folder, names):
+    """Which of these monsters BG Wiki calls a Notorious Monster: by the page's category, or the class in its description."""
+    found = set()
+    with gzip.open(Path(folder) / "bg-wiki.jsonl.gz", "rt", encoding="utf8") as file:
+        for line in file:
+            page = json.loads(line)
+            if "Notorious Monster" in page.get("categories", []) or re.search(r"\{\{Adversary Description[^}]*\|Class=NM\b", page.get("wikitext", "")):
+                found.add(key(page["title"]))
+    return sorted(name for name in names if key(name) in found)
 
 
 def read_zone(path):
@@ -104,14 +115,17 @@ def main(folder, target, wiki="~/.local/share/bg-wiki"):
 
     monsters, people = named(monsters, add_monster), named(people, add_person)
 
+    nms = notorious(Path(wiki).expanduser(), monsters)
+
     def lines(found):
         return "{\n" + ",\n".join(f"{json.dumps(name)}:{json.dumps(zones, separators=(',', ':'))}" for name, zones in sorted(found.items())) + "\n}"
     about = ("Made by tools/build_search.py from LandSandBoat, a server emulator. Not checked in the game. Monsters: per zone the lowest and "
              "highest level (0: not known), then the places as [x, north, height]; none when a script brings it up. People: per zone the places. "
-             "pageless: names without a page on BG Wiki.")
+             "pageless: names without a page on BG Wiki. notorious: monsters BG Wiki calls Notorious Monsters.")
     Path(target).write_text(f'{{"about": {json.dumps(about)},\n"monsters": {lines(monsters)},\n"people": {lines(people)},\n'
-                            f'"pageless": {json.dumps(sorted(pageless), separators=(",", ":"))}}}\n', encoding="utf8")
-    print(f"{len(monsters)} monsters, {len(people)} people, {len(pageless)} names without a page, {Path(target).stat().st_size // 1024} KB")
+                            f'"pageless": {json.dumps(sorted(pageless), separators=(",", ":"))},\n'
+                            f'"notorious": {json.dumps(nms, separators=(",", ":"))}}}\n', encoding="utf8")
+    print(f"{len(monsters)} monsters, {len(people)} people, {len(pageless)} names without a page, {len(nms)} notorious, {Path(target).stat().st_size // 1024} KB")
 
 
 if __name__ == "__main__":

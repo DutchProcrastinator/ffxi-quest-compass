@@ -539,6 +539,7 @@ window.showSettings = now => {
   $("wording").value = now.wording;
   $("notify").checked = now.notify;
   $("savemaps").checked = now.saveMaps;
+  $("dangerous").checked = now.dangers;
 };
 // What the character has, as of the last time the game's menus were opened.
 let currencies = null;
@@ -753,6 +754,23 @@ function drawMap(v) {
     $("floor").value = v.map;
   });
 
+  part("dangers", v.dangers, () => {
+    $("dangers").replaceChildren(...v.dangers.map(d => {
+      const svg = tag => document.createElementNS("http://www.w3.org/2000/svg", tag);
+      const mark = svg(d.nm ? "path" : "circle"), title = svg("title");
+      title.textContent = d.nm ? `Notorious Monster: ${d.label}` : d.label;
+      mark.setAttribute("class", d.nm ? "nm" : "high");
+      if (d.nm) mark.setAttribute("d", "M0-7 7 0 0 7-7 0Z");
+      mark.append(title);
+      return mark;
+    }));
+    const nm = v.dangers.some(d => d.nm), high = v.dangers.some(d => !d.nm);
+    $("dangerkey").hidden = !nm && !high;
+    const [first, second] = $("dangerkey").children;
+    first.textContent = nm ? "◆ Notorious Monster" : "";
+    second.textContent = high ? "● Above your level" : "";
+  });
+
   const show = (id, on) => { $(id).style.display = on ? "" : "none"; };
   show("me", v.me); show("goal", v.target); show("tag", v.target); show("box", v.box); show("r1", v.route.length); show("r2", v.route.length);
   if (v.me) {
@@ -791,6 +809,7 @@ function markers(v, [left, top, size]) {
   const scale = size / side * 0.95;
   $("svg").style.setProperty("--scale", scale);
   if (v.me) $("me").style.transform = `translate(${v.me.at[0]}px,${v.me.at[1]}px) rotate(${turn}deg) scale(${scale})`;
+  v.dangers.forEach((d, i) => $("dangers").children[i].setAttribute("transform", `translate(${d.at[0]} ${d.at[1]}) scale(${scale})`));
   v.claims.filter(c => c.at).forEach((c, i) => $("spots").children[i].setAttribute("transform", `translate(${c.at[0]} ${c.at[1]}) scale(${scale})`));
   if (!v.target) return;
   const [x, y] = v.target.at, width = $("tagtext").getComputedTextLength() + 10;
@@ -839,6 +858,7 @@ $("itemfilter").oninput = drawBags;
 $("currenciesall").onchange = drawCurrencies;
 $("wording").onchange = event => send({settings: {wording: event.target.value}});
 $("notify").onchange = event => send({settings: {notify: event.target.checked}});
+$("dangerous").onchange = event => send({settings: {dangers: event.target.checked}});
 $("savemaps").onchange = event => send({settings: {saveMaps: event.target.checked}});
 $("folder").onclick = () => send({folder: true});
 $("gotour").onclick = $("portstour").onclick = $("triplist").onclick = () => send({page: "tour"});

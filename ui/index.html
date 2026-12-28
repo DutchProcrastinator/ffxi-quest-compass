@@ -26,12 +26,14 @@
 <image id="img" width="512" height="512"/>
 <rect id="box" width="32" height="32"/>
 <path id="r1"/><path id="r2"/>
+<g id="dangers"></g>
 <g id="spots"></g>
 <g id="goal"><circle class="ping" r="10"/><circle class="pin" r="5"/></g>
 <g id="tag"><rect id="tagbox" y="-11" height="16" rx="2.5"/><text id="tagtext" x="5" y="1"/></g>
 <g id="me"><path d="M0-9 6 7 0 3.3-6 7Z"/></g>
 </svg>
 <p id="nomap" hidden></p>
+<p id="dangerkey" hidden><span class="nm"></span><span class="high"></span></p>
 <div id="tools"><button id="fit">Zoom to route</button><select id="floor" aria-label="Map of this zone" hidden></select></div>
 </section>
 <section id="travel" hidden></section>
@@ -79,6 +81,7 @@
 <div class="bar"><button id="settingsback">Back</button><h1 id="settingshead">Settings</h1></div>
 <label class="field">Step text<select id="wording"><option value="own">Quest Compass's own</option><option value="wiki">BG Wiki's exact words</option></select></label>
 <label class="check"><input id="notify" type="checkbox">Notify when a new day starts</label>
+<label class="check"><input id="dangerous" type="checkbox">Mark dangerous monsters on the map</label>
 <label class="check"><input id="savemaps" type="checkbox">Save maps for offline use</label>
 <button id="folder">Choose game folder…</button>
 </section>
