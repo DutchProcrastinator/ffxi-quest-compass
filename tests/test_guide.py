@@ -785,6 +785,13 @@ class GuideTest(unittest.TestCase):
         self.assertEqual(step([], key_items=[1061]), 6)
         self.assertEqual(self.guide.step(knight, {"quests": logs(10)}, [])[0], 8)
 
+    def test_any_order(self):
+        """A step that can be done in any order doesn't tick off the ones before it."""
+        quest = self.guide.by_id["headstone-pilgrimage"]
+        number = next(i for i, s in enumerate(quest["steps"]) if s["done"] == [{"key_item": 245}])
+        current, done = self.guide.step(quest, {"quests": {}, "key_items": [245], "items": {}}, [])
+        self.assertEqual((current, done), (0, {number}))
+
     def test_quest_files(self):
         for quest in self.guide.quests:
             self.assertTrue(all(r in self.guide.by_id for r in quest.get("requires", [])), quest["id"])

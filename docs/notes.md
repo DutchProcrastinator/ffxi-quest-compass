@@ -20,8 +20,9 @@ What was found out and how things work, moved from `HANDOFF.md` on 2026-12-27, w
 - A stub without a place shows only BG Wiki's words: no heading or step list (`bare` in `Guide.view`). A finished stub keeps the words.
 - 2026-12-28: Abyssea, 192 quests (`abyssea`), order 5000. Its logs 144 (current) and 208 (finished) are not checked: they follow the other logs by 8. No teleporter or zone line leads into an Abyssea zone yet, so those steps have no route.
 - 2026-12-28: `zilart cop`: 17 and 33 missions, orders 6000 and 6100, so that "Next in the story" does not send anyone back. Their current mission is in log 65535 at bytes 8 and 12, as the server's own number (emulator). The chapter titles of Chains of Promathia count as the mission after them; *The Last Verse* has no file. The wiki keeps many of these walkthroughs in layout tables, which `tools/build_wiki.py` unwraps for stubs only. Not checked in the game.
+- 2026-12-28: the 17 Zilart and 33 CoP missions have real steps (Claude), from the server's scripts and BG Wiki; not checked in the game. Thin: the steps of 5-3 *Three Paths* come from the script, its wiki walkthrough is in tabs that the local copy leaves empty. Steps without a spot name only the zone; Stellar Fulcrum, Monarch Linn and Empyreal Paradox steps name the zone before them, as the app knows no way in. Unmapped or unreachable spots were left out (Cradle of Rebirth, Warmachine, a Spatial Displacement). `tools/build_wiki.py` also unwraps layout tables for `zilart` and `cop`.
 - To write one for real, replace the file (same `order`) after `docs/adding-quests.md` and leave out `stub`. The script `run.sh` of the Rhapsodies trial finds the stub in its copy: tell the agent to replace it.
-- `tools/check_quest.py` skips stubs.
+- `tools/check_quest.py` skips stubs. It knows the `zilart` and `cop` scripts.
 
 ## Resume here
 Written 2026-12-27. The sidebar, the search field and the saved maps are all merged into `main`; no branches or pull requests are open. Tests pass (94).

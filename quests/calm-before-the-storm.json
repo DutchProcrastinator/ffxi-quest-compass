@@ -5,7 +5,6 @@
   "order": 6127,
   "about": "Chains of Promathia mission.",
   "checked": false,
-  "stub": true,
   "mission": 738,
   "current": {
     "log": 65535,
@@ -17,15 +16,69 @@
   "finished": "Next is The Warrior's Path.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Defeat Boggelmann",
+      "note": "Misareaux Coast.",
+      "done": [
+        {
+          "event": "25:13"
+        }
+      ],
+      "head": "Defeat Boggelmann",
+      "text": "The three monsters after this talk with Cid can be done in any order. Check the Storage Compartment at E-7, defeat Boggelmann and check it again for the Vessel of Light. Zoning before that last check resets the fight.",
+      "zone": 25,
+      "any_order": true
+    },
+    {
+      "title": "Defeat the Cryptonberry Executor",
+      "note": "Carpenters' Landing.",
+      "done": [
+        {
+          "event": "2:37"
+        }
+      ],
+      "head": "Defeat the Cryptonberry Executor",
+      "text": "Check the ??? near the water at I-9. Defeat the Executor first and fast, then the three Assassins, and check the ??? again.",
+      "zone": 2,
+      "any_order": true
+    },
+    {
+      "title": "Defeat Dalham",
+      "note": "Bibiki Bay.",
+      "done": [
+        {
+          "event": "4:41"
+        }
+      ],
+      "head": "Defeat Dalham",
+      "text": "Check the ??? in the cave at F-6. It attacks more often as it loses health. After the win, check the ??? again.",
+      "zone": 4,
+      "any_order": true
+    },
+    {
+      "title": "Get the letters from Cid",
+      "note": "Cid, H-8.",
+      "done": [
+        {
+          "event": "237:892"
+        }
+      ],
+      "head": "Get the letters from Cid",
+      "text": "You get the Letters from Ulmia and Prishe.",
+      "zone": 237,
+      "spot": "cid"
+    },
+    {
+      "title": "Talk to Sueleen",
+      "note": "Sueleen, H-6.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Talk to Sueleen",
+      "text": "At H-6, near Home Point #2 of Tavnazia.",
+      "zone": 32,
+      "spot": "sueleen"
     }
   ]
 }

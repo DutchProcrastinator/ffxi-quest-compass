@@ -5,7 +5,6 @@
   "order": 6111,
   "about": "Chains of Promathia mission.",
   "checked": false,
-  "stub": true,
   "mission": 350,
   "current": {
     "log": 65535,
@@ -17,16 +16,29 @@
   "finished": "Next is Darkness Named.",
   "steps": [
     {
-      "title": "Go to Lower Jeuno",
-      "note": "BG Wiki says what to do.",
+      "title": "Enter Lower Jeuno",
+      "note": "Lower Jeuno.",
+      "done": [
+        {
+          "event": "245:70"
+        }
+      ],
+      "head": "Enter Lower Jeuno",
+      "text": "A cutscene plays as you zone in.",
+      "zone": 245
+    },
+    {
+      "title": "Click the Neptune's Spire door",
+      "note": "Door:\"Neptune's Spire\", J-7.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Lower Jeuno",
-      "text": "",
-      "zone": 245
+      "head": "Click the Neptune's Spire door",
+      "text": "The door to the Tenshodo headquarters. Another cutscene plays.",
+      "zone": 245,
+      "spot": "door-neptunes-spire"
     }
   ]
 }

@@ -5,7 +5,6 @@
   "order": 6131,
   "about": "Chains of Promathia mission.",
   "checked": false,
-  "stub": true,
   "mission": 828,
   "current": {
     "log": 65535,
@@ -17,17 +16,84 @@
   "finished": "Next is Dawn.",
   "steps": [
     {
-      "title": "Go to Gate of the Gods",
-      "note": "Gate of the Gods, H-8.",
+      "title": "Enter The Garden of Ru'Hmet",
+      "note": "The Garden of Ru'Hmet.",
+      "done": [
+        {
+          "event": "35:201"
+        }
+      ],
+      "head": "Enter The Garden of Ru'Hmet",
+      "text": "Check the Gate of the Gods next to the Home Point, or you cannot use the upper floors. A cutscene gives you an amulet.",
+      "zone": 35
+    },
+    {
+      "title": "Check an Ebon Panel twice",
+      "note": "The Garden of Ru'Hmet.",
+      "done": [
+        {
+          "event": "35:202"
+        }
+      ],
+      "head": "Check an Ebon Panel twice",
+      "text": "Climb to floor 4 of a tower: Elvaan east, Mithra west, Tarutaru south-west, Hume north, Galka south-east. The one for your race gives a second cutscene and a title.",
+      "zone": 35
+    },
+    {
+      "title": "Get the two Brands",
+      "note": "The Garden of Ru'Hmet.",
+      "done": [
+        {
+          "key_item": 711
+        }
+      ],
+      "head": "Get the two Brands",
+      "text": "From the north side of the central area, pass the spinning Qn'zdei, which only see forward, and ride up. On that floor collect the Brand of Dawn to the north and the Brand of Twilight to the south.",
+      "zone": 35
+    },
+    {
+      "title": "Check the Particle Gate on floor 3",
+      "note": "The Garden of Ru'Hmet.",
+      "done": [
+        {
+          "event": "35:203"
+        }
+      ],
+      "head": "Check the Particle Gate on floor 3",
+      "text": "Ride up from the centre and check the gate for a cutscene.",
+      "zone": 35
+    },
+    {
+      "title": "Defeat the four Ix'zdei",
+      "note": "The Garden of Ru'Hmet.",
+      "done": [],
+      "head": "Defeat the four Ix'zdei",
+      "text": "Check the gate again to enter. Two are Red Mages and two Black Mages; do not let a weakened pot return to its starting place.",
+      "zone": 35
+    },
+    {
+      "title": "Check the Luminous Convergence",
+      "note": "The Garden of Ru'Hmet.",
+      "done": [
+        {
+          "event": "35:204"
+        }
+      ],
+      "head": "Check the Luminous Convergence",
+      "text": "Walk across the room and check it for a cutscene. Then leave by the south Particle Gate and choose to return to the Grand Palace.",
+      "zone": 35
+    },
+    {
+      "title": "Zone into Al'Taieu",
+      "note": "Al'Taieu.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Gate of the Gods",
-      "text": "",
-      "zone": 34,
-      "spot": "gate-of-the-gods"
+      "head": "Zone into Al'Taieu",
+      "text": "Head south. A cutscene completes the mission.",
+      "zone": 33
     }
   ]
 }

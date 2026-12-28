@@ -5,7 +5,6 @@
   "order": 6117,
   "about": "Chains of Promathia mission.",
   "checked": false,
-  "stub": true,
   "mission": 448,
   "current": {
     "log": 65535,
@@ -17,16 +16,61 @@
   "finished": "Next is Desires of Emptiness.",
   "steps": [
     {
-      "title": "Go to Port Bastok",
-      "note": "BG Wiki says what to do.",
+      "title": "Enter Port Bastok",
+      "note": "Port Bastok.",
+      "done": [
+        {
+          "event": "236:306"
+        }
+      ],
+      "head": "Enter Port Bastok",
+      "text": "A cutscene plays as you zone in. The talks in Tavnazia and San d'Oria before this are optional.",
+      "zone": 236
+    },
+    {
+      "title": "Talk to Cid",
+      "note": "Cid, H-8.",
+      "done": [
+        {
+          "event": "237:849"
+        }
+      ],
+      "head": "Talk to Cid",
+      "text": "A cutscene plays.",
+      "zone": 237,
+      "spot": "cid"
+    },
+    {
+      "title": "Enter Pso'Xja at the Nue Tower",
+      "note": "Pso'Xja.",
+      "done": [
+        {
+          "event": "9:1"
+        }
+      ],
+      "head": "Enter Pso'Xja at the Nue Tower",
+      "text": "The entrance at F-7 in Beaucedine Glacier; a Home Point does not work. A short cutscene plays.",
+      "zone": 9
+    },
+    {
+      "title": "Defeat Nunyunuwi",
+      "note": "Pso'Xja.",
+      "done": [],
+      "head": "Defeat Nunyunuwi",
+      "text": "Check the Stone Door at H-8 and a golem appears. It has little health but recovers fast, so hit hard.",
+      "zone": 9
+    },
+    {
+      "title": "Enter Promyvion - Vahzl",
+      "note": "Pso'Xja.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Port Bastok",
-      "text": "",
-      "zone": 236
+      "head": "Enter Promyvion - Vahzl",
+      "text": "Check the door again, ride the lift down and check the second Stone Door. A cutscene plays, and another when you arrive.",
+      "zone": 9
     }
   ]
 }

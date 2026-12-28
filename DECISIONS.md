@@ -71,6 +71,8 @@
 - [2026-12-28] Teleport steps show Superwarp's command, only when that add-on is in the player's Windower — asked by the owner. It is shown, never sent: the app and our add-on stay read-only. Where Superwarp names a place differently from our data, its name is used (`SUPERWARP` in `questcompass/travel.py`), because its commands are made for the real game.
 - [2026-12-28] The commands leave out `sw` and shorten zone names (`//hp por 1`) — asked by the owner; less typing. The names come from Superwarp's own lists (`tools/build_superwarp.py`), checked against its name matching. A later Superwarp with more zones can make a short name mean another one: run the tool again after updating it.
 - [2026-12-28] Missions and quests come first as stubs: one step, BG Wiki's words, shown also when the player chose our own text — asked by the owner: all quests from BG Wiki, our own descriptions later with `agy`.
+- [2026-12-28] A step marked `any_order` doesn't tick off the ones before it — the headstones and CoP's paths can be done in any order.
+- [2026-12-28] A step may name only a zone, also in a written quest — for places the server or wiki doesn't pin down.
 - [2026-12-28] A stub step may name only a zone: the route leads there and nothing is marked — better than no route, and no invented point.
 - [2026-12-28] Adoulin quests are ordered after all Adoulin missions, each after the quest the wiki names as previous — side quests must not hold up the story.
 - [2026-12-28] A quest a mission waits for is listed before that mission, and a test checks it — asked by the owner.

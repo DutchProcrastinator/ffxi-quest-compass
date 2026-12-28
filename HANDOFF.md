@@ -6,6 +6,7 @@ Written 2026-12-28. How things work and what was found out: `docs/notes.md` (loo
 - Task 29, first part: stubs for Rise of the Zilart, Chains of Promathia, Treasures of Aht Urhgan, Rhapsodies, Seekers of Adoulin and Abyssea (`docs/notes.md`, "Stubs").
 
 ## Current State
+- 2026-12-28: Zilart and CoP missions split into real steps (`docs/notes.md`, "Stubs"); tests passed, not looked at in the window, installed copy not updated. `tools/check_quest.py` reports 3 older name errors in Adoulin files.
 - 111 tests passed at `ecb21ad`. Settings page looked at in demo mode at 420 and 1440 pixels; "Choose game folder…" was not clicked. Stubs not checked in the game.
 - The Gemini job for Rhapsodies 2-41 to 3-35 (`/tmp/qc-rov`) did not run after the limit reset, as far as seen at 00:45 on 2026-12-28.
 - The README screenshots in `docs/screenshots/` lack the sidebar and the search field.

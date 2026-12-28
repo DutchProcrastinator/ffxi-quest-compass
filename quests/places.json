@@ -95,7 +95,8 @@
       "red-axe": {"world": [304.6, 14.0, -27.5], "label": "Red Axe, I-8"}}},
     "230": {"spots": {
       "amaura": {"world": [-84.4, 91.1, -6.9], "label": "Amaura, G-6"},
-      "tales-beginning": {"world": [-35.7, 32.0, 0.0], "label": "Tales' Beginning, H-8"}}},
+      "tales-beginning": {"world": [-35.7, 32.0, 0.0], "label": "Tales' Beginning, H-8"},
+      "hinaree": {"world": [-301.5, 97.7, -9.2], "label": "Hinaree, A-6"}}},
     "237": {"spots": {
       "iron-eater": {"world": [92.9, 1.8, -19.5], "label": "Iron Eater, J-8"},
       "cid": {"world": [-12.6, 2.4, -11.0], "label": "Cid, H-8"}}},
@@ -137,7 +138,8 @@
       "abioleget": {"world": [128.8, 118.5, 0.0], "label": "Abioleget, M-7"},
       "bertenont": {"world": [-165.4, 226.4, 0.0], "label": "Bertenont, E-4"},
       "tales-beginning": {"world": [16.9, -19.3, -0.2], "label": "Tales' Beginning, J-10"},
-      "arnau": {"world": [149.9, 141.9, -0.6], "label": "Arnau, M-6"}}},
+      "arnau": {"world": [149.9, 141.9, -0.6], "label": "Arnau, M-6"},
+      "chasalvige": {"world": [96.4, 134.0, -0.5], "label": "Chasalvige, L-6"}}},
     "232": {"spots": {
       "thierride": {"world": [-67.4, -28.8, -5.5], "label": "Thierride, G-7"},
       "tales-beginning": {"world": [-7.6, -106.6, -14.0], "label": "Tales' Beginning, H-9"}}},
@@ -145,10 +147,18 @@
       "halver": {"world": [2.4, 2.0, 0.0], "label": "Halver, I-9"}}},
     "238": {"spots": {
       "library-book": {"world": [-16.2, 112.3, -6.2], "label": "Library book, G-7"},
-      "tales-beginning": {"world": [-44.5, 210.8, -5.4], "label": "Tales' Beginning, F-5"}}},
+      "tales-beginning": {"world": [-44.5, 210.8, -5.4], "label": "Tales' Beginning, F-5"},
+      "ohbiru-dohbiru": {"world": [22.7, -195.0, -5.4], "label": "Ohbiru-Dohbiru, J-9", "map": 1},
+      "kyume-romeh": {"world": [-54.5, 23.2, -4.5], "label": "Kyume-Romeh, F-10"},
+      "honoi-gomoi": {"world": [-194.1, -122.9, -10.4], "label": "Honoi-Gomoi, E-7", "map": 1},
+      "tosuka-porika": {"world": [-28.7, 104.4, -5.2], "label": "Tosuka-Porika, G-8"},
+      "kerutoto": {"world": [13.0, -157.4, -4.7], "label": "Kerutoto, J-8", "map": 1}}},
     "25": {"spots": {
       "qm-rov2-20": {"world": [-44.7, 568.5, -23.8], "label": "???, G-5"},
-      "undulating-confluence": {"world": [-49.0, 572.5, -23.3], "label": "Undulating Confluence, G-5"}}},
+      "undulating-confluence": {"world": [-49.0, 572.5, -23.3], "label": "Undulating Confluence, G-5"},
+      "dilapidated-gate": {"world": [260.0, -440.0, 7.3], "label": "Dilapidated Gate, I-11"},
+      "dilapidated-gate-2": {"world": [-260.0, 280.0, -32.7], "label": "Dilapidated Gate, F-7"},
+      "iron-gate": {"world": [56.5, 740.0, -25.5], "label": "Iron Gate, H-4"}}},
     "50": {"spots": {
       "home-point-1": {"world": [-21.1, -20.9, 0.0], "label": "Home Point #1, H-9"},
       "al-zahbi": {"world": [-158.1, 0.0, 0.0], "label": "To Al Zahbi, E-9"},
@@ -211,11 +221,14 @@
       "tales-beginning": {"world": [-175.2, -17.6, -6.0], "label": "Tales' Beginning, D-7"}}},
     "239": {"spots": {
       "tales-beginning": {"world": [-182.6, 143.5, -2.5], "label": "Tales' Beginning, C-6"},
-      "shantotto": {"world": [122.6, 113.6, -3.0], "label": "Shantotto, K-7"}}},
+      "shantotto": {"world": [122.6, 113.6, -3.0], "label": "Shantotto, K-7"},
+      "yoran-oran": {"world": [-110.0, 203.3, -13.0], "label": "Yoran-Oran, E-5"}}},
     "240": {"spots": {
-      "tales-beginning": {"world": [-211.2, 194.8, -8.2], "label": "Tales' Beginning, B-5"}}},
+      "tales-beginning": {"world": [-211.2, 194.8, -8.2], "label": "Tales' Beginning, B-5"},
+      "yujuju": {"world": [201.5, 139.0, -4.8], "label": "Yujuju, M-6"}}},
     "241": {"spots": {
-      "tales-beginning": {"world": [90.3, -32.0, -4.5], "label": "Tales' Beginning, J-10"}}},
+      "tales-beginning": {"world": [90.3, -32.0, -4.5], "label": "Tales' Beginning, J-10"},
+      "perih-vashai": {"world": [117.5, 90.5, -3.7], "label": "Perih Vashai, K-7"}}},
     "243": {"spots": {
       "mystic-retriever": {"world": [2.8, 31.0, 2.0], "label": "Mystic Retriever, H-7"},
       "pherimociel": {"world": [-31.6, 68.0, 2.0], "label": "Pherimociel, G-6"}}},
@@ -225,7 +238,8 @@
     "248": {"spots": {
       "home-point": {"world": [36.1, 34.6, -10.7], "label": "Home Point #1, I-8"},
       "naillina": {"world": [-66.8, -0.8, -11.3], "label": "Naillina, F-9"},
-      "abelard": {"world": [-52.1, -13.1, -11.3], "label": "Abelard, G-9"}}},
+      "abelard": {"world": [-52.1, -13.1, -11.3], "label": "Abelard, G-9"},
+      "mathilde": {"world": [12.6, -7.6, -7.3], "label": "Mathilde, H-9"}}},
     "249": {"spots": {
       "home-point": {"world": [-12.8, 87.3, -15.8], "label": "Home Point #1, H-8"},
       "numi-adaligo": {"world": [-80.3, 34.8, -24.1], "label": "Numi Adaligo, F-9"},
@@ -244,7 +258,8 @@
     "245": {"spots": {
       "darcia": {"world": [-38.6, -14.5, -1.0], "label": "Darcia, H-7"},
       "waypoint": {"world": [-34.9, -31.0, 0.0], "label": "Waypoint, H-7"},
-      "door-neptunes-spire": {"world": [28.1, -8.3, -1.6], "label": "Door:\"Neptune's Spire\", J-7"}}},
+      "door-neptunes-spire": {"world": [28.1, -8.3, -1.6], "label": "Door:\"Neptune's Spire\", J-7"},
+      "ghebi-damomohe": {"world": [15.5, -7.6, -0.1], "label": "Ghebi Damomohe, I-7"}}},
     "256": {"spots": {
       "brenton": {"world": [-86.0, 18.1, 3.3], "label": "Brenton, E-8"},
       "levil": {"world": [-87.2, 12.7, 3.3], "label": "Levil, E-8"},
@@ -392,7 +407,10 @@
       "cavernous-maw": {"world": [-344.4, 52.6, -24.9], "label": "Cavernous Maw, F-7"}}},
     "26": {"spots": {
       "walnut-door": {"world": [133.5, 34.0, -37.3], "label": "Walnut door, K-7"},
-      "despachiaire": {"world": [111.2, -85.5, -40.0], "label": "Despachiaire, K-10"}}},
+      "despachiaire": {"world": [111.2, -85.5, -40.0], "label": "Despachiaire, K-10"},
+      "walnut-door-2": {"world": [117.0, -42.0, -42.8], "label": "Walnut Door, K-9"},
+      "sewer-entrance": {"world": [28.0, 45.9, -13.8], "label": "Sewer Entrance, I-7", "map": 2},
+      "walnut-door-3": {"world": [133.5, 34.0, -37.3], "label": "Walnut Door, K-7"}}},
     "33": {"spots": {
       "crystalline-field": {"world": [0.0, -460.0, -12.5], "label": "Crystalline Field, H-11"}}},
     "34": {"spots": {
@@ -412,7 +430,15 @@
     "125": {"spots": {
       "cermet-headstone": {"world": [-112.3, -220.5, 10.0], "label": "Cermet Headstone, H-9"}}},
     "127": {"spots": {
-      "cermet-headstone": {"world": [-74.6, -89.7, -5.3], "label": "Cermet Headstone, G-9"}}}
+      "cermet-headstone": {"world": [-74.6, -89.7, -5.3], "label": "Cermet Headstone, G-9"}}},
+    "2": {"spots": {
+      "guilloud": {"world": [-123.8, -469.1, -5.7], "label": "Guilloud, H-10", "map": 1}}},
+    "7": {"spots": {
+      "loose-sand": {"world": [478.9, 41.7, 20.0], "label": "Loose Sand, K-8"}}},
+    "4": {"spots": {}},
+    "32": {"spots": {
+      "iron-gate": {"world": [612.0, 770.0, 130.9], "label": "Iron Gate, H-6"},
+      "sueleen": {"world": [616.0, 772.9, 132.8], "label": "Sueleen, H-6"}}}
   },
   "sources": {"Gnole Claw": [[82, "decrepit-gnole"], [82, "lobison"], [137, "fusty-gnole"], [83, "gnole"]]},
   "avoid": [[91, 83]],

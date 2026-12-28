@@ -5,7 +5,6 @@
   "order": 6104,
   "about": "Chains of Promathia mission.",
   "checked": false,
-  "stub": true,
   "mission": 218,
   "current": {
     "log": 65535,
@@ -17,15 +16,30 @@
   "finished": "Next is Distant Beliefs.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Despachiaire",
+      "note": "Walnut Door, K-9.",
+      "done": [
+        {
+          "event": "26:102"
+        }
+      ],
+      "head": "Talk to Despachiaire",
+      "text": "Open the Walnut Door at K-9 on the top floor, not the one at K-7. Despachiaire is inside.",
+      "zone": 26,
+      "spot": "walnut-door-2"
+    },
+    {
+      "title": "Check the Sewer Entrance",
+      "note": "Sewer Entrance, I-7.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Check the Sewer Entrance",
+      "text": "Go down to the lowest level and check the Sewer Entrance at I-7.",
+      "zone": 26,
+      "spot": "sewer-entrance"
     }
   ]
 }

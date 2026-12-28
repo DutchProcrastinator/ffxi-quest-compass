@@ -5,7 +5,6 @@
   "order": 6106,
   "about": "Chains of Promathia mission.",
   "checked": false,
-  "stub": true,
   "mission": 238,
   "current": {
     "log": 65535,
@@ -17,17 +16,44 @@
   "finished": "Next is Ancient Vows.",
   "steps": [
     {
-      "title": "Go to Walnut door",
-      "note": "Walnut door, K-7.",
+      "title": "Open the north Walnut Door",
+      "note": "Walnut Door, K-7.",
+      "done": [
+        {
+          "event": "26:104"
+        },
+        {
+          "key_item": 579
+        }
+      ],
+      "head": "Open the north Walnut Door",
+      "text": "The door at K-7 on the top floor. You get the Mysterious Amulet.",
+      "zone": 26,
+      "spot": "walnut-door-3"
+    },
+    {
+      "title": "Check the Dilapidated Gate",
+      "note": "Misareaux Coast.",
+      "done": [
+        {
+          "event": "25:5"
+        }
+      ],
+      "head": "Check the Dilapidated Gate",
+      "text": "The gate to Snowmint Point at I-11. From Home Point #1 in the Safehold, leave by the southern exit at H-6.",
+      "zone": 25
+    },
+    {
+      "title": "Approach the bridge in the Safehold",
+      "note": "Tavnazian Safehold.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Walnut door",
-      "text": "",
-      "zone": 26,
-      "spot": "walnut-door"
+      "head": "Approach the bridge in the Safehold",
+      "text": "Go back and walk to the bridge at H/I-8 on the main floor. A cutscene plays.",
+      "zone": 26
     }
   ]
 }

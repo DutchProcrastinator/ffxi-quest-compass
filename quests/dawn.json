@@ -5,7 +5,6 @@
   "order": 6132,
   "about": "Chains of Promathia mission.",
   "checked": false,
-  "stub": true,
   "mission": 840,
   "current": {
     "log": 65535,
@@ -17,15 +16,57 @@
   "finished": "This was the last mission.",
   "steps": [
     {
-      "title": "Go to The Garden of Ru'Hmet",
-      "note": "BG Wiki says what to do.",
+      "title": "Descend to Empyreal Paradox",
+      "note": "The Garden of Ru'Hmet.",
+      "done": [
+        {
+          "event": "35:141"
+        },
+        {
+          "event": "35:140"
+        }
+      ],
+      "head": "Descend to Empyreal Paradox",
+      "text": "Use Home Point #1 of the Garden, pass the Cermet Portal to the central lift and choose to descend.",
+      "zone": 35
+    },
+    {
+      "title": "Check the Transcendental Radiance",
+      "note": "Empyreal Paradox.",
+      "done": [
+        {
+          "event": "36:2"
+        }
+      ],
+      "head": "Check the Transcendental Radiance",
+      "text": "A cutscene plays.",
+      "zone": 35
+    },
+    {
+      "title": "Defeat Promathia",
+      "note": "Empyreal Paradox.",
+      "done": [
+        {
+          "event": "36:6"
+        },
+        {
+          "event": "36:3"
+        }
+      ],
+      "head": "Defeat Promathia",
+      "text": "Check the Radiance again. Prishe and Selh'teus help you; the fight is lost if Selh'teus falls. Promathia has two forms, and you can rest between them.",
+      "zone": 35
+    },
+    {
+      "title": "Watch the ending",
+      "note": "Empyreal Paradox.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to The Garden of Ru'Hmet",
-      "text": "",
+      "head": "Watch the ending",
+      "text": "The mission then counts as done. The epilogue below starts after Japanese midnight and does not show in the log.",
       "zone": 35
     }
   ]

@@ -5,7 +5,6 @@
   "order": 6108,
   "about": "Chains of Promathia mission.",
   "checked": false,
-  "stub": true,
   "mission": 257,
   "current": {
     "log": 65535,
@@ -17,16 +16,41 @@
   "finished": "Next is A Vessel Without a Captain.",
   "steps": [
     {
-      "title": "Go to South Gustaberg",
-      "note": "BG Wiki says what to do.",
+      "title": "Watch the scene in South Gustaberg",
+      "note": "South Gustaberg.",
+      "done": [
+        {
+          "event": "107:906"
+        }
+      ],
+      "head": "Watch the scene in South Gustaberg",
+      "text": "You appear near the lighthouse after the last fight, and a cutscene plays.",
+      "zone": 107
+    },
+    {
+      "title": "Walk up to the Departures Entrance",
+      "note": "Port Bastok.",
+      "done": [
+        {
+          "event": "236:305"
+        }
+      ],
+      "head": "Walk up to the Departures Entrance",
+      "text": "Outside the airship dock building, F-7. You don't need a pass. A cutscene plays when you find the spot.",
+      "zone": 236
+    },
+    {
+      "title": "Talk to Cid",
+      "note": "Cid, H-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to South Gustaberg",
-      "text": "",
-      "zone": 107
+      "head": "Talk to Cid",
+      "text": "On the second floor of the Metalworks, H-8.",
+      "zone": 237,
+      "spot": "cid"
     }
   ]
 }

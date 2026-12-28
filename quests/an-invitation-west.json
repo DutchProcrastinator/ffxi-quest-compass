@@ -5,7 +5,6 @@
   "order": 6103,
   "about": "Chains of Promathia mission.",
   "checked": false,
-  "stub": true,
   "mission": 138,
   "current": {
     "log": 65535,
@@ -17,16 +16,28 @@
   "finished": "Next is The Lost City.",
   "steps": [
     {
-      "title": "Go to Lufaise Meadows",
-      "note": "BG Wiki says what to do.",
+      "title": "Watch the arrival in Lufaise Meadows",
+      "note": "Lufaise Meadows.",
+      "done": [
+        {
+          "event": "24:110"
+        }
+      ],
+      "head": "Watch the arrival in Lufaise Meadows",
+      "text": "A cutscene plays when you arrive, after your third Promyvion. Your amulet is stolen.",
+      "zone": 24
+    },
+    {
+      "title": "Go to Tavnazian Safehold",
+      "note": "Tavnazian Safehold.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Lufaise Meadows",
-      "text": "",
-      "zone": 24
+      "head": "Go to Tavnazian Safehold",
+      "text": "Go west to the entrance at F-10; a mount avoids the monsters. A cutscene plays when you enter.",
+      "zone": 26
     }
   ]
 }

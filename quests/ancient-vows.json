@@ -5,7 +5,6 @@
   "order": 6107,
   "about": "Chains of Promathia mission.",
   "checked": false,
-  "stub": true,
   "mission": 248,
   "current": {
     "log": 65535,
@@ -17,15 +16,48 @@
   "finished": "Next is The Call of the Wyrmking.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Check the Dilapidated Gate",
+      "note": "Misareaux Coast.",
+      "done": [
+        {
+          "event": "25:6"
+        }
+      ],
+      "head": "Check the Dilapidated Gate",
+      "text": "The gate at F-7. The level 122 Unity warp lands right by it. A cutscene plays.",
+      "zone": 25
+    },
+    {
+      "title": "Go through the Spatial Displacement",
+      "note": "By the Dilapidated Gate.",
+      "done": [
+        {
+          "event": "30:100"
+        }
+      ],
+      "head": "Go through the Spatial Displacement",
+      "text": "It takes you to Riverne - Site #A01, with a cutscene.",
+      "zone": 25
+    },
+    {
+      "title": "Cross Riverne to Monarch Linn",
+      "note": "Riverne - Site A01.",
+      "done": [],
+      "head": "Cross Riverne to Monarch Linn",
+      "text": "Get 2 Giant Scales from Firedrakes. Trade one to the Unstable Displacement at G-10 and one to that at E-10; each opens only briefly. Go north through the north-eastern displacement. Use Invisible against wyverns and bombs, Prism Powder near bombs, and avoid Hippogryphs.",
+      "zone": 30
+    },
+    {
+      "title": "Win the Ancient Vows battle",
+      "note": "Monarch Linn.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Win the Ancient Vows battle",
+      "text": "Prepare, then check the displacement to enter. There is no level limit. Buffs wear off when you enter, so buff inside.",
+      "zone": 30
     }
   ]
 }

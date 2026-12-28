@@ -5,7 +5,6 @@
   "order": 6109,
   "about": "Chains of Promathia mission.",
   "checked": false,
-  "stub": true,
   "mission": 318,
   "current": {
     "log": 65535,
@@ -17,16 +16,29 @@
   "finished": "Next is The Road Forks.",
   "steps": [
     {
-      "title": "Go to Lower Jeuno",
-      "note": "BG Wiki says what to do.",
+      "title": "Click the Neptune's Spire door",
+      "note": "Door:\"Neptune's Spire\", J-7.",
+      "done": [
+        {
+          "event": "245:86"
+        }
+      ],
+      "head": "Click the Neptune's Spire door",
+      "text": "The door to the Tenshodo headquarters at F-7. A cutscene plays.",
+      "zone": 245,
+      "spot": "door-neptunes-spire"
+    },
+    {
+      "title": "Walk towards the Audience Chamber",
+      "note": "Ru'Lude Gardens.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Lower Jeuno",
-      "text": "",
-      "zone": 245
+      "head": "Walk towards the Audience Chamber",
+      "text": "Head for H-7 in the palace. A cutscene plays at the stairs.",
+      "zone": 243
     }
   ]
 }

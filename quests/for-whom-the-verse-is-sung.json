@@ -5,7 +5,6 @@
   "order": 6120,
   "about": "Chains of Promathia mission.",
   "checked": false,
-  "stub": true,
   "mission": 578,
   "current": {
     "log": 65535,
@@ -17,17 +16,41 @@
   "finished": "Next is A Place to Return.",
   "steps": [
     {
-      "title": "Go to Pherimociel",
+      "title": "Talk to Pherimociel",
       "note": "Pherimociel, G-6.",
+      "done": [
+        {
+          "event": "243:10046"
+        }
+      ],
+      "head": "Talk to Pherimociel",
+      "text": "Pherimociel is at G-6.",
+      "zone": 243,
+      "spot": "pherimociel"
+    },
+    {
+      "title": "Check the Marble Bridge door",
+      "note": "Upper Jeuno.",
+      "done": [
+        {
+          "event": "244:10011"
+        }
+      ],
+      "head": "Check the Marble Bridge door",
+      "text": "The Marble Bridge at F-7. A cutscene plays.",
+      "zone": 244
+    },
+    {
+      "title": "Zone back into Ru'Lude Gardens",
+      "note": "Ru'Lude Gardens.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Pherimociel",
-      "text": "",
-      "zone": 243,
-      "spot": "pherimociel"
+      "head": "Zone back into Ru'Lude Gardens",
+      "text": "Enter the area again for the last cutscene.",
+      "zone": 243
     }
   ]
 }

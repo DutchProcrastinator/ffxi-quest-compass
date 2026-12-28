@@ -140,6 +140,8 @@ class Check:
         script = self.numbers(quest)
         known, matter = events(script, self.server.zones)
         self.needs(quest, script)
+        # What the Chains of Promathia scripts share gives some of their key items.
+        shared = self.server.read("scripts/missions/cop/helpers.lua") if script and quest["current"].get("series") == "cop" else ""
         used, named = set(), set()
         for number, step in enumerate(quest["steps"], 1):
             where = f"step {number}"
@@ -155,7 +157,7 @@ class Check:
                 if any(int(v.split(":")[1]) in LEAVE for k, v in test.items() if k == "event"):
                     self.look(f"{where}: {test} comes when a battle ends; does it also come when the player loses? Better: the cutscene after winning")
             for test in [*step["done"], {k: v for k, v in step.get("after", {}).items() if k in TESTS}]:
-                self.test(where, test, known, used, named, script)
+                self.test(where, test, known, used, named, script + shared)
             self.step_places(where, step)
         for item in quest.get("bring", []):
             self.item(f"bring {item['name']}", item["item"], script, item["name"])
@@ -195,6 +197,9 @@ class Check:
         if (quest["current"], quest.get("completed")) != right:
             self.error(f"current and completed should be {right[0]} and {right[1]}")
         name = table.get(number)
+        # A chapter's title of Chains of Promathia is current until its first mission is, which is the next number.
+        if name in ("ANCIENT_FLAMES_BECKON", "A_TRANSIENT_DREAM", "EMPTINESS_BLEEDS"):
+            name = table[min(n for n in table if n > number)]
         # Doubled letters aside: the server writes Chieftainess, the wiki and the game Chieftainness.
         single = lambda words: re.sub(r"(.)\1", r"\1", words.replace("_", ""))
         if single(re.sub("_I+$", "", name or "")) != single(key(quest["name"])):

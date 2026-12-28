@@ -5,7 +5,6 @@
   "order": 6126,
   "about": "Chains of Promathia mission.",
   "checked": false,
-  "stub": true,
   "mission": 728,
   "current": {
     "log": 65535,
@@ -17,16 +16,45 @@
   "finished": "Next is Calm Before the Storm.",
   "steps": [
     {
-      "title": "Go to Mine Shaft 2716",
-      "note": "BG Wiki says what to do.",
+      "title": "Check the Shaft Entrance",
+      "note": "Mine Shaft 2716.",
+      "done": [
+        {
+          "event": "13:4"
+        }
+      ],
+      "head": "Check the Shaft Entrance",
+      "text": "In Mine Shaft #2716. Use the Newton Movalpolos Home Point, or trade a Snow Lily to Tarnotik in Oldton Movalpolos at K-10.",
+      "zone": 13
+    },
+    {
+      "title": "Talk to Cid",
+      "note": "Cid, H-8.",
+      "done": [
+        {
+          "event": "237:857"
+        }
+      ],
+      "head": "Talk to Cid",
+      "text": "A cutscene plays.",
+      "zone": 237,
+      "spot": "cid"
+    },
+    {
+      "title": "Talk to Cid again after a day",
+      "note": "Cid, H-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Mine Shaft 2716",
-      "text": "",
-      "zone": 13
+      "head": "Talk to Cid again after a day",
+      "text": "Wait for a new game day, then talk to Cid again.",
+      "zone": 237,
+      "spot": "cid",
+      "wait": {
+        "day": "game"
+      }
     }
   ]
 }

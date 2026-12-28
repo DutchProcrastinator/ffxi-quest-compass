@@ -5,7 +5,6 @@
   "order": 6122,
   "about": "Chains of Promathia mission.",
   "checked": false,
-  "stub": true,
   "mission": 628,
   "current": {
     "log": 65535,
@@ -17,17 +16,42 @@
   "finished": "Next is One to be Feared.",
   "steps": [
     {
-      "title": "Go to Pherimociel",
+      "title": "Talk to Pherimociel",
       "note": "Pherimociel, G-6.",
+      "done": [
+        {
+          "event": "243:10049"
+        }
+      ],
+      "head": "Talk to Pherimociel",
+      "text": "Pherimociel is at G-6, near Home Point #1.",
+      "zone": 243,
+      "spot": "pherimociel"
+    },
+    {
+      "title": "Examine the Audience Chamber",
+      "note": "Ru'Lude Gardens.",
+      "done": [
+        {
+          "event": "243:10050"
+        }
+      ],
+      "head": "Examine the Audience Chamber",
+      "text": "Up the stairs. A cutscene plays.",
+      "zone": 243
+    },
+    {
+      "title": "Talk to Mathilde",
+      "note": "Mathilde, H-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Pherimociel",
-      "text": "",
-      "zone": 243,
-      "spot": "pherimociel"
+      "head": "Talk to Mathilde",
+      "text": "In the Weavers' Guild office at H-9.",
+      "zone": 248,
+      "spot": "mathilde"
     }
   ]
 }

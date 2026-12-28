@@ -5,7 +5,6 @@
   "order": 6130,
   "about": "Chains of Promathia mission.",
   "checked": false,
-  "stub": true,
   "mission": 818,
   "current": {
     "log": 65535,
@@ -17,15 +16,31 @@
   "finished": "Next is When Angels Fall.",
   "steps": [
     {
-      "title": "Go to Grand Palace of Hu'Xzoi",
-      "note": "BG Wiki says what to do.",
+      "title": "Make your way to the far room",
+      "note": "Grand Palace of Hu'Xzoi.",
+      "done": [],
+      "head": "Make your way to the far room",
+      "text": "Examine the eastern Particle Gate at H-8, not the northern one, and enter. Check Cermet Alcoves to call a Quasilumin and protect it; it opens the gates on its way.",
+      "zone": 34
+    },
+    {
+      "title": "Defeat the Ix'ghrah",
+      "note": "Grand Palace of Hu'Xzoi.",
+      "done": [],
+      "head": "Defeat the Ix'ghrah",
+      "text": "Check the Cermet Portal in the room at H-8 of map 2. It changes between four forms.",
+      "zone": 34
+    },
+    {
+      "title": "Check the Cermet Portal again",
+      "note": "Grand Palace of Hu'Xzoi.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Grand Palace of Hu'Xzoi",
-      "text": "",
+      "head": "Check the Cermet Portal again",
+      "text": "A cutscene completes the mission.",
       "zone": 34
     }
   ]

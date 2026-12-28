@@ -5,7 +5,6 @@
   "order": 6100,
   "about": "Chains of Promathia mission.",
   "checked": false,
-  "stub": true,
   "mission": 101,
   "current": {
     "log": 65535,
@@ -15,16 +14,41 @@
   "finished": "Next is Below the Arks.",
   "steps": [
     {
-      "title": "Go to Lower Delkfutt's Tower",
-      "note": "BG Wiki says what to do.",
+      "title": "Enter Lower Delkfutt's Tower",
+      "note": "Qufim Island.",
+      "done": [
+        {
+          "event": "184:39"
+        }
+      ],
+      "head": "Enter Lower Delkfutt's Tower",
+      "text": "Walk in from Qufim Island. A long cutscene starts Chapter 1. If you put it off, use Tales' Beginning at H-10 inside the tower.",
+      "zone": 126
+    },
+    {
+      "title": "Enter Upper Jeuno",
+      "note": "Upper Jeuno.",
+      "done": [
+        {
+          "event": "244:2"
+        }
+      ],
+      "head": "Enter Upper Jeuno",
+      "text": "Another cutscene plays as you zone in.",
+      "zone": 244
+    },
+    {
+      "title": "Talk to Monberaux",
+      "note": "Monberaux, G-10.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Lower Delkfutt's Tower",
-      "text": "",
-      "zone": 184
+      "head": "Talk to Monberaux",
+      "text": "He is in the infirmary at G-10, near Home Point #3. You get the Mysterious Amulet.",
+      "zone": 244,
+      "spot": "monberaux"
     }
   ]
 }

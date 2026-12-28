@@ -5,7 +5,6 @@
   "order": 6102,
   "about": "Chains of Promathia mission.",
   "checked": false,
-  "stub": true,
   "mission": 128,
   "current": {
     "log": 65535,
@@ -17,15 +16,69 @@
   "finished": "Next is An Invitation West.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Finish Promyvion - Holla",
+      "note": "At a Shattered Telepoint.",
+      "done": [
+        {
+          "key_item": 590
+        }
+      ],
+      "head": "Finish Promyvion - Holla",
+      "text": "Enter at the Shattered Telepoint in La Theine Plateau. Defeat Memory Receptacles to go up to floor 4; Sneak and Invisible do not work. The exit to the spire is at K-8, straight north. Examine the Web of Recollections and win Ancient Flames Beckon. Buffs other than food wear off. Skip the Promyvion you already finished.",
+      "any_order": true,
+      "places": [
+        [
+          102,
+          "shattered-telepoint"
+        ]
+      ]
+    },
+    {
+      "title": "Finish Promyvion - Dem",
+      "note": "At a Shattered Telepoint.",
+      "done": [
+        {
+          "key_item": 591
+        }
+      ],
+      "head": "Finish Promyvion - Dem",
+      "text": "Enter at the Shattered Telepoint in Konschtat Highlands. The exit to the spire is at H-8, south-west of where you appear.",
+      "any_order": true,
+      "places": [
+        [
+          108,
+          "shattered-telepoint"
+        ]
+      ]
+    },
+    {
+      "title": "Finish Promyvion - Mea",
+      "note": "At a Shattered Telepoint.",
+      "done": [
+        {
+          "key_item": 592
+        }
+      ],
+      "head": "Finish Promyvion - Mea",
+      "text": "Enter at the Shattered Telepoint in Tahrongi Canyon. The exit to the spire is at I-6, south-east of where you appear.",
+      "any_order": true,
+      "places": [
+        [
+          117,
+          "shattered-telepoint"
+        ]
+      ]
+    },
+    {
+      "title": "Have all three lights",
+      "note": "The third Promyvion finishes it.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Have all three lights",
+      "text": "The mission is complete after the boss of your third Promyvion. You then appear in Lufaise Meadows."
     }
   ]
 }
