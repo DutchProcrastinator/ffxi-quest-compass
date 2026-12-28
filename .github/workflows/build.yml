@@ -55,7 +55,7 @@ jobs:
         with:
           python-version: "3.13"
       - name: Install what the app needs
-        run: python -m pip install -r requirements-windows.txt
+        run: python -m pip install -r requirements-windows.txt pyyaml    # pyyaml: for a test of tools/check_quest.py
       - name: Test
         run: python -B -m unittest discover tests
       - name: Pack
