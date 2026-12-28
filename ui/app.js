@@ -832,11 +832,21 @@ function markers(v, [left, top, size]) {
   const [x, y] = v.target.at, width = $("tagtext").getComputedTextLength() + 10;
   $("goal").setAttribute("transform", `translate(${x} ${y}) scale(${scale})`);
   $("tagbox").setAttribute("width", width);
-  const right = x + 10 * scale, before = x - (width + 10) * scale, last = left + size - (width + 4) * scale;
-  // Beside the goal, or above it when a long label fits on neither side.
-  const above = right > last && before < left;
-  const tagX = above ? Math.max(left, last) : right > last ? before : right;
-  $("tag").setAttribute("transform", `translate(${tagX} ${Math.max(top + 14 * scale, y - (above ? 24 : 12) * scale)}) scale(${scale})`);
+  // Of the places around the goal, take the one that covers the least of the route and of you.
+  const w = width * scale, last = left + size - w - 4 * scale;
+  const keep = [{at: v.target.at, r: 6, weight: 1000}, ...(v.me ? [{at: v.me.at, r: 9, weight: 100}] : []),
+    ...v.route.slice(1).flatMap((to, i) => {
+      const from = v.route[i], n = Math.ceil(Math.hypot(to[0] - from[0], to[1] - from[1]) / (4 * scale)) || 1;
+      return Array.from({length: n + 1}, (_, k) => ({at: [from[0] + (to[0] - from[0]) * k / n, from[1] + (to[1] - from[1]) * k / n], r: 2, weight: 1}));
+    })];
+  const [tagX, tagY] = [[10, -12], [-10, -12], [10, 18], [-10, 18], [0, -15], [0, 21], [0, -34], [0, 40]].map(([dx, dy]) => {
+    const beside = dx > 0 ? x + dx * scale : dx < 0 ? x + dx * scale - w : x - w / 2;
+    const tx = Math.max(left, Math.min(last, beside)), ty = Math.max(top + 14 * scale, Math.min(top + size - 7 * scale, y + dy * scale));
+    const cost = keep.reduce((sum, {at: [px, py], r, weight}) => sum + weight *
+      (px > tx - r * scale && px < tx + w + r * scale && py > ty - (11 + r) * scale && py < ty + (5 + r) * scale), 0);
+    return [tx, ty, cost];
+  }).reduce((best, next) => next[2] < best[2] ? next : best);
+  $("tag").setAttribute("transform", `translate(${tagX} ${tagY}) scale(${scale})`);
 }
 
 function jump() {
