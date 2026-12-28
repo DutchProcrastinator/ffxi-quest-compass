@@ -42,6 +42,15 @@ A file with `"stub": true` has one step and only BG Wiki's words. Replace it wit
 | `finished` | What the player received and what comes next. |
 | `steps` | One for each thing the player does. |
 
+### How many steps
+Split the quest yourself: one step for each thing the player does. Before writing, list those things from the wiki page, and the script if there is one:
+- a place to go to for something to happen, a person to talk to or a thing to examine;
+- an item to get before it can be traded or used;
+- something to meet first: Imprimaturs, fame, a level, another quest to do partway, a wait with something to do before it;
+- a battle, and a talk or cutscene after it that the player has to start.
+
+One step is right only when the player does a single thing. Choices that do the same job (one of five items, any of three entrances) stay one step, and so does what follows by itself. A step before the last one without a proven test gets `"done": []`. Name in your report each quest you kept at one step, and why.
+
 A step has:
 - `title`: the action, short. `note`: place with map square, and what happens or what you get.
 - `head`: the action as an instruction. `text`: two to five sentences of help, see "Texts".
