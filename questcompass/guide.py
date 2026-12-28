@@ -11,7 +11,7 @@ from .collect import Collector
 from .gamemaps import cell_name, to_map
 from .search import Search
 from .travel import CLAIM, KINDS, UNSURE, WARP, Travel, superwarp
-from .wiki import links, texts, url
+from .wiki import TERMS, links, texts, url
 
 LIFT = 3       # yalms: some zone lines stand a little below the ground
 MENU_PATH = ("home", "guide")      # teleporters worded as the path through their menu: Survival Guide > Norvallen > Batallia Downs
@@ -399,6 +399,7 @@ class Guide:
                 quest["open"] = SERIES[name] is None or later is None and name in NIBBLES
         # Missions with a page of their own name are left out: "Sin" or "Banished" would link ordinary words.
         self.links = links([*names.values(), *(q["name"] for q in self.quests if "page" not in q)])
+        self.quest_links = self.named_quests()
         self.routes = self.destinations(places["sources"])
         self.spawns = self.spawn_maps(json.loads((Path(folder) / "spawns.json").read_text(encoding="utf8")))
         self.search = Search(folder, self)
@@ -406,6 +407,24 @@ class Guide:
 
     def name(self, zone):
         return self.names.get(zone, f"Zone {zone}")
+
+    def named_quests(self):
+        """{name: the quests and missions with that name, for the links that open them in the app}.
+        "strict": the name also means something else, or is one ordinary word, so a text must call it a quest or mission."""
+        out, other = {}, {*TERMS, *self.names.values()}
+        for quest in self.quests:
+            name = quest["name"]
+            entry = out.setdefault(name, {"url": url(quest.get("page", name)), "strict": name in other or " " not in name, "to": []})
+            short = next(e[2] for e in EXPANSIONS if e[0] == self.expansion(quest))
+            label = quest["label"]
+            entry["to"].append([quest["id"], label if label.startswith(("Adoulin", short)) else f"{short} {label[0].lower()}{label[1:]}"])
+        return out
+
+    def progressed(self, progress):
+        """{quest id: "done" or "now"}, for those the game shows as completed or under way."""
+        logs = progress.get("quests", {})
+        out = {q["id"]: "done" if self.completed(q, progress) else "now" if self.active(q, logs) else "" for q in self.quests}
+        return {quest: state for quest, state in out.items() if state}
 
     def destinations(self, sources):
         """{link name: [(zone, spot name or None)]}: where the player can ask a route to."""
@@ -829,7 +848,7 @@ class Guide:
             "id": quest["id"], "picked": picked in self.by_id, "label": quest["label"], "wiki": url(quest.get("page", quest["name"])),
             "list": [{"id": q["id"], "name": f"{q['label']}: {q['name']}", "done": self.completed(q, progress),
                       "wait": self.waits_for(q, times, now)} for q in self.quests if self.expansion(q) == self.expansion(quest)],
-            "expansions": self.expansions(quest, progress),
+            "expansions": self.expansions(quest, progress), "progressed": self.progressed(progress),
             "clock": vana_time(now), "timers": timers(now), "stats": stats(progress),
             "wait": None if destination else self.wait(quest, shown, times, now), "peek": peek, "ahead": self.ahead(quest, current, progress),
             "needs": [self.by_id[r]["name"] for r in quest.get("requires", []) if not self.passed(self.by_id[r], progress)]

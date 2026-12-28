@@ -19,17 +19,27 @@ function make(tag, text, className) {
 }
 
 // Names with a BG Wiki page become links. The app opens them in the browser, or shows the way when it knows the place, or a map of where a monster appears.
-let links = {}, routes = {}, spawns = {}, known = null;
-window.setLinks = (list, places, monsters) => {
+let links = {}, routes = {}, spawns = {}, quests = {}, known = null;
+window.setLinks = (list, places, monsters, named = {}) => {
   links = list;
+  quests = named;
   routes = places;
   spawns = monsters;
-  const names = Object.keys(list).sort((a, b) => b.length - a.length).map(n => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace("\\[S\\]", "(?:\\[S\\]|\\(S\\))"));
+  const names = [...new Set([...Object.keys(list), ...Object.keys(named)])].sort((a, b) => b.length - a.length).map(n => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace("\\[S\\]", "(?:\\[S\\]|\\(S\\))"));
   known = new RegExp(`(?<![\\w'])(${names.join("|")})(?!\\w| \\[S\\]| \\(S\\))`, "g");
 };
-function anchor(text, address, name = text) {
+// asQuest: the name means the quest or mission here, so the link can open it in the app.
+function anchor(text, address, name = text, asQuest = Object.hasOwn(quests, name) && !quests[name].strict) {
   const a = make("a", text);
   a.href = address;
+  const open = asQuest ? quests[name].to.filter(([id]) => id !== view?.id) : [];
+  if (open.length) {
+    a.dataset.quest = open.map(([id]) => id).join(" ");
+    a.title = "Open here or on BG Wiki";
+    a.setAttribute("aria-haspopup", "true");
+    a.onclick = event => { event.preventDefault(); openMenu(a, name, address, open); };
+    return a;
+  }
   if (Object.hasOwn(spawns, name)) {
     a.title = "Show where it appears";
     a.setAttribute("aria-haspopup", "dialog");
@@ -161,11 +171,15 @@ function choose(number) {
   send({quest: r.key, ...page && {page: ""}});
   document.querySelector("main").scrollTop = 0;
 }
-function openMenu(link, name, address) {
+function openMenu(link, name, address, open = []) {
   const menu = $("menu"), wiki = make("a", "Open BG Wiki");
   wiki.href = address;
   wiki.onclick = () => menu.hidePopover();
-  menu.replaceChildren(...routes[name].map((label, i) => {
+  menu.replaceChildren(...open.map(([id, label]) => {
+    const state = view.progressed?.[id], button = make("button", `Open ${label}${state === "done" ? " (completed)" : state === "now" ? " (you are on it)" : ""}`);
+    button.onclick = () => { menu.hidePopover(); send({quest: id, ...page && {page: ""}}); document.querySelector("main").scrollTop = 0; };
+    return button;
+  }), ...(routes[name] || []).map((label, i) => {
     const button = make("button", `Route to ${label}`);
     button.onclick = () => { menu.hidePopover(); send({destination: [name, i]}); document.querySelector("main").scrollTop = 0; };
     return button;
@@ -198,9 +212,26 @@ function help(ask) {
   button.onkeydown = event => { if (event.key === "Escape") hide(); };
   return button;
 }
+// Words before a name that say it is a quest or mission.
+const CALLED = /(?:(?:mission|quest)s?(?: is| called)?,?|Next is) $/i;
 function linked(text) {
-  const link = piece => { const name = piece.replace("(S)", "[S]"); return anchor(piece, links[name], name); };     // the wiki writes (S)
-  return known ? text.split(known).map((piece, i) => i % 2 ? link(piece) : piece) : [text];
+  if (!known) return [text];
+  const pieces = text.split(known);
+  return pieces.map((piece, i) => {
+    if (!(i % 2)) return piece;
+    const name = piece.replace("(S)", "[S]"), quest = Object.hasOwn(quests, name) ? quests[name] : null;     // the wiki writes (S)
+    const asQuest = !!quest && (!quest.strict || CALLED.test(pieces[i - 1]));
+    const address = Object.hasOwn(links, name) ? links[name] : asQuest ? quest.url : null;
+    return address ? anchor(piece, address, name, asQuest) : piece;
+  });
+}
+// A ✓ behind quests and missions you finished, a ◆ behind the ones you are on.
+function markQuests(states = {}) {
+  for (const a of document.querySelectorAll("a[data-quest]")) {
+    const found = a.dataset.quest.split(" ").map(id => states[id]);
+    a.classList.toggle("completed", found.includes("done"));
+    a.classList.toggle("underway", !found.includes("done") && found.includes("now"));
+  }
 }
 function write(id, text) {
   part(id, text, () => $(id).replaceChildren(...linked(text)));
@@ -247,7 +278,8 @@ function drawText(v) {
   $("finished").hidden = !v.finished;
   $("finished").textContent = v.finished;
   $("needs").hidden = !v.needs.length;
-  write("needs", `First finish: ${v.needs.join(", ")}.`);
+  part("needs", v.needs, () => $("needs").replaceChildren("First finish: ",
+    ...v.needs.flatMap((name, i) => [i ? ", " : "", Object.hasOwn(quests, name) ? anchor(name, quests[name].url, name, true) : name]), "."));
   $("ahead").hidden = !v.ahead;
   write("ahead", v.ahead);
   $("legend").textContent = Object.entries(WAITS).filter(([day]) => v.list.some(q => q.wait === day && !q.done)).map(([, w]) => `${w[0]} ${w[1]}`).join(". ");
@@ -294,6 +326,7 @@ function drawText(v) {
   $("undo").hidden = !v.undo || reading;
   $("tick").hidden = reading;
   $("tick").disabled = v.current >= v.steps.length;
+  markQuests(v.progressed);
 }
 
 // The bar at the bottom: time and character. What isn't known yet takes no room.

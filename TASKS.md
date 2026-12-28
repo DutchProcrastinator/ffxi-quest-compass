@@ -27,11 +27,7 @@
 23. Also say on which page of the teleporter's menu the option is, for example: The Gustaberg Front is on page 2 (asked by the owner). The route now names only the region and the stop.
     - Find out first where the page numbers can come from (the local BG Wiki, LandSandBoat or the game), and if they are the same for every player or change with what is unlocked. If they change, don't show a fixed number.
     - Regions are under `regions` in `quests/travel.json`, made by `tools/build_travel.py`: add the pages there, not by hand. Check them in the game (the owner).
-26. Let quests and missions link to each other inside the app, in addition to BG Wiki, with a small checkmark if the one named is completed, so the player doesn't have to go and look (asked by the owner). Example: Rhapsodies 2-14, *Cauterize*, waits for the Wings of the Goddess mission *Cait Sith*, which is already in the app.
-    - Now: names of quests in the texts link only to BG Wiki (`links` in `questcompass/wiki.py`, `anchor` in `ui/app.js`). A click should offer both, like the menu with Route and BG Wiki.
-    - The checkmark can come from `Guide.completed` in `questcompass/guide.py`. No checkmark when it is not completed or not known.
-    - A name alone is not enough: Cait Sith is a mission and also a character. *Cauterize* wants *Cait Sith* as the current mission, not completed, so think of a mark for "you are on it" too.
-    - It should work in our own step texts and in BG Wiki's words.
+26. Check the quest links with your own character (the owner): click a quest or mission named in a text; does the menu open it, and are the ✓ (completed) and ◆ (you are on it) marks right?
 28. For the teleports with "no known way". Leafallia #1 requires completion of Seekers of Adoulin Mission 4-3-5 (not included in the app yet). Outer Ra'Kaznar, Enigmatic Device should be able to be unlocked in Seekers of Adoulin Mission 4-3-2.
 29. Stubs for all quests and missions (asked by the owner): all imported with the game's data. Left: look at the sidebar with 12 entries, and check in the game that the nation, add-on, town and Crystal War logs are read right (the owner). Not known: how the game reports The Voracious Resurgence, and an add-on's finished story.
 35. Test the Zilart and Chains of Promathia steps with a server emulator, later (task 31): do they tick off, above all *Headstone Pilgrimage*, *The Road Forks* and *Three Paths*, where the order is free?
@@ -39,6 +35,7 @@
 31. Test real-time with the server emulator (asked by the owner). Not started, nothing decided.
 32. Show dangerous enemies on the map, those above your level or NM (asked by the owner). Not started, nothing decided.
 38. Add a sidebar icon to track currencies (asked by the owner). Not started, nothing decided. Remember what the player had when the currencies can't be read (game not running, or not logged in), as the saved maps do.
+39. Bottom bar: show the quest and mission counter as Expansion: current/required for completion/total, instead of only current/total (asked by the owner). Not started, nothing decided.
 
 ## Active Bugs / Blockers
 - None known.
@@ -52,6 +49,7 @@ Only when nothing is left above: no open steps, tests in the game included, and 
   - AI-written code (checked 2026-12-27): no written rule found for or against it in their wiki page, repository or recent pull requests; their Discord was not checked. Byrth, who can merge there, merged fixes found with Gemini (Windower/Lua#2600); reviewers do question unproven claims ("did you use AI?", #2526). So say in the pull request that AI wrote it, test in the game first, and keep it small. Ask on their Discord before preparing it.
 
 ## Recently Completed
+- [2026-12-28] Names of quests and missions in the texts open them in the app, marked ✓ when completed and ◆ while you are on them (step 26). Looked at in demo mode at 1280 pixels. Not checked in the game.
 - [2026-12-28] The app follows the game's own clock while you play (add-on 0.6, step 22). Tested with made-up times, not in the game.
 - [2026-12-28] The owner checked the bar at the bottom in the game: it works (step 37).
 - [2026-12-28] The quest checker knows the three Adoulin missions the server names differently.

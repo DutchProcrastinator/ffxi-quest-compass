@@ -34,6 +34,7 @@ main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;overflow
 #quote blockquote div{margin-top:3px}
 #quote figcaption,#noquote{margin-top:6px;color:var(--mute);font-size:13px}
 #bring a{color:var(--ink);font-weight:600}.ok{color:var(--ok)}
+a.completed::after{content:" ✓";color:var(--ok)}a.underway::after{content:" ◆"}
 #wait{margin-top:8px;padding:8px 12px;border-left:3px solid var(--claim);background:var(--panel);color:var(--mute);max-width:72ch}#wait b{display:block;color:var(--claim);font-weight:600}
 #wait.dawned{border-color:var(--ok)}#wait.dawned b{color:var(--ok)}
 #legend{color:var(--mute);font-size:13px;margin-bottom:10px}#legend:empty{display:none}

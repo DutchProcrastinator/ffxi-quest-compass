@@ -96,6 +96,14 @@ class GuideTest(unittest.TestCase):
             for item in quest.get("bring", []):
                 self.assertIn(item["name"], self.guide.links)
 
+    def test_quest_links(self):
+        """Names of quests open them in the app, with a mark for the finished and the current ones."""
+        named = self.guide.quest_links
+        self.assertTrue(named["Cait Sith"]["strict"])           # also a character
+        self.assertTrue(named["Cauterize"]["strict"])           # an ordinary word
+        self.assertFalse(named["Better Part of Valor"]["strict"])
+        self.assertEqual(self.guide.progressed({}), {})
+
     def test_manual(self):
         self.assertEqual(self.step(manual=3), 3)
         self.assertEqual(self.step(claw=1, manual=3), 4)
