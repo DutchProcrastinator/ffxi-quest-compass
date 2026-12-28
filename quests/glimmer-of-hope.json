@@ -1,0 +1,34 @@
+{
+  "name": "Glimmer of Hope",
+  "label": "Crystal War quest",
+  "order": 7089,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 93
+  },
+  "completed": {
+    "log": 200,
+    "bit": 93
+  },
+  "requires": [
+    "third-tour-of-duchy"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Pashhow Marshlands (S)",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Pashhow Marshlands (S)",
+      "text": "",
+      "zone": 90
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Her Memories: Old Bean",
+  "label": "Crystal War quest",
+  "order": 7065,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 65
+  },
+  "completed": {
+    "log": 200,
+    "bit": 65
+  },
+  "requires": [
+    "her-memories-homecoming-queen"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Port San d'Oria",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Port San d'Oria",
+      "text": "",
+      "zone": 232
+    }
+  ]
+}

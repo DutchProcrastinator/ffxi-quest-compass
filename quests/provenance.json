@@ -1,0 +1,34 @@
+{
+  "name": "Provenance",
+  "label": "Crystal War quest",
+  "page": "Provenance (Quest)",
+  "order": 7091,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 95
+  },
+  "completed": {
+    "log": 200,
+    "bit": 95
+  },
+  "requires": [
+    "brace-for-the-unknown"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

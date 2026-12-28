@@ -1,0 +1,34 @@
+{
+  "name": "Between a Rock and Rift",
+  "label": "Crystal War quest",
+  "order": 7086,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 90
+  },
+  "completed": {
+    "log": 200,
+    "bit": 90
+  },
+  "requires": [
+    "a-world-in-flux"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Pashhow Marshlands (S)",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Pashhow Marshlands (S)",
+      "text": "",
+      "zone": 90
+    }
+  ]
+}

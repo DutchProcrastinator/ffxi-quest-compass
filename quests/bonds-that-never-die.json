@@ -1,0 +1,34 @@
+{
+  "name": "Bonds That Never Die",
+  "label": "Crystal War quest",
+  "order": 7045,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 45
+  },
+  "completed": {
+    "log": 200,
+    "bit": 45
+  },
+  "requires": [
+    "the-price-of-valor"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Pashhow Marshlands (S)",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Pashhow Marshlands (S)",
+      "text": "",
+      "zone": 90
+    }
+  ]
+}

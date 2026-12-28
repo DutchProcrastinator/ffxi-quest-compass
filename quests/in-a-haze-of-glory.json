@@ -1,0 +1,34 @@
+{
+  "name": "In a Haze of Glory",
+  "label": "Crystal War quest",
+  "order": 7038,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 38
+  },
+  "completed": {
+    "log": 200,
+    "bit": 38
+  },
+  "requires": [
+    "perils-of-the-griffon"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Garlaige Citadel (S)",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Garlaige Citadel (S)",
+      "text": "",
+      "zone": 164
+    }
+  ]
+}

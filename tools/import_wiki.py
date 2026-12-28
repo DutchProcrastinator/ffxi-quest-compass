@@ -35,8 +35,20 @@ QUEST_LOGS = {
     "adoulin": ("ADOULIN", 2000, 240, 248, "Adoulin quest"),
     "ahturhgan": ("AHT_URHGAN", 4000, 128, 192, "Aht Urhgan quest"),
     # 144 and 208 are not checked: they follow Aht Urhgan (128, 192) and Crystal War (136, 200) by 8 per log.
-    "abyssea": ("ABYSSEA", 5000, 144, 208, "Abyssea quest"),
+    "abyssea": ("ABYSSEA", 5000, 224, 232, "Abyssea quest"),
+    "crystalwar": ("CRYSTAL_WAR", 7000, 136, 200, "Crystal War quest"),
 }
+# These are found by their pages' {{Quest Header}}: the wiki's lists are incomplete.
+BY_PAGE = ("crystalwar",)
+# Where the current quests of a log were read from before: stubs made then are moved.
+OLD_LOGS = {"abyssea": 144}
+# (server's quest log, its name there): the wiki's page, where the two names differ.
+ALIASES = {
+    ("CRYSTAL_WAR", "MESSAGE_ON_THE_WINDS"): "Message on the Wind",
+    ("CRYSTAL_WAR", "HER_MEMORIES_THE_GRAVE_RESOLVE"): "Her Memories: Grave Resolve",
+    ("CRYSTAL_WAR", "VOIDWALKER_OP_126"): "VW Op. 126: Qufim Incursion",
+}
+RESERVED = {"places", "roads", "search", "spawns", "travel", "walks"}       # the other files in quests/
 AHT_URHGAN = re.compile(r"\[\[Category:(?:Aht Urhgan|Aht Urhgan Whitegate|Al Zahbi|Nashmau) Quests\]\]")
 LINK = re.compile(r"\[\[:?([^\]|{}]+)(?:(?:\||\{\{!\}\})([^\]]*))?\]\]")
 WALK = "Follow BG Wiki's walkthrough"
@@ -72,7 +84,7 @@ class Import:
         self.places = json.loads((QUESTS / "places.json").read_text(encoding="utf8"))
         self.raw = (QUESTS / "places.json").read_text(encoding="utf8")
         self.files = {p.stem: json.loads(p.read_text(encoding="utf8")) for p in QUESTS.glob("*.json")}
-        self.new_spots, self.made, self.notes = {}, [], []
+        self.new_spots, self.made, self.made_again, self.notes = {}, [], [], []
 
     def page(self, title):
         text = self.pages.get(title.lower(), "")
@@ -162,6 +174,8 @@ class Import:
 
     def walk(self, text):
         """(zone, spot, person) of the first thing to do in a page's walkthrough."""
+        if "Walkthrough" not in text:       # else the header's lists of rewards would be read as steps
+            return None, None, None
         lines = [s for s in text.split("Walkthrough", 1)[-1].splitlines() if re.match(r"\*(?!\*)", s) and not ASIDE.search(s)]
         first = self.start(lines[0]) if lines else (None, None, None)
         # "Enter the zone." and then "click the thing there": take the thing, if the next line stays in that zone.
@@ -245,9 +259,30 @@ class Import:
                       if not m[1].startswith("Category") and key(m[1]) not in have}
         return sorted(found)
 
-    def quests(self, series):
-        log, first, current, completed, label = QUEST_LOGS[series]
-        table = {name.replace("_", ""): bit for bit, name in self.server.numbers("scripts/globals/quests.lua", f"xi.questLog.{log}").items()}
+    def headed(self):
+        """{name without spaces: title} of the quest pages. A title like "X (Quest)" also counts as "X"."""
+        titles = [title for title, text in ((p["title"], p["wikitext"]) for p in pages(FOLDER))
+                  if re.search(r"\{\{\s*Quest Header", text) and not title.startswith(("Category:", "Template:", "User", "BGWiki"))]
+        out = {key(re.sub(r" \([^)]*\)$", "", t)).replace("_", ""): t for t in sorted(titles)}
+        return out | {key(t).replace("_", ""): t for t in titles}
+
+    def matched(self, series):
+        """[(name, page, bit)] of the server's quests of a log that have a page."""
+        log = QUEST_LOGS[series][0]
+        found, rows = self.headed(), []
+        for bit, server_name in sorted(self.server.numbers("scripts/globals/quests.lua", f"xi.questLog.{log}").items()):
+            alias = ALIASES.get((log, server_name))
+            title = alias if alias and self.page(alias) else found.get(server_name.replace("_", ""))
+            if not title:
+                self.notes.append(f"{series}: no wiki page for {server_name} ({bit})")
+                continue
+            short = re.sub(r" \([^)]*\)$", "", title)
+            rows.append((short if key(short) == key(server_name) else title, title, bit))
+        return rows
+
+    def listed_rows(self, series):
+        """The same from the wiki's list of this log, for the logs whose list is the guide."""
+        table = {name.replace("_", ""): bit for bit, name in self.server.numbers("scripts/globals/quests.lua", f"xi.questLog.{QUEST_LOGS[series][0]}").items()}
         rows = []
         names = self.listed(series)
         # A few pages are in no list of this log (job artifact quests): take those titled like a quest of the server.
@@ -261,47 +296,61 @@ class Import:
             elif not self.page(name):
                 self.notes.append(f"{series}: no wiki page for {name}")
             else:
-                rows.append((name, bit))
+                rows.append((name, name, bit))
         self.notes += [f"{series}: not in the wiki's list: {name}" for name in table]
+        return rows
+
+    def quests(self, series):
+        _, first, current, completed, label = QUEST_LOGS[series]
+        for ident, quest in self.files.items():
+            if series in OLD_LOGS and quest.get("stub") and "mission" not in quest and quest["current"]["log"] == OLD_LOGS[series]:
+                quest["current"]["log"], quest["completed"]["log"] = current, completed
+                self.made_again.append(ident)
+        rows = self.matched(series) if series in BY_PAGE else self.listed_rows(series)
         have = {q["current"]["bit"]: ident for ident, q in self.files.items() if "mission" not in q and q.get("current", {}).get("log") == current}
-        idents, taken = {}, set(self.files)
-        for name, bit in rows:
+        idents, taken = {}, set(self.files) | RESERVED
+        for name, page, bit in rows:
             ident = have.get(bit)
             if not ident:
                 ident = slug(name)
                 ident = f"{ident}-{series}" if ident in taken else ident
                 taken.add(ident)
-            idents[name.lower()] = ident
+            idents[bit] = ident
         # The list is sorted by zone and fame; the story needs each quest after the one before it.
-        previous = {name.lower(): [m[1].strip().lower() for m in LINK.finditer(field(self.page(name), "Previous")) if m[1].strip().lower() in idents][:1]
-                    for name, _ in rows}
+        bits = {}
+        for _, page, bit in rows:
+            bits.setdefault(page.lower(), bit)
+        previous = {bit: [bits[m[1].strip().lower()] for m in LINK.finditer(field(self.page(page), "Previous"))
+                          if bits.get(m[1].strip().lower(), bit) != bit][:1] for _, page, bit in rows}
         ordered, seen = [], set()
 
-        def place(name):
-            if name not in seen:
-                seen.add(name)
-                for earlier in previous[name]:
+        def place(bit):
+            if bit not in seen:
+                seen.add(bit)
+                for earlier in previous[bit]:
                     place(earlier)
-                ordered.append(name)
-        for name, _ in rows:
-            place(name.lower())
-        by_name = {name.lower(): (name, bit) for name, bit in rows}
-        for i, (name, bit) in enumerate(by_name[n] for n in ordered):
+                ordered.append(bit)
+        for _, _, bit in rows:
+            place(bit)
+        by_bit = {bit: (name, page) for name, page, bit in rows}
+        for i, bit in enumerate(ordered):
             if bit in have:
                 continue
-            text = self.page(name)
-            before = [idents[n] for n in previous[name.lower()]]
+            name, page = by_bit[bit]
+            text = self.page(page)
             found = self.start(field(text, "Start"))
             if not found[1]:
                 walked = self.walk(text)
                 found = walked if walked[1] or not found[0] else found
-            quest = {"name": name, "label": label, "order": first + i, "about": f"{label}.", "checked": False, "stub": True,
+            # A name of one word is no link: it would mark ordinary words.
+            own = {"page": page} if page != name or " " not in name else {}
+            quest = {"name": name, "label": label, **own, "order": first + i, "about": f"{label}.", "checked": False, "stub": True,
                      "current": {"log": current, "bit": bit}, "completed": {"log": completed, "bit": bit},
-                     "requires": before[:1], "finished": "Quest complete.", "steps": [self.step(*found)]}
-            self.write(idents[name.lower()], quest)
+                     "requires": [idents[b] for b in previous[bit]], "finished": "Quest complete.", "steps": [self.step(*found)]}
+            self.write(idents[bit], quest)
 
     def save(self):
-        for ident in self.made:
+        for ident in self.made + self.made_again:
             (QUESTS / f"{ident}.json").write_text(json.dumps(self.files[ident], indent=2, ensure_ascii=False) + "\n", encoding="utf8")
         # Keep the layout of places.json: new spots go at the end of their zone, new zones at the end.
         text = self.raw

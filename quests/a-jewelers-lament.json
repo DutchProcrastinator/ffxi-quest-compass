@@ -1,0 +1,32 @@
+{
+  "name": "A Jeweler's Lament",
+  "label": "Crystal War quest",
+  "order": 7048,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 48
+  },
+  "completed": {
+    "log": 200,
+    "bit": 48
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Bastok Markets (S)",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Bastok Markets (S)",
+      "text": "",
+      "zone": 87
+    }
+  ]
+}

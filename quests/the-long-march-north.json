@@ -1,0 +1,34 @@
+{
+  "name": "The Long March North",
+  "label": "Crystal War quest",
+  "order": 7046,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 46
+  },
+  "completed": {
+    "log": 200,
+    "bit": 46
+  },
+  "requires": [
+    "a-feast-for-gnats"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Windurst Waters (S)",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Windurst Waters (S)",
+      "text": "",
+      "zone": 94
+    }
+  ]
+}

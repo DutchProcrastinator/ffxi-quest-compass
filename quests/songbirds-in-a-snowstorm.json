@@ -1,0 +1,34 @@
+{
+  "name": "Songbirds in a Snowstorm",
+  "label": "Crystal War quest",
+  "order": 7051,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 51
+  },
+  "completed": {
+    "log": 200,
+    "bit": 51
+  },
+  "requires": [
+    "bonds-that-never-die"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Southern San d'Oria (S)",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Southern San d'Oria (S)",
+      "text": "",
+      "zone": 80
+    }
+  ]
+}

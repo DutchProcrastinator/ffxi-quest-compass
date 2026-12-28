@@ -1,0 +1,34 @@
+{
+  "name": "Brace for the Unknown",
+  "label": "Crystal War quest",
+  "order": 7090,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 94
+  },
+  "completed": {
+    "log": 200,
+    "bit": 94
+  },
+  "requires": [
+    "glimmer-of-hope"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Provenance",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Provenance",
+      "text": "",
+      "zone": 222
+    }
+  ]
+}

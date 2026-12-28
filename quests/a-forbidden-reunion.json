@@ -1,0 +1,32 @@
+{
+  "name": "A Forbidden Reunion",
+  "label": "Crystal War quest",
+  "order": 7075,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 75
+  },
+  "completed": {
+    "log": 200,
+    "bit": 75
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Walk of Echoes",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Walk of Echoes",
+      "text": "",
+      "zone": 182
+    }
+  ]
+}

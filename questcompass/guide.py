@@ -149,7 +149,7 @@ EXPANSIONS = [("zilart", "Rise of the Zilart", "RoZ", ("zilart",)),
               ("cop", "Chains of Promathia", "CoP", ("cop",)),
               ("toau", "Treasures of Aht Urhgan", "ToAU", ("toau", 128)),
               ("wotg", "Wings of the Goddess", "WotG", ("wotg", 136)),
-              ("abyssea", "Abyssea", "Aby", (144,)),    # log 144 not checked in the game, see tools/import_wiki.py
+              ("abyssea", "Abyssea", "Aby", (224,)),
               ("soa", "Seekers of Adoulin", "SoA", ("soa", 240)),
               ("rov", "Rhapsodies of Vana'diel", "RoV", (65535,))]
 

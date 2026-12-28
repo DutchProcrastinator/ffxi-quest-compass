@@ -1,0 +1,34 @@
+{
+  "name": "The Tigress Stirs",
+  "label": "Crystal War quest",
+  "order": 7017,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 17
+  },
+  "completed": {
+    "log": 200,
+    "bit": 17
+  },
+  "requires": [
+    "the-fighting-fourth"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Windurst Waters (S)",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Windurst Waters (S)",
+      "text": "",
+      "zone": 94
+    }
+  ]
+}

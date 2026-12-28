@@ -1,0 +1,32 @@
+{
+  "name": "Her Memories: Verdure Footfalls",
+  "label": "Crystal War quest",
+  "order": 7071,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 71
+  },
+  "completed": {
+    "log": 200,
+    "bit": 71
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Windurst Waters (S)",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Windurst Waters (S)",
+      "text": "",
+      "zone": 94
+    }
+  ]
+}

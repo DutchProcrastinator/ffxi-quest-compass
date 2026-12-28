@@ -1,0 +1,32 @@
+{
+  "name": "Seeing Spots",
+  "label": "Crystal War quest",
+  "order": 7010,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 10
+  },
+  "completed": {
+    "log": 200,
+    "bit": 10
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Southern San d'Oria (S)",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Southern San d'Oria (S)",
+      "text": "",
+      "zone": 80
+    }
+  ]
+}

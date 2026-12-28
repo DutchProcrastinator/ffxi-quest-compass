@@ -1,0 +1,32 @@
+{
+  "name": "The Weekly Adventurer",
+  "label": "Crystal War quest",
+  "order": 7002,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 2
+  },
+  "completed": {
+    "log": 200,
+    "bit": 2
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Crawlers' Nest (S)",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Crawlers' Nest (S)",
+      "text": "",
+      "zone": 171
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Face of the Future",
+  "label": "Crystal War quest",
+  "order": 7061,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 61
+  },
+  "completed": {
+    "log": 200,
+    "bit": 61
+  },
+  "requires": [
+    "chasing-shadows"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Batallia Downs (S)",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Batallia Downs (S)",
+      "text": "",
+      "zone": 84
+    }
+  ]
+}

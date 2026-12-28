@@ -1,0 +1,32 @@
+{
+  "name": "Champion of the Dawn",
+  "label": "Crystal War quest",
+  "order": 7073,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 73
+  },
+  "completed": {
+    "log": 200,
+    "bit": 73
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Walk of Echoes",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Walk of Echoes",
+      "text": "",
+      "zone": 182
+    }
+  ]
+}

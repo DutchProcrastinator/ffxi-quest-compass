@@ -1,0 +1,34 @@
+{
+  "name": "Endings and Beginnings",
+  "label": "Crystal War quest",
+  "order": 7093,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 97
+  },
+  "completed": {
+    "log": 200,
+    "bit": 97
+  },
+  "requires": [
+    "crystal-guardian"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Provenance",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Provenance",
+      "text": "",
+      "zone": 222
+    }
+  ]
+}

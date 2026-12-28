@@ -1,0 +1,32 @@
+{
+  "name": "Succor to the Sidhe",
+  "label": "Crystal War quest",
+  "order": 7055,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 55
+  },
+  "completed": {
+    "log": 200,
+    "bit": 55
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Grauberg (S)",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Grauberg (S)",
+      "text": "",
+      "zone": 89
+    }
+  ]
+}

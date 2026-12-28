@@ -1,0 +1,34 @@
+{
+  "name": "When One Man Is Not Enough",
+  "label": "Crystal War quest",
+  "order": 7039,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 39
+  },
+  "completed": {
+    "log": 200,
+    "bit": 39
+  },
+  "requires": [
+    "a-manifest-problem"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Windurst Waters (S)",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Windurst Waters (S)",
+      "text": "",
+      "zone": 94
+    }
+  ]
+}

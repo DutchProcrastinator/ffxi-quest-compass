@@ -1,0 +1,34 @@
+{
+  "name": "The Price of Valor",
+  "label": "Crystal War quest",
+  "order": 7044,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 44
+  },
+  "completed": {
+    "log": 200,
+    "bit": 44
+  },
+  "requires": [
+    "in-a-haze-of-glory"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Jugner Forest (S)",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Jugner Forest (S)",
+      "text": "",
+      "zone": 82
+    }
+  ]
+}

@@ -284,9 +284,12 @@ def from_chronicle(folder, quests, only_lines):
 
 
 def from_copy(folder, quests, only_lines):
-    titles = {q.get("page", q["name"]).lower(): name for name, q in quests.items() if name not in PICK}
-    source = {titles[p["title"].lower()]: p for p in pages(folder) if p["title"].lower() in titles}
-    for name in titles.values():
+    titles = {}     # page -> the quests it is about: one page can hold more than one
+    for name, q in quests.items():
+        if name not in PICK:
+            titles.setdefault(q.get("page", q["name"]).lower(), []).append(name)
+    source = {name: p for p in pages(folder) for name in titles.get(p["title"].lower(), ())}
+    for name in (name for names in titles.values() for name in names):
         if name not in source:
             print(f"{name}: no page with this name in the local copy", file=sys.stderr)
             continue

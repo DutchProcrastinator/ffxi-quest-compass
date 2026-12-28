@@ -1,0 +1,34 @@
+{
+  "name": "Chasing Shadows",
+  "label": "Crystal War quest",
+  "order": 7060,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 60
+  },
+  "completed": {
+    "log": 200,
+    "bit": 60
+  },
+  "requires": [
+    "blood-of-heroes"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Southern San d'Oria (S)",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Southern San d'Oria (S)",
+      "text": "",
+      "zone": 80
+    }
+  ]
+}

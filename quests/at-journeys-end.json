@@ -1,0 +1,34 @@
+{
+  "name": "At Journey's End",
+  "label": "Crystal War quest",
+  "order": 7063,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 63
+  },
+  "completed": {
+    "log": 200,
+    "bit": 63
+  },
+  "requires": [
+    "manifest-destiny"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Castle Oztroja (S)",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Castle Oztroja (S)",
+      "text": "",
+      "zone": 99
+    }
+  ]
+}

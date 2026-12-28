@@ -1,0 +1,34 @@
+{
+  "name": "Downward Helix",
+  "label": "Crystal War quest",
+  "order": 7033,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 33
+  },
+  "completed": {
+    "log": 200,
+    "bit": 33
+  },
+  "requires": [
+    "on-sabbatical"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to The Eldieme Necropolis (S)",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to The Eldieme Necropolis (S)",
+      "text": "",
+      "zone": 175
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "A Manifest Problem",
+  "label": "Crystal War quest",
+  "order": 7028,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 28
+  },
+  "completed": {
+    "log": 200,
+    "bit": 28
+  },
+  "requires": [
+    "knot-quite-there"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Fort Karugo-Narugo (S)",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Fort Karugo-Narugo (S)",
+      "text": "",
+      "zone": 96
+    }
+  ]
+}

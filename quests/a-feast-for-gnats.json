@@ -1,0 +1,34 @@
+{
+  "name": "A Feast for Gnats",
+  "label": "Crystal War quest",
+  "order": 7040,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 40
+  },
+  "completed": {
+    "log": 200,
+    "bit": 40
+  },
+  "requires": [
+    "when-one-man-is-not-enough"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Windurst Waters (S)",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Windurst Waters (S)",
+      "text": "",
+      "zone": 94
+    }
+  ]
+}

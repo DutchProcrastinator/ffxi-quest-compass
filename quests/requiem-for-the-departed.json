@@ -1,0 +1,32 @@
+{
+  "name": "Requiem for the Departed",
+  "label": "Crystal War quest",
+  "order": 7023,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 23
+  },
+  "completed": {
+    "log": 200,
+    "bit": 23
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to The Eldieme Necropolis (S)",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to The Eldieme Necropolis (S)",
+      "text": "",
+      "zone": 175
+    }
+  ]
+}

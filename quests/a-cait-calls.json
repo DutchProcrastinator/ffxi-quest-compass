@@ -1,0 +1,34 @@
+{
+  "name": "A Cait Calls",
+  "label": "Crystal War quest",
+  "order": 7080,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 84
+  },
+  "completed": {
+    "log": 200,
+    "bit": 84
+  },
+  "requires": [
+    "vw-op-126-qufim-incursion"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Pashhow Marshlands (S)",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Pashhow Marshlands (S)",
+      "text": "",
+      "zone": 90
+    }
+  ]
+}

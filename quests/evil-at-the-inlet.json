@@ -1,0 +1,32 @@
+{
+  "name": "Evil at the Inlet",
+  "label": "Crystal War quest",
+  "order": 7021,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 21
+  },
+  "completed": {
+    "log": 200,
+    "bit": 21
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Crawlers' Nest (S)",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Crawlers' Nest (S)",
+      "text": "",
+      "zone": 171
+    }
+  ]
+}

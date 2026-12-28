@@ -35,7 +35,7 @@ def logs(mission=1, active=(), completed=(), rhapsodies=None, adoulin=None, ques
     def flags(bits):
         return sum(1 << b for b in bits).to_bytes(32, "little").hex()
     return {"128": (bytes(20) + urhgan.to_bytes(4, "little") + mission.to_bytes(4, "little") + bytes(4)).hex(), "192": flags(errands), "136": flags(active), "200": flags(completed),
-            "216": flags(range(64, 64 + mission)), "248": flags(quests), "144": flags(()), "208": flags(abyssea),
+            "216": flags(range(64, 64 + mission)), "248": flags(quests), "224": flags(()), "232": flags(abyssea),
             "65535": (bytes(8) + zilart.to_bytes(4, "little") + cop.to_bytes(4, "little") + bytes(8) + (0 if adoulin is None else adoulin * 2 + 110).to_bytes(4, "little")
                       + (0 if rhapsodies is None else rhapsodies + 108).to_bytes(4, "little")).hex()}
 
@@ -728,9 +728,9 @@ class GuideTest(unittest.TestCase):
                     mission += 1
             else:
                 {"wotg": completed, "soa": quests, "toau": errands, "abyssea": abyssea}[expansion].append(quest["completed"]["bit"])
-        self.assertEqual((mission, len(completed)), (54, 17))
+        self.assertEqual((mission, len(completed)), (54, 95))
         counts = {e: sum(self.guide.expansion(q) == e for q in self.guide.quests) for e in ("zilart", "cop", "toau", "wotg", "rov", "soa", "abyssea")}
-        self.assertEqual(counts, {"zilart": 17, "cop": 33, "toau": 118, "wotg": 71, "rov": 94, "soa": len(self.guide.quests) - 525, "abyssea": 192})
+        self.assertEqual(counts, {"zilart": 17, "cop": 33, "toau": 118, "wotg": 149, "rov": 94, "soa": 202, "abyssea": 192})
         self.assertEqual(len(set(seen)), len(self.guide.quests))
 
     def test_rhapsodies(self):
