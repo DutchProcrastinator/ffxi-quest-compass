@@ -14,6 +14,8 @@ Written 2026-12-28.
 
 **To add a series:** `tools/import_wiki.py SERVER <series>` (support for a new series goes in there, in `SERIES`/`EXPANSIONS` of `questcompass/guide.py` and in the counts of `tests/test_guide.py`), then `tools/build_wiki.py` (it stops at an unknown template; it rewrites every date, so `git checkout` the files where only that changed), `tools/build_roads.py ~/.local/share/xi-navmeshes <zones>` for new spots (new zones go in `DRAWN`; a zone without any teleporter or zone line can't have spots). The LandSandBoat checkout was `/tmp/qc-soa.zla5/server`; `/tmp` may be gone, then clone again.
 
+**Latest:** the new-day notification (task 24, `questcompass/notify.py`), on by default.
+
 **Installed copy:** the owner runs the app from `~/.local/opt/quest-compass`, a release package, not this folder. A push does not change it: after a change they should see, build with `tools/build_release.sh FOLDER`, unpack over it (keep the old one aside) and ask them to restart the app.
 
 ## Completed

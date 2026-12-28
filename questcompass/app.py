@@ -17,6 +17,7 @@ from . import demo, setup   # noqa: E402
 from .gamemaps import ADDON_DATA, GAME, SUPERWARP, GameMaps, OfflineMaps, SavedMaps   # noqa: E402
 from .collect import DEFAULT   # noqa: E402
 from .guide import EXPANSIONS, Guide, last_seen   # noqa: E402
+from .notify import Notifier   # noqa: E402
 from .travel import CLAIM, WARP   # noqa: E402
 from .wiki import BASE, LICENCE   # noqa: E402
 
@@ -79,6 +80,7 @@ class Window(Adw.ApplicationWindow):
         self.ready = False
         self.saved, self.offline, self.looked = SavedMaps(SAVED), False, 0      # offline: the game's folder is not there
         self.running, self.finished = None, None    # the quest under way; the one just finished
+        self.notifier = Notifier()
         self.set_default_size(self.state.get("width", 480), self.state.get("height", 1000))
         if self.state.get("maximized"):
             self.maximize()
@@ -93,6 +95,7 @@ class Window(Adw.ApplicationWindow):
         wording.append("BG Wiki's exact words", "win.wording::wiki")
         menu.append_section("Step text", wording)
         menu.append("Save maps for offline use", "win.savemaps")
+        menu.append("Notify when a new day starts", "win.notify")
         header.pack_end(Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=menu, tooltip_text="Menu"))
         action = Gio.SimpleAction(name="folder")
         action.connect("activate", self.choose_folder)
@@ -105,6 +108,10 @@ class Window(Adw.ApplicationWindow):
 
         action = Gio.SimpleAction.new_stateful("savemaps", None, GLib.Variant("b", self.saving()))
         action.connect("activate", self.choose_saving)
+        self.add_action(action)
+
+        action = Gio.SimpleAction.new_stateful("notify", None, GLib.Variant("b", self.state.get("notify", True) is not False))
+        action.connect("activate", self.choose_notify)
         self.add_action(action)
 
         self.web = WebKit.WebView(vexpand=True)
@@ -286,6 +293,13 @@ class Window(Adw.ApplicationWindow):
         action.set_state(value)
         self.state["wording"] = value.get_string()
         save(STATE, self.state)
+        self.tick()
+
+    def choose_notify(self, action, _value):
+        on = not action.get_state().get_boolean()
+        action.set_state(GLib.Variant("b", on))
+        self.state["notify"] = on
+        self.keep()
         self.tick()
 
     def on_policy(self, _web, decision, kind):
@@ -536,6 +550,9 @@ class Window(Adw.ApplicationWindow):
         times, written = memory.setdefault("waits", {}), self.files.stamps.get("progress") if not self.is_demo else None
         if self.guide.time_waits(times, progress, events, memory["manual"], memory["undone"], time.time(), written and written / 1e9):
             self.keep()
+        if not self.is_demo:
+            self.notifier.update(self.state.get("notify", True) is not False, quest["id"], place[2],
+                                 self.guide.due(quest, place[2], times, time.time()))
         view = self.guide.view(position, progress, events, manual, self.option, self.number, memory.get("marks"), quest["id"], destination,
                                self.state.get("wording"), undone, floor, times=times)
         view["picked"] = memory.get("quest") == quest["id"]

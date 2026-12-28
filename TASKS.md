@@ -40,10 +40,6 @@
 23. Also say on which page of the teleporter's menu the option is, for example: The Gustaberg Front is on page 2 (asked by the owner). The route now names only the region and the stop.
     - Find out first where the page numbers can come from (the local BG Wiki, LandSandBoat or the game), and if they are the same for every player or change with what is unlocked. If they change, don't show a fixed number.
     - Regions are under `regions` in `quests/travel.json`, made by `tools/build_travel.py`: add the pages there, not by hand. Check them in the game (the owner).
-24. Send a system notification when a new game day starts, if the current quest or mission is waiting for it (asked by the owner).
-    - Only when the player is at a step with such a wait, once per wait, and not for other quests.
-    - The app already works out when the wait ends (`until` in `questcompass/guide.py`). Step 22 may give a more exact time from the game, and step 18 checks which quests really wait.
-    - It should also arrive while the game has the focus or the app's window is hidden.
 26. Let quests and missions link to each other inside the app, in addition to BG Wiki, with a small checkmark if the one named is completed, so the player doesn't have to go and look (asked by the owner). Example: Rhapsodies 2-14, *Cauterize*, waits for the Wings of the Goddess mission *Cait Sith*, which is already in the app.
     - Now: names of quests in the texts link only to BG Wiki (`links` in `questcompass/wiki.py`, `anchor` in `ui/app.js`). A click should offer both, like the menu with Route and BG Wiki.
     - The checkmark can come from `Guide.completed` in `questcompass/guide.py`. No checkmark when it is not completed or not known.
@@ -68,6 +64,7 @@ Only when nothing is left above: no open steps, tests in the game included, and 
   - AI-written code (checked 2026-12-27): no written rule found for or against it in their wiki page, repository or recent pull requests; their Discord was not checked. Byrth, who can merge there, merged fixes found with Gemini (Windower/Lua#2600); reviewers do question unproven claims ("did you use AI?", #2526). So say in the pull request that AI wrote it, test in the game first, and keep it small. Ask on their Discord before preparing it.
 
 ## Recently Completed
+- [2026-12-28] A desktop notification when the new day the current step waits for starts, also with the app closed (task 24). A test notification was sent through the timer; not seen with a real wait. Check in-game (the owner): finish a quest with a wait after it, close the app, and see if the notification comes within 58 minutes.
 - [2026-12-28] A passed wait shows "A new day has dawned" instead of the warning (task 34). Check in-game (the owner): finish a quest with a wait after it, wait 58 minutes, also with the app closed.
 - [2026-12-28] Abyssea quests, and Rise of the Zilart and Chains of Promathia missions, as stubs, in the sidebar. Looked at in demo mode. Not checked in the game.
 - [2026-12-28] Treasures of Aht Urhgan as stubs: 48 missions and 70 quests, in the sidebar as ToAU. Looked at in demo mode. Not checked in the game.
