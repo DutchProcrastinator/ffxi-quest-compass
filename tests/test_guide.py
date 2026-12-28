@@ -523,6 +523,9 @@ class GuideTest(unittest.TestCase):
         self.assertEqual(set(have("campaign", {}).values()), {None})
         self.assertEqual([p for p, o in have("campaign", {"87:458": menu(0, 1 << 9 | 1 << 20).hex()}).items() if o], ["campaign-9", "campaign-20"])
         self.assertEqual([p for p, o in have("runic", {"50:101": menu(4, 1 << 1 | 1 << 6).hex()}).items() if o], ["runic-azouph_sp", "runic-nyzul_sp"])
+        # Another city's older menu doesn't hide what a newer one showed, whatever their order.
+        both = {"87:458": menu(0, 1 << 9).hex(), "94:458": menu(0, 1 << 20).hex()}
+        self.assertEqual([p for p, o in have("campaign", both).items() if o], ["campaign-9", "campaign-20"])
         # Outposts: a bit means closed, and only your own nation's teleporter counts.
         closed = menu(28, 0x3FFFFFFF & ~(1 << 5 | 1 << 23))
         closed[20:22] = 1, 1

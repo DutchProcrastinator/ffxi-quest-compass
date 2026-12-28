@@ -130,8 +130,9 @@ class Search:
         spot = None
         if places:
             # The place with the most others around it, so a route to a monster ends where there are many.
-            best = max(places, key=lambda p: sum(math.dist(p[1], q[1]) < NEAR for q in places))[0]
-            spot = f"{kind}:{name}:{best}"
+            # A place off the edge of the map can't be shown as a target: the next best one, or else just the zone.
+            crowded = sorted(places, key=lambda p: -sum(math.dist(p[1], q[1]) < NEAR for q in places))
+            spot = next((s for s in (f"{kind}:{name}:{i}" for i, _ in crowded) if self.spot(zone, s)), None)
         return {"to": [zone, spot], "label": guide.destination_label(zone, spot)}
 
     def spot(self, zone, spot):

@@ -415,7 +415,8 @@ class Window(Adw.ApplicationWindow):
         stops = [p for p in missing if p["kind"] in choice["kinds"] and p["id"] not in choice["skip"]]
         have = frozenset(name for name, (state, _) in guide.ways.owned(progress, marks).items() if state)
         start = self.start(position)
-        key = getattr(self, "character", None), frozenset(p["id"] for p in stops), have, start is None      # a place that becomes known: plan again
+        # A place that becomes known, or another home point to warp to: plan again.
+        key = getattr(self, "character", None), frozenset(p["id"] for p in stops), have, start is None, marks.get(WARP)
         if key != self.tour_key:
             if self.tour_key and self.tour_key[0] == key[0] and self.tour_plan:
                 self.tour_plan = tuple([r for r in part if (r[0] if isinstance(r, tuple) else r)["id"] in key[1]] for part in self.tour_plan)

@@ -234,8 +234,10 @@ class Travel:
             for data in (bytes.fromhex(menus[k]) for k in sorted(keys) if k in menus):
                 if len(data) < 32 or kind == "outpost" and data[20] != data[21]:    # another nation's teleporter
                     continue
-                # For outposts a bit means closed.
-                out[kind] = bytes(255 - b for b in data[start:]) if kind == "outpost" else data[start:]
+                # For outposts a bit means closed, and only your own nation's teleporter counts. The others' menus are
+                # kept from different days and a place stays open, so what any of them showed counts.
+                found = bytes(255 - b for b in data[start:]) if kind == "outpost" else data[start:]
+                out[kind] = bytes(a | b for a, b in zip(found, out.get(kind, found)))
         return out
 
     def _spell(self, p, progress):

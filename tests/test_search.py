@@ -52,6 +52,15 @@ class SearchTest(unittest.TestCase):
             for zones in kind.values():
                 self.assertTrue(zones and set(zones) <= set(NAMES))
 
+    def test_route_to_a_place_off_the_map(self):
+        places = self.search.found["person"]
+        places["Nobody"] = {87: [[9000, 9000, 0]]}
+        try:
+            one, = self.search.show("person", "Nobody")["maps"]
+            self.assertEqual(one["route"], {"to": [87, None], "label": "Bastok Markets [S]"})
+        finally:
+            del places["Nobody"]
+
     def test_show_monster(self):
         shown = self.search.show("monster", "Decrepit Gnole")
         one, = shown["maps"]
