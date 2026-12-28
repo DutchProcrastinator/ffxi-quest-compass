@@ -19,7 +19,7 @@ from questcompass import notify, windows                     # noqa: E402
 
 COUNT = """
 [void][Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime]
-[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($env:QC_APP).GetScheduledToastNotifications().Count
+@([Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($env:QC_APP).GetScheduledToastNotifications()).Count
 """
 
 
