@@ -1,0 +1,30 @@
+{
+  "name": "The Rites of Life",
+  "label": "Promathia 1-1",
+  "page": "Promathia Mission 1-1",
+  "order": 6100,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 101,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [],
+  "finished": "Next is Below the Arks.",
+  "steps": [
+    {
+      "title": "Go to Lower Delkfutt's Tower",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Lower Delkfutt's Tower",
+      "text": "",
+      "zone": 184
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "A Vessel Without a Captain",
+  "label": "Promathia 3-2",
+  "page": "Promathia Mission 3-2",
+  "order": 6109,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 318,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "the-call-of-the-wyrmking"
+  ],
+  "finished": "Next is The Road Forks.",
+  "steps": [
+    {
+      "title": "Go to Lower Jeuno",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Lower Jeuno",
+      "text": "",
+      "zone": 245
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Dawn",
+  "label": "Promathia 8-4",
+  "page": "Promathia Mission 8-4",
+  "order": 6132,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 840,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "when-angels-fall"
+  ],
+  "finished": "This was the last mission.",
+  "steps": [
+    {
+      "title": "Go to The Garden of Ru'Hmet",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to The Garden of Ru'Hmet",
+      "text": "",
+      "zone": 35
+    }
+  ]
+}

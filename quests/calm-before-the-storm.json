@@ -1,0 +1,31 @@
+{
+  "name": "Calm Before the Storm",
+  "label": "Promathia 7-4",
+  "page": "Promathia Mission 7-4",
+  "order": 6127,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 738,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "fire-in-the-eyes-of-men"
+  ],
+  "finished": "Next is The Warrior's Path.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "More Questions than Answers",
+  "label": "Promathia 6-3",
+  "page": "Promathia Mission 6-3",
+  "order": 6122,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 628,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "a-place-to-return"
+  ],
+  "finished": "Next is One to be Feared.",
+  "steps": [
+    {
+      "title": "Go to Pherimociel",
+      "note": "Pherimociel, G-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Pherimociel",
+      "text": "",
+      "zone": 243,
+      "spot": "pherimociel"
+    }
+  ]
+}

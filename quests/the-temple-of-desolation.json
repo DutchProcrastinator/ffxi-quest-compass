@@ -1,0 +1,32 @@
+{
+  "name": "The Temple of Desolation",
+  "label": "Zilart 10",
+  "page": "Zilart Mission 10",
+  "order": 6009,
+  "about": "Rise of the Zilart mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 20,
+  "current": {
+    "log": 65535,
+    "series": "zilart"
+  },
+  "requires": [
+    "romaeve"
+  ],
+  "finished": "Next is The Hall of the Gods.",
+  "steps": [
+    {
+      "title": "Go to Ro'Maeve",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ro'Maeve",
+      "text": "",
+      "zone": 122
+    }
+  ]
+}

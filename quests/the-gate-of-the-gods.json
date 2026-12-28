@@ -1,0 +1,31 @@
+{
+  "name": "The Gate of the Gods",
+  "label": "Zilart 13",
+  "page": "Zilart Mission 13",
+  "order": 6012,
+  "about": "Rise of the Zilart mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 24,
+  "current": {
+    "log": 65535,
+    "series": "zilart"
+  },
+  "requires": [
+    "the-mithra-and-the-crystal"
+  ],
+  "finished": "Next is Ark Angels.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

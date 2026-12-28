@@ -1,0 +1,32 @@
+{
+  "name": "The Temple of Uggalepih",
+  "label": "Zilart 4",
+  "page": "Zilart Mission 4",
+  "order": 6003,
+  "about": "Rise of the Zilart mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 8,
+  "current": {
+    "log": 65535,
+    "series": "zilart"
+  },
+  "requires": [
+    "kazhams-chieftainness"
+  ],
+  "finished": "Next is Headstone Pilgrimage.",
+  "steps": [
+    {
+      "title": "Go to Yhoator Jungle",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Yhoator Jungle",
+      "text": "",
+      "zone": 124
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Ancient Vows",
+  "label": "Promathia 2-5",
+  "page": "Promathia Mission 2-5",
+  "order": 6107,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 248,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "an-eternal-melody"
+  ],
+  "finished": "Next is The Call of the Wyrmking.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

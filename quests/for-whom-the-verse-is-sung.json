@@ -1,0 +1,33 @@
+{
+  "name": "For Whom the Verse is Sung",
+  "label": "Promathia 6-1",
+  "page": "Promathia Mission 6-1",
+  "order": 6120,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 578,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "three-paths"
+  ],
+  "finished": "Next is A Place to Return.",
+  "steps": [
+    {
+      "title": "Go to Pherimociel",
+      "note": "Pherimociel, G-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Pherimociel",
+      "text": "",
+      "zone": 243,
+      "spot": "pherimociel"
+    }
+  ]
+}

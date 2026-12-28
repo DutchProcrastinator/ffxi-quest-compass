@@ -1,0 +1,32 @@
+{
+  "name": "The Celestial Nexus",
+  "label": "Zilart 16",
+  "page": "Zilart Mission 16",
+  "order": 6015,
+  "about": "Rise of the Zilart mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 28,
+  "current": {
+    "log": 65535,
+    "series": "zilart"
+  },
+  "requires": [
+    "the-sealed-shrine"
+  ],
+  "finished": "Next is Awakening.",
+  "steps": [
+    {
+      "title": "Go to The Shrine of Ru'Avitau",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to The Shrine of Ru'Avitau",
+      "text": "",
+      "zone": 178
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "The Hall of the Gods",
+  "label": "Zilart 11",
+  "page": "Zilart Mission 11",
+  "order": 6010,
+  "about": "Rise of the Zilart mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 22,
+  "current": {
+    "log": 65535,
+    "series": "zilart"
+  },
+  "requires": [
+    "the-temple-of-desolation"
+  ],
+  "finished": "Next is The Mithra and the Crystal.",
+  "steps": [
+    {
+      "title": "Go to Gilgamesh",
+      "note": "Gilgamesh, L-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Gilgamesh",
+      "text": "",
+      "zone": 252,
+      "spot": "gilgamesh"
+    }
+  ]
+}

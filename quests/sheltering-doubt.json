@@ -1,0 +1,33 @@
+{
+  "name": "Sheltering Doubt",
+  "label": "Promathia 4-1",
+  "page": "Promathia Mission 4-1",
+  "order": 6113,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 368,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "darkness-named"
+  ],
+  "finished": "Next is The Savage.",
+  "steps": [
+    {
+      "title": "Go to Despachiaire",
+      "note": "Despachiaire, K-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Despachiaire",
+      "text": "",
+      "zone": 26,
+      "spot": "despachiaire"
+    }
+  ]
+}

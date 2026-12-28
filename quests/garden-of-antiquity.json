@@ -1,0 +1,33 @@
+{
+  "name": "Garden of Antiquity",
+  "label": "Promathia 8-1",
+  "page": "Promathia Mission 8-1",
+  "order": 6129,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 758,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "the-warriors-path"
+  ],
+  "finished": "Next is A Fate Decided.",
+  "steps": [
+    {
+      "title": "Go to Crystalline Field",
+      "note": "Crystalline Field, H-11.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Crystalline Field",
+      "text": "",
+      "zone": 33,
+      "spot": "crystalline-field"
+    }
+  ]
+}

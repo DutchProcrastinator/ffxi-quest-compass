@@ -1,0 +1,31 @@
+{
+  "name": "The Lost City",
+  "label": "Promathia 2-2",
+  "page": "Promathia Mission 2-2",
+  "order": 6104,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 218,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "an-invitation-west"
+  ],
+  "finished": "Next is Distant Beliefs.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

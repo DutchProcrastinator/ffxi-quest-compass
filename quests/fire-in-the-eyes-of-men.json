@@ -1,0 +1,32 @@
+{
+  "name": "Fire in the Eyes of Men",
+  "label": "Promathia 7-3",
+  "page": "Promathia Mission 7-3",
+  "order": 6126,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 728,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "flames-in-the-darkness"
+  ],
+  "finished": "Next is Calm Before the Storm.",
+  "steps": [
+    {
+      "title": "Go to Mine Shaft 2716",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Mine Shaft 2716",
+      "text": "",
+      "zone": 13
+    }
+  ]
+}

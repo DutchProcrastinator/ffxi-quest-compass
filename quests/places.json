@@ -97,7 +97,8 @@
       "amaura": {"world": [-84.4, 91.1, -6.9], "label": "Amaura, G-6"},
       "tales-beginning": {"world": [-35.7, 32.0, 0.0], "label": "Tales' Beginning, H-8"}}},
     "237": {"spots": {
-      "iron-eater": {"world": [92.9, 1.8, -19.5], "label": "Iron Eater, J-8"}}},
+      "iron-eater": {"world": [92.9, 1.8, -19.5], "label": "Iron Eater, J-8"},
+      "cid": {"world": [-12.6, 2.4, -11.0], "label": "Cid, H-8"}}},
     "244": {"spots": {
       "turlough": {"world": [-58.7, 103.6, 0.0], "label": "Turlough, G-7"},
       "areebah": {"world": [-39.4, 138.0, -1.2], "label": "Areebah, H-6"},
@@ -135,7 +136,8 @@
     "231": {"spots": {
       "abioleget": {"world": [128.8, 118.5, 0.0], "label": "Abioleget, M-7"},
       "bertenont": {"world": [-165.4, 226.4, 0.0], "label": "Bertenont, E-4"},
-      "tales-beginning": {"world": [16.9, -19.3, -0.2], "label": "Tales' Beginning, J-10"}}},
+      "tales-beginning": {"world": [16.9, -19.3, -0.2], "label": "Tales' Beginning, J-10"},
+      "arnau": {"world": [149.9, 141.9, -0.6], "label": "Arnau, M-6"}}},
     "232": {"spots": {
       "thierride": {"world": [-67.4, -28.8, -5.5], "label": "Thierride, G-7"},
       "tales-beginning": {"world": [-7.6, -106.6, -14.0], "label": "Tales' Beginning, H-9"}}},
@@ -212,7 +214,8 @@
     "241": {"spots": {
       "tales-beginning": {"world": [90.3, -32.0, -4.5], "label": "Tales' Beginning, J-10"}}},
     "243": {"spots": {
-      "mystic-retriever": {"world": [2.8, 31.0, 2.0], "label": "Mystic Retriever, H-7"}}},
+      "mystic-retriever": {"world": [2.8, 31.0, 2.0], "label": "Mystic Retriever, H-7"},
+      "pherimociel": {"world": [-31.6, 68.0, 2.0], "label": "Pherimociel, G-6"}}},
     "246": {"spots": {
       "mystic-retriever": {"world": [-143.8, -6.4, -1.0], "label": "Mystic Retriever, F-8"},
       "joachim": {"world": [-52.8, -10.0, 0.0], "label": "Joachim, H-8"}}},
@@ -225,7 +228,8 @@
       "numi-adaligo": {"world": [-80.3, 34.8, -24.1], "label": "Numi Adaligo, F-9"},
       "ekokoko": {"world": [-77.9, 28.0, -24.6], "label": "Ekokoko, F-9"}}},
     "252": {"spots": {
-      "oaken-door": {"world": [102.0, -12.0, -8.6], "label": "Oaken Door, K-8"}}},
+      "oaken-door": {"world": [102.0, -12.0, -8.6], "label": "Oaken Door, K-8"},
+      "gilgamesh": {"world": [122.5, -12.1, -8.0], "label": "Gilgamesh, L-8"}}},
     "289": {"spots": {
       "qm": {"world": [-47.0, -419.4, -40.0], "label": "???, H-10"},
       "qm-portal-15": {"world": [-1.3, -603.5, -54.0], "label": "???, H-12"}}},
@@ -354,7 +358,18 @@
     "112": {"spots": {
       "cavernous-maw": {"world": [270.0, -70.0, -9.0], "label": "Cavernous Maw, H-8"}}},
     "118": {"spots": {
-      "cavernous-maw": {"world": [-344.4, 52.6, -24.9], "label": "Cavernous Maw, F-7"}}}
+      "cavernous-maw": {"world": [-344.4, 52.6, -24.9], "label": "Cavernous Maw, F-7"}}},
+    "26": {"spots": {
+      "walnut-door": {"world": [133.5, 34.0, -37.3], "label": "Walnut door, K-7"},
+      "despachiaire": {"world": [111.2, -85.5, -40.0], "label": "Despachiaire, K-10"}}},
+    "33": {"spots": {
+      "crystalline-field": {"world": [0.0, -460.0, -12.5], "label": "Crystalline Field, H-11"}}},
+    "34": {"spots": {
+      "gate-of-the-gods": {"world": [-20.0, -280.2, -2.2], "label": "Gate of the Gods, H-8", "map": 2}}},
+    "247": {"spots": {
+      "maryoh-comyujah": {"world": [-0.8, 75.2, 8.0], "label": "Maryoh Comyujah, G-7"}}},
+    "250": {"spots": {
+      "jakoh-wahcondalo": {"world": [101.7, -115.8, -15.0], "label": "Jakoh Wahcondalo, J-9"}}}
   },
   "sources": {"Gnole Claw": [[82, "decrepit-gnole"], [82, "lobison"], [137, "fusty-gnole"], [83, "gnole"]]},
   "avoid": [[91, 83]],

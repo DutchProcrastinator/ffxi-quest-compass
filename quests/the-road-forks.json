@@ -1,0 +1,33 @@
+{
+  "name": "The Road Forks",
+  "label": "Promathia 3-3",
+  "page": "Promathia Mission 3-3",
+  "order": 6110,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 325,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "a-vessel-without-a-captain"
+  ],
+  "finished": "Next is Tending Aged Wounds.",
+  "steps": [
+    {
+      "title": "Go to Arnau",
+      "note": "Arnau, M-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Arnau",
+      "text": "",
+      "zone": 231,
+      "spot": "arnau"
+    }
+  ]
+}

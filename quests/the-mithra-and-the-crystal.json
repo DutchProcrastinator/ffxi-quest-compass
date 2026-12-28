@@ -1,0 +1,33 @@
+{
+  "name": "The Mithra and the Crystal",
+  "label": "Zilart 12",
+  "page": "Zilart Mission 12",
+  "order": 6011,
+  "about": "Rise of the Zilart mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 23,
+  "current": {
+    "log": 65535,
+    "series": "zilart"
+  },
+  "requires": [
+    "the-hall-of-the-gods"
+  ],
+  "finished": "Next is The Gate of the Gods.",
+  "steps": [
+    {
+      "title": "Go to Maryoh Comyujah",
+      "note": "Maryoh Comyujah, G-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Maryoh Comyujah",
+      "text": "",
+      "zone": 247,
+      "spot": "maryoh-comyujah"
+    }
+  ]
+}

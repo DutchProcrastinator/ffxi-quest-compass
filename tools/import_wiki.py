@@ -23,11 +23,13 @@ from search_wiki import FOLDER, pages       # noqa: E402
 QUESTS = ROOT / "quests"
 # series: (server's mission log, category page, page of one mission, label, order of the first, the "current" field)
 MISSIONS = {
+    "zilart": ("ZILART", "Category:Zilart Missions", "Zilart Mission {}", "Zilart", 6000, {"log": 65535, "series": "zilart"}),
+    "cop": ("COP", "Category:Promathia Missions", "Promathia Mission {}", "Promathia", 6100, {"log": 65535, "series": "cop"}),
     "toau": ("TOAU", "Category:Aht Urhgan Missions", "Aht Urhgan Mission {}", "Aht Urhgan", 3000, {"log": 128, "series": "toau"}),
     "rov": ("ROV", "Category:Rhapsodies of Vanadiel Missions", "Rhapsodies of Vanadiel Mission {}", "Rhapsodies", 72, {"log": 65535}),
     "soa": ("SOA", "Category:Seekers of Adoulin Missions", "Seekers of Adoulin Mission {}", "Adoulin", 1000, {"log": 65535, "series": "soa"}),
 }
-ABOUT = {"toau": "Treasures of Aht Urhgan mission.", "rov": "Rhapsodies of Vana'diel mission.", "soa": "Seekers of Adoulin mission."}
+ABOUT = {"zilart": "Rise of the Zilart mission.", "cop": "Chains of Promathia mission.", "toau": "Treasures of Aht Urhgan mission.", "rov": "Rhapsodies of Vana'diel mission.", "soa": "Seekers of Adoulin mission."}
 # series: (server's quest log, order of the first quest, the logs of current and completed quests, label)
 QUEST_LOGS = {
     "adoulin": ("ADOULIN", 2000, 240, 248, "Adoulin quest"),
@@ -187,7 +189,17 @@ class Import:
     def missions(self, series):
         log, category, page_name, label, first, current = MISSIONS[series]
         table = self.server.numbers("scripts/globals/missions.lua", f"xi.mission.log_id.{log}")
-        rows = re.findall(r"^\|[ \t]*(\d+(?:-\d+)*)[ \t]*\n\|[ \t]*\[\[([^\]|]*)(?:\|([^\]]*))?\]\]", self.page(category), re.M)
+        rows = re.findall(r"^\|(?:[^|\[\n]*\|)?[ \t]*(\d+(?:-\d+)*)[ \t]*\n\|(?:[^|\[\n]*\|)?[ \t]*\[\[([^\]|]*)(?:\|([^\]]*))?\]\]", self.page(category), re.M)
+        # What the game reports after the last one, or before any: not a mission.
+        rows = [row for row in rows if (row[2] or row[1]).strip() != "The Last Verse"]
+        table = {number: name for number, name in table.items() if name not in ("NONE", "THE_LAST_VERSE") or series not in ("zilart", "cop")}
+        if series == "cop":     # the server also has the chapters' titles and the parts of a mission
+            named = {key((shown or target).strip()) for _, target, shown in rows}
+            numbers = sorted(table)
+            titled = ("ANCIENT_FLAMES_BECKON", "A_TRANSIENT_DREAM", "EMPTINESS_BLEEDS")
+            # A chapter's title is current before its first mission: that mission starts there.
+            opens = {numbers[numbers.index(n) + 1]: n for n, name in table.items() if name in titled}
+            table = {opens.get(number, number): name for number, name in table.items() if re.sub("_I+$", "", name) in named}
         if len(rows) != len(table):
             sys.exit(f"{series}: {len(rows)} missions on the wiki, {len(table)} on the server")
         have = {q["mission"]: ident for ident, q in self.files.items() if "mission" in q and q["current"] == current}

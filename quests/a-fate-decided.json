@@ -1,0 +1,32 @@
+{
+  "name": "A Fate Decided",
+  "label": "Promathia 8-2",
+  "page": "Promathia Mission 8-2",
+  "order": 6130,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 818,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "garden-of-antiquity"
+  ],
+  "finished": "Next is When Angels Fall.",
+  "steps": [
+    {
+      "title": "Go to Grand Palace of Hu'Xzoi",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Grand Palace of Hu'Xzoi",
+      "text": "",
+      "zone": 34
+    }
+  ]
+}

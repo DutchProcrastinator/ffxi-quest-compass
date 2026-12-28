@@ -1,0 +1,33 @@
+{
+  "name": "Awakening",
+  "label": "Zilart 17",
+  "page": "Zilart Mission 17",
+  "order": 6016,
+  "about": "Rise of the Zilart mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 30,
+  "current": {
+    "log": 65535,
+    "series": "zilart"
+  },
+  "requires": [
+    "the-celestial-nexus"
+  ],
+  "finished": "This was the last mission.",
+  "steps": [
+    {
+      "title": "Go to Gilgamesh",
+      "note": "Gilgamesh, L-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Gilgamesh",
+      "text": "",
+      "zone": 252,
+      "spot": "gilgamesh"
+    }
+  ]
+}

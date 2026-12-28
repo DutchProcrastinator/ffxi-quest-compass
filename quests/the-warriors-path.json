@@ -1,0 +1,31 @@
+{
+  "name": "The Warrior's Path",
+  "label": "Promathia 7-5",
+  "page": "Promathia Mission 7-5",
+  "order": 6128,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 748,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "calm-before-the-storm"
+  ],
+  "finished": "Next is Garden of Antiquity.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

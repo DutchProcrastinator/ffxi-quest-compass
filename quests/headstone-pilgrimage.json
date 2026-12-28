@@ -1,0 +1,31 @@
+{
+  "name": "Headstone Pilgrimage",
+  "label": "Zilart 5",
+  "page": "Zilart Mission 5",
+  "order": 6004,
+  "about": "Rise of the Zilart mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 10,
+  "current": {
+    "log": 65535,
+    "series": "zilart"
+  },
+  "requires": [
+    "the-temple-of-uggalepih"
+  ],
+  "finished": "Next is Through the Quicksand Caves.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

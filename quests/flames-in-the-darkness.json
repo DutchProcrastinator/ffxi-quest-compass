@@ -1,0 +1,32 @@
+{
+  "name": "Flames in the Darkness",
+  "label": "Promathia 7-2",
+  "page": "Promathia Mission 7-2",
+  "order": 6125,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 718,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "chains-and-bonds"
+  ],
+  "finished": "Next is Fire in the Eyes of Men.",
+  "steps": [
+    {
+      "title": "Go to Misareaux Coast",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Misareaux Coast",
+      "text": "",
+      "zone": 25
+    }
+  ]
+}

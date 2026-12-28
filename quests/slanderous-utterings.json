@@ -1,0 +1,33 @@
+{
+  "name": "Slanderous Utterings",
+  "label": "Promathia 4-4",
+  "page": "Promathia Mission 4-4",
+  "order": 6116,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 438,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "the-secrets-of-worship"
+  ],
+  "finished": "Next is The Enduring Tumult of War.",
+  "steps": [
+    {
+      "title": "Go to Despachiaire",
+      "note": "Despachiaire, K-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Despachiaire",
+      "text": "",
+      "zone": 26,
+      "spot": "despachiaire"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "The Call of the Wyrmking",
+  "label": "Promathia 3-1",
+  "page": "Promathia Mission 3-1",
+  "order": 6108,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 257,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "ancient-vows"
+  ],
+  "finished": "Next is A Vessel Without a Captain.",
+  "steps": [
+    {
+      "title": "Go to South Gustaberg",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to South Gustaberg",
+      "text": "",
+      "zone": 107
+    }
+  ]
+}

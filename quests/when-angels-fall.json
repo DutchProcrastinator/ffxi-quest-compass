@@ -1,0 +1,33 @@
+{
+  "name": "When Angels Fall",
+  "label": "Promathia 8-3",
+  "page": "Promathia Mission 8-3",
+  "order": 6131,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 828,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "a-fate-decided"
+  ],
+  "finished": "Next is Dawn.",
+  "steps": [
+    {
+      "title": "Go to Gate of the Gods",
+      "note": "Gate of the Gods, H-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Gate of the Gods",
+      "text": "",
+      "zone": 34,
+      "spot": "gate-of-the-gods"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "The Sealed Shrine",
+  "label": "Zilart 15",
+  "page": "Zilart Mission 15",
+  "order": 6014,
+  "about": "Rise of the Zilart mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 27,
+  "current": {
+    "log": 65535,
+    "series": "zilart"
+  },
+  "requires": [
+    "ark-angels"
+  ],
+  "finished": "Next is The Celestial Nexus.",
+  "steps": [
+    {
+      "title": "Go to Gilgamesh",
+      "note": "Gilgamesh, L-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Gilgamesh",
+      "text": "",
+      "zone": 252,
+      "spot": "gilgamesh"
+    }
+  ]
+}

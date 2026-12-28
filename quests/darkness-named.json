@@ -1,0 +1,31 @@
+{
+  "name": "Darkness Named",
+  "label": "Promathia 3-5",
+  "page": "Promathia Mission 3-5",
+  "order": 6112,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 358,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "tending-aged-wounds"
+  ],
+  "finished": "Next is Sheltering Doubt.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

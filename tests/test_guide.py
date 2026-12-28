@@ -25,15 +25,16 @@ PADS = {("155", "throne-room"), ("155", "qm"), ("155", "block")}
 ISLANDS = {("289", "qm-portal-15")}
 
 
-def logs(mission=1, active=(), completed=(), rhapsodies=None, adoulin=None, quests=(), urhgan=0, errands=(), abyssea=()):
+def logs(mission=1, active=(), completed=(), rhapsodies=None, adoulin=None, quests=(), urhgan=0, errands=(), abyssea=(), zilart=0, cop=0):
     """Logs as the game sends them. mission: how many missions are done. rhapsodies, adoulin: number of the current mission, as the server counts.
     quests: finished quests of Adoulin.
-    urhgan, errands: the current mission and the finished quests of Aht Urhgan. abyssea: the finished quests of Abyssea."""
+    urhgan, errands: the current mission and the finished quests of Aht Urhgan. abyssea: the finished quests of Abyssea.
+    zilart, cop: number of the current mission of Rise of the Zilart and Chains of Promathia."""
     def flags(bits):
         return sum(1 << b for b in bits).to_bytes(32, "little").hex()
     return {"128": (bytes(20) + urhgan.to_bytes(4, "little") + mission.to_bytes(4, "little") + bytes(4)).hex(), "192": flags(errands), "136": flags(active), "200": flags(completed),
             "216": flags(range(64, 64 + mission)), "248": flags(quests), "144": flags(()), "208": flags(abyssea),
-            "65535": (bytes(24) + (0 if adoulin is None else adoulin * 2 + 110).to_bytes(4, "little")
+            "65535": (bytes(8) + zilart.to_bytes(4, "little") + cop.to_bytes(4, "little") + bytes(8) + (0 if adoulin is None else adoulin * 2 + 110).to_bytes(4, "little")
                       + (0 if rhapsodies is None else rhapsodies + 108).to_bytes(4, "little")).hex()}
 
 
@@ -639,9 +640,9 @@ class GuideTest(unittest.TestCase):
     def test_story_order(self):
         """Finish everything in turn: the guide always moves on to the next one that can be started."""
         mission, completed, seen, rhapsodies, adoulin, quests = 0, [], [], 0, 0, []
-        urhgan, errands, abyssea = 0, [], []
+        urhgan, errands, abyssea, zilart, cop = 0, [], [], 0, 101
         for quest in self.guide.quests:
-            state = {"quests": logs(mission, (), completed, rhapsodies, adoulin, quests, urhgan, errands, abyssea), "key_items": [], "items": {}}
+            state = {"quests": logs(mission, (), completed, rhapsodies, adoulin, quests, urhgan, errands, abyssea, zilart, cop), "key_items": [], "items": {}}
             self.assertEqual(self.guide.current(state)["id"], quest["id"])
             if not quest.get("stub"):       # nobody checked yet what a stub needs
                 self.assertEqual(self.guide.view({"zone": 87}, state)["needs"], [], quest["id"])
@@ -653,6 +654,10 @@ class GuideTest(unittest.TestCase):
                     rhapsodies = quest["next"]
                 elif expansion == "soa":
                     adoulin = quest["next"]
+                elif expansion == "zilart":
+                    zilart = quest["next"]
+                elif expansion == "cop":
+                    cop = quest["next"]
                 elif expansion == "toau":
                     urhgan = quest["next"]
                 else:
@@ -661,8 +666,8 @@ class GuideTest(unittest.TestCase):
             else:
                 {"wotg": completed, "soa": quests, "toau": errands, "abyssea": abyssea}[expansion].append(quest["completed"]["bit"])
         self.assertEqual((mission, len(completed)), (54, 17))
-        counts = {e: sum(self.guide.expansion(q) == e for q in self.guide.quests) for e in ("toau", "wotg", "rov", "soa", "abyssea")}
-        self.assertEqual(counts, {"toau": 118, "wotg": 71, "rov": 94, "soa": len(self.guide.quests) - 475, "abyssea": 192})
+        counts = {e: sum(self.guide.expansion(q) == e for q in self.guide.quests) for e in ("zilart", "cop", "toau", "wotg", "rov", "soa", "abyssea")}
+        self.assertEqual(counts, {"zilart": 17, "cop": 33, "toau": 118, "wotg": 71, "rov": 94, "soa": len(self.guide.quests) - 525, "abyssea": 192})
         self.assertEqual(len(set(seen)), len(self.guide.quests))
 
     def test_rhapsodies(self):

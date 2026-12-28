@@ -1,0 +1,31 @@
+{
+  "name": "The Mothercrystals",
+  "label": "Promathia 1-3",
+  "page": "Promathia Mission 1-3",
+  "order": 6102,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 128,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "below-the-arks"
+  ],
+  "finished": "Next is An Invitation West.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

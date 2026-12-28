@@ -1,0 +1,32 @@
+{
+  "name": "The Enduring Tumult of War",
+  "label": "Promathia 5-1",
+  "page": "Promathia Mission 5-1",
+  "order": 6117,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 448,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "slanderous-utterings"
+  ],
+  "finished": "Next is Desires of Emptiness.",
+  "steps": [
+    {
+      "title": "Go to Port Bastok",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Port Bastok",
+      "text": "",
+      "zone": 236
+    }
+  ]
+}

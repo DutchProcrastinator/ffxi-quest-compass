@@ -1,0 +1,32 @@
+{
+  "name": "Chains and Bonds",
+  "label": "Promathia 7-1",
+  "page": "Promathia Mission 7-1",
+  "order": 6124,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 648,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "one-to-be-feared"
+  ],
+  "finished": "Next is Flames in the Darkness.",
+  "steps": [
+    {
+      "title": "Go to Lufaise Meadows",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Lufaise Meadows",
+      "text": "",
+      "zone": 24
+    }
+  ]
+}

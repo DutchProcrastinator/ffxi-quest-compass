@@ -2,7 +2,7 @@
 
 A live quest guide for Final Fantasy XI on Linux, in a window you can dock beside the game. It follows your character: it shows what to do next, where that is on the map, how to walk there, and which ways there are to travel to another zone.
 
-**Status: early.** It knows all 54 Wings of the Goddess missions, the Crystal War quests they need for a player of Bastok, the Treasures of Aht Urhgan, Rhapsodies of Vana'diel and Seekers of Adoulin missions, the Aht Urhgan and Adoulin quests (many of these only with BG Wiki's words, not yet our own steps), and the teleporters and zone lines of the whole world. The window, the map positions and the add-on were tested without the game; nothing is checked in-game yet.
+**Status: early.** It knows all 54 Wings of the Goddess missions, the Crystal War quests they need for a player of Bastok, the Rise of the Zilart, Chains of Promathia, Treasures of Aht Urhgan, Rhapsodies of Vana'diel and Seekers of Adoulin missions, the Aht Urhgan, Adoulin and Abyssea quests (many of these only with BG Wiki's words, not yet our own steps), and the teleporters and zone lines of the whole world. The window, the map positions and the add-on were tested without the game; nothing is checked in-game yet.
 
 ![The window when wide: quest steps, the walking route on the map, and the ways to the next zone](docs/screenshots/travel.png)
 

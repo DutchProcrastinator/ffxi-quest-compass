@@ -55,10 +55,14 @@ def has_bit(quests, log, bit):
 SERIES = {"toau": (128, 20, 0, 1),          # Treasures of Aht Urhgan
           "wotg": (128, 24, 0, 1),          # Wings of the Goddess
           65535: (65535, 28, 108, 1),       # Rhapsodies of Vana'diel
-          "soa": (65535, 24, 110, 2)}       # Seekers of Adoulin
+          "soa": (65535, 24, 110, 2),       # Seekers of Adoulin
+          "zilart": (65535, 8, 0, 1),       # Rise of the Zilart
+          "cop": (65535, 12, 0, 1)}         # Chains of Promathia
 
 # The expansions in the sidebar: id, name, short name, and the series and quest logs that belong to it.
-EXPANSIONS = [("toau", "Treasures of Aht Urhgan", "ToAU", ("toau", 128)),
+EXPANSIONS = [("zilart", "Rise of the Zilart", "RoZ", ("zilart",)),
+              ("cop", "Chains of Promathia", "CoP", ("cop",)),
+              ("toau", "Treasures of Aht Urhgan", "ToAU", ("toau", 128)),
               ("wotg", "Wings of the Goddess", "WotG", ("wotg", 136)),
               ("rov", "Rhapsodies of Vana'diel", "RoV", (65535,)),
               ("soa", "Seekers of Adoulin", "SoA", ("soa", 240)),

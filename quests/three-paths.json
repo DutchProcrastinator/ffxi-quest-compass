@@ -1,0 +1,33 @@
+{
+  "name": "Three Paths",
+  "label": "Promathia 5-3",
+  "page": "Promathia Mission 5-3",
+  "order": 6119,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 530,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "desires-of-emptiness"
+  ],
+  "finished": "Next is For Whom the Verse is Sung.",
+  "steps": [
+    {
+      "title": "Go to Cid",
+      "note": "Cid, H-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Cid",
+      "text": "",
+      "zone": 237,
+      "spot": "cid"
+    }
+  ]
+}

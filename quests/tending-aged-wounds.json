@@ -1,0 +1,32 @@
+{
+  "name": "Tending Aged Wounds",
+  "label": "Promathia 3-4",
+  "page": "Promathia Mission 3-4",
+  "order": 6111,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 350,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "the-road-forks"
+  ],
+  "finished": "Next is Darkness Named.",
+  "steps": [
+    {
+      "title": "Go to Lower Jeuno",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Lower Jeuno",
+      "text": "",
+      "zone": 245
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Welcome t'Norg",
+  "label": "Zilart 2",
+  "page": "Zilart Mission 2",
+  "order": 6001,
+  "about": "Rise of the Zilart mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 4,
+  "current": {
+    "log": 65535,
+    "series": "zilart"
+  },
+  "requires": [
+    "the-new-frontier"
+  ],
+  "finished": "Next is Kazham's Chieftainness.",
+  "steps": [
+    {
+      "title": "Go to Gilgamesh",
+      "note": "Gilgamesh, L-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Gilgamesh",
+      "text": "",
+      "zone": 252,
+      "spot": "gilgamesh"
+    }
+  ]
+}

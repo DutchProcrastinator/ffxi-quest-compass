@@ -6,9 +6,9 @@ Written 2026-12-28.
 
 **Goal (task 29):** add all quests and missions of all expansions from BG Wiki; own descriptions come later with `agy`.
 
-**Done:** Rhapsodies, Seekers of Adoulin and, asked with "add the next expansion", Treasures of Aht Urhgan, all as stubs (`docs/notes.md`, "Stubs"). Task 27 (quest order before *Cait Sith*, title link) too. 104 tests pass; nothing checked in the game.
+**Done:** stubs for Rise of the Zilart, Chains of Promathia, Treasures of Aht Urhgan, Rhapsodies, Seekers of Adoulin and Abyssea (`docs/notes.md`, "Stubs"). 104 tests pass; looked at in demo mode, nothing checked in the game.
 
-**Next step:** wait for the owner before adding another expansion. To add one: `tools/import_wiki.py`, then `tools/build_wiki.py` and `tools/build_roads.py` for zones with new spots. The LandSandBoat checkout was in `/tmp/qc-soa.zla5/server`; navigation meshes in `~/.local/share/xi-navmeshes`.
+**Next step:** the rest listed in task 29. To add one: `tools/import_wiki.py`, then `tools/build_wiki.py` (it stops at an unknown template; it rewrites every date, so `git checkout` the files that changed only there) and `tools/build_roads.py` for zones with new spots. The LandSandBoat checkout was in `/tmp/qc-soa.zla5/server`; navigation meshes in `~/.local/share/xi-navmeshes`.
 
 **Installed copy:** the owner runs the app from `~/.local/opt/quest-compass`, a release package, not this folder. A push does not change it: after a change they should see, build with `tools/build_release.sh FOLDER`, unpack over it (keep the old one aside) and ask them to restart the app.
 

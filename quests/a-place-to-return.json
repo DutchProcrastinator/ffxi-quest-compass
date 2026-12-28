@@ -1,0 +1,32 @@
+{
+  "name": "A Place to Return",
+  "label": "Promathia 6-2",
+  "page": "Promathia Mission 6-2",
+  "order": 6121,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 618,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "for-whom-the-verse-is-sung"
+  ],
+  "finished": "Next is More Questions than Answers.",
+  "steps": [
+    {
+      "title": "Go to Ru'Lude Gardens",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ru'Lude Gardens",
+      "text": "",
+      "zone": 243
+    }
+  ]
+}

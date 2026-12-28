@@ -1,0 +1,31 @@
+{
+  "name": "Through the Quicksand Caves",
+  "label": "Zilart 6",
+  "page": "Zilart Mission 6",
+  "order": 6005,
+  "about": "Rise of the Zilart mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 12,
+  "current": {
+    "log": 65535,
+    "series": "zilart"
+  },
+  "requires": [
+    "headstone-pilgrimage"
+  ],
+  "finished": "Next is The Chamber of Oracles.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

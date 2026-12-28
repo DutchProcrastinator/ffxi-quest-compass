@@ -1,0 +1,33 @@
+{
+  "name": "Kazham's Chieftainness",
+  "label": "Zilart 3",
+  "page": "Zilart Mission 3",
+  "order": 6002,
+  "about": "Rise of the Zilart mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 6,
+  "current": {
+    "log": 65535,
+    "series": "zilart"
+  },
+  "requires": [
+    "welcome-tnorg"
+  ],
+  "finished": "Next is The Temple of Uggalepih.",
+  "steps": [
+    {
+      "title": "Go to Jakoh Wahcondalo",
+      "note": "Jakoh Wahcondalo, J-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Jakoh Wahcondalo",
+      "text": "",
+      "zone": 250,
+      "spot": "jakoh-wahcondalo"
+    }
+  ]
+}

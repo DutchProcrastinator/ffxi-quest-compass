@@ -78,7 +78,7 @@ LOCAL = {
     "when-wills-collide": (14, ["0-1", "1-9"]),
 }
 ICONS = {"zone map", "ki", "itemicon", "icon", "verification", "sound", "magic", "ja", "hp", "detonation", "fragmentation", "lightsc",      # pictures, and notes to the wiki's writers
-         "gdrop", "cdrop", "udrop", "aug", "ex", "disambiguation", "question", "reflist", "pagename", "int:show", "int:hide",
+         "gdrop", "cdrop", "physical", "rdrop", "clear", "udrop", "aug", "ex", "disambiguation", "question", "reflist", "pagename", "int:show", "int:hide",
          "fire", "ice", "wind", "earth", "lightning", "water", "light", "dark"}
 SKIP = re.compile(r"plot details", re.I)     # sections that tell the story
 
@@ -132,6 +132,8 @@ def wiki_clean(text):
             return "|"
         if name == "information needed":
             return "(information needed)"
+        if name in ("true sight", "true sound"):
+            return name.title()
         if name in ICONS or name.startswith(":"):       # {{:Page}} shows another page's box
             return ""
         raise SystemExit(f"Unknown template: {match[0]}")
@@ -141,10 +143,31 @@ def wiki_clean(text):
     return re.sub(r" {2,}", " ", re.sub(r"'{2,}|[{}]", "", text)).strip()      # some pages have a brace too many
 
 
-def wiki_lines(given):
+def drop_tables(body, unwrap):
+    """(body without its tables, how many were left out). unwrap: keep the words of a table that only lays out a list."""
+    dropped = 0
+
+    def table(match):
+        nonlocal dropped
+        text = match[0]
+        if not unwrap or "wikitable" in text or re.search(r"^!", text, re.M) or not re.search(r"^\|?\*", text, re.M):
+            dropped += 1
+            return ""
+        text = re.sub(r"^:*(?:\{\||\|-|\|\}|\|\+).*$", "", text, flags=re.M)
+        return re.sub(r'^\|\|?[ \t]*(?:[^|\[{\n]*=[^|\[\n]*\|)?', "", text, flags=re.M)
+    while True:     # the innermost first
+        body, count = re.subn(r"^:*\{\|(?:(?!^:*\{\|).)*?^:*\|\}", table, body, flags=re.S | re.M)
+        if not count:
+            return body, dropped
+
+
+def wiki_lines(given, unwrap=False):
     """([(depth, words)], what was left out) of a page's source text, like lines(). The boxes at the top are not part of it."""
     source = re.sub(r"<!--.*?-->|<gallery.*?</gallery>", "", given, flags=re.S)
-    body, tables = re.subn(r"^:*\{\|.*?^\|\}", "", source[re.search(r"^==", source, re.M).start():], flags=re.S | re.M)
+    # The words of a section that other pages show too, and the tables that only lay those out.
+    source = re.sub(r"\{\{#ifeq:\{\{\{transcludesection\|(\w+)\}\}\}\|\1\|(.*?)\}\}(?=\s*</onlyinclude>)", r"\2", source, flags=re.S)
+    source = source.replace("{{!}}", "|")     # how a page writes "|" inside a template, mostly for tables
+    body, tables = drop_tables(source[re.search(r"^==", source, re.M).start():], unwrap)
     out, skipped, left_out = [], 0, ["tables"] if tables or "{{:" in body else []
     if re.search(r"\[\[(?:File|Image):", body, re.I) or "<gallery" in given:
         left_out.append("pictures")
@@ -205,7 +228,7 @@ def from_copy(folder, quests, only_lines):
             print(f"{name}: no page with this name in the local copy", file=sys.stderr)
             continue
         quest, page = quests[name], source[name]["title"]
-        found, left_out = wiki_lines(source[name]["wikitext"])
+        found, left_out = wiki_lines(source[name]["wikitext"], quest.get("stub", False))
         if only_lines:
             show(name, page, quest, found)
         elif name in LOCAL:

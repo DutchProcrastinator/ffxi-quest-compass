@@ -74,4 +74,5 @@
 - [2026-12-28] A stub step may name only a zone: the route leads there and nothing is marked — better than no route, and no invented point.
 - [2026-12-28] Adoulin quests are ordered after all Adoulin missions, each after the quest the wiki names as previous — side quests must not hold up the story.
 - [2026-12-28] A quest a mission waits for is listed before that mission, and a test checks it — asked by the owner.
+- [2026-12-28] Zilart and Promathia are ordered after everything else in the story, and listed first in the sidebar — the same reason as for Aht Urhgan below.
 - [2026-12-28] Aht Urhgan is ordered after the other expansions, though it is older — its 70 side quests must not take over "Next in the story".

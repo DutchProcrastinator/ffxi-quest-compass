@@ -1,0 +1,33 @@
+{
+  "name": "Below the Arks",
+  "label": "Promathia 1-2",
+  "page": "Promathia Mission 1-2",
+  "order": 6101,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 118,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "the-rites-of-life"
+  ],
+  "finished": "Next is The Mothercrystals.",
+  "steps": [
+    {
+      "title": "Go to Pherimociel",
+      "note": "Pherimociel, G-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Pherimociel",
+      "text": "",
+      "zone": 243,
+      "spot": "pherimociel"
+    }
+  ]
+}
