@@ -6,7 +6,7 @@ Written 2026-12-28. How things work and what was found out: `docs/notes.md` (loo
 - The owner checked the bar at the bottom: it works (step 37).
 
 ## Current State
-- Fixed 2026-12-28, not yet in the installed copy: search crash on places off the map, teleporter menus, tour replanning on a new home point. Suspected, unconfirmed: an empty inventory written while zoning may tick `not_item` steps.
+- Fixed 2026-12-28, in the installed copy (restart needed): search crash on places off the map, teleporter menus, tour replanning on a new home point. Suspected, unconfirmed: an empty inventory written while zoning may tick `not_item` steps.
 - No other known bugs; new stubs and quests are not checked in the game.
 - Installed copy (`~/.local/opt/quest-compass`): to update, `tools/build_release.sh FOLDER`, keep the old one aside (`cp -a`), unpack over it with `unzip` (Python's `zipfile` drops the executable bit), `test -x` the launcher, ask the owner to restart the app.
 - With more than one session at work, use a git worktree per change and rebase on `main`.
