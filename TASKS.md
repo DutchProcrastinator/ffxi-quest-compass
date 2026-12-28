@@ -53,6 +53,7 @@
 28. For the teleports with "no known way". Leafallia #1 requires completion of Seekers of Adoulin Mission 4-3-5 (not included in the app yet). Outer Ra'Kaznar, Enigmatic Device should be able to be unlocked in Seekers of Adoulin Mission 4-3-2.
 29. Add all quests and missions of all expansions from BG Wiki, one step each with its words (asked by the owner); our own descriptions come later, with `agy`. Done: Rhapsodies and Seekers of Adoulin, see `docs/notes.md`, "Stubs". The owner wants to judge that before the rest is added.
 30. Write our own steps for the stubs with `agy` (`docs/adding-quests.md`), Rhapsodies first.
+31. Test real-time with the server emulator (asked by the owner). Not started, nothing decided.
 
 ## Active Bugs / Blockers
 - None known.
