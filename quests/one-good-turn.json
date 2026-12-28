@@ -2,9 +2,8 @@
   "name": "One Good Turn...",
   "label": "Adoulin quest",
   "order": 2047,
-  "about": "Adoulin quest.",
+  "about": "Advise Chelidoine in Eastern Adoulin on how to handle Coalition tasks.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 240,
     "bit": 28
@@ -14,18 +13,30 @@
     "bit": 28
   },
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received 500 Experience Points and 300 Bayld.",
   "steps": [
     {
-      "title": "Go to Chelidoine",
-      "note": "Chelidoine, J-9.",
+      "title": "Advise Chelidoine",
+      "note": "Chelidoine, J-9. Answer his six Coalition questions.",
+      "done": [],
+      "head": "Talk to Chelidoine",
+      "text": "You need Adoulin Fame level 5. Talk to Chelidoine in Eastern Adoulin (J-9), northeast of the Coronal Esplanade waypoint, and answer his six questions about Coalition tasks: Pioneers' Coalition, \"Assist other pioneers.\"; Couriers' Coalition, \"Using waypoints is acceptable.\"; Inventors' Coalition, \"Buy from Auction House or other pioneers.\"; Scouts' Coalition, \"Find a good angle of approach\"; Peacekeepers' Coalition, \"assist other pioneers.\"; Mummers' Coalition, \"Check what the target wants.\" This quest does not appear in your quest list until you complete it.",
+      "zone": 257,
+      "spot": "chelidoine"
+    },
+    {
+      "title": "Return to Chelidoine",
+      "note": "Chelidoine, J-9. Wait until Japanese midnight, then talk to him.",
+      "wait": {
+        "day": "earth"
+      },
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Chelidoine",
-      "text": "",
+      "head": "Talk to Chelidoine after Japanese midnight",
+      "text": "Wait until after Japanese midnight, then talk to Chelidoine in Eastern Adoulin (J-9) again to finish the quest. You receive 500 Experience Points and 300 Bayld.",
       "zone": 257,
       "spot": "chelidoine"
     }

@@ -2,34 +2,39 @@
   "name": "Wayward Waypoints",
   "label": "Adoulin quest",
   "order": 2046,
-  "about": "Adoulin quest.",
+  "about": "Help Sharuru recalibrate the waypoints outside Adoulin.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 240,
-    "bit": 27
-  },
-  "completed": {
-    "log": 248,
-    "bit": 27
-  },
-  "requires": [
-    "meg-alomaniac"
-  ],
-  "finished": "Quest complete.",
+  "requires": ["meg-alomaniac"],
+  "current": {"log": 240, "bit": 27},
+  "completed": {"log": 248, "bit": 27},
+  "finished": "You received 1,000 Experience Points, 500 Bayld, and 3,000 Kinetic Units.",
   "steps": [
-    {
-      "title": "Go to Sharuru",
-      "note": "Sharuru, F-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Sharuru",
-      "text": "",
-      "zone": 257,
-      "spot": "sharuru"
-    }
+    {"title": "Talk to Sharuru", "note": "Eastern Adoulin, F-8. Starts the quest and gives the Waypoint scanner kit.",
+     "done": [{"active": true}, {"key_item": 2264}],
+     "zone": 257, "spot": "sharuru",
+     "head": "Talk to Sharuru", "text": "You need Adoulin fame level 4 and all seven Frontier Station waypoints attuned: Ceizak Battlegrounds, Yahse Hunting Grounds, Foret de Hennetiel, Morimar Basalt Fields, Yorcia Weald, Marjami Ravine, and Kamihr Drifts. Talk to Sharuru at F-8 to start the quest and receive the Waypoint scanner kit key item."},
+    {"title": "Adjust the seven Frontier Station waypoints", "note": "Ceizak, Yahse, Hennetiel, Morimar, Yorcia, Marjami, and Kamihr Frontier Stations.",
+     "done": [],
+     "head": "Adjust the seven Frontier Station waypoints", "text": "Visit the Frontier Station waypoints in Ceizak Battlegrounds, Yahse Hunting Grounds, Foret de Hennetiel, Morimar Basalt Fields, Yorcia Weald, Marjami Ravine, and Kamihr Drifts. Examine each one to adjust it."},
+    {"title": "Try the Lower Jeuno waypoint", "note": "Lower Jeuno, H-7. Cannot be adjusted yet.",
+     "done": [],
+     "zone": 245, "spot": "waypoint",
+     "head": "Examine the Lower Jeuno waypoint", "text": "Go to the waypoint in Lower Jeuno at H-7 and try to adjust it. You find that it cannot be adjusted yet."},
+    {"title": "Return to Sharuru", "note": "Eastern Adoulin, F-8.",
+     "done": [],
+     "zone": 257, "spot": "sharuru",
+     "head": "Return to Sharuru", "text": "Report back to Sharuru in Eastern Adoulin at F-8. You can use the Lower Jeuno waypoint to travel straight to her."},
+    {"title": "Talk to Shipilolo", "note": "Western Adoulin, J-9. You get the Waypoint recalibration kit.",
+     "done": [{"key_item": 2380}],
+     "zone": 256, "spot": "shipilolo",
+     "head": "Talk to Shipilolo", "text": "Shipilolo is outside the Inventors' Coalition in Western Adoulin at J-9. Talk to her to receive the Waypoint recalibration kit key item."},
+    {"title": "Calibrate the Lower Jeuno waypoint", "note": "Lower Jeuno, H-7.",
+     "done": [],
+     "zone": 245, "spot": "waypoint",
+     "head": "Calibrate the Lower Jeuno waypoint", "text": "Return to the waypoint in Lower Jeuno at H-7 and examine it to calibrate it with the Waypoint recalibration kit."},
+    {"title": "Return to Sharuru", "note": "Eastern Adoulin, F-8.",
+     "done": [{"completed": true}],
+     "zone": 257, "spot": "sharuru",
+     "head": "Speak to Sharuru to finish", "text": "Return to Sharuru in Eastern Adoulin at F-8 to complete the quest and receive your reward."}
   ]
 }

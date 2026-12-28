@@ -3,9 +3,8 @@
   "label": "Adoulin 5-1",
   "page": "Seekers of Adoulin Mission 5-1",
   "order": 1090,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Visit Castle Adoulin to check on Arciela.",
   "checked": false,
-  "stub": true,
   "mission": 108,
   "current": {
     "log": 65535,
@@ -14,18 +13,18 @@
   "requires": [
     "royal-blessings"
   ],
-  "finished": "Next is Arciela's Missive.",
+  "finished": "You received the Hastily scribbled note. Next is Arciela's Missive.",
   "steps": [
     {
-      "title": "Go to Ploh Trishbahk",
-      "note": "Ploh Trishbahk, K-9.",
+      "title": "Talk to Ploh Trishbahk",
+      "note": "Ploh Trishbahk, K-9. Cutscene and Hastily scribbled note.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Ploh Trishbahk",
-      "text": "",
+      "head": "Talk to Ploh Trishbahk",
+      "text": "Go to the Castle Adoulin gates in Eastern Adoulin and talk to Ploh Trishbahk at K-9 for a cutscene. Choose \"I just want to see Arciela.\" to continue. You receive the Hastily scribbled note key item, and the mission ends.",
       "zone": 257,
       "spot": "ploh-trishbahk"
     }

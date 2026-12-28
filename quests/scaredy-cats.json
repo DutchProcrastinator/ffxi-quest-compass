@@ -2,9 +2,8 @@
   "name": "Scaredy-Cats",
   "label": "Adoulin quest",
   "order": 2008,
-  "about": "Adoulin quest.",
+  "about": "Collect soil samples in Ceizak Battlegrounds for nervous members of the Pioneers' Coalition.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 240,
     "bit": 72
@@ -14,18 +13,60 @@
     "bit": 72
   },
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received the Reive unity key item and 1,000 Bayld.",
   "steps": [
     {
-      "title": "Go to Eamonn",
-      "note": "Eamonn, E-8.",
+      "title": "Return to the Pioneers' Coalition",
+      "note": "Eamonn, Western Adoulin, E-8.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Go to the Pioneers' Coalition",
+      "text": "You need Adoulin fame level 1 and must have registered with the Pioneers' Coalition. After registering, change zones and wait for a new Vana'diel day. Return to Eamonn at the Pioneers' Coalition in Western Adoulin (E-8) for a cutscene to start the quest.",
+      "zone": 256,
+      "spot": "eamonn"
+    },
+    {
+      "title": "Check the Earthen Mound",
+      "note": "Earthen Mound, Ceizak Battlegrounds, G-8.",
+      "done": [],
+      "head": "Examine the Earthen Mound",
+      "text": "Go to the eastern half of G-8 in Ceizak Battlegrounds, just south of Bivouac #2. Examine the Earthen Mound for a cutscene.",
+      "zone": 261,
+      "spot": "earthen-mound"
+    },
+    {
+      "title": "Defeat Fomor Pioneer",
+      "note": "Foreboding Presence, Sih Gates, E-6.",
+      "done": [],
+      "head": "Spawn and defeat Fomor Pioneer",
+      "text": "From Ceizak Battlegrounds, head southwest to E-10 and enter Sih Gates. Go west to E-6 and examine the Foreboding Presence for a cutscene, then examine it again to spawn the NM Fomor Pioneer. It has about 10,000 HP, is highly evasive, and occasionally casts Cure IV or Cure V on whoever has hate; below 50% HP its evasion and damage rise. Trusts make the fight easy solo.",
+      "zone": 268
+    },
+    {
+      "title": "Check Foreboding Presence again",
+      "note": "Foreboding Presence, Sih Gates, E-6, for Reive unity.",
+      "done": [
+        {
+          "key_item": 2234
+        }
+      ],
+      "head": "Examine the Foreboding Presence",
+      "text": "After defeating Fomor Pioneer, examine the Foreboding Presence one more time for a cutscene. You receive the Reive unity key item.",
+      "zone": 268
+    },
+    {
+      "title": "Return to the Pioneers' Coalition",
+      "note": "Eamonn, Western Adoulin, E-8, for 1,000 Bayld.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Eamonn",
-      "text": "",
+      "head": "Return to Eamonn",
+      "text": "Head back to the Pioneers' Coalition in Western Adoulin (E-8) for a final cutscene and 1,000 Bayld.",
       "zone": 256,
       "spot": "eamonn"
     }

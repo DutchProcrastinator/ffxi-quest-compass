@@ -3,9 +3,8 @@
   "label": "Adoulin 5-3-2",
   "page": "Seekers of Adoulin Mission 5-3-2",
   "order": 1099,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Face Teodor in the Rala Waterways coliseum to prove yourself.",
   "checked": false,
-  "stub": true,
   "mission": 118,
   "current": {
     "log": 65535,
@@ -14,18 +13,18 @@
   "requires": [
     "the-seventh-guardian"
   ],
-  "finished": "Next is Blood for Blood.",
+  "finished": "You received the Aged undying Naakual crest, Teodor's blood sigil and Crystallized psyche, and unlocked the Prototype sigil pearl for purchase. Next is Blood for Blood.",
   "steps": [
     {
-      "title": "Go to Entrance: Coliseum",
-      "note": "Entrance: Coliseum, M-6.",
+      "title": "Fight Teodor at the Coliseum",
+      "note": "Entrance: Coliseum, M-6; battlefield against Teodor.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Entrance: Coliseum",
-      "text": "",
+      "head": "Examine the Entrance: Coliseum",
+      "text": "Examine the Entrance: Coliseum in Rala Waterways (M-6) for a cutscene and to enter the battlefield against Teodor. Entering turns your Ash runic board into a Blank ash runic board. Teodor uses steady area damage and puts up Dread Spikes, which can kill you from your own melee hits if not dispelled; he takes good physical and magic damage, resists Sanguine Blade, and surrenders below 10% HP. A short cutscene plays after you win. If you lose, wait until the next game day and re-enter Rala Waterways to turn your Blank ash runic board back into an Ash runic board and try again.",
       "zone": 258,
       "spot": "entrance-coliseum"
     }

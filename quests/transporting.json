@@ -2,32 +2,48 @@
   "name": "Transporting",
   "label": "Adoulin quest",
   "order": 2010,
-  "about": "Adoulin quest.",
+  "about": "Deliver a misdelivered parcel from Vaulois in Western Adoulin to the Adoulin Waterfront.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 240,
-    "bit": 82
-  },
-  "completed": {
-    "log": 248,
-    "bit": 82
-  },
   "requires": [],
-  "finished": "Quest complete.",
+  "current": {"log": 240, "bit": 82},
+  "completed": {"log": 248, "bit": 82},
+  "finished": "You received 1,000 experience points and 300 Bayld.",
   "steps": [
     {
-      "title": "Go to Vaulois",
-      "note": "Vaulois, H-6.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Vaulois",
-      "text": "",
+      "title": "Talk to Vaulois",
+      "note": "Western Adoulin, H-6. You get the Misdelivered parcel.",
+      "done": [{"active": true}, {"key_item": 2275}],
       "zone": 256,
-      "spot": "vaulois"
+      "spot": "vaulois",
+      "head": "Talk to Vaulois",
+      "text": "You need Adoulin fame level 2 to start this quest. Vaulois is at H-6, halfway between the Airship Docks and Platea Triumphs waypoints. Talk to him to start the quest and receive the Misdelivered parcel key item."
+    },
+    {
+      "title": "Talk to Kongramm",
+      "note": "Western Adoulin, I-5, at the Waterfront.",
+      "done": [{"event": "256:2592"}],
+      "zone": 256,
+      "spot": "kongramm",
+      "head": "Speak to Kongramm at the Waterfront",
+      "text": "Head to the Adoulin Waterfront in Western Adoulin and talk to Kongramm at I-5."
+    },
+    {
+      "title": "Examine the ??? in Rala Waterways",
+      "note": "Rala Waterways, C-6, near the Sluice Gate.",
+      "done": [{"event": "258:2802"}, {"active": true, "not_key_item": 2275}],
+      "zone": 258,
+      "spot": "sluice-gate-qm",
+      "head": "Examine the ??? near the Sluice Gate",
+      "text": "Enter Rala Waterways from Western Adoulin at F-5, near the Waterfront and Airship Docks. Go to C-6 and examine the ??? near the Sluice Gate entrance to hand over the Misdelivered parcel."
+    },
+    {
+      "title": "Return to Vaulois",
+      "note": "Western Adoulin, H-6. Completes the quest.",
+      "done": [{"completed": true}],
+      "zone": 256,
+      "spot": "vaulois",
+      "head": "Return to Vaulois to finish",
+      "text": "Go back to Vaulois at H-6 in Western Adoulin and talk to him to complete the quest and receive 1,000 experience points and 300 Bayld."
     }
   ]
 }

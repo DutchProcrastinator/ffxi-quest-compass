@@ -2,9 +2,9 @@
   "name": "The Good, the Bad, the Clement",
   "label": "Adoulin quest",
   "order": 2024,
-  "about": "Adoulin quest.",
+  "about": "Follow Nashu to Yorcia Weald and Marjami Ravine to confront the Velkk.",
   "checked": false,
-  "stub": true,
+  "requires": [],
   "current": {
     "log": 240,
     "bit": 125
@@ -13,21 +13,60 @@
     "log": 248,
     "bit": 125
   },
-  "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received 500 EXP and 1,000 Bayld. The next quest is The Weatherspoon Inquisition.",
   "steps": [
     {
-      "title": "Go to Zaffeld",
-      "note": "Zaffeld, K-8.",
+      "title": "Talk to Zaffeld",
+      "note": "Eastern Adoulin, J-8.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 257,
+      "spot": "zaffeld",
+      "head": "Speak to Zaffeld in Eastern Adoulin",
+      "text": "You need to have completed Velkkovert Operations first. Talk to Zaffeld in Eastern Adoulin at J-8 to start the quest."
+    },
+    {
+      "title": "Check the Occultist Footprints",
+      "note": "Yorcia Weald, I-6/J-6 border, north of the Frontier Station.",
+      "done": [],
+      "zone": 263,
+      "spot": "occultist-footprints",
+      "head": "Examine the Occultist Footprints",
+      "text": "Go to the I-6 and J-6 border in Yorcia Weald, north of the Frontier Station. Examine the Occultist Footprints for a cutscene."
+    },
+    {
+      "title": "Check the Hostage Tent",
+      "note": "Marjami Ravine, G-10.",
+      "done": [],
+      "zone": 266,
+      "spot": "hostage-tent",
+      "head": "Examine the Hostage Tent in Marjami Ravine",
+      "text": "Warp to Bivouac #2 in Marjami Ravine and head southeast across the river. At the small watch tower, enter the tunnel at J-9/J-10. Climb the vine by the tent and reive in the southeast corner of I-10, then go northwest through the tunnel under the waterfall to reach the Hostage Tent at G-10. Examine it for a short cutscene."
+    },
+    {
+      "title": "Defeat the Velkk Sentinel",
+      "note": "Marjami Ravine, G-10. Spawn it at the Hostage Tent, then check the tent again.",
+      "done": [],
+      "zone": 266,
+      "spot": "hostage-tent",
+      "head": "Defeat the Velkk Sentinel and check the tent",
+      "text": "Buff up, then examine the Hostage Tent again to spawn a Velkk Sentinel. It is weak and has about 10,000 HP. After you defeat it, examine the Hostage Tent once more for another cutscene."
+    },
+    {
+      "title": "Check the Seat of Gramk-Droog",
+      "note": "Marjami Ravine, I-10. Final cutscene and reward.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Zaffeld",
-      "text": "",
-      "zone": 257,
-      "spot": "zaffeld"
+      "zone": 266,
+      "spot": "seat-of-gramk-droog",
+      "head": "Examine the Seat of Gramk-Droog",
+      "text": "Head back to I-10 in Marjami Ravine from where you came. Examine the Seat of Gramk-Droog for a cutscene and your reward of 500 EXP and 1,000 Bayld."
     }
   ]
 }

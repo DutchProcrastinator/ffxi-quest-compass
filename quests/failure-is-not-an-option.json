@@ -2,34 +2,23 @@
   "name": "F.A.I.L.ure Is Not an Option",
   "label": "Adoulin quest",
   "order": 2014,
-  "about": "Adoulin quest.",
+  "about": "Help Clautaire get a hunk of bedrock for his school report.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 240,
-    "bit": 29
-  },
-  "completed": {
-    "log": 248,
-    "bit": 29
-  },
-  "requires": [
-    "a-pioneers-best-imaginary-friend"
-  ],
-  "finished": "Quest complete.",
+  "requires": ["a-pioneers-best-imaginary-friend"],
+  "current": {"log": 240, "bit": 29},
+  "completed": {"log": 248, "bit": 29},
+  "finished": "You received 1,000 experience points and 500 Bayld.",
   "steps": [
-    {
-      "title": "Go to Clautaire",
-      "note": "Clautaire, I-12.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Clautaire",
-      "text": "",
-      "zone": 256,
-      "spot": "clautaire"
-    }
+    {"title": "Talk to Clautaire", "note": "Western Adoulin, I-12. Starts the quest.",
+     "done": [{"active": true}],
+     "zone": 256, "spot": "clautaire",
+     "head": "Talk to Clautaire", "text": "You need Adoulin fame level 4 to start this quest. Talk to Clautaire in Western Adoulin at I-12. He asks you to bring him a hunk of bedrock for his school report."},
+    {"title": "Harvest the Mineral Vein", "note": "Mog Garden. You get the Hunk of bedrock.",
+     "done": [{"key_item": 2384}],
+     "head": "Harvest the Mineral Vein in your Mog Garden", "text": "Go to your Mog Garden and harvest the Mineral Vein to receive the Hunk of bedrock key item. If you have already used up your Mineral Vein, wait until you can mine it again. On your first visit to the Mog Garden, talk to the Green Thumb Moogle to do the introductory tasks starting with Full Fields; you still receive the Hunk of bedrock on that first visit."},
+    {"title": "Return to Clautaire", "note": "Western Adoulin, I-12. 1,000 EXP and 500 Bayld.",
+     "done": [{"completed": true}],
+     "zone": 256, "spot": "clautaire",
+     "head": "Return to Clautaire", "text": "Go back to Clautaire in Western Adoulin at I-12. Talk to him with the Hunk of bedrock to finish the quest and receive 1,000 experience points and 500 Bayld."}
   ]
 }

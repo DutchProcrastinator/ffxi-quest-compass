@@ -2,32 +2,38 @@
   "name": "Hunger Strikes",
   "label": "Adoulin quest",
   "order": 2000,
-  "about": "Adoulin quest.",
+  "about": "Bring a bowl of Wisdom Soup to a hungry Galka courier in Western Adoulin.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 240,
-    "bit": 76
-  },
-  "completed": {
-    "log": 248,
-    "bit": 76
-  },
+  "current": {"log": 240, "bit": 76},
+  "completed": {"log": 248, "bit": 76},
   "requires": [],
-  "finished": "Quest complete.",
+  "bring": [{"item": 4592, "name": "Wisdom Soup", "until": 2}],
+  "finished": "You received 1,000 experience points and 500 Bayld. The next quest is The Starving.",
   "steps": [
     {
-      "title": "Go to Westerly Breeze",
-      "note": "Westerly Breeze, I-5.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Westerly Breeze",
-      "text": "",
+      "title": "Talk to Westerly Breeze",
+      "note": "Western Adoulin, I-5, near the waterfront.",
+      "done": [{"active": true}],
       "zone": 256,
-      "spot": "westerly-breeze"
+      "spot": "westerly-breeze",
+      "head": "Talk to Westerly Breeze",
+      "text": "Find Westerly Breeze near the waterfront in Western Adoulin at I-5. Talk to him to start the quest. He wants a bowl of Wisdom Soup."
+    },
+    {
+      "title": "Have a Wisdom Soup",
+      "note": "Auction House (Soups), or craft with Cooking.",
+      "done": [{"item": 4592}, {"event": "256:2532"}],
+      "head": "Get a Wisdom Soup",
+      "text": "You need one Wisdom Soup in your main inventory. Buy it on the Auction House under Soups. Without the Auction House, craft it with level 5 Cooking using a Fire Crystal, three Flint Stones, and one Distilled Water: it is the high-quality result of Pebble Soup."
+    },
+    {
+      "title": "Trade Wisdom Soup to Westerly Breeze",
+      "note": "Western Adoulin, I-5. Quest complete.",
+      "done": [{"completed": true}],
+      "zone": 256,
+      "spot": "westerly-breeze",
+      "head": "Trade the Wisdom Soup to Westerly Breeze",
+      "text": "Return to Westerly Breeze at I-5 in Western Adoulin and trade him the Wisdom Soup to finish the quest. Do not trade him other food items, as he will take them without completing the quest."
     }
   ]
 }

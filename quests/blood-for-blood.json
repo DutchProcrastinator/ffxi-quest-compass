@@ -3,9 +3,8 @@
   "label": "Adoulin 5-3-3",
   "page": "Seekers of Adoulin Mission 5-3-3",
   "order": 1100,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Return to Ra'Kaznar Turris to press on through the Ominous Postern.",
   "checked": false,
-  "stub": true,
   "mission": 120,
   "current": {
     "log": 65535,
@@ -17,16 +16,16 @@
   "finished": "Next is Reckoning.",
   "steps": [
     {
-      "title": "Go to Ra'Kaznar Turris",
-      "note": "BG Wiki says what to do.",
+      "title": "Examine Ominous Postern",
+      "note": "Bottom of Ra'Kaznar Turris. Cutscene finishes the mission.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Ra'Kaznar Turris",
-      "text": "",
-      "zone": 277
+      "zone": 277,
+      "head": "Examine the Ominous Postern",
+      "text": "Go to the bottom of Ra'Kaznar Turris and examine the Ominous Postern for a cutscene. If you claimed Ra'Kaznar Inner Court Home Point #1 during an earlier mission, it drops you right next to the entrance. The cutscene finishes the mission."
     }
   ]
 }

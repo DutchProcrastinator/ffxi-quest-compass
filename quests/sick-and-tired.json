@@ -2,9 +2,8 @@
   "name": "Sick and Tired",
   "label": "Adoulin quest",
   "order": 2023,
-  "about": "Adoulin quest.",
+  "about": "Investigate an epidemic in Adoulin and gather a Hennebloom leaf.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 240,
     "bit": 133
@@ -16,18 +15,73 @@
   "requires": [
     "hypocritical-oath"
   ],
-  "finished": "Quest complete.",
+  "finished": "1,000 Bayld. Leads to Not-So-Clean Bill.",
   "steps": [
     {
-      "title": "Go to Door: Svenja's Manor",
-      "note": "Door: Svenja's Manor, I-8.",
+      "title": "Check Door: Svenja's Manor",
+      "note": "Door: Svenja's Manor, I-8. Cutscene starts the quest.",
+      "wait": {
+        "day": "game",
+        "after": "hypocritical-oath"
+      },
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Check Door: Svenja's Manor",
+      "text": "Wait until the next Vana'diel day after finishing Hypocritical Oath. Check Door: Svenja's Manor at I-8 in Western Adoulin for a cutscene to start the quest.",
+      "zone": 256,
+      "spot": "door-svenjas-manor"
+    },
+    {
+      "title": "Talk to Emjook-Renook",
+      "note": "Emjook-Renook, J-8, Yorcia Weald Frontier Station.",
+      "done": [],
+      "head": "Talk to Emjook-Renook",
+      "text": "Go to the Yorcia Weald Frontier Station at J-8 and talk to Emjook-Renook.",
+      "zone": 263,
+      "spot": "emjook-renook"
+    },
+    {
+      "title": "Talk to Fritha",
+      "note": "Fritha, J-7, Foret de Hennetiel Frontier Station.",
+      "done": [],
+      "head": "Talk to Fritha",
+      "text": "Go to the Foret de Hennetiel Frontier Station at J-7 and talk to Fritha. You must talk to her before you can harvest the Hennebloom leaf.",
+      "zone": 262,
+      "spot": "fritha"
+    },
+    {
+      "title": "Harvest a Hennebloom leaf",
+      "note": "Foret de Hennetiel. Key item: Hennebloom leaf.",
+      "done": [
+        {
+          "key_item": 2343
+        }
+      ],
+      "head": "Harvest a Hennebloom leaf",
+      "text": "Harvest at a Harvesting Point in Foret de Hennetiel to get the Hennebloom leaf key item. Filling your inventory helps keep the point from disappearing to normal harvested items. You can also harvest a Nicked dagger key item, which only changes the story dialogue."
+    },
+    {
+      "title": "Return to Fritha",
+      "note": "Fritha, J-7, Foret de Hennetiel Frontier Station.",
+      "done": [],
+      "head": "Talk to Fritha",
+      "text": "Return to Fritha at the Foret de Hennetiel Frontier Station (J-7) and talk to her.",
+      "zone": 262,
+      "spot": "fritha"
+    },
+    {
+      "title": "Return to Svenja's Manor",
+      "note": "Door: Svenja's Manor, I-8. Completes the quest for 1,000 Bayld.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Door: Svenja's Manor",
-      "text": "",
+      "head": "Check Door: Svenja's Manor",
+      "text": "Return to Western Adoulin and check Door: Svenja's Manor at I-8 to finish the quest and receive 1,000 Bayld.",
       "zone": 256,
       "spot": "door-svenjas-manor"
     }

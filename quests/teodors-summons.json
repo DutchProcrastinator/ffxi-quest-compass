@@ -3,9 +3,8 @@
   "label": "Adoulin 5-3",
   "page": "Seekers of Adoulin Mission 5-3",
   "order": 1097,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Answer Teodor's summons at Mount Kamihr.",
   "checked": false,
-  "stub": true,
   "mission": 116,
   "current": {
     "log": 65535,
@@ -14,19 +13,20 @@
   "requires": [
     "the-key-to-the-turris"
   ],
-  "finished": "Next is The Seventh Guardian.",
+  "finished": "You received the Ash runic board. Next is The Seventh Guardian.",
   "steps": [
     {
-      "title": "Go to Kamihr Drifts",
-      "note": "BG Wiki says what to do.",
+      "title": "Examine the Alpine Trail",
+      "note": "Kamihr Drifts, H-5, cutscene and Ash runic board",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Kamihr Drifts",
-      "text": "",
-      "zone": 267
+      "head": "Examine the Alpine Trail",
+      "text": "Head to Kamihr Drifts (H-5) and examine the Alpine Trail. Teleporting to Bivouac #3 is the fastest way there, or use the Home Point. In the cutscene, choose \"I thought he was a libertine, myself.\" to continue to Mount Kamihr, finish the mission, and receive the Ash runic board.",
+      "zone": 267,
+      "spot": "alpine-trail"
     }
   ]
 }

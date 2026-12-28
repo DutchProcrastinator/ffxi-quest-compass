@@ -43,7 +43,43 @@ Demolishing, Rhapsody in Puce, Pioneer's Badge, Map of Adoulin, Task Delegator, 
 Eppel-Treppel, Perfervid Naraka, Ascended Naraka, Yefafa, Vainrachault, Order Up, Reja Ygridhi, Celennia Memorial Library card,
 Patient Snake, Umbril, Adoulinian charter permit, Lasthenes, Jammer Leech, Tribulens, Hippogryph, Adoulin's Refuge, Arciela's
 Grace, Ygnas's Resolve, Card Jailer Teodor, Cloud of Darkness, Phoenix's blessing, Scintillating Rhapsody, Cipher: Iroha II,
-Oscairn, Peacekeepers' Coalition, Yeggha Dolashi, Metus, Extradimensional scar, Song of hope, Cipher: Arciela II""".replace("\n", " ").split(", ")
+Oscairn, Peacekeepers' Coalition, Yeggha Dolashi, Metus, Extradimensional scar, Song of hope, Cipher: Arciela II, Yeggha
+Dolashi, Tuffle-Buffle, Musto-Rusto, Jorin, Svenja, Guffawshroom, Sickle, Tevigogo, Peladi Shalmohr, Anastasi Earring, Burana
+Earring, Gelos Earring, Hija Earring, Rising Solstice, Western Adoulin patrol route, Zaoso, Clemmar, Kongramm, Virsaint,
+Shipilolo, Dangueubert, Nylene, Waypoint, Bayld, Geomancer, Sylvie, Felmsy, Velkk Mask, Velkk Necklace, Merleg, Fleuricette,
+Ionis, F.A.I.L. badge, Sky blue pome, Sun yellow pome, Leafkin Cap +1, Pudith, Umbril Ooze, Bloodmoon Umbril, Appetent Umbril,
+Roskin, Polished Pebble, Weathered Haverton hat, Forgotten memory, Palomel, Frontier Soda, Bernegeois, Wegellion, Quwi Orihbhe,
+Elder wooden box, Imprint device S, Nikkhail, Javolio, Pickaxe, Royal fiat banning colonization, Copy of the alliance agreement,
+Record of the 17th Assembly, Ulbukan navigation chart, Ulbuconut Milk, Greebly, Amaury, Louisareaux, Fontis Xanira, Sivalda,
+Nhili Uvolep, Hades (Second Form), Arciela, Teodor, Awakened crystallized psyche, Mummers' Coalition, Tarutaru Sauce invoice,
+Defliaa, Hujette, Flapano, Malgrom, Tarutaru Sauce receipt, Westerly Breeze, Vegetable Gruel, Medicinal Gruel, Cursed Beverage,
+Ploh Trishbahk, Adoulin's Refuge, Arciela's Grace, Ygnas's Resolve, Hastily scribbled note, Pristine hair ribbon, Consummate
+simulacrum, Waterway Pugil, New Moon Bats, Yocile, Elshimo Coconut, Ghemi Sinterilo, Borghest, Chanteillie, Urunday Lumber,
+Damascus Ingot, Fire Crystal, Audibert, Corpo-Vorpo, Barenngo, Dewalt, Rusted pickaxe, Insect Ball, Bataron, Belaboring Wasp,
+Saffron, Saffron Blossom, Wind Crystal, Barnacle, Carrier Crab Carapace, Barnacle Crab, Depthswalker Crab, Sabiki Rig, Shrimp
+Lure, Mussel, Robber Rig, Rogue Rig, Crayfish Ball, Flapano's Paella, Behsa Alehgo, Erfimia, Galdeo, Clautaire, Hunk of bedrock,
+Green Thumb Moogle, Full Fields, Chalvava, Bottle of fertilizer X, Berghent, Masad, Blightberry, Floralie, Tallula,
+Eppel-Treppel, Hennebloom leaf, Trbl. Sickle, Alienor, Anastase, Jillia, Zurko-Bazurko, Wistful Bison, Tray of Adoulinian
+delicacies, Small bag of Adoulinian delicacies, Elmric, "Logging", Wisdom Soup, Frost Turnip, Slime Oil, Tibelda, Odoba, Jovial
+Ahriman, Homiliary, Saldinor, Pioneer's Badge, Twitherym Wing, Twitherym, Andreine, Celennia Memorial Library, Suffering
+Sacchariferous, Yahse Humus, Pinetorum, Tiny seed, Sharuru, Waypoint scanner kit, Rigobertine, Purple purgation cloth, Ingrid,
+Headless Torturer, Popoto, Selbina Butter, Dhalmel Meat, Olive Oil, Black Pepper, Faerie Apple, Maple Sugar, Cinnamon,
+Ansegusele, Chomo Jinjahl, Kanil, Malfud, Kopopo, Benaige, Oscairn, Ergon Locus, Fritha, Pungent Patricia, Glorious Earring,
+Chelidoine, Risen Hackles, Patient Snake, Celennia Memorial Library card, Reja Ygridhi, Twelve Orders dossier, Jozhud,
+Oingo-Zoingo, Chumli-Mojumli, Terwok, Marjoirelle, Grevan, Mastan, Oka Qhantari, Scouts' Coalition, Pagnelle, Gontrain,
+Rockberry, Relentless Storm, Jaroney-Baroney, Hades (First Form), Crystallized psyche, Levil, Pioneers' Coalition, Eamonn, Fomor
+Pioneer, Reive unity, Emjook-Renook, Nicked dagger, Sepulcher ensign, Ash runic board, Adoulin's Refuge +1, Arciela's Grace +1,
+Ygnas's Resolve +1, Estelle, Margret's writ of summons, Portrait of Melvien, Melvien's turn, Melvien's death?, Margret's memo,
+Ring of supernal disjunction, Gladiatorial writ of summons, H-P Bayld, Zaffeld, Velkk Sentinel, Arciela's skirt, Arciela's spare
+bonnet, Councilor's Cuffs, Councilor's Garb, Vastran, Fostaig, Lamaron, Irate Destrier, Cunegonde, Ndah Tolohjin, Eastern
+Adoulin patrol route, Peacekeepers' Coalition, Broken harpoon, Extravagant harpoon, Inventors' Coalition, Unblemished pioneer's
+badge, Yeggah Dolashi, Goblin Drink, Mligni-Vorgut, Barkarole Earring, Snapweed, Snapweed Tendril, Snapweed Secretion,
+Fernfelling Chapuli, Mantid bait, Truculent Mantis, Flayed mantid corpse, Qiqirn Hood, Senroh Skewer, Vaulois, Misdelivered
+parcel, Midrium Ingot, Raaz Leather, Amchuchu's Missive, Rarab Tail, Midras's explosive sample, Report on Midras's explosive,
+Tenshodo, Midras, Amchuchu, Raibaht, Packet of Midras's explosives, Incensed Pineapple, Tarnished ring, Rusty locket, Midras's
+Helm +1, Cid's Secret, The Usual, Apex Leech, Memo from Midras, Cid's catalyst, Chunk of milky white minerals, Blank ash runic
+board, Dread Spikes, Sanguine Blade, Aged undying Naakual crest, Teodor's blood sigil, Prototype sigil pearl, Waypoint
+recalibration kit, Dhokmak, Ashrakk, Malignant Acuex, Hell-spawned Orthrus, Dhokmak's blood sigil, Ashrakk's blood sigil""".replace("\n", " ").split(", ")
 
 
 # Where the page has another name.
@@ -51,10 +87,9 @@ PAGES = {"Cait Sith": "Cait Sith (Character)", "Wandering Saplings": "Wandering 
          "Mandragora Dewdrop": "Mandra. Dewdrop", "Siren": "Siren (Notorious Monster)", "Rhapsody in Azure": '"Rhapsody in Azure"',
          "Gilgamesh": "Gilgamesh (Character)", "Rhapsody in White": '"Rhapsody in White"', "Rhapsody in Umber": '"Rhapsody in Umber"',
          "Rhapsody in Emerald": '"Rhapsody in Emerald"', "Rhapsody in Mauve": '"Rhapsody in Mauve"',
-         "Copper A.M.A.N. Voucher": "Copper A.M.A.N. voucher", "Rhapsody in Fuchsia": '"Rhapsody in Fuchsia"',
-         "Rhapsody in Ochre": '"Rhapsody in Ochre"', "Watercrafting": '"Watercrafting"', "Climbing": '"Climbing"',
-         "Demolishing": '"Demolishing"', "Rhapsody in Puce": '"Rhapsody in Puce"', "Card Jailer Teodor": '"Card Jailer Teodor"',
-         "Scintillating Rhapsody": '"Scintillating Rhapsody"'}
+         "Copper A.M.A.N. Voucher": "Copper A.M.A.N. voucher", "Carrier Crab Carapace": "Carrier Crab Crpc.",
+         "Suffering Sacchariferous": '"Suffering Sacchariferous"', "Barkarole Earring": "Barkaro. Earring",
+         "Snapweed Tendril": "Snap. Tendril", "Snapweed Secretion": "Snap. Secretion"}
 
 
 def url(name):

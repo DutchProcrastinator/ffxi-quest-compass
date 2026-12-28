@@ -3,9 +3,8 @@
   "label": "Adoulin 5-2-1",
   "page": "Seekers of Adoulin Mission 5-2-1",
   "order": 1095,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Return to Leafallia to continue the Seekers of Adoulin story.",
   "checked": false,
-  "stub": true,
   "mission": 113,
   "current": {
     "log": 65535,
@@ -17,16 +16,17 @@
   "finished": "Next is The Key to the Turris.",
   "steps": [
     {
-      "title": "Go to Leafallia",
-      "note": "BG Wiki says what to do.",
+      "title": "Enter Leafallia",
+      "note": "Cutscene on arrival.",
       "done": [
         {
           "completed": true
         }
       ],
+      "zone": 267,
+      "spot": "blockaded-path",
       "head": "Go to Leafallia",
-      "text": "",
-      "zone": 281
+      "text": "Enter Leafallia by its Home Point or through the Blockaded Path at G-11 in Kamihr Drifts. A cutscene plays as soon as you arrive. Choose \"Ask for forgiveness.\" and then \"I promise.\" to finish the mission."
     }
   ]
 }

@@ -2,9 +2,8 @@
   "name": "Hypocritical Oath",
   "label": "Adoulin quest",
   "order": 2020,
-  "about": "Adoulin quest.",
+  "about": "Help Alianne and Margret look into a cure for Logan.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 240,
     "bit": 124
@@ -16,18 +15,87 @@
   "requires": [
     "do-not-go-into-the-light"
   ],
-  "finished": "Quest complete.",
+  "bring": [
+    {
+      "item": 4382,
+      "name": "Frost Turnip",
+      "until": 4
+    },
+    {
+      "item": 637,
+      "name": "Slime Oil",
+      "until": 4
+    }
+  ],
+  "finished": "You received 1,000 Bayld. Next is Sick and Tired.",
   "steps": [
     {
-      "title": "Go to Door: Svenja's Manor",
-      "note": "Door: Svenja's Manor, I-8.",
+      "title": "Check Door: Svenja's Manor",
+      "note": "Door: Svenja's Manor, I-8. Starts the quest.",
+      "wait": {
+        "day": "game",
+        "after": "do-not-go-into-the-light"
+      },
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Examine Door: Svenja's Manor",
+      "text": "Wait until the next Vana'diel day after completing Do Not Go Into the Light. Examine Door: Svenja's Manor at I-8 in Western Adoulin to start the quest.",
+      "zone": 256,
+      "spot": "door-svenjas-manor"
+    },
+    {
+      "title": "Talk to Wegellion",
+      "note": "Wegellion, F-9. Margret asks for two items.",
+      "done": [],
+      "head": "Talk to Wegellion",
+      "text": "Go to the back of the Scouts' Coalition in Eastern Adoulin and talk to Wegellion at F-9. In the cutscene, Margret asks you for a Frost Turnip and a Slime Oil.",
+      "zone": 257,
+      "spot": "wegellion"
+    },
+    {
+      "title": "Get a Frost Turnip",
+      "note": "Auction House, vendor, or rabbits in Uleguerand Range or Kamihr Drifts.",
+      "done": [
+        {
+          "item": 4382
+        }
+      ],
+      "head": "Get a Frost Turnip",
+      "text": "Buy a Frost Turnip from the Auction House, or from Tibelda at E-6 in Bastok Mines for 29 gil when Bastok controls Valdeaunia. You can also buy one from the Green Thumb Moogle in your Mog Garden for 38 gil if you have the White rabbit memento, or farm one from rabbits in Kamihr Drifts or Uleguerand Range (lv. 58-72)."
+    },
+    {
+      "title": "Get a Slime Oil",
+      "note": "Auction House, vendor, or slimes.",
+      "done": [
+        {
+          "item": 637
+        }
+      ],
+      "head": "Get a Slime Oil",
+      "text": "Buy a Slime Oil from the Auction House, or from Odoba at K-6 in Bastok Mines for 1,500 gil if you are an Alchemy Guild Initiate or higher. You can also buy one from the Green Thumb Moogle in your Mog Garden for 2,000 gil if you have the Slime memento, or farm one from slimes such as Oil Slicks (lv. 7-9) in Ranguemont Pass."
+    },
+    {
+      "title": "Trade the items to Wegellion",
+      "note": "Wegellion, F-9. Cutscene.",
+      "done": [],
+      "head": "Trade Frost Turnip and Slime Oil to Wegellion",
+      "text": "Return to Wegellion at F-9 in Eastern Adoulin. Trade him the Frost Turnip and Slime Oil for a cutscene.",
+      "zone": 257,
+      "spot": "wegellion"
+    },
+    {
+      "title": "Return to Door: Svenja's Manor",
+      "note": "Door: Svenja's Manor, I-8. Completes the quest.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Door: Svenja's Manor",
-      "text": "",
+      "head": "Examine Door: Svenja's Manor",
+      "text": "Return to Door: Svenja's Manor at I-8 in Western Adoulin for a final cutscene and 1,000 Bayld.",
       "zone": 256,
       "spot": "door-svenjas-manor"
     }

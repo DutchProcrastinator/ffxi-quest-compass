@@ -2,32 +2,93 @@
   "name": "A Certain Substitute Patrolman",
   "label": "Adoulin quest",
   "order": 2003,
-  "about": "Adoulin quest.",
+  "about": "Fill in for a sleeping Peacekeepers' Coalition soldier on his patrol route in Western Adoulin.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 240,
-    "bit": 78
-  },
-  "completed": {
-    "log": 248,
-    "bit": 78
-  },
+  "current": {"log": 240, "bit": 78},
+  "completed": {"log": 248, "bit": 78},
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received 1,000 experience points and 500 Bayld.",
   "steps": [
     {
-      "title": "Go to Rising Solstice",
-      "note": "Rising Solstice, D-9.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Rising Solstice",
-      "text": "",
+      "title": "Talk to Rising Solstice",
+      "note": "Western Adoulin, D-9. Starts the quest and gives the Western Adoulin patrol route.",
+      "done": [{"active": true}, {"key_item": 2274}],
       "zone": 256,
-      "spot": "rising-solstice"
+      "spot": "rising-solstice",
+      "head": "Talk to Rising Solstice to start the quest",
+      "text": "Speak to Rising Solstice in Western Adoulin at D-9. You must have reached the Seekers of Adoulin mission Life on the Frontier and have Adoulin fame level 1. Accepting the quest gives you the Western Adoulin patrol route, a temporary key item."
+    },
+    {
+      "title": "Check in with Zaoso",
+      "note": "Western Adoulin, E-8, Pioneers' Coalition.",
+      "done": [{"event": "256:2553"}],
+      "zone": 256,
+      "spot": "zaoso",
+      "head": "Talk to Zaoso at the Pioneers' Coalition",
+      "text": "You must visit seven people in Western Adoulin in strict order; Waypoints can speed up the trip. Start with Zaoso at E-8, at the Pioneers' Coalition. Talk to him until his patrol scene finishes and he repeats his normal greeting."
+    },
+    {
+      "title": "Check in with Clemmar",
+      "note": "Western Adoulin, G-8, Couriers' Coalition.",
+      "done": [{"event": "256:2554"}],
+      "zone": 256,
+      "spot": "clemmar",
+      "head": "Talk to Clemmar at the Couriers' Coalition",
+      "text": "Next, speak to Clemmar at G-8, at the Couriers' Coalition. Talk to him until his patrol scene finishes and he repeats his normal Couriers' Coalition line."
+    },
+    {
+      "title": "Check in with Kongramm",
+      "note": "Western Adoulin, I-5, Waterfront.",
+      "done": [{"event": "256:2555"}],
+      "zone": 256,
+      "spot": "kongramm",
+      "head": "Talk to Kongramm at the Waterfront",
+      "text": "Head to the Waterfront at I-5, near the Geomancer Sylvie, and speak to Kongramm. Talk to him until his patrol scene finishes and he tells you everything is in order."
+    },
+    {
+      "title": "Check in with Virsaint",
+      "note": "Western Adoulin, H-8, Platea Triumphus.",
+      "done": [{"event": "256:2556"}],
+      "zone": 256,
+      "spot": "virsaint",
+      "head": "Talk to Virsaint at Platea Triumphus",
+      "text": "Go to the water fountain at Platea Triumphus (H-8) and speak to Virsaint. Talk to him until his patrol scene finishes and he repeats his line about the coalition maesters."
+    },
+    {
+      "title": "Check in with Shipilolo",
+      "note": "Western Adoulin, J-9, Inventors' Coalition.",
+      "done": [{"event": "256:2557"}],
+      "zone": 256,
+      "spot": "shipilolo",
+      "head": "Talk to Shipilolo at the Inventors' Coalition",
+      "text": "Speak to Shipilolo at J-9, at the Inventors' Coalition. Talk to her until her patrol scene finishes and she repeats her normal Inventors' Coalition greeting."
+    },
+    {
+      "title": "Check in with Dangueubert",
+      "note": "Western Adoulin, H-11, Rent-a-room Entrance.",
+      "done": [{"event": "256:2558"}],
+      "zone": 256,
+      "spot": "dangueubert",
+      "head": "Talk to Dangueubert at the Rent-a-room Entrance",
+      "text": "Go to the Rent-a-room Entrance at H-11 and speak to Dangueubert. Talk to him until his patrol scene finishes and he offers you the Mog Garden menu."
+    },
+    {
+      "title": "Check in with Nylene",
+      "note": "Western Adoulin, H-10, Mummers' Coalition.",
+      "done": [{"event": "256:2559"}],
+      "zone": 256,
+      "spot": "nylene",
+      "head": "Talk to Nylene at the Mummers' Coalition",
+      "text": "For the last stop on the route, speak to Nylene at H-10, at the Mummers' Coalition. Talk to her until her patrol scene finishes and she repeats her normal Mummers' Coalition greeting."
+    },
+    {
+      "title": "Return to Rising Solstice",
+      "note": "Western Adoulin, D-9. Completes the quest.",
+      "done": [{"completed": true}],
+      "zone": 256,
+      "spot": "rising-solstice",
+      "head": "Return to Rising Solstice for your reward",
+      "text": "Report back to Rising Solstice at D-9 in Western Adoulin. He takes back the Western Adoulin patrol route and rewards you with 1,000 experience points and 500 Bayld."
     }
   ]
 }

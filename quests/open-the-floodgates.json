@@ -2,9 +2,8 @@
   "name": "Open the Floodgates",
   "label": "Adoulin quest",
   "order": 2043,
-  "about": "Adoulin quest.",
+  "about": "Navigate Rala Waterways to prove yourself to a Peacekeepers' Coalition guard.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 240,
     "bit": 100
@@ -14,18 +13,40 @@
     "bit": 100
   },
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received 1000 experience points and 500 Bayld.",
   "steps": [
     {
-      "title": "Go to Risen Hackles",
-      "note": "Risen Hackles, G-7.",
+      "title": "Talk to Risen Hackles",
+      "note": "Eastern Adoulin, G-6/G-7. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Risen Hackles",
+      "text": "You need Adoulin fame level 3 to start this quest. Find Risen Hackles patrolling near Home Point #1 and the Wharf to Yahse waypoint in Eastern Adoulin (G-6/G-7). Talk to him to accept his challenge.",
+      "zone": 257,
+      "spot": "risen-hackles"
+    },
+    {
+      "title": "Talk to Yeggha Dolashi",
+      "note": "Rala Waterways, M-6. Talk twice.",
+      "done": [],
+      "head": "Talk to Yeggha Dolashi twice",
+      "text": "Go to Rala Waterways and find Yeggha Dolashi at M-6. The fastest way to reach her is through the entrance at F-7 in Eastern Adoulin. Talk to her twice to make sure you get the dialogue about the Peacekeepers' Coalition.",
+      "zone": 258,
+      "spot": "yeggha-dolashi"
+    },
+    {
+      "title": "Return to Risen Hackles",
+      "note": "Eastern Adoulin, G-6/G-7. Finishes the quest.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Risen Hackles",
-      "text": "",
+      "head": "Return to Risen Hackles",
+      "text": "Go back to Risen Hackles in Eastern Adoulin (G-6/G-7) and talk to him to finish the quest and claim your reward.",
       "zone": 257,
       "spot": "risen-hackles"
     }

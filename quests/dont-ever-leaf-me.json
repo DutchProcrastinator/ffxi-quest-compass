@@ -2,9 +2,9 @@
   "name": "Don't Ever Leaf Me",
   "label": "Adoulin quest",
   "order": 2039,
-  "about": "Adoulin quest.",
+  "about": "Help an Adoulin researcher learn about leafkin habitats and life cycles.",
   "checked": false,
-  "stub": true,
+  "requires": [],
   "current": {
     "log": 240,
     "bit": 70
@@ -13,21 +13,91 @@
     "log": 248,
     "bit": 70
   },
-  "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received 1,200 Bayld in total and Adoulin fame.",
   "steps": [
     {
-      "title": "Go to Audibert",
-      "note": "Audibert, F-9.",
+      "title": "Talk to Audibert",
+      "note": "Eastern Adoulin, F-9. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 257,
+      "spot": "audibert",
+      "head": "Talk to Audibert in the Scouts' Coalition",
+      "text": "Audibert is in the Scouts' Coalition in Eastern Adoulin at F-9. You need Adoulin Fame rank 1 to start, and you will need a fishing rod and bait later. He asks you to complete three tasks, which you can do in any order before returning to him."
+    },
+    {
+      "title": "Talk to Corpo-Vorpo",
+      "note": "Eastern Adoulin, F-7. Peacekeepers' Coalition.",
+      "done": [],
+      "zone": 257,
+      "spot": "corpo-vorpo",
+      "head": "Speak to Corpo-Vorpo in the Peacekeepers' Coalition",
+      "text": "Corpo-Vorpo is in the Peacekeepers' Coalition in Eastern Adoulin at F-7. Talk to him to start the Morimar Basalt Fields task."
+    },
+    {
+      "title": "Examine Daunting Emanation",
+      "note": "Morimar Basalt Fields, K-10, between 20:00 and 04:00.",
+      "done": [],
+      "zone": 265,
+      "spot": "daunting-emanation",
+      "head": "Examine the Daunting Emanation at night",
+      "text": "Go southeast from the Frontier Station in Morimar Basalt Fields to K-10. Examine the Daunting Emanation between 20:00 and 04:00 Vana'diel time for a cutscene. You can return to Audibert now for 400 Bayld, or wait until all three tasks are done."
+    },
+    {
+      "title": "Talk to Barenngo",
+      "note": "Western Adoulin, E-8. Pioneers' Coalition.",
+      "done": [],
+      "zone": 256,
+      "spot": "barenngo",
+      "head": "Speak to Barenngo in the Pioneers' Coalition",
+      "text": "Barenngo is in the Pioneers' Coalition in Western Adoulin at E-8. Talk to him to start the Yahse Hunting Grounds task."
+    },
+    {
+      "title": "Examine Windblown Loam",
+      "note": "Yahse Hunting Grounds, J-6.",
+      "done": [],
+      "zone": 260,
+      "spot": "windblown-loam",
+      "head": "Examine the Windblown Loam",
+      "text": "From Bivouac #1 in Yahse Hunting Grounds, head north, take your first right, and follow the left wall to J-6. Examine the Windblown Loam for a cutscene. You can return to Audibert now for 100 Bayld, or wait until all three tasks are done."
+    },
+    {
+      "title": "Talk to Dewalt",
+      "note": "Western Adoulin, G-7. Couriers' Coalition.",
+      "done": [],
+      "zone": 256,
+      "spot": "dewalt",
+      "head": "Speak to Dewalt in the Couriers' Coalition",
+      "text": "Dewalt is in the Couriers' Coalition in Western Adoulin at G-7. Talk to him to start the Foret de Hennetiel task."
+    },
+    {
+      "title": "Fish up a Rusted pickaxe",
+      "note": "Foret de Hennetiel, F-10. Key item.",
+      "done": [
+        {
+          "key_item": 2261
+        }
+      ],
+      "zone": 262,
+      "spot": "home-point-1",
+      "head": "Fish up a Rusted pickaxe in Foret de Hennetiel",
+      "text": "Fish right beside Home Point #1 at F-10 using a sturdy fishing rod and bait such as Insect Ball, as a cheap rod may break. Make sure the quest Flavors of Our Lives is not active, or you cannot fish up the Rusted pickaxe. It gives the item fishing message and can be harder to reel in at low skill."
+    },
+    {
+      "title": "Return to Audibert",
+      "note": "Eastern Adoulin, F-9. Talk up to three times to finish.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Audibert",
-      "text": "",
       "zone": 257,
-      "spot": "audibert"
+      "spot": "audibert",
+      "head": "Return to Audibert to finish",
+      "text": "Go back to Audibert in the Scouts' Coalition in Eastern Adoulin at F-9. If you completed all three tasks before returning, talk to him three times to turn in each one. You receive 400, 100, and 700 Bayld for the three tasks, and Adoulin fame once all three are done."
     }
   ]
 }

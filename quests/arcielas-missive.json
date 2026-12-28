@@ -3,9 +3,8 @@
   "label": "Adoulin 5-1-1",
   "page": "Seekers of Adoulin Mission 5-1-1",
   "order": 1091,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Read Arciela's note and head to the Western Adoulin waterfront.",
   "checked": false,
-  "stub": true,
   "mission": 109,
   "current": {
     "log": 65535,
@@ -14,18 +13,20 @@
   "requires": [
     "arboreal-rumors"
   ],
-  "finished": "Next is Heroes, Unite!.",
+  "finished": "The Hastily scribbled note is removed, and Heroes, Unite! begins.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Read the note and check the Sunrise Beacon",
+      "note": "Western Adoulin, J-4 (Waterfront). Cutscene.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "zone": 256,
+      "spot": "sunrise-beacon",
+      "head": "Read the Hastily scribbled note, then examine the Sunrise Beacon",
+      "text": "First open your Temporary Key Items and read the Hastily scribbled note, right after the Pristine hair ribbon and before your Phantom Gem Key Items. You must read it to progress. Then go to the Waterfront in Western Adoulin (Waypoint #9) and examine the Sunrise Beacon at the north end of the dock (J-4) for a cutscene. If it says there is nothing out of the ordinary, you have not opened the note yet."
     }
   ]
 }

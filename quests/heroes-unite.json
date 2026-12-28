@@ -3,9 +3,8 @@
   "label": "Adoulin 5-1-2",
   "page": "Seekers of Adoulin Mission 5-1-2",
   "order": 1092,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Seek out the ancient heroes in Kamihr Drifts.",
   "checked": false,
-  "stub": true,
   "mission": 110,
   "current": {
     "log": 65535,
@@ -17,15 +16,15 @@
   "finished": "Next is A Portent Most Ominous.",
   "steps": [
     {
-      "title": "Go to Alpine Trail",
-      "note": "Alpine Trail, H-5.",
+      "title": "Examine the Alpine Trail",
+      "note": "Kamihr Drifts, H-5. Cutscene, then the mission ends.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Alpine Trail",
-      "text": "",
+      "head": "Examine the Alpine Trail",
+      "text": "Go to Kamihr Drifts and examine the Alpine Trail at H-5. Bivouac #3 or Home Point #1 is the quickest way there. Watch the cutscene to finish the mission and begin A Portent Most Ominous.",
       "zone": 267,
       "spot": "alpine-trail"
     }

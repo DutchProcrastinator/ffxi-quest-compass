@@ -2,31 +2,32 @@
   "name": "Vegetable Vegetable Revolution",
   "label": "Adoulin quest",
   "order": 2011,
-  "about": "Adoulin quest.",
+  "about": "Help Midras and Amchuchu find a new mineral ore in Sih Gates.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 240,
-    "bit": 108
-  },
-  "completed": {
-    "log": 248,
-    "bit": 108
-  },
+  "current": {"log": 240, "bit": 108},
+  "completed": {"log": 248, "bit": 108},
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received 12 Rarab Tails, 2,000 Bayld, and the title Vegetable Revolutionary. Next: Vegetable Vegetable Evolution.",
   "steps": [
-    {
-      "title": "Go to Western Adoulin",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Western Adoulin",
-      "text": "",
-      "zone": 256
-    }
+    {"title": "Check Amchuchu's Laboratory", "note": "Western Adoulin, J-10, inside the Inventors' Coalition",
+     "done": [{"active": true}],
+     "zone": 256, "spot": "amchuchus-laboratory",
+     "head": "Check Amchuchu's Laboratory", "text": "Examine the door to Amchuchu's Laboratory inside the Inventors' Coalition at J-10 for a cutscene. You need Adoulin fame level 1 to start this quest."},
+    {"title": "Examine the ??? in Sih Gates", "note": "Sih Gates, K-8, small round room. You get the Memo from Midras.",
+     "done": [{"key_item": 2270}],
+     "zone": 268,
+     "head": "Find Midras at the ??? in Sih Gates", "text": "Go to the small round room at K-8 in Sih Gates and examine the ??? for a cutscene with Midras and the Memo from Midras. You can warp to the Frontier Station Waypoint in Foret de Hennetiel and walk north to J-5 to enter Sih Gates. Watch out for Apex Leeches around the area, which aggro to sound, and a Reive at I-8 that may block the path and need to be cleared."},
+    {"title": "Talk to Cid", "note": "Metalworks, H-8. You get Cid's catalyst.",
+     "done": [{"key_item": 2271}],
+     "zone": 237, "spot": "cid",
+     "head": "Speak with Cid in Metalworks", "text": "Go to the Metalworks in Bastok and talk to Cid at H-8. He gives you Cid's catalyst."},
+    {"title": "Return to the ??? in Sih Gates", "note": "Sih Gates, K-8. You get the Chunk of milky white minerals.",
+     "done": [{"key_item": 2272}],
+     "zone": 268,
+     "head": "Examine the ??? in Sih Gates again", "text": "Return to the same ??? in the small round room at K-8 in Sih Gates. Examine it to receive the Chunk of milky white minerals."},
+    {"title": "Return to Amchuchu's Laboratory", "note": "Western Adoulin, J-10",
+     "done": [{"completed": true}],
+     "zone": 256, "spot": "amchuchus-laboratory",
+     "head": "Check Amchuchu's Laboratory to finish", "text": "Return to Amchuchu's Laboratory inside the Inventors' Coalition at J-10 in Western Adoulin. Keep a free inventory slot for the 12 Rarab Tails. The next quest in the series, Vegetable Vegetable Evolution, has a game day wait."}
   ]
 }

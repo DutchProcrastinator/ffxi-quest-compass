@@ -3,9 +3,8 @@
   "label": "Adoulin 4-6-2",
   "page": "Seekers of Adoulin Mission 4-6-2",
   "order": 1089,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Check in with Levil at the Pioneers' Coalition.",
   "checked": false,
-  "stub": true,
   "mission": 107,
   "current": {
     "log": 65535,
@@ -17,15 +16,19 @@
   "finished": "Next is Arboreal Rumors.",
   "steps": [
     {
-      "title": "Go to Levil",
-      "note": "Levil, E-8.",
+      "title": "Talk to Levil",
+      "note": "Western Adoulin (E-8), Pioneers' Coalition. Cutscene.",
+      "wait": {
+        "day": "game",
+        "after": "the-charlatan"
+      },
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Levil",
-      "text": "",
+      "head": "Talk to Levil",
+      "text": "Wait until the next game day after The Charlatan, then talk to Levil at the Pioneers' Coalition in Western Adoulin (E-8). During the cutscene, choose \"'Strange'? Can you be more specific?\" and then \"Of course they will!\" to continue.",
       "zone": 256,
       "spot": "levil"
     }

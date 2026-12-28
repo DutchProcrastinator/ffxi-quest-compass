@@ -1,8 +1,10 @@
 {
  "page": "Grind to Sawdust",
  "taken": "2026-12-28",
- "changed": "left out: pictures",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Participate in at least one colonization Reive battle, then return to Elmric to complete the quest.\n • The battle does not need to be participated in through completion as long as you participated and received an evaluation.\n • This can be completed before speaking with Elmric which will both start and end the quest with the same dialogue."
+  "• This can be completed before speaking with Elmric which will both start and end the quest with the same dialogue.",
+  "• Participate in at least one colonization Reive battle, then return to Elmric to complete the quest.\n • The battle does not need to be participated in through completion as long as you participated and received an evaluation.",
+  "• Participate in at least one colonization Reive battle, then return to Elmric to complete the quest."
  ]
 }

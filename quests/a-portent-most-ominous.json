@@ -3,9 +3,8 @@
   "label": "Adoulin 5-1-3",
   "page": "Seekers of Adoulin Mission 5-1-3",
   "order": 1093,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Return to Leafallia to learn more about the looming threat.",
   "checked": false,
-  "stub": true,
   "mission": 111,
   "current": {
     "log": 65535,
@@ -14,18 +13,18 @@
   "requires": [
     "heroes-unite"
   ],
-  "finished": "Next is Yggdrasil Beckons.",
+  "finished": "You received the Sky blue pome and Sun yellow pome. Next is Yggdrasil Beckons.",
   "steps": [
     {
-      "title": "Go to Aged Stump",
-      "note": "Aged Stump, H-8.",
+      "title": "Check the Aged Stump",
+      "note": "Aged Stump, H-8. Cutscene, Sky blue pome and Sun yellow pome.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Aged Stump",
-      "text": "",
+      "head": "Check the Aged Stump in Leafallia",
+      "text": "Travel to Leafallia using Home Point #1, the Blockaded Path at G-11 in Kamihr Drifts, or a Leafkin Cap +1. Examine the Aged Stump at H-8 for a cutscene. You receive the Sky blue pome and Sun yellow pome key items, which finishes the mission.",
       "zone": 281,
       "spot": "aged-stump"
     }

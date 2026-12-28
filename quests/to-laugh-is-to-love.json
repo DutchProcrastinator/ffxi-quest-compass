@@ -2,9 +2,8 @@
   "name": "To Laugh Is to Love",
   "label": "Adoulin quest",
   "order": 2021,
-  "about": "Adoulin quest.",
+  "about": "Help Musto-Rusto win over Minnifi for the Mummers' Coalition.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 240,
     "bit": 104
@@ -16,20 +15,55 @@
   "requires": [
     "all-the-way-to-the-bank"
   ],
-  "finished": "Quest complete.",
+  "finished": "You receive 1,000 experience points and the title The Lovelorn. Next is A Barrel of Laughs.",
   "steps": [
     {
-      "title": "Go to Peladi Shalmohr",
-      "note": "Peladi Shalmohr, G-10.",
+      "title": "Talk to Peladi Shalmohr",
+      "note": "Western Adoulin, G-10 (Mummers' Coalition). Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "wait": {
+        "day": "game",
+        "after": "all-the-way-to-the-bank"
+      },
+      "head": "Talk to Peladi Shalmohr",
+      "text": "You need Adoulin fame level 3, and you must wait until the game day changes after completing All the Way to the Bank. Go to the Mummers' Coalition at G-10 in Western Adoulin and talk to Peladi Shalmohr to start the quest.",
+      "zone": 256,
+      "spot": "peladi-shalmohr"
+    },
+    {
+      "title": "Examine the Mischief Marker",
+      "note": "Western Adoulin, J-11. Cutscene; choose a hat, line, pose, and food.",
+      "done": [],
+      "head": "Examine the Mischief Marker",
+      "text": "Go to J-11 in Western Adoulin and examine the Mischief Marker for a cutscene. Choose a hat, a pickup line, a pose, and a food gift for Musto-Rusto. Choosing Qiqirn Hood, Great Cook, Lively Jig, and Senroh Skewer is reported to always succeed.",
+      "zone": 256,
+      "spot": "mischief-marker"
+    },
+    {
+      "title": "Obtain a Senroh Skewer",
+      "note": "Eastern Adoulin, E-8 (Malgrom). Costs about 7,000 gil.",
+      "done": [],
+      "head": "Obtain the food you chose",
+      "text": "Obtain the food you selected as a gift. If you chose Senroh Skewer, buy one from Malgrom at E-8 (east edge of F-8) in Eastern Adoulin for about 7,000 gil, or craft it with Cooking 79.",
+      "zone": 257,
+      "spot": "malgrom"
+    },
+    {
+      "title": "Trade the food to the Mischief Marker",
+      "note": "Western Adoulin, J-11. Completes the quest if the combination wins.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Peladi Shalmohr",
-      "text": "",
+      "head": "Trade the food to the Mischief Marker",
+      "text": "Return to J-11 in Western Adoulin and trade the food you selected to the Mischief Marker for a cutscene. If you chose a winning combination, this completes the quest.",
       "zone": 256,
-      "spot": "peladi-shalmohr"
+      "spot": "mischief-marker"
     }
   ]
 }

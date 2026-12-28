@@ -3,9 +3,8 @@
   "label": "Adoulin 4-5-2",
   "page": "Seekers of Adoulin Mission 4-5-2",
   "order": 1084,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Look for a gift to cheer up Arciela.",
   "checked": false,
-  "stub": true,
   "mission": 101,
   "current": {
     "log": 65535,
@@ -14,18 +13,18 @@
   "requires": [
     "anagnorisis"
   ],
-  "finished": "Next is Sugarcoated Salvation.",
+  "finished": "You received the key item \"Suffering Sacchariferous\". Next is Sugarcoated Salvation.",
   "steps": [
     {
-      "title": "Go to Celennia Memorial Library",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Andreine",
+      "note": "Celennia Memorial Library. Cutscene and \"Suffering Sacchariferous\".",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Celennia Memorial Library",
-      "text": "",
+      "head": "Talk to Andreine",
+      "text": "Enter Celennia Memorial Library from Eastern Adoulin (F-10) and talk to Andreine for a cutscene. You receive the key item \"Suffering Sacchariferous\".",
       "zone": 284
     }
   ]

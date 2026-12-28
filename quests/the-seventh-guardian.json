@@ -3,9 +3,8 @@
   "label": "Adoulin 5-3-1",
   "page": "Seekers of Adoulin Mission 5-3-1",
   "order": 1098,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Visit Rala Waterways to continue the Seekers of Adoulin story.",
   "checked": false,
-  "stub": true,
   "mission": 117,
   "current": {
     "log": 65535,
@@ -17,16 +16,17 @@
   "finished": "Next is Watery Grave.",
   "steps": [
     {
-      "title": "Go to Rala Waterways",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Yeggah Dolashi",
+      "note": "Rala Waterways, M-6. Cutscene.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Rala Waterways",
-      "text": "",
-      "zone": 258
+      "zone": 258,
+      "spot": "yeggha-dolashi",
+      "head": "Talk to Yeggah Dolashi in Rala Waterways",
+      "text": "Go to Rala Waterways (M-6) and talk to Yeggah Dolashi for a cutscene. The Eastern Adoulin (F-7) entrance is the quickest way in, near Waypoint #1, Waypoint #4, or Home Point #1. The cutscene finishes the mission and opens Watery Grave."
     }
   ]
 }

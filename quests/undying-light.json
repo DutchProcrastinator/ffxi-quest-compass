@@ -3,9 +3,8 @@
   "label": "Adoulin 5-5",
   "page": "Seekers of Adoulin Mission 5-5",
   "order": 1103,
-  "about": "Seekers of Adoulin mission.",
+  "about": "Return to Adoulin after the events in the wilds.",
   "checked": false,
-  "stub": true,
   "mission": 125,
   "current": {
     "log": 65535,
@@ -14,19 +13,33 @@
   "requires": [
     "abomination"
   ],
-  "finished": "Next is The Light Within.",
+  "finished": "You receive the title The One True Pioneer. Next is The Light Within.",
   "steps": [
     {
-      "title": "Go to Western Adoulin",
-      "note": "BG Wiki says what to do.",
+      "title": "Enter Western Adoulin from Ceizak Battlegrounds",
+      "note": "The gate at K-7. Cutscene on arrival.",
+      "done": [
+        {
+          "event": "256:182"
+        }
+      ],
+      "zone": 261,
+      "spot": "western-adoulin",
+      "head": "Walk into Western Adoulin",
+      "text": "Walk through the gate from Ceizak Battlegrounds (K-7) into Western Adoulin for a cutscene. You must enter on foot through the gate; warping in will not trigger it."
+    },
+    {
+      "title": "Talk to Ploh Trishbahk",
+      "note": "Eastern Adoulin, K-9. Cutscenes finish the mission.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Western Adoulin",
-      "text": "",
-      "zone": 256
+      "zone": 257,
+      "spot": "ploh-trishbahk",
+      "head": "Talk to Ploh Trishbahk at the Castle Gates",
+      "text": "Go to the Castle Gates in Eastern Adoulin (K-9) and talk to Ploh Trishbahk for a series of long cutscenes. Choosing \"Ugh!\" opens an extra set of dialogue options. When the cutscenes finish, the mission is complete."
     }
   ]
 }

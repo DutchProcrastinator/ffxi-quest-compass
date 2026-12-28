@@ -1,8 +1,13 @@
 {
  "page": "Do Not Go Into the Light",
  "taken": "2026-12-28",
- "changed": "",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• You must wait a game day after completing Flowers for Svenja before you may flag this quest.\n• Check the door to Svenja's Manor at (I-8) in Western Adoulin (Closest to the Courier's Coalition Waypoint).\n• Next, check the door (\"to the left\" as if you were exiting the manor) to the Hospital at (I-9) in Western Adoulin.\n• Speak to Borghest at the Morimar Basalt Fields Frontier Station.\n• Obtain a piece of Urunday Lumber, a Damascus Ingot, and a Fire Crystal.\n• Trade the items to Chanteillie at the Inventors' Coalition to receive the Inventors' Coalition pickaxe key item.\n • Chanteillie will not take the items if she is waiting for the items for the quest Vegetable Vegetable Crisis.\n• Head back to the Hospital to complete the quest."
+  "• You must wait a game day after completing Flowers for Svenja before you may flag this quest.\n• Check the door to Svenja's Manor at (I-8) in Western Adoulin (Closest to the Courier's Coalition Waypoint).",
+  "• Next, check the door (\"to the left\" as if you were exiting the manor) to the Hospital at (I-9) in Western Adoulin.",
+  "• Speak to Borghest at the Morimar Basalt Fields Frontier Station.",
+  "• Obtain a piece of Urunday Lumber, a Damascus Ingot, and a Fire Crystal.",
+  "• Trade the items to Chanteillie at the Inventors' Coalition to receive the Inventors' Coalition pickaxe key item.\n • Chanteillie will not take the items if she is waiting for the items for the quest Vegetable Vegetable Crisis.",
+  "• Head back to the Hospital to complete the quest."
  ]
 }

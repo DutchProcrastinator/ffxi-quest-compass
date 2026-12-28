@@ -29,7 +29,7 @@ ISLANDS |= {("258", "antiquated-sluice-gate"), ("258", "inconspicuous-barrel"), 
 ISLANDS |= {("244", "galmut")}
 ISLANDS |= {("291", "incantrix")}
 # No walking line leads there in the mesh; doors are the likely reason, not checked.
-ISLANDS |= {("148", "raptorlegs-gedwad"), ("150", "loo-kohor"), ("152", "hooknox")}
+ISLANDS |= {("148", "raptorlegs-gedwad"), ("150", "loo-kohor"), ("152", "hooknox"), ("273", "qm-f8")}
 
 
 def logs(mission=1, active=(), completed=(), rhapsodies=None, adoulin=None, quests=(), urhgan=0, errands=(), abyssea=(), zilart=0, cop=0, addons=(), nation=0, errand=0, nations=(), towns={}):

@@ -2,9 +2,9 @@
   "name": "The Old Man and the Harpoon",
   "label": "Adoulin quest",
   "order": 2009,
-  "about": "Adoulin quest.",
+  "about": "Help an Adoulin fisherman get his harpoon repaired.",
   "checked": false,
-  "stub": true,
+  "requires": [],
   "current": {
     "log": 240,
     "bit": 77
@@ -13,21 +13,49 @@
     "log": 248,
     "bit": 77
   },
-  "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received 500 experience points and 300 bayld. Fertile Ground is next.",
   "steps": [
     {
-      "title": "Go to Jorin",
-      "note": "Jorin, J-4.",
+      "title": "Talk to Jorin",
+      "note": "Western Adoulin, J-4. Starts the quest and gives you the Broken harpoon.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 2192
+        }
+      ],
+      "zone": 256,
+      "spot": "jorin",
+      "head": "Speak with Jorin",
+      "text": "Jorin is near the Adoulin Waterfront at J-4 in Western Adoulin. You need Adoulin fame level 1 to start. Talk to him to begin the quest and receive the Broken harpoon key item."
+    },
+    {
+      "title": "Talk to Shipilolo",
+      "note": "Western Adoulin, J-9. You get the Extravagant harpoon.",
+      "done": [
+        {
+          "key_item": 2193
+        }
+      ],
+      "zone": 256,
+      "spot": "shipilolo",
+      "head": "Take the harpoon to Shipilolo",
+      "text": "Shipilolo stands outside the Inventors' Coalition at J-9 in Western Adoulin. Talk to her to exchange the Broken harpoon for the Extravagant harpoon key item."
+    },
+    {
+      "title": "Return to Jorin",
+      "note": "Western Adoulin, J-4. Finishes the quest.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Jorin",
-      "text": "",
       "zone": 256,
-      "spot": "jorin"
+      "spot": "jorin",
+      "head": "Return to Jorin",
+      "text": "Go back to Jorin near the Adoulin Waterfront at J-4 in Western Adoulin. Talk to him with the Extravagant harpoon to complete the quest."
     }
   ]
 }

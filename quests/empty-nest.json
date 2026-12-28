@@ -2,32 +2,39 @@
   "name": "Empty Nest",
   "label": "Adoulin quest",
   "order": 2056,
-  "about": "Adoulin quest.",
+  "about": "Clear out Belaboring Wasps bothering Bivouac #2 in Ceizak Battlegrounds.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 240,
-    "bit": 2
-  },
-  "completed": {
-    "log": 248,
-    "bit": 2
-  },
+  "current": {"log": 240, "bit": 2},
+  "completed": {"log": 248, "bit": 2},
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received 2,000 Experience Points and 200 Bayld.",
   "steps": [
     {
-      "title": "Go to Bataron",
-      "note": "Bataron, H-7.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Bataron",
-      "text": "",
+      "title": "Talk to Bataron",
+      "note": "Ceizak Battlegrounds, H-7, near Bivouac #2.",
+      "done": [{"active": true}],
       "zone": 261,
-      "spot": "bataron"
+      "spot": "bataron",
+      "head": "Speak to Bataron",
+      "text": "Bataron stands near Bivouac #2 at H-7 in Ceizak Battlegrounds. Talk to him to start the quest."
+    },
+    {
+      "title": "Defeat eight Belaboring Wasps",
+      "note": "Around Bataron at H-7, level 100, aggro by sight.",
+      "done": [],
+      "zone": 261,
+      "spot": "bataron",
+      "head": "Defeat eight Belaboring Wasps",
+      "text": "Belaboring Wasps are around Bataron at H-7. They are level 100 and aggro by sight. Do not leave the zone before finishing, or your kill count resets. You still get credit outside experience range, but with area attacks only wasps you have claimed count."
+    },
+    {
+      "title": "Return to Bataron",
+      "note": "Ceizak Battlegrounds, H-7. You receive 2,000 EXP and 200 Bayld.",
+      "done": [{"completed": true}],
+      "zone": 261,
+      "spot": "bataron",
+      "head": "Report back to Bataron",
+      "text": "Talk to Bataron at H-7 near Bivouac #2 after defeating eight Belaboring Wasps to finish the quest and collect your reward."
     }
   ]
 }

@@ -2,9 +2,8 @@
   "name": "Granddaddy Dearest",
   "label": "Adoulin quest",
   "order": 2013,
-  "about": "Adoulin quest.",
+  "about": "Alienor asks you to bring a package of Adoulinian delicacies to her grandfather in Jeuno and check on his expedition.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 240,
     "bit": 26
@@ -14,20 +13,71 @@
     "bit": 26
   },
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received 500 experience points, 300 bayld and 1,500 kinetic units. This quest can be repeated after each conquest tally.",
   "steps": [
     {
-      "title": "Go to Alienor",
-      "note": "Alienor, E-8.",
+      "title": "Talk to Alienor",
+      "note": "Western Adoulin, E-8. Starts the quest and gives the Tray of Adoulinian delicacies.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 2378
+        }
+      ],
+      "zone": 256,
+      "spot": "alienor",
+      "head": "Talk to Alienor in Western Adoulin",
+      "text": "You need Adoulin fame level 3 and must have completed Researchers from the West first. Talk to Alienor at E-8, next to the Pioneers' Coalition waypoint, to start the quest. She gives you the Tray of Adoulinian delicacies key item."
+    },
+    {
+      "title": "Talk to Anastase",
+      "note": "Ru'Lude Gardens, G-9. You get the Small bag of Adoulinian delicacies.",
+      "done": [
+        {
+          "key_item": 2379
+        }
+      ],
+      "zone": 243,
+      "spot": "anastase",
+      "head": "Bring the delicacies to Anastase",
+      "text": "Go to Ru'Lude Gardens and talk to Anastase at G-9. He gives you the Small bag of Adoulinian delicacies key item and asks you to check on one of his subordinates."
+    },
+    {
+      "title": "Check on Anastase's subordinate",
+      "note": "Selbina G-10, Mhaura I-8, Rabao G-8, or Norg G-7 (chosen at random).",
+      "done": [],
+      "places": [
+        [248, "jillia"],
+        [249, "zurko-bazurko"],
+        [247, "quwi-orihbhe"],
+        [252, "wistful-bison"]
+      ],
+      "head": "Visit the subordinate Anastase named",
+      "text": "Anastase picks one of four people at random: Jillia in Selbina (G-10), Zurko-Bazurko in Mhaura (I-8), Quwi Orihbhe in Rabao (G-8), or Wistful Bison in Norg (G-7). Talk to the one he named to hand over the Small bag of Adoulinian delicacies. If you are sent to Zurko-Bazurko, you may need to talk to him more than once."
+    },
+    {
+      "title": "Report back to Anastase",
+      "note": "Ru'Lude Gardens, G-9.",
+      "done": [],
+      "zone": 243,
+      "spot": "anastase",
+      "head": "Return to Anastase in Ru'Lude Gardens",
+      "text": "Go back to Ru'Lude Gardens and speak with Anastase at G-9 again to report on his subordinate."
+    },
+    {
+      "title": "Return to Alienor",
+      "note": "Western Adoulin, E-8. Quest complete.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Alienor",
-      "text": "",
       "zone": 256,
-      "spot": "alienor"
+      "spot": "alienor",
+      "head": "Speak to Alienor to finish",
+      "text": "Return to Alienor in Western Adoulin at E-8, next to the Pioneers' Coalition waypoint, to complete the quest. You receive 500 experience points, 300 bayld and 1,500 kinetic units. You can repeat this quest after each conquest tally."
     }
   ]
 }

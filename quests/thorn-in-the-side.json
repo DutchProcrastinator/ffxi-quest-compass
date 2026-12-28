@@ -2,32 +2,27 @@
   "name": "Thorn in the Side",
   "label": "Adoulin quest",
   "order": 2053,
-  "about": "Adoulin quest.",
+  "about": "Track down the Blackthorn Coven in Yorcia Weald for Zaffeld.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 240,
-    "bit": 121
-  },
-  "completed": {
-    "log": 248,
-    "bit": 121
-  },
+  "current": {"log": 240, "bit": 121},
+  "completed": {"log": 248, "bit": 121},
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received 1,000 Bayld. This unlocks Velkkovert Operations.",
   "steps": [
-    {
-      "title": "Go to Zaffeld",
-      "note": "Zaffeld, K-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Zaffeld",
-      "text": "",
-      "zone": 257,
-      "spot": "zaffeld"
-    }
+    {"title": "Talk to Zaffeld", "note": "Eastern Adoulin, K-8. Starts the quest.",
+     "done": [{"active": true}],
+     "zone": 257, "spot": "zaffeld",
+     "head": "Talk to Zaffeld", "text": "You need Adoulin Fame level 3 before Zaffeld will offer this quest. Find him near Castle Adoulin in Eastern Adoulin (J-8 on the wiki, K-8 on the game map). Talk to him to start the quest."},
+    {"title": "Examine the Occultist Footprints", "note": "Yorcia Weald, I-6/J-6 border. Cutscene.",
+     "done": [],
+     "zone": 263, "spot": "occultist-footprints",
+     "head": "Examine the Occultist Footprints", "text": "Go to the I-6 and J-6 border in Yorcia Weald. The closest waypoint is the Frontier Station. Examine the Occultist Footprints for a cutscene."},
+    {"title": "Get Snapweed drops", "note": "1 Snapweed Secretion and 2 Snapweed Tendrils.",
+     "done": [],
+     "head": "Get a Snapweed Secretion and 2 Snapweed Tendrils", "text": "You need one Snapweed Secretion and two Snapweed Tendrils in your main inventory. On the Auction House, both are under Alchemy 1. Without it, fight Snapweed (level 107 to 108) in Yorcia Weald around J-9, near Frontier Bivouac #2; Snapweed Tendril is a common drop and Snapweed Secretion is an uncommon drop. Snapweeds detect by sound and scent and are weak to fire."},
+    {"title": "Trade the items to the Occultist Footprints", "note": "Yorcia Weald, I-6/J-6 border. You get 1,000 Bayld.",
+     "done": [{"completed": true}],
+     "zone": 263, "spot": "occultist-footprints",
+     "head": "Trade the items to the Occultist Footprints", "text": "Trade one Snapweed Secretion and two Snapweed Tendrils to the Occultist Footprints at the I-6 and J-6 border. A cutscene plays and you receive 1,000 Bayld."}
   ]
 }

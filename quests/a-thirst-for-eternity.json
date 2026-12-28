@@ -2,9 +2,8 @@
   "name": "A Thirst for Eternity",
   "label": "Adoulin quest",
   "order": 2035,
-  "about": "Adoulin quest.",
+  "about": "Uncover records of August and his generals across Ulbuka.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 240,
     "bit": 116
@@ -16,18 +15,117 @@
   "requires": [
     "a-thirst-for-the-eons"
   ],
-  "finished": "Quest complete.",
+  "finished": "You received 8,000 bayld and the title Thousand-Year Traveler. To unlock the next quest, A Thirst Before Time, talk to Palomel, zone, talk to Roskin, pass the History stacks quiz in Celennia Memorial Library for Heroes and Legends of Adoulin, talk to Roskin, zone, and wait one game day to talk to Roskin again.",
   "steps": [
     {
-      "title": "Go to Roskin",
-      "note": "Roskin, H-8.",
+      "title": "Talk to Roskin",
+      "note": "Eastern Adoulin, H-8. Starts the quest and gives the Elder wooden box.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 2613
+        }
+      ],
+      "head": "Talk to Roskin in Eastern Adoulin",
+      "text": "You must have finished A Thirst for the Eons and Seekers of Adoulin Mission 4-5, Balamor, the Deathborne Xol. Change zones after A Thirst for the Eons, then talk to Roskin near Cafe des Larmes at H-8. He starts the quest and gives you the Elder wooden box key item.",
+      "zone": 257,
+      "spot": "roskin"
+    },
+    {
+      "title": "Talk to Palomel",
+      "note": "Eastern Adoulin, G-9. Turns Elder wooden box into Imprint device S.",
+      "done": [
+        {
+          "key_item": 2614
+        }
+      ],
+      "head": "Have Palomel appraise the box",
+      "text": "Talk to Palomel near the Scouts' Coalition at G-9 in Eastern Adoulin. She appraises your Elder wooden box and turns it into the Imprint device S key item.",
+      "zone": 257,
+      "spot": "palomel"
+    },
+    {
+      "title": "Talk to Quwi Orihbhe",
+      "note": "Rabao, G-8, near the Proto-Waypoint.",
+      "done": [],
+      "head": "Talk to Quwi Orihbhe in Rabao",
+      "text": "Go to Rabao and talk to Quwi Orihbhe at G-8, near the Proto-Waypoint, for a cutscene.",
+      "zone": 247,
+      "spot": "quwi-orihbhe"
+    },
+    {
+      "title": "Return to Roskin",
+      "note": "Eastern Adoulin, H-8.",
+      "done": [],
+      "head": "Talk to Roskin again",
+      "text": "Go back to Eastern Adoulin and talk to Roskin at H-8. He sends you to four Mnemonic Pools across Ulbuka.",
+      "zone": 257,
+      "spot": "roskin"
+    },
+    {
+      "title": "Check the Ceizak Mnemonic Pool",
+      "note": "Ceizak Battlegrounds, F-6. Record of a thousand lights.",
+      "done": [
+        {
+          "key_item": 2618
+        }
+      ],
+      "head": "Examine the Mnemonic Pool in Ceizak Battlegrounds",
+      "text": "Examine the Mnemonic Pool on the eastern side of F-6 in Ceizak Battlegrounds to receive the Record of a thousand lights key item. The fastest way there is from Yahse Hunting Grounds Bivouac #2, heading south to F-11 to enter Ceizak Battlegrounds near the pool.",
+      "zone": 261,
+      "spot": "mnemonic-pool"
+    },
+    {
+      "title": "Check the Cirdas Mnemonic Pool",
+      "note": "Cirdas Caverns, H-8. Record of a cavernous foray.",
+      "done": [
+        {
+          "key_item": 2616
+        }
+      ],
+      "head": "Examine the Mnemonic Pool in Cirdas Caverns",
+      "text": "Examine the Mnemonic Pool on the southern side of H-8 in Cirdas Caverns to receive the Record of a cavernous foray key item. The fastest route is west from the Yorcia Weald Frontier Station Waypoint.",
+      "zone": 270,
+      "spot": "mnemonic-pool"
+    },
+    {
+      "title": "Check the Yorcia Mnemonic Pool",
+      "note": "Yorcia Weald, J-9. Record of the generals' foray.",
+      "done": [
+        {
+          "key_item": 2615
+        }
+      ],
+      "head": "Examine the Mnemonic Pool in Yorcia Weald",
+      "text": "Examine the Mnemonic Pool in the northwest corner of J-9 in Yorcia Weald to receive the Record of the generals' foray key item. You can reach it from the Frontier Station, or by returning the way you came from Cirdas Caverns.",
+      "zone": 263,
+      "spot": "mnemonic-pool"
+    },
+    {
+      "title": "Check the Kamihr Mnemonic Pool",
+      "note": "Kamihr Drifts, G-8. Record of the knight in black.",
+      "done": [
+        {
+          "key_item": 2617
+        }
+      ],
+      "head": "Examine the Mnemonic Pool in Kamihr Drifts",
+      "text": "Examine the Mnemonic Pool on the eastern side of the chasm at G-8 in Kamihr Drifts to receive the Record of the knight in black key item. The fastest route is from Bivouac #3.",
+      "zone": 267,
+      "spot": "mnemonic-pool"
+    },
+    {
+      "title": "Return to Roskin",
+      "note": "Eastern Adoulin, H-8. Completes the quest.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Roskin",
-      "text": "",
+      "head": "Report back to Roskin",
+      "text": "With all four records collected, return to Roskin at H-8 in Eastern Adoulin to finish the quest for 8,000 bayld and the title Thousand-Year Traveler. If you plan to do the next quest, A Thirst Before Time, follow up with Palomel and Roskin afterwards.",
       "zone": 257,
       "spot": "roskin"
     }

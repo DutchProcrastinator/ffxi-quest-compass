@@ -2,34 +2,27 @@
   "name": "A Shot in the Dark",
   "label": "Adoulin quest",
   "order": 2032,
-  "about": "Adoulin quest.",
+  "about": "Help Pudith in Eastern Adoulin calm her fears about Ulbuka.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 240,
-    "bit": 96
-  },
-  "completed": {
-    "log": 248,
-    "bit": 96
-  },
-  "requires": [
-    "a-good-pair-of-crocs"
-  ],
-  "finished": "Quest complete.",
+  "requires": ["a-good-pair-of-crocs"],
+  "current": {"log": 240, "bit": 96},
+  "completed": {"log": 248, "bit": 96},
+  "bring": [{"item": 3935, "name": "Umbril Ooze", "until": 2}],
+  "finished": "You received 500 experience points, 200 bayld and Adoulin fame. The three-quest cycle can be repeated starting from It Sets My Heart Aflutter.",
   "steps": [
-    {
-      "title": "Go to Pudith",
-      "note": "Pudith, F-6.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Pudith",
-      "text": "",
-      "zone": 257,
-      "spot": "pudith"
-    }
+    {"title": "Talk to Pudith", "note": "Eastern Adoulin, F-6",
+     "done": [{"active": true}],
+     "zone": 257, "spot": "pudith",
+     "head": "Talk to Pudith in Eastern Adoulin",
+     "text": "Pudith is at F-6, west of the Wharf to Yahse waypoint. You need Adoulin fame level 1 and A Good Pair of Crocs completed. Accept her request to start the quest."},
+    {"title": "Get a jar of Umbril Ooze", "note": "Auction House, or from umbrils in Ulbuka",
+     "done": [{"item": 3935}, {"event": "257:3012"}],
+     "head": "Get a jar of Umbril Ooze",
+     "text": "Keep one jar of Umbril Ooze in your main inventory. You can buy it from the Auction House under Alchemy. Without the Auction House, umbrils in Ulbuka drop it: Bloodmoon Umbril (level 107 to 109) in the eastern tunnel of Cirdas Caverns at I-8, reached southwest from the Yorcia Weald Frontier Station, or Appetent Umbril (level 100 to 101) in Ceizak Battlegrounds at night between 20:00 and 4:00. Umbrils aggro by sight and magic, resist physical and dark damage, and are weak to fire, earth and light."},
+    {"title": "Trade the Umbril Ooze to Pudith", "note": "Eastern Adoulin, F-6",
+     "done": [{"completed": true}],
+     "zone": 257, "spot": "pudith",
+     "head": "Trade the Umbril Ooze to Pudith",
+     "text": "Return to Pudith at F-6 in Eastern Adoulin and trade her one jar of Umbril Ooze to finish the quest. You receive 500 experience points, 200 bayld and Adoulin fame."}
   ]
 }

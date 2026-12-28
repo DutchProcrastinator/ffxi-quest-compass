@@ -2,9 +2,8 @@
   "name": "In the Land of the Blind",
   "label": "Adoulin quest",
   "order": 2050,
-  "about": "Adoulin quest.",
+  "about": "Check on Erfimia at Celennia Memorial Library for Behsa Alehgo.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 240,
     "bit": 140
@@ -16,20 +15,69 @@
   "requires": [
     "eye-of-the-beholder"
   ],
-  "finished": "Quest complete.",
+  "finished": "You receive the Homiliary, 1,000 EXP, 1,000 Bayld, and the title One-Eyed Jack.",
   "steps": [
     {
-      "title": "Go to Behsa Alehgo",
-      "note": "Behsa Alehgo, J-7.",
+      "title": "Talk to Behsa Alehgo",
+      "note": "Eastern Adoulin, J-7. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Behsa Alehgo",
+      "text": "You need Adoulin fame level 3 and must have finished Eye of the Beholder. Talk to Behsa Alehgo in Eastern Adoulin at J-7 to start the quest.",
+      "zone": 257,
+      "spot": "behsa-alehgo"
+    },
+    {
+      "title": "Enter Celennia Memorial Library",
+      "note": "Eastern Adoulin, F-10. Cutscene on entering.",
+      "done": [],
+      "head": "Enter Celennia Memorial Library",
+      "text": "Go to the entrance of Celennia Memorial Library in Eastern Adoulin at F-10, by Eppel-Treppel. Enter the library for a cutscene.",
+      "zone": 257,
+      "spot": "eppel-treppel"
+    },
+    {
+      "title": "Check the Suspicious Place",
+      "note": "Yorcia Weald, I-8. Cutscene.",
+      "done": [],
+      "head": "Check the Suspicious Place",
+      "text": "Go to Yorcia Weald and head to the large grove of Numbing Blossoms on the south side of I-8. You can go northwest from Bivouac #2 and zigzag north, or zigzag south from Bivouac #1. Check the Suspicious Place for a cutscene.",
+      "zone": 263,
+      "spot": "suspicious-place-i8"
+    },
+    {
+      "title": "Defeat Jovial Ahriman",
+      "note": "Yorcia Weald, I-8. Spawn at the Suspicious Place.",
+      "done": [],
+      "head": "Defeat Jovial Ahriman",
+      "text": "Check the Suspicious Place again to spawn Jovial Ahriman, which has about 70,000 HP and resists skillchain damage. Watch out for the nearby Numbing Blossoms, as they paralyze you. It casts Kaustra, Dread Spikes, Frazzle III, and Endark, and uses Ahriman moves plus Cruel Joke (AoE doom with a 20-second countdown) below 25% HP. Bring Holy Water and Reraise.",
+      "zone": 263,
+      "spot": "suspicious-place-i8"
+    },
+    {
+      "title": "Check the Suspicious Place again",
+      "note": "Yorcia Weald, I-8. Cutscene after the fight.",
+      "done": [],
+      "head": "Check the Suspicious Place again",
+      "text": "After defeating Jovial Ahriman, check the Suspicious Place a third time for a cutscene.",
+      "zone": 263,
+      "spot": "suspicious-place-i8"
+    },
+    {
+      "title": "Check the Pellucid Afflusion",
+      "note": "Yorcia Weald, G-6. Final cutscene and reward.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Behsa Alehgo",
-      "text": "",
-      "zone": 257,
-      "spot": "behsa-alehgo"
+      "head": "Check the Pellucid Afflusion",
+      "text": "Make sure you have a free inventory slot for the Homiliary. Go to the Pool of Clarity Ergon Locus in Yorcia Weald at G-6, northwest of Bivouac #1. Check the Pellucid Afflusion for the final cutscene and your reward.",
+      "zone": 263,
+      "spot": "pellucid-afflusion"
     }
   ]
 }
