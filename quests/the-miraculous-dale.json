@@ -1,0 +1,32 @@
+{
+  "name": "The Miraculous Dale",
+  "label": "Jeuno quest",
+  "order": 13097,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 100
+  },
+  "completed": {
+    "log": 168,
+    "bit": 100
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Lower Jeuno",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Lower Jeuno",
+      "text": "",
+      "zone": 245
+    }
+  ]
+}

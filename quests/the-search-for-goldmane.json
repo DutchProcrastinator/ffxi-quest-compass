@@ -1,0 +1,34 @@
+{
+  "name": "The Search for Goldmane",
+  "label": "Outlands quest",
+  "order": 15052,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 200
+  },
+  "completed": {
+    "log": 184,
+    "bit": 200
+  },
+  "requires": [
+    "chasing-dreams"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Rabao",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Rabao",
+      "text": "",
+      "zone": 247
+    }
+  ]
+}

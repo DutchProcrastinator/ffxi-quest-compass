@@ -1,0 +1,33 @@
+{
+  "name": "Chips",
+  "label": "Bastok quest",
+  "page": "Chips",
+  "order": 11082,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 82
+  },
+  "completed": {
+    "log": 152,
+    "bit": 82
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Lower Jeuno",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Lower Jeuno",
+      "text": "",
+      "zone": 245
+    }
+  ]
+}

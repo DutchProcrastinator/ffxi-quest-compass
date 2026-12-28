@@ -1,0 +1,34 @@
+{
+  "name": "A Quaternary Trial in Tandem",
+  "label": "Jeuno quest",
+  "order": 13130,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 163
+  },
+  "completed": {
+    "log": 168,
+    "bit": 163
+  },
+  "requires": [
+    "yet-another-trial-in-tandem"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Upper Jeuno",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Upper Jeuno",
+      "text": "",
+      "zone": 244
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Shady Business",
+  "label": "Bastok quest",
+  "order": 11008,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 8
+  },
+  "completed": {
+    "log": 152,
+    "bit": 8
+  },
+  "requires": [
+    "beauty-and-the-galka"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Port Bastok",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Port Bastok",
+      "text": "",
+      "zone": 236
+    }
+  ]
+}

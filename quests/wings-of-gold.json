@@ -1,0 +1,34 @@
+{
+  "name": "Wings of Gold",
+  "label": "Jeuno quest",
+  "order": 13044,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 60
+  },
+  "completed": {
+    "log": 168,
+    "bit": 60
+  },
+  "requires": [
+    "path-of-the-beastmaster"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Upper Jeuno",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Upper Jeuno",
+      "text": "",
+      "zone": 244
+    }
+  ]
+}

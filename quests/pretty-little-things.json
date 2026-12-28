@@ -1,0 +1,32 @@
+{
+  "name": "Pretty Little Things",
+  "label": "Jeuno quest",
+  "order": 13035,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 43
+  },
+  "completed": {
+    "log": 168,
+    "bit": 43
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Port Jeuno",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Port Jeuno",
+      "text": "",
+      "zone": 246
+    }
+  ]
+}

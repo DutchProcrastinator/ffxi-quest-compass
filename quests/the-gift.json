@@ -1,0 +1,34 @@
+{
+  "name": "The Gift",
+  "label": "Other areas quest",
+  "order": 14017,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 21
+  },
+  "completed": {
+    "log": 176,
+    "bit": 21
+  },
+  "requires": [
+    "under-the-sea"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Selbina",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Selbina",
+      "text": "",
+      "zone": 248
+    }
+  ]
+}

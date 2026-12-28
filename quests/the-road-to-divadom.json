@@ -1,0 +1,34 @@
+{
+  "name": "The Road to Divadom",
+  "label": "Jeuno quest",
+  "order": 13094,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 97
+  },
+  "completed": {
+    "log": 168,
+    "bit": 97
+  },
+  "requires": [
+    "the-unfinished-waltz"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Upper Jeuno",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Upper Jeuno",
+      "text": "",
+      "zone": 244
+    }
+  ]
+}

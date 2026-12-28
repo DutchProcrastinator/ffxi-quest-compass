@@ -1,0 +1,33 @@
+{
+  "name": "A Discerning Eye",
+  "label": "Windurst quest",
+  "page": "A Discerning Eye (Windurst)",
+  "order": 12082,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 89
+  },
+  "completed": {
+    "log": 160,
+    "bit": 89
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Port Windurst",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Port Windurst",
+      "text": "",
+      "zone": 240
+    }
+  ]
+}

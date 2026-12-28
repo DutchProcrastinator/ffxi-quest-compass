@@ -1,0 +1,34 @@
+{
+  "name": "The Usual",
+  "label": "Bastok quest",
+  "order": 11027,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 27
+  },
+  "completed": {
+    "log": 152,
+    "bit": 27
+  },
+  "requires": [
+    "cids-secret"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Port Bastok",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Port Bastok",
+      "text": "",
+      "zone": 236
+    }
+  ]
+}

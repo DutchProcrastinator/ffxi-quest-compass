@@ -1,0 +1,32 @@
+{
+  "name": "The Walls of Your Mind",
+  "label": "Bastok quest",
+  "order": 11069,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 69
+  },
+  "completed": {
+    "log": 152,
+    "bit": 69
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Port Bastok",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Port Bastok",
+      "text": "",
+      "zone": 236
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Test My Mettle",
+  "label": "Other areas quest",
+  "order": 14021,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 25
+  },
+  "completed": {
+    "log": 176,
+    "bit": 25
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Selbina",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Selbina",
+      "text": "",
+      "zone": 248
+    }
+  ]
+}

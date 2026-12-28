@@ -1,0 +1,34 @@
+{
+  "name": "Intermediate Teamwork",
+  "label": "San d'Oria quest",
+  "order": 10031,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 64
+  },
+  "completed": {
+    "log": 144,
+    "bit": 64
+  },
+  "requires": [
+    "introduction-to-teamwork"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to West Ronfaure",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to West Ronfaure",
+      "text": "",
+      "zone": 100
+    }
+  ]
+}

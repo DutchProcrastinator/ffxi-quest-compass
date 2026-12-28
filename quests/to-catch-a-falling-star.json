@@ -1,0 +1,32 @@
+{
+  "name": "To Catch a Falling Star",
+  "label": "Windurst quest",
+  "order": 12052,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 53
+  },
+  "completed": {
+    "log": 160,
+    "bit": 53
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Port Windurst",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Port Windurst",
+      "text": "",
+      "zone": 240
+    }
+  ]
+}

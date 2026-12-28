@@ -1,0 +1,34 @@
+{
+  "name": "Rock Racketeer",
+  "label": "Windurst quest",
+  "order": 12030,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 26
+  },
+  "completed": {
+    "log": 160,
+    "bit": 26
+  },
+  "requires": [
+    "mihgos-amigo"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Windurst Woods",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Windurst Woods",
+      "text": "",
+      "zone": 241
+    }
+  ]
+}

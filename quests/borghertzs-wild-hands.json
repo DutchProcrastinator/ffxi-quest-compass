@@ -1,0 +1,34 @@
+{
+  "name": "Borghertz's Wild Hands",
+  "label": "Jeuno quest",
+  "order": 13046,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 52
+  },
+  "completed": {
+    "log": 168,
+    "bit": 52
+  },
+  "requires": [
+    "scattered-into-shadow"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Crawlers' Nest",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Crawlers' Nest",
+      "text": "",
+      "zone": 197
+    }
+  ]
+}

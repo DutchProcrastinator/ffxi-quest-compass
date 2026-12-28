@@ -1,0 +1,34 @@
+{
+  "name": "Mirror, Mirror",
+  "label": "Jeuno quest",
+  "order": 13076,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 79
+  },
+  "completed": {
+    "log": 168,
+    "bit": 79
+  },
+  "requires": [
+    "girl-in-the-looking-glass"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Upper Jeuno",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Upper Jeuno",
+      "text": "",
+      "zone": 244
+    }
+  ]
+}

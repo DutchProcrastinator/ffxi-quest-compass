@@ -1,0 +1,33 @@
+{
+  "name": "Stardust",
+  "label": "Bastok quest",
+  "page": "Stardust",
+  "order": 11024,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 24
+  },
+  "completed": {
+    "log": 152,
+    "bit": 24
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Metalworks",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Metalworks",
+      "text": "",
+      "zone": 237
+    }
+  ]
+}

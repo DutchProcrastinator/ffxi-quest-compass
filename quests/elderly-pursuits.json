@@ -1,0 +1,34 @@
+{
+  "name": "Elderly Pursuits",
+  "label": "Other areas quest",
+  "order": 14042,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 75
+  },
+  "completed": {
+    "log": 176,
+    "bit": 75
+  },
+  "requires": [
+    "secrets-of-ovens-lost"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Tavnazian Safehold",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Tavnazian Safehold",
+      "text": "",
+      "zone": 26
+    }
+  ]
+}

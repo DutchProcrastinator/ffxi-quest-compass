@@ -1,0 +1,34 @@
+{
+  "name": "Tuning Out",
+  "label": "Windurst quest",
+  "order": 12084,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 91
+  },
+  "completed": {
+    "log": 160,
+    "bit": 91
+  },
+  "requires": [
+    "tuning-in"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Windurst Waters",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Windurst Waters",
+      "text": "",
+      "zone": 238
+    }
+  ]
+}

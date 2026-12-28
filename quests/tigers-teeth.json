@@ -1,0 +1,32 @@
+{
+  "name": "Tiger's Teeth",
+  "label": "San d'Oria quest",
+  "order": 10020,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 23
+  },
+  "completed": {
+    "log": 144,
+    "bit": 23
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Southern San d'Oria",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Southern San d'Oria",
+      "text": "",
+      "zone": 230
+    }
+  ]
+}

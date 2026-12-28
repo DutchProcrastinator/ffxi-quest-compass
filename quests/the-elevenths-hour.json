@@ -1,0 +1,34 @@
+{
+  "name": "The Eleventh's Hour",
+  "label": "Bastok quest",
+  "order": 11007,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 7
+  },
+  "completed": {
+    "log": 152,
+    "bit": 7
+  },
+  "requires": [
+    "hearts-of-mythril"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Bastok Mines",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Bastok Mines",
+      "text": "",
+      "zone": 234
+    }
+  ]
+}

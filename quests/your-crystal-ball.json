@@ -1,0 +1,32 @@
+{
+  "name": "Your Crystal Ball",
+  "label": "Jeuno quest",
+  "order": 13012,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 9
+  },
+  "completed": {
+    "log": 168,
+    "bit": 9
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Lower Jeuno",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Lower Jeuno",
+      "text": "",
+      "zone": 245
+    }
+  ]
+}

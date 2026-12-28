@@ -1,0 +1,34 @@
+{
+  "name": "Save My Sister",
+  "label": "Jeuno quest",
+  "order": 13001,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 1
+  },
+  "completed": {
+    "log": 168,
+    "bit": 1
+  },
+  "requires": [
+    "crest-of-davoi"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Upper Jeuno",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Upper Jeuno",
+      "text": "",
+      "zone": 244
+    }
+  ]
+}

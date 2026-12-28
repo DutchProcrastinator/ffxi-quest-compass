@@ -1,0 +1,32 @@
+{
+  "name": "Go! Go! Gobmuffin!",
+  "label": "Other areas quest",
+  "order": 14036,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 69
+  },
+  "completed": {
+    "log": 176,
+    "bit": 69
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Riverne - Site B01",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Riverne - Site B01",
+      "text": "",
+      "zone": 29
+    }
+  ]
+}

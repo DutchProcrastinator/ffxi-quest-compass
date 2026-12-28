@@ -1,0 +1,32 @@
+{
+  "name": "Survival of the Wisest",
+  "label": "Other areas quest",
+  "order": 14029,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 33
+  },
+  "completed": {
+    "log": 176,
+    "bit": 33
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Xarcabard",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Xarcabard",
+      "text": "",
+      "zone": 112
+    }
+  ]
+}

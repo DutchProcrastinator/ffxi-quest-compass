@@ -1,0 +1,32 @@
+{
+  "name": "Souls in Shadow",
+  "label": "San d'Oria quest",
+  "order": 10065,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 99
+  },
+  "completed": {
+    "log": 144,
+    "bit": 99
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Bostaunieux Oubliette",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Bostaunieux Oubliette",
+      "text": "",
+      "zone": 167
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "The Basics",
+  "label": "Other areas quest",
+  "order": 14006,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 6
+  },
+  "completed": {
+    "log": 176,
+    "bit": 6
+  },
+  "requires": [
+    "the-clue"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Mhaura",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Mhaura",
+      "text": "",
+      "zone": 249
+    }
+  ]
+}

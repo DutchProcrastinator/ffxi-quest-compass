@@ -1,0 +1,32 @@
+{
+  "name": "Borghertz's Warring Hands",
+  "label": "Jeuno quest",
+  "order": 13036,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 44
+  },
+  "completed": {
+    "log": 168,
+    "bit": 44
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Upper Jeuno",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Upper Jeuno",
+      "text": "",
+      "zone": 244
+    }
+  ]
+}

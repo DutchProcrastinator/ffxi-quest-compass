@@ -1,0 +1,32 @@
+{
+  "name": "A Flash in the Pan",
+  "label": "Bastok quest",
+  "order": 11014,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 14
+  },
+  "completed": {
+    "log": 152,
+    "bit": 14
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Bastok Markets",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Bastok Markets",
+      "text": "",
+      "zone": 235
+    }
+  ]
+}

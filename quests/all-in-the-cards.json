@@ -1,0 +1,34 @@
+{
+  "name": "All in the Cards",
+  "label": "Jeuno quest",
+  "order": 13132,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 166
+  },
+  "completed": {
+    "log": 168,
+    "bit": 166
+  },
+  "requires": [
+    "collect-tarut-cards"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Lower Jeuno",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Lower Jeuno",
+      "text": "",
+      "zone": 245
+    }
+  ]
+}

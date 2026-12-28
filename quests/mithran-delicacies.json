@@ -1,0 +1,32 @@
+{
+  "name": "Mithran Delicacies",
+  "label": "Other areas quest",
+  "order": 14054,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 97
+  },
+  "completed": {
+    "log": 176,
+    "bit": 97
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Carpenters' Landing",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Carpenters' Landing",
+      "text": "",
+      "zone": 2
+    }
+  ]
+}

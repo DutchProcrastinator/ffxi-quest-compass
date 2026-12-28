@@ -1,0 +1,34 @@
+{
+  "name": "The First Meeting",
+  "label": "Bastok quest",
+  "order": 11052,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 52
+  },
+  "completed": {
+    "log": 152,
+    "bit": 52
+  },
+  "requires": [
+    "ghosts-of-the-past-bastok-quests"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Port Bastok",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Port Bastok",
+      "text": "",
+      "zone": 236
+    }
+  ]
+}

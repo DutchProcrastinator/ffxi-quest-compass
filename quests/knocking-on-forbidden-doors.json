@@ -1,0 +1,34 @@
+{
+  "name": "Knocking on Forbidden Doors",
+  "label": "Other areas quest",
+  "order": 14045,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 78
+  },
+  "completed": {
+    "log": 176,
+    "bit": 78
+  },
+  "requires": [
+    "behind-the-smile"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Tavnazian Safehold",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Tavnazian Safehold",
+      "text": "",
+      "zone": 26
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Clash of the Comrades",
+  "label": "Jeuno quest",
+  "order": 13098,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 101
+  },
+  "completed": {
+    "log": 168,
+    "bit": 101
+  },
+  "requires": [
+    "mixed-signals"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Upper Jeuno",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Upper Jeuno",
+      "text": "",
+      "zone": 244
+    }
+  ]
+}

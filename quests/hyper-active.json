@@ -1,0 +1,34 @@
+{
+  "name": "Hyper Active",
+  "label": "Bastok quest",
+  "order": 11080,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 80
+  },
+  "completed": {
+    "log": 152,
+    "bit": 80
+  },
+  "requires": [
+    "teak-me-to-the-stars"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Metalworks",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Metalworks",
+      "text": "",
+      "zone": 237
+    }
+  ]
+}

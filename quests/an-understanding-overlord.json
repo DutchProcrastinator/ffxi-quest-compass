@@ -1,0 +1,32 @@
+{
+  "name": "An Understanding Overlord?",
+  "label": "Other areas quest",
+  "order": 14061,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 106
+  },
+  "completed": {
+    "log": 176,
+    "bit": 106
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Monastic Cavern",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Monastic Cavern",
+      "text": "",
+      "zone": 150
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Till Death Do Us Part",
+  "label": "Bastok quest",
+  "order": 11018,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 18
+  },
+  "completed": {
+    "log": 152,
+    "bit": 18
+  },
+  "requires": [
+    "forever-to-hold"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Port Bastok",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Port Bastok",
+      "text": "",
+      "zone": 236
+    }
+  ]
+}

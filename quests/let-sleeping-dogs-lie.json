@@ -1,0 +1,34 @@
+{
+  "name": "Let Sleeping Dogs Lie",
+  "label": "Windurst quest",
+  "order": 12046,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 46
+  },
+  "completed": {
+    "log": 160,
+    "bit": 46
+  },
+  "requires": [
+    "reap-what-you-sow"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Windurst Waters",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Windurst Waters",
+      "text": "",
+      "zone": 238
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "The Sacred Katana",
+  "label": "Outlands quest",
+  "order": 15030,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 140
+  },
+  "completed": {
+    "log": 184,
+    "bit": 140
+  },
+  "requires": [
+    "forge-your-destiny"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Norg",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Norg",
+      "text": "",
+      "zone": 252
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "The Gobbiebag Part VII",
+  "label": "Jeuno quest",
+  "order": 13090,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 93
+  },
+  "completed": {
+    "log": 168,
+    "bit": 93
+  },
+  "requires": [
+    "the-gobbiebag-part-vi"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Lower Jeuno",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Lower Jeuno",
+      "text": "",
+      "zone": 245
+    }
+  ]
+}

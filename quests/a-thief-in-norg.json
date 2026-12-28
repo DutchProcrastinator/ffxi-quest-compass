@@ -1,0 +1,34 @@
+{
+  "name": "A Thief in Norg!?",
+  "label": "Outlands quest",
+  "order": 15032,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 142
+  },
+  "completed": {
+    "log": 184,
+    "bit": 142
+  },
+  "requires": [
+    "yomi-okuri"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Norg",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Norg",
+      "text": "",
+      "zone": 252
+    }
+  ]
+}

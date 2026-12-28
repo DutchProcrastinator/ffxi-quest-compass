@@ -1,0 +1,34 @@
+{
+  "name": "Borghertz's Harmonious Hands",
+  "label": "Jeuno quest",
+  "order": 13049,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 53
+  },
+  "completed": {
+    "log": 168,
+    "bit": 53
+  },
+  "requires": [
+    "the-requiem"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Upper Jeuno",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Upper Jeuno",
+      "text": "",
+      "zone": 244
+    }
+  ]
+}

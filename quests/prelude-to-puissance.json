@@ -1,0 +1,33 @@
+{
+  "name": "Prelude to Puissance",
+  "label": "Jeuno quest",
+  "order": 13125,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 170
+  },
+  "completed": {
+    "log": 168,
+    "bit": 170
+  },
+  "requires": [
+    "dormant-powers-dislodged"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

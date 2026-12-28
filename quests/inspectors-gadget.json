@@ -1,0 +1,34 @@
+{
+  "name": "Inspector's Gadget!",
+  "label": "Windurst quest",
+  "order": 12043,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 41
+  },
+  "completed": {
+    "log": 160,
+    "bit": 41
+  },
+  "requires": [
+    "know-ones-onions"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Port Windurst",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Port Windurst",
+      "text": "",
+      "zone": 240
+    }
+  ]
+}

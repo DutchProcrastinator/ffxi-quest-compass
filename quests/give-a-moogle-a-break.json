@@ -1,0 +1,31 @@
+{
+  "name": "Give a Moogle a Break",
+  "label": "Other areas quest",
+  "order": 14055,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 100
+  },
+  "completed": {
+    "log": 176,
+    "bit": 100
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

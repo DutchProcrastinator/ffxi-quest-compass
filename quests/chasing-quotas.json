@@ -1,0 +1,34 @@
+{
+  "name": "Chasing Quotas",
+  "label": "San d'Oria quest",
+  "order": 10061,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 95
+  },
+  "completed": {
+    "log": 144,
+    "bit": 95
+  },
+  "requires": [
+    "a-craftsmans-work"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Port San d'Oria",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Port San d'Oria",
+      "text": "",
+      "zone": 232
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "The Rescue",
+  "label": "Other areas quest",
+  "order": 14019,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 23
+  },
+  "completed": {
+    "log": 176,
+    "bit": 23
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Selbina",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Selbina",
+      "text": "",
+      "zone": 248
+    }
+  ]
+}

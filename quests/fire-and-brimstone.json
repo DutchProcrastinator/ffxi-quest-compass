@@ -1,0 +1,34 @@
+{
+  "name": "Fire and Brimstone",
+  "label": "Windurst quest",
+  "order": 12066,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 73
+  },
+  "completed": {
+    "log": 160,
+    "bit": 73
+  },
+  "requires": [
+    "sin-hunting"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Windurst Woods",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Windurst Woods",
+      "text": "",
+      "zone": 241
+    }
+  ]
+}

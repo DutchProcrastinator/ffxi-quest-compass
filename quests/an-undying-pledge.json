@@ -1,0 +1,32 @@
+{
+  "name": "An Undying Pledge",
+  "label": "Outlands quest",
+  "order": 15039,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 149
+  },
+  "completed": {
+    "log": 184,
+    "bit": 149
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Norg",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Norg",
+      "text": "",
+      "zone": 252
+    }
+  ]
+}

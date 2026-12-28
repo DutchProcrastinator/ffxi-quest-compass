@@ -1,0 +1,32 @@
+{
+  "name": "Rycharde the Chef",
+  "label": "Other areas quest",
+  "order": 14000,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 0
+  },
+  "completed": {
+    "log": 176,
+    "bit": 0
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Mhaura",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Mhaura",
+      "text": "",
+      "zone": 249
+    }
+  ]
+}

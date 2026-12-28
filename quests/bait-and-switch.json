@@ -1,0 +1,32 @@
+{
+  "name": "Bait and Switch",
+  "label": "Bastok quest",
+  "order": 11083,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 83
+  },
+  "completed": {
+    "log": 152,
+    "bit": 83
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Metalworks",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Metalworks",
+      "text": "",
+      "zone": 237
+    }
+  ]
+}

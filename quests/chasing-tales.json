@@ -1,0 +1,34 @@
+{
+  "name": "Chasing Tales",
+  "label": "Windurst quest",
+  "order": 12015,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 13
+  },
+  "completed": {
+    "log": 160,
+    "bit": 13
+  },
+  "requires": [
+    "early-bird-catches-the-bookworm"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Windurst Waters",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Windurst Waters",
+      "text": "",
+      "zone": 238
+    }
+  ]
+}

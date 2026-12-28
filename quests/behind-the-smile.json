@@ -1,0 +1,34 @@
+{
+  "name": "Behind the Smile",
+  "label": "Other areas quest",
+  "order": 14044,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 77
+  },
+  "completed": {
+    "log": 176,
+    "bit": 77
+  },
+  "requires": [
+    "its-raining-mannequins"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Tavnazian Safehold",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Tavnazian Safehold",
+      "text": "",
+      "zone": 26
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Too Many Chefs",
+  "label": "Bastok quest",
+  "order": 11086,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 86
+  },
+  "completed": {
+    "log": 152,
+    "bit": 86
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Metalworks",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Metalworks",
+      "text": "",
+      "zone": 237
+    }
+  ]
+}

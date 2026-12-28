@@ -1,0 +1,34 @@
+{
+  "name": "Blade of Evil",
+  "label": "Bastok quest",
+  "order": 11059,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 59
+  },
+  "completed": {
+    "log": 152,
+    "bit": 59
+  },
+  "requires": [
+    "dark-puppet"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Beadeaux",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Beadeaux",
+      "text": "",
+      "zone": 147
+    }
+  ]
+}

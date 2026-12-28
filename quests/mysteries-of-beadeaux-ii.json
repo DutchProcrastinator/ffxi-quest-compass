@@ -1,0 +1,32 @@
+{
+  "name": "Mysteries of Beadeaux II",
+  "label": "Jeuno quest",
+  "order": 13032,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 32
+  },
+  "completed": {
+    "log": 168,
+    "bit": 32
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Lower Jeuno",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Lower Jeuno",
+      "text": "",
+      "zone": 245
+    }
+  ]
+}

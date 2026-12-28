@@ -1,0 +1,34 @@
+{
+  "name": "Shadows of the Departed",
+  "label": "Jeuno quest",
+  "order": 13085,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 88
+  },
+  "completed": {
+    "log": 168,
+    "bit": 88
+  },
+  "requires": [
+    "storms-of-fate"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ru'Lude Gardens",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ru'Lude Gardens",
+      "text": "",
+      "zone": 243
+    }
+  ]
+}

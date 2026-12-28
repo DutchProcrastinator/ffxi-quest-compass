@@ -1,0 +1,34 @@
+{
+  "name": "Mixed Signals",
+  "label": "Jeuno quest",
+  "order": 13084,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 87
+  },
+  "completed": {
+    "log": 168,
+    "bit": 87
+  },
+  "requires": [
+    "regaining-trust"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Upper Jeuno",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Upper Jeuno",
+      "text": "",
+      "zone": 244
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Better the Demon You Know",
+  "label": "Other areas quest",
+  "order": 14060,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 105
+  },
+  "completed": {
+    "log": 176,
+    "bit": 105
+  },
+  "requires": [
+    "for-the-birds"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Oldton Movalpolos",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Oldton Movalpolos",
+      "text": "",
+      "zone": 11
+    }
+  ]
+}

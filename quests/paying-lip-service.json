@@ -1,0 +1,32 @@
+{
+  "name": "Paying Lip Service",
+  "label": "Windurst quest",
+  "order": 12053,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 60
+  },
+  "completed": {
+    "log": 160,
+    "bit": 60
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Windurst Woods",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Windurst Woods",
+      "text": "",
+      "zone": 241
+    }
+  ]
+}

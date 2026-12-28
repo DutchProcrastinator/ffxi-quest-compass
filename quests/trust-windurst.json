@@ -1,0 +1,32 @@
+{
+  "name": "Trust: Windurst",
+  "label": "Windurst quest",
+  "order": 12089,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 96
+  },
+  "completed": {
+    "log": 160,
+    "bit": 96
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Windurst Woods",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Windurst Woods",
+      "text": "",
+      "zone": 241
+    }
+  ]
+}

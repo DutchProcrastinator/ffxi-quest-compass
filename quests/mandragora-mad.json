@@ -1,0 +1,33 @@
+{
+  "name": "Mandragora-Mad",
+  "label": "Windurst quest",
+  "page": "Mandragora-Mad",
+  "order": 12036,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 34
+  },
+  "completed": {
+    "log": 160,
+    "bit": 34
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Windurst Walls",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Windurst Walls",
+      "text": "",
+      "zone": 239
+    }
+  ]
+}

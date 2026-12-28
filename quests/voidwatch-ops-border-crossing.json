@@ -1,0 +1,32 @@
+{
+  "name": "Voidwatch Ops: Border Crossing",
+  "label": "Outlands quest",
+  "order": 15014,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 100
+  },
+  "completed": {
+    "log": 184,
+    "bit": 100
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Norg",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Norg",
+      "text": "",
+      "zone": 252
+    }
+  ]
+}

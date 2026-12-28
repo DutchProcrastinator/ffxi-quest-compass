@@ -1,0 +1,33 @@
+{
+  "name": "Unlocking a Myth (Ranger)",
+  "label": "Jeuno quest",
+  "page": "Unlocking a Myth",
+  "order": 13109,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 112
+  },
+  "completed": {
+    "log": 168,
+    "bit": 112
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Lower Jeuno",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Lower Jeuno",
+      "text": "",
+      "zone": 245
+    }
+  ]
+}

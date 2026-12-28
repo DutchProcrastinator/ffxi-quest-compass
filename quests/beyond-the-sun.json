@@ -1,0 +1,34 @@
+{
+  "name": "Beyond the Sun",
+  "label": "Jeuno quest",
+  "order": 13073,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 76
+  },
+  "completed": {
+    "log": 168,
+    "bit": 76
+  },
+  "requires": [
+    "shattering-stars"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ru'Lude Gardens",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ru'Lude Gardens",
+      "text": "",
+      "zone": 243
+    }
+  ]
+}

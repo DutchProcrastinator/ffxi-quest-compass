@@ -1,0 +1,33 @@
+{
+  "name": "Eco-Warrior",
+  "label": "Bastok quest",
+  "page": "Eco-Warrior (Bastok)",
+  "order": 11065,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 65
+  },
+  "completed": {
+    "log": 152,
+    "bit": 65
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Port Bastok",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Port Bastok",
+      "text": "",
+      "zone": 236
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Sin Hunting",
+  "label": "Windurst quest",
+  "order": 12065,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 72
+  },
+  "completed": {
+    "log": 160,
+    "bit": 72
+  },
+  "requires": [
+    "the-fanged-one"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Windurst Woods",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Windurst Woods",
+      "text": "",
+      "zone": 241
+    }
+  ]
+}

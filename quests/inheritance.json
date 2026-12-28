@@ -1,0 +1,33 @@
+{
+  "name": "Inheritance",
+  "label": "Bastok quest",
+  "page": "Inheritance",
+  "order": 11068,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 68
+  },
+  "completed": {
+    "log": 152,
+    "bit": 68
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Bastok Mines",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Bastok Mines",
+      "text": "",
+      "zone": 234
+    }
+  ]
+}

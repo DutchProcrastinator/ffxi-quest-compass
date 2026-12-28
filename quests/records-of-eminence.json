@@ -1,0 +1,32 @@
+{
+  "name": "Records of Eminence",
+  "label": "Other areas quest",
+  "page": "Records of Eminence (Quest)",
+  "order": 14065,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 110
+  },
+  "completed": {
+    "log": 176,
+    "bit": 110
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

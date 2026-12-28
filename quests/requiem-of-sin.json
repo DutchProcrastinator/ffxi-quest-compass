@@ -1,0 +1,34 @@
+{
+  "name": "Requiem of Sin",
+  "label": "Other areas quest",
+  "order": 14050,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 83
+  },
+  "completed": {
+    "log": 176,
+    "bit": 83
+  },
+  "requires": [
+    "tango-with-a-tracker"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Tavnazian Safehold",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Tavnazian Safehold",
+      "text": "",
+      "zone": 26
+    }
+  ]
+}

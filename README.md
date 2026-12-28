@@ -2,7 +2,7 @@
 
 A live quest guide for Final Fantasy XI on Linux, in a window you can dock beside the game. It follows your character: it shows what to do next, where that is on the map, how to walk there, and which ways there are to travel to another zone.
 
-**Status: early.** It knows all 54 Wings of the Goddess missions, the Crystal War quests they need for a player of Bastok, the Rise of the Zilart, Chains of Promathia, Treasures of Aht Urhgan, Rhapsodies of Vana'diel and Seekers of Adoulin missions, the Aht Urhgan, Adoulin and Abyssea quests (many of these only with BG Wiki's words, not yet our own steps), and the teleporters and zone lines of the whole world. The window, the map positions and the add-on were tested without the game; nothing is checked in-game yet.
+**Status: early.** It lists the missions and quests of the original game and its expansions and add-ons that BG Wiki has and the server emulator numbers; most of them only with BG Wiki's words, not yet our own steps, and the newest ones without a place on the map. It knows the teleporters and zone lines of the whole world. The window, the map positions and the add-on were tested without the game; nothing is checked in-game yet.
 
 ![The window when wide: quest steps, the walking route on the map, and the ways to the next zone](docs/screenshots/travel.png)
 
@@ -16,7 +16,7 @@ The screenshots show the demo. The maps in them are Final Fantasy XI's, © Squar
 - Shows your position and direction on the zone's map. It uses your own game's maps, including XIPivot overlays such as Remapster.
 - Ticks off quest steps by itself, from your key items, inventory, quest and mission log and finished cutscenes. You can also tick a step by hand, and undo ticks one step at a time, also the app's own.
 - Click a step to read it ahead or look back, with its place and the way there; your progress stays as it is. Continue from here goes on from that step, back or ahead.
-- Follows the story in order: missions and Bastok's quests, each when the game allows it. When one is finished it moves on to the next. You can also choose one yourself.
+- Follows the story in order: missions and the quests they need, each when the game allows it, then the other quests. When one is finished it moves on to the next. You can also choose one yourself.
 - Draws a route to the next target. When it is in another zone, it lists the fastest ways there, with time, cost and every step. A free or cheaper teleport goes first when it is only a little slower, such as a home point inside the city you are in.
 - Shows Vana'diel's time in the sidebar, also while the game is not running. Click it for the day and its element, the date, the moon, the coming days, the next full and new moon, and the time until midnight in Japan and the conquest tally. All of it is calculated from your computer's clock.
 - Has a bar at the bottom with Vana'diel's time, day and moon, your jobs, gil, progress in the expansion you are looking at, EXP to the next level (below level 99) and used inventory slots. It takes two lines in a narrow window.
@@ -90,8 +90,8 @@ The add-on writes `position.json` (up to 5 times a second, only on changes) and 
 - Travel times are estimates. Walks between known places are measured along walkable ground in every zone; from where you stand only in the 21 zones with a quest spot, in the others that part is guessed from the straight line. The app knows zone lines, but not the drops or missions you need for a zone.
 - Known teleporters: home points, survival guides, teleport spells, Warp, Cavernous Maws, Campaign Arbiters, outposts, waypoints, warp runes, Unity, Runic Portals, airships and boats. Not Abyssea, Escha, Voidwatch or teleport earrings.
 - In zones with more than one map, the app shows the map of the floor you are on, read from the ground in your own game files. Checked against the maps, not yet in the game. You can still look at another map; the app goes back to yours when you change floors. Teleporters and exits there are named with their map, like "H-8 (map 3)". For about one in ten the map is not known, and those are not marked.
-- Only Bastok's quests are included, not those of San d'Oria and Windurst.
 - Gil, EXP and inventory in the bottom bar were not checked in the game. Gil and inventory can be 10 seconds old. EXP is missing until the game has sent it, at the latest expected after a zone change. It does not show limit, capacity or master level points.
+- Of The Voracious Resurgence the app can't tell which mission you are on or finished: choose it yourself. It can't see that you finished one of the three add-ons' stories either.
 - Vana'diel time and the waits for a new game day are calculated from the computer's clock. The add-on does not read the game's clock yet, so this has not been compared in the game.
 - If the add-on starts while you are logged in, the quest log is known after the next zone change.
 - Finished cutscenes are only seen while the add-on runs. Tick such a step by hand if needed.

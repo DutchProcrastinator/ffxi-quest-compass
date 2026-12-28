@@ -1,0 +1,33 @@
+{
+  "name": "Unlocking a Myth (Bard)",
+  "label": "Jeuno quest",
+  "page": "Unlocking a Myth",
+  "order": 13108,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 111
+  },
+  "completed": {
+    "log": 168,
+    "bit": 111
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Lower Jeuno",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Lower Jeuno",
+      "text": "",
+      "zone": 245
+    }
+  ]
+}

@@ -141,7 +141,7 @@ LOCAL = {
     "life-on-the-frontier": (7, ["0-5", "6"]),
 }
 ICONS = {"zone map", "ki", "itemicon", "icon", "verification", "sound", "magic", "ja", "hp", "detonation", "fragmentation", "lightsc",      # pictures, and notes to the wiki's writers
-         "gdrop", "cdrop", "vdrop", "urdrop", "keyitem", "promathia", "physical", "rdrop", "clear", "udrop", "aug", "ex", "disambiguation", "question", "reflist", "pagename", "int:show", "int:hide",
+         "gdrop", "cdrop", "vdrop", "urdrop", "keyitem", "key item", "promathia", "vcdrop", "rare", "yellow!", "physical", "rdrop", "clear", "udrop", "aug", "ex", "disambiguation", "question", "reflist", "pagename", "int:show", "int:hide",
          "fire", "ice", "wind", "earth", "lightning", "thunder", "water", "light", "dark"}
 SKIP = re.compile(r"plot details", re.I)     # sections that tell the story
 
@@ -191,6 +191,10 @@ def wiki_clean(text):
             return named.get("alt") or named.get("text") or (plain[0] if plain else "")
         if name in ("color", "imgpop"):
             return plain[1 if name == "color" else 0]
+        if name == "math" and plain == ["ge"]:
+            return "≥"
+        if name.startswith("#replace:"):     # another page's box with words swapped
+            return ""
         if name == "h:text":        # text with more in a tooltip
             return plain[-1]
         if name == "!":
@@ -228,29 +232,39 @@ def drop_tables(body, unwrap):
 
 def first_heading(source):
     """Where the page's own text starts: at its first heading, or without one after the box at the top."""
-    found = re.search(r"^==", source, re.M) or re.search(r"^=", source, re.M) or re.search(r"^\}\}[ \t]*$", source, re.M)
-    return found.end() if found and found[0].startswith("}") else found.start() if found else 0
+    found = re.search(r"^==", source, re.M) or re.search(r"^=", source, re.M)
+    if found:
+        return found.start()
+    depth = 0
+    box = re.search(r"\{\{(?:Quest|Mission) Header", source)
+    for brace in re.finditer(r"\{\{|\}\}", source[box.start():] if box else ""):
+        depth += 1 if brace[0] == "{{" else -1
+        if not depth:
+            return box.start() + brace.end()
+    return 0
 
 
 def wiki_lines(given, unwrap=False, battles=False):
     """([(depth, words)], what was left out) of a page's source text, like lines(). The boxes at the top are not part of it."""
-    source = re.sub(r"<!--.*?-->|<gallery.*?</gallery>", "", given, flags=re.S)
+    source = re.sub(r"<!--.*?-->|<gallery.*?</gallery>", "", given, flags=re.S | re.I)
     # The words of a section that other pages show too, and the tables that only lay those out.
     source = re.sub(r"\{\{#ifeq:\{\{\{transcludesection\|(\w+)\}\}\}\|\1\|(.*?)\}\}(?=\s*</onlyinclude>)", r"\2", source, flags=re.S)
+    if battles:     # else a table or list right after one of these tags is not seen
+        source = re.sub(r"</?onlyinclude>", "", source)
     source = source.replace("{{!}}", "|")     # how a page writes "|" inside a template, mostly for tables
     body, tables = drop_tables(source[first_heading(source):], unwrap)
     out, skipped, left_out = [], 0, ["tables"] if tables or "{{:" in body else []
     if re.search(r"\[\[(?:File|Image):", body, re.I) or "<gallery" in given:
         left_out.append("pictures")
     body = re.sub(r"\[\[(?:File|Image):(?:[^\[\]]|\[\[[^\[\]]*\]\])*\]\]", "", body, flags=re.I)       # captions have links of their own
-    # Battles described in a template over several lines: keep its words as lines.
+    # Battles and recipes described in templates over several lines: keep its words as lines.
     def fight(match):
-        text = re.sub(r"^\|[^=\n]*Battle Row\s*=[ \t]*$|^\{\{[^|{}\n]*Battle (?:Table|Row)[ \t]*$|^\}\}[ \t]*$", "", match[0], flags=re.M)
+        text = re.sub(r"^\|[^=\n]*(?:Battle Row|Synth Template)\s*=[ \t]*$|^\{\{[^|{}\n]*(?:Battle (?:Table|Row)|Synth(?: Table)?)[ \t]*$|^\}\}[ \t]*$", "", match[0], flags=re.M)
         text = re.sub(r"^\|[^=\n]+=[ \t]*$\n?", "", text, flags=re.M)      # empty fields
         text = re.sub(r"^\|([^=\n]+)=[ \t]*(?=\*)", "\\1:\n", text, flags=re.M)     # a list starts on its own line
         return re.sub(r"^\|([^=\n]+)=[ \t]*", r"\1: ", text, flags=re.M)
     if battles:
-        body = re.sub(r"^\{\{[^|{}\n]*Battle Table\b.*?(?=^=|\Z)", fight, body, flags=re.S | re.M)
+        body = re.sub(r"^\{\{[^|{}\n]*(?:Battle|Synth) Table\b.*?(?=^=|\Z)", fight, body, flags=re.S | re.M)
     # Maps drawn with templates over several lines: nothing in them is text.
     while (new := re.sub(r"\{\{Map(?: Overlay)?\s*\n\|[^{}]*\}\}", "", body)) != body:
         body, left_out = new, [*left_out, "maps"] if "maps" not in left_out else left_out

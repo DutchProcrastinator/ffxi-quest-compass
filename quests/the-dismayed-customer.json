@@ -1,0 +1,34 @@
+{
+  "name": "The Dismayed Customer",
+  "label": "San d'Oria quest",
+  "order": 10007,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 6
+  },
+  "completed": {
+    "log": 144,
+    "bit": 6
+  },
+  "requires": [
+    "a-taste-for-meat"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Port San d'Oria",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Port San d'Oria",
+      "text": "",
+      "zone": 232
+    }
+  ]
+}

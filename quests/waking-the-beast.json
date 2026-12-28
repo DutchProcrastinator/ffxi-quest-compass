@@ -1,0 +1,32 @@
+{
+  "name": "Waking the Beast",
+  "label": "Other areas quest",
+  "order": 14028,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 32
+  },
+  "completed": {
+    "log": 176,
+    "bit": 32
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to La Theine Plateau",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to La Theine Plateau",
+      "text": "",
+      "zone": 102
+    }
+  ]
+}

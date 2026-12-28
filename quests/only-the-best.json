@@ -1,0 +1,32 @@
+{
+  "name": "Only the Best",
+  "label": "Other areas quest",
+  "order": 14014,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 18
+  },
+  "completed": {
+    "log": 176,
+    "bit": 18
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Selbina",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Selbina",
+      "text": "",
+      "zone": 248
+    }
+  ]
+}

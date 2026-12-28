@@ -1,0 +1,34 @@
+{
+  "name": "Unending Chase",
+  "label": "Other areas quest",
+  "order": 14002,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 2
+  },
+  "completed": {
+    "log": 176,
+    "bit": 2
+  },
+  "requires": [
+    "way-of-the-cook"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Mhaura",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Mhaura",
+      "text": "",
+      "zone": 249
+    }
+  ]
+}

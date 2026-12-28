@@ -48,13 +48,35 @@ QUEST_LOGS = {
     # 144 and 208 are not checked: they follow Aht Urhgan (128, 192) and Crystal War (136, 200) by 8 per log.
     "abyssea": ("ABYSSEA", 5000, 224, 232, "Abyssea quest"),
     "crystalwar": ("CRYSTAL_WAR", 7000, 136, 200, "Crystal War quest"),
+    "sandoria-quests": ("SANDORIA", 10000, 80, 144, "San d'Oria quest"),
+    "bastok-quests": ("BASTOK", 11000, 88, 152, "Bastok quest"),
+    "windurst-quests": ("WINDURST", 12000, 96, 160, "Windurst quest"),
+    "jeuno": ("JEUNO", 13000, 104, 168, "Jeuno quest"),
+    "other": ("OTHER_AREAS", 14000, 112, 176, "Other areas quest"),
+    "outlands": ("OUTLANDS", 15000, 120, 184, "Outlands quest"),
 }
 # These are found by their pages' {{Quest Header}}: the wiki's lists are incomplete.
-BY_PAGE = ("crystalwar",)
+BY_PAGE = ("crystalwar", "sandoria-quests", "bastok-quests", "windurst-quests", "jeuno", "other", "outlands")
 # Where the current quests of a log were read from before: stubs made then are moved.
 OLD_LOGS = {"abyssea": 144}
+# The nation or town a page's title can end with, per log.
+PLACES = {"SANDORIA": "San d'Oria", "BASTOK": "Bastok", "WINDURST": "Windurst", "JEUNO": "Jeuno", "OUTLANDS": "Kazham"}
+JOBS = ("Warrior", "Monk", "White Mage", "Black Mage", "Red Mage", "Thief", "Paladin", "Dark Knight", "Beastmaster", "Bard",
+        "Ranger", "Samurai", "Ninja", "Dragoon", "Summoner", "Blue Mage", "Corsair", "Puppetmaster", "Dancer", "Scholar")
 # (server's quest log, its name there): the wiki's page, where the two names differ.
 ALIASES = {
+    ("SANDORIA", "THE_RIVALRY"): "The Rivalry/The Competition",
+    ("SANDORIA", "THE_COMPETITION"): "The Rivalry/The Competition",
+    ("SANDORIA", "A_DISCERNING_EYE"): "A Discerning Eye (San d'Oria)",
+    ("BASTOK", "A_DISCERNING_EYE"): "A Discerning Eye (Bastok)",
+    ("WINDURST", "A_DISCERNING_EYE"): "A Discerning Eye (Windurst)",
+    ("OUTLANDS", "A_DISCERNING_EYE"): "A Discerning Eye (Kazham)",
+    ("BASTOK", "SYNERGUSTIC_PURSUITS"): "Synergistic Pursuits",
+    ("WINDURST", "CURSES_FOILED_AGAIN_1"): "Curses, Foiled Again!",
+    ("WINDURST", "CURSES_FOILED_AGAIN_2"): "Curses, Foiled...Again!?",
+    **{("JEUNO", f"UNLOCKING_A_MYTH_{job.upper().replace(' ', '_')}"): "Unlocking a Myth" for job in JOBS},      # one page for all jobs
+    ("OTHER_AREAS", "THE_MOOGLE_PICNIC"): "The Moogle's Picnic!",
+    ("OUTLANDS", "TWENTY_IN_PIRATE_YEARS"): "20 in Pirate Years",
     ("CRYSTAL_WAR", "MESSAGE_ON_THE_WINDS"): "Message on the Wind",
     ("CRYSTAL_WAR", "HER_MEMORIES_THE_GRAVE_RESOLVE"): "Her Memories: Grave Resolve",
     ("CRYSTAL_WAR", "VOIDWALKER_OP_126"): "VW Op. 126: Qufim Incursion",
@@ -277,17 +299,23 @@ class Import:
                       if not m[1].startswith("Category") and key(m[1]) not in have}
         return sorted(found)
 
-    def headed(self):
-        """{name without spaces: title} of the quest pages. A title like "X (Quest)" also counts as "X"."""
+    def headed(self, log):
+        """{name without spaces: title} of the quest pages. A title like "X (Quest)" also counts as "X";
+        of "X (Bastok)" and "X (Windurst)" the one of this log."""
         titles = [title for title, text in ((p["title"], p["wikitext"]) for p in pages(FOLDER))
                   if re.search(r"\{\{\s*Quest Header", text) and not title.startswith(("Category:", "Template:", "User", "BGWiki"))]
-        out = {key(re.sub(r" \([^)]*\)$", "", t)).replace("_", ""): t for t in sorted(titles)}
-        return out | {key(t).replace("_", ""): t for t in titles}
+        short = {}
+        for title in sorted(titles):
+            short.setdefault(key(re.sub(r" \([^)]*\)$", "", title)).replace("_", ""), []).append(title)
+        # Of several "X (...)" none is taken for plain "X", but the one of this log comes before a page plainly "X".
+        own = {name: t for name, found in short.items() for t in found if t.endswith(f"({PLACES.get(log)})")}
+        out = {name: found[0] for name, found in short.items() if len(found) == 1}
+        return out | {key(t).replace("_", ""): t for t in titles} | own
 
     def matched(self, series):
         """[(name, page, bit)] of the server's quests of a log that have a page."""
         log = QUEST_LOGS[series][0]
-        found, rows = self.headed(), []
+        found, rows = self.headed(log), []
         for bit, server_name in sorted(self.server.numbers("scripts/globals/quests.lua", f"xi.questLog.{log}").items()):
             alias = ALIASES.get((log, server_name))
             title = alias if alias and self.page(alias) else found.get(server_name.replace("_", ""))
@@ -295,7 +323,12 @@ class Import:
                 self.notes.append(f"{series}: no wiki page for {server_name} ({bit})")
                 continue
             short = re.sub(r" \([^)]*\)$", "", title)
-            rows.append((short if key(short) == key(server_name) else title, title, bit))
+            name = short if key(short) == key(server_name) else title
+            if job := next((j for j in JOBS if server_name == f"UNLOCKING_A_MYTH_{j.upper().replace(' ', '_')}"), None):
+                name = f"Unlocking a Myth ({job})"
+            elif title == "The Rivalry/The Competition":
+                name = server_name.replace("_", " ").title()
+            rows.append((name, title, bit))
         return rows
 
     def listed_rows(self, series):

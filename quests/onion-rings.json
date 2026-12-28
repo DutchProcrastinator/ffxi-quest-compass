@@ -1,0 +1,34 @@
+{
+  "name": "Onion Rings",
+  "label": "Windurst quest",
+  "order": 12044,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 42
+  },
+  "completed": {
+    "log": 160,
+    "bit": 42
+  },
+  "requires": [
+    "inspectors-gadget"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Port Windurst",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Port Windurst",
+      "text": "",
+      "zone": 240
+    }
+  ]
+}

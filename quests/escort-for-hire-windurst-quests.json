@@ -1,0 +1,33 @@
+{
+  "name": "Escort for Hire",
+  "label": "Windurst quest",
+  "page": "Escort for Hire (Windurst)",
+  "order": 12081,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 88
+  },
+  "completed": {
+    "log": 160,
+    "bit": 88
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Port Windurst",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Port Windurst",
+      "text": "",
+      "zone": 240
+    }
+  ]
+}

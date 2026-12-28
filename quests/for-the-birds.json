@@ -1,0 +1,34 @@
+{
+  "name": "For the Birds",
+  "label": "Other areas quest",
+  "order": 14059,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 104
+  },
+  "completed": {
+    "log": 176,
+    "bit": 104
+  },
+  "requires": [
+    "missionary-moblin"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Oldton Movalpolos",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Oldton Movalpolos",
+      "text": "",
+      "zone": 11
+    }
+  ]
+}

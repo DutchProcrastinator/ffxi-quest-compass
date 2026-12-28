@@ -1,0 +1,33 @@
+{
+  "name": "Gourmet",
+  "label": "Bastok quest",
+  "page": "Gourmet",
+  "order": 11012,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 12
+  },
+  "completed": {
+    "log": 152,
+    "bit": 12
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Bastok Markets",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Bastok Markets",
+      "text": "",
+      "zone": 235
+    }
+  ]
+}

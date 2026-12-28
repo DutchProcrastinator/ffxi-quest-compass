@@ -1,0 +1,32 @@
+{
+  "name": "The Potential Within",
+  "label": "Outlands quest",
+  "order": 15036,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 146
+  },
+  "completed": {
+    "log": 184,
+    "bit": 146
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Norg",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Norg",
+      "text": "",
+      "zone": 252
+    }
+  ]
+}

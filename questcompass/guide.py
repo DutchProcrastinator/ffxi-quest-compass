@@ -154,7 +154,7 @@ NATIONS = {"sandoria": 0, "bastok": 1, "windurst": 2}     # as the game numbers 
 NIBBLES = {"acp": 0, "amk": 4, "asa": 8}    # where their four bits start
 
 # The expansions in the sidebar, in order of release: id, name, short name, and the series and quest logs that belong to it.
-EXPANSIONS = [("original", "Final Fantasy XI", "FFXI", ("sandoria", "bastok", "windurst")),
+EXPANSIONS = [("original", "Final Fantasy XI", "FFXI", ("sandoria", "bastok", "windurst", 80, 88, 96, 104, 112, 120)),
               ("zilart", "Rise of the Zilart", "RoZ", ("zilart",)),
               ("cop", "Chains of Promathia", "CoP", ("cop",)),
               ("toau", "Treasures of Aht Urhgan", "ToAU", ("toau", 128)),

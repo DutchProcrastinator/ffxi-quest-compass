@@ -1,0 +1,32 @@
+{
+  "name": "An Affable Adamantking?",
+  "label": "Other areas quest",
+  "order": 14062,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 107
+  },
+  "completed": {
+    "log": 176,
+    "bit": 107
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Qulun Dome",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Qulun Dome",
+      "text": "",
+      "zone": 148
+    }
+  ]
+}

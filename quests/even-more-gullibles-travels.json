@@ -1,0 +1,34 @@
+{
+  "name": "Even More Gullible's Travels",
+  "label": "Outlands quest",
+  "order": 15007,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 9
+  },
+  "completed": {
+    "log": 184,
+    "bit": 9
+  },
+  "requires": [
+    "gullibles-travels"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Kazham",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Kazham",
+      "text": "",
+      "zone": 250
+    }
+  ]
+}

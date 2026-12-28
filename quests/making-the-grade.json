@@ -1,0 +1,34 @@
+{
+  "name": "Making the Grade",
+  "label": "Windurst quest",
+  "order": 12005,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 4
+  },
+  "completed": {
+    "log": 160,
+    "bit": 4
+  },
+  "requires": [
+    "teachers-pet"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Windurst Waters",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Windurst Waters",
+      "text": "",
+      "zone": 238
+    }
+  ]
+}

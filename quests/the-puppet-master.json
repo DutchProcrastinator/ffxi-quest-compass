@@ -1,0 +1,34 @@
+{
+  "name": "The Puppet Master",
+  "label": "Windurst quest",
+  "order": 12074,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 81
+  },
+  "completed": {
+    "log": 160,
+    "bit": 81
+  },
+  "requires": [
+    "i-can-hear-a-rainbow"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Windurst Walls",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Windurst Walls",
+      "text": "",
+      "zone": 239
+    }
+  ]
+}

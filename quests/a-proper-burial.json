@@ -1,0 +1,32 @@
+{
+  "name": "A Proper Burial",
+  "label": "Bastok quest",
+  "order": 11087,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 87
+  },
+  "completed": {
+    "log": 152,
+    "bit": 87
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Bastok Markets",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Bastok Markets",
+      "text": "",
+      "zone": 235
+    }
+  ]
+}

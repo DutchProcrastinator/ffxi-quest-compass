@@ -1,0 +1,32 @@
+{
+  "name": "The Old Lady",
+  "label": "Other areas quest",
+  "order": 14010,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 10
+  },
+  "completed": {
+    "log": 176,
+    "bit": 10
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Mhaura",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Mhaura",
+      "text": "",
+      "zone": 249
+    }
+  ]
+}

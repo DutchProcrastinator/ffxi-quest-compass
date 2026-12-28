@@ -1,0 +1,31 @@
+{
+  "name": "Babban Ny Mheillea",
+  "label": "Windurst quest",
+  "order": 12088,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 95
+  },
+  "completed": {
+    "log": 160,
+    "bit": 95
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

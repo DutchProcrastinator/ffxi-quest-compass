@@ -1,0 +1,35 @@
+{
+  "name": "Wild Card",
+  "label": "Windurst quest",
+  "page": "Wild Card (Quest)",
+  "order": 12070,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 77
+  },
+  "completed": {
+    "log": 160,
+    "bit": 77
+  },
+  "requires": [
+    "crying-over-onions"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Windurst Waters",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Windurst Waters",
+      "text": "",
+      "zone": 238
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "A Moral Manifest?",
+  "label": "Other areas quest",
+  "order": 14063,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 108
+  },
+  "completed": {
+    "log": 176,
+    "bit": 108
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Altar Room",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Altar Room",
+      "text": "",
+      "zone": 152
+    }
+  ]
+}

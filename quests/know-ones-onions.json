@@ -1,0 +1,34 @@
+{
+  "name": "Know One's Onions",
+  "label": "Windurst quest",
+  "order": 12042,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 40
+  },
+  "completed": {
+    "log": 160,
+    "bit": 40
+  },
+  "requires": [
+    "truth-justice-and-the-onion-way"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Port Windurst",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Port Windurst",
+      "text": "",
+      "zone": 240
+    }
+  ]
+}

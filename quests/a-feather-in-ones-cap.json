@@ -1,0 +1,34 @@
+{
+  "name": "A Feather in One's Cap",
+  "label": "Windurst quest",
+  "order": 12001,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 1
+  },
+  "completed": {
+    "log": 160,
+    "bit": 1
+  },
+  "requires": [
+    "hat-in-hand"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Windurst Waters",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Windurst Waters",
+      "text": "",
+      "zone": 238
+    }
+  ]
+}

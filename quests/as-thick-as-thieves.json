@@ -1,0 +1,34 @@
+{
+  "name": "As Thick as Thieves",
+  "label": "Windurst quest",
+  "order": 12063,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 70
+  },
+  "completed": {
+    "log": 160,
+    "bit": 70
+  },
+  "requires": [
+    "the-tenshodo-showdown"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Windurst Woods",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Windurst Woods",
+      "text": "",
+      "zone": 241
+    }
+  ]
+}
