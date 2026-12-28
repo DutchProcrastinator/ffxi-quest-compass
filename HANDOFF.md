@@ -10,6 +10,8 @@ Written 2026-12-28.
 
 **Next step:** wait for the owner before adding another expansion. To add one: `tools/import_wiki.py`, then `tools/build_wiki.py` and `tools/build_roads.py` for zones with new spots. The LandSandBoat checkout was in `/tmp/qc-soa.zla5/server`; navigation meshes in `~/.local/share/xi-navmeshes`.
 
+**Installed copy:** the owner runs the app from `~/.local/opt/quest-compass`, a release package, not this folder. A push does not change it: after a change they should see, build with `tools/build_release.sh FOLDER`, unpack over it (keep the old one aside) and ask them to restart the app.
+
 ## Completed
 - Task 29, first part: stubs for the other 36 Rhapsodies missions, all Seekers of Adoulin missions and Adoulin quests (`docs/notes.md`, "Stubs"). Seekers of Adoulin is in the sidebar.
 
