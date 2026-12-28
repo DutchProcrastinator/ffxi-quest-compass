@@ -49,6 +49,64 @@ def vana_time(now):
     return f"{minute // 60:02d}:{minute % 60:02d}"
 
 
+# Vana'diel's eight days, each with its element.
+WEEK = [("Firesday", "fire"), ("Earthsday", "earth"), ("Watersday", "water"), ("Windsday", "wind"),
+        ("Iceday", "ice"), ("Lightningday", "lightning"), ("Lightsday", "light"), ("Darksday", "dark")]
+VANA_YEARS = 886            # the year at DAY_ZERO; a year has 12 months of 30 days
+TALLY = 3 * 86400           # the conquest tally starts Monday 00:00 in Japan; DAY_ZERO is a Tuesday, so six days after it
+
+
+def moon(day):
+    """(name, percent) of the moon on a Vana'diel day, counted from year 0. A cycle takes 84 days."""
+    at = (day + 26) % 84        # 0 is full, 42 is new
+    percent = round(100 * abs(at - 42) / 42)
+    if at < 42:
+        names = ((95, "Full Moon"), (62, "Waning Gibbous"), (43, "Last Quarter"), (11, "Waning Crescent"), (0, "New Moon"))
+    else:
+        names = ((90, "Full Moon"), (57, "Waxing Gibbous"), (40, "First Quarter"), (7, "Waxing Crescent"), (0, "New Moon"))
+    return next(name for least, name in names if percent >= least), percent
+
+
+def span(seconds):
+    """A countdown: "3 d 4 h", "2 h 5 min" or "12 min"."""
+    minutes = math.ceil(seconds / 60)
+    if minutes >= 1440:
+        return f"{minutes // 1440} d {minutes % 1440 // 60} h"
+    return f"{minutes // 60} h {minutes % 60} min" if minutes >= 60 else f"{minutes} min"
+
+
+def when(at):
+    """The player's own day and time."""
+    return time.strftime("%a %H:%M", time.localtime(at))
+
+
+def timers(now):
+    """What the window behind the clock shows: Vana'diel's day and moon, what is coming, and the real resets."""
+    length = DAYS["game"][1]
+    day = int((now - DAY_ZERO) // length) + VANA_YEARS * 360
+    left = length - day_part("game", now)
+
+    def ahead(number):
+        """The day that starts number days from now."""
+        name, element = WEEK[(day + number) % 8]
+        start = now + left + (number - 1) * length
+        phase, percent = moon(day + number)
+        return {"name": name, "element": element, "moon": f"{phase} {percent}%", "in": span(start - now), "at": when(start)}
+
+    def next_moon(at):
+        number = (at - day - 26) % 84 or 84
+        return ahead(number) | {"name": "Full Moon" if at == 0 else "New Moon"}
+
+    name, element = WEEK[day % 8]
+    phase, percent = moon(day)
+    resets = [("Midnight in Japan", DAYS["earth"][1] - day_part("earth", now)),
+              ("Conquest tally", 7 * 86400 - (now - DAY_ZERO - TALLY - 3 * 86400) % (7 * 86400))]
+    return {"day": name, "element": element, "date": f"{day // 360}-{day % 360 // 30 + 1:02d}-{day % 30 + 1:02d}",
+            "moon": phase, "percent": percent, "days": [ahead(n) for n in range(1, 9)],
+            "moons": [next_moon(0), next_moon(42)],
+            "resets": [{"name": n, "in": span(s), "at": when(now + s)} for n, s in resets]}
+
+
 def duration(seconds):
     minutes = max(1, round(seconds / 60))
     return f"{minutes // 60} h {minutes % 60} min" if minutes >= 60 else f"{minutes} min"
@@ -394,6 +452,15 @@ class Guide:
         # The steps before it may only be proven by this one, so they stay ticked by hand.
         return last, sorted({*undone, last} if self._ticked(quest, last, progress, events) else undone)
 
+    def rewind(self, quest, progress, events, target, manual=0, undone=()):
+        """Go on from another step, back or ahead: the new (manual, undone)."""
+        if not 0 <= target < len(quest["steps"]) or self.completed(quest, progress):
+            return manual, list(undone)
+        back = target <= self.step(quest, progress, events, manual, undone)[0]
+        # What the game ticked from here on has to be taken back too, or it would prove the earlier steps again.
+        ticked = {i for i in range(target, len(quest["steps"])) if back and self._ticked(quest, i, progress, events)}
+        return target, sorted({i for i in undone if i >= target} | ticked)
+
     # Travel
 
     def map_of(self, zone, at, height):
@@ -635,20 +702,24 @@ class Guide:
 
     # Everything the window needs
 
-    def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None, destination=None, wording=None, undone=(), floor=None, now=None, times=None):
+    def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None, destination=None, wording=None, undone=(), floor=None, now=None, times=None, peek=None):
         """now: seconds since 1970, for the time until a new day; the clock when left out.
         floor: the map the player is on, None when not known. number: the map the player chose to look at.
         wording: "wiki" shows BG Wiki's words for the step where there are any; so does a step without text of its own.
         quest: id of the quest to show. None follows the story.
         destination: (zone, spot name, teleporter id or None) the player asked a route to, instead of the current step's.
-        times: when the start of each wait was seen, see time_waits."""
+        times: when the start of each wait was seen, see time_waits.
+        peek: index of a step the player wants to read, instead of the current one. Progress stays as it is."""
         now, times = time.time() if now is None else now, times or {}
         picked, quest = quest, self.by_id.get(quest) or self.current(progress)
         zone = position.get("zone", 0)
         maps = self.zones.get(zone, [])
         steps = quest["steps"]
         current, done = self.step(quest, progress, events, manual, undone)
-        step = steps[current] if current < len(steps) else {}
+        if destination or peek is None or peek == current or not 0 <= peek < len(steps):
+            peek = None
+        shown = current if peek is None else peek      # the step in view
+        step = steps[shown] if shown < len(steps) else {}
         if destination:
             label = self.destination_label(*destination)
             there = self.spot(*destination) if destination[1] else None
@@ -678,19 +749,22 @@ class Guide:
             "list": [{"id": q["id"], "name": f"{q['label']}: {q['name']}", "done": self.completed(q, progress),
                       "wait": self.waits_for(q, times, now)} for q in self.quests if self.expansion(q) == self.expansion(quest)],
             "expansions": self.expansions(quest, progress),
-            "clock": vana_time(now),
-            "wait": None if destination else self.wait(quest, current, times, now), "ahead": self.ahead(quest, current, progress),
+            "clock": vana_time(now), "timers": timers(now),
+            "wait": None if destination else self.wait(quest, shown, times, now), "peek": peek, "ahead": self.ahead(quest, current, progress),
             "needs": [self.by_id[r]["name"] for r in quest.get("requires", []) if not self.passed(self.by_id[r], progress)]
             if current == 0 and ("mission" in quest or not self.active(quest, progress.get("quests", {}))) else [],
             "quest": quest["name"], "about": quest["about"] + ("" if quest.get("checked", True) else " Not checked in the game yet."), "zone": zone, "zoneName": self.name(zone) if zone else "",
             "maps": len(maps), "map": chosen, "me": me, "cell": cell, "target": None, "route": [], "guess": False, "box": None, "travel": None,
             "current": current, "undo": current > 0 and not self.completed(quest, progress), "destination": label if destination else "",
             "steps": [{"title": s["title"], "note": s["note"], "wait": "" if "wait" not in s or self.dawned(quest, i, times, now) else s["wait"]["day"],
-                       "state": "done" if i in done else "now" if i == current else ""} for i, s in enumerate(steps)],
+                       "state": "done" if i in done else "now" if i == current else "", "read": i == peek} for i, s in enumerate(steps)],
             "bring": [{"name": b["name"], "count": progress.get("items", {}).get(str(b["item"]), 0)} for b in quest.get("bring", []) if current <= b["until"]],
             "claims": self.claims(zone, progress, marks or {}, destination, chosen),
             "logKnown": self.active(quest, progress.get("quests", {})) is not None, "quote": None, "noQuote": False,
         }
+        # Reading ahead: how long is left only counts once that step is reached.
+        if peek is not None and out["wait"] and not out["wait"].get("dawned"):
+            out["wait"]["text"] = ""
         # A stub without a place has nothing of its own to say: only BG Wiki's words are shown.
         if quest.get("stub"):
             out["steps"] = [s | {"note": ""} if s["note"] == "BG Wiki says what to do." else s for s in out["steps"]]
@@ -698,7 +772,7 @@ class Guide:
                 out["bare"] = True      # no list of one empty step
                 if current < len(steps):
                     return out | {"head": "", "text": "", "quote": self.quote(quest, current)}
-        if current == len(steps) and not destination:
+        if shown == len(steps) and not destination:
             done_words = self.quote(quest, 0) if quest.get("stub") else None       # still there to read
             return out | {"head": "Quest complete", "text": quest["finished"], "bring": [], "quote": done_words}
 
@@ -706,7 +780,7 @@ class Guide:
         own = words["text"]
         # A step nobody has written yet ("stub") has only the wiki's words.
         if (wording == "wiki" or not own) and not destination:
-            out["quote"] = self.quote(quest, current)
+            out["quote"] = self.quote(quest, shown)
             out["noQuote"] = not out["quote"]
             own = "" if out["quote"] else own
         out |= {"head": words["head"], "text": own}

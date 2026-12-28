@@ -53,6 +53,7 @@
 32. Show dangerous enemies on the map, those above your level or NM (asked by the owner). Not started, nothing decided.
 33. Click any step in a quest or mission to read it ahead, or go back a few steps (asked by the owner). Not started, nothing decided.
 34. Clicking the time shows more info, such as the day, moon phase and so on, like https://vana-portal.com/timers (asked by the owner). Not started, nothing decided.
+36. A bar at the bottom of the window with character stats (gil, level, progress). The time, day and moon phase can go there too, with other useful info (asked by the owner). Not started, nothing decided.
 
 ## Active Bugs / Blockers
 - None known.

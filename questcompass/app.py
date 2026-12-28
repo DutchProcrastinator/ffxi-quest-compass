@@ -76,6 +76,7 @@ class Window(Adw.ApplicationWindow):
         self.page, self.page_shown = "", None       # "ports", "tour", "settings" or "" for the main page, and what it showed last
         self.tour_key, self.tour_plan, self.tour_to = None, None, None      # what the plan was made for; (rows, lost); its next stop
         self.destination = None     # (zone, spot or teleporter) of a route the player asked for
+        self.peek = None            # index of a step the player is reading, not the current one
         self.left = None            # which progress file was there at the title screen: the character before
         self.ready = False
         self.saved, self.offline, self.looked = SavedMaps(SAVED), False, 0      # offline: the game's folder is not there
@@ -297,6 +298,18 @@ class Window(Adw.ApplicationWindow):
             if found:
                 self.call("showPlace", found)
             return
+        if any(k in message for k in ("quest", "expansion", "destination", "go", "claim", "tour", "rewind")):
+            self.peek = None
+        if "peek" in message and self.maps:
+            self.peek = None if message["peek"] is None else int(message["peek"])
+            self.option, self.number = None, None
+            if self.peek is not None:
+                self.destination = None
+        if "rewind" in message and self.maps and self.seen:
+            memory, quest = self.memory(), self.shown
+            memory["manual"][quest], memory["undone"][quest] = self.guide.rewind(
+                self.guide.by_id[quest], *self.seen, int(message["rewind"]), memory["manual"].get(quest, 0), memory["undone"].get(quest, ()))
+            self.keep()
         if "option" in message:
             self.option = str(message["option"])
         if "destination" in message and self.maps:
@@ -510,6 +523,8 @@ class Window(Adw.ApplicationWindow):
                 self.number = None
                 self.maps.save_zone(place[0])
                 self.keep_reports()
+            if self.place and place[1:] != self.place[1:]:
+                self.peek = None        # the quest moved on: show where it is now
             self.place, self.option = place, None
         floor = self.maps.floor(place[0], *(position[k] for k in "xyz")) if all(k in position for k in "xyz") else None
         if floor is None and self.floor[0] == place[0]:
@@ -526,11 +541,11 @@ class Window(Adw.ApplicationWindow):
         if not self.is_demo:
             self.notifier.update(self.state.get("notify", True) is not False, quest["id"], place[2],
                                  self.guide.due(quest, place[2], times, time.time()))
-        view = self.guide.view(position, progress, events, manual, self.option, self.number, memory.get("marks"), quest["id"], destination,
-                               self.state.get("wording"), undone, floor, times=times)
+        view = self.guide.view(position, progress, events, manual, self.option, self.number, memory.get("marks"), quest["id"],
+                               None if self.peek is not None else destination, self.state.get("wording"), undone, floor, times=times, peek=self.peek)
         view["picked"] = memory.get("quest") == quest["id"]
         view["finished"] = f"{self.finished['name']} is finished. {self.finished['finished']}" if self.finished else ""
-        view["tour"] = stop and stop | {"aside": bool(self.destination)}
+        view["tour"] = None if self.peek is not None else stop and stop | {"aside": bool(self.destination)}
         if self.page:
             if self.page == "tour":
                 listing = self.guide.tour_page(choice, missing, self.tour_plan, progress, marks) | {"anywhere": self.start(position) is None}

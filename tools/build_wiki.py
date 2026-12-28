@@ -135,6 +135,10 @@ LOCAL = {
     "in-the-presence-of-royalty": (14, ["0-7 12-13", "8-11"]),
     "the-celennia-memorial-library": (5, ["0-3", "4"]),
     "the-geomagnetron": (56, ["0-22 24-40", "23-25"]),
+    "arciela-appears-again": (18, ["1-17", "0"]),
+    "budding-prospects": (7, ["1-2", "3-4", "0 5-6"]),
+    "courier-catastrophe": (9, ["0-6", "7"]),
+    "life-on-the-frontier": (7, ["0-5", "6"]),
 }
 ICONS = {"zone map", "ki", "itemicon", "icon", "verification", "sound", "magic", "ja", "hp", "detonation", "fragmentation", "lightsc",      # pictures, and notes to the wiki's writers
          "gdrop", "cdrop", "physical", "rdrop", "clear", "udrop", "aug", "ex", "disambiguation", "question", "reflist", "pagename", "int:show", "int:hide",

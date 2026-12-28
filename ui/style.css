@@ -18,7 +18,7 @@ a:focus-visible{outline:2px solid var(--me);outline-offset:2px;border-radius:2px
 #shell{flex:1;min-height:0;display:flex}
 #side{flex:none;width:56px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:8px 6px;overflow-y:auto;border-right:1px solid var(--line)}
 #top,#games,#apps{display:flex;flex-direction:column;gap:4px}
-#clock{display:flex;flex-direction:column;align-items:center;padding:3px 0 7px;color:var(--mute);font-size:11px;line-height:1.25}
+#side #clock{flex-direction:column;gap:0;font-size:11px;line-height:1.25}
 #clock time{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:650;font-size:12px}
 #side button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:4px 0;border-color:transparent;background:none;color:var(--mute)}
 #side button:hover{color:var(--ink);background:var(--panel)}
@@ -38,8 +38,8 @@ main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;overflow
 #wait.dawned{border-color:var(--ok)}#wait.dawned b{color:var(--ok)}
 #legend{color:var(--mute);font-size:13px;margin-bottom:10px}#legend:empty{display:none}
 #finished{margin-bottom:10px;padding:8px 12px;border-left:3px solid var(--ok);background:var(--panel)}
-#trip{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;margin-bottom:10px;padding:6px 12px;border-left:3px solid var(--me);background:var(--panel)}
-#tripname{flex:1 1 220px;min-width:0}#tripname p{color:var(--mute)}#trip button{padding:3px 9px;font-size:13px}
+#trip,#reading{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;margin-bottom:10px;padding:6px 12px;border-left:3px solid var(--me);background:var(--panel)}
+#tripname{flex:1 1 220px;min-width:0}#tripname p{color:var(--mute)}#reading>span{flex:1 1 220px}#trip button,#reading button{padding:3px 9px;font-size:13px}
 #claims{margin-top:10px;padding:8px 12px;border-left:3px solid var(--claim);background:var(--panel);max-height:26vh;overflow-y:auto}
 #claims h2{font:600 14.5px/1.45 var(--ui);color:var(--claim)}#claims ul{list-style:none;margin:0;padding:0}
 #claims li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between;padding:4px 0;color:var(--mute)}
@@ -50,7 +50,15 @@ main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;overflow
 #menu>*{display:block;width:100%;padding:7px 10px;border:0;border-radius:5px;text-align:left;text-decoration:none;color:inherit;background:none}
 #menu>:hover,#menu>:focus-visible{background:var(--line)}
 #spawns{width:min(680px,calc(100vw - 24px),calc(100vh - 190px));min-width:min(290px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 16px);padding:14px 16px;color:var(--ink);background:var(--panel);border:1px solid var(--mute);border-radius:10px}
-#spawns::backdrop,#find::backdrop{background:#000a}
+#spawns::backdrop,#find::backdrop,#times::backdrop{background:#000a}
+#times{width:min(460px,calc(100vw - 24px));max-height:calc(100vh - 16px);padding:14px 16px;color:var(--ink);background:var(--panel);border:1px solid var(--mute);border-radius:10px;font-variant-numeric:tabular-nums}
+#times .today{margin-top:6px;font-size:16px;font-weight:600}
+#times table{width:100%;margin:12px 0;border-collapse:collapse;font-size:13.5px}#times caption{text-align:left;font-weight:600;padding-bottom:4px}
+#times td{padding:4px 8px 4px 0;border-top:1px solid var(--line);color:var(--mute)}#times td:first-child{color:var(--ink)}#times td:last-child{text-align:right;padding-right:0;white-space:nowrap}
+.day::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:var(--element)}
+.day[data-element=fire]{--element:#ff6a4d}.day[data-element=earth]{--element:#d9b24c}.day[data-element=water]{--element:#4d8dff}.day[data-element=wind]{--element:#6fcf7a}
+.day[data-element=ice]{--element:#9fe3f2}.day[data-element=lightning]{--element:#c58cf2}.day[data-element=light]{--element:#f5f2e6}.day[data-element=dark]{--element:#7a6f86}
+#times .note{font-size:13px}
 #spawntext{margin:4px 0 10px;color:var(--mute)}
 #spawnmap{display:block;width:100%;aspect-ratio:1;margin-bottom:12px;background:#0e1114}
 #spawndots circle{r:calc(4px*var(--scale,1));fill:#d9341c;fill-opacity:.85;stroke:#fff;stroke-width:calc(1.2px*var(--scale,1))}
@@ -92,11 +100,12 @@ main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;overflow
 /* A Superwarp command: one click selects it all, to copy into the game. */
 #legs code{display:block;width:fit-content;margin-top:4px;padding:2px 8px;border-radius:6px;background:var(--raise);color:var(--ink);user-select:all;cursor:text;overflow-wrap:anywhere}
 #steps{list-style:none;margin:12px 0;padding:0}
-#steps li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:7px 0;color:var(--mute)}
-#steps i{font-style:normal;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:12px}
-#steps .done i{border-color:var(--ok);color:var(--ok)}
-#steps .now{color:var(--ink);background:var(--raise);margin-inline:-8px;padding:10px 8px;border-radius:8px}
-#steps .now i{background:var(--go);border-color:var(--go);color:#2a0d05;font-weight:700}
+#steps li{display:grid;grid-template-columns:24px 1fr;gap:8px;margin-inline:-8px;padding:7px 8px;border-radius:8px;color:var(--mute);cursor:pointer}
+#steps li:hover{background:var(--raise)}#steps .read{box-shadow:inset 0 0 0 1px var(--me)}
+#steps button{width:22px;height:22px;padding:0;border-radius:50%;background:none;display:grid;place-items:center;font-size:12px;line-height:1}
+#steps .done button{border-color:var(--ok);color:var(--ok)}
+#steps .now{color:var(--ink);background:var(--raise);padding:10px 8px}
+#steps .now button{background:var(--go);border-color:var(--go);color:#2a0d05;font-weight:700}
 #steps small{display:block;color:var(--mute);font-size:13px}
 .ask{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;margin:-2px 0 12px;padding-left:12px;border-left:2px solid var(--go);font-size:13.5px}
 .ask .last{white-space:nowrap}.ask .help{width:20px;height:20px;margin-left:7px;padding:0;border-radius:50%;font-size:12px;line-height:1;color:var(--mute)}
@@ -141,7 +150,7 @@ main:has(#travel:not([hidden])){grid-template:"quest todo todo" auto "quest map 
 /* Room for the expansions' names. The tools stay icons, side by side. */
 @media(min-width:1400px){
 #side{width:212px;padding:12px 10px}#games button{justify-content:flex-start;padding:7px 12px;text-align:left}
-#clock{flex-direction:row;justify-content:center;gap:6px;padding:1px 10px 9px;font-size:12px}#clock time{font-size:13px}
+#side #clock{flex-direction:row;gap:6px;min-height:32px;font-size:12px}#clock time{font-size:13px}
 #side #gofind{justify-content:flex-start;min-height:36px;margin-bottom:8px;padding:4px 10px;background:var(--raise);border-color:var(--line)}
 #side .short{display:none}#side .long{display:block}#side b,#side small{display:block}#side b{font-weight:600}#side small{color:var(--mute);font-size:12.5px}
 #apps{flex-direction:row}#apps button{width:44px}#apps [aria-current]{box-shadow:inset 0 -3px var(--go)}}

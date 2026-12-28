@@ -10,9 +10,12 @@
   "requires": ["pioneer-registration"],
   "finished": "You received the Dinner invitation and can now buy key items for Wildskeeper Reives from Dimmian in Eastern Adoulin (E-6). Next is Meeting of the Minds.",
   "steps": [
+    {"title": "Spend 15 Imprimaturs", "note": "Coalition Assignments. Fewer with higher Adoulin fame.",
+     "done": [],
+     "head": "Spend Imprimaturs on Coalition Assignments", "text": "Complete Coalition Assignments until you have used 15 or more Imprimaturs. Higher Adoulin fame lowers the number needed, and with enough fame you need none. The quests I'm on a Boat and Hide and Go Peak give enough fame for the missions that ask for it."},
     {"title": "Talk to Brenton", "note": "Western Adoulin, E-8. Cutscene and Dinner invitation.",
      "done": [{"completed": true}],
      "zone": 256, "spot": "brenton",
-     "head": "Talk to Brenton", "text": "First, spend 15 or more Imprimaturs on completed Coalition Assignments; higher Adoulin fame lowers the number needed, and enough fame lets you skip spending them. Then talk to Brenton at E-8 in Western Adoulin for a cutscene to finish the mission and receive the Dinner invitation. This also unlocks buying Wildskeeper Reive key items from Dimmian in Eastern Adoulin (E-6)."}
+     "head": "Talk to Brenton", "text": "Talk to Brenton at E-8 in Western Adoulin for a cutscene that finishes the mission and gives you the Dinner invitation. You can then buy Wildskeeper Reive key items from Dimmian in Eastern Adoulin (E-6). If there is no cutscene, do more Coalition Assignments."}
   ]
 }

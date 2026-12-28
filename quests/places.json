@@ -278,6 +278,7 @@
       "clautaire": {"world": [44.5, -159.3, 4.0], "label": "Clautaire, I-12"},
       "sylvie": {"world": [78.1, 135.7, 32.0], "label": "Sylvie, I-5"},
       "octavernost": {"world": [126.0, -31.5, 3.9], "label": "Octavernost, K-9"},
+      "berghent": {"world": [95.7, -28.7, -0.1], "label": "Berghent, J-9"},
       "port-storage": {"world": [85.6, 180.6, 30.5], "label": "Port Storage, J-3"},
       "door-svenjas-manor": {"world": [51.9, 11.1, -0.9], "label": "Door: Svenja's Manor, I-8"},
       "mischief-marker": {"world": [93.5, -121.7, 2.4], "label": "Mischief Marker, J-11"},

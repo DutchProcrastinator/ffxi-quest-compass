@@ -109,6 +109,34 @@ class GuideTest(unittest.TestCase):
         self.assertEqual(ticks, (2, []))
         self.assertEqual(self.guide.step(self.quest, progress(), events, *ticks)[0], 3)
 
+    def test_go_on_from_another_step(self):
+        state = progress()      # the game proves steps 1 and 2: the current one is 3
+        manual, undone = self.guide.rewind(self.quest, state, ["88:3"], 0)
+        self.assertEqual(self.guide.step(self.quest, state, ["88:3"], manual, undone)[0], 0)
+        manual, undone = self.guide.rewind(self.quest, state, ["88:3"], 4, manual, undone)
+        self.assertEqual(self.guide.step(self.quest, state, ["88:3"], manual, undone)[0], 4)
+
+    def test_reading_a_step_keeps_the_progress(self):
+        state = progress()
+        view = self.guide.view({"zone": 87}, state, peek=4)
+        self.assertEqual((view["current"], view["peek"], view["head"]), (2, 4, self.quest["steps"][4]["head"]))
+        self.assertTrue(view["steps"][4]["read"])
+        for peek in (2, 99, None):
+            self.assertIsNone(self.guide.view({"zone": 87}, state, peek=peek)["peek"])
+
+    def test_timers(self):
+        start = guide.DAY_ZERO      # the first day of year 886
+        t = guide.timers(start)
+        self.assertEqual((t["day"], t["date"]), ("Firesday", "886-01-01"))
+        self.assertEqual(t["days"][0]["name"], "Earthsday")
+        self.assertEqual(t["days"][0]["in"], "58 min")
+        self.assertEqual(guide.moon(16), ("New Moon", 0))       # (16 + 26) % 84 == 42
+        self.assertEqual(guide.moon(58), ("Full Moon", 100))
+        # Seen on vana-portal.com on 2026-12-28.
+        t = guide.timers(1798453381)
+        self.assertEqual((t["day"], t["moon"], t["percent"]), ("Windsday", "Waning Gibbous", 88))
+        self.assertEqual([r["in"] for r in t["resets"]], ["4 h 37 min", "6 d 4 h"])
+
     def test_no_undo_when_the_game_says_finished(self):
         state = progress([920], completed=True)
         self.assertEqual(self.guide.undo(self.quest, state, []), (0, []))

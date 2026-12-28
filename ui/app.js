@@ -211,9 +211,10 @@ const WAITS = {game: ["⏳", "= you have to wait for a new game day"], earth: ["
 
 function drawText(v) {
   part("clock", v.clock, () => {
-    $("clocktime").textContent = v.clock;
-    $("clock").setAttribute("aria-label", `Vana'diel time ${v.clock}, calculated from your computer's clock`);
+    $("clocktime").textContent = $("timesclock").textContent = v.clock;
+    $("clock").setAttribute("aria-label", `Vana'diel time ${v.clock}. Show the day and moon`);
   });
+  drawTimes(v.timers);
   write("head", v.head);
   $("wait").hidden = !v.wait;
   if (v.wait) {
@@ -259,17 +260,62 @@ function drawText(v) {
   });
   part("bring", v.bring, () => $("bring").replaceChildren(...v.bring.flatMap(b => [
     "Bring: ", anchor(b.name, links[b.name]), " ", b.count ? make("span", `✓ ${b.count} in your inventory`, "ok") : make("span", "not in your inventory")])));
+  const reading = v.peek !== null;
+  $("reading").hidden = !reading;
+  if (reading) {
+    $("reading").firstChild.textContent = `Reading step ${v.peek + 1} of ${v.steps.length}. Your progress stays as it is.`;
+    $("resume").hidden = !v.undo && v.current > 0;       // a finished quest has nothing to go back to
+    $("readback").textContent = v.current < v.steps.length ? `Back to step ${v.current + 1}` : "Back to the end";
+  }
   $("steps").hidden = !!v.bare;
-  part("steps", v.steps, () => $("steps").replaceChildren(...v.steps.map((s, i) => {
-    const row = make("li", undefined, s.state), words = make("span"), note = make("small");
+  part("steps", v.steps, () => {
+  const focused = document.activeElement?.dataset?.key;
+  $("steps").replaceChildren(...v.steps.map((s, i) => {
+    const row = make("li", undefined, `${s.state}${s.read ? " read" : ""}`), words = make("span"), note = make("small");
+    const number = make("button", s.state === "done" ? "✓" : i + 1);
+    number.dataset.key = `step ${i}`;
+    number.setAttribute("aria-label", `Read step ${i + 1}: ${s.title}${s.state === "done" ? ", done" : ""}`);
+    number.setAttribute("aria-pressed", s.read);
+    // The whole row reads the step, but its links keep doing their own thing.
+    row.onclick = event => {
+      if (event.target.closest("a") || String(getSelection())) return;
+      send({peek: s.read || i === view.current ? null : i});
+      document.querySelector("main").scrollTop = 0;
+    };
     if (s.state === "now") row.setAttribute("aria-current", "step");
     note.append(...linked(s.note));
     words.append(s.wait && s.state !== "done" ? `${WAITS[s.wait][0]} ` : "", ...linked(s.title), note);
-    row.append(make("i", s.state === "done" ? "✓" : i + 1), words);
+    row.append(number, words);
     return row;
-  })));
-  $("undo").hidden = !v.undo;
+  }));
+  if (focused) $("steps").querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus();
+  });
+  $("undo").hidden = !v.undo || reading;
+  $("tick").hidden = reading;
   $("tick").disabled = v.current >= v.steps.length;
+}
+
+// The window behind the clock: day, moon, what comes next and the real resets.
+function drawTimes(t) {
+  part("times", t, () => {
+    const day = d => { const name = make("span", d.name, "day"); name.dataset.element = d.element; return name; };
+    const table = (head, rows) => {
+      const list = make("table");
+      list.append(make("caption", head), ...rows.map(cells => {
+        const row = make("tr");
+        row.append(...cells.map(cell => { const td = make("td"); td.append(cell); return td; }));
+        return row;
+      }));
+      return list;
+    };
+    const today = make("p", undefined, "today");
+    today.append(day({name: t.day, element: t.element}), ` ${t.date}`);
+    const next = t.days[0];
+    $("timesbody").replaceChildren(today, make("p", `${t.moon} ${t.percent}%`), make("p", `${next.name} starts in ${next.in}.`),
+      table("Coming days", t.days.map(d => [day(d), d.moon, d.in, d.at])),
+      table("Next moons", t.moons.map(m => [m.name, m.in, m.at])),
+      table("Real time", t.resets.map(r => [r.name, r.in, r.at])));
+  });
 }
 
 // The sidebar: the expansions, and which of them or of the tools below is open.
@@ -611,6 +657,8 @@ $("floor").onchange = event => send({map: Number(event.target.value)});
 $("pick").onchange = event => send({quest: event.target.value});
 $("tick").onclick = () => send({manual: view.current + 1});
 $("undo").onclick = () => send({undo: true});
+$("resume").onclick = () => send({rewind: view.peek});
+$("readback").onclick = () => send({peek: null});
 $("tripback").onclick = () => send({destination: null});
 $("menu").onkeydown = event => {
   const next = {ArrowDown: "nextElementSibling", ArrowUp: "previousElementSibling"}[event.key];
@@ -632,6 +680,9 @@ $("spawnclose").onclick = $("spawnwiki").onclick = () => $("spawns").close();
 $("spawns").onclick = event => { if (event.target === $("spawns")) $("spawns").close(); };      // a click beside it
 $("spawnimg").onerror = () => { $("spawnmap").style.display = "none"; $("spawnnomap").hidden = false; };
 $("gofind").onclick = openFind;
+$("clock").onclick = () => $("times").showModal();
+$("timesclose").onclick = () => $("times").close();
+$("times").onclick = event => { if (event.target === $("times")) $("times").close(); };
 $("findtext").oninput = ask;
 $("findtext").onkeydown = event => {
   const step = {ArrowDown: 1, ArrowUp: -1}[event.key];
