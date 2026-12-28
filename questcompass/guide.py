@@ -27,6 +27,11 @@ def day_part(day, now):
     return (now - DAY_ZERO) % DAYS[day][1]
 
 
+def next_day(day, since):
+    """When the first game day or real day after since starts, in seconds since 1970."""
+    return since + DAYS[day][1] - day_part(day, since)
+
+
 def until(day, now):
     """How long until the next game day or real day, in words."""
     minutes = math.ceil((DAYS[day][1] - day_part(day, now)) / 60)
@@ -594,6 +599,15 @@ class Guide:
         """The kind of day the quest still waits for, "" when none."""
         return next((s["wait"]["day"] for i, s in enumerate(quest["steps"]) if "wait" in s and not self.dawned(quest, i, times, now)), "")
 
+    def due(self, quest, number, times, now):
+        """(when, title, text) of the notification for a step still waiting for a new day, else None."""
+        wait = quest["steps"][number].get("wait") if number < len(quest["steps"]) else None
+        since = wait and times.get(self.wait_key(quest, number))
+        if since is None or self.dawned(quest, number, times, now):
+            return None
+        text = f"You can continue {quest['name']}." + (" Change zones first." if wait.get("zone") else "")
+        return next_day(wait["day"], since), "A new day has dawned", text
+
     def wait(self, quest, number, times, now):
         """The warning for a step that needs a new day, or that it has started. None when the step needs none."""
         wait = quest["steps"][number].get("wait") if number < len(quest["steps"]) else None
@@ -684,7 +698,8 @@ class Guide:
                 if current < len(steps):
                     return out | {"head": "", "text": "", "quote": self.quote(quest, current)}
         if current == len(steps) and not destination:
-            return out | {"head": "Quest complete", "text": quest["finished"], "bring": []}
+            done_words = self.quote(quest, 0) if quest.get("stub") else None       # still there to read
+            return out | {"head": "Quest complete", "text": quest["finished"], "bring": [], "quote": done_words}
 
         words = step["after"] if "after" in step and step["after"]["event"] in events else step
         own = words["text"]

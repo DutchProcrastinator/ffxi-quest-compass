@@ -174,6 +174,11 @@ class GuideTest(unittest.TestCase):
         seen(start + day, written=start)       # finished while the app was closed
         self.assertEqual(times["better-part-of-valor"], start)
 
+    def test_next_day(self):
+        length = guide.DAYS["game"][1]
+        self.assertEqual(guide.next_day("game", guide.DAY_ZERO + 100), guide.DAY_ZERO + length)
+        self.assertEqual(guide.next_day("game", guide.DAY_ZERO + length), guide.DAY_ZERO + 2 * length)
+
     def test_wait_ahead_only_names_the_next_quest(self):
         """Light in the Darkness counts from Fires of Discontent, but another comes in between."""
         def ahead():
@@ -802,6 +807,12 @@ class GuideTest(unittest.TestCase):
         view = self.guide.view({"zone": 87}, progress(), quest=quest["id"])
         self.assertEqual((view["head"], view["text"], view["bare"], len(view["steps"])), ("", "", True, 1))
         self.assertTrue(view["quote"]["text"])
+
+    def test_finished_stub_keeps_the_words(self):
+        quest = self.guide.by_id["return-to-delkfutts-tower"]
+        view = self.guide.view({"zone": 87}, progress(), manual=1, quest=quest["id"])
+        self.assertEqual(view["head"], "Quest complete")
+        self.assertIn("Stellar Fulcrum", view["quote"]["text"])
 
     def test_wiki_wording(self):
         def view(progress_, **kw):
