@@ -2,32 +2,24 @@
   "name": "A Stone's Throw Away",
   "label": "Adoulin quest",
   "order": 2071,
-  "about": "Adoulin quest.",
+  "about": "Learn to clear basalt crags in Morimar Basalt Fields.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 240,
-    "bit": 56
-  },
-  "completed": {
-    "log": 248,
-    "bit": 56
-  },
   "requires": [],
-  "finished": "Quest complete.",
+  "current": {"log": 240, "bit": 56},
+  "completed": {"log": 248, "bit": 56},
+  "bring": [{"item": 3921, "name": "Marble Nugget", "until": 2}],
+  "finished": "You received the \"Demolishing\" key item and 500 Bayld.",
   "steps": [
-    {
-      "title": "Go to Apolliane",
-      "note": "Apolliane, K-10.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Apolliane",
-      "text": "",
-      "zone": 265,
-      "spot": "apolliane"
-    }
+    {"title": "Talk to Apolliane", "note": "Morimar Basalt Fields, K-10",
+     "done": [{"active": true}],
+     "zone": 265, "spot": "apolliane",
+     "head": "Talk to Apolliane", "text": "Apolliane is at K-10 in Morimar Basalt Fields. Bring a Pickaxe for the next step. Talking to her starts the quest."},
+    {"title": "Mine a Marble Nugget", "note": "Mining Points in Morimar Basalt Fields (e.g. J-11 near the entrance)",
+     "done": [{"item": 3921}, {"event": "265:2573"}],
+     "head": "Mine a Marble Nugget in Morimar Basalt Fields", "text": "You must mine a Marble Nugget yourself; buying or trading one does not count, though mining one before starting the quest does. Turn on Ionis to reduce mining fatigue. Floralie in Western Adoulin (E-8, Pioneers' Coalition) sells Trbl. Pickaxe for 500 Bayld and Trbl. Pickaxe +1 for 1,000 Bayld, Tevigogo near the Western Adoulin Ionis NPC sells regular Pickaxes, and the RoE objective Morimar Basalt Fields I (Harvesting, Adoulin 1) rewards 12 Trbl. Pickaxes after 5 successful mining attempts. Only one or two Mining Points are up at a time; the one at J-11 near the entrance does not require passing Bedrock Crags."},
+    {"title": "Trade the Marble Nugget to Apolliane", "note": "Morimar Basalt Fields, K-10. You get \"Demolishing\" and 500 Bayld.",
+     "done": [{"completed": true}],
+     "zone": 265, "spot": "apolliane",
+     "head": "Trade the Marble Nugget to Apolliane", "text": "Return to Apolliane at K-10 in Morimar Basalt Fields and trade her the Marble Nugget you mined. You receive the \"Demolishing\" key item and 500 Bayld."}
   ]
 }

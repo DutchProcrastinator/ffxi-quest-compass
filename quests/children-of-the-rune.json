@@ -2,9 +2,8 @@
   "name": "Children of the Rune",
   "label": "Adoulin quest",
   "order": 2089,
-  "about": "Adoulin quest.",
+  "about": "Learn to engrave runes and unlock the Rune Fencer job.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 240,
     "bit": 119
@@ -14,18 +13,44 @@
     "bit": 119
   },
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You unlocked the Rune Fencer job and received a Sowilo Claymore. Keep the sword for Forging New Bonds, or you will need an Elixir instead.",
   "steps": [
     {
-      "title": "Go to Octavien",
-      "note": "Octavien, I-8.",
+      "title": "Talk to Octavien",
+      "note": "Eastern Adoulin, I-8. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Octavien in Eastern Adoulin",
+      "text": "You need to be level 30 or higher to start this quest. From the Sverdhried Hillock waypoint, go south down the stairs to find Octavien at I-8 and talk to him.",
+      "zone": 257,
+      "spot": "octavien"
+    },
+    {
+      "title": "Get a Yahse wildflower petal",
+      "note": "Yahse Hunting Grounds, K-7. Examine the Yahse Wildflower.",
+      "done": [
+        {
+          "key_item": 2279
+        }
+      ],
+      "head": "Examine the Yahse Wildflower in Yahse Hunting Grounds",
+      "text": "Go to Yahse Hunting Grounds at K-7, on the northern end of the three beaches. Examine the Yahse Wildflower there to receive the Yahse wildflower petal key item.",
+      "zone": 260,
+      "spot": "yahse-wildflower"
+    },
+    {
+      "title": "Return to Octavien",
+      "note": "Eastern Adoulin, I-8. Unlock Rune Fencer and get a Sowilo Claymore.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Octavien",
-      "text": "",
+      "head": "Return to Octavien and use Rune Enhancement",
+      "text": "Make sure you have a free inventory slot for the Sowilo Claymore. Talk to Octavien at I-8 and choose \"Use Rune Enhancement\". It can take anywhere from 1 to 100 attempts to succeed, and you cannot fail the quest. Once it succeeds, you unlock Rune Fencer and receive the Sowilo Claymore.",
       "zone": 257,
       "spot": "octavien"
     }

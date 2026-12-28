@@ -2,9 +2,8 @@
   "name": "For Whom the Bell Tolls",
   "label": "Adoulin quest",
   "order": 2083,
-  "about": "Adoulin quest.",
+  "about": "Help Sylvie search for her missing father by investigating a disturbed Ergon Locus.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 240,
     "bit": 36
@@ -16,18 +15,80 @@
   "requires": [
     "elementary-my-dear-sylvie"
   ],
-  "finished": "Quest complete.",
+  "finished": "You received the Filiae Bell, the Dowser's Wand and 4,000 to 10,000 Bayld. Wait a game day before starting The Bloodline of Zacariah.",
   "steps": [
     {
-      "title": "Go to Sylvie",
-      "note": "Sylvie, I-5.",
+      "title": "Talk to Sylvie",
+      "note": "Sylvie, I-5. Start the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Sylvie in Western Adoulin",
+      "text": "You must be a level 90 or higher Geomancer on your main job to start this quest, after finishing Elementary, My Dear Sylvie. Talk to Sylvie at the Waterfront (I-5), near Waypoint #9. After the quest begins, you can do the rest on any job.",
+      "zone": 256,
+      "spot": "sylvie"
+    },
+    {
+      "title": "Talk to Nhili Uvolep",
+      "note": "Nhili Uvolep, I-7. Cutscene.",
+      "done": [],
+      "head": "Talk to Nhili Uvolep in Eastern Adoulin",
+      "text": "Go to Sverdhried Hillock (I-7), near Waypoint #7, and talk to Nhili Uvolep for a cutscene. If you still have a Trial Wand or she offers one, talk to her again until you get the cutscene with Sylvie. You do not need to change zones.",
+      "zone": 257,
+      "spot": "nhili-uvolep"
+    },
+    {
+      "title": "Talk to Vestavius",
+      "note": "Vestavius, K-10.",
+      "done": [],
+      "head": "Talk to Vestavius in Morimar Basalt Fields",
+      "text": "Go to the Frontier Station in Morimar Basalt Fields (K-10) and talk to Vestavius.",
+      "zone": 265,
+      "spot": "vestavius"
+    },
+    {
+      "title": "Examine Ergon Locus ???",
+      "note": "Ergon Locus ???, J-6. Key item: Silver luopan.",
+      "done": [
+        {
+          "key_item": 2374
+        }
+      ],
+      "head": "Examine the Ergon Locus ??? in Morimar Basalt Fields",
+      "text": "Go to the northwest corner of (J-6) in Morimar Basalt Fields, east of Bivouac #2. Examine the Ergon Locus ??? south of the giant rock (it does not sparkle) for a cutscene and the Silver luopan key item.",
+      "zone": 265,
+      "spot": "ergon-locus-qm"
+    },
+    {
+      "title": "Defeat Deranged Ameretat",
+      "note": "Ergon Locus ???, J-6. NM battle.",
+      "done": [],
+      "head": "Examine the Ergon Locus ??? to fight Deranged Ameretat",
+      "text": "Examine the Ergon Locus ??? again to spawn Deranged Ameretat (about 75,000 HP). It has high magic evasion and resists most enfeebles, including Stun, so use physical damage and ranged Trusts. It uses Sweet Breath and Bad Breath, and below 50% HP it uses Extremely Bad Breath (close-range KO with a long cast time you can run out of). Keeping an enfeebling Indi- or Geo- spell active stops Extremely Bad Breath.",
+      "zone": 265,
+      "spot": "ergon-locus-qm"
+    },
+    {
+      "title": "Examine Ergon Locus ??? again",
+      "note": "Ergon Locus ???, J-6. Cutscene.",
+      "done": [],
+      "head": "Examine the Ergon Locus ??? after the fight",
+      "text": "After defeating Deranged Ameretat, examine the Ergon Locus ??? a third time for a cutscene. This uses up your Silver luopan key item.",
+      "zone": 265,
+      "spot": "ergon-locus-qm"
+    },
+    {
+      "title": "Return to Sylvie",
+      "note": "Sylvie, I-5. Rewards.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Sylvie",
-      "text": "",
+      "head": "Return to Sylvie in Western Adoulin",
+      "text": "Have two free inventory slots, then talk to Sylvie at (I-5) in Western Adoulin for the final cutscene. You receive the Filiae Bell, the Dowser's Wand and 4,000 to 10,000 Bayld.",
       "zone": 256,
       "spot": "sylvie"
     }

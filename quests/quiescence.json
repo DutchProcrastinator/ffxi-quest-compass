@@ -2,9 +2,8 @@
   "name": "Quiescence",
   "label": "Adoulin quest",
   "order": 2096,
-  "about": "Adoulin quest.",
+  "about": "Forge the base weapon for the Rune Fencer ergon sword Epeolatry.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 240,
     "bit": 132
@@ -16,18 +15,111 @@
   "requires": [
     "destinys-device"
   ],
-  "finished": "Quest complete.",
+  "bring": [
+    {
+      "item": 605,
+      "name": "Pickaxe",
+      "until": 2
+    }
+  ],
+  "finished": "You receive Lexeme Blade I and complete the quest. To finish Epeolatry, continue trading materials to Runje Desaali and upgrading the blade at the Runic Overflows in Foret de Hennetiel, Marjami Ravine, and Western Adoulin.",
   "steps": [
     {
-      "title": "Go to Gaddiux",
+      "title": "Talk to Gaddiux",
+      "note": "Gaddiux, J-10. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Gaddiux",
+      "text": "Talk to Gaddiux at the Inventors' Coalition in Western Adoulin (J-10). You need Legend rank in all six Coalitions and must have completed Destiny's Device. If you are working on Idris (Saved by the Bell), you must finish or quit it first; quitting loses deposited materials, though you keep your Rusted handbell key item.",
+      "zone": 256,
+      "spot": "gaddiux"
+    },
+    {
+      "title": "Get a Pickaxe",
+      "note": "Tevigogo, D-9. Buy a Pickaxe.",
+      "done": [
+        {
+          "item": 605
+        },
+        {
+          "key_item": 2571
+        }
+      ],
+      "head": "Get a Pickaxe",
+      "text": "Buy one Pickaxe from Tevigogo in Western Adoulin (D-9), near the Pioneers' Coalition. A Trailblazing Pickaxe also works.",
+      "zone": 256,
+      "spot": "tevigogo"
+    },
+    {
+      "title": "Dig at the ??? in Yorcia Weald",
+      "note": "???, I-8. Get Broken rapier hilt.",
+      "done": [
+        {
+          "key_item": 2571
+        }
+      ],
+      "head": "Dig at the ??? in Yorcia Weald",
+      "text": "Go to Yorcia Weald (I-8): from Bivouac #2, head north past the Colonization Reive and east into the field of numbing blossoms. A bush at (H-8) may block the path and opens from 21:00 to 03:00 game time. Examine the ??? (there is more than one here; try another if nothing happens) until your \"Enlightened Endeavor\" resonates, then trade your Pickaxe to get the Numbing blossom seed key item and keep digging until you receive the Broken rapier hilt key item.",
+      "zone": 263,
+      "spot": "qm-quiescence"
+    },
+    {
+      "title": "Return to Gaddiux",
       "note": "Gaddiux, J-10.",
+      "done": [],
+      "head": "Return to Gaddiux",
+      "text": "Return to Gaddiux at the Inventors' Coalition in Western Adoulin (J-10) and talk to him.",
+      "zone": 256,
+      "spot": "gaddiux"
+    },
+    {
+      "title": "Trade 100 High-Purity Bayld to Runje Desaali",
+      "note": "Runje Desaali, J-11. Get Vial of crimson catalyst.",
+      "done": [
+        {
+          "key_item": 2572
+        }
+      ],
+      "head": "Trade 100 High-Purity Bayld to Runje Desaali",
+      "text": "Talk to Runje Desaali in Eastern Adoulin (J-11) so she begins tracking your materials for Epeolatry. Then trade her 100 High-Purity Bayld (this can be done over multiple trades) to receive the Vial of crimson catalyst key item.",
+      "zone": 257,
+      "spot": "runje-desaali"
+    },
+    {
+      "title": "Talk to Octavien",
+      "note": "Octavien, I-8.",
+      "done": [],
+      "head": "Talk to Octavien",
+      "text": "Talk to Octavien in Eastern Adoulin (I-8) until he mentions the Vial of crimson catalyst.",
+      "zone": 257,
+      "spot": "octavien"
+    },
+    {
+      "title": "Defeat Zurko-Bazurko",
+      "note": "Entrance: Coliseum, M-6. Battlefield (RUN only).",
+      "done": [
+        {
+          "key_item": 2573
+        }
+      ],
+      "head": "Defeat Zurko-Bazurko in Rala Waterways",
+      "text": "Change to Rune Fencer, enter Rala Waterways from Eastern Adoulin (F-7), and examine the door behind Yeggha Dolashi at (M-6). Choose \"Quiescence\" to enter a 15-minute solo battlefield with no subjob against Zurko-Bazurko. He dual-wields swords, casts Protect IV, Shell V, and Phalanx, parries often (making Swipe and Lunge effective), and uses Lunge for heavy damage if no opposing runes are active. Winning grants the \"Quiescence\" key item.",
+      "zone": 258,
+      "spot": "entrance-coliseum"
+    },
+    {
+      "title": "Return to Gaddiux",
+      "note": "Gaddiux, J-10. Receive Lexeme Blade I.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Gaddiux",
-      "text": "",
+      "head": "Return to Gaddiux",
+      "text": "Optionally talk to Octavien first for extra dialogue, then talk to Gaddiux in Western Adoulin (J-10) with a free inventory slot for a cutscene and your Lexeme Blade I. This completes the quest in your log.",
       "zone": 256,
       "spot": "gaddiux"
     }

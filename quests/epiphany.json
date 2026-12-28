@@ -2,9 +2,8 @@
   "name": "Epiphany",
   "label": "Adoulin quest",
   "order": 2095,
-  "about": "Adoulin quest.",
+  "about": "Help Octavernost with Amchuchu's secret project to forge Rune Fencer Empyrean armor.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 240,
     "bit": 143
@@ -14,18 +13,90 @@
     "bit": 143
   },
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received 15,000 XP and the Erilaz Surcoat. Talk to Octavernost to forge the rest of the Erilaz Armor Set or repeat a fight once per conquest tally.",
   "steps": [
     {
-      "title": "Go to Octavernost",
-      "note": "Octavernost, K-9.",
+      "title": "Talk to Octavernost",
+      "note": "Western Adoulin, K-9. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Octavernost",
+      "text": "You must be a level 99 Rune Fencer and have obtained at least one piece of Rune Fencer Relic armor (using a Kupon A-AF +3 to skip earlier quests will not work). Talk to Octavernost at K-9 near the Big Bridge waypoint in Western Adoulin to start the quest.",
+      "zone": 256,
+      "spot": "octavernost"
+    },
+    {
+      "title": "Check the Meeting Point",
+      "note": "Outer Ra'Kaznar, M-6. Gives Refined Ra'Kaznar fiber.",
+      "done": [
+        {
+          "key_item": 2804
+        }
+      ],
+      "head": "Check the Meeting Point in Outer Ra'Kaznar",
+      "text": "Go to Outer Ra'Kaznar at M-6, near the enigmatic waypoint warp. Examine the Meeting Point for a cutscene and the Refined Ra'Kaznar fiber key item.",
+      "zone": 274,
+      "spot": "meeting-point"
+    },
+    {
+      "title": "Choose a trial from Octavernost",
+      "note": "Western Adoulin, K-9. Gives an Iridal core key item.",
+      "done": [
+        {
+          "key_item": 2881
+        },
+        {
+          "key_item": 2880
+        },
+        {
+          "key_item": 2882
+        }
+      ],
+      "head": "Return to Octavernost to choose a fight",
+      "text": "Return to Octavernost at K-9 in Western Adoulin and pick one of three solo fights. Iridal core of the tomb is a level 109 fight in King Ranperre's Tomb, Iridal core of the ruins is a level 125 fight in Fei'Yin, and the blank option gives Iridal core of the pass for a level 135 fight in Ranguemont Pass.",
+      "zone": 256,
+      "spot": "octavernost"
+    },
+    {
+      "title": "Defeat Arcus Blades",
+      "note": "Hazy Rune in King Ranperre's Tomb (E-8), Fei'Yin (G-6), or Ranguemont Pass (E-4). Gives Arcus fiber.",
+      "done": [
+        {
+          "key_item": 2883
+        }
+      ],
+      "head": "Examine the Hazy Rune and defeat Arcus Blades",
+      "text": "Go to the Hazy Rune behind the Strange Apparatus in your chosen zone: King Ranperre's Tomb (enter Map 2 via ??? at H-10, follow the right wall to E-8 and pass through the fake wall), Fei'Yin (cross to Map 2 at G-9, back to Map 1 at E-7, then go to G-6), or Ranguemont Pass (E-4). Examine the Hazy Rune twice to fight Arcus Blades; buffs and TP reset except food and Vallation or Valiance. Trusts and job changes are allowed for the 109 and 125 fights, but the 135 fight must be done on Rune Fencer without Trusts. Arcus Blades has low HP (~17,000) but casts Dispelga and strong Tier IV-VI elemental spells; winning turns Refined Ra'Kaznar fiber into Arcus fiber and awards Bayld (109), 3 synthesis materials (125), or 10 synthesis materials, a Codex of Etchings, and the Sword Saint title (135).",
+      "places": [
+        [190, "hazy-rune"],
+        [166, "hazy-rune"]
+      ]
+    },
+    {
+      "title": "Check Amchuchu's Laboratory",
+      "note": "Western Adoulin, J-10. Cutscene.",
+      "done": [],
+      "head": "Check Amchuchu's Laboratory",
+      "text": "You may optionally talk to Octavernost first, who sends you to Amchuchu. Examine Amchuchu's Laboratory at the Inventor's Coalition in Western Adoulin (J-10) for a cutscene.",
+      "zone": 256,
+      "spot": "amchuchus-laboratory"
+    },
+    {
+      "title": "Talk to Octavernost",
+      "note": "Western Adoulin, K-9. Wait one game day. Gives Erilaz Surcoat.",
+      "wait": {
+        "day": "game"
+      },
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Octavernost",
-      "text": "",
+      "head": "Wait one game day, then talk to Octavernost",
+      "text": "Wait until the next Vana'diel day and make sure you have a free inventory slot. Talk to Octavernost at K-9 in Western Adoulin to finish the quest and receive 15,000 XP and the Erilaz Surcoat.",
       "zone": 256,
       "spot": "octavernost"
     }

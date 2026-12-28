@@ -79,7 +79,31 @@ parcel, Midrium Ingot, Raaz Leather, Amchuchu's Missive, Rarab Tail, Midras's ex
 Tenshodo, Midras, Amchuchu, Raibaht, Packet of Midras's explosives, Incensed Pineapple, Tarnished ring, Rusty locket, Midras's
 Helm +1, Cid's Secret, The Usual, Apex Leech, Memo from Midras, Cid's catalyst, Chunk of milky white minerals, Blank ash runic
 board, Dread Spikes, Sanguine Blade, Aged undying Naakual crest, Teodor's blood sigil, Prototype sigil pearl, Waypoint
-recalibration kit, Dhokmak, Ashrakk, Malignant Acuex, Hell-spawned Orthrus, Dhokmak's blood sigil, Ashrakk's blood sigil""".replace("\n", " ").split(", ")
+recalibration kit, Dhokmak, Ashrakk, Malignant Acuex, Hell-spawned Orthrus, Dhokmak's blood sigil, Ashrakk's blood sigil,
+Fallion, Hot Spring, Apolliane, Marble Nugget, Pickaxe, Floralie, Tevigogo, Ionis, Bedrock Crag, "Demolishing", Trbl. Pickaxe,
+Leautiere, Magma survey report, Colonization Reive, Traiffeaux, Rabbit Hide, Raaz Tusk, Cicatricose Raaz, Serac Rabbit, Cletae,
+Pair of fuzzy earmuffs, Octavien, Yahse wildflower petal, Sowilo Claymore, Rune Fencer, Sylvie, Petrified Log, Fistful of
+homeland soil, Matre Bell, Geomancer, Gaddiux, Runic kinegraver, Vial of vivid rainbow extract, Insidio, Insidio's extinguished
+lantern, Runeist Coat, Ignis, Tenebrae, Pflug, Udip Ferawoh, Spinescent Protuberance, Bullwhip Belt, Restrainment resilience,
+Mano-Amano, Fistful of numbing soil, Oblor, Alluring Orobon, Startled Uragnite, Dabnorrin, Vessel of summoning, Yeggha Dolashi,
+Zurko-Bazurko, Octavernost, Arcus Blades, Strange Apparatus, Refined Ra'Kaznar fiber, Iridal core of the tomb, Iridal core of
+the ruins, Iridal core of the pass, Arcus fiber, Erilaz Surcoat, Codex of Etchings, Numbing Blossom, Nhili Uvolep, Vestavius,
+Ergon Locus, Silver luopan, Deranged Ameretat, Filiae Bell, Dowser's Wand, Bayld, Trial Wand, Ifritite, Beorc Sword, Staumarth,
+Apex Eft, Rune saber, Frost-encrusted flame gem, Flask of fruiserum, Exudation, Toppled Tree, Large strip of Velkk hide, Pair of
+Velkk gloves, "Climbing", Chya Mindorah, Calfcleaving Chapuli, Bothersome Chapuli, Chapuli horn, Choubollet, Dhalmel Leather,
+Umbril Ooze, Twitherym Scale, Watercraft, Watercrafting, Veldeth, Velkk Necklace, Velkk Mask, Ohruru, Letter from Octavien,
+Gelus, Flabra, Tellus, Sulpor, Unda, Lux, Secrets of Runic Enhancement, Runeist Trousers, Lerene, Ancestral Cloth, Lerene's
+paten, Pulverizing, Peppe-Aleppe, Ruszor Hide, Slobbering Ruszor, Algor resilience, Peppe-Aleppe's superlative tonic, Hegnor,
+Inthius, Rime ice fragment, Nestroh, Delectable Orobon, Delectable Orobon Steak, Paresis resilience, Fritha, Cunning Craklaw,
+Vial of toxic Zoldeff water, Trailblazing Pickaxe, Runje Desaali, High-Purity Bayld, Lexeme Blade I, Epeolatry, Vial of crimson
+catalyst, Broken rapier hilt, Numbing blossom seed, Trial Blade, Dimidiation, Geosuke, Bygone Geomancer, H-P Bayld, Rusted
+handbell, Emblazoned handbell, Nodal Wand I, Idris, Coalition Ether, Coalition Potion, Orsa-Porsa, Apkallu Egg, Felicifruit,
+Uleguerand Milk, Hot springs care package, Calor resilience, Wescolina, Acuex Ore, Putrid Acuex, Flatus Acuex, Geomancy
+Mitaines, Lhaiso Neftereh's bell, Geomancy Pants, Rumin-Flumin, Land of Milk and Honey hive, Full Land of Milk and Honey hive,
+Ndah Tolohjin, Toxin resilience, Helina, Azimuth Coat, Holla crystal of gales, Dem crystal of dunes, Mea crystal of flames, Pale
+azure cloth, Treatise on azimuth clothcraft, Crystallized lifestream essence, Kupon A-AF +3, Fiendish Skin, Siren's Hair,
+Arachne Thread, Khroma Ore, Star Sapphire, Climbing, Gurren-Murren, Cupful of dust-laden sap, Inmot-Pinmot, "Watercrafting",
+Fistful of pristine sand, Jhen Durheka, Ravine water testing kit""".replace("\n", " ").split(", ")
 
 
 # Where the page has another name.
@@ -87,9 +111,10 @@ PAGES = {"Cait Sith": "Cait Sith (Character)", "Wandering Saplings": "Wandering 
          "Mandragora Dewdrop": "Mandra. Dewdrop", "Siren": "Siren (Notorious Monster)", "Rhapsody in Azure": '"Rhapsody in Azure"',
          "Gilgamesh": "Gilgamesh (Character)", "Rhapsody in White": '"Rhapsody in White"', "Rhapsody in Umber": '"Rhapsody in Umber"',
          "Rhapsody in Emerald": '"Rhapsody in Emerald"', "Rhapsody in Mauve": '"Rhapsody in Mauve"',
-         "Copper A.M.A.N. Voucher": "Copper A.M.A.N. voucher", "Carrier Crab Carapace": "Carrier Crab Crpc.",
-         "Suffering Sacchariferous": '"Suffering Sacchariferous"', "Barkarole Earring": "Barkaro. Earring",
-         "Snapweed Tendril": "Snap. Tendril", "Snapweed Secretion": "Snap. Secretion"}
+         "Copper A.M.A.N. Voucher": "Copper A.M.A.N. voucher", "Numbing Blossom": "Numbing blossom",
+         "Chapuli horn": "Chapuli Horn (Key Item)", "Watercrafting": '"Watercrafting"',
+         "Secrets of Runic Enhancement": '"Secrets of Runic Enhancement"', "Pulverizing": '"Pulverizing"',
+         "Delectable Orobon Steak": "D. Oro. Steak", "Climbing": '"Climbing"'}
 
 
 def url(name):

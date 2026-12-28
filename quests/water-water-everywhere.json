@@ -2,9 +2,8 @@
   "name": "Water, Water, Everywhere",
   "label": "Adoulin quest",
   "order": 2068,
-  "about": "Adoulin quest.",
+  "about": "Collect three water samples for Jhen Durheka in Marjami Ravine and Dho Gates.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 240,
     "bit": 32
@@ -14,18 +13,60 @@
     "bit": 32
   },
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received 2,000 experience points and 1,000 Bayld.",
   "steps": [
     {
-      "title": "Go to Jhen Durheka",
-      "note": "Jhen Durheka, L-10.",
+      "title": "Talk to Jhen Durheka",
+      "note": "Marjami Ravine, L-10. Get the Ravine water testing kit.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 2382
+        }
+      ],
+      "head": "Talk to Jhen Durheka",
+      "text": "You need Seekers of Adoulin fame 4 or higher to start this quest, and the key item \"Climbing\" (from Hide and Go Peak) to reach two of the sample spots. Talk to Jhen Durheka at Frontier Bivouac #1 (L-10) in Marjami Ravine to start the quest and receive the Ravine water testing kit.",
+      "zone": 266,
+      "spot": "jhen-durheka"
+    },
+    {
+      "title": "Collect the K-5 water sample",
+      "note": "Marjami Ravine, K-5. Examine the ??? next to the Ergon Locus.",
+      "done": [],
+      "head": "Examine the ??? at K-5 in Marjami Ravine",
+      "text": "You can collect the three water samples in any order. This spot requires \"Climbing\". From Frontier Bivouac #1, head north up the hill past the Colonization Reive, go straight through the tunnel, and climb the vine. Then run northeast and climb down the vine to the waterfall, and examine the ??? next to the Ergon Locus.",
+      "zone": 266,
+      "spot": "qm-k5"
+    },
+    {
+      "title": "Collect the H-10 water sample",
+      "note": "Marjami Ravine, H-10. Examine the ??? on the east side of the river.",
+      "done": [],
+      "head": "Examine the ??? at H-10 in Marjami Ravine",
+      "text": "You can collect the three water samples in any order. From Frontier Bivouac #2, head southeast and take the tunnel at J-10. Turn right as soon as you exit the tunnel, past the bush blocking your view, and examine the ??? on the east side of the river.",
+      "zone": 266,
+      "spot": "qm-h10"
+    },
+    {
+      "title": "Collect the Dho Gates water sample",
+      "note": "Dho Gates, H-9. Examine the ??? on the west side of the stream.",
+      "done": [],
+      "head": "Examine the ??? at H-9 in Dho Gates",
+      "text": "You can collect the three water samples in any order. This spot requires \"Climbing\". Enter Dho Gates from the Frontier Station in Marjami Ravine, take a right at the fork, and climb up the vine. Follow the left wall past a small pond until you reach the river, then examine the ??? on the west side of the stream.",
+      "zone": 272
+    },
+    {
+      "title": "Return to Jhen Durheka",
+      "note": "Marjami Ravine, L-10. Finish the quest.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Jhen Durheka",
-      "text": "",
+      "head": "Talk to Jhen Durheka",
+      "text": "Once you have all three water samples, return to Jhen Durheka at Frontier Bivouac #1 (L-10) in Marjami Ravine to receive 2,000 experience points and 1,000 Bayld.",
       "zone": 266,
       "spot": "jhen-durheka"
     }

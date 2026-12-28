@@ -1,8 +1,11 @@
 {
  "page": "Hop to It",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-29",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Talk to Chya Mindorah at Bivouac #1 to flag the quest. She asks you to kill a bothersome chapulli that's been eating crops in the area.\n• Head north to the border of I-6/7. You should see a ??? between two small areas with Calfcleaving Chapuli.\n• Kill Calfcleaving Chapuli until you get the message \"You are suddenly overcome with a sense of foreboding...\" (the number of chapuli killed appears to be random). You can also get the message \"The smell of bloodlust hangs thick in the air!\" which means you have killed enough chapulli to spawn the boss.\n • Prior to killing enough, it will read \"You feel something approaching from the shadows.\" but nothing will happen.\n• Click on the ??? to spawn the NM Bothersome Chapuli.\n• After killing the NM you will receive a Chapuli horn.\n• Return to Chya Mindorah to complete the quest."
+  "• Talk to Chya Mindorah at Bivouac #1 to flag the quest. She asks you to kill a bothersome chapulli that's been eating crops in the area.",
+  "• Head north to the border of I-6/7. You should see a ??? between two small areas with Calfcleaving Chapuli.\n• Kill Calfcleaving Chapuli until you get the message \"You are suddenly overcome with a sense of foreboding...\" (the number of chapuli killed appears to be random). You can also get the message \"The smell of bloodlust hangs thick in the air!\" which means you have killed enough chapulli to spawn the boss.\n • Prior to killing enough, it will read \"You feel something approaching from the shadows.\" but nothing will happen.",
+  "• Click on the ??? to spawn the NM Bothersome Chapuli.\n• After killing the NM you will receive a Chapuli horn.",
+  "• Return to Chya Mindorah to complete the quest."
  ]
 }

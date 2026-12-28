@@ -2,9 +2,8 @@
   "name": "Don't Clam Up on Me Now",
   "label": "Adoulin quest",
   "order": 2077,
-  "about": "Adoulin quest.",
+  "about": "Gather shellfish along the eastern beaches of Yahse Hunting Grounds for the Frontier Station.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 240,
     "bit": 5
@@ -14,18 +13,42 @@
     "bit": 5
   },
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received 1,000 Experience Points and 100 Bayld.",
   "steps": [
     {
-      "title": "Go to Oblor",
-      "note": "Oblor, K-9.",
+      "title": "Talk to Oblor",
+      "note": "Yahse Hunting Grounds (K-9), Frontier Station. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Oblor at the Frontier Station",
+      "text": "Talk to Oblor at K-9 in Yahse Hunting Grounds to start the quest. You need Adoulin fame level 1.",
+      "zone": 260,
+      "spot": "oblor"
+    },
+    {
+      "title": "Collect five Shellfish",
+      "note": "Yahse Hunting Grounds (K-7 or K-8), eastern beaches.",
+      "done": [],
+      "head": "Collect five Shellfish from an eastern beach",
+      "text": "Examine five Shellfish points on either eastern beach: K-8 (with Uragnites) or K-7 (with Orobons). Examining a Shellfish may spawn a Startled Uragnite at K-8 or an Alluring Orobon (level 101-102) at K-7. Both detect by true sound, can be slept, and do not need to be killed. Each point can only be used once before a replacement appears on the same beach. Do not leave the zone until you have turned in the quest, or you will lose all collected shellfish.",
+      "places": [
+        [260, "shellfish-k8"],
+        [260, "shellfish-k7"]
+      ]
+    },
+    {
+      "title": "Return to Oblor",
+      "note": "Yahse Hunting Grounds (K-9). 1,000 Experience Points, 100 Bayld.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Oblor",
-      "text": "",
+      "head": "Return to Oblor",
+      "text": "Return to Oblor at K-9 in Yahse Hunting Grounds without leaving the zone to finish the quest and receive 1,000 Experience Points and 100 Bayld.",
       "zone": 260,
       "spot": "oblor"
     }

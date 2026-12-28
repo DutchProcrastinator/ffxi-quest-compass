@@ -2,9 +2,8 @@
   "name": "Elementary, My Dear Sylvie",
   "label": "Adoulin quest",
   "order": 2082,
-  "about": "Adoulin quest.",
+  "about": "Geomancer limit break quest from Sylvie in Western Adoulin.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 240,
     "bit": 35
@@ -16,18 +15,55 @@
   "requires": [
     "dances-with-luopans"
   ],
-  "finished": "Quest complete.",
+  "finished": "You received 3,000 Bayld, the title Geomancipator, and your maximum level increased to 75 if applicable.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Sylvie",
+      "note": "Western Adoulin, I-5 (Waypoint #9). Must be Geomancer 66+.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 256,
+      "spot": "sylvie",
+      "head": "Talk to Sylvie",
+      "text": "You need Geomancer at level 66 or higher as your main job and Adoulin fame level 1. Speak to Sylvie at the Western Adoulin Waterfront (I-5, near Waypoint #9) to start the quest. You do not need this quest for the level limit if you already finished New Worlds Await or a later limit break."
+    },
+    {
+      "title": "Talk to Dabnorrin",
+      "note": "Morimar Basalt Fields, J-8 (Bivouac #1). Get the Vessel of summoning.",
+      "done": [
+        {
+          "key_item": 2373
+        }
+      ],
+      "zone": 265,
+      "spot": "dabnorrin",
+      "head": "Get the Vessel of summoning from Dabnorrin",
+      "text": "Go to Frontier Bivouac #1 at J-8 in Morimar Basalt Fields and talk to Dabnorrin to receive the Vessel of summoning key item. If you lose the fight ahead, come back to Dabnorrin to buy another Vessel of summoning for 5,000 Bayld, 10 Beastmen's Seals, or 50,000 gil."
+    },
+    {
+      "title": "Defeat Burgeoning Flames",
+      "note": "Morimar Basalt Fields, K-6 (enter at J-6). Solo NM battle.",
+      "done": [],
+      "zone": 265,
+      "spot": "primordial-convergence",
+      "head": "Spawn and defeat Burgeoning Flames",
+      "text": "Enter the unmarked area at J-6 and go to the Primordial Convergence at K-6 with Geomancer as your main job. Examine it from the south or west to spawn Burgeoning Flames, a solo Fire Elemental with under 3,800 HP. You have ten minutes, lose your support job and buffs on spawn, and any active Trusts are dismissed; with Rhapsody in Umber you can summon Trusts again before engaging. It does not melee and casts Fire spells quickly (Burn, Fire II, Fire III, Firaga II) for up to about 350 damage without buffs; at item level 119 the fight is trivial."
+    },
+    {
+      "title": "Examine the Primordial Convergence",
+      "note": "Morimar Basalt Fields, K-6. Cutscene and reward.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "zone": 265,
+      "spot": "primordial-convergence",
+      "head": "Examine the Primordial Convergence again",
+      "text": "After defeating Burgeoning Flames, examine the Primordial Convergence again for a cutscene and your reward."
     }
   ]
 }

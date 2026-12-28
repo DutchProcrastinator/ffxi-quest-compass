@@ -1,8 +1,13 @@
 {
  "page": "I'm on a Boat",
- "taken": "2026-12-28",
- "changed": "left out: pictures",
+ "taken": "2026-12-29",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Talk to Choubollet at the Frontier Station. He asks for 3x Dhalmel Leather, 1x Umbril Ooze and 1x Twitherym Scale.\n• Collect the items and trade them to Choubollet. You will receive the Watercraft which allows you to continue the quest.\n • You are not done with the quest yet! You still need the \"Watercrafting\" Key Item.\n• Head to the south side of (I-7), cast the boat and you will end up at the southern island at (J-9) (east). Ensure that you first have a Sneak effect active, as there will be several sound aggro Pugils on the shore where you end up.\n • Please note: Should you choose to \"dive right in,\" you will receive a brief cutscene and the unique title Toxin Tussler.\n  • This may be done after the quest is completed.\n  • Doing this grants progress towards a Luck+ Vorseal in Escha zones.\n• Go to the west side of (J-9) to cast the boat again and you will be transported to the north side of the river at (J-9).\n• Head north from the second landing point to return to Choubollet and receive your reward."
+  "• Talk to Choubollet at the Frontier Station. He asks for 3x Dhalmel Leather, 1x Umbril Ooze and 1x Twitherym Scale.",
+  "• Collect the items and trade them to Choubollet. You will receive the Watercraft which allows you to continue the quest.",
+  "• Collect the items and trade them to Choubollet. You will receive the Watercraft which allows you to continue the quest.\n • You are not done with the quest yet! You still need the \"Watercrafting\" Key Item.",
+  "• Head to the south side of (I-7), cast the boat and you will end up at the southern island at (J-9) (east). Ensure that you first have a Sneak effect active, as there will be several sound aggro Pugils on the shore where you end up.\n • Please note: Should you choose to \"dive right in,\" you will receive a brief cutscene and the unique title Toxin Tussler.\n  • This may be done after the quest is completed.\n  • Doing this grants progress towards a Luck+ Vorseal in Escha zones.",
+  "• Go to the west side of (J-9) to cast the boat again and you will be transported to the north side of the river at (J-9).",
+  "• Head north from the second landing point to return to Choubollet and receive your reward."
  ]
 }

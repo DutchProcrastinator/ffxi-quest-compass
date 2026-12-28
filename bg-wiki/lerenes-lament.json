@@ -1,8 +1,10 @@
 {
  "page": "Lerene's Lament",
- "taken": "2026-12-28",
- "changed": "left out: pictures",
+ "taken": "2026-12-29",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Lerene at the entrance of Outer Ra'Kaznar at (N-7)\n• Trade her two Ancestral Cloth to complete the quest.\n • These drop easily from Fomors (Shunned) around the corner at (K-8)."
+  "• Speak to Lerene at the entrance of Outer Ra'Kaznar at (N-7)",
+  "• These drop easily from Fomors (Shunned) around the corner at (K-8).",
+  "• Trade her two Ancestral Cloth to complete the quest."
  ]
 }

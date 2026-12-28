@@ -2,34 +2,39 @@
   "name": "Endeavoring to Awaken",
   "label": "Adoulin quest",
   "order": 2090,
-  "about": "Adoulin quest.",
+  "about": "Rune Fencer limit break quest in the Watergarden Coliseum.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 240,
-    "bit": 22
-  },
-  "completed": {
-    "log": 248,
-    "bit": 22
-  },
-  "requires": [
-    "children-of-the-rune"
-  ],
-  "finished": "Quest complete.",
+  "current": {"log": 240, "bit": 22},
+  "completed": {"log": 248, "bit": 22},
+  "requires": ["children-of-the-rune"],
+  "finished": "You received 3,000 bayld, the title Trialed-and-True Runeist, and your maximum level increased to 75.",
   "steps": [
     {
-      "title": "Go to Octavien",
-      "note": "Octavien, I-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Octavien",
-      "text": "",
+      "title": "Talk to Octavien",
+      "note": "Eastern Adoulin, I-8. You get the Ephemeral Endeavor key item.",
+      "done": [{"active": true}, {"key_item": 2352}],
       "zone": 257,
-      "spot": "octavien"
+      "spot": "octavien",
+      "head": "Talk to Octavien",
+      "text": "You must have Rune Fencer set as your main job at level 66 or higher, Adoulin fame level 1, and Children of the Rune completed. Speak to Octavien at I-8 in Eastern Adoulin to start the quest and receive the Ephemeral Endeavor key item."
+    },
+    {
+      "title": "Win the coliseum battle",
+      "note": "Rala Waterways, M-6. You get the Enlightened Endeavor key item.",
+      "done": [{"key_item": 2353}],
+      "zone": 258,
+      "spot": "entrance-coliseum",
+      "head": "Talk to Yeggha Dolashi and enter the coliseum",
+      "text": "Enter Rala Waterways from Eastern Adoulin at F-7 and go to M-6. Talk to Yeggha Dolashi, then examine the door behind her to enter Rala Waterways (U). Your subjob is locked, and you can call Trusts if you have the Rhapsody in Umber key item. Go up the stairs to defeat Zurko-Bazurko (under 1,100 HP), then heal and buff before fighting Sverdheid ??? in the center; deal about 3,700 damage (out of roughly 4,000 HP) to win and get the Enlightened Endeavor key item. If you fail, wait one game day for another Ephemeral Endeavor, or give Octavien 50,000 gil, 5,000 bayld, or 10 beastmen's seals."
+    },
+    {
+      "title": "Return to Octavien",
+      "note": "Eastern Adoulin, I-8. Quest complete.",
+      "done": [{"completed": true}],
+      "zone": 257,
+      "spot": "octavien",
+      "head": "Return to Octavien to finish",
+      "text": "Speak to Octavien at I-8 in Eastern Adoulin with the Enlightened Endeavor key item to complete the quest. You receive 3,000 bayld and raise your maximum level to 75, unless you have already completed New Worlds Await or a later limit break."
     }
   ]
 }

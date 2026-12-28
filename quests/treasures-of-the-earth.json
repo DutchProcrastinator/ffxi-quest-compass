@@ -2,32 +2,49 @@
   "name": "Treasures of the Earth",
   "label": "Adoulin quest",
   "order": 2087,
-  "about": "Adoulin quest.",
+  "about": "Help Sylvie with a Geomancer trial and earn the Azimuth Coat.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 240,
-    "bit": 142
-  },
-  "completed": {
-    "log": 248,
-    "bit": 142
-  },
+  "current": {"log": 240, "bit": 142},
+  "completed": {"log": 248, "bit": 142},
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received 15,000 experience points and the Azimuth Coat. You can repeat the fight once per Conquest tally by talking to Sylvie, and commission the rest of the Azimuth set from Helina in Selbina.",
   "steps": [
-    {
-      "title": "Go to Sylvie",
-      "note": "Sylvie, I-5.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Sylvie",
-      "text": "",
-      "zone": 256,
-      "spot": "sylvie"
-    }
+    {"title": "Talk to Sylvie", "note": "Western Adoulin, I-5, near Waypoint #9. Starts the quest.",
+     "done": [{"active": true}],
+     "zone": 256, "spot": "sylvie",
+     "head": "Speak to Sylvie as Geomancer", "text": "You must be on level 99 Geomancer to start. You also need to have completed all earlier Geomancer quests and turned in the Crystallized lifestream essence key item to Wescolina (having all relic armor pieces is not required, and skipping with a Kupon A-AF +3 does not work). Talk to Sylvie on the Waterfront at I-5, near Waypoint #9."},
+    {"title": "Examine the Ergon Locus in Morimar", "note": "Morimar Basalt Fields, J-6, northeast of Bivouac #2. Cutscene.",
+     "done": [],
+     "zone": 265, "spot": "ergon-locus-j6",
+     "head": "Check the Ergon Locus at J-6", "text": "Head northeast from Frontier Bivouac #2 in Morimar Basalt Fields to J-6. Examine the Ergon Locus there for a cutscene."},
+    {"title": "Examine the ??? under the cliff", "note": "Morimar Basalt Fields, H-6/7, beneath the Ergon Locus. Cutscene.",
+     "done": [],
+     "zone": 265, "spot": "cliff-qm",
+     "head": "Check the ??? at H-6/7", "text": "Go to G/H-7 near the northwest side of the Hot Spring and climb the Scalable Area with the Climbing key item. Then head straight east to H-6/7 and examine the ??? at the base of the cliff overhang, beneath the Ergon Locus, for a cutscene. Without Climbing, you can die, Tractor, and Raise twice down from Bivouac #5."},
+    {"title": "Return to Sylvie for a challenge", "note": "Western Adoulin, I-5. Pick one of three crystal key items.",
+     "done": [{"key_item": 2795}, {"key_item": 2796}, {"key_item": 2797}],
+     "zone": 256, "spot": "sylvie",
+     "head": "Choose a challenge from Sylvie", "text": "Talk to Sylvie at I-5 to pick one of three solo fights against Otherworldly Rimester. Holla crystal of gales is a level 109 fight in La Theine Plateau, Dem crystal of dunes is a level 125 fight in Konschtat Highlands, and the blank option gives Mea crystal of flames for a level 135 Geomancer-only fight in Tahrongi Canyon."},
+    {"title": "Defeat Otherworldly Rimester", "note": "Crag of Holla (K-8), Dem (I-6) or Mea (I-6). You get Pale azure cloth.",
+     "done": [{"key_item": 2798}],
+     "places": [[102, "ergon-locus"], [108, "ergon-locus-2"], [117, "ergon-locus"]],
+     "head": "Examine the Ergon Locus and win the fight", "text": "Go to the Crag for the crystal you chose and examine the Ergon Locus under the Telepoint; this uses up your crystal and resets buffs and TP. Holla (level 109, 5 to 10 minutes) and Dem (level 125, 3 minutes) allow Trusts and any main job, while Mea (level 135, 3 minutes) is solo Geomancer only with no Trusts. Otherworldly Rimester is a Bard Ghost that uses Dark Sphere, Terror Touch, Fear Touch, Ectosmash and Bard songs; winning gives Pale azure cloth plus 10,000 Bayld (Holla), 3 synthesis materials (Dem), or 10 materials and a Codex of Etchings (Mea). If you lose, return to Sylvie for a new crystal."},
+    {"title": "Return to Sylvie", "note": "Western Adoulin, I-5. You get Treatise on azimuth clothcraft.",
+     "done": [{"key_item": 2794}],
+     "zone": 256, "spot": "sylvie",
+     "head": "Report back to Sylvie", "text": "Talk to Sylvie at I-5 in Western Adoulin. She gives you the Treatise on azimuth clothcraft key item."},
+    {"title": "Talk to Wescolina", "note": "Western Adoulin, H-7.",
+     "done": [],
+     "zone": 256, "spot": "wescolina",
+     "head": "Speak to Wescolina", "text": "Find Wescolina at H-7 in Western Adoulin and talk to her."},
+    {"title": "Talk to Helina in Selbina", "note": "Selbina, H-9, inside the Weaver's Guild.",
+     "done": [],
+     "zone": 248, "spot": "helina",
+     "head": "Speak to Helina in Selbina", "text": "Go to Selbina and enter the Weaver's Guild at H-9. Talk to Helina to place the order for your coat."},
+    {"title": "Collect the Azimuth Coat", "note": "Selbina, H-9, next game day. Reward: 15,000 XP and Azimuth Coat.",
+     "wait": {"day": "game"},
+     "done": [{"completed": true}],
+     "zone": 248, "spot": "helina",
+     "head": "Talk to Helina on the next game day", "text": "Wait until the next Vana'diel day, then talk to Helina at H-9 in Selbina. Make sure you have a free inventory slot for the Azimuth Coat, along with 15,000 experience points."}
   ]
 }

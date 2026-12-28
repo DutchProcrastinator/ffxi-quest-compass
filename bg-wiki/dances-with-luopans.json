@@ -1,8 +1,13 @@
 {
  "page": "Dances with Luopans",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-29",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Sylvie at Western Adoulin Waterfront (I-5) Waypoint #9.\n• Venture to the crag closest to your home nation and click the Ergon Locus ??? located beneath the stairs leading up to the Telepoint to obtain a Fistful of homeland soil.\n • San d'Oria - La Theine Plateau (K-8)\n • Bastok - Konschtat Highlands (I-6)\n • Windurst - Tahrongi Canyon (I-6)\n• Return to Sylvie with the soil and trade her a Petrified Log to receive the Luopan.\n• Proceed to one of following Ergon Locus:\n • Flourishing Island - Ceizak Battlegrounds (K-10, Frontier Station)\n • Bud of the Swarm - Ceizak Battlegrounds (I-8, Bivouac #2)\n • Immutable Boulder - Yahse Hunting Grounds (F-6, Bivouac #2)\n• Upon arriving at one of the locations above, you will receive a message stating that \"You are assaulted by an uncanny sensation.\"\n • Use the rest (/heal) command to begin charging your Luopan.\n• It can take up to 8 minutes of resting to gain enough of the lifestream to warm your Luopan.\n • Once you have gathered enough energy, you will receive a message saying \"You feel a mystical warmth welling up inside you!\"\n• After receiving this message, return to Sylvie to complete the quest.\n• WARNING: Each time you toss the Handbell reward from this quest then talk to Sylvie for AF and Empyrean Quests, she will ask for 300k gil or 150k bayld. Don't toss it until you finish Treasures of the Earth for Empyrean Body.\n • Speaking to her again may allow you to skip paying."
+  "• Speak to Sylvie at Western Adoulin Waterfront (I-5) Waypoint #9.",
+  "• Venture to the crag closest to your home nation and click the Ergon Locus ??? located beneath the stairs leading up to the Telepoint to obtain a Fistful of homeland soil.\n • San d'Oria - La Theine Plateau (K-8)\n • Bastok - Konschtat Highlands (I-6)\n • Windurst - Tahrongi Canyon (I-6)",
+  "• Return to Sylvie with the soil and trade her a Petrified Log to receive the Luopan.",
+  "• Return to Sylvie with the soil and trade her a Petrified Log to receive the Luopan.",
+  "• Proceed to one of following Ergon Locus:\n • Flourishing Island - Ceizak Battlegrounds (K-10, Frontier Station)\n • Bud of the Swarm - Ceizak Battlegrounds (I-8, Bivouac #2)\n • Immutable Boulder - Yahse Hunting Grounds (F-6, Bivouac #2)\n• Upon arriving at one of the locations above, you will receive a message stating that \"You are assaulted by an uncanny sensation.\"\n • Use the rest (/heal) command to begin charging your Luopan.\n• It can take up to 8 minutes of resting to gain enough of the lifestream to warm your Luopan.\n • Once you have gathered enough energy, you will receive a message saying \"You feel a mystical warmth welling up inside you!\"",
+  "• After receiving this message, return to Sylvie to complete the quest.\n• WARNING: Each time you toss the Handbell reward from this quest then talk to Sylvie for AF and Empyrean Quests, she will ask for 300k gil or 150k bayld. Don't toss it until you finish Treasures of the Earth for Empyrean Body.\n • Speaking to her again may allow you to skip paying."
  ]
 }

@@ -2,9 +2,8 @@
   "name": "Destiny's Device",
   "label": "Adoulin quest",
   "order": 2094,
-  "about": "Adoulin quest.",
+  "about": "Uncover what happened during the Order of Orvail's ultimate trial.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 240,
     "bit": 25
@@ -16,18 +15,109 @@
   "requires": [
     "legacies-lost-and-found"
   ],
-  "finished": "Quest complete.",
+  "finished": "You received the Runeist Coat and the title Ultimate Runeist. You can also talk to Zurko-Bazurko by the proto-waypoint in Mhaura for an optional cutscene.",
   "steps": [
     {
-      "title": "Go to Octavien",
+      "title": "Talk to Octavien",
+      "note": "Octavien, I-8. Gives Runic kinegraver.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 2370
+        }
+      ],
+      "head": "Talk to Octavien on Rune Fencer",
+      "text": "Change to Rune Fencer and talk to Octavien in Eastern Adoulin (I-8) after completing Legacies Lost and Found. He starts the quest and gives you the Runic kinegraver key item.",
+      "zone": 257,
+      "spot": "octavien"
+    },
+    {
+      "title": "Ask Gaddiux",
+      "note": "Gaddiux, J-10. Ask about the trial.",
+      "done": [],
+      "head": "Talk to Gaddiux at the Inventors' Coalition",
+      "text": "Talk to Gaddiux in Western Adoulin (J-10) and pick the option about Adoulinian Kelp. Choose the top two options (asking if the rune stone is still there, and about the trial objectives) until he mentions a Yahse wildflower petal.",
+      "zone": 256,
+      "spot": "gaddiux"
+    },
+    {
+      "title": "Get a Yahse wildflower petal",
+      "note": "Yahse Wildflower, K-7. Gives Yahse wildflower petal.",
+      "done": [
+        {
+          "key_item": 2279
+        }
+      ],
+      "head": "Examine the Yahse Wildflower",
+      "text": "Go to Yahse Hunting Grounds (K-7) and examine the Yahse Wildflower to receive the Yahse wildflower petal key item.",
+      "zone": 260,
+      "spot": "yahse-wildflower"
+    },
+    {
+      "title": "Use Ignis at the waterfall",
+      "note": "???, I-8. Gives Vial of vivid rainbow extract.",
+      "done": [
+        {
+          "key_item": 2371
+        }
+      ],
+      "head": "Use Ignis three times and check the ???",
+      "text": "In Marjami Ravine, head east of Bivouac #2 to the ??? at the base of the waterfall (I-8). Use Ignis three times, then examine the ??? for a cutscene and the Vial of vivid rainbow extract key item. If nothing happens, return to Gaddiux and repeat his dialogue until he tells you to get a Yahse wildflower petal and head to Marjami.",
+      "zone": 266,
+      "spot": "qm-waterfall"
+    },
+    {
+      "title": "Return to Gaddiux",
+      "note": "Gaddiux, J-10. Cutscene.",
+      "done": [],
+      "head": "Talk to Gaddiux again",
+      "text": "Go back to Gaddiux in Western Adoulin (J-10) and select the option about Adoulinian Kelp for another cutscene.",
+      "zone": 256,
+      "spot": "gaddiux"
+    },
+    {
+      "title": "Report to Octavien",
       "note": "Octavien, I-8.",
+      "done": [],
+      "head": "Talk to Octavien",
+      "text": "Return to Octavien in Eastern Adoulin (I-8) and speak with him.",
+      "zone": 257,
+      "spot": "octavien"
+    },
+    {
+      "title": "Check the Bloodstained Glove",
+      "note": "Bloodstained Glove, J-11. Cutscene.",
+      "done": [],
+      "head": "Examine the Bloodstained Glove",
+      "text": "Travel to the secret beach south of Bivouac #2 in Foret de Hennetiel (J-11) and examine the Bloodstained Glove on the shoreline for a cutscene. You can do this cutscene and the fight that follows on any job.",
+      "zone": 262,
+      "spot": "bloodstained-glove"
+    },
+    {
+      "title": "Defeat Insidio",
+      "note": "Bloodstained Glove, J-11. Gives Insidio's extinguished lantern.",
+      "done": [
+        {
+          "key_item": 2372
+        }
+      ],
+      "head": "Spawn and defeat Insidio",
+      "text": "Examine the Bloodstained Glove again to spawn Insidio, an Orobon NM. Trusts are allowed. Insidio uses Mayhem Lantern (AoE Charm), and each use reduces the physical damage it takes until physical hits do almost nothing. Bring magic-damage Trusts, or stand out of charm range once Trusts hold hate; Tenebrae with Pflug and magic evasion buffs also help. Winning gives Insidio's extinguished lantern; you can optionally check the Bloodstained Glove again afterward.",
+      "zone": 262,
+      "spot": "bloodstained-glove"
+    },
+    {
+      "title": "Return to Octavien",
+      "note": "Octavien, I-8. Quest complete.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Octavien",
-      "text": "",
+      "head": "Talk to Octavien for your reward",
+      "text": "Make sure you have a free inventory slot and return to Octavien in Eastern Adoulin (I-8) to complete the quest and receive the Runeist Coat.",
       "zone": 257,
       "spot": "octavien"
     }

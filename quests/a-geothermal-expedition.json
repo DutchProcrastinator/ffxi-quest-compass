@@ -2,9 +2,8 @@
   "name": "A Geothermal Expedition",
   "label": "Adoulin quest",
   "order": 2070,
-  "about": "Adoulin quest.",
+  "about": "Test the hot springs in Morimar Basalt Fields and report your findings to Fallion.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 240,
     "bit": 18
@@ -14,18 +13,43 @@
     "bit": 18
   },
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received 3,000 experience points and 300 Bayld.",
   "steps": [
     {
-      "title": "Go to Fallion",
-      "note": "Fallion, I-10.",
+      "title": "Talk to Fallion",
+      "note": "Morimar Basalt Fields, I-10 (Bivouac #3). Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Fallion",
+      "text": "Talk to Fallion at I-10 in Morimar Basalt Fields, near Bivouac #3, to start the quest. He asks you to test the water of the hot springs in the area and bring back five reports.",
+      "zone": 265,
+      "spot": "fallion"
+    },
+    {
+      "title": "Collect the five hot spring reports",
+      "note": "Morimar Basalt Fields, H-7, H-8 and G-8. Five key items at specific Vana'diel hours.",
+      "done": [],
+      "head": "Test the three Hot Springs",
+      "text": "Examine the three Hot Springs in Morimar Basalt Fields at different Vana'diel hours to collect all five Hot Spring Reports (key items). The H-7 spring is near Bivouac #2; the H-8 spring is south past a Colonization Reive, and the G-8 spring is around the corner from H-8. Reports 1 and 2 can come from any spring, Report 3 is from H-7, Report 4 is from H-8, and Report 5 is from G-8. Weather does not matter, only the Vana'diel hour.",
+      "places": [
+        [265, "hot-spring-h7"],
+        [265, "hot-spring-h8"],
+        [265, "hot-spring-g8"]
+      ]
+    },
+    {
+      "title": "Return to Fallion",
+      "note": "Morimar Basalt Fields, I-10 (Bivouac #3). 3,000 EXP and 300 Bayld.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Fallion",
-      "text": "",
+      "head": "Return to Fallion",
+      "text": "Return to Fallion at I-10 in Morimar Basalt Fields, near Bivouac #3, and submit your five reports to finish the quest. You receive 3,000 experience points and 300 Bayld.",
       "zone": 265,
       "spot": "fallion"
     }

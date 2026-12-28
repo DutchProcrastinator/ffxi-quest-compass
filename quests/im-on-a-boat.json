@@ -2,9 +2,8 @@
   "name": "I'm on a Boat",
   "label": "Adoulin quest",
   "order": 2060,
-  "about": "Adoulin quest.",
+  "about": "Help Choubollet build and test a portable boat to cross the Zoldeff River.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 240,
     "bit": 55
@@ -14,20 +13,64 @@
     "bit": 55
   },
   "requires": [],
-  "finished": "Quest complete.",
+  "bring": [
+    {"item": 848, "name": "Dhalmel Leather", "until": 2},
+    {"item": 3935, "name": "Umbril Ooze", "until": 2},
+    {"item": 3931, "name": "Twitherym Scale", "until": 2}
+  ],
+  "finished": "You received the \"Watercrafting\" key item and 500 Bayld.",
   "steps": [
     {
-      "title": "Go to Choubollet",
-      "note": "Choubollet, J-6.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Choubollet",
-      "text": "",
+      "title": "Talk to Choubollet",
+      "note": "Foret de Hennetiel, J-6 (Frontier Station).",
+      "done": [{"active": true}],
       "zone": 262,
-      "spot": "choubollet"
+      "spot": "choubollet",
+      "head": "Talk to Choubollet",
+      "text": "Talk to Choubollet at the Frontier Station in Foret de Hennetiel, at J-6. He asks for three squares of Dhalmel Leather, one Umbril Ooze, and one Twitherym Scale to build a portable boat."
+    },
+    {
+      "title": "Gather the boat materials",
+      "note": "3x Dhalmel Leather, 1x Umbril Ooze, 1x Twitherym Scale.",
+      "done": [{"event": "262:2576"}, {"key_item": 2167}],
+      "head": "Collect the materials for Choubollet",
+      "text": "You need three Dhalmel Leather, one Umbril Ooze, and one Twitherym Scale in your main inventory. All three can be bought on the Auction House. Without it: Dhalmel Leather is Leathercraft 21 (Dark Crystal, Dhalmel Hide, Windurstian Tea Leaves, and Distilled Water); Twitherym Scale is Alchemy 64 (Lightning Crystal and two Twitherym Wings); Umbril Ooze drops from Umbrils, such as Appetent Umbril (level 100 to 101, 20:00 to 4:00) in Ceizak Battlegrounds, Umbril (level 100 to 101, 20:00 to 4:00) in Yahse Hunting Grounds, or Livid Umbril (level 103 to 105) in Cirdas Caverns."
+    },
+    {
+      "title": "Trade the materials to Choubollet",
+      "note": "Foret de Hennetiel, J-6. You get the Watercraft key item.",
+      "done": [{"event": "262:2576"}, {"key_item": 2167}],
+      "zone": 262,
+      "spot": "choubollet",
+      "head": "Trade the materials to Choubollet",
+      "text": "Trade three Dhalmel Leather, one Umbril Ooze, and one Twitherym Scale to Choubollet at J-6. You receive the Watercraft key item, which lets you test the boat. The quest is not finished yet: you still need to cross the river to learn \"Watercrafting\"."
+    },
+    {
+      "title": "Cast off at I-7",
+      "note": "Foret de Hennetiel, south side of I-7. Lands on the east side of J-9.",
+      "done": [{"event": "262:19"}],
+      "zone": 262,
+      "spot": "castoff-point-4",
+      "head": "Use the Castoff Point at I-7",
+      "text": "Go to the Castoff Point on the south side of I-7 and cast the boat to cross to the east side of the southern island at J-9. Put up Sneak first, because sound-aggro Pugils wait on the landing shore. If you choose to dive right in instead, you get a short cutscene and the title Toxin Tussler, which you can also do after finishing the quest."
+    },
+    {
+      "title": "Cast off at J-9",
+      "note": "Foret de Hennetiel, west side of J-9. Lands on the north side of the river at J-9.",
+      "done": [],
+      "zone": 262,
+      "spot": "castoff-point-5",
+      "head": "Use the Castoff Point at J-9",
+      "text": "Cross to the west side of the island at J-9 and use the Castoff Point there. It takes you to the north side of the river at J-9 and finishes your practice with the boat."
+    },
+    {
+      "title": "Return to Choubollet",
+      "note": "Foret de Hennetiel, J-6. You get \"Watercrafting\" and 500 Bayld.",
+      "done": [{"completed": true}],
+      "zone": 262,
+      "spot": "choubollet",
+      "head": "Return to Choubollet",
+      "text": "Head north from the landing point back to Choubollet at the Frontier Station, J-6. Talk to him to finish the quest and receive the \"Watercrafting\" key item and 500 Bayld."
     }
   ]
 }

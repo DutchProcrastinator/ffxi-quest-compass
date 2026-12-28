@@ -30,6 +30,8 @@ ISLANDS |= {("244", "galmut")}
 ISLANDS |= {("291", "incantrix")}
 # No walking line leads there in the mesh; doors are the likely reason, not checked.
 ISLANDS |= {("148", "raptorlegs-gedwad"), ("150", "loo-kohor"), ("152", "hooknox"), ("273", "qm-f8")}
+# Behind a fake wall, or up a wall that needs Climbing.
+ISLANDS |= {("190", "hazy-rune"), ("197", "hazy-rune"), ("265", "cliff-qm"), ("266", "qm-k5")}
 
 
 def logs(mission=1, active=(), completed=(), rhapsodies=None, adoulin=None, quests=(), urhgan=0, errands=(), abyssea=(), zilart=0, cop=0, addons=(), nation=0, errand=0, nations=(), towns={}):

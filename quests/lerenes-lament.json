@@ -2,32 +2,24 @@
   "name": "Lerene's Lament",
   "label": "Adoulin quest",
   "order": 2074,
-  "about": "Adoulin quest.",
+  "about": "Adoulin quest to help Lerene break through magic-embossed doors in Outer Ra'Kaznar.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 240,
-    "bit": 126
-  },
-  "completed": {
-    "log": 248,
-    "bit": 126
-  },
   "requires": [],
-  "finished": "Quest complete.",
+  "current": {"log": 240, "bit": 126},
+  "completed": {"log": 248, "bit": 126},
+  "bring": [{"item": 8751, "name": "Ancestral Cloth", "until": 2}],
+  "finished": "You received 500 Bayld, Lerene's paten and \"Pulverizing\".",
   "steps": [
-    {
-      "title": "Go to Lerene",
-      "note": "Lerene, N-7.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Lerene",
-      "text": "",
-      "zone": 274,
-      "spot": "lerene"
-    }
+    {"title": "Talk to Lerene", "note": "Outer Ra'Kaznar, N-7",
+     "done": [{"active": true}],
+     "zone": 274, "spot": "lerene",
+     "head": "Talk to Lerene", "text": "Lerene is at N-7, near the entrance from Kamihr Drifts. Talk to her and agree to help to start the quest. She asks for two squares of Ancestral Cloth."},
+    {"title": "Get two squares of Ancestral Cloth", "note": "Auction House, or from Shunned fomors in Outer Ra'Kaznar, K-8",
+     "done": [{"item": 8751}, {"event": "274:24"}],
+     "head": "Get two squares of Ancestral Cloth", "text": "You need two squares of Ancestral Cloth in your main inventory. With the Auction House: Materials, Clothcraft. Without it: Shunned fomors (level 114 to 116) around K-8 in Outer Ra'Kaznar drop them easily."},
+    {"title": "Trade the cloth to Lerene", "note": "Outer Ra'Kaznar, N-7. You get Lerene's paten, \"Pulverizing\" and 500 Bayld.",
+     "done": [{"completed": true}],
+     "zone": 274, "spot": "lerene",
+     "head": "Trade two Ancestral Cloth to Lerene", "text": "Return to Lerene at N-7 in Outer Ra'Kaznar. Trade her exactly two squares of Ancestral Cloth and nothing else to finish the quest. You receive 500 Bayld and the key items Lerene's paten and \"Pulverizing\"."}
   ]
 }
