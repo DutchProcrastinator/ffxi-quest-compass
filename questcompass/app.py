@@ -533,8 +533,11 @@ class Window(Adw.ApplicationWindow):
             self.floor, self.number = (place[0], floor), None
             if not self.is_demo and place[0]:
                 self.state["floor"] = list(self.floor)
+        times, written = memory.setdefault("waits", {}), self.files.stamps.get("progress") if not self.is_demo else None
+        if self.guide.time_waits(times, progress, events, memory["manual"], memory["undone"], time.time(), written and written / 1e9):
+            self.keep()
         view = self.guide.view(position, progress, events, manual, self.option, self.number, memory.get("marks"), quest["id"], destination,
-                               self.state.get("wording"), undone, floor)
+                               self.state.get("wording"), undone, floor, times=times)
         view["picked"] = memory.get("quest") == quest["id"]
         view["finished"] = f"{self.finished['name']} is finished. {self.finished['finished']}" if self.finished else ""
         view["tour"] = stop and stop | {"aside": bool(self.destination)}

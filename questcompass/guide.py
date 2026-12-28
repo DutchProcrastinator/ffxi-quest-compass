@@ -33,6 +33,11 @@ def until(day, now):
     return f"{minutes // 60} h {minutes % 60} min" if minutes >= 60 else f"{minutes} min"
 
 
+def day_passed(day, since, now):
+    """Whether a new game day or real day has started after since."""
+    return (now - DAY_ZERO) // DAYS[day][1] > (since - DAY_ZERO) // DAYS[day][1]
+
+
 def vana_time(now):
     """Vana'diel's clock time, calculated from the computer's clock."""
     minute = int(day_part("game", now) * 24 * 60 / DAYS["game"][1])
@@ -554,12 +559,50 @@ class Guide:
 
     # Waiting for a new day
 
-    def wait(self, quest, number, now):
-        """The warning for a step that needs a new day, None when it doesn't."""
+    def wait_key(self, quest, number):
+        """What starts the wait of a step: a quest, or the step before it."""
+        return quest["steps"][number]["wait"].get("after") or f"{quest['id']}:{number - 1}"
+
+    def time_waits(self, times, progress, events, manual, undone, now, written=None):
+        """Keeps in times when the start of each wait was first seen done. Returns whether it changed.
+        Seen later than it happened only makes the app say later that a new day has started, never too soon.
+        written: when the game last wrote the progress, which proves a finished quest earlier than now."""
+        if not progress.get("quests"):
+            return False        # nothing from the game yet
+        before = dict(times)
+        for quest in self.quests:
+            for number, step in enumerate(quest["steps"]):
+                if "wait" not in step:
+                    continue
+                key = self.wait_key(quest, number)
+                if "after" in step["wait"]:
+                    if key not in times and self.completed(self.by_id[key], progress):
+                        times[key] = min(now, written or now)
+                elif self.step(quest, progress, events, manual.get(quest["id"], 0), undone.get(quest["id"], ()))[0] >= number:
+                    times.setdefault(key, now)      # ticked in the app too, so the file's time says nothing
+                else:
+                    times.pop(key, None)        # the tick was taken back
+        return times != before
+
+    def dawned(self, quest, number, times, now):
+        """Whether the new day a step waited for has started."""
+        wait = quest["steps"][number]["wait"]
+        since = times.get(self.wait_key(quest, number))
+        return since is not None and day_passed(wait["day"], since, now)
+
+    def waits_for(self, quest, times, now):
+        """The kind of day the quest still waits for, "" when none."""
+        return next((s["wait"]["day"] for i, s in enumerate(quest["steps"]) if "wait" in s and not self.dawned(quest, i, times, now)), "")
+
+    def wait(self, quest, number, times, now):
+        """The warning for a step that needs a new day, or that it has started. None when the step needs none."""
         wait = quest["steps"][number].get("wait") if number < len(quest["steps"]) else None
         if not wait:
             return None
         name, _, length = DAYS[wait["day"]]
+        if self.dawned(quest, number, times, now):
+            return {"dawned": True, "head": "A new day has dawned, you can continue your hard work",
+                    "text": "Change zones first, if you haven't since the wait began." if wait.get("zone") else ""}
         since = f"finishing {self.by_id[wait['after']]['name']}" if "after" in wait else "the step before this one"
         return {"head": f"Needs a new {name}" + (" and a zone change" if wait.get("zone") else ""),
                 "text": f"Counted from {since}. The next {name} starts in {until(wait['day'], now)}. {length}"}
@@ -577,13 +620,14 @@ class Guide:
 
     # Everything the window needs
 
-    def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None, destination=None, wording=None, undone=(), floor=None, now=None):
+    def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None, destination=None, wording=None, undone=(), floor=None, now=None, times=None):
         """now: seconds since 1970, for the time until a new day; the clock when left out.
         floor: the map the player is on, None when not known. number: the map the player chose to look at.
         wording: "wiki" shows BG Wiki's words for the step where there are any; so does a step without text of its own.
         quest: id of the quest to show. None follows the story.
-        destination: (zone, spot name, teleporter id or None) the player asked a route to, instead of the current step's."""
-        now = time.time() if now is None else now
+        destination: (zone, spot name, teleporter id or None) the player asked a route to, instead of the current step's.
+        times: when the start of each wait was seen, see time_waits."""
+        now, times = time.time() if now is None else now, times or {}
         picked, quest = quest, self.by_id.get(quest) or self.current(progress)
         zone = position.get("zone", 0)
         maps = self.zones.get(zone, [])
@@ -617,16 +661,16 @@ class Guide:
         out = {
             "id": quest["id"], "picked": picked in self.by_id, "label": quest["label"], "wiki": url(quest.get("page", quest["name"])),
             "list": [{"id": q["id"], "name": f"{q['label']}: {q['name']}", "done": self.completed(q, progress),
-                      "wait": next((s["wait"]["day"] for s in q["steps"] if "wait" in s), "")} for q in self.quests if self.expansion(q) == self.expansion(quest)],
+                      "wait": self.waits_for(q, times, now)} for q in self.quests if self.expansion(q) == self.expansion(quest)],
             "expansions": self.expansions(quest, progress),
             "clock": vana_time(now),
-            "wait": None if destination else self.wait(quest, current, now), "ahead": self.ahead(quest, current, progress),
+            "wait": None if destination else self.wait(quest, current, times, now), "ahead": self.ahead(quest, current, progress),
             "needs": [self.by_id[r]["name"] for r in quest.get("requires", []) if not self.passed(self.by_id[r], progress)]
             if current == 0 and ("mission" in quest or not self.active(quest, progress.get("quests", {}))) else [],
             "quest": quest["name"], "about": quest["about"] + ("" if quest.get("checked", True) else " Not checked in the game yet."), "zone": zone, "zoneName": self.name(zone) if zone else "",
             "maps": len(maps), "map": chosen, "me": me, "cell": cell, "target": None, "route": [], "guess": False, "box": None, "travel": None,
             "current": current, "undo": current > 0 and not self.completed(quest, progress), "destination": label if destination else "",
-            "steps": [{"title": s["title"], "note": s["note"], "wait": s.get("wait", {}).get("day", ""),
+            "steps": [{"title": s["title"], "note": s["note"], "wait": "" if "wait" not in s or self.dawned(quest, i, times, now) else s["wait"]["day"],
                        "state": "done" if i in done else "now" if i == current else ""} for i, s in enumerate(steps)],
             "bring": [{"name": b["name"], "count": progress.get("items", {}).get(str(b["item"]), 0)} for b in quest.get("bring", []) if current <= b["until"]],
             "claims": self.claims(zone, progress, marks or {}, destination, chosen),

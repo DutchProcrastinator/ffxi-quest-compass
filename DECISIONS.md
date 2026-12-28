@@ -76,3 +76,4 @@
 - [2026-12-28] A quest a mission waits for is listed before that mission, and a test checks it — asked by the owner.
 - [2026-12-28] Zilart and Promathia are ordered after everything else in the story, and listed first in the sidebar — the same reason as for Aht Urhgan below.
 - [2026-12-28] Aht Urhgan is ordered after the other expansions, though it is older — its 70 side quests must not take over "Next in the story".
+- [2026-12-28] A wait counts from when the app first saw its quest or step done, or the game's progress file for a finished quest — the game reports no time. It can say "dawned" late (up to a game day), never too soon.

@@ -217,7 +217,8 @@ function drawText(v) {
   write("head", v.head);
   $("wait").hidden = !v.wait;
   if (v.wait) {
-    $("wait").firstChild.textContent = `⏳ ${v.wait.head}`;
+    $("wait").classList.toggle("dawned", !!v.wait.dawned);
+    $("wait").firstChild.textContent = `${v.wait.dawned ? "🌅" : "⏳"} ${v.wait.head}`;
     $("wait").lastChild.textContent = v.wait.text;
   }
   write("text", v.text);

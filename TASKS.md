@@ -55,7 +55,6 @@
 31. Test real-time with the server emulator (asked by the owner). Not started, nothing decided.
 32. Show dangerous enemies on the map, those above your level or NM (asked by the owner). Not started, nothing decided.
 33. Click any step in a quest or mission to read it ahead, or go back a few steps (asked by the owner). Not started, nothing decided.
-34. When a game day the step waited for has passed, replace its wait warning with a note such as "a new day has dawned, you can continue your hard work" (asked by the owner). If the app was open, it sees the day change. If it was closed, log the time the last quest or mission finished, and work out from that whether a new day has started. Not started, nothing decided.
 
 ## Active Bugs / Blockers
 - None known.
@@ -69,6 +68,7 @@ Only when nothing is left above: no open steps, tests in the game included, and 
   - AI-written code (checked 2026-12-27): no written rule found for or against it in their wiki page, repository or recent pull requests; their Discord was not checked. Byrth, who can merge there, merged fixes found with Gemini (Windower/Lua#2600); reviewers do question unproven claims ("did you use AI?", #2526). So say in the pull request that AI wrote it, test in the game first, and keep it small. Ask on their Discord before preparing it.
 
 ## Recently Completed
+- [2026-12-28] A passed wait shows "A new day has dawned" instead of the warning (task 34). Check in-game (the owner): finish a quest with a wait after it, wait 58 minutes, also with the app closed.
 - [2026-12-28] Abyssea quests, and Rise of the Zilart and Chains of Promathia missions, as stubs, in the sidebar. Looked at in demo mode. Not checked in the game.
 - [2026-12-28] Treasures of Aht Urhgan as stubs: 48 missions and 70 quests, in the sidebar as ToAU. Looked at in demo mode. Not checked in the game.
 - [2026-12-28] Step 27: the two Bastok quests *Cait Sith* waits for are now listed before it, and the titles of *Cait Sith* and *Cavernous Maws* link to the mission's page. The other missions already had their quests before them.

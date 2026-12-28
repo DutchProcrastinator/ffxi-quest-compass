@@ -146,6 +146,34 @@ class GuideTest(unittest.TestCase):
         marks = {q["id"]: q["wait"] for q in view(VALOR)["list"]}
         self.assertEqual((marks[VALOR], marks["fires-of-discontent"], marks["storm-on-the-horizon"]), ("", "game", "game"))
 
+    def test_a_new_day_dawns(self):
+        state, times = {"quests": logs(1, (), (7, 12))}, {}
+        day, start = 3456, guide.DAY_ZERO + 100
+        def seen(now, progress=state, manual=(), written=None):
+            return self.guide.time_waits(times, progress, [], dict(manual), {}, now, written)
+        def view(quest, now, **more):
+            return self.guide.view({"zone": 87}, state, quest=quest, now=now, times=times, **more)
+        self.assertFalse(seen(start, {}))
+        self.assertTrue(seen(start))
+        self.assertEqual(times, {"better-part-of-valor": start})
+        self.assertFalse(seen(start + day))        # the first time counts
+        self.assertNotIn("dawned", view("fires-of-discontent", guide.DAY_ZERO + day - 1)["wait"])
+        fires = view("fires-of-discontent", guide.DAY_ZERO + day)
+        self.assertEqual(fires["wait"]["head"], "A new day has dawned, you can continue your hard work")
+        self.assertIn("Change zones", fires["wait"]["text"])
+        self.assertEqual(fires["steps"][0]["wait"], "")
+        self.assertEqual({q["id"]: q["wait"] for q in fires["list"]}["fires-of-discontent"], "")
+
+        self.assertTrue(seen(start, manual={"storm-on-the-horizon": 1}))
+        self.assertEqual(times["storm-on-the-horizon:0"], start)
+        self.assertTrue(view("storm-on-the-horizon", start + day, manual=1)["wait"]["dawned"])
+        self.assertTrue(seen(start))       # the tick was taken back
+        self.assertNotIn("storm-on-the-horizon:0", times)
+
+        times.clear()
+        seen(start + day, written=start)       # finished while the app was closed
+        self.assertEqual(times["better-part-of-valor"], start)
+
     def test_wait_ahead_only_names_the_next_quest(self):
         """Light in the Darkness counts from Fires of Discontent, but another comes in between."""
         def ahead():
