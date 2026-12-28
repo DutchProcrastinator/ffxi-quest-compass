@@ -6,7 +6,7 @@ local inventory = {{id = 2521, count = 1}, {id = 0, count = 0}, {id = 2521, coun
 -- A Warp Ring that is ready again 600 seconds after 2002-01-01 in Japan, and a cudgel without charges.
 local ring = {id = 28540, count = 1, extdata = '\1\1\0\64\88\2\0\0' .. ('\0'):rep(16)}
 local cudgel = {id = 17040, count = 1, extdata = '\1\0\0\64' .. ('\0'):rep(20)}
-local logged_in = true
+local logged_in, bag_size = true, 80
 windower = {
     addon_path = folder, dir_exists = function() return true end, create_dir = function() end,
     register_event = function(name, f) handlers[name] = f end, add_to_chat = function() end,
@@ -17,7 +17,7 @@ windower = {
         get_player = function() return logged_in and {id = 7, name = 'Tester "x"', jobs = {WHM = 99}, main_job_id = 3, main_job_level = 99, sub_job_id = 4, sub_job_level = 49} or nil end,
         get_spells = function() return {[122] = true, [123] = false, [1] = true, [900] = true} end,
         get_key_items = function() return {919, 5} end,
-        get_bag_info = function() return {count = 2, max = 80} end,
+        get_bag_info = function() return {count = 2, max = bag_size} end,
         get_items = function(bag, index)
             if not bag then
                 return {gil = 1234567, inventory = inventory, wardrobe = {max = 8, {id = 26177, count = 1}},
@@ -95,4 +95,33 @@ for _, want in ipairs({'"character":7', '"name":"Tester \\u0022x\\u0022"', '"job
     assert(about:find(want, 1, true), want .. ' not in ' .. about)
 end
 same(read('items.json'), '{"bags":{"inventory":{"items":[[2521,1],[2521,2]],"size":80},"wardrobe":{"items":[[26177,1]],"size":8}},"character":7,"equipment":{"left_ring":26177}}')
+-- Nothing is written while zoning, when the bags can read as empty.
+local before = read('progress.json')
+handlers['incoming chunk'](0x00B, ('\0'):rep(30))
+inventory = {max = 80}
+now = 150; handlers.prerender()
+same(read('progress.json'), before)
+handlers['incoming chunk'](0x01D, '\0\0\0\0\0\0' .. ('\0'):rep(8))        -- one bag finished, not all
+now = 160; handlers.prerender()
+same(read('progress.json'), before)
+handlers['incoming chunk'](0x01D, '\0\0\0\0\1\18' .. ('\0'):rep(8))
+now = 170; handlers.prerender()
+assert(read('progress.json'):find('"items":{}', 1, true))
+bag_size = 0
+before = read('progress.json')
+inventory = {{id = 9, count = 1}, max = 80}
+now = 180; handlers.prerender()
+same(read('progress.json'), before)
+-- A reload keeps the quest logs until a zone change.
+bag_size, handlers = 80, {}
+dofile('addon/questcompass/questcompass.lua')
+handlers.load(); now = 190; handlers.prerender()
+assert(read('progress.json'):find('"136":"0010', 1, true))
+assert(read('progress.json'):find('"kept":true', 1, true))
+handlers['incoming chunk'](0x00A, ('\0'):rep(200))
+handlers['incoming chunk'](0x056, '\0\0\0\0' .. '\0\32' .. ('\0'):rep(30) .. '\136\0\0\0')
+now = 200; handlers.prerender()
+assert(read('progress.json'):find('"136":"0020', 1, true))
+assert(not read('progress.json'):find('kept', 1, true))
+assert(read('logs-7.txt'):find('q 136 0020', 1, true))
 print('add-on ok')

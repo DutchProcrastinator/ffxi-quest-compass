@@ -580,7 +580,8 @@ class Window(Adw.ApplicationWindow):
             "Waiting for the game. In FFXI, type: //lua load questcompass" if not self.files.stamps.get("position") else
             "The game stopped reporting. This is the last known state." if not alive else
             "Log in to a character to start." if not place[0] else
-            "Change zones once, so the game sends your quest log." if not view["logKnown"] else "")
+            "Change zones once, so the game sends your quest log." if not view["logKnown"] else
+            "Showing what was known before the add-on was reloaded. Change zones to refresh." if progress.get("kept") else "")
         if view == self.last:
             return
         self.last = view

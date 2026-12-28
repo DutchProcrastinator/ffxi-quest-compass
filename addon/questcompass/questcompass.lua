@@ -3,7 +3,7 @@
 -- License: GPL-3.0-or-later.
 _addon.name = 'QuestCompass'
 _addon.author = 'quest-compass'
-_addon.version = '0.9'
+_addon.version = '0.10'
 _addon.commands = {'questcompass', 'qc'}
 
 local POSITION_DELAY, HEARTBEAT, PROGRESS_DELAY = 0.2, 2, 1
@@ -12,6 +12,8 @@ local MENU, MENU_UPDATE, CHARACTER = 0x034, 0x05C, 0x061
 local BELONGINGS_DELAY = 10
 local CURRENCIES = {[0x113] = 1, [0x118] = 2}                                          -- the game's two Currencies menus
 local ZONE_IN, JOB_INFO, EMINENCE_LOG, MERITS = 0x00A, 0x01B, 0x112, 2
+local ZONE_OUT, BAGS_DONE = 0x00B, 0x01D
+local LOADING_LIMIT = 60                                                                -- seconds, in case the game never says the bags are in
 local BAGS = {'inventory', 'safe', 'safe2', 'storage', 'locker', 'satchel', 'sack', 'case', 'wardrobe', 'wardrobe2',
               'wardrobe3', 'wardrobe4', 'wardrobe5', 'wardrobe6', 'wardrobe7', 'wardrobe8', 'temporary'}
 local SLOTS = {'main', 'sub', 'range', 'ammo', 'head', 'neck', 'left_ear', 'right_ear', 'body', 'hands', 'left_ring',
@@ -46,6 +48,9 @@ local gil, bag                      -- gil, and {used, size} of the inventory
 local experience                    -- {job, EXP, EXP needed for the next level}
 local warps = {}                    -- warp item -> when it can be used again, in Unix time
 local last_position, last_progress
+local loading                       -- while zoning: until when progress and bags are held back
+local zoned                         -- a zone change since the add-on was loaded or you logged out: the game then sent everything
+local kept_of, kept_text, restored  -- whose quest logs are in the file, what it holds, and whether some still come from it
 local status, masters, merits, eminence, played = {}, nil, nil, nil, nil   -- what only packets tell, for the profile
 local last_profile, last_items
 local next_position, next_beat, next_progress, next_belongings = 0, 0, 0, 0
@@ -128,6 +133,35 @@ local function keep_teleports(id)
     end
 end
 
+-- The game sends the quest logs only when you change zones, and the Records of Eminence and merit points now and then. A reload
+-- of the add-on would lose them, so they are kept per character. What the game sends again replaces what comes from the file.
+local function keep_logs(id)
+    local name = 'logs-' .. id .. '.txt'
+    if kept_of ~= id then
+        kept_of, kept_text = id, nil
+        local file = io.open(folder .. name, 'r')
+        if file then
+            for line in file:lines() do
+                local kind, flags = line:match('^q (%d+) (%x+)')
+                local done = line:match('^e (%x+)')
+                local limit, points, max = line:match('^m (%d+) (%d+) (%d+)')
+                kind = tonumber(kind)
+                if kind and not quests[kind] then quests[kind], restored = flags, not zoned end
+                if done then eminence = eminence or done end
+                if limit then merits = merits or {limit = tonumber(limit), points = tonumber(points), max = tonumber(max)} end
+            end
+            file:close()
+        end
+    end
+    local lines = {}
+    for kind, flags in pairs(quests) do lines[#lines + 1] = ('q %d %s\n'):format(kind, flags) end
+    if eminence then lines[#lines + 1] = 'e ' .. eminence .. '\n' end
+    if merits then lines[#lines + 1] = ('m %d %d %d\n'):format(merits.limit, merits.points, merits.max) end
+    table.sort(lines)
+    local text = table.concat(lines)
+    if text ~= '' and text ~= kept_text and write(name, text) then kept_text = text end
+end
+
 -- The game sends currencies only when their menu is opened, so what it showed is kept like the teleporter menus.
 local function load_money()
     local player = windower.ffxi.get_player()
@@ -199,6 +233,7 @@ local function progress()
     local player = windower.ffxi.get_player()
     if not player then return end
     keep_teleports(player.id)
+    keep_logs(player.id)
 
     local key_items = {}
     for _, id in ipairs(windower.ffxi.get_key_items() or {}) do key_items[#key_items + 1] = id end
@@ -252,6 +287,7 @@ local function progress()
         if money[number] then held[#held + 1] = ('"%d":[%d,"%s"]'):format(number, money[number][1], money[number][2]) end
     end
     if #held > 0 then more = more .. (',"currencies":{%s}'):format(table.concat(held, ',')) end
+    if restored and not zoned then more = more .. ',"kept":true' end
     if unity ~= nil then more = more .. ',"unity":' .. tostring(unity) end
 
     return ('{"character":%d,"key_items":[%s],"items":{%s},"quests":{%s},"events":[%s],"teleports":"%s","menus":{%s},"jobs":{%s},"gear":[%s]%s}'):format(
@@ -389,7 +425,9 @@ windower.register_event('incoming chunk', function(id, data)
     elseif id == CHARACTER then read_character(data)
     elseif id == JOB_INFO then read_job_info(data)
     elseif id == EMINENCE_LOG then read_eminence(data)
-    elseif id == ZONE_IN then read_zone_in(data)
+    elseif id == ZONE_IN then read_zone_in(data); zoned = true
+    elseif id == ZONE_OUT then loading = os.clock() + LOADING_LIMIT
+    elseif id == BAGS_DONE and #data >= 5 and data:byte(5) == 1 then loading, next_belongings = nil, 0
     elseif CURRENCIES[id] then save_money(CURRENCIES[id], hex(data)) end
 end)
 
@@ -409,6 +447,7 @@ windower.register_event('logout', function()
     gil, bag, experience = nil, nil, nil
     money, money_of = {}, nil
     status, masters, merits, eminence, played, last_profile, last_items = {}, nil, nil, nil, nil, nil, nil
+    loading, zoned, kept_of, kept_text, restored = nil, nil, nil, nil, nil
 end)
 
 windower.register_event('prerender', function()
@@ -421,7 +460,10 @@ windower.register_event('prerender', function()
             write('position.json', '{' .. text .. '}')
         end
     end
-    if now >= next_progress then
+    -- While zoning the bags can read as empty, which would look like items you no longer have.
+    local bags = windower.ffxi.get_bag_info(0)
+    if loading and now >= loading then loading = nil end
+    if now >= next_progress and not loading and bags and bags.max > 0 then
         next_progress = now + PROGRESS_DELAY
         if now >= next_belongings and windower.ffxi.get_player() then
             next_belongings = now + BELONGINGS_DELAY
