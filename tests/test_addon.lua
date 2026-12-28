@@ -12,7 +12,7 @@ windower = {
     register_event = function(name, f) handlers[name] = f end, add_to_chat = function() end,
     packets = {last_incoming = function() end},
     ffxi = {
-        get_info = function() return {logged_in = logged_in, zone = 87} end,
+        get_info = function() return {logged_in = logged_in, zone = 87, time = 754} end,
         get_mob_by_target = function() return {x = -80, y = -125.3, z = -4, facing = 1.5} end,
         get_player = function() return logged_in and {id = 7, main_job_id = 3, main_job_level = 99, sub_job_id = 4, sub_job_level = 49} or nil end,
         get_spells = function() return {[122] = true, [123] = false, [1] = true} end,
@@ -44,7 +44,7 @@ handlers['outgoing chunk'](0x05B, ask(7)); handlers['incoming chunk'](0x05C, upd
 handlers['outgoing chunk'](0x05B, ask(50)); handlers['incoming chunk'](0x05C, update('\5')); handlers['incoming chunk'](0x05C, update('\6'))
 handlers['incoming chunk'](0x061, ('\0'):rep(12) .. '\3\99\4\49' .. '\16\39' .. '\32\78' .. ('\0'):rep(68) .. '\38' .. ('\0'):rep(20))
 handlers.prerender()
-same(read('position.json'), '{"logged_in":true,"zone":87,"x":-80.00,"y":-125.30,"z":-4.00,"facing":1.500}')
+same(read('position.json'), '{"logged_in":true,"zone":87,"x":-80.00,"y":-125.30,"z":-4.00,"facing":1.500,"time":754}')
 same(read('progress.json'), '{"character":7,"key_items":[5,919],"items":{"2521":3},"quests":{"136":"0010' .. ('00'):rep(30) .. '"},"events":["88:3"],"teleports":"03' .. ('00'):rep(63)
     .. '","menus":{"50:101":"01' .. ('00'):rep(31) .. '","87:458":"05' .. ('00'):rep(31) .. '"},"jobs":{"3":99,"4":49},"gear":[26177],"warps":{"28540":1009811400},"spells":[122],"gil":1234567,"bag":[2,80],"exp":[10000,20000],"unity":true}')
 logged_in = false; now = 110

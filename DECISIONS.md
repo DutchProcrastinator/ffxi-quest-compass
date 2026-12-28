@@ -87,3 +87,4 @@
 - [2026-12-28] The bottom bar shows jobs, gil, story progress, EXP to the next level and inventory besides time, day and moon, and the sidebar keeps its clock. In a narrow window it wraps to two lines and nothing is left out; only the moon's name becomes an arrow — all chosen by the owner, except the arrow.
 - [2026-12-28] All stubs added now (orders 7000 and up) come after everything that was in the story, so nobody is sent back. Missions whose end the game never shows (the add-ons' "Fin", all of The Voracious Resurgence) are passed over by the whole story, or they would hold up what follows.
 - [2026-12-28] The sidebar lists the expansions in order of release, the original game (nation missions and town quests) first; asked by the owner.
+- [2026-12-28] The game's time only corrects the computer's clock (`set_game_clock`), and the correction stays while the app is open — waits and the clock keep running when the game is closed.

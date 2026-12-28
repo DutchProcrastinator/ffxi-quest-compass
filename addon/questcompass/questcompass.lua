@@ -3,7 +3,7 @@
 -- License: GPL-3.0-or-later.
 _addon.name = 'QuestCompass'
 _addon.author = 'quest-compass'
-_addon.version = '0.5'
+_addon.version = '0.6'
 _addon.commands = {'questcompass', 'qc'}
 
 local POSITION_DELAY, HEARTBEAT, PROGRESS_DELAY = 0.2, 2, 1
@@ -114,8 +114,9 @@ local function position()
     if not me then
         return ('"logged_in":%s,"zone":%d'):format(tostring(info.logged_in == true), info.zone or 0)
     end
-    return ('"logged_in":true,"zone":%d,"x":%.2f,"y":%.2f,"z":%.2f,"facing":%.3f')
-        :format(info.zone, me.x, me.y, me.z, me.facing or 0)
+    local clock = info.time and (',"time":%d'):format(math.floor(info.time)) or ''       -- minutes into the game day
+    return ('"logged_in":true,"zone":%d,"x":%.2f,"y":%.2f,"z":%.2f,"facing":%.3f%s')
+        :format(info.zone, me.x, me.y, me.z, me.facing or 0, clock)
 end
 
 local function progress()

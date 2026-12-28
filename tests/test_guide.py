@@ -168,6 +168,19 @@ class GuideTest(unittest.TestCase):
         self.assertEqual(guide.vana_time(guide.DAY_ZERO + 3456), "00:00")
         self.assertEqual(self.guide.view({}, {}, now=guide.DAY_ZERO + 30 * 2.4)["clock"], "00:30")
 
+    def test_game_clock(self):
+        """The game's own time wins over the computer's clock."""
+        self.addCleanup(setattr, guide, "game_ahead", 0)
+        noon = guide.DAY_ZERO + 720 * 2.4
+        guide.set_game_clock(721, noon)         # as good as the same
+        self.assertEqual(guide.game_ahead, 0)
+        guide.set_game_clock(780, noon)         # the game is an hour ahead
+        self.assertEqual(guide.vana_time(noon), "13:00")
+        self.assertAlmostEqual(guide.next_day("game", noon), guide.DAY_ZERO + 660 * 2.4 + noon - guide.DAY_ZERO - .5 * 2.4, 3)
+        self.assertEqual(guide.next_day("earth", noon), guide.DAY_ZERO + 86400)
+        guide.set_game_clock(10, guide.DAY_ZERO - 10 * 2.4)     # across midnight
+        self.assertEqual(guide.vana_time(guide.DAY_ZERO), "00:20")
+
     def test_wait(self):
         """A step that needs a new day says so, and the quest before it warns."""
         state = {"quests": logs(1, (), (7,))}

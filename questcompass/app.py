@@ -16,7 +16,7 @@ from gi.repository import Adw, Gio, GLib, Gtk, WebKit   # noqa: E402
 from . import demo, setup   # noqa: E402
 from .gamemaps import ADDON_DATA, GAME, SUPERWARP, GameMaps, OfflineMaps, SavedMaps   # noqa: E402
 from .collect import DEFAULT   # noqa: E402
-from .guide import EXPANSIONS, Guide, last_seen   # noqa: E402
+from .guide import EXPANSIONS, Guide, last_seen, set_game_clock   # noqa: E402
 from .notify import Notifier   # noqa: E402
 from .travel import CLAIM, WARP   # noqa: E402
 from .wiki import BASE, LICENCE   # noqa: E402
@@ -492,6 +492,8 @@ class Window(Adw.ApplicationWindow):
             position, progress, alive = self.files.read()
             memory = self.memory(progress.get("character"))
             self.remember_place(position, memory)
+            if alive and "time" in position:        # else keep what was last seen
+                set_game_clock(position["time"], self.files.stamps["position"] / 1e9)
             events = memory["events"]
             new = [e for e in progress.get("events", []) if e not in events]
             if new:

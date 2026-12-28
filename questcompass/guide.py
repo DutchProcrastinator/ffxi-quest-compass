@@ -22,9 +22,34 @@ DAYS = {"game": ("game day", 3456, "A game day lasts about 58 minutes."),
 DAY_ZERO = 1009810800
 
 
+# Seconds the game's clock is ahead of what the computer's clock gives, see set_game_clock.
+game_ahead = 0
+
+
+def set_game_clock(minute, at):
+    """Takes over the game's clock: it showed this minute of its day at this time (seconds since 1970).
+    Differences of a few game minutes are the report's own rounding and delay."""
+    global game_ahead
+    if not 0 <= minute < 1440:
+        return
+    second = DAYS["game"][1] / 1440     # real seconds in a game minute
+    ahead = ((minute + .5) * second - (at - DAY_ZERO)) % DAYS["game"][1]
+    if ahead > DAYS["game"][1] / 2:
+        ahead -= DAYS["game"][1]
+    if abs(ahead) <= 2 * second:
+        game_ahead = 0
+    elif abs(ahead - game_ahead) > 2 * second:
+        game_ahead = ahead
+
+
+def game_time(day, now):
+    """now on the clock that the day runs on: the game's for a game day, the computer's for a real one."""
+    return now + game_ahead if day == "game" else now
+
+
 def day_part(day, now):
     """Seconds since the start of the current game or real day."""
-    return (now - DAY_ZERO) % DAYS[day][1]
+    return (game_time(day, now) - DAY_ZERO) % DAYS[day][1]
 
 
 def next_day(day, since):
@@ -40,11 +65,11 @@ def until(day, now):
 
 def day_passed(day, since, now):
     """Whether a new game day or real day has started after since."""
-    return (now - DAY_ZERO) // DAYS[day][1] > (since - DAY_ZERO) // DAYS[day][1]
+    return (game_time(day, now) - DAY_ZERO) // DAYS[day][1] > (game_time(day, since) - DAY_ZERO) // DAYS[day][1]
 
 
 def vana_time(now):
-    """Vana'diel's clock time, calculated from the computer's clock."""
+    """Vana'diel's clock time."""
     minute = int(day_part("game", now) * 24 * 60 / DAYS["game"][1])
     return f"{minute // 60:02d}:{minute % 60:02d}"
 
@@ -100,7 +125,7 @@ def when(at):
 def timers(now):
     """What the window behind the clock shows: Vana'diel's day and moon, what is coming, and the real resets."""
     length = DAYS["game"][1]
-    day = int((now - DAY_ZERO) // length) + VANA_YEARS * 360
+    day = int((game_time("game", now) - DAY_ZERO) // length) + VANA_YEARS * 360
     left = length - day_part("game", now)
 
     def ahead(number):

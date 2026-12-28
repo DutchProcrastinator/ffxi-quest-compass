@@ -23,9 +23,7 @@
     - Another window: `questcompass/app.py` uses GTK 4, libadwaita and WebKitGTK. Find out first whether these run on Windows; if not, show the same `ui/` page in another web view (such as WebView2). The other modules have no GUI code.
     - First start: `questcompass/setup.py` looks for the game in Wine and Lumoria folders and makes a Linux app menu entry. On Windows: find the game's and Windower's own folders, and make a Start menu entry.
     - A Windows package in the release (`.github/workflows/build.yml`, `tools/build_release.sh`), and a test on a real Windows PC with the game.
-22. Check if the game can report its own day and time, so the app shows how long you have to wait for a new game day (asked by the owner). The app already shows that wait, but works it out from the PC's clock (`until` in `questcompass/guide.py`), never compared with the game's: step 18.
-    - Look first at `windower.ffxi.get_info()`, which the add-on already calls in `position()`: Windower should give `time` (minutes into the game day) and `day` there. From memory, not checked.
-    - If it does: write it to the add-on's output, count down from it, and keep the PC's clock for when the game is not running. Raise `_addon.version`.
+22. Check the game's clock in-game (the owner): type `//lua reload questcompass` with the updated add-on; does the app's Vana'diel time match the game's (`//time` or the compass), also after a few minutes? Do the day and waits follow it?
 23. Also say on which page of the teleporter's menu the option is, for example: The Gustaberg Front is on page 2 (asked by the owner). The route now names only the region and the stop.
     - Find out first where the page numbers can come from (the local BG Wiki, LandSandBoat or the game), and if they are the same for every player or change with what is unlocked. If they change, don't show a fixed number.
     - Regions are under `regions` in `quests/travel.json`, made by `tools/build_travel.py`: add the pages there, not by hand. Check them in the game (the owner).
@@ -40,7 +38,7 @@
 30. Write our own steps for the stubs with `agy` (`docs/adding-quests.md`). Done: the Zilart and CoP missions (Claude), Rhapsodies and the Adoulin missions and 59 Adoulin quests (`agy`; not checked in the game, texts not read through). Left: 38 Adoulin quests (the `agy` run stopped at its quota; ask the owner before starting it again, see `HANDOFF.md`), and the other series.
 31. Test real-time with the server emulator (asked by the owner). Not started, nothing decided.
 32. Show dangerous enemies on the map, those above your level or NM (asked by the owner). Not started, nothing decided.
-37. Check the bar at the bottom in-game (the owner): type `//lua reload questcompass`, change zones once. Are gil and the inventory count right (within 10 seconds), and the jobs? Does "EXP to" match the game, also after killing something and after changing jobs?
+38. Add a sidebar icon to track currencies (asked by the owner). Not started, nothing decided. Remember what the player had when the currencies can't be read (game not running, or not logged in), as the saved maps do.
 
 ## Active Bugs / Blockers
 - None known.
@@ -54,6 +52,9 @@ Only when nothing is left above: no open steps, tests in the game included, and 
   - AI-written code (checked 2026-12-27): no written rule found for or against it in their wiki page, repository or recent pull requests; their Discord was not checked. Byrth, who can merge there, merged fixes found with Gemini (Windower/Lua#2600); reviewers do question unproven claims ("did you use AI?", #2526). So say in the pull request that AI wrote it, test in the game first, and keep it small. Ask on their Discord before preparing it.
 
 ## Recently Completed
+- [2026-12-28] The app follows the game's own clock while you play (add-on 0.6, step 22). Tested with made-up times, not in the game.
+- [2026-12-28] The owner checked the bar at the bottom in the game: it works (step 37).
+- [2026-12-28] The quest checker knows the three Adoulin missions the server names differently.
 - [2026-12-28] The owner tested in the game, no problems reported: arrow and ticking, Undo tick, maps by floor, spawn maps, walking routes and travel choices, claim warning, Warp Ring, Superwarp commands, search, clock and wait notification.
 - [2026-12-28] A bar at the bottom with Vana'diel's time, day and moon, jobs, gil, story progress, EXP to the next level and inventory (task 36). Looked at in demo mode at 330, 480 and 1440 pixels. Not checked in the game.
 - [2026-12-28] A click on a step reads it, with Continue from here to go on from it; a click on the time shows the day, date, moon, coming days and resets (tasks 33 and 34). Looked at in demo mode at 420 and 1500 pixels. Tested in the game by the owner.
