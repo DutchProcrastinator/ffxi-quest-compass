@@ -232,7 +232,7 @@ def first_heading(source):
     return found.end() if found and found[0].startswith("}") else found.start() if found else 0
 
 
-def wiki_lines(given, unwrap=False):
+def wiki_lines(given, unwrap=False, battles=False):
     """([(depth, words)], what was left out) of a page's source text, like lines(). The boxes at the top are not part of it."""
     source = re.sub(r"<!--.*?-->|<gallery.*?</gallery>", "", given, flags=re.S)
     # The words of a section that other pages show too, and the tables that only lay those out.
@@ -249,7 +249,8 @@ def wiki_lines(given, unwrap=False):
         text = re.sub(r"^\|[^=\n]+=[ \t]*$\n?", "", text, flags=re.M)      # empty fields
         text = re.sub(r"^\|([^=\n]+)=[ \t]*(?=\*)", "\\1:\n", text, flags=re.M)     # a list starts on its own line
         return re.sub(r"^\|([^=\n]+)=[ \t]*", r"\1: ", text, flags=re.M)
-    body = re.sub(r"^\{\{[^|{}\n]*Battle Table\b.*?(?=^=|\Z)", fight, body, flags=re.S | re.M)
+    if battles:
+        body = re.sub(r"^\{\{[^|{}\n]*Battle Table\b.*?(?=^=|\Z)", fight, body, flags=re.S | re.M)
     # Maps drawn with templates over several lines: nothing in them is text.
     while (new := re.sub(r"\{\{Map(?: Overlay)?\s*\n\|[^{}]*\}\}", "", body)) != body:
         body, left_out = new, [*left_out, "maps"] if "maps" not in left_out else left_out
@@ -312,7 +313,7 @@ def from_copy(folder, quests, only_lines):
             print(f"{name}: no page with this name in the local copy", file=sys.stderr)
             continue
         quest, page = quests[name], source[name]["title"]
-        found, left_out = wiki_lines(source[name]["wikitext"], quest.get("stub", False) or quest["current"].get("series") in ("zilart", "cop"))
+        found, left_out = wiki_lines(source[name]["wikitext"], quest.get("stub", False) or quest["current"].get("series") in ("zilart", "cop"), quest.get("stub", False))
         if only_lines:
             show(name, page, quest, found)
         elif name in LOCAL:
