@@ -30,6 +30,7 @@ The screenshots show the demo. The maps in them are Final Fantasy XI's, © Squar
 - Links quests, zones, people and items to their BG Wiki pages, which open in your browser. Click a place, or something with a known place, to choose between that page and a route: the ways to get there, then the walk on the map.
 - Names of quests and missions in the texts open them in the app, marked ✓ when you completed them and ◆ while you are on them.
 - Shows where a monster appears: click a monster that drops something you need, such as Decrepit Gnole, for a map with all its spawn points, and your own position when you are in that zone. A route and the BG Wiki page are one click further.
+- Marks dangers on the map: Notorious Monsters (purple diamonds) and monsters that can be above your main job's level (orange dots). Point at one for its name and level. Settings turns this off. Spawn points come from a server emulator and were not checked in the game.
 - Has a search field: press the magnifier in the sidebar, Ctrl+F or /, and type a part of a name. It completes zones, monsters, NPCs and the quests and missions in the app. Pick one to see its places on the map, by zone and floor, and press Route to go there. The places come from a server emulator and were not checked in the game.
 - Shows your character (the person icon): jobs with master levels and job points, combat, magic and craft skills, merits, nation and rank, Unity, play time, alter egos and Trust Ascension slots. Some of it only arrives when you change zones, and the page says what is missing.
 - Shows every bag (the bag icon), with a search, and what you wear (the shield icon), with the item icons from your own game. Point at an item for its name and description. Augments are not shown.
@@ -79,7 +80,7 @@ Try it without the game: `~/.local/opt/quest-compass/quest-compass --demo`
 On GNOME, snap it with Super+Left or Super+Right, or drop it in a tile of an extension such as Tiling Shell. It can be as narrow as 320 pixels. To keep it above other windows, right-click its title bar and choose Always on Top. An app can't place itself on Wayland, so docking is done by the desktop.
 
 ## How it works
-The add-on writes `position.json` (up to 5 times a second, only on changes), `progress.json`, `profile.json` and `items.json` to its own `data` folder, and remembers there, one file per character, what teleporter menus showed (`menus-….txt`) and which home points and survival guides are open (`teleports-….txt`). It sends nothing to the game or the server. The app reads those files and the map table in `FFXiMain.dll`, which turns world positions into map positions.
+The add-on writes `position.json` (up to 5 times a second, only on changes), `progress.json`, `profile.json` and `items.json` to its own `data` folder, and remembers there, one file per character, what teleporter menus showed (`menus-….txt`) and which home points and survival guides are open (`teleports-….txt`), and the quest logs, so that reloading the add-on does not empty the app (`logs-….txt`). It sends nothing to the game or the server. The app reads those files and the map table in `FFXiMain.dll`, which turns world positions into map positions.
 
 ## Limits
 - Spawn points come from an emulator and were not checked in the game. A dot is the middle of the small area where one monster appears.

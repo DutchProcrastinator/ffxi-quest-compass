@@ -8,8 +8,8 @@ Written 2026-12-28. How things work and what was found out: `docs/notes.md` (loo
 - The owner checked the bar at the bottom: it works (step 37).
 
 ## Current State
-- Add-on 0.9 keeps home points and survival guides per character (`data/teleports-<id>.txt`). Tested with the Windower stand-in only, not in the game. In the installed copy (restart needed).
-- Fixed 2026-12-28, in the installed copy (restart needed): search crash on places off the map, teleporter menus, tour replanning on a new home point. Suspected, unconfirmed: an empty inventory written while zoning may tick `not_item` steps.
+- Add-on 0.10: quest logs survive a reload, nothing is written while zoning. Dangers on the map. Tested without the game (stand-in, demo mode). In the installed copy (restart the app, then `//lua reload questcompass`).
+- Branch `story-doors` (local, not on GitHub): the Blockaded Path (to Leafallia) and Liseran Door (to Outer Ra'Kaznar), for TASKS step 28. One test fails until `quests/walks.json` is rebuilt for zones 267, 274 and 281: add the doors' arrival points to `arrivals` in `tools/build_roads.py` (they are in `quests/places.json`, `entrances`), then run it with `Kamihr_Drifts.nav`, `Outer_RaKaznar.nav` and `Leafallia.nav` from LandSandBoat/xiNavmeshes. The owner must OK the download first.
 - No other known bugs; new stubs and quests are not checked in the game.
 - Installed copy (`~/.local/opt/quest-compass`): to update, `tools/build_release.sh FOLDER`, keep the old one aside (`cp -a`), unpack over it with `unzip` (Python's `zipfile` drops the executable bit), `test -x` the launcher, ask the owner to restart the app.
 - With more than one session at work, use a git worktree per change and rebase on `main`.

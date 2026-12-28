@@ -166,4 +166,8 @@ Add-on 0.8 writes `profile.json` and `items.json` every 10 seconds when changed;
 - Item icons: `questcompass/items.py`. Records of 0x1400 bytes, every byte turned right by five bits; at 0x280 the size, a type byte, a 16 byte name, then a bitmap header, 256 colours (BGRA, 128 is solid) and 32x32 pixels, bottom up. Which file holds which ids is in `FILES`.
 
 ## Currencies
+The quest logs (0x056) are sent only on a zone change, so the add-on keeps them in `data/logs-<character>.txt` with the Records of Eminence and merit points; `progress.json` has `kept` while some still come from that file. Zoning: 0x00B (zone out) until 0x01D with byte 5 = 1 (all bags in); not checked in the game.
+
+Dangers on the map: `Search.dangers`, the levels and places of `quests/search.json` and its `notorious` list (`notorious` in `tools/build_search.py`: BG Wiki's category or `Class=NM`; added to the existing file without a new server checkout).
+
 Incoming packets 0x113 (Currencies, 252 bytes) and 0x118 (Currencies 2, 160 bytes), sent when the menu is opened. The add-on writes them as hex to `progress.json` (`currencies`: menu number to [Unix time, packet]) and keeps them in `data/currencies-<character>.txt`. `questcompass/currencies.json` says where each amount stands; make it again with `tools/build_currencies.py FOLDER-OF-WINDOWER` after a Windower update. The amounts matched the game. Not checked: whether the game sends these packets at other times.
