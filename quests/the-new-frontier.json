@@ -5,7 +5,6 @@
   "order": 6000,
   "about": "Rise of the Zilart mission.",
   "checked": false,
-  "stub": true,
   "mission": 0,
   "current": {
     "log": 65535,
@@ -15,15 +14,15 @@
   "finished": "Next is Welcome t'Norg.",
   "steps": [
     {
-      "title": "Go to Norg",
-      "note": "BG Wiki says what to do.",
+      "title": "Enter Norg",
+      "note": "Norg.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Norg",
-      "text": "",
+      "head": "Enter Norg",
+      "text": "You need rank 6 in your nation. A cutscene plays when you enter Norg. If you put it off, use Tales' Beginning near Home Point #1 to see it.",
       "zone": 252
     }
   ]

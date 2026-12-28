@@ -5,7 +5,6 @@
   "order": 6016,
   "about": "Rise of the Zilart mission.",
   "checked": false,
-  "stub": true,
   "mission": 30,
   "current": {
     "log": 65535,
@@ -17,17 +16,30 @@
   "finished": "This was the last mission.",
   "steps": [
     {
-      "title": "Go to Gilgamesh",
-      "note": "Gilgamesh, L-8.",
+      "title": "Enter Norg",
+      "note": "Norg.",
+      "done": [
+        {
+          "event": "252:176"
+        }
+      ],
+      "head": "Enter Norg",
+      "text": "A cutscene with Gilgamesh plays. If not, talk to Gilgamesh in the Captain's Chamber. You can do this and the Jeuno scene in either order.",
+      "zone": 252,
+      "any_order": true
+    },
+    {
+      "title": "Click the Neptune's Spire door",
+      "note": "Door: \"Neptune's Spire\", J-7.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Gilgamesh",
-      "text": "",
-      "zone": 252,
-      "spot": "gilgamesh"
+      "head": "Click the Neptune's Spire door",
+      "text": "A cutscene with Aldo plays at the inn in Lower Jeuno. The Shadows of the Departed quest comes later, when other stories are far enough.",
+      "zone": 245,
+      "spot": "door-neptunes-spire"
     }
   ]
 }

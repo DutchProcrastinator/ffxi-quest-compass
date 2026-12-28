@@ -5,7 +5,6 @@
   "order": 6014,
   "about": "Rise of the Zilart mission.",
   "checked": false,
-  "stub": true,
   "mission": 27,
   "current": {
     "log": 65535,
@@ -17,17 +16,29 @@
   "finished": "Next is The Celestial Nexus.",
   "steps": [
     {
-      "title": "Go to Gilgamesh",
-      "note": "Gilgamesh, L-8.",
+      "title": "Open the Oaken Door",
+      "note": "Oaken Door, K-8.",
+      "done": [
+        {
+          "event": "252:172"
+        }
+      ],
+      "head": "Open the Oaken Door",
+      "text": "Open the Oaken Door at K-8 and talk with Gilgamesh.",
+      "zone": 252,
+      "spot": "oaken-door"
+    },
+    {
+      "title": "Enter the Shrine of Ru'Avitau",
+      "note": "The Shrine of Ru'Avitau.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Gilgamesh",
-      "text": "",
-      "zone": 252,
-      "spot": "gilgamesh"
+      "head": "Enter the Shrine of Ru'Avitau",
+      "text": "Use any entrance from Ru'Aun Gardens, or its Home Point. A cutscene plays. The I-6 entrance saves time for the next mission.",
+      "zone": 178
     }
   ]
 }

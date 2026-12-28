@@ -377,8 +377,9 @@ class Guide:
         if self._met(quest, {"completed": True}, progress, events):
             return len(quest["steps"]), set(range(len(quest["steps"])))
         done = {i for i in range(len(quest["steps"])) if i not in undone and self._ticked(quest, i, progress, events)}
-        # A finished step proves the ones before it, except having an item, which can be ready early.
-        proof = [i for i in done if not any("item" in t for t in quest["steps"][i]["done"])]
+        # A finished step proves the ones before it, except having an item, which can be ready early,
+        # and a step that can be done in any order.
+        proof = [i for i in done if not quest["steps"][i].get("any_order") and not any("item" in t for t in quest["steps"][i]["done"])]
         done |= set(range(max(max(proof, default=-1) + 1, manual)))
         return next((i for i in range(len(quest["steps"])) if i not in done), len(quest["steps"])), done
 

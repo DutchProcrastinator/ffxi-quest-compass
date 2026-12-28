@@ -5,7 +5,6 @@
   "order": 6011,
   "about": "Rise of the Zilart mission.",
   "checked": false,
-  "stub": true,
   "mission": 23,
   "current": {
     "log": 65535,
@@ -17,17 +16,57 @@
   "finished": "Next is The Gate of the Gods.",
   "steps": [
     {
-      "title": "Go to Maryoh Comyujah",
+      "title": "Talk to Maryoh Comyujah",
       "note": "Maryoh Comyujah, G-7.",
+      "done": [
+        {
+          "event": "247:81"
+        }
+      ],
+      "head": "Talk to Maryoh Comyujah",
+      "text": "She stands at G-7 by the windmill, near Home Point #2. Choose \"Sounds fair\"; do not press through the question.",
+      "zone": 247,
+      "spot": "maryoh-comyujah"
+    },
+    {
+      "title": "Defeat the Ancient Vessel",
+      "note": "Quicksand Caves.",
+      "done": [
+        {
+          "event": "208:13"
+        }
+      ],
+      "head": "Defeat the Ancient Vessel",
+      "text": "Enter from the hidden part of Western Altepa Desert at D-12, or from Home Point #1 in the Quicksand Caves. Go through the pressure doors and fall down the hole on map 6. Examine the ??? and choose to dig, standing very close. Defeat Ancient Vessel, then examine the ??? again for the Scrap of Papyrus.",
+      "zone": 208
+    },
+    {
+      "title": "Take the papyrus to Maryoh Comyujah",
+      "note": "Maryoh Comyujah, G-7.",
+      "done": [
+        {
+          "event": "247:83"
+        },
+        {
+          "key_item": 452
+        }
+      ],
+      "head": "Take the papyrus to Maryoh Comyujah",
+      "text": "She gives you the Cerulean Crystal.",
+      "zone": 247,
+      "spot": "maryoh-comyujah"
+    },
+    {
+      "title": "Go to the Shimmering Circle",
+      "note": "Hall of the Gods.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Maryoh Comyujah",
-      "text": "",
-      "zone": 247,
-      "spot": "maryoh-comyujah"
+      "head": "Go to the Shimmering Circle",
+      "text": "Touch the Cermet Grate for a cutscene, touch it again to pass, and examine the Shimmering Circle down the hall.",
+      "zone": 251
     }
   ]
 }

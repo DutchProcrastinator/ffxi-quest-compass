@@ -5,7 +5,6 @@
   "order": 6002,
   "about": "Rise of the Zilart mission.",
   "checked": false,
-  "stub": true,
   "mission": 6,
   "current": {
     "log": 65535,
@@ -17,15 +16,15 @@
   "finished": "Next is The Temple of Uggalepih.",
   "steps": [
     {
-      "title": "Go to Jakoh Wahcondalo",
+      "title": "Talk to Jakoh Wahcondalo",
       "note": "Jakoh Wahcondalo, J-9.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Jakoh Wahcondalo",
-      "text": "",
+      "head": "Talk to Jakoh Wahcondalo",
+      "text": "Talk to Jakoh Wahcondalo at J-9. You get the Sacrificial Chamber key. Home Point #1 is next to the house.",
       "zone": 250,
       "spot": "jakoh-wahcondalo"
     }

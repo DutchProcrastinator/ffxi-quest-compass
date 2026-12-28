@@ -2,7 +2,7 @@
 """Check the numbers in quest files against a LandSandBoat checkout (GPL-3.0), to catch wrong and made-up ones.
 
   git clone --depth 1 --filter=blob:none --sparse https://github.com/LandSandBoat/server.git FOLDER
-  git -C FOLDER sparse-checkout set data/enums data/zones scripts/enum scripts/globals scripts/quests/crystalWar scripts/missions/wotg scripts/missions/rov scripts/missions/soa scripts/quests/adoulin
+  git -C FOLDER sparse-checkout set data/enums data/zones scripts/enum scripts/globals scripts/quests/crystalWar scripts/missions/wotg scripts/missions/rov scripts/missions/rotz scripts/missions/cop scripts/missions/soa scripts/quests/adoulin
   python3 -B tools/check_quest.py FOLDER [quest id ...]        without a quest id: every quest
 
 Stubs (tools/import_wiki.py) are skipped: their numbers come from the emulator.
@@ -28,8 +28,8 @@ from questcompass import gamemaps   # noqa: E402
 LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 NEAR, NEAR_EXIT = 8, 15         # yalms a spot may be from a person or thing (some mark where to stand), and from a zone line
 LEAVE = (10000, 32001)          # events that end an instance or a battlefield
-STEP_KEYS = {"title", "note", "done", "zone", "spot", "places", "from", "head", "text", "after", "wait"}
-SERIES = ("WOTG", "ROV", "SOA")         # the server's names of the mission series
+STEP_KEYS = {"title", "note", "done", "zone", "spot", "places", "from", "head", "text", "after", "wait", "any_order"}
+SERIES = ("WOTG", "ROV", "SOA", "ZILART", "COP")         # the server's names of the mission series
 QUEST_LOGS = {136: 200, 240: 248}       # Crystal War and Adoulin quests: log of the current ones, log of the finished ones
 TESTS = {"active", "completed", "key_item", "not_key_item", "item", "not_item", "event"}
 
@@ -49,7 +49,7 @@ class Server:
         self.missions = {name: self.numbers("scripts/globals/missions.lua", f"xi.mission.log_id.{name}") for name in SERIES}
         self.scripts = {}
         for place in ("scripts/quests/crystalWar", "scripts/missions/wotg", "scripts/missions/rov", "scripts/missions/soa",
-                      "scripts/quests/adoulin"):
+                      "scripts/quests/adoulin", "scripts/missions/rotz", "scripts/missions/cop"):
             for path in sorted((self.folder / place).glob("*.lua")):
                 text = re.sub(r"--.*", "", path.read_text(encoding="utf8"))
                 if made := re.search(r"(Quest|Mission):new\([^,]+,\s*xi\.(?:quest|mission)\.id\.\w+\.(\w+)\)", text):
@@ -183,9 +183,10 @@ class Check:
         log = quest["current"]["log"]
         number = quest["mission"] if is_mission else quest["current"].get("bit")
         if is_mission:
-            series = "SOA" if quest["current"].get("series") == "soa" else "ROV" if log == 65535 else "WOTG"
+            series = quest["current"]["series"].upper() if quest["current"].get("series") in ("soa", "zilart", "cop") else "ROV" if log == 65535 else "WOTG"
             table = self.server.missions[series]
-            right = {"SOA": ({"log": 65535, "series": "soa"}, None), "ROV": ({"log": 65535}, None),
+            right = {**{name.upper(): ({"log": 65535, "series": name}, None) for name in ("soa", "zilart", "cop")},
+                     "ROV": ({"log": 65535}, None),
                      "WOTG": ({"log": 128}, {"log": 216, "bit": 64 + number})}[series]
         else:
             log = log if log in QUEST_LOGS else 136
@@ -194,7 +195,9 @@ class Check:
         if (quest["current"], quest.get("completed")) != right:
             self.error(f"current and completed should be {right[0]} and {right[1]}")
         name = table.get(number)
-        if re.sub("_I+$", "", name or "").replace("_", "") != key(quest["name"]).replace("_", ""):
+        # Doubled letters aside: the server writes Chieftainess, the wiki and the game Chieftainness.
+        single = lambda words: re.sub(r"(.)\1", r"\1", words.replace("_", ""))
+        if single(re.sub("_I+$", "", name or "")) != single(key(quest["name"])):
             self.error(f"number {number} is {name} on the server, not {key(quest['name'])}")
         file, script = self.server.scripts.get(("Mission" if is_mission else "Quest", name), (None, ""))
         if not script:

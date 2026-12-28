@@ -181,7 +181,8 @@
     "102": {"spots": {
       "shattered-telepoint": {"world": [340.0, -60.0, 19.1], "label": "Shattered Telepoint, J-8"},
       "dimensional-portal": {"world": [420.0, -140.0, 19.1], "label": "Dimensional Portal, K-9"},
-      "stone-circle": {"world": [-179.7, 254.3, 8.8], "label": "???, G-6"}}},
+      "stone-circle": {"world": [-179.7, 254.3, 8.8], "label": "???, G-6"},
+      "cermet-headstone": {"world": [-172.7, -508.3, 37.9], "label": "Cermet Headstone, G-11"}}},
     "108": {"spots": {
       "shattered-telepoint": {"world": [140.0, 220.0, 19.1], "label": "Shattered Telepoint, I-7"},
       "dimensional-portal": {"world": [220.0, 140.0, 19.1], "label": "Dimensional Portal, I-7"},
@@ -191,7 +192,8 @@
       "dimensional-portal": {"world": [260.0, 340.0, 35.2], "label": "Dimensional Portal, J-6"},
       "cavernous-maw": {"world": [-28.6, -685.8, 46.1], "label": "Cavernous Maw, H-12"}}},
     "123": {"spots": {
-      "qm11": {"world": [-409.6, -380.6, 17.4], "label": "???, F-11"}}},
+      "qm11": {"world": [-409.6, -380.6, 17.4], "label": "???, F-11"},
+      "cermet-headstone": {"world": [493.9, 303.5, 19.7], "label": "Cermet Headstone, L-7"}}},
     "126": {"spots": {
       "confluence": {"world": [-204.5, 75.3, -20.0], "label": "Undulating Confluence, G-8"},
       "delkfutt": {"world": [-289.9, 320.0, -26.7], "label": "To Lower Delkfutt's Tower, F-6"},
@@ -241,7 +243,8 @@
       "ingress-6": {"world": [242.5, 106.0, -87.4], "label": "Ethereal Ingress #6, K-8"}}},
     "245": {"spots": {
       "darcia": {"world": [-38.6, -14.5, -1.0], "label": "Darcia, H-7"},
-      "waypoint": {"world": [-34.9, -31.0, 0.0], "label": "Waypoint, H-7"}}},
+      "waypoint": {"world": [-34.9, -31.0, 0.0], "label": "Waypoint, H-7"},
+      "door-neptunes-spire": {"world": [28.1, -8.3, -1.6], "label": "Door:\"Neptune's Spire\", J-7"}}},
     "256": {"spots": {
       "brenton": {"world": [-86.0, 18.1, 3.3], "label": "Brenton, E-8"},
       "levil": {"world": [-87.2, 12.7, 3.3], "label": "Levil, E-8"},
@@ -356,7 +359,8 @@
       "demonic-architrave": {"world": [197.0, -20.0, 58.0], "label": "Demonic Architrave, C-8"}}},
     "251": {"spots": {
       "cermet-grate": {"world": [0.0, 50.2, -14.3], "label": "Cermet Grate, H-6"},
-      "romaeve": {"world": [0.0, -180.1, -3.5], "label": "To Ro'Maeve, H-13"}}},
+      "romaeve": {"world": [0.0, -180.1, -3.5], "label": "To Ro'Maeve, H-13"},
+      "6z0": {"world": [0.0, 50.2, -14.3], "label": "_6z0, H-6"}}},
     "263": {"spots": {
       "mano-amano": {"world": [357.9, 154.6, 0.1], "label": "Mano-Amano, J-8"},
       "ergon-locus-qm": {"world": [171.8, 47.2, 0.2], "label": "Ergon Locus ???, I-8"},
@@ -400,7 +404,15 @@
     "173": {"spots": {
       "geomagnetic-fount": {"world": [-113.0, -103.9, 1.5], "label": "Geomagnetic Fount, G-9"}}},
     "273": {"spots": {
-      "darkened-crevice": {"world": [185.8, 240.7, 27.3], "label": "Darkened Crevice, G-7"}}}
+      "darkened-crevice": {"world": [185.8, 240.7, 27.3], "label": "Darkened Crevice, G-7"}}},
+    "113": {"spots": {
+      "cermet-headstone": {"world": [-109.6, 454.0, -8.8], "label": "Cermet Headstone, G-5"}}},
+    "121": {"spots": {
+      "cermet-headstone": {"world": [232.3, 280.0, -1.1], "label": "Cermet Headstone, I-7"}}},
+    "125": {"spots": {
+      "cermet-headstone": {"world": [-112.3, -220.5, 10.0], "label": "Cermet Headstone, H-9"}}},
+    "127": {"spots": {
+      "cermet-headstone": {"world": [-74.6, -89.7, -5.3], "label": "Cermet Headstone, G-9"}}}
   },
   "sources": {"Gnole Claw": [[82, "decrepit-gnole"], [82, "lobison"], [137, "fusty-gnole"], [83, "gnole"]]},
   "avoid": [[91, 83]],

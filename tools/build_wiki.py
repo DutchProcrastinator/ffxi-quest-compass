@@ -44,6 +44,23 @@ PICK = {
 }
 # From the local copy, in the same way.
 LOCAL = {
+    "the-gate-of-the-gods": (4, ["0-3"]),
+    "ark-angels": (25, ["0-7", "8-24"]),
+    "the-sealed-shrine": (3, ["0", "1-2"]),
+    "the-celestial-nexus": (42, ["0-4", "5-41"]),
+    "awakening": (4, ["0", "1-3"]),
+    "the-new-frontier": (11, ["0-10"]),
+    "welcome-tnorg": (1, ["0"]),
+    "kazhams-chieftainness": (2, ["0-1"]),
+    "the-temple-of-uggalepih": (45, ["0-3 15-17", "4-14 18-26", "27-38", "39-44"]),
+    "headstone-pilgrimage": (88, ["0-17", "18-29", "30-33", "34-56", "57-68", "69-77", "78-87", "87"]),
+    "through-the-quicksand-caves": (15, ["0-9", "10-14"]),
+    "the-chamber-of-oracles": (1, ["0"]),
+    "return-to-delkfutts-tower": (19, ["0-1", "2-13", "14-18"]),
+    "romaeve": (6, ["0-5"]),
+    "the-temple-of-desolation": (6, ["0-3", "4-5"]),
+    "the-hall-of-the-gods": (3, ["0-2"]),
+    "the-mithra-and-the-crystal": (15, ["0-2", "3-10", "11", "12-14"]),
     "a-hawk-in-repose": (5, ["0", "1-3", "4"]),
     "a-nation-on-the-brink": (20, ["0-1", "3-12 14-19"]),
     "a-token-of-troth": (2, ["0", "1"]),
@@ -237,7 +254,7 @@ def from_copy(folder, quests, only_lines):
             print(f"{name}: no page with this name in the local copy", file=sys.stderr)
             continue
         quest, page = quests[name], source[name]["title"]
-        found, left_out = wiki_lines(source[name]["wikitext"], quest.get("stub", False))
+        found, left_out = wiki_lines(source[name]["wikitext"], quest.get("stub", False) or quest["current"].get("series") in ("zilart", "cop"))
         if only_lines:
             show(name, page, quest, found)
         elif name in LOCAL:

@@ -5,7 +5,6 @@
   "order": 6006,
   "about": "Rise of the Zilart mission.",
   "checked": false,
-  "stub": true,
   "mission": 14,
   "current": {
     "log": 65535,
@@ -17,15 +16,16 @@
   "finished": "Next is Return to Delkfutt's Tower.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Put the eight fragments in the pedestals",
+      "note": "Chamber of Oracles.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Put the eight fragments in the pedestals",
+      "text": "Check each of the eight pedestals around the large device to insert your fragments. A cutscene follows.",
+      "zone": 168
     }
   ]
 }

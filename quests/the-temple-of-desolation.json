@@ -5,7 +5,6 @@
   "order": 6009,
   "about": "Rise of the Zilart mission.",
   "checked": false,
-  "stub": true,
   "mission": 20,
   "current": {
     "log": 65535,
@@ -17,16 +16,25 @@
   "finished": "Next is The Hall of the Gods.",
   "steps": [
     {
-      "title": "Go to Ro'Maeve",
-      "note": "BG Wiki says what to do.",
+      "title": "Cross Ro'Maeve",
+      "note": "Ro'Maeve.",
+      "done": [],
+      "head": "Cross Ro'Maeve",
+      "text": "Everything here detects magic, so use Silent Oils and Prism Powders, or cast Sneak and Invisible at the zone line. The Survival Guide puts you right by the Hall of the Gods.",
+      "zone": 122
+    },
+    {
+      "title": "Check the Cermet Grate",
+      "note": "Cermet Grate, H-6.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Ro'Maeve",
-      "text": "",
-      "zone": 122
+      "head": "Check the Cermet Grate",
+      "text": "Enter the Hall of the Gods at H-5, run down the hall and check the Cermet Grate twice.",
+      "zone": 251,
+      "spot": "cermet-grate"
     }
   ]
 }
