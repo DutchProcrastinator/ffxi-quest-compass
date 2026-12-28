@@ -8,7 +8,7 @@ Instructions for any agent. Do one quest at a time, in this order. Read `AGENTS.
 1. **LandSandBoat**, a server emulator: all numbers. `SERVER` below is your checkout, outside this repository:
    ```
    git clone --depth 1 --filter=blob:none --sparse https://github.com/LandSandBoat/server.git SERVER
-   git -C SERVER sparse-checkout set data/enums data/zones scripts/enum scripts/globals scripts/quests/crystalWar scripts/missions/wotg scripts/missions/rov
+   git -C SERVER sparse-checkout set data/enums data/zones scripts/enum scripts/globals scripts/quests/crystalWar scripts/missions/wotg scripts/missions/rov scripts/missions/soa scripts/quests/adoulin
    ```
 2. **BG Wiki**, the local copy: what the player does and what to look out for. `python3 tools/search_wiki.py --page "Quest Name"`. Also open the pages of the people, monsters and items in it. Don't fetch wikis from the web. If the tool can't find its files, **stop and say so**: a quest made without the wiki lacks half its content. The agent's own sandbox may be hiding `~/.local/share/bg-wiki`, see "Starting an agent".
 
@@ -63,6 +63,12 @@ The same, except:
 - The first step's `text` says what the player needs from other expansions or their nation, where the wiki or script names it.
 - From mission 2-26 on, and for 2-8, the server has no script. Then the wiki is the only source for what happens, and `npcs.yaml` for positions. Such a step has no known event: write `"done": []`, and the player or a later step ticks it. Never make up an event. A `key_item` or `item` test is fine when the wiki names it and its number is in `data/enums/key_item.yaml` or `scripts/enum/item.lua`.
 - If a cutscene plays in any of several towns or zones, use `places`.
+
+### Seekers of Adoulin
+Scripts are in `scripts/missions/soa/` and `scripts/quests/adoulin/`; most quests have none. Start from the stub and keep its `name`, `label`, `page`, `order`, `requires`, `current`, `completed` and `mission`.
+- Mission: `current` is `{"log": 65535, "series": "soa"}` and there is no `completed` field.
+- Quest: `current` is `{"log": 240, "bit": N}`, `completed` `{"log": 248, "bit": N}`.
+- Without a script, the rules of the last Rhapsodies bullet but one hold: the wiki is the only source, and a step without a known event has `"done": []`.
 
 ### Choosing events
 - Take the event that moves the script on (`setVar`, `setMissionStatus`, `quest:begin`), not the one that only repeats a hint.

@@ -2,7 +2,7 @@
 """Check the numbers in quest files against a LandSandBoat checkout (GPL-3.0), to catch wrong and made-up ones.
 
   git clone --depth 1 --filter=blob:none --sparse https://github.com/LandSandBoat/server.git FOLDER
-  git -C FOLDER sparse-checkout set data/enums data/zones scripts/enum scripts/globals scripts/quests/crystalWar scripts/missions/wotg scripts/missions/rov
+  git -C FOLDER sparse-checkout set data/enums data/zones scripts/enum scripts/globals scripts/quests/crystalWar scripts/missions/wotg scripts/missions/rov scripts/missions/soa scripts/quests/adoulin
   python3 -B tools/check_quest.py FOLDER [quest id ...]        without a quest id: every quest
 
 Stubs (tools/import_wiki.py) are skipped: their numbers come from the emulator.
@@ -29,7 +29,8 @@ LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 NEAR, NEAR_EXIT = 8, 15         # yalms a spot may be from a person or thing (some mark where to stand), and from a zone line
 LEAVE = (10000, 32001)          # events that end an instance or a battlefield
 STEP_KEYS = {"title", "note", "done", "zone", "spot", "places", "from", "head", "text", "after", "wait"}
-SERIES = {128: "WOTG", 65535: "ROV"}     # the log with the current mission, and the server's name for the series
+SERIES = ("WOTG", "ROV", "SOA")         # the server's names of the mission series
+QUEST_LOGS = {136: 200, 240: 248}       # Crystal War and Adoulin quests: log of the current ones, log of the finished ones
 TESTS = {"active", "completed", "key_item", "not_key_item", "item", "not_item", "event"}
 
 
@@ -44,10 +45,11 @@ class Server:
         self.zones = {number: name for name, number in self.values("zone").items()}
         self.key_items = {number: name.upper() for name, number in self.values("key_item").items()}
         self.items = {int(n): name for name, n in re.findall(r"^\s*(\w+)\s*=\s*(\d+)", self.read("scripts/enum/item.lua"), re.M)}
-        self.quests = self.numbers("scripts/globals/quests.lua", "xi.questLog.CRYSTAL_WAR")
-        self.missions = {name: self.numbers("scripts/globals/missions.lua", f"xi.mission.log_id.{name}") for name in SERIES.values()}
+        self.quests, self.adoulin = (self.numbers("scripts/globals/quests.lua", f"xi.questLog.{name}") for name in ("CRYSTAL_WAR", "ADOULIN"))
+        self.missions = {name: self.numbers("scripts/globals/missions.lua", f"xi.mission.log_id.{name}") for name in SERIES}
         self.scripts = {}
-        for place in ("scripts/quests/crystalWar", "scripts/missions/wotg", "scripts/missions/rov"):
+        for place in ("scripts/quests/crystalWar", "scripts/missions/wotg", "scripts/missions/rov", "scripts/missions/soa",
+                      "scripts/quests/adoulin"):
             for path in sorted((self.folder / place).glob("*.lua")):
                 text = re.sub(r"--.*", "", path.read_text(encoding="utf8"))
                 if made := re.search(r"(Quest|Mission):new\([^,]+,\s*xi\.(?:quest|mission)\.id\.\w+\.(\w+)\)", text):
@@ -178,15 +180,21 @@ class Check:
     def numbers(self, quest):
         """The log numbers; returns the server's script."""
         is_mission = "mission" in quest
-        series = SERIES.get(quest["current"]["log"], "WOTG")
-        table = self.server.missions[series] if is_mission else self.server.quests
+        log = quest["current"]["log"]
         number = quest["mission"] if is_mission else quest["current"].get("bit")
-        right = (({"log": 65535}, None) if series == "ROV" else ({"log": 128}, {"log": 216, "bit": 64 + number}) if is_mission
-                 else ({"log": 136, "bit": number}, {"log": 200, "bit": number}))
+        if is_mission:
+            series = "SOA" if quest["current"].get("series") == "soa" else "ROV" if log == 65535 else "WOTG"
+            table = self.server.missions[series]
+            right = {"SOA": ({"log": 65535, "series": "soa"}, None), "ROV": ({"log": 65535}, None),
+                     "WOTG": ({"log": 128}, {"log": 216, "bit": 64 + number})}[series]
+        else:
+            log = log if log in QUEST_LOGS else 136
+            table = self.server.adoulin if log == 240 else self.server.quests
+            right = {"log": log, "bit": number}, {"log": QUEST_LOGS[log], "bit": number}
         if (quest["current"], quest.get("completed")) != right:
             self.error(f"current and completed should be {right[0]} and {right[1]}")
         name = table.get(number)
-        if re.sub("_I+$", "", name or "") != key(quest["name"]):
+        if re.sub("_I+$", "", name or "").replace("_", "") != key(quest["name"]).replace("_", ""):
             self.error(f"number {number} is {name} on the server, not {key(quest['name'])}")
         file, script = self.server.scripts.get(("Mission" if is_mission else "Quest", name), (None, ""))
         if not script:
