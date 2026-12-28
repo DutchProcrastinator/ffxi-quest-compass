@@ -1,6 +1,12 @@
 # HANDOFF.md
 Written 2026-12-28. How things work and what was found out: `docs/notes.md` (look up the part you need).
 
+## Resume here
+- **Goal:** the owner wants `agy` to split quests into one step per action on its own, and asked to start the queue on the small-scripts container and collect its data later.
+- **Done:** splitting rule in the prompt and `docs/adding-quests.md` ("How many steps"); four short Adoulin missions split by hand (`2948118`, pushed, 112 tests passed; not looked at in the window or the game; installed copy not updated by that session).
+- **In progress:** third `agy` run, started 2026-12-28 11:20 CET, 106 stubs; at 11:23 it was active and writing. Not collected.
+- **Next step:** when the owner asks, see "The `agy` queue" below: check `queue.log`, merge the finished jobs, and check their step counts against the wiki (the splitting rule is untested).
+
 ## Completed
 - Settings moved from the header bar menu to a page behind a cog in the sidebar (`ecb21ad`: `questcompass/app.py`, `ui/`, `README.md`, `DECISIONS.md`). Pushed, installed copy updated; the running app needs a restart.
 - Task 29, first part: stubs for Rise of the Zilart, Chains of Promathia, Treasures of Aht Urhgan, Rhapsodies, Seekers of Adoulin and Abyssea (`docs/notes.md`, "Stubs").
@@ -20,9 +26,15 @@ Written 2026-12-28. How things work and what was found out: `docs/notes.md` (loo
 - Retrieving: fetch `repo/` and the finished jobs, then `~/.local/share/qc-agy-queue/merge.py FETCHED PROJECT [--write]` (only jobs not merged yet), `tools/build_wiki.py` (`git checkout` files where only the date changed), `tools/build_roads.py` for zones with new spots (new zones go in `DRAWN`), `tools/check_quest.py` and the tests. Jobs may invent spots in instance zones (36, 290, 293): take `zone` and `spot` out of those steps.
 - Merged quests are not checked in the game; their texts were not read through. The container has no game, so map squares and `map` numbers were not checked.
 
+## The stubs job on the small-scripts container (retrieve it)
+Asked by the owner on 2026-12-28: every mission and quest still missing as a stub (rest of WotG, ACP, AMK, ASA, The Voracious Resurgence, the three nations, town, other-area and outland quests), expansions in the sidebar in order of release. A headless `claude` (Sonnet 5.6) started that day on `4a4ce05`; not collected.
+- Where: `/root/quest-compass-stubs/` there: `REPORT.md` (what it did, what it left out), `repo/` (its commits, nothing pushed), `prompt.md`, `run.log`, `status.log`.
+- Running: `systemctl is-active qc-stubs`. To go on after a usage limit: `systemd-run --unit=qc-stubs --collect -p ProtectSystem=strict -p ReadWritePaths=/root -p PrivateTmp=yes -p Environment=HOME=/root /root/quest-compass-stubs/run.sh`.
+- Collecting: fetch its commits (`git fetch root@192.168.0.42:quest-compass-stubs/repo main`), review and rebase on `main`; delete the new stub files and their new spots and import them again here with the game (`REPORT.md` has the command), so they get spots; then `tools/build_wiki.py`, `tools/build_roads.py`, the tests, `luajit` and `node` checks (missing there), and a look in demo mode.
+
 ## Task 29 (all quests and missions as stubs, own descriptions later with `agy`)
-- Open question, asked and not answered: next the three nations' missions, or routes into the Abyssea zones (no teleporter or zone line leads there, so those steps show no route)?
-- Also left: ACP, AMK, ASA, The Voracious Resurgence, town, outland and other-area quests, the other Crystal War quests.
+- Open, not asked for yet: routes into the Abyssea zones (no teleporter or zone line leads there, so those steps show no route).
+- Being added by the job above: ACP, AMK, ASA, The Voracious Resurgence, town, outland and other-area quests, the other Crystal War quests.
 - To add a series: `tools/import_wiki.py SERVER <series>` (new series: add to it, to `SERIES`/`EXPANSIONS` in `questcompass/guide.py` and to the counts in `tests/test_guide.py`), then `tools/build_wiki.py` (stops at an unknown template; rewrites every date, so `git checkout` files where only that changed), then `tools/build_roads.py ~/.local/share/xi-navmeshes <zones>` for new spots (new zones go in `DRAWN`; a zone without teleporter or zone line can't have spots).
 - The LandSandBoat checkout was `/tmp/qc-soa.zla5/server`; `/tmp` may be gone, then clone again.
 
