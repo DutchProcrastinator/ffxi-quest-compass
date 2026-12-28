@@ -18,6 +18,23 @@ def currencies():
         out[menu] = [1700000000, data.hex()]
     return out
 
+def about(name):
+    """A made-up character, as the add-on would write it."""
+    if name == "profile":
+        return {"name": "Adventurer", "main_job": 1, "sub_job": 13, "jobs": {"WAR": 99, "MNK": 49, "WHM": 75, "THF": 60, "NIN": 37},
+                "job_points": {"war": {"jp": 120, "jp_spent": 2100, "cp": 14000}}, "masters": {"1": 24}, "played": 7_300_000,
+                "status": {"title": 3, "rank": 7, "rank_points": 1830, "home": 234, "nation": 1, "item_level": 119, "unity": 6, "unity_rank": 2,
+                           "unity_points": 4200, "master": 24, "exemplar": 51000, "exemplar_needed": 90000},
+                "merit_points": {"points": 12, "max": 75, "limit": 6200}, "merits": {"str": 5, "max_hp": 8, "critical_hit_rate": 4},
+                "skills": {"great_axe": 424, "axe": 388, "sword": 368, "evasion": 373, "parrying": 334, "healing_magic": 210,
+                           "enhancing_magic": 180, "fishing": 42, "cooking": 70, "woodworking": 11},
+                "trusts": [896, 897, 898], "eminence": "00" * 8 + "40" + "00" * 119}
+    return {"bags": {"inventory": {"size": 80, "items": [[2521, 1], [4096, 36], [4112, 12], [4148, 4], [16535, 1], [12497, 1], [28540, 1]]},
+                     "satchel": {"size": 80, "items": [[4097, 99], [640, 7], [13454, 1]]},
+                     "wardrobe": {"size": 80, "items": [[16535, 1], [12497, 1], [12576, 1], [12832, 1], [13014, 1]]}},
+            "equipment": {"main": 16535, "head": 12497, "body": 12576, "legs": 12832, "feet": 13014, "left_ring": 13454}}
+
+
 CURRENT, COMPLETED, BIT = "136", "200", "00" * 1 + "10" + "00" * 30
 NONE = "00" * 32
 DONE_BEFORE, DONE_AFTER = "80" + "00" * 31, "8010" + "00" * 30      # The Fighting Fourth; and this quest

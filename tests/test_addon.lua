@@ -14,11 +14,18 @@ windower = {
     ffxi = {
         get_info = function() return {logged_in = logged_in, zone = 87, time = 754} end,
         get_mob_by_target = function() return {x = -80, y = -125.3, z = -4, facing = 1.5} end,
-        get_player = function() return logged_in and {id = 7, main_job_id = 3, main_job_level = 99, sub_job_id = 4, sub_job_level = 49} or nil end,
-        get_spells = function() return {[122] = true, [123] = false, [1] = true} end,
+        get_player = function() return logged_in and {id = 7, name = 'Tester "x"', jobs = {WHM = 99}, main_job_id = 3, main_job_level = 99, sub_job_id = 4, sub_job_level = 49} or nil end,
+        get_spells = function() return {[122] = true, [123] = false, [1] = true, [900] = true} end,
         get_key_items = function() return {919, 5} end,
         get_bag_info = function() return {count = 2, max = 80} end,
-        get_items = function(bag) if not bag then return {gil = 1234567} end return bag == 0 and inventory or bag == 10 and {{id = 26177, count = 1}, {id = 500, count = 1}, ring, cudgel} or nil end,
+        get_items = function(bag, index)
+            if not bag then
+                return {gil = 1234567, inventory = inventory, wardrobe = {max = 8, {id = 26177, count = 1}},
+                        equipment = {left_ring = 1, left_ring_bag = 8, main = 0, main_bag = 0}}
+            end
+            if index then return bag == 8 and {id = 26177, count = 1} or nil end
+            return bag == 0 and inventory or bag == 10 and {{id = 26177, count = 1}, {id = 500, count = 1}, ring, cudgel} or nil
+        end,
     },
 }
 _addon = {}
@@ -59,4 +66,28 @@ logged_in = true; now = 120; handlers.prerender()
 assert(read('progress.json'):find('"87:458":"05', 1, true))
 assert(not read('progress.json'):find('unity', 1, true))
 assert(read('progress.json'):find('"currencies":{"2":[1700000000,', 1, true))
+-- The profile and the bags, from the packets and from Windower.
+local function packet(length, fields)
+    local bytes = {}
+    for i = 1, length do bytes[i] = 0 end
+    for at, value in pairs(fields) do
+        for i = 0, value[2] - 1 do bytes[at + 1 + i] = math.floor(value[1] / 256 ^ i) % 256 end
+    end
+    return (string.char((table.unpack or unpack)(bytes)))
+end
+handlers['incoming chunk'](0x061, packet(112, {[0x0C] = {3, 1}, [0x44] = {4, 2}, [0x46] = {10, 2}, [0x54] = {119, 1},
+    [0x58] = {6 + 3 * 32 + 5000 * 1024, 4}, [0x65] = {17, 1}, [0x68] = {123456, 4}, [0x6C] = {200000, 4}}))
+handlers['incoming chunk'](0x01B, packet(132, {[0x6D] = {20, 1}, [0x6F] = {5, 1}}))
+handlers['incoming chunk'](0x063, packet(16, {[0x04] = {2, 2}, [0x08] = {9000, 2}, [0x0A] = {30 + 128, 1}, [0x0C] = {75, 1}}))
+handlers['incoming chunk'](0x112, packet(136, {[0x04] = {255, 1}, [0x84] = {1, 4}}))
+handlers['incoming chunk'](0x112, packet(136, {[0x04] = {7, 1}, [0x84] = {2, 4}}))
+handlers['incoming chunk'](0x00A, packet(200, {[0xA0] = {1000000, 4}}))
+now = 140; handlers.prerender()
+local about = read('profile.json')
+for _, want in ipairs({'"character":7', '"name":"Tester \\u0022x\\u0022"', '"jobs":{"WHM":99}', '"trusts":[900]', '"played":1000000',
+    '"merit_points":{"limit":9000,"max":75,"points":30}', '"masters":{"1":20,"3":5}', '"eminence":"ff' .. ('00'):rep(127) .. '"',
+    '"unity":6,"unity_points":5000,"unity_rank":3', '"master":17', '"exemplar":123456', '"title":4', '"item_level":119'}) do
+    assert(about:find(want, 1, true), want .. ' not in ' .. about)
+end
+same(read('items.json'), '{"bags":{"inventory":{"items":[[2521,1],[2521,2]],"size":80},"wardrobe":{"items":[[26177,1]],"size":8}},"character":7,"equipment":{"left_ring":26177}}')
 print('add-on ok')

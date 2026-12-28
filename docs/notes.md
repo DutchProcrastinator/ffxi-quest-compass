@@ -159,5 +159,11 @@ Copy `quests/better-part-of-valor.json`, or `quests/cait-sith.json` for a missio
 ## The bottom bar
 `stats` in `questcompass/guide.py`, `drawBar` in `ui/app.js`. The add-on sends `gil` and `bag` (used, size) every 10 seconds and `exp` (have, needed for the next level) from incoming packet 0x061: main job at byte 13, EXP at 17, needed at 19 (counted from 1). Not checked in the game, nor that the game sends it again after every EXP gain. `exp` is left out while its job is not the main job.
 
+## Character, bags and equipment
+Add-on 0.8 writes `profile.json` and `items.json` every 10 seconds when changed; `questcompass/profile.py` turns them into the three pages, with names from Windower's `res/`. None of it is checked in the game.
+- From `get_player()`: jobs, job points, merits, skills. From packets: 0x061 (title, rank, home point, item level, Unity, master and exemplar points), 0x01B byte 0x6D on (master level per job), 0x063 order 2 (merit and limit points), 0x00A byte 0xA0 (play time: the emulator calls it `PlayTime`, Windower's library calls it an Abyssea time stamp, so the app drops values over 30 years), 0x112 part 1 (finished records 1024 to 2047).
+- Trust Ascension: slots 2 to 4 open with records 1093 to 1095, their levels rise with 1102, 1103, 1109, 1110 and 1116 (`res/roe_objectives.lua`, BG Wiki *Celestite*). No known packet says which celestite is equipped.
+- Item icons: `questcompass/items.py`. Records of 0x1400 bytes, every byte turned right by five bits; at 0x280 the size, a type byte, a 16 byte name, then a bitmap header, 256 colours (BGRA, 128 is solid) and 32x32 pixels, bottom up. Which file holds which ids is in `FILES`.
+
 ## Currencies
 Incoming packets 0x113 (Currencies, 252 bytes) and 0x118 (Currencies 2, 160 bytes), sent when the menu is opened. The add-on writes them as hex to `progress.json` (`currencies`: menu number to [Unix time, packet]) and keeps them in `data/currencies-<character>.txt`. `questcompass/currencies.json` says where each amount stands; make it again with `tools/build_currencies.py FOLDER-OF-WINDOWER` after a Windower update. The amounts matched the game. Not checked: whether the game sends these packets at other times.

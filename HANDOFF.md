@@ -2,6 +2,7 @@
 Written 2026-12-28. How things work and what was found out: `docs/notes.md` (look up the part you need).
 
 ## Completed
+- Character, Inventories and Equipment pages (add-on 0.8, `docs/notes.md`). Tests passed and looked at in demo mode; nothing checked in the game (`TASKS.md` 40).
 - Currencies page (add-on 0.7, step 38) and the done/required/total counter (step 39). The currency amounts match the game; the counter was only looked at in demo mode. The owner checked the quest links: they work.
 - Game clock (add-on 0.6, step 22), quest links with ✓/◆ (step 26), checker knows three server names, new README screenshots, installed copy updated. Tests passed; links looked at in demo mode; of this only the clock's time was checked in the game (it matches).
 - The owner checked the bar at the bottom: it works (step 37).

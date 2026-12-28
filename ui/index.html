@@ -12,6 +12,9 @@
 <div id="apps">
 <button id="gotour" title="Fastest missing teleports route" aria-label="Fastest missing teleports route"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><path d="M8.5 18.5H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5" transform="translate(0 .5)"/></svg></button>
 <button id="goports" title="My teleporters" aria-label="My teleporters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 17.5 9 12 21.5 6.5 9ZM6.5 9h11M12 2.5 10 9l2 12.5L14 9Z"/></svg></button>
+<button id="goprofile" title="Character" aria-label="Character"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21c0-4.4 3.4-7 7.5-7s7.5 2.6 7.5 7"/></svg></button>
+<button id="goinventory" title="Inventories" aria-label="Inventories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5h14l-1 11.5H6ZM8.5 9.5V7a3.5 3.5 0 0 1 7 0v2.5M9.5 14h5"/></svg></button>
+<button id="goequipment" title="Equipment" aria-label="Equipment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2.5 1.6 5 2.3 7.5 2.3 0 8-2.5 13-7.5 15.7C7 18.3 4.5 13.3 4.5 5.3 7 5.3 9.5 4.6 12 3Z"/></svg></button>
 <button id="gocurrencies" title="Currencies" aria-label="Currencies"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v8c0 1.7 2.7 3 6 3 .7 0 1.4-.1 2-.2M3 11c0 1.7 2.7 3 6 3 .7 0 1.4-.1 2-.2M15 7v3"/><ellipse cx="17" cy="13" rx="4.5" ry="2.5"/><path d="M12.5 13v5c0 1.4 2 2.5 4.5 2.5s4.5-1.1 4.5-2.5v-5"/></svg></button>
 <button id="gosettings" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2.5h3.4l.5 2.7 1.7.7 2.3-1.5 2.4 2.4-1.5 2.3.7 1.7 2.7.5v3.4l-2.7.5-.7 1.7 1.5 2.3-2.4 2.4-2.3-1.5-1.7.7-.5 2.7h-3.4l-.5-2.7-1.7-.7-2.3 1.5-2.4-2.4 1.5-2.3-.7-1.7-2.7-.5v-3.4l2.7-.5.7-1.7-1.5-2.3 2.4-2.4 2.3 1.5 1.7-.7Z"/><circle cx="12" cy="12" r="3.2"/></svg></button>
 </div>
@@ -58,6 +61,19 @@
 <p id="currenciesseen" class="note"></p>
 <label class="check"><input id="currenciesall" type="checkbox">Show what you have none of</label>
 <div id="currencieslist"></div>
+</section>
+<section id="profile" class="page" hidden aria-labelledby="profilehead">
+<div class="bar"><button id="profileback">Back</button><h1 id="profilehead">Character</h1></div>
+<div id="profilebody"></div>
+</section>
+<section id="inventory" class="page" hidden aria-labelledby="inventoryhead">
+<div class="bar"><button id="inventoryback">Back</button><h1 id="inventoryhead">Inventories</h1></div>
+<label class="field">Search<input id="itemfilter" type="search" placeholder="Item"></label>
+<div id="bags"></div>
+</section>
+<section id="equipment" class="page" hidden aria-labelledby="equipmenthead">
+<div class="bar"><button id="equipmentback">Back</button><h1 id="equipmenthead">Equipment</h1></div>
+<div id="worn"></div>
 </section>
 <section id="settings" class="page" hidden aria-labelledby="settingshead">
 <div class="bar"><button id="settingsback">Back</button><h1 id="settingshead">Settings</h1></div>

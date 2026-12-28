@@ -3,7 +3,7 @@
 -- License: GPL-3.0-or-later.
 _addon.name = 'QuestCompass'
 _addon.author = 'quest-compass'
-_addon.version = '0.7'
+_addon.version = '0.8'
 _addon.commands = {'questcompass', 'qc'}
 
 local POSITION_DELAY, HEARTBEAT, PROGRESS_DELAY = 0.2, 2, 1
@@ -11,6 +11,12 @@ local QUEST_LOG, DIALOG_CHOICE, STATUS_DATA, TELEPORTS = 0x056, 0x05B, 0x063, 6
 local MENU, MENU_UPDATE, CHARACTER = 0x034, 0x05C, 0x061
 local BELONGINGS_DELAY = 10
 local CURRENCIES = {[0x113] = 1, [0x118] = 2}                                          -- the game's two Currencies menus
+local ZONE_IN, JOB_INFO, EMINENCE_LOG, MERITS = 0x00A, 0x01B, 0x112, 2
+local BAGS = {'inventory', 'safe', 'safe2', 'storage', 'locker', 'satchel', 'sack', 'case', 'wardrobe', 'wardrobe2',
+              'wardrobe3', 'wardrobe4', 'wardrobe5', 'wardrobe6', 'wardrobe7', 'wardrobe8', 'temporary'}
+local SLOTS = {'main', 'sub', 'range', 'ammo', 'head', 'neck', 'left_ear', 'right_ear', 'body', 'hands', 'left_ring',
+               'right_ring', 'back', 'waist', 'legs', 'feet'}
+local FIRST_TRUST = 896                                                                 -- the spell ids of alter egos start here
 
 -- Teleporters that show what is open only in their menu, as zone:menu. The player opens it, the add-on reads along.
 local MENUS = {
@@ -39,6 +45,8 @@ local gil, bag                      -- gil, and {used, size} of the inventory
 local experience                    -- {job, EXP, EXP needed for the next level}
 local warps = {}                    -- warp item -> when it can be used again, in Unix time
 local last_position, last_progress
+local status, masters, merits, eminence, played = {}, nil, nil, nil, nil   -- what only packets tell, for the profile
+local last_profile, last_items
 local next_position, next_beat, next_progress, next_belongings = 0, 0, 0, 0
 
 local function write(name, text)
@@ -53,6 +61,30 @@ end
 local function u16(data, at)
     local low, high = data:byte(at, at + 1)
     return low + high * 256
+end
+
+local function u32(data, at)
+    return u16(data, at) + u16(data, at + 2) * 65536
+end
+
+-- Keys are sorted, so the same facts give the same text. An empty table is {}: the app takes that for an empty list too.
+local function json(value)
+    local kind = type(value)
+    if kind == 'number' then return ('%.0f'):format(value) end
+    if kind == 'boolean' then return tostring(value) end
+    if kind == 'string' then
+        return '"' .. value:gsub('[%c"\\]', function(c) return ('\\u%04x'):format(c:byte()) end) .. '"'
+    end
+    local parts = {}
+    if #value > 0 then
+        for i = 1, #value do parts[i] = json(value[i]) end
+        return '[' .. table.concat(parts, ',') .. ']'
+    end
+    for key, item in pairs(value) do
+        if type(item) ~= 'function' and type(item) ~= 'userdata' then parts[#parts + 1] = json(tostring(key)) .. ':' .. json(item) end
+    end
+    table.sort(parts)
+    return '{' .. table.concat(parts, ',') .. '}'
 end
 
 -- What a menu showed is kept for the next session, one file per character.
@@ -215,6 +247,50 @@ local function hex(data)
     return (data:gsub('.', function(c) return ('%02x'):format(c:byte()) end))
 end
 
+-- Everything about the character. What a packet tells is left out until the game has sent it.
+local function profile()
+    local player = windower.ffxi.get_player()
+    if not player then return end
+    local trusts = {}
+    for id, known in pairs(windower.ffxi.get_spells() or {}) do
+        if known and id >= FIRST_TRUST then trusts[#trusts + 1] = id end
+    end
+    table.sort(trusts)
+    return json({character = player.id, name = player.name, main_job = player.main_job_id, sub_job = player.sub_job_id,
+                 jobs = player.jobs, job_points = player.job_points, merits = player.merits, skills = player.skills,
+                 status = status, masters = masters, merit_points = merits, eminence = eminence, played = played,
+                 trusts = trusts})
+end
+
+-- What is in every bag, and what is worn.
+local function belongings()
+    local all = windower.ffxi.get_items()
+    if not all or not all.inventory or (all.inventory.max or all.max_inventory or 0) == 0 then return end   -- while zoning
+    local player = windower.ffxi.get_player()
+    local bags = {}
+    for _, name in ipairs(BAGS) do
+        local bag = all[name]
+        local size = bag and (bag.max or all['max_' .. name]) or 0
+        if size > 0 and all['enabled_' .. name] ~= false then
+            local held = {}
+            for slot = 1, size do
+                local item = bag[slot]
+                if type(item) == 'table' and item.id and item.id > 0 then held[#held + 1] = {item.id, item.count} end
+            end
+            bags[name] = {size = size, items = held}
+        end
+    end
+    local worn, equipment = {}, all.equipment or {}
+    for _, slot in ipairs(SLOTS) do
+        local index, bag = equipment[slot], equipment[slot .. '_bag']
+        if index and index > 0 then
+            local item = windower.ffxi.get_items(bag or 0, index)
+            if item and item.id and item.id > 0 then worn[slot] = item.id end
+        end
+    end
+    return json({character = player.id, bags = bags, equipment = worn})
+end
+
 local function read_quest_log(data)
     if #data < 38 then return end
     quests[u16(data, 37)] = hex(data:sub(5, 36))
@@ -222,6 +298,9 @@ end
 
 -- 16 bytes each for home points, survival guides and waypoints, then 4 smaller masks.
 local function read_teleports(data)
+    if #data >= 13 and u16(data, 5) == MERITS then
+        merits = {limit = u16(data, 9), points = data:byte(11) % 128, max = data:byte(13)}
+    end
     if #data < 72 or u16(data, 5) ~= TELEPORTS then return end
     teleports = hex(data:sub(9, 72))
 end
@@ -240,6 +319,33 @@ end
 local function read_character(data)
     if #data >= 20 then experience = {data:byte(13), u16(data, 17), u16(data, 19)} end
     if #data >= 92 then unity = data:byte(89) % 32 > 0 end
+    if #data >= 112 then
+        local points = u32(data, 89)                                                    -- Unity: 5 bits which, 5 bits rank, 17 bits points
+        status = {title = u16(data, 69), rank = u16(data, 71), rank_points = u16(data, 73), home = u16(data, 75),
+                  nation = data:byte(81), item_level = data:byte(85), unity = points % 32,
+                  unity_rank = math.floor(points / 32) % 32, unity_points = math.floor(points / 1024) % 131072,
+                  master = data:byte(102), exemplar = u32(data, 105), exemplar_needed = u32(data, 109)}
+    end
+end
+
+-- Master levels of all jobs, one byte each from the first job on.
+local function read_job_info(data)
+    if #data < 131 then return end
+    masters = {}
+    for job = 1, 22 do
+        local level = data:byte(109 + job)
+        if level > 0 then masters[tostring(job)] = level end
+    end
+end
+
+-- Which Records of Eminence are done: 1024 per packet. Only the part with Trust Ascension (1024 to 2047) is kept.
+local function read_eminence(data)
+    if #data >= 136 and u32(data, 133) == 1 then eminence = hex(data:sub(5, 132)) end
+end
+
+-- The zone-in packet holds the play time in seconds.
+local function read_zone_in(data)
+    if #data >= 164 then played = u32(data, 161) end
 end
 
 windower.register_event('load', function()
@@ -250,6 +356,12 @@ windower.register_event('load', function()
     if data then read_teleports(data) end
     data = windower.packets.last_incoming(CHARACTER)
     if data then read_character(data) end
+    data = windower.packets.last_incoming(JOB_INFO)
+    if data then read_job_info(data) end
+    data = windower.packets.last_incoming(EMINENCE_LOG)
+    if data then read_eminence(data) end
+    data = windower.packets.last_incoming(ZONE_IN)
+    if data then read_zone_in(data) end
 end)
 
 windower.register_event('incoming chunk', function(id, data)
@@ -258,6 +370,9 @@ windower.register_event('incoming chunk', function(id, data)
     elseif id == MENU then read_menu(data)
     elseif id == MENU_UPDATE then read_menu_update(data)
     elseif id == CHARACTER then read_character(data)
+    elseif id == JOB_INFO then read_job_info(data)
+    elseif id == EMINENCE_LOG then read_eminence(data)
+    elseif id == ZONE_IN then read_zone_in(data)
     elseif CURRENCIES[id] then save_money(CURRENCIES[id], hex(data)) end
 end)
 
@@ -276,6 +391,7 @@ windower.register_event('logout', function()
     unity, menus, menus_of, asked, spells, gear, warps, next_belongings = nil, {}, nil, nil, nil, {}, {}, 0
     gil, bag, experience = nil, nil, nil
     money, money_of = {}, nil
+    status, masters, merits, eminence, played, last_profile, last_items = {}, nil, nil, nil, nil, nil, nil
 end)
 
 windower.register_event('prerender', function()
@@ -293,6 +409,9 @@ windower.register_event('prerender', function()
         if now >= next_belongings and windower.ffxi.get_player() then
             next_belongings = now + BELONGINGS_DELAY
             read_belongings()
+            local about, held = profile(), belongings()
+            if about and about ~= last_profile and write('profile.json', about) then last_profile = about end
+            if held and held ~= last_items and write('items.json', held) then last_items = held end
         end
         local text = progress()
         if text and text ~= last_progress and write('progress.json', text) then last_progress = text end

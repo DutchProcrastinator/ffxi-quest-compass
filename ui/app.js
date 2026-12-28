@@ -376,6 +376,7 @@ function drawTimes(t) {
 
 // The sidebar: the expansions, and which of them or of the tools below is open.
 let page = "";
+const PAGES = ["ports", "tour", "currencies", "settings", "profile", "inventory", "equipment"];
 function drawSide() {
   part("games", [view?.expansions, page], () => {
     const focused = document.activeElement?.dataset?.key;
@@ -393,7 +394,7 @@ function drawSide() {
     }));
     if (focused) $("games").querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus();
   });
-  for (const name of ["ports", "tour", "currencies", "settings"]) {
+  for (const name of PAGES) {
     if (page === name) $(`go${name}`).setAttribute("aria-current", "page");
     else $(`go${name}`).removeAttribute("aria-current");
   }
@@ -528,10 +529,8 @@ const opened = new Set();
 window.openPage = name => {
   page = name;
   drawSide();
-  $("ports").hidden = page !== "ports";
-  $("tour").hidden = page !== "tour";
-  $("settings").hidden = page !== "settings";
-  $("currencies").hidden = page !== "currencies";
+  for (const name of PAGES) $(name).hidden = page !== name;
+  $("tip").hidePopover();
   document.querySelector("main").hidden = Boolean(page);
   if (page) $(`${page}back`).focus();
   else if (view) { jump(); zoom(view); }
@@ -565,6 +564,93 @@ function drawCurrencies() {
   }
   $("currencieslist").replaceChildren(...tables);
 }
+// A table with a title: what on the left, the figures right of it.
+function sheet(name, rows, head) {
+  const box = make("table"), body = make("tbody");
+  const line = (cells, tag) => {
+    const row = make("tr");
+    row.append(...cells.map(cell => make(tag, typeof cell === "number" ? cell.toLocaleString("en") : cell)));
+    return row;
+  };
+  box.append(make("caption", name));
+  if (head) box.append(line(head, "th"));
+  body.append(...rows.map(cells => line(cells, "td")));
+  box.append(body);
+  return box;
+}
+const UNSEEN = "Nothing from the game yet. Load the add-on (version 0.8 or later) and log in.";
+
+window.showProfile = c => {
+  if (!c.known) return $("profilebody").replaceChildren(make("p", UNSEEN, "note"));
+  const nodes = [make("h2", c.name)];
+  if (c.title) nodes.push(make("p", c.title, "note"));
+  if (c.facts.length) nodes.push(sheet("Overview", c.facts));
+  if (c.jobs.length) nodes.push(sheet("Jobs", c.jobs.map(j => [j.now ? `${j.name} (${j.now})` : j.name, j.level, j.master || "", j.points, j.spent]),
+    ["Job", "Level", "Master", "JP", "Spent"]));
+  nodes.push(...c.skills.map(g => sheet(g.name, g.rows)));
+  if (c.merits.length) nodes.push(sheet("Merits", c.merits));
+  if (c.ascension) nodes.push(sheet("Trust Ascension", c.ascension));
+  if (c.trusts.length) {
+    const box = make("details");
+    box.id = "trusts";
+    box.open = $("trusts")?.open ?? false;
+    box.append(make("summary", `Alter egos (${c.trusts.length})`), make("p", c.trusts.join(", "), "note"));
+    nodes.push(box);
+  }
+  if (c.missing.length) nodes.push(make("p", `Not sent by the game yet: ${c.missing.join(", ")}. Change zones once.`, "note"));
+  $("profilebody").replaceChildren(...nodes);
+};
+
+// An item's icon from the game, with its name and description on hover or focus.
+function tile(item, label) {
+  const box = make("button", undefined, "item"), hide = () => $("tip").hidePopover();
+  box.setAttribute("aria-label", `${label ? `${label}: ` : ""}${item ? item.name : "empty"}${item?.count > 1 ? `, ${item.count}` : ""}`);
+  if (!item) return box;
+  const icon = make("img");
+  icon.src = `item/${item.id}.png`;
+  icon.alt = "";
+  icon.onerror = () => icon.replaceWith(make("span", item.name.slice(0, 2)));
+  box.append(icon);
+  if (item.count > 1) box.append(make("small", item.count));
+  box.onmouseenter = box.onfocus = box.onclick = () => {
+    $("tip").replaceChildren(make("b", item.name), ...item.text ? [make("p", item.text)] : []);
+    $("tip").showPopover();
+    beside($("tip"), box);
+  };
+  box.onmouseleave = box.onblur = hide;
+  return box;
+}
+
+let bags = null;
+const closed = new Set();
+window.showInventory = list => { bags = list.bags; drawBags(); };
+function drawBags() {
+  if (!bags) return;
+  $("tip").hidePopover();
+  if (!bags.length) return $("bags").replaceChildren(make("p", UNSEEN, "note"));
+  const words = $("itemfilter").value.trim().toLowerCase();
+  const found = bags.flatMap(bag => {
+    const items = bag.items.filter(i => !words || i.name.toLowerCase().includes(words));
+    if (words && !items.length) return [];
+    const box = make("details"), head = make("summary"), grid = make("div", undefined, "items");
+    head.append(make("b", bag.name), make("span", `${bag.used} of ${bag.size}`));
+    box.open = Boolean(words) || !closed.has(bag.key);
+    head.onclick = () => { if (!words) closed[box.open ? "add" : "delete"](bag.key); };
+    grid.append(...items.map(i => tile(i)));
+    box.append(head, grid);
+    return [box];
+  });
+  $("bags").replaceChildren(...found.length ? found : [make("p", "Nothing found.", "note")]);
+}
+
+window.showEquipment = e => {
+  $("tip").hidePopover();
+  if (!e.known) return $("worn").replaceChildren(make("p", UNSEEN, "note"));
+  const grid = make("div", undefined, "slots");
+  grid.append(...e.slots.map(s => tile(s.item, s.slot)));
+  $("worn").replaceChildren(grid, sheet("Worn", e.slots.map(s => [s.slot, s.item?.name ?? "–"])));
+};
+
 window.showPorts = list => { ports = list; drawPorts(); };
 function drawPorts() {
   if (!ports) return;
@@ -745,11 +831,12 @@ $("menu").onkeydown = event => {
   const next = {ArrowDown: "nextElementSibling", ArrowUp: "previousElementSibling"}[event.key];
   if (next) { event.preventDefault(); document.activeElement[next]?.focus(); }
 };
-$("portsback").onclick = $("tourback").onclick = $("currenciesback").onclick = $("settingsback").onclick = () => send({page: ""});
-$("gocurrencies").onclick = () => send({page: "currencies"});
+for (const name of PAGES) {
+  $(`${name}back`).onclick = () => send({page: ""});
+  if (name !== "tour") $(`go${name}`).onclick = () => send({page: name});
+}
+$("itemfilter").oninput = drawBags;
 $("currenciesall").onchange = drawCurrencies;
-$("goports").onclick = () => send({page: "ports"});
-$("gosettings").onclick = () => send({page: "settings"});
 $("wording").onchange = event => send({settings: {wording: event.target.value}});
 $("notify").onchange = event => send({settings: {notify: event.target.checked}});
 $("savemaps").onchange = event => send({settings: {saveMaps: event.target.checked}});

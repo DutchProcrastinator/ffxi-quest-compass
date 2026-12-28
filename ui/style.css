@@ -18,6 +18,9 @@ a:focus-visible{outline:2px solid var(--me);outline-offset:2px;border-radius:2px
 #shell{flex:1;min-height:0;display:flex}
 #side{flex:none;width:56px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:8px 6px;overflow-y:auto;border-right:1px solid var(--line)}
 #top,#games,#apps{display:flex;flex-direction:column;gap:4px}
+/* The tools stay in view; the expansions scroll when the window is low. */
+#top{min-height:0}#games{min-height:88px;overflow-y:auto;scrollbar-width:none}#games>*,#top>*:not(#games){flex:none}#apps{flex:none}
+#side #apps button{min-height:38px}
 #side #clock{flex-direction:column;gap:0;font-size:11px;line-height:1.25}
 #clock time{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:650;font-size:12px}
 #side button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:4px 0;border-color:transparent;background:none;color:var(--mute)}
@@ -131,6 +134,23 @@ input:focus-visible,summary:focus-visible{outline:2px solid var(--me);outline-of
 #tour li{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}#tour li>span{flex:1;min-width:0}
 #tour ol li::before{counter-increment:stop;content:counter(stop);min-width:1.8em;color:var(--mute);font-variant-numeric:tabular-nums}
 #tour li button{padding:3px 9px;font-size:13px}
+#profile table,#equipment table{width:100%;margin-block:14px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#profile caption,#equipment caption{text-align:left;font-weight:600;padding-bottom:4px}
+#profile th{padding:2px 0;font-weight:400;font-size:12.5px;color:var(--mute);text-align:right}#profile th:first-child{text-align:left}
+#profile td,#equipment td{padding:4px 0;border-top:1px solid var(--line);color:var(--ink);text-align:right}
+#profile td:first-child,#equipment td:first-child{color:var(--mute);text-align:left}
+#profile td+td,#profile th+th,#equipment td+td{padding-left:10px}
+#profilebody{margin-top:14px}#trusts{margin-block:14px}#trusts summary{font-weight:600}
+#bags details{border-top:1px solid var(--line)}
+#bags summary{display:flex;gap:10px;justify-content:space-between;padding:11px 2px;cursor:default}
+#bags summary b{flex:1;font-weight:600}#bags summary span{color:var(--mute);font-size:13px}
+#bags summary::before{content:"›";color:var(--mute);flex:none;width:10px;transition:transform .15s}#bags details[open] summary::before{transform:rotate(90deg)}
+.items{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:12px}
+.slots{display:grid;grid-template-columns:repeat(4,44px);gap:4px;justify-content:center;margin-top:14px}
+button.item{position:relative;flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center;background:#0e1114}
+.item img{width:32px;height:32px}.item span{color:var(--mute);font-size:13px}
+.item small{position:absolute;right:2px;bottom:0;font-size:11px;line-height:1.2;font-weight:600;text-shadow:0 0 3px #000,0 0 2px #000}
+#tip p{white-space:pre-line}
 #groups details{border-top:1px solid var(--line)}
 #groups summary{display:flex;justify-content:space-between;gap:10px;padding:11px 2px;cursor:default}
 #groups summary::before{content:"›";color:var(--mute);flex:none;width:10px;transition:transform .15s}#groups details[open] summary::before{transform:rotate(90deg)}
@@ -168,5 +188,5 @@ main:has(#travel:not([hidden])){grid-template:"quest todo todo" auto "quest map 
 #side #clock{flex-direction:row;gap:6px;min-height:32px;font-size:12px}#clock time{font-size:13px}
 #side #gofind{justify-content:flex-start;min-height:36px;margin-bottom:8px;padding:4px 10px;background:var(--raise);border-color:var(--line)}
 #side .short{display:none}#side .long{display:block}#side b,#side small{display:block}#side b{font-weight:600}#side small{color:var(--mute);font-size:12.5px}
-#apps{flex-direction:row}#apps button{width:44px}#apps [aria-current]{box-shadow:inset 0 -3px var(--go)}}
+#apps{flex-direction:row;flex-wrap:wrap}#apps button{width:44px}#apps [aria-current]{box-shadow:inset 0 -3px var(--go)}}
 @media(prefers-reduced-motion:reduce){.ping{animation:none;r:12px;opacity:.7}#me{transition:none}}

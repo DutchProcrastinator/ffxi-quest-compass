@@ -132,7 +132,7 @@ class SavedMaps:
 
     def keep_reports(self, folder):
         """The add-on's last files, so the last known place can be shown too. They keep their time."""
-        for name in ("position.json", "progress.json"):
+        for name in ("position.json", "progress.json", "profile.json", "items.json"):
             if (folder / name).exists():
                 self.folder.mkdir(parents=True, exist_ok=True)
                 part = self.folder / f"{name}.part"

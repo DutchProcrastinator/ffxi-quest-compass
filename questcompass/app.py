@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import struct
 import sys
 import threading
 import time
@@ -13,7 +14,7 @@ gi.require_version("Adw", "1")
 gi.require_version("WebKit", "6.0")
 from gi.repository import Adw, Gio, GLib, Gtk, WebKit   # noqa: E402
 
-from . import currencies, demo, setup   # noqa: E402
+from . import currencies, demo, items, profile, setup   # noqa: E402
 from .gamemaps import ADDON_DATA, GAME, SUPERWARP, GameMaps, OfflineMaps, SavedMaps   # noqa: E402
 from .collect import DEFAULT   # noqa: E402
 from .guide import EXPANSIONS, Guide, last_seen, set_game_clock   # noqa: E402
@@ -28,6 +29,7 @@ STATE = Path(GLib.get_user_state_dir()) / "quest-compass" / "state.json"
 CACHE = Path(GLib.get_user_cache_dir()) / "quest-compass"
 SAVED = Path(GLib.get_user_data_dir()) / "quest-compass" / "maps"
 TICK_MS, SILENT_AFTER, LOOK_AGAIN = 200, 8, 5      # seconds, the last two
+PAGES = ("ports", "tour", "currencies", "settings", "profile", "inventory", "equipment")
 TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".webp": "image/webp"}
 
 
@@ -49,7 +51,7 @@ def save(path, data):
 class GameFiles:
     """The add-on's two files. A file caught half-written is ignored until the next look."""
     def __init__(self, folder):
-        self.folder, self.stamps, self.data = folder, {}, {"position": {}, "progress": {}}
+        self.folder, self.stamps, self.data = folder, {}, {name: {} for name in ("position", "progress", "profile", "items")}
 
     def read(self):
         for name in self.data:
@@ -65,6 +67,11 @@ class GameFiles:
         age = time.time() - self.stamps.get("position", 0) / 1e9
         return self.data["position"], self.data["progress"], age < SILENT_AFTER
 
+    def about(self, name):
+        """The add-on's profile or bags, only when they are of the character who is playing."""
+        found, character = self.data[name], self.data["progress"].get("character")
+        return found if found.get("character") == character else {}
+
 
 class Window(Adw.ApplicationWindow):
     def __init__(self, app, config, is_demo):
@@ -74,6 +81,7 @@ class Window(Adw.ApplicationWindow):
         self.option, self.number, self.place, self.last = None, None, None, None
         self.floor = None, None     # zone, and which of its maps the player is on
         self.page, self.page_shown = "", None       # "ports", "tour", "currencies", "settings" or "" for the main page, and what it showed last
+        self.res, self.icons = None, {}     # Windower's lists, and the item icons read so far
         self.tour_key, self.tour_plan, self.tour_to = None, None, None      # what the plan was made for; (rows, lost); its next stop
         self.destination = None     # (zone, spot or teleporter) of a route the player asked for
         self.peek = None            # index of a step the player is reading, not the current one
@@ -199,6 +207,7 @@ class Window(Adw.ApplicationWindow):
             self.guide.floor = self.maps.floor
             self.guide.superwarp = bool(folder) and (Path(folder) / SUPERWARP).is_file()
             self.files = GameFiles(SAVED if self.offline else Path(folder) / ADDON_DATA)
+            self.res, self.icons = profile.Resources(folder), {}
             self.keep_table()
             self.trip = self.seen = None
             self.web.load_uri("compass://app/index.html")
@@ -377,7 +386,7 @@ class Window(Adw.ApplicationWindow):
             save(STATE, self.state)
 
     def show_page(self, page):
-        self.page, self.page_shown = page if page in ("ports", "tour", "currencies", "settings") else "", None
+        self.page, self.page_shown = page if page in PAGES else "", None
         if self.page == "tour" and self.maps and not self.tour()["on"]:
             self.tour_key = None        # from where the player is now
         if self.maps and self.ready:
@@ -556,6 +565,8 @@ class Window(Adw.ApplicationWindow):
                 listing = self.settings()
             elif self.page == "currencies":
                 listing = currencies.listing(progress)
+            elif self.page in ("profile", "inventory", "equipment"):
+                listing = self.character_page()
             else:
                 listing = self.guide.ways.listing(progress, marks)
                 listing["read"] = bool(progress.get("teleports"))
@@ -576,6 +587,22 @@ class Window(Adw.ApplicationWindow):
         cell = f" ({view['cell']})" if view["cell"] else ""
         self.heading.set_subtitle(view["zoneName"] + cell)
         self.web.evaluate_javascript(f"show({json.dumps(view)})", -1, None, None, None, None)
+
+    def character_page(self):
+        """What the profile, inventory or equipment page shows."""
+        name = "profile" if self.page == "profile" else "items"
+        about = demo.about(name) if self.is_demo else self.files.about(name)
+        return getattr(profile, self.page)(self.res, about)
+
+    def icon(self, number):
+        """An item's icon from the game's files, as PNG, or None."""
+        if number not in self.icons:
+            try:
+                self.icons[number] = items.icon(Path(self.config["drive_c"]) / GAME, number)
+            except (ValueError, KeyError, struct.error) as error:
+                print(f"Icon of item {number}: {error}", file=sys.stderr)
+                return None
+        return self.icons[number]
 
     def map_file(self, zone, number):
         try:
@@ -614,17 +641,23 @@ class App(Adw.Application):
 
     def serve(self, request):
         path = request.get_path().lstrip("/")
+        kind = ".png"
         try:
-            if path.startswith("map/"):
+            if path.startswith("item/"):
+                data = self.window.icon(int(path[5:].removesuffix(".png")))
+                if data is None:
+                    raise ValueError("no icon")
+            elif path.startswith("map/"):
                 zone, number = path[4:].removesuffix(".png").split("-")
                 file = self.window.map_file(int(zone), int(number))
             else:
                 file = ROOT / "ui" / Path(path).name
-            data = file.read_bytes()
+            if not path.startswith("item/"):
+                data, kind = file.read_bytes(), file.suffix
         except (OSError, ValueError, AttributeError):
             request.finish_error(GLib.Error(f"Not found: {path}"))
             return
-        request.finish(Gio.MemoryInputStream.new_from_data(data), len(data), TYPES[file.suffix])
+        request.finish(Gio.MemoryInputStream.new_from_data(data), len(data), TYPES[kind])
 
 
 def main():

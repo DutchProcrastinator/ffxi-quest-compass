@@ -31,8 +31,10 @@ The screenshots show the demo. The maps in them are Final Fantasy XI's, © Squar
 - Names of quests and missions in the texts open them in the app, marked ✓ when you completed them and ◆ while you are on them.
 - Shows where a monster appears: click a monster that drops something you need, such as Decrepit Gnole, for a map with all its spawn points, and your own position when you are in that zone. A route and the BG Wiki page are one click further.
 - Has a search field: press the magnifier in the sidebar, Ctrl+F or /, and type a part of a name. It completes zones, monsters, NPCs and the quests and missions in the app. Pick one to see its places on the map, by zone and floor, and press Route to go there. The places come from a server emulator and were not checked in the game.
+- Shows your character (the person icon): jobs with master levels and job points, combat, magic and craft skills, merits, nation and rank, Unity, play time, alter egos and Trust Ascension slots. Some of it only arrives when you change zones, and the page says what is missing. Not checked in the game.
+- Shows every bag (the bag icon), with a search, and what you wear (the shield icon), with the item icons from your own game. Point at an item for its name and description. Augments are not shown. Not checked in the game.
 - With the [Superwarp](https://github.com/AkadenTK/superwarp) add-on in Windower, shows under each teleport step the command that does it, such as `//hp por 1`, with the shortest part of the zone's name that Superwarp takes. You type it in the game, standing next to the teleporter; the app sends nothing. Superwarp is another maker's add-on that sends packets to the server, which Square Enix does not allow. Outposts, airships and boats have no command.
-- Has a sidebar on the left: choose an expansion to see its next quest or mission and your progress in it. The icons at the bottom open the teleports route, My teleporters and your currencies. In a narrow window it is a slim bar.
+- Has a sidebar on the left: choose an expansion to see its next quest or mission and your progress in it. The icons at the bottom open the teleports route, My teleporters, your character, bags, equipment and currencies, and the settings. In a narrow window it is a slim bar.
 - Shows each step in its own words or in BG Wiki's: choose under Step text in Settings.
 - Saves the maps of the zones you visit, compressed (about 1 MB each), so they open faster and you can still see them, with your last known place, when the game's folder is not there, such as on a drive that is not connected. On by default: Save maps for offline use in Settings. They are in `~/.local/share/quest-compass/maps`; delete that folder to remove them.
 - Adapts to its size: one column when narrow, steps and travel beside the map when wide. It remembers its size.
@@ -77,7 +79,7 @@ Try it without the game: `~/.local/opt/quest-compass/quest-compass --demo`
 On GNOME, snap it with Super+Left or Super+Right, or drop it in a tile of an extension such as Tiling Shell. It can be as narrow as 320 pixels. To keep it above other windows, right-click its title bar and choose Always on Top. An app can't place itself on Wayland, so docking is done by the desktop.
 
 ## How it works
-The add-on writes `position.json` (up to 5 times a second, only on changes) and `progress.json` to its own `data` folder, and remembers there what teleporter menus showed (`menus-….txt`, one per character). It sends nothing to the game or the server. The app reads those files and the map table in `FFXiMain.dll`, which turns world positions into map positions.
+The add-on writes `position.json` (up to 5 times a second, only on changes) `progress.json`, `profile.json` and `items.json` to its own `data` folder, and remembers there what teleporter menus showed (`menus-….txt`, one per character). It sends nothing to the game or the server. The app reads those files and the map table in `FFXiMain.dll`, which turns world positions into map positions.
 
 ## Limits
 - Spawn points come from an emulator and were not checked in the game. A dot is the middle of the small area where one monster appears.
