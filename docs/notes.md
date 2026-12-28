@@ -37,7 +37,7 @@ Written 2026-12-27. The sidebar, the search field and the saved maps are all mer
 **In progress:** the last 36 Rhapsodies missions, in another session: see the next section.
 
 **Open:**
-- The README screenshots in `docs/screenshots/` show the window without the sidebar and the search field. New ones: demo only, the game's own maps, XIPivot overlays off (see `DECISIONS.md`).
+- The README screenshots in `docs/screenshots/` are of the demo: the game's own maps, XIPivot overlays off (see `DECISIONS.md`; a script can set `GameMaps.overlays` to return nothing). Take the whole window with `Gtk.WidgetPaintable`, and set `demo.TRIP` to one of its legs to choose the scene. Retaken 2026-12-28.
 - The sidebar was not tried with the real game.
 
 **Good to know:** with more than one session at work, make each change in its own git worktree and rebase it on `main` before merging; `TASKS.md` and `DECISIONS.md` are where conflicts come up.
