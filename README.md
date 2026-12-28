@@ -1,8 +1,8 @@
 # quest-compass
 
-A live quest guide for Final Fantasy XI on Linux, in a window you can dock beside the game. It follows your character: it shows what to do next, where that is on the map, how to walk there, and which ways there are to travel to another zone.
+A live quest guide for Final Fantasy XI on Linux and Windows, in a window you can dock beside the game. It follows your character: it shows what to do next, where that is on the map, how to walk there, and which ways there are to travel to another zone.
 
-**Status: early.** It lists the missions and quests of the original game and its expansions and add-ons that BG Wiki has and the server emulator numbers; most of them only with BG Wiki's words, not yet our own steps, and the newest ones without a place on the map. It knows the teleporters and zone lines of the whole world. The window, the map positions and the add-on were tested without the game; nothing is checked in-game yet.
+**Status: early.** It lists the missions and quests of the original game and its expansions and add-ons that BG Wiki has and the server emulator numbers; most of them only with BG Wiki's words, not yet our own steps, and the newest ones without a place on the map. It knows the teleporters and zone lines of the whole world. The window, the map positions and the add-on were tested without the game; nothing is checked in-game yet. **The Windows version is the newest:** every build starts it on a real Windows machine with a made-up game, but it was never run beside Final Fantasy XI or Windower.
 
 ![The window when wide: quest steps, the walking route on the map, and the ways to the next zone](docs/screenshots/travel.png)
 
@@ -22,7 +22,7 @@ The screenshots show the demo. The maps in them are Final Fantasy XI's, © Squar
 - Has a bar at the bottom with Vana'diel's time, day and moon, your jobs, gil, progress in the expansion you are looking at (done, out of what finishes its story: the missions and the quests they wait for, and then everything, as in `WotG: 2/71/149`), EXP to the next level (below level 99) and used inventory slots. It takes two lines in a narrow window.
 - Warns when a quest or step has to wait for a new game day (or a real day, from midnight in Japan), and how long until it starts. The quest right before it says so too, so you can plan. In the list these quests have a ⏳. Once the new day has started, the warning says so instead, also if the app was closed in the meantime.
 - Lists what you have of the game's currencies, from seals and guild points to Bayld and Sparks: the coins icon in the sidebar. The game only sends them when you open Currencies or Currencies 2 under Status, so the page says when each was last seen; they are kept per character, also while you are not playing.
-- Sends a desktop notification when the new day your current step waits for starts, also after you closed the app or while the game has the focus. The app must have been open when the wait began, and you must stay logged in to your desktop. On by default: Notify when a new day starts in Settings (the cog in the sidebar). It uses `systemd-run` and `notify-send`.
+- Sends a desktop notification when the new day your current step waits for starts, also after you closed the app or while the game has the focus. The app must have been open when the wait began, and you must stay logged in to your desktop. On by default: Notify when a new day starts in Settings (the cog in the sidebar). On Linux it uses `systemd-run` and `notify-send`; on Windows the system's scheduled notifications, which also arrive after a restart.
 - Only counts on teleporters you have. Most are read from the game: home points, survival guides, waypoints, Cavernous Maws, teleport spells and rings, Unity, warp runes and airship passes. Runic Portals, Campaign Arbiters, outposts and some Unity places are read when you open their menu once. Your own marks under My teleporters count first. When an unmarked one would be much faster, it asks if you have it; the "?" beside the question explains how to let the app check, or how to check it yourself.
 - Suggests your Warp Ring or Warp Cudgel when it is ready to use, not while it is on cooldown, and otherwise Warp on Black Mage or a scroll of Instant Warp. Set where it takes you under My teleporters: the game doesn't tell the app your home point.
 - Warns when the zone you are in has a teleporter you can claim and don't have yet, and marks it on the map: home points, survival guides, waypoints, telepoints, Runic Portals and, from the past, Cavernous Maws. Press Route for the way to it; once you have it, the app goes back to the quest.
@@ -37,14 +37,16 @@ The screenshots show the demo. The maps in them are Final Fantasy XI's, © Squar
 - With the [Superwarp](https://github.com/AkadenTK/superwarp) add-on in Windower, shows under each teleport step the command that does it, such as `//hp por 1`, with the shortest part of the zone's name that Superwarp takes. You type it in the game, standing next to the teleporter; the app sends nothing. Superwarp is another maker's add-on that sends packets to the server, which Square Enix does not allow. Outposts, airships and boats have no command.
 - Has a sidebar on the left: choose an expansion to see its next quest or mission and your progress in it. The icons at the bottom open the teleports route, My teleporters, your character, bags, equipment and currencies, and the settings. In a narrow window it is a slim bar.
 - Shows each step in its own words or in BG Wiki's: choose under Step text in Settings.
-- Saves the maps of the zones you visit, compressed (about 1 MB each), so they open faster and you can still see them, with your last known place, when the game's folder is not there, such as on a drive that is not connected. On by default: Save maps for offline use in Settings. They are in `~/.local/share/quest-compass/maps`; delete that folder to remove them.
+- Saves the maps of the zones you visit, compressed (about 1 MB each), so they open faster and you can still see them, with your last known place, when the game's folder is not there, such as on a drive that is not connected. On by default: Save maps for offline use in Settings. They are in `~/.local/share/quest-compass/maps` (Windows: `%LOCALAPPDATA%\quest-compass\maps`); delete that folder to remove them.
 - Adapts to its size: one column when narrow, steps and travel beside the map when wide. It remembers its size.
 
-## Needs
+## Linux
+
+### Needs
 - FFXI with Windower 4, in a Wine prefix (made with Lumoria)
 - Python 3, PyGObject, GTK 4, libadwaita, WebKitGTK 6.0 and Pillow. On Fedora: `sudo dnf install python3-gobject gtk4 libadwaita webkitgtk6.0 python3-pillow`
 
-## Install
+### Install
 Download [quest-compass.zip](https://github.com/DutchProcrastinator/quest-compass/releases/latest/download/quest-compass.zip) from the [latest release](https://github.com/DutchProcrastinator/quest-compass/releases/latest). It is built again after every push to `main`. Unpack it where it can stay, because the app runs from that folder:
 
 ```bash
@@ -62,10 +64,23 @@ The first time, the app asks where the game is. It shows the games it finds in t
 
 To update, delete the folder `~/.local/opt/quest-compass`, unpack the new download in the same place and start it. It updates the add-on in Windower too, and says so. Your settings and progress are kept elsewhere. `VERSION` in the folder says which one you have.
 
-### Load the add-on at every start
+## Windows
+
+### Needs
+- Windows 10 or 11 with the Microsoft Edge WebView2 Runtime (Windows 11 has it)
+- FFXI with Windower 4
+
+### Install
+Download [quest-compass-windows.zip](https://github.com/DutchProcrastinator/quest-compass/releases/latest/download/quest-compass-windows.zip), unpack it where it can stay (not inside `Program Files`), and start `quest-compass.exe` in the folder. It is not signed, so Windows SmartScreen may stop it the first time: choose More info, then Run anyway.
+
+The app asks for Windower's folder, the one with `Windower.exe`, and finds the game itself; if it can't, it asks for the `FINAL FANTASY XI` folder too. It then copies its add-on to `addons\questcompass` in Windower and adds Quest Compass to the Start menu. If it can't copy the add-on, Windower is probably in a folder that needs administrator rights, such as `Program Files`: copy the folder `addon\questcompass` from the app's `_internal` folder to Windower's `addons` yourself. Then type `//lua load questcompass` in the game.
+
+To update, close the app, delete its folder and unpack the new download in the same place. Your settings and progress are kept in `%APPDATA%\quest-compass` and `%LOCALAPPDATA%\quest-compass`; if something goes wrong, `log.txt` in `%LOCALAPPDATA%\quest-compass\cache` says what.
+
+## Load the add-on at every start
 Windower runs the commands in `init.txt` each time the game starts. Add the add-on there once:
 
-1. Open `Windower4/scripts/init.txt` in a text editor. It is in the `drive_c` folder of your Wine prefix. If there is no such file, make it.
+1. Open `Windower4/scripts/init.txt` in a text editor. It is in Windower's folder (Linux: in the `drive_c` folder of your Wine prefix). If there is no such file, make it.
 2. Add this line at the end, without the `//` you type in the game:
    ```
    lua load questcompass
@@ -78,6 +93,8 @@ Try it without the game: `~/.local/opt/quest-compass/quest-compass --demo`
 
 ## Dock it
 On GNOME, snap it with Super+Left or Super+Right, or drop it in a tile of an extension such as Tiling Shell. It can be as narrow as 320 pixels. To keep it above other windows, right-click its title bar and choose Always on Top. An app can't place itself on Wayland, so docking is done by the desktop.
+
+On Windows, snap it with Win+Left or Win+Right, and keep it above other windows with Keep this window above others in Settings. Over a game in full screen no window shows: play in a window or borderless.
 
 ## How it works
 The add-on writes `position.json` (up to 5 times a second, only on changes), `progress.json`, `profile.json` and `items.json` to its own `data` folder, and remembers there, one file per character, what teleporter menus showed (`menus-….txt`) and which home points and survival guides are open (`teleports-….txt`), and the quest logs, so that reloading the add-on does not empty the app (`logs-….txt`). It sends nothing to the game or the server. The app reads those files and the map table in `FFXiMain.dll`, which turns world positions into map positions.

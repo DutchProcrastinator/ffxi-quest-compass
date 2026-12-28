@@ -19,10 +19,6 @@
 - Look at the sidebar (the owner): are the expansions and the two icons where you want them, and is the slim bar worth its 56 pixels in a narrow, docked window?
 
 - Check the saved maps (the owner): play in a few zones, close the game and disconnect its drive, then start the app. Do you see the last zone's map and the saved-maps notice?
-21. Make a Windows version of the companion app (asked by the owner). Not started, nothing decided. What it needs, from a look at the imports:
-    - Another window: `questcompass/app.py` uses GTK 4, libadwaita and WebKitGTK. Find out first whether these run on Windows; if not, show the same `ui/` page in another web view (such as WebView2). The other modules have no GUI code.
-    - First start: `questcompass/setup.py` looks for the game in Wine and Lumoria folders and makes a Linux app menu entry. On Windows: find the game's and Windower's own folders, and make a Start menu entry.
-    - A Windows package in the release (`.github/workflows/build.yml`, `tools/build_release.sh`), and a test on a real Windows PC with the game.
 23. Also say on which page of the teleporter's menu the option is, for example: The Gustaberg Front is on page 2 (asked by the owner). The route now names only the region and the stop.
     - Looked (2026-12-28): the local BG Wiki names no pages (its Home Point page lists the regions in the menu's order), and LandSandBoat only tells the game which places are unlocked; the game draws the menu itself. So it needs the owner: for each kind of teleporter, which regions are on which page, and whether a region with nothing unlocked still takes a place.
     - If the pages move with what is unlocked, don't show a fixed number.
@@ -34,6 +30,8 @@
 31. Test real-time with the server emulator (asked by the owner). Not started, nothing decided.
 32. Check the dangers on the map in-game (the owner): do the marks match where the monsters are, and are there too many in any zone?
 33. Check add-on 0.10 in-game (the owner): after `//lua reload questcompass` the app keeps showing your quests, with a banner until you change zones. Do steps with "you no longer have the item" stay unticked while zoning?
+
+40. Check the Windows version beside the game (someone with Windows; the owner can't): does it find the game and Windower, does the add-on load and does the window follow, do the maps show (also with XIPivot), does a new-day notification arrive with the app closed, and is the window's size and place kept?
 
 ## Active Bugs / Blockers
 - None known.
@@ -47,6 +45,7 @@ Only when nothing is left above: no open steps, tests in the game included, and 
   - AI-written code (checked 2026-12-27): no written rule found for or against it in their wiki page, repository or recent pull requests; their Discord was not checked. Byrth, who can merge there, merged fixes found with Gemini (Windower/Lua#2600); reviewers do question unproven claims ("did you use AI?", #2526). So say in the pull request that AI wrote it, test in the game first, and keep it small. Ask on their Discord before preparing it.
 
 ## Recently Completed
+- [2026-12-28] A Windows version (asked by the owner, was step 21). The build starts the package on a Windows machine with a made-up game. Never run beside the game.
 - [2026-12-28] Routes to Leafallia and Outer Ra'Kaznar through the Blockaded Path and Liseran Door, and why there is no way while they are closed (asked by the owner). Tested with made-up progress, not in the game.
 - [2026-12-28] Notorious Monsters and monsters above your level are marked on the map (asked by the owner). Looked at in demo mode at 480 pixels. Not checked in the game.
 - [2026-12-28] A reload of the add-on keeps the quest logs (add-on 0.10, asked by the owner), and nothing is written while zoning, when the bags can read as empty. Tested with the Windower stand-in only.

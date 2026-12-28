@@ -149,6 +149,7 @@ class Window:
             self.size = self.window.width, self.window.height
 
     def on_shown(self):
+        self.on_resized()       # also kept when it is never resized
         try:        # a dark title bar
             on = ctypes.c_int(1)
             ctypes.windll.dwmapi.DwmSetWindowAttribute(ctypes.c_void_p(self.window.native.Handle.ToInt64()), 20, ctypes.byref(on), 4)
@@ -199,6 +200,7 @@ class Window:
                 time.sleep(0.5)
                 if self.up and (self.screen != "guide" or self.control.last):
                     break
+            self.window.resize(520, 640)        # as a player would: the next start opens like this
             time.sleep(5)       # the demo walks, maps are made
             report |= {"screen": self.screen, "page": json.loads(self.window.evaluate_js("""JSON.stringify({
                 errors: window.qcErrors, text: document.body.innerText.slice(0, 2000), width: innerWidth, height: innerHeight,

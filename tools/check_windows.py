@@ -70,7 +70,9 @@ def main(package, out):
     assert later["screen"] == "guide" and later["map"][0] == "image/webp", later
     state = json.loads(dirs.state.read_text(encoding="utf8"))
     print("window kept:", state.get("width"), state.get("height"), "shown:", later["window"])
-    assert abs(state["width"] - demo["window"][0]) < 40, state
+    assert abs(state["width"] - 520) < 40 and abs(state["height"] - 640) < 40, state
+    again = start(exe, out, "kept-size", *where)
+    assert all(abs(a - b) < 40 for a, b in zip(again["window"], (520, 640))), again
 
     notifier = notify.WindowsNotifier()
     assert notifier.schedule(time.time() + 3600, "A new day has dawned", "A check of the build.")

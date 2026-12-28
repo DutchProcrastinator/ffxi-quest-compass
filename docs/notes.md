@@ -173,3 +173,12 @@ Dangers on the map: `Search.dangers`, the levels and places of `quests/search.js
 Story doors: `entrances` in `quests/places.json`, opened through `Guide.entered`; `Travel.open` holds those usable now. After changing one, run `tools/build_roads.py` for both zones.
 
 Incoming packets 0x113 (Currencies, 252 bytes) and 0x118 (Currencies 2, 160 bytes), sent when the menu is opened. The add-on writes them as hex to `progress.json` (`currencies`: menu number to [Unix time, packet]) and keeps them in `data/currencies-<character>.txt`. `questcompass/currencies.json` says where each amount stands; make it again with `tools/build_currencies.py FOLDER-OF-WINDOWER` after a Windower update. The amounts matched the game. Not checked: whether the game sends these packets at other times.
+
+## Windows
+- `controller.py` holds what the window does; its docstring lists what a window must give it. All of it runs on one thread: GTK's main loop on Linux, the worker in `win.py` on Windows.
+- The page is the same. `server.py` adds `ui/windows.js` before `app.js`: it gives `window.webkit.messageHandlers.compass`, the toasts, links to the browser and the "above others" setting. `ui/setup.html` is the first start.
+- The game's folder comes from `SOFTWARE\PlayOnline{US,EU,}\InstallFolder`, value `0001` (32-bit view). Windower can be anywhere: the player chooses it, a few usual places are offered.
+- `quest-compass.exe.config` allows loading downloaded .NET files; without it pythonnet fails on an unzipped download.
+- Notifications are `ScheduledToastNotification`s set through Windows PowerShell; the script gets its texts in environment variables.
+- `tools/check_windows.py` runs on Windows only: the build uploads its reports and screenshots as the artifact `windows-check`.
+- `tools/fake_game.py FOLDER` makes a made-up game and Windower for the demo and the tests.

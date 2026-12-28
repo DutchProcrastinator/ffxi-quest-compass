@@ -95,3 +95,6 @@
 - [2026-12-28] The add-on keeps the quest logs per character and the app says so until the next zone change — asked by the owner: a reload emptied the app. Progress and bags are not written while zoning (from the zone-out packet until the game says all bags are in, at most 60 seconds, and never while the inventory has no size).
 - [2026-12-28] Dangers on the map are Notorious Monsters (from BG Wiki's pages) and monsters whose highest level is above the main job's — asked by the owner. On by default, off in Settings.
 - [2026-12-28] Doors you examine that the server's zone lines lack are listed by hand (`entrances` in `quests/places.json`), each opened by a mission: from when it is under way (Liseran Door) or once finished (Blockaded Path) — the owner named both missions.
+- [2026-12-28] On Windows the same page runs in WebView2 through pywebview, packed with PyInstaller; what the window does moved to `controller.py`, shared with the GTK window — GTK 4 with WebKitGTK is not practical to ship for Windows.
+- [2026-12-28] The page is served on 127.0.0.1 under a secret address (`server.py`) — WebView2 through pywebview has no address scheme of our own, and the same code can be tested on Linux.
+- [2026-12-28] The Windows version is tried in the build on a Windows machine with a made-up game (`tools/check_windows.py`) — the owner can't run Windows.

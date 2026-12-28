@@ -1,19 +1,19 @@
 # AGENTS.md
 
-`quest-compass`: a live quest guide window for Final Fantasy XI. A Windower 4 add-on (Lua) writes what the game knows to two files; a Linux app (Python, GTK 4, libadwaita, WebKitGTK) shows the next step, the map and the route.
+`quest-compass`: a live quest guide window for Final Fantasy XI. A Windower 4 add-on (Lua) writes what the game knows to two files; a Linux and Windows app (Python; GTK 4 and WebKitGTK, or WebView2 through pywebview) shows the next step, the map and the route.
 
 ## Cold start
 Read `HANDOFF.md`, `TASKS.md` and `DECISIONS.md` before exploring or editing.
 
 ## Layout
 - `addon/questcompass/`: the add-on. Read-only towards the game: it never sends anything.
-- `questcompass/gamemaps.py`: the game's map table and map images; `floors.py`: which map a position is on. `search.py`: the search field. `guide.py`: progress and the view; `travel.py`: fastest ways and owned teleporters; `collect.py`: the order to claim missing teleporters; no GUI code in any. `app.py`: the window. `demo.py`: made-up trip. `setup.py`: first start (finds the game, copies the add-on, app menu entry).
+- `questcompass/gamemaps.py`: the game's map table and map images; `floors.py`: which map a position is on. `search.py`: the search field. `guide.py`: progress and the view; `travel.py`: fastest ways and owned teleporters; `collect.py`: the order to claim missing teleporters; no GUI code in any. `controller.py`: what the window does, shared. `app.py`: the Linux window. `win.py`: the Windows one, with `windows.py` (folders, Start menu), `server.py` and `ui/windows.js`. `demo.py`: made-up trip. `setup.py`: first start (finds the game, copies the add-on, app menu entry).
 - `quests/`: one JSON file per quest or mission (`order` is the place in the story), `places.json` (spots, roads, hints, zone lines to avoid) and `travel.json` (teleporters, zone lines; made by `tools/build_travel.py`, don't edit by hand). `spawns.json`: where monsters appear, made by `tools/build_spawns.py`. `roads.json` (lines to walk along) and `walks.json` (yalms on foot between places), made by `tools/build_roads.py`; run it again after adding a spot. `search.json`: every monster and NPC, made by `tools/build_search.py`. `questcompass/superwarp.json`: short zone names for Superwarp's commands, made by `tools/build_superwarp.py`.
 - `docs/adding-quests.md`: how to add a quest, for any agent; follow it exactly. `tools/check_quest.py` checks a quest's numbers against LandSandBoat.
 - `docs/notes.md`: how the parts work and what was found out about the game and its data. Look things up here; keep `HANDOFF.md` short.
 - `bg-wiki/`: BG Wiki's words for each step, one file per quest, made by `tools/build_wiki.py` from the local copy (don't edit by hand). Not GPL.
 - `ui/`: the page inside the window.
-- `.github/workflows/build.yml`: tests and packs every push; on `main` it replaces the `latest` release. `tools/build_release.sh` makes the package: a new top-level file or folder the app needs must be added there.
+- `.github/workflows/build.yml`: tests and packs every push; on `main` it replaces the `latest` release. `tools/build_release.sh` makes the Linux package, `tools/build_windows.py` the Windows one (tried by `tools/check_windows.py` on Windows only): a new top-level file or folder the app needs must be added to both.
 
 ## Rules
 - Never commit game images, DATs, add-on output, character names or ids. Only exception: screenshots of the demo in `docs/screenshots/`, with the game's own maps, not an overlay's.

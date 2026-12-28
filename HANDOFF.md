@@ -2,6 +2,7 @@
 Written 2026-12-28. How things work and what was found out: `docs/notes.md` (look up the part you need).
 
 ## Completed
+- Windows version (`questcompass/win.py`; `docs/notes.md`, Windows). Tested by the build on a Windows machine with a made-up game, not beside the real one. The installed Linux copy was not updated after the split into `controller.py`.
 - Character, Inventories and Equipment pages (add-on 0.8, `docs/notes.md`). Tests passed; the owner checked the pages in the game, no problems reported.
 - Currencies page (add-on 0.7, step 38) and the done/required/total counter (step 39). The currency amounts match the game; the counter was only looked at in demo mode. The owner checked the quest links: they work.
 - Game clock (add-on 0.6, step 22), quest links with ✓/◆ (step 26), checker knows three server names, new README screenshots, installed copy updated. Tests passed; links looked at in demo mode; of this only the clock's time was checked in the game (it matches).
