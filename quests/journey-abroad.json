@@ -1,0 +1,36 @@
+{
+  "name": "Journey Abroad",
+  "label": "San d'Oria 2-3",
+  "page": "San d'Oria Mission 2-3",
+  "order": 9005,
+  "about": "San d'Oria mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 5,
+  "current": {
+    "log": 65535,
+    "series": "sandoria"
+  },
+  "requires": [
+    "the-davoi-report"
+  ],
+  "finished": "Next is Infiltrate Davoi.",
+  "steps": [
+    {
+      "title": "Go to Chateau d'Oraguille",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Chateau d'Oraguille",
+      "text": "",
+      "zone": 233
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 5
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Xarcabard, Land of Truths",
+  "label": "Bastok 5-2",
+  "page": "Bastok Mission 5-2",
+  "order": 9111,
+  "about": "Bastok mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 15,
+  "current": {
+    "log": 65535,
+    "series": "bastok"
+  },
+  "requires": [
+    "darkness-rising"
+  ],
+  "finished": "Next is Return of the Talekeeper.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 79
+  }
+}

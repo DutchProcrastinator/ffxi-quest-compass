@@ -1,0 +1,35 @@
+{
+  "name": "Fetichism",
+  "label": "Bastok 1-3",
+  "page": "Bastok Mission 1-3",
+  "order": 9102,
+  "about": "Bastok mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 2,
+  "current": {
+    "log": 65535,
+    "series": "bastok"
+  },
+  "requires": [
+    "a-geological-survey"
+  ],
+  "finished": "Next is The Crystal Line.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 66
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "Awakening of the Gods",
+  "label": "Windurst 7-2",
+  "page": "Windurst Mission 7-2",
+  "order": 9215,
+  "about": "Windurst mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 19,
+  "current": {
+    "log": 65535,
+    "series": "windurst"
+  },
+  "requires": [
+    "the-sixth-ministry"
+  ],
+  "finished": "Next is Vain.",
+  "steps": [
+    {
+      "title": "Go to Windurst Waters",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Windurst Waters",
+      "text": "",
+      "zone": 238
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 147
+  }
+}

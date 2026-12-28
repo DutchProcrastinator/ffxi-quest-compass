@@ -1,0 +1,36 @@
+{
+  "name": "Full Moon Fountain",
+  "label": "Windurst 6-1",
+  "page": "Windurst Mission 6-1",
+  "order": 9212,
+  "about": "Windurst mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 16,
+  "current": {
+    "log": 65535,
+    "series": "windurst"
+  },
+  "requires": [
+    "the-shadow-awaits"
+  ],
+  "finished": "Next is Saintly Invitation.",
+  "steps": [
+    {
+      "title": "Go to Port Windurst",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Port Windurst",
+      "text": "",
+      "zone": 240
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 144
+  }
+}

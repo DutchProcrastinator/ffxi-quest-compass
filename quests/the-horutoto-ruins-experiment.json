@@ -1,0 +1,33 @@
+{
+  "name": "The Horutoto Ruins Experiment",
+  "label": "Windurst 1-1",
+  "page": "Windurst Mission 1-1",
+  "order": 9200,
+  "about": "Windurst mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 0,
+  "current": {
+    "log": 65535,
+    "series": "windurst"
+  },
+  "requires": [],
+  "finished": "Next is The Heart of the Matter.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 128
+  }
+}

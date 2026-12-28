@@ -1,0 +1,35 @@
+{
+  "name": "A Geological Survey",
+  "label": "Bastok 1-2",
+  "page": "Bastok Mission 1-2",
+  "order": 9101,
+  "about": "Bastok mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 1,
+  "current": {
+    "log": 65535,
+    "series": "bastok"
+  },
+  "requires": [
+    "the-zeruhn-report"
+  ],
+  "finished": "Next is Fetichism.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 65
+  }
+}

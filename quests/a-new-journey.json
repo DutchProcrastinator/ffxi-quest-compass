@@ -1,0 +1,36 @@
+{
+  "name": "A New Journey",
+  "label": "Windurst 3-3",
+  "page": "Windurst Mission 3-3",
+  "order": 9208,
+  "about": "Windurst mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 12,
+  "current": {
+    "log": 65535,
+    "series": "windurst"
+  },
+  "requires": [
+    "written-in-the-stars"
+  ],
+  "finished": "Next is Magicite.",
+  "steps": [
+    {
+      "title": "Go to Heavens Tower",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Heavens Tower",
+      "text": "",
+      "zone": 242
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 140
+  }
+}

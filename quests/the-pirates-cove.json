@@ -1,0 +1,35 @@
+{
+  "name": "The Pirates' Cove",
+  "label": "Bastok 6-2",
+  "page": "Bastok Mission 6-2",
+  "order": 9113,
+  "about": "Bastok mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 17,
+  "current": {
+    "log": 65535,
+    "series": "bastok"
+  },
+  "requires": [
+    "return-of-the-talekeeper"
+  ],
+  "finished": "Next is The Final Image.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 81
+  }
+}

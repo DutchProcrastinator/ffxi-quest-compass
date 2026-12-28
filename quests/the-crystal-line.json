@@ -1,0 +1,35 @@
+{
+  "name": "The Crystal Line",
+  "label": "Bastok 2-1",
+  "page": "Bastok Mission 2-1",
+  "order": 9103,
+  "about": "Bastok mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 3,
+  "current": {
+    "log": 65535,
+    "series": "bastok"
+  },
+  "requires": [
+    "fetichism"
+  ],
+  "finished": "Next is Wading Beasts.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 67
+  }
+}

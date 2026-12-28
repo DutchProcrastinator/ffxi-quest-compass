@@ -1,0 +1,36 @@
+{
+  "name": "Magicite",
+  "label": "Windurst 4-1",
+  "page": "Windurst Mission 4-1",
+  "order": 9209,
+  "about": "Windurst mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 13,
+  "current": {
+    "log": 65535,
+    "series": "windurst"
+  },
+  "requires": [
+    "a-new-journey"
+  ],
+  "finished": "Next is The Final Seal.",
+  "steps": [
+    {
+      "title": "Go to Ru'Lude Gardens",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ru'Lude Gardens",
+      "text": "",
+      "zone": 243
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 141
+  }
+}

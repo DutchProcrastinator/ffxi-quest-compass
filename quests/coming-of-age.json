@@ -1,0 +1,36 @@
+{
+  "name": "Coming of Age",
+  "label": "San d'Oria 8-1",
+  "page": "San d'Oria Mission 8-1",
+  "order": 9016,
+  "about": "San d'Oria mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 20,
+  "current": {
+    "log": 65535,
+    "series": "sandoria"
+  },
+  "requires": [
+    "secret-weapon"
+  ],
+  "finished": "Next is Lightbringer.",
+  "steps": [
+    {
+      "title": "Go to Chateau d'Oraguille",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Chateau d'Oraguille",
+      "text": "",
+      "zone": 233
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 20
+  }
+}

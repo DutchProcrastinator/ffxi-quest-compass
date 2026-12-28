@@ -1,0 +1,35 @@
+{
+  "name": "Bat Hunt",
+  "label": "San d'Oria 1-2",
+  "page": "San d'Oria Mission 1-2",
+  "order": 9001,
+  "about": "San d'Oria mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 1,
+  "current": {
+    "log": 65535,
+    "series": "sandoria"
+  },
+  "requires": [
+    "smash-the-orcish-scouts"
+  ],
+  "finished": "Next is Save the Children.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 1
+  }
+}

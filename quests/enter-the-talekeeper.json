@@ -1,0 +1,36 @@
+{
+  "name": "Enter the Talekeeper",
+  "label": "Bastok 8-2",
+  "page": "Bastok Mission 8-2",
+  "order": 9117,
+  "about": "Bastok mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 21,
+  "current": {
+    "log": 65535,
+    "series": "bastok"
+  },
+  "requires": [
+    "the-chains-that-bind-us"
+  ],
+  "finished": "Next is The Salt of the Earth.",
+  "steps": [
+    {
+      "title": "Go to Zeruhn Mines",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Zeruhn Mines",
+      "text": "",
+      "zone": 172
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 85
+  }
+}

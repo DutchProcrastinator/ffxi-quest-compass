@@ -1,0 +1,36 @@
+{
+  "name": "The Final Image",
+  "label": "Bastok 7-1",
+  "page": "Bastok Mission 7-1",
+  "order": 9114,
+  "about": "Bastok mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 18,
+  "current": {
+    "log": 65535,
+    "series": "bastok"
+  },
+  "requires": [
+    "the-pirates-cove"
+  ],
+  "finished": "Next is On My Way.",
+  "steps": [
+    {
+      "title": "Go to Metalworks",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Metalworks",
+      "text": "",
+      "zone": 237
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 82
+  }
+}

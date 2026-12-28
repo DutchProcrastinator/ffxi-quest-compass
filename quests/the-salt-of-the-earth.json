@@ -1,0 +1,36 @@
+{
+  "name": "The Salt of the Earth",
+  "label": "Bastok 9-1",
+  "page": "Bastok Mission 9-1",
+  "order": 9118,
+  "about": "Bastok mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 22,
+  "current": {
+    "log": 65535,
+    "series": "bastok"
+  },
+  "requires": [
+    "enter-the-talekeeper"
+  ],
+  "finished": "Next is Where Two Paths Converge.",
+  "steps": [
+    {
+      "title": "Go to Metalworks",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Metalworks",
+      "text": "",
+      "zone": 237
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 86
+  }
+}

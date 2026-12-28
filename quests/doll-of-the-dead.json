@@ -1,0 +1,36 @@
+{
+  "name": "Doll of the Dead",
+  "label": "Windurst 9-1",
+  "page": "Windurst Mission 9-1",
+  "order": 9218,
+  "about": "Windurst mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 22,
+  "current": {
+    "log": 65535,
+    "series": "windurst"
+  },
+  "requires": [
+    "the-jester-whod-be-king"
+  ],
+  "finished": "Next is Moon Reading.",
+  "steps": [
+    {
+      "title": "Go to Windurst Woods",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Windurst Woods",
+      "text": "",
+      "zone": 241
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 150
+  }
+}

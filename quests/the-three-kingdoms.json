@@ -1,0 +1,35 @@
+{
+  "name": "The Three Kingdoms",
+  "label": "Windurst 2-3",
+  "page": "Windurst Mission 2-3",
+  "order": 9205,
+  "about": "Windurst mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 5,
+  "current": {
+    "log": 65535,
+    "series": "windurst"
+  },
+  "requires": [
+    "a-testing-time"
+  ],
+  "finished": "Next is To Each His Own Right.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 133
+  }
+}

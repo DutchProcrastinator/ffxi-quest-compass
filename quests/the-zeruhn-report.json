@@ -1,0 +1,33 @@
+{
+  "name": "The Zeruhn Report",
+  "label": "Bastok 1-1",
+  "page": "Bastok Mission 1-1",
+  "order": 9100,
+  "about": "Bastok mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 0,
+  "current": {
+    "log": 65535,
+    "series": "bastok"
+  },
+  "requires": [],
+  "finished": "Next is A Geological Survey.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 64
+  }
+}

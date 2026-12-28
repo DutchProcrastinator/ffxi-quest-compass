@@ -1,0 +1,36 @@
+{
+  "name": "The Heir to the Light",
+  "label": "San d'Oria 9-2",
+  "page": "San d'Oria Mission 9-2",
+  "order": 9019,
+  "about": "San d'Oria mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 23,
+  "current": {
+    "log": 65535,
+    "series": "sandoria"
+  },
+  "requires": [
+    "breaking-barriers"
+  ],
+  "finished": "This was the last mission.",
+  "steps": [
+    {
+      "title": "Go to Northern San d'Oria",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Northern San d'Oria",
+      "text": "",
+      "zone": 231
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 23
+  }
+}

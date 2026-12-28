@@ -1,0 +1,36 @@
+{
+  "name": "Prestige of the Papsque",
+  "label": "San d'Oria 7-1",
+  "page": "San d'Oria Mission 7-1",
+  "order": 9014,
+  "about": "San d'Oria mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 18,
+  "current": {
+    "log": 65535,
+    "series": "sandoria"
+  },
+  "requires": [
+    "ranperres-final-rest"
+  ],
+  "finished": "Next is Secret Weapon.",
+  "steps": [
+    {
+      "title": "Go to Northern San d'Oria",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Northern San d'Oria",
+      "text": "",
+      "zone": 231
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 18
+  }
+}

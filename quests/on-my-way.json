@@ -1,0 +1,36 @@
+{
+  "name": "On My Way",
+  "label": "Bastok 7-2",
+  "page": "Bastok Mission 7-2",
+  "order": 9115,
+  "about": "Bastok mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 19,
+  "current": {
+    "log": 65535,
+    "series": "bastok"
+  },
+  "requires": [
+    "the-final-image"
+  ],
+  "finished": "Next is The Chains That Bind Us.",
+  "steps": [
+    {
+      "title": "Go to Metalworks",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Metalworks",
+      "text": "",
+      "zone": 237
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 83
+  }
+}

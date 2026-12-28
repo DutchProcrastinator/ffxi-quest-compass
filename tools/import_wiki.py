@@ -23,6 +23,9 @@ from search_wiki import FOLDER, pages       # noqa: E402
 QUESTS = ROOT / "quests"
 # series: (server's mission log, category page, page of one mission, label, order of the first, the "current" field)
 MISSIONS = {
+    "sandoria": ("SANDORIA", "Category:San d'Oria Missions", "San d'Oria Mission {}", "San d'Oria", 9000, {"log": 65535, "series": "sandoria"}),
+    "bastok": ("BASTOK", "Category:Bastok Missions", "Bastok Mission {}", "Bastok", 9100, {"log": 65535, "series": "bastok"}),
+    "windurst": ("WINDURST", "Category:Windurst Missions", "Windurst Mission {}", "Windurst", 9200, {"log": 65535, "series": "windurst"}),
     "zilart": ("ZILART", "Category:Zilart Missions", "Zilart Mission {}", "Zilart", 6000, {"log": 65535, "series": "zilart"}),
     "cop": ("COP", "Category:Promathia Missions", "Promathia Mission {}", "Promathia", 6100, {"log": 65535, "series": "cop"}),
     "toau": ("TOAU", "Category:Aht Urhgan Missions", "Aht Urhgan Mission {}", "Aht Urhgan", 3000, {"log": 128, "series": "toau"}),
@@ -34,7 +37,9 @@ MISSIONS = {
     # The server has no number for the current one yet: port 0xFFFE of the quest log packet, its value unknown.
     "tvr": ("TVR", "Category:The Voracious Resurgence Missions", "The Voracious Resurgence Mission {}", "Voracious Resurgence", 8300, {"log": 65534, "series": "tvr"}),
 }
-ABOUT = {"zilart": "Rise of the Zilart mission.", "cop": "Chains of Promathia mission.", "toau": "Treasures of Aht Urhgan mission.", "rov": "Rhapsodies of Vana'diel mission.", "soa": "Seekers of Adoulin mission.",
+# The nations' finished missions are log 208, 64 bits each in this order.
+NATIONS = ("sandoria", "bastok", "windurst")
+ABOUT = {"sandoria": "San d'Oria mission.", "bastok": "Bastok mission.", "windurst": "Windurst mission.", "zilart": "Rise of the Zilart mission.", "cop": "Chains of Promathia mission.", "toau": "Treasures of Aht Urhgan mission.", "rov": "Rhapsodies of Vana'diel mission.", "soa": "Seekers of Adoulin mission.",
          "acp": "A Crystalline Prophecy mission.", "amk": "A Moogle Kupo d'Etat mission.", "asa": "A Shantotto Ascension mission.", "tvr": "The Voracious Resurgence mission."}
 # series: (server's quest log, order of the first quest, the logs of current and completed quests, label)
 QUEST_LOGS = {
@@ -213,6 +218,9 @@ class Import:
         # What the game reports after the last one, or before any: not a mission.
         rows = [row for row in rows if (row[2] or row[1]).strip() not in ("The Last Verse", "Epilogue Quests")]
         table = {number: name for number, name in table.items() if name not in ("NONE", "THE_LAST_VERSE") or series not in ("zilart", "cop")}
+        if series in NATIONS:   # the server also numbers the parts of 2-3 in the other two nations
+            table = {number: name for number, name in table.items()
+                     if name != "NONE" and not re.search(r"(JOURNEY_TO|EMISSARY|KINGDOMS)_(SANDORIA|BASTOK|WINDURST)2?$", name)}
         if series == "tvr":     # its epilogue is a set of quests, not a mission
             table = {number: name for number, name in table.items() if name != "EPILOGUE"}
         if series == "cop":     # the server also has the chapters' titles and the parts of a mission
@@ -248,6 +256,8 @@ class Import:
                      "requires": [previous] if previous and series != "tvr" else [],     # tvr: nothing would ever show it done
                      "finished": f"Next is {(after[2] or after[1]).strip()}." if after else "This was the last mission.",
                      "steps": [self.step(*self.walk(text))]}
+            if series in NATIONS:
+                quest["completed"] = {"log": 208, "bit": NATIONS.index(series) * 64 + mission}
             self.write(ident, quest)
             previous = ident
 

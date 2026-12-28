@@ -1,0 +1,36 @@
+{
+  "name": "Moon Reading",
+  "label": "Windurst 9-2",
+  "page": "Windurst Mission 9-2",
+  "order": 9219,
+  "about": "Windurst mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 23,
+  "current": {
+    "log": 65535,
+    "series": "windurst"
+  },
+  "requires": [
+    "doll-of-the-dead"
+  ],
+  "finished": "This was the last mission.",
+  "steps": [
+    {
+      "title": "Go to Heavens Tower",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Heavens Tower",
+      "text": "",
+      "zone": 242
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 151
+  }
+}

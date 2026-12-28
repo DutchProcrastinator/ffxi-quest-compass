@@ -27,17 +27,18 @@ ISLANDS = {("289", "qm-portal-15")}
 ISLANDS |= {("258", "antiquated-sluice-gate"), ("258", "inconspicuous-barrel"), ("274", "demonic-architrave")}
 
 
-def logs(mission=1, active=(), completed=(), rhapsodies=None, adoulin=None, quests=(), urhgan=0, errands=(), abyssea=(), zilart=0, cop=0, addons=()):
+def logs(mission=1, active=(), completed=(), rhapsodies=None, adoulin=None, quests=(), urhgan=0, errands=(), abyssea=(), zilart=0, cop=0, addons=(), nation=0, errand=0, nations=()):
     """Logs as the game sends them. mission: how many missions are done. rhapsodies, adoulin: number of the current mission, as the server counts.
     quests: finished quests of Adoulin.
     urhgan, errands: the current mission and the finished quests of Aht Urhgan. abyssea: the finished quests of Abyssea.
     zilart, cop: number of the current mission of Rise of the Zilart and Chains of Promathia.
-    addons: current missions of the three add-ons, ACP, AMK and ASA."""
+    addons: current missions of the three add-ons, ACP, AMK and ASA.
+    nation, errand, nations: the player's nation, their current mission of it and the finished missions of the nations."""
     def flags(bits):
         return sum(1 << b for b in bits).to_bytes(32, "little").hex()
     return {"128": (bytes(20) + urhgan.to_bytes(4, "little") + mission.to_bytes(4, "little") + bytes(4)).hex(), "192": flags(errands), "136": flags(active), "200": flags(completed),
-            "216": flags(range(64, 64 + mission)), "248": flags(quests), "224": flags(()), "232": flags(abyssea),
-            "65535": (bytes(8) + zilart.to_bytes(4, "little") + cop.to_bytes(4, "little") + bytes(4)
+            "216": flags(range(64, 64 + mission)), "248": flags(quests), "208": flags(nations), "224": flags(()), "232": flags(abyssea),
+            "65535": (nation.to_bytes(4, "little") + errand.to_bytes(4, "little") + zilart.to_bytes(4, "little") + cop.to_bytes(4, "little") + bytes(4)
                       + sum(n << 4 * i for i, n in enumerate(addons)).to_bytes(4, "little") + (0 if adoulin is None else adoulin * 2 + 110).to_bytes(4, "little")
                       + (0 if rhapsodies is None else rhapsodies + 108).to_bytes(4, "little")).hex()}
 
@@ -707,8 +708,13 @@ class GuideTest(unittest.TestCase):
         mission, completed, seen, rhapsodies, adoulin, quests = 0, [], [], 0, 0, []
         urhgan, errands, abyssea, zilart, cop = 0, [], [], 0, 101
         addons = {"acp": 0, "amk": 0, "asa": 0}
+        nations, done = ("sandoria", "bastok", "windurst"), []
         for quest in self.guide.quests:
-            state = {"quests": logs(mission, (), completed, rhapsodies, adoulin, quests, urhgan, errands, abyssea, zilart, cop, addons.values()), "key_items": [], "items": {}}
+            series = quest["current"].get("series")
+            nation = nations.index(series) if series in nations else 0
+            current = quest["mission"] if series in nations else 65535
+            state = {"quests": logs(mission, (), completed, rhapsodies, adoulin, quests, urhgan, errands, abyssea, zilart, cop, addons.values(), nation, current, done),
+                     "key_items": [], "items": {}}
             expansion = self.guide.expansion(quest)
             if quest.get("open"):       # its end is never seen: only its own expansion stops there
                 if quest is not self.guide.quests[-1]:      # else it is the last resort
@@ -731,6 +737,8 @@ class GuideTest(unittest.TestCase):
                     adoulin = quest["next"]
                 elif expansion == "zilart":
                     zilart = quest["next"]
+                elif expansion == "original":
+                    done.append(quest["completed"]["bit"])
                 elif expansion in addons:
                     addons[expansion] = quest["next"]
                 elif expansion == "cop":
@@ -743,8 +751,8 @@ class GuideTest(unittest.TestCase):
             else:
                 {"wotg": completed, "soa": quests, "toau": errands, "abyssea": abyssea}[expansion].append(quest["completed"]["bit"])
         self.assertEqual((mission, len(completed)), (54, 95))
-        counts = {e: sum(self.guide.expansion(q) == e for q in self.guide.quests) for e in ("zilart", "cop", "toau", "wotg", "acp", "amk", "asa", "rov", "soa", "abyssea", "tvr")}
-        self.assertEqual(counts, {"zilart": 17, "cop": 33, "toau": 118, "wotg": 149, "acp": 12, "amk": 15, "asa": 15, "rov": 94, "soa": 202, "abyssea": 192, "tvr": 46})
+        counts = {e: sum(self.guide.expansion(q) == e for q in self.guide.quests) for e in ("original", "zilart", "cop", "toau", "wotg", "acp", "amk", "asa", "rov", "soa", "abyssea", "tvr")}
+        self.assertEqual(counts, {"original": 60, "zilart": 17, "cop": 33, "toau": 118, "wotg": 149, "acp": 12, "amk": 15, "asa": 15, "rov": 94, "soa": 202, "abyssea": 192, "tvr": 46})
         self.assertEqual(len(set(seen)), len(self.guide.quests))
 
     def test_addons(self):
@@ -754,6 +762,18 @@ class GuideTest(unittest.TestCase):
             quest = self.guide.by_id[name]
             self.assertEqual(guide.current_mission(state["quests"], quest["current"]["series"]), {3: 3, 6: 7, 10: 11}[number])
         self.assertIs(self.guide.active(self.guide.by_id["gatherer-of-light-ii"], state["quests"]), True)
+
+    def test_nations(self):
+        """Only your own nation's missions are current or next; finished ones are bits of one log."""
+        state = {"quests": logs(nation=1, errand=65535, nations=(64, 65))}
+        third = self.guide.by_id["fetichism"]
+        self.assertEqual(self.guide.current(state, "original")["id"], third["id"])
+        self.assertIs(self.guide.active(third, state["quests"]), False)
+        self.assertIs(self.guide.active(third, logs(nation=1, errand=2)), True)
+        self.assertIs(self.guide.active(third, logs(nation=0, errand=2)), False)
+        # A part of 2-3 in another nation still counts as 2-3.
+        self.assertIs(self.guide.active(self.guide.by_id["the-emissary"], logs(nation=1, errand=7)), True)
+        self.assertEqual(self.guide.expansions(third, state)[0]["total"], 20)
 
     def test_rhapsodies(self):
         """Its log has only the current mission, with numbers that skip some."""

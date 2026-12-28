@@ -1,0 +1,35 @@
+{
+  "name": "To the Forsaken Mines",
+  "label": "Bastok 3-2",
+  "page": "Bastok Mission 3-2",
+  "order": 9107,
+  "about": "Bastok mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 11,
+  "current": {
+    "log": 65535,
+    "series": "bastok"
+  },
+  "requires": [
+    "the-four-musketeers"
+  ],
+  "finished": "Next is Jeuno.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 75
+  }
+}

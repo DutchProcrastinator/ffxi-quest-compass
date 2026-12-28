@@ -1,0 +1,36 @@
+{
+  "name": "Return of the Talekeeper",
+  "label": "Bastok 6-1",
+  "page": "Bastok Mission 6-1",
+  "order": 9112,
+  "about": "Bastok mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 16,
+  "current": {
+    "log": 65535,
+    "series": "bastok"
+  },
+  "requires": [
+    "xarcabard-land-of-truths"
+  ],
+  "finished": "Next is The Pirates' Cove.",
+  "steps": [
+    {
+      "title": "Go to Bastok Mines",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Bastok Mines",
+      "text": "",
+      "zone": 234
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 80
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Wading Beasts",
+  "label": "Bastok 2-2",
+  "page": "Bastok Mission 2-2",
+  "order": 9104,
+  "about": "Bastok mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 4,
+  "current": {
+    "log": 65535,
+    "series": "bastok"
+  },
+  "requires": [
+    "the-crystal-line"
+  ],
+  "finished": "Next is The Emissary.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 68
+  }
+}

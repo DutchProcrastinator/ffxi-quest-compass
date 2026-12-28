@@ -1,0 +1,36 @@
+{
+  "name": "Jeuno",
+  "label": "Bastok 3-3",
+  "page": "Bastok Mission 3-3",
+  "order": 9108,
+  "about": "Bastok mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 12,
+  "current": {
+    "log": 65535,
+    "series": "bastok"
+  },
+  "requires": [
+    "to-the-forsaken-mines"
+  ],
+  "finished": "Next is Magicite.",
+  "steps": [
+    {
+      "title": "Go to Metalworks",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Metalworks",
+      "text": "",
+      "zone": 237
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 76
+  }
+}

@@ -146,11 +146,16 @@ SERIES = {"toau": (128, 20, 0, 1),          # Treasures of Aht Urhgan
           "acp": (65535, 20, 0, 1),         # the three add-ons share a number, four bits each (NIBBLES)
           "amk": (65535, 20, 0, 1),
           "asa": (65535, 20, 0, 1),
-          "tvr": None}                      # The Voracious Resurgence: how the game reports it is not known
+          "tvr": None,                      # The Voracious Resurgence: how the game reports it is not known
+          "sandoria": (65535, 4, 0, 1),     # the nations' missions share a number: the one of your nation
+          "bastok": (65535, 4, 0, 1),
+          "windurst": (65535, 4, 0, 1)}
+NATIONS = {"sandoria": 0, "bastok": 1, "windurst": 2}     # as the game numbers them, at byte 0 of log 65535
 NIBBLES = {"acp": 0, "amk": 4, "asa": 8}    # where their four bits start
 
 # The expansions in the sidebar, in order of release: id, name, short name, and the series and quest logs that belong to it.
-EXPANSIONS = [("zilart", "Rise of the Zilart", "RoZ", ("zilart",)),
+EXPANSIONS = [("original", "Final Fantasy XI", "FFXI", ("sandoria", "bastok", "windurst")),
+              ("zilart", "Rise of the Zilart", "RoZ", ("zilart",)),
               ("cop", "Chains of Promathia", "CoP", ("cop",)),
               ("toau", "Treasures of Aht Urhgan", "ToAU", ("toau", 128)),
               ("wotg", "Wings of the Goddess", "WotG", ("wotg", 136)),
@@ -171,8 +176,20 @@ def series_of(quest):
     return quest["current"].get("series", "wotg" if log == 128 else log)
 
 
+def nation(quests):
+    """The player's nation (NATIONS), None while unknown."""
+    flags = quests.get("65535")
+    return None if flags is None else int.from_bytes(bytes.fromhex(flags)[:4], "little")
+
+
+def other_nation(quest, quests):
+    """Is this a mission of a nation that is not the player's?"""
+    home = NATIONS.get(series_of(quest)) if "mission" in quest else None
+    return home is not None and nation(quests) not in (None, home)
+
+
 def current_mission(quests, series):
-    """Number of the current mission of this series, or None while unknown."""
+    """Number of the current mission of this series, or None while unknown. -1: a nation's series with none under way."""
     if SERIES[series] is None:
         return None
     log, at, more, times = SERIES[series]
@@ -182,6 +199,8 @@ def current_mission(quests, series):
     value = int.from_bytes(bytes.fromhex(flags)[at:at + 4], "little")
     if series in NIBBLES:
         value = value >> NIBBLES[series] & 15
+    if series in NATIONS and (value == 65535 or NATIONS[series] != nation(quests)):
+        return -1
     return (value - more) // times
 
 
@@ -432,14 +451,15 @@ class Guide:
         """The first quest or mission that is still to do, in the whole story or one expansion; the last one when all are done.
         The whole story passes over those whose end the game never shows ("open"): they would hold up everything after them."""
         known = {}
-        story = [q for q in self.quests if expansion in (None, self.expansion(q))] or self.quests
+        logs = progress.get("quests", {})
+        story = [q for q in self.quests if expansion in (None, self.expansion(q)) and not other_nation(q, logs)] or self.quests
         return next((q for q in story if not (expansion is None and q.get("open")) and not self.passed(q, progress, known)), story[-1])
 
     def expansions(self, quest, progress):
         """For the sidebar: how far the player is in each expansion, and which one this quest is from."""
         out = []
         for name, title, short, _ in EXPANSIONS:
-            story = [q for q in self.quests if self.expansion(q) == name]
+            story = [q for q in self.quests if self.expansion(q) == name and not other_nation(q, progress.get("quests", {}))]
             if story:
                 out.append({"id": name, "name": title, "short": short, "on": self.expansion(quest) == name,
                             "done": sum(self.completed(q, progress) for q in story), "total": len(story)})

@@ -1,0 +1,36 @@
+{
+  "name": "The Jester Who'd Be King",
+  "label": "Windurst 8-2",
+  "page": "Windurst Mission 8-2",
+  "order": 9217,
+  "about": "Windurst mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 21,
+  "current": {
+    "log": 65535,
+    "series": "windurst"
+  },
+  "requires": [
+    "vain"
+  ],
+  "finished": "Next is Doll of the Dead.",
+  "steps": [
+    {
+      "title": "Go to Windurst Woods",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Windurst Woods",
+      "text": "",
+      "zone": 241
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 149
+  }
+}

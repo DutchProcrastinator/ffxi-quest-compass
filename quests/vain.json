@@ -1,0 +1,36 @@
+{
+  "name": "Vain",
+  "label": "Windurst 8-1",
+  "page": "Windurst Mission 8-1",
+  "order": 9216,
+  "about": "Windurst mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 20,
+  "current": {
+    "log": 65535,
+    "series": "windurst"
+  },
+  "requires": [
+    "awakening-of-the-gods"
+  ],
+  "finished": "Next is The Jester Who'd Be King.",
+  "steps": [
+    {
+      "title": "Go to Windurst Waters",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Windurst Waters",
+      "text": "",
+      "zone": 238
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 148
+  }
+}

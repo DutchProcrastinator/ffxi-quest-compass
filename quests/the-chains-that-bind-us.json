@@ -1,0 +1,36 @@
+{
+  "name": "The Chains That Bind Us",
+  "label": "Bastok 8-1",
+  "page": "Bastok Mission 8-1",
+  "order": 9116,
+  "about": "Bastok mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 20,
+  "current": {
+    "log": 65535,
+    "series": "bastok"
+  },
+  "requires": [
+    "on-my-way"
+  ],
+  "finished": "Next is Enter the Talekeeper.",
+  "steps": [
+    {
+      "title": "Go to Metalworks",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Metalworks",
+      "text": "",
+      "zone": 237
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 84
+  }
+}

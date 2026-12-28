@@ -1,0 +1,36 @@
+{
+  "name": "The Emissary",
+  "label": "Bastok 2-3",
+  "page": "Bastok Mission 2-3",
+  "order": 9105,
+  "about": "Bastok mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 5,
+  "current": {
+    "log": 65535,
+    "series": "bastok"
+  },
+  "requires": [
+    "wading-beasts"
+  ],
+  "finished": "Next is The Four Musketeers.",
+  "steps": [
+    {
+      "title": "Go to Metalworks",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Metalworks",
+      "text": "",
+      "zone": 237
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 69
+  }
+}
