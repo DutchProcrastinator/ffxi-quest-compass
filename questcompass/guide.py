@@ -615,7 +615,7 @@ class Guide:
             return None
         name, _, length = DAYS[wait["day"]]
         if self.dawned(quest, number, times, now):
-            return {"dawned": True, "head": "A new day has dawned, you can continue your hard work",
+            return {"dawned": True, "head": "A new day has dawned, you can continue your hard work.",
                     "text": "Change zones first, if you haven't since the wait began." if wait.get("zone") else ""}
         since = f"finishing {self.by_id[wait['after']]['name']}" if "after" in wait else "the step before this one"
         return {"head": f"Needs a new {name}" + (" and a zone change" if wait.get("zone") else ""),

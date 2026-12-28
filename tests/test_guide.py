@@ -161,7 +161,7 @@ class GuideTest(unittest.TestCase):
         self.assertFalse(seen(start + day))        # the first time counts
         self.assertNotIn("dawned", view("fires-of-discontent", guide.DAY_ZERO + day - 1)["wait"])
         fires = view("fires-of-discontent", guide.DAY_ZERO + day)
-        self.assertEqual(fires["wait"]["head"], "A new day has dawned, you can continue your hard work")
+        self.assertEqual(fires["wait"]["head"], "A new day has dawned, you can continue your hard work.")
         self.assertIn("Change zones", fires["wait"]["text"])
         self.assertEqual(fires["steps"][0]["wait"], "")
         self.assertEqual({q["id"]: q["wait"] for q in fires["list"]}["fires-of-discontent"], "")
