@@ -47,7 +47,7 @@
     - It should work in our own step texts and in BG Wiki's words.
 28. For the teleports with "no known way". Leafallia #1 requires completion of Seekers of Adoulin Mission 4-3-5 (not included in the app yet). Outer Ra'Kaznar, Enigmatic Device should be able to be unlocked in Seekers of Adoulin Mission 4-3-2.
 29. Add all quests and missions of all expansions from BG Wiki, one step each with its words (asked by the owner); our own descriptions come later, with `agy`. Done: Rise of the Zilart, Chains of Promathia, Treasures of Aht Urhgan, Rhapsodies, Seekers of Adoulin and Abyssea, see `docs/notes.md`, "Stubs". Left: the three nations' missions, the add-ons (ACP, AMK, ASA), The Voracious Resurgence, the quests of the towns, outlands and other areas, and the Crystal War quests without a file.
-30. Write our own steps for the stubs with `agy` (`docs/adding-quests.md`), Rhapsodies first. Done: the 36 Rhapsodies and 81 Adoulin missions (not checked in the game, texts not read through). The rest is running, see `HANDOFF.md`.
+30. Write our own steps for the stubs with `agy` (`docs/adding-quests.md`), Rhapsodies first. Done: the 36 Rhapsodies and 81 Adoulin missions (not checked in the game, texts not read through). The run for the rest is stopped, see `HANDOFF.md`.
 31. Test real-time with the server emulator (asked by the owner). Not started, nothing decided.
 32. Show dangerous enemies on the map, those above your level or NM (asked by the owner). Not started, nothing decided.
 33. Click any step in a quest or mission to read it ahead, or go back a few steps (asked by the owner). Not started, nothing decided.
