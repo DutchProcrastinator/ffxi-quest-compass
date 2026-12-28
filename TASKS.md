@@ -4,7 +4,6 @@
 - The checks in the game that are still open; old expansions wait for a server emulator.
 
 ## Immediate Next Steps
-40. Check the currencies in-game (the owner): type `//lua reload questcompass`, open Currencies and Currencies 2 under Status, and compare the amounts on the app's Currencies page. Does "seen" show the time you opened them? Are the amounts still there after logging out?
 2. Check the teleporter menus in-game (the owner): use the Runic Portal in Whitegate, ask a Campaign Arbiter for a teleport, and talk to your nation's outpost teleporter and a Unity teleporter: each list under My teleporters should fill in. Outposts are the least certain, they come only from the emulator. Not tested yet; the rest of this check was (2026-12-28).
 3. Test the missions and quests of expansions the owner already finished with a server emulator, later (task 31): they can't be played again. Does the app pick the right one, move on when it is finished, and do steps tick off? Set `checked` to true in a quest file, or remove it, once it was played.
 5. Use the owner's upscaled maps as the in-game maps. Waiting: the owner is still making them and will say when they are done. They stay out of this repository (game images).
@@ -47,6 +46,7 @@ Only when nothing is left above: no open steps, tests in the game included, and 
   - AI-written code (checked 2026-12-27): no written rule found for or against it in their wiki page, repository or recent pull requests; their Discord was not checked. Byrth, who can merge there, merged fixes found with Gemini (Windower/Lua#2600); reviewers do question unproven claims ("did you use AI?", #2526). So say in the pull request that AI wrote it, test in the game first, and keep it small. Ask on their Discord before preparing it.
 
 ## Recently Completed
+- [2026-12-28] The owner checked the Currencies page in the game: the amounts match.
 - [2026-12-28] A Currencies page behind a coins icon in the sidebar (step 38, add-on 0.7). Looked at in demo mode at 420 and 1500 pixels. Not checked in the game.
 - [2026-12-28] The bottom bar counts as `WotG: done/required/total` (step 39).
 - [2026-12-28] The owner checked the quest links and their marks in the game: they work (step 26).
