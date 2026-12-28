@@ -78,3 +78,4 @@
 - [2026-12-28] Aht Urhgan is ordered after the other expansions, though it is older — its 70 side quests must not take over "Next in the story".
 - [2026-12-28] A wait counts from when the app first saw its quest or step done, or the game's progress file for a finished quest — the game reports no time. It can say "dawned" late (up to a game day), never too soon.
 - [2026-12-28] The new-day notification is a transient systemd user timer, set while the app is open — the owner doesn't want to keep the app open. A background service that watches the game would be needed only for waits that begin with the app closed. A reboot or logout drops the timer; the app sets it again when it next starts.
+- [2026-12-28] Settings are a page behind a cog in the sidebar, not a menu in the header bar — asked by the owner.

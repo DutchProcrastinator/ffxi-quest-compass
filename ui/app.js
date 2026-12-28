@@ -291,7 +291,7 @@ function drawSide() {
     }));
     if (focused) $("games").querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus();
   });
-  for (const name of ["ports", "tour"]) {
+  for (const name of ["ports", "tour", "settings"]) {
     if (page === name) $(`go${name}`).setAttribute("aria-current", "page");
     else $(`go${name}`).removeAttribute("aria-current");
   }
@@ -428,9 +428,15 @@ window.openPage = name => {
   drawSide();
   $("ports").hidden = page !== "ports";
   $("tour").hidden = page !== "tour";
+  $("settings").hidden = page !== "settings";
   document.querySelector("main").hidden = Boolean(page);
   if (page) $(`${page}back`).focus();
   else if (view) { jump(); zoom(view); }
+};
+window.showSettings = now => {
+  $("wording").value = now.wording;
+  $("notify").checked = now.notify;
+  $("savemaps").checked = now.saveMaps;
 };
 window.showPorts = list => { ports = list; drawPorts(); };
 function drawPorts() {
@@ -610,8 +616,13 @@ $("menu").onkeydown = event => {
   const next = {ArrowDown: "nextElementSibling", ArrowUp: "previousElementSibling"}[event.key];
   if (next) { event.preventDefault(); document.activeElement[next]?.focus(); }
 };
-$("portsback").onclick = $("tourback").onclick = () => send({page: ""});
+$("portsback").onclick = $("tourback").onclick = $("settingsback").onclick = () => send({page: ""});
 $("goports").onclick = () => send({page: "ports"});
+$("gosettings").onclick = () => send({page: "settings"});
+$("wording").onchange = event => send({settings: {wording: event.target.value}});
+$("notify").onchange = event => send({settings: {notify: event.target.checked}});
+$("savemaps").onchange = event => send({settings: {saveMaps: event.target.checked}});
+$("folder").onclick = () => send({folder: true});
 $("gotour").onclick = $("portstour").onclick = $("triplist").onclick = () => send({page: "tour"});
 $("touragain").onclick = () => send({tour: {again: true}});
 $("warp").onchange = event => send({marks: {warp: event.target.value || null}});

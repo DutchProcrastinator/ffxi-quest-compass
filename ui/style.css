@@ -65,7 +65,7 @@ main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;overflow
 #tip{position:fixed;margin:0;width:max-content;max-width:min(320px,calc(100vw - 16px));padding:9px 12px;color:var(--ink);background:var(--raise);border:1px solid var(--mute);border-radius:8px;box-shadow:0 6px 20px #0008;font-size:13.5px;pointer-events:none}
 #tip b{display:block;font-weight:600}#tip p+b{margin-top:7px}
 #needs,#ahead{margin-top:4px;color:#ffe3b0}
-#quest .field{grid-template-columns:auto minmax(0,1fr)}
+#quest .field,#settings .field{grid-template-columns:auto minmax(0,1fr)}
 #map{position:relative;flex:none;width:100%;aspect-ratio:1;max-height:62vh;background:#0e1114;overflow:hidden}
 #svg{width:100%;height:100%;display:block}
 #box{fill:#d9341c;fill-opacity:.17;stroke:#c22a14;stroke-width:calc(1.8px*var(--scale,1))}
@@ -109,6 +109,8 @@ main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;overflow
 .field{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:8px}
 .field>*{min-width:0;width:100%}input{font:inherit;color:inherit;background:var(--raise);border:1px solid var(--line);border-radius:6px;padding:5px 11px}
 input:focus-visible,summary:focus-visible{outline:2px solid var(--me);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:center;padding:6px 0}
+#folder{display:block;margin-top:12px}
 #portstour{display:block;margin-bottom:12px}
 #tour input{width:auto;margin:3px 0 0}
 #tourkinds{margin-block:12px;padding:8px 12px;border:1px solid var(--line);border-radius:6px}#tourkinds legend{padding:0 6px;color:var(--mute)}

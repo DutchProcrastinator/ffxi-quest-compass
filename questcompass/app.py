@@ -73,7 +73,7 @@ class Window(Adw.ApplicationWindow):
         self.state = load(STATE)
         self.option, self.number, self.place, self.last = None, None, None, None
         self.floor = None, None     # zone, and which of its maps the player is on
-        self.page, self.page_shown = "", None       # "ports", "tour" or "" for the main page, and what it showed last
+        self.page, self.page_shown = "", None       # "ports", "tour", "settings" or "" for the main page, and what it showed last
         self.tour_key, self.tour_plan, self.tour_to = None, None, None      # what the plan was made for; (rows, lost); its next stop
         self.destination = None     # (zone, spot or teleporter) of a route the player asked for
         self.left = None            # which progress file was there at the title screen: the character before
@@ -88,32 +88,6 @@ class Window(Adw.ApplicationWindow):
 
         self.heading = Adw.WindowTitle(title="Quest Compass")
         header = Adw.HeaderBar(title_widget=self.heading)
-        menu = Gio.Menu()
-        menu.append("Choose game folder…", "win.folder")
-        wording = Gio.Menu()
-        wording.append("Quest Compass's own", "win.wording::own")
-        wording.append("BG Wiki's exact words", "win.wording::wiki")
-        menu.append_section("Step text", wording)
-        menu.append("Save maps for offline use", "win.savemaps")
-        menu.append("Notify when a new day starts", "win.notify")
-        header.pack_end(Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=menu, tooltip_text="Menu"))
-        action = Gio.SimpleAction(name="folder")
-        action.connect("activate", self.choose_folder)
-        self.add_action(action)
-
-        now = "wiki" if self.state.get("wording") == "wiki" else "own"
-        action = Gio.SimpleAction.new_stateful("wording", GLib.VariantType("s"), GLib.Variant("s", now))
-        action.connect("activate", self.choose_wording)
-        self.add_action(action)
-
-        action = Gio.SimpleAction.new_stateful("savemaps", None, GLib.Variant("b", self.saving()))
-        action.connect("activate", self.choose_saving)
-        self.add_action(action)
-
-        action = Gio.SimpleAction.new_stateful("notify", None, GLib.Variant("b", self.state.get("notify", True) is not False))
-        action.connect("activate", self.choose_notify)
-        self.add_action(action)
-
         self.web = WebKit.WebView(vexpand=True)
         manager = self.web.get_user_content_manager()
         manager.connect("script-message-received::compass", self.on_message)
@@ -238,16 +212,24 @@ class Window(Adw.ApplicationWindow):
         """On unless the player turned it off. The demo saves nothing."""
         return not self.is_demo and self.state.get("save_maps", True) is not False
 
-    def choose_saving(self, action, _value):
-        on = not action.get_state().get_boolean()
-        action.set_state(GLib.Variant("b", on))
-        self.state["save_maps"] = on
+    def settings(self):
+        """What the settings page shows."""
+        return {"wording": "wiki" if self.state.get("wording") == "wiki" else "own",
+                "saveMaps": self.state.get("save_maps", True) is not False, "notify": self.state.get("notify", True) is not False}
+
+    def change_settings(self, change):
+        if change.get("wording") in ("own", "wiki"):
+            self.state["wording"] = change["wording"]
+        if "notify" in change:
+            self.state["notify"] = bool(change["notify"])
+        if "saveMaps" in change:
+            self.state["save_maps"] = bool(change["saveMaps"])
+            if isinstance(self.maps, GameMaps):
+                self.maps.saved = self.saved if self.saving() else None
+                self.keep_table()
+                if self.place:
+                    self.maps.save_zone(self.place[0])
         self.keep()
-        if isinstance(self.maps, GameMaps):
-            self.maps.saved = self.saved if self.saving() else None
-            self.keep_table()
-            if self.place:
-                self.maps.save_zone(self.place[0])
 
     def open_saved(self):
         """Shows the saved maps and the last known state."""
@@ -288,19 +270,6 @@ class Window(Adw.ApplicationWindow):
                 return
             self.use_folder(folder.get_path())
         Gtk.FileDialog(title="Choose the game folder").select_folder(self, None, chosen)
-
-    def choose_wording(self, action, value):
-        action.set_state(value)
-        self.state["wording"] = value.get_string()
-        save(STATE, self.state)
-        self.tick()
-
-    def choose_notify(self, action, _value):
-        on = not action.get_state().get_boolean()
-        action.set_state(GLib.Variant("b", on))
-        self.state["notify"] = on
-        self.keep()
-        self.tick()
 
     def on_policy(self, _web, decision, kind):
         if kind == WebKit.PolicyDecisionType.NAVIGATION_ACTION:
@@ -349,6 +318,10 @@ class Window(Adw.ApplicationWindow):
             self.show_page(message["page"])
         if "tour" in message and self.maps:
             self.change_tour(message["tour"])
+        if "settings" in message:
+            self.change_settings(message["settings"])
+        if message.get("folder"):
+            self.choose_folder()
         if "marks" in message and self.maps:
             self.mark(message["marks"])
         if "map" in message:
@@ -391,7 +364,7 @@ class Window(Adw.ApplicationWindow):
             save(STATE, self.state)
 
     def show_page(self, page):
-        self.page, self.page_shown = page if page in ("ports", "tour") else "", None
+        self.page, self.page_shown = page if page in ("ports", "tour", "settings") else "", None
         if self.page == "tour" and self.maps and not self.tour()["on"]:
             self.tour_key = None        # from where the player is now
         if self.maps and self.ready:
@@ -561,6 +534,8 @@ class Window(Adw.ApplicationWindow):
         if self.page:
             if self.page == "tour":
                 listing = self.guide.tour_page(choice, missing, self.tour_plan, progress, marks) | {"anywhere": self.start(position) is None}
+            elif self.page == "settings":
+                listing = self.settings()
             else:
                 listing = self.guide.ways.listing(progress, marks)
                 listing["read"] = bool(progress.get("teleports"))
