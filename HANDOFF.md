@@ -2,7 +2,7 @@
 Written 2026-12-29. How things work and what was found out: `docs/notes.md` (look up the part you need).
 
 ## Completed
-- Bug hunt: four fixes and a faster view, see "Recently Completed" in `TASKS.md`. A run of every quest step, route and search result against the real game files gave no errors. Not read: `items.py`, `banners.py`, `demo.py`, `ui/*.css`, `tools/`. Installed copy not updated.
+- Bug hunt: four fixes and a faster view, see "Recently Completed" in `TASKS.md`. A run of every quest step, route and search result against the real game files gave no errors. Not read: `items.py`, `banners.py`, `demo.py`, `ui/*.css`, `tools/`. Installed copy updated to `96a0718`, with these and the 19 Abyssea storyline quests (old one kept as `.old-…-before-abyssea-storyline`).
 - Sidebar check mark for a finished story, bar unchanged until all is done (was step 42). Looked at in a browser with the owner's progress, not in the app's window. Installed copy updated to `b3b6145` (old one kept as `.old-…-before-checkmarks`); the owner was told to restart the app.
 - Any nation's mission 9-2 now finishes Final Fantasy XI (`questcompass/guide.py`, `ui/app.js`, `tests/test_guide.py`; 148 tests passed). Checked against the owner's progress, not looked at in the window.
 - Earlier today: tidier window, every Adoulin quest has its own steps, ring warning (add-on 0.11), Windows version. None of it checked in the game.
