@@ -51,6 +51,8 @@ class Setup(unittest.TestCase):
         self.assertEqual(self.addon(drive).read_bytes(), ours)
         self.assertTrue((self.addon(drive).parent / "data").is_dir())
         self.assertIsNone(setup.install_addon(windower))
+        self.addon(drive).write_bytes(ours.replace(b"\n", b"\r\n"))          # the same version, as a launcher may ship it
+        self.assertIsNone(setup.install_addon(windower))
         self.addon(drive).write_text("_addon.version = '0.1'")
         self.assertEqual(setup.install_addon(windower), "updated")
         self.assertEqual(self.addon(drive).read_bytes(), ours)

@@ -62,7 +62,8 @@ def version(text):
 
 
 def install_addon(windower):
-    """Puts the app's add-on in Windower. Says "new", "updated", or None when it was there; a newer one is left alone."""
+    """Puts the app's add-on in Windower. Says "new", "updated", or None. The same or a newer version is left alone: Windower's
+    launcher may have put it there, with other line ends."""
     ours = (ROOT / ADDON).read_bytes()
     folder = (Path(windower) / ADDON_DATA).parent
     target = folder / ADDON.name
@@ -71,7 +72,7 @@ def install_addon(windower):
     except FileNotFoundError:
         there = None
     (folder / "data").mkdir(parents=True, exist_ok=True)
-    if there is not None and (there == ours or version(there) > version(ours)):
+    if there is not None and (version(there) >= version(ours)):
         return None
     part = folder / f".{ADDON.name}.part"
     part.write_bytes(ours)

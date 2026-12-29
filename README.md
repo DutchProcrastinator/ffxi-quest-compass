@@ -2,7 +2,7 @@
 
 A live quest guide for Final Fantasy XI on Linux and Windows, in a window you can dock beside the game. It follows your character: it shows what to do next, where that is on the map, how to walk there, and which ways there are to travel to another zone.
 
-**Status: early.** It lists the missions and quests of the original game and its expansions and add-ons that BG Wiki has and the server emulator numbers; most of them only with BG Wiki's words, not yet our own steps, and the newest ones without a place on the map. It knows the teleporters and zone lines of the whole world. The window, the map positions and the add-on were tested without the game; nothing is checked in-game yet. **The Windows version is the newest:** every build starts it on a real Windows machine with a made-up game, but it was never run beside Final Fantasy XI or Windower.
+**Status: early.** It lists the missions and quests of the original game and its expansions and add-ons that BG Wiki has and the server emulator numbers; most of them only with BG Wiki's words, not yet our own steps, and the newest ones without a place on the map. It knows the teleporters and zone lines of the whole world. The app has been tried in the game with Wings of the Goddess only; what else was checked without the game is marked under Limits. **The Windows version is the newest:** every build starts it on a real Windows machine with a made-up game, but it was never run beside Final Fantasy XI or Windower.
 
 ![The window when wide: quest steps, the walking route on the map, and the ways to the next zone](docs/screenshots/travel.png)
 
@@ -129,4 +129,4 @@ Quest and mission event numbers, character positions, spawn points, teleporters 
 ## Project notes
 `AGENTS.md` (rules), `TASKS.md` (to do), `DECISIONS.md` (choices), `HANDOFF.md` (where work stopped).
 
-License: GPL-3.0-or-later, except the maps in `docs/screenshots/` (© Square Enix) and the texts in `bg-wiki/`: [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)
+License: GPL-3.0-or-later, except the Windower add-on in `addon/` (BSD 3-clause, see the top of its file), the maps in `docs/screenshots/` (© Square Enix) and the texts in `bg-wiki/`: [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)
