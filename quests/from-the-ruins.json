@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Check Imperial Whitegate", "note": "Aht Urhgan Whitegate, L-9. Cutscene and Rhapsody in Crimson.",
      "done": [{"completed": true}],
+     "cutscene": "50:169",
      "zone": 50, "spot": "imperial-whitegate",
      "head": "Check Imperial Whitegate", "text": "Go to Aht Urhgan Whitegate and check the Imperial Whitegate palace door at L-9. The cutscene finishes the mission and gives you the Rhapsody in Crimson key item."}
   ]

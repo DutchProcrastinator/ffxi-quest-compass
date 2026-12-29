@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Examine Crawling Cave", "note": "Crawling Cave, F-11. Cutscene and mission end.",
      "done": [{"completed": true}],
+     "cutscene": "267:33",
      "zone": 267, "spot": "crawling-cave",
      "head": "Examine Crawling Cave in Kamihr Drifts", "text": "Go back to the Crawling Cave at F-11 in Kamihr Drifts and examine it for a cutscene. Choose the third option, \"Her hilt-clutching hands.\" to use the Soul siphon and finish the mission."}
   ]

@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Approach the Castle Adoulin Gates", "note": "Eastern Adoulin (K-9). Cutscene on approach.",
      "done": [{"completed": true}],
+     "cutscene": "257:1509",
      "zone": 257, "spot": "ploh-trishbahk",
      "head": "Approach the Castle Adoulin Gates in Eastern Adoulin", "text": "Go to the Castle Adoulin Gates in Eastern Adoulin (K-9) and walk up to them for a cutscene. The Castle Gates waypoint drops you right next to them. After the cutscene, the mission finishes and A Curse from the Past begins."}
   ]

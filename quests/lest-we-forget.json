@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Examine the Veridical Conflux", "note": "Grauberg [S], F-5. Cutscene and Moonshade Earring reward.",
      "done": [{"completed": true}],
+     "cutscene": "89:39",
      "zone": 89, "spot": "conflux",
      "head": "Examine the Veridical Conflux in Grauberg [S]", "text": "Go to the Veridical Conflux at F-5 in Grauberg [S] and examine it for a cutscene. Make sure you have at least one free inventory slot before you do. You receive a Moonshade Earring and pick one augment from each of two sets."}
   ]

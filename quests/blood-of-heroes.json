@@ -25,6 +25,7 @@
           "active": true
         }
       ],
+      "cutscene": "137:1",
       "zone": 137,
       "spot": "animal-spoor",
       "head": "Examine the Animal Spoor",
@@ -93,6 +94,7 @@
           "completed": true
         }
       ],
+      "cutscene": "137:7",
       "zone": 137,
       "spot": "wheel-rut",
       "head": "Examine the Wheel Rut to finish",

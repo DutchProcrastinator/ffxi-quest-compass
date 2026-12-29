@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Talk to Levil", "note": "Western Adoulin, E-8 (Pioneers' Coalition).",
      "done": [{"completed": true}],
+     "cutscene": "256:135",
      "zone": 256, "spot": "levil",
      "head": "Talk to Levil at the Pioneers' Coalition", "text": "Go to the Pioneers' Coalition in Western Adoulin (E-8) and talk to Levil. Choose the first option, \"Ortharsyne\", for a cutscene that finishes the mission. If nothing happens, go back to Masad at G-10 and talk to him again to make sure the previous cutscene finished, then return to Levil."}
   ]

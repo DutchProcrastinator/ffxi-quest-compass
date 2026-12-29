@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Talk to Yeggha Dolashi", "note": "Rala Waterways, M-6. Cutscene ends the mission.",
      "done": [{"completed": true}],
+     "cutscene": "258:0",
      "zone": 258, "spot": "yeggha-dolashi",
      "head": "Talk to Yeggha Dolashi in Rala Waterways", "text": "Enter Rala Waterways from Eastern Adoulin at F-7, which is the closest entrance. Go to the room in the center of M-6 and talk to Yeggha Dolashi for a cutscene. The cutscene finishes the mission."}
   ]

@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Talk to Elmric", "note": "Ceizak Battlegrounds, K-7. Cutscene; completes the mission.",
      "done": [{"completed": true}],
+     "cutscene": "261:23",
      "zone": 261, "spot": "elmric",
      "head": "Talk to Elmric", "text": "Go to the Frontier Station in Ceizak Battlegrounds at K-7 and talk to Elmric for a cutscene. This completes the mission and starts Adoulin Calling."}
   ]

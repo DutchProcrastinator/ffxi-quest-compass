@@ -23,6 +23,7 @@
           "completed": true
         }
       ],
+      "cutscene": "245:10100",
       "head": "Talk to Aldo in Lower Jeuno",
       "text": "Go to Tenshodo Headquarters in Lower Jeuno and talk to Aldo at J-8 for a cutscene. This finishes the mission and starts Shantotto in Chains.",
       "zone": 245,

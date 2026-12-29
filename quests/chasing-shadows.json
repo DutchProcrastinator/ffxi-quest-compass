@@ -25,6 +25,7 @@
           "active": true
         }
       ],
+      "cutscene": "80:165",
       "wait": {
         "day": "game",
         "after": "blood-of-heroes"
@@ -142,6 +143,7 @@
           "completed": true
         }
       ],
+      "cutscene": "84:117",
       "zone": 84,
       "spot": "fresh-snowmelt",
       "head": "Examine the Fresh Snowmelt for your reward",

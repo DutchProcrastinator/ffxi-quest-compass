@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Check the Bulwark Gate", "note": "Sauromugue Champaign [S], E-6. Cutscene.",
      "done": [{"completed": true}],
+     "cutscene": "98:9",
      "zone": 98, "spot": "bulwark-gate",
      "head": "Examine the Bulwark Gate", "text": "Examine the Bulwark Gate at E-6 in Sauromugue Champaign [S] for a cutscene. That finishes the mission."}
   ]

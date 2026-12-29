@@ -13,6 +13,7 @@
     {"title": "Check the Veridical Conflux in Grauberg [S]", "note": "Veridical Conflux, F-5. Cutscene completes the mission.",
      "wait": {"day": "game", "zone": true, "after": "pillar-of-hope"},
      "done": [{"completed": true}],
+     "cutscene": "89:34",
      "zone": 89, "spot": "conflux",
      "head": "Check the Veridical Conflux", "text": "Wait for a new Vana'diel day and change zones after Pillar of Hope, then examine the Veridical Conflux at F-5 in Grauberg [S]. You do not need to unequip your weapons for this cutscene. The cutscene finishes the mission."}
   ]

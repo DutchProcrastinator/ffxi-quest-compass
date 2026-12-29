@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Check Door: Boarding House", "note": "Door: Boarding House, H-9. Cutscene; 1,000 XP, 1,000 Bayld, title.",
      "done": [{"completed": true}],
+     "cutscene": "257:1513",
      "zone": 257, "spot": "door-boarding-house",
      "head": "Check the Door: Boarding House", "text": "Go to the Door: Boarding House at H-9 in Eastern Adoulin, near Waypoint #3. Check the door for a cutscene that finishes the mission. You get 1,000 Experience Points, 1,000 Bayld, and the title Sunshine Cadet."}
   ]

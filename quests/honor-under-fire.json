@@ -11,6 +11,7 @@
   "steps": [
     {"title": "Talk to Gentle Tiger", "note": "Bastok Markets [S], H-6. Starts the quest.",
      "done": [{"active": true}],
+     "cutscene": "87:66",
      "zone": 87, "spot": "tiger",
      "head": "Talk to Gentle Tiger", "text": "Find Gentle Tiger at H-6 in Bastok Markets [S]. Speak with him to start the quest. You must have finished Quelling the Storm and reached Crossroads of Time."},
     {"title": "Examine the ??? at the bridge", "note": "Vunkerl Inlet [S], F-6, just east of the bridge.",
@@ -35,6 +36,7 @@
      "head": "Enter the battlefield and defeat the Arch Ahriman", "text": "Examine the Beastman Ensign at J-7 in Vunkerl Inlet [S] to enter the battlefield against an Arch Ahriman. It is easy at level 99 with Trusts. It may vanish and summon replicas of Volker, Five Moons, or Nicolaus, and casts area spells like Sleepga II, Blindga, and Poisonga II, though the fight can also end after defeating just the Arch Ahriman. If you lose and need a new Flare grenade, talk to Gentle Tiger in Bastok Markets [S]."},
     {"title": "Return to Gentle Tiger", "note": "Bastok Markets [S], H-6. Cutscene and reward.",
      "done": [{"completed": true}],
+     "cutscene": "87:71",
      "zone": 87, "spot": "tiger",
      "head": "Speak to Gentle Tiger to finish", "text": "Return to Gentle Tiger at H-6 in Bastok Markets [S] for the final cutscene and your Elixir Tank. Make sure you have a free inventory slot. Keep the Elixir Tank if you plan to use it later in The Truth Lies Hid."}
   ]

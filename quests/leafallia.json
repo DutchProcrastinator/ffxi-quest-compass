@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Examine Aged Stump", "note": "Leafallia, H-8, for a cutscene.",
      "done": [{"completed": true}],
+     "cutscene": "281:4",
      "zone": 281, "spot": "aged-stump",
      "head": "Examine the Aged Stump", "text": "Examine the Aged Stump at H-8 in Leafallia for a cutscene. This completes the mission."}
   ]

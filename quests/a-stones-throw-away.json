@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Talk to Apolliane", "note": "Morimar Basalt Fields, K-10",
      "done": [{"active": true}],
+     "cutscene": "265:2571",
      "zone": 265, "spot": "apolliane",
      "head": "Talk to Apolliane", "text": "Apolliane is at K-10 in Morimar Basalt Fields. Bring a Pickaxe for the next step. Talking to her starts the quest."},
     {"title": "Mine a Marble Nugget", "note": "Mining Points in Morimar Basalt Fields (e.g. J-11 near the entrance)",

@@ -11,6 +11,7 @@
   "steps": [
     {"title": "Talk to Gentle Tiger", "note": "Bastok Markets [S], H-6. You get the sack of victuals.",
      "done": [{"active": true}, {"key_item": 1171}],
+     "cutscene": "87:348",
      "zone": 87, "spot": "tiger",
      "head": "Talk to Gentle Tiger in Bastok Markets [S]", "text": "Speak to Gentle Tiger at H-6 to begin the quest. You receive the sack of victuals, a key item."},
     {"title": "Deliver the victuals to Roderich", "note": "North Gustaberg [S], E-11, Benedikt Watchtower",
@@ -35,6 +36,7 @@
      "head": "Enter the battlefield at the Forbidding Portal", "text": "Examine the Forbidding Portal again to enter the fight; Trusts can be used, and item level 119 gear makes it straightforward. You face one humanoid who uses sword weapon skills, double attacks often, and uses Mighty Strikes at 50% HP. They randomly wipe a player's enmity, and magic spells draw heavy enmity. Around 50% HP they gain Temblor Blade, an area attack that petrifies. If you lose, speak to Gentle Tiger in Bastok Markets [S] for another commander's endorsement."},
     {"title": "Return to Gentle Tiger", "note": "Bastok Markets [S], H-6. Reward: Fourth Staff.",
      "done": [{"completed": true}],
+     "cutscene": "87:350",
      "zone": 87, "spot": "tiger",
      "head": "Speak to Gentle Tiger to finish", "text": "Return to Gentle Tiger in Bastok Markets [S] at H-6 for the final cutscene and your Fourth Staff. Keep a free inventory slot for the staff."}
   ]

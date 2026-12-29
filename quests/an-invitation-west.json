@@ -35,6 +35,7 @@
           "completed": true
         }
       ],
+      "cutscene": "26:101",
       "head": "Go to Tavnazian Safehold",
       "text": "Go west to the entrance at F-10; a mount avoids the monsters. A cutscene plays when you enter.",
       "zone": 26

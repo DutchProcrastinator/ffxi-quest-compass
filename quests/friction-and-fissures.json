@@ -11,7 +11,7 @@
   "finished": "Next is The Celennia Memorial Library.",
   "steps": [
     {"title": "Talk to Levil", "note": "Levil, E-8, cutscene.",
-     "done": [{"completed": true}], "wait": {"day": "game", "after": "the-watergarden-coliseum"},
+     "done": [{"completed": true}], "cutscene": "256:123", "wait": {"day": "game", "after": "the-watergarden-coliseum"},
      "zone": 256, "spot": "levil",
      "head": "Talk to Levil", "text": "Wait until the next Vana'diel day after finishing The Watergarden Coliseum. Then talk to Levil at the Pioneers' Coalition in Western Adoulin (E-8) for a cutscene. If you talk to him too early, you get a short reminder instead."}
   ]

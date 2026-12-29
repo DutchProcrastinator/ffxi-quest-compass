@@ -31,6 +31,7 @@
      "head": "Talk to Gentle Tiger", "text": "Gentle Tiger is at H-6, by the entrance to the Metalworks. Speak to him for a cutscene."},
     {"title": "Talk to Gentle Tiger again", "note": "Bastok Markets [S], H-6",
      "done": [{"completed": true}],
+     "cutscene": "87:65",
      "zone": 87, "spot": "tiger",
      "head": "Speak to Gentle Tiger to finish", "text": "Talk to Gentle Tiger a second time for the final cutscene and your reward. Keep one inventory slot free for the Republican Silver Medal."}
   ]

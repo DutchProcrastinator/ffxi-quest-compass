@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Trade the food to ???", "note": "Misareaux Coast, G-5. Finishes the mission.",
      "done": [{"completed": true}],
+     "cutscene": "25:17",
      "zone": 25, "spot": "qm-rov2-20",
      "head": "Bring Iroha's food to the ??? in Misareaux Coast", "text": "Obtain the food for the training you chose in Brushing Up: a Beef Stewpot for strength, a serving of Zaru Soba for endurance, or 30 Spicy Crackers for style. A Curio Vendor Moogle sells all three (15,000 gil for a Beef Stewpot or Zaru Soba, 450 gil each for Spicy Crackers). Trade the food to the ??? at G-5 in Misareaux Coast. Click the ??? without trading if you need a reminder of which food to bring."}
   ]

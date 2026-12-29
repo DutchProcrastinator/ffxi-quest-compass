@@ -20,6 +20,7 @@
      "head": "Talk to Masad at the Mummers' Coalition", "text": "Talk to Masad at G-10 for the cutscene of Flavors of Our Lives. Then wait until the next Vana'diel day and change zones."},
     {"title": "Talk to Masad again", "note": "Masad, G-10. Cutscene; completes the mission.",
      "done": [{"completed": true}],
+     "cutscene": "256:8",
      "zone": 256, "spot": "masad",
      "head": "Talk to Masad again", "text": "Talk to Masad at G-10 for the cutscene of this mission. After a new day and a zone change, you may need to talk to him twice. If nothing happens, talk to Dewalt in the Couriers' Coalition, then try Masad again."}
   ]

@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Examine Door:Acolyte Hostel", "note": "Windurst Waters [S], K-5, ground floor. Cutscene starts the quest.",
      "done": [{"active": true}],
+     "cutscene": "94:151",
      "zone": 94, "spot": "acolyte-hostel",
      "head": "Examine Door:Acolyte Hostel", "text": "You need the Wings of the Goddess mission Cait Sith active to start this quest. Examine the left-side Door:Acolyte Hostel on the ground floor at K-5 in Windurst Waters [S] for a cutscene. If nothing happens, talk to Dhea Prandoleh at H-10 first."},
     {"title": "Get a 108-Knot Quipu", "note": "Dropped by Yagudo in Sauromugue Champaign [S] (K-9) or Garlaige Citadel [S].",
@@ -29,6 +30,7 @@
      "head": "Walk into Southern San d'Oria [S] from East Ronfaure [S]", "text": "You must walk into Southern San d'Oria [S] from East Ronfaure [S] at G-6 on foot; arriving by teleporter or while mounted will not trigger the cutscene. If you are already in Southern San d'Oria [S], exit to East Ronfaure [S] at L-10 and walk back in. If a Rhapsodies of Vana'diel message blocks the cutscene, exit and re-enter on foot."},
     {"title": "Examine Door:House", "note": "Southern San d'Oria [S], M-8. Final cutscene and reward.",
      "done": [{"completed": true}],
+     "cutscene": "80:63",
      "zone": 80, "spot": "door-house",
      "head": "Examine Door:House to finish", "text": "Past the wooden gate to the east, check the Door:House at M-8, the first one on your right. Have a free inventory slot for your reward."}
   ]

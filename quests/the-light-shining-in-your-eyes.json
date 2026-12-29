@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Talk to Levil", "note": "Western Adoulin, E-8. Cutscene.",
      "done": [{"completed": true}],
+     "cutscene": "256:9",
      "zone": 256, "spot": "levil",
      "head": "Talk to Levil at the Pioneers' Coalition", "text": "Go to the Pioneers' Coalition in Western Adoulin (E-8) and talk to Levil to report your findings. This starts a cutscene and completes the mission."}
   ]

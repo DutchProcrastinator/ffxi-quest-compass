@@ -32,7 +32,7 @@ LEAVE = (10000, 32001)          # events that end an instance or a battlefield
 SERVER_NAMES = {"MELVIEN_DE_MALECROIX": "Melvien de Malecroix (Mission)", "PREDATOR_AND_PREY": "Predators and Prey",
                 "THE_LIGHT_OF_DAWN_COMES": "The Light of Dawn Comes from the East",
                 "DAZBOGS_101": "101 Dazbogs", "GEOLOGICAL_SURVEY": "A Geological Survey", "OSHASHAS_VIOLATION": "Oshasha Violation"}
-STEP_KEYS = {"title", "note", "done", "zone", "spot", "places", "from", "head", "text", "after", "wait", "any_order"}
+STEP_KEYS = {"title", "note", "done", "zone", "spot", "places", "from", "head", "text", "after", "wait", "any_order", "cutscene"}
 SERIES = ("WOTG", "ROV", "SOA", "ZILART", "COP", "ACP", "AMK", "ASA",
           "SANDORIA", "BASTOK", "WINDURST", "TVR")         # the server's names of the mission series
 NATIONS = ("sandoria", "bastok", "windurst")      # as in the log of finished missions
@@ -170,6 +170,8 @@ class Check:
                     self.look(f"{where}: {test} comes when a battle ends; does it also come when the player loses? Better: the cutscene after winning")
             for test in [*step["done"], {k: v for k, v in step.get("after", {}).items() if k in TESTS}]:
                 self.test(where, test, known, used, named, script + shared)
+            if "cutscene" in step:      # only for the reading time, so it doesn't count as used
+                self.test(where, {"event": step["cutscene"]}, known, set(), set(), script + shared)
             self.step_places(where, step)
         for item in quest.get("bring", []):
             self.item(f"bring {item['name']}", item["item"], script, item["name"])

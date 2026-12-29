@@ -91,6 +91,7 @@
           "completed": true
         }
       ],
+      "cutscene": "237:850",
       "head": "Talk to Cid",
       "text": "This completes the mission.",
       "zone": 237,

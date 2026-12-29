@@ -11,7 +11,7 @@
   "finished": "Next is Lighting the Way.",
   "steps": [
     {"title": "Talk to Levil", "note": "Western Adoulin (E-8), Pioneers' Coalition. Cutscene.",
-     "done": [{"completed": true}], "wait": {"day": "game", "zone": true, "after": "ministerial-whispers"},
+     "done": [{"completed": true}], "cutscene": "256:159", "wait": {"day": "game", "zone": true, "after": "ministerial-whispers"},
      "zone": 256, "spot": "levil",
      "head": "Talk to Levil at the Pioneers' Coalition", "text": "Change zones and wait for the next Vana'diel day after finishing Ministerial Whispers. Talk to Levil inside the Pioneers' Coalition at E-8 in Western Adoulin for a cutscene. Choose \"What happened after that?\" to continue and finish the mission."}
   ]

@@ -64,6 +64,7 @@
           "completed": true
         }
       ],
+      "cutscene": "251:3",
       "head": "Go to the Shimmering Circle",
       "text": "Touch the Cermet Grate for a cutscene, touch it again to pass, and examine the Shimmering Circle down the hall.",
       "zone": 251

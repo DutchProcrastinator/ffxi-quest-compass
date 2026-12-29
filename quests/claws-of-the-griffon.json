@@ -29,6 +29,7 @@
           "active": true
         }
       ],
+      "cutscene": "80:47",
       "head": "Talk to Rholont",
       "text": "Wait one game day after finishing Gifts of the Griffon, and be at least level 15. Talk to Rholont at E-7 in Southern San d'Oria [S] for a cutscene that starts the quest.",
       "zone": 80,
@@ -90,6 +91,7 @@
           "completed": true
         }
       ],
+      "cutscene": "82:203",
       "head": "Examine the ??? to complete the quest",
       "text": "After defeating Fingerfilcher Dradzad, examine the ??? at I-6 one more time for the final cutscene. Make sure you have a free inventory slot for the Angelstone reward.",
       "zone": 82,

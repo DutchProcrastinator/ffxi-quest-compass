@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Talk to Darcia", "note": "Lower Jeuno, H-7. Receive Geomagnetron.",
      "done": [{"completed": true}],
+     "cutscene": "245:10117",
      "zone": 245, "spot": "darcia",
      "head": "Talk to Darcia", "text": "Go to the Chamber of Commerce in Lower Jeuno at H-7 and talk to Darcia. Choose \"I would like to apply!\" to receive the Geomagnetron and start the next mission. You can also pay 1,000,000 gil to skip the next mission. An optional intro cutscene plays when you enter Bastok Markets, but you do not need to watch it."}
   ]

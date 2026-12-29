@@ -11,7 +11,7 @@
   "finished": "Next is Honor and Audacity.",
   "steps": [
     {"title": "Approach Oscairn", "note": "Eastern Adoulin, G-7. Cutscene after waiting a game day.",
-     "done": [{"completed": true}], "wait": {"day": "game", "after": "in-the-presence-of-royalty"},
+     "done": [{"completed": true}], "cutscene": "257:1503", "wait": {"day": "game", "after": "in-the-presence-of-royalty"},
      "zone": 257, "spot": "oscairn",
      "head": "Approach Oscairn", "text": "Wait until the next game day after finishing In the Presence of Royalty. Then walk up to Oscairn at G-7 in Eastern Adoulin, just northeast of the Peacekeepers' Coalition entrance, for a cutscene that finishes the mission."}
   ]

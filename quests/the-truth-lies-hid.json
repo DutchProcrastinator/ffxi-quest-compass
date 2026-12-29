@@ -13,6 +13,7 @@
     {"title": "Speak to Gentle Tiger", "note": "Bastok Markets [S], H-6",
      "wait": {"day": "game", "zone": true, "after": "what-price-loyalty"},
      "done": [{"active": true}],
+     "cutscene": "87:211",
      "zone": 87, "spot": "tiger",
      "head": "Talk to Gentle Tiger", "text": "Talk to Gentle Tiger at H-6 in Bastok Markets [S] to start the quest. If nothing happens, wait one game day after finishing What Price Loyalty and change zones."},
     {"title": "Enter Castle Zvahl Baileys [S]", "note": "Castle Zvahl Baileys [S], cutscene on entry",
@@ -32,6 +33,7 @@
      "head": "Examine the ??? on the third map", "text": "This only works after the right imp took the trade. If the imp was the wrong one, the app may have ticked that step too early: press Undo tick, wait for the next game day and try again. Go to the third map of Castle Zvahl Keep [S] (the map with the teleporters) and examine the ??? in the southwest room at G-9 for a cutscene."},
     {"title": "Examine the Displaced Block", "note": "Castle Zvahl Keep [S], map 3, H-7. You get a Sanctus Rosary.",
      "done": [{"completed": true}],
+     "cutscene": "155:16",
      "zone": 155, "spot": "block",
      "head": "Examine the Displaced Block to finish", "text": "Drop down and take the center teleporter, then examine the Displaced Block at H-7 for a cutscene. Keep a free inventory slot for the Sanctus Rosary."}
   ]

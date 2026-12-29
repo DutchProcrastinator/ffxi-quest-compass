@@ -28,6 +28,7 @@
      "head": "Check Sunrise Beacon in Western Adoulin", "text": "Go to the Waterfront at J-4 in Western Adoulin and check the Sunrise Beacon on the tower. You receive the Piece of a stone wall."},
     {"title": "Talk to Erminold", "note": "Eastern Adoulin, J-10; Weather vane wings.",
      "done": [{"completed": true}],
+     "cutscene": "257:1525",
      "zone": 257, "spot": "erminold",
      "head": "Talk to Erminold in Eastern Adoulin", "text": "Talk to Erminold at J-10 near the Castle Adoulin Gates in Eastern Adoulin. You need both the Vial of untainted holy water and the Piece of a stone wall first. You receive the Weather vane wings and move on to The Purgation."}
   ]

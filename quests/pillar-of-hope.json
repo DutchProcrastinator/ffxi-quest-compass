@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Examine the Veridical Conflux in Grauberg [S]", "note": "Witchfire Glen, F-5. Unequip weapons and shields first.",
      "done": [{"completed": true}],
+     "cutscene": "89:28",
      "zone": 89, "spot": "conflux",
      "head": "Unequip weapons and shields, then examine the Veridical Conflux", "text": "Go to Witchfire Glen at F-5 in Grauberg [S]. Unequip your main weapon and off-hand weapon or shield, then examine the Veridical Conflux for a cutscene. If you still have a weapon or shield equipped, you cannot finish the cutscene and must unequip it and try again. The cutscene is the whole mission."}
   ]

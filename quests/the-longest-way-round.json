@@ -26,6 +26,7 @@
           "key_item": 2276
         }
       ],
+      "cutscene": "257:2510",
       "head": "Talk to Vastran",
       "text": "You must be on Seekers of Adoulin mission Life on the Frontier or further to start this quest. Talk to Vastran at F-8 in Eastern Adoulin, west of the Peacekeepers' Coalition waypoint. He gives you the key item Eastern Adoulin patrol route and asks you to check on seven people around the city in a set order.",
       "zone": 257,
@@ -130,6 +131,7 @@
           "completed": true
         }
       ],
+      "cutscene": "257:2512",
       "head": "Return to Vastran",
       "text": "Go back to Vastran at F-8 in Eastern Adoulin and talk to him. He takes back the Eastern Adoulin patrol route and gives you 1,000 EXP and 500 Bayld.",
       "zone": 257,

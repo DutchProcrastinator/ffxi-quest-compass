@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Exit to North Gustaberg [S]", "note": "Rye Bridge, G-4. Cutscene, then you get the clump of animal hair.",
      "done": [{"active": true}, {"key_item": 918}],
+     "cutscene": "88:1",
      "zone": 88, "spot": "bastok", "from": {"87": "bridge"},
      "head": "Leave through Rye Bridge", "text": "The exit to North Gustaberg [S] is at G-4. A cutscene on the other side starts the quest and gives you the clump of animal hair. It only plays when you come from Bastok Markets [S]. If you see nothing, go back and talk to Wolfram first."},
     {"title": "Take the hair to Engelhart", "note": "Music shop in Bastok Markets [S], K-10",
@@ -27,11 +28,13 @@
      "head": "Get a Gnole Claw", "text": "You need one. Keep it in your main inventory, because you can't trade from a satchel or a sack. With the Auction House: Materials, Bonecraft. Without it: gnoles drop it, and Treasure Hunter helps. Best start: Decrepit Gnole, level 73 to 76, in Jugner Forest [S], around H-10 and H-11; about 1 in 15 drops a claw. Stronger, but better odds: Lobison, level 80 to 82, in the same zone around F-6 and F-7, about 1 in 7; or Fusty Gnole, level 80 to 82, in Xarcabard [S] at H-7, about 1 in 6. The gnoles in Vunkerl Inlet [S] at E-7, level 66 to 72, are close to Leadavox but only about 1 in 60 drops one. Gnoles are aggressive, heal themselves more near a full moon, and are tougher when they stand on two legs."},
     {"title": "Talk to Leadavox, then trade the claw", "note": "Vunkerl Inlet [S], J-6. You get the xhifhut.",
      "done": [{"key_item": 919}],
+     "cutscene": "83:103",
      "zone": 83, "spot": "leadavox",
      "head": "Talk to Leadavox, then trade the Gnole Claw", "text": "Talk first: Leadavox only takes the claw after that conversation. Then trade exactly one Gnole Claw and nothing else.",
      "after": {"event": "83:101", "head": "Trade the Gnole Claw to Leadavox", "text": "You have talked to Leadavox. Now trade exactly one Gnole Claw to get the xhifhut, a key item."}},
     {"title": "Return to Engelhart", "note": "Bastok Markets [S], K-10",
      "done": [{"completed": true}],
+     "cutscene": "87:118",
      "zone": 87, "spot": "engelhart",
      "head": "Speak to Engelhart to finish", "text": "Cross to Gold Street and enter the music shop at K-10. Talk to Engelhart with the xhifhut to finish. Change zones afterwards: the next quest also starts here."}
   ]

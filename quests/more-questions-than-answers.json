@@ -48,6 +48,7 @@
           "completed": true
         }
       ],
+      "cutscene": "248:10005",
       "head": "Talk to Mathilde",
       "text": "In the Weavers' Guild office at H-9.",
       "zone": 248,

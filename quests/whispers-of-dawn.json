@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Examine the Veridical Conflux", "note": "Grauberg [S], F-5. Unequip weapons first.",
      "done": [{"completed": true}],
+     "cutscene": "89:26",
      "zone": 89, "spot": "conflux",
      "head": "Examine the Veridical Conflux in Grauberg [S]", "text": "Take off your main and sub weapons before you examine the Veridical Conflux at F-5 in Grauberg [S]. The cutscene completes the mission. The next cutscene is at the same spot, but you must zone and wait for the next game day first."}
   ]

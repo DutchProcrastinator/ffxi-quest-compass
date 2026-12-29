@@ -25,6 +25,7 @@
           "active": true
         }
       ],
+      "cutscene": "80:59",
       "zone": 80,
       "spot": "rholont",
       "head": "Talk to Rholont",
@@ -73,6 +74,7 @@
           "completed": true
         }
       ],
+      "cutscene": "80:60",
       "zone": 80,
       "spot": "rholont",
       "head": "Report back to Rholont",

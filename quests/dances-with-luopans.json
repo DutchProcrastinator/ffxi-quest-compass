@@ -31,6 +31,7 @@
      "head": "Rest at an Ergon Locus to charge the Luopan", "text": "Go to any of the three Ergon Loci: Ceizak Battlegrounds at K-10 near Frontier Station or I-8 near Bivouac #2, or Yahse Hunting Grounds at F-6 near Bivouac #2. Wait for the message about an uncanny sensation, then use /heal to rest. Stay resting for up to 8 minutes until you get the message about a mystical warmth welling up inside you."},
     {"title": "Return to Sylvie", "note": "Western Adoulin, I-5. Need 2 free inventory slots.",
      "done": [{"completed": true}],
+     "cutscene": "256:36",
      "zone": 256, "spot": "sylvie",
      "head": "Speak to Sylvie to finish", "text": "Return to Sylvie in Western Adoulin at I-5 with at least 2 free inventory slots. Talk to her to unlock Geomancer and receive the Matre Bell and Indi-Poison. Keep the Matre Bell: replacing it later can cost 300,000 gil or 150,000 bayld."}
   ]

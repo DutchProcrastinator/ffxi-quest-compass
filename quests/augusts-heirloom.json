@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Talk to Ploh Trishbahk", "note": "Castle gate in Eastern Adoulin, K-9. Cutscene.",
      "done": [{"completed": true}],
+     "cutscene": "257:1514",
      "zone": 257, "spot": "ploh-trishbahk",
      "head": "Talk to Ploh Trishbahk", "text": "Go to the castle gate in Eastern Adoulin at K-9 and talk to Ploh Trishbahk. A cutscene plays and starts the next mission, Beauty and the Beast. This cutscene is the whole mission."}
   ]

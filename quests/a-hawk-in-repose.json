@@ -21,6 +21,7 @@
      "head": "Examine the Weathered Gravestone", "text": "Go to the Weathered Gravestone up the hill at I-10 in Batallia Downs. The fastest way is to use the Survival Guide to The Eldieme Necropolis and walk out into Batallia Downs. If you only see a plain message, check that Another World is finished and no other quest is taking priority."},
     {"title": "Trade a Lilac to the Weathered Gravestone", "note": "Batallia Downs, I-10. Cutscene.",
      "done": [{"completed": true}],
+     "cutscene": "105:503",
      "zone": 105, "spot": "gravestone",
      "head": "Trade a Lilac to the Weathered Gravestone", "text": "After the first cutscene, trade one Lilac to the Weathered Gravestone to finish the mission."}
   ]

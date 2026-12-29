@@ -66,6 +66,7 @@
      "head": "Examine the ??? at F-6", "text": "Go to Vunkerl Inlet [S] and examine the ??? at F-6, just east of the bridge, for a cutscene. The Survival Guide in Vunkerl Inlet [S] is a fast way to get there."},
     {"title": "Return to Blatherix", "note": "Bastok Markets [S], F-8. You get a Goblin Belt.",
      "done": [{"completed": true}],
+     "cutscene": "87:185",
      "zone": 87, "spot": "blatherix",
      "head": "Speak to Blatherix to finish", "text": "Return to Blatherix in Bastok Markets [S] at F-8 for the final cutscene and your Goblin Belt. Make sure you have a free inventory slot."}
   ]

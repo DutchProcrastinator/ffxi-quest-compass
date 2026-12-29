@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Approach the Castle Adoulin Gates", "note": "Eastern Adoulin, K-9. Cutscene on approach.",
      "done": [{"completed": true}],
+     "cutscene": "257:1510",
      "zone": 257, "spot": "ploh-trishbahk",
      "head": "Approach the Castle Adoulin Gates", "text": "Walk up to the Castle Adoulin Gates in Eastern Adoulin (K-9) by Ploh Trishbahk with the four key items from A Curse from the Past. A cutscene starts as you approach and completes the mission, taking the four key items. You do not need to talk to anyone to trigger it."}
   ]

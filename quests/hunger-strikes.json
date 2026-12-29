@@ -14,6 +14,7 @@
       "title": "Talk to Westerly Breeze",
       "note": "Western Adoulin, I-5, near the waterfront.",
       "done": [{"active": true}],
+      "cutscene": "256:2530",
       "zone": 256,
       "spot": "westerly-breeze",
       "head": "Talk to Westerly Breeze",

@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Check Door: Boarding House", "note": "Eastern Adoulin, H-9. Cutscene.",
      "done": [{"completed": true}],
+     "cutscene": "257:1511",
      "zone": 257, "spot": "door-boarding-house",
      "head": "Check the Door: Boarding House", "text": "Check the Door: Boarding House at H-9 in Eastern Adoulin, near the Statue of the Goddess Waypoint (#3). A very long cutscene plays and finishes the mission."}
   ]

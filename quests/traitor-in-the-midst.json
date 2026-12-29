@@ -32,6 +32,7 @@
      "head": "Check Regal Pawprints at the F-7 tower", "text": "You are turned into a baby chocobo with one minute before the disguise wears off. Chirp or wiggle to draw Cait Sith Tri closer. Once she is close enough, pick the Stun! option to finish."},
     {"title": "Report to Cait Sith Naoi", "note": "Regal Pawprints at H-10 in Beaucedine Glacier [S]. Finishes the mission.",
      "done": [{"completed": true}],
+     "cutscene": "136:14",
      "zone": 136, "spot": "pawprints-naoi",
      "head": "Check Regal Pawprints at H-10", "text": "After bugging all five Cait Siths, check the Regal Pawprints at H-10. Unlike the others, these are not at the base of the tower, but under a large broken tree branch nearby. This completes the mission."}
   ]

@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Check the Blank Target in East Ronfaure [S]", "note": "NW corner of H-7. Cutscene and Ronfaure dawndrop.",
      "done": [{"completed": true}],
+     "cutscene": "81:16",
      "zone": 81, "spot": "blank-cait",
      "head": "Examine the Blank Target", "text": "Go to East Ronfaure [S] and examine the Blank Target in the northwest corner of H-7. You get a cutscene and the Ronfaure dawndrop key item, which finishes the mission."}
   ]

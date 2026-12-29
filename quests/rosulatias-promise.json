@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Check Heroic Footprints", "note": "Heroic Footprints, H-8. Cutscene.",
      "done": [{"completed": true}],
+     "cutscene": "281:3",
      "zone": 281, "spot": "heroic-footprints",
      "head": "Check the Heroic Footprints", "text": "Check the Heroic Footprints (H-8) next to a tree in Leafallia, across the small river behind the Aged Stump, for a long cutscene. This uses up the World Tree sapling and finishes the mission."}
   ]

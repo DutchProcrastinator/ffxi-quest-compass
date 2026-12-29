@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Examine the Undulating Confluence", "note": "Qufim Island, G-8. Teleports you to Escha - Zi'Tah and completes the mission.",
      "done": [{"completed": true}],
+     "cutscene": "126:64",
      "zone": 126, "spot": "confluence",
      "head": "Examine the Undulating Confluence", "text": "Examine the Undulating Confluence at G-8 in Qufim Island. You are teleported into Escha - Zi'Tah, where a cutscene plays and finishes the mission."}
   ]

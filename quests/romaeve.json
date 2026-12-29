@@ -23,6 +23,7 @@
           "completed": true
         }
       ],
+      "cutscene": "252:3",
       "head": "Open the Oaken Door",
       "text": "Open the door at K-8 and choose \"Open the door\", even if you are on other missions too. A cutscene with Lion and Gilgamesh follows. Talking to Aldo first is optional.",
       "zone": 252,

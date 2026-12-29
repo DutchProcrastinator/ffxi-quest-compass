@@ -35,6 +35,7 @@
           "completed": true
         }
       ],
+      "cutscene": "245:22",
       "head": "Click the Neptune's Spire door",
       "text": "The door to the Tenshodo headquarters. Another cutscene plays.",
       "zone": 245,

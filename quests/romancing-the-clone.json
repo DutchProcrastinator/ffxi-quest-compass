@@ -23,6 +23,7 @@
           "completed": true
         }
       ],
+      "cutscene": "245:10101",
       "head": "Talk to Aldo in Lower Jeuno",
       "text": "Go to Tenshodo Headquarters in Lower Jeuno (J-8) and talk to Aldo. A cutscene plays and finishes the mission.",
       "zone": 245,

@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Approach the Adoulin Castle gates", "note": "Eastern Adoulin, K-9, cutscene.",
      "done": [{"completed": true}],
+     "cutscene": "257:1550",
      "zone": 257, "spot": "ploh-trishbahk",
      "head": "Approach the Adoulin Castle gates", "text": "Go to Eastern Adoulin and walk up to the Adoulin Castle gates at K-9. Two cutscenes play one after the other and finish the mission."}
   ]

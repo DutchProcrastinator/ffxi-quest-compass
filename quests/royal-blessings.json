@@ -27,6 +27,7 @@
           "completed": true
         }
       ],
+      "cutscene": "256:178",
       "head": "Talk to Levil",
       "text": "Wait until the next game day after The Charlatan, then talk to Levil at the Pioneers' Coalition in Western Adoulin (E-8). During the cutscene, choose \"'Strange'? Can you be more specific?\" and then \"Of course they will!\" to continue.",
       "zone": 256,

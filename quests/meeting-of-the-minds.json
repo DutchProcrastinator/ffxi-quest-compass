@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Talk to Ploh Trishbahk", "note": "Eastern Adoulin, K-9, 15:00-22:00. Cutscene.",
      "done": [{"completed": true}],
+     "cutscene": "257:1500",
      "zone": 257, "spot": "ploh-trishbahk",
      "head": "Talk to Ploh Trishbahk at the castle gates", "text": "Talk to Ploh Trishbahk at the Gates of Castle Adoulin in Eastern Adoulin (K-9) between 15:00 and 22:00 game time. You will hand over your Dinner invitation and watch a cutscene that completes this mission. Outside those hours, she turns you away until dinner time. Starting the quest Flavors of Our Lives until Teodor is introduced avoids an extra game day wait in the next mission."}
   ]

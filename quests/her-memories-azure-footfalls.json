@@ -15,6 +15,7 @@
      "head": "Walk into Bastok Markets [S] from North Gustaberg [S]", "text": "Use the exit at J-9 in North Gustaberg [S] to enter Bastok Markets [S]. A cutscene plays when you zone in. You must walk in from North Gustaberg [S]; teleporting straight to Bastok Markets [S] will not start it. If you changed allegiance after starting Her Memories, you must do this quest for your previous nation."},
     {"title": "Talk to Adelbrecht", "note": "Bastok Markets [S], E-8. Starts the quest.",
      "done": [{"active": true}],
+     "cutscene": "87:359",
      "zone": 87, "spot": "adelbrecht",
      "head": "Speak to Adelbrecht", "text": "Adelbrecht is at E-8 in Bastok Markets [S]. Talk to him to start the quest."},
     {"title": "Talk to Gebhardt", "note": "North Gustaberg [S], I-6, first level of Zegham Hill.",
@@ -31,6 +32,7 @@
      "head": "Examine the Barricade", "text": "Go north to E-7 in North Gustaberg [S] and examine the Barricade for a cutscene."},
     {"title": "Return to Adelbrecht", "note": "Bastok Markets [S], E-8. You get a large memory fragment.",
      "done": [{"completed": true}],
+     "cutscene": "87:360",
      "zone": 87, "spot": "adelbrecht",
      "head": "Speak to Adelbrecht to finish", "text": "Return to Adelbrecht at E-8 in Bastok Markets [S]. Talk to him to finish the quest and receive a large memory fragment, a key item."}
   ]

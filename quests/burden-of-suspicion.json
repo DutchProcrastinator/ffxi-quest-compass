@@ -12,6 +12,7 @@
     {"title": "Talk to Gentle Tiger", "note": "Bastok Markets [S], H-6",
      "wait": {"day": "game", "zone": true, "after": "light-in-the-darkness"},
      "done": [{"active": true}],
+     "cutscene": "87:30",
      "zone": 87, "spot": "tiger",
      "head": "Talk to Gentle Tiger", "text": "This starts the quest. It needs a zone change and a new game day since Light in the Darkness. If there is nothing new to hear, one of those two is still missing."},
     {"title": "Talk to Engelhart", "note": "Bastok Markets [S], K-10",
@@ -24,6 +25,7 @@
      "head": "Examine the Sarcophagus in the Eldieme Necropolis [S]", "text": "Enter at J-10 in Batallia Downs [S]; the entrance at J-11 doesn't connect to it. On map 1, go to the southern room at G-9 and drop into the middle hole. It leads to map 3, and you can't climb back up. The Sarcophagus is at I-7, in the northern room, and starts a cutscene."},
     {"title": "Report to Gentle Tiger", "note": "Bastok Markets [S], H-6",
      "done": [{"completed": true}],
+     "cutscene": "87:34",
      "zone": 87, "spot": "tiger",
      "head": "Report to Gentle Tiger", "text": "Gentle Tiger is at H-6, at the entrance of the Metalworks. This conversation finishes the quest and clears the way for mission 4."}
   ]

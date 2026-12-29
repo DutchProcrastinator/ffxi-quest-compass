@@ -44,6 +44,7 @@
           "key_item": 1203
         }
       ],
+      "cutscene": "252:241",
       "zone": 252,
       "spot": "andrause",
       "head": "Trade the three Soul Plates to Andrause",
@@ -57,6 +58,7 @@
           "completed": true
         }
       ],
+      "cutscene": "212:13",
       "zone": 212,
       "spot": "outcropping",
       "head": "Examine the Outcropping in Gustav Tunnel",

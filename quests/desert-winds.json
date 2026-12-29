@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Enter Aht Urhgan Whitegate", "note": "Aht Urhgan Whitegate. Cutscene on arrival.",
      "done": [{"completed": true}],
+     "cutscene": "50:165",
      "zone": 50, "spot": "al-zahbi",
      "head": "Go to Aht Urhgan Whitegate", "text": "Enter Aht Urhgan Whitegate for a cutscene with Tenzen that finishes the mission. If you have not been to Aht Urhgan before, you need a Boarding permit from the Tenshodo in Lower Jeuno to board the ferry from Mhaura. If you already have one, any way into Aht Urhgan Whitegate starts the cutscene. If you are already inside, step out to Al Zahbi and come back in."}
   ]

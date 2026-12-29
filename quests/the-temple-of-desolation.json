@@ -31,6 +31,7 @@
           "completed": true
         }
       ],
+      "cutscene": "251:1",
       "head": "Check the Cermet Grate",
       "text": "Enter the Hall of the Gods at H-5, run down the hall and check the Cermet Grate twice.",
       "zone": 251,

@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Examine ??? in Sea Serpent Grotto", "note": "By the lake at J-12. Cutscene.",
      "done": [{"completed": true}],
+     "cutscene": "176:34",
      "zone": 176, "spot": "qm7",
      "head": "Examine ??? by the lake", "text": "From Norg, walk out on foot at H-10, open the hidden blank-labelled door at H-6, go northeast to J-5, then south down the one-way drop at K-7 and keep left past the Ornamented Door to the lake at J-12. Or use Unity Warp 125 to Sea Serpent Grotto, put up Sneak against sound-aggro Mousse, and go northeast through the blank-labelled door at M-5 to reach the lake. Examine the sparkling ??? at the water's edge at J-12. The cutscene finishes the mission."}
   ]

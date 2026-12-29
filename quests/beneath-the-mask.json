@@ -16,6 +16,7 @@
     {"title": "Talk to Gentle Tiger", "note": "Bastok Markets [S], H-6. Starts the quest.",
      "wait": {"day": "game", "zone": true, "after": "honor-under-fire"},
      "done": [{"active": true}],
+     "cutscene": "87:345",
      "zone": 87, "spot": "tiger",
      "head": "Speak to Gentle Tiger to begin", "text": "Talk to Gentle Tiger at H-6 in Bastok Markets [S] to start the quest. If nothing happens, wait one game day and change zones after finishing Honor Under Fire."},
     {"title": "Enter Beadeaux [S]", "note": "From Pashhow Marshlands [S], L-11. Cutscene on arrival.",
@@ -50,6 +51,7 @@
      "head": "Speak to Gentle Tiger", "text": "Return to Bastok Markets [S] and speak to Gentle Tiger at H-6."},
     {"title": "Examine Hoarfang", "note": "Beaucedine Glacier [S], F-10. Cutscene and Super Reraiser.",
      "done": [{"completed": true}],
+     "cutscene": "136:7",
      "zone": 136, "spot": "hoarfang",
      "head": "Examine Hoarfang to finish", "text": "Go to Beaucedine Glacier [S] and examine Hoarfang at F-10 for a cutscene and a Super Reraiser. Arriving by Campaign Arbiter puts you closest. Keep a free inventory slot and do not already carry a Super Reraiser; if you miss it, make room and examine Hoarfang again."}
   ]

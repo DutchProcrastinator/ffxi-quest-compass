@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Check the Oaken Door in Norg", "note": "Oaken Door, K-8. Cutscene and Cipher: Zeid II.",
      "done": [{"completed": true}],
+     "cutscene": "252:279",
      "zone": 252, "spot": "oaken-door",
      "head": "Examine the Oaken Door", "text": "Go to Norg and examine the Oaken Door to Gilgamesh's room at K-8 for a cutscene. Keep a free inventory slot for Cipher: Zeid II. If your inventory is full, make room and examine the door again to finish the mission."}
   ]

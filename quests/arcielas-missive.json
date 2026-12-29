@@ -23,6 +23,7 @@
           "completed": true
         }
       ],
+      "cutscene": "256:179",
       "zone": 256,
       "spot": "sunrise-beacon",
       "head": "Read the Hastily scribbled note, then examine the Sunrise Beacon",

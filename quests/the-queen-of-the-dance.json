@@ -20,6 +20,7 @@
      "head": "Get a ticket from Turlough", "text": "This is Upper Jeuno in the present. Talking is enough: the Mayakov show ticket is a key item and costs nothing."},
     {"title": "Return to the Lion Springs", "note": "Southern San d'Oria [S], K-6. A few cutscenes in a row.",
      "done": [{"completed": true}],
+     "cutscene": "80:153",
      "zone": 80, "spot": "lion-springs",
      "head": "Examine the door of the Lion Springs", "text": "The ticket lets you in. Several cutscenes follow each other, and you change zones in between. If they stop halfway, leave the city and enter it again to go on."}
   ]

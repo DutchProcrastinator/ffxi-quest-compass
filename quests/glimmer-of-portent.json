@@ -11,7 +11,7 @@
   "finished": "Next is ...Into the Fire.",
   "steps": [
     {"title": "Talk to Levil", "note": "Levil, E-8 (next game day). Cutscene.",
-     "done": [{"completed": true}], "wait": {"day": "game", "after": "salvation"},
+     "done": [{"completed": true}], "cutscene": "256:154", "wait": {"day": "game", "after": "salvation"},
      "zone": 256, "spot": "levil",
      "head": "Talk to Levil", "text": "Wait until the next Vana'diel day after Salvation, then talk to Levil at the Pioneers' Coalition in Western Adoulin (E-8). A cutscene plays and finishes the mission."}
   ]

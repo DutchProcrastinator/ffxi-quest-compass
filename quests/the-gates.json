@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Win The Gates", "note": "Woh Gates, G-8. Examine the Darkened Crevice to enter the battlefield.",
      "done": [{"completed": true}],
+     "cutscene": "273:9",
      "zone": 273, "spot": "darkened-crevice",
      "head": "Examine the Darkened Crevice in Woh Gates", "text": "Examine the Darkened Crevice at G-8 in Woh Gates to enter the battlefield against waves of Umbril. Every party member on this mission needs the Tuft of golden fur key item (or previous completion) to enter. You can solo the fight; it starts automatically after about a minute, giving you time to buff and call Trusts. Arciela, Darrcuiln, Noble Warrior, and Resolute Leafkins fight alongside you, and you lose if any NPC dies, though you still win if all players fall and the NPCs finish the enemies. If you fail, examine the Large Animal Track at the J-8/K-8 border near the Yorcia Weald exit to get another Tuft of golden fur."}
   ]

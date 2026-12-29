@@ -21,6 +21,7 @@
           "completed": true
         }
       ],
+      "cutscene": "245:10094",
       "zone": 245,
       "head": "Enter Lower Jeuno",
       "text": "Enter Lower Jeuno by any route while your main job is level 10 or above. A cutscene plays on arrival and finishes the mission. If you are already in Lower Jeuno, leave the zone and come back in."

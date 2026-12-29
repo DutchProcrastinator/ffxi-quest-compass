@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Check Alpine Trail", "note": "Alpine Trail, H-5. Cutscene in Mount Kamihr.",
      "done": [{"completed": true}],
+     "cutscene": "267:45",
      "zone": 267, "spot": "alpine-trail",
      "head": "Check the Alpine Trail", "text": "Go to the Alpine Trail at H-5 in Kamihr Drifts, north of Bivouac #3, and choose to ascend to Mount Kamihr for a cutscene with Sajj'aka. Answer the questions in order: \"Yorcia Weald\", \"Morimar\", \"The Serpentine Labyrinth.\", \"Yes it does.\", \"Who are 'They'?\", \"Unleash a feral scream.\", and \"What are you proposing?\". Using FastCS during this cutscene can disconnect you, though the mission still completes when you reconnect."}
   ]

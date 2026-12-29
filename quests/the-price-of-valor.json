@@ -55,6 +55,7 @@
      "head": "Spawn and defeat Madthrasher Zradbodd", "text": "Examine the Underbrush again to spawn Madthrasher Zradbodd, an Orc Black Mage with fast casting who spams Tier IV nukes, Tier III -ga spells, Sleepga and Dispelga. After defeating him, examine the Underbrush again for a cutscene sending you to Pashhow Marshlands [S]. Do not zone before checking it, or you must fight him again."},
     {"title": "Examine the Shimmering Pondweed", "note": "Pashhow Marshlands [S], G-6. Cutscene, you get a Peiste Skin.",
      "done": [{"completed": true}],
+     "cutscene": "90:105",
      "zone": 90, "spot": "shimmering-pondweed",
      "head": "Examine the Shimmering Pondweed", "text": "Go to the northwest corner of G-6 in Pashhow Marshlands [S]. The Campaign warp is fastest, or use the Survival Guide in Rolanberry Fields [S] and enter from the north. Have a free inventory slot for the Peiste Skin, then examine the Shimmering Pondweed to finish."}
   ]

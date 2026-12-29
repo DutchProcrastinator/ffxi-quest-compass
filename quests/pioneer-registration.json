@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Talk to Brenton", "note": "Western Adoulin, E-8 (Pioneers' Coalition). Cutscene; finishes the mission.",
      "done": [{"completed": true}],
+     "cutscene": "256:3",
      "zone": 256, "spot": "brenton",
      "head": "Talk to Brenton at the Pioneers' Coalition", "text": "Go to the Pioneers' Coalition in Western Adoulin at E-8 and talk to Brenton for a cutscene. You receive the Pioneer's Badge, Map of Adoulin and 1000 Bayld, and this finishes the mission. Afterwards, talk to a Task Delegator so you start gaining imprimaturs."}
   ]

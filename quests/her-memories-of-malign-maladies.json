@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Talk to Amaura", "note": "Southern San d'Oria, G-6 (Home Point #4). Starts the quest.",
      "done": [{"active": true}],
+     "cutscene": "230:955",
      "zone": 230, "spot": "amaura",
      "head": "Speak to Amaura in Southern San d'Oria", "text": "Amaura is at G-6, near Home Point #4. Talk to her to start the quest. If nothing happens, make sure you are on the Wings of the Goddess mission Her Memories."},
     {"title": "Talk to Monberaux", "note": "Upper Jeuno, G-10 (Home Point #3).",
@@ -36,6 +37,7 @@
      "head": "Zone out, wait a game day, and return to Fey Blossoms", "text": "Zone out of Grauberg [S] (you can use the Veridical Conflux if unlocked) and wait until the next Vana'diel day. Return to the Fey Blossoms at F-5 and examine them to receive the Fey stone key item."},
     {"title": "Talk to Raustigne", "note": "Southern San d'Oria [S], I-7. You get the Large memory fragment.",
      "done": [{"completed": true}],
+     "cutscene": "80:169",
      "zone": 80, "spot": "raustigne",
      "head": "Speak to Raustigne to finish", "text": "Bring the Fey stone to Raustigne in Southern San d'Oria [S] at I-7. Talk to him to finish the quest and receive a Large memory fragment."}
   ]

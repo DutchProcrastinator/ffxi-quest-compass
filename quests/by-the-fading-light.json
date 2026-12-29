@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Examine Rally Point: Red in Xarcabard [S]", "note": "F-8. Cutscene.",
      "done": [{"completed": true}],
+     "cutscene": "137:41",
      "zone": 137, "spot": "rally-point-red",
      "head": "Examine Rally Point: Red in Xarcabard [S]", "text": "Go to Xarcabard [S] and examine Rally Point: Red at F-8 for a cutscene. That finishes the mission and starts Edge of Existence."}
   ]

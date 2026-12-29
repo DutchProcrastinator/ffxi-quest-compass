@@ -41,6 +41,7 @@
     {"title": "Talk to Amaura on a new game day", "note": "Southern San d'Oria, G-6",
      "wait": {"day": "game", "zone": true},
      "done": [{"completed": true}],
+     "cutscene": "230:941",
      "zone": 230, "spot": "amaura",
      "head": "Talk to Amaura on a new game day", "text": "Change zones and wait until the next game day. If you are too early, change zones again before the next try. You get the bottle of treant tonic."}
   ]

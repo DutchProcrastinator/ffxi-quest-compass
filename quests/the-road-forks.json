@@ -252,6 +252,7 @@
           "completed": true
         }
       ],
+      "cutscene": "237:847",
       "head": "Talk to Cid",
       "text": "With both paths done, talk to Cid.",
       "zone": 237,

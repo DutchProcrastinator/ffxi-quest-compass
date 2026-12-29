@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Enter Celennia Memorial Library", "note": "From Eastern Adoulin (F-10). Cutscene on arrival.",
      "done": [{"completed": true}],
+     "cutscene": "284:2",
      "head": "Enter Celennia Memorial Library", "text": "Go to Celennia Memorial Library from Eastern Adoulin at F-10 for a cutscene with Arciela. Choose the second option, \"What kind of sweets do you like?\", to finish the mission."}
   ]
 }

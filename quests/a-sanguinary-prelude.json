@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Enter Beaucedine Glacier [S]", "note": "Cutscene on arrival. You get the Aroma bug key item.",
      "done": [{"completed": true}],
+     "cutscene": "136:17",
      "zone": 136, "spot": "batallia",
      "head": "Enter Beaucedine Glacier [S]", "text": "Zone into Beaucedine Glacier [S] by any route, such as a teleporter or on foot from Batallia Downs [S], to start a cutscene. The cutscene is the whole mission and gives you the Aroma bug key item."}
   ]

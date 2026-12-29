@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Examine the Oaken Door in Norg", "note": "K-8, to Gilgamesh's room. Cutscene and key item.",
      "done": [{"completed": true}],
+     "cutscene": "252:277",
      "zone": 252, "spot": "oaken-door",
      "head": "Examine the Oaken Door", "text": "Examine the Oaken Door at K-8 in Norg to visit Gilgamesh's room a second time. The cutscene completes the mission and gives you the key item \"Rhapsody in White\". It boosts experience, limit point, and skill gains, lets you call one more Alter Ego, lowers Home Point and Survival Guide costs, and adds items to Curio Vendor Moogles."}
   ]

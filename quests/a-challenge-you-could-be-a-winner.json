@@ -62,6 +62,7 @@
           "key_item": 1157
         }
       ],
+      "cutscene": "111:507",
       "head": "Check the 6 Pips and give Goblin Grenadier the number",
       "text": "Touch the 6 Pips marked on your map without leaving the zone; each spawns an elemental representing a day of the Vana'diel week. Connect adjacent days horizontally or vertically (wrapping Darksday to Firesday, no diagonals) to form a digit from 0 to 9. Talk to Goblin Grenadier at H-8 to guess the number (up to two hints are allowed) for the pocket mogbomb; using no hints grants 5 minutes of Flee, and one hint grants 3 minutes.",
       "zone": 111,
@@ -125,6 +126,7 @@
           "key_item": 1156
         }
       ],
+      "cutscene": "161:101",
       "head": "Examine Flame of Fate before the Castle Zvahl Keep zone line",
       "text": "You have 8 minutes to reach the Flame of Fate at G-8 on Map 2. It is under the last left-hand torch before the way out to Castle Zvahl Keep. Drop Invisible to examine it for the Festival Souvenir Kupon. Do not zone into Castle Zvahl Keep before examining the flame, or you must restart at the Shadowy Pillar.",
       "zone": 161,
@@ -180,6 +182,7 @@
           "completed": true
         }
       ],
+      "cutscene": "165:4",
       "head": "Examine the Throne Room door",
       "text": "Continue through the teleporters to reach Throne Room and examine the Throne Room door for a cutscene that completes the mission.",
       "zone": 165,

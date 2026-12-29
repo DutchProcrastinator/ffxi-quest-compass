@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Check the Signs of a Struggle", "note": "Ceizak Battlegrounds I-7/J-8, cutscene and Pristine hair ribbon",
      "done": [{"completed": true}],
+     "cutscene": "261:21",
      "zone": 261, "spot": "signs-of-a-struggle",
      "head": "Inspect the Signs of a Struggle", "text": "Go to Ceizak Battlegrounds and head southwest from the Frontier Station to the intersection at I-7/J-8. Follow the wall into the narrow path just before the Bight Uragnite; the target sits by a tree near some Twigtrip Lapinion. Click the Signs of a Struggle for a cutscene and the Pristine hair ribbon key item."}
   ]

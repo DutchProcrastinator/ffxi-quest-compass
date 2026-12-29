@@ -19,6 +19,7 @@
      "head": "Get two Twitherym Wings", "text": "You need two Twitherym Wings in your main inventory. With the Auction House: Materials, Clothcraft. Without it, Twitherym drop them: Ceizak Battlegrounds at G-10 is easiest to reach, Yahse Hunting Grounds at I-8 has Twitherym Infestation (level 100) past a Colonization Reive, and Outer Ra'Kaznar Map 1 at F/G-6 has Fluturini."},
     {"title": "Trade two Twitherym Wings to Saldinor", "note": "Rala Waterways, E-10. You get 500 EXP and 200 Bayld.",
      "done": [{"completed": true}],
+     "cutscene": "258:331",
      "zone": 258, "spot": "saldinor",
      "head": "Trade two Twitherym Wings to Saldinor", "text": "Return to Saldinor in Rala Waterways and trade exactly two Twitherym Wings to finish the quest. You receive 500 EXP (or Limit Points) and 200 Bayld. On your third completion of this quest, you also earn the title Ulbukan Stalwart."}
   ]

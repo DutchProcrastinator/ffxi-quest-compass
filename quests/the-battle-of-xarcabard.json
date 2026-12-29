@@ -17,6 +17,7 @@
      "head": "Go to Xarcabard [S]", "text": "A cutscene plays as soon as you enter Xarcabard [S] by any route. If you are already in the zone, leave and come back in."},
     {"title": "Examine Rally Point: Red", "note": "Xarcabard [S], F-8. Cutscene, mission ends.",
      "done": [{"completed": true}],
+     "cutscene": "137:18",
      "zone": 137, "spot": "rally-point-red",
      "head": "Examine Rally Point: Red at F-8", "text": "Head to F-8 in Xarcabard [S] and examine Rally Point: Red, next to the sparkling blank target spot. The cutscene finishes the mission."}
   ]

@@ -110,6 +110,7 @@
           "completed": true
         }
       ],
+      "cutscene": "122:71",
       "head": "Examine the Ensorcelled Door in Ro'Maeve",
       "text": "With all six fragments, check the Ensorcelled Door at B-10 for a cutscene that finishes the mission and uses up the fragments. If you use Windower, this cutscene will likely freeze; the mission still completes if you disconnect and log back in, or you can log in without Windower to watch it.",
       "zone": 122,

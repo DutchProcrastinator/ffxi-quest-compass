@@ -11,6 +11,7 @@
   "steps": [
     {"title": "Talk to Toppled Tree", "note": "Marjami Ravine, M-7, by the Frontier Station",
      "done": [{"active": true}],
+     "cutscene": "266:3",
      "zone": 266, "spot": "toppled-tree",
      "head": "Talk to Toppled Tree", "text": "Talk to Toppled Tree by the Frontier Station in Marjami Ravine to start the quest. You will need the \"Demolishing\" survival skill to pass the Colonization Reives later in this quest."},
     {"title": "Examine the Velkk Cache", "note": "Marjami Ravine, lower floor of K-10. You get Large strip of Velkk hide.",
@@ -23,6 +24,7 @@
      "head": "Return to Toppled Tree", "text": "Go back to Toppled Tree at the Frontier Station and talk to him to hand over the Large strip of Velkk hide."},
     {"title": "Examine the Scalable Area", "note": "Marjami Ravine, border of K-7 and K-8",
      "done": [{"completed": true}],
+     "cutscene": "266:7",
      "zone": 266, "spot": "scalable-area-2",
      "head": "Examine the Scalable Area", "text": "Head slightly west of Toppled Tree along the path to the border of K-7 and K-8. Examine the Scalable Area vine target for a cutscene that finishes the quest and gives you Pair of Velkk gloves, \"Climbing\", and 500 Bayld."}
   ]

@@ -24,6 +24,7 @@
      "head": "Examine the Sluice Gate to enter", "text": "Check the Sluice Gate at C-6 again and choose to go through into the area behind it."},
     {"title": "Win the battlefield", "note": "Antiquated Sluice Gate, C-6. Four enemies; keep Arciela alive.",
      "done": [{"completed": true}],
+     "cutscene": "258:353",
      "zone": 258, "spot": "antiquated-sluice-gate",
      "head": "Examine the Antiquated Sluice Gate to start the fight", "text": "Examine the Antiquated Sluice Gate to enter the battlefield against four enemies: The Keeper, Mistdagger, and two Briars. Trusts can be summoned, and at item level 119 with five Trusts the fight is straightforward; save The Keeper for last since he takes less damage. You fight alongside Arciela, who engages once you draw your weapon, and you lose if she dies. All four enemies run to random targets for weapon skills regardless of hate, and if you fail you must get another Waterway facility crank from the Storage Container at H-6."}
   ]

@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Go to the Airship Docks", "note": "Western Adoulin, H-4 (Waypoint 8). Cutscene on arrival.",
      "done": [{"completed": true}],
+     "cutscene": "256:130",
      "zone": 256, "spot": "airship-docks",
      "head": "Go to the Airship Docks in Western Adoulin", "text": "Head to the Airship Docks at H-4 in Western Adoulin, right by Waypoint 8. Stepping onto the docks starts a cutscene that finishes the mission."}
   ]

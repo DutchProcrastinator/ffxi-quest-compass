@@ -24,6 +24,7 @@
      "head": "Talk to Stout Weir in Rala Waterways", "text": "Talk to Stout Weir at (D-8) in Rala Waterways for a cutscene. You receive the key item Broken fuse."},
     {"title": "Report to Ploh Trishbahk", "note": "Eastern Adoulin (K-9), finishes the mission",
      "done": [{"completed": true}],
+     "cutscene": "257:1534",
      "zone": 257, "spot": "ploh-trishbahk",
      "head": "Talk to Ploh Trishbahk in Eastern Adoulin", "text": "Return to Castle Adoulin in Eastern Adoulin and talk to Ploh Trishbahk at (K-9) once you have checked all three spots in Rala Waterways. She takes the Broken fuse and finishes the mission."}
   ]

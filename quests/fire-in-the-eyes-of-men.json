@@ -48,6 +48,7 @@
           "completed": true
         }
       ],
+      "cutscene": "237:890",
       "head": "Talk to Cid again after a day",
       "text": "Wait for a new game day, then talk to Cid again.",
       "zone": 237,

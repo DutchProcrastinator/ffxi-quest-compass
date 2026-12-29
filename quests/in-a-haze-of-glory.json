@@ -28,6 +28,7 @@
           "key_item": 1051
         }
       ],
+      "cutscene": "164:31",
       "zone": 164,
       "spot": "diordinne",
       "head": "Talk to Diordinne",
@@ -54,6 +55,7 @@
           "completed": true
         }
       ],
+      "cutscene": "80:82",
       "zone": 80,
       "spot": "rholont",
       "head": "Speak to Rholont at night",

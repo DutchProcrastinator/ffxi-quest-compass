@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Examine Bulwark Gate", "note": "Sauromugue Champaign [S], E-6. Cutscene.",
      "done": [{"completed": true}],
+     "cutscene": "98:10",
      "zone": 98, "spot": "bulwark-gate",
      "head": "Examine the Bulwark Gate", "text": "Go to the Bulwark Gate at E-6 in Sauromugue Champaign [S] and examine it. A cutscene plays with the survivors of Operation Snowstorm, and that completes the mission."}
   ]

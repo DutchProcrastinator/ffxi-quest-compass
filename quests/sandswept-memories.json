@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Touch the Lion Springs door", "note": "Southern San d'Oria [S], K-6. Cutscene.",
      "done": [{"completed": true}],
+     "cutscene": "80:146",
      "zone": 80, "spot": "lion-springs",
      "head": "Touch the Lion Springs door", "text": "Go to the Lion Springs Tavern at K-6 in Southern San d'Oria [S] and touch the door for a cutscene. The cutscene finishes the mission."}
   ]

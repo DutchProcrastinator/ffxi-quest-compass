@@ -36,6 +36,7 @@
           "completed": true
         }
       ],
+      "cutscene": "243:65",
       "head": "Walk towards the Audience Chamber",
       "text": "Head for H-7 in the palace. A cutscene plays at the stairs.",
       "zone": 243

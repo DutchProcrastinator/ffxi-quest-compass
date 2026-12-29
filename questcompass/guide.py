@@ -1119,7 +1119,9 @@ class Guide:
             own = "" if out["quote"] else own
         out |= {"head": words["head"], "text": own}
         # Any of the step's cutscenes may be the one that plays, so the longest.
-        said = [self.dialog(*map(int, test["event"].split(":"))) for test in step.get("done", []) if "event" in test]
+        events_of = [test["event"] for test in step.get("done", []) if "event" in test]
+        events_of += [step["cutscene"]] if "cutscene" in step else []
+        said = [self.dialog(*map(int, event.split(":"))) for event in events_of]
         if count := max(filter(None, said), default=0):
             out["length"] = reading(count)
         # A step can name only its zone: once there, there is nowhere to point.

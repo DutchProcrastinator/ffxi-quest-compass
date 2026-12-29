@@ -16,6 +16,7 @@
      "head": "Check the Ergon Locus ???", "text": "Check the Ergon Locus ??? in southern I-8 of Yorcia Weald to get the key item Yorcia's tear. Enter I-8 from the west; a wall sometimes blocks the path and opens at 21:00. Stand on the Suspicious Place and face north-east to see the right Ergon Locus ???, not the ones in northern I-8. You can also harvest a Harvesting Point with a Sickle, though sickles can break and points despawn."},
     {"title": "Check Pellucid Afflusion in Yorcia Weald", "note": "Pellucid Afflusion, G-6. Cutscene, ends the mission.",
      "done": [{"completed": true}],
+     "cutscene": "263:2",
      "zone": 263, "spot": "pellucid-afflusion",
      "head": "Check the Pellucid Afflusion", "text": "Go to the pond at G-6 in Yorcia Weald and check the Pellucid Afflusion for a cutscene. A moving bush at the corner of G-5/6 and H-5/6 can block the way for five to ten minutes. After the cutscene you get the key item Rosulatia's pome and the title Queen's Confidante."}
   ]

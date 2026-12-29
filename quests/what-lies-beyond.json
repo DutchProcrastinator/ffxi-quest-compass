@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Examine the Oaken Door in Norg", "note": "Oaken Door at K-8. Cutscene.",
      "done": [{"completed": true}],
+     "cutscene": "252:278",
      "zone": 252, "spot": "oaken-door",
      "head": "Examine the Oaken Door in Norg", "text": "Go to Norg and examine the Oaken Door at K-8. If you have not started Rise of the Zilart yet, you will first see a cutscene for The New Frontier when you enter Norg. The cutscene at the Oaken Door finishes the mission."}
   ]

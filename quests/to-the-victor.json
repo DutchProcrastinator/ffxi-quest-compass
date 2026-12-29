@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Beat Teodor at Boom or Bust", "note": "Masad, G-10 in Western Adoulin. Win 3 rounds, or skip with Card Jailer Teodor.",
      "done": [{"completed": true}],
+     "cutscene": "256:153",
      "zone": 256, "spot": "masad",
      "head": "Talk to Masad and beat Teodor at Boom or Bust", "text": "Talk to Masad at the Mummers' Coalition in Western Adoulin to play Boom or Bust against Teodor. Win 3 rounds to finish the mission; each round you can shoot to get close to 11 without going over, stay, fold, or use one trick (peeking, swapping, or crooked cards). If you lose, talk to Masad again to retry. If you hold Rhapsody in Azure, you can buy the key item Card Jailer Teodor from a Curio Vendor Moogle for 1,000 gil and talk to Masad to win automatically."}
   ]

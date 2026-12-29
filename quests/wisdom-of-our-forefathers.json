@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Examine the Granite Door", "note": "Temple of Uggalepih, J-6. Cutscene.",
      "done": [{"completed": true}],
+     "cutscene": "159:94",
      "zone": 159, "spot": "granite-door",
      "head": "Examine the Granite Door", "text": "Examine the Granite Door at J-6 in the Temple of Uggalepih. Grav'iton has offered to guide you, and a cutscene begins when you check the door. The cutscene is the whole mission."}
   ]

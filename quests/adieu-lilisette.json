@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Examine Lion Springs door", "note": "Southern San d'Oria [S], K-6. Cutscene.",
      "done": [{"completed": true}],
+     "cutscene": "80:166",
      "zone": 80, "spot": "lion-springs",
      "head": "Examine the Lion Springs Tavern door", "text": "After finishing Darkness Descends and Bonds of Mythril, examine the door of the Lion Springs Tavern at K-6 in Southern San d'Oria [S]. Watch the cutscene to finish the mission and start By the Fading Light."}
   ]

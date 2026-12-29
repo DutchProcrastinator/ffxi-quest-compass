@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Examine the Marble Bridge door", "note": "Upper Jeuno, F-7. Cutscene.",
      "done": [{"completed": true}],
+     "cutscene": "244:10221",
      "zone": 244, "spot": "marble-bridge",
      "head": "Examine the Marble Bridge door in Upper Jeuno", "text": "Go to Upper Jeuno and examine Door:\"Marble Bridge\" at F-7 for a cutscene. You do not need to be eligible to enter the Marble Bridge to get the cutscene. The cutscene is the whole mission."}
   ]

@@ -28,6 +28,7 @@
      "head": "Examine the Monument", "text": "It is on top of Zegham Hill, so the way there is longer than it looks on the map. It starts a cutscene, but only after you have talked to Gentle Tiger."},
     {"title": "Examine the ??? in Grauberg", "note": "Grauberg [S], I-6",
      "done": [{"completed": true}],
+     "cutscene": "89:16",
      "zone": 89, "spot": "qm",
      "head": "Examine the ??? to finish", "text": "It is at I-6, the same spot as in Fires of Discontent. The cutscene finishes the quest. Keep one inventory slot free for the Icarus Wing."}
   ]

@@ -43,6 +43,7 @@
           "completed": true
         }
       ],
+      "cutscene": "26:113",
       "head": "Talk to Justinius",
       "text": "Leave the aqueducts and talk to Justinius at J-6 on the top floor, near Home Point #3. If the cutscene freezes, set your frame rate back to normal.",
       "zone": 26

@@ -11,7 +11,7 @@
   "finished": "Next is The Princess's Dilemma.",
   "steps": [
     {"title": "Talk to Levil", "note": "Levil, E-8, Pioneers' Coalition. Cutscene.",
-     "done": [{"completed": true}], "wait": {"day": "game", "after": "the-purgation"},
+     "done": [{"completed": true}], "cutscene": "256:131", "wait": {"day": "game", "after": "the-purgation"},
      "zone": 256, "spot": "levil",
      "head": "Talk to Levil", "text": "Wait until the next game day after finishing The Purgation. Then go to the Pioneers' Coalition in Western Adoulin (E-8) and talk to Levil for a cutscene. If nothing happens, the next game day has not started yet."}
   ]

@@ -30,6 +30,7 @@
      "head": "Examine the Sealed Entrance at F-11", "text": "Examine the Sealed Entrance at the south stone tower in West Sarutabaruta [S] to apply Zonpa-Zippa's All-Purpose Putty. You can visit the three towers in any order. Once all three doors are sealed, the putty is used up."},
     {"title": "Report to Miah Riyuh", "note": "Windurst Waters [S], H-9",
      "done": [{"completed": true}],
+     "cutscene": "94:106",
      "zone": 94, "spot": "miah-riyuh",
      "head": "Report to Miah Riyuh", "text": "Talk to Miah Riyuh after sealing all three towers to finish the quest and join Windurst. Keep one inventory slot free: if you had no Campaign allegiance yet, you also receive Sprinter's Shoes and the bronze ribbon of service, and with a full inventory the quest does not finish."}
   ]

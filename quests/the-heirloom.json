@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Approach the Castle Gate", "note": "Eastern Adoulin, K-9 (by Ploh Trishbahk). Cutscene.",
      "done": [{"completed": true}],
+     "cutscene": "257:1502",
      "zone": 257, "spot": "ploh-trishbahk",
      "head": "Approach the Castle Gate in Eastern Adoulin", "text": "Walk up to the Castle Gate by Ploh Trishbahk at K-9 in Eastern Adoulin. A cutscene starts as you approach and finishes the mission."}
   ]

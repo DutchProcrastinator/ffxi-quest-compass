@@ -16,6 +16,7 @@
      "head": "Examine the Reinforced Gateway", "text": "This first visit is only a cutscene; the battle starts the next time you examine the gate. Orcs of around level 80 are on the way."},
     {"title": "Defeat Galarhigg", "note": "The same gate, La Vaule [S], F-9. Up to 6 players, 30 minutes.",
      "done": [{"completed": true}],
+     "cutscene": "85:6",
      "zone": 85, "spot": "gateway",
      "head": "Examine the gate again and defeat Galarhigg", "text": "You have 30 minutes, with up to 6 players. Trusts are allowed, and you lose no experience if you fall. Galarhigg is a dragon that can paralyse, poison and petrify; Holy Water may help. It can also absorb fire, water or wind damage for a while, so change element if a spell heals it. After you win there is one more cutscene, and that one finishes the mission."}
   ]

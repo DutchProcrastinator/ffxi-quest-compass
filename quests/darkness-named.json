@@ -93,6 +93,7 @@
           "completed": true
         }
       ],
+      "cutscene": "244:75",
       "head": "Return to Monberaux",
       "text": "This completes the mission.",
       "zone": 244,

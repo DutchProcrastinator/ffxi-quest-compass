@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Check the Oaken Door in Norg", "note": "K-8. Cutscene finishes the mission.",
      "done": [{"completed": true}],
+     "cutscene": "252:286",
      "zone": 252, "spot": "oaken-door",
      "head": "Examine the Oaken Door in Norg", "text": "Return to Norg and check the Oaken Door at K-8 for a cutscene. If you are on Zilart Mission 3, you are sent to talk to Jakoh Wahcondalo in Kazham at J-9 first, then check the Oaken Door again. Progress in Rise of Zilart or Chains of Promathia can block this cutscene until you move that mission on."}
   ]

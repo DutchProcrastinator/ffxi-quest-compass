@@ -49,6 +49,7 @@
       "title": "Return to the ??? near the bridge",
       "note": "Vunkerl Inlet [S], H-6. Completes the quest for a Carbon Fish. Rod.",
       "done": [{"completed": true}],
+      "cutscene": "83:108",
       "zone": 83,
       "spot": "qm7",
       "head": "Return to the ??? near the bridge",

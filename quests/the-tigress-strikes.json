@@ -11,6 +11,7 @@
   "steps": [
     {"title": "Talk to Dhea Prandoleh", "note": "Windurst Waters [S], H-10. Starts the quest.",
      "done": [{"active": true}],
+     "cutscene": "94:133",
      "zone": 94, "spot": "dhea-prandoleh",
      "head": "Talk to Dhea Prandoleh", "text": "Talk to Dhea Prandoleh at H-10 in Windurst Waters [S] to start the quest. You must have finished The Tigress Stirs first. She sends you to speak with Rotih Moalghett in Fort Karugo-Narugo [S]."},
     {"title": "Talk to Rotih Moalghett", "note": "Fort Karugo-Narugo [S], I-8 on the Fivespires map. Cutscene.",
@@ -27,6 +28,7 @@
      "head": "Defeat War Lynx, then examine the ???", "text": "Examine the ??? at I-9 again to spawn War Lynx, a lynx notorious monster with about 7,000 HP. It can be slept, resists Thunder magic, and many of its TP moves can be avoided by facing away. After defeating it, examine the ??? once more for a cutscene."},
     {"title": "Return to Dhea Prandoleh", "note": "Windurst Waters [S], H-10. You get a Star Globe.",
      "done": [{"completed": true}],
+     "cutscene": "94:134",
      "zone": 94, "spot": "dhea-prandoleh",
      "head": "Return to Dhea Prandoleh", "text": "Go back to Dhea Prandoleh at H-10 in Windurst Waters [S] for a cutscene and your reward, a Star Globe. Leave a free inventory slot for it. Change zones afterward if you are continuing to the next Windurst quest."}
   ]

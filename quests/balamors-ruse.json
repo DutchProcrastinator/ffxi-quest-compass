@@ -34,6 +34,7 @@
           "completed": true
         }
       ],
+      "cutscene": "258:369",
       "head": "Examine the Augural Conveyor (B-6)",
       "text": "Go to the Augural Conveyor at (B-6), near the Western Adoulin Waterfront entrance at (F-5), and choose \"The Charlatan\" to enter the battle immediately with no opening cutscene. You fight Balamor and three Dullahan with Arciela helping you; you can summon Trusts, and the fight ends when Balamor drops to around 20% HP, or you lose if Arciela falls. Balamor's regular attacks are area of effect, he shares hate with his two Sycophants, and the Regicidal Dullahan stays on Arciela. Only the party leader loses the Consummate simulacrum on entry, so if you lose, only the leader needs to get another.",
       "zone": 258,

@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Talk to Kipligg", "note": "Kipligg, G-7. Ends the mission.",
      "done": [{"completed": true}],
+     "cutscene": "256:157",
      "zone": 256, "spot": "kipligg",
      "head": "Talk to Kipligg", "text": "Return to Western Adoulin and talk to Kipligg at the entrance to the Couriers' Coalition (G-7). This finishes the mission and starts Ministerial Whispers."}
   ]

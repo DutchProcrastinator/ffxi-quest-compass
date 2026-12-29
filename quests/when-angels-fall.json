@@ -47,6 +47,7 @@
           "key_item": 711
         }
       ],
+      "cutscene": "35:111",
       "head": "Get the two Brands",
       "text": "From the north side of the central area, pass the spinning Qn'zdei, which only see forward, and ride up. On that floor collect the Brand of Dawn to the north and the Brand of Twilight to the south.",
       "zone": 35
@@ -91,6 +92,7 @@
           "completed": true
         }
       ],
+      "cutscene": "33:165",
       "head": "Zone into Al'Taieu",
       "text": "Head south. A cutscene completes the mission.",
       "zone": 33

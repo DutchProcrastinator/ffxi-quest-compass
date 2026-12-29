@@ -65,6 +65,7 @@
           "completed": true
         }
       ],
+      "cutscene": "263:4",
       "head": "Enter the battle and defeat Ashrakk",
       "text": "Examine the Wavering Flux again to enter Yorcia Weald (U). Drawing your weapon starts the battle right away, regardless of your distance from the enemy. Fight Ashrakk with Morimar's help; if Morimar is defeated, you lose. Below 50% HP, Ashrakk summons a Hell-spawned Orthrus, which you can ignore if your damage is high enough. Bring Ashrakk below 10% HP to win and receive Ashrakk's blood sigil; if you lose, check the Aged Stump at H-8 in Leafallia to get the entry key item back.",
       "zone": 263,

@@ -23,6 +23,7 @@
       "title": "Clear the Everbloom Hollow maze",
       "note": "Enter from Regal Pawprints at G-9. 30-minute limit; cutscene and Umbra bug after clearing.",
       "done": [{"completed": true}],
+      "cutscene": "136:18",
       "zone": 136,
       "spot": "pawprints-g9",
       "head": "Enter Everbloom Hollow and reach the exit",

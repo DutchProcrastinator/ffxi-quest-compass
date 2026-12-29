@@ -40,6 +40,7 @@
      "head": "Enter the battlefield at the Mossy Stump", "text": "Examine the Mossy Stump at F-7 again to enter the battlefield in Everbloom Hollow against the Young Behemoth. Its melee attacks deal additional lightning damage, it counters elemental magic with Thunderbolt, and it favors Shock Wave. Winning returns you to Jugner Forest [S] for a cutscene."},
     {"title": "Report to Rongelouts N Distaud", "note": "Southern San d'Oria [S], I-9. You get a Behemoth Horn.",
      "done": [{"completed": true}],
+     "cutscene": "80:650",
      "zone": 80, "spot": "rongelouts-n-distaud",
      "head": "Talk to Rongelouts N Distaud", "text": "Return to Southern San d'Oria [S] and talk to Rongelouts N Distaud at I-9 to complete the quest. Keep a free inventory slot for your Behemoth Horn reward. Wait until the next Vana'diel day and change zones before starting the next San d'Oria quest."}
   ]

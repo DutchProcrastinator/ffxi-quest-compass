@@ -11,7 +11,7 @@
   "finished": "500 Experience Points. Next is Cries from the Deep.",
   "steps": [
     {"title": "Talk to Levil", "note": "Western Adoulin, E-8, Pioneers' Coalition. Cutscene.",
-     "done": [{"completed": true}], "wait": {"day": "game", "after": "the-lightsland"},
+     "done": [{"completed": true}], "cutscene": "256:177", "wait": {"day": "game", "after": "the-lightsland"},
      "zone": 256, "spot": "levil",
      "head": "Talk to Levil in Western Adoulin", "text": "Wait until the next game day after finishing The Lightsland. Then talk to Levil in the Pioneers' Coalition at E-8 in Western Adoulin for a cutscene. This completes the mission and starts Cries from the Deep."}
   ]

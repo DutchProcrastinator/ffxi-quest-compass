@@ -23,6 +23,7 @@
       "title": "Examine the Outcropping again",
       "note": "Outcropping, F-10. Closing cutscene.",
       "done": [{"completed": true}],
+      "cutscene": "212:14",
       "zone": 212,
       "spot": "outcropping",
       "head": "Examine the Outcropping for the closing cutscene",

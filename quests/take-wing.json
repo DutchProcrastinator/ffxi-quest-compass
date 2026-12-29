@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Go to Shararat Teahouse", "note": "Aht Urhgan Whitegate, J-12 to K-12. Cutscene on arrival.",
      "done": [{"completed": true}],
+     "cutscene": "50:168",
      "zone": 50, "spot": "shararat-teahouse",
      "head": "Go to Shararat Teahouse", "text": "Head to Shararat Teahouse at J-12 to K-12 in Aht Urhgan Whitegate. A cutscene starts automatically when you arrive and completes the mission."}
   ]

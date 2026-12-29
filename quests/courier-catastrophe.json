@@ -15,6 +15,7 @@
      "head": "Get the item Guilberien asked for", "text": "You need one of these: 5 Eft Skin, 4 Manticore Hair, 1 Buffalo Horn, 1 Manticore Leather or 1 Buffalo Leather; examine Port Storage at J-3 if you forgot which. You can buy it at the Auction House. Without it: Efts in Bibiki Bay drop the skin, manticores in the Altepa Deserts the hair, and Giant Buffalo (level 68 to 71) in Uleguerand Range the horn. The leathers are made with Leathercraft."},
     {"title": "Trade to Port Storage", "note": "Port Storage, J-3. Trade the requested item.",
      "done": [{"completed": true}],
+     "cutscene": "256:167",
      "zone": 256, "spot": "port-storage",
      "head": "Trade the material to Port Storage", "text": "Trade the requested item to the Port Storage door at J-3 in Western Adoulin for a cutscene that completes the mission."}
   ]

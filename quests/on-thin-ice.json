@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Talk to Raustigne", "note": "Southern San d'Oria [S], I-7. Cutscene.",
      "done": [{"completed": true}],
+     "cutscene": "80:147",
      "zone": 80, "spot": "raustigne",
      "head": "Talk to Raustigne in Southern San d'Oria [S]", "text": "Speak to Raustigne at I-7 in Southern San d'Oria [S] for a cutscene. That finishes the mission."}
   ]

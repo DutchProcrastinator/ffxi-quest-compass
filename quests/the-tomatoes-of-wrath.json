@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Talk to Ploh Trishbahk", "note": "Eastern Adoulin, K-9, cutscene with Arciela.",
      "done": [{"completed": true}],
+     "cutscene": "257:1533",
      "zone": 257, "spot": "ploh-trishbahk",
      "head": "Talk to Ploh Trishbahk at Castle Adoulin", "text": "Go to Eastern Adoulin (K-9) and talk to Ploh Trishbahk at the gates of Castle Adoulin. Watch the long cutscene with Arciela and the Order of Renaye. The mission ends when the cutscene finishes."}
   ]

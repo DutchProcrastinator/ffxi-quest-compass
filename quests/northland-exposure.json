@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Enter Beaucedine Glacier [S]", "note": "Any entrance or warp. Cutscene on arrival; gives Shadow bug.",
      "done": [{"completed": true}],
+     "cutscene": "136:13",
      "zone": 136, "spot": "batallia",
      "head": "Go to Beaucedine Glacier [S]", "text": "Zone into Beaucedine Glacier [S] for a cutscene that completes the mission and gives you the Shadow bug key item. You can use the Survival Guide, take the Campaign Arbiter warp from Bastok Markets [S], or walk in through the tunnel at E-4 in northwestern Batallia Downs [S]."}
   ]

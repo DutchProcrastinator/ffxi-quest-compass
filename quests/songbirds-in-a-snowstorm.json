@@ -211,6 +211,7 @@
           "completed": true
         }
       ],
+      "cutscene": "136:6",
       "zone": 136,
       "spot": "compressed-snow",
       "head": "Examine the Compressed Snow to finish",

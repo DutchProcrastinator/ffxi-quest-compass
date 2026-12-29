@@ -27,6 +27,7 @@
           "completed": true
         }
       ],
+      "cutscene": "257:1536",
       "head": "Talk to Ploh Trishbahk",
       "text": "Wait until the next Vana'diel day after An Emergency Convocation, then talk to Ploh Trishbahk at the Castle Adoulin gates in Eastern Adoulin (K-9) for a cutscene. You do not need to zone.",
       "zone": 257,

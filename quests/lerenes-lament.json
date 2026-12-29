@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Talk to Lerene", "note": "Outer Ra'Kaznar, N-7",
      "done": [{"active": true}],
+     "cutscene": "274:22",
      "zone": 274, "spot": "lerene",
      "head": "Talk to Lerene", "text": "Lerene is at N-7, near the entrance from Kamihr Drifts. Talk to her and agree to help to start the quest. She asks for two squares of Ancestral Cloth."},
     {"title": "Get two squares of Ancestral Cloth", "note": "Auction House, or from Shunned fomors in Outer Ra'Kaznar, K-8",
