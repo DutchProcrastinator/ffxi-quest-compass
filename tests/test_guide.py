@@ -854,6 +854,12 @@ class GuideTest(unittest.TestCase):
         guide_.by_id = {i: q | {"id": i} for i, q in made.items()}
         self.assertEqual(guide_.required(list(guide_.by_id.values())), {"a", "b", "c"})
         self.assertEqual(guide_.required([guide_.by_id["c"], guide_.by_id["side"]]), set())
+        abyssea = [q for q in self.guide.quests if self.guide.expansion(q) == "abyssea"]
+        needed = self.guide.required(abyssea)
+        self.assertEqual(len(needed), 27)           # 15 main quests, 9 zone quests and the 3 that open them
+        order = [q["id"] for q in abyssea if q["id"] in needed]
+        for quest in order:                         # each one after what it waits for
+            self.assertTrue(all(order.index(need) < order.index(quest) for need in self.guide.by_id[quest].get("requires", [])), quest)
 
     def test_expansions(self):
         """Each expansion has its own next quest and its own list; without a choice the whole story counts."""

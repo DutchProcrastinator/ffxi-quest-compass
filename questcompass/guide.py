@@ -526,10 +526,11 @@ class Guide:
         return out
 
     def required(self, story):
-        """Ids of what finishes these quests and missions' story: the missions, and every quest they wait for.
-        Missions whose end the game never shows are left out: they could never count. Empty where there are no missions."""
+        """Ids of what finishes these quests and missions' story: the missions, the quest marked "finale"
+        where a story is told in quests, and every quest they wait for. Missions whose end the game never shows are left
+        out: they could never count. Empty where there is neither."""
         ids = {q["id"] for q in story}
-        todo, out = [q for q in story if "mission" in q], set()
+        todo, out = [q for q in story if "mission" in q or q.get("finale")], set()
         while todo:
             quest = todo.pop()
             if quest["id"] not in out:

@@ -15,7 +15,7 @@ Instructions for any agent. Do one quest at a time, in this order. Read `AGENTS.
 When they differ, numbers come from LandSandBoat and what the player experiences from BG Wiki. Name each difference in your report.
 
 ## Stubs
-A file with `"stub": true` has one step and only BG Wiki's words. Replace it with a real one: keep `order`, `requires`, `current` and `completed`, write the steps as below and leave out `stub`. More steps than one need their lines in `LOCAL` (step 7).
+A file with `"stub": true` has one step and only BG Wiki's words. Replace it with a real one: keep `order`, `requires`, `current`, `completed` and `finale`, write the steps as below and leave out `stub`. More steps than one need their lines in `LOCAL` (step 7).
 
 ## Steps
 1. Find the script in `scripts/quests/crystalWar/`, `scripts/missions/wotg/` or `scripts/missions/rov/` and read all of it: each `section` is a stage. A script can say that a part is "not implemented": rely on the wiki there.

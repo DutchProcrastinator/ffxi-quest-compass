@@ -74,6 +74,7 @@ Only when nothing is left above: no open steps, tests in the game included, and 
 - [2026-12-28] The other 36 Rhapsodies missions and Seekers of Adoulin (missions and quests) as stubs: one step with BG Wiki's words, a place where one is known. Looked at in demo mode at 420 and 1400 pixels. Not checked in the game.
 - [2026-12-28] More places for those stubs: 158 with a spot, 52 with only a zone, 28 without. Zone-only steps tested, not looked at in the window. Not checked in the game.
 - [2026-12-28] Teleport steps show the command of the Superwarp add-on when the player has it. All commands checked against Superwarp's own name matching; not used in the game.
+- [2026-12-29] Abyssea has a required line: the 15 main storyline quests, the 9 zone quests and the 3 that open them, so its counter reads done/required/total. Tested; not looked at in the window or checked in the game.
 - [2026-12-27] "Wait ahead" names another quest only if it is the next one still to do, no longer one a few quests on. Tested with made-up progress, not in the game.
 - [2026-12-27] Vana'diel's time is shown in the persistent sidebar, including when the game is not running. The same clock calculation is used by game-day waits; it uses the computer's clock and has not been compared with the game's clock.
 - [2026-12-27] Maps of visited zones are saved compressed, and shown when the game's folder is not there. Tested in a hidden window with the real map files, not while playing.

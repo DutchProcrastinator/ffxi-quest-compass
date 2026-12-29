@@ -14,7 +14,19 @@
     "bit": 181
   },
   "requires": [
-    "a-sea-dogs-summons"
+    "a-sea-dogs-summons",
+    "the-forbidden-frontier",
+    "to-paste-a-peiste",
+    "a-goldstruck-gigas",
+    "megadrile-menace",
+    "scars-of-abyssea",
+    "a-fluttery-fiend",
+    "a-delectable-demon",
+    "the-beast-of-bastore",
+    "heroes-of-abyssea",
+    "a-beaked-blusterer",
+    "a-man-eating-mite",
+    "an-ulcerous-uragnite"
   ],
   "finished": "Quest complete.",
   "steps": [

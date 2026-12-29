@@ -342,7 +342,7 @@ function drawBar(v) {
     $("barmoonshort").textContent = `${short}${short.startsWith("Moon") ? "" : " "}${t.percent}%`;
     $("bartime").setAttribute("aria-label", `Vana'diel time ${v.clock}, ${t.day}, ${t.moon} ${t.percent}%. Show what is coming`);
     for (const name of ["job", "gil", "exp", "bag"]) $(`bar${name}`).textContent = v.stats[name];
-    // Done of what finishes the story, then everything. Without missions there is nothing required.
+    // Done of what finishes the story, then everything. Without missions or a finale there is nothing required.
     const counts = story && (story.required ? [story.met, story.required, story.total] : [story.done, story.total]);
     $("barstory").textContent = story ? `${story.short}: ${counts.join("/")}` : "";
     $("barstory").title = !story ? "" : story.required

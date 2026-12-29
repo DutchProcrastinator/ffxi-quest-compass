@@ -2,6 +2,7 @@
   "name": "A Moonlight Requite",
   "label": "Abyssea quest",
   "order": 5188,
+  "finale": true,
   "about": "Abyssea quest.",
   "checked": false,
   "stub": true,
