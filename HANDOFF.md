@@ -13,7 +13,7 @@ Written 2026-12-29. How things work and what was found out: `docs/notes.md` (loo
 
 ## Current State
 - 167 tests pass. Everything is committed and pushed.
-- Installed copy is at `32c2cdc` (View map marks each step's square); the owner still has to restart the app. Add-on 0.13 needs `//lua reload questcompass`.
+- Installed copy is at `49e4199` (warp cooldown); the owner still has to restart the app. Add-on 0.13 needs `//lua reload questcompass`.
 - Not seen in the app's own window: the Upgrades and Guides pages, the sidebar check marks. The new-day notification fix is not seen with a real wait.
 - Windower pull request open: https://github.com/Windower/Lua/pull/2626 (add-on 0.12, see `docs/windower-submission.md`; local branch in `~/Documents/Projects/windower-lua`).
 - `agy` queue (small-scripts container, `/root/quest-compass-agy`): all finished jobs collected. 812 stubs left, 68 of them Abyssea side quests. Start a run only after the owner approves; `git pull` in its `repo/` first (it was at `d7d8070`). Abyssea side quests: `systemd-run --unit=qc-agy-abyssea --collect /usr/bin/python3 /root/quest-compass-agy/tools/run_side.py abyssea-side` (log `abyssea-side.log`). Everything else: unit `qc-agy-chain`, `tools/chain.py`.
