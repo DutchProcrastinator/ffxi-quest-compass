@@ -942,6 +942,9 @@ class GuideTest(unittest.TestCase):
         self.assertTrue(self.guide.completed(last, {"quests": logs(urhgan=47)}))
         toau = next(e for e in self.guide.expansions(last, {"quests": logs(urhgan=47)}) if e["id"] == "toau")
         self.assertEqual(toau["met"], toau["required"])
+        self.assertTrue(toau["finished"])       # quests are left, but the story is over
+        toau = next(e for e in self.guide.expansions(last, {"quests": logs(urhgan=46)}) if e["id"] == "toau")
+        self.assertFalse(toau["finished"])
 
     def test_any_order(self):
         """A step that can be done in any order doesn't tick off the ones before it."""

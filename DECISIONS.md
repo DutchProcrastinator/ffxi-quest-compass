@@ -104,3 +104,4 @@
 - [2026-12-28] The Windows version is tried in the build on a Windows machine with a made-up game (`tools/check_windows.py`) — the owner can't run Windows.
 - [2026-12-29] The sidebar shows the expansions' title banners, read from the player's game: always in the wide one, on a card at hover or keyboard focus in the slim bar — chosen by the owner: item icons didn't say which expansion they stood for, and banners in the slim bar would take too much room in a docked window.
 - [2026-12-29] In the wide sidebar a banner unfolds under the name only while pointed at or focused from the keyboard, instead of always showing — the owner meant it that way.
+- [2026-12-29] An expansion whose story is finished gets a green check mark in the sidebar, but its bar stays red and keeps its count until everything is done — asked by the owner: there are still optional quests.

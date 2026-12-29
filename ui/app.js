@@ -398,7 +398,7 @@ function drawSide() {
       const button = make("button"), art = make("img");
       const bar = make("span", undefined, "gauge"), far = make("span", undefined, "far"), full = e.done === e.total;
       button.dataset.key = `game ${e.id}`;
-      button.setAttribute("aria-label", `${e.name}, ${e.done} of ${e.total} done`);
+      button.setAttribute("aria-label", `${e.name}, ${e.finished ? "story finished, " : ""}${e.done} of ${e.total} done`);
       if (e.on) button.setAttribute("aria-current", "true");
       // The banner from the player's game, unfolded under the one pointed at; without one the name stays.
       art.alt = "";
@@ -407,6 +407,8 @@ function drawSide() {
       bar.append(make("i"));
       bar.firstChild.style.width = `${100 * e.done / e.total}%`;
       far.append(bar, make("small", full ? "✓" : `${e.done}/${e.total}`));
+      // The story is over, but there is more to do: a check mark, and the bar stays as it was.
+      if (e.finished && !full) far.append(make("small", "✓", "over"));
       far.classList.toggle("full", full);
       button.append(make("b", e.name), far, art);
       // The one you are in: only back from a tool's page, so your chosen quest stays.

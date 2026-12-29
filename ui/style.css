@@ -191,6 +191,6 @@ main:has(#travel:not([hidden])){grid-template:"quest todo todo" auto "quest map 
 #games button:hover img,#games button:focus-visible img{max-height:34px;margin-top:6px}
 .far{display:flex;align-items:center;gap:8px;margin-top:2px}.far small{color:var(--mute);font-size:12.5px;font-variant-numeric:tabular-nums}
 .gauge{flex:1;height:3px;background:var(--line)}.gauge i{display:block;height:100%;background:var(--go)}
-.full .gauge i{background:var(--ok)}.full small{color:var(--ok)}
+.full .gauge i{background:var(--ok)}.full small,.far .over{color:var(--ok)}
 #tabs{margin-block:12px}#tabs [aria-current]{border-color:var(--go);box-shadow:inset 0 -3px var(--go)}
 @media(prefers-reduced-motion:reduce){.ping{animation:none;r:12px;opacity:.7}#me,#games img{transition:none}}

@@ -48,6 +48,7 @@ Only when nothing is left above: no open steps, tests in the game included, and 
   - AI-written code (checked 2026-12-27): no written rule found for or against it in their wiki page, repository or recent pull requests; their Discord was not checked. Byrth, who can merge there, merged fixes found with Gemini (Windower/Lua#2600); reviewers do question unproven claims ("did you use AI?", #2526). So say in the pull request that AI wrote it, test in the game first, and keep it small. Ask on their Discord before preparing it.
 
 ## Recently Completed
+- [2026-12-29] A green check mark in the sidebar for each expansion whose story is finished; the bar keeps counting the optional quests (asked by the owner, was step 42). Looked at in a browser with the owner's progress, not in the app's own window.
 - [2026-12-29] A tidier window (asked by the owner): one expansion button, one character icon with tabs, a shorter quest column and bottom bar. Looked at in demo mode in a browser at 420 and 1280 pixels, not in the app's own window.
 - [2026-12-29] Any nation's mission 9-2 counts as finishing Final Fantasy XI (asked by the owner). Checked with the owner's progress outside the window; not looked at in the app.
 - [2026-12-29] Expansion banners from the game in the sidebar, on a hover card in the slim bar (asked by the owner). Looked at in demo mode in a browser at 800 and 1500 pixels, not in the app's own window.

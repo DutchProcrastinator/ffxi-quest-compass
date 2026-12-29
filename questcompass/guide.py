@@ -531,10 +531,11 @@ class Guide:
             if story:
                 done = {q["id"] for q in story if self.completed(q, progress)}
                 required = self.required(story)
-                finished = name == "original" and self.finished(progress)     # not every mission is needed for it
+                over = name == "original" and self.finished(progress)     # not every mission is needed for it
+                met = len(required) if over else len(done & required)
                 out.append({"id": name, "name": title, "short": short, "on": self.expansion(quest) == name,
-                            "done": len(done), "total": len(story), "required": len(required), "met": len(required) if finished else len(done & required),
-                            "finished": finished})
+                            "done": len(done), "total": len(story), "required": len(required), "met": met,
+                            "finished": over or 0 < met == len(required)})
         return out
 
     def required(self, story):
