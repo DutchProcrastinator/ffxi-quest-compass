@@ -1,15 +1,12 @@
 # Submitting the add-on to Windower
 
-Prepared, not sent. The branch `questcompass` in `~/Documents/Projects/windower-lua` (a clone of Windower/Lua, base
-`dev`) holds `addons/questcompass/` and its entry in `addons/addons.xml`.
+Sent on 2026-12-29: https://github.com/Windower/Lua/pull/2626, waiting for Windower's answer. It comes from the branch `questcompass` in
+`~/Documents/Projects/windower-lua` (clone of Windower/Lua, base `dev`, remote `fork`), with `addons/questcompass/` and
+its entry in `addons/addons.xml`.
 
-## Send it
-1. Check the copy still matches: `diff -r addon/questcompass ~/Documents/Projects/windower-lua/addons/questcompass`
-2. In that folder: `gh repo fork --remote` (makes a public fork), then `git push -u fork questcompass`.
-3. `gh pr create --repo Windower/Lua --base dev`, with the title and text below.
-
-After it is accepted: say in `README.md` that the launcher's Addons tab has it, and send every later add-on change to
-Windower too.
+Changes Windower asks for: make them in `addon/questcompass/` here, raise the version, copy the folder to that branch,
+commit and `git push fork questcompass`. After it is accepted: say in `README.md` that the launcher's Addons tab has it,
+and send every later add-on change to Windower too.
 
 ## Title
 [questcompass] new addon
