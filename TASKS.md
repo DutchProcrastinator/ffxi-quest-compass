@@ -16,7 +16,7 @@
 - Check the fastest missing teleports route in-game (the owner): menu, Fastest missing teleports route, Start. Is the list what you miss, does it go on to the next stop after claiming (else press "I have it"), and is the order sensible? Say which stops you couldn't get into.
 20. Check Rhapsodies in-game (the owner): choose your current Rhapsodies mission under Show. Is it the one the game says, and does the app move on to the next one when it is finished? Does the way to Escha and Reisenjima go through the portals?
 
-- Look at the sidebar (the owner): are the expansions and the two icons where you want them, and is the slim bar worth its 56 pixels in a narrow, docked window? Do the banners, unfolding in the wide sidebar and on the card in the slim bar, look right in the app's window?
+- Look at the tidier window (the owner): in the app's own window, are the expansion list and its banners, the character tabs and the shorter bar as you want them?
 
 - Check the saved maps (the owner): play in a few zones, close the game and disconnect its drive, then start the app. Do you see the last zone's map and the saved-maps notice?
 23. Also say on which page of the teleporter's menu the option is, for example: The Gustaberg Front is on page 2 (asked by the owner). The route now names only the region and the stop.
@@ -47,6 +47,7 @@ Only when nothing is left above: no open steps, tests in the game included, and 
   - AI-written code (checked 2026-12-27): no written rule found for or against it in their wiki page, repository or recent pull requests; their Discord was not checked. Byrth, who can merge there, merged fixes found with Gemini (Windower/Lua#2600); reviewers do question unproven claims ("did you use AI?", #2526). So say in the pull request that AI wrote it, test in the game first, and keep it small. Ask on their Discord before preparing it.
 
 ## Recently Completed
+- [2026-12-29] A tidier window (asked by the owner): one expansion button, one character icon with tabs, a shorter quest column and bottom bar. Looked at in demo mode in a browser at 420 and 1280 pixels, not in the app's own window.
 - [2026-12-29] Expansion banners from the game in the sidebar, on a hover card in the slim bar (asked by the owner). Looked at in demo mode in a browser at 800 and 1500 pixels, not in the app's own window.
 - [2026-12-28] A Windows version (asked by the owner, was step 21). The build starts the package on a Windows machine with a made-up game. Never run beside the game.
 - [2026-12-28] Routes to Leafallia and Outer Ra'Kaznar through the Blockaded Path and Liseran Door, and why there is no way while they are closed (asked by the owner). Tested with made-up progress, not in the game.

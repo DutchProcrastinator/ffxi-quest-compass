@@ -6,20 +6,17 @@
 <div id="shell">
 <nav id="side" aria-label="Expansions and tools">
 <div id="top">
-<button id="gofind" title="Search (Ctrl+F)" aria-label="Search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="long">Search</span></button>
-<button id="clock" title="Vana'diel time, day and moon" aria-haspopup="dialog"><span class="long">Vana'diel</span><time id="clocktime"></time></button>
-<div id="games"></div>
+<button id="gofind" title="Search (Ctrl+F)" aria-label="Search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+<button id="goexpansion" aria-haspopup="true" aria-controls="games"></button>
 </div>
 <div id="apps">
 <button id="gotour" title="Fastest missing teleports route" aria-label="Fastest missing teleports route"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><path d="M8.5 18.5H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5" transform="translate(0 .5)"/></svg></button>
 <button id="goports" title="My teleporters" aria-label="My teleporters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 17.5 9 12 21.5 6.5 9ZM6.5 9h11M12 2.5 10 9l2 12.5L14 9Z"/></svg></button>
 <button id="goprofile" title="Character" aria-label="Character"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21c0-4.4 3.4-7 7.5-7s7.5 2.6 7.5 7"/></svg></button>
-<button id="goinventory" title="Inventories" aria-label="Inventories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5h14l-1 11.5H6ZM8.5 9.5V7a3.5 3.5 0 0 1 7 0v2.5M9.5 14h5"/></svg></button>
-<button id="goequipment" title="Equipment" aria-label="Equipment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2.5 1.6 5 2.3 7.5 2.3 0 8-2.5 13-7.5 15.7C7 18.3 4.5 13.3 4.5 5.3 7 5.3 9.5 4.6 12 3Z"/></svg></button>
-<button id="gocurrencies" title="Currencies" aria-label="Currencies"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v8c0 1.7 2.7 3 6 3 .7 0 1.4-.1 2-.2M3 11c0 1.7 2.7 3 6 3 .7 0 1.4-.1 2-.2M15 7v3"/><ellipse cx="17" cy="13" rx="4.5" ry="2.5"/><path d="M12.5 13v5c0 1.4 2 2.5 4.5 2.5s4.5-1.1 4.5-2.5v-5"/></svg></button>
 <button id="gosettings" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2.5h3.4l.5 2.7 1.7.7 2.3-1.5 2.4 2.4-1.5 2.3.7 1.7 2.7.5v3.4l-2.7.5-.7 1.7 1.5 2.3-2.4 2.4-2.3-1.5-1.7.7-.5 2.7h-3.4l-.5-2.7-1.7-.7-2.3 1.5-2.4-2.4 1.5-2.3-.7-1.7-2.7-.5v-3.4l2.7-.5.7-1.7-1.5-2.3 2.4-2.4 2.3 1.5 1.7-.7Z"/><circle cx="12" cy="12" r="3.2"/></svg></button>
 </div>
 </nav>
+<nav id="tabs" class="row" aria-label="Your character" hidden><button data-page="profile">Character</button><button data-page="inventory">Inventories</button><button data-page="equipment">Equipment</button><button data-page="currencies">Currencies</button></nav>
 <main>
 <section id="todo"><p id="finished" role="status" hidden></p><div id="reading" hidden><span></span><div class="row"><button id="resume">Continue from here</button><button id="readback">Back</button></div></div><div id="trip" hidden><div id="tripname"></div><div class="row"><button id="triphave">I have it</button><button id="tripskip">Skip</button><button id="triplist">All stops</button><button id="tripback"></button></div></div><h1 id="head"></h1><div id="wait" hidden><b></b><span></span></div><p id="text"></p><figure id="quote" hidden></figure><p id="noquote" hidden>No BG Wiki text for this step. This is Quest Compass's own.</p><p id="bring"></p><div id="claims" role="status" hidden></div></section>
 <section id="map">
@@ -38,8 +35,8 @@
 <div id="tools"><button id="fit">Zoom to route</button><select id="floor" aria-label="Map of this zone" hidden></select></div>
 </section>
 <section id="travel" hidden></section>
-<section id="quest"><label class="field">Show<select id="pick"></select></label><p id="legend"></p><h2 id="name"></h2><p id="about"></p><p id="needs" hidden></p><p id="ahead" hidden></p><ol id="steps"></ol>
-<div class="row"><button id="undo">Undo tick</button><button id="tick">Tick this step</button></div></section>
+<section id="quest"><label class="field">Show<select id="pick"></select></label><h2 id="name"></h2><p id="needs" hidden></p><ol id="steps"></ol>
+<div class="row"><button id="undo">Undo tick</button><button id="tick">Tick this step</button></div><p id="ahead" hidden></p><p id="about"></p></section>
 </main>
 <section id="ports" class="page" hidden aria-labelledby="portshead">
 <div class="bar"><button id="portsback">Back</button><h1 id="portshead">My teleporters</h1></div>
@@ -67,6 +64,7 @@
 </section>
 <section id="profile" class="page" hidden aria-labelledby="profilehead">
 <div class="bar"><button id="profileback">Back</button><h1 id="profilehead">Character</h1></div>
+<div id="profilestats"></div>
 <div id="profilebody"></div>
 </section>
 <section id="inventory" class="page" hidden aria-labelledby="inventoryhead">
@@ -88,8 +86,7 @@
 </section>
 </div>
 <footer id="bar" aria-label="Time and character">
-<div><button id="bartime" title="Vana'diel time, day and moon" aria-haspopup="dialog"><time id="barclock"></time><span id="barday" class="day"></span><span id="barmoon"></span><span id="barmoonshort"></span></button><span id="barjob" title="Main and support job"></span></div>
-<div><span id="bargil"></span><span id="barstory"></span><span id="barexp"></span><span id="barbag" title="Inventory slots used"></span></div>
+<button id="bartime" title="Vana'diel time, day and moon" aria-haspopup="dialog"><time id="barclock"></time><span id="barday" class="day"></span><span id="barmoon"></span><span id="barmoonshort"></span></button><span id="barjob" title="Main and support job"></span><span id="barbag" title="Inventory slots used"></span>
 </footer>
 <dialog id="find" aria-label="Search">
 <input id="findtext" type="text" role="combobox" aria-label="Zone, monster, NPC or quest" aria-expanded="false" aria-controls="findrows" aria-autocomplete="list" placeholder="Zone, monster, NPC or quest" autocomplete="off" spellcheck="false">
@@ -113,5 +110,5 @@
 </dialog>
 <div id="menu" popover aria-label="What to do with this link"></div>
 <div id="tip" popover="manual" role="tooltip"></div>
-<div id="card" popover="manual" aria-hidden="true"></div>
+<div id="games" popover aria-label="Expansions"></div>
 <script src="app.js"></script></body></html>

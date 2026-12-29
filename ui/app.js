@@ -241,10 +241,7 @@ function write(id, text) {
 const WAITS = {game: ["⏳", "= you have to wait for a new game day"], earth: ["📅", "= you have to wait for a new real day (midnight in Japan)"]};
 
 function drawText(v) {
-  part("clock", v.clock, () => {
-    $("clocktime").textContent = $("timesclock").textContent = v.clock;
-    $("clock").setAttribute("aria-label", `Vana'diel time ${v.clock}. Show the day and moon`);
-  });
+  part("clock", v.clock, () => { $("timesclock").textContent = v.clock; });
   drawTimes(v.timers);
   drawBar(v);
   write("head", v.head);
@@ -282,11 +279,11 @@ function drawText(v) {
     ...v.needs.flatMap((name, i) => [i ? ", " : "", Object.hasOwn(quests, name) ? anchor(name, quests[name].url, name, true) : name]), "."));
   $("ahead").hidden = !v.ahead;
   write("ahead", v.ahead);
-  $("legend").textContent = Object.entries(WAITS).filter(([day]) => v.list.some(q => q.wait === day && !q.done)).map(([, w]) => `${w[0]} ${w[1]}`).join(". ");
   part("pick", [v.list, v.picked, v.id], () => {
     $("pick").replaceChildren(...[{id: "", name: "Next in the story"}, ...v.list].map(q => {
       const option = make("option", (q.done ? "✓ " : q.wait ? `${WAITS[q.wait][0]} ` : "") + q.name);
       option.value = q.id;
+      if (q.wait && !q.done) option.title = WAITS[q.wait][1].slice(2);
       return option;
     }));
     $("pick").value = v.picked ? v.id : "";
@@ -301,6 +298,8 @@ function drawText(v) {
     $("readback").textContent = v.current < v.steps.length ? `Back to step ${v.current + 1}` : "Back to the end";
   }
   $("steps").hidden = !!v.bare;
+  // The step's own words stand above the map, so the list doesn't say them again; a route of your own takes their place.
+  $("steps").classList.toggle("elsewhere", !!(v.destination || v.tour && !v.tour.aside));
   part("steps", v.steps, () => {
   const focused = document.activeElement?.dataset?.key;
   $("steps").replaceChildren(...v.steps.map((s, i) => {
@@ -317,7 +316,12 @@ function drawText(v) {
     };
     if (s.state === "now") row.setAttribute("aria-current", "step");
     note.append(...linked(s.note));
-    words.append(s.wait && s.state !== "done" ? `${WAITS[s.wait][0]} ` : "", ...linked(s.title), note);
+    if (s.wait && s.state !== "done") {
+      const mark = make("span", `${WAITS[s.wait][0]} `);
+      mark.title = WAITS[s.wait][1].slice(2);
+      words.append(mark);
+    }
+    words.append(...linked(s.title), note);
     row.append(number, words);
     return row;
   }));
@@ -329,10 +333,10 @@ function drawText(v) {
   markQuests(v.progressed);
 }
 
-// The bar at the bottom: time and character. What isn't known yet takes no room.
+// The bar at the bottom: what matters while you play. What isn't known yet takes no room. The rest is on the Character page.
 function drawBar(v) {
-  const t = v.timers, story = v.expansions.find(e => e.on);
-  part("bar", [v.clock, t.day, t.moon, t.percent, v.stats, story], () => {
+  const t = v.timers;
+  part("bar", [v.clock, t.day, t.moon, t.percent, v.stats.job, v.stats.bag], () => {
     $("barclock").textContent = v.clock;
     $("barday").textContent = t.day;
     $("barday").dataset.element = t.element;
@@ -341,13 +345,14 @@ function drawBar(v) {
     const short = /^(Full|New)/.exec(t.moon)?.[1] ?? (/^(Waxing|First)/.test(t.moon) ? "Moon ↑" : "Moon ↓");
     $("barmoonshort").textContent = `${short}${short.startsWith("Moon") ? "" : " "}${t.percent}%`;
     $("bartime").setAttribute("aria-label", `Vana'diel time ${v.clock}, ${t.day}, ${t.moon} ${t.percent}%. Show what is coming`);
-    for (const name of ["job", "gil", "exp", "bag"]) $(`bar${name}`).textContent = v.stats[name];
+    for (const name of ["job", "bag"]) $(`bar${name}`).textContent = v.stats[name];
+  });
+  const story = v.expansions.find(e => e.on);
+  part("stats", [v.stats.gil, v.stats.exp, story], () => {
+    const rows = [["Gil", v.stats.gil], ["Experience", v.stats.exp]].filter(([, value]) => value);
     // Done of what finishes the story, then everything. Without missions or a finale there is nothing required.
-    const counts = story && (story.required ? [story.met, story.required, story.total] : [story.done, story.total]);
-    $("barstory").textContent = story ? `${story.short}: ${counts.join("/")}` : "";
-    $("barstory").title = !story ? "" : story.required
-      ? `${story.name}: ${story.met} of the ${story.required} needed to finish it are done. ${story.done} of all ${story.total} are done.`
-      : `${story.name}: ${story.done} of ${story.total} done`;
+    if (story) rows.push([story.name, story.required ? `${story.met} of ${story.required} needed to finish, ${story.done} of ${story.total} in all` : `${story.done} of ${story.total} done`]);
+    $("profilestats").replaceChildren(...rows.length ? [sheet("Progress", rows)] : []);
   });
 }
 
@@ -374,32 +379,27 @@ function drawTimes(t) {
   });
 }
 
-// An expansion's banner, name and progress, right of its button in the slim bar.
-const wide = matchMedia("(min-width:1400px)");
-function showCard(button) {
-  if (wide.matches) return;
-  const card = $("card"), words = button.querySelector(".long").cloneNode(true);
-  words.querySelector("img")?.addEventListener("error", event => event.target.remove());
-  card.replaceChildren(...words.childNodes);
-  card.showPopover();
-  const at = button.getBoundingClientRect(), box = card.getBoundingClientRect();
-  card.style.left = `${at.right + 10}px`;
-  card.style.top = `${Math.max(8, Math.min(at.top + (at.height - box.height) / 2, innerHeight - box.height - 8))}px`;
-}
-// The sidebar: the expansions, and which of them or of the tools below is open.
+// The sidebar: which expansion or which of the tools is open. The expansions are a list beside their button.
 let page = "";
 const PAGES = ["ports", "tour", "currencies", "settings", "profile", "inventory", "equipment"];
+// One icon in the sidebar, with tabs between them.
+const CHARACTER = ["profile", "inventory", "equipment", "currencies"];
 function drawSide() {
   part("games", [view?.expansions, page], () => {
-    $("card").hidePopover();
     const focused = document.activeElement?.dataset?.key;
+    const on = view?.expansions.find(e => e.on), now = $("goexpansion");
+    now.textContent = on?.short ?? "All";
+    now.title = on ? on.name : "Expansions";
+    now.setAttribute("aria-label", on ? `${on.name}, ${on.done} of ${on.total} done. Choose an expansion` : "Choose an expansion");
+    if (page) now.removeAttribute("aria-current");
+    else now.setAttribute("aria-current", "page");
     $("games").replaceChildren(...(view?.expansions ?? []).map(e => {
-      const button = make("button"), words = make("span", undefined, "long"), art = make("img");
+      const button = make("button"), art = make("img");
       const bar = make("span", undefined, "gauge"), far = make("span", undefined, "far"), full = e.done === e.total;
       button.dataset.key = `game ${e.id}`;
       button.setAttribute("aria-label", `${e.name}, ${e.done} of ${e.total} done`);
-      if (e.on && !page) button.setAttribute("aria-current", "page");
-      // The banner from the player's game; without one the name stays.
+      if (e.on) button.setAttribute("aria-current", "true");
+      // The banner from the player's game, unfolded under the one pointed at; without one the name stays.
       art.alt = "";
       art.onerror = () => art.remove();
       art.src = `banner/${e.id}.png`;
@@ -407,21 +407,16 @@ function drawSide() {
       bar.firstChild.style.width = `${100 * e.done / e.total}%`;
       far.append(bar, make("small", full ? "✓" : `${e.done}/${e.total}`));
       far.classList.toggle("full", full);
-      words.append(make("b", e.name), far, art);
-      button.append(make("span", e.short, "short"), words);
-      // The wide sidebar unfolds it in the button. The slim bar has no room: a card beside it.
-      button.onmouseenter = () => showCard(button);
-      button.onfocus = () => { if (button.matches(":focus-visible")) showCard(button); };
-      button.onmouseleave = button.onblur = () => $("card").hidePopover();
+      button.append(make("b", e.name), far, art);
       // The one you are in: only back from a tool's page, so your chosen quest stays.
-      button.onclick = () => { if (!e.on) send({expansion: e.id}); if (page) send({page: ""}); document.querySelector("main").scrollTop = 0; };
+      button.onclick = () => { $("games").hidePopover(); if (!e.on) send({expansion: e.id}); if (page) send({page: ""}); document.querySelector("main").scrollTop = 0; };
       return button;
     }));
     if (focused) $("games").querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus();
   });
-  for (const name of PAGES) {
-    if (page === name) $(`go${name}`).setAttribute("aria-current", "page");
-    else $(`go${name}`).removeAttribute("aria-current");
+  for (const [id, pages] of [["goports", ["ports"]], ["gotour", ["tour"]], ["gosettings", ["settings"]], ["goprofile", CHARACTER]]) {
+    if (pages.includes(page)) $(id).setAttribute("aria-current", "page");
+    else $(id).removeAttribute("aria-current");
   }
 }
 
@@ -493,12 +488,6 @@ function drawTravel(v) {
     $("tip").hidePopover();
     const nodes = [make("h3", `${allRoutes ? "Ways" : "Way"} to ${t.to}`)];
     if (!t.options.length) nodes.push(make("p", "No route known from here yet."));
-    if (t.warp) {
-      const warp = make("div", undefined, "ask"), set = make("button", "Set it");
-      set.onclick = () => { send({page: "ports"}); };
-      warp.append(make("span", t.warp), set);
-      nodes.push(warp);
-    }
     t.options.forEach((o, i) => {
       const chosen = i === t.chosen;
       if (!chosen && !allRoutes) return;
@@ -533,6 +522,12 @@ function drawTravel(v) {
         nodes.push(ask);
       }
     });
+    if (t.warp) {
+      const warp = make("div", undefined, "ask"), set = make("button", "Set it");
+      set.onclick = () => { send({page: "ports"}); };
+      warp.append(make("span", t.warp), set);
+      nodes.push(warp);
+    }
     const row = make("div", undefined, "row");
     if (t.options.length > 1) {
       const more = make("button", allRoutes ? "Fewer routes" : `More routes (${t.options.length - 1})`);
@@ -568,12 +563,18 @@ function choice(id, have, name, marked = true) {
 let ports = null;
 const opened = new Set();
 window.openPage = name => {
+  const tabs = $("tabs"), onTab = tabs.contains(document.activeElement);
   page = name;
   drawSide();
   for (const name of PAGES) $(name).hidden = page !== name;
   $("tip").hidePopover();
   document.querySelector("main").hidden = Boolean(page);
-  if (page) $(`${page}back`).focus();
+  tabs.hidden = !CHARACTER.includes(page);
+  if (!tabs.hidden) {
+    $(page).querySelector(".bar").after(tabs);
+    for (const tab of tabs.children) tab.toggleAttribute("aria-current", tab.dataset.page === page);
+  }
+  if (page) (onTab && !tabs.hidden ? tabs.querySelector("[aria-current]") : $(`${page}back`)).focus();
   else if (view) { jump(); zoom(view); }
 };
 window.showSettings = now => {
@@ -905,12 +906,16 @@ $("menu").onkeydown = event => {
   const next = {ArrowDown: "nextElementSibling", ArrowUp: "previousElementSibling"}[event.key];
   if (next) { event.preventDefault(); document.activeElement[next]?.focus(); }
 };
-$("games").onscroll = () => $("card").hidePopover();
-wide.onchange = () => $("card").hidePopover();
-for (const name of PAGES) {
-  $(`${name}back`).onclick = () => send({page: ""});
-  if (name !== "tour") $(`go${name}`).onclick = () => send({page: name});
-}
+$("goexpansion").onclick = () => {
+  const list = $("games"), button = $("goexpansion");
+  list.togglePopover();
+  if (!list.matches(":popover-open")) return;
+  list.style.left = `${button.getBoundingClientRect().right + 10}px`;
+  (list.querySelector("[aria-current]") ?? list.firstChild)?.focus();
+};
+for (const name of PAGES) $(`${name}back`).onclick = () => send({page: ""});
+for (const name of ["ports", "settings", "profile"]) $(`go${name}`).onclick = () => send({page: name});
+for (const tab of $("tabs").children) tab.onclick = () => send({page: tab.dataset.page});
 $("itemfilter").oninput = drawBags;
 $("currenciesall").onchange = drawCurrencies;
 $("wording").onchange = event => send({settings: {wording: event.target.value}});
@@ -927,7 +932,7 @@ $("spawnclose").onclick = $("spawnwiki").onclick = () => $("spawns").close();
 $("spawns").onclick = event => { if (event.target === $("spawns")) $("spawns").close(); };      // a click beside it
 $("spawnimg").onerror = () => { $("spawnmap").style.display = "none"; $("spawnnomap").hidden = false; };
 $("gofind").onclick = openFind;
-$("clock").onclick = $("bartime").onclick = () => $("times").showModal();
+$("bartime").onclick = () => $("times").showModal();
 $("timesclose").onclick = () => $("times").close();
 $("times").onclick = event => { if (event.target === $("times")) $("times").close(); };
 $("findtext").oninput = ask;

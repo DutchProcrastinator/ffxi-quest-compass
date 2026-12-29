@@ -19,7 +19,7 @@ Written 2026-12-29. How things work and what was found out: `docs/notes.md` (loo
 ACP scripts for several missions are only a TODO, so those steps come from BG Wiki alone, with `"done": []`.
 
 ## Completed
-- Expansion banners in the sidebar (`questcompass/banners.py`): on hover or keyboard focus only; from 1400 pixels they unfold under the name, below that they show on a card. Looked at in a browser.
+- Tidier window (all five points of the owner's cleanup): expansions in a list behind one button (banners unfold there), one character icon with tabs, shorter quest column and bottom bar. README screenshots retaken with headless Firefox. Not looked at in the app's own window.
 - The last 38 Adoulin quests (`agy`) are merged: every Adoulin quest has our own steps. Not checked in the game, texts not read through.
 - Ring warning (task 34, add-on 0.11): committed and pushed (`8069816`), banner looked at in the built-in browser. Not checked in the game.
 - Task 31 answered: possible with a LandSandBoat server, but the owner has to play with the real client. Advice given: leave it. No answer yet.

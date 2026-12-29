@@ -19,16 +19,12 @@ a:focus-visible{outline:2px solid var(--me);outline-offset:2px;border-radius:2px
 #bonus button{flex:none;color:var(--ink);font-weight:400}
 #shell{flex:1;min-height:0;display:flex}
 #side{flex:none;width:56px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:8px 6px;overflow-y:auto;border-right:1px solid var(--line)}
-#top,#games,#apps{display:flex;flex-direction:column;gap:4px}
-/* The tools stay in view; the expansions scroll when the window is low. */
-#top{min-height:0}#games{min-height:88px;overflow-y:auto;scrollbar-width:none}#games>*,#top>*:not(#games){flex:none}#apps{flex:none}
+#top,#apps{display:flex;flex-direction:column;gap:4px}
 #side #apps button{min-height:38px}
-#side #clock{flex-direction:column;gap:0;font-size:11px;line-height:1.25}
-#clock time{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:650;font-size:12px}
 #side button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:4px 0;border-color:transparent;background:none;color:var(--mute)}
 #side button:hover{color:var(--ink);background:var(--panel)}
 #side [aria-current]{color:var(--ink);background:var(--raise);box-shadow:inset 3px 0 var(--go)}
-#side .short{font:600 12px var(--place);padding-left:3px}#side .long{display:none}
+#side #goexpansion{font:600 12px var(--place);background:var(--panel);border-color:var(--line);color:var(--ink)}#side #goexpansion[aria-current]{background:var(--raise)}
 #side svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;overflow-y:auto}
 #todo{padding:14px 16px}
@@ -42,7 +38,6 @@ main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;overflow
 a.completed::after{content:" ✓";color:var(--ok)}a.underway::after{content:" ◆"}
 #wait{margin-top:8px;padding:8px 12px;border-left:3px solid var(--claim);background:var(--panel);color:var(--mute);max-width:72ch}#wait b{display:block;color:var(--claim);font-weight:600}
 #wait.dawned{border-color:var(--ok)}#wait.dawned b{color:var(--ok)}
-#legend{color:var(--mute);font-size:13px;margin-bottom:10px}#legend:empty{display:none}
 #finished{margin-bottom:10px;padding:8px 12px;border-left:3px solid var(--ok);background:var(--panel)}
 #trip,#reading{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;margin-bottom:10px;padding:6px 12px;border-left:3px solid var(--me);background:var(--panel)}
 #tripname{flex:1 1 220px;min-width:0}#tripname p{color:var(--mute)}#reading>span{flex:1 1 220px}#trip button,#reading button{padding:3px 9px;font-size:13px}
@@ -79,6 +74,7 @@ a.completed::after{content:" ✓";color:var(--ok)}a.underway::after{content:" �
 #tip{position:fixed;margin:0;width:max-content;max-width:min(320px,calc(100vw - 16px));padding:9px 12px;color:var(--ink);background:var(--raise);border:1px solid var(--mute);border-radius:8px;box-shadow:0 6px 20px #0008;font-size:13.5px;pointer-events:none}
 #tip b{display:block;font-weight:600}#tip p+b{margin-top:7px}
 #needs,#ahead{margin-top:4px;color:#ffe3b0}
+#ahead{margin-top:12px}#quest #about{font-size:13px;margin-top:12px}
 #quest .field,#settings .field{grid-template-columns:auto minmax(0,1fr)}
 #map{position:relative;flex:none;width:100%;aspect-ratio:1;max-height:62vh;background:#0e1114;overflow:hidden}
 #svg{width:100%;height:100%;display:block}
@@ -117,6 +113,7 @@ a.completed::after{content:" ✓";color:var(--ok)}a.underway::after{content:" �
 #steps .now{color:var(--ink);background:var(--raise);padding:10px 8px}
 #steps .now button{background:var(--go);border-color:var(--go);color:#2a0d05;font-weight:700}
 #steps small{display:block;color:var(--mute);font-size:13px}
+#steps:not(.elsewhere) .read small,#steps:not(.elsewhere):not(:has(.read)) .now small{display:none}
 .ask{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;margin:-2px 0 12px;padding-left:12px;border-left:2px solid var(--go);font-size:13.5px}
 .ask .last{white-space:nowrap}.ask .help{width:20px;height:20px;margin-left:7px;padding:0;border-radius:50%;font-size:12px;line-height:1;color:var(--mute)}
 .choice{display:inline-flex;gap:4px;flex:none}.choice button{padding:3px 9px;font-size:13px}
@@ -169,16 +166,13 @@ button.item{position:relative;flex:none;width:44px;height:44px;padding:0;display
 #currencies caption{text-align:left;font-weight:600;padding-bottom:4px}
 #currencies td{padding:4px 0;border-top:1px solid var(--line);color:var(--mute)}
 #currencies td:last-child{text-align:right;padding-left:10px;color:var(--ink);white-space:nowrap}
-/* The bar: two groups, side by side when there is room, else on two lines. */
-#bar{flex:none;display:flex;flex-wrap:wrap;gap:2px 24px;padding:4px 12px;border-top:1px solid var(--line);font-size:12.5px;font-variant-numeric:tabular-nums}
-#bar>div{flex:1 1 auto;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;justify-content:space-between}
-#bar>div:last-child{color:var(--mute)}
+#bar{flex:none;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;padding:4px 12px;border-top:1px solid var(--line);font-size:12.5px;font-variant-numeric:tabular-nums}
+#barbag{margin-left:auto;color:var(--mute)}
 #bar span:empty{display:none}
 #bartime{display:flex;gap:10px;align-items:center;padding:0;border:0;background:none}
 #bartime time{font-weight:650}#bartime:hover{color:var(--me)}
 #barmoonshort{display:none}
-@media(max-width:400px){#barmoon{display:none}#barmoonshort{display:inline}#bar{padding:4px 8px;font-size:11.5px}#bar>div,#bartime{column-gap:7px}}
-@media(min-width:816px){#bar{justify-content:space-between}#bar>div{flex:0 0 auto;justify-content:flex-start}}
+@media(max-width:460px){#barmoon{display:none}#barmoonshort{display:inline}#bar{padding:4px 8px;font-size:11.5px}#bar,#bartime{column-gap:7px}}
 /* Wide: steps beside the map. Wider: ways to travel on the other side. */
 @media(min-width:816px){
 main{display:grid;grid-template:"quest todo" auto "quest map" minmax(0,1fr) "quest travel" auto/minmax(260px,340px) minmax(0,1fr);overflow:hidden}
@@ -188,19 +182,15 @@ main{display:grid;grid-template:"quest todo" auto "quest map" minmax(0,1fr) "que
 @media(min-width:1206px){
 main:has(#travel:not([hidden])){grid-template:"quest todo todo" auto "quest map travel" minmax(0,1fr)/340px minmax(0,1fr) 330px}
 #travel{max-height:none;border-top:0;border-left:1px solid var(--line)}}
-#card{position:fixed;inset:auto;margin:0;width:232px;padding:10px 12px;color:var(--ink);background:var(--panel);border:1px solid var(--mute);border-radius:8px;box-shadow:0 6px 20px #0008;pointer-events:none}
-#card b,#card img{display:block}#card b{font-weight:600}
-#card img{width:100%;max-height:44px;object-fit:contain;margin-top:8px}
-.far{display:flex;align-items:center;gap:8px;margin-top:4px}.far small{color:var(--mute);font-size:12.5px;font-variant-numeric:tabular-nums}
+/* The expansions, beside their button. A banner unfolds under the one pointed at. */
+#games{position:fixed;inset:auto;top:8px;margin:0;width:min(250px,calc(100vw - 82px));max-height:calc(100vh - 16px);overflow-y:auto;padding:5px;color:var(--ink);background:var(--panel);border:1px solid var(--mute);border-radius:8px;box-shadow:0 6px 20px #0008}
+#games button{display:block;width:100%;padding:6px 10px;text-align:left;border-color:transparent;background:none}
+#games button:hover{background:var(--raise)}#games [aria-current]{background:var(--raise);box-shadow:inset 3px 0 var(--go)}
+#games b{display:block;font-weight:600}
+#games img{display:block;width:100%;max-height:0;object-fit:contain;object-position:left;transition:max-height .2s,margin-top .2s}
+#games button:hover img,#games button:focus-visible img{max-height:34px;margin-top:6px}
+.far{display:flex;align-items:center;gap:8px;margin-top:2px}.far small{color:var(--mute);font-size:12.5px;font-variant-numeric:tabular-nums}
 .gauge{flex:1;height:3px;background:var(--line)}.gauge i{display:block;height:100%;background:var(--go)}
 .full .gauge i{background:var(--ok)}.full small{color:var(--ok)}
-/* Room for the names, and a banner that unfolds under the one pointed at. The tools stay icons, side by side. */
-@media(min-width:1400px){
-#side{width:212px;padding:12px 10px}#games button{justify-content:flex-start;padding:7px 12px;text-align:left}
-#side #clock{flex-direction:row;gap:6px;min-height:32px;font-size:12px}#clock time{font-size:13px}
-#side #gofind{justify-content:flex-start;min-height:36px;margin-bottom:8px;padding:4px 10px;background:var(--raise);border-color:var(--line)}
-#side .short{display:none}#side .long{display:block}#side b{display:block;font-weight:600}
-#games .long{flex:1;min-width:0}#games img{display:block;width:100%;max-height:0;object-fit:contain;object-position:left;transition:max-height .2s,margin-top .2s}
-#games button:hover img,#games button:focus-visible img{max-height:34px;margin-top:6px}
-#apps{flex-direction:row;flex-wrap:wrap}#apps button{width:44px}#apps [aria-current]{box-shadow:inset 0 -3px var(--go)}}
+#tabs{margin-block:12px}#tabs [aria-current]{border-color:var(--go);box-shadow:inset 0 -3px var(--go)}
 @media(prefers-reduced-motion:reduce){.ping{animation:none;r:12px;opacity:.7}#me,#games img{transition:none}}
