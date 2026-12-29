@@ -10,7 +10,7 @@ Written 2026-12-29. How things work and what was found out: `docs/notes.md` (loo
 
 ## Current State
 - No failing tests or known bugs; new stubs, quests, the two story doors and the travel card are not checked in the game.
-- Installed copy (`~/.local/opt/quest-compass`): at `8069816`, without the new quests; the previous one is kept beside it. The owner was told to restart the app and `//lua reload questcompass`. To update it all: `tools/build_release.sh FOLDER`, keep the old one aside (`cp -a`), unpack over it with `unzip` (Python's `zipfile` drops the executable bit), `test -x` the launcher, ask the owner to restart the app.
+- Installed copy (`~/.local/opt/quest-compass`): at `efb9856`, with all Adoulin quests; older copies are kept beside it. The owner was told to restart the app. To update it all: `tools/build_release.sh FOLDER`, keep the old one aside (`cp -a`), unpack over it with `unzip` (Python's `zipfile` drops the executable bit), `test -x` the launcher, ask the owner to restart the app.
 - With more than one session at work, use a git worktree per change and rebase on `main`.
 - The `agy` queue on the small-scripts container (`/root/quest-compass-agy`, unit `qc-agy-queue`) wrote all 238 jobs. For other series it needs new jobs.
 - Collect: fetch `repo/` and the written jobs only (a job whose file is still a stub was not written), `~/.local/share/qc-agy-queue/merge.py FETCHED PROJECT --write`, fix its `NO-SPOT` names, check new spots against the server and the game's maps (`Import.things`, `Import.locate` in `tools/import_wiki.py`), then `tools/build_wiki.py`, `tools/build_roads.py`, `tools/check_quest.py`, tests.
