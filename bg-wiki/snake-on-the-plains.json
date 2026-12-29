@@ -1,8 +1,12 @@
 {
  "page": "Snake on the Plains",
- "taken": "2026-12-28",
- "changed": "left out: pictures",
+ "taken": "2026-12-29",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Miah Riyuh. You will turn in the Green recommendation letter, and in exchange be given the Zonpa-Zippa's All-Purpose Putty to patch the to magical towers.\n • This quest will change your Campaign allegiance. However, it has no cost or penalty as manually switching does.\n • Speaking to Miah Riyuh before the conclusion of the quest will allow you to cancel it.\n• Visit the 3 towers in West Sarutabaruta (S) at (F-4), (F-11), and (J-8) and touch the Sealed Entrance to apply the putty.\n• Return to Miah Riyuh to complete the quest and become a member of the The Cobras. If this is your first initial quest to be completed, you will be given a pair of Sprinter's Shoes."
+  "• Speak to Miah Riyuh. You will turn in the Green recommendation letter, and in exchange be given the Zonpa-Zippa's All-Purpose Putty to patch the to magical towers.\n • This quest will change your Campaign allegiance. However, it has no cost or penalty as manually switching does.\n • Speaking to Miah Riyuh before the conclusion of the quest will allow you to cancel it.",
+  "• Visit the 3 towers in West Sarutabaruta (S) at (F-4), (F-11), and (J-8) and touch the Sealed Entrance to apply the putty.",
+  "• Visit the 3 towers in West Sarutabaruta (S) at (F-4), (F-11), and (J-8) and touch the Sealed Entrance to apply the putty.",
+  "• Visit the 3 towers in West Sarutabaruta (S) at (F-4), (F-11), and (J-8) and touch the Sealed Entrance to apply the putty.",
+  "• Return to Miah Riyuh to complete the quest and become a member of the The Cobras. If this is your first initial quest to be completed, you will be given a pair of Sprinter's Shoes."
  ]
 }

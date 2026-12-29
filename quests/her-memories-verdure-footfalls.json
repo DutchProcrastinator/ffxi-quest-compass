@@ -2,9 +2,8 @@
   "name": "Her Memories: Verdure Footfalls",
   "label": "Crystal War quest",
   "order": 7071,
-  "about": "Crystal War quest.",
+  "about": "Follow Lilisette's footsteps in Windurst for Her Memories.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 136,
     "bit": 71
@@ -17,17 +16,65 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Miah Riyuh",
-      "note": "Miah Riyuh, H-9.",
+      "title": "Enter Windurst Waters [S] from West Sarutabaruta [S]",
+      "note": "West Sarutabaruta [S], J-8. Cutscene on entering.",
+      "done": [],
+      "zone": 95,
+      "spot": "windurst-waters",
+      "head": "Walk into Windurst Waters [S] from West Sarutabaruta [S]",
+      "text": "Use the exit at J-8 in West Sarutabaruta [S] to enter Windurst Waters [S]. You must walk in from West Sarutabaruta [S]; teleporting straight to Windurst Waters [S] will not start it. If you changed allegiance after flagging Her Memories, you must do this quest in your previous nation."
+    },
+    {
+      "title": "Talk to Miah Riyuh",
+      "note": "Windurst Waters [S], H-9, North map.",
+      "done": [],
+      "zone": 94,
+      "spot": "miah-riyuh",
+      "head": "Speak to Miah Riyuh",
+      "text": "Find Miah Riyuh at H-9 on the North map of Windurst Waters [S]. Talk to her to continue the quest."
+    },
+    {
+      "title": "Examine the Sealed Entrance at F-4",
+      "note": "West Sarutabaruta [S], F-4.",
+      "any_order": true,
+      "done": [],
+      "zone": 95,
+      "spot": "sealed-entrance-f4",
+      "head": "Examine the Sealed Entrance at F-4",
+      "text": "Go back out to West Sarutabaruta [S] and head to the tower at F-4. Examine the Sealed Entrance there."
+    },
+    {
+      "title": "Examine the Sealed Entrance at F-11",
+      "note": "West Sarutabaruta [S], F-11.",
+      "any_order": true,
+      "done": [],
+      "zone": 95,
+      "spot": "sealed-entrance",
+      "head": "Examine the Sealed Entrance at F-11",
+      "text": "Head to the tower at F-11 in West Sarutabaruta [S] and examine the Sealed Entrance there."
+    },
+    {
+      "title": "Examine the Sealed Entrance at J-8",
+      "note": "West Sarutabaruta [S], J-8.",
+      "any_order": true,
+      "done": [],
+      "zone": 95,
+      "spot": "sealed-entrance-j8",
+      "head": "Examine the Sealed Entrance at J-8",
+      "text": "Head to the tower at J-8 in West Sarutabaruta [S] and examine the Sealed Entrance there."
+    },
+    {
+      "title": "Return to Miah Riyuh",
+      "note": "Windurst Waters [S], H-9. You get a large memory fragment.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Miah Riyuh",
-      "text": "",
       "zone": 94,
-      "spot": "miah-riyuh"
+      "spot": "miah-riyuh",
+      "head": "Speak to Miah Riyuh to finish",
+      "text": "Return to Miah Riyuh at H-9 on the North map of Windurst Waters [S]. Talk to her to finish the quest and receive a large memory fragment, a key item."
     }
   ]
 }

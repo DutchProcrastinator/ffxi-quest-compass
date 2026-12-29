@@ -2,34 +2,43 @@
   "name": "Perils of the Griffon",
   "label": "Crystal War quest",
   "order": 7037,
-  "about": "Crystal War quest.",
+  "about": "Help the Young Griffons defend their base and their Orcish warmachine.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 136,
-    "bit": 37
-  },
-  "completed": {
-    "log": 200,
-    "bit": 37
-  },
-  "requires": [
-    "wrath-of-the-griffon"
-  ],
+  "current": {"log": 136, "bit": 37},
+  "completed": {"log": 200, "bit": 37},
+  "requires": ["wrath-of-the-griffon"],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Rholont",
-      "note": "Rholont, E-7.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Rholont",
-      "text": "",
-      "zone": 80,
-      "spot": "rholont"
-    }
+    {"title": "Talk to Rholont", "note": "Southern San d'Oria [S], E-7. Cutscene.",
+     "done": [{"event": "80:629"}],
+     "wait": {"day": "game", "zone": true, "after": "wrath-of-the-griffon"},
+     "zone": 80, "spot": "rholont",
+     "head": "Speak to Rholont",
+     "text": "You must have finished Wrath of the Griffon and the Wings of the Goddess mission Purple, The New Black. Change zones and wait one game day after Wrath of the Griffon, then talk to Rholont at E-7 for a cutscene."},
+    {"title": "Zone out, then talk to Rholont again", "note": "Southern San d'Oria [S], E-7. Cutscene.",
+     "done": [{"event": "80:630"}],
+     "zone": 80, "spot": "rholont",
+     "head": "Leave Southern San d'Oria [S] and speak to Rholont again",
+     "text": "Zone out of Southern San d'Oria [S] and come back. Talk to Rholont at E-7 for another cutscene."},
+    {"title": "Talk to Daigraffeaux", "note": "Southern San d'Oria [S], I-11. Cutscene.",
+     "done": [{"event": "80:631"}],
+     "zone": 80, "spot": "daigraffeaux",
+     "head": "Speak to Daigraffeaux",
+     "text": "Find Daigraffeaux at I-11, where the chocobo stables are in present-day Southern San d'Oria. Talk to him for a cutscene."},
+    {"title": "Return to Rholont", "note": "Southern San d'Oria [S], E-7. Starts the quest.",
+     "done": [{"event": "80:632"}, {"active": true}],
+     "zone": 80, "spot": "rholont",
+     "head": "Speak to Rholont again",
+     "text": "Go back to Rholont at E-7 for another cutscene. You do not need to change zones first. This puts the quest in your log."},
+    {"title": "Examine the ??? in Jugner Forest [S]", "note": "Jugner Forest [S], I-6, east of the river. You get the Orcish warmachine body.",
+     "done": [{"event": "82:210"}, {"key_item": 1019}],
+     "zone": 82, "spot": "stump",
+     "head": "Examine the ??? tree stump",
+     "text": "Go to I-6 in Jugner Forest [S], on the east side of the river. The shortest way is through the East Ronfaure [S] Survival Guide. Examine the ??? on the tree stump to get the Orcish warmachine body, a key item."},
+    {"title": "Return to Rholont", "note": "Southern San d'Oria [S], E-7. Reward: Elixir.",
+     "done": [{"completed": true}],
+     "zone": 80, "spot": "rholont",
+     "head": "Speak to Rholont to finish",
+     "text": "Return to Southern San d'Oria [S] and talk to Rholont at E-7 to finish the quest. Keep one inventory slot free for the Elixir."}
   ]
 }

@@ -190,7 +190,25 @@ Crevice Amoeban, Amoeban Pseudopod, Joulet (A), Gallijaux (A), Broken Willow Fis
 Gelzerio, Lusiane, Murex Spicule, Escarp Murex, Apple Pie, Apple Pie +1, Yasuji (A), Medical supply chest, Sapphire abyssite of
 merit, Gieremund, Magicked hempen sack, Flame Skimmer, Inugami, Resistance Sapper (Vunkerl), Chocobo Tamer (Vunkerl), Abyssea -
 Attohwa, Chapi Galepilai, Morlepiche, Treacle Slug, Peshi Yohnts (A), Hardened Bone, Viridian abyssite of guerdon, Black
-Whisker, Slaughterous Smilodon, Crimson abyssite of celerity""".replace("\n", " ").split(", ")
+Whisker, Slaughterous Smilodon, Crimson abyssite of celerity, Dhea Prandoleh, Mham Lahrih, Signal firecracker, Confederate
+Belfry, Wildcat Volunteer, Ghoyu's Reverie, Ruby, Rotih Moalghett, Fort key, Laa Yaku the Austere, Mihgo Mithkabob, Mithran
+Bivouac, Poet god's key, Karaha-Baruha, Robel-Akbel, Lehko Habhoka, Zodiac Ring, Bundle of half-inscribed scrolls, Vial of
+military prism powder, Excenmille, Kingslayer Doggvdegg, Gherrmoga, Bloodwing Deathrainer, Bloodwing Maimer, Ram Staff, Rholont,
+Letter to Count Aurchiat, Geltpix, Length of Jugner ivy, Young Behemoth, Behemoth Horn, Vunkerl herb memo, Vunkerl herb, Carbon
+Fish. Rod, Menechme, Darksteel Sheet, Fingerfilcher Dradzad, Angelstone, Orcish infiltration kit, Fangmonger Colossus,
+Tombstone, Griffon Ring, Louxiard, Machionage, Illeuse, Sabiliont, Elnonde, Loillie, Plume d'Or, Deathstone, Retrace,
+Mainchelite, Miah Riyuh, Windurstian Bulwark, Cobra Staff, Shard of optistone, Shard of aurastone, Shard of orastone, Magicite,
+Yagudo Parivir, Giganotaur, Kindred Incantor, Blurry Eye, Protective Ward, Tiny Lycopodium, Diordinne, Number eight shelter key,
+Orcish Turret, Fullmetal Bullet, 108-Knot Quipu, Dorter Key, Yagudo Eradicator, Yagudo Knight Templar, Yagudo Prioress, Yagudo
+Prelate, Iron Grille, Air Elemental, Daigraffeaux, Orcish warmachine body, Succulent Cactus, Succulent dragon fruit, Sunken
+Hollow, Nhev Befrathi, Syu Befrathi, Kitty Rod, Green recommendation letter, Zonpa-Zippa's All-Purpose Putty, Goliath Worm,
+Paladin lobster, Scutum crab, Lance fish, Flint Stone, Orcish Bloodletter, Icarus Wing, Randecque, Red recommendation letter,
+Charred propeller, Oxidized plate, Piece of shattered lumber, Irradiant strand, Scintillant strand, Refulgent strand, Bottled
+Pixie, Yagudo High Priest, Adrasteia, Scholar's Testimony, Hauberliond, Darkfire cinder, Striking Snake, Liquid quicksilver,
+Gelid sulfur, Beastbane bullets, Count Furfur, Count Murmur, Tartalo, Stellar Earring, Ronfaure maple syrup, Long-life biscuits,
+Flask of Kingdom water, Biscuit a la Rholont, Peiste Skin, Recall-Jugner, Small starfruit, Starfall Hillock, Inky black Yagudo
+feather, War Lynx, Star Globe, Blackened Siredon, Forest Carp, Greedie, Pipira, Red Rose, Babubu, Cobraclaw Buchzvotch, Military
+scrip, Wyatt""".replace("\n", " ").split(", ")
 
 
 # Where the page has another name.

@@ -2,9 +2,8 @@
   "name": "Sins of the Mothers",
   "label": "Crystal War quest",
   "order": 7053,
-  "about": "Crystal War quest.",
+  "about": "Windurst Crystal War quest from Lehko Habhoka.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 136,
     "bit": 53
@@ -19,17 +18,75 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Dhea Prandoleh",
-      "note": "Dhea Prandoleh, H-10.",
+      "title": "Talk to Dhea Prandoleh",
+      "note": "Windurst Waters [S], H-10. Cutscene.",
+      "done": [],
+      "zone": 94,
+      "spot": "dhea-prandoleh",
+      "head": "Talk to Dhea Prandoleh",
+      "text": "Speak to Dhea Prandoleh at H-10 in Windurst Waters [S] for a cutscene."
+    },
+    {
+      "title": "Talk to Velda-Galda",
+      "note": "Windurst Waters [S], K-9. Cutscene.",
+      "done": [],
+      "zone": 94,
+      "spot": "velda-galda",
+      "head": "Talk to Velda-Galda",
+      "text": "Speak to Velda-Galda at K-9 in Windurst Waters [S] for another cutscene."
+    },
+    {
+      "title": "Examine the Stone Monument",
+      "note": "Fort Karugo-Narugo [S], E-7 (outside, Map 1).",
+      "done": [],
+      "zone": 96,
+      "spot": "stone-monument",
+      "head": "Examine the Stone Monument",
+      "text": "Go to Fort Karugo-Narugo [S] and examine the Stone Monument outside at E-7 on Map 1."
+    },
+    {
+      "title": "Get a Succulent dragon fruit",
+      "note": "Fort Karugo-Narugo [S], Succulent Cactus at F-5.",
+      "done": [
+        {
+          "key_item": 1173
+        }
+      ],
+      "zone": 96,
+      "spot": "succulent-cactus",
+      "head": "Examine the Succulent Cactus",
+      "text": "Check the Succulent Cactus at F-5 in Fort Karugo-Narugo [S] to get the Succulent dragon fruit key item. While you are nearby, you can also unlock the Survival Guide at H-5/I-5 if you do not have it yet."
+    },
+    {
+      "title": "Return to the Stone Monument",
+      "note": "Fort Karugo-Narugo [S], E-7 (outside, Map 1). Cutscene.",
+      "done": [],
+      "zone": 96,
+      "spot": "stone-monument",
+      "head": "Return to the Stone Monument",
+      "text": "Go back to the Stone Monument at E-7 in Fort Karugo-Narugo [S] and examine it for another cutscene."
+    },
+    {
+      "title": "Clear the Ghoyu's Reverie battlefield",
+      "note": "Fort Karugo-Narugo [S], Sunken Hollow at G-7.",
+      "done": [],
+      "zone": 96,
+      "spot": "sunken-hollow",
+      "head": "Examine the Sunken Hollow and clear Ghoyu's Reverie",
+      "text": "Examine the Sunken Hollow at G-7 in Fort Karugo-Narugo [S] for a cutscene, then examine it again to enter the battlefield in Ghoyu's Reverie. Nhev Befrathi and Syu Befrathi both have to reach the way out at G-9 on Map 2. Taking one at a time is allowed. Syu Befrathi is slow, and runs off when enemies are close or her mother is far away. Clearing the enemies along the path first makes the escort easier. After a failed try, the Succulent Cactus at F-5 gives a new Succulent dragon fruit from the next game day."
+    },
+    {
+      "title": "Enter Windurst Waters [S]",
+      "note": "From West Sarutabaruta [S]. Cutscene and Kitty Rod.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Dhea Prandoleh",
-      "text": "",
-      "zone": 94,
-      "spot": "dhea-prandoleh"
+      "zone": 95,
+      "spot": "windurst-waters",
+      "head": "Zone into Windurst Waters [S]",
+      "text": "After winning the battlefield, you appear in West Sarutabaruta [S] next to the Windurst Waters [S] entrance. Free an inventory slot for the Kitty Rod before you zone into Windurst Waters [S] to see the ending."
     }
   ]
 }

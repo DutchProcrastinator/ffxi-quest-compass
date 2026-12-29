@@ -2,33 +2,45 @@
   "name": "Bonds That Never Die",
   "label": "Crystal War quest",
   "order": 7045,
-  "about": "Crystal War quest.",
+  "about": "Crystal War quest of San d'Oria.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 136,
-    "bit": 45
-  },
-  "completed": {
-    "log": 200,
-    "bit": 45
-  },
-  "requires": [
-    "the-price-of-valor"
-  ],
+  "requires": ["the-price-of-valor"],
+  "current": {"log": 136, "bit": 45},
+  "completed": {"log": 200, "bit": 45},
+  "bring": [{"item": 1021, "name": "Hatchet", "until": 3}],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Pashhow Marshlands (S)",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Pashhow Marshlands (S)",
-      "text": "",
-      "zone": 90
-    }
+    {"title": "Talk to Rholont", "note": "Southern San d'Oria [S], E-7. You get the Letter to Count Aurchiat.",
+     "done": [{"event": "80:649"}, {"key_item": 1074}],
+     "zone": 80, "spot": "rholont",
+     "head": "Talk to Rholont", "text": "Talk to Rholont at E-7 in Southern San d'Oria [S] to get the Letter to Count Aurchiat, a key item. You may need to speak to him more than once for the cutscene to play. Buy extra Hatchets from Geltpix at M-6 if you do not have any, since you will need them for logging later."},
+    {"title": "Examine Shimmering Pondweed", "note": "Pashhow Marshlands [S], G-6. Cutscene starts the quest.",
+     "done": [{"event": "90:107"}, {"active": true}],
+     "zone": 90, "spot": "shimmering-pondweed",
+     "head": "Examine the Shimmering Pondweed", "text": "The Shimmering Pondweed you need is at G-6 in Pashhow Marshlands [S]. A cutscene plays when you examine it. This flags the quest in your log and takes the Letter to Count Aurchiat."},
+    {"title": "Examine Overgrown Mushrooms", "note": "Jugner Forest [S], F-10. Cutscene and a Hatchet.",
+     "done": [{"event": "82:212"}],
+     "zone": 82, "spot": "overgrown-mushrooms",
+     "head": "Examine the Overgrown Mushrooms", "text": "Go to Jugner Forest [S] and examine the Overgrown Mushrooms on the path at F-10 for a cutscene. Keep at least one free inventory slot for the Hatchet you receive, or you will have to watch the cutscene again."},
+    {"title": "Log for Length of Jugner ivy", "note": "Jugner Forest [S], Logging Points at F-7, F-10, J-6, or J/K-10/11",
+     "done": [{"key_item": 1075}],
+     "zone": 82,
+     "head": "Use Hatchets on Logging Points", "text": "Use Hatchets on Logging Points in Jugner Forest [S] until you receive the Length of Jugner ivy, a key item. Look for Logging Points near F-7, F-10, J-6 and around J-10 to K-11. The chance is high but not guaranteed; filling your inventory forces the key item to drop."},
+    {"title": "Return to Overgrown Mushrooms", "note": "Jugner Forest [S], F-10. Cutscene.",
+     "done": [{"event": "82:213"}],
+     "zone": 82, "spot": "overgrown-mushrooms",
+     "head": "Examine the Overgrown Mushrooms again", "text": "With the ivy in hand, go back to F-10 in Jugner Forest [S] and check the Overgrown Mushrooms to see the next scene."},
+    {"title": "Examine Mossy Stump", "note": "Jugner Forest [S], F-7. Cutscene.",
+     "done": [{"event": "82:214"}],
+     "zone": 82, "spot": "mossy-stump",
+     "head": "Examine the Mossy Stump", "text": "Go to the lower right corner of F-7 in Jugner Forest [S] and examine the Mossy Stump for a cutscene."},
+    {"title": "Defeat the Young Behemoth", "note": "Jugner Forest [S], F-7, Mossy Stump. Battlefield in Everbloom Hollow.",
+     "done": [{"event": "82:215"}],
+     "zone": 82, "spot": "mossy-stump",
+     "head": "Enter the battlefield at the Mossy Stump", "text": "Examine the Mossy Stump at F-7 again to enter the battlefield in Everbloom Hollow against the Young Behemoth. Its melee attacks deal additional lightning damage, it counters elemental magic with Thunderbolt, and it favors Shock Wave. Winning returns you to Jugner Forest [S] for a cutscene."},
+    {"title": "Report to Rongelouts N Distaud", "note": "Southern San d'Oria [S], I-9. You get a Behemoth Horn.",
+     "done": [{"completed": true}],
+     "zone": 80, "spot": "rongelouts-n-distaud",
+     "head": "Talk to Rongelouts N Distaud", "text": "Return to Southern San d'Oria [S] and talk to Rongelouts N Distaud at I-9 to complete the quest. Keep a free inventory slot for your Behemoth Horn reward. Wait until the next Vana'diel day and change zones before starting the next San d'Oria quest."}
   ]
 }
