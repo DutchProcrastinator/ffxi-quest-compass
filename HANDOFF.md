@@ -6,7 +6,7 @@ Written 2026-12-29. How things work and what was found out: `docs/notes.md` (loo
 
 ## Current State
 - 167 tests pass. Everything is committed and pushed.
-- Installed copy is at `49e4199` (warp cooldown); the owner still has to restart the app. Add-on 0.13 needs `//lua reload questcompass`.
+- Installed copy is at `c0628b7` (13 quests marked checked); the owner still has to restart the app. Add-on 0.13 needs `//lua reload questcompass`.
 - The cooldown line was seen in a browser only, not in the app's window or against a real cooldown.
 - Not checked in the game: the 78 Abyssea side quests (`agy`, not read through either), the San d'Oria and Windurst nation quests (the two Castle Oztroja [S] Iron Grilles show as H-7, the step text says E-7 and G-9), the travel times for a second teleport.
 - Not seen in the app's own window: the Upgrades and Guides pages, "View map", the sidebar check marks. The new-day notification fix is not seen with a real wait.
