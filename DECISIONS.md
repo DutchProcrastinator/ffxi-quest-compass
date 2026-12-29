@@ -1,5 +1,6 @@
 # DECISIONS.md — Architecture Decision Log
 
+- [2026-12-29] Ways to travel stay under the map at every width, never in a column beside it — chosen by the owner.
 - [2026-12-29] Less on screen at once, chosen by the owner: the sidebar has one expansion button with the list beside it, and one person icon for the four character pages; the bottom bar keeps time, day, moon, jobs and inventory; the clock is only there; the current step in the list is only its title; the wait ahead and the quest's note stand below the steps. Replaces the expansions always in the sidebar and everything in the bar.
 - [2026-12-29] The ring warning is a banner in the app, shown until OK or until the bonus is back, without a desktop notification — the owner asked for a warning on top of the quest app.
 - [2026-12-27] A step that says to buy from the Auction House also says how to get the item without it — asked by the owner: not every player can use it.
