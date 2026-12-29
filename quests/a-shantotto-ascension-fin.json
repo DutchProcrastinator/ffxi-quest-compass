@@ -3,9 +3,8 @@
   "label": "Shantotto Ascension 15",
   "page": "A Shantotto Ascension Mission 15",
   "order": 8214,
-  "about": "A Shantotto Ascension mission.",
+  "about": "Claim your final reward for A Shantotto Ascension.",
   "checked": false,
-  "stub": true,
   "mission": 14,
   "current": {
     "log": 65535,
@@ -14,19 +13,20 @@
   "requires": [
     "an-uneasy-peace"
   ],
-  "finished": "This was the last mission.",
+  "finished": "You received your choice of Blitzer Poleyn, Desultor Tassets, or Tatsu. Sitagoromo, and unlocked Atma of Ambition. This was the last mission.",
   "steps": [
     {
-      "title": "Go to Lower Jeuno",
-      "note": "BG Wiki says what to do.",
+      "title": "Open the Treasure Coffer",
+      "note": "Lower Jeuno (J-8), Tenshodo H.Q., redeem the Behemoth key",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Lower Jeuno",
-      "text": "",
-      "zone": 245
+      "head": "Examine the Treasure Coffer in Tenshodo H.Q.",
+      "text": "Go to the Tenshodo Headquarters in Lower Jeuno (J-8) with the Behemoth key from An Uneasy Peace. Examine the Treasure Coffer to choose your reward: Blitzer Poleyn, Desultor Tassets, or Tatsu. Sitagoromo. Have a free inventory slot for the item. You can also purchase Atma of Ambition.",
+      "zone": 245,
+      "spot": "treasure-coffer-tenshodo"
     }
   ]
 }

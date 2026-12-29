@@ -3,9 +3,8 @@
   "label": "Moogle Kupo d'Etat 1",
   "page": "Kupo Mission 1",
   "order": 8100,
-  "about": "A Moogle Kupo d'Etat mission.",
+  "about": "Your Moogle in Bastok has an urgent matter to discuss.",
   "checked": false,
-  "stub": true,
   "mission": 0,
   "current": {
     "log": 65535,
@@ -15,15 +14,15 @@
   "finished": "Next is Drenched! It Began with a Raindrop.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to your Moogle in Bastok",
+      "note": "Your home nation Mog House (level 10+). Cutscene.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Talk to your Moogle in your Bastok Mog House",
+      "text": "You must be at least level 10 on your main job. Enter your home nation Mog House in Bastok (Bastok Mines, Bastok Markets, or Port Bastok) and talk to your Moogle for a cutscene. A rent-a-room in another nation will not trigger it. If you have not yet seen your Moogle's introduction, watch that first. The cutscene is the whole mission."
     }
   ]
 }

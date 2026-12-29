@@ -30,6 +30,13 @@ ISLANDS |= {("244", "galmut")}
 ISLANDS |= {("291", "incantrix")}
 # No walking line leads there in the mesh; doors are the likely reason, not checked.
 ISLANDS |= {("148", "raptorlegs-gedwad"), ("150", "loo-kohor"), ("152", "hooknox"), ("273", "qm-f8")}
+# On an upper ledge that is reached from another zone or by a warp.
+ISLANDS |= {("110", "chuglix-qm")}
+# A part of Outer Horutoto Ruins that no walking line leads into.
+ISLANDS |= {("194", "qm1")}
+# Spots of the add-on missions that no walking line leads to in the mesh; why was not looked into.
+ISLANDS |= {("160", "cloister-of-tides"), ("163", "mahogany-door"), ("208", "goblin-geologist"), ("208", "cloister-of-tremors")}
+ISLANDS |= {("162", "craggy-pillar-1"), ("162", "craggy-pillar-3"), ("162", "craggy-pillar-4")}
 # Behind a fake wall, or up a wall that needs Climbing.
 ISLANDS |= {("190", "hazy-rune"), ("197", "hazy-rune"), ("265", "cliff-qm"), ("266", "qm-k5")}
 

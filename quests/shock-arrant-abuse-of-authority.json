@@ -3,9 +3,8 @@
   "label": "Moogle Kupo d'Etat 7",
   "page": "Kupo Mission 7",
   "order": 8106,
-  "about": "A Moogle Kupo d'Etat mission.",
+  "about": "Dig up your moogle's hidden treasure and bring it back to Upper Jeuno.",
   "checked": false,
-  "stub": true,
   "mission": 6,
   "current": {
     "log": 65535,
@@ -17,15 +16,28 @@
   "finished": "Next is Lender Beware! Read the Fine Print.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Dig up the moldy, worm-eaten chest",
+      "note": "Chocobo Digging in the random zone your moogle named. Needs Gysahl Greens.",
+      "done": [
+        {
+          "key_item": 1144
+        }
+      ],
+      "head": "Dig up the Moldy, worm-eaten chest",
+      "text": "Go Chocobo Digging in the random zone your moogle named. If you forgot which zone it is, check the Inconspicuous Door in Upper Jeuno at H-8 for a reminder. Bring plenty of Gysahl Greens (a stack or more), which you can buy from Neigepance in Bastok Mines (J-9), Rhimonne in Lower Jeuno (G-11), or the Auction House. Each dig gives a direction and a hint of how close the treasure is; keep digging until you receive the Moldy, worm-eaten chest key item."
+    },
+    {
+      "title": "Check the Inconspicuous Door",
+      "note": "Upper Jeuno, H-8, across from Durable Shields. Cutscene.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "zone": 244,
+      "spot": "inconspicuous-door",
+      "head": "Return to the Inconspicuous Door",
+      "text": "Head back to Upper Jeuno and check the Inconspicuous Door at H-8, across from Durable Shields, for a cutscene. This completes the mission and consumes the Moldy, worm-eaten chest key item."
     }
   ]
 }

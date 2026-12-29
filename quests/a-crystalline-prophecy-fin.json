@@ -3,9 +3,8 @@
   "label": "Crystalline Prophecy 12",
   "page": "Crystalline Mission 12",
   "order": 8011,
-  "about": "A Crystalline Prophecy mission.",
+  "about": "Claim your final reward from the Tenshodo in Lower Jeuno.",
   "checked": false,
-  "stub": true,
   "mission": 11,
   "current": {
     "log": 65535,
@@ -14,19 +13,20 @@
   "requires": [
     "ode-of-life-bestowing"
   ],
-  "finished": "This was the last mission.",
+  "finished": "You received your choice of Mirke Wardecors, Nuevo Coselete, or Royal Redingote, and unlocked Atma of Echoes and an extra Magic Accuracy/Magic Evasion vorseal rank. This is the end of A Crystalline Prophecy.",
   "steps": [
     {
-      "title": "Go to Lower Jeuno",
-      "note": "BG Wiki says what to do.",
+      "title": "Claim your reward",
+      "note": "Lower Jeuno (J-8), Treasure Coffer in Tenshodo",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Lower Jeuno",
-      "text": "",
-      "zone": 245
+      "head": "Examine the Treasure Coffer in Tenshodo",
+      "text": "Go to Tenshodo in Lower Jeuno (J-8) and examine the Treasure Coffer to claim your reward. You can choose one of Mirke Wardecors, Nuevo Coselete, or Royal Redingote. Make sure you have a free inventory slot for the armor. Want other augments later? Throw the reward away and fight in the Stellar Fulcrum again. Squintrox Dryeyes in Port Jeuno sells a new Omnis Stone (2,000 gil and 20 Beastmen's Seals).",
+      "zone": 245,
+      "spot": "treasure-coffer-tenshodo"
     }
   ]
 }

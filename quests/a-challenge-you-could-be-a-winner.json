@@ -3,9 +3,8 @@
   "label": "Moogle Kupo d'Etat 13",
   "page": "Kupo Mission 13",
   "order": 8112,
-  "about": "A Moogle Kupo d'Etat mission.",
+  "about": "Complete four festival challenges across the Northlands and Castle Zvahl.",
   "checked": false,
-  "stub": true,
   "mission": 12,
   "current": {
     "log": 65535,
@@ -17,17 +16,174 @@
   "finished": "Next is Smash! A Malevolent Menace.",
   "steps": [
     {
-      "title": "Go to Shadowy Pillar",
-      "note": "Shadowy Pillar, J-8.",
+      "title": "Examine Shadowy Pillar",
+      "note": "Castle Zvahl Baileys, J-8. Sent to Beaucedine Glacier.",
+      "done": [
+        {
+          "event": "161:100"
+        }
+      ],
+      "head": "Examine Shadowy Pillar in Castle Zvahl Baileys",
+      "text": "Examine the Shadowy Pillar at J-8 near the Xarcabard entrance to be sent to Beaucedine Glacier. You will need the Map of the Northlands area for the Beaucedine Glacier puzzle. Bring Prism Powder and Silent Oil for the timed run through Castle Zvahl Baileys later.",
+      "zone": 161,
+      "spot": "shadowy-pillar"
+    },
+    {
+      "title": "Examine Lonely Evergreen",
+      "note": "Beaucedine Glacier, G-7. Cutscene.",
+      "done": [
+        {
+          "event": "111:504"
+        }
+      ],
+      "head": "Examine Lonely Evergreen in Beaucedine Glacier",
+      "text": "Head to the center of Beaucedine Glacier and examine the Lonely Evergreen at G-7 for a cutscene.",
+      "zone": 111,
+      "spot": "lonely-evergreen"
+    },
+    {
+      "title": "Talk to Goblin Grenadier",
+      "note": "Beaucedine Glacier, H-8. Starts the Pip puzzle.",
+      "done": [
+        {
+          "event": "111:508"
+        }
+      ],
+      "head": "Talk to Goblin Grenadier at the tower",
+      "text": "Go to the tower at H-8 and talk to Goblin Grenadier to start the chest combination puzzle. You must have the Map of the Northlands area to advance.",
+      "zone": 111,
+      "spot": "goblin-grenadier"
+    },
+    {
+      "title": "Solve the Pip puzzle",
+      "note": "Beaucedine Glacier, H-8. Get pocket mogbomb.",
+      "done": [
+        {
+          "key_item": 1157
+        }
+      ],
+      "head": "Check the 6 Pips and give Goblin Grenadier the number",
+      "text": "Touch the 6 Pips marked on your map without leaving the zone; each spawns an elemental representing a day of the Vana'diel week. Connect adjacent days horizontally or vertically (wrapping Darksday to Firesday, no diagonals) to form a digit from 0 to 9. Talk to Goblin Grenadier at H-8 to guess the number (up to two hints are allowed) for the pocket mogbomb; using no hints grants 5 minutes of Flee, and one hint grants 3 minutes.",
+      "zone": 111,
+      "spot": "goblin-grenadier"
+    },
+    {
+      "title": "Return to Lonely Evergreen",
+      "note": "Beaucedine Glacier, G-7. Get Trivia Challenge Kupon.",
+      "done": [
+        {
+          "event": "111:502"
+        },
+        {
+          "key_item": 1154
+        }
+      ],
+      "head": "Examine Lonely Evergreen again",
+      "text": "Return to the Lonely Evergreen at G-7 to turn in the pocket mogbomb and receive the Trivia Challenge Kupon.",
+      "zone": 111,
+      "spot": "lonely-evergreen"
+    },
+    {
+      "title": "Win the Xarcabard trivia",
+      "note": "Xarcabard, G-8 / G-9. Get Gauntlet Challenge Kupon.",
+      "done": [
+        {
+          "key_item": 1155
+        }
+      ],
+      "head": "Answer three trivia questions at the Option spots",
+      "text": "Examine any of the three Option spots in Xarcabard (G-8 and G-9) and answer three questions about your character stats and history within 3 minutes each. Divide the larger choice by the smaller: around 2 means the larger number is right, around 1.5 means the smaller is right, and if one choice is 0 then pick 0. Winning all three grants the Gauntlet Challenge Kupon.",
+      "places": [
+        [
+          112,
+          "option-one"
+        ],
+        [
+          112,
+          "option-two"
+        ],
+        [
+          112,
+          "option-three"
+        ]
+      ]
+    },
+    {
+      "title": "Start the Baileys run",
+      "note": "Castle Zvahl Baileys, J-8. Level 1 cap and 8-minute timer.",
+      "done": [],
+      "head": "Examine Shadowy Pillar to begin the timed run",
+      "text": "Return to Castle Zvahl Baileys and examine the Shadowy Pillar at J-8 by the zone line. Your level is capped at 1 and you get Sneak, Invisible, and Deodorize for 3 to 7 minutes, with 8 minutes to reach the Flame of Fate. Keep Prism Powder and Silent Oil ready in case the effects wear off early.",
+      "zone": 161,
+      "spot": "shadowy-pillar"
+    },
+    {
+      "title": "Reach Flame of Fate",
+      "note": "Castle Zvahl Baileys, G-8 (Map 2). Get Festival Souvenir Kupon.",
+      "done": [
+        {
+          "key_item": 1156
+        }
+      ],
+      "head": "Examine Flame of Fate before the Castle Zvahl Keep zone line",
+      "text": "You have 8 minutes to reach the Flame of Fate at G-8 on Map 2. It is under the last left-hand torch before the way out to Castle Zvahl Keep. Drop Invisible to examine it for the Festival Souvenir Kupon. Do not zone into Castle Zvahl Keep before examining the flame, or you must restart at the Shadowy Pillar.",
+      "zone": 161,
+      "spot": "flame-of-fate"
+    },
+    {
+      "title": "Examine Ominous Pillar",
+      "note": "Castle Zvahl Keep. Starts the slacking moogle search.",
+      "done": [
+        {
+          "event": "162:100"
+        }
+      ],
+      "head": "Examine Ominous Pillar inside Castle Zvahl Keep",
+      "text": "Zone into Castle Zvahl Keep and examine the Ominous Pillar right by the zone line before entering the large room ahead. You will be asked to find a slacking moogle hiding among the Craggy Pillars.",
+      "zone": 162,
+      "spot": "ominous-pillar"
+    },
+    {
+      "title": "Find the slacking moogle",
+      "note": "Castle Zvahl Keep (Map 3). Get Mega Bonanza Kupon.",
+      "done": [
+        {
+          "key_item": 1159
+        }
+      ],
+      "head": "Check the Craggy Pillars after each teleporter",
+      "text": "Head through exit A or B and exit C to the teleporter room on Map 3, then check the Craggy Pillar in each room after using the beastmen beacon teleporters (for the fourth warp, the pillar is in the room to the south). Finding the slacking moogle grants the Mega Bonanza Kupon. Do not zone into Throne Room before finding it, or you must restart at the Ominous Pillar.",
+      "places": [
+        [
+          162,
+          "craggy-pillar-1"
+        ],
+        [
+          162,
+          "craggy-pillar-2"
+        ],
+        [
+          162,
+          "craggy-pillar-3"
+        ],
+        [
+          162,
+          "craggy-pillar-4"
+        ]
+      ]
+    },
+    {
+      "title": "Examine Throne Room door",
+      "note": "Throne Room. Final cutscene.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Shadowy Pillar",
-      "text": "",
-      "zone": 161,
-      "spot": "shadowy-pillar"
+      "head": "Examine the Throne Room door",
+      "text": "Continue through the teleporters to reach Throne Room and examine the Throne Room door for a cutscene that completes the mission.",
+      "zone": 165,
+      "spot": "throne-room"
     }
   ]
 }

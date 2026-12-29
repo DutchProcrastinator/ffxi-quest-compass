@@ -3,9 +3,8 @@
   "label": "Shantotto Ascension 7",
   "page": "A Shantotto Ascension Mission 7",
   "order": 8206,
-  "about": "A Shantotto Ascension mission.",
+  "about": "Meet Aldo at Tenshodo Headquarters in Lower Jeuno to talk about Shantotto's plans.",
   "checked": false,
-  "stub": true,
   "mission": 6,
   "current": {
     "log": 65535,
@@ -17,15 +16,15 @@
   "finished": "Next is Shantotto in Chains.",
   "steps": [
     {
-      "title": "Go to Aldo",
-      "note": "Aldo, J-8.",
+      "title": "Talk to Aldo",
+      "note": "Aldo, J-8, for a cutscene.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Aldo",
-      "text": "",
+      "head": "Talk to Aldo in Lower Jeuno",
+      "text": "Go to Tenshodo Headquarters in Lower Jeuno and talk to Aldo at J-8 for a cutscene. This finishes the mission and starts Shantotto in Chains.",
       "zone": 245,
       "spot": "aldo"
     }

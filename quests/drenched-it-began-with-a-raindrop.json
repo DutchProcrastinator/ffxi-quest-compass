@@ -3,9 +3,8 @@
   "label": "Moogle Kupo d'Etat 2",
   "page": "Kupo Mission 2",
   "order": 8101,
-  "about": "A Moogle Kupo d'Etat mission.",
+  "about": "Gather three beastmen materials to help repair your Mog House roof.",
   "checked": false,
-  "stub": true,
   "mission": 1,
   "current": {
     "log": 65535,
@@ -14,18 +13,55 @@
   "requires": [
     "a-moogle-kupo-detat"
   ],
+  "bring": [
+    {"item": 2757, "name": "Orc. Armor Plate", "until": 3},
+    {"item": 2758, "name": "Quadav Backscale", "until": 3},
+    {"item": 2759, "name": "Yagudo Caulk", "until": 3}
+  ],
   "finished": "Next is Hasten! In a Jam in Jeuno?.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Get an Orc. Armor Plate",
+      "note": "Yughott Grotto. Drops from Orcs.",
+      "any_order": true,
       "done": [
-        {
-          "completed": true
-        }
+        {"item": 2757}
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "zone": 142,
+      "head": "Get an Orc. Armor Plate",
+      "text": "Defeat Orcs in Yughott Grotto until one drops an Orc. Armor Plate. Orcs near the Yughott Grotto Home Point also drop it. The item is Rare and Exclusive, so it cannot be bought on the Auction House. You can gather the three materials in any order."
+    },
+    {
+      "title": "Get a Quadav Backscale",
+      "note": "Palborough Mines. Drops from Quadavs.",
+      "any_order": true,
+      "done": [
+        {"item": 2758}
+      ],
+      "zone": 143,
+      "head": "Get a Quadav Backscale",
+      "text": "Defeat Quadavs in Palborough Mines until one drops a Quadav Backscale. Goblins in Dangruf Wadi also drop it. The item is Rare and Exclusive, so it cannot be bought on the Auction House."
+    },
+    {
+      "title": "Get a Yagudo Caulk",
+      "note": "Giddeus. Drops from Yagudos.",
+      "any_order": true,
+      "done": [
+        {"item": 2759}
+      ],
+      "zone": 145,
+      "head": "Get a Yagudo Caulk",
+      "text": "Defeat Yagudos in Giddeus (level 11-23) until one drops a Yagudo Caulk. Yagudo Priests, Theologists, and Votaries (level 21-23) have a higher drop rate than the lower-level Yagudos. The item is Rare and Exclusive, so it cannot be bought on the Auction House."
+    },
+    {
+      "title": "Trade the three items to your Moogle",
+      "note": "Your Mog House in Bastok. Cutscene completes the mission.",
+      "done": [
+        {"completed": true}
+      ],
+      "zone": 234,
+      "head": "Trade all three items to your Moogle",
+      "text": "Enter your Mog House in Bastok (Bastok Mines, Bastok Markets, or Port Bastok) and trade the Orc. Armor Plate, Quadav Backscale, and Yagudo Caulk to your Moogle all at once. It must be your Mog House in your home nation of allegiance. The cutscene completes the mission."
     }
   ]
 }

@@ -3,9 +3,8 @@
   "label": "Moogle Kupo d'Etat 3",
   "page": "Kupo Mission 3",
   "order": 8102,
-  "about": "A Moogle Kupo d'Etat mission.",
+  "about": "Investigate the Rent-a-Room in Jeuno.",
   "checked": false,
-  "stub": true,
   "mission": 2,
   "current": {
     "log": 65535,
@@ -17,16 +16,17 @@
   "finished": "Next is Welcome! To My Decrepit Domicile.",
   "steps": [
     {
-      "title": "Go to Upper Jeuno",
-      "note": "BG Wiki says what to do.",
+      "title": "Examine the Inconspicuous Door",
+      "note": "Upper Jeuno, H-8. Cutscene finishes the mission.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Upper Jeuno",
-      "text": "",
-      "zone": 244
+      "zone": 244,
+      "spot": "inconspicuous-door",
+      "head": "Examine the Inconspicuous Door",
+      "text": "Go to Upper Jeuno and examine the Inconspicuous Door at H-8, across from Durable Shields. Watch the cutscene to finish the mission."
     }
   ]
 }

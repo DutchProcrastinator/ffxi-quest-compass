@@ -3,9 +3,8 @@
   "label": "Shantotto Ascension 11",
   "page": "A Shantotto Ascension Mission 11",
   "order": 8210,
-  "about": "A Shantotto Ascension mission.",
+  "about": "Return to Tenshodo Headquarters to plan the next move.",
   "checked": false,
-  "stub": true,
   "mission": 10,
   "current": {
     "log": 65535,
@@ -17,15 +16,15 @@
   "finished": "Next is Sisters in Arms.",
   "steps": [
     {
-      "title": "Go to Aldo",
-      "note": "Aldo, J-8.",
+      "title": "Talk to Aldo",
+      "note": "Aldo, J-8 in Lower Jeuno; cutscene.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Aldo",
-      "text": "",
+      "head": "Talk to Aldo in Lower Jeuno",
+      "text": "Go to Tenshodo Headquarters in Lower Jeuno (J-8) and talk to Aldo. A cutscene plays and finishes the mission.",
       "zone": 245,
       "spot": "aldo"
     }

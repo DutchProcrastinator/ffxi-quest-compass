@@ -103,7 +103,24 @@ Mitaines, Lhaiso Neftereh's bell, Geomancy Pants, Rumin-Flumin, Land of Milk and
 Ndah Tolohjin, Toxin resilience, Helina, Azimuth Coat, Holla crystal of gales, Dem crystal of dunes, Mea crystal of flames, Pale
 azure cloth, Treatise on azimuth clothcraft, Crystallized lifestream essence, Kupon A-AF +3, Fiendish Skin, Siren's Hair,
 Arachne Thread, Khroma Ore, Star Sapphire, Climbing, Gurren-Murren, Cupful of dust-laden sap, Inmot-Pinmot, "Watercrafting",
-Fistful of pristine sand, Jhen Durheka, Ravine water testing kit""".replace("\n", " ").split(", ")
+Fistful of pristine sand, Jhen Durheka, Ravine water testing kit, Goblin Grenadier, Map of the Northlands area, pocket mogbomb,
+Trivia Challenge Kupon, Gauntlet Challenge Kupon, Festival Souvenir Kupon, Mega Bonanza Kupon, Mirke Wardecors, Nuevo Coselete,
+Royal Redingote, Atma of Echoes, Omnis Stone, Squintrox Dryeyes, Beastmen's Seal, Anwig Salade, Champion's Galea, Selenian Cap,
+Atma of Dread, Angel skin key, Behemoth key, Blitzer Poleyn, Desultor Tassets, Tatsu. Sitagoromo, Atma of Ambition, Custom
+Cardian, Orb of Batons, Orb of Coins, Orb of Cups, Orb of Swords, Peach coral key, Seed Fragment, Seed Afterglow, Destrier
+Beret, Sprinter's Shoes, Amicitia Stone, Veritas Stone, Sapientia Stone, Sanctitas Stone, Felicitas Stone, Divitia Stone,
+Studium Stone, Amoris Stone, Caritas Stone, Constantia Stone, Spei Stone, Salus Stone, Chocobo key, Orc. Armor Plate, Quadav
+Backscale, Yagudo Caulk, Andrause, Black book, Mtl. Beastcoin, Silver Beastcoin, Soul Plate, Soultrapper, Renfred, Bompupu,
+Gorattz, Cactuar key, Goblin Footprint, Phalanx, Gustav Tunnel, Dark sap crystal, Bowl of bland Goblin salad, Vegnix Greenthumb,
+Seedspall Roseum, Jug of greasy Goblin juice, Chuglix Berrypaws, Seedspall Caerulum, Chunk of smoked Goblin grub, Dribblix
+Greasemaw, Seedspall Viridis, Adventurer's Certificate, Seed Mandragora, Amber Key, Sahagin Key, Gimb, Bou the Righteous, Hurr
+the Betrayer, Seed Crystal, Ebon Key, Prismatic Key, D. Shantotto, Tonberry key, Map of the Quicksand Caves, Goblin Geologist,
+Navaratna talisman, Loadstone, Open Sesame, Nanaa Mihgo, Bopa Greso, Cha Lebagta, Red coral key, Aldo, Lode Golem, Fired Urn,
+Steely Weapon, Holey Horror, Skeleton Scuffler, Blest Bones, Luminous blue fragment, Luminous purple fragment, Luminous yellow
+fragment, Luminous green fragment, Luminous red fragment, Luminous beige fragment, Gysahl Greens, Chocobo Digging, Tablet of
+Hexes: Blight, Riko Kupenreich, Henchman Moogle, Oxblood key, Abd-al-Raziq, Kuroido-Moido, Faulpie, Trodden Snow, Padded Box,
+Fine Parchment, Enchanted Ink, Earth Crystal, Seedspall Lux, Seedspall Luna, Seedspall Astrum, Mark of Seed, Azure Key, Ivory
+Key, Seed Yagudo, Seed Quadav, Seed Orc, Seed Goblin, Hatchet, Sturdy metal strip, Piece of rugged tree bark, Savory lamb roast""".replace("\n", " ").split(", ")
 
 
 # Where the page has another name.
@@ -114,7 +131,7 @@ PAGES = {"Cait Sith": "Cait Sith (Character)", "Wandering Saplings": "Wandering 
          "Copper A.M.A.N. Voucher": "Copper A.M.A.N. voucher", "Numbing Blossom": "Numbing blossom",
          "Chapuli horn": "Chapuli Horn (Key Item)", "Watercrafting": '"Watercrafting"',
          "Secrets of Runic Enhancement": '"Secrets of Runic Enhancement"', "Pulverizing": '"Pulverizing"',
-         "Delectable Orobon Steak": "D. Oro. Steak", "Climbing": '"Climbing"'}
+         "Delectable Orobon Steak": "D. Oro. Steak", "Climbing": '"Climbing"', "Goblin Grenadier": "Goblin Grenadier (NPC)"}
 
 
 def url(name):

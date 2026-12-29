@@ -3,9 +3,8 @@
   "label": "Crystalline Prophecy 2",
   "page": "Crystalline Mission 2",
   "order": 8001,
-  "about": "A Crystalline Prophecy mission.",
+  "about": "Gather three fallen shards of light from the beastmen and bring them to Qufim Island.",
   "checked": false,
-  "stub": true,
   "mission": 1,
   "current": {
     "log": 65535,
@@ -17,15 +16,56 @@
   "finished": "Next is Gatherer of Light (I).",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Get Seedspall Lux",
+      "note": "Jugner Forest, G-11; Orcs drop it.",
+      "zone": 104,
+      "any_order": true,
+      "done": [
+        {
+          "item": 2740
+        }
+      ],
+      "head": "Get a Seedspall Lux from Orcs in Jugner Forest",
+      "text": "Hunt Orcs (levels 16-25) around G-11 in Jugner Forest until one drops a Seedspall Lux. The closest Survival Guide is Davoi. You can collect the three Seedspalls in any order."
+    },
+    {
+      "title": "Get Seedspall Luna",
+      "note": "Pashhow Marshlands, K-10; Quadavs drop it.",
+      "zone": 109,
+      "any_order": true,
+      "done": [
+        {
+          "item": 2741
+        }
+      ],
+      "head": "Get a Seedspall Luna from Quadavs in Pashhow Marshlands",
+      "text": "Hunt Quadavs (levels 16-26) around K-10 in Pashhow Marshlands until one drops a Seedspall Luna. The closest Survival Guide is Beadeaux. You can collect the three Seedspalls in any order."
+    },
+    {
+      "title": "Get Seedspall Astrum",
+      "note": "Meriphataud Mountains, K-8; Yagudos drop it.",
+      "zone": 119,
+      "any_order": true,
+      "done": [
+        {
+          "item": 2742
+        }
+      ],
+      "head": "Get a Seedspall Astrum from Yagudos in Meriphataud Mountains",
+      "text": "Hunt Yagudos (levels 16-25) around K-8 in Meriphataud Mountains until one drops a Seedspall Astrum. The closest Survival Guide is Castle Oztroja. You can collect the three Seedspalls in any order."
+    },
+    {
+      "title": "Trade Seedspalls in Qufim Island",
+      "note": "Qufim Island, G-6; cutscene.",
+      "zone": 126,
+      "spot": "seedspall-qm",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Trade all three Seedspalls to the ??? at G-6 in Qufim Island",
+      "text": "Go to the mid-east part of G-6 in Qufim Island, near two rock columns. Trade the Seedspall Lux, Seedspall Luna, and Seedspall Astrum to the ??? for a cutscene that finishes the mission."
     }
   ]
 }

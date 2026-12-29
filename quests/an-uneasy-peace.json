@@ -3,9 +3,8 @@
   "label": "Shantotto Ascension 14",
   "page": "A Shantotto Ascension Mission 14",
   "order": 8213,
-  "about": "A Shantotto Ascension mission.",
+  "about": "Return to Windurst Walls for the epilogue.",
   "checked": false,
-  "stub": true,
   "mission": 13,
   "current": {
     "log": 65535,
@@ -14,19 +13,28 @@
   "requires": [
     "project-shantottofication"
   ],
-  "finished": "Next is A Shantotto Ascension (Fin).",
+  "finished": "You received the Behemoth key and the title Arrester of the Ascension. Redeem the key at the Treasure Coffer in Tenshodo Headquarters in Lower Jeuno for Blitzer Poleyn, Desultor Tassets, or Tatsu. Sitagoromo. Next is A Shantotto Ascension (Fin).",
   "steps": [
     {
-      "title": "Go to Windurst Walls",
-      "note": "BG Wiki says what to do.",
+      "title": "Walk into Windurst Walls",
+      "note": "From Windurst Waters (L-9) or Windurst Woods (F-5), cutscene",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Windurst Walls",
-      "text": "",
-      "zone": 239
+      "head": "Walk into Windurst Walls from Windurst Waters or Windurst Woods",
+      "text": "Walk into Windurst Walls from Windurst Waters (L-9) or Windurst Woods (F-5) for the final cutscene. Entering by Home Point warp, Mog House, or any other way will not start it. You receive the Behemoth key.",
+      "places": [
+        [
+          238,
+          "walls"
+        ],
+        [
+          241,
+          "walls"
+        ]
+      ]
     }
   ]
 }

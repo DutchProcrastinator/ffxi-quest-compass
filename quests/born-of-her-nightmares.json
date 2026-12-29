@@ -5,7 +5,6 @@
   "order": 8008,
   "about": "A Crystalline Prophecy mission.",
   "checked": false,
-  "stub": true,
   "mission": 8,
   "current": {
     "log": 65535,
@@ -17,16 +16,16 @@
   "finished": "Next is Banishing the Echo.",
   "steps": [
     {
-      "title": "Go to Lower Delkfutt's Tower",
-      "note": "BG Wiki says what to do.",
+      "title": "Enter Lower Delkfutt's Tower",
+      "note": "Cutscene on arrival.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Lower Delkfutt's Tower",
-      "text": "",
-      "zone": 184
+      "zone": 184,
+      "head": "Enter Lower Delkfutt's Tower",
+      "text": "Enter Lower Delkfutt's Tower to trigger a cutscene. You can reach the tower from Qufim Island. The cutscene completes the mission and starts Banishing the Echo."
     }
   ]
 }

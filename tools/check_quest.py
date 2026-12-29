@@ -209,11 +209,14 @@ class Check:
             name = table[min(n for n in table if n > number)]
         # Doubled letters aside: the server writes Chieftainess, the wiki and the game Chieftainness.
         single = lambda words: re.sub(r"(.)\1", r"\1", words.replace("_", ""))
-        if quest["name"] != SERVER_NAMES.get(name) and single(re.sub("_I+$", "", name or "")) != single(key(quest["name"])):
+        if quest["name"] != SERVER_NAMES.get(name) and single(re.sub("_I+$", "", name or "")) != single(re.sub("_I+$", "", key(quest["name"]))):
             self.error(f"number {number} is {name} on the server, not {key(quest['name'])}")
         file, script = self.server.scripts.get(("Mission" if is_mission else "Quest", name), (None, ""))
         if not script:
             self.look("the server has no script for it: no event could be checked")
+        if script and "[xi.zone." not in script:     # a script not written yet proves nothing either way
+            self.look("the server's script is empty: no event or item could be checked against it")
+            return ""
         return script
 
     def needs(self, quest, script):
@@ -272,7 +275,8 @@ class Check:
         if not known:
             self.look(f"{where}: {'no zone line known' if at_exit else who + ' is not in the server list of people and things'}")
         else:
-            near = min(known, key=lambda at: math.dist(at[:2], world[:2]))
+            # Height too: floors of a tower have things above each other.
+            near = min(known, key=lambda at: math.dist(at[:min(len(at), len(world))], world[:min(len(at), len(world))]))
             far = math.dist(near[:2], world[:2])
             if len(world) > 2 and len(near) > 2:
                 far = max(far, abs(world[2] - near[2]))

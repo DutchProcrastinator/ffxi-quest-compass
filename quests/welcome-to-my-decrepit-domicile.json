@@ -3,9 +3,8 @@
   "label": "Moogle Kupo d'Etat 4",
   "page": "Kupo Mission 4",
   "order": 8103,
-  "about": "A Moogle Kupo d'Etat mission.",
+  "about": "Gather three repair supplies for the moogle's Rent-a-Room in Upper Jeuno.",
   "checked": false,
-  "stub": true,
   "mission": 3,
   "current": {
     "log": 65535,
@@ -17,16 +16,62 @@
   "finished": "Next is Curses! A Horrifically Harrowing Hex.",
   "steps": [
     {
-      "title": "Go to Gusgen Mines",
-      "note": "BG Wiki says what to do.",
+      "title": "Mine for a sturdy metal strip",
+      "note": "Gusgen Mines, Palborough Mines, or Ifrit's Cauldron; key item",
+      "any_order": true,
+      "done": [
+        {
+          "key_item": 1136
+        },
+        {
+          "event": "244:10179"
+        }
+      ],
+      "head": "Mine for a sturdy metal strip",
+      "text": "Use a Pickaxe at a Mining Point in Gusgen Mines, Palborough Mines, or Ifrit's Cauldron until you get a Sturdy metal strip. The three key items can be gathered in any order. Getting one is random and can take many tries, so bring at least a stack of Pickaxes. If your inventory is full, the node stays put when you fail to receive an item, letting you keep trying in one spot."
+    },
+    {
+      "title": "Log for a piece of rugged tree bark",
+      "note": "East Ronfaure, Jugner Forest, Ghelsba Outpost, or Yuhtunga Jungle; key item",
+      "any_order": true,
+      "done": [
+        {
+          "key_item": 1137
+        },
+        {
+          "event": "244:10180"
+        }
+      ],
+      "head": "Log for a piece of rugged tree bark",
+      "text": "Use a Hatchet at a Logging Point in East Ronfaure, Jugner Forest, Ghelsba Outpost, or Yuhtunga Jungle until you get a Piece of rugged tree bark. Bring at least a stack of Hatchets. Keeping your inventory full lets you repeat attempts on the same node."
+    },
+    {
+      "title": "Harvest a savory lamb roast",
+      "note": "Giddeus or West Sarutabaruta; key item",
+      "any_order": true,
+      "done": [
+        {
+          "key_item": 1138
+        },
+        {
+          "event": "244:10181"
+        }
+      ],
+      "head": "Harvest a savory lamb roast",
+      "text": "Use a Sickle at a Harvesting Point in Giddeus or West Sarutabaruta until you get a Savory lamb roast. Bring at least a stack of Sickles. Keeping your inventory full lets you repeat attempts on the same node."
+    },
+    {
+      "title": "Examine the Inconspicuous Door",
+      "note": "Upper Jeuno, H-8; three cutscenes",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Gusgen Mines",
-      "text": "",
-      "zone": 196
+      "head": "Examine the Inconspicuous Door three times",
+      "text": "Examine the Inconspicuous Door in Upper Jeuno (H-8, across from Durable Shields) three times. Each key item triggers its own cutscene in order: Sturdy metal strip, Piece of rugged tree bark, then Savory lamb roast. You can also turn them in one by one as you get them.",
+      "zone": 244,
+      "spot": "inconspicuous-door"
     }
   ]
 }

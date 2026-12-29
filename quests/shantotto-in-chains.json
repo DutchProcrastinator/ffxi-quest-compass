@@ -3,9 +3,8 @@
   "label": "Shantotto Ascension 8",
   "page": "A Shantotto Ascension Mission 8",
   "order": 8207,
-  "about": "A Shantotto Ascension mission.",
+  "about": "Find a way through a locked door in Ro'Maeve.",
   "checked": false,
-  "stub": true,
   "mission": 7,
   "current": {
     "log": 65535,
@@ -17,15 +16,102 @@
   "finished": "Next is Fountain of Trouble.",
   "steps": [
     {
-      "title": "Go to Ensorcelled Door",
-      "note": "Ensorcelled Door, B-10.",
+      "title": "Check the Ensorcelled Door",
+      "note": "Ensorcelled Door, B-10. No cutscene.",
+      "done": [],
+      "head": "Examine the Ensorcelled Door in Ro'Maeve",
+      "text": "Check the Ensorcelled Door in the southwest corner at B-10. There is no cutscene, only a message about a hexagonal depression. You must check the door first before the six monsters will drop their fragments.",
+      "zone": 122,
+      "spot": "ensorcelled-door"
+    },
+    {
+      "title": "Get the Luminous blue fragment",
+      "note": "Ro'Maeve, E-9/10. Defeat Lode Golem.",
+      "done": [
+        {
+          "key_item": 1209
+        }
+      ],
+      "head": "Defeat Lode Golem in Ro'Maeve",
+      "text": "The six fragments can be gathered in any order. Find Lode Golem (level 70) around E-9/10. It only takes Darkness-elemental magic damage (Ice, Water, Earth, Dark) or Quick Draw. It despawns 5 minutes after you engage it and respawns 2 minutes after despawning or dying. The Luminous blue fragment is not a guaranteed drop, and Treasure Hunter does not help, though everyone in your party or alliance gets it when it drops.",
+      "zone": 122,
+      "any_order": true
+    },
+    {
+      "title": "Get the Luminous purple fragment",
+      "note": "Ro'Maeve, K-9/10. Defeat Fired Urn.",
+      "done": [
+        {
+          "key_item": 1208
+        }
+      ],
+      "head": "Defeat Fired Urn in Ro'Maeve",
+      "text": "Find Fired Urn (level 69) around K-9/10. It only takes Slashing damage. It despawns 5 minutes after you engage it and respawns 2 minutes after despawning or dying. The Luminous purple fragment is not a guaranteed drop, though everyone in your party or alliance gets it when it drops.",
+      "zone": 122,
+      "any_order": true
+    },
+    {
+      "title": "Get the Luminous yellow fragment",
+      "note": "Ro'Maeve, G-10/11. Defeat Steely Weapon.",
+      "done": [
+        {
+          "key_item": 1207
+        }
+      ],
+      "head": "Defeat Steely Weapon in Ro'Maeve",
+      "text": "Find Steely Weapon (level 68) around G-10/11. It only takes Ranged weapon damage; Ninja's Daken does not work. It despawns 5 minutes after you engage it and respawns 2 minutes after despawning or dying. The Luminous yellow fragment is not a guaranteed drop, though everyone in your party or alliance gets it when it drops.",
+      "zone": 122,
+      "any_order": true
+    },
+    {
+      "title": "Get the Luminous green fragment",
+      "note": "The Sanctuary of Zi'Tah, H-8. Defeat Holey Horror.",
+      "done": [
+        {
+          "key_item": 1206
+        }
+      ],
+      "head": "Defeat Holey Horror in The Sanctuary of Zi'Tah",
+      "text": "Find Holey Horror (level 60) around H-8 between 17:00 and 7:00 Vana'diel time. It only takes Piercing damage, not Ranged damage, though Ninja's Daken works. It despawns 5 minutes after you engage it and respawns 2 minutes after despawning or dying. The Luminous green fragment is not a guaranteed drop, though everyone in your party or alliance gets it when it drops.",
+      "zone": 121,
+      "any_order": true
+    },
+    {
+      "title": "Get the Luminous red fragment",
+      "note": "The Sanctuary of Zi'Tah, F-8. Defeat Skeleton Scuffler.",
+      "done": [
+        {
+          "key_item": 1204
+        }
+      ],
+      "head": "Defeat Skeleton Scuffler in The Sanctuary of Zi'Tah",
+      "text": "Find Skeleton Scuffler (level 58) around F-8 between 17:00 and 7:00 Vana'diel time. It only takes Blunt damage, though Quick Draw also works for reduced damage. It despawns 5 minutes after you engage it and respawns 2 minutes after despawning or dying. The Luminous red fragment is not a guaranteed drop, though everyone in your party or alliance gets it when it drops.",
+      "zone": 121,
+      "any_order": true
+    },
+    {
+      "title": "Get the Luminous beige fragment",
+      "note": "The Sanctuary of Zi'Tah, F-7. Defeat Blest Bones.",
+      "done": [
+        {
+          "key_item": 1205
+        }
+      ],
+      "head": "Defeat Blest Bones in The Sanctuary of Zi'Tah",
+      "text": "Find Blest Bones (level 59) around F-7 between 17:00 and 7:00 Vana'diel time. It only takes Light-elemental magic damage (Thunder, Fire, Wind, Light) or Quick Draw. It despawns 5 minutes after you engage it and respawns 2 minutes after despawning or dying. The Luminous beige fragment is not a guaranteed drop, though everyone in your party or alliance gets it when it drops.",
+      "zone": 121,
+      "any_order": true
+    },
+    {
+      "title": "Return to the Ensorcelled Door",
+      "note": "Ensorcelled Door, B-10. Cutscene.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Ensorcelled Door",
-      "text": "",
+      "head": "Examine the Ensorcelled Door in Ro'Maeve",
+      "text": "With all six fragments, check the Ensorcelled Door at B-10 for a cutscene that finishes the mission and uses up the fragments. If you use Windower, this cutscene will likely freeze; the mission still completes if you disconnect and log back in, or you can log in without Windower to watch it.",
       "zone": 122,
       "spot": "ensorcelled-door"
     }

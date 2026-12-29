@@ -3,9 +3,8 @@
   "label": "Moogle Kupo d'Etat 11",
   "page": "Kupo Mission 11",
   "order": 8110,
-  "about": "A Moogle Kupo d'Etat mission.",
+  "about": "Return to the Rent-a-Room in Upper Jeuno.",
   "checked": false,
-  "stub": true,
   "mission": 10,
   "current": {
     "log": 65535,
@@ -17,16 +16,17 @@
   "finished": "Next is Joy! Summoned to a Fabulous Fete.",
   "steps": [
     {
-      "title": "Go to Upper Jeuno",
-      "note": "BG Wiki says what to do.",
+      "title": "Examine Inconspicuous Door",
+      "note": "Upper Jeuno, H-8; cutscene",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Upper Jeuno",
-      "text": "",
-      "zone": 244
+      "head": "Examine the Inconspicuous Door in Upper Jeuno",
+      "text": "Return to the Inconspicuous Door at H-8 in Upper Jeuno, across from Durable Shields. Examine it for a cutscene that completes this mission and starts Joy! Summoned to a Fabulous Fete.",
+      "zone": 244,
+      "spot": "inconspicuous-door"
     }
   ]
 }

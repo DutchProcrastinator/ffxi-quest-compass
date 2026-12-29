@@ -3,31 +3,30 @@
   "label": "Shantotto Ascension 6",
   "page": "A Shantotto Ascension Mission 6",
   "order": 8205,
-  "about": "A Shantotto Ascension mission.",
+  "about": "Battle the three Tenshodo agents at the Outcropping in Gustav Tunnel.",
   "checked": false,
-  "stub": true,
   "mission": 5,
-  "current": {
-    "log": 65535,
-    "series": "asa"
-  },
-  "requires": [
-    "enemy-of-the-empire-i"
-  ],
-  "finished": "Next is Sugar-coated Subterfuge.",
+  "current": {"log": 65535, "series": "asa"},
+  "requires": ["enemy-of-the-empire-i"],
+  "finished": "You received the Cactuar key, which opens the Treasure Coffer in Tenshodo Headquarters in Lower Jeuno. Next is Sugar-coated Subterfuge.",
   "steps": [
     {
-      "title": "Go to Outcropping",
-      "note": "Outcropping, F-10.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Outcropping",
-      "text": "",
+      "title": "Defeat the Tenshodo agents",
+      "note": "Outcropping, F-10. Battle; rewards Cactuar key.",
+      "done": [{"key_item": 1186}],
       "zone": 212,
-      "spot": "outcropping"
+      "spot": "outcropping",
+      "head": "Examine the Outcropping to start the battle",
+      "text": "Examine the Outcropping at F-10 in Gustav Tunnel with the Black book key item to fight Renfred, Bompupu, and Gorattz. Trust magic cannot be used, but you keep your buffs, and Phalanx blocks most damage except Bompupu's nukes. The three agents start untargetable and spawn weaker clones until they join the fight; defeat all three real agents to win and receive the Cactuar key."
+    },
+    {
+      "title": "Examine the Outcropping again",
+      "note": "Outcropping, F-10. Closing cutscene.",
+      "done": [{"completed": true}],
+      "zone": 212,
+      "spot": "outcropping",
+      "head": "Examine the Outcropping for the closing cutscene",
+      "text": "Examine the Outcropping at F-10 in Gustav Tunnel again to finish the mission. On Windower or Ashita this cutscene may freeze, though the mission still completes if you disconnect and log back in. You can rewatch it by trading an item or gil to the Goblin Footprint at K-6/K-7."
     }
   ]
 }

@@ -3,9 +3,8 @@
   "label": "Moogle Kupo d'Etat 12",
   "page": "Kupo Mission 12",
   "order": 8111,
-  "about": "A Moogle Kupo d'Etat mission.",
+  "about": "Attend a Moogle Festival at Castle Zvahl.",
   "checked": false,
-  "stub": true,
   "mission": 11,
   "current": {
     "log": 65535,
@@ -17,15 +16,15 @@
   "finished": "Next is A Challenge! You Could Be a Winner.",
   "steps": [
     {
-      "title": "Go to Castle Zvahl Baileys",
-      "note": "BG Wiki says what to do.",
+      "title": "Enter Castle Zvahl Baileys",
+      "note": "Castle Zvahl Baileys: cutscene",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Castle Zvahl Baileys",
-      "text": "",
+      "head": "Zone into Castle Zvahl Baileys",
+      "text": "Enter Castle Zvahl Baileys for a cutscene. Any entrance works, including the Survival Guide. The cutscene finishes this mission and starts A Challenge! You Could Be a Winner.",
       "zone": 161
     }
   ]

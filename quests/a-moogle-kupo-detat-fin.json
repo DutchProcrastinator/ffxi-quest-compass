@@ -3,9 +3,8 @@
   "label": "Moogle Kupo d'Etat 15",
   "page": "Kupo Mission 15",
   "order": 8114,
-  "about": "A Moogle Kupo d'Etat mission.",
+  "about": "Claim your reward for completing A Moogle Kupo d'Etat.",
   "checked": false,
-  "stub": true,
   "mission": 14,
   "current": {
     "log": 65535,
@@ -14,19 +13,20 @@
   "requires": [
     "smash-a-malevolent-menace"
   ],
-  "finished": "This was the last mission.",
+  "finished": "You received your chosen augmented headpiece (Anwig Salade, Champion's Galea, or Selenian Cap) and the ability to purchase Atma of Dread. This concludes A Moogle Kupo d'Etat.",
   "steps": [
     {
-      "title": "Go to Lower Jeuno",
-      "note": "BG Wiki says what to do.",
+      "title": "Open the Treasure Coffer",
+      "note": "Lower Jeuno, J-8, inside Tenshodo HQ. Choose your reward.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Lower Jeuno",
-      "text": "",
-      "zone": 245
+      "head": "Examine the Treasure Coffer in Lower Jeuno",
+      "text": "Go to Tenshodo Headquarters in Lower Jeuno (J-8) and examine the red Treasure Coffer to claim your reward. Make sure you have a free inventory slot for your chosen headpiece: Anwig Salade, Champion's Galea, or Selenian Cap, each with two chosen augments. You also unlock the ability to purchase Atma of Dread. Want other augments later? First use up any Angel skin key at the coffer and throw the headpiece away. Then get a new Mega Bonanza Kupon from Squintrox Dryeyes in Port Jeuno (2,000 gil and 20 Beastmen's Seals). After a fight you must wait for Japanese midnight.",
+      "zone": 245,
+      "spot": "treasure-coffer-tenshodo"
     }
   ]
 }

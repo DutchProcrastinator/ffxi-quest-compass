@@ -3,9 +3,8 @@
   "label": "Shantotto Ascension 1",
   "page": "A Shantotto Ascension Mission 1",
   "order": 8200,
-  "about": "A Shantotto Ascension mission.",
+  "about": "Shantotto returns to Windurst after a mysterious absence.",
   "checked": false,
-  "stub": true,
   "mission": 0,
   "current": {
     "log": 65535,
@@ -15,16 +14,19 @@
   "finished": "Next is Burgeoning Dread.",
   "steps": [
     {
-      "title": "Go to Windurst Walls",
-      "note": "BG Wiki says what to do.",
+      "title": "Walk into Windurst Walls",
+      "note": "From Windurst Waters (L-9) or Windurst Woods (F-5), cutscene",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Windurst Walls",
-      "text": "",
-      "zone": 239
+      "head": "Walk into Windurst Walls",
+      "text": "Be level 10 or higher, then walk into Windurst Walls from Windurst Waters (L-9) or Windurst Woods (F-5) for the opening cutscene. Teleporting in or leaving your Mog House will not trigger it. Did you put it off? Then use the Tales' Beginning book in Windurst Walls (C-6/D-6).",
+      "places": [
+        [238, "walls"],
+        [241, "walls"]
+      ]
     }
   ]
 }

@@ -3,9 +3,8 @@
   "label": "Crystalline Prophecy 8",
   "page": "Crystalline Mission 8",
   "order": 8007,
-  "about": "A Crystalline Prophecy mission.",
+  "about": "A cutscene awaits in the Hall of the Gods.",
   "checked": false,
-  "stub": true,
   "mission": 7,
   "current": {
     "log": 65535,
@@ -17,16 +16,17 @@
   "finished": "Next is Born of Her Nightmares.",
   "steps": [
     {
-      "title": "Go to Hall of the Gods",
-      "note": "BG Wiki says what to do.",
+      "title": "Enter Hall of the Gods",
+      "note": "Ro'Maeve, H-6. Cutscene on entering Hall of the Gods.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Hall of the Gods",
-      "text": "",
-      "zone": 251
+      "head": "Enter Hall of the Gods from Ro'Maeve",
+      "text": "Walk into the Hall of the Gods from Ro'Maeve (H-6) for a cutscene. If you arrive in the Hall of the Gods from Ru'Aun Gardens, exit to Ro'Maeve and walk back in. The Ro'Maeve Survival Guide drops you right outside the entrance.",
+      "zone": 122,
+      "spot": "hall-of-the-gods"
     }
   ]
 }

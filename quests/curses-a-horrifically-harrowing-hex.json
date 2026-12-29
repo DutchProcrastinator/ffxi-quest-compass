@@ -3,9 +3,8 @@
   "label": "Moogle Kupo d'Etat 5",
   "page": "Kupo Mission 5",
   "order": 8104,
-  "about": "A Moogle Kupo d'Etat mission.",
+  "about": "Ask Shantotto for help with a curse.",
   "checked": false,
-  "stub": true,
   "mission": 4,
   "current": {
     "log": 65535,
@@ -14,18 +13,18 @@
   "requires": [
     "welcome-to-my-decrepit-domicile"
   ],
-  "finished": "Next is An Errand! The Professor's Price.",
+  "finished": "An Errand! The Professor's Price starts automatically.",
   "steps": [
     {
-      "title": "Go to Shantotto",
-      "note": "Shantotto, K-7.",
+      "title": "Talk to Shantotto",
+      "note": "Shantotto, K-7. Cutscene.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Shantotto",
-      "text": "",
+      "head": "Talk to Shantotto in Windurst Walls",
+      "text": "Talk to Shantotto at K-7 in Windurst Walls for a cutscene. That is the whole mission; An Errand! The Professor's Price starts automatically after it.",
       "zone": 239,
       "spot": "shantotto"
     }

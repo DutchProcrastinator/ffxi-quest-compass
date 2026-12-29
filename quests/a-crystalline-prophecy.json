@@ -3,9 +3,8 @@
   "label": "Crystalline Prophecy 1",
   "page": "Crystalline Mission 1",
   "order": 8000,
-  "about": "A Crystalline Prophecy mission.",
+  "about": "The opening mission of A Crystalline Prophecy.",
   "checked": false,
-  "stub": true,
   "mission": 0,
   "current": {
     "log": 65535,
@@ -15,16 +14,16 @@
   "finished": "Next is The Echo Awakens.",
   "steps": [
     {
-      "title": "Go to Lower Jeuno",
-      "note": "BG Wiki says what to do.",
+      "title": "Enter Lower Jeuno",
+      "note": "Level 10 or above. Cutscene on arrival.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Lower Jeuno",
-      "text": "",
-      "zone": 245
+      "zone": 245,
+      "head": "Enter Lower Jeuno",
+      "text": "Enter Lower Jeuno by any route while your main job is level 10 or above. A cutscene plays on arrival and finishes the mission. If you are already in Lower Jeuno, leave the zone and come back in."
     }
   ]
 }
