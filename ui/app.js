@@ -351,7 +351,8 @@ function drawBar(v) {
   part("stats", [v.stats.gil, v.stats.exp, story], () => {
     const rows = [["Gil", v.stats.gil], ["Experience", v.stats.exp]].filter(([, value]) => value);
     // Done of what finishes the story, then everything. Without missions or a finale there is nothing required.
-    if (story) rows.push([story.name, story.required ? `${story.met} of ${story.required} needed to finish, ${story.done} of ${story.total} in all` : `${story.done} of ${story.total} done`]);
+    if (story) rows.push([story.name, story.finished ? `Finished, ${story.done} of ${story.total} done in all`
+      : story.required ? `${story.met} of ${story.required} needed to finish, ${story.done} of ${story.total} in all` : `${story.done} of ${story.total} done`]);
     $("profilestats").replaceChildren(...rows.length ? [sheet("Progress", rows)] : []);
   });
 }

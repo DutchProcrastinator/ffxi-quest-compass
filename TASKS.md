@@ -48,6 +48,7 @@ Only when nothing is left above: no open steps, tests in the game included, and 
 
 ## Recently Completed
 - [2026-12-29] A tidier window (asked by the owner): one expansion button, one character icon with tabs, a shorter quest column and bottom bar. Looked at in demo mode in a browser at 420 and 1280 pixels, not in the app's own window.
+- [2026-12-29] Any nation's mission 9-2 counts as finishing Final Fantasy XI (asked by the owner). Checked with the owner's progress outside the window; not looked at in the app.
 - [2026-12-29] Expansion banners from the game in the sidebar, on a hover card in the slim bar (asked by the owner). Looked at in demo mode in a browser at 800 and 1500 pixels, not in the app's own window.
 - [2026-12-28] A Windows version (asked by the owner, was step 21). The build starts the package on a Windows machine with a made-up game. Never run beside the game.
 - [2026-12-28] Routes to Leafallia and Outer Ra'Kaznar through the Blockaded Path and Liseran Door, and why there is no way while they are closed (asked by the owner). Tested with made-up progress, not in the game.

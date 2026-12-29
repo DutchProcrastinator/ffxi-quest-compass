@@ -398,6 +398,8 @@ class Guide:
                 quest["next"] = later["mission"] if later else quest["mission"] + 1
                 # An add-on's last mission stays current after the story, so its end is never seen.
                 quest["open"] = SERIES[name] is None or later is None and name in NIBBLES
+        # Each nation's last mission: any of them finishes the first story.
+        self.endings = [series[-1] for name in NATIONS if (series := [q for q in self.quests if "mission" in q and series_of(q) == name])]
         # Missions with a page of their own name are left out: "Sin" or "Banished" would link ordinary words.
         self.links = links([*names.values(), *(q["name"] for q in self.quests if "page" not in q)])
         self.quest_links = self.named_quests()
@@ -489,8 +491,13 @@ class Guide:
                 return f"The {e['name']} opens {'after' if e['after'] else 'in'} {quest['label']}, {quest['name']}."
         return ""
 
+    def finished(self, progress):
+        """Whether a nation's last mission is completed, also of a nation the player has left."""
+        return any(self.completed(q, progress) for q in self.endings)
+
     def passed(self, quest, progress, known=None):
-        """Completed, or not needed any more: another nation's quest did the job, or a later one is under way.
+        """Completed, or not needed any more: another nation's quest did the job, a later one is under way,
+        or the nations' story is finished and this is a mission it was finished without.
         known: answers so far for this progress, by quest id. Without it the long chain of quests is walked over and over."""
         known = {} if known is None else known
         if quest["id"] not in known:
@@ -498,7 +505,8 @@ class Guide:
             # A mission becomes the current one before the quests it waits for are done, so only a quest proves those.
             def proves(q):
                 return "mission" not in q and self.active(q, logs) or self.passed(q, progress, known)
-            known[quest["id"]] = (self.completed(quest, progress) or any(has_bit(logs, **other) for other in quest.get("instead", []))
+            known[quest["id"]] = (self.completed(quest, progress) or "mission" in quest and series_of(quest) in NATIONS and self.finished(progress)
+                                  or any(has_bit(logs, **other) for other in quest.get("instead", []))
                                   or any(proves(q) for q in self.needed_by.get(quest["id"], ())))
         return known[quest["id"]]
 
@@ -521,8 +529,10 @@ class Guide:
             if story:
                 done = {q["id"] for q in story if self.completed(q, progress)}
                 required = self.required(story)
+                finished = name == "original" and self.finished(progress)     # not every mission is needed for it
                 out.append({"id": name, "name": title, "short": short, "on": self.expansion(quest) == name,
-                            "done": len(done), "total": len(story), "required": len(required), "met": len(done & required)})
+                            "done": len(done), "total": len(story), "required": len(required), "met": len(required) if finished else len(done & required),
+                            "finished": finished})
         return out
 
     def required(self, story):

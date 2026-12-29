@@ -758,7 +758,10 @@ class GuideTest(unittest.TestCase):
                     self.assertEqual(self.guide.current(state, expansion)["id"], quest["id"])
                 seen.append(quest["id"])
                 continue
-            self.assertEqual(self.guide.current(state)["id"], quest["id"])
+            if series in nations and self.guide.finished(state):    # one nation's 9-2 is enough: the others are passed over
+                self.assertNotEqual(self.guide.current(state)["id"], quest["id"])
+            else:
+                self.assertEqual(self.guide.current(state)["id"], quest["id"])
             if not quest.get("stub"):       # nobody checked yet what a stub needs
                 self.assertEqual(self.guide.view({"zone": 87}, state)["needs"], [], quest["id"])
             seen.append(quest["id"])
@@ -809,6 +812,21 @@ class GuideTest(unittest.TestCase):
         # A part of 2-3 in another nation still counts as 2-3.
         self.assertIs(self.guide.active(self.guide.by_id["the-emissary"], logs(nation=1, errand=7)), True)
         self.assertEqual(self.guide.expansions(third, state)[0]["total"], 20 + 522)       # and the quests
+
+    def test_one_nation_finishes_the_story(self):
+        """Any nation's 9-2 finishes the first story, also with missions left out and after moving to another nation."""
+        end = self.guide.by_id["moon-reading"]["completed"]["bit"]
+        for home in (2, 1):
+            state = {"quests": logs(nation=home, errand=65535, nations=(end,))}
+            self.assertTrue(self.guide.finished(state))
+            current = self.guide.current(state, "original")
+            self.assertNotIn("mission", current)        # the quests are left
+            story = self.guide.expansions(current, state)[0]
+            self.assertTrue(story["finished"])
+            self.assertEqual(story["met"], story["required"])
+        state = {"quests": logs(nation=2, errand=65535, nations=(end - 1,))}
+        self.assertFalse(self.guide.finished(state))
+        self.assertFalse(self.guide.expansions(current, state)[0]["finished"])
 
     def test_rhapsodies(self):
         """Its log has only the current mission, with numbers that skip some."""
