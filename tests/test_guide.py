@@ -441,7 +441,7 @@ class GuideTest(unittest.TestCase):
         self.assertEqual(len(walk[0]["legs"]), 7)
         self.assertIn("Exit at L-6", walk[0]["legs"][-1][1])
         # An unmarked teleporter is asked about; the answer settles it.
-        asked = next(w for w in ways(87, 83, nothing) if w["ask"])
+        asked = next(w for w in ways(87, 83, nothing) if w["name"] == "Campaign Arbiter")
         self.assertEqual(asked["ask"]["id"], "campaign-9")
         self.assertIn("Campaign Arbiter", asked["ask"]["check"][0])
         # Every teleporter the app can ask about says how to check it.
@@ -456,6 +456,12 @@ class GuideTest(unittest.TestCase):
         # From Windurst Woods the guide in Tavnazia is a few seconds quicker than Port Windurst's, but costs a home point fee.
         way = self.guide.ways.options((241, 110, -100), (81, None, None), {"teleports": "ff" * 56, "key_items": [2884]}, {"home-68": False})[0]
         self.assertEqual([p["id"] for _, _, p, _ in way["legs"]], ["home-23", "guide-63"])
+
+    def test_two_teleports_beat_a_long_walk(self):
+        # From Windurst Woods: not the home point in Bastok Markets [S] and the walk to its exit, but Port Windurst's guide.
+        goal = (88, *self.raw["zones"]["88"]["spots"]["bastok"]["world"][:2])
+        way = self.guide.ways.options((241, 107, -56), goal, {"teleports": "ff" * 56, "key_items": [2884]}, {})[0]
+        self.assertEqual([p["id"] for _, k, p, _ in way["legs"] if k != "line"], ["home-23", "guide-87"])
 
     def test_teleport_names_the_stop_and_region(self):
         """Without the guide of the goal itself, the way says where the other guide leads and under which region it is."""

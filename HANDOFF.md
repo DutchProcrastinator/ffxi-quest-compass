@@ -2,6 +2,7 @@
 Written 2026-12-29. How things work and what was found out: `docs/notes.md` (look up the part you need).
 
 ## Completed
+- A second teleport now wins over a long walk: a teleporter menu counts 20 s (was 45) and each teleport 10 s extra (was 60), in `questcompass/travel.py`. The owner reported the case (Warp Ring to Windurst, Markets [S] exit). Both numbers are estimates, not timed in the game.
 - Upgrades page (step 43, `docs/notes.md` "Upgrades page"), add-on 0.13 (sends known spells); 160 tests passed. Looked at in demo mode in a browser, not in the app's window. Installed copy updated to `b4b91a2` (old one kept as `.old-…-before-upgrades`); the owner was told to restart the app.
 - New-day notification fixed (`questcompass/notify.py`): never give `notify-send` a `desktop-entry` hint, GNOME Shell then closes the notification as soon as `notify-send` exits. Not yet seen with a real wait. Installed copy updated to `18b9154` (old one kept as `.old-…-before-notification-fix`); restart the app.
 - Guides page in the sidebar (links to BG Wiki, in `ui/index.html`; 152 tests passed). Looked at in a browser, not in the app's window.
@@ -12,7 +13,7 @@ Written 2026-12-29. How things work and what was found out: `docs/notes.md` (loo
 - Earlier today: tidier window, every Adoulin quest has its own steps, ring warning (add-on 0.11), Windows version. None of it checked in the game.
 
 ## Current State
-- 160 tests pass.
+- 161 tests pass.
 - **`agy` queue** (small-scripts container, `/root/quest-compass-agy`): all finished jobs are collected, checked and pushed (add-ons, TVR, Bastok 1-1 to 2-3, 124 Abyssea). 840 stubs left, 68 of them Abyssea side quests. Its `repo/` is at `d7d8070` (`git pull` there before a run). Start a run only after the owner approves. Rest of the Abyssea side quests: `systemd-run --unit=qc-agy-abyssea --collect /usr/bin/python3 /root/quest-compass-agy/tools/run_side.py abyssea-side` (log `abyssea-side.log`). Everything else: unit `qc-agy-chain`, `tools/chain.py`.
 - The 78 side quest texts (2026-12-29) were not read through, only checked by the tools; none are checked in the game. No server scripts exist for Abyssea, and its zones have no walking lines (not in `NAMES` of `tools/build_roads.py`). Installed copy not updated with them.
 - Besides `merge.py`, `~/.local/share/qc-agy-queue/` has `squares.py` (map squares of new spots) and `copied.py QUEST...` (sentences copied from the wiki); run both from the project root.

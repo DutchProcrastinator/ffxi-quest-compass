@@ -10,9 +10,9 @@ from pathlib import Path
 RUN = 5 / 1.4               # yalms per second in a straight line, with a margin because paths are never straight
 PATH = 5 / 1.1              # and along a measured path, with a margin for steering
 GAP = 600                   # seconds extra where the measured ground has no way: no proof, but a poor bet
-LINE, MENU, CAST = 10, 45, 40   # seconds for a zone line, a teleporter with its menu, a spell or scroll
+LINE, MENU, CAST = 10, 20, 40   # seconds for a zone line, a teleporter with its menu, a spell or scroll
 UNSURE = 180                # an unconfirmed teleporter must save this much to be suggested first
-HASSLE = 60                 # and each extra teleport this much, or it isn't worth the bother
+HASSLE = 10                 # and each extra teleport this much, or it isn't worth the bother
 GIL = 10                    # gil worth one more second on the way: a free teleport beats a slightly faster paid one
 RHAPSODY = 2884             # key item: 80% off home points and survival guides
 WARP = "warp"

@@ -110,3 +110,4 @@
 - [2026-12-29] An expansion whose story is finished gets a green check mark in the sidebar, but its bar stays red and keeps its count until everything is done — asked by the owner: there are still optional quests.
 - [2026-12-29] The Upgrades page shows one row per chain (the next Gobbiebag part, the next level cap), not every step, and hides what you have until asked — a list of everything would bury what to do next.
 - [2026-12-29] The quests behind each upgrade are listed by hand in `questcompass/upgrades.py`; the skill caps are made from LandSandBoat's table (`tools/build_skills.py`) — the game sends neither.
+- [2026-12-29] A second teleport is worth it when it beats a long walk: a menu counts 20 seconds and each teleport 10 more (`MENU`, `HASSLE` in `questcompass/travel.py`; were 45 and 60) — the owner found Home Point, Survival Guide, then on foot faster in the game than the single teleport the app chose.
