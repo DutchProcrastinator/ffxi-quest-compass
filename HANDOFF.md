@@ -6,8 +6,9 @@ Written 2026-12-29. How things work and what was found out: `docs/notes.md` (loo
 
 **Done:** `tools/check_quest.py` and `docs/adding-quests.md` know the three series (`5bc6f8e`, pushed; 145 tests passed, checker had no ERROR).
 
-**In progress:** the queue runs on the small-scripts container (unit `qc-agy-queue`, started 01:05 on 2026-12-29, 42 jobs, 12 written by 01:15, all succeeding). It runs on its own; a clear does not stop it. Done when `/root/quest-compass-agy/queue.log` says `end: 42 of 42 written` (after a Gemini quota stop, start it again with `systemd-run --unit=qc-agy-queue --collect /usr/bin/python3 /root/quest-compass-agy/tools/run.py`).
-- Its `repo/` is at `5bc6f8e`. Local `~/.local/share/qc-agy-queue/run.py` is the add-on version (`run.py.soa` the earlier one).
+**Written on the container, not collected yet:** all 42 add-on missions (`end: 42 of 42 written` in `/root/quest-compass-agy/queue.log`). After them the unit `qc-agy-chain` (`tools/chain.py` there) writes the 27 quests Abyssea's completion needs (orders 5000 to 5026, `tools/run_abyssea.py`, log `abyssea.log`), started 01:41 on 2026-12-29. It tries again every 30 minutes after a Gemini quota stop; `journalctl -u qc-agy-chain` says `run_abyssea.py complete` when done. The owner asked to collect the data after waking up.
+- Its `repo/` is at `5bc6f8e`, so merge onto the current `main` with care.
+- Abyssea: collect the same way (the 27 `jobs/<id>/`). Keep spots in Abyssea zones although no teleporter or zone line leads there yet. Then update `TASKS.md` step 30.
 
 **Next step:** merge and check.
 1. Copy `repo/` and the written `jobs/<id>/` of these 42 into a new empty folder FETCHED (not the 238 older jobs).
