@@ -476,10 +476,9 @@ class Controller:
 
         playing = alive and not self.is_demo and bool(position.get("zone")) and position.get("logged_in") is not False
         bonus = self.watch_bonus(progress, memory, playing)
-        if not alive:
-            position = last_seen(position, memory.get("last"))
-        elif position.get("logged_in") is False:
-            position = {"zone": 0}
+        logged_out = alive and position.get("logged_in") is False      # at the title screen or the character list
+        if not alive or logged_out:      # the last map stays in view until a character is in the game
+            position = last_seen({"zone": 0} if logged_out else position, memory.get("last"))
         if self.destination and not self.guide.to_claim(self.destination, progress, memory.get("marks", {})):
             self.destination, self.option, self.number = None, None, None      # claimed: back to the quest
         self.guide.join(memory.get("campaign") or self.guide.campaign_of(progress))
@@ -554,6 +553,7 @@ class Controller:
             "Waiting for the game. In FFXI, type: //lua load questcompass" if not self.files.stamps.get("position") else
             "The game stopped reporting. This is the last known state." if not alive else
             "Log in to a character to start." if not place[0] else
+            "Log in to a character. This is the last known state." if logged_out else
             "Change zones once, so the game sends your quest log." if not view["logKnown"] else
             "Showing what was known before the add-on was reloaded. Change zones to refresh." if progress.get("kept") else "")
         if view == self.last:

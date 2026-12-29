@@ -1,5 +1,6 @@
 """The Windows side that needs no Windows: finding folders, the page's server, the controller and the notification."""
 import json
+import os
 import sys
 import tempfile
 import time
@@ -119,6 +120,21 @@ class WholeApp(Folders):
         self.assertEqual(kind, "image/webp")
         control.close(width=500, height=800, maximized=False)
         self.assertEqual(json.loads(control.dirs.state.read_text())["width"], 500)
+
+    def test_keeps_the_map_until_a_character_is_in_the_game(self):
+        front, control = self.controller({"windower": str(self.windower), "game": str(self.game)})
+        control.open_game()
+        data = self.windower / "addons/questcompass/data"
+        (data / "position.json").write_text(json.dumps({"logged_in": True, "zone": 87, "x": 0, "y": 0, "z": 0, "facing": 0}))
+        (data / "progress.json").write_text(json.dumps({"character": 1}))
+        control.on_message({"ready": True})
+        control.update()
+        image = control.last["image"]
+        (data / "position.json").write_text(json.dumps({"logged_in": False, "zone": 0}))
+        os.utime(data / "position.json", ns=(time.time_ns(), time.time_ns() + 1))       # a new stamp, however coarse the clock
+        control.update()
+        self.assertEqual(control.last["image"], image)
+        self.assertIn("Log in", control.last["notice"])
 
     def test_warns_when_a_ring_bonus_runs_out(self):
         front, control = self.controller({"windower": str(self.windower), "game": str(self.game)})
