@@ -135,6 +135,7 @@ class Controller:
             game, windower = self.install or (None, None)
             self.guide = Guide(ROOT / "quests", self.maps.zones, self.maps.names)
             self.guide.floor = self.maps.floor
+            self.guide.dialog = self.maps.dialog
             self.guide.superwarp = bool(windower) and (windower / SUPERWARP).is_file()
             self.files = GameFiles(self.saved.folder if self.offline else windower / ADDON_DATA)
             self.res, self.icons, self.banners = profile.Resources(windower or Path()), {}, {}

@@ -11,6 +11,7 @@ import zlib
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from .cutscenes import Cutscenes
 from .floors import KEY, Floors, zone_file
 
 GAME = "Program Files (x86)/PlayOnline/SquareEnix/FINAL FANTASY XI"
@@ -158,6 +159,9 @@ class OfflineMaps:
     def floor(self, *_):
         return None         # the ground is in the game's files
 
+    def dialog(self, *_):
+        return None         # so are the cutscenes
+
     def image(self, zone, number):
         return self.saved.find(zone, number)
 
@@ -179,6 +183,7 @@ class GameMaps:
         self.floors = None, None        # zone, its ground
         self.files = self._file_table()
         self.names = self._zone_names()
+        self.dialog = Cutscenes(self.game, self.files).words
 
     def floor(self, zone, x, north, height):
         """Which of the zone's maps belongs to this position, or None when the game's files don't say."""

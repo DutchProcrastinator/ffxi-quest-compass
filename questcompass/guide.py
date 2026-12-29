@@ -110,6 +110,12 @@ def moon(day):
     return next(name for least, name in names if percent >= least), percent
 
 
+def reading(words):
+    """How long a cutscene's dialog takes to read, at 200 words a minute."""
+    length = "Under a minute" if words < 150 else f"About {max(1, round(words / 200))} min"
+    return f"{length} of dialog to read."
+
+
 def span(seconds):
     """A countdown: "3 d 4 h", "2 h 5 min" or "12 min"."""
     minutes = math.ceil(seconds / 60)
@@ -254,17 +260,39 @@ def pointed(step):
     return [[z, s] for z, s in marked if z and s]
 
 
+def joined(segments):
+    """The pieces of line cut where they cross on the same floor, so a route can turn there."""
+    cuts, cells = [{} for _ in segments], {}
+    for i, (a, b) in enumerate(segments):
+        xs, ys = (range(int(min(a[k], b[k]) // CELL), int(max(a[k], b[k]) // CELL) + 1) for k in (0, 1))
+        for cell in ((x, y) for x in xs for y in ys):
+            for j in cells.setdefault(cell, []):
+                c, d = segments[j]
+                if not crossing(a, b, c, d):
+                    continue
+                side = (d[0] - c[0]) * (a[1] - c[1]) - (d[1] - c[1]) * (a[0] - c[0])
+                t = side / ((b[0] - a[0]) * (d[1] - c[1]) - (b[1] - a[1]) * (d[0] - c[0]))
+                at = tuple(p + (q - p) * t for p, q in zip(a, b))
+                along = max((0, 1), key=lambda k: abs(d[k] - c[k]))
+                u = (at[along] - c[along]) / (d[along] - c[along])
+                if len(at) < 3 or abs(at[2] - (c[2] + (d[2] - c[2]) * u)) <= FLOOR:
+                    cuts[i][at], cuts[j][at] = t, u
+            cells[cell].append(i)
+    for (a, b), found in zip(segments, cuts):
+        line = [a, *sorted(found, key=found.get), b]
+        yield from zip(line, line[1:])
+
+
 class Roads:
     """Walkable lines of one zone, as [x, north, height] in the game. drops: lines that go one way.
     walls: lines that can't be crossed. They split the zone into areas."""
     def __init__(self, roads=(), drops=(), walls=()):
         self.edges, self.segments = {}, []
         self.walls = [pair for wall in walls for pair in zip(wall, wall[1:])]
-        for road in roads:
-            road = [tuple(p) for p in road]
-            for a, b in zip(road, road[1:]):
-                self.segments.append((a, b))
-                self.edges.setdefault(a, {})[b] = self.edges.setdefault(b, {})[a] = math.dist(a, b)
+        pieces = [(tuple(a), tuple(b)) for road in roads for a, b in zip(road, road[1:])]
+        for a, b in joined(pieces):
+            self.segments.append((a, b))
+            self.edges.setdefault(a, {})[b] = self.edges.setdefault(b, {})[a] = math.dist(a, b)
         for a, b in drops:
             self.edges.setdefault(tuple(a), {})[tuple(b)] = math.dist(a, b)
         self.reached = {}       # point -> every point you can walk to from it
@@ -404,6 +432,7 @@ class Guide:
         self.ways.reaches = self.reaches
         self.floor = lambda zone, x, north, height: None        # which map a position is on; the app sets it
         self.collector = Collector(self.ways)
+        self.dialog = lambda zone, event: None      # words in a cutscene; the app sets it
         self.known = {}         # place in a zone with more maps -> its map
         self.ways.length = lambda zone, start, goal: self.roads[zone].length(start, goal) if zone in self.roads else None
         files = sorted(Path(folder).glob("*.json"))
@@ -1086,6 +1115,10 @@ class Guide:
             out["noQuote"] = not out["quote"]
             own = "" if out["quote"] else own
         out |= {"head": words["head"], "text": own}
+        # Any of the step's cutscenes may be the one that plays, so the longest.
+        said = [self.dialog(*map(int, test["event"].split(":"))) for test in step.get("done", []) if "event" in test]
+        if count := max(filter(None, said), default=0):
+            out["length"] = reading(count)
         # A step can name only its zone: once there, there is nowhere to point.
         if not goal or not zone or destination and arrived or goal == zone and not spot:
             return out

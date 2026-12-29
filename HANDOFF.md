@@ -1,11 +1,12 @@
 # HANDOFF.md
-Written 2026-12-29. How things work and what was found out: `docs/notes.md` (look up the part you need).
+Written 2026-12-30. How things work and what was found out: `docs/notes.md` (look up the part you need).
 
 ## Completed
+- Steps show about how long their cutscene's dialog takes to read (`questcompass/cutscenes.py`, `docs/notes.md` "Cutscene length"). Not compared with the game: the owner could time a few, after restarting the app. Only steps with an event number show it.
 - Warp Ring and Cudgel cooldown under the ways, with what waiting would give: `Travel.cooldown` in `questcompass/travel.py`, `Guide.warp_wait` in `questcompass/guide.py`, `ui/app.js`, `tests/test_guide.py`, and the docs. Older work: "Recently Completed" in `TASKS.md`.
 
 ## Current State
-- 167 tests pass. Everything is committed and pushed.
+- 174 tests pass. Everything is committed and pushed.
 - Installed copy is at `c0628b7` (13 quests marked checked); the owner still has to restart the app. Add-on 0.13 needs `//lua reload questcompass`.
 - The cooldown line was seen in a browser only, not in the app's window or against a real cooldown.
 - Not checked in the game: the 78 Abyssea side quests (`agy`, not read through either), the San d'Oria and Windurst nation quests (the two Castle Oztroja [S] Iron Grilles show as H-7, the step text says E-7 and G-9), the travel times for a second teleport.

@@ -279,6 +279,7 @@ function drawText(v) {
     $("wait").lastChild.textContent = v.wait.text;
   }
   write("text", v.text);
+  $("length").textContent = v.length || "";
   $("noquote").hidden = !v.noQuote;
   $("quote").hidden = !v.quote;
   part("quote", v.quote, () => {

@@ -199,3 +199,11 @@ Incoming packets 0x113 (Currencies, 252 bytes) and 0x118 (Currencies 2, 160 byte
 ## Ring bonus warning
 
 The add-on writes `bonus` to `progress.json`: which of the status effects 249 (Dedication, experience points) and 579 (Commitment, capacity points) you have, from `get_player().buffs`. `Controller.watch_bonus` warns when one has been missing for 10 seconds while you play (the game may send effects late after a zone change), also when it ran out with the app closed. Not checked in the game: whether any zone takes the effect away for a while, which would warn wrongly.
+
+## Cutscene length
+- `questcompass/cutscenes.py`, shown as `length` in `Guide.view` for a step whose `done` has an `event`. Read from the player's game while running; no game text is kept.
+- Files, by number in VTABLE/FTABLE: a zone's scripts are 5820 + zone (from zone 256: 84735 + zone), its English dialog 6420 + zone (85335 + zone). Dialog: a length word, then XOR 0x80 an offset table and the strings.
+- Script file: count, block sizes, then per actor its number, tag count, tag starts, tag (event) numbers, constants, code size, code. An operand with bit 0x8000 is a constant, else a variable.
+- Instruction lengths and meanings: atom0s/XiEvents (`OpCodes/*.md`, read 2026-12-30, data of 2022). `LENGTHS` has them; an unknown one ends that path.
+- Followed: both sides of every branch, calls, and other actors' parts (0x27 to 0x29, the last byte is the index of the actor's tag). Text: 0x1D, 0x2B, 0x48, 0x49, 0xB0 and the question of 0x24, each line counted once.
+- So the number is all a scene can say: more than one play shows where answers or earlier progress pick the lines. 387 of the 405 event numbers in the quests had dialog. 200 words a minute is assumed, not measured.
