@@ -8,7 +8,7 @@ Written 2026-12-30. How things work and what was found out: `docs/notes.md` (loo
 
 ## Current State
 - 177 tests pass. Everything is committed and pushed.
-- Installed copy is at `b949ec4` (cutscene reading time, route fix; the `9bb2056` copy did not start); without the new `cutscene` numbers; the owner still has to restart the app. Add-on 0.13 needs `//lua reload questcompass`.
+- Installed copy is at `21241ba` (the 284 new `cutscene` numbers); the owner still has to restart the app. Add-on 0.13 needs `//lua reload questcompass`.
 - The cooldown line was seen in a browser only, not in the app's window or against a real cooldown.
 - Not checked in the game: the 78 Abyssea side quests (`agy`, not read through either), the San d'Oria and Windurst nation quests (the two Castle Oztroja [S] Iron Grilles show as H-7, the step text says E-7 and G-9), the travel times for a second teleport.
 - Not seen in the app's own window: the Upgrades and Guides pages, "View map", the sidebar check marks. The new-day notification fix is not seen with a real wait.
