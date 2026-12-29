@@ -2,8 +2,8 @@
 Written 2026-12-29. How things work and what was found out: `docs/notes.md` (look up the part you need).
 
 ## Completed
-- New-day notification fixed (`questcompass/notify.py`): never give `notify-send` a `desktop-entry` hint, GNOME Shell then closes the notification as soon as `notify-send` exits. Not yet seen with a real wait.
-- Guides page in the sidebar (links to BG Wiki, in `ui/index.html`; 152 tests passed). Looked at in a browser, not in the app's window. Installed copy not updated.
+- New-day notification fixed (`questcompass/notify.py`): never give `notify-send` a `desktop-entry` hint, GNOME Shell then closes the notification as soon as `notify-send` exits. Not yet seen with a real wait. Installed copy updated to `18b9154` (old one kept as `.old-…-before-notification-fix`); restart the app.
+- Guides page in the sidebar (links to BG Wiki, in `ui/index.html`; 152 tests passed). Looked at in a browser, not in the app's window.
 - Windower pull request opened 2026-12-29: https://github.com/Windower/Lua/pull/2626 (`docs/windower-submission.md`): add-on 0.12 with BSD header and readme, local branch in `~/Documents/Projects/windower-lua`. The owner tested the app in the game with Wings of the Goddess only. Installed copy not updated.
 - Bug hunt: four fixes and a faster view, see "Recently Completed" in `TASKS.md`. A run of every quest step, route and search result against the real game files gave no errors. Not read: `items.py`, `banners.py`, `demo.py`, `ui/*.css`, `tools/`. Installed copy updated to `96a0718`, with these and the 19 Abyssea storyline quests (old one kept as `.old-…-before-abyssea-storyline`).
 - Sidebar check mark for a finished story, bar unchanged until all is done (was step 42). Looked at in a browser with the owner's progress, not in the app's window. Installed copy updated to `b3b6145` (old one kept as `.old-…-before-checkmarks`); the owner was told to restart the app.
