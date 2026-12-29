@@ -395,7 +395,7 @@ function drawSide() {
     const focused = document.activeElement?.dataset?.key;
     $("games").replaceChildren(...(view?.expansions ?? []).map(e => {
       const button = make("button"), words = make("span", undefined, "long"), art = make("img");
-      const bar = make("span", undefined, "bar"), far = make("span", undefined, "far"), full = e.done === e.total;
+      const bar = make("span", undefined, "gauge"), far = make("span", undefined, "far"), full = e.done === e.total;
       button.dataset.key = `game ${e.id}`;
       button.setAttribute("aria-label", `${e.name}, ${e.done} of ${e.total} done`);
       if (e.on && !page) button.setAttribute("aria-current", "page");
