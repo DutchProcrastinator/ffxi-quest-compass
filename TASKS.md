@@ -1,9 +1,11 @@
 # TASKS.md — Project State & Continuity Tracker
 
 ## Current Focus
+- The Upgrades page (step 43).
 - The checks in the game that are still open; old expansions wait for a server emulator.
 
 ## Immediate Next Steps
+43. Build the Upgrades page: a sidebar icon for what the character can still get (inventory, jobs, weapon skills, skills, spells, Trusts, mounts, maps), in three stages; see `docs/upgrades-plan.md` (asked by the owner).
 - Windower pull request open (https://github.com/Windower/Lua/pull/2626): answer what they ask, see `docs/windower-submission.md`. The owner has tested the app in the game with Wings of the Goddess only.
 2. Check the teleporter menus in-game (the owner): use the Runic Portal in Whitegate, ask a Campaign Arbiter for a teleport, and talk to your nation's outpost teleporter and a Unity teleporter: each list under My teleporters should fill in. Outposts are the least certain, they come only from the emulator. Not tested yet; the rest of this check was (2026-12-28).
 3. Test the missions and quests of expansions the owner already finished with a server emulator, later (task 31): they can't be played again. Does the app pick the right one, move on when it is finished, and do steps tick off? Set `checked` to true in a quest file, or remove it, once it was played.

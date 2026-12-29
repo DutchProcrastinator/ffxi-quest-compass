@@ -18,6 +18,9 @@ Written 2026-12-29. How things work and what was found out: `docs/notes.md` (loo
 - With more than one session at work, use a git worktree per change and rebase on `main`.
 
 ## Next Step
+**First: build the Upgrades page** (asked by the owner), after `docs/upgrades-plan.md`, stage 1 first.
+
+Then:
 1. After the owner approves another `agy` run: collect it the same way. Copy `repo/` and only the written `jobs/<id>/` into a new empty folder FETCHED, run `python3 -I ~/.local/share/qc-agy-queue/merge.py FETCHED PROJECT --write`, set map squares of new spots from the game's maps, `tools/build_wiki.py`, `tools/build_roads.py` (new zones in `DRAWN`), `tools/check_quest.py SERVER`, tests. Reword step texts that share ten words in a row with `bg-wiki/`.
 2. Then the owner's in-game checks in `TASKS.md`; step 23 waits for the owner (menu pages of regions).
 
