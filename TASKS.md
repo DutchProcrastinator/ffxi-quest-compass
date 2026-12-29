@@ -49,6 +49,7 @@ Only when nothing is left above: no open steps, tests in the game included, and 
   - AI-written code (checked 2026-12-27): no written rule found for or against it in their wiki page, repository or recent pull requests; their Discord was not checked. Byrth, who can merge there, merged fixes found with Gemini (Windower/Lua#2600); reviewers do question unproven claims ("did you use AI?", #2526). So say in the pull request that AI wrote it, test in the game first, and keep it small. Ask on their Discord before preparing it.
 
 ## Recently Completed
+- [2026-12-29] Warp Ring and Cudgel cooldown shown with the way, with what waiting would give (asked by the owner). Tests and a look at the panel in a browser; not checked against a real cooldown in the game.
 - [2026-12-29] "View map" in the menu of a place link (asked by the owner).
 - [2026-12-29] Real steps for the 28 San d'Oria and Windurst Crystal War nation quests (`agy`). Checked by the tools and read through; not checked in the game.
 - [2026-12-29] Nation choice under the steps for Wings of the Goddess and the original missions; one nation's quest 1 counts for all (asked by the owner). Tests and a look at the page in a browser; not seen in the app's window or checked in the game.

@@ -883,6 +883,25 @@ class Guide:
                                    "check": self.ways.check(unsure)}})
         return out
 
+    def warp_wait(self, start, goal, progress, marks, options):
+        """(for the home point hint, for under the ways): what to say while the ring or cudgel is on cooldown."""
+        wait = self.ways.cooldown(progress)
+        if not wait:
+            return "", ""
+        name, item, seconds = wait
+        again = f"{name}: ready again in {duration(math.ceil(seconds / 60) * 60)}"
+        if marks.get(WARP) not in self.ways.arrive:
+            return f"{again}, but the app doesn't know your home point.", ""
+        with_it = progress | {"warps": {item: 0}}
+        ready = self.ways.options(start, goal, with_it, marks)
+        if not ready or all(kind != WARP for _, kind, _, _ in ready[0]["legs"]):
+            return "", ""           # warping wouldn't be the way to go: nothing to wait for
+        then = f"{duration(ready[0]['seconds'])}, {self.ways.cost(ready[0]['legs'], with_it)}"
+        now = options and f"{options[0]['note'].removeprefix('About ')}, {options[0]['cost']}"
+        if then == now:
+            return "", ""           # as long and as dear either way
+        return "", f"{again}. With it the trip takes about {then}" + (f"; the way above about {now}." if now else ".")
+
     def spot(self, zone, name):
         return self.places.get(str(zone), {}).get("spots", {}).get(name) or self.claim_spot(zone, name) or (self.search.spot(zone, name) if name and ":" in name else None)
 
@@ -1071,7 +1090,8 @@ class Guide:
         if not goal or not zone or destination and arrived or goal == zone and not spot:
             return out
         if not here:
-            options = self.travel(zone, goal, position, self.spot(goal, spot), progress, marks or {})
+            aim = self.spot(goal, spot)
+            options = self.travel(zone, goal, position, aim, progress, marks or {})
             option = next((i for i, o in enumerate(options) if o["id"] == option), 0)
             out["head"] = f"Go to {self.name(goal)}"
             round_trip = apart and goal == zone
@@ -1086,7 +1106,10 @@ class Guide:
                              "options": [{k: v for k, v in o.items() if k != "target"} for o in options]}
             # A warp that is ready but leads to an unknown place can't be in the list.
             warp = self.ways.warp(progress) if "warps" in progress and (marks or {}).get(WARP) not in self.ways.arrive else None
-            out["travel"]["warp"] = f"{warp[0]}: ready, but the app doesn't know your home point." if warp else ""
+            unknown = f"{warp[0]}: ready, but the app doesn't know your home point." if warp else ""
+            cooling, wait = self.warp_wait((zone, position.get("x"), position.get("y")), (goal, *(aim["world"][:2] if aim else (None, None))),
+                                           progress, marks or {}, out["travel"]["options"])
+            out["travel"] |= {"warp": unknown or cooling, "wait": wait}
             target = options[option]["target"] if options else None
         if target and me and floor is not None and target.get("map", 0) != floor:
             # On another floor: the first part of the way, up to where it leaves this map.

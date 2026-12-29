@@ -2,6 +2,7 @@
 Written 2026-12-29. How things work and what was found out: `docs/notes.md` (look up the part you need).
 
 ## Completed
+- Warp Ring cooldown under the ways (`Guide.warp_wait`). Seen in a browser, not in the app's window or checked against a real cooldown.
 - "View map" in the menu of a place link (`Guide.link_maps`, `showMaps` in `ui/app.js`), with the step's square marked. Seen in demo mode in a headless window at 480 pixels; not checked with the game.
 - Nation choice for Wings of the Goddess and the original missions (`CAMPAIGNS` in `questcompass/guide.py`, list under the steps). The owner tried it in the app: seems to work (2026-12-29). Not checked further in the game.
 - A second teleport now wins over a long walk (`questcompass/travel.py`, `tests/test_guide.py`, `DECISIONS.md`). Its times are estimates, not timed in the game.
@@ -11,7 +12,7 @@ Written 2026-12-29. How things work and what was found out: `docs/notes.md` (loo
 - Real steps for the 28 San d'Oria and Windurst nation quests (`agy`; `quests/`, `bg-wiki/`): read through, not checked in the game. The two Castle Oztroja [S] Iron Grilles show as H-7 on their own maps, the step text says E-7 and G-9 (BG Wiki): check in the game.
 
 ## Current State
-- 166 tests pass. Everything is committed and pushed.
+- 167 tests pass. Everything is committed and pushed.
 - Installed copy is at `32c2cdc` (View map marks each step's square); the owner still has to restart the app. Add-on 0.13 needs `//lua reload questcompass`.
 - Not seen in the app's own window: the Upgrades and Guides pages, the sidebar check marks. The new-day notification fix is not seen with a real wait.
 - Windower pull request open: https://github.com/Windower/Lua/pull/2626 (add-on 0.12, see `docs/windower-submission.md`; local branch in `~/Documents/Projects/windower-lua`).

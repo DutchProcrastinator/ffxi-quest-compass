@@ -552,6 +552,7 @@ function drawTravel(v) {
         nodes.push(ask);
       }
     });
+    if (t.wait) nodes.push(make("div", t.wait, "ask"));
     if (t.warp) {
       const warp = make("div", undefined, "ask"), set = make("button", "Set it");
       set.onclick = () => { send({page: "ports"}); };

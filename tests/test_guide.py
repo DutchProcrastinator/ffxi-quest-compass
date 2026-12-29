@@ -608,8 +608,23 @@ class GuideTest(unittest.TestCase):
             return self.guide.view({"zone": 88, "x": 0, "y": 0}, progress([918]) | state, quest=VALOR, destination=(82, None), marks=marks)["travel"]["warp"]
         self.assertIn("Warp Ring: ready", hint({"warps": {"28540": 0}}))
         self.assertEqual(hint({"warps": {"28540": 0}}, {"warp": "home-69"}), "")
-        self.assertEqual(hint({"warps": {"28540": time.time() + 300}}), "")
+        self.assertIn("ready again in 5 min", hint({"warps": {"28540": time.time() + 300}}))
         self.assertEqual(hint({}), "")
+
+    def test_warp_cooldown(self):
+        def said(goal, state, marks={"warp": "home-69"}):
+            travel = self.guide.view({"zone": 88, "x": 0, "y": 0}, progress([918]) | state, quest=VALOR, destination=(goal, None), marks=marks)["travel"]
+            return travel["warp"], travel["wait"]
+        cooling = {"warps": {"28540": time.time() + 450}}
+        home = self.guide.ways.points["home-69"]["zone"]
+        warp, wait = said(home, cooling)
+        self.assertEqual(warp, "")
+        self.assertTrue(wait.startswith("Warp Ring: ready again in 8 min. With it the trip takes about "), wait)
+        self.assertIn("ready again in 8 min", said(home, cooling, None)[0])
+        # Nothing to wait for: ready, another way to warp, or warping is no help to where you go.
+        for state in ({"warps": {"28540": 0}}, cooling | {"items": {"4181": 1}}, {"warps": {}}, {}):
+            self.assertEqual(said(home, state)[1], "", state)
+        self.assertEqual(said(89, cooling)[1], "")
 
     def test_claims(self):
         def names(zone, state, marks=None):

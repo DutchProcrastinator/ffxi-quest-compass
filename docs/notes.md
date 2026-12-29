@@ -145,7 +145,7 @@ Written 2026-12-27.
 
 - Stops and regions in routes: worded in `Guide.travel` (survival guides and home points as a menu path, `MENU_PATH`), regions under `regions` in `quests/travel.json` (made by `tools/build_travel.py`, which now also needs `src/map/utils` of the server). Checked against the owner's real progress file and in a browser at 330 and 1126 pixels, not in the app's own window.
 - Tooltip at "Do you have ...?": texts under `CHECK` in `questcompass/travel.py`, shown by `help` in `ui/app.js`. Looked at in demo mode at 330, 480 and 1500 pixels (the demo asks about Retrace at ticks 345 to 360); the other texts were not looked at in the window.
-- Warp Ring: `read_warp` in the add-on reads the next use from the item's extdata (bytes 5 to 8, seconds since 2002-01-01 in Japan) into `warps`; `Travel.warp` picks what to warp with. Layout from Windower's `libs/extdata.lua`; the start of the count is 18000 seconds later than in that library, which other add-ons add themselves. Not checked against a real cooldown.
+- Warp Ring: `read_warp` in the add-on reads the next use from the item's extdata (bytes 5 to 8, seconds since 2002-01-01 in Japan) into `warps`; `Travel.warp` picks what to warp with, `Travel.cooldown` and `Guide.warp_wait` word the wait while the item cools down. Layout from Windower's `libs/extdata.lua`; the start of the count is 18000 seconds later than in that library, which other add-ons add themselves. Not checked against a real cooldown.
 - Undo tick: `Guide.undo` in `questcompass/guide.py`; `undone` in the app's state lists, per quest, the steps whose tick by the game was taken back. Clicked in demo mode at 360 and 1500 pixels wide.
 
 ## Current State

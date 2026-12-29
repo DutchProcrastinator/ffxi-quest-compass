@@ -275,6 +275,15 @@ class Travel:
             return "Warp spell", "MP"
         return ("Scroll of Instant Warp", "1 scroll") if progress.get("items", {}).get(WARP_SCROLL) else None
 
+    def cooldown(self, progress):
+        """(name, item, seconds left) of the ring or cudgel that is ready first. None when something can warp now, or none is cooling down."""
+        waits = [(progress.get("warps", {}).get(item, 0) - time.time(), name, item) for name, _, item in WARP_ITEMS]
+        waits = [w for w in waits if w[0] > 0]
+        if not waits or self.warp(progress):
+            return None
+        seconds, name, item = min(waits)
+        return name, item, seconds
+
     def check(self, p):
         """(how to let the app read whether the player has this, how to see it yourself)"""
         kind = "retrace" if p["kind"] == "spell" and "key" not in p else "member" if p["own"] == "unity" else p["kind"]
