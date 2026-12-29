@@ -19,7 +19,7 @@ Written 2026-12-29. How things work and what was found out: `docs/notes.md` (loo
 ACP scripts for several missions are only a TODO, so those steps come from BG Wiki alone, with `"done": []`.
 
 ## Completed
-- Expansion banners in the sidebar (`questcompass/banners.py`): on hover or keyboard focus only; from 1400 pixels they unfold under the name, below that they show on a card. Looked at in a browser. The installed copy does not have the unfolding yet.
+- Expansion banners in the sidebar (`questcompass/banners.py`): on hover or keyboard focus only; from 1400 pixels they unfold under the name, below that they show on a card. Looked at in a browser.
 - The last 38 Adoulin quests (`agy`) are merged: every Adoulin quest has our own steps. Not checked in the game, texts not read through.
 - Ring warning (task 34, add-on 0.11): committed and pushed (`8069816`), banner looked at in the built-in browser. Not checked in the game.
 - Task 31 answered: possible with a LandSandBoat server, but the owner has to play with the real client. Advice given: leave it. No answer yet.
@@ -28,7 +28,7 @@ ACP scripts for several missions are only a TODO, so those steps come from BG Wi
 
 ## Current State
 - No failing tests or known bugs; new stubs, quests, the two story doors and the travel card are not checked in the game.
-- Installed copy (`~/.local/opt/quest-compass`): at `e3db9d0`, with the banners; older copies are kept beside it. The owner was told to restart the app. To update it all: `tools/build_release.sh FOLDER`, keep the old one aside (`cp -a`), unpack over it with `unzip` (Python's `zipfile` drops the executable bit), `test -x` the launcher, ask the owner to restart the app.
+- Installed copy (`~/.local/opt/quest-compass`): at `398c200`, with the unfolding banners; older copies are kept beside it. The owner was told to restart the app. To update it all: `tools/build_release.sh FOLDER`, keep the old one aside (`cp -a`), unpack over it with `unzip` (Python's `zipfile` drops the executable bit), `test -x` the launcher, ask the owner to restart the app.
 - With more than one session at work, use a git worktree per change and rebase on `main`.
 - The `agy` queue on the small-scripts container (`/root/quest-compass-agy`, unit `qc-agy-queue`) wrote all 238 jobs. For other series it needs new jobs.
 - Collect: fetch `repo/` and the written jobs only (a job whose file is still a stub was not written), `~/.local/share/qc-agy-queue/merge.py FETCHED PROJECT --write`, fix its `NO-SPOT` names, check new spots against the server and the game's maps (`Import.things`, `Import.locate` in `tools/import_wiki.py`), then `tools/build_wiki.py`, `tools/build_roads.py`, `tools/check_quest.py`, tests.
