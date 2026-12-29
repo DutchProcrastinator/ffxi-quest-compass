@@ -200,14 +200,19 @@ function openMenu(link, name, address, open = []) {
     const button = make("button", `Route to ${label}`);
     button.onclick = () => { menu.hidePopover(); send({destination: [name, i]}); document.querySelector("main").scrollTop = 0; };
     return button;
-  }), ...(routes[name] ? [mapButton(name, address)] : []), wiki);
+  }), ...(routes[name] ? [mapButton(link, name, address)] : []), wiki);
   menu.showPopover();
   beside(menu, link);
   menu.firstChild.focus();
 }
-function mapButton(name, address) {
+function mapButton(link, name, address) {
   const button = make("button", "View map");
-  button.onclick = () => { $("menu").hidePopover(); wanted = address; send({maps: name}); };
+  button.onclick = () => {
+    $("menu").hidePopover();
+    wanted = address;
+    const row = link.closest("#steps > li");       // then the map marks that step's square
+    send({maps: name, step: row && [...row.parentNode.children].indexOf(row)});
+  };
   return button;
 }
 // Below the link or button, or above it when there is no room.

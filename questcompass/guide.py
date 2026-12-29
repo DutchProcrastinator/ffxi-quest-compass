@@ -3,12 +3,13 @@ import heapq
 import itertools
 import json
 import math
+import re
 import time
 from collections import Counter
 from pathlib import Path
 
 from .collect import Collector
-from .gamemaps import cell_name, to_map
+from .gamemaps import cell_center, cell_name, to_map
 from .search import Search
 from .travel import CLAIM, KINDS, UNSURE, WARP, Travel, superwarp
 from .wiki import TERMS, links, texts, url
@@ -245,6 +246,12 @@ def crossing(a, b, c, d):
     def side(o, p, q):
         return (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0])
     return side(a, b, c) * side(a, b, d) < 0 and side(c, d, a) * side(c, d, b) < 0
+
+
+def pointed(step):
+    """[zone, spot name] of everywhere a step points."""
+    marked = [*(step.get("places") or [[step.get("zone"), step.get("spot")]]), *([int(z), s] for z, s in step.get("from", {}).items())]
+    return [[z, s] for z, s in marked if z and s]
 
 
 class Roads:
@@ -545,9 +552,10 @@ class Guide:
 
     # Viewing a map
 
-    def link_maps(self, name, step=(), here=None, floor=None):
+    def link_maps(self, name, step=(), here=None, floor=None, words=""):
         """The maps behind a link, for looking only: one for each place it can mean, and each map of a zone named as a whole.
-        step: [zone, spot name] of the step in view, whose squares are marked. here, floor: the player's zone and map, shown first."""
+        step: [zone, spot name] of the step the link stands in, whose squares are marked. words: that step's words, for a square
+        written after the zone's name where the step has no spot. here, floor: the player's zone and map, shown first."""
         out = []
         for i, (zone, spot) in enumerate(self.routes.get(name, [])):
             maps = self.zones.get(zone, [])
@@ -558,10 +566,15 @@ class Guide:
             # A zone named as a whole: every map of it. A spot: only its own.
             for number in [found[0].get("map", 0)] if spot and found else range(len(maps)):
                 marked = [p for p in found if p.get("map", 0) == number]
+                squares = [square(p["at"]) for p in marked if cell_name(*p["at"])]
+                written = []
+                if not spot and not found and len(maps) == 1:     # with more maps we can't tell which one is meant
+                    written = sorted(set(re.findall(rf"{re.escape(self.name(zone))}(?:, | \()([A-O]-(?:1[0-5]|[1-9]))\b", words)))
+                    squares = [square(cell_center(cell)) for cell in written]
                 title = self.destination_label(zone, spot) + (f", map {number + 1} of {len(maps)}" if len(maps) > 1 else "")
-                text = ". ".join(p["label"] for p in marked if p["label"] not in title)     # a spot's label names its square
+                text = ". ".join([p["label"] for p in marked if p["label"] not in title] + written)     # a spot's label names its square
                 out.append({"zone": zone, "zoneName": self.name(zone), "map": number, "title": title,
-                            "dots": [p["at"] for p in marked], "boxes": [square(p["at"]) for p in marked if cell_name(*p["at"])],
+                            "dots": [p["at"] for p in marked], "boxes": squares,
                             "text": f"{title}. {text}." if text else f"{title}.", "to": self.destination_label(zone, spot), "number": i})
         # Start with a marked map, or else the one you are on.
         out.sort(key=lambda m: (not m["boxes"], (m["zone"], m["map"]) != (here, floor), m["zone"] != here))
@@ -1011,10 +1024,8 @@ class Guide:
             me, cell = None, cell_name(*to_map(maps[floor], position["x"], position["y"]))
 
         level = next(iter(progress.get("jobs", {}).values()), None)     # the add-on writes the main job first
-        # Where this step points, for looking at a map.
-        marked = [*(step.get("places") or [[step.get("zone"), step.get("spot")]]), *([int(z), s] for z, s in step.get("from", {}).items())]
         out = {
-            "spots": [[z, s] for z, s in marked if z and s],
+            "spots": pointed(step), "note": step.get("note", ""),       # for maps opened from a link
             "dangers": self.search.dangers(zone, level, chosen) if dangers and entry else [],
             "nation": {"original": self.home_of(progress), "wotg": self.campaign}.get(self.expansion(quest)),     # None: it plays no part
             "id": quest["id"], "picked": picked in self.by_id, "label": quest["label"], "wiki": url(quest.get("page", quest["name"])),
@@ -1028,7 +1039,7 @@ class Guide:
             "quest": quest["name"], "about": quest["about"] + ("" if quest.get("checked", True) else " Not checked in the game yet."), "zone": zone, "zoneName": self.name(zone) if zone else "",
             "maps": len(maps), "map": chosen, "me": me, "cell": cell, "target": None, "route": [], "guess": False, "box": None, "travel": None,
             "current": current, "undo": current > 0 and not self.completed(quest, progress), "destination": label if destination else "",
-            "steps": [{"title": s["title"], "note": s["note"], "wait": "" if "wait" not in s or self.dawned(quest, i, times, now) else s["wait"]["day"],
+            "steps": [{"title": s["title"], "note": s["note"], "spots": pointed(s), "wait": "" if "wait" not in s or self.dawned(quest, i, times, now) else s["wait"]["day"],
                        "state": "done" if i in done else "now" if i == current else "", "read": i == peek} for i, s in enumerate(steps)],
             "bring": [{"name": b["name"], "count": progress.get("items", {}).get(str(b["item"]), 0)} for b in quest.get("bring", []) if current <= b["until"]],
             "claims": self.claims(zone, progress, marks or {}, destination, chosen),

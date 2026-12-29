@@ -103,7 +103,11 @@ class GuideTest(unittest.TestCase):
         self.assertIn(self.guide.spot(zone, name)["label"], found["text"])
         found, = self.guide.link_maps(label, [[87, "nowhere"]])
         self.assertEqual((found["boxes"], found["dots"]), ([], []))
+        found, = self.guide.link_maps(label, words=f"Buy it, or hunt in {label}, H-10.")
+        self.assertEqual(found["boxes"], [guide.square(gamemaps.cell_center("H-10"))])
         self.assertEqual(self.guide.link_maps("No such place"), [])
+        view = self.guide.view({"zone": 87}, progress(), quest="claws-of-the-griffon")
+        self.assertEqual(view["steps"][3]["spots"], [[82, "stump"]])
 
     def test_early_claw_skips_nothing(self):
         self.assertEqual(self.step(claw=1), 2)
