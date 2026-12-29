@@ -2,9 +2,8 @@
   "name": "A Mightier Martello (La Theine)",
   "label": "Abyssea quest",
   "order": 5057,
-  "about": "Abyssea quest.",
+  "about": "Install a new fuel reservoir in a martello in Abyssea - La Theine.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 151
@@ -14,19 +13,81 @@
     "bit": 151
   },
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You receive Cruor, depending on the direction used to upgrade the martello.",
   "steps": [
     {
-      "title": "Go to Abyssea - La Theine",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Machine Outfitter",
+      "note": "Abyssea - La Theine, E-4. Get Fuel reservoir.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1560
+        }
+      ],
+      "head": "Talk to Machine Outfitter at E-4",
+      "text": "You need Fame level 3 in Abyssea - La Theine. Refuel and Replenish and A Mightier Martello share one turn per game day, in all of Abyssea together. Talk to Machine Outfitter near the entrance and choose \"Assist with upgrades\" to start the quest and receive the Fuel reservoir. Stay in this zone: leaving takes the key item and you begin again.",
+      "zone": 132,
+      "spot": "machine-outfitter"
+    },
+    {
+      "title": "Upgrade a Martello",
+      "note": "Abyssea - La Theine, any Martello. Get Cracked fuel reservoir.",
+      "done": [
+        {
+          "key_item": 1562
+        }
+      ],
+      "head": "Upgrade any Martello in Abyssea - La Theine",
+      "text": "Examine any Martello in Abyssea - La Theine, choose \"Prepare to upgrade martello\", and confirm. You can upgrade a Martello even if it is already at 100%. The log and the menu name different directions to stand; follow the direction in the menu for the best results. Your Fuel reservoir is replaced with the Cracked fuel reservoir.",
+      "places": [
+        [
+          132,
+          "lt-01-martello"
+        ],
+        [
+          132,
+          "lt-02-martello"
+        ],
+        [
+          132,
+          "lt-03-martello"
+        ],
+        [
+          132,
+          "lt-04-martello"
+        ],
+        [
+          132,
+          "lt-05-martello"
+        ],
+        [
+          132,
+          "lt-06-martello"
+        ],
+        [
+          132,
+          "lt-07-martello"
+        ],
+        [
+          132,
+          "lt-08-martello"
+        ]
+      ]
+    },
+    {
+      "title": "Return to Machine Outfitter",
+      "note": "Abyssea - La Theine, E-4. Complete the quest.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - La Theine",
-      "text": "",
-      "zone": 132
+      "head": "Return to Machine Outfitter at E-4",
+      "text": "Talk to Machine Outfitter to hand in the Cracked fuel reservoir and finish the quest. You receive Cruor based on the direction you stood during the upgrade.",
+      "zone": 132,
+      "spot": "machine-outfitter"
     }
   ]
 }

@@ -2,9 +2,8 @@
   "name": "A Mightier Martello (Konschtat)",
   "label": "Abyssea quest",
   "order": 5034,
-  "about": "Abyssea quest.",
+  "about": "Upgrade a martello's fuel capacity in Abyssea - Konschtat.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 152
@@ -16,19 +15,81 @@
   "requires": [
     "of-malnourished-martellos"
   ],
-  "finished": "Quest complete.",
+  "finished": "You received Cruor, with the amount depending on the direction you upgraded from.",
   "steps": [
     {
-      "title": "Go to Abyssea - Konschtat",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to the Machine Outfitter",
+      "note": "Abyssea - Konschtat, I-13. You get the Fuel reservoir.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1560
+        }
+      ],
+      "zone": 15,
+      "spot": "machine-outfitter",
+      "head": "Talk to the Machine Outfitter",
+      "text": "You need fame level 3 in Abyssea - Konschtat and must have finished Of Malnourished Martellos and the quest before it. Speak to the Machine Outfitter near the entrance at I-13 and choose \"Assist with upgrades\" to get the Fuel reservoir. Refuel and Replenish and A Mightier Martello share one turn per game day, in all of Abyssea together. Do not zone out during the quest, or you lose the Fuel reservoir and must restart."
+    },
+    {
+      "title": "Upgrade a Martello",
+      "note": "Any Martello in Abyssea - Konschtat. You get the Cracked fuel reservoir.",
+      "done": [
+        {
+          "key_item": 1562
+        }
+      ],
+      "places": [
+        [
+          15,
+          "ks-01-martello"
+        ],
+        [
+          15,
+          "ks-02-martello"
+        ],
+        [
+          15,
+          "ks-03-martello"
+        ],
+        [
+          15,
+          "ks-04-martello"
+        ],
+        [
+          15,
+          "ks-05-martello"
+        ],
+        [
+          15,
+          "ks-06-martello"
+        ],
+        [
+          15,
+          "ks-07-martello"
+        ],
+        [
+          15,
+          "ks-08-martello"
+        ]
+      ],
+      "head": "Upgrade any Martello",
+      "text": "Examine any Martello in Abyssea - Konschtat, choose \"Prepare to upgrade martello\", and confirm. You can upgrade one even if it is already at 100%. The chat log and the menu name different directions to stand; follow the direction in the menu for the best results. Your Fuel reservoir is replaced with the Cracked fuel reservoir, though the log does not mention it."
+    },
+    {
+      "title": "Return to the Machine Outfitter",
+      "note": "Abyssea - Konschtat, I-13. You get Cruor.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Konschtat",
-      "text": "",
-      "zone": 15
+      "zone": 15,
+      "spot": "machine-outfitter",
+      "head": "Return to the Machine Outfitter",
+      "text": "Speak to the Machine Outfitter at I-13 to finish the quest and collect your Cruor."
     }
   ]
 }

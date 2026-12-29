@@ -2,9 +2,8 @@
   "name": "A Mightier Martello (Vunkerl)",
   "label": "Abyssea quest",
   "order": 5073,
-  "about": "Abyssea quest.",
+  "about": "Install a fuel reservoir in a martello in Abyssea - Vunkerl.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 156
@@ -14,19 +13,49 @@
     "bit": 156
   },
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received Cruor.",
   "steps": [
     {
-      "title": "Go to Abyssea - Vunkerl",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Machine Outfitter",
+      "note": "Abyssea - Vunkerl (F-4) -> Fuel reservoir",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1560
+        }
+      ],
+      "head": "Talk to Machine Outfitter",
+      "text": "Requires fame level 2. Refuel and Replenish and A Mightier Martello share one turn per game day, in all of Abyssea together. Talk to Machine Outfitter near the entrance at F-4 and choose \"Assist with upgrades\" to receive the Fuel reservoir key item. Do not zone during the quest, or you will lose the key item and have to restart.",
+      "zone": 217,
+      "spot": "machine-outfitter"
+    },
+    {
+      "title": "Upgrade a Martello",
+      "note": "Abyssea - Vunkerl (F-4) -> Cracked fuel reservoir",
+      "done": [
+        {
+          "key_item": 1562
+        }
+      ],
+      "head": "Upgrade a Martello",
+      "text": "Examine any Martello in the zone, such as VK-01 Martello nearby at F-4; it can be upgraded even if it is already at 100%. Choose \"Prepare to upgrade martello\" and confirm. Follow the direction shown in the menu rather than the one in the log for the best results. Your Fuel reservoir is replaced with a Cracked fuel reservoir.",
+      "zone": 217,
+      "spot": "vk-01-martello"
+    },
+    {
+      "title": "Return to Machine Outfitter",
+      "note": "Abyssea - Vunkerl (F-4) -> Cruor",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Vunkerl",
-      "text": "",
-      "zone": 217
+      "head": "Return to Machine Outfitter",
+      "text": "Return to Machine Outfitter at F-4 to complete the quest and receive Cruor. The amount depends on the direction you used to upgrade the Martello.",
+      "zone": 217,
+      "spot": "machine-outfitter"
     }
   ]
 }

@@ -2,9 +2,8 @@
   "name": "A Man-eating Mite",
   "label": "Abyssea quest",
   "order": 5018,
-  "about": "Abyssea quest.",
+  "about": "Hunt down a giant diremite terrorizing Abyssea - Uleguerand.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 177
@@ -16,20 +15,53 @@
   "requires": [
     "dawn-of-death"
   ],
-  "finished": "Quest complete.",
+  "finished": "You received a Lunar or Ivory Abyssite, depending on how many Abyssea storyline quests you have completed.",
   "steps": [
     {
-      "title": "Go to Cavernous Maw",
-      "note": "Cavernous Maw, H-8.",
+      "title": "Examine the Cavernous Maw",
+      "note": "Xarcabard, H-8. Cutscene with Alberic.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 112,
+      "spot": "cavernous-maw",
+      "head": "Examine the Cavernous Maw in Xarcabard",
+      "text": "Examine the Cavernous Maw at H-8 while holding a Traverser stone to get a cutscene with Alberic and start the quest. You need to have finished Dawn of Death first. If you need a Traverser stone, talk to Joachim in Port Jeuno at H-8."
+    },
+    {
+      "title": "Get the Decaying diremite fang",
+      "note": "Abyssea - Uleguerand, K-6/K-7. From Awahondo or a Large Gold Sturdy Pyxis.",
+      "done": [
+        {
+          "key_item": 1527
+        }
+      ],
+      "zone": 253,
+      "head": "Get the Decaying diremite fang",
+      "text": "Enter Abyssea - Uleguerand and get the Decaying diremite fang key item. It drops from the Notorious Monster Awahondo with a red exclamation mark proc, or from a Large Gold Sturdy Pyxis. Awahondo spawns every 10 to 15 minutes at K-6 and K-7, northwest of Veridical Conflux #05, and detects by true sound."
+    },
+    {
+      "title": "Defeat Resheph",
+      "note": "Abyssea - Uleguerand, K-7. Examine a ??? near Conflux #05.",
+      "done": [],
+      "zone": 253,
+      "spot": "qm14",
+      "head": "Spawn and defeat Resheph",
+      "text": "Go to the south-west corner of K-7, near Veridical Conflux #05, and examine one of the three ??? points with the Decaying diremite fang to spawn Resheph. Resheph is a diremite Notorious Monster that is weak to Water. Defeat it to advance the quest."
+    },
+    {
+      "title": "Return to Xarcabard",
+      "note": "Xarcabard. Cutscene on entering.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Cavernous Maw",
-      "text": "",
       "zone": 112,
-      "spot": "cavernous-maw"
+      "head": "Enter Xarcabard to finish",
+      "text": "Enter Xarcabard for a cutscene that finishes the quest. Your reward is a Lunar or Ivory Abyssite, depending on how many Abyssea storyline quests you have completed."
     }
   ]
 }

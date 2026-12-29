@@ -2,9 +2,8 @@
   "name": "A Sterling Specimen",
   "label": "Abyssea quest",
   "order": 5046,
-  "about": "Abyssea quest.",
+  "about": "Help Rhinostery researchers in Abyssea - Tahrongi capture a live mutant mandragora.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 25
@@ -14,19 +13,55 @@
     "bit": 25
   },
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You receive augmented Dance Shoes. You can repeat this quest once per Vana'diel day after zoning.",
   "steps": [
     {
-      "title": "Go to Abyssea - Tahrongi",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Ohbiru-Dohbiru",
+      "note": "Abyssea - Tahrongi, H-7. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Ohbiru-Dohbiru (A)",
+      "text": "You need Abyssea - Tahrongi fame level 3 to start this quest. Talk to Ohbiru-Dohbiru (A) at H-7, near Veridical Conflux #07, and tell him you found a pink fiend in the area.",
+      "zone": 45,
+      "spot": "ohbiru-dohbiru"
+    },
+    {
+      "title": "Talk to Kenapa-Keppa",
+      "note": "Abyssea - Tahrongi, I-7. Gives Bucket of compound compost.",
+      "done": [
+        {
+          "key_item": 1594
+        }
+      ],
+      "head": "Talk to Kenapa-Keppa (A)",
+      "text": "Kenapa-Keppa (A), at the north-east edge of I-7, hands you the Bucket of compound compost key item.",
+      "zone": 45,
+      "spot": "kenapa-keppa"
+    },
+    {
+      "title": "Check the Lycopodium Rootprint",
+      "note": "Abyssea - Tahrongi, H-7. Spawns Rubicund Adenium.",
+      "done": [],
+      "head": "Check the Lycopodium Rootprint",
+      "text": "Examine the Lycopodium Rootprint west of the mountain at H-7. This spawns Rubicund Adenium, a mandragora.",
+      "zone": 45,
+      "spot": "lycopodium-rootprint"
+    },
+    {
+      "title": "Lead Rubicund Adenium to Kenapa-Keppa",
+      "note": "Abyssea - Tahrongi, I-7. Augmented Dance Shoes.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Tahrongi",
-      "text": "",
-      "zone": 45
+      "head": "Lead Rubicund Adenium to Kenapa-Keppa (A)",
+      "text": "Lead Rubicund Adenium back to Kenapa-Keppa (A) at I-7, keeping it within 20 yalms so it does not despawn along the way. Wait for the full Warp II animation to finish, then talk to Kenapa-Keppa (A) with a free inventory slot to receive augmented Dance Shoes. This quest can only be completed once per Vana'diel day, and zoning is required to repeat it.",
+      "zone": 45,
+      "spot": "kenapa-keppa"
     }
   ]
 }

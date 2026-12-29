@@ -35,7 +35,7 @@ STEP_KEYS = {"title", "note", "done", "zone", "spot", "places", "from", "head", 
 SERIES = ("WOTG", "ROV", "SOA", "ZILART", "COP", "ACP", "AMK", "ASA")         # the server's names of the mission series
 NAMED = ("soa", "zilart", "cop", "acp", "amk", "asa")      # series a mission's "current" names
 HELPERS = ("cop", "amk", "asa")                             # their scripts share a helpers.lua
-QUEST_LOGS = {136: 200, 240: 248}       # Crystal War and Adoulin quests: log of the current ones, log of the finished ones
+QUEST_LOGS = {136: 200, 224: 232, 240: 248}       # Crystal War, Abyssea and Adoulin quests: log of the current ones, log of the finished ones
 TESTS = {"active", "completed", "key_item", "not_key_item", "item", "not_item", "event"}
 
 
@@ -50,7 +50,8 @@ class Server:
         self.zones = {number: name for name, number in self.values("zone").items()}
         self.key_items = {number: name.upper() for name, number in self.values("key_item").items()}
         self.items = {int(n): name for name, n in re.findall(r"^\s*(\w+)\s*=\s*(\d+)", self.read("scripts/enum/item.lua"), re.M)}
-        self.quests, self.adoulin = (self.numbers("scripts/globals/quests.lua", f"xi.questLog.{name}") for name in ("CRYSTAL_WAR", "ADOULIN"))
+        self.quests, self.abyssea, self.adoulin = (self.numbers("scripts/globals/quests.lua", f"xi.questLog.{name}")
+                                                  for name in ("CRYSTAL_WAR", "ABYSSEA", "ADOULIN"))
         self.missions = {name: self.numbers("scripts/globals/missions.lua", f"xi.mission.log_id.{name}") for name in SERIES}
         self.scripts = {}
         for place in ("scripts/quests/crystalWar", "scripts/missions/wotg", "scripts/missions/rov", "scripts/missions/soa",
@@ -199,7 +200,7 @@ class Check:
                      "WOTG": ({"log": 128}, {"log": 216, "bit": 64 + number})}[series]
         else:
             log = log if log in QUEST_LOGS else 136
-            table = self.server.adoulin if log == 240 else self.server.quests
+            table = self.server.abyssea if log == 224 else self.server.adoulin if log == 240 else self.server.quests
             right = {"log": log, "bit": number}, {"log": QUEST_LOGS[log], "bit": number}
         if (quest["current"], quest.get("completed")) != right:
             self.error(f"current and completed should be {right[0]} and {right[1]}")

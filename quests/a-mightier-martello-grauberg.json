@@ -2,9 +2,8 @@
   "name": "A Mightier Martello (Grauberg)",
   "label": "Abyssea quest",
   "order": 5188,
-  "about": "Abyssea quest.",
+  "about": "Upgrade a martello's fuel capacity in Abyssea - Grauberg for the Machine Outfitter.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 159
@@ -14,19 +13,81 @@
     "bit": 159
   },
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received Cruor. This quest is repeatable once per Vana'dielian day across all Abyssea zones.",
   "steps": [
     {
-      "title": "Go to Abyssea - Grauberg",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Machine Outfitter",
+      "note": "Abyssea - Grauberg, D-14. Choose 'Assist with upgrades' for a Fuel reservoir.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1560
+        }
+      ],
+      "head": "Talk to Machine Outfitter",
+      "text": "You need level 3 fame in Abyssea - Grauberg. Refuel and Replenish and A Mightier Martello share one turn per game day, in all of Abyssea together. Talk to Machine Outfitter at D-14 near the entrance and choose 'Assist with upgrades' to accept the quest and receive the Fuel reservoir key item. Stay in this zone: leaving takes the key item and you begin again.",
+      "zone": 254,
+      "spot": "machine-outfitter"
+    },
+    {
+      "title": "Upgrade a Martello",
+      "note": "Abyssea - Grauberg, any Martello (GR-01 is at D-14). Receive a Cracked fuel reservoir.",
+      "done": [
+        {
+          "key_item": 1562
+        }
+      ],
+      "head": "Upgrade a Martello",
+      "text": "Examine any Martello in Abyssea - Grauberg (GR-01 Martello is nearby at D-14); it can be upgraded even at 100% energy. Choose 'Prepare to upgrade martello' and confirm. The log and the menu name different directions to stand; follow the direction in the menu for the best reward. Your Fuel reservoir is replaced with a Cracked fuel reservoir.",
+      "places": [
+        [
+          254,
+          "gr-01-martello"
+        ],
+        [
+          254,
+          "gr-02-martello"
+        ],
+        [
+          254,
+          "gr-03-martello"
+        ],
+        [
+          254,
+          "gr-04-martello"
+        ],
+        [
+          254,
+          "gr-05-martello"
+        ],
+        [
+          254,
+          "gr-06-martello"
+        ],
+        [
+          254,
+          "gr-07-martello"
+        ],
+        [
+          254,
+          "gr-08-martello"
+        ]
+      ]
+    },
+    {
+      "title": "Return to Machine Outfitter",
+      "note": "Abyssea - Grauberg, D-14. Receive Cruor.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Grauberg",
-      "text": "",
-      "zone": 254
+      "head": "Talk to Machine Outfitter",
+      "text": "Return to Machine Outfitter at D-14 without zoning to hand over the Cracked fuel reservoir and finish the quest. You receive a varying amount of Cruor depending on the direction you used.",
+      "zone": 254,
+      "spot": "machine-outfitter"
     }
   ]
 }

@@ -2,9 +2,11 @@
   "name": "An Eye for Revenge",
   "label": "Abyssea quest",
   "order": 5061,
-  "about": "Abyssea quest.",
+  "about": "Help Curilla settle a score in Abyssea - La Theine.",
   "checked": false,
-  "stub": true,
+  "requires": [
+    "lost-memories"
+  ],
   "current": {
     "log": 224,
     "bit": 3
@@ -13,22 +15,69 @@
     "log": 232,
     "bit": 3
   },
-  "requires": [
-    "lost-memories"
+  "bring": [
+    {
+      "item": 2902,
+      "name": "Filthy Gnole Claw",
+      "until": 2
+    }
   ],
-  "finished": "Quest complete.",
+  "finished": "You received 800 Cruor and the Scarlet abyssite of furtherance.",
   "steps": [
     {
-      "title": "Go to Abyssea - La Theine",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Curilla",
+      "note": "Abyssea - La Theine, E-3. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 132,
+      "spot": "curilla",
+      "head": "Speak to Curilla at E-3",
+      "text": "Talk to Curilla (A) at E-3 in Abyssea - La Theine. You need fame level 5 in Abyssea - La Theine and the Vial of lambent potion key item from Lost Memories. She takes the potion and asks you to hunt Lugarhoo."
+    },
+    {
+      "title": "Get a Filthy Gnole Claw",
+      "note": "Drops from Luison around H-11, or Auction House.",
+      "done": [
+        {
+          "item": 2902
+        },
+        {
+          "key_item": 1580
+        }
+      ],
+      "zone": 132,
+      "spot": "lugarhoo",
+      "head": "Obtain a Filthy Gnole Claw",
+      "text": "You need a Filthy Gnole Claw to spawn Lugarhoo. It drops from Luison (level 75 to 90 gnoles) around H-11, southwest of Veridical Conflux #05. You can also buy one on the Auction House under Misc 2. Keep it in your main inventory to trade it."
+    },
+    {
+      "title": "Defeat Lugarhoo",
+      "note": "???, H-11. Trade Filthy Gnole Claw; you get Lugarhoo's eyeball.",
+      "done": [
+        {
+          "key_item": 1580
+        }
+      ],
+      "zone": 132,
+      "spot": "lugarhoo",
+      "head": "Spawn and defeat Lugarhoo at H-11",
+      "text": "Trade the Filthy Gnole Claw to the ??? on the border of G-11 and H-11, southwest of Veridical Conflux #05. Lugarhoo is a level 85 gnole notorious monster (Monk, detects True Sound). The key item drops without a proc. Everyone in the party on this quest receives Lugarhoo's eyeball."
+    },
+    {
+      "title": "Return to Curilla",
+      "note": "Abyssea - La Theine, E-3. Rewards 800 Cruor and Scarlet abyssite of furtherance.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - La Theine",
-      "text": "",
-      "zone": 132
+      "zone": 132,
+      "spot": "curilla",
+      "head": "Speak to Curilla to finish",
+      "text": "Return to Curilla (A) at E-3 in Abyssea - La Theine with Lugarhoo's eyeball. Talk to her to complete the quest and receive 800 Cruor and the Scarlet abyssite of furtherance."
     }
   ]
 }

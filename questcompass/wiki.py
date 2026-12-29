@@ -120,7 +120,17 @@ Steely Weapon, Holey Horror, Skeleton Scuffler, Blest Bones, Luminous blue fragm
 fragment, Luminous green fragment, Luminous red fragment, Luminous beige fragment, Gysahl Greens, Chocobo Digging, Tablet of
 Hexes: Blight, Riko Kupenreich, Henchman Moogle, Oxblood key, Abd-al-Raziq, Kuroido-Moido, Faulpie, Trodden Snow, Padded Box,
 Fine Parchment, Enchanted Ink, Earth Crystal, Seedspall Lux, Seedspall Luna, Seedspall Astrum, Mark of Seed, Azure Key, Ivory
-Key, Seed Yagudo, Seed Quadav, Seed Orc, Seed Goblin, Hatchet, Sturdy metal strip, Piece of rugged tree bark, Savory lamb roast""".replace("\n", " ").split(", ")
+Key, Seed Yagudo, Seed Quadav, Seed Orc, Seed Goblin, Hatchet, Sturdy metal strip, Piece of rugged tree bark, Savory lamb roast,
+Traverser stone, Ouzelum, Resplendent roc quill, Sturdy Pyxis, Bennu, Abyssite, Cirein-croin, Glistening orobon liver, Doffed
+Poroggo hat, Cep-Kamuy, Heqet, Itzpapalotl, Venomous wamoura feeler, Bulbous crawler cocoon, Distended chigoe abdomen, Lunar
+abyssite, Joachim, Briareus, Dented Gigas shield, Warped Gigas armband, Severed Gigas collar, Alberic, Decaying diremite fang,
+Awahondo, Resheph, Machine Outfitter (Altepa), Fuel reservoir, Martello, Cracked fuel reservoir, Cruor, Machine Outfitter,
+Machine Outfitter (Uleguerand), Ohbiru-Dohbiru (A), Kenapa-Keppa (A), Bucket of compound compost, Rubicund Adenium, Dance Shoes,
+Stream Amoeban, Sanguinet, Resistance Credits, Silver Owl (A), Pinch of moist Dangruf sulfur, Azure abyssite of prosperity,
+Forbidden Key, Yoran-Oran (A), Rockhopper, Phial of counteragent, Jupiter's Ring, Fluorite Ring, Curilla (A), Vial of lambent
+potion, Lugarhoo, Lugarhoo's eyeball, Filthy Gnole Claw, Luison, Scarlet abyssite of furtherance, Garnev, Malachite, Elite
+Beret, Maahes, Ayame, Repair Trunk, Rainbow pearl, Chipped wind cluster, Piece of dried ebony lumber, Lambent Scale, Farfadet,
+Coeurl Mantle, Vat of martello fuel, Empty fuel vat, Gasponia stamen, Cura II""".replace("\n", " ").split(", ")
 
 
 # Where the page has another name.
@@ -131,7 +141,7 @@ PAGES = {"Cait Sith": "Cait Sith (Character)", "Wandering Saplings": "Wandering 
          "Copper A.M.A.N. Voucher": "Copper A.M.A.N. voucher", "Numbing Blossom": "Numbing blossom",
          "Chapuli horn": "Chapuli Horn (Key Item)", "Watercrafting": '"Watercrafting"',
          "Secrets of Runic Enhancement": '"Secrets of Runic Enhancement"', "Pulverizing": '"Pulverizing"',
-         "Delectable Orobon Steak": "D. Oro. Steak", "Climbing": '"Climbing"', "Goblin Grenadier": "Goblin Grenadier (NPC)"}
+         "Delectable Orobon Steak": "D. Oro. Steak", "Climbing": '"Climbing"', "Garnev": "Garnev (A)"}
 
 
 def url(name):

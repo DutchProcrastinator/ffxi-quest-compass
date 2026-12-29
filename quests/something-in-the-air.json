@@ -2,9 +2,8 @@
   "name": "Something in the Air",
   "label": "Abyssea quest",
   "order": 5068,
-  "about": "Abyssea quest.",
+  "about": "Investigate air pollution in Abyssea - Attohwa for Yoran-Oran.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 44
@@ -14,19 +13,46 @@
     "bit": 44
   },
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received the scroll of Cura II. Next: An Acrididaen Anodyne.",
   "steps": [
     {
-      "title": "Go to Abyssea - Attohwa",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Yoran-Oran",
+      "note": "Abyssea - Attohwa, G-10. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 215,
+      "spot": "yoran-oran",
+      "head": "Speak to Yoran-Oran",
+      "text": "Yoran-Oran is at G-10 in Abyssea - Attohwa. Talk to him to start the quest. He asks you to look into the air pollution to the west and bring back evidence."
+    },
+    {
+      "title": "Examine Gasponia flowers",
+      "note": "Abyssea - Attohwa, F-8/F-9. Gives Gasponia stamen.",
+      "done": [
+        {
+          "key_item": 1622
+        }
+      ],
+      "zone": 215,
+      "spot": "gasponia-2",
+      "head": "Find the Gasponia stamen",
+      "text": "Head west to the F-8 and F-9 area, near Veridical Conflux #00. Examine the targetable Gasponia flowers until you obtain the Gasponia stamen key item."
+    },
+    {
+      "title": "Return to Yoran-Oran",
+      "note": "Abyssea - Attohwa, G-10. Finishes the quest.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Attohwa",
-      "text": "",
-      "zone": 215
+      "zone": 215,
+      "spot": "yoran-oran",
+      "head": "Speak to Yoran-Oran to finish",
+      "text": "Go back to Yoran-Oran at G-10 and talk to him to finish the quest. Keep a free inventory slot for the Cura II scroll."
     }
   ]
 }

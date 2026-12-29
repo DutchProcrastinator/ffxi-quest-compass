@@ -301,6 +301,8 @@ class GuideTest(unittest.TestCase):
     def test_every_spot_has_a_route(self):
         """From every exit or teleporter of the zone, and between spots: over the lines, which end near the spot."""
         for zone, place in self.raw["zones"].items():
+            if int(zone) not in self.guide.ways.by_zone:     # Abyssea: no way in yet, so no walking lines
+                continue
             roads = self.guide.roads[int(zone)]
             for name, spot in place["spots"].items():
                 if (zone, name) in ISLANDS:

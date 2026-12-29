@@ -2,9 +2,8 @@
   "name": "Dawn of Death",
   "label": "Abyssea quest",
   "order": 5002,
-  "about": "Abyssea quest.",
+  "about": "Get a new Traverser stone and visit the Abyssea maws to begin three zone quests.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 162
@@ -16,20 +15,57 @@
   "requires": [
     "the-truth-beckons"
   ],
-  "finished": "Quest complete.",
+  "finished": "Any three Abyssea zone quests are done; talk to Joachim for First Contact.",
   "steps": [
     {
-      "title": "Go to Joachim",
-      "note": "Joachim, H-8.",
+      "title": "Get a Traverser stone",
+      "note": "Joachim, H-8. Wait for his restock timer if needed.",
+      "done": [
+        {
+          "key_item": 1271
+        },
+        {
+          "key_item": 1272
+        },
+        {
+          "key_item": 1273
+        },
+        {
+          "key_item": 1274
+        },
+        {
+          "key_item": 1275
+        },
+        {
+          "key_item": 1276
+        }
+      ],
+      "head": "Get a Traverser stone from Joachim",
+      "text": "This quest starts on its own after The Truth Beckons. Talk to Joachim in Port Jeuno at H-8 to get a new Traverser stone. If he has none ready, wait for his restock timer.",
+      "zone": 246,
+      "spot": "joachim"
+    },
+    {
+      "title": "Examine a Cavernous Maw",
+      "note": "Any of the nine Abyssea maws. Complete any three of their quests.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Joachim",
-      "text": "",
-      "zone": 246,
-      "spot": "joachim"
+      "head": "Examine a Cavernous Maw",
+      "text": "Examine any of the nine Abyssea Cavernous Maws to start its zone quest: Konschtat Highlands (I-12), Tahrongi Canyon (H-12), La Theine Plateau (E-4), Jugner Forest (J-8), Buburimu Peninsula (F-7), Valkurm Dunes (I-9), Xarcabard (H-8), North Gustaberg (G-6), or South Gustaberg (J-10). You can do this even during the one-hour lockout from the last quest as long as you hold a Traverser stone. Flagging a quest also unlocks teleportation to that maw for 200 Cruor. Complete any three of these nine sub-quests to move on to First Contact.",
+      "places": [
+        [108, "cavernous-maw"],
+        [117, "cavernous-maw"],
+        [102, "cavernous-maw"],
+        [104, "cavernous-maw"],
+        [118, "cavernous-maw"],
+        [103, "cavernous-maw"],
+        [112, "cavernous-maw"],
+        [106, "cavernous-maw"],
+        [107, "cavernous-maw"]
+      ]
     }
   ]
 }

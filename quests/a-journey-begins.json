@@ -2,32 +2,22 @@
   "name": "A Journey Begins",
   "label": "Abyssea quest",
   "order": 5000,
-  "about": "Abyssea quest.",
+  "about": "Opening quest of the Abyssea storyline.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 224,
-    "bit": 160
-  },
-  "completed": {
-    "log": 232,
-    "bit": 160
-  },
   "requires": [],
-  "finished": "Quest complete.",
+  "current": {"log": 224, "bit": 160},
+  "completed": {"log": 232, "bit": 160},
+  "finished": "You received a Traverser stone. Next: The Truth Beckons.",
   "steps": [
-    {
-      "title": "Go to Joachim",
-      "note": "Joachim, H-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Joachim",
-      "text": "",
-      "zone": 246,
-      "spot": "joachim"
-    }
+    {"title": "Zone into Port Jeuno", "note": "Port Jeuno, level 30+ job. Cutscene starts the quest.",
+     "done": [{"active": true}],
+     "zone": 246,
+     "head": "Enter Port Jeuno on a level 30+ job",
+     "text": "You need a job at level 30 or higher. Zone into Port Jeuno for a cutscene that starts the quest. If you chose to postpone the cutscene before, examine the Tales' Beginning next to Home Point #2 in Port Jeuno."},
+    {"title": "Speak to Joachim", "note": "Port Jeuno, H-8. You get a Traverser stone.",
+     "done": [{"completed": true}],
+     "zone": 246, "spot": "joachim",
+     "head": "Talk to Joachim in Port Jeuno",
+     "text": "Joachim stands in Port Jeuno at H-8. Talk to him for a cutscene to receive a Traverser stone, a key item, and finish the quest."}
   ]
 }
