@@ -9,7 +9,7 @@ Written 2026-12-29. How things work and what was found out: `docs/notes.md` (loo
 ## Current State
 - Bug (`TASKS.md` step 42): no check mark or green bar for Final Fantasy XI in the sidebar. Cause: the sidebar in `ui/app.js` (`full = e.done === e.total`, the gauge's width and label) ignores `e.finished`.
 - No failing tests. No uncommitted changes of this session.
-- **`agy` on the small-scripts container** (`/root/quest-compass-agy`; owner's goal: real steps for the stubs, merged, checked, documented, pushed). All 42 add-on missions are written, not collected (`queue.log`). Unit `qc-agy-chain` then writes 27 Abyssea quests (`abyssea.log`), 46 Voracious Resurgence missions (`tvr.log`) and 943 other stubs (`rest.log`), retrying after quota stops.
+- **`agy` on the small-scripts container** (`/root/quest-compass-agy`; owner's goal: real steps for the stubs, merged, checked, documented, pushed). All 42 add-on missions are written, not collected (`queue.log`). Unit `qc-agy-chain` then writes 27 Abyssea quests (`abyssea.log`), 46 Voracious Resurgence missions (`tvr.log`) and 943 other stubs (`rest.log`). **Owner's rule:** it runs on one Gemini limit only. A quota stop (or six failures in a row) ends the unit; start it again only after the owner approves: `systemd-run --unit=qc-agy-chain --collect /usr/bin/python3 /root/quest-compass-agy/tools/chain.py`.
 - Its `repo/` is at `5bc6f8e`: merge onto the current `main` with care.
 - With more than one session at work, use a git worktree per change and rebase on `main`.
 
