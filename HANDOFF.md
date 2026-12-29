@@ -2,7 +2,7 @@
 Written 2026-12-29. How things work and what was found out: `docs/notes.md` (look up the part you need).
 
 ## Completed
-- Upgrades page (step 43, `docs/notes.md` "Upgrades page"), add-on 0.13 (sends known spells); 160 tests passed. Looked at in demo mode in a browser, not in the app's window. Installed copy not updated.
+- Upgrades page (step 43, `docs/notes.md` "Upgrades page"), add-on 0.13 (sends known spells); 160 tests passed. Looked at in demo mode in a browser, not in the app's window. Installed copy updated to `b4b91a2` (old one kept as `.old-…-before-upgrades`); the owner was told to restart the app.
 - New-day notification fixed (`questcompass/notify.py`): never give `notify-send` a `desktop-entry` hint, GNOME Shell then closes the notification as soon as `notify-send` exits. Not yet seen with a real wait. Installed copy updated to `18b9154` (old one kept as `.old-…-before-notification-fix`); restart the app.
 - Guides page in the sidebar (links to BG Wiki, in `ui/index.html`; 152 tests passed). Looked at in a browser, not in the app's window.
 - Windower pull request opened 2026-12-29: https://github.com/Windower/Lua/pull/2626 (`docs/windower-submission.md`): add-on 0.12 with BSD header and readme, local branch in `~/Documents/Projects/windower-lua`. The owner tested the app in the game with Wings of the Goddess only. Installed copy not updated.
@@ -19,7 +19,7 @@ Written 2026-12-29. How things work and what was found out: `docs/notes.md` (loo
 - With more than one session at work, use a git worktree per change and rebase on `main`.
 
 ## Next Step
-**First: update the installed copy** if the owner wants the Upgrades page now; then their check (step 43).
+**First: the owner's check of the Upgrades page** (step 43).
 
 Then:
 1. After the owner approves another `agy` run: collect it the same way. Copy `repo/` and only the written `jobs/<id>/` into a new empty folder FETCHED, run `python3 -I ~/.local/share/qc-agy-queue/merge.py FETCHED PROJECT --write`, set map squares of new spots from the game's maps, `tools/build_wiki.py`, `tools/build_roads.py` (new zones in `DRAWN`), `tools/check_quest.py SERVER`, tests. Reword step texts that share ten words in a row with `bg-wiki/`.
