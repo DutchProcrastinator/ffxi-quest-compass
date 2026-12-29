@@ -2,9 +2,8 @@
 Written 2026-12-29. How things work and what was found out: `docs/notes.md` (look up the part you need).
 
 ## Completed
-- Sidebar check mark for a finished story, bar unchanged until all is done (was step 42). Looked at in a browser with the owner's progress, not in the app's window. Installed copy not updated with it, nor with the new quests.
+- Sidebar check mark for a finished story, bar unchanged until all is done (was step 42). Looked at in a browser with the owner's progress, not in the app's window. Installed copy updated to `b3b6145` (old one kept as `.old-…-before-checkmarks`); the owner was told to restart the app.
 - Any nation's mission 9-2 now finishes Final Fantasy XI (`questcompass/guide.py`, `ui/app.js`, `tests/test_guide.py`; 148 tests passed). Checked against the owner's progress, not looked at in the window.
-- Installed copy (`~/.local/opt/quest-compass`) updated to `90675bd`; the owner was told to restart the app.
 - Earlier today: tidier window, every Adoulin quest has its own steps, ring warning (add-on 0.11), Windows version. None of it checked in the game.
 
 ## Current State
@@ -15,7 +14,7 @@ Written 2026-12-29. How things work and what was found out: `docs/notes.md` (loo
 - With more than one session at work, use a git worktree per change and rebase on `main`.
 
 ## Next Step
-1. Offer to update the installed copy.
+1. Wait for the owner to report on the sidebar after restarting.
 2. After the owner approves another `agy` run: collect it the same way. Copy `repo/` and only the written `jobs/<id>/` into a new empty folder FETCHED, run `python3 -I ~/.local/share/qc-agy-queue/merge.py FETCHED PROJECT --write`, set map squares of new spots from the game's maps, `tools/build_wiki.py`, `tools/build_roads.py` (new zones in `DRAWN`), `tools/check_quest.py SERVER`, tests. Reword step texts that share ten words in a row with `bg-wiki/`.
 3. Then the owner's in-game checks in `TASKS.md`; step 23 waits for the owner (menu pages of regions).
 
