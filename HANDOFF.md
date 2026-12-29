@@ -19,6 +19,7 @@ Written 2026-12-29. How things work and what was found out: `docs/notes.md` (loo
 - With more than one session at work, use a git worktree per change and rebase on `main`.
 
 ## Next Step
+0. An `agy` run on the 146 Abyssea side quests was started on 2026-12-29 (approved, one Gemini limit): unit `qc-agy-abyssea`, `tools/run_side.py abyssea-side`, log `abyssea-side.log` in `/root/quest-compass-agy`. Its `repo/` was pulled to `d7d8070`. Nothing is collected yet: once the unit is inactive, collect as in 1.
 **First: the owner's check of the Upgrades page** (step 43).
 
 Then:
