@@ -71,6 +71,18 @@ function openSpawns(name, address) {
   startSpawns(name, address);
   draw(first);
 }
+// The map behind a link, only to look at.
+let wanted = null;
+window.showMaps = (name, maps) => {
+  const draw = number => {
+    const m = maps[number];
+    drawSpawns({...m, send: {destination: [name, m.number], ...page && {page: ""}}});
+  };
+  options("spawnzone", [], 0);
+  options("spawnfloor", maps.map((m, i) => [m.title, i]), 0, draw);
+  startSpawns(name, wanted);
+  draw(0);
+};
 // Something from the search. The app sends one zone at a time.
 window.showPlace = found => {
   const draw = number => {
@@ -105,6 +117,11 @@ function drawSpawns(place) {
   $("spawnnomap").hidden = place.map !== null;
   $("spawnimg").removeAttribute("href");      // so a missing image is noticed again
   if (place.map !== null) $("spawnimg").setAttribute("href", `map/${place.zone}-${place.map}.png`);
+  $("spawnboxes").replaceChildren(...(place.boxes ?? []).map(([x, y]) => {
+    const box = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    for (const [key, value] of Object.entries({x, y, width: 32, height: 32})) box.setAttribute(key, value);
+    return box;
+  }));
   $("spawndots").replaceChildren(...place.dots.map(([x, y]) => {
     const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
     dot.setAttribute("cx", x);
@@ -183,10 +200,15 @@ function openMenu(link, name, address, open = []) {
     const button = make("button", `Route to ${label}`);
     button.onclick = () => { menu.hidePopover(); send({destination: [name, i]}); document.querySelector("main").scrollTop = 0; };
     return button;
-  }), wiki);
+  }), ...(routes[name] ? [mapButton(name, address)] : []), wiki);
   menu.showPopover();
   beside(menu, link);
   menu.firstChild.focus();
+}
+function mapButton(name, address) {
+  const button = make("button", "View map");
+  button.onclick = () => { $("menu").hidePopover(); wanted = address; send({maps: name}); };
+  return button;
 }
 // Below the link or button, or above it when there is no room.
 function beside(popover, node) {

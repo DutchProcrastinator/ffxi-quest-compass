@@ -79,6 +79,7 @@ class Controller:
         self.config, self.is_demo = config, is_demo
         self.state = load(dirs.state)
         self.option, self.number, self.place, self.last = None, None, None, None
+        self.step_spots = []        # [zone, spot name] of the step in view, marked on maps opened from links
         self.floor = None, None     # zone, and which of its maps the player is on
         self.page, self.page_shown = "", None       # "ports", "tour", "currencies", "guides", "settings" or "" for the main page, and what it showed last
         self.res, self.icons, self.banners = None, {}, {}    # Windower's lists, and the pictures read so far
@@ -219,6 +220,12 @@ class Controller:
             found = self.guide.search.show(kind, name, zone, self.place and self.place[0])
             if found:
                 self.call("showPlace", found)
+            return
+        if "maps" in message and self.maps:
+            name = str(message["maps"])
+            found = self.guide.link_maps(name, self.step_spots, *(self.place or (None, None))[:2])
+            if found:
+                self.call("showMaps", name, found)
             return
         if any(k in message for k in ("quest", "expansion", "destination", "go", "claim", "tour", "rewind")):
             self.peek = None
@@ -556,6 +563,7 @@ class Controller:
             "Log in to a character. This is the last known state." if logged_out else
             "Change zones once, so the game sends your quest log." if not view["logKnown"] else
             "Showing what was known before the add-on was reloaded. Change zones to refresh." if progress.get("kept") else "")
+        self.step_spots = view["spots"]
         if view == self.last:
             return
         self.last = view

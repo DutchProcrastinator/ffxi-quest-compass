@@ -373,6 +373,11 @@ def last_seen(position, last):
     return position
 
 
+def square(at):
+    """The corner of the map square a position is in."""
+    return tuple(16 + int((v - 16) // 32) * 32 for v in at)
+
+
 class Guide:
     def __init__(self, folder, zones, names):
         self.zones, self.names = zones, names
@@ -537,6 +542,30 @@ class Guide:
 
     def destination_label(self, zone, name):
         return f"{self.spot(zone, name)['label']}, {self.name(zone)}" if name else self.name(zone)
+
+    # Viewing a map
+
+    def link_maps(self, name, step=(), here=None, floor=None):
+        """The maps behind a link, for looking only: one for each place it can mean, and each map of a zone named as a whole.
+        step: [zone, spot name] of the step in view, whose squares are marked. here, floor: the player's zone and map, shown first."""
+        out = []
+        for i, (zone, spot) in enumerate(self.routes.get(name, [])):
+            maps = self.zones.get(zone, [])
+            if not maps:
+                continue
+            found = [self.spot(z, s) for z, s in ([(zone, spot)] if spot else step) if z == zone]
+            found = [p for p in found if p]
+            # A zone named as a whole: every map of it. A spot: only its own.
+            for number in [found[0].get("map", 0)] if spot and found else range(len(maps)):
+                marked = [p for p in found if p.get("map", 0) == number]
+                title = self.destination_label(zone, spot) + (f", map {number + 1} of {len(maps)}" if len(maps) > 1 else "")
+                text = ". ".join(p["label"] for p in marked if p["label"] not in title)     # a spot's label names its square
+                out.append({"zone": zone, "zoneName": self.name(zone), "map": number, "title": title,
+                            "dots": [p["at"] for p in marked], "boxes": [square(p["at"]) for p in marked if cell_name(*p["at"])],
+                            "text": f"{title}. {text}." if text else f"{title}.", "to": self.destination_label(zone, spot), "number": i})
+        # Start with a marked map, or else the one you are on.
+        out.sort(key=lambda m: (not m["boxes"], (m["zone"], m["map"]) != (here, floor), m["zone"] != here))
+        return out
 
     # Progress
 
@@ -982,7 +1011,10 @@ class Guide:
             me, cell = None, cell_name(*to_map(maps[floor], position["x"], position["y"]))
 
         level = next(iter(progress.get("jobs", {}).values()), None)     # the add-on writes the main job first
+        # Where this step points, for looking at a map.
+        marked = [*(step.get("places") or [[step.get("zone"), step.get("spot")]]), *([int(z), s] for z, s in step.get("from", {}).items())]
         out = {
+            "spots": [[z, s] for z, s in marked if z and s],
             "dangers": self.search.dangers(zone, level, chosen) if dangers and entry else [],
             "nation": {"original": self.home_of(progress), "wotg": self.campaign}.get(self.expansion(quest)),     # None: it plays no part
             "id": quest["id"], "picked": picked in self.by_id, "label": quest["label"], "wiki": url(quest.get("page", quest["name"])),
@@ -1055,9 +1087,8 @@ class Guide:
                 out["route"] = [to_map(entry, *p[:2]) for p in way[:1] + part] if part else []
         if target and chosen == target.get("map", 0):
             goal_at = tuple(target["at"])
-            column, row = int((goal_at[0] - 16) // 32), int((goal_at[1] - 16) // 32)
             out["target"] = {"at": goal_at, "label": target["label"]}
-            out["box"] = (16 + column * 32, 16 + row * 32)
+            out["box"] = square(goal_at)
             if me:
                 here = tuple(position[k] for k in "xyz" if k in position)
                 way = self.roads.get(zone, Roads()).route(here, tuple(target["world"]))

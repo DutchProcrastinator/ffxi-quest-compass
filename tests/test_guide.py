@@ -94,6 +94,17 @@ class GuideTest(unittest.TestCase):
         self.assertEqual(self.step([919], events=["88:3"]), 5)
         self.assertEqual(self.step([920], completed=True), 6)
 
+    def test_link_maps(self):
+        """The map behind a link, with the square of the step's target when it is in that zone."""
+        zone, name = 88, "bastok"
+        label = self.guide.name(zone)
+        found, = self.guide.link_maps(label, [[zone, name]])
+        self.assertEqual(found["boxes"], [guide.square(self.guide.spot(zone, name)["at"])])
+        self.assertIn(self.guide.spot(zone, name)["label"], found["text"])
+        found, = self.guide.link_maps(label, [[87, "nowhere"]])
+        self.assertEqual((found["boxes"], found["dots"]), ([], []))
+        self.assertEqual(self.guide.link_maps("No such place"), [])
+
     def test_early_claw_skips_nothing(self):
         self.assertEqual(self.step(claw=1), 2)
         self.assertEqual(self.step([918], claw=1), 1)

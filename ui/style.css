@@ -82,7 +82,7 @@ a.completed::after{content:" âœ“";color:var(--ok)}a.underway::after{content:" â—
 #dangers .nm{fill:#8b2fc9;stroke:#fff;stroke-width:1.5;stroke-linejoin:round}
 #dangerkey{position:absolute;left:8px;top:8px;margin:0;display:flex;flex-wrap:wrap;gap:2px 10px;padding:3px 8px;border-radius:6px;background:#14181dd9;font-size:12px;pointer-events:none}
 #dangerkey[hidden]{display:none}#dangerkey span:empty{display:none}#dangerkey .nm{color:#d79cff}#dangerkey .high{color:#ff9d6b}
-#box{fill:#d9341c;fill-opacity:.17;stroke:#c22a14;stroke-width:calc(1.8px*var(--scale,1))}
+#box,#spawnboxes rect{fill:#d9341c;fill-opacity:.17;stroke:#c22a14;stroke-width:calc(1.8px*var(--scale,1))}
 #r1,#r2{fill:none;stroke-linecap:round;stroke-linejoin:round}
 #r1{stroke:#fff8e6;stroke-width:calc(4.8px*var(--scale,1));opacity:.85}
 #r2{stroke:#c22a14;stroke-width:calc(2.3px*var(--scale,1));stroke-dasharray:calc(.7px*var(--scale,1)) calc(5px*var(--scale,1))}
