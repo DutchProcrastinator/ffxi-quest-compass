@@ -127,6 +127,7 @@ a.completed::after{content:" âœ“";color:var(--ok)}a.underway::after{content:" â—
 input:focus-visible,summary:focus-visible{outline:2px solid var(--me);outline-offset:2px}
 .check{display:flex;gap:10px;align-items:center;padding:6px 0}
 #folder{display:block;margin-top:12px}
+#guides h2{font-size:15px;margin-block:16px 4px}#guides ul{list-style:none;padding:0}#guides li{padding:6px 0;border-top:1px solid var(--line)}#guides li span{display:block;color:var(--mute)}
 #portstour{display:block;margin-bottom:12px}
 #tour input{width:auto;margin:3px 0 0}
 #tourkinds{margin-block:12px;padding:8px 12px;border:1px solid var(--line);border-radius:6px}#tourkinds legend{padding:0 6px;color:var(--mute)}

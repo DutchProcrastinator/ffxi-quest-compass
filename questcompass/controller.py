@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TICK_MS, SILENT_AFTER, LOOK_AGAIN = 200, 8, 5      # seconds, the last two
 BONUSES = {249: "experience point", 579: "capacity point"}     # the game's status effects for them: Dedication, Commitment
 GONE_AFTER = 10                                                 # seconds: after a zone change the game may send the effects late
-PAGES = ("ports", "tour", "currencies", "settings", "profile", "inventory", "equipment")
+PAGES = ("ports", "tour", "currencies", "guides", "settings", "profile", "inventory", "equipment")
 TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".webp": "image/webp"}
 
 
@@ -80,7 +80,7 @@ class Controller:
         self.state = load(dirs.state)
         self.option, self.number, self.place, self.last = None, None, None, None
         self.floor = None, None     # zone, and which of its maps the player is on
-        self.page, self.page_shown = "", None       # "ports", "tour", "currencies", "settings" or "" for the main page, and what it showed last
+        self.page, self.page_shown = "", None       # "ports", "tour", "currencies", "guides", "settings" or "" for the main page, and what it showed last
         self.res, self.icons, self.banners = None, {}, {}    # Windower's lists, and the pictures read so far
         self.tour_key, self.tour_plan, self.tour_to = None, None, None      # what the plan was made for; (rows, lost); its next stop
         self.destination = None     # (zone, spot or teleporter) of a route the player asked for
@@ -514,6 +514,8 @@ class Controller:
                 listing = currencies.listing(progress)
             elif self.page in ("profile", "inventory", "equipment"):
                 listing = self.character_page()
+            elif self.page == "guides":
+                listing = None      # the page is all in index.html
             else:
                 listing = self.guide.ways.listing(progress, marks)
                 listing["read"] = bool(progress.get("teleports"))

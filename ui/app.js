@@ -382,7 +382,7 @@ function drawTimes(t) {
 
 // The sidebar: which expansion or which of the tools is open. The expansions are a list beside their button.
 let page = "";
-const PAGES = ["ports", "tour", "currencies", "settings", "profile", "inventory", "equipment"];
+const PAGES = ["ports", "tour", "currencies", "guides", "settings", "profile", "inventory", "equipment"];
 // One icon in the sidebar, with tabs between them.
 const CHARACTER = ["profile", "inventory", "equipment", "currencies"];
 function drawSide() {
@@ -417,7 +417,7 @@ function drawSide() {
     }));
     if (focused) $("games").querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus();
   });
-  for (const [id, pages] of [["goports", ["ports"]], ["gotour", ["tour"]], ["gosettings", ["settings"]], ["goprofile", CHARACTER]]) {
+  for (const [id, pages] of [["goports", ["ports"]], ["gotour", ["tour"]], ["goguides", ["guides"]], ["gosettings", ["settings"]], ["goprofile", CHARACTER]]) {
     if (pages.includes(page)) $(id).setAttribute("aria-current", "page");
     else $(id).removeAttribute("aria-current");
   }
@@ -917,7 +917,7 @@ $("goexpansion").onclick = () => {
   (list.querySelector("[aria-current]") ?? list.firstChild)?.focus();
 };
 for (const name of PAGES) $(`${name}back`).onclick = () => send({page: ""});
-for (const name of ["ports", "settings", "profile"]) $(`go${name}`).onclick = () => send({page: name});
+for (const name of ["ports", "guides", "settings", "profile"]) $(`go${name}`).onclick = () => send({page: name});
 for (const tab of $("tabs").children) tab.onclick = () => send({page: tab.dataset.page});
 $("itemfilter").oninput = drawBags;
 $("currenciesall").onchange = drawCurrencies;
