@@ -1,7 +1,7 @@
 {
   "name": "Refuel and Replenish (Konschtat)",
   "label": "Abyssea quest",
-  "order": 5137,
+  "order": 5031,
   "about": "Abyssea quest.",
   "checked": false,
   "stub": true,
