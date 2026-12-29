@@ -48,3 +48,6 @@ The notice covers the wiki's work; it doesn't change the rule on game images. BG
 
 ## Wrap-up
 Verify first. Keep `README.md`, `TASKS.md`, `DECISIONS.md` and `HANDOFF.md` current. Make small commits after verified changes and push to `main`.
+
+## Before every commit and push
+The owner tests the quests they play. Run `python3 -B tools/newly_completed.py`: in each file it lists, set `"checked": true` (the app then drops "Not checked in the game yet."), include that in the commit, then run it with `--seen`. Quests completed before the app guided them are not tested: leave them.

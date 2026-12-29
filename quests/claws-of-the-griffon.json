@@ -3,7 +3,7 @@
   "label": "Crystal War quest",
   "order": 7016,
   "about": "Watch over the Young Griffons as they plan a strike against the Orcs.",
-  "checked": false,
+  "checked": true,
   "current": {
     "log": 136,
     "bit": 16

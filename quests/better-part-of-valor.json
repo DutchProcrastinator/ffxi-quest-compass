@@ -3,7 +3,7 @@
   "label": "Bastok quest 2",
   "order": 3,
   "about": "Crystal War quest of Bastok.",
-  "checked": false,
+  "checked": true,
   "requires": ["the-fighting-fourth"],
   "current": {"log": 136, "bit": 12},
   "completed": {"log": 200, "bit": 12},

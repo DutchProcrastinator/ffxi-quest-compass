@@ -4,7 +4,7 @@
   "order": 8,
   "page": "Cait Sith (Mission)",
   "about": "Wings of the Goddess mission.",
-  "checked": false,
+  "checked": true,
   "mission": 2,
   "current": {"log": 128},
   "completed": {"log": 216, "bit": 66},

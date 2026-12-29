@@ -3,7 +3,7 @@
   "label": "Crystal War quest",
   "order": 7015,
   "about": "Deliver good luck charms for the Young Griffons in Southern San d'Oria [S].",
-  "checked": false,
+  "checked": true,
   "current": {"log": 136, "bit": 15},
   "completed": {"log": 200, "bit": 15},
   "requires": ["the-fighting-fourth"],
