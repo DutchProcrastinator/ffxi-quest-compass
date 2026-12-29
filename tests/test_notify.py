@@ -19,6 +19,7 @@ class TestNotifier(unittest.TestCase):
         self.assertEqual(len(self.timers()), 1)
         self.assertIn("--on-calendar=2027-01-15 08:00:00 UTC", self.timers()[0])
         self.assertEqual(self.timers()[0][-2:], list(DUE[1:]))
+        self.assertFalse([a for a in self.timers()[0] if "desktop-entry" in a])      # GNOME would drop it at once
 
     def test_kept_when_the_day_started_or_another_quest_is_shown(self):
         self.notifier.update(True, "a", 1, DUE)

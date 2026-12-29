@@ -33,9 +33,10 @@ class Notifier:
     def schedule(self, when, title, text):
         """Whether it worked."""
         stamp = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime(when))
+        # No desktop-entry hint: GNOME then ties the notification to the app and drops it as soon as notify-send exits.
         return self.run(["systemd-run", "--user", "--collect", "--quiet", f"--unit={UNIT}", f"--on-calendar={stamp}",
                          "--timer-property=AccuracySec=1s", "--", "notify-send", "--app-name=Quest Compass", f"--icon={APP_ID}",
-                         f"--hint=string:desktop-entry:{APP_ID}", "--", title, text])
+                         "--", title, text])
 
     def update(self, on, quest, step, due):
         """due: (seconds since 1970, title, text) when this step waits for a day that has not started, else None."""
