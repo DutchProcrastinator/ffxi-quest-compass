@@ -8,7 +8,7 @@ Instructions for any agent. Do one quest at a time, in this order. Read `AGENTS.
 1. **LandSandBoat**, a server emulator: all numbers. `SERVER` below is your checkout, outside this repository:
    ```
    git clone --depth 1 --filter=blob:none --sparse https://github.com/LandSandBoat/server.git SERVER
-   git -C SERVER sparse-checkout set data/enums data/zones scripts/enum scripts/globals scripts/quests/crystalWar scripts/missions/wotg scripts/missions/rov scripts/missions/soa scripts/quests/adoulin
+   git -C SERVER sparse-checkout set data/enums data/zones scripts/enum scripts/globals scripts/quests/crystalWar scripts/missions/wotg scripts/missions/rov scripts/missions/soa scripts/quests/adoulin scripts/missions/acp scripts/missions/amk scripts/missions/asa
    ```
 2. **BG Wiki**, the local copy: what the player does and what to look out for. `python3 tools/search_wiki.py --page "Quest Name"`. Also open the pages of the people, monsters and items in it. Don't fetch wikis from the web. If the tool can't find its files, **stop and say so**: a quest made without the wiki lacks half its content. The agent's own sandbox may be hiding `~/.local/share/bg-wiki`, see "Starting an agent".
 
@@ -78,6 +78,12 @@ Scripts are in `scripts/missions/soa/` and `scripts/quests/adoulin/`; most quest
 - Mission: `current` is `{"log": 65535, "series": "soa"}` and there is no `completed` field.
 - Quest: `current` is `{"log": 240, "bit": N}`, `completed` `{"log": 248, "bit": N}`.
 - Without a script, the rules of the last Rhapsodies bullet but one hold: the wiki is the only source, and a step without a known event has `"done": []`.
+
+### A Crystalline Prophecy, A Moogle Kupo d'Etat, A Shantotto Ascension
+Scripts are in `scripts/missions/acp/`, `amk/` and `asa/`; `helpers.lua` there holds what they share. Start from the stub and keep its `name`, `label`, `page`, `order`, `requires`, `current` and `mission`.
+- `current` is `{"log": 65535, "series": "acp"}` (or `amk`, `asa`) and there is no `completed` field.
+- A script with no events (a "TODO") leaves the wiki as the only source: a step without a known event has `"done": []`.
+- The last step's test stays `[{"completed": true}]`.
 
 ### Choosing events
 - Take the event that moves the script on (`setVar`, `setMissionStatus`, `quest:begin`), not the one that only repeats a hint.

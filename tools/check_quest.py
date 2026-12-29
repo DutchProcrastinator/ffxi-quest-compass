@@ -2,7 +2,7 @@
 """Check the numbers in quest files against a LandSandBoat checkout (GPL-3.0), to catch wrong and made-up ones.
 
   git clone --depth 1 --filter=blob:none --sparse https://github.com/LandSandBoat/server.git FOLDER
-  git -C FOLDER sparse-checkout set data/enums data/zones scripts/enum scripts/globals scripts/quests/crystalWar scripts/missions/wotg scripts/missions/rov scripts/missions/rotz scripts/missions/cop scripts/missions/soa scripts/quests/adoulin
+  git -C FOLDER sparse-checkout set data/enums data/zones scripts/enum scripts/globals scripts/quests/crystalWar scripts/missions/wotg scripts/missions/rov scripts/missions/rotz scripts/missions/cop scripts/missions/soa scripts/quests/adoulin scripts/missions/acp scripts/missions/amk scripts/missions/asa
   python3 -B tools/check_quest.py FOLDER [quest id ...]        without a quest id: every quest
 
 Stubs (tools/import_wiki.py) are skipped: their numbers come from the emulator.
@@ -32,7 +32,9 @@ LEAVE = (10000, 32001)          # events that end an instance or a battlefield
 SERVER_NAMES = {"MELVIEN_DE_MALECROIX": "Melvien de Malecroix (Mission)", "PREDATOR_AND_PREY": "Predators and Prey",
                 "THE_LIGHT_OF_DAWN_COMES": "The Light of Dawn Comes from the East"}
 STEP_KEYS = {"title", "note", "done", "zone", "spot", "places", "from", "head", "text", "after", "wait", "any_order"}
-SERIES = ("WOTG", "ROV", "SOA", "ZILART", "COP")         # the server's names of the mission series
+SERIES = ("WOTG", "ROV", "SOA", "ZILART", "COP", "ACP", "AMK", "ASA")         # the server's names of the mission series
+NAMED = ("soa", "zilart", "cop", "acp", "amk", "asa")      # series a mission's "current" names
+HELPERS = ("cop", "amk", "asa")                             # their scripts share a helpers.lua
 QUEST_LOGS = {136: 200, 240: 248}       # Crystal War and Adoulin quests: log of the current ones, log of the finished ones
 TESTS = {"active", "completed", "key_item", "not_key_item", "item", "not_item", "event"}
 
@@ -52,7 +54,8 @@ class Server:
         self.missions = {name: self.numbers("scripts/globals/missions.lua", f"xi.mission.log_id.{name}") for name in SERIES}
         self.scripts = {}
         for place in ("scripts/quests/crystalWar", "scripts/missions/wotg", "scripts/missions/rov", "scripts/missions/soa",
-                      "scripts/quests/adoulin", "scripts/missions/rotz", "scripts/missions/cop"):
+                      "scripts/quests/adoulin", "scripts/missions/rotz", "scripts/missions/cop", "scripts/missions/acp",
+                      "scripts/missions/amk", "scripts/missions/asa"):
             for path in sorted((self.folder / place).glob("*.lua")):
                 text = re.sub(r"--.*", "", path.read_text(encoding="utf8"))
                 if made := re.search(r"(Quest|Mission):new\([^,]+,\s*xi\.(?:quest|mission)\.id\.\w+\.(\w+)\)", text):
@@ -143,8 +146,9 @@ class Check:
         script = self.numbers(quest)
         known, matter = events(script, self.server.zones)
         self.needs(quest, script)
-        # What the Chains of Promathia scripts share gives some of their key items.
-        shared = self.server.read("scripts/missions/cop/helpers.lua") if script and quest["current"].get("series") == "cop" else ""
+        # What a series' scripts share gives some of their key items.
+        series = quest["current"].get("series")
+        shared = self.server.read(f"scripts/missions/{series}/helpers.lua") if script and series in HELPERS else ""
         used, named = set(), set()
         for number, step in enumerate(quest["steps"], 1):
             where = f"step {number}"
@@ -188,9 +192,9 @@ class Check:
         log = quest["current"]["log"]
         number = quest["mission"] if is_mission else quest["current"].get("bit")
         if is_mission:
-            series = quest["current"]["series"].upper() if quest["current"].get("series") in ("soa", "zilart", "cop") else "ROV" if log == 65535 else "WOTG"
+            series = quest["current"]["series"].upper() if quest["current"].get("series") in NAMED else "ROV" if log == 65535 else "WOTG"
             table = self.server.missions[series]
-            right = {**{name.upper(): ({"log": 65535, "series": name}, None) for name in ("soa", "zilart", "cop")},
+            right = {**{name.upper(): ({"log": 65535, "series": name}, None) for name in NAMED},
                      "ROV": ({"log": 65535}, None),
                      "WOTG": ({"log": 128}, {"log": 216, "bit": 64 + number})}[series]
         else:
