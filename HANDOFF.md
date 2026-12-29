@@ -9,7 +9,7 @@ Written 2026-12-29. How things work and what was found out: `docs/notes.md` (loo
 
 ## Current State
 - 149 tests pass.
-- **`agy` queue** (small-scripts container, `/root/quest-compass-agy`): all finished jobs are collected, checked and pushed (add-ons, 27 Abyssea, TVR, Bastok 1-1 to 2-3). 937 stubs left, `rest.log`. Its `repo/` is old (`5bc6f8e`). **Owner's rule:** it runs on one Gemini limit only. It stopped on the quota on 2026-12-29; start it again only after the owner approves: `systemd-run --unit=qc-agy-chain --collect /usr/bin/python3 /root/quest-compass-agy/tools/chain.py`.
+- **`agy` queue** (small-scripts container, `/root/quest-compass-agy`): all finished jobs are collected, checked and pushed (add-ons, 27 Abyssea, TVR, Bastok 1-1 to 2-3). Its `repo/` is at `9ef9c86`. Running since 2026-12-29 10:34; after it stops, start it again only after the owner approves: `systemd-run --unit=qc-agy-chain --collect /usr/bin/python3 /root/quest-compass-agy/tools/chain.py`.
 - To mention if asked: `agy`'s 27 Abyssea quests are not the 27 storyline ones (its copy had the old order); 19 storyline quests are still stubs.
 - Besides `merge.py`, `~/.local/share/qc-agy-queue/` has `squares.py` (map squares of new spots) and `copied.py QUEST...` (sentences copied from the wiki); run both from the project root.
 - With more than one session at work, use a git worktree per change and rebase on `main`.
