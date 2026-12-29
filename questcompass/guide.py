@@ -260,6 +260,9 @@ def pointed(step):
     return [[z, s] for z, s in marked if z and s]
 
 
+CELL, FLOOR = 32, 1.5      # yalms: the grid crossings are looked up in; lines further apart in height do not meet
+
+
 def joined(segments):
     """The pieces of line cut where they cross on the same floor, so a route can turn there."""
     cuts, cells = [{} for _ in segments], {}

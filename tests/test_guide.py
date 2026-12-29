@@ -403,6 +403,12 @@ class GuideTest(unittest.TestCase):
         self.assertEqual(hill.length((0, 0), (500, 0)), math.inf)
         self.assertIsNone(guide.Roads().length((0, 0), (1, 1)))
 
+    def test_crossing_lines_meet(self):
+        ways = [[(0, 0, 0), (100, 0, 0)], [(50, 10, 0), (50, -80, 0), (100, 0, 0)]]
+        self.assertEqual(guide.Roads(ways).length((50, 8, 0), (100, 0, 0)), 58)
+        under = [ways[0], [(50, 10, 9), (50, -80, 9), (100, 0, 0)]]       # another floor: no turning there
+        self.assertGreater(guide.Roads(under).length((50, 8, 9), (100, 0, 0)), 150)
+
     def test_walks_file(self):
         """Measured walks are never shorter than a straight line, fit the drawn lines, and cover what a trip needs, in every zone."""
         ways, ratios = self.guide.ways, []
