@@ -401,16 +401,15 @@ function drawSide() {
       if (e.on && !page) button.setAttribute("aria-current", "page");
       // The banner from the player's game; without one the name stays.
       art.alt = "";
-      art.onload = () => button.classList.add("art");
       art.onerror = () => art.remove();
       art.src = `banner/${e.id}.png`;
       bar.append(make("i"));
       bar.firstChild.style.width = `${100 * e.done / e.total}%`;
       far.append(bar, make("small", full ? "✓" : `${e.done}/${e.total}`));
       far.classList.toggle("full", full);
-      words.append(art, make("b", e.name), far);
+      words.append(make("b", e.name), far, art);
       button.append(make("span", e.short, "short"), words);
-      // In the slim bar there is no room: the banner comes on a card beside it.
+      // The wide sidebar unfolds it in the button. The slim bar has no room: a card beside it.
       button.onmouseenter = () => showCard(button);
       button.onfocus = () => { if (button.matches(":focus-visible")) showCard(button); };
       button.onmouseleave = button.onblur = () => $("card").hidePopover();

@@ -9,8 +9,6 @@ Written 2026-12-29. How things work and what was found out: `docs/notes.md` (loo
 **In progress:** the queue runs on the small-scripts container (unit `qc-agy-queue`, started 01:05 on 2026-12-29, 42 jobs, 12 written by 01:15, all succeeding). It runs on its own; a clear does not stop it. Done when `/root/quest-compass-agy/queue.log` says `end: 42 of 42 written` (after a Gemini quota stop, start it again with `systemd-run --unit=qc-agy-queue --collect /usr/bin/python3 /root/quest-compass-agy/tools/run.py`).
 - Its `repo/` is at `5bc6f8e`. Local `~/.local/share/qc-agy-queue/run.py` is the add-on version (`run.py.soa` the earlier one).
 
-**Uncommitted work that is not from this task** (another session, expansion banners): `questcompass/banners.py`, `tests/test_banners.py`, `questcompass/controller.py`, `ui/`, and edits in `README.md`, `TASKS.md`, `DECISIONS.md`, `docs/notes.md`, this file. Don't revert or commit them; merge in a git worktree, or wait until that session has committed.
-
 **Next step:** merge and check.
 1. Copy `repo/` and the written `jobs/<id>/` of these 42 into a new empty folder FETCHED (not the 238 older jobs).
 2. `python3 -I ~/.local/share/qc-agy-queue/merge.py FETCHED PROJECT --write`; fix its `NO-SPOT`, `HEAD` and `CHANGED-SPOT` lines.
@@ -21,7 +19,7 @@ Written 2026-12-29. How things work and what was found out: `docs/notes.md` (loo
 ACP scripts for several missions are only a TODO, so those steps come from BG Wiki alone, with `"done": []`.
 
 ## Completed
-- Expansion banners in the sidebar (`questcompass/banners.py`): always shown from 1400 pixels, on a hover or focus card below that. Looked at in demo mode in a browser.
+- Expansion banners in the sidebar (`questcompass/banners.py`): on hover or keyboard focus only; from 1400 pixels they unfold under the name, below that they show on a card. Looked at in a browser. The installed copy does not have the unfolding yet.
 - The last 38 Adoulin quests (`agy`) are merged: every Adoulin quest has our own steps. Not checked in the game, texts not read through.
 - Ring warning (task 34, add-on 0.11): committed and pushed (`8069816`), banner looked at in the built-in browser. Not checked in the game.
 - Task 31 answered: possible with a LandSandBoat server, but the owner has to play with the real client. Advice given: leave it. No answer yet.
