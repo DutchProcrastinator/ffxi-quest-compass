@@ -13,6 +13,7 @@
       "title": "Talk to Joachim",
       "note": "Port Jeuno, H-8. Cutscene finishes the quest and starts Heart of Madness.",
       "done": [{"completed": true}],
+      "cutscene": "246:334",
       "zone": 246,
       "spot": "joachim",
       "head": "Talk to Joachim in Port Jeuno",

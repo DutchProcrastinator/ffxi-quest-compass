@@ -49,6 +49,7 @@ Only when nothing is left above: no open steps, tests in the game included, and 
   - AI-written code (checked 2026-12-27): no written rule found for or against it in their wiki page, repository or recent pull requests; their Discord was not checked. Byrth, who can merge there, merged fixes found with Gemini (Windower/Lua#2600); reviewers do question unproven claims ("did you use AI?", #2526). So say in the pull request that AI wrote it, test in the game first, and keep it small. Ask on their Discord before preparing it.
 
 ## Recently Completed
+- [2026-12-30] Reading time for 406 more steps (asked by the owner): stubs included, and the server's scripts of the other quest logs loaded. Tests, `check_quest.py` and the game's files; not checked in the game.
 - [2026-12-30] Reading time for 284 more steps (asked by the owner): `cutscene` field and `tools/build_cutscenes.py`. Tests, `check_quest.py` and the game's files; not checked in the game.
 - [2026-12-30] Route detour in Southern San d'Oria [S] (reported by the owner): lines that cross are now joined. Test and the route recomputed from the screenshot's position; not seen in the app.
 - [2026-12-30] Reading time of a step's cutscene (asked by the owner, `questcompass/cutscenes.py`). Tests and a look at the page in a browser; not compared with a cutscene in the game.

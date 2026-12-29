@@ -40,6 +40,7 @@
           "key_item": 1276
         }
       ],
+      "cutscene": "246:333",
       "head": "Get a Traverser stone from Joachim",
       "text": "This quest starts on its own after The Truth Beckons. Talk to Joachim in Port Jeuno at H-8 to get a new Traverser stone. If he has none ready, wait for his restock timer.",
       "zone": 246,

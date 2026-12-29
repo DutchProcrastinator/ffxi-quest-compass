@@ -16,6 +16,7 @@
      "text": "You need a job at level 30 or higher. Zone into Port Jeuno for a cutscene that starts the quest. If you chose to postpone the cutscene before, examine the Tales' Beginning next to Home Point #2 in Port Jeuno."},
     {"title": "Speak to Joachim", "note": "Port Jeuno, H-8. You get a Traverser stone.",
      "done": [{"completed": true}],
+     "cutscene": "246:325",
      "zone": 246, "spot": "joachim",
      "head": "Talk to Joachim in Port Jeuno",
      "text": "Joachim stands in Port Jeuno at H-8. Talk to him for a cutscene to receive a Traverser stone, a key item, and finish the quest."}

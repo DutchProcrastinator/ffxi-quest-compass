@@ -110,10 +110,10 @@ def moon(day):
     return next(name for least, name in names if percent >= least), percent
 
 
-def reading(words):
-    """How long a cutscene's dialog takes to read, at 200 words a minute."""
+def reading(words, stub=False):
+    """How long a cutscene's dialog takes to read, at 200 words a minute. A stub's one step has the whole quest."""
     length = "Under a minute" if words < 150 else f"About {max(1, round(words / 200))} min"
-    return f"{length} of dialog to read."
+    return f"{length} of dialog {'in one of the cutscenes of this quest' if stub else 'to read'}."
 
 
 def span(seconds):
@@ -1123,7 +1123,7 @@ class Guide:
         events_of += [step["cutscene"]] if "cutscene" in step else []
         said = [self.dialog(*map(int, event.split(":"))) for event in events_of]
         if count := max(filter(None, said), default=0):
-            out["length"] = reading(count)
+            out["length"] = reading(count, quest.get("stub"))
         # A step can name only its zone: once there, there is nowhere to point.
         if not goal or not zone or destination and arrived or goal == zone and not spot:
             return out

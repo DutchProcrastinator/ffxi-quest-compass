@@ -8,7 +8,7 @@ Instructions for any agent. Do one quest at a time, in this order. Read `AGENTS.
 1. **LandSandBoat**, a server emulator: all numbers. `SERVER` below is your checkout, outside this repository:
    ```
    git clone --depth 1 --filter=blob:none --sparse https://github.com/LandSandBoat/server.git SERVER
-   git -C SERVER sparse-checkout set data/enums data/zones scripts/enum scripts/globals scripts/quests/crystalWar scripts/missions/wotg scripts/missions/rov scripts/missions/soa scripts/quests/adoulin scripts/missions/acp scripts/missions/amk scripts/missions/asa scripts/missions/sandoria scripts/missions/bastok scripts/missions/windurst scripts/missions/tvr
+   git -C SERVER sparse-checkout set data/enums data/zones scripts/enum scripts/globals scripts/quests/crystalWar scripts/missions/wotg scripts/missions/rov scripts/missions/soa scripts/quests/adoulin scripts/quests/sandoria scripts/quests/bastok scripts/quests/windurst scripts/quests/jeuno scripts/quests/otherAreas scripts/quests/outlands scripts/quests/ahtUrhgan scripts/quests/abyssea scripts/missions/acp scripts/missions/amk scripts/missions/asa scripts/missions/sandoria scripts/missions/bastok scripts/missions/windurst scripts/missions/tvr
    ```
 2. **BG Wiki**, the local copy: what the player does and what to look out for. `python3 tools/search_wiki.py --page "Quest Name"`. Also open the pages of the people, monsters and items in it. Don't fetch wikis from the web. If the tool can't find its files, **stop and say so**: a quest made without the wiki lacks half its content. The agent's own sandbox may be hiding `~/.local/share/bg-wiki`, see "Starting an agent".
 

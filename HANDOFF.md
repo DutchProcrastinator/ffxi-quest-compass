@@ -3,7 +3,7 @@ Written 2026-12-30. How things work and what was found out: `docs/notes.md` (loo
 
 ## Completed
 - Routes turn where two walkable lines cross (`joined` in `questcompass/guide.py`): in Southern San d'Oria [S] the way to the Survival Guide no longer runs south and back. Committed inside `9bb2056` and `b949ec4`, as two sessions shared this folder.
-- Steps show about how long their cutscene's dialog takes to read (`questcompass/cutscenes.py`, `docs/notes.md` "Cutscene length"). Not compared with the game: the owner could time a few, after restarting the app. Only steps with an event number show it; `tools/build_cutscenes.py` added 284 `cutscene` numbers.
+- Steps show about how long their cutscene's dialog takes to read (`questcompass/cutscenes.py`, `docs/notes.md` "Cutscene length"). Not compared with the game: the owner could time a few, after restarting the app. Only steps with an event number show it; `tools/build_cutscenes.py` added 284 `cutscene` numbers, then 406 (stubs and the other quest logs' scripts). After an `agy` run, run it again. The server checkout needs the folders in `docs/adding-quests.md` (more than before).
 - Warp Ring and Cudgel cooldown under the ways, with what waiting would give: `Travel.cooldown` in `questcompass/travel.py`, `Guide.warp_wait` in `questcompass/guide.py`, `ui/app.js`, `tests/test_guide.py`, and the docs. Older work: "Recently Completed" in `TASKS.md`.
 
 ## Current State
@@ -14,7 +14,7 @@ Written 2026-12-30. How things work and what was found out: `docs/notes.md` (loo
 - Not seen in the app's own window: the Upgrades and Guides pages, "View map", the sidebar check marks. The new-day notification fix is not seen with a real wait.
 - Windower pull request open: https://github.com/Windower/Lua/pull/2626 (add-on 0.12, see `docs/windower-submission.md`; local branch in `~/Documents/Projects/windower-lua`).
 - `agy` queue (small-scripts container, `/root/quest-compass-agy`): all finished jobs collected. 812 stubs left, 68 of them Abyssea side quests. Start a run only after the owner approves; `git pull` in its `repo/` first (it was at `d7d8070`). Abyssea side quests: `systemd-run --unit=qc-agy-abyssea --collect /usr/bin/python3 /root/quest-compass-agy/tools/run_side.py abyssea-side` (log `abyssea-side.log`). Everything else: unit `qc-agy-chain`, `tools/chain.py`.
-- Abyssea has no server scripts, and its zones have no walking lines (not in `NAMES` of `tools/build_roads.py`).
+- Abyssea has scripts for only 71 quests, and its zones have no walking lines (not in `NAMES` of `tools/build_roads.py`).
 - Updating the installed copy: `tools/build_release.sh FOLDER`, keep the old one aside (`cp -a`), unpack over it with `unzip` (Python's `zipfile` drops the executable bit), `test -x` the launcher, ask the owner to restart the app.
 - With more than one session at work, use a git worktree per change and rebase on `main`.
 

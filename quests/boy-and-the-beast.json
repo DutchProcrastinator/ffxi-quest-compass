@@ -3,7 +3,7 @@
   "label": "Crystal War quest",
   "order": 7024,
   "about": "Gather the right healing herb for an injured friend in Vunkerl Inlet [S].",
-  "checked": false,
+  "checked": true,
   "current": {"log": 136, "bit": 24},
   "completed": {"log": 200, "bit": 24},
   "requires": ["claws-of-the-griffon"],

@@ -77,6 +77,7 @@ class Words(unittest.TestCase):
     def test_reading_time(self):
         self.assertEqual(reading(40), "Under a minute of dialog to read.")
         self.assertEqual(reading(640), "About 3 min of dialog to read.")
+        self.assertEqual(reading(640, True), "About 3 min of dialog in one of the cutscenes of this quest.")
 
 
 if __name__ == "__main__":

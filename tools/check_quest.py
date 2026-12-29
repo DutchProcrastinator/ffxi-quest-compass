@@ -2,7 +2,7 @@
 """Check the numbers in quest files against a LandSandBoat checkout (GPL-3.0), to catch wrong and made-up ones.
 
   git clone --depth 1 --filter=blob:none --sparse https://github.com/LandSandBoat/server.git FOLDER
-  git -C FOLDER sparse-checkout set data/enums data/zones scripts/enum scripts/globals scripts/quests/crystalWar scripts/missions/wotg scripts/missions/rov scripts/missions/rotz scripts/missions/cop scripts/missions/soa scripts/quests/adoulin scripts/missions/acp scripts/missions/amk scripts/missions/asa scripts/missions/sandoria scripts/missions/bastok scripts/missions/windurst scripts/missions/tvr
+  git -C FOLDER sparse-checkout set data/enums data/zones scripts/enum scripts/globals scripts/quests/crystalWar scripts/missions/wotg scripts/missions/rov scripts/missions/rotz scripts/missions/cop scripts/missions/soa scripts/quests/adoulin scripts/quests/sandoria scripts/quests/bastok scripts/quests/windurst scripts/quests/jeuno scripts/quests/otherAreas scripts/quests/outlands scripts/quests/ahtUrhgan scripts/quests/abyssea scripts/missions/acp scripts/missions/amk scripts/missions/asa scripts/missions/sandoria scripts/missions/bastok scripts/missions/windurst scripts/missions/tvr
   python3 -B tools/check_quest.py FOLDER [quest id ...]        without a quest id: every quest
 
 Stubs (tools/import_wiki.py) are skipped: their numbers come from the emulator.
@@ -38,7 +38,11 @@ SERIES = ("WOTG", "ROV", "SOA", "ZILART", "COP", "ACP", "AMK", "ASA",
 NATIONS = ("sandoria", "bastok", "windurst")      # as in the log of finished missions
 NAMED = ("soa", "zilart", "cop", "acp", "amk", "asa", "tvr", *NATIONS)      # series a mission's "current" names
 HELPERS = ("cop", "amk", "asa")                             # their scripts share a helpers.lua
-QUEST_LOGS = {136: 200, 224: 232, 240: 248}       # Crystal War, Abyssea and Adoulin quests: log of the current ones, log of the finished ones
+# Quest logs: log of the current ones: (log of the finished ones, the server's name of the log, and of its scripts' folder).
+QUEST_LOGS = {80: (144, "SANDORIA", "sandoria"), 88: (152, "BASTOK", "bastok"), 96: (160, "WINDURST", "windurst"),
+              104: (168, "JEUNO", "jeuno"), 112: (176, "OTHER_AREAS", "otherAreas"), 120: (184, "OUTLANDS", "outlands"),
+              128: (192, "AHT_URHGAN", "ahtUrhgan"), 136: (200, "CRYSTAL_WAR", "crystalWar"),
+              224: (232, "ABYSSEA", "abyssea"), 240: (248, "ADOULIN", "adoulin")}
 TESTS = {"active", "completed", "key_item", "not_key_item", "item", "not_item", "event"}
 
 
@@ -53,18 +57,20 @@ class Server:
         self.zones = {number: name for name, number in self.values("zone").items()}
         self.key_items = {number: name.upper() for name, number in self.values("key_item").items()}
         self.items = {int(n): name for name, n in re.findall(r"^\s*(\w+)\s*=\s*(\d+)", self.read("scripts/enum/item.lua"), re.M)}
-        self.quests, self.abyssea, self.adoulin = (self.numbers("scripts/globals/quests.lua", f"xi.questLog.{name}")
-                                                  for name in ("CRYSTAL_WAR", "ABYSSEA", "ADOULIN"))
+        self.quests = {log: self.numbers("scripts/globals/quests.lua", f"xi.questLog.{name}")
+                       for log, (_, name, _) in QUEST_LOGS.items()}
         self.missions = {name: self.numbers("scripts/globals/missions.lua", f"xi.mission.log_id.{name}") for name in SERIES}
         self.scripts = {}
-        for place in ("scripts/quests/crystalWar", "scripts/missions/wotg", "scripts/missions/rov", "scripts/missions/soa",
-                      "scripts/quests/adoulin", "scripts/missions/rotz", "scripts/missions/cop", "scripts/missions/acp",
+        for place in (*(f"scripts/quests/{folder}" for *_, folder in QUEST_LOGS.values()),
+                      "scripts/missions/wotg", "scripts/missions/rov", "scripts/missions/soa",
+                      "scripts/missions/rotz", "scripts/missions/cop", "scripts/missions/acp",
                       "scripts/missions/amk", "scripts/missions/asa",
                       "scripts/missions/sandoria", "scripts/missions/bastok", "scripts/missions/windurst", "scripts/missions/tvr"):
             for path in sorted((self.folder / place).glob("*.lua")):
                 text = re.sub(r"--.*", "", path.read_text(encoding="utf8"))
-                if made := re.search(r"(Quest|Mission):new\([^,]+,\s*xi\.(?:quest|mission)\.id\.\w+\.(\w+)\)", text):
-                    self.scripts[made[1], made[2]] = path.name, text
+                if made := re.search(r"(Quest|Mission):new\([^,]+,\s*xi\.(?:quest|mission)\.id\.(\w+)\.(\w+)\)", text):
+                    # Two areas can have a quest of the same name (Eco-Warrior); a mission's name says enough.
+                    self.scripts[made[1], made[2] if made[1] == "Quest" else "", made[3]] = path.name, text
 
     def read(self, path):
         return (self.folder / path).read_text(encoding="utf8")
@@ -149,6 +155,8 @@ class Check:
     def quest(self, quest):
         self.found = []
         script = self.numbers(quest)
+        # Abyssea's drops and shared code give its key items and items, not the quest's script.
+        self.unused = self.look if quest["current"]["log"] == 224 else self.error
         known, matter = events(script, self.server.zones)
         self.needs(quest, script)
         # What a series' scripts share gives some of their key items.
@@ -208,8 +216,8 @@ class Check:
                      "WOTG": ({"log": 128}, {"log": 216, "bit": 64 + number})}[series]
         else:
             log = log if log in QUEST_LOGS else 136
-            table = self.server.abyssea if log == 224 else self.server.adoulin if log == 240 else self.server.quests
-            right = {"log": log, "bit": number}, {"log": QUEST_LOGS[log], "bit": number}
+            table, area = self.server.quests[log], QUEST_LOGS[log][2]
+            right = {"log": log, "bit": number}, {"log": QUEST_LOGS[log][0], "bit": number}
         if (quest["current"], quest.get("completed")) != right:
             self.error(f"current and completed should be {right[0]} and {right[1]}")
         name = table.get(number)
@@ -220,9 +228,9 @@ class Check:
         single = lambda words: re.sub(r"(.)\1", r"\1", words.replace("_", ""))
         if quest["name"] != SERVER_NAMES.get(name) and single(re.sub("_I+$", "", name or "")) != single(re.sub("_I+$", "", key(quest["name"]))):
             self.error(f"number {number} is {name} on the server, not {key(quest['name'])}")
-        file, script = self.server.scripts.get(("Mission" if is_mission else "Quest", name), (None, ""))
+        file, script = self.server.scripts.get(("Mission", "", name) if is_mission else ("Quest", area, name), (None, ""))
         # A nation mission done in the other two nations has a script per part.
-        for (kind, other), (_, part) in self.server.scripts.items():
+        for (kind, _, other), (_, part) in self.server.scripts.items():
             if kind == "Mission" and script and re.fullmatch(f"{name}_(SANDORIA|BASTOK|WINDURST)2?", other):
                 script += part
         if not script:
@@ -259,7 +267,7 @@ class Check:
                 if not name:
                     self.error(f"{where}: there is no key item {value}")
                 elif script and not re.search(rf"\bxi\.keyItem\.{name}\b", script):
-                    self.error(f"{where}: key item {value} is {name}, which the server's script doesn't use")
+                    self.unused(f"{where}: key item {value} is {name}, which the server's script doesn't use")
             elif what.endswith("item"):
                 self.item(where, value, script)
 
@@ -270,7 +278,7 @@ class Check:
         elif label and key(label) != name:
             self.look(f"{where}: item {number} is {name} on the server")
         elif script and not re.search(rf"\bxi\.item\.{name}\b", script):
-            self.error(f"{where}: item {number} is {name}, which the server's script doesn't use")
+            self.unused(f"{where}: item {number} is {name}, which the server's script doesn't use")
 
     def step_places(self, where, step):
         spots = step.get("places") or ([[step["zone"], step["spot"]]] if "spot" in step else [])

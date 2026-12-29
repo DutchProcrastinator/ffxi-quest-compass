@@ -50,6 +50,7 @@
           "completed": true
         }
       ],
+      "cutscene": "251:7",
       "head": "Enter the Hall of the Gods",
       "text": "Go into the Hall of the Gods at night (18:00 to 5:00 Vana'diel time) and watch the cutscene. This completes the quest and flags Emissaries of God.",
       "zone": 251

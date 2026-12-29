@@ -30,6 +30,7 @@
           "active": true
         }
       ],
+      "cutscene": "132:161",
       "zone": 132,
       "spot": "secodiand",
       "head": "Talk to Secodiand",

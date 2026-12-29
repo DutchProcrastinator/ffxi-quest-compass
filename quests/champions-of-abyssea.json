@@ -13,6 +13,7 @@
       "title": "Talk to Joachim",
       "note": "Port Jeuno, H-8. Needs seven of the nine Abyssea zone quests.",
       "done": [{"completed": true}],
+      "cutscene": "246:342",
       "zone": 246,
       "spot": "joachim",
       "head": "Talk to Joachim in Port Jeuno",

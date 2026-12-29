@@ -11,6 +11,7 @@
   "steps": [
     {"title": "Examine the Cavernous Maw", "note": "Konschtat Highlands, I-12. Starts the quest.",
      "done": [{"active": true}],
+     "cutscene": "108:0",
      "zone": 108, "spot": "cavernous-maw",
      "head": "Examine the Cavernous Maw", "text": "You need a Traverser stone (from Joachim in Port Jeuno at H-8) and must have started Dawn of Death. Examine the Cavernous Maw at I-12 in Konschtat Highlands to start the quest and enter Abyssea - Konschtat."},
     {"title": "Defeat Kukulkan", "note": "Abyssea - Konschtat, H-5. Spawn at the ??? east of Conflux #6.",

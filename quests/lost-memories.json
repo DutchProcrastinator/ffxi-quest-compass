@@ -30,6 +30,7 @@
           "active": true
         }
       ],
+      "cutscene": "132:165",
       "zone": 132,
       "spot": "halver",
       "head": "Talk to Halver",

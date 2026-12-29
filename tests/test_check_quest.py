@@ -24,7 +24,7 @@ SCRIPT = """
 
 class Server:
     zones, key_items, items = {1: "town", 2: "field"}, {10: "OLD_KEY", 11: "RED_BALLOON"}, {}
-    quests, missions, scripts = {4: "A_KNIGHTS_TEST"}, {"WOTG": {}, "ROV": {8: "A_NEW_TEST_I"}}, {("Quest", "A_KNIGHTS_TEST"): ("test.lua", SCRIPT)}
+    quests, missions, scripts = {136: {4: "A_KNIGHTS_TEST"}}, {"WOTG": {}, "ROV": {8: "A_NEW_TEST_I"}}, {("Quest", "crystalWar", "A_KNIGHTS_TEST"): ("test.lua", SCRIPT)}
 
     def things(self, zone):
         return {"old man": [(100.0, 50.0, -3.0)]}

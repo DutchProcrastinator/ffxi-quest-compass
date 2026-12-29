@@ -43,6 +43,7 @@
           "completed": true
         }
       ],
+      "cutscene": "246:327",
       "head": "Return to Joachim",
       "text": "Talk to Joachim in Port Jeuno (H-8) to finish the quest. After this, you begin accumulating Traverser stones, starting at one every 20 real-life hours.",
       "zone": 246,

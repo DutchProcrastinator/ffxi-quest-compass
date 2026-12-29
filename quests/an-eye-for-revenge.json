@@ -32,6 +32,7 @@
           "active": true
         }
       ],
+      "cutscene": "132:190",
       "zone": 132,
       "spot": "curilla",
       "head": "Speak to Curilla at E-3",
@@ -74,6 +75,7 @@
           "completed": true
         }
       ],
+      "cutscene": "132:192",
       "zone": 132,
       "spot": "curilla",
       "head": "Speak to Curilla to finish",

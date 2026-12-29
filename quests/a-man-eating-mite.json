@@ -25,6 +25,7 @@
           "active": true
         }
       ],
+      "cutscene": "112:58",
       "zone": 112,
       "spot": "cavernous-maw",
       "head": "Examine the Cavernous Maw in Xarcabard",
@@ -59,6 +60,7 @@
           "completed": true
         }
       ],
+      "cutscene": "112:59",
       "zone": 112,
       "head": "Enter Xarcabard to finish",
       "text": "Enter Xarcabard for a cutscene that finishes the quest. Your reward is a Lunar or Ivory Abyssite, depending on how many Abyssea storyline quests you have completed."

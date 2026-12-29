@@ -25,6 +25,7 @@
           "completed": true
         }
       ],
+      "cutscene": "246:335",
       "head": "Talk to Joachim in Port Jeuno",
       "text": "Talk to Joachim in Port Jeuno at H-8 for a cutscene. This quest is flagged after finishing An Officer and a Pirate, so you need to talk to him a second time. You must also have completed at least five of the nine Abyssea zone boss quests before the cutscene plays. Finishing this quest flags Tenuous Existence.",
       "zone": 246,

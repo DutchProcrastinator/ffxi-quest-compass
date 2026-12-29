@@ -23,6 +23,7 @@
           "active": true
         }
       ],
+      "cutscene": "102:9",
       "zone": 102,
       "spot": "cavernous-maw",
       "head": "Examine the Cavernous Maw in La Theine Plateau",

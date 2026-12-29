@@ -5,7 +5,7 @@
 
 A step gets "cutscene": "zone:number" only when the script leaves one answer: the event that finishes the quest, the one
 that starts it, the one that gives the step's key item or item, or the only event of the person or thing the step names.
-It is not a test: the step is ticked as before. Numbers already there are kept, and stubs are skipped.
+It is not a test: the step is ticked as before. Numbers already there are kept. A stub is one step for the whole quest, so it gets one of its scenes.
 """
 import json
 import re
@@ -126,7 +126,7 @@ def main():
     check, rules, quests = Check(server, None), Counter(), 0
     for path in sorted((ROOT / "quests").glob("*.json")):
         quest = json.loads(path.read_text(encoding="utf8"))
-        if "steps" not in quest or quest.get("stub"):
+        if "steps" not in quest:
             continue
         check.found = []
         script = check.numbers(quest)
