@@ -176,6 +176,21 @@ SERIES = {"toau": (128, 20, 0, 1),          # Treasures of Aht Urhgan
           "bastok": (65535, 4, 0, 1),
           "windurst": (65535, 4, 0, 1)}
 NATIONS = {"sandoria": 0, "bastok": 1, "windurst": 2}     # as the game numbers them, at byte 0 of log 65535
+NATION_NAMES = {"sandoria": "San d'Oria", "bastok": "Bastok", "windurst": "Windurst"}
+# Wings of the Goddess has a line of quests per nation, and a mission that waits for one takes any nation's. In the same order, so
+# a quest stands in for the one at its place in another line. The quest files are written with Bastok's (DEFAULT_CAMPAIGN).
+CAMPAIGNS = {
+    "sandoria": ("steamed-rams", "gifts-of-the-griffon", "claws-of-the-griffon", "boy-and-the-beast", "wrath-of-the-griffon",
+                 "perils-of-the-griffon", "in-a-haze-of-glory", "the-price-of-valor", "bonds-that-never-die", "songbirds-in-a-snowstorm",
+                 "blood-of-heroes", "chasing-shadows", "face-of-the-future", "her-memories-carnelian-footfalls"),
+    "bastok": ("the-fighting-fourth", "better-part-of-valor", "fires-of-discontent", "light-in-the-darkness", "burden-of-suspicion",
+               "storm-on-the-horizon", "fire-in-the-hole", "quelling-the-storm", "honor-under-fire", "beneath-the-mask",
+               "what-price-loyalty", "the-truth-lies-hid", "bonds-of-mythril", "her-memories-azure-footfalls"),
+    "windurst": ("snake-on-the-plains", "the-tigress-stirs", "the-tigress-strikes", "knot-quite-there", "a-manifest-problem",
+                 "when-one-man-is-not-enough", "a-feast-for-gnats", "the-long-march-north", "the-forbidden-path", "sins-of-the-mothers",
+                 "howl-from-the-heavens", "manifest-destiny", "at-journeys-end", "her-memories-verdure-footfalls")}
+DEFAULT_CAMPAIGN = "bastok"
+CAMPAIGN_QUEST = {quest: (name, i) for name, line in CAMPAIGNS.items() for i, quest in enumerate(line)}
 NIBBLES = {"acp": 0, "amk": 4, "asa": 8}    # where their four bits start
 # Series whose last mission is where the game stays once the story is over, never flagged as finished: being there is enough.
 EPILOGUES = {"toau"}
@@ -387,14 +402,21 @@ class Guide:
         self.ways.length = lambda zone, start, goal: self.roads[zone].length(start, goal) if zone in self.roads else None
         files = sorted(Path(folder).glob("*.json"))
         self.quests = [json.loads(f.read_text(encoding="utf8")) | {"id": f.stem} for f in files if f.name not in ("places.json", "roads.json", "search.json", "spawns.json", "travel.json", "walks.json")]
-        self.quests.sort(key=lambda q: q["order"])
         self.by_id = {q["id"]: q for q in self.quests}
+        self.campaign = DEFAULT_CAMPAIGN
+        self.plain = {q["id"]: (q["order"], q.get("requires", [])) for q in self.quests}     # as written, for join
+        # What a place in a nation's line waits for besides the quest before it, and the missions that wait for the place.
+        base = [q for q in CAMPAIGNS[DEFAULT_CAMPAIGN] if q in self.by_id]
+        self.also = [[r for r in self.plain[q][1] if r not in base] for q in base]
+        self.gates = [(i, self.by_id[quest]) for quest, (_, needs) in self.plain.items() if "mission" in self.by_id[quest]
+                      for i, need in enumerate(base) if need in needs]
+        for name, line in CAMPAIGNS.items():
+            for i, quest in enumerate(line):
+                if quest in self.by_id and not quest.endswith("footfalls"):
+                    self.by_id[quest]["label"] = f"{NATION_NAMES[name]} quest {i + 1}"
         # Asked for every quest many times each time the window is filled, so looked up once.
         self.expansion_of = {}
-        self.needed_by = {}     # quest id -> the quests that require it
-        for quest in self.quests:
-            for need in quest.get("requires", []):
-                self.needed_by.setdefault(need, []).append(quest)
+        self.arrange()
         # A mission's numbers run up to the next one's: those of Rhapsodies have gaps.
         for name in SERIES:
             series = [q for q in self.quests if "mission" in q and series_of(q) == name]
@@ -411,6 +433,60 @@ class Guide:
         self.spawns = self.spawn_maps(json.loads((Path(folder) / "spawns.json").read_text(encoding="utf8")))
         self.search = Search(folder, self)
         self.licence, self.wiki = texts(Path(folder).parent / "bg-wiki")
+
+    def arrange(self):
+        """Puts the story in order for the nation chosen for Wings of the Goddess: its line takes the places of Bastok's."""
+        base, chosen = CAMPAIGNS[DEFAULT_CAMPAIGN], CAMPAIGNS[self.campaign]
+        swap = dict(zip(base, chosen))
+        for ident, (order, needs) in self.plain.items():
+            quest = self.by_id[ident]
+            quest["order"] = order
+            if "mission" in quest:
+                quest["requires"] = [swap.get(n, n) for n in needs]
+        for name, line in CAMPAIGNS.items():
+            for i, ident in enumerate(line):
+                if ident in self.by_id and i < len(self.also):
+                    self.by_id[ident]["requires"] = [*line[i - 1:i], *self.also[i]]
+        for ours, theirs in zip(base, chosen):
+            if ours in self.plain and theirs in self.plain:
+                self.by_id[theirs]["order"], self.by_id[ours]["order"] = self.plain[ours][0], self.plain[theirs][0]
+        self.quests.sort(key=lambda q: q["order"])
+        self.needed_by = {}     # quest id -> the quests that require it
+        for quest in self.quests:
+            for need in quest.get("requires", []):
+                self.needed_by.setdefault(need, []).append(quest)
+
+    def join(self, campaign):
+        if campaign in CAMPAIGNS and campaign != self.campaign:
+            self.campaign = campaign
+            self.arrange()
+
+    def campaign_of(self, progress):
+        """The nation whose line the player is furthest in, DEFAULT_CAMPAIGN when the game shows none."""
+        def done(name):
+            return sum(self.completed(self.by_id[q], progress) for q in CAMPAIGNS[name] if q in self.by_id)
+        return max([DEFAULT_CAMPAIGN, *CAMPAIGNS], key=done)
+
+    def stood_in(self, place, progress):
+        """Whether any nation's quest at this place in its line is completed."""
+        return any(line[place] in self.by_id and self.completed(self.by_id[line[place]], progress) for line in CAMPAIGNS.values())
+
+    def campaign_passed(self, quest, progress, known):
+        """passed() for a quest of a nation's line. After a change of nation the earlier quests of the new line are still to do,
+        as long as a mission to come waits for a later one: the game gives them one after the other."""
+        name, place = CAMPAIGN_QUEST[quest["id"]]
+        later = CAMPAIGNS[name][place + 1:place + 2]
+        if self.completed(quest, progress) or any(q["id"] in later and (self.active(q, progress.get("quests", {})) or self.passed(q, progress, known))
+                                                   for q in self.needed_by.get(quest["id"], ())):
+            return True
+        only = not any(self.completed(self.by_id[q], progress) for other, line in CAMPAIGNS.items() if other != name
+                       for q in line if q in self.by_id)
+        # A player who only ever had this nation: a mission that is past proves it.
+        if only and any("mission" in q and self.passed(q, progress, known) for q in self.needed_by.get(quest["id"], ())):
+            return True
+        # Only the chosen line can be passed over because no mission waits for it any more.
+        ahead = [(i, mission) for i, mission in self.gates if i >= place]
+        return name == self.campaign and bool(ahead) and all(self.stood_in(i, progress) or self.passed(mission, progress, known) for i, mission in ahead)
 
     def name(self, zone):
         return self.names.get(zone, f"Zone {zone}")
@@ -504,13 +580,14 @@ class Guide:
         or the nations' story is finished and this is a mission it was finished without.
         known: answers so far for this progress, by quest id. Without it the long chain of quests is walked over and over."""
         known = {} if known is None else known
+        if quest["id"] not in known and quest["id"] in CAMPAIGN_QUEST:
+            known[quest["id"]] = self.campaign_passed(quest, progress, known)
         if quest["id"] not in known:
             logs = progress.get("quests", {})
             # A mission becomes the current one before the quests it waits for are done, so only a quest proves those.
             def proves(q):
                 return "mission" not in q and self.active(q, logs) or self.passed(q, progress, known)
             known[quest["id"]] = (self.completed(quest, progress) or "mission" in quest and series_of(quest) in NATIONS and self.finished(progress)
-                                  or any(has_bit(logs, **other) for other in quest.get("instead", []))
                                   or any(proves(q) for q in self.needed_by.get(quest["id"], ())))
         return known[quest["id"]]
 
@@ -537,7 +614,8 @@ class Guide:
                 done = {q["id"] for q in story if self.completed(q, progress)}
                 required = self.required(story)
                 over = name == "original" and self.finished(progress)     # not every mission is needed for it
-                met = len(required) if over else len(done & required)
+                stood = {q for q in required if q in CAMPAIGN_QUEST and self.stood_in(CAMPAIGN_QUEST[q][1], progress)}
+                met = len(required) if over else len(done & required | stood)
                 out.append({"id": name, "name": title, "short": short, "on": self.expansion(quest) == name,
                             "done": len(done), "total": len(story), "required": len(required), "met": met,
                             "finished": over or 0 < met == len(required)})

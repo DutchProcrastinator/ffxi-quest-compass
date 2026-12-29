@@ -6,7 +6,6 @@
   "checked": false,
   "current": {"log": 136, "bit": 7},
   "completed": {"log": 200, "bit": 7},
-  "instead": [{"log": 200, "bit": 8}, {"log": 200, "bit": 9}],
   "finished": "You are now allied with Bastok. If you had no allegiance yet, you also received Sprinter's Shoes and the bronze ribbon of service.",
   "steps": [
     {"title": "Enlist with Adelbrecht", "note": "Bastok Markets [S], E-8, in the auction house",

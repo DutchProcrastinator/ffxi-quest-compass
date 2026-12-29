@@ -920,12 +920,27 @@ class GuideTest(unittest.TestCase):
     def test_passed(self):
         def now(*args):
             return self.guide.current({"quests": logs(*args)})["id"]
-        self.assertEqual(now(1, (), (9,)), VALOR)                       # Steamed Rams, another nation's first quest
+        self.assertEqual(now(1, (), (9,)), "the-fighting-fourth")       # Steamed Rams is another nation's first quest
         self.assertEqual(now(1, (12,), ()), VALOR)                      # under way, so the first one is behind us
         self.assertEqual(now(2, (), (7, 12, 13)), "light-in-the-darkness")      # mission 3 is current, but waits for quests
         self.assertEqual(now(3, (), (7, 12, 13)), "the-queen-of-the-dance")     # mission 3 is done, so they are not needed
         view = self.guide.view({"zone": 87}, {"quests": logs(2, (), (7, 12, 13))}, quest="cait-sith")
         self.assertEqual(view["needs"], ["Burden of Suspicion"])
+
+    def test_change_of_nation(self):
+        """Wings of the Goddess: the chosen nation's quests take the places of Bastok's, from its first one."""
+        done = {"quests": logs(3, (), (7, 12, 13))}
+        self.assertEqual(self.guide.campaign_of(done), "bastok")
+        self.assertEqual(self.guide.current(done)["id"], "the-queen-of-the-dance")
+        self.guide.join("sandoria")
+        self.assertEqual(self.guide.current(done, "wotg")["id"], "steamed-rams")
+        self.assertEqual(self.guide.by_id["cait-sith"]["requires"], ["back-to-the-beginning", "wrath-of-the-griffon"])
+        sandy = {"quests": logs(3, (), (7, 12, 13, 9, 15, 16))}
+        self.assertEqual(self.guide.campaign_of({"quests": logs(3, (), (9, 15))}), "sandoria")
+        self.assertEqual(self.guide.current(sandy, "wotg")["id"], "boy-and-the-beast")
+        self.guide.join("bastok")
+        self.assertEqual(self.guide.by_id["cait-sith"]["requires"], ["back-to-the-beginning", "burden-of-suspicion"])
+        self.assertEqual(self.guide.current(done)["id"], "the-queen-of-the-dance")
 
     def test_mission_steps(self):
         knight = self.guide.by_id["daughter-of-a-knight"]

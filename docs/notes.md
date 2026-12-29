@@ -156,7 +156,7 @@ Written 2026-12-27.
 ## Making a quest file
 Follow `docs/adding-quests.md`; it also says how to start another agent for it.
 
-Copy `quests/better-part-of-valor.json`, or `quests/cait-sith.json` for a mission. `order` is the place in the story, `requires` what comes first, `instead` other quests that make it unnecessary. A step can have `places` (any of these) or `from` (a target in another zone). In `places.json` a spot has `at` (map pixels) or `world` (game position, with `map` for a zone with more maps). Quest log bits: `log` is the packet type in Windower's `quest_mission_log`, `bit` the quest's number.
+Copy `quests/better-part-of-valor.json`, or `quests/cait-sith.json` for a mission. `order` is the place in the story, `requires` what comes first. A step can have `places` (any of these) or `from` (a target in another zone). In `places.json` a spot has `at` (map pixels) or `world` (game position, with `map` for a zone with more maps). Quest log bits: `log` is the packet type in Windower's `quest_mission_log`, `bit` the quest's number.
 
 ## The bottom bar
 `stats` in `questcompass/guide.py`, `drawBar` in `ui/app.js`: jobs and bag in the bar, gil, EXP and story progress in `#profilestats` on the Character page. The four character pages share the sidebar's person icon and the tabs `#tabs`, which `openPage` moves under the page's header. The add-on sends `gil` and `bag` (used, size) every 10 seconds and `exp` (have, needed for the next level) from incoming packet 0x061: main job at byte 13, EXP at 17, needed at 19 (counted from 1). Not checked in the game, nor that the game sends it again after every EXP gain. `exp` is left out while its job is not the main job.

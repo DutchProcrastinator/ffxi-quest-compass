@@ -15,7 +15,7 @@ from typing import NamedTuple
 from . import banners, currencies, demo, items, profile, setup, upgrades
 from .gamemaps import ADDON_DATA, SUPERWARP, GameMaps, OfflineMaps, SavedMaps
 from .collect import DEFAULT
-from .guide import EXPANSIONS, Guide, last_seen, set_game_clock
+from .guide import CAMPAIGN_QUEST, CAMPAIGNS, EXPANSIONS, Guide, last_seen, set_game_clock
 from .travel import CLAIM, WARP
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -155,12 +155,21 @@ class Controller:
     def settings(self):
         """What the settings page shows."""
         return {"wording": "wiki" if self.state.get("wording") == "wiki" else "own",
+                "campaign": self.guide.campaign,
                 "saveMaps": self.state.get("save_maps", True) is not False, "notify": self.state.get("notify", True) is not False,
                 "dangers": self.state.get("dangers", True) is not False}
 
     def change_settings(self, change):
         if change.get("wording") in ("own", "wiki"):
             self.state["wording"] = change["wording"]
+        if change.get("campaign") in CAMPAIGNS:
+            memory = self.memory()
+            memory["campaign"] = change["campaign"]
+            for key in ("quest", "running"):        # a quest of the line left behind is not followed any more
+                if memory.get(key) in CAMPAIGN_QUEST:
+                    memory.pop(key)
+            self.running = self.finished = self.destination = None
+            self.guide.join(change["campaign"])
         if "dangers" in change:
             self.state["dangers"] = bool(change["dangers"])
         if "notify" in change:
@@ -461,6 +470,7 @@ class Controller:
             position = {"zone": 0}
         if self.destination and not self.guide.to_claim(self.destination, progress, memory.get("marks", {})):
             self.destination, self.option, self.number = None, None, None      # claimed: back to the quest
+        self.guide.join(memory.get("campaign") or self.guide.campaign_of(progress))
         marks, choice = memory.get("marks", {}), self.tour()
         missing = self.plan_tour(position, progress, marks) if choice["on"] or self.page == "tour" else []
         stop = self.guide.tour_stop(self.tour_plan) if choice["on"] else None
