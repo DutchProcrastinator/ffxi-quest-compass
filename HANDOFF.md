@@ -7,6 +7,7 @@ Written 2026-12-29. How things work and what was found out: `docs/notes.md` (loo
 **Done:** `tools/check_quest.py` and `docs/adding-quests.md` know the three series (`5bc6f8e`, pushed; 145 tests passed, checker had no ERROR).
 
 **Written on the container, not collected yet:** all 42 add-on missions (`end: 42 of 42 written` in `/root/quest-compass-agy/queue.log`). After them the unit `qc-agy-chain` (`tools/chain.py` there) writes the 27 quests Abyssea's completion needs (orders 5000 to 5026, `tools/run_abyssea.py`, log `abyssea.log`), started 01:41 on 2026-12-29. It tries again every 30 minutes after a Gemini quota stop; `journalctl -u qc-agy-chain` says `run_abyssea.py complete` when done. The owner asked to collect the data after waking up.
+- Queued after Abyssea in the same unit (owner's order): the 46 Voracious Resurgence missions (`tvr.log`), then the other 943 stubs (`rest.log`: nation and Aht Urhgan missions, then quests; `tools/run_more.py`). `tools/check_quest.py` and `docs/adding-quests.md` don't cover these series yet: extend them before merging, and collect in batches. The `server/` checkout there now has all of `scripts/missions`, `quests` and `zones`.
 - Its `repo/` is at `5bc6f8e`, so merge onto the current `main` with care.
 - Abyssea: collect the same way (the 27 `jobs/<id>/`). Keep spots in Abyssea zones although no teleporter or zone line leads there yet. Then update `TASKS.md` step 30.
 
