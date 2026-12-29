@@ -1,8 +1,13 @@
 {
  "page": "The Voracious Resurgence Mission 3-1",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-29",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Halver in Chateau d'Oraguille (Northern San d'Oria, HP #2) for a cutscene.\n• Speak to Rahal in the Royal Knight's quarters to the west for a cutscene.\n• Head to Davoi.\n • Proto-Waypoint would be the fastest way to get there.\n • Survival Guide (Norvallen/Davoi) is also a fast option if you don't have the Proto-Waypoint\n• Speak with Quemaricond at either (G-7) or (H-7) for a cutscene. He walks back and forth on the path.\n• Head to Monastic Cavern from the (H-11) entrance in Davoi.\n• Touch the Ritual Site at the border of (H-10)/(H-9) inside the Monastic Cavern to begin a confrontation with an Orcish Bewitcher (BLM/DRK).\n • Has about 30k HP.\n • Uses Manafont as early as 90% HP.\n • You will automatically receive the Orcish battle plan upon defeating the NM.\n• Return to Quemaricond for a cutscene to receive Quemaricond's report.\n • Escape then re-enter Davoi is the fastest path.\n• Speak with Rahal for the final cutscene and your reward."
+  "• Speak to Halver in Chateau d'Oraguille (Northern San d'Oria, HP #2) for a cutscene.",
+  "• Speak to Rahal in the Royal Knight's quarters to the west for a cutscene.",
+  "• Head to Davoi.\n • Proto-Waypoint would be the fastest way to get there.\n • Survival Guide (Norvallen/Davoi) is also a fast option if you don't have the Proto-Waypoint\n• Speak with Quemaricond at either (G-7) or (H-7) for a cutscene. He walks back and forth on the path.",
+  "• Head to Monastic Cavern from the (H-11) entrance in Davoi.\n• Touch the Ritual Site at the border of (H-10)/(H-9) inside the Monastic Cavern to begin a confrontation with an Orcish Bewitcher (BLM/DRK).\n • Has about 30k HP.\n • Uses Manafont as early as 90% HP.\n • You will automatically receive the Orcish battle plan upon defeating the NM.",
+  "• Return to Quemaricond for a cutscene to receive Quemaricond's report.\n • Escape then re-enter Davoi is the fastest path.",
+  "• Speak with Rahal for the final cutscene and your reward."
  ]
 }

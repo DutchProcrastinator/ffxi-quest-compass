@@ -3,9 +3,8 @@
   "label": "Voracious Resurgence 10-3",
   "page": "The Voracious Resurgence Mission 10-3",
   "order": 8339,
-  "about": "The Voracious Resurgence mission.",
+  "about": "Gather a tribute of worm meat in Gustav Tunnel and bring it to Hedrov in Gusgen Mines.",
   "checked": false,
-  "stub": true,
   "mission": 39,
   "current": {
     "log": 65534,
@@ -15,16 +14,34 @@
   "finished": "Next is Kipdrix the Faithful.",
   "steps": [
     {
-      "title": "Go to Gustav Tunnel",
-      "note": "BG Wiki says what to do.",
+      "title": "Get 6 Fat Worm Meat",
+      "note": "Gustav Tunnel, J-6 (Map 2), Boulder Eaters",
+      "done": [],
+      "head": "Get 6 Fat Worm Meat in Gustav Tunnel",
+      "text": "Fight Boulder Eaters (level 100 to 102) around J-6 on Map 2 of Gustav Tunnel until you have 6 Fat Worm Meat. Unity Warp 128 puts you on Map 2. Fat Worm Meat is Exclusive, so you cannot buy it, and Treasure Hunter helps with the drop rate. Boulder Eaters do not aggro or link, and they stop casting earth spells when you stay in melee range.",
+      "zone": 212
+    },
+    {
+      "title": "Talk to Hedrov",
+      "note": "Gusgen Mines, H-7 (Map 4), cutscene",
+      "done": [],
+      "head": "Talk to Hedrov in Gusgen Mines",
+      "text": "Go to Map 4 of Gusgen Mines and talk to Hedrov at H-7, behind a shed in the middle of the room, for a cutscene. From the Survival Guide on Map 1, take exit A, then keep left and go down tunnel G to reach Map 4. You can also take tunnel B, then tunnel E, and go west to drop down hole H on Map 3 right next to Hedrov.",
+      "zone": 196,
+      "spot": "hedrov"
+    },
+    {
+      "title": "Trade 6 Fat Worm Meat to Hedrov",
+      "note": "Gusgen Mines, H-7 (Map 4), 20,000 gil and key item",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Gustav Tunnel",
-      "text": "",
-      "zone": 212
+      "head": "Trade 6 Fat Worm Meat to Hedrov",
+      "text": "Trade the 6 Fat Worm Meat to Hedrov at H-7 on Map 4 of Gusgen Mines for a cutscene. You receive 20,000 gil and the key item Sheet of Destiny Destroyer tunes.",
+      "zone": 196,
+      "spot": "hedrov"
     }
   ]
 }

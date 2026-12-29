@@ -8,7 +8,7 @@ Instructions for any agent. Do one quest at a time, in this order. Read `AGENTS.
 1. **LandSandBoat**, a server emulator: all numbers. `SERVER` below is your checkout, outside this repository:
    ```
    git clone --depth 1 --filter=blob:none --sparse https://github.com/LandSandBoat/server.git SERVER
-   git -C SERVER sparse-checkout set data/enums data/zones scripts/enum scripts/globals scripts/quests/crystalWar scripts/missions/wotg scripts/missions/rov scripts/missions/soa scripts/quests/adoulin scripts/missions/acp scripts/missions/amk scripts/missions/asa
+   git -C SERVER sparse-checkout set data/enums data/zones scripts/enum scripts/globals scripts/quests/crystalWar scripts/missions/wotg scripts/missions/rov scripts/missions/soa scripts/quests/adoulin scripts/missions/acp scripts/missions/amk scripts/missions/asa scripts/missions/sandoria scripts/missions/bastok scripts/missions/windurst scripts/missions/tvr
    ```
 2. **BG Wiki**, the local copy: what the player does and what to look out for. `python3 tools/search_wiki.py --page "Quest Name"`. Also open the pages of the people, monsters and items in it. Don't fetch wikis from the web. If the tool can't find its files, **stop and say so**: a quest made without the wiki lacks half its content. The agent's own sandbox may be hiding `~/.local/share/bg-wiki`, see "Starting an agent".
 
@@ -84,6 +84,12 @@ Scripts are in `scripts/missions/acp/`, `amk/` and `asa/`; `helpers.lua` there h
 - `current` is `{"log": 65535, "series": "acp"}` (or `amk`, `asa`) and there is no `completed` field.
 - A script with no events (a "TODO") leaves the wiki as the only source: a step without a known event has `"done": []`.
 - The last step's test stays `[{"completed": true}]`.
+
+### Nation missions, The Voracious Resurgence and Abyssea
+Start from the stub and keep its `name`, `label`, `page`, `order`, `requires`, `current`, `completed` and `mission`.
+- Nation mission: scripts in `scripts/missions/sandoria/`, `bastok/`, `windurst/`. `current` is `{"log": 65535, "series": "bastok"}`, `completed` `{"log": 208, "bit": N}` with N the mission, plus 64 for Bastok and 128 for Windurst.
+- The Voracious Resurgence: `scripts/missions/tvr/`. `current` is `{"log": 65534, "series": "tvr"}` and there is no `completed` field.
+- Abyssea quest: `current` is `{"log": 224, "bit": N}`, `completed` `{"log": 232, "bit": N}`. There are hardly any scripts, and no teleporter or zone line leads into the zones: still add the spots.
 
 ### Choosing events
 - Take the event that moves the script on (`setVar`, `setMissionStatus`, `quest:begin`), not the one that only repeats a hint.

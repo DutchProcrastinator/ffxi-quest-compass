@@ -130,7 +130,35 @@ Stream Amoeban, Sanguinet, Resistance Credits, Silver Owl (A), Pinch of moist Da
 Forbidden Key, Yoran-Oran (A), Rockhopper, Phial of counteragent, Jupiter's Ring, Fluorite Ring, Curilla (A), Vial of lambent
 potion, Lugarhoo, Lugarhoo's eyeball, Filthy Gnole Claw, Luison, Scarlet abyssite of furtherance, Garnev, Malachite, Elite
 Beret, Maahes, Ayame, Repair Trunk, Rainbow pearl, Chipped wind cluster, Piece of dried ebony lumber, Lambent Scale, Farfadet,
-Coeurl Mantle, Vat of martello fuel, Empty fuel vat, Gasponia stamen, Cura II""".replace("\n", " ").split(", ")
+Coeurl Mantle, Vat of martello fuel, Empty fuel vat, Gasponia stamen, Cura II, Boulder Eater, Fat Worm Meat, Hedrov, Sheet of
+Destiny Destroyer tunes, Rahal, Trion's directive, Ostalie, Ember-encrusted orichalcum, Elite Royal Collar, Gumbah, Drangord,
+Drake Fang, Do'Bho Venomtail, Old Quadav, Brass Quadav, Copper Quadav, Naji's Loop, Chalvatot, Solidago flower, Naji, Domenic,
+Iapetus, Seafood Gratin, Missive to Altennia, Altennia, Curilla, Twinned Shield, Mighty Strikes, Invincible, Survival Guide,
+Reikuu, Nii Aquu, Gessho, Tengu Shawl, Tengu War Fan, Quemaricond, Orcish battle plan, Quemaricond's report, Manafont, Shami,
+Elijah, Valaineral R Davilles, Voucheramme, Hinrich, Dallus-Mallus, Noillurie, Hi-Elixir, Chac-chacs, Loughnashade, Duban,
+Despairing psyche, Ghatsad, Gift for Megomak, Cast metal plate, Halvung Staging Point, Gloom Phantom, Magh Bihu, Dazbog, Pure
+white ampoule, Tarnotik, Snow Lily, Twinkbrix, Koru-Moru, Spectral Crimson, Spect. Goldenrod, Luminicloth, Sibyl Scarf, Fomor
+Bard, Fomor Paladin, Fomor Red Mage, Haunt, Srei Ap, Revenant, Utukku, Wekufe, Qaitu, Sassa-Kotassa, Sheelala, Habida-Jubida,
+Pellio, Red Grass Cloth, Yagudo Drink, Dream Flower Petal, Alraune, White Rolanberry, Ripe White Rolanberry, Rolanberry 854,
+Rolanberry, Guardian Crawler, Drone Crawler, Matron Crawler, Queen Crawler, Awd Goggie, Maat, Muckvix, Miladi-Nildi, Beastmen's
+Seal, Mumor, Cloth-lined basket, Map to the woman's home, Maat's pillow, Acidic Humus, Alkaline Humus, Watermelon, Mandragora
+Warden, Scamplix, Gancanagh, Pachypodium, Plat. Mog. Belt, Naja Salaheem, Lock of golden hair, Ziamet Khud, Ziamet Peti, Ziamet
+Bazubands, Ziamet Salvars, Ziamet Nails, Incantrix, Aspirant's canteen, Tokkosho, Cornelia's Belt, Suffering psyche, Anguished
+psyche, Rancorous psyche, Determined psyche, Raebrimm's memento, Doll Gizmo, Manipulator, Talos, Maat's Mix, Twinned Blade,
+Brash Gramk-Droog, Velkk Defiler, Velkk Inquisitor, Liber Daemonium, Oshasha's Treatise, Romaa Mihgo, Dancing Wolf,
+Agado-Pugado, Rahi Fohlatti, Loadstone, Altepa Gate, Spelunking Sabotender, Sand Tarantula, Mnejing's receiver, Uran-Mafran,
+Remnants Permit, A Stygian Pact, Engraved Tablet, Carmine Swallows' map, Hi-Elixir Tank, Glowing Hearth, Oscarnot, Zemerine,
+Gama-Shama, Esthete's Masque, Esthete's Coat, Esthete's Hose, Kupon AW-WK, Mog Kupon AW-WK, Hoptoad, Eastern Ginger, Fly Lure,
+Lufaise Fly, Reaper, Gavoroi, Chocobucks, Tosuka-Porika, Kohlo-Lakolo, Piece of evidence, Sublime lucky egg, Oden, Tateeya, No
+Strings Attached, Thunder Hammer, Brygid, Ruenda, Nbu Latteh, Azima, Bronze Harness, Scale Cuisses, Scale Greaves, Witch Hat,
+Marduk's Jubbah, Marduk's Dastanas, Marduk's Shalwar, Sorcerer's Sabots, Omelette Sandwich, Magicked doll, Per. Lucky Egg,
+Stygian Ash, Bronze-hued tag, Silver Knife membership card, Abda-Lurabda, Apkallu Guide, Olduum Ring, Aeropearl, Dkhaaya,
+Man-made solution, Repaired aeropearl, Lamian Fang Key, Apkallu Scepter, Hamsi, Wahnid, Skeleton Key, Chainspell, Vial of
+Chaos's blood, Jabbos, Oggbi, Rep. Plat. Medal, Silver Knife, Voracious Psyche, Star-crested summons, Strange doll, Malduc,
+Rashid, Cleades, Argus, Blue acidity tester, Red acidity tester, Fetich Head, Fetich Torso, Fetich Arms, Fetich Legs, Amber
+Quadav, Greater Quadav, Onyx Quadav, Veteran Quadav, Zi'Ghi Boneeater, Ayame, Naji, Faded Crystal, C. L. report, Karst, Letter
+to the consuls, Baraka, Helaku, Warchief Vatgit, Melek, Dark key, Black Dragon, Seeker, Kindred crest, Kindred report,
+Adventurer's Certificate, Makarim, Lucius, Zeruhn report, Alois, Lizard Egg""".replace("\n", " ").split(", ")
 
 
 # Where the page has another name.
@@ -141,7 +169,7 @@ PAGES = {"Cait Sith": "Cait Sith (Character)", "Wandering Saplings": "Wandering 
          "Copper A.M.A.N. Voucher": "Copper A.M.A.N. voucher", "Numbing Blossom": "Numbing blossom",
          "Chapuli horn": "Chapuli Horn (Key Item)", "Watercrafting": '"Watercrafting"',
          "Secrets of Runic Enhancement": '"Secrets of Runic Enhancement"', "Pulverizing": '"Pulverizing"',
-         "Delectable Orobon Steak": "D. Oro. Steak", "Climbing": '"Climbing"', "Garnev": "Garnev (A)"}
+         "Delectable Orobon Steak": "D. Oro. Steak", "Climbing": '"Climbing"', "Argus": "Argus (NPC)"}
 
 
 def url(name):

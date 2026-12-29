@@ -3,9 +3,8 @@
   "label": "Bastok 2-1",
   "page": "Bastok Mission 2-1",
   "order": 9103,
-  "about": "Bastok mission.",
+  "about": "Investigate a crag's crystal-draining structure for Cid.",
   "checked": false,
-  "stub": true,
   "mission": 3,
   "current": {
     "log": 65535,
@@ -15,21 +14,74 @@
     "fetichism"
   ],
   "finished": "Next is Wading Beasts.",
-  "steps": [
-    {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
-    }
-  ],
   "completed": {
     "log": 208,
     "bit": 67
-  }
+  },
+  "steps": [
+    {
+      "title": "Accept the mission from a Bastok Gate Guard",
+      "note": "Rashid (H-10), Cleades (D-11), Argus (L-7), or Malduc (J-8).",
+      "done": [
+        {"active": true}
+      ],
+      "places": [
+        [234, "rashid"],
+        [235, "cleades"],
+        [236, "argus"],
+        [237, "malduc"]
+      ],
+      "head": "Accept The Crystal Line from a Bastok Gate Guard",
+      "text": "If the mission is not offered yet, trade crystals (about 3) to a Conquest NPC to raise your Rank bar. Then talk to any Bastok Gate Guard: Rashid in Bastok Mines (H-10), Cleades in Bastok Markets (D-11), Argus in Port Bastok (L-7), or Malduc in Metalworks (J-8)."
+    },
+    {
+      "title": "Talk to Cid",
+      "note": "Metalworks, H-8. Gives a crystal.",
+      "done": [
+        {"event": "237:505"}
+      ],
+      "zone": 237,
+      "spot": "cid",
+      "head": "Talk to Cid in Metalworks",
+      "text": "Talk to Cid at H-8 in Metalworks. He gives you a synthesis crystal to use at a crag, so leave a free inventory slot. On retail this talk is optional and you can go straight for a Faded Crystal."
+    },
+    {
+      "title": "Get a Faded Crystal",
+      "note": "Telepoint at Crag of Dem (I-6), Holla (K-8), or Mea (I-6), or Auction House.",
+      "done": [
+        {"item": 613},
+        {"event": "237:506"}
+      ],
+      "places": [
+        [108, "telepoint"],
+        [102, "telepoint"],
+        [117, "telepoint"]
+      ],
+      "head": "Get a Faded Crystal",
+      "text": "Trade any synthesis crystal to the Telepoint at the Crag of Dem in Konschtat Highlands (I-6, north platform), Crag of Holla in La Theine Plateau (K-8), or Crag of Mea in Tahrongi Canyon (I-6) to receive a Faded Crystal. You can also buy one from the Auction House (Others, Misc. 1) or a Bazaar."
+    },
+    {
+      "title": "Trade the Faded Crystal to Cid",
+      "note": "Metalworks, H-8. Gives C. L. report.",
+      "done": [
+        {"event": "237:506"},
+        {"key_item": 12}
+      ],
+      "zone": 237,
+      "spot": "cid",
+      "head": "Trade the Faded Crystal to Cid",
+      "text": "Return to Cid at H-8 in Metalworks and trade him the Faded Crystal. You receive the key item C. L. report. Optionally, you can talk to Naji at J-8 afterwards for extra dialogue."
+    },
+    {
+      "title": "Talk to Ayame",
+      "note": "Metalworks, K-7. Finishes the mission.",
+      "done": [
+        {"completed": true}
+      ],
+      "zone": 237,
+      "spot": "ayame",
+      "head": "Talk to Ayame in Metalworks",
+      "text": "Talk to Ayame in the Cannonry at K-7 in Metalworks to finish the mission. You may need to speak to her several times to get the mission dialogue."
+    }
+  ]
 }

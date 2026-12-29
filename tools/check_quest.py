@@ -2,7 +2,7 @@
 """Check the numbers in quest files against a LandSandBoat checkout (GPL-3.0), to catch wrong and made-up ones.
 
   git clone --depth 1 --filter=blob:none --sparse https://github.com/LandSandBoat/server.git FOLDER
-  git -C FOLDER sparse-checkout set data/enums data/zones scripts/enum scripts/globals scripts/quests/crystalWar scripts/missions/wotg scripts/missions/rov scripts/missions/rotz scripts/missions/cop scripts/missions/soa scripts/quests/adoulin scripts/missions/acp scripts/missions/amk scripts/missions/asa
+  git -C FOLDER sparse-checkout set data/enums data/zones scripts/enum scripts/globals scripts/quests/crystalWar scripts/missions/wotg scripts/missions/rov scripts/missions/rotz scripts/missions/cop scripts/missions/soa scripts/quests/adoulin scripts/missions/acp scripts/missions/amk scripts/missions/asa scripts/missions/sandoria scripts/missions/bastok scripts/missions/windurst scripts/missions/tvr
   python3 -B tools/check_quest.py FOLDER [quest id ...]        without a quest id: every quest
 
 Stubs (tools/import_wiki.py) are skipped: their numbers come from the emulator.
@@ -30,10 +30,13 @@ NEAR, NEAR_EXIT = 8, 15         # yalms a spot may be from a person or thing (so
 LEAVE = (10000, 32001)          # events that end an instance or a battlefield
 # Missions the server names unlike the wiki and the game.
 SERVER_NAMES = {"MELVIEN_DE_MALECROIX": "Melvien de Malecroix (Mission)", "PREDATOR_AND_PREY": "Predators and Prey",
-                "THE_LIGHT_OF_DAWN_COMES": "The Light of Dawn Comes from the East"}
+                "THE_LIGHT_OF_DAWN_COMES": "The Light of Dawn Comes from the East",
+                "DAZBOGS_101": "101 Dazbogs", "GEOLOGICAL_SURVEY": "A Geological Survey", "OSHASHAS_VIOLATION": "Oshasha Violation"}
 STEP_KEYS = {"title", "note", "done", "zone", "spot", "places", "from", "head", "text", "after", "wait", "any_order"}
-SERIES = ("WOTG", "ROV", "SOA", "ZILART", "COP", "ACP", "AMK", "ASA")         # the server's names of the mission series
-NAMED = ("soa", "zilart", "cop", "acp", "amk", "asa")      # series a mission's "current" names
+SERIES = ("WOTG", "ROV", "SOA", "ZILART", "COP", "ACP", "AMK", "ASA",
+          "SANDORIA", "BASTOK", "WINDURST", "TVR")         # the server's names of the mission series
+NATIONS = ("sandoria", "bastok", "windurst")      # as in the log of finished missions
+NAMED = ("soa", "zilart", "cop", "acp", "amk", "asa", "tvr", *NATIONS)      # series a mission's "current" names
 HELPERS = ("cop", "amk", "asa")                             # their scripts share a helpers.lua
 QUEST_LOGS = {136: 200, 224: 232, 240: 248}       # Crystal War, Abyssea and Adoulin quests: log of the current ones, log of the finished ones
 TESTS = {"active", "completed", "key_item", "not_key_item", "item", "not_item", "event"}
@@ -56,7 +59,8 @@ class Server:
         self.scripts = {}
         for place in ("scripts/quests/crystalWar", "scripts/missions/wotg", "scripts/missions/rov", "scripts/missions/soa",
                       "scripts/quests/adoulin", "scripts/missions/rotz", "scripts/missions/cop", "scripts/missions/acp",
-                      "scripts/missions/amk", "scripts/missions/asa"):
+                      "scripts/missions/amk", "scripts/missions/asa",
+                      "scripts/missions/sandoria", "scripts/missions/bastok", "scripts/missions/windurst", "scripts/missions/tvr"):
             for path in sorted((self.folder / place).glob("*.lua")):
                 text = re.sub(r"--.*", "", path.read_text(encoding="utf8"))
                 if made := re.search(r"(Quest|Mission):new\([^,]+,\s*xi\.(?:quest|mission)\.id\.\w+\.(\w+)\)", text):
@@ -196,6 +200,8 @@ class Check:
             series = quest["current"]["series"].upper() if quest["current"].get("series") in NAMED else "ROV" if log == 65535 else "WOTG"
             table = self.server.missions[series]
             right = {**{name.upper(): ({"log": 65535, "series": name}, None) for name in NAMED},
+                     **{name.upper(): ({"log": 65535, "series": name}, {"log": 208, "bit": i * 64 + number}) for i, name in enumerate(NATIONS)},
+                     "TVR": ({"log": 65534, "series": "tvr"}, None),
                      "ROV": ({"log": 65535}, None),
                      "WOTG": ({"log": 128}, {"log": 216, "bit": 64 + number})}[series]
         else:
@@ -213,6 +219,10 @@ class Check:
         if quest["name"] != SERVER_NAMES.get(name) and single(re.sub("_I+$", "", name or "")) != single(re.sub("_I+$", "", key(quest["name"]))):
             self.error(f"number {number} is {name} on the server, not {key(quest['name'])}")
         file, script = self.server.scripts.get(("Mission" if is_mission else "Quest", name), (None, ""))
+        # A nation mission done in the other two nations has a script per part.
+        for (kind, other), (_, part) in self.server.scripts.items():
+            if kind == "Mission" and script and re.fullmatch(f"{name}_(SANDORIA|BASTOK|WINDURST)2?", other):
+                script += part
         if not script:
             self.look("the server has no script for it: no event could be checked")
         if script and "[xi.zone." not in script:     # a script not written yet proves nothing either way

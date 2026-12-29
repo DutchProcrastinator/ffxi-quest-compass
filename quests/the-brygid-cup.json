@@ -3,9 +3,8 @@
   "label": "Voracious Resurgence 1-3",
   "page": "The Voracious Resurgence Mission 1-3",
   "order": 8302,
-  "about": "The Voracious Resurgence mission.",
+  "about": "Enter Brygid's fashion contest in Bastok to find a disguise.",
   "checked": false,
-  "stub": true,
   "mission": 2,
   "current": {
     "log": 65534,
@@ -15,17 +14,44 @@
   "finished": "Next is The Destiny Destroyers.",
   "steps": [
     {
-      "title": "Go to Gumbah",
+      "title": "Talk to Gumbah",
       "note": "Gumbah, J-7.",
+      "done": [],
+      "head": "Talk to Gumbah in Bastok Mines",
+      "text": "Talk to Gumbah at J-7 in Bastok Mines. From Home Point #3, go up the stairs on the right, turn left, cross the bridge on the right, and go through the door on the right into the back room.",
+      "zone": 234,
+      "spot": "gumbah"
+    },
+    {
+      "title": "Talk to Brygid twice",
+      "note": "Brygid, K-9. Choose an NPC outfit.",
+      "done": [],
+      "head": "Talk to Brygid twice in Bastok Markets",
+      "text": "Talk to Brygid at K-9 in Bastok Markets twice to enter her fashion contest. Choose one of the five NPCs to copy, matching their head, body, hands, legs, and feet while ignoring weapons. Nbu Latteh is the easiest and cheapest: Bronze Harness, Scale Cuisses, and Scale Greaves with no head or hand gear, all sold at Brunhilde Armorer (E-10) or for Sparks. Dress as Azima once did to win first prize and 2,000 gil more: Witch Hat, Marduk's Jubbah, Dastanas and Shalwar, and Sorcerer's Sabots.",
+      "zone": 235,
+      "spot": "brygid"
+    },
+    {
+      "title": "Talk to Ruenda in costume",
+      "note": "Ruenda, E-7. Long cutscene.",
+      "done": [],
+      "head": "Wear your costume and talk to Ruenda",
+      "text": "Put on the outfit for the NPC you chose, with lockstyle off or set to match it. Go outside The Steaming Sheep at E-7 in Port Bastok and talk to Ruenda. Expect a long cutscene.",
+      "zone": 236,
+      "spot": "ruenda"
+    },
+    {
+      "title": "Return to Brygid",
+      "note": "Brygid, K-9. 20,000-22,000 Gil.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Gumbah",
-      "text": "",
-      "zone": 234,
-      "spot": "gumbah"
+      "head": "Talk to Brygid for your reward",
+      "text": "Return to Brygid at K-9 in Bastok Markets and talk to her to finish the mission and receive 20,000 to 22,000 Gil.",
+      "zone": 235,
+      "spot": "brygid"
     }
   ]
 }

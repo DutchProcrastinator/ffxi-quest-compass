@@ -3,9 +3,8 @@
   "label": "Voracious Resurgence 9-1",
   "page": "The Voracious Resurgence Mission 9-1",
   "order": 8333,
-  "about": "The Voracious Resurgence mission.",
+  "about": "Search Marjami Ravine for a missing tome for the Celennia Memorial Library.",
   "checked": false,
-  "stub": true,
   "mission": 33,
   "current": {
     "log": 65534,
@@ -15,15 +14,45 @@
   "finished": "Next is Phantasmic Heroes.",
   "steps": [
     {
-      "title": "Go to Celennia Memorial Library",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Andreine",
+      "note": "Celennia Memorial Library, F-10. Starts the mission.",
+      "done": [],
+      "head": "Talk to Andreine",
+      "text": "You need to have completed Seekers of Adoulin to start this questline. Go to Celennia Memorial Library and talk to Andreine at F-10, the receptionist on the left as you enter, for a cutscene.",
+      "zone": 284
+    },
+    {
+      "title": "Defeat the Velkk",
+      "note": "Marjami Ravine, I-10. Fight three Velkk.",
+      "done": [],
+      "head": "Examine the Bibliomaniac's Lair",
+      "text": "From Waypoint #2 in Marjami Ravine, head southeast to a small watch tower and enter the tunnel northeast at J-9/J-10. Continue to I-10, enter the cave to the left of the tent and reive, and climb up the vine. Examine the Bibliomaniac's Lair on the flat rock in front of the Seat of Gramk-Droog to start the fight at once, clearing aggro from nearby Velkk. Defeat Brash Gramk-Droog (WAR), Velkk Defiler (DRK), and Velkk Inquisitor (RDM); all three can be slept and silenced.",
+      "zone": 266,
+      "spot": "bibliomaniacs-lair"
+    },
+    {
+      "title": "Examine the Bibliomaniac's Lair again",
+      "note": "Marjami Ravine, I-10. Get Liber Daemonium.",
+      "done": [
+        {
+          "key_item": 3302
+        }
+      ],
+      "head": "Examine the Bibliomaniac's Lair again",
+      "text": "After winning the fight, examine the Bibliomaniac's Lair at I-10 again for a cutscene. You receive the key item Liber Daemonium.",
+      "zone": 266,
+      "spot": "bibliomaniacs-lair"
+    },
+    {
+      "title": "Return to Andreine",
+      "note": "Celennia Memorial Library, F-10. 20,000 gil.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Celennia Memorial Library",
-      "text": "",
+      "head": "Return to Andreine",
+      "text": "Go back to Celennia Memorial Library and talk to Andreine at F-10 for the final cutscene and 20,000 gil.",
       "zone": 284
     }
   ]

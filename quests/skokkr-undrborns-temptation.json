@@ -3,9 +3,8 @@
   "label": "Voracious Resurgence 9-3",
   "page": "The Voracious Resurgence Mission 9-3",
   "order": 8335,
-  "about": "The Voracious Resurgence mission.",
+  "about": "Visit the Silver Knife to ask around about Skokkr Undrborn.",
   "checked": false,
-  "stub": true,
   "mission": 35,
   "current": {
     "log": 65534,
@@ -15,15 +14,83 @@
   "finished": "Next is The Prime Weapons.",
   "steps": [
     {
-      "title": "Go to Glowing Hearth",
-      "note": "Glowing Hearth, H-6.",
+      "title": "Talk to Glowing Hearth",
+      "note": "Eastern Adoulin, H-6. Enter the Silver Knife.",
+      "done": [],
+      "head": "Talk to Glowing Hearth in Eastern Adoulin",
+      "text": "Go to Glowing Hearth at H-6, near Home Point #1, and talk to it. A cutscene plays and moves you inside the Silver Knife.",
+      "zone": 257,
+      "spot": "glowing-hearth"
+    },
+    {
+      "title": "Talk to Oscarnot",
+      "note": "Silver Knife. Cutscene.",
+      "done": [],
+      "head": "Talk to Oscarnot in the Silver Knife",
+      "text": "Speak with Oscarnot inside the Silver Knife for a cutscene. If bidding for the Auria Collection closes, talk to Zemerine before you go to Gama-Shama.",
+      "zone": 283
+    },
+    {
+      "title": "Talk to Gama-Shama",
+      "note": "Silver Knife. Learn about the attire.",
+      "done": [],
+      "head": "Talk to Gama-Shama in the Silver Knife",
+      "text": "Speak with Gama-Shama inside the Silver Knife. He mentions how hard it was to get his Esthete's Masque and tells you that he got his attire from Runje Desaali.",
+      "zone": 283
+    },
+    {
+      "title": "Talk to Runje Desaali",
+      "note": "Eastern Adoulin, J-10. Ask about the mask.",
+      "done": [],
+      "head": "Talk to Runje Desaali in Eastern Adoulin",
+      "text": "Go to Runje Desaali at J-10 (fastest from the Castle Adoulin gates Waypoint) and talk to her until she shows you the Esthete's Masque and hints at wanting equipment in high demand. Make sure you see this dialogue before trading anything, or you will lose the item and need another.",
+      "zone": 257,
+      "spot": "runje-desaali"
+    },
+    {
+      "title": "Trade Wildskeeper Reive gear",
+      "note": "Eastern Adoulin, J-10. Unlocks new items.",
+      "done": [],
+      "head": "Trade Wildskeeper Reive gear to Runje Desaali",
+      "text": "Runje Desaali takes a Wildskeeper Reive weapon, armor or rare/exclusive accessory of item level 106 or 115. She gives you 4,000 or 6,000 Bayld and the cutscene continues. You may not need a Reive: a Kupon AW-WK or Mog Kupon AW-WK counts, and a Records of Eminence NPC gives a weapon for all six Wildskeeper Reive key items.",
+      "zone": 257,
+      "spot": "runje-desaali"
+    },
+    {
+      "title": "Buy the Esthete's attire",
+      "note": "Eastern Adoulin, J-10. 90,000 Bayld total.",
+      "done": [],
+      "head": "Buy the three Esthete's pieces from Runje Desaali",
+      "text": "Talk to Runje Desaali and choose \"What does Geosuke recommend?\". Buy Esthete's Masque, Esthete's Coat, and Esthete's Hose for 30,000 Bayld each (90,000 Bayld in total). Make sure you have three free inventory slots.",
+      "zone": 257,
+      "spot": "runje-desaali"
+    },
+    {
+      "title": "Talk to Zemerine in attire",
+      "note": "Silver Knife. Wear or lockstyle all three pieces.",
+      "done": [],
+      "head": "Return to the Silver Knife and talk to Zemerine",
+      "text": "Re-enter the Silver Knife through Glowing Hearth in Eastern Adoulin (H-6). Equip Esthete's Masque, Esthete's Coat, and Esthete's Hose, or set all three as your lockstyle with no other lockstyle active, then talk to Zemerine for a cutscene. If no cutscene plays, remove the attire and try talking to Oscarnot in the next step.",
+      "zone": 283
+    },
+    {
+      "title": "Talk to Oscarnot again",
+      "note": "Silver Knife. Remove the attire first.",
+      "done": [],
+      "head": "Unequip the attire and talk to Oscarnot",
+      "text": "Take off the Esthete's attire or turn off your lockstyle, then talk to Oscarnot inside the Silver Knife for another cutscene.",
+      "zone": 283
+    },
+    {
+      "title": "Talk to Glowing Hearth",
+      "note": "Eastern Adoulin, H-6. 20,000 gil.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Glowing Hearth",
-      "text": "",
+      "head": "Talk to Glowing Hearth in Eastern Adoulin",
+      "text": "Leave the Silver Knife and talk to Glowing Hearth at H-6 in Eastern Adoulin for the final cutscene and 20,000 gil.",
       "zone": 257,
       "spot": "glowing-hearth"
     }

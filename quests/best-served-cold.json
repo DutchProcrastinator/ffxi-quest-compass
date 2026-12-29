@@ -3,9 +3,8 @@
   "label": "Voracious Resurgence 4-1",
   "page": "The Voracious Resurgence Mission 4-1",
   "order": 8314,
-  "about": "The Voracious Resurgence mission.",
+  "about": "A Voracious Resurgence mission in Bastok Mines and Zeruhn Mines.",
   "checked": false,
-  "stub": true,
   "mission": 14,
   "current": {
     "log": 65534,
@@ -15,17 +14,62 @@
   "finished": "Next is Cornelia's Call to Action.",
   "steps": [
     {
-      "title": "Go to Gumbah",
-      "note": "Gumbah, J-7.",
+      "title": "Talk to Gumbah",
+      "note": "Gumbah, J-7. Cutscene.",
+      "done": [],
+      "zone": 234,
+      "spot": "gumbah",
+      "head": "Talk to Gumbah",
+      "text": "Talk to Gumbah on the upper level of Bastok Mines near Home Point #1 (J-7) for a cutscene to begin the mission."
+    },
+    {
+      "title": "Talk to Drangord",
+      "note": "Drangord, D-7. Cutscene.",
+      "done": [],
+      "zone": 234,
+      "spot": "drangord",
+      "head": "Talk to Drangord",
+      "text": "Talk to Drangord near the entrance to Zeruhn Mines (D-7) for another cutscene."
+    },
+    {
+      "title": "Enter Zeruhn Mines from Bastok Mines",
+      "note": "The exit at D-7. Cutscene on arrival.",
+      "done": [],
+      "zone": 234,
+      "spot": "zeruhn",
+      "head": "Walk into Zeruhn Mines",
+      "text": "Walk into Zeruhn Mines from Bastok Mines for a cutscene. You can also talk to Drake Fang at H-6 in Zeruhn Mines for optional dialogue."
+    },
+    {
+      "title": "Check the Quadav Inquest",
+      "note": "Quadav Inquest, I-9. Cutscene.",
+      "done": [],
+      "zone": 172,
+      "spot": "quadav-inquest",
+      "head": "Touch the Quadav Inquest",
+      "text": "Touch the Quadav Inquest in Zeruhn Mines (I-9) for a cutscene."
+    },
+    {
+      "title": "Defeat the Quadav",
+      "note": "Quadav Inquest, I-9. Battle.",
+      "done": [],
+      "zone": 172,
+      "spot": "quadav-inquest",
+      "head": "Touch the Quadav Inquest to fight",
+      "text": "The Quadav Inquest now starts a fight with four Quadav: Do'Bho Venomtail (BLM, 30k HP) and an Old (WAR), a Brass (DRK) and a Copper (THF) Quadav of 25k HP each. Do'Bho Venomtail uses Manafont and has a 100 HP/tick Enpoison effect on melee hits."
+    },
+    {
+      "title": "Check the Quadav Inquest again",
+      "note": "Quadav Inquest, I-9. Final cutscene and Naji's Loop.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Gumbah",
-      "text": "",
-      "zone": 234,
-      "spot": "gumbah"
+      "zone": 172,
+      "spot": "quadav-inquest",
+      "head": "Touch the Quadav Inquest",
+      "text": "Touch the Quadav Inquest once more for the final cutscene and your reward, Naji's Loop. Make sure you have a free inventory slot."
     }
   ]
 }

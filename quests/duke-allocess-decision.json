@@ -3,9 +3,8 @@
   "label": "Voracious Resurgence 10-5",
   "page": "The Voracious Resurgence Mission 10-5",
   "order": 8341,
-  "about": "The Voracious Resurgence mission.",
+  "about": "Confront Chaos in Castle Zvahl Keep with a Prime Weapon.",
   "checked": false,
-  "stub": true,
   "mission": 41,
   "current": {
     "log": 65534,
@@ -15,15 +14,42 @@
   "finished": "Next is Odin's Eye.",
   "steps": [
     {
-      "title": "Go to Heroes' Gambit",
-      "note": "Heroes' Gambit, J-9.",
+      "title": "Examine Heroes' Gambit",
+      "note": "Xarcabard, J-9. Cutscene.",
+      "done": [],
+      "head": "Equip a Stage 2 Prime Weapon and examine Heroes' Gambit",
+      "text": "You must have upgraded a Prime Weapon from Stage 1 to its named Stage 2 form to start this mission; Loughnashade and Duban do not count. Equip your upgraded Prime Weapon and examine Heroes' Gambit at J-9 in Xarcabard for a cutscene. The level 125 Unity warp to Xarcabard drops you nearby.",
+      "zone": 112,
+      "spot": "heroes-gambit"
+    },
+    {
+      "title": "Examine Valhallan Rift",
+      "note": "Castle Zvahl Keep, G-7. Cutscene.",
+      "done": [],
+      "head": "Examine the Valhallan Rift in Castle Zvahl Keep",
+      "text": "Go to Castle Zvahl Keep and examine the Valhallan Rift at G-7 for a cutscene. It is right across from the Home Point and only appears once you have reached this point in the story.",
+      "zone": 162,
+      "spot": "valhallan-rift"
+    },
+    {
+      "title": "Defeat Chaos",
+      "note": "Castle Zvahl Keep, G-7. Battlefield.",
+      "done": [],
+      "head": "Enter the battlefield at the Valhallan Rift and defeat Chaos",
+      "text": "Examine the Valhallan Rift at G-7 again to enter the 15-minute battlefield against Chaos (RDM/DRK). After the pre-fight cutscene, you can switch to any job and use any weapon to damage Chaos. The Destiny Destroyers fight alongside you and can hold Chaos while you recover with Reraise, but the fight ends if any of them dies. Chaos often casts a strong dispel that strips buffs, stances, and gear, and Manafont clears enfeebles. After the cutscene following victory, you are moved to Xarcabard.",
+      "zone": 162,
+      "spot": "valhallan-rift"
+    },
+    {
+      "title": "Return to Heroes' Gambit",
+      "note": "Xarcabard, J-9. 20,000 gil.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Heroes' Gambit",
-      "text": "",
+      "head": "Examine Heroes' Gambit in Xarcabard",
+      "text": "Examine Heroes' Gambit at J-9 in Xarcabard for a cutscene. You receive 20,000 gil and the title Another Psyche, and lose the Despairing psyche key item.",
       "zone": 112,
       "spot": "heroes-gambit"
     }

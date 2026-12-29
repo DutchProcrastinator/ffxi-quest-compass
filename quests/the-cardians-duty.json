@@ -3,9 +3,8 @@
   "label": "Voracious Resurgence 2-2",
   "page": "The Voracious Resurgence Mission 2-2",
   "order": 8305,
-  "about": "The Voracious Resurgence mission.",
+  "about": "Help Kupipi investigate the recent memory problems in Windurst.",
   "checked": false,
-  "stub": true,
   "mission": 5,
   "current": {
     "log": 65534,
@@ -15,15 +14,59 @@
   "finished": "Next is Zhuu Buxu's Gambit.",
   "steps": [
     {
-      "title": "Go to Heavens Tower",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Shantotto",
+      "note": "Windurst Walls (K-7), cutscene.",
+      "done": [],
+      "head": "Talk to Shantotto in Windurst Walls",
+      "text": "Speak to Shantotto in her manor at K-7 in Windurst Walls for a cutscene. You do not need to change zones after finishing Kupipi's Dilemma.",
+      "zone": 239,
+      "spot": "shantotto"
+    },
+    {
+      "title": "Talk to Kupipi",
+      "note": "Heavens Tower, cutscene.",
+      "done": [],
+      "head": "Talk to Kupipi in Heavens Tower",
+      "text": "Go to Heavens Tower and speak to Kupipi for a cutscene. Sassa-Kotassa, Sheelala and Habida-Jubida in the lobby give hints about where to go.",
+      "zone": 242
+    },
+    {
+      "title": "Check Disturbed Earth",
+      "note": "East Sarutabaruta (J-8), cutscene.",
+      "done": [],
+      "head": "Check the Disturbed Earth in East Sarutabaruta",
+      "text": "Head to the northeast corner of East Sarutabaruta at J-8, south of the tower and close to the canyon wall. Examine the Disturbed Earth for a cutscene.",
+      "zone": 116,
+      "spot": "disturbed-earth"
+    },
+    {
+      "title": "Fight the Yagudo",
+      "note": "East Sarutabaruta (J-8), 15-minute battle.",
+      "done": [],
+      "head": "Defeat the Yagudo at the Disturbed Earth",
+      "text": "Examine the Disturbed Earth again to start a 15-minute battle against a Yagudo Vicar (WHM), a Yagudo Centurion (BLM), and two Yagudo Underlings (NIN and MNK). Each has about 30,000 HP and can use its job's SP ability. King of Spades (PLD) fights alongside you, and you lose automatically if he dies. The enemies focus on him first, he uses Invincible once at low HP, and Sleepga works on them.",
+      "zone": 116,
+      "spot": "disturbed-earth"
+    },
+    {
+      "title": "Check Disturbed Earth again",
+      "note": "East Sarutabaruta (J-8), cutscene.",
+      "done": [],
+      "head": "Check the Disturbed Earth after the battle",
+      "text": "Examine the Disturbed Earth once more after winning the battle for a cutscene.",
+      "zone": 116,
+      "spot": "disturbed-earth"
+    },
+    {
+      "title": "Return to Kupipi",
+      "note": "Heavens Tower, 20,000 gil.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Heavens Tower",
-      "text": "",
+      "head": "Return to Kupipi in Heavens Tower",
+      "text": "Go back to Heavens Tower and speak to Kupipi for the final cutscene and 20,000 gil.",
       "zone": 242
     }
   ]

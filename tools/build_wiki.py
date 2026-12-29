@@ -44,6 +44,7 @@ PICK = {
 }
 # From the local copy, in the same way.
 LOCAL = {
+    "raebrimms-rebirth": (23, ["0", "1-2", "3-9", "10-17", "18"]),
     "calm-before-the-storm": (27, ["0-6", "7-17", "18-23", "24-25", "26"]),
     "the-warriors-path": (9, ["0", "1-7", "8"]),
     "garden-of-antiquity": (13, ["0-2", "3-6", "7", "8", "9-12"]),
@@ -287,6 +288,56 @@ LOCAL = {
     "of-malnourished-martellos": (8, ["0-2", "3-6", "7"]),
     "something-in-the-air": (4, ["0", "1-2", "3"]),
     "the-truth-beckons": (21, ["0-17 20", "18-19"]),
+    "101-dazbogs": (10, ["0-3", "4-8", "9"]),
+    "altennia-burns-bright": (4, ["", "", "", ""]),
+    "best-served-cold": (14, ["0", "1", "2-3", "4", "5-10", "11"]),
+    "claidies-concern": (11, ["0", "1", "2-8", "9", "10"]),
+    "cornelias-call-to-action": (16, ["0-1", "2-4", "5-7", "8-10", "11", "12-13"]),
+    "curilla-unleashed": (21, ["0-2", "3-8", "9", "10", "11", "12-18", "19-20"]),
+    "dance-of-the-tengu": (26, ["0", "1", "2-8", "9-20", "21"]),
+    "dancing-prince": (14, ["0", "1", "2-5", "6-10", "11-12", "13"]),
+    "delkfutt-the-great": (21, ["0-1", "2-4", "5-6", "7-9", "10-16", "17", "18"]),
+    "duke-allocess-decision": (18, ["0-2", "3-5", "6-14", "15"]),
+    "ghatsads-quandary": (20, ["0-1", "2-6", "7-8", "9", "10-13", "14", "15-16", "17"]),
+    "kipdrix-the-faithful": (20, ["0-3", "4-7", "8", "9-10", "11-19"]),
+    "koru-morus-hypothesis": (30, ["0-1", "2-5", "6-7", "8-10", "11-12"]),
+    "kupipis-dilemma": (19, ["0", "1-2", "1 3", "1 4-6", "7", "8-14", "15-16", "17-18"]),
+    "maat-on-the-rampage": (27, ["0-1", "2-3", "4", "5-7", "8-21", "22-23", "24"]),
+    "magh-bihu-on-the-prowl": (16, ["0-5", "0 6", "7-12", "13", "14", "15"]),
+    "moglesse-oblige": (12, ["0", "1-2", "3-5", "6-9"]),
+    "naja-the-ambitious": (28, ["0-1", "2-3", "4-23", "24", "25-27"]),
+    "niis-last-stand": (15, ["0", "1", "2", "3", "4-5", "6-12"]),
+    "not-just-a-pretty-face": (17, ["0", "1-2", "3-12", "13", "14"]),
+    "odins-eye": (19, ["0-3", "4-6 10", "7 10", "8 10", "9-10", "11-13", "14-16"]),
+    "of-knights-and-orcs": (27, ["0-6", "7-8", "9-14", "15-17", "18-21", "22", "23"]),
+    "oshasha-violation": (15, ["0-1", "2-11", "12-13", "14"]),
+    "phantasmic-heroes": (20, ["0", "1", "2", "3-16", "17"]),
+    "raubahn-the-blue": (26, ["0", "1-10", "11-16", "17", "18-20"]),
+    "run-excenmille-run": (25, ["0-7", "8", "9-16", "17", "18-22"]),
+    "skokkr-undrborns-temptation": (21, ["0-1", "2-3", "4", "5-7", "8-10", "11-13", "14-16", "17", "18"]),
+    "sky-moon-incantrix": (15, ["0-1", "2-3", "4-5", "6-10", "11", "12"]),
+    "star-onion-fortune": (18, ["0", "1-3", "4-7", "8-16", "17"]),
+    "tateeyas-worries": (22, ["0", "1-2", "3-6", "7-19", "20-21"]),
+    "the-brygid-cup": (27, ["0-1", "2-20", "21-22 24-26", "23"]),
+    "the-cardians-duty": (13, ["0", "1-2", "3-4", "5-10", "11", "12"]),
+    "the-destiny-destroyers": (14, ["0", "1-4", "5-11", "12", "13"]),
+    "the-doll-whisperer": (19, ["0-2", "3-4", "5-14", "15", "16-17", "18"]),
+    "the-gloom-phantoms-approach": (9, ["0-2", "3", "4-6", "7-8"]),
+    "the-prime-weapons": (20, ["", "", "", "", "0-8"]),
+    "the-revelation": (24, ["0", "1-3", "4", "5-6", "7-8", "9-19", "20", "21"]),
+    "the-sea-sage": (33, ["0-2", "3-5", "6-14", "15", "16-17", "18-20", "21-23", "24", "24-25", "26-28"]),
+    "the-seagull-phratrie": (27, ["0-10", "11-16", "17-19", "20", "21-23", "24-26"]),
+    "the-voracious-beast": (32, ["0", "1", "2-8", "9-24", "25-29"]),
+    "to-movalpolos": (16, ["0", "1-4", "5-9", "10-15"]),
+    "uran-mafran-of-the-maelstrom": (24, ["0", "1-2", "3-16", "17-18", "19"]),
+    "your-decision": (5, ["0-2", "3-4"]),
+    "zhuu-buxus-gambit": (13, ["0", "1", "2-8", "9-10", "11"]),
+    "a-geological-survey": (8, ["0-1", "2", "3-6", "7"]),
+    "fetichism": (14, ["0", "1-9 12-13", "10"]),
+    "the-crystal-line": (18, ["0-1 14-15", "2", "4-9 16-17", "3 10", "11-12"]),
+    "the-emissary": (62, ["0", "1-3", "4-9", "9", "10-14", "15-16", "17", "18-23", "24-27", "28-29", "30", "31-32"]),
+    "the-zeruhn-report": (9, ["0-4", "5-6", "7-8"]),
+    "wading-beasts": (6, ["0-1", "2-4", "5"]),
 }
 ICONS = {"zone map", "ki", "itemicon", "icon", "verification", "sound", "magic", "ja", "hp", "detonation", "fragmentation", "lightsc",      # pictures, and notes to the wiki's writers
          "gdrop", "cdrop", "vdrop", "urdrop", "keyitem", "key item", "promathia", "vcdrop", "rare", "yellow!", "physical", "rdrop", "clear", "udrop", "aug", "ex", "disambiguation", "question", "reflist", "pagename", "int:show", "int:hide",
@@ -476,6 +527,11 @@ def from_copy(folder, quests, only_lines):
             continue
         quest, page = quests[name], source[name]["title"]
         found, left_out = wiki_lines(source[name]["wikitext"], quest.get("stub", False) or quest["current"].get("series") in ("zilart", "cop"), quest.get("stub", False))
+        # Some lines in LOCAL were numbered while the quest was a stub, with a layout table's words kept.
+        if name in LOCAL and len(found) != LOCAL[name][0]:
+            unwrapped = wiki_lines(source[name]["wikitext"], True, False)
+            if len(unwrapped[0]) == LOCAL[name][0]:
+                found, left_out = unwrapped
         if only_lines:
             show(name, page, quest, found)
         elif name in LOCAL:

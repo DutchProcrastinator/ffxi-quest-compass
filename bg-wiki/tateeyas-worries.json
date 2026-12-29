@@ -1,8 +1,12 @@
 {
  "page": "The Voracious Resurgence Mission 5-3",
- "taken": "2026-12-28",
- "changed": "left out: tables, pictures",
+ "taken": "2026-12-29",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak with Tateeya in the Automaton Workshop (I-7) in Aht Urhgan Whitegate for a cutscene to begin the Mission.\n• Speak with Ghatsad for another cutscene.\n • Being in the middle of No Strings Attached may prevent you from continuing this Quest.\n• Head to the Jade Sepulcher.\n • Fastest way is by Home Point #1 to Bhaflau Thickets Map 2.\n • Another way is to go to Mamool Ja Staging Point to Bhaflau Thickets Map 2 and head North.\n• Examine the Ornamental Door for a cutscene.\n• Examine the Ornamental Door again to enter the BCNM fight \"Tateeya's Worries\" against:\n • Drakeweaver Hageel Ja (PLD) - 60k HP\n • Riftweaver Pomaal Ja (BLU) - 60k HP\n • Fistweaver Mufaal Ja (Sahagin MNK) - 60k HP\n • Glyphweaver Sikool Ja (BLM). - 100k HP\n  • Casts Stun, Thunder V, Thunder VI, Ionohelix II, Thundaja.\n   • These will not do much harm to a player in MDT/Magic Evasion gear, but will deal solid damage against trusts.\n • Trusts may be used in the fight.\n • Glyphweaver Sikool Ja's weapon must be broken to win the fight, otherwise he'll remain at 1%.\n  • To do this you need to weaponskill as the NM is doing a melee attack or very shortly after.\n • All foes utilize their 1-hour abilities.\n • All foes can be silenced\n • All mobs can be slept\n• Head back to Aht Urhgan Whitegate and examine Imperial Whitegate for the final cutscene and the Thunder Hammer.\n • Note: Do not discard the Thunder Hammer. You will need it for a later Mission."
+  "• Speak with Tateeya in the Automaton Workshop (I-7) in Aht Urhgan Whitegate for a cutscene to begin the Mission.",
+  "• Speak with Ghatsad for another cutscene.\n • Being in the middle of No Strings Attached may prevent you from continuing this Quest.",
+  "• Head to the Jade Sepulcher.\n • Fastest way is by Home Point #1 to Bhaflau Thickets Map 2.\n • Another way is to go to Mamool Ja Staging Point to Bhaflau Thickets Map 2 and head North.\n• Examine the Ornamental Door for a cutscene.",
+  "• Examine the Ornamental Door again to enter the BCNM fight \"Tateeya's Worries\" against:\n • Drakeweaver Hageel Ja (PLD) - 60k HP\n • Riftweaver Pomaal Ja (BLU) - 60k HP\n • Fistweaver Mufaal Ja (Sahagin MNK) - 60k HP\n • Glyphweaver Sikool Ja (BLM). - 100k HP\n  • Casts Stun, Thunder V, Thunder VI, Ionohelix II, Thundaja.\n   • These will not do much harm to a player in MDT/Magic Evasion gear, but will deal solid damage against trusts.\n • Trusts may be used in the fight.\n • Glyphweaver Sikool Ja's weapon must be broken to win the fight, otherwise he'll remain at 1%.\n  • To do this you need to weaponskill as the NM is doing a melee attack or very shortly after.\n • All foes utilize their 1-hour abilities.\n • All foes can be silenced\n • All mobs can be slept",
+  "• Head back to Aht Urhgan Whitegate and examine Imperial Whitegate for the final cutscene and the Thunder Hammer.\n • Note: Do not discard the Thunder Hammer. You will need it for a later Mission."
  ]
 }

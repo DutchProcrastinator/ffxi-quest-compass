@@ -3,29 +3,69 @@
   "label": "Voracious Resurgence 7-4",
   "page": "The Voracious Resurgence Mission 7-4",
   "order": 8329,
-  "about": "The Voracious Resurgence mission.",
+  "about": "Deliver Prince Trion's orders to Rahal and gather ore in Ifrit's Cauldron.",
   "checked": false,
-  "stub": true,
   "mission": 29,
   "current": {
     "log": 65534,
     "series": "tvr"
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 605,
+      "name": "Pickaxe",
+      "until": 2
+    }
+  ],
   "finished": "Next is Maat on the Rampage.",
   "steps": [
     {
-      "title": "Go to Halver",
-      "note": "Halver, I-9.",
+      "title": "Talk to Halver",
+      "note": "Halver, I-9. Trion's directive.",
+      "done": [
+        {
+          "key_item": 3295
+        }
+      ],
+      "head": "Talk to Halver in Chateau d'Oraguille",
+      "text": "Talk to Halver at I-9 in Chateau d'Oraguille for a cutscene to start the mission. You receive the key item Trion's directive.",
+      "zone": 233,
+      "spot": "halver"
+    },
+    {
+      "title": "Talk to Rahal",
+      "note": "Rahal, H-9. Cutscene.",
+      "done": [],
+      "head": "Talk to Rahal in the Royal Knight's quarters",
+      "text": "Go to the Royal Knight's quarters in Chateau d'Oraguille and talk to Rahal at H-9 for a cutscene.",
+      "zone": 233,
+      "spot": "rahal"
+    },
+    {
+      "title": "Mine in Ifrit's Cauldron",
+      "note": "Ifrit's Cauldron. Ember-encrusted orichalcum.",
+      "done": [
+        {
+          "key_item": 3296
+        }
+      ],
+      "head": "Mine at Mining Points in Ifrit's Cauldron",
+      "text": "Bring several Pickaxes to Ifrit's Cauldron; Ostalie in Southern San d'Oria (E-9, near Home Point #4) sells them. Warp with Unity (iLvl 125) to Ifrit's Cauldron. Seven Mining Points belong to the mission; try them until one gives Ember-encrusted orichalcum. They are at G-8 (map 5), J-7 and F-7 (map 3), F-7 (map 4), F-9 and G-8 (map 1) and I-10 (map 7). Most are outdoors and give the key item on the first hit; a point that gives regular items is not the right one. If aggro causes an 'Event skipped.' message, check your Temporary Key Items list to see if you received it.",
+      "zone": 205
+    },
+    {
+      "title": "Return to Rahal",
+      "note": "Rahal, H-9. Elite Royal Collar.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Halver",
-      "text": "",
+      "head": "Return to Rahal in Chateau d'Oraguille",
+      "text": "Go back to Rahal at H-9 in Chateau d'Oraguille for the final cutscene. Leave a free inventory slot for the Elite Royal Collar. You also receive the title Bearer of Secrets.",
       "zone": 233,
-      "spot": "halver"
+      "spot": "rahal"
     }
   ]
 }

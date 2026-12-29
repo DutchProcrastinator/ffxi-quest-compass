@@ -3,9 +3,8 @@
   "label": "Voracious Resurgence 7-3",
   "page": "The Voracious Resurgence Mission 7-3",
   "order": 8328,
-  "about": "The Voracious Resurgence mission.",
+  "about": "Gather three cloths so Koru-Moru can make a better magicked doll.",
   "checked": false,
-  "stub": true,
   "mission": 28,
   "current": {
     "log": 65534,
@@ -15,15 +14,48 @@
   "finished": "Next is Altennia Burns Bright.",
   "steps": [
     {
-      "title": "Go to Shantotto",
-      "note": "Shantotto, K-7.",
+      "title": "Talk to Shantotto",
+      "note": "Windurst Walls, K-7. Start the mission.",
+      "done": [],
+      "head": "Talk to Shantotto in Windurst Walls",
+      "text": "Speak with Shantotto at K-7 in Windurst Walls, near Home Point #3. Koru-Moru asks you to bring a Spectral Crimson, a Spect. Goldenrod, and a Luminicloth.",
+      "zone": 239,
+      "spot": "shantotto"
+    },
+    {
+      "title": "Get a Spectral Crimson",
+      "note": "Drops from Fomor BRD, PLD, and RDM at night.",
+      "any_order": true,
+      "done": [],
+      "head": "Farm a Spectral Crimson",
+      "text": "Spectral Crimson cannot be bought on the Auction House. It drops from Fomor Bard, Fomor Paladin, and Fomor Red Mage at night (20:00 to 04:00). Hunt them in Misareaux Coast (level 48 to 52, near Sacrarium at E-7 or the campfire at J-11) or Lufaise Meadows (level 79 to 82, at Blueblade Fell at J-6, near Unity Warp 125). Fomors share spawns with other jobs, so you may need to clear others for the right ones to appear."
+    },
+    {
+      "title": "Get a Spect. Goldenrod",
+      "note": "Drops from Haunt in Kuftal Tunnel or Srei Ap in Uleguerand Range.",
+      "any_order": true,
+      "done": [],
+      "head": "Farm a Spect. Goldenrod",
+      "text": "Spect. Goldenrod cannot be bought on the Auction House. It drops from Haunt (level 63 to 66) in Kuftal Tunnel: take the Survival Guide and follow the left wall to H-7 on Map 1. It also drops from Srei Ap (level 71 to 76) in Uleguerand Range near K-7."
+    },
+    {
+      "title": "Get a Luminicloth",
+      "note": "Buy on the Auction House, or farm in Fei'Yin or Abyssea - Konschtat.",
+      "any_order": true,
+      "done": [],
+      "head": "Buy or farm a Luminicloth",
+      "text": "Buy a Luminicloth from the Auction House under Clothcraft. To farm one instead, hunt Revenant, Utukku, or Wekufe (level 97 to 99) in Fei'Yin, or Qaitu (level 75 to 90) at L-6 in Abyssea - Konschtat, southeast of Veridical Conflux #8."
+    },
+    {
+      "title": "Trade the items to Shantotto",
+      "note": "Windurst Walls, K-7. Sibyl Scarf and Memorian, the Magicked Doll.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Shantotto",
-      "text": "",
+      "head": "Trade the three cloths to Shantotto",
+      "text": "Return to Shantotto at K-7 in Windurst Walls and trade her the Spectral Crimson, Spect. Goldenrod, and Luminicloth. Make sure you have a free inventory slot. After the cutscene you receive a Sibyl Scarf and the key item Memorian, the Magicked Doll.",
       "zone": 239,
       "spot": "shantotto"
     }

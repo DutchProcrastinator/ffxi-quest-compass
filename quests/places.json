@@ -45,7 +45,8 @@
       "rholont": {"world": [-168.5, 55.5, -2.0], "label": "Rholont, E-7"},
       "thierride": {"world": [-124.5, 14.6, -2.0], "label": "Thierride, F-8"},
       "nichais": {"world": [133.7, 80.8, 0.0], "label": "Nichais, L-6"},
-      "rongelouts-n-distaud": {"world": [0.0, -22.0, 2.0], "label": "Rongelouts N Distaud, I-9"}}},
+      "rongelouts-n-distaud": {"world": [0.0, -22.0, 2.0], "label": "Rongelouts N Distaud, I-9"},
+      "valaineral-r-davilles": {"world": [-31.1, 23.2, 0.0], "label": "Valaineral R Davilles, H-8"}}},
     "81": {"spots": {
       "sandoria": {"world": [79.2, 280.8, -70.1], "label": "To San d'Oria, G-6"},
       "blank-cait": {"world": [221.9, 176.2, -49.2], "label": "Blank Target, H-7"}}},
@@ -61,7 +62,8 @@
       "maw": {"world": [-51.5, 437.0, 0.1], "label": "Cavernous Maw, H-5"},
       "eldieme": {"world": [167.1, -407.1, 10.9], "label": "To Eldieme, J-10"},
       "underpass-hatch": {"world": [314.1, -181.5, -1.2], "label": "Underpass Hatch, J-9"},
-      "thorben": {"world": [175.3, -419.2, 8.0], "label": "Thorben, J-10"}}},
+      "thorben": {"world": [175.3, -419.2, 8.0], "label": "Thorben, J-10"},
+      "secret-entrance": {"world": [-179.9, 66.4, -11.7], "label": "Secret Entrance, G-7"}}},
     "85": {"spots": {
       "gateway": {"world": [-114.4, -179.8, -3.6], "label": "Reinforced Gateway, F-9"},
       "blank-fork": {"world": [295.0, -217.0, 3.5], "label": "Blank Target, K-9"}}},
@@ -90,10 +92,12 @@
     "105": {"spots": {
       "maw": {"world": [-45.1, 436.9, 0.1], "label": "Cavernous Maw, H-5"},
       "gravestone": {"world": [149.7, -395.1, -5.1], "label": "Weathered Gravestone, I-10"},
-      "vegnix-qm": {"world": [-407.5, 412.5, -23.5], "label": "???, F-5"}}},
+      "vegnix-qm": {"world": [-407.5, 412.5, -23.5], "label": "???, F-5"},
+      "goblin-festival-site": {"world": [318.0, 82.0, 8.0], "label": "Goblin Festival Site, J-7"}}},
     "110": {"spots": {
       "maw": {"world": [-202.0, 358.0, 8.0], "label": "Cavernous Maw, G-6"},
-      "chuglix-qm": {"world": [-686.2, -369.7, -31.6], "label": "???, D-11"}}},
+      "chuglix-qm": {"world": [-686.2, -369.7, -31.6], "label": "???, D-11"},
+      "pellio": {"world": [-395.6, -436.1, -8.0], "label": "Pellio, F-11"}}},
     "120": {"spots": {
       "maw": {"world": [372.2, -223.7, 9.2], "label": "Cavernous Maw, K-9"},
       "dribblix-qm": {"world": [203.9, -238.8, 0.0], "label": "???, J-9"}}},
@@ -111,7 +115,8 @@
       "sarcophagus": {"world": [346.9, -126.0, -32.4], "label": "Sarcophagus, I-7", "map": 2},
       "red-axe": {"world": [304.6, 14.0, -27.5], "label": "Red Axe, I-8"},
       "erlene": {"world": [376.9, 17.9, -40.0], "label": "Erlene, J-8"},
-      "heptachiond": {"world": [256.2, 20.1, -32.0], "label": "Heptachiond, H-8"}}},
+      "heptachiond": {"world": [256.2, 20.1, -32.0], "label": "Heptachiond, H-8"},
+      "egg-discovery-site": {"world": [-252.0, 110.0, 1.0], "label": "Egg Discovery Site, F-9", "map": 1}}},
     "230": {"spots": {
       "amaura": {"world": [-84.4, 91.1, -6.9], "label": "Amaura, G-6"},
       "tales-beginning": {"world": [-35.7, 32.0, 0.0], "label": "Tales' Beginning, H-8"},
@@ -155,7 +160,8 @@
       "salim": {"world": [-59.3, 21.8, -10.0], "label": "Salim, G-7"},
       "ferghus": {"world": [-23.1, -27.2, -10.0], "label": "Ferghus, G-9"},
       "hildolf": {"world": [-84.0, -18.0, 2.0], "label": "Hildolf, F-8"},
-      "raibaht": {"world": [-26.3, -3.6, -10.0], "label": "Raibaht, G-8"}}},
+      "raibaht": {"world": [-26.3, -3.6, -10.0], "label": "Raibaht, G-8"},
+      "malduc": {"world": [66.2, 4.4, -14.0], "label": "Malduc, J-8"}}},
     "244": {"spots": {
       "turlough": {"world": [-58.7, 103.6, 0.0], "label": "Turlough, G-7"},
       "areebah": {"world": [-39.4, 138.0, -1.2], "label": "Areebah, H-6"},
@@ -175,7 +181,8 @@
       "ajithaam": {"world": [-81.2, 161.5, 0.0], "label": "Ajithaam, F-5"},
       "laila": {"world": [-54.0, 101.0, 0.0], "label": "Laila, G-7"},
       "mapitoto": {"world": [-54.3, 85.9, 8.2], "label": "Mapitoto, G-7"},
-      "inconspicuous-door": {"world": [-15.4, 68.9, 0.0], "label": "Inconspicuous Door, H-8"}}},
+      "inconspicuous-door": {"world": [-15.4, 68.9, 0.0], "label": "Inconspicuous Door, H-8"},
+      "elijah": {"world": [-80.5, 160.0, 0.0], "label": "Elijah, F-6"}}},
     "94": {"spots": {
       "velda-galda": {"world": [138.6, 61.7, -2.1], "label": "Velda-Galda, K-9"},
       "kocco-ehllek": {"world": [-41.5, -163.0, -1.1], "label": "Kocco Ehllek, H-8", "map": 1},
@@ -234,7 +241,9 @@
       "aurege": {"world": [-156.3, 253.7, 12.0], "label": "Aurege, F-3"},
       "rondipur": {"world": [-154.4, 153.7, 12.0], "label": "Rondipur, F-6"},
       "castilchat": {"world": [-188.7, 109.3, 0.0], "label": "Castilchat, E-7"},
-      "ramua": {"world": [-183.8, 255.8, 12.0], "label": "Ramua, E-3"}}},
+      "ramua": {"world": [-183.8, 255.8, 12.0], "label": "Ramua, E-3"},
+      "baraka": {"world": [38.6, -5.6, -2.0], "label": "Baraka, J-10"},
+      "helaku": {"world": [51.6, -15.5, -2.0], "label": "Helaku, K-10"}}},
     "232": {"spots": {
       "thierride": {"world": [-67.4, -28.8, -5.5], "label": "Thierride, G-7"},
       "tales-beginning": {"world": [-7.6, -106.6, -14.0], "label": "Tales' Beginning, H-9"},
@@ -254,7 +263,8 @@
       "curilla": {"world": [2.7, -1.0, 0.0], "label": "Curilla, I-9"},
       "chalvatot": {"world": [-106.0, 72.2, 0.4], "label": "Chalvatot, F-7"},
       "pieuje": {"world": [-32.0, 18.8, -3.7], "label": "Pieuje, H-9"},
-      "rahal": {"world": [-31.0, -8.4, 0.0], "label": "Rahal, H-9"}}},
+      "rahal": {"world": [-31.0, -8.4, 0.0], "label": "Rahal, H-9"},
+      "prince-royal-door": {"world": [-38.0, 75.4, -5.0], "label": "Door:Prince Royal's Rm, H-7"}}},
     "238": {"spots": {
       "library-book": {"world": [-16.2, 112.3, -6.2], "label": "Library book, G-7"},
       "tales-beginning": {"world": [-44.5, 210.8, -5.4], "label": "Tales' Beginning, F-5"},
@@ -318,7 +328,11 @@
       "dabhuh": {"world": [97.9, -91.5, 0.0], "label": "Dabhuh, K-11"},
       "ahaadah": {"world": [-70.2, 105.2, -6.0], "label": "Ahaadah, G-6"},
       "kubhe-ijyuhla": {"world": [23.3, 21.5, 0.0], "label": "Kubhe Ijyuhla, I-8"},
-      "milazahn": {"world": [-56.5, 2.2, 0.0], "label": "Milazahn, G-8"}}},
+      "milazahn": {"world": [-56.5, 2.2, 0.0], "label": "Milazahn, G-8"},
+      "ghatsad": {"world": [34.3, 57.5, -7.8], "label": "Ghatsad, I-7"},
+      "tateeya": {"world": [37.2, 43.0, -7.2], "label": "Tateeya, I-7"},
+      "abda-lurabda": {"world": [37.3, 51.4, -7.8], "label": "Abda-Lurabda, I-7"},
+      "wahnid": {"world": [-31.7, -94.9, -6.0], "label": "Wahnid, H-11"}}},
     "102": {"spots": {
       "shattered-telepoint": {"world": [340.0, -60.0, 19.1], "label": "Shattered Telepoint, J-8"},
       "dimensional-portal": {"world": [420.0, -140.0, 19.1], "label": "Dimensional Portal, K-9"},
@@ -326,18 +340,22 @@
       "cermet-headstone": {"world": [-172.7, -508.3, 37.9], "label": "Cermet Headstone, G-11"},
       "carbuncle": {"world": [-178.8, 252.8, 8.9], "label": "Carbuncle, G-6"},
       "ergon-locus": {"world": [420.4, 28.7, 24.4], "label": "Ergon Locus, K-8"},
-      "cavernous-maw": {"world": [-557.9, 637.8, 0.0], "label": "Cavernous Maw, E-4"}}},
+      "cavernous-maw": {"world": [-557.9, 637.8, 0.0], "label": "Cavernous Maw, E-4"},
+      "moogle-meeting": {"world": [-85.0, -400.2, 54.7], "label": "Moogle Meeting, G-10"},
+      "telepoint": {"world": [420.0, 20.0, 19.1], "label": "Telepoint, K-8"}}},
     "108": {"spots": {
       "shattered-telepoint": {"world": [140.0, 220.0, 19.1], "label": "Shattered Telepoint, I-7"},
       "dimensional-portal": {"world": [220.0, 140.0, 19.1], "label": "Dimensional Portal, I-7"},
       "cavernous-maw": {"world": [96.3, -580.0, -69.1], "label": "Cavernous Maw, I-12"},
       "ergon-locus": {"world": [220.0, 309.2, 24.5], "label": "Ergon Locus ???, I-6"},
-      "ergon-locus-2": {"world": [220.0, 309.2, 24.5], "label": "Ergon Locus, I-6"}}},
+      "ergon-locus-2": {"world": [220.0, 309.2, 24.5], "label": "Ergon Locus, I-6"},
+      "telepoint": {"world": [220.0, 300.0, 19.1], "label": "Telepoint, I-6"}}},
     "117": {"spots": {
       "shattered-telepoint": {"world": [180.0, 260.0, 35.2], "label": "Shattered Telepoint, I-6"},
       "dimensional-portal": {"world": [260.0, 340.0, 35.2], "label": "Dimensional Portal, J-6"},
       "cavernous-maw": {"world": [-28.6, -685.8, 46.1], "label": "Cavernous Maw, H-12"},
-      "ergon-locus": {"world": [90.8, 339.8, 40.4], "label": "Ergon Locus, I-6"}}},
+      "ergon-locus": {"world": [90.8, 339.8, 40.4], "label": "Ergon Locus, I-6"},
+      "telepoint": {"world": [100.0, 340.0, 35.2], "label": "Telepoint, I-6"}}},
     "123": {"spots": {
       "qm11": {"world": [-409.6, -380.6, 17.4], "label": "???, F-11"},
       "cermet-headstone": {"world": [493.9, 303.5, 19.7], "label": "Cermet Headstone, L-7"}}},
@@ -346,7 +364,8 @@
       "delkfutt": {"world": [-289.9, 320.0, -26.7], "label": "To Lower Delkfutt's Tower, F-6"},
       "transcendental-radiance": {"world": [-259.4, 220.5, -21.6], "label": "Transcendental Radiance, F-7"},
       "seedspall-qm": {"world": [-120.3, 306.7, -19.5], "label": "???, G-6"},
-      "trodden-snow": {"world": [-19.8, 104.4, -17.3], "label": "Trodden Snow, H-7"}}},
+      "trodden-snow": {"world": [-19.8, 104.4, -17.3], "label": "Trodden Snow, H-7"},
+      "before-delkfutts-tower": {"world": [-220.0, 320.0, -19.0], "label": "Before Delkfutt's Tower, G-6"}}},
     "159": {"spots": {
       "granite-door": {"world": [340.0, 331.7, -1.9], "label": "Granite Door, J-6", "map": 2}}},
     "176": {"spots": {
@@ -369,7 +388,10 @@
       "phara": {"world": [75.1, -81.4, 0.0], "label": "Phara, J-9"},
       "deidogg": {"world": [-13.9, 25.7, 7.0], "label": "Deidogg, H-6"},
       "titus": {"world": [127.6, -7.9, 2.0], "label": "Titus, L-7"},
-      "selliste": {"world": [83.8, -6.9, 7.0], "label": "Selliste, K-7"}}},
+      "selliste": {"world": [83.8, -6.9, 7.0], "label": "Selliste, K-7"},
+      "drangord": {"world": [-162.5, -5.8, -3.5], "label": "Drangord, D-7"},
+      "zeruhn": {"world": [-196.0, -21.9, -10.6], "label": "To Zeruhn Mines, D-7"},
+      "rashid": {"world": [-8.4, -123.6, -1.0], "label": "Rashid, H-10"}}},
     "235": {"spots": {
       "tales-beginning": {"world": [-174.4, -69.9, -4.0], "label": "Tales' Beginning, I-8"},
       "shamarhaan": {"world": [-285.4, -84.7, -12.0], "label": "Shamarhaan, F-9"},
@@ -387,7 +409,8 @@
       "brygid": {"world": [-90.2, -108.5, -4.3], "label": "Brygid, K-9"},
       "zacc": {"world": [-255.7, -91.4, -12.0], "label": "Zacc, G-9"},
       "marin": {"world": [-340.1, -148.2, -10.0], "label": "Marin, E-10"},
-      "offa": {"world": [-281.6, -140.6, -16.0], "label": "Offa, F-10"}}},
+      "offa": {"world": [-281.6, -140.6, -16.0], "label": "Offa, F-10"},
+      "cleades": {"world": [-361.9, -169.1, -10.0], "label": "Cleades, D-11"}}},
     "236": {"spots": {
       "tales-beginning": {"world": [-175.2, -17.6, -6.0], "label": "Tales' Beginning, D-7"},
       "talib": {"world": [-101.1, 28.8, 4.6], "label": "Talib, F-6"},
@@ -414,7 +437,9 @@
       "grin": {"world": [-56.5, -29.4, 2.4], "label": "Grin, G-7"},
       "ferrol": {"world": [33.7, -39.4, 7.5], "label": "Ferrol, I-7"},
       "alib-mufalib": {"world": [116.1, -31.8, 8.4], "label": "Alib-Mufalib, K-7"},
-      "clarion-star": {"world": [81.5, -24.2, 7.5], "label": "Clarion Star, K-7"}}},
+      "clarion-star": {"world": [81.5, -24.2, 7.5], "label": "Clarion Star, K-7"},
+      "ruenda": {"world": [-150.0, -1.5, -6.0], "label": "Ruenda, E-7"},
+      "argus": {"world": [132.2, -2.2, 8.5], "label": "Argus, L-7"}}},
     "239": {"spots": {
       "tales-beginning": {"world": [-182.6, 143.5, -2.5], "label": "Tales' Beginning, C-6"},
       "shantotto": {"world": [122.6, 113.6, -3.0], "label": "Shantotto, K-7"},
@@ -438,7 +463,8 @@
       "pygmalion": {"world": [228.7, 93.3, -6.0], "label": "Pygmalion, M-7"},
       "chipmy-popmy": {"world": [-183.0, 73.9, -2.8], "label": "Chipmy-Popmy, C-8"},
       "ohruru": {"world": [-107.0, 92.7, -4.2], "label": "Ohruru, E-7"},
-      "west-sarutabaruta": {"world": [-249.1, 200.0, -11.7], "label": "To West Sarutabaruta, A-5"}}},
+      "west-sarutabaruta": {"world": [-249.1, 200.0, -11.7], "label": "To West Sarutabaruta, A-5"},
+      "melek": {"world": [-78.2, 156.1, -5.5], "label": "Melek, F-6"}}},
     "241": {"spots": {
       "tales-beginning": {"world": [90.3, -32.0, -4.5], "label": "Tales' Beginning, J-10"},
       "perih-vashai": {"world": [117.5, 90.5, -3.7], "label": "Perih Vashai, K-7"},
@@ -536,7 +562,10 @@
       "ethereal-ingress-1": {"world": [-494.4, -476.5, -19.0], "label": "Ethereal Ingress #1, F-12"},
       "ingress-6": {"world": [242.5, 106.0, -87.4], "label": "Ethereal Ingress #6, K-8"},
       "reikuu": {"world": [273.3, 101.5, -87.0], "label": "Reikuu, K-8"},
-      "incantrix": {"world": [-358.8, -844.5, -440.7], "label": "Incantrix, G-14"}}},
+      "incantrix": {"world": [-358.8, -844.5, -440.7], "label": "Incantrix, G-14"},
+      "babbling-brook": {"world": [-461.2, 598.7, -50.4], "label": "Babbling Brook, F-5"},
+      "aspirants-grounds": {"world": [289.0, 309.0, -101.7], "label": "Aspirants' Grounds, K-7"},
+      "suspicious-overgrowth": {"world": [-201.0, 508.3, -82.0], "label": "Suspicious Overgrowth, H-6"}}},
     "245": {"spots": {
       "darcia": {"world": [-38.6, -14.5, -1.0], "label": "Darcia, H-7"},
       "waypoint": {"world": [-34.9, -31.0, 0.0], "label": "Waypoint, H-7"},
@@ -564,7 +593,9 @@
       "zalsuhm": {"world": [-33.0, -117.5, 5.9], "label": "Zalsuhm, H-9"},
       "door-tenshodo-hq": {"world": [34.4, -36.4, 2.3], "label": "Door:Tenshodo H.Q., J-7"},
       "waypoint": {"world": [-34.9, -31.0, 0.0], "label": "Waypoint, H-7"},
-      "treasure-coffer-tenshodo": {"world": [41.2, -51.0, 3.9], "label": "Treasure Coffer, J-8"}}},
+      "treasure-coffer-tenshodo": {"world": [41.2, -51.0, 3.9], "label": "Treasure Coffer, J-8"},
+      "muckvix": {"world": [-26.8, -137.1, 4.6], "label": "Muckvix, H-10"},
+      "miladi-nildi": {"world": [39.9, 77.2, -5.0], "label": "Miladi-Nildi, J-5"}}},
     "256": {"spots": {
       "brenton": {"world": [-86.0, 18.1, 3.3], "label": "Brenton, E-8"},
       "levil": {"world": [-87.2, 12.7, 3.3], "label": "Levil, E-8"},
@@ -770,7 +801,8 @@
       "velkk-cache": {"world": [278.1, -80.7, -0.5], "label": "Velkk Cache, K-10"},
       "scalable-area-2": {"world": [271.5, 92.1, -59.9], "label": "Scalable Area, K-7"},
       "qm-k5": {"world": [225.5, 283.3, -34.9], "label": "???, K-5"},
-      "qm-h10": {"world": [-10.3, -77.8, 45.1], "label": "???, H-10"}}},
+      "qm-h10": {"world": [-10.3, -77.8, 45.1], "label": "???, H-10"},
+      "bibliomaniacs-lair": {"world": [62.0, -97.5, 21.0], "label": "Bibliomaniac's Lair, I-10"}}},
     "267": {"spots": {
       "traiffeaux": {"world": [437.5, -290.5, 63.0], "label": "Traiffeaux, K-10"},
       "crawling-cave": {"world": [-349.3, -379.8, 40.3], "label": "Crawling Cave, F-11"},
@@ -795,7 +827,8 @@
       "silvery-plate": {"world": [-923.0, -20.0, -192.0], "label": "???, C-7"},
       "effigy-of-sealing-h2": {"world": [-496.0, 336.0, -178.0], "label": "Effigy of Sealing, H-2"},
       "demonic-architrave": {"world": [197.0, -20.0, 58.0], "label": "Demonic Architrave, C-8"},
-      "meeting-point": {"world": [-102.1, 11.9, -178.0], "label": "Meeting Point, M-6"}}},
+      "meeting-point": {"world": [-102.1, 11.9, -178.0], "label": "Meeting Point, M-6"},
+      "shrouded-workroom": {"world": [-260.0, 316.0, -161.7], "label": "Shrouded Workroom, K-3"}}},
     "251": {"spots": {
       "cermet-grate": {"world": [0.0, 50.2, -14.3], "label": "Cermet Grate, H-6"},
       "romaeve": {"world": [0.0, -180.1, -3.5], "label": "To Ro'Maeve, H-13"},
@@ -821,13 +854,17 @@
     "281": {"spots": {
       "aged-stump": {"world": [-27.2, 33.5, -2.0], "label": "Aged Stump, H-8"},
       "heroic-footprints": {"world": [-19.4, 17.5, -0.4], "label": "Heroic Footprints, H-8"},
-      "odyssean-passage": {"world": [-26.3, -1.3, -0.6], "label": "Odyssean Passage, H-8"}}},
+      "odyssean-passage": {"world": [-26.3, -1.3, -0.6], "label": "Odyssean Passage, H-8"},
+      "test-of-talents": {"world": [-18.7, -9.0, -2.1], "label": "Test of Talents, H-8"}}},
     "48": {"spots": {
       "suldiran": {"world": [41.7, -42.5, -6.0], "label": "Suldiran, J-10"},
       "talhaal": {"world": [-35.9, 107.2, -6.0], "label": "Talhaal, H-6"},
       "gaweesh": {"world": [-64.5, 37.9, -7.0], "label": "Gaweesh, G-8"}}},
     "51": {"spots": {
-      "leypoint": {"world": [-200.0, 80.1, -8.5], "label": "Leypoint, G-8"}}},
+      "leypoint": {"world": [-200.0, 80.1, -8.5], "label": "Leypoint, G-8"},
+      "savage-scars": {"world": [-61.1, -642.9, -11.2], "label": "Savage Scars, H-13"},
+      "aydeewa-subterrane": {"world": [60.0, 400.0, -14.6], "label": "To Aydeewa Subterrane, I-6"},
+      "marolith": {"world": [-260.1, -11.0, -23.9], "label": "Marolith, G-9"}}},
     "53": {"spots": {
       "paparoon": {"world": [-2.0, 10.8, 0.0], "label": "Paparoon, G-7"},
       "ququroon": {"world": [-2.4, 66.8, 0.0], "label": "Ququroon, G-6"},
@@ -882,7 +919,8 @@
       "rahi-fohlatti": {"world": [-14.6, -10.4, 7.9], "label": "Rahi Fohlatti, G-9"},
       "rudolfo": {"world": [119.6, 50.9, 8.0], "label": "Rudolfo, J-7"},
       "zoriboh": {"world": [-44.5, 81.4, 8.0], "label": "Zoriboh, F-6"},
-      "quwi-orihbhe": {"world": [14.6, 10.3, 8.0], "label": "Quwi Orihbhe, G-8"}}},
+      "quwi-orihbhe": {"world": [14.6, 10.3, 8.0], "label": "Quwi Orihbhe, G-8"},
+      "scamplix": {"world": [-39.3, 71.0, 8.0], "label": "Scamplix, F-7"}}},
     "250": {"spots": {
       "jakoh-wahcondalo": {"world": [101.7, -115.8, -15.0], "label": "Jakoh Wahcondalo, J-9"},
       "soun-abralah": {"world": [32.8, -99.5, -8.5], "label": "Soun Abralah, H-9"},
@@ -899,7 +937,8 @@
       "hildegard": {"world": [-65.0, -82.6, -10.0], "label": "Hildegard, F-9"},
       "ghemi-sinterilo": {"world": [-21.3, -2.3, -4.0], "label": "Ghemi Sinterilo, G-7"}}},
     "173": {"spots": {
-      "geomagnetic-fount": {"world": [-113.0, -103.9, 1.5], "label": "Geomagnetic Fount, G-9"}}},
+      "geomagnetic-fount": {"world": [-113.0, -103.9, 1.5], "label": "Geomagnetic Fount, G-9"},
+      "stalagmite": {"world": [50.9, 74.6, 0.4], "label": "Stalagmite, D-9"}}},
     "273": {"spots": {
       "darkened-crevice": {"world": [185.8, 240.7, 27.3], "label": "Darkened Crevice, G-7"},
       "qm-f8": {"world": [-258.3, -218.6, 29.8], "label": "???, H-6", "map": 1}}},
@@ -909,14 +948,16 @@
     "121": {"spots": {
       "cermet-headstone": {"world": [232.3, 280.0, -1.1], "label": "Cermet Headstone, I-7"}}},
     "125": {"spots": {
-      "cermet-headstone": {"world": [-112.3, -220.5, 10.0], "label": "Cermet Headstone, H-9"}}},
+      "cermet-headstone": {"world": [-112.3, -220.5, 10.0], "label": "Cermet Headstone, H-9"},
+      "quicksand-caves-altepa-gate": {"world": [-20.0, 205.0, 22.1], "label": "To Quicksand Caves, I-6"}}},
     "127": {"spots": {
       "cermet-headstone": {"world": [-74.6, -89.7, -5.3], "label": "Cermet Headstone, G-9"}}},
     "2": {"spots": {
       "guilloud": {"world": [-123.8, -469.1, -5.7], "label": "Guilloud, H-10", "map": 1},
       "anguenet": {"world": [214.7, -527.6, -2.0], "label": "Anguenet, J-10", "map": 1}}},
     "7": {"spots": {
-      "loose-sand": {"world": [478.9, 41.7, 20.0], "label": "Loose Sand, K-8"}}},
+      "loose-sand": {"world": [478.9, 41.7, 20.0], "label": "Loose Sand, K-8"},
+      "harvesting-point": {"world": [-75.9, 112.5, -5.9], "label": "Harvesting Point, H-8"}}},
     "4": {"spots": {}},
     "32": {"spots": {
       "iron-gate": {"world": [612.0, 770.0, 130.9], "label": "Iron Gate, H-6"},
@@ -928,7 +969,9 @@
       "koblakiq": {"world": [-64.9, -117.5, 22.8], "label": "Koblakiq, H-11"},
       "guzho-thunderblade": {"world": [-316.4, -260.9, 8.1], "label": "Gu'Zho Thunderblade, E-13"}}},
     "54": {"spots": {
-      "apkallu-guide": {"world": [-545.0, 282.7, -5.4], "label": "Apkallu Guide, F-7", "map": 10}}},
+      "apkallu-guide": {"world": [-545.0, 282.7, -5.4], "label": "Apkallu Guide, F-7", "map": 10},
+      "qm6": {"world": [468.8, 111.8, -12.3], "label": "???, H-10"},
+      "camp-remnants": {"world": [-590.7, 284.8, -4.0], "label": "Camp Remnants, F-7", "map": 10}}},
     "96": {"spots": {
       "rotih-moalghett": {"world": [-64.8, 3.6, -75.6], "label": "Rotih Moalghett, I-8", "map": 1}}},
     "97": {"spots": {
@@ -947,7 +990,8 @@
     "148": {"spots": {
       "raptorlegs-gedwad": {"world": [9.9, 62.3, 23.6], "label": "Raptorlegs Gedwad, F-7"}}},
     "150": {"spots": {
-      "loo-kohor": {"world": [-48.7, -105.0, -16.7], "label": "Loo Kohor, G-7"}}},
+      "loo-kohor": {"world": [-48.7, -105.0, -16.7], "label": "Loo Kohor, G-7"},
+      "ritual-site": {"world": [11.6, -283.6, -0.3], "label": "Ritual Site, H-10"}}},
     "152": {"spots": {
       "hooknox": {"world": [-265.2, -102.5, 12.7], "label": "Hooknox, H-10"}}},
     "161": {"spots": {
@@ -957,26 +1001,32 @@
       "fondactiont": {"world": [-95.2, 195.6, 0.0], "label": "Fondactiont, I-6"},
       "diordinne": {"world": [-107.8, 193.7, 0.0], "label": "Diordinne, I-6"}}},
     "167": {"spots": {
-      "novalmauge": {"world": [30.4, 19.8, -24.0], "label": "Novalmauge, F-8"}}},
+      "novalmauge": {"world": [30.4, 19.8, -24.0], "label": "Novalmauge, F-8"},
+      "frigid-confluence": {"world": [100.0, -57.0, -24.0], "label": "Frigid Confluence, H-9"}}},
     "171": {"spots": {
       "naiko-paneiko": {"world": [294.0, -28.6, -33.4], "label": "Naiko-Paneiko, L-8", "map": 1},
       "rodeupansat": {"world": [129.2, 25.9, -34.4], "label": "Rodeupansat, J-7", "map": 1}}},
     "172": {"spots": {
       "disturbed-dirt": {"world": [142.2, -195.9, 8.2], "label": "Disturbed Dirt, K-9"},
-      "drake-fang": {"world": [-77.0, 59.1, 0.0], "label": "Drake Fang, H-6"}}},
+      "drake-fang": {"world": [-77.0, 59.1, 0.0], "label": "Drake Fang, H-6"},
+      "quadav-inquest": {"world": [1.7, -138.7, 9.7], "label": "Quadav Inquest, I-9"},
+      "makarim": {"world": [-60.9, -333.3, 8.5], "label": "Makarim, H-11"}}},
     "212": {"spots": {
       "outcropping": {"world": [-134.7, -185.2, -11.4], "label": "Outcropping, F-10"}}},
     "143": {"spots": {
-      "peculiar-fissure": {"world": [18.9, 80.9, -31.9], "label": "Peculiar Fissure, G-7", "map": 2}}},
+      "peculiar-fissure": {"world": [18.9, 80.9, -31.9], "label": "Peculiar Fissure, G-7", "map": 2},
+      "perversions-refuge": {"world": [100.0, -60.0, -32.0], "label": "Perversion's Refuge, H-9", "map": 2}}},
     "166": {"spots": {
-      "hazy-rune": {"world": [-260.0, 305.8, -47.3], "label": "Hazy Rune, E-4"}}},
+      "hazy-rune": {"world": [-260.0, 305.8, -47.3], "label": "Hazy Rune, E-4"},
+      "vicious-claw-marks": {"world": [143.5, -56.3, 3.5], "label": "Vicious Claw Marks, J-8"}}},
     "190": {"spots": {
       "hazy-rune": {"world": [-260.0, -134.2, 6.3], "label": "Hazy Rune, E-8", "map": 2}}},
     "194": {"spots": {
       "hazy-rune": {"world": [-584.9, 739.9, -1.4], "label": "Hazy Rune, E-6", "map": 5},
       "qm1": {"world": [420.0, 746.5, -11.5], "label": "???, H-6", "map": 1}}},
     "196": {"spots": {
-      "hazy-rune": {"world": [220.1, 265.5, -41.4], "label": "Hazy Rune, J-5", "map": 1}}},
+      "hazy-rune": {"world": [220.1, 265.5, -41.4], "label": "Hazy Rune, J-5", "map": 1},
+      "hedrov": {"world": [-124.8, 338.5, 1.8], "label": "Hedrov, H-7", "map": 4}}},
     "197": {"spots": {
       "hazy-rune": {"world": [224.8, -340.0, -1.3], "label": "Hazy Rune, K-8"}}},
     "198": {"spots": {
@@ -985,9 +1035,16 @@
       "hazy-rune": {"world": [265.8, 20.1, -1.4], "label": "Hazy Rune, K-8", "map": 3}}},
     "111": {"spots": {
       "lonely-evergreen": {"world": [-161.8, 177.9, -80.1], "label": "Lonely Evergreen, G-7"},
-      "goblin-grenadier": {"world": [-26.3, -76.6, -59.5], "label": "Goblin Grenadier, H-8"}}},
+      "goblin-grenadier": {"world": [-26.3, -76.6, -59.5], "label": "Goblin Grenadier, H-8"},
+      "feiyin": {"world": [280.0, 571.9, 15.9], "label": "To Fei'Yin, J-4"},
+      "point-of-interest": {"world": [240.5, 247.2, 0.0], "label": "Point of Interest, J-6"},
+      "ferric-stench": {"world": [-5.3, -59.8, -59.4], "label": "Ferric Stench, H-8"}}},
     "153": {"spots": {
-      "cloister-of-storms": {"world": [96.5, -221.5, -16.9], "label": "To Cloister of Storms, J-12", "map": 1}}},
+      "cloister-of-storms": {"world": [96.5, -221.5, -16.9], "label": "To Cloister of Storms, J-12", "map": 1},
+      "mandragora-warden": {"world": [82.0, 139.6, 8.6], "label": "Mandragora Warden, F-4"},
+      "muggy-air-d5": {"world": [25.1, 92.9, 6.2], "label": "Muggy Air, D-5"},
+      "muggy-air-h6": {"world": [176.1, 65.3, 8.1], "label": "Muggy Air, H-6"},
+      "muggy-air-h9": {"world": [177.4, -51.4, 6.3], "label": "Muggy Air, H-9"}}},
     "158": {"spots": {
       "seed-fragment": {"world": [-370.0, 80.0, -144.0], "label": "Seed Fragment, F-7"},
       "seed-afterglow-10f": {"world": [-360.0, -40.0, -143.4], "label": "Seed Afterglow, G-10"},
@@ -1002,10 +1059,12 @@
       "craggy-pillar-2": {"world": [-448.0, -11.5, -68.0], "label": "Craggy Pillar, H-8", "map": 3},
       "craggy-pillar-3": {"world": [-368.0, -127.5, -52.5], "label": "Craggy Pillar, G-10", "map": 2},
       "craggy-pillar-4": {"world": [-236.0, 103.0, -52.0], "label": "Craggy Pillar, I-7", "map": 2},
-      "throne-room": {"world": [-559.6, 60.0, -72.7], "label": "To Throne Room, G-7", "map": 3}}},
+      "throne-room": {"world": [-559.6, 60.0, -72.7], "label": "To Throne Room, G-7", "map": 3},
+      "valhallan-rift": {"world": [-554.0, 54.0, -70.0], "label": "Valhallan Rift, G-7", "map": 3}}},
     "163": {"spots": {
       "mahogany-door": {"world": [300.0, 355.0, -1.9], "label": "Mahogany Door"}}},
     "165": {"spots": {
+      "throne-room": {"world": [-115.8, 0.0, -8.7], "label": "Throne Room"},
       "throne-room": {"world": [-115.8, 0.0, -8.7], "label": "Throne Room"}}},
     "169": {"spots": {
       "qm-dark-sap": {"world": [-300.8, 59.9, 25.0], "label": "???, F-8"},
@@ -1019,13 +1078,17 @@
       "seed-afterglow-3f": {"world": [480.0, 0.0, -31.4], "label": "Seed Afterglow, I-9", "map": 3}}},
     "204": {"spots": {
       "cloister-of-frost": {"world": [100.0, 280.0, -4.5], "label": "To Cloister of Frost, I-5", "map": 2},
-      "qubia-arena": {"world": [242.1, 60.0, -25.9], "label": "To Qu'Bia Arena, K-8"}}},
+      "qubia-arena": {"world": [242.1, 60.0, -25.9], "label": "To Qu'Bia Arena, K-8"},
+      "talos": {"world": [10.9, 137.7, -0.9], "label": "Talos, H-7", "map": 2}}},
     "205": {"spots": {
       "cloister-of-flames": {"world": [-58.7, 110.3, 46.8], "label": "To Cloister of Flames, G-6", "map": 8}}},
     "208": {"spots": {
       "goblin-geologist": {"world": [-737.0, -550.0, -10.1], "label": "Goblin Geologist, J-11", "map": 3},
       "chamber-of-oracles": {"world": [-980.2, -282.9, 14.9], "label": "To Chamber of Oracles, D-5", "map": 3},
-      "cloister-of-tremors": {"world": [578.6, -492.0, 6.2], "label": "To Cloister of Tremors, C-8"}}},
+      "cloister-of-tremors": {"world": [578.6, -492.0, 6.2], "label": "To Cloister of Tremors, C-8"},
+      "qm-statue": {"world": [-469.4, 619.9, -1.0], "label": "???, G-11", "map": 4},
+      "qm-battle": {"world": [-533.1, -415.0, -0.9], "label": "???, H-8", "map": 6},
+      "journeys-end": {"world": [-64.0, 302.0, -16.0], "label": "Journey's End, K-10", "map": 5}}},
     "15": {"spots": {
       "machine-outfitter": {"world": [78.7, -801.4, -72.6], "label": "Machine Outfitter, H-13"},
       "ks-01-martello": {"world": [95.0, -734.0, -72.2], "label": "KS-01 Martello, I-13"},
@@ -1047,7 +1110,8 @@
       "kenapa-keppa": {"world": [183.3, 173.2, 23.5], "label": "Kenapa-Keppa, I-7"},
       "lycopodium-rootprint": {"world": [-30.5, 151.9, 14.0], "label": "Lycopodium Rootprint, H-7"}}},
     "106": {"spots": {
-      "cavernous-maw": {"world": [-78.0, 600.0, -0.5], "label": "Cavernous Maw, G-7"}}},
+      "cavernous-maw": {"world": [-78.0, 600.0, -0.5], "label": "Cavernous Maw, G-7"},
+      "to-palborough-mines": {"world": [497.9, 1174.9, -37.5], "label": "To Palborough Mines, K-3"}}},
     "132": {"spots": {
       "briareus": {"world": [-180.0, 260.0, 7.9], "label": "???, G-6"},
       "cavernous-maw": {"world": [-480.0, 799.9, 0.0], "label": "Cavernous Maw, E-3"},
@@ -1126,7 +1190,36 @@
       "gr-05-martello": {"world": [-200.6, 326.9, -32.1], "label": "GR-05 Martello, F-7"},
       "gr-06-martello": {"world": [256.5, 515.7, 33.5], "label": "GR-06 Martello, I-6"},
       "gr-07-martello": {"world": [-244.4, 77.0, -104.1], "label": "GR-07 Martello, E-9"},
-      "gr-08-martello": {"world": [153.6, 151.1, -47.7], "label": "GR-08 Martello, H-8"}}}
+      "gr-08-martello": {"world": [153.6, 151.1, -47.7], "label": "GR-08 Martello, H-8"}}},
+    "52": {"spots": {
+      "jade-sepulcher": {"world": [-100.0, -477.0, -14.8], "label": "To Jade Sepulcher, I-8", "map": 1}}},
+    "61": {"spots": {
+      "acid-eaten-door": {"world": [269.2, -88.0, -33.0], "label": "Acid-eaten Door, I-9"}}},
+    "68": {"spots": {
+      "survey-point-1": {"world": [237.0, 87.7, 39.9], "label": "Survey Point, K-7", "map": 1},
+      "survey-point-2": {"world": [119.9, -29.3, 36.8], "label": "Survey Point, I-9", "map": 1},
+      "survey-point-3": {"world": [-327.1, -20.7, 35.2], "label": "Survey Point, F-8", "map": 4},
+      "final-survey-point": {"world": [-396.4, -439.9, 10.7], "label": "Final Survey Point, G-10", "map": 2}}},
+    "78": {"spots": {
+      "entry-gate": {"world": [486.0, -20.0, -227.6], "label": "Entry Gate"}}},
+    "79": {"spots": {
+      "vexing-sniffles": {"world": [-446.7, -594.5, 8.2], "label": "Vexing Sniffles, E-10"},
+      "savage-scars": {"world": [761.4, 640.9, -8.0], "label": "Savage Scars, I-6", "map": 3}}},
+    "115": {"spots": {
+      "secluded-spot": {"world": [255.4, 3.2, -4.9], "label": "Secluded Spot, J-8"}}},
+    "116": {"spots": {
+      "disturbed-earth": {"world": [395.1, 43.9, -15.9], "label": "Disturbed Earth, J-8"}}},
+    "145": {"spots": {
+      "worn-chest": {"world": [-170.8, 187.3, 15.9], "label": "Worn Chest, F-6", "map": 1},
+      "balgas-dais": {"world": [-140.0, -300.3, -7.5], "label": "To Balga's Dais, G-12"}}},
+    "149": {"spots": {
+      "quemaricond": {"world": [-17.7, -18.2, -0.6], "label": "Quemaricond, G-7"}}},
+    "242": {"spots": {
+      "kupipi": {"world": [2.1, 32.4, 0.0], "label": "Kupipi"}}},
+    "140": {"spots": {
+      "warchief-vatgit": {"world": [-86.0, 255.0, -34.0], "label": "Warchief Vatgit, G-7"}}},
+    "191": {"spots": {
+      "geyser": {"world": [-133.1, 133.2, 3.0], "label": "Geyser, I-8"}}}
   },
   "sources": {"Gnole Claw": [[82, "decrepit-gnole"], [82, "lobison"], [137, "fusty-gnole"], [83, "gnole"]]},
   "avoid": [[91, 83]],

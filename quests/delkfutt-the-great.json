@@ -3,9 +3,8 @@
   "label": "Voracious Resurgence 8-3",
   "page": "The Voracious Resurgence Mission 8-3",
   "order": 8332,
-  "about": "The Voracious Resurgence mission.",
+  "about": "Follow a lead from twenty years ago about the World Eater Egg.",
   "checked": false,
-  "stub": true,
   "mission": 32,
   "current": {
     "log": 65534,
@@ -15,17 +14,71 @@
   "finished": "Next is Oshasha Violation.",
   "steps": [
     {
-      "title": "Go to Shami",
-      "note": "Shami, H-8.",
+      "title": "Talk to Shami",
+      "note": "Port Jeuno, H-8. Cutscene.",
+      "head": "Talk to Shami in Port Jeuno",
+      "text": "Speak with Shami at H-8 in Port Jeuno for a cutscene to start the mission. You can also talk to Elijah at F-6 in Upper Jeuno beforehand for optional dialogue.",
+      "zone": 246,
+      "spot": "shami",
+      "done": []
+    },
+    {
+      "title": "Talk to Valaineral R Davilles",
+      "note": "Southern San d'Oria [S], H-8. Cutscene.",
+      "head": "Talk to Valaineral R Davilles in Southern San d'Oria [S]",
+      "text": "Speak with Valaineral R Davilles at H-8 in Southern San d'Oria [S] for a cutscene. He is a Campaign NPC and may be away in battle; if he does not appear after returning, zone out and back in. You can check the Royal Guards' location with Hinrich, Voucheramme, or Dallus-Mallus.",
+      "zone": 80,
+      "spot": "valaineral-r-davilles",
+      "done": []
+    },
+    {
+      "title": "Touch the Secret Entrance",
+      "note": "Batallia Downs [S], G-7. Enter The Eldieme Necropolis [S].",
+      "head": "Use the Secret Entrance in Batallia Downs [S]",
+      "text": "The shiny Secret Entrance on the east side of G-7 in Batallia Downs [S] takes you into The Eldieme Necropolis [S]. A Survival Guide or Campaign Warp to Batallia Downs [S] puts you close to it.",
+      "zone": 84,
+      "spot": "secret-entrance",
+      "done": []
+    },
+    {
+      "title": "Check the Egg Discovery Site",
+      "note": "The Eldieme Necropolis [S], F-9. Cutscene.",
+      "head": "Inspect the Egg Discovery Site in The Eldieme Necropolis [S]",
+      "text": "Go to F-9 in The Eldieme Necropolis [S] and inspect the Egg Discovery Site for a cutscene. Noillurie (M-7/8) must be available and not on a Campaign Operation, and the site tells you if she is injured or away. You can check the Knights of the Red Rose's location with Hinrich, Voucheramme, or Dallus-Mallus.",
+      "zone": 175,
+      "spot": "egg-discovery-site",
+      "done": []
+    },
+    {
+      "title": "Win the battle",
+      "note": "The Eldieme Necropolis [S], F-9. 15-minute fight.",
+      "head": "Check the Egg Discovery Site to start the battle",
+      "text": "The Egg Discovery Site now starts a 15-minute fight: Sa'Jho Shieldbreaker (PLD), Sharpshot Luttdrutt (RNG) and Enkelados (BST), who brings 3 Saplings. All foes except the Saplings are immune to sleep and break, and Sa'Jho Shieldbreaker is immune to silence. Sharpshot Luttdrutt spawns on the ledge above the site, so pull him down or stand on the ledge so the others come up. Enkelados usually calls Familiar, but charms people once their Saplings are dead.",
+      "zone": 175,
+      "spot": "egg-discovery-site",
+      "done": []
+    },
+    {
+      "title": "Check the Egg Discovery Site again",
+      "note": "The Eldieme Necropolis [S], F-9. Cutscene.",
+      "head": "Inspect the Egg Discovery Site after the fight",
+      "text": "After winning the battle, inspect the Egg Discovery Site at F-9 in The Eldieme Necropolis [S] for another cutscene.",
+      "zone": 175,
+      "spot": "egg-discovery-site",
+      "done": []
+    },
+    {
+      "title": "Return to Valaineral R Davilles",
+      "note": "Southern San d'Oria [S], H-8. Hi-Elixir, Chac-chacs.",
+      "head": "Return to Valaineral R Davilles in Southern San d'Oria [S]",
+      "text": "Return to Valaineral R Davilles at H-8 in Southern San d'Oria [S] for the final cutscene. Make sure you have two free inventory slots for your Hi-Elixir and Chac-chacs rewards, and you also receive the title Parter of the Veil.",
+      "zone": 80,
+      "spot": "valaineral-r-davilles",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Shami",
-      "text": "",
-      "zone": 246,
-      "spot": "shami"
+      ]
     }
   ]
 }

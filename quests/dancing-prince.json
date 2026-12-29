@@ -3,9 +3,8 @@
   "label": "Voracious Resurgence 3-1",
   "page": "The Voracious Resurgence Mission 3-1",
   "order": 8309,
-  "about": "The Voracious Resurgence mission.",
+  "about": "Help prepare Trion for a ball at House Virgaut and stop Orcish interference.",
   "checked": false,
-  "stub": true,
   "mission": 9,
   "current": {
     "log": 65534,
@@ -15,17 +14,70 @@
   "finished": "Next is Claidie's Concern.",
   "steps": [
     {
-      "title": "Go to Halver",
-      "note": "Halver, I-9.",
+      "title": "Talk to Halver",
+      "note": "Chateau d'Oraguille, I-9. Cutscene.",
+      "done": [],
+      "zone": 233,
+      "spot": "halver",
+      "head": "Talk to Halver",
+      "text": "Enter Chateau d'Oraguille from Northern San d'Oria (Home Point #2 is closest) and speak to Halver for a cutscene."
+    },
+    {
+      "title": "Talk to Rahal",
+      "note": "Chateau d'Oraguille, H-9. Cutscene.",
+      "done": [],
+      "zone": 233,
+      "spot": "rahal",
+      "head": "Talk to Rahal",
+      "text": "Go to the Royal Knights' quarters on the west side of Chateau d'Oraguille and speak to Rahal for a cutscene."
+    },
+    {
+      "title": "Talk to Quemaricond",
+      "note": "Davoi, G-7/H-7. Cutscene.",
+      "done": [],
+      "zone": 149,
+      "spot": "quemaricond",
+      "head": "Talk to Quemaricond in Davoi",
+      "text": "Travel to Davoi by Proto-Waypoint or Survival Guide. Find Quemaricond walking back and forth along the path at G-7 and H-7, and speak to him for a cutscene."
+    },
+    {
+      "title": "Defeat the Orcish Bewitcher",
+      "note": "Monastic Cavern, H-9/H-10. Gives Orcish battle plan.",
+      "done": [
+        {
+          "key_item": 3254
+        }
+      ],
+      "zone": 150,
+      "spot": "ritual-site",
+      "head": "Examine the Ritual Site and defeat the Orcish Bewitcher",
+      "text": "Enter Monastic Cavern from the H-11 entrance in Davoi. Examine the Ritual Site on the border of H-9 and H-10 to spawn the Orcish Bewitcher, a Black Mage/Dark Knight with about 30,000 HP that can use Manafont as early as 90% HP. Defeating it automatically grants the key item Orcish battle plan."
+    },
+    {
+      "title": "Return to Quemaricond",
+      "note": "Davoi, G-7/H-7. Gives Quemaricond's report.",
+      "done": [
+        {
+          "key_item": 3255
+        }
+      ],
+      "zone": 149,
+      "spot": "quemaricond",
+      "head": "Report back to Quemaricond",
+      "text": "Return to Quemaricond in Davoi at G-7/H-7 for a cutscene and the key item Quemaricond's report. Casting Escape and re-entering Davoi is the quickest way back."
+    },
+    {
+      "title": "Return to Rahal",
+      "note": "Chateau d'Oraguille, H-9. Final cutscene and 20,000 gil.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Halver",
-      "text": "",
       "zone": 233,
-      "spot": "halver"
+      "spot": "rahal",
+      "head": "Talk to Rahal",
+      "text": "Go back to Rahal in Chateau d'Oraguille for the final cutscene and your reward of 20,000 gil."
     }
   ]
 }

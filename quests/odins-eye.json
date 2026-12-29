@@ -3,9 +3,8 @@
   "label": "Voracious Resurgence 10-6",
   "page": "The Voracious Resurgence Mission 10-6",
   "order": 8342,
-  "about": "The Voracious Resurgence mission.",
+  "about": "Gather the pieces of Raebrimm's soul in Dynamis - Xarcabard and report back to Bastok Mines.",
   "checked": false,
-  "stub": true,
   "mission": 42,
   "current": {
     "log": 65534,
@@ -15,15 +14,74 @@
   "finished": "Next is Moglesse Oblige.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Inspect Heroes' Gambit",
+      "note": "Xarcabard, J-9; cutscene and Despairing psyche.",
+      "zone": 112,
+      "spot": "heroes-gambit",
+      "done": [
+        {
+          "key_item": 3333
+        }
+      ],
+      "head": "Examine Heroes' Gambit in Xarcabard",
+      "text": "You need access to Dynamis - Xarcabard to finish this mission. Change areas after completing the previous mission, or the Twinkling Presence spots inside will not appear. Examine Heroes' Gambit at J-9 for a cutscene and the Despairing psyche key item."
+    },
+    {
+      "title": "Check Twinkling Presence (I-9)",
+      "note": "Dynamis - Xarcabard, I-9; one of four psyche key items.",
+      "zone": 135,
+      "done": [],
+      "head": "Examine the Twinkling Presence at I-9",
+      "text": "Enter Dynamis - Xarcabard and collect four psyche shards from Twinkling Presence spots in any order: Suffering psyche, Anguished psyche, Rancorous psyche, and Determined psyche. This one is in the northwest part of I-9, in the flat area surrounded by demons."
+    },
+    {
+      "title": "Check Twinkling Presence (H-7)",
+      "note": "Dynamis - Xarcabard, H-7; one of four psyche key items.",
+      "zone": 135,
+      "done": [],
+      "head": "Examine the Twinkling Presence at H-7",
+      "text": "Go to the east side of H-7 in Dynamis - Xarcabard. The Twinkling Presence sits on top of the right cliff visible as you walk up the ramp. Examine it for another psyche key item."
+    },
+    {
+      "title": "Check Twinkling Presence (F-7)",
+      "note": "Dynamis - Xarcabard, F-7; one of four psyche key items.",
+      "zone": 135,
+      "done": [],
+      "head": "Examine the Twinkling Presence at F-7",
+      "text": "Head to the north middle of F-7 in Dynamis - Xarcabard, above where the entrance to Uleguerand Range is in Xarcabard. Examine the Twinkling Presence for another psyche key item."
+    },
+    {
+      "title": "Check Twinkling Presence (G-10)",
+      "note": "Dynamis - Xarcabard, G-10; one of four psyche key items.",
+      "zone": 135,
+      "done": [],
+      "head": "Examine the Twinkling Presence at G-10",
+      "text": "Go to the northwest corner of G-10 in Dynamis - Xarcabard. Examine the Twinkling Presence for the last psyche key item."
+    },
+    {
+      "title": "Inspect Before Castle Zvahl",
+      "note": "Dynamis - Xarcabard, D-7; cutscene and Raebrimm's memento.",
+      "zone": 135,
+      "done": [
+        {
+          "key_item": 3338
+        }
+      ],
+      "head": "Examine Before Castle Zvahl",
+      "text": "Once you have all four psyche key items, go to D-7 where the Dynamis Lord fight takes place and examine the glowing Before Castle Zvahl spot. Starting the cutscene transports you out of Dynamis - Xarcabard and gives you Raebrimm's memento."
+    },
+    {
+      "title": "Talk to Gumbah",
+      "note": "Bastok Mines, J-7; cutscene and Cornelia's Belt.",
+      "zone": 234,
+      "spot": "gumbah",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Talk to Gumbah in Bastok Mines",
+      "text": "Gumbah (J-7, Bastok Mines) closes the mission with a last cutscene. Keep a free inventory slot for Cornelia's Belt; you also earn the title Sender of Shadow."
     }
   ]
 }

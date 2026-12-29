@@ -3,9 +3,8 @@
   "label": "Voracious Resurgence 4-2",
   "page": "The Voracious Resurgence Mission 4-2",
   "order": 8315,
-  "about": "The Voracious Resurgence mission.",
+  "about": "An emergency meeting in Bastok sends you to Palborough Mines.",
   "checked": false,
-  "stub": true,
   "mission": 15,
   "current": {
     "log": 65534,
@@ -15,15 +14,64 @@
   "finished": "Next is Naja the Ambitious.",
   "steps": [
     {
-      "title": "Go to Iron Eater",
-      "note": "Iron Eater, J-8.",
+      "title": "Talk to Iron Eater",
+      "note": "Iron Eater, J-8: cutscene.",
+      "done": [],
+      "head": "Talk to Iron Eater",
+      "text": "Speak with Iron Eater in the President's Office in Metalworks (J-8), near Home Point #1, for a cutscene. Optionally, you can talk to Naji nearby at J-8 first for a brief comment on injuries from the previous mission.",
+      "zone": 237,
+      "spot": "iron-eater"
+    },
+    {
+      "title": "Enter Palborough Mines",
+      "note": "North Gustaberg, K-3: walk in for a cutscene.",
+      "done": [],
+      "head": "Enter Palborough Mines from North Gustaberg",
+      "text": "Walk into Palborough Mines from North Gustaberg (K-3) to trigger a cutscene; teleporting directly into the mines does not start it. The closest warp is the Abyssea - Grauberg Cavernous Maw, or you can use Escape from the Palborough Mines Home Point to land right outside the entrance.",
+      "zone": 106,
+      "spot": "to-palborough-mines"
+    },
+    {
+      "title": "Examine Perversion's Refuge",
+      "note": "Palborough Mines, H-9 (Map 3): cutscene.",
+      "done": [],
+      "head": "Examine Perversion's Refuge",
+      "text": "Go to Map 3 of Palborough Mines and examine Perversion's Refuge at H-9 for a cutscene. Go north from Home Point #1 in Palborough Mines. Without that Home Point, Domenic can send you to Waughroon Shrine.",
+      "zone": 143,
+      "spot": "perversions-refuge"
+    },
+    {
+      "title": "Defeat Mind-warped Scorpion",
+      "note": "Palborough Mines, H-9 (Map 3): battle.",
+      "done": [],
+      "head": "Defeat Mind-warped Scorpion",
+      "text": "Examine Perversion's Refuge at H-9 again to start a confrontation with Mind-warped Scorpion. It has around 50,000 HP and an en-Drain effect on its melee hits.",
+      "zone": 143,
+      "spot": "perversions-refuge"
+    },
+    {
+      "title": "Examine Perversion's Refuge again",
+      "note": "Palborough Mines, H-9 (Map 3): cutscene and Iapetus.",
+      "done": [
+        {
+          "item": 21886
+        }
+      ],
+      "head": "Examine Perversion's Refuge for your reward",
+      "text": "Examine Perversion's Refuge at H-9 one more time after the battle for a cutscene and Iapetus. Have a free inventory slot.",
+      "zone": 143,
+      "spot": "perversions-refuge"
+    },
+    {
+      "title": "Return to Iron Eater",
+      "note": "Iron Eater, J-8: final cutscene and 12 Seafood Gratin.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Iron Eater",
-      "text": "",
+      "head": "Return to Iron Eater",
+      "text": "Go back to Iron Eater in Metalworks (J-8) for the final cutscene and 12 Seafood Gratin. Have a free inventory slot. You can talk to Iron Eater again afterward for optional extra dialogue.",
       "zone": 237,
       "spot": "iron-eater"
     }

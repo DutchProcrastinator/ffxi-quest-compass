@@ -1,8 +1,13 @@
 {
  "page": "The Voracious Resurgence Mission 4-1",
- "taken": "2026-12-28",
- "changed": "left out: tables, pictures",
+ "taken": "2026-12-29",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak with Gumbah in Bastok Mines HP #1, upper level (J-7) for a cutscene to begin the Mission.\n• Speak with Drangord (D-7) near the entrance to Zeruhn Mines for another cutscene.\n• Enter Zeruhn Mines from Bastok Mines for a cutscene.\n • Optional: Drake Fang in Zeruhn Mines (H-6) will direct you south to stop the Quadav attack.\n• Touch the Quadav Inquest (I-9) for a cutscene.\n• Touch the Quadav Inquest again to begin a confrontation with:\n • Do'Bho Venomtail (BLM) - 30k HP\n  • Do'Bho Venomtail uses Manafont and has a 100 HP/tic Enpoison effect on melee hits.\n • Old Quadav WAR - 25k HP\n • Brass Quadav DRK - 25k HP\n • Copper Quadav THF - 25k HP\n• Touch the Quadav Inquest once more for a final cutscene and your reward.\nGallery\nArt gallery of images used in the cutscenes of this mission."
+  "• Speak with Gumbah in Bastok Mines HP #1, upper level (J-7) for a cutscene to begin the Mission.",
+  "• Speak with Drangord (D-7) near the entrance to Zeruhn Mines for another cutscene.",
+  "• Enter Zeruhn Mines from Bastok Mines for a cutscene.\n • Optional: Drake Fang in Zeruhn Mines (H-6) will direct you south to stop the Quadav attack.",
+  "• Touch the Quadav Inquest (I-9) for a cutscene.",
+  "• Touch the Quadav Inquest again to begin a confrontation with:\n • Do'Bho Venomtail (BLM) - 30k HP\n  • Do'Bho Venomtail uses Manafont and has a 100 HP/tic Enpoison effect on melee hits.\n • Old Quadav WAR - 25k HP\n • Brass Quadav DRK - 25k HP\n • Copper Quadav THF - 25k HP",
+  "• Touch the Quadav Inquest once more for a final cutscene and your reward."
  ]
 }

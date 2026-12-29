@@ -3,9 +3,8 @@
   "label": "Voracious Resurgence 1-4",
   "page": "The Voracious Resurgence Mission 1-4",
   "order": 8303,
-  "about": "The Voracious Resurgence mission.",
+  "about": "Assist the Mythril Musketeers in Korroloka Tunnel.",
   "checked": false,
-  "stub": true,
   "mission": 3,
   "current": {
     "log": 65534,
@@ -15,15 +14,51 @@
   "finished": "Next is Kupipi's Dilemma.",
   "steps": [
     {
-      "title": "Go to Gumbah",
-      "note": "Gumbah, J-7.",
+      "title": "Talk to Gumbah",
+      "note": "Bastok Mines, J-7. Cutscene.",
+      "done": [],
+      "head": "Talk to Gumbah in Bastok Mines",
+      "text": "Speak to Gumbah at his house in Bastok Mines (J-7), near Home Point #1, for a cutscene.",
+      "zone": 234,
+      "spot": "gumbah"
+    },
+    {
+      "title": "Examine the Stalagmite",
+      "note": "Korroloka Tunnel, D-9 (Map 1). Cutscene.",
+      "done": [],
+      "head": "Examine the Stalagmite in Korroloka Tunnel",
+      "text": "The way into Korroloka Tunnel is through Zeruhn Mines: walk from Bastok Mines or use the Survival Guide. On the first map, stay on the lower level and examine the Stalagmite at D-9 for a cutscene.",
+      "zone": 173,
+      "spot": "stalagmite"
+    },
+    {
+      "title": "Defeat the trio",
+      "note": "Korroloka Tunnel, D-9 (Map 1). Battle.",
+      "done": [],
+      "head": "Examine the Stalagmite to fight",
+      "text": "The Stalagmite now starts a 15-minute fight with Gloom Phantom (WAR/DRK), Magh Bihu (RDM) and Dazbog (PLD). Each has about 30,000 HP and uses its job's SP abilities. They can coordinate skillchains and magic bursts when focusing on the same target. Ark Angel TT can sleep Magh Bihu and Dazbog.",
+      "zone": 173,
+      "spot": "stalagmite"
+    },
+    {
+      "title": "Examine the Stalagmite again",
+      "note": "Korroloka Tunnel, D-9 (Map 1). Cutscene.",
+      "done": [],
+      "head": "Examine the Stalagmite after the fight",
+      "text": "After defeating the trio, examine the Stalagmite at D-9 again for another cutscene.",
+      "zone": 173,
+      "spot": "stalagmite"
+    },
+    {
+      "title": "Return to Gumbah",
+      "note": "Bastok Mines, J-7. Maat's Mix and 12 Omelette Sandwiches.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Gumbah",
-      "text": "",
+      "head": "Return to Gumbah in Bastok Mines",
+      "text": "Have two free inventory slots, then speak to Gumbah in Bastok Mines (J-7) for a cutscene. You receive a Maat's Mix, 12 Omelette Sandwiches, and the title Destiny Destroyer...Destroyer.",
       "zone": 234,
       "spot": "gumbah"
     }

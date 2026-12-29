@@ -1,8 +1,11 @@
 {
  "page": "The Voracious Resurgence Mission 7-4",
- "taken": "2026-12-28",
- "changed": "left out: tables, pictures",
+ "taken": "2026-12-29",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Halver in Chateau d'Oraguille for a cutscene to begin the mission.\n • The Memorian, the Magicked Doll will be activated in this cutscene.\n • You will also receive Trion's directive afterwards.\n• Speak with Rahal in the Royal Knight's quarters for another cutscene.\n • The Memorian, the Magicked Doll will be activated in this cutscene.\nRetrieving Lost Memories\n• Head to Ifrit's Cauldron with multiple Pickaxes. Locate Mining Points around the zone to obtain Ember-encrusted orichalcum.\n • Ostalie, Southern San d'Oria (E-9) near HP #4 sells Pickaxes.\n• Use the Ifrit's Cauldron Unity warp (iLvl 125), and follow the provided route to visit every location until it is found.\n • There are 7 correct Mining Points and 5 wrong ones.\n  • The correct spots are: Map 5 (G-8), Map 3 (J-7), Map 3 (F-7), Map 4 (F-7), Map 1 (F-9), Map 1 (G-8), Map 7 (I-10).\n • Most of the correct spots are located outdoors and will give the key item on the very first hit.\n • The correct mining spot cycles with the other correct ones so you only have to check them if doing this with multiple people.\n • The correct mining spot can only be seen by players who are on this mission and don't already have the Ember-encrusted orichalcum in their inventory.\n • If a mining spot gives items then it is not the correct mining spot.\n • If you receive the \"Event skipped.\" message due to aggro when mining the correct spot, your log will not show that you received the key item.\n  • Check your Temporary Key Items list to be sure you received it in this case.\n• Return to Rahal for the final cutscene and your reward.\n • At this point, the Memorian, the Magicked Doll will also signal that your quest is complete if you have obtained all of the other memories.\n  • See the hidden mission entry for details on this sub-task and retrieving the rest of the memories if you did not receive the . Depleted Memorian at the end of this mission.\nNotes\n• At this point, you can now open up access to two new Records of Eminence objectives. See the NPC Elijah in Upper Jeuno near Home Point #1 for more information.\nGallery\nArt gallery of images used in the cutscenes of this mission."
+  "",
+  "",
+  "",
+  ""
  ]
 }
