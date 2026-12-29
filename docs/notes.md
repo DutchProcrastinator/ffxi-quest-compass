@@ -29,6 +29,7 @@ What was found out and how things work, moved from `HANDOFF.md` on 2026-12-27, w
 - 2026-12-28: all series imported again on the PC (with the game), so stubs have spots and map squares. Zones that got their first spots are in `DRAWN`; NPCs no walking line reaches are in `ISLANDS` (`tests/test_guide.py`).
 - 2026-12-28: the last `agy` run wrote 83 more. Its new spots were matched by name against the server's positions and the game's maps; those not found, or in zones without a teleporter or zone line (268, 269, 272, 276, 277, 284), were left out, so those steps name only the zone.
 - 2026-12-29: the last 38 Adoulin quests. Spots in zones 269 and 272 and Hazy Runes on unknown maps (191, 193, 195, 204) were left out. Spots behind a fake wall or a Climbing wall are kept and listed in `ISLANDS` (`tests/test_guide.py`). A few spot labels name BG Wiki's map square, one off the game's.
+- 2026-12-29: `agy` wrote the add-on, Voracious Resurgence, first six Bastok and 27 Abyssea files. Spots in zones without a teleporter or zone line were left out (Abyssea's are kept; they have no walking lines). ACP's scripts are empty, so their key items are unproven. The texts that copied ten or more words of BG Wiki in a row were reworded, lists of monsters aside.
 - To write one for real, replace the file (same `order`) after `docs/adding-quests.md` and leave out `stub`. The script `run.sh` of the Rhapsodies trial finds the stub in its copy: tell the agent to replace it.
 - `tools/check_quest.py` skips stubs. It knows the `zilart` and `cop` scripts.
 
