@@ -22,6 +22,8 @@ MOST_PLAYED = 30 * 365 * 86400      # anything longer is not a play time
 ROW = re.compile(r'^\s*\[(\d+)\] = \{(.*)\},?\s*$', re.M)
 TEXT = re.compile(r'(\w+)="((?:[^"\\]|\\.)*)"')
 NUMBER = re.compile(r'(\w+)=(-?\d+)')
+LEVELS = re.compile(r'\blevels=\{([^}]*)\}')        # of a spell: {[job]=level}
+PAIR = re.compile(r'\[(\d+)\]=(\d+)')
 
 
 def unescape(text):
@@ -43,6 +45,11 @@ class Resources:
             for number, body in ROW.findall(text):
                 entry = {key: unescape(value) for key, value in TEXT.findall(body)}
                 entry |= {key: int(value) for key, value in NUMBER.findall(TEXT.sub("", body))}
+                levels = LEVELS.search(body)
+                if levels:
+                    entry["levels"] = {int(job): int(level) for job, level in PAIR.findall(levels[1])}
+                if "unlearnable=true" in body:
+                    entry["unlearnable"] = True
                 found[int(number)] = entry
             self.lists[name] = found
         return self.lists[name]

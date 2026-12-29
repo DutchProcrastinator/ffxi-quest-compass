@@ -30,7 +30,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 -- Read-only: it sends nothing to the game or the server, only writes files in its data folder.
 _addon.name = 'QuestCompass'
 _addon.author = 'quest-compass'
-_addon.version = '0.12'
+_addon.version = '0.13'
 _addon.commands = {'questcompass', 'qc'}
 
 local POSITION_DELAY, HEARTBEAT, PROGRESS_DELAY = 0.2, 2, 1
@@ -338,15 +338,19 @@ end
 local function profile()
     local player = windower.ffxi.get_player()
     if not player then return end
-    local trusts = {}
+    local trusts, known_spells = {}, {}
     for id, known in pairs(windower.ffxi.get_spells() or {}) do
-        if known and id >= FIRST_TRUST then trusts[#trusts + 1] = id end
+        if known then
+            local list = id >= FIRST_TRUST and trusts or known_spells
+            list[#list + 1] = id
+        end
     end
     table.sort(trusts)
+    table.sort(known_spells)
     return json({character = player.id, name = player.name, main_job = player.main_job_id, sub_job = player.sub_job_id,
                  jobs = player.jobs, job_points = player.job_points, merits = player.merits, skills = player.skills,
                  status = status, masters = masters, merit_points = merits, eminence = eminence, played = played,
-                 trusts = trusts})
+                 trusts = trusts, spells = known_spells})
 end
 
 -- What is in every bag, and what is worn.

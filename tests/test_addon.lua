@@ -89,7 +89,7 @@ handlers['incoming chunk'](0x112, packet(136, {[0x04] = {7, 1}, [0x84] = {2, 4}}
 handlers['incoming chunk'](0x00A, packet(200, {[0xA0] = {1000000, 4}}))
 now = 140; handlers.prerender()
 local about = read('profile.json')
-for _, want in ipairs({'"character":7', '"name":"Tester \\u0022x\\u0022"', '"jobs":{"WHM":99}', '"trusts":[900]', '"played":1000000',
+for _, want in ipairs({'"character":7', '"name":"Tester \\u0022x\\u0022"', '"jobs":{"WHM":99}', '"trusts":[900]', '"spells":[1,122]', '"played":1000000',
     '"merit_points":{"limit":9000,"max":75,"points":30}', '"masters":{"1":20,"3":5}', '"eminence":"ff' .. ('00'):rep(127) .. '"',
     '"unity":6,"unity_points":5000,"unity_rank":3', '"master":17', '"exemplar":123456', '"title":4', '"item_level":119'}) do
     assert(about:find(want, 1, true), want .. ' not in ' .. about)

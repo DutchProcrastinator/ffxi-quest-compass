@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 from typing import NamedTuple
 
-from . import banners, currencies, demo, items, profile, setup
+from . import banners, currencies, demo, items, profile, setup, upgrades
 from .gamemaps import ADDON_DATA, SUPERWARP, GameMaps, OfflineMaps, SavedMaps
 from .collect import DEFAULT
 from .guide import EXPANSIONS, Guide, last_seen, set_game_clock
@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TICK_MS, SILENT_AFTER, LOOK_AGAIN = 200, 8, 5      # seconds, the last two
 BONUSES = {249: "experience point", 579: "capacity point"}     # the game's status effects for them: Dedication, Commitment
 GONE_AFTER = 10                                                 # seconds: after a zone change the game may send the effects late
-PAGES = ("ports", "tour", "currencies", "guides", "settings", "profile", "inventory", "equipment")
+PAGES = ("ports", "tour", "currencies", "guides", "settings", "profile", "inventory", "equipment", "upgrades")
 TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".webp": "image/webp"}
 
 
@@ -514,6 +514,8 @@ class Controller:
                 listing = currencies.listing(progress)
             elif self.page in ("profile", "inventory", "equipment"):
                 listing = self.character_page()
+            elif self.page == "upgrades":
+                listing = upgrades.upgrades(self.guide, self.res, progress, self.about("profile"), self.about("items"))
             elif self.page == "guides":
                 listing = None      # the page is all in index.html
             else:
@@ -540,9 +542,11 @@ class Controller:
 
     def character_page(self):
         """What the profile, inventory or equipment page shows."""
-        name = "profile" if self.page == "profile" else "items"
-        about = demo.about(name) if self.is_demo else self.files.about(name)
-        return getattr(profile, self.page)(self.res, about)
+        return getattr(profile, self.page)(self.res, self.about("profile" if self.page == "profile" else "items"))
+
+    def about(self, name):
+        """The add-on's profile or bags, in the demo made-up ones."""
+        return demo.about(name) if self.is_demo else self.files.about(name)
 
     def icon(self, number):
         """An item's icon from the game's files, as PNG, or None."""

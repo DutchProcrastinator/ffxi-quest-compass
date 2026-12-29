@@ -1,11 +1,11 @@
 # TASKS.md — Project State & Continuity Tracker
 
 ## Current Focus
-- The Upgrades page (step 43).
+- The owner's check of the Upgrades page in the game (step 43).
 - The checks in the game that are still open; old expansions wait for a server emulator.
 
 ## Immediate Next Steps
-43. Build the Upgrades page: a sidebar icon for what the character can still get (inventory, jobs, weapon skills, skills, spells, Trusts, mounts, maps), in three stages; see `docs/upgrades-plan.md` (asked by the owner).
+43. Check the Upgrades page in the game (the owner), after restarting the app and `//lua reload questcompass` (add-on 0.13): are storage, jobs, weapon skills, Trusts, mounts and maps right for your character, are the skill caps the same as in the game's menu, and do the listed spells make sense?
 - Windower pull request open (https://github.com/Windower/Lua/pull/2626): answer what they ask, see `docs/windower-submission.md`. The owner has tested the app in the game with Wings of the Goddess only.
 2. Check the teleporter menus in-game (the owner): use the Runic Portal in Whitegate, ask a Campaign Arbiter for a teleport, and talk to your nation's outpost teleporter and a Unity teleporter: each list under My teleporters should fill in. Outposts are the least certain, they come only from the emulator. Not tested yet; the rest of this check was (2026-12-28).
 3. Test the missions and quests of expansions the owner already finished with a server emulator, later (task 31): they can't be played again. Does the app pick the right one, move on when it is finished, and do steps tick off? Set `checked` to true in a quest file, or remove it, once it was played.
@@ -49,6 +49,7 @@ Only when nothing is left above: no open steps, tests in the game included, and 
   - AI-written code (checked 2026-12-27): no written rule found for or against it in their wiki page, repository or recent pull requests; their Discord was not checked. Byrth, who can merge there, merged fixes found with Gemini (Windower/Lua#2600); reviewers do question unproven claims ("did you use AI?", #2526). So say in the pull request that AI wrote it, test in the game first, and keep it small. Ask on their Discord before preparing it.
 
 ## Recently Completed
+- [2026-12-29] The Upgrades page (asked by the owner): inventory, jobs and level cap, quested weapon skills, skills below their cap, spells (add-on 0.13), Trusts, mounts, maps and craft levels. Looked at in demo mode in a browser at 420 and 1280 pixels, and run on the owner's add-on files outside the window. Not looked at in the app's window or checked in the game.
 - [2026-12-29] Fixed: the new-day notification never showed on GNOME, which removed it the moment it arrived (the owner got none). Reproduced and checked in a headless GNOME Shell, not yet seen on the desktop.
 - [2026-12-29] A Guides page behind a book icon in the sidebar (asked by the owner): links to BG Wiki's guides for levelling, level 99 and more, listed by hand in `ui/index.html`. Looked at in a browser at 420 pixels, not in the app's own window.
 - [2026-12-29] Bug hunt (asked by the owner), fixed: a quest chosen under Show stayed when it was finished with the app closed; choosing another game folder left the app thinking it was still on the settings page; closing the demo could overwrite what the app had saved meanwhile; a half-written add-on file could replace the saved copy used without the game. Also: filling the window takes a third of the time (8 ms instead of 22). Covered by tests except the page one; not looked at in the window.

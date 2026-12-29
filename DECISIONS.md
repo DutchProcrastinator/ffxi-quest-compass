@@ -108,3 +108,5 @@
 - [2026-12-29] The sidebar shows the expansions' title banners, read from the player's game: always in the wide one, on a card at hover or keyboard focus in the slim bar — chosen by the owner: item icons didn't say which expansion they stood for, and banners in the slim bar would take too much room in a docked window.
 - [2026-12-29] In the wide sidebar a banner unfolds under the name only while pointed at or focused from the keyboard, instead of always showing — the owner meant it that way.
 - [2026-12-29] An expansion whose story is finished gets a green check mark in the sidebar, but its bar stays red and keeps its count until everything is done — asked by the owner: there are still optional quests.
+- [2026-12-29] The Upgrades page shows one row per chain (the next Gobbiebag part, the next level cap), not every step, and hides what you have until asked — a list of everything would bury what to do next.
+- [2026-12-29] The quests behind each upgrade are listed by hand in `questcompass/upgrades.py`; the skill caps are made from LandSandBoat's table (`tools/build_skills.py`) — the game sends neither.

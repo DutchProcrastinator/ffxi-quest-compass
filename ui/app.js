@@ -382,7 +382,7 @@ function drawTimes(t) {
 
 // The sidebar: which expansion or which of the tools is open. The expansions are a list beside their button.
 let page = "";
-const PAGES = ["ports", "tour", "currencies", "guides", "settings", "profile", "inventory", "equipment"];
+const PAGES = ["ports", "tour", "currencies", "guides", "settings", "profile", "inventory", "equipment", "upgrades"];
 // One icon in the sidebar, with tabs between them.
 const CHARACTER = ["profile", "inventory", "equipment", "currencies"];
 function drawSide() {
@@ -417,7 +417,7 @@ function drawSide() {
     }));
     if (focused) $("games").querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus();
   });
-  for (const [id, pages] of [["goports", ["ports"]], ["gotour", ["tour"]], ["goguides", ["guides"]], ["gosettings", ["settings"]], ["goprofile", CHARACTER]]) {
+  for (const [id, pages] of [["goports", ["ports"]], ["gotour", ["tour"]], ["goupgrades", ["upgrades"]], ["goguides", ["guides"]], ["gosettings", ["settings"]], ["goprofile", CHARACTER]]) {
     if (pages.includes(page)) $(id).setAttribute("aria-current", "page");
     else $(id).removeAttribute("aria-current");
   }
@@ -697,6 +697,62 @@ window.showEquipment = e => {
   $("worn").replaceChildren(grid, sheet("Worn", e.slots.map(s => [s.slot, s.item?.name ?? "–"])));
 };
 
+// What the character can still get. Sections stay open or closed while the list changes.
+let upgrades = null;
+const unfolded = new Set();
+window.showUpgrades = list => { upgrades = list; drawUpgrades(); };
+function upgrade(r) {
+  const item = make("li", undefined, r.done ? "done" : r.done === false ? "" : "unknown"), head = make("div");
+  head.append(make("b", r.name), make("span", r.note));
+  item.append(head);
+  if (r.need) item.append(make("p", r.need));
+  if (r.items.length) {
+    const list = make("ul");
+    for (const [name, carried] of r.items) list.append(make("li", `${carried ? "✓" : "○"} ${name}${carried ? " (carried)" : ""}`, carried ? "ok" : ""));
+    item.append(list);
+  }
+  const row = make("div", undefined, "row");
+  if (r.quest) {
+    const button = make("button", "Open quest");
+    button.dataset.key = `open ${r.name}`;
+    button.setAttribute("aria-label", `Open the quest for ${r.name}`);
+    button.onclick = () => { send({quest: r.quest, page: ""}); document.querySelector("main").scrollTop = 0; };
+    row.append(button);
+  }
+  if (r.wiki) {
+    const link = make("a", "BG Wiki");
+    link.href = r.wiki;
+    link.setAttribute("aria-label", `BG Wiki: ${r.name}`);
+    row.append(link);
+  }
+  item.append(row);
+  return item;
+}
+function drawUpgrades() {
+  if (!upgrades) return;
+  if (!upgrades.known) return $("upgradeslist").replaceChildren(make("p", UNSEEN, "note"));
+  const all = $("upgradesall").checked, focused = document.activeElement?.dataset?.key;
+  const nodes = upgrades.sections.map(s => {
+    const box = make("details"), head = make("summary"), have = s.rows.filter(r => r.done).length;
+    const unknown = s.rows.filter(r => r.done === null).length;
+    const count = !s.counted ? "" : unknown === s.rows.length ? "not known yet" : `${have} of ${s.rows.length}` + (unknown ? `, ${unknown} not known` : "");
+    head.dataset.key = s.id;
+    head.append(make("b", s.name), make("span", count));
+    box.open = unfolded.has(s.id);
+    head.onclick = () => unfolded[box.open ? "delete" : "add"](s.id);
+    box.append(head);
+    if (s.note) box.append(make("p", s.note, "note"));
+    const rows = s.rows.filter(r => all || !s.counted || !r.done);
+    const list = make("ul");
+    list.append(...rows.map(upgrade));
+    box.append(rows.length ? list : make("p", "Nothing missing.", "note"));
+    return box;
+  });
+  if (upgrades.missing.length) nodes.push(make("p", `Not sent by the game yet: ${upgrades.missing.join(", ")}.`, "note"));
+  $("upgradeslist").replaceChildren(...nodes);
+  if (focused) $("upgradeslist").querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus();
+}
+
 window.showPorts = list => { ports = list; drawPorts(); };
 function drawPorts() {
   if (!ports) return;
@@ -917,10 +973,11 @@ $("goexpansion").onclick = () => {
   (list.querySelector("[aria-current]") ?? list.firstChild)?.focus();
 };
 for (const name of PAGES) $(`${name}back`).onclick = () => send({page: ""});
-for (const name of ["ports", "guides", "settings", "profile"]) $(`go${name}`).onclick = () => send({page: name});
+for (const name of ["ports", "upgrades", "guides", "settings", "profile"]) $(`go${name}`).onclick = () => send({page: name});
 for (const tab of $("tabs").children) tab.onclick = () => send({page: tab.dataset.page});
 $("itemfilter").oninput = drawBags;
 $("currenciesall").onchange = drawCurrencies;
+$("upgradesall").onchange = drawUpgrades;
 $("wording").onchange = event => send({settings: {wording: event.target.value}});
 $("notify").onchange = event => send({settings: {notify: event.target.checked}});
 $("dangerous").onchange = event => send({settings: {dangers: event.target.checked}});

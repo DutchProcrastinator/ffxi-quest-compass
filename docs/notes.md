@@ -169,6 +169,15 @@ Add-on 0.8 writes `profile.json` and `items.json` every 10 seconds when changed;
 
 - Expansion banners: `questcompass/banners.py`. DXT3 pictures in menu files, found by their 16 byte name followed by the bitmap header; `ex1us`, `ex2us` and `ex5us` hold strips of 48 rows (other languages have their own files). Half alpha is solid. No banner found for The Voracious Resurgence. The page asks for `banner/<expansion>.png`.
 
+## Upgrades page
+`questcompass/upgrades.py` (no GUI), `showUpgrades` in `ui/app.js`. The plan it was built after is in the git history (`docs/upgrades-plan.md`).
+- Sources: quest logs (which quest is done), key items (mounts, maps, limit, job and master breaker), `items.json` (bag sizes), `profile.json` (jobs, skills, merits, trusts, spells). A locked job has level 0 in `jobs` (seen in the owner's file).
+- Storage: BG Wiki *Inventory 101* and *Mog Locker*. The inventory's size wins over the quest log, as a Goblin Stew 880 also does a part. The Mog Safe's size is often not sent; then the finished quests count. Mog Safe 2 needs all three flower quests. The locker has no size once the lease ran out.
+- Weapon skills: the 14 quests of BG Wiki *Category:WSNM*. Merit, relic, mythic, empyrean and ambuscade ones are left out.
+- Skill caps: `skills.json` (LandSandBoat `data/skills.yaml`, branch `base`), of main and support job at the levels in effect, plus 2 per merit level and 1 per master level (main job). Automaton skills are left out. Not compared with the game's menu.
+- Spells: Windower's `res/spells.lua`: `levels` is job to level, a number over 99 is job points spent; `unlearnable` ones are left out. Some listed ones may still be out of reach.
+- Links without a sure page go through `Special:Search`, which jumps to the page when it exists.
+
 ## Currencies
 The quest logs (0x056) are sent only on a zone change, so the add-on keeps them in `data/logs-<character>.txt` with the Records of Eminence and merit points; `progress.json` has `kept` while some still come from that file. Zoning: 0x00B (zone out) until 0x01D with byte 5 = 1 (all bags in); not checked in the game.
 

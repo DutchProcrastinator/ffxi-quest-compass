@@ -2,6 +2,7 @@
 Written 2026-12-29. How things work and what was found out: `docs/notes.md` (look up the part you need).
 
 ## Completed
+- Upgrades page (step 43, `docs/notes.md` "Upgrades page"), add-on 0.13 (sends known spells); 160 tests passed. Looked at in demo mode in a browser, not in the app's window. Installed copy not updated.
 - New-day notification fixed (`questcompass/notify.py`): never give `notify-send` a `desktop-entry` hint, GNOME Shell then closes the notification as soon as `notify-send` exits. Not yet seen with a real wait. Installed copy updated to `18b9154` (old one kept as `.old-…-before-notification-fix`); restart the app.
 - Guides page in the sidebar (links to BG Wiki, in `ui/index.html`; 152 tests passed). Looked at in a browser, not in the app's window.
 - Windower pull request opened 2026-12-29: https://github.com/Windower/Lua/pull/2626 (`docs/windower-submission.md`): add-on 0.12 with BSD header and readme, local branch in `~/Documents/Projects/windower-lua`. The owner tested the app in the game with Wings of the Goddess only. Installed copy not updated.
@@ -11,14 +12,14 @@ Written 2026-12-29. How things work and what was found out: `docs/notes.md` (loo
 - Earlier today: tidier window, every Adoulin quest has its own steps, ring warning (add-on 0.11), Windows version. None of it checked in the game.
 
 ## Current State
-- 152 tests pass.
+- 160 tests pass.
 - **`agy` queue** (small-scripts container, `/root/quest-compass-agy`): all finished jobs are collected, checked and pushed (add-ons, 46 Abyssea, TVR, Bastok 1-1 to 2-3). 918 stubs left. Its `repo/` is at `9ef9c86` (`git pull` there before a run). Stopped on 2026-12-29 after the 19 Abyssea storyline quests, as the owner asked; start it again only after the owner approves: `systemd-run --unit=qc-agy-chain --collect /usr/bin/python3 /root/quest-compass-agy/tools/chain.py`.
 - The 19 storyline texts were skimmed, not checked in the game; no server scripts exist for Abyssea. Zones 15, 45, 217, 254, 255 got spots but have no walking lines (not in `NAMES` of `tools/build_roads.py`).
 - Besides `merge.py`, `~/.local/share/qc-agy-queue/` has `squares.py` (map squares of new spots) and `copied.py QUEST...` (sentences copied from the wiki); run both from the project root.
 - With more than one session at work, use a git worktree per change and rebase on `main`.
 
 ## Next Step
-**First: build the Upgrades page** (asked by the owner), after `docs/upgrades-plan.md`, stage 1 first.
+**First: update the installed copy** if the owner wants the Upgrades page now; then their check (step 43).
 
 Then:
 1. After the owner approves another `agy` run: collect it the same way. Copy `repo/` and only the written `jobs/<id>/` into a new empty folder FETCHED, run `python3 -I ~/.local/share/qc-agy-queue/merge.py FETCHED PROJECT --write`, set map squares of new spots from the game's maps, `tools/build_wiki.py`, `tools/build_roads.py` (new zones in `DRAWN`), `tools/check_quest.py SERVER`, tests. Reword step texts that share ten words in a row with `bg-wiki/`.
