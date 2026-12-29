@@ -33,6 +33,7 @@
 34. Check the ring warning in-game (the owner): after `//lua reload questcompass` (add-on 0.11), use an XP or CP ring; does the warning stay away while you have the bonus, also across zones, and appear when it runs out or you cancel it?
 
 40. Check the Windows version beside the game (someone with Windows; the owner can't): does it find the game and Windower, does the add-on load and does the window follow, do the maps show (also with XIPivot), does a new-day notification arrive with the app closed, and is the window's size and place kept?
+41. Check Treasures of Aht Urhgan mission 48 in-game (the owner): is it really not completed, as the app shows it? The stub was added from the game's data; see `TASKS.md` "Recently Completed" (ToAU). Test with the owner's own progress, not a guess.
 
 ## Active Bugs / Blockers
 - None known.
