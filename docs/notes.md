@@ -88,7 +88,7 @@ Written 2026-12-27.
 
 **Done:** window, autoload, travel, and now missions 1 to 10 and Bastok's first seven quests (the owner asked for six; mission 8 needs the seventh). The app follows them in story order or shows the one chosen. Pushed in cc4e0ee. After that: links to BG Wiki, and walking routes from navigation meshes. Then: teleporters read from the game (add-on 0.3, installed). All 28 tests pass, and the window was looked at in demo mode at 330, 480 and 1500 pixels wide; live mode was not run again after this change. One later style fix (a wider Show list) was not looked at. The teleporter page was looked at with made-up data, and the waypoints and maws were read from the owner's real file. The owner restarts the app and types `//lua reload questcompass`.
 
-**In progress:** nothing. `quests/roads.json` is computed from GPL-2.0 meshes; how that licence applies to it is not certain, and the owner chose to publish it. The owner is still making upscaled maps in another project and will say when they are done.
+**In progress:** nothing. `quests/roads.json` is computed from GPL-2.0 meshes; how that licence applies to it is not certain, and the owner chose to publish it. The upscaled maps of `ffxi-maps-upscaled` are a XIPivot overlay, so the app shows them without extra code.
 
 **Walking distances:** done for all 202 zones with a teleporter or zone line (`quests/walks.json`). `python3 -I tools/build_roads.py ~/.local/share/xi-navmeshes [zone ...]` takes about 35 seconds for everything.
 - Lines to draw (`roads.json`) are made only for the 21 zones in `DRAWN`. The others show a dashed straight line. All zones would be a few MB: ask the owner first. For a new quest, add its zones to `DRAWN` and run the tool for those only.

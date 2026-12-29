@@ -6,7 +6,6 @@
 ## Immediate Next Steps
 2. Check the teleporter menus in-game (the owner): use the Runic Portal in Whitegate, ask a Campaign Arbiter for a teleport, and talk to your nation's outpost teleporter and a Unity teleporter: each list under My teleporters should fill in. Outposts are the least certain, they come only from the emulator. Not tested yet; the rest of this check was (2026-12-28).
 3. Test the missions and quests of expansions the owner already finished with a server emulator, later (task 31): they can't be played again. Does the app pick the right one, move on when it is finished, and do steps tick off? Set `checked` to true in a quest file, or remove it, once it was played.
-5. Use the owner's upscaled maps as the in-game maps. Waiting: the owner is still making them and will say when they are done. They stay out of this repository (game images).
 8. Check the regions in-game (the owner): is each place under the region the route names, in the menus of survival guides, home points and outposts?
 9. Check the "?" beside "Do you have ...?" in-game (the owner): does doing what it says make the question go away, and is the advice for checking it yourself right?
 11. Check the way round in Jugner Forest [S] (the owner): from the north-east part to the Survival Guide at G-11, out at L-6 and through Vunkerl Inlet [S] to its exit at D-10. Is that whole walk possible? Vunkerl Inlet [S] has a river and one-way spots too, which were not checked.
@@ -34,7 +33,6 @@
 
 40. Check the Windows version beside the game (someone with Windows; the owner can't): does it find the game and Windower, does the add-on load and does the window follow, do the maps show (also with XIPivot), does a new-day notification arrive with the app closed, and is the window's size and place kept?
 41. Check Treasures of Aht Urhgan mission 48 in-game (the owner): is it really not completed, as the app shows it? The stub was added from the game's data; see `TASKS.md` "Recently Completed" (ToAU). Test with the owner's own progress, not a guess.
-42. Bug: the main FFXI campaign in the sidebar gets no check mark and no green bar, though it is completed when a nation's 9-2 mission is done (reported by the owner). Fix it, and check it in the sidebar with the owner's progress.
 
 ## Active Bugs / Blockers
 - None known.
@@ -48,6 +46,8 @@ Only when nothing is left above: no open steps, tests in the game included, and 
   - AI-written code (checked 2026-12-27): no written rule found for or against it in their wiki page, repository or recent pull requests; their Discord was not checked. Byrth, who can merge there, merged fixes found with Gemini (Windower/Lua#2600); reviewers do question unproven claims ("did you use AI?", #2526). So say in the pull request that AI wrote it, test in the game first, and keep it small. Ask on their Discord before preparing it.
 
 ## Recently Completed
+- [2026-12-29] The owner checked the sidebar check marks: they work (step 42).
+- [2026-12-29] The upscaled maps are in use (was step 5): they are a XIPivot overlay, which the app already reads. 345 maps come from it, 280 from Remapster, 2 from the game. Counted with the game's files, not looked at in the window.
 - [2026-12-29] A green check mark in the sidebar for each expansion whose story is finished; the bar keeps counting the optional quests (asked by the owner, was step 42). Looked at in a browser with the owner's progress, not in the app's own window.
 - [2026-12-29] A tidier window (asked by the owner): one expansion button, one character icon with tabs, a shorter quest column and bottom bar. Looked at in demo mode in a browser at 420 and 1280 pixels, not in the app's own window.
 - [2026-12-29] Any nation's mission 9-2 counts as finishing Final Fantasy XI (asked by the owner). Checked with the owner's progress outside the window; not looked at in the app.

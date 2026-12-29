@@ -14,9 +14,8 @@ Written 2026-12-29. How things work and what was found out: `docs/notes.md` (loo
 - With more than one session at work, use a git worktree per change and rebase on `main`.
 
 ## Next Step
-1. Wait for the owner to report on the sidebar after restarting.
-2. After the owner approves another `agy` run: collect it the same way. Copy `repo/` and only the written `jobs/<id>/` into a new empty folder FETCHED, run `python3 -I ~/.local/share/qc-agy-queue/merge.py FETCHED PROJECT --write`, set map squares of new spots from the game's maps, `tools/build_wiki.py`, `tools/build_roads.py` (new zones in `DRAWN`), `tools/check_quest.py SERVER`, tests. Reword step texts that share ten words in a row with `bg-wiki/`.
-3. Then the owner's in-game checks in `TASKS.md`; step 23 waits for the owner (menu pages of regions).
+1. After the owner approves another `agy` run: collect it the same way. Copy `repo/` and only the written `jobs/<id>/` into a new empty folder FETCHED, run `python3 -I ~/.local/share/qc-agy-queue/merge.py FETCHED PROJECT --write`, set map squares of new spots from the game's maps, `tools/build_wiki.py`, `tools/build_roads.py` (new zones in `DRAWN`), `tools/check_quest.py SERVER`, tests. Reword step texts that share ten words in a row with `bg-wiki/`.
+2. Then the owner's in-game checks in `TASKS.md`; step 23 waits for the owner (menu pages of regions).
 
 ## Updating the installed copy
 `tools/build_release.sh FOLDER`, keep the old one aside (`cp -a`), unpack over it with `unzip` (Python's `zipfile` drops the executable bit), `test -x` the launcher, ask the owner to restart the app.
