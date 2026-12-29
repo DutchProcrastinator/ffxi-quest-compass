@@ -139,6 +139,11 @@ class SavedMaps:
                 self.folder.mkdir(parents=True, exist_ok=True)
                 part = self.folder / f"{name}.part"
                 shutil.copy2(folder / name, part)
+                try:
+                    json.loads(part.read_text(encoding="utf8"))
+                except ValueError:      # caught while the add-on was writing it: the older copy is better
+                    part.unlink()
+                    continue
                 os.replace(part, self.folder / name)
 
 

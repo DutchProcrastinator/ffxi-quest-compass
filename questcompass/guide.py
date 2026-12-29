@@ -389,6 +389,8 @@ class Guide:
         self.quests = [json.loads(f.read_text(encoding="utf8")) | {"id": f.stem} for f in files if f.name not in ("places.json", "roads.json", "search.json", "spawns.json", "travel.json", "walks.json")]
         self.quests.sort(key=lambda q: q["order"])
         self.by_id = {q["id"]: q for q in self.quests}
+        # Asked for every quest many times each time the window is filled, so looked up once.
+        self.expansion_of = {}
         self.needed_by = {}     # quest id -> the quests that require it
         for quest in self.quests:
             for need in quest.get("requires", []):
@@ -513,7 +515,10 @@ class Guide:
         return known[quest["id"]]
 
     def expansion(self, quest):
-        return next(i for i, _, _, logs in EXPANSIONS if series_of(quest) in logs)
+        found = self.expansion_of.get(quest["id"])
+        if not found:
+            found = self.expansion_of[quest["id"]] = next(i for i, _, _, logs in EXPANSIONS if series_of(quest) in logs)
+        return found
 
     def current(self, progress, expansion=None):
         """The first quest or mission that is still to do, in the whole story or one expansion; the last one when all are done.

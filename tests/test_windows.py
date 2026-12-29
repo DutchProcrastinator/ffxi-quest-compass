@@ -15,6 +15,7 @@ import fake_game                                        # noqa: E402
 from questcompass import setup, windows                  # noqa: E402
 from questcompass.controller import Controller           # noqa: E402
 from questcompass.currencies import day                  # noqa: E402
+from questcompass.gamemaps import SavedMaps             # noqa: E402
 from questcompass.notify import WindowsNotifier          # noqa: E402
 from questcompass.server import Server                   # noqa: E402
 
@@ -138,6 +139,45 @@ class WholeApp(Folders):
             self.assertIn("experience point bonus has run out", control.watch_bonus(progress, memory, True))
         control.on_message({"bonusSeen": True})
         self.assertEqual(control.watch_bonus(progress, control.memory(), True), "")
+
+    def test_a_choice_finished_while_the_app_was_closed_is_let_go(self):
+        config = {"windower": str(self.windower), "game": str(self.game)}
+        front, control = self.controller(config)
+        control.open_game()
+        quest = control.guide.quests[0]
+        flags = lambda done: {"quests": {str(quest["current"]["log"]): "00" * 32,
+                                         str(quest["completed"]["log"]): (done << quest["completed"]["bit"]).to_bytes(32, "little").hex()}}
+        memory = control.memory(1)
+        memory["quest"] = quest["id"]
+        self.assertEqual(control.follow(flags(0), memory)["id"], quest["id"])
+        control.close()
+        front, again = self.controller(config)
+        again.open_game()
+        self.assertNotEqual(again.follow(flags(1), again.memory(1))["id"], quest["id"])
+        self.assertEqual(again.finished["id"], quest["id"])
+        # A finished quest the player chooses to read stays.
+        again.on_message({"quest": quest["id"]})
+        self.assertEqual(again.follow(flags(1), again.memory())["id"], quest["id"])
+        self.assertEqual(again.follow(flags(1), again.memory())["id"], quest["id"])
+
+    def test_the_demo_keeps_only_the_window(self):
+        front, control = self.controller({"windower": str(self.windower), "game": str(self.game)}, is_demo=True)
+        control.dirs.state.parent.mkdir(parents=True)
+        control.dirs.state.write_text(json.dumps({"characters": {}, "notify": True}))
+        control.state = {"characters": {}, "notify": True}
+        control.dirs.state.write_text(json.dumps({"characters": {"1": {}}, "notify": True}))     # written by the app meanwhile
+        control.on_message({"settings": {"notify": False}})
+        control.close(width=500)
+        self.assertEqual(json.loads(control.dirs.state.read_text()), {"characters": {"1": {}}, "notify": True, "width": 500})
+
+    def test_a_half_written_report_is_not_saved(self):
+        saved, data = SavedMaps(self.root / "saved"), self.root / "data"
+        data.mkdir()
+        (data / "progress.json").write_text('{"character": 1}')
+        saved.keep_reports(data)
+        (data / "progress.json").write_text('{"chara')
+        saved.keep_reports(data)
+        self.assertEqual((self.root / "saved/progress.json").read_text(), '{"character": 1}')
 
     def test_demo(self):
         front, control = self.controller({"windower": str(self.windower), "game": str(self.game)}, is_demo=True)

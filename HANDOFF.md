@@ -2,12 +2,13 @@
 Written 2026-12-29. How things work and what was found out: `docs/notes.md` (look up the part you need).
 
 ## Completed
+- Bug hunt: four fixes and a faster view, see "Recently Completed" in `TASKS.md`. A run of every quest step, route and search result against the real game files gave no errors. Not read: `items.py`, `banners.py`, `demo.py`, `ui/*.css`, `tools/`. Installed copy not updated.
 - Sidebar check mark for a finished story, bar unchanged until all is done (was step 42). Looked at in a browser with the owner's progress, not in the app's window. Installed copy updated to `b3b6145` (old one kept as `.old-…-before-checkmarks`); the owner was told to restart the app.
 - Any nation's mission 9-2 now finishes Final Fantasy XI (`questcompass/guide.py`, `ui/app.js`, `tests/test_guide.py`; 148 tests passed). Checked against the owner's progress, not looked at in the window.
 - Earlier today: tidier window, every Adoulin quest has its own steps, ring warning (add-on 0.11), Windows version. None of it checked in the game.
 
 ## Current State
-- 149 tests pass.
+- 152 tests pass.
 - **`agy` queue** (small-scripts container, `/root/quest-compass-agy`): all finished jobs are collected, checked and pushed (add-ons, 46 Abyssea, TVR, Bastok 1-1 to 2-3). 918 stubs left. Its `repo/` is at `9ef9c86` (`git pull` there before a run). Stopped on 2026-12-29 after the 19 Abyssea storyline quests, as the owner asked; start it again only after the owner approves: `systemd-run --unit=qc-agy-chain --collect /usr/bin/python3 /root/quest-compass-agy/tools/chain.py`.
 - The 19 storyline texts were skimmed, not checked in the game; no server scripts exist for Abyssea. Zones 15, 45, 217, 254, 255 got spots but have no walking lines (not in `NAMES` of `tools/build_roads.py`).
 - Besides `merge.py`, `~/.local/share/qc-agy-queue/` has `squares.py` (map squares of new spots) and `copied.py QUEST...` (sentences copied from the wiki); run both from the project root.

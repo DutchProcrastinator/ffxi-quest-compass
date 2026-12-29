@@ -207,7 +207,7 @@ class Controller:
 
     def on_message(self, message):
         if message.get("ready"):
-            self.ready, self.last, self.page_shown = True, None, None
+            self.ready, self.last, self.page, self.page_shown = True, None, "", None     # a new page shows the main one
             routes = {name: [self.guide.destination_label(*to) for to in found] for name, found in self.guide.routes.items()}
             self.front.evaluate(f"setLinks({json.dumps(self.guide.links)}, {json.dumps(routes)}, {json.dumps(self.guide.spawns)}, {json.dumps(self.guide.quest_links)})")
         if "search" in message and self.maps:       # needs nothing from the rest of the page
@@ -281,6 +281,7 @@ class Controller:
                 memory["expansion"] = message["expansion"]
             self.tour()["on"] = False
             self.running, self.finished, self.destination = None, None, None
+            memory.pop("running", None)
             if not self.is_demo:
                 save(self.dirs.state, self.state)
         self.tick()
@@ -409,13 +410,19 @@ class Controller:
     def follow(self, progress, memory):
         """The quest to show: the player's choice until it is finished, else the next one in the expansion they chose, or in the whole story."""
         guide = self.guide
-        if self.running and memory.get("quest") == self.running and guide.completed(guide.by_id[self.running], progress):
-            after = guide.following(guide.by_id[self.running], progress)
+        running = self.running or memory.get("running")     # also one finished while the app was closed
+        running = running if running in guide.by_id else None
+        if running and memory.get("quest") == running and guide.completed(guide.by_id[running], progress):
+            after = guide.following(guide.by_id[running], progress)
             memory["quest"] = after and after["id"]
         quest = guide.by_id.get(memory.get("quest")) or guide.current(progress, memory.get("expansion"))
-        if self.running and self.running != quest["id"] and guide.completed(guide.by_id[self.running], progress):
-            self.finished = guide.by_id[self.running]
-        self.running = None if guide.completed(quest, progress) else quest["id"]
+        if running and running != quest["id"] and guide.completed(guide.by_id[running], progress):
+            self.finished = guide.by_id[running]
+        if progress.get("quests"):      # without the logs nothing can be told
+            self.running = None if guide.completed(quest, progress) else quest["id"]
+            if memory.get("running") != self.running:
+                memory["running"] = self.running
+                self.keep()
         self.shown = quest["id"]
         return quest
 
@@ -564,9 +571,10 @@ class Controller:
 
     def close(self, **window):
         """window: what to remember of it (width, height, maximized)."""
-        self.state |= window
-        if self.is_demo:
+        if self.is_demo:        # only the window is kept: the app may have run beside the demo
+            self.state = load(self.dirs.state)
             self.state.get("characters", {}).pop("demo", None)
+        self.state |= window
         save(self.dirs.state, self.state)
         self.keep_reports()
 
