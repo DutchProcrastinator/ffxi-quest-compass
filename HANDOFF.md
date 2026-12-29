@@ -2,14 +2,14 @@
 Written 2026-12-29. How things work and what was found out: `docs/notes.md` (look up the part you need).
 
 ## Completed
-- Nation choice for Wings of the Goddess (`CAMPAIGNS` in `questcompass/guide.py`, Settings). Not seen in the app's window or checked in the game.
+- Nation choice for Wings of the Goddess and the original missions (`CAMPAIGNS` in `questcompass/guide.py`, list under the steps). Not seen in the app's window or checked in the game.
 - A second teleport now wins over a long walk (`questcompass/travel.py`, `tests/test_guide.py`, `DECISIONS.md`). Its times are estimates, not timed in the game.
 - Real steps for 78 Abyssea side quests (`quests/`, `bg-wiki/`), written by `agy`: checked by the tools only, not read through or checked in the game.
 - Upgrades page and add-on 0.13 (`questcompass/upgrades.py`, `ui/`). Older work: "Recently Completed" in `TASKS.md`.
 
 ## Current State
 - Running (started 2026-12-29 19:59, owner asked): `agy` writes real steps for the 28 San d'Oria and Windurst nation quests, unit `qc-agy-nations`, script `tools/run_nations.py`, log `nations.log`. Collect as under Next, only those jobs.
-- 162 tests pass. Everything is committed and pushed.
+- 164 tests pass. Everything is committed and pushed.
 - Installed copy is at `b4b91a2` (Upgrades): the side quests and the teleport fix are not recorded as installed. Add-on 0.13 needs `//lua reload questcompass`.
 - Not seen in the app's own window: the Upgrades and Guides pages, the sidebar check marks. The new-day notification fix is not seen with a real wait.
 - Windower pull request open: https://github.com/Windower/Lua/pull/2626 (add-on 0.12, see `docs/windower-submission.md`; local branch in `~/Documents/Projects/windower-lua`).

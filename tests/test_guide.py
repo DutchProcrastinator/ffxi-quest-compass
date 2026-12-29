@@ -768,6 +768,9 @@ class GuideTest(unittest.TestCase):
                 self.assertTrue(self.guide.completed(quest, state))
                 seen.append(quest["id"])
                 continue
+            if quest["id"] in ("steamed-rams", "snake-on-the-plains") and self.guide.completed(quest, state):     # one nation's quest 1 is enough
+                seen.append(quest["id"])
+                continue
             if quest.get("open"):       # its end is never seen: only its own expansion stops there
                 if quest is not self.guide.quests[-1]:      # else it is the last resort
                     self.assertNotEqual(self.guide.current(state)["id"], quest["id"])
@@ -807,7 +810,7 @@ class GuideTest(unittest.TestCase):
                 towns[quest["completed"]["log"]].append(quest["completed"]["bit"])
             else:
                 {"wotg": completed, "soa": quests, "toau": errands, "abyssea": abyssea}[expansion].append(quest["completed"]["bit"])
-        self.assertEqual((mission, len(completed)), (54, 95))
+        self.assertEqual((mission, len(completed)), (54, 93))
         counts = {e: sum(self.guide.expansion(q) == e for q in self.guide.quests) for e in ("original", "zilart", "cop", "toau", "wotg", "acp", "amk", "asa", "rov", "soa", "abyssea", "tvr")}
         self.assertEqual(counts, {"original": 582, "zilart": 17, "cop": 33, "toau": 118, "wotg": 149, "acp": 12, "amk": 15, "asa": 15, "rov": 94, "soa": 202, "abyssea": 192, "tvr": 46})
         self.assertEqual(len(set(seen)), len(self.guide.quests))
@@ -920,7 +923,7 @@ class GuideTest(unittest.TestCase):
     def test_passed(self):
         def now(*args):
             return self.guide.current({"quests": logs(*args)})["id"]
-        self.assertEqual(now(1, (), (9,)), "the-fighting-fourth")       # Steamed Rams is another nation's first quest
+        self.assertEqual(now(1, (), (9,)), VALOR)                       # Steamed Rams, another nation's first quest
         self.assertEqual(now(1, (12,), ()), VALOR)                      # under way, so the first one is behind us
         self.assertEqual(now(2, (), (7, 12, 13)), "light-in-the-darkness")      # mission 3 is current, but waits for quests
         self.assertEqual(now(3, (), (7, 12, 13)), "the-queen-of-the-dance")     # mission 3 is done, so they are not needed
@@ -933,7 +936,7 @@ class GuideTest(unittest.TestCase):
         self.assertEqual(self.guide.campaign_of(done), "bastok")
         self.assertEqual(self.guide.current(done)["id"], "the-queen-of-the-dance")
         self.guide.join("sandoria")
-        self.assertEqual(self.guide.current(done, "wotg")["id"], "steamed-rams")
+        self.assertEqual(self.guide.current(done, "wotg")["id"], "gifts-of-the-griffon")
         self.assertEqual(self.guide.by_id["cait-sith"]["requires"], ["back-to-the-beginning", "wrath-of-the-griffon"])
         sandy = {"quests": logs(3, (), (7, 12, 13, 9, 15, 16))}
         self.assertEqual(self.guide.campaign_of({"quests": logs(3, (), (9, 15))}), "sandoria")
@@ -941,6 +944,21 @@ class GuideTest(unittest.TestCase):
         self.guide.join("bastok")
         self.assertEqual(self.guide.by_id["cait-sith"]["requires"], ["back-to-the-beginning", "burden-of-suspicion"])
         self.assertEqual(self.guide.current(done)["id"], "the-queen-of-the-dance")
+
+    def test_first_quest_counts_for_every_nation(self):
+        done = {"quests": logs(1, (), (7,))}
+        self.guide.join("windurst")
+        self.assertTrue(self.guide.completed(self.guide.by_id["snake-on-the-plains"], done))
+        self.assertEqual(self.guide.current(done, "wotg")["id"], "the-tigress-stirs")
+
+    def test_follow_another_nations_missions(self):
+        state = {"quests": logs(0, nation=1, errand=65535)}
+        self.assertEqual(self.guide.home_of(state), "bastok")
+        self.guide.home = "windurst"
+        self.assertEqual(self.guide.home_of(state), "windurst")
+        self.assertEqual({q["current"].get("series") for q in self.guide.quests if q["id"] == self.guide.current(state, "original")["id"]} - {None, "windurst"}, set())
+        mission = next(q for q in self.guide.quests if "mission" in q and q["current"].get("series") == "sandoria")
+        self.assertTrue(self.guide.other_nation(mission, state["quests"]))
 
     def test_mission_steps(self):
         knight = self.guide.by_id["daughter-of-a-knight"]

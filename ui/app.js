@@ -582,7 +582,6 @@ window.openPage = name => {
 };
 window.showSettings = now => {
   $("wording").value = now.wording;
-  $("campaign").value = now.campaign;
   $("notify").checked = now.notify;
   $("savemaps").checked = now.saveMaps;
   $("dangerous").checked = now.dangers;
@@ -947,6 +946,8 @@ window.show = v => {
   $("bonus").hidden = !v.bonus;
   write("bonustext", v.bonus || "");
   drawSide();
+  $("nationpick").hidden = v.nation == null;
+  $("nation").value = v.nation || "";
   drawText(v);
   drawClaims(v);
   drawTravel(v);
@@ -980,7 +981,7 @@ $("itemfilter").oninput = drawBags;
 $("currenciesall").onchange = drawCurrencies;
 $("upgradesall").onchange = drawUpgrades;
 $("wording").onchange = event => send({settings: {wording: event.target.value}});
-$("campaign").onchange = event => send({settings: {campaign: event.target.value}});
+$("nation").onchange = event => send({nation: event.target.value});
 $("notify").onchange = event => send({settings: {notify: event.target.checked}});
 $("dangerous").onchange = event => send({settings: {dangers: event.target.checked}});
 $("savemaps").onchange = event => send({settings: {saveMaps: event.target.checked}});

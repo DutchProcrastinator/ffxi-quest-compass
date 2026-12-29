@@ -15,7 +15,7 @@ from typing import NamedTuple
 from . import banners, currencies, demo, items, profile, setup, upgrades
 from .gamemaps import ADDON_DATA, SUPERWARP, GameMaps, OfflineMaps, SavedMaps
 from .collect import DEFAULT
-from .guide import CAMPAIGN_QUEST, CAMPAIGNS, EXPANSIONS, Guide, last_seen, set_game_clock
+from .guide import CAMPAIGNS, EXPANSIONS, Guide, last_seen, series_of, set_game_clock
 from .travel import CLAIM, WARP
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -155,21 +155,12 @@ class Controller:
     def settings(self):
         """What the settings page shows."""
         return {"wording": "wiki" if self.state.get("wording") == "wiki" else "own",
-                "campaign": self.guide.campaign,
                 "saveMaps": self.state.get("save_maps", True) is not False, "notify": self.state.get("notify", True) is not False,
                 "dangers": self.state.get("dangers", True) is not False}
 
     def change_settings(self, change):
         if change.get("wording") in ("own", "wiki"):
             self.state["wording"] = change["wording"]
-        if change.get("campaign") in CAMPAIGNS:
-            memory = self.memory()
-            memory["campaign"] = change["campaign"]
-            for key in ("quest", "running"):        # a quest of the line left behind is not followed any more
-                if memory.get(key) in CAMPAIGN_QUEST:
-                    memory.pop(key)
-            self.running = self.finished = self.destination = None
-            self.guide.join(change["campaign"])
         if "dangers" in change:
             self.state["dangers"] = bool(change["dangers"])
         if "notify" in change:
@@ -258,6 +249,8 @@ class Controller:
             zone, name = message["claim"]
             self.destination = (zone, name) if self.guide.claim_spot(zone, name) else None
             self.option, self.number = None, None
+        if message.get("nation") in CAMPAIGNS and self.maps and self.seen:
+            self.change_nation(message["nation"])
         if "page" in message:
             self.show_page(message["page"])
         if "tour" in message and self.maps:
@@ -294,6 +287,25 @@ class Controller:
             if not self.is_demo:
                 save(self.dirs.state, self.state)
         self.tick()
+
+    def change_nation(self, name):
+        """The dropdown under the steps: whose quests in Wings of the Goddess, or whose missions in the original story."""
+        memory, progress = self.memory(), self.seen[0]
+        if self.guide.expansion(self.guide.by_id[self.shown]) == "wotg":
+            memory["campaign"] = name
+            self.guide.join(name)
+            memory["quest"], memory["expansion"] = None, "wotg"
+        else:
+            self.guide.home = None
+            memory["home"] = None if name == self.guide.home_of(progress) else name
+            self.guide.home = memory["home"]
+            missions = [q for q in self.guide.quests if "mission" in q and series_of(q) == name]
+            after = next((q for q in missions if not self.guide.completed(q, progress)), missions[-1])
+            memory["quest"], memory["expansion"] = after["id"], "original"
+        memory.pop("running", None)
+        self.running = self.finished = self.destination = None
+        self.tour()["on"] = False
+        self.keep()
 
     def call(self, function, *values):
         """Runs a function of the page."""
@@ -471,6 +483,7 @@ class Controller:
         if self.destination and not self.guide.to_claim(self.destination, progress, memory.get("marks", {})):
             self.destination, self.option, self.number = None, None, None      # claimed: back to the quest
         self.guide.join(memory.get("campaign") or self.guide.campaign_of(progress))
+        self.guide.home = memory.get("home")
         marks, choice = memory.get("marks", {}), self.tour()
         missing = self.plan_tour(position, progress, marks) if choice["on"] or self.page == "tour" else []
         stop = self.guide.tour_stop(self.tour_plan) if choice["on"] else None

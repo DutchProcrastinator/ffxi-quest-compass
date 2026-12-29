@@ -224,12 +224,6 @@ def nation(quests):
     return None if flags is None else int.from_bytes(bytes.fromhex(flags)[:4], "little")
 
 
-def other_nation(quest, quests):
-    """Is this a mission of a nation that is not the player's?"""
-    home = NATIONS.get(series_of(quest)) if "mission" in quest else None
-    return home is not None and nation(quests) not in (None, home)
-
-
 def current_mission(quests, series):
     """Number of the current mission of this series, or None while unknown. -1: a nation's series with none under way."""
     if SERIES[series] is None:
@@ -404,6 +398,7 @@ class Guide:
         self.quests = [json.loads(f.read_text(encoding="utf8")) | {"id": f.stem} for f in files if f.name not in ("places.json", "roads.json", "search.json", "spawns.json", "travel.json", "walks.json")]
         self.by_id = {q["id"]: q for q in self.quests}
         self.campaign = DEFAULT_CAMPAIGN
+        self.home = None        # nation whose missions to follow, when the player chose another than the game's
         self.plain = {q["id"]: (q["order"], q.get("requires", [])) for q in self.quests}     # as written, for join
         # What a place in a nation's line waits for besides the quest before it, and the missions that wait for the place.
         base = [q for q in CAMPAIGNS[DEFAULT_CAMPAIGN] if q in self.by_id]
@@ -480,7 +475,7 @@ class Guide:
                                                    for q in self.needed_by.get(quest["id"], ())):
             return True
         only = not any(self.completed(self.by_id[q], progress) for other, line in CAMPAIGNS.items() if other != name
-                       for q in line if q in self.by_id)
+                       for q in line[1:] if q in self.by_id)
         # A player who only ever had this nation: a mission that is past proves it.
         if only and any("mission" in q and self.passed(q, progress, known) for q in self.needed_by.get(quest["id"], ())):
             return True
@@ -554,6 +549,8 @@ class Guide:
 
     def completed(self, quest, progress):
         logs = progress.get("quests", {})
+        if CAMPAIGN_QUEST.get(quest["id"], ("", 1))[1] == 0:     # joining one nation counts for all three
+            return any(has_bit(logs, **self.by_id[line[0]]["completed"]) is True for line in CAMPAIGNS.values() if line[0] in self.by_id)
         number = current_mission(logs, series_of(quest)) if "mission" in quest else None
         # Rhapsodies has no list of finished missions, only the current one.
         return "completed" in quest and has_bit(logs, **quest["completed"]) is True or number is not None and number >= quest["next"]
@@ -571,6 +568,20 @@ class Guide:
                 return f"The {e['name']} opens {'after' if e['after'] else 'in'} {quest['label']}, {quest['name']}."
         return ""
 
+    def other_nation(self, quest, logs):
+        """Is this a mission of a nation that is not the one followed?"""
+        of = NATIONS.get(series_of(quest)) if "mission" in quest else None
+        return of is not None and NATIONS.get(self.home, nation(logs)) not in (None, of)
+
+    def home_of(self, progress):
+        """The nation whose missions are followed, "" while unknown."""
+        return self.home or next((name for name, n in NATIONS.items() if n == nation(progress.get("quests", {}))), "")
+
+    def settled(self, progress):
+        """The original story is over. Not for a player who chose to follow another nation's missions: those are still to do."""
+        game = nation(progress.get("quests", {}))
+        return NATIONS.get(self.home, game) == game and self.finished(progress)
+
     def finished(self, progress):
         """Whether a nation's last mission is completed, also of a nation the player has left."""
         return any(self.completed(q, progress) for q in self.endings)
@@ -587,7 +598,7 @@ class Guide:
             # A mission becomes the current one before the quests it waits for are done, so only a quest proves those.
             def proves(q):
                 return "mission" not in q and self.active(q, logs) or self.passed(q, progress, known)
-            known[quest["id"]] = (self.completed(quest, progress) or "mission" in quest and series_of(quest) in NATIONS and self.finished(progress)
+            known[quest["id"]] = (self.completed(quest, progress) or "mission" in quest and series_of(quest) in NATIONS and self.settled(progress)
                                   or any(proves(q) for q in self.needed_by.get(quest["id"], ())))
         return known[quest["id"]]
 
@@ -602,18 +613,18 @@ class Guide:
         The whole story passes over those whose end the game never shows ("open"): they would hold up everything after them."""
         known = {}
         logs = progress.get("quests", {})
-        story = [q for q in self.quests if expansion in (None, self.expansion(q)) and not other_nation(q, logs)] or self.quests
+        story = [q for q in self.quests if expansion in (None, self.expansion(q)) and not self.other_nation(q, logs)] or self.quests
         return next((q for q in story if not (expansion is None and q.get("open")) and not self.passed(q, progress, known)), story[-1])
 
     def expansions(self, quest, progress):
         """For the sidebar: how far the player is in each expansion, and which one this quest is from."""
         out = []
         for name, title, short, _ in EXPANSIONS:
-            story = [q for q in self.quests if self.expansion(q) == name and not other_nation(q, progress.get("quests", {}))]
+            story = [q for q in self.quests if self.expansion(q) == name and not self.other_nation(q, progress.get("quests", {}))]
             if story:
                 done = {q["id"] for q in story if self.completed(q, progress)}
                 required = self.required(story)
-                over = name == "original" and self.finished(progress)     # not every mission is needed for it
+                over = name == "original" and self.settled(progress)     # not every mission is needed for it
                 stood = {q for q in required if q in CAMPAIGN_QUEST and self.stood_in(CAMPAIGN_QUEST[q][1], progress)}
                 met = len(required) if over else len(done & required | stood)
                 out.append({"id": name, "name": title, "short": short, "on": self.expansion(quest) == name,
@@ -973,6 +984,7 @@ class Guide:
         level = next(iter(progress.get("jobs", {}).values()), None)     # the add-on writes the main job first
         out = {
             "dangers": self.search.dangers(zone, level, chosen) if dangers and entry else [],
+            "nation": {"original": self.home_of(progress), "wotg": self.campaign}.get(self.expansion(quest)),     # None: it plays no part
             "id": quest["id"], "picked": picked in self.by_id, "label": quest["label"], "wiki": url(quest.get("page", quest["name"])),
             "list": [{"id": q["id"], "name": f"{q['label']}: {q['name']}", "done": self.completed(q, progress),
                       "wait": self.waits_for(q, times, now)} for q in self.quests if self.expansion(q) == self.expansion(quest)],

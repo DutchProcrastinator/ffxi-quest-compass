@@ -97,6 +97,7 @@ a.completed::after{content:" âœ“";color:var(--ok)}a.underway::after{content:" â—
 #tools{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
 #tools>*{background:#14181de8}
 #travel,#quest{padding:16px;border-top:1px solid var(--line);background:var(--panel)}
+#quest{display:flex;flex-direction:column}#quest>*{flex:none}#nationpick{margin:auto 0 0;padding-top:12px}
 #quest{flex:1 0 auto}
 .opt{display:block;width:100%;text-align:left;margin-bottom:8px;padding:9px 12px;background:transparent}
 .opt[aria-current]{background:var(--raise);border-color:var(--go);border-style:solid;border-width:1px;border-radius:8px;font-size:14px}
