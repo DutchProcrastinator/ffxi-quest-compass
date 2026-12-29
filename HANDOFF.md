@@ -2,6 +2,7 @@
 Written 2026-12-29. How things work and what was found out: `docs/notes.md` (look up the part you need).
 
 ## Completed
+- Expansion banners in the sidebar (`questcompass/banners.py`): always shown from 1400 pixels, on a hover or focus card below that. Looked at in demo mode in a browser.
 - The last 38 Adoulin quests (`agy`) are merged: every Adoulin quest has our own steps. Not checked in the game, texts not read through.
 - Ring warning (task 34, add-on 0.11): committed and pushed (`8069816`), banner looked at in the built-in browser. Not checked in the game.
 - Task 31 answered: possible with a LandSandBoat server, but the owner has to play with the real client. Advice given: leave it. No answer yet.

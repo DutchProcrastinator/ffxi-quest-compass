@@ -374,20 +374,46 @@ function drawTimes(t) {
   });
 }
 
+// An expansion's banner, name and progress, right of its button in the slim bar.
+const wide = matchMedia("(min-width:1400px)");
+function showCard(button) {
+  if (wide.matches) return;
+  const card = $("card"), words = button.querySelector(".long").cloneNode(true);
+  words.querySelector("img")?.addEventListener("error", event => event.target.remove());
+  card.replaceChildren(...words.childNodes);
+  card.showPopover();
+  const at = button.getBoundingClientRect(), box = card.getBoundingClientRect();
+  card.style.left = `${at.right + 10}px`;
+  card.style.top = `${Math.max(8, Math.min(at.top + (at.height - box.height) / 2, innerHeight - box.height - 8))}px`;
+}
 // The sidebar: the expansions, and which of them or of the tools below is open.
 let page = "";
 const PAGES = ["ports", "tour", "currencies", "settings", "profile", "inventory", "equipment"];
 function drawSide() {
   part("games", [view?.expansions, page], () => {
+    $("card").hidePopover();
     const focused = document.activeElement?.dataset?.key;
     $("games").replaceChildren(...(view?.expansions ?? []).map(e => {
-      const button = make("button"), words = make("span", undefined, "long"), far = `${e.done} of ${e.total} done`;
+      const button = make("button"), words = make("span", undefined, "long"), art = make("img");
+      const bar = make("span", undefined, "bar"), far = make("span", undefined, "far"), full = e.done === e.total;
       button.dataset.key = `game ${e.id}`;
-      button.title = `${e.name}, ${far}`;
-      button.setAttribute("aria-label", button.title);
+      button.setAttribute("aria-label", `${e.name}, ${e.done} of ${e.total} done`);
       if (e.on && !page) button.setAttribute("aria-current", "page");
-      words.append(make("b", e.name), make("small", far));
+      // The banner from the player's game; without one the name stays.
+      art.alt = "";
+      art.onload = () => button.classList.add("art");
+      art.onerror = () => art.remove();
+      art.src = `banner/${e.id}.png`;
+      bar.append(make("i"));
+      bar.firstChild.style.width = `${100 * e.done / e.total}%`;
+      far.append(bar, make("small", full ? "✓" : `${e.done}/${e.total}`));
+      far.classList.toggle("full", full);
+      words.append(art, make("b", e.name), far);
       button.append(make("span", e.short, "short"), words);
+      // In the slim bar there is no room: the banner comes on a card beside it.
+      button.onmouseenter = () => showCard(button);
+      button.onfocus = () => { if (button.matches(":focus-visible")) showCard(button); };
+      button.onmouseleave = button.onblur = () => $("card").hidePopover();
       // The one you are in: only back from a tool's page, so your chosen quest stays.
       button.onclick = () => { if (!e.on) send({expansion: e.id}); if (page) send({page: ""}); document.querySelector("main").scrollTop = 0; };
       return button;
@@ -880,6 +906,8 @@ $("menu").onkeydown = event => {
   const next = {ArrowDown: "nextElementSibling", ArrowUp: "previousElementSibling"}[event.key];
   if (next) { event.preventDefault(); document.activeElement[next]?.focus(); }
 };
+$("games").onscroll = () => $("card").hidePopover();
+wide.onchange = () => $("card").hidePopover();
 for (const name of PAGES) {
   $(`${name}back`).onclick = () => send({page: ""});
   if (name !== "tour") $(`go${name}`).onclick = () => send({page: name});

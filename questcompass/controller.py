@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 from typing import NamedTuple
 
-from . import currencies, demo, items, profile, setup
+from . import banners, currencies, demo, items, profile, setup
 from .gamemaps import ADDON_DATA, SUPERWARP, GameMaps, OfflineMaps, SavedMaps
 from .collect import DEFAULT
 from .guide import EXPANSIONS, Guide, last_seen, set_game_clock
@@ -81,7 +81,7 @@ class Controller:
         self.option, self.number, self.place, self.last = None, None, None, None
         self.floor = None, None     # zone, and which of its maps the player is on
         self.page, self.page_shown = "", None       # "ports", "tour", "currencies", "settings" or "" for the main page, and what it showed last
-        self.res, self.icons = None, {}     # Windower's lists, and the item icons read so far
+        self.res, self.icons, self.banners = None, {}, {}    # Windower's lists, and the pictures read so far
         self.tour_key, self.tour_plan, self.tour_to = None, None, None      # what the plan was made for; (rows, lost); its next stop
         self.destination = None     # (zone, spot or teleporter) of a route the player asked for
         self.peek = None            # index of a step the player is reading, not the current one
@@ -137,7 +137,7 @@ class Controller:
             self.guide.floor = self.maps.floor
             self.guide.superwarp = bool(windower) and (windower / SUPERWARP).is_file()
             self.files = GameFiles(self.saved.folder if self.offline else windower / ADDON_DATA)
-            self.res, self.icons = profile.Resources(windower or Path()), {}
+            self.res, self.icons, self.banners = profile.Resources(windower or Path()), {}, {}
             self.keep_table()
             self.trip = self.seen = None
             self.front.load_page()
@@ -545,6 +545,16 @@ class Controller:
                 return None
         return self.icons[number]
 
+    def banner(self, expansion):
+        """An expansion's banner from the game's files, as PNG, or None."""
+        if expansion not in self.banners:
+            try:
+                self.banners[expansion] = banners.banner(self.install[0], expansion) if self.install else None
+            except (ValueError, OSError, struct.error) as error:
+                print(f"Banner of {expansion}: {error}", file=sys.stderr)
+                return None
+        return self.banners[expansion]
+
     def map_file(self, zone, number):
         try:
             return self.maps.image(zone, number)
@@ -566,6 +576,11 @@ class Controller:
             data = self.icon(int(path[5:].removesuffix(".png")))
             if data is None:
                 raise ValueError("no icon")
+            return data, TYPES[".png"]
+        if path.startswith("banner/"):
+            data = self.banner(path[7:].removesuffix(".png"))
+            if data is None:
+                raise ValueError("no banner")
             return data, TYPES[".png"]
         if path.startswith("map/"):
             zone, number = path[4:].removesuffix(".png").split("-")

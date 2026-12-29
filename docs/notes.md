@@ -166,6 +166,8 @@ Add-on 0.8 writes `profile.json` and `items.json` every 10 seconds when changed;
 - Trust Ascension: slots 2 to 4 open with records 1093 to 1095, their levels rise with 1102, 1103, 1109, 1110 and 1116 (`res/roe_objectives.lua`, BG Wiki *Celestite*). No known packet says which celestite is equipped.
 - Item icons: `questcompass/items.py`. Records of 0x1400 bytes, every byte turned right by five bits; at 0x280 the size, a type byte, a 16 byte name, then a bitmap header, 256 colours (BGRA, 128 is solid) and 32x32 pixels, bottom up. Which file holds which ids is in `FILES`.
 
+- Expansion banners: `questcompass/banners.py`. DXT3 pictures in menu files, found by their 16 byte name followed by the bitmap header; `ex1us`, `ex2us` and `ex5us` hold strips of 48 rows (other languages have their own files). Half alpha is solid. No banner found for The Voracious Resurgence. The page asks for `banner/<expansion>.png`.
+
 ## Currencies
 The quest logs (0x056) are sent only on a zone change, so the add-on keeps them in `data/logs-<character>.txt` with the Records of Eminence and merit points; `progress.json` has `kept` while some still come from that file. Zoning: 0x00B (zone out) until 0x01D with byte 5 = 1 (all bags in); not checked in the game.
 
