@@ -2,9 +2,8 @@
   "name": "The Walking Wounded",
   "label": "Abyssea quest",
   "order": 5035,
-  "about": "Abyssea quest.",
+  "about": "Bring soothing potions to five wounded soldiers in Abyssea - Konschtat.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 14
@@ -19,16 +18,39 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Rashid",
-      "note": "Rashid, F-10.",
+      "title": "Talk to Rashid",
+      "note": "Abyssea - Konschtat, F-10. Start the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Rashid",
+      "text": "You need Abyssea - Konschtat fame level 4 and to have completed Full-of-Himself Alchemist first. Talk to Rashid at F-10, northwest of Veridical Conflux #02, to start the quest. You will need five Soothing Potions, which are rewarded two at a time from Full-of-Himself Alchemist.",
+      "zone": 15,
+      "spot": "rashid"
+    },
+    {
+      "title": "Treat five Resistance Fighters",
+      "note": "Abyssea - Konschtat, F-10. Trade a Soothing Potion to each of the five.",
+      "done": [],
+      "head": "Trade a Soothing Potion to each Resistance Fighter",
+      "text": "Trade one Soothing Potion to each of the five Resistance Fighter NPCs standing near Rashid in F-10.",
+      "zone": 15,
+      "spot": "resistance-fighter"
+    },
+    {
+      "title": "Return to Rashid",
+      "note": "Abyssea - Konschtat, F-10. Evolith (first time) or 600 Cruor.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Rashid",
-      "text": "",
-      "zone": 15
+      "head": "Talk to Rashid",
+      "text": "Talk to Rashid at F-10 again to complete the quest. Keep a free inventory slot for an Evolith with random stats on your first completion; repeat completions award 600 Cruor. You can repeat the quest without zoning by talking to Rashid again.",
+      "zone": 15,
+      "spot": "rashid"
     }
   ]
 }

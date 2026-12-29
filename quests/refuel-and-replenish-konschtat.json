@@ -2,9 +2,8 @@
   "name": "Refuel and Replenish (Konschtat)",
   "label": "Abyssea quest",
   "order": 5031,
-  "about": "Abyssea quest.",
+  "about": "Refuel a martello in Abyssea - Konschtat for the Machine Outfitter.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 143
@@ -19,16 +18,54 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Konschtat",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Machine Outfitter",
+      "note": "Abyssea - Konschtat, H-13. You get a Vat of martello fuel.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1559
+        }
+      ],
+      "zone": 15,
+      "spot": "machine-outfitter",
+      "head": "Talk to Machine Outfitter",
+      "text": "Complete Of Malnourished Martellos first and have Abyssea - Konschtat fame rank 1. This quest and A Mightier Martello share one turn per Vana'diel day for the whole of Abyssea. Talk to the Machine Outfitter near the entrance of Abyssea - Konschtat and choose Assist with replenishment to receive a Vat of martello fuel. Stay in the zone until you are done: leaving loses the key item, and you start again."
+    },
+    {
+      "title": "Replenish a Martello",
+      "note": "Any Martello in Abyssea - Konschtat. Replaces the vat with an Empty fuel vat.",
+      "done": [
+        {
+          "key_item": 1561
+        }
+      ],
+      "places": [
+        [15, "ks-01-martello"],
+        [15, "ks-02-martello"],
+        [15, "ks-03-martello"],
+        [15, "ks-04-martello"],
+        [15, "ks-05-martello"],
+        [15, "ks-06-martello"],
+        [15, "ks-07-martello"],
+        [15, "ks-08-martello"]
+      ],
+      "head": "Replenish a Martello",
+      "text": "Examine any Martello in Abyssea - Konschtat, even if it is already at 100% energy, and choose Prepare to replenish martello, then confirm. Stand in the direction named in the menu rather than the one in the chat log for the best result. You then hold an Empty fuel vat instead of the Vat of martello fuel."
+    },
+    {
+      "title": "Report to Machine Outfitter",
+      "note": "Abyssea - Konschtat, H-13. Reward: Cruor.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Konschtat",
-      "text": "",
-      "zone": 15
+      "zone": 15,
+      "spot": "machine-outfitter",
+      "head": "Report to Machine Outfitter",
+      "text": "Return to the Machine Outfitter near the entrance of Abyssea - Konschtat to complete the quest and receive Cruor based on which Martello you replenished."
     }
   ]
 }

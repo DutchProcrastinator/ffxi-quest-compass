@@ -2,31 +2,28 @@
   "name": "Bringing Down the Mountain",
   "label": "Abyssea quest",
   "order": 5044,
-  "about": "Abyssea quest.",
+  "about": "Help a Galkan child in Abyssea - Tahrongi check on his guardian near a rockslide.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 224,
-    "bit": 24
-  },
-  "completed": {
-    "log": 232,
-    "bit": 24
-  },
+  "current": {"log": 224, "bit": 24},
+  "completed": {"log": 232, "bit": 24},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Abyssea - Tahrongi",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Abyssea - Tahrongi",
-      "text": "",
-      "zone": 45
-    }
+    {"title": "Talk to Diegai", "note": "Abyssea - Tahrongi, H-7/I-7, near Veridical Conflux #07",
+     "done": [{"active": true}],
+     "zone": 45, "spot": "diegai",
+     "head": "Talk to Diegai", "text": "You need at least level 2 fame in Abyssea - Tahrongi before this quest is offered. Speak with Diegai at the border of H-7 and I-7, near Veridical Conflux #07, to start the quest."},
+    {"title": "Talk to Baladanzo", "note": "Abyssea - Tahrongi, J-8",
+     "done": [],
+     "zone": 45, "spot": "baladanzo",
+     "head": "Talk to Baladanzo", "text": "Walk from Veridical Conflux #07 to J-8 and speak with Baladanzo. There is no quick way to reach him."},
+    {"title": "Collect 10 Gunpowder Swathes", "note": "From Bog Body around J-5 (or J-4), near Veridical Conflux #08",
+     "done": [],
+     "zone": 45,
+     "head": "Collect 10 Gunpowder Swathes", "text": "Defeat Bog Body, level 75 to 90 Qutrub around J-5 near Veridical Conflux #08 (their bestiary page also lists J-4), until they drop 10 Gunpowder Swathes. They are undead and detect by sight, sound, and low HP. Gunpowder Swathes cannot be bought on the Auction House."},
+    {"title": "Trade 10 Gunpowder Swathes to Baladanzo", "note": "Abyssea - Tahrongi, J-8. Reward: 5,000 Cruor.",
+     "done": [{"completed": true}],
+     "zone": 45, "spot": "baladanzo",
+     "head": "Trade 10 Gunpowder Swathes to Baladanzo", "text": "Take all 10 Gunpowder Swathes back to Baladanzo (J-8) and trade them over. You can also trade them one at a time, receiving 500 Cruor per trade for 5,000 Cruor in total. Afterwards, you can return to Diegai for extra dialogue."}
   ]
 }

@@ -1,8 +1,10 @@
 {
  "page": "Dominion Op 05 (Altepa)",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-29",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Accept the quest from the Dominion Sergeant located near Conflux #7.\n• Defeat 5 Manigordos, which are located around (G-8).\n• Report to any Dominion Sergeant to complete the quest.\nFor more information, see Dominion Ops."
+  "• Accept the quest from the Dominion Sergeant located near Conflux #7.",
+  "• Defeat 5 Manigordos, which are located around (G-8).",
+  "• Report to any Dominion Sergeant to complete the quest.\nFor more information, see Dominion Ops."
  ]
 }

@@ -2,9 +2,8 @@
   "name": "Ward Warden I (Vunkerl)",
   "label": "Abyssea quest",
   "order": 5107,
-  "about": "Abyssea quest.",
+  "about": "Transport repair materials in a magicked sack to keep the Martello and Clone Wards in condition.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 126
@@ -17,16 +16,41 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Vunkerl",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Resistance Sapper",
+      "note": "Abyssea - Vunkerl (I-9); receive Magicked hempen sack.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1627
+        }
+      ],
+      "head": "Talk to Resistance Sapper",
+      "text": "Talk to Resistance Sapper at (I-9) in Abyssea - Vunkerl, near Veridical Conflux #00, to begin the quest and receive the Magicked hempen sack. Only one Ward Warden, Desert Rain, or Crimson Carpet quest can be completed per Vana'diel day across all Abyssea areas.",
+      "zone": 217,
+      "spot": "resistance-sapper"
+    },
+    {
+      "title": "Fill sack at Repair Trunk",
+      "note": "Abyssea - Vunkerl; Target on map.",
+      "done": [],
+      "head": "Fill your sack at the Repair Trunk",
+      "text": "Travel to the Target marked on your map in Abyssea - Vunkerl and examine the small Repair Trunk to pack repair materials into the Magicked hempen sack. Sharp, jagged, and round materials each add a different amount of strain; packing more raises the reward, but overpacking tears the sack and fails the quest. Start with sharp materials, switch to round ones when the message changes, and stop when warned that it is near its limit. Do not zone or log out after filling the sack, or it will disappear.",
+      "zone": 217
+    },
+    {
+      "title": "Return to Resistance Sapper",
+      "note": "Abyssea - Vunkerl (I-9); quest complete.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Vunkerl",
-      "text": "",
-      "zone": 217
+      "head": "Return to Resistance Sapper",
+      "text": "Return to Resistance Sapper at (I-9) in Abyssea - Vunkerl to turn in the filled sack and complete the quest. Rewards depend on how full the sack is: up to 1,000 Cruor, up to 70 Resistance Credits, and possibly an Empyrean Armor +1 feet seal. Completing the quest also restores HP to the Martello and Clone Wards.",
+      "zone": 217,
+      "spot": "resistance-sapper"
     }
   ]
 }

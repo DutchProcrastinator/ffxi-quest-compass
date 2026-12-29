@@ -2,9 +2,8 @@
   "name": "Scattered Shells, Scattered Mind",
   "label": "Abyssea quest",
   "order": 5111,
-  "about": "Abyssea quest.",
+  "about": "Recover three lost linkshells in Abyssea - Vunkerl for Aladoverre.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 38
@@ -17,16 +16,69 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Vunkerl",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Aladoverre",
+      "note": "Abyssea - Vunkerl, E-7. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Aladoverre in Abyssea - Vunkerl",
+      "text": "You need Fame level 3 in Abyssea - Vunkerl before you can start this quest. Talk to Aladoverre at E-7 to accept it. Veridical Conflux #08 is the closest teleport.",
+      "zone": 217,
+      "spot": "aladoverre"
+    },
+    {
+      "title": "Get Chipped linkshell",
+      "note": "Abyssea - Vunkerl. Key item from a ???.",
+      "any_order": true,
+      "done": [
+        {
+          "key_item": 1638
+        }
+      ],
+      "head": "Find the Chipped linkshell in Abyssea - Vunkerl",
+      "text": "Examine ??? points around Abyssea - Vunkerl to collect the Chipped linkshell, Cracked linkshell, and Grimy linkshell. Three fixed ??? spots never move: among the Helter-skelter near Veridical Conflux #08, between the Peapuk and Russet Rarab northwest of Conflux #06, and among the Aestutaur near Conflux #04. Two other spots move around the zone, and each ??? only gives one linkshell.",
+      "zone": 217
+    },
+    {
+      "title": "Get Cracked linkshell",
+      "note": "Abyssea - Vunkerl. Key item from a ???.",
+      "any_order": true,
+      "done": [
+        {
+          "key_item": 1640
+        }
+      ],
+      "head": "Find the Cracked linkshell in Abyssea - Vunkerl",
+      "text": "Examine another ??? point in Abyssea - Vunkerl for the Cracked linkshell. Visit the three fixed spots: among the Helter-skelter near Veridical Conflux #08, between the Peapuk and Russet Rarab northwest of Conflux #06, and among the Aestutaur near Conflux #04. Each ??? gives only one linkshell.",
+      "zone": 217
+    },
+    {
+      "title": "Get Grimy linkshell",
+      "note": "Abyssea - Vunkerl. Key item from a ???.",
+      "any_order": true,
+      "done": [
+        {
+          "key_item": 1639
+        }
+      ],
+      "head": "Find the Grimy linkshell in Abyssea - Vunkerl",
+      "text": "Examine the remaining ??? point in Abyssea - Vunkerl for the Grimy linkshell. Visit the three fixed spots: among the Helter-skelter near Veridical Conflux #08, between the Peapuk and Russet Rarab northwest of Conflux #06, and among the Aestutaur near Conflux #04. Each ??? gives only one linkshell.",
+      "zone": 217
+    },
+    {
+      "title": "Return to Aladoverre",
+      "note": "Abyssea - Vunkerl, E-7. Quest complete.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Vunkerl",
-      "text": "",
-      "zone": 217
+      "head": "Return to Aladoverre in Abyssea - Vunkerl",
+      "text": "Talk to Aladoverre at E-7 once you hold all three linkshells to finish the quest. You receive 1,200 Cruor the first time (600 on repeats), an augmented Black Earring or Darkness Earring, and a chance at an Empyrean Armor +1 feet seal. Make sure you have a free inventory slot. You must zone out before repeating this quest.",
+      "zone": 217,
+      "spot": "aladoverre"
     }
   ]
 }

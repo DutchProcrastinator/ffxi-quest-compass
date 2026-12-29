@@ -1,8 +1,10 @@
 {
  "page": "Soil and Green",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-29",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Sieglinde (A) at (K-7). She will give you the Mineral gauge for dummies.\n• Find a Logging Point and interact with it, the mineral gauge will respond with a color.\n • Logging point can be found at:\n  • North of Conflux #5, and southeast of Conflux #5\n  • North of Conflux #7\n  • West of Conflux #6, and south of Conflux #6\n• Return to Sieglinde (A).\n • If the mineral gauge is red or yellow, Sieglinde (A) will give you the Tube of alchemical fertilizer. Interact with a Logging Point again.\n  • It can be the same logging point as before.\n • If the mineral gauge is blue or if you examined a logging point after getting the fertilizer, speak to Sieglinde (A) again to finish the quest.\nZoning is required to repeat this quest."
+  "• Speak to Sieglinde (A) at (K-7). She will give you the Mineral gauge for dummies.",
+  "• Find a Logging Point and interact with it, the mineral gauge will respond with a color.\n • Logging point can be found at:\n  • North of Conflux #5, and southeast of Conflux #5\n  • North of Conflux #7\n  • West of Conflux #6, and south of Conflux #6",
+  "• Return to Sieglinde (A).\n • If the mineral gauge is red or yellow, Sieglinde (A) will give you the Tube of alchemical fertilizer. Interact with a Logging Point again.\n  • It can be the same logging point as before.\n • If the mineral gauge is blue or if you examined a logging point after getting the fertilizer, speak to Sieglinde (A) again to finish the quest.\nZoning is required to repeat this quest."
  ]
 }

@@ -2,9 +2,8 @@
   "name": "Refuel and Replenish (Attohwa)",
   "label": "Abyssea quest",
   "order": 5067,
-  "about": "Abyssea quest.",
+  "about": "Refuel a Martello in Abyssea - Attohwa for the Machine Outfitter.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 145
@@ -17,16 +16,54 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Attohwa",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Machine Outfitter",
+      "note": "Abyssea - Attohwa (G-10); get Vat of martello fuel",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1559
+        }
+      ],
+      "head": "Talk to the Machine Outfitter (Attohwa)",
+      "text": "You can only complete one Refuel and Replenish or A Mightier Martello quest per Vana'diel day across all Abyssea areas. Speak to the Machine Outfitter (Attohwa) near the entrance at G-10 and choose Assist with replenishment to receive a Vat of martello fuel. Do not leave the zone during the quest, or you will lose the key item and have to start over.",
+      "zone": 215,
+      "spot": "machine-outfitter"
+    },
+    {
+      "title": "Replenish a Martello",
+      "note": "Abyssea - Attohwa; get Empty fuel vat",
+      "done": [
+        {
+          "key_item": 1561
+        }
+      ],
+      "head": "Replenish any Martello in Abyssea - Attohwa",
+      "text": "Go to any Martello in Abyssea - Attohwa, even one at full energy. Examine it, choose Prepare to replenish martello, and confirm. Follow the direction given in the menu rather than the chat log to replace your Vat of martello fuel with an Empty fuel vat.",
+      "places": [
+        [215, "at-01-martello"],
+        [215, "at-02-martello"],
+        [215, "at-03-martello"],
+        [215, "at-04-martello"],
+        [215, "at-05-martello"],
+        [215, "at-06-martello"],
+        [215, "at-07-martello"],
+        [215, "at-08-martello"]
+      ]
+    },
+    {
+      "title": "Return to Machine Outfitter",
+      "note": "Abyssea - Attohwa (G-10); Cruor reward",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Attohwa",
-      "text": "",
-      "zone": 215
+      "head": "Report to the Machine Outfitter (Attohwa)",
+      "text": "Return to the Machine Outfitter (Attohwa) at G-10 to finish the quest. You receive a Cruor reward that varies depending on which Martello you replenished.",
+      "zone": 215,
+      "spot": "machine-outfitter"
     }
   ]
 }

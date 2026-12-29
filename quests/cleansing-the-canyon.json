@@ -2,33 +2,24 @@
   "name": "Cleansing the Canyon",
   "label": "Abyssea quest",
   "order": 5040,
-  "about": "Abyssea quest.",
+  "about": "Thin the ranks of Abyssea monsters for Kupipi in Abyssea - Tahrongi.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 224,
-    "bit": 22
-  },
-  "completed": {
-    "log": 232,
-    "bit": 22
-  },
-  "requires": [
-    "refuel-and-replenish-tahrongi"
-  ],
+  "requires": ["refuel-and-replenish-tahrongi"],
+  "current": {"log": 224, "bit": 22},
+  "completed": {"log": 232, "bit": 22},
+  "bring": [{"item": 2888, "name": "Sanguinet", "until": 2}],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Abyssea - Tahrongi",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Abyssea - Tahrongi",
-      "text": "",
-      "zone": 45
-    }
+    {"title": "Talk to Kupipi", "note": "Abyssea - Tahrongi, H-12. Starts the quest.",
+     "done": [{"active": true}],
+     "zone": 45, "spot": "kupipi",
+     "head": "Talk to Kupipi", "text": "Kupipi is at H-12 in Abyssea - Tahrongi. You need Abyssea - Tahrongi fame level 1 and Refuel and Replenish (Tahrongi) finished first. Talk to her to start the quest; she asks for three Sanguinets."},
+    {"title": "Get three Sanguinets", "note": "Auction House, or from Abyssea-unique monsters in any Abyssea zone",
+     "done": [],
+     "head": "Get three Sanguinets", "text": "You need three Sanguinets in your main inventory. With the Auction House: Misc 1. Without it: they drop from Limule, Amoeban, Murex, and Clionid family monsters in any Abyssea zone, not Escha zones."},
+    {"title": "Trade the Sanguinets to Kupipi", "note": "Abyssea - Tahrongi, H-12. You get an Elixir (or 100 Cruor on repeats).",
+     "done": [{"completed": true}],
+     "zone": 45, "spot": "kupipi",
+     "head": "Trade three Sanguinets to Kupipi", "text": "Return to Kupipi at H-12 and trade her the three Sanguinets. Keep a free inventory slot for the Elixir on your first completion. Repeat completions give 100 Cruor instead."}
   ]
 }

@@ -1,8 +1,13 @@
 {
  "page": "Sisters in Crime",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-29",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak with Bopa Greso (A) at (I-10), southeast of Conflux #02.\n• Go around to the four Signboard targetable locations and put up the Hastily scrawled posters provided to you.\n • They're along the path at:\n  • (G-7)\n  • (H-6)\n  • (H-9)\n  • (I-8)\n• Return to Bopa Greso (A) to complete the quest.\nZoning is required to repeat this quest."
+  "• Speak with Bopa Greso (A) at (I-10), southeast of Conflux #02.",
+  "• Go around to the four Signboard targetable locations and put up the Hastily scrawled posters provided to you.\n • They're along the path at:\n  • (G-7)",
+  "• Go around to the four Signboard targetable locations and put up the Hastily scrawled posters provided to you.\n • They're along the path at:\n  • (H-6)",
+  "• Go around to the four Signboard targetable locations and put up the Hastily scrawled posters provided to you.\n • They're along the path at:\n  • (H-9)",
+  "• Go around to the four Signboard targetable locations and put up the Hastily scrawled posters provided to you.\n • They're along the path at:\n  • (I-8)",
+  "• Return to Bopa Greso (A) to complete the quest.\nZoning is required to repeat this quest."
  ]
 }

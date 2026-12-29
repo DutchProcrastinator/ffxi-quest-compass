@@ -2,31 +2,39 @@
   "name": "Desert Rain I (Attohwa)",
   "label": "Abyssea quest",
   "order": 5065,
-  "about": "Abyssea quest.",
+  "about": "Transport ensorceled battle provisions in Abyssea - Attohwa using an enchanted sack.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 224,
-    "bit": 130
-  },
-  "completed": {
-    "log": 232,
-    "bit": 130
-  },
+  "current": {"log": 224, "bit": 130},
+  "completed": {"log": 232, "bit": 130},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Attohwa",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Abyssea - Attohwa",
-      "text": "",
-      "zone": 215
+      "title": "Talk to Resistance Sapper",
+      "note": "Abyssea - Attohwa, F-9. You get the Magicked flaxen sack.",
+      "done": [{"active": true}, {"key_item": 1628}],
+      "zone": 215,
+      "spot": "resistance-sapper",
+      "head": "Talk to Resistance Sapper",
+      "text": "Speak to Resistance Sapper at F-9 near Veridical Conflux #00 to begin the quest. You receive the Magicked flaxen sack key item and a Target marker on your map. Only one Ward Warden, Desert Rain, or Crimson Carpet quest can be completed per Vana'diel day across all Abyssea areas."
+    },
+    {
+      "title": "Fill the sack at the Repair Trunk",
+      "note": "Abyssea - Attohwa, near Veridical Conflux #06",
+      "done": [],
+      "zone": 215,
+      "spot": "repair-trunk",
+      "head": "Fill the sack at the smaller Repair Trunk",
+      "text": "Go to the Target marker on your map, near Veridical Conflux #06, and examine the smaller Repair Trunk. Pack oil cloths, triangular flasks, or elongated flasks into the sack: more items give more Cruor and Resistance Credits, but packing too much tears the sack and fails the quest. Watch the sack's condition and choose \"Finish cramming\" when you are ready."
+    },
+    {
+      "title": "Return to Resistance Sapper",
+      "note": "Abyssea - Attohwa, F-9",
+      "done": [{"completed": true}],
+      "zone": 215,
+      "spot": "resistance-sapper",
+      "head": "Return to Resistance Sapper",
+      "text": "Speak to Resistance Sapper at F-9 to deliver the provisions and complete the quest. You receive Cruor and Resistance Credits based on how much you packed, plus a chance at an Empyrean Armor +1 head seal regardless of how full the sack is."
     }
   ]
 }

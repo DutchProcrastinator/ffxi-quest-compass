@@ -1,8 +1,10 @@
 {
  "page": "Desert Rain I (Vunkerl)",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-29",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "Only one Ward Warden / Desert Rain / Crimson Carpet quest can be completed per Vana'dielian day, regardless of Abyssea area.\n• Speak to the Resistance Sapper (Vunkerl) at (I-9) (Veridical Conflux #00) and to begin the quest.\n• A spot on the map will be marked with a Target marker, and you will receive a Magicked flaxen sack.\n• Travel to the spot marked on your map.\n • Veridical Conflux #04 is nearby.\n• Interact with the smaller Repair Trunk and begin filling your bag.\n • There are three types of items: oil cloth, triangular flask, and elongated flask. The more you pack, the more rewards you get, but if you pack too much it will tear and you will fail the quest. Statuses of the sack varies from \"perfect condition\", \"feels a little bit taut\", \"showing signs of stretching\", and \"squeaking under tension\".\n• When you are satisfied with your bag, \"Finish cramming\" and head back to the Resistance Sapper (Vunkerl) to finish the quest.\n • The amount of Cruor and Resistance Credits you receive depend on how much your cram in the bag.\n  • The chance at a seal is the same regardless of how much cramming was done."
+  "Only one Ward Warden / Desert Rain / Crimson Carpet quest can be completed per Vana'dielian day, regardless of Abyssea area.\n• Speak to the Resistance Sapper (Vunkerl) at (I-9) (Veridical Conflux #00) and to begin the quest.\n• A spot on the map will be marked with a Target marker, and you will receive a Magicked flaxen sack.",
+  "• Travel to the spot marked on your map.\n • Veridical Conflux #04 is nearby.\n• Interact with the smaller Repair Trunk and begin filling your bag.\n • There are three types of items: oil cloth, triangular flask, and elongated flask. The more you pack, the more rewards you get, but if you pack too much it will tear and you will fail the quest. Statuses of the sack varies from \"perfect condition\", \"feels a little bit taut\", \"showing signs of stretching\", and \"squeaking under tension\".",
+  "• When you are satisfied with your bag, \"Finish cramming\" and head back to the Resistance Sapper (Vunkerl) to finish the quest.\n • The amount of Cruor and Resistance Credits you receive depend on how much your cram in the bag.\n  • The chance at a seal is the same regardless of how much cramming was done."
  ]
 }

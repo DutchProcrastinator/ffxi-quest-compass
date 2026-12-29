@@ -163,7 +163,34 @@ Melo, Variegated uragnite shell, Amphitrite, Crimson traverser stone, Ivory abys
 Zuah Lepahnyu, Iratham, Kutharei, Sippoy, Yaanei, Rani, Raja, Abyssite of discernment, A Moonlight Requite, Glavoid, Luxuriant
 manticore mane, Fat-lined cockatrice skin, Sticky gnat wing, Sodden sandworm husk, Blood Weapon, Slowga, Stonega IV, Quake II,
 Sedna, Glossy sea monk sucker, Shimmering pugil scale, Iku-Turso, Hrosshvalur, Kukulkan, Tattered hippogryph wing, Cracked wivre
-horn, Mucid Ahriman eyeball, Cruor Prospector""".replace("\n", " ").split(", ")
+horn, Mucid Ahriman eyeball, Cruor Prospector, High Bear (A), High Bear, Ferdechiond (A), Espionage pearlsack, Diegai (A),
+Baladanzo (A), Bog Body, Gpwdr. Swathe, Regine, Rugiette, Plateau Chestnut, Abyssea - Altepa, Manigordo, Manigordo Tusk, Jonette
+(A), Torn recipe page, Orison Seal: Legs, Raider's Seal: Legs, Ferine Seal: Legs, Unkai Seal: Legs, Resistance Sapper, Paralysis
+trap fluid, Paralysis trap fluid bottle, Resistance Sapper (Misareaux), Resistance Sapper (Attohwa), Weakening trap fluid, Chasm
+Gnat, Weakening trap fluid bottle, River Murex, Magicked flaxen sack, Stamina Apple, Azouph Greens, M. Counteragent, Schnitter,
+Chocobo Tamer (Misareaux), Chocobo Blinkers, Lord Varney, Gukumatz, Sanguine Spike, Sapphire abyssite of sojourn, Sand Sweeper,
+Surveyor, Bonfire, Dune Manticore, Desert Puk, Powder Casket, Brine Crab, Versa Breeches, Fontoumant (A), Dark Fissure, Pasture
+Funguar, Smudged letter, Yellow linkpearl, Taru Tot Toyset, Clionid Wing, Veld Clionid, Jade abyssite of prosperity, Tantra
+Seal: Head, Creed Seal: Head, Aoidos' Seal: Head, Mavi Seal: Head, Caoineag, Cup of Tahrongi cactus water, Viridian abyssite of
+lenity, Naruru, Ranpi-Monpi, Sieglinde Putty, Damaged stewpot, Naruru's stewpot, Orblight, Spuk, Julio, Purple Polypore, Shadow
+Funguar, Soothing Potion, The Walking Wounded, Sunbeam fragment, Hi-Reraiser, Miasmal counteragent recipe, Salinator, Distilled
+Water, Seashell, Shih Tayuun, Jade abyssite of lenity, Water Crystal, Apururu, Kopuro-Popuro, Woodworker's belt, Viscous
+Spittle, Spitting Spider, Crimson abyssite of lenity, Colti (A), Parradamo supply pack, Iron Eater's pearlsack, Rainbow-colored
+linkpearl, Scarlet abyssite of kismet, Naji's linkpearl, Soulgauger SGR-1, Gauger Plate, Cleades (A), Turul, Fistule, Bloodeye
+Vileberry, Eccentric Eve, Depths Digester, Azure abyssite of merit, Black Mantle, Machine Outfitter (Attohwa), Machine Outfitter
+(La Theine), Mesa Wivre, Captain Rashid's linkpearl, Captain Argus's linkpearl, Captain Helga's linkpearl, Seal of the
+resistance, Piketo-Puketo (A), Vial of flower-wower fertilizer, Tahrongi tree nut, Aladoverre, Chipped linkshell, Cracked
+linkshell, Grimy linkshell, Helter-skelter, Peapuk, Russet Rarab, Aestutaur, Black Earring, Darkness Earring, Helga (A), Naji
+(A), Naji's gauger plate, Evolith, Talib (A), Limule Pincer, Bopa Greso (A), Hastily scrawled poster, W. Spider's Web, Hungry
+Wolf, Galkan Sausage, Giant Sheep Meat, Rosswald, Mad Sheep, Guild Flyers, Sieglinde, Mineral gauge for dummies, Tube of
+alchemical fertilizer, Cuelebre, Adze, Minhocao, Chukwa, Mictlantecuhtli, Bloodied arrow, Crimson bloodstone, Exoroche, Rusty
+Kunai, Rusty Spear, Rusty Zaghnal, Rusty Shield, Sentinel Crab, Deraquien (A), Elmemague (A), Pocket supply pack, Standard
+supply pack, Hefty supply pack, Pack of molten slag, Letter of receipt, Guimauve, Pavan, Behemoth Ring, Ponono, Red Ghost,
+Crevice Amoeban, Amoeban Pseudopod, Joulet (A), Gallijaux (A), Broken Willow Fishing Rod, Willow Fishing Rod, Light Crystal,
+Gelzerio, Lusiane, Murex Spicule, Escarp Murex, Apple Pie, Apple Pie +1, Yasuji (A), Medical supply chest, Sapphire abyssite of
+merit, Gieremund, Magicked hempen sack, Flame Skimmer, Inugami, Resistance Sapper (Vunkerl), Chocobo Tamer (Vunkerl), Abyssea -
+Attohwa, Chapi Galepilai, Morlepiche, Treacle Slug, Peshi Yohnts (A), Hardened Bone, Viridian abyssite of guerdon, Black
+Whisker, Slaughterous Smilodon, Crimson abyssite of celerity""".replace("\n", " ").split(", ")
 
 
 # Where the page has another name.
@@ -174,7 +201,13 @@ PAGES = {"Cait Sith": "Cait Sith (Character)", "Wandering Saplings": "Wandering 
          "Copper A.M.A.N. Voucher": "Copper A.M.A.N. voucher", "Numbing Blossom": "Numbing blossom",
          "Chapuli horn": "Chapuli Horn (Key Item)", "Watercrafting": '"Watercrafting"',
          "Secrets of Runic Enhancement": '"Secrets of Runic Enhancement"', "Pulverizing": '"Pulverizing"',
-         "Delectable Orobon Steak": "D. Oro. Steak", "Climbing": '"Climbing"', "Argus": "Argus (NPC)"}
+         "Delectable Orobon Steak": "D. Oro. Steak", "Climbing": '"Climbing"', "Argus": "Argus (NPC)", "High Bear": "High Bear (A)",
+         "Regine": "Regine (A)", "Rugiette": "Rugiette (A)", "Plateau Chestnut": "Plat. Chestnut", "Chocobo Blinkers": "Chocobo Blnk.",
+         "Bonfire": "Bonfire (Monster)", "Naruru": "Naruru (A)", "Julio": "Julio (A)", "Aladoverre": "Aladoverre (A)",
+         "Hungry Wolf": "Hungry Wolf (A)", "Giant Sheep Meat": "G. Sheep Meat", "Sieglinde": "Sieglinde (A)", "Exoroche": "Exoroche (A)",
+         "Ponono": "Ponono (A)", "Red Ghost": "Red Ghost (A)", "Amoeban Pseudopod": "Amb. Pseudopod",
+         "Broken Willow Fishing Rod": "Bkn. Willow Rod", "Willow Fishing Rod": "Willow Fish. Rod",
+         "Chapi Galepilai": "Chapi Galepilai (A)", "Morlepiche": "Morlepiche (A)"}
 
 
 def url(name):

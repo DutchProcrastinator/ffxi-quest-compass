@@ -2,9 +2,8 @@
   "name": "Soil and Green",
   "label": "Abyssea quest",
   "order": 5095,
-  "about": "Abyssea quest.",
+  "about": "Help Sieglinde test the soil along the coast of Abyssea - Misareaux.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 54
@@ -17,16 +16,41 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Misareaux",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Sieglinde",
+      "note": "Abyssea - Misareaux, K-7. Gives Mineral gauge for dummies.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1610
+        }
+      ],
+      "head": "Talk to Sieglinde in Abyssea - Misareaux",
+      "text": "You need Abyssea - Misareaux fame level 2 to start this quest. Talk to Sieglinde at (K-7) in Abyssea - Misareaux. She gives you the Mineral gauge for dummies.",
+      "zone": 216,
+      "spot": "sieglinde"
+    },
+    {
+      "title": "Check a Logging Point",
+      "note": "Abyssea - Misareaux. Test the soil.",
+      "done": [],
+      "head": "Examine a Logging Point in Abyssea - Misareaux",
+      "text": "Find a Logging Point in Abyssea - Misareaux and examine it so the Mineral gauge for dummies responds with a color. Logging Points appear north or southeast of Veridical Conflux #5, north of Conflux #7, and west or south of Conflux #6.",
+      "zone": 216
+    },
+    {
+      "title": "Return to Sieglinde",
+      "note": "Abyssea - Misareaux, K-7. Finishes the quest.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Misareaux",
-      "text": "",
-      "zone": 216
+      "head": "Return to Sieglinde in Abyssea - Misareaux",
+      "text": "Talk to Sieglinde at (K-7). If the gauge was blue, the quest ends here. If it was red or yellow, she gives you the Tube of alchemical fertilizer; examine a Logging Point again (it can be the same one) and then talk to Sieglinde to finish. You receive 400 Cruor and a chance at an Empyrean Armor +1 seal. Zoning is required to repeat this quest.",
+      "zone": 216,
+      "spot": "sieglinde"
     }
   ]
 }

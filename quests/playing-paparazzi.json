@@ -2,9 +2,8 @@
   "name": "Playing Paparazzi",
   "label": "Abyssea quest",
   "order": 5038,
-  "about": "Abyssea quest.",
+  "about": "Take close-range pictures of formidable foes in Abyssea - Konschtat for Naji.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 19
@@ -19,16 +18,38 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Konschtat",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Naji",
+      "note": "Abyssea - Konschtat, J-5, southeast of Veridical Conflux #08",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 15,
+      "spot": "naji",
+      "head": "Speak to Naji to start the quest",
+      "text": "You need Abyssea - Konschtat fame level 6, Naji's linkpearl from Secret Agent Man, and a Soulgauger SGR-1 with blank plates from the crate beside Cleades (A). Talk to Naji at J-5, southeast of Veridical Conflux #08, to hand over the linkpearl and begin."
+    },
+    {
+      "title": "Take a Gauger Plate of an NM",
+      "note": "Abyssea - Konschtat. Close range, facing the monster.",
+      "done": [],
+      "zone": 15,
+      "head": "Get a Gauger Plate of a Notorious Monster",
+      "text": "Point your Soulgauger SGR-1 at a Notorious Monster in Abyssea - Konschtat. Known to count: Kukulkan, Turul, Fistule, Bloodeye Vileberry, Eccentric Eve and Depths Digester. Stand at close range and face the monster, and take several plates in case one does not qualify. You do not need claim on the monster."
+    },
+    {
+      "title": "Trade a Gauger Plate to Naji",
+      "note": "Abyssea - Konschtat, J-5. You get the Azure abyssite of merit.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Konschtat",
-      "text": "",
-      "zone": 15
+      "zone": 15,
+      "spot": "naji",
+      "head": "Return to Naji and trade a Gauger Plate",
+      "text": "Return to Naji at J-5 and trade an acceptable Gauger Plate to finish the quest. The first completion rewards the Azure abyssite of merit; repeat completions give a Black Mantle and can only be done once per Vana'diel day."
     }
   ]
 }

@@ -2,9 +2,8 @@
   "name": "Refuel and Replenish (Misareaux)",
   "label": "Abyssea quest",
   "order": 5089,
-  "about": "Abyssea quest.",
+  "about": "Refuel a martello in Abyssea - Misareaux and return the empty vat.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 146
@@ -17,16 +16,78 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Misareaux",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Machine Outfitter",
+      "note": "Abyssea - Misareaux, K-7. Choose Assist with replenishment for a Vat of martello fuel.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1559
+        }
+      ],
+      "head": "Talk to Machine Outfitter in Abyssea - Misareaux",
+      "text": "You need Fame level 1 in Abyssea - Misareaux. Talk to the Machine Outfitter near the entrance at K-7 and choose \"Assist with replenishment\" to start the quest and receive the Vat of martello fuel key item. Stay in the zone until you are done: leaving loses the key item, and you start again. This quest and A Mightier Martello share one turn per Vana'diel day for the whole of Abyssea.",
+      "zone": 216,
+      "spot": "machine-outfitter"
+    },
+    {
+      "title": "Replenish a Martello",
+      "note": "Abyssea - Misareaux. Stand in the direction the menu asks for.",
+      "done": [
+        {
+          "key_item": 1561
+        }
+      ],
+      "head": "Replenish any Martello in Abyssea - Misareaux",
+      "text": "Go to any Martello in Abyssea - Misareaux (MS-01 through MS-08); you can replenish one even if it is already at 100%. Examine it, choose \"Prepare to replenish martello\", and confirm. The log and the menu name different directions to stand in; follow the direction given in the menu for the best results. You then hold an Empty fuel vat instead of the Vat of martello fuel.",
+      "places": [
+        [
+          216,
+          "ms-01-martello"
+        ],
+        [
+          216,
+          "ms-02-martello"
+        ],
+        [
+          216,
+          "ms-03-martello"
+        ],
+        [
+          216,
+          "ms-04-martello"
+        ],
+        [
+          216,
+          "ms-05-martello"
+        ],
+        [
+          216,
+          "ms-06-martello"
+        ],
+        [
+          216,
+          "ms-07-martello"
+        ],
+        [
+          216,
+          "ms-08-martello"
+        ]
+      ]
+    },
+    {
+      "title": "Return to Machine Outfitter",
+      "note": "Abyssea - Misareaux, K-7. Receive Cruor.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Misareaux",
-      "text": "",
-      "zone": 216
+      "head": "Return to Machine Outfitter in Abyssea - Misareaux",
+      "text": "Return to the Machine Outfitter at K-7 without leaving the zone to turn in the Empty fuel vat and finish the quest. You receive Cruor, in an amount that depends on which Martello you replenished.",
+      "zone": 216,
+      "spot": "machine-outfitter"
     }
   ]
 }

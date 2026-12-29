@@ -1,8 +1,10 @@
 {
  "page": "Smoke over the Coast",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-29",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Hungry Wolf (A) at (G-7). He is near Conflux #3.\n• You can either purchase a sausage from the Auction House or create one within Abyssea.\n• To create one, trade a Giant Sheep Meat to the ??? on the camp fire at (E-7), near Conflux #6.\n• You will receive prompts and have the option to keep going or stop.\n • The first message is \"The meat appears to be almost done\", you may get a Galkan Sausage.\n • The second message is \"A mouthwatering aroma permeates the air\", you may get a Galkan Sausage +1.\n • The third message is \"A burnt smell pervades the air\", you may get a Galkan Sausage +2.\n • The final message is \"An overpowering burnt spell pervades the air\", you may get a Galkan Sausage +3.\n • There is a chance that the sausage will randomly burn at any point, resulting in a Galkan Sausage -1 or nothing. Hungry Wolf will not take Galkan Sausage -1.\n• Trade the sausage to Hungry Wolf (A) to receive your reward.\nZoning is required to repeat this quest."
+  "• Speak to Hungry Wolf (A) at (G-7). He is near Conflux #3.",
+  "• You can either purchase a sausage from the Auction House or create one within Abyssea.\n• To create one, trade a Giant Sheep Meat to the ??? on the camp fire at (E-7), near Conflux #6.\n• You will receive prompts and have the option to keep going or stop.\n • The first message is \"The meat appears to be almost done\", you may get a Galkan Sausage.\n • The second message is \"A mouthwatering aroma permeates the air\", you may get a Galkan Sausage +1.\n • The third message is \"A burnt smell pervades the air\", you may get a Galkan Sausage +2.\n • The final message is \"An overpowering burnt spell pervades the air\", you may get a Galkan Sausage +3.\n • There is a chance that the sausage will randomly burn at any point, resulting in a Galkan Sausage -1 or nothing. Hungry Wolf will not take Galkan Sausage -1.",
+  "• Trade the sausage to Hungry Wolf (A) to receive your reward.\nZoning is required to repeat this quest."
  ]
 }

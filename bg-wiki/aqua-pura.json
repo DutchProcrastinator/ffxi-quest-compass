@@ -1,8 +1,12 @@
 {
  "page": "Aqua Pura",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-29",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to High Bear (A) at (I-9), near Conflux #00 in Abyssea - Vunkerl at (I-9).\n• Examine the Watergrass targetable locations at the following spots:\n • (E-5) (Conflux #01)\n • (G-10) (Conflux #05)\n • North-east corner of (F-13) (Conflux #06)\n • These can be done in any order.\n• Return to High Bear for your reward."
+  "• Speak to High Bear (A) at (I-9), near Conflux #00 in Abyssea - Vunkerl at (I-9).",
+  "• Examine the Watergrass targetable locations at the following spots:\n • (E-5) (Conflux #01)\n • These can be done in any order.",
+  "• Examine the Watergrass targetable locations at the following spots:\n • (G-10) (Conflux #05)\n • These can be done in any order.",
+  "• Examine the Watergrass targetable locations at the following spots:\n • North-east corner of (F-13) (Conflux #06)\n • These can be done in any order.",
+  "• Return to High Bear for your reward."
  ]
 }

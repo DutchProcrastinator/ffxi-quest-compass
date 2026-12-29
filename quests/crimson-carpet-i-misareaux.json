@@ -2,9 +2,8 @@
   "name": "Crimson Carpet I (Misareaux)",
   "label": "Abyssea quest",
   "order": 5082,
-  "about": "Abyssea quest.",
+  "about": "Infuse a rear trap in Abyssea - Misareaux with paralysis trap fluid.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 137
@@ -17,16 +16,46 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Misareaux",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to the Resistance Sapper",
+      "note": "Abyssea - Misareaux, I-7. You get the Paralysis trap fluid.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1629
+        }
+      ],
+      "zone": 216,
+      "spot": "resistance-sapper",
+      "head": "Speak to the Resistance Sapper",
+      "text": "Talk to the Resistance Sapper at I-7, near Veridical Conflux #00, to start the quest and receive the Paralysis trap fluid key item. Only one Ward Warden, Desert Rain, or Crimson Carpet quest can be completed per Vana'diel day across all Abyssea areas."
+    },
+    {
+      "title": "Prime and infuse a Rear Trap",
+      "note": "Abyssea - Misareaux, I-7. You get the Paralysis trap fluid bottle.",
+      "done": [
+        {
+          "key_item": 1630
+        }
+      ],
+      "zone": 216,
+      "spot": "rear-trap",
+      "head": "Prime and infuse the Rear Trap",
+      "text": "The Rear Trap is at I-7: follow the path behind the Chocobo Tamer. Examine it and prime it for infusion; it then tells you how far to stand. At 1 yalm you are barely inside the trap's edge, at 2 yalms beside it but clear of it, and 5 yalms is as far as it reaches. Stand at the requested distance and examine the trap again to infuse it; when done right, you are told to report back and receive the Paralysis trap fluid bottle key item without a message."
+    },
+    {
+      "title": "Return to the Resistance Sapper",
+      "note": "Abyssea - Misareaux, I-7. Reward: Cruor, Resistance Credits, and a chance at a legs seal.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Misareaux",
-      "text": "",
-      "zone": 216
+      "zone": 216,
+      "spot": "resistance-sapper",
+      "head": "Report back to the Resistance Sapper",
+      "text": "Talk to the Resistance Sapper at I-7 to complete the quest. You receive 30 to 1,000 Cruor and 15 to 70 Resistance Credits depending on how accurate your distance was, with a chance at an Empyrean Armor +1 legs seal. Keep a free inventory slot in case a seal drops."
     }
   ]
 }

@@ -1,8 +1,10 @@
 {
  "page": "Wayward Wares",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-29",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak with Chapi Galepilai (A) (G-10), Abyssea - Attohwa.\n• You will be asked to retrieve missing supply packs. There are three total.\n• Examine at least one of the three Supply Points located around the Crevice Amoeban / Treacle Slugs:\n • Pulse martello repair pack (G-8)\n • Clone ward reinforcement pack (F-9)\n • Pack of outpost repair tools (F-9)\n• Once you have found at least one of the packs, speak to Morlepiche (A) at Veridical Conflux #00 to complete the quest."
+  "• Speak with Chapi Galepilai (A) (G-10), Abyssea - Attohwa.\n• You will be asked to retrieve missing supply packs. There are three total.",
+  "• Examine at least one of the three Supply Points located around the Crevice Amoeban / Treacle Slugs:\n • Pulse martello repair pack (G-8)\n • Clone ward reinforcement pack (F-9)\n • Pack of outpost repair tools (F-9)",
+  "• Once you have found at least one of the packs, speak to Morlepiche (A) at Veridical Conflux #00 to complete the quest."
  ]
 }

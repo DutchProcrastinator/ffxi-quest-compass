@@ -1,8 +1,10 @@
 {
  "page": "His Bridge, His Beloved",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-29",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Cheupirudaux (A) (E-7), near Conflux #04 or Conflux #08 in Abyssea - Vunkerl.\n • He will give you a Woodworker's belt and x2 Viscous Spittle.\n• Examine the Derelict Bridge targetable location at (F-7).\n • If it creaks, trade x2 Viscous Spittle.\n • If it wavers, trade x4 Viscous Spittle.\n • If it crumbles, trade x5 Viscous Spittle.\n  • If you need more Viscous Spittle, they drop from Spitting Spiders east of Conflux #05.\n• Return to Cheupirudaux to receive your reward.\nZoning is required to repeat this quest.\nSubsequent attempts\n• Speak to Cheupirudaux (A) (E-7), near Conflux #04 or Conflux #08 in Abyssea - Vunkerl.\n • He will give you the Woodworker's belt, but you will have to have to obtain your own Viscous Spittle from Spitting Spiders east of Conflux #05.\n• Repeat the process above, examine a bridge, and make repairs the the bridge with Spittle accordingly:\n • If it creaks, trade x2 Viscous Spittle.\n • If it wavers, trade x4 Viscous Spittle.\n • If it crumbles, trade x5 Viscous Spittle.\n• It is likely the more bridges you repair, the more Cruor you receive. It is unknown if fame earned varies or not based on how many bridges repaired.\n• Return to Cheupirudaux to receive your reward."
+  "• Speak to Cheupirudaux (A) (E-7), near Conflux #04 or Conflux #08 in Abyssea - Vunkerl.\n • He will give you a Woodworker's belt and x2 Viscous Spittle.",
+  "• Examine the Derelict Bridge targetable location at (F-7).\n • If it creaks, trade x2 Viscous Spittle.\n • If it wavers, trade x4 Viscous Spittle.\n • If it crumbles, trade x5 Viscous Spittle.\n  • If you need more Viscous Spittle, they drop from Spitting Spiders east of Conflux #05.",
+  "• Return to Cheupirudaux to receive your reward.\nZoning is required to repeat this quest."
  ]
 }

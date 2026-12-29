@@ -2,9 +2,8 @@
   "name": "Dominion Op 02 (Altepa)",
   "label": "Abyssea quest",
   "order": 5116,
-  "about": "Abyssea quest.",
+  "about": "Defeat five Surveyors in Abyssea - Altepa for the Resistance.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 88
@@ -17,16 +16,41 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Altepa",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to the Dominion Sergeant",
+      "note": "Abyssea - Altepa (C-11), near Conflux #8. Accept the op.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to the Dominion Sergeant",
+      "text": "Talk to the Dominion Sergeant near Conflux #8 at (C-11) in Abyssea - Altepa and accept Dominion Op #02. This quest is repeatable.",
+      "zone": 218,
+      "spot": "dsgt-nanaa"
+    },
+    {
+      "title": "Defeat five Surveyors",
+      "note": "Abyssea - Altepa (D-12). Defeat 5 Surveyors.",
+      "done": [],
+      "head": "Defeat five Surveyors",
+      "text": "Go to (D-12) in Abyssea - Altepa and defeat five Surveyors. They are level 85 to 100 Arcana that detect by sound and magic, and are weak to fire.",
+      "zone": 218
+    },
+    {
+      "title": "Report to any Dominion Sergeant",
+      "note": "Abyssea - Altepa (C-11), (G-8), or (G-11). Complete the quest.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Altepa",
-      "text": "",
-      "zone": 218
+      "head": "Report to any Dominion Sergeant",
+      "text": "Return to any Dominion Sergeant in Abyssea - Altepa to report your quota and complete the quest. You receive experience points, Cruor, Dominion Notes, and a chance at a random Empyrean Armor +1 body or hands seal.",
+      "places": [
+        [218, "dsgt-nanaa"],
+        [218, "dsgt-excenmille"],
+        [218, "dsgt-volker"]
+      ]
     }
   ]
 }

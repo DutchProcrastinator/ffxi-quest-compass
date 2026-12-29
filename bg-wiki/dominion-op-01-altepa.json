@@ -1,8 +1,10 @@
 {
  "page": "Dominion Op 01 (Altepa)",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-29",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Accept the quest from the Dominion Sergeant located near Conflux #8.\n• Defeat 5 Sand Sweepers, which are located around (D-10).\n• Report to any Dominion Sergeant to complete the quest.\nFor more information, see Dominion Ops."
+  "• Accept the quest from the Dominion Sergeant located near Conflux #8.",
+  "• Defeat 5 Sand Sweepers, which are located around (D-10).",
+  "• Report to any Dominion Sergeant to complete the quest."
  ]
 }

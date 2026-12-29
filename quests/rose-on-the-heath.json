@@ -2,9 +2,8 @@
   "name": "Rose on the Heath",
   "label": "Abyssea quest",
   "order": 5029,
-  "about": "Abyssea quest.",
+  "about": "Deliver three linkpearls from Ayame to her fellow captains across Abyssea - Konschtat.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 12
@@ -19,16 +18,63 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Konschtat",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Ayame",
+      "note": "Abyssea - Konschtat (I-13), get three linkpearls and Seal of the resistance",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1578
+        }
+      ],
+      "head": "Talk to Ayame in Abyssea - Konschtat",
+      "text": "You need Abyssea - Konschtat fame level 1 and Of Malnourished Martellos completed first. Talk to Ayame at (I-13) in Abyssea - Konschtat to start the quest. She gives you Captain Rashid's linkpearl, Captain Argus's linkpearl, Captain Helga's linkpearl, and the Seal of the resistance as key items.",
+      "zone": 15,
+      "spot": "ayame"
+    },
+    {
+      "title": "Talk to Argus",
+      "note": "Abyssea - Konschtat (D-7), deliver Captain Argus's linkpearl",
+      "any_order": true,
+      "done": [],
+      "head": "Deliver Captain Argus's linkpearl to Argus",
+      "text": "Take Veridical Conflux #03 and head north and east to (D-7). Talk to Argus to deliver Captain Argus's linkpearl.",
+      "zone": 15,
+      "spot": "argus"
+    },
+    {
+      "title": "Talk to Helga",
+      "note": "Abyssea - Konschtat (G-5), deliver Captain Helga's linkpearl",
+      "any_order": true,
+      "done": [],
+      "head": "Deliver Captain Helga's linkpearl to Helga",
+      "text": "Take Veridical Conflux #05 and head north past the Mesa Wivre to (G-5). Talk to Helga to deliver Captain Helga's linkpearl.",
+      "zone": 15,
+      "spot": "helga"
+    },
+    {
+      "title": "Talk to Rashid",
+      "note": "Abyssea - Konschtat (F-10), deliver Captain Rashid's linkpearl",
+      "any_order": true,
+      "done": [],
+      "head": "Deliver Captain Rashid's linkpearl to Rashid",
+      "text": "Take Veridical Conflux #02 and head northwest to (F-10). Talk to Rashid to deliver Captain Rashid's linkpearl.",
+      "zone": 15,
+      "spot": "rashid"
+    },
+    {
+      "title": "Return to Ayame",
+      "note": "Abyssea - Konschtat (I-13), 400 Cruor",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Konschtat",
-      "text": "",
-      "zone": 15
+      "head": "Return to Ayame in Abyssea - Konschtat",
+      "text": "Return to Ayame at (I-13) after delivering all three linkpearls. She takes back the Seal of the resistance and rewards you with 400 Cruor.",
+      "zone": 15,
+      "spot": "ayame"
     }
   ]
 }

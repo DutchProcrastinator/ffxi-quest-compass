@@ -1,8 +1,10 @@
 {
  "page": "Wanted: Medical Supplies",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-29",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Talk to Yasuji (A), who is at (G-7) near Conflux #3, and accept the quest.\n• Find a Blue Sturdy Pyxis and open it.\n • There is a chance that you will receive the Medical supply chest. It appears to be proportional to the Pyxis level.\n • Using Forbidden Keys to open the chest will not give you the key item, you must open it manually.\n • \"Peering between the cracks\" does not show the Medical supply chest inside, so you need to open every blue chest you spawn.\n• Return to Yasuji and receive your reward.\nZoning is required to repeat this quest."
+  "• Talk to Yasuji (A), who is at (G-7) near Conflux #3, and accept the quest.",
+  "• Find a Blue Sturdy Pyxis and open it.\n • There is a chance that you will receive the Medical supply chest. It appears to be proportional to the Pyxis level.\n • Using Forbidden Keys to open the chest will not give you the key item, you must open it manually.\n • \"Peering between the cracks\" does not show the Medical supply chest inside, so you need to open every blue chest you spawn.",
+  "• Return to Yasuji and receive your reward.\nZoning is required to repeat this quest."
  ]
 }

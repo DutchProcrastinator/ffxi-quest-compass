@@ -2,30 +2,31 @@
   "name": "Hazy Prospects",
   "label": "Abyssea quest",
   "order": 5075,
-  "about": "Abyssea quest.",
+  "about": "Craft a counteragent and test it on a Dark Miasma in Abyssea - Attohwa.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 224,
-    "bit": 46
-  },
-  "completed": {
-    "log": 232,
-    "bit": 46
-  },
+  "current": {"log": 224, "bit": 46},
+  "completed": {"log": 232, "bit": 46},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
-    }
+    {"title": "Talk to Harith", "note": "Abyssea - Attohwa, G-10. You get the Miasmal counteragent recipe.",
+     "done": [{"active": true}, {"key_item": 2038}],
+     "zone": 215, "spot": "harith",
+     "head": "Speak to Harith at G-10",
+     "text": "You need Rank 2 fame in Abyssea - Attohwa first, which takes about six quests (for example, Something in the Air once, Wayward Wares once, and Crimson Carpet II four times). Talk to Harith at G-10 to start the quest and receive the Miasmal counteragent recipe key item."},
+    {"title": "Get a M. Counteragent", "note": "Auction House (Medicines) or craft with Alchemy",
+     "done": [],
+     "head": "Obtain or craft a M. Counteragent",
+     "text": "Buy a M. Counteragent from the Auction House under Medicines, or craft one with Alchemy (level 1 to 2) using a Water Crystal, one Seashell, one Salinator, and two Distilled Water while you hold the Miasmal counteragent recipe. Upih Khachla in Windurst Waters (North) at H-9 sells Salinator for 4,048 gil, and shops there also sell Distilled Water. Shih Tayuun in Windurst Woods at H-13 (Boneworkers' Guild, open 8:00 to 23:00, near Home Point #4 or #5) sells Seashell for 90 gil."},
+    {"title": "Use it on a Dark Miasma", "note": "Abyssea - Attohwa, paths around Parradamo Tor",
+     "done": [],
+     "zone": 215,
+     "head": "Trade a M. Counteragent to a Dark Miasma",
+     "text": "Look for a targetable Dark Miasma blocking a narrow rocky path around Parradamo Tor, such as near Veridical Conflux #03 or right next to Veridical Conflux #07. They disappear occasionally, so you may need to check more than one spot. Trade a M. Counteragent to it; no message appears, and you know it worked when the Dark Miasma vanishes and lets you pass."},
+    {"title": "Return to Harith", "note": "Abyssea - Attohwa, G-10. You get the Jade abyssite of lenity.",
+     "done": [{"completed": true}],
+     "zone": 215, "spot": "harith",
+     "head": "Report back to Harith",
+     "text": "Speak to Harith at G-10 to complete the quest and receive the Jade abyssite of lenity key item."}
   ]
 }

@@ -2,9 +2,8 @@
   "name": "Wanted: Medical Supplies",
   "label": "Abyssea quest",
   "order": 5096,
-  "about": "Abyssea quest.",
+  "about": "Find a chest of medical supplies in Abyssea - Misareaux for Yasuji.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 56
@@ -17,16 +16,42 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Misareaux",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Yasuji",
+      "note": "Abyssea - Misareaux, G-7. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Yasuji in Abyssea - Misareaux",
+      "text": "You need Fame level 2 in Abyssea - Misareaux to start this quest. Yasuji (A) stands at G-7 by Conflux #3; take the quest there.",
+      "zone": 216,
+      "spot": "yasuji"
+    },
+    {
+      "title": "Get the Medical supply chest",
+      "note": "Abyssea - Misareaux. Open blue Sturdy Pyxis chests.",
+      "done": [
+        {
+          "key_item": 1635
+        }
+      ],
+      "head": "Open blue Sturdy Pyxis chests for the Medical supply chest",
+      "text": "Find and open blue Sturdy Pyxis chests in Abyssea - Misareaux until you get the Medical supply chest key item. The chance appears to increase with the pyxis level. Do not use a Forbidden Key, as you must open the chest manually to get the key item. Peering between the cracks will not show the Medical supply chest, so open every blue chest you spawn.",
+      "zone": 216
+    },
+    {
+      "title": "Return to Yasuji",
+      "note": "Abyssea - Misareaux, G-7. Sapphire abyssite of merit and 800 Cruor.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Misareaux",
-      "text": "",
-      "zone": 216
+      "head": "Return to Yasuji in Abyssea - Misareaux",
+      "text": "Talk to Yasuji (A) at G-7 to finish the quest. You receive the Sapphire abyssite of merit key item, 800 Cruor, and a chance at an Empyrean Armor +1 Legs seal (Goetia, Lancer's, Iga, or Navarch's). Leave a free inventory slot for the seal. You must zone out and back in if you want to repeat the quest.",
+      "zone": 216,
+      "spot": "yasuji"
     }
   ]
 }

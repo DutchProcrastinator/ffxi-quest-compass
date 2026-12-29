@@ -2,9 +2,8 @@
   "name": "The Boxwatcher's Behest",
   "label": "Abyssea quest",
   "order": 5106,
-  "about": "Abyssea quest.",
+  "about": "Deliver supplies on foot across Abyssea - Vunkerl for Deraquien.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 31
@@ -17,16 +16,43 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Vunkerl",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Deraquien",
+      "note": "Abyssea - Vunkerl, F-4. Choose a supply pack.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Deraquien",
+      "text": "Talk to Deraquien at F-4 near Veridical Conflux #01 in Abyssea - Vunkerl to start the quest. Pick one of three packs (key items); each slows you: Pocket by 24%, Standard by 48%, Hefty by 72%. Heavier packs slow you more but give more Cruor. Movement speed bonuses counteract the penalty, and fighting monsters does not affect the pack, but logging out, disconnecting, or zoning resets the quest.",
+      "zone": 217,
+      "spot": "deraquien"
+    },
+    {
+      "title": "Deliver the pack to Elmemague",
+      "note": "Abyssea - Vunkerl, I-9. Get the Letter of receipt.",
+      "done": [
+        {
+          "key_item": 1645
+        }
+      ],
+      "head": "Deliver the pack to Elmemague on foot",
+      "text": "Walk to Elmemague at I-9 near Veridical Conflux #00 in Abyssea - Vunkerl and talk to him. Do not use a Veridical Conflux on the way, or your supply pack turns into a Pack of molten slag and you fail. Elmemague gives you the Letter of receipt key item and Flee status.",
+      "zone": 217,
+      "spot": "elmemague"
+    },
+    {
+      "title": "Return to Deraquien",
+      "note": "Abyssea - Vunkerl, F-4. Complete the quest.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Vunkerl",
-      "text": "",
-      "zone": 217
+      "head": "Return to Deraquien",
+      "text": "Return to Deraquien at F-4 in Abyssea - Vunkerl to finish the quest. You can use a Veridical Conflux to warp back now. You receive Cruor, Resistance Credits, and a chance at an Empyrean Armor +1 Feet seal, and you do not need to zone to repeat the quest.",
+      "zone": 217,
+      "spot": "deraquien"
     }
   ]
 }

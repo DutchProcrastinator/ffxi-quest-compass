@@ -2,9 +2,8 @@
   "name": "Crimson Carpet II (Misareaux)",
   "label": "Abyssea quest",
   "order": 5083,
-  "about": "Abyssea quest.",
+  "about": "Infuse a fore trap along the perimeter in Abyssea - Misareaux.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 140
@@ -17,16 +16,48 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Misareaux",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Resistance Sapper",
+      "note": "Resistance Sapper, I-7. Starts quest and gives Weakening trap fluid.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1631
+        }
+      ],
+      "head": "Talk to the Resistance Sapper in Abyssea - Misareaux",
+      "text": "You need Fame level 1 in Abyssea - Misareaux, and only one Ward Warden, Desert Rain, or Crimson Carpet quest can be completed per Vana'diel day across all Abyssea areas. Speak to the Resistance Sapper at I-7 near Veridical Conflux #00 to start the quest and receive the Weakening trap fluid key item.",
+      "zone": 216,
+      "spot": "resistance-sapper"
+    },
+    {
+      "title": "Infuse a Fore Trap",
+      "note": "Fore Trap, K-8 or G-4. Prime and infuse to get Weakening trap fluid bottle.",
+      "done": [
+        {
+          "key_item": 1632
+        }
+      ],
+      "head": "Prime and infuse a Fore Trap",
+      "text": "Go to a Fore Trap at K-8 (east of Veridical Conflux #02) or G-4. Examine it and choose to prime the trap for infusion to learn the target distance: 1 yalm is just inside the fringe, 2 yalms is just next to it without touching, and 5 yalms is the maximum distance. Move into position, then examine the Fore Trap again and choose to cease trap fluid infusion. If done right, you are told to report back and quietly receive the Weakening trap fluid bottle key item.",
+      "places": [
+        [216, "fore-trap-k8"],
+        [216, "fore-trap-g4"]
+      ]
+    },
+    {
+      "title": "Return to Resistance Sapper",
+      "note": "Resistance Sapper, I-7. Quest complete.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Misareaux",
-      "text": "",
-      "zone": 216
+      "head": "Report back to the Resistance Sapper",
+      "text": "Return to the Resistance Sapper at I-7 in Abyssea - Misareaux to finish the quest. You receive 100 to 1,000 Cruor and 35 to 80 Resistance Credits depending on how accurate your distance was, plus a chance at an Empyrean Armor +1 legs seal.",
+      "zone": 216,
+      "spot": "resistance-sapper"
     }
   ]
 }

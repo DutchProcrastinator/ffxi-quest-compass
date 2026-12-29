@@ -2,9 +2,8 @@
   "name": "Fear of the Dark III",
   "label": "Abyssea quest",
   "order": 5052,
-  "about": "Abyssea quest.",
+  "about": "Bring three Clionid Wings to Secodiand in Abyssea - La Theine.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 2
@@ -14,19 +13,55 @@
     "bit": 2
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 2890,
+      "name": "Clionid Wing",
+      "until": 2
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - La Theine",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Secodiand",
+      "note": "Abyssea - La Theine, E-3",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 132,
+      "spot": "secodiand",
+      "head": "Talk to Secodiand",
+      "text": "Speak to Secodiand at E-3 in Abyssea - La Theine to start the quest. He asks you to bring him three Clionid Wings. This quest can be repeated to build fame in Abyssea - La Theine."
+    },
+    {
+      "title": "Get 3 Clionid Wings",
+      "note": "Veld Clionids in Abyssea - La Theine (D-4/D-5), or Auction House",
+      "done": [
+        {
+          "item": 2890
+        },
+        {
+          "event": "132:160"
+        }
+      ],
+      "zone": 132,
+      "head": "Get 3 Clionid Wings",
+      "text": "You need three Clionid Wings in your main inventory. Defeat Veld Clionids around D-4 and D-5 in Abyssea - La Theine, or buy the wings from the Auction House under Misc 1. Veld Clionids do not aggro or link."
+    },
+    {
+      "title": "Trade 3 Clionid Wings to Secodiand",
+      "note": "Abyssea - La Theine, E-3. You receive 200 Cruor.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - La Theine",
-      "text": "",
-      "zone": 132
+      "zone": 132,
+      "spot": "secodiand",
+      "head": "Trade 3 Clionid Wings to Secodiand",
+      "text": "Return to Secodiand at E-3 in Abyssea - La Theine and trade three Clionid Wings. You receive 200 Cruor and fame in Abyssea - La Theine."
     }
   ]
 }

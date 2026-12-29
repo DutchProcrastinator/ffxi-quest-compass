@@ -13,13 +13,12 @@ Written 2026-12-29. How things work and what was found out: `docs/notes.md` (loo
 
 ## Current State
 - 160 tests pass.
-- **`agy` queue** (small-scripts container, `/root/quest-compass-agy`): all finished jobs are collected, checked and pushed (add-ons, 46 Abyssea, TVR, Bastok 1-1 to 2-3). 918 stubs left. Its `repo/` is at `9ef9c86` (`git pull` there before a run). Stopped on 2026-12-29 after the 19 Abyssea storyline quests, as the owner asked; start it again only after the owner approves: `systemd-run --unit=qc-agy-chain --collect /usr/bin/python3 /root/quest-compass-agy/tools/chain.py`.
-- The 19 storyline texts were skimmed, not checked in the game; no server scripts exist for Abyssea. Zones 15, 45, 217, 254, 255 got spots but have no walking lines (not in `NAMES` of `tools/build_roads.py`).
+- **`agy` queue** (small-scripts container, `/root/quest-compass-agy`): all finished jobs are collected, checked and pushed (add-ons, TVR, Bastok 1-1 to 2-3, 124 Abyssea). 840 stubs left, 68 of them Abyssea side quests. Its `repo/` is at `d7d8070` (`git pull` there before a run). Start a run only after the owner approves. Rest of the Abyssea side quests: `systemd-run --unit=qc-agy-abyssea --collect /usr/bin/python3 /root/quest-compass-agy/tools/run_side.py abyssea-side` (log `abyssea-side.log`). Everything else: unit `qc-agy-chain`, `tools/chain.py`.
+- The 78 side quest texts (2026-12-29) were not read through, only checked by the tools; none are checked in the game. No server scripts exist for Abyssea, and its zones have no walking lines (not in `NAMES` of `tools/build_roads.py`). Installed copy not updated with them.
 - Besides `merge.py`, `~/.local/share/qc-agy-queue/` has `squares.py` (map squares of new spots) and `copied.py QUEST...` (sentences copied from the wiki); run both from the project root.
 - With more than one session at work, use a git worktree per change and rebase on `main`.
 
 ## Next Step
-0. An `agy` run on the 146 Abyssea side quests was started on 2026-12-29 (approved, one Gemini limit): unit `qc-agy-abyssea`, `tools/run_side.py abyssea-side`, log `abyssea-side.log` in `/root/quest-compass-agy`. Its `repo/` was pulled to `d7d8070`. Nothing is collected yet: once the unit is inactive, collect as in 1.
 **First: the owner's check of the Upgrades page** (step 43).
 
 Then:
