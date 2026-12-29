@@ -2,9 +2,8 @@
   "name": "Emissaries of God",
   "label": "Abyssea quest",
   "order": 5022,
-  "about": "Abyssea quest.",
+  "about": "Defeat the six caturae of Abyssea to open the way to Al'Taieu.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 182
@@ -16,18 +15,43 @@
   "requires": [
     "death-and-rebirth"
   ],
-  "finished": "Quest complete.",
+  "finished": "You received the Abyssite of discernment and started Beneath a Blood-red Sky.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Defeat the six caturae",
+      "note": "Six Abyssea zones; obtain all six titles.",
+      "done": [],
+      "head": "Defeat all six caturae",
+      "text": "Defeat all six subspecies of caturae in Abyssea to earn their titles: Iratham in Abyssea - Tahrongi (Iratham Capturer), Kutharei in Abyssea - Misareaux (Kutharei Unhorser), Sippoy in Abyssea - Vunkerl (Sippoy Capturer), Yaanei in Abyssea - Attohwa (Yaanei Crasher), Rani in Abyssea - Altepa (Rani Decrowner), and Raja in Abyssea - Grauberg (Raja Regicide). Kills made before this quest started count. Zuah Lepahnyu in Port Jeuno (J-8) shows which titles you own; having one is enough, you need not wear it."
+    },
+    {
+      "title": "Talk to Joachim",
+      "note": "Port Jeuno, H-8. Cutscene and Abyssite of discernment.",
+      "done": [
+        {
+          "event": "246:344"
+        },
+        {
+          "key_item": 1442
+        }
+      ],
+      "zone": 246,
+      "spot": "joachim",
+      "head": "Report to Joachim",
+      "text": "With all six caturae titles earned, talk to Joachim in Port Jeuno at H-8. You get a cutscene and the Abyssite of discernment, a key item."
+    },
+    {
+      "title": "Enter the Hall of the Gods",
+      "note": "Ro'Maeve, H-5 (18:00 to 5:00). Cutscene; starts Beneath a Blood-red Sky.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "zone": 122,
+      "spot": "hall-of-the-gods",
+      "head": "Enter the Hall of the Gods at night",
+      "text": "Go into the Hall of the Gods at night (18:00 to 5:00 Vana'diel time) and watch the cutscene. It ends this quest and begins Beneath a Blood-red Sky. You can walk in from Ro'Maeve at H-5 or enter by any other route."
     }
   ]
 }

@@ -2,9 +2,8 @@
   "name": "Megadrile Menace",
   "label": "Abyssea quest",
   "order": 5006,
-  "about": "Abyssea quest.",
+  "about": "Help the survivors of Abyssea - Tahrongi deal with a giant sandworm.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 165
@@ -14,20 +13,45 @@
     "bit": 165
   },
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received a Lunar abyssite or an Ivory abyssite key item, depending on how many Abyssea storyline quests you have completed.",
   "steps": [
     {
-      "title": "Go to Cavernous Maw",
-      "note": "Cavernous Maw, H-12.",
+      "title": "Examine the Cavernous Maw",
+      "note": "Tahrongi Canyon, H-12. Cutscene starts the quest and gives 50 Cruor.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "117:38"
+        }
+      ],
+      "zone": 117,
+      "spot": "cavernous-maw",
+      "head": "Examine the Cavernous Maw in Tahrongi Canyon",
+      "text": "You must have started Dawn of Death and hold at least one Traverser stone first. Examine the Cavernous Maw at H-12 in Tahrongi Canyon for a cutscene that starts the quest and gives you 50 Cruor."
+    },
+    {
+      "title": "Defeat Glavoid",
+      "note": "Abyssea - Tahrongi, ??? at I-5.",
+      "done": [],
+      "zone": 45,
+      "spot": "glavoid",
+      "head": "Spawn and defeat Glavoid",
+      "text": "Enter Abyssea - Tahrongi and examine the ??? at I-5 to spawn Glavoid. You need four key items: Luxuriant manticore mane, Fat-lined cockatrice skin, Sticky gnat wing, and Sodden sandworm husk. It casts Slowga, Stonega IV, and Quake II, absorbs physical damage while readying TP moves and magical damage while casting, uses Gorge followed by conal Disgorge, and can use Blood Weapon."
+    },
+    {
+      "title": "Exit Abyssea - Tahrongi",
+      "note": "Cavernous Maw, H-12. Cutscene finishes the quest.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Cavernous Maw",
-      "text": "",
-      "zone": 117,
-      "spot": "cavernous-maw"
+      "zone": 45,
+      "spot": "cavernous-maw",
+      "head": "Leave Abyssea - Tahrongi",
+      "text": "Use the Cavernous Maw at H-12 to exit Abyssea - Tahrongi back to Tahrongi Canyon. A cutscene plays and finishes the quest. You receive a Lunar abyssite or an Ivory abyssite key item depending on how many Abyssea storyline quests you have completed."
     }
   ]
 }

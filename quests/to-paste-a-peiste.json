@@ -2,32 +2,24 @@
   "name": "To Paste a Peiste",
   "label": "Abyssea quest",
   "order": 5004,
-  "about": "Abyssea quest.",
+  "about": "Defeat the mutated peiste Kukulkan in Abyssea - Konschtat.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 224,
-    "bit": 164
-  },
-  "completed": {
-    "log": 232,
-    "bit": 164
-  },
+  "current": {"log": 224, "bit": 164},
+  "completed": {"log": 232, "bit": 164},
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received a Lunar abyssite or Ivory abyssite depending on your Abyssea storyline progress.",
   "steps": [
-    {
-      "title": "Go to Cavernous Maw",
-      "note": "Cavernous Maw, I-12.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Cavernous Maw",
-      "text": "",
-      "zone": 108,
-      "spot": "cavernous-maw"
-    }
+    {"title": "Examine the Cavernous Maw", "note": "Konschtat Highlands, I-12. Starts the quest.",
+     "done": [{"active": true}],
+     "zone": 108, "spot": "cavernous-maw",
+     "head": "Examine the Cavernous Maw", "text": "You need a Traverser stone (from Joachim in Port Jeuno at H-8) and must have started Dawn of Death. Examine the Cavernous Maw at I-12 in Konschtat Highlands to start the quest and enter Abyssea - Konschtat."},
+    {"title": "Defeat Kukulkan", "note": "Abyssea - Konschtat, H-5. Spawn at the ??? east of Conflux #6.",
+     "done": [],
+     "zone": 15, "spot": "qm-kukulkan",
+     "head": "Spawn and defeat Kukulkan", "text": "Interact with the ??? at H-5, east of Veridical Conflux #6, with three key items: Tattered hippogryph wing, Cracked wivre horn, and Mucid Ahriman eyeball. Kukulkan is dangerous even at item level, with strong poison, curse, terror, and petrification gazes. Stay behind it or bring magic-casting Trusts and buffs from the Cruor Prospector so they keep attacking if you are terrorized."},
+    {"title": "Exit Abyssea - Konschtat", "note": "Cavernous Maw, I-13. Cutscene on entering Konschtat Highlands.",
+     "done": [{"completed": true}],
+     "zone": 15, "spot": "cavernous-maw",
+     "head": "Exit through the Cavernous Maw", "text": "Leave Abyssea - Konschtat through the Cavernous Maw at I-13 to return to Konschtat Highlands. A cutscene plays on arrival and finishes the quest. Your reward is a Lunar abyssite or Ivory abyssite depending on how many Abyssea storyline quests you have completed."}
   ]
 }

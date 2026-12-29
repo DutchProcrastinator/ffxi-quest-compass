@@ -2,33 +2,21 @@
   "name": "An Officer and a Pirate",
   "label": "Abyssea quest",
   "order": 5008,
-  "about": "Abyssea quest.",
+  "about": "Abyssea storyline quest following First Contact.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 224,
-    "bit": 168
-  },
-  "completed": {
-    "log": 232,
-    "bit": 168
-  },
-  "requires": [
-    "first-contact"
-  ],
-  "finished": "Quest complete.",
+  "current": {"log": 224, "bit": 168},
+  "completed": {"log": 232, "bit": 168},
+  "requires": ["first-contact"],
+  "finished": "This completes An Officer and a Pirate and begins Heart of Madness.",
   "steps": [
     {
-      "title": "Go to La Theine Plateau",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to La Theine Plateau",
-      "text": "",
-      "zone": 102
+      "title": "Talk to Joachim",
+      "note": "Port Jeuno, H-8. Cutscene finishes the quest and starts Heart of Madness.",
+      "done": [{"completed": true}],
+      "zone": 246,
+      "spot": "joachim",
+      "head": "Talk to Joachim in Port Jeuno",
+      "text": "This quest starts automatically after the cutscene in La Theine Plateau during First Contact. Go to Port Jeuno and talk to Joachim at H-8 for a cutscene. This completes the quest and begins Heart of Madness."
     }
   ]
 }

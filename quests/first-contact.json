@@ -2,9 +2,8 @@
   "name": "First Contact",
   "label": "Abyssea quest",
   "order": 5007,
-  "about": "Abyssea quest.",
+  "about": "Meet a mystery man at the stone circle in La Theine Plateau between dusk and dawn.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 167
@@ -16,20 +15,20 @@
   "requires": [
     "dawn-of-death"
   ],
-  "finished": "Quest complete.",
+  "finished": "First Contact is complete and An Officer and a Pirate starts automatically.",
   "steps": [
     {
-      "title": "Go to Joachim",
-      "note": "Joachim, H-8.",
+      "title": "Examine the ??? at the stone circle",
+      "note": "???, G-6 (18:00-05:00). Cutscene; completes quest.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Joachim",
-      "text": "",
-      "zone": 246,
-      "spot": "joachim"
+      "head": "Examine the ??? in La Theine Plateau",
+      "text": "This quest starts on its own after you finish Dawn of Death by talking to Joachim in Port Jeuno (H-8) once you have completed three Abyssea zone quests. Go to the stone circle in La Theine Plateau at G-6 and examine the ??? between 18:00 and 05:00 Vana'diel time (dusk to dawn) for a cutscene. Unity Warp 99 to La Theine Plateau is the fastest way there. The cutscene finishes this quest and starts An Officer and a Pirate automatically.",
+      "zone": 102,
+      "spot": "stone-circle"
     }
   ]
 }

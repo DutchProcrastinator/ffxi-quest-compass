@@ -2,9 +2,8 @@
   "name": "An Ulcerous Uragnite",
   "label": "Abyssea quest",
   "order": 5019,
-  "about": "Abyssea quest.",
+  "about": "Hunt an aggressive uragnite in Abyssea - Grauberg.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 178
@@ -16,19 +15,53 @@
   "requires": [
     "dawn-of-death"
   ],
-  "finished": "Quest complete.",
+  "finished": "You received a Lunar or Ivory Abyssite key item, depending on how many Abyssea storyline quests you have finished. This counts toward Heroes of Abyssea (Quest).",
   "steps": [
     {
-      "title": "Go to North Gustaberg",
-      "note": "BG Wiki says what to do.",
+      "title": "Examine the Cavernous Maw",
+      "note": "North Gustaberg, G-7. Cutscene with Rurukaka.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 106,
+      "spot": "cavernous-maw",
+      "head": "Examine the Cavernous Maw",
+      "text": "You need a Traverser stone and must have accepted or finished Dawn of Death. Examine the Cavernous Maw in North Gustaberg (G-7, northeast corner) for a cutscene with Rurukaka."
+    },
+    {
+      "title": "Get the Variegated uragnite shell",
+      "note": "Abyssea - Grauberg, F-11 to G-11. From Melo Melo or a Large Gold Sturdy Pyxis.",
+      "done": [
+        {
+          "key_item": 1532
+        }
+      ],
+      "zone": 254,
+      "head": "Get the Variegated uragnite shell",
+      "text": "Enter Abyssea - Grauberg through the Cavernous Maw. Defeat Melo Melo, a timed-spawn Notorious Monster that appears every 10 to 15 minutes among the Glen Crabs at F-11/G-11, north of Veridical Conflux #04. Trigger a red stagger to obtain the Variegated uragnite shell key item; it detects by true sound and absorbs Light skillchains or lightning damage. You can also get the key item from a Large Gold Sturdy Pyxis."
+    },
+    {
+      "title": "Defeat Amphitrite",
+      "note": "Abyssea - Grauberg, ??? at F-10.",
+      "done": [],
+      "zone": 254,
+      "spot": "amphitrite",
+      "head": "Spawn and defeat Amphitrite",
+      "text": "Examine one of the ??? spots at F-10 (base of the waterfall) with the Variegated uragnite shell to spawn Amphitrite. It starts in a random damage absorption mode and does not go into its shell: Palsynyxis switches it to absorb physical damage and Painful Whip switches it to absorb magical damage, taking effect when it casts the follow-up spell. You can stun its TP moves to keep a favorable mode. After absorbing damage, it counters with Virulent Haze, which inflicts Addle."
+    },
+    {
+      "title": "Return to North Gustaberg",
+      "note": "Enter North Gustaberg. Cutscene finishes the quest.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to North Gustaberg",
-      "text": "",
-      "zone": 106
+      "zone": 106,
+      "head": "Enter North Gustaberg",
+      "text": "Enter North Gustaberg after defeating Amphitrite for a cutscene that finishes the quest. You receive a Lunar or Ivory Abyssite key item depending on how many Abyssea storyline quests you have completed."
     }
   ]
 }

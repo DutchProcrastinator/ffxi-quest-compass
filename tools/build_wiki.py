@@ -338,6 +338,18 @@ LOCAL = {
     "the-emissary": (62, ["0", "1-3", "4-9", "9", "10-14", "15-16", "17", "18-23", "24-27", "28-29", "30", "31-32"]),
     "the-zeruhn-report": (9, ["0-4", "5-6", "7-8"]),
     "wading-beasts": (6, ["0-1", "2-4", "5"]),
+    "an-ulcerous-uragnite": (5, ["0", "2", "1-2", "3-4"]),
+    "death-and-rebirth": (23, ["0-20", "21-22"]),
+    "emissaries-of-god": (14, ["0-10", "11", "12-13"]),
+    "heroes-of-abyssea": (2, ["0", "1"]),
+    "meanwhile-back-on-abyssea": (2, ["0", "1", ""]),
+    "megadrile-menace": (4, ["0", "1", "2-3"]),
+    "scars-of-abyssea": (2, ["0", "1"]),
+    "tenuous-existence": (23, ["0-20", "21-22"]),
+    "the-beast-of-bastore": (5, ["0", "1-2", "3-4"]),
+    "the-forbidden-frontier": (2, ["0", "1"]),
+    "the-wyrm-god": (9, ["0", "1", "1-7", "8"]),
+    "to-paste-a-peiste": (5, ["0", "1-2", "3-4"]),
 }
 ICONS = {"zone map", "ki", "itemicon", "icon", "verification", "sound", "magic", "ja", "hp", "detonation", "fragmentation", "lightsc",      # pictures, and notes to the wiki's writers
          "gdrop", "cdrop", "vdrop", "urdrop", "keyitem", "key item", "promathia", "vcdrop", "rare", "yellow!", "physical", "rdrop", "clear", "udrop", "aug", "ex", "disambiguation", "question", "reflist", "pagename", "int:show", "int:hide",

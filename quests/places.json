@@ -1102,13 +1102,17 @@
       "silver-owl": {"world": [-629.7, 201.7, 7.8], "label": "Silver Owl, D-7"},
       "ayame": {"world": [105.8, -817.5, -72.8], "label": "Ayame, I-13"},
       "raibaht": {"world": [85.1, -776.8, -72.0], "label": "Raibaht, I-13"},
-      "repair-trunk": {"world": [98.5, -811.7, -73.1], "label": "Repair Trunk, I-13"}}},
+      "repair-trunk": {"world": [98.5, -811.7, -73.1], "label": "Repair Trunk, I-13"},
+      "qm-kukulkan": {"world": [-40.0, 560.0, 72.0], "label": "???, H-5"},
+      "cavernous-maw": {"world": [159.9, -840.0, -72.1], "label": "Cavernous Maw, I-14"}}},
     "45": {"spots": {
       "machine-outfitter": {"world": [-0.7, -660.8, 35.8], "label": "Machine Outfitter, H-12"},
       "tr-01-martello": {"world": [-40.0, -513.5, 23.4], "label": "TR-01 Martello, H-11"},
       "ohbiru-dohbiru": {"world": [87.3, 118.7, 15.2], "label": "Ohbiru-Dohbiru, I-7"},
       "kenapa-keppa": {"world": [183.3, 173.2, 23.5], "label": "Kenapa-Keppa, I-7"},
-      "lycopodium-rootprint": {"world": [-30.5, 151.9, 14.0], "label": "Lycopodium Rootprint, H-7"}}},
+      "lycopodium-rootprint": {"world": [-30.5, 151.9, 14.0], "label": "Lycopodium Rootprint, H-7"},
+      "glavoid": {"world": [196.8, 400.6, 32.0], "label": "???, I-5"},
+      "cavernous-maw": {"world": [-31.0, -681.0, 47.0], "label": "Cavernous Maw, H-12"}}},
     "106": {"spots": {
       "cavernous-maw": {"world": [-78.0, 600.0, -0.5], "label": "Cavernous Maw, G-7"},
       "to-palborough-mines": {"world": [497.9, 1174.9, -37.5], "label": "To Palborough Mines, K-3"}}},
@@ -1158,7 +1162,9 @@
     "217": {"spots": {
       "machine-outfitter": {"world": [-330.0, 660.6, -39.5], "label": "Machine Outfitter, F-4"},
       "vk-01-martello": {"world": [-318.0, 614.0, -32.9], "label": "VK-01 Martello, F-4"},
-      "belgidiveau": {"world": [-327.4, 646.8, -40.0], "label": "Belgidiveau, F-4"}}},
+      "belgidiveau": {"world": [-327.4, 646.8, -40.0], "label": "Belgidiveau, F-4"},
+      "sedna": {"world": [403.7, 390.7, -31.7], "label": "???, K-6"},
+      "cavernous-maw": {"world": [-360.0, 700.0, -46.8], "label": "Cavernous Maw, F-4"}}},
     "218": {"spots": {
       "bennu": {"world": [91.0, -140.0, -1.0], "label": "???, I-8"},
       "machine-outfitter": {"world": [412.1, 307.8, -0.4], "label": "Machine Outfitter, K-5"},
@@ -1190,7 +1196,8 @@
       "gr-05-martello": {"world": [-200.6, 326.9, -32.1], "label": "GR-05 Martello, F-7"},
       "gr-06-martello": {"world": [256.5, 515.7, 33.5], "label": "GR-06 Martello, I-6"},
       "gr-07-martello": {"world": [-244.4, 77.0, -104.1], "label": "GR-07 Martello, E-9"},
-      "gr-08-martello": {"world": [153.6, 151.1, -47.7], "label": "GR-08 Martello, H-8"}}},
+      "gr-08-martello": {"world": [153.6, 151.1, -47.7], "label": "GR-08 Martello, H-8"},
+      "amphitrite": {"world": [-147.3, -220.8, -31.5], "label": "???, F-10"}}},
     "52": {"spots": {
       "jade-sepulcher": {"world": [-100.0, -477.0, -14.8], "label": "To Jade Sepulcher, I-8", "map": 1}}},
     "61": {"spots": {
@@ -1219,7 +1226,10 @@
     "140": {"spots": {
       "warchief-vatgit": {"world": [-86.0, 255.0, -34.0], "label": "Warchief Vatgit, G-7"}}},
     "191": {"spots": {
-      "geyser": {"world": [-133.1, 133.2, 3.0], "label": "Geyser, I-8"}}}
+      "geyser": {"world": [-133.1, 133.2, 3.0], "label": "Geyser, I-8"}}},
+    "255": {"spots": {
+      "prishe": {"world": [536.4, -591.3, -500.0], "label": "Prishe"},
+      "transcendental-radiance": {"world": [540.0, -599.0, -500.0], "label": "Transcendental Radiance"}}}
   },
   "sources": {"Gnole Claw": [[82, "decrepit-gnole"], [82, "lobison"], [137, "fusty-gnole"], [83, "gnole"]]},
   "avoid": [[91, 83]],

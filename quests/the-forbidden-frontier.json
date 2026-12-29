@@ -2,9 +2,8 @@
   "name": "The Forbidden Frontier",
   "label": "Abyssea quest",
   "order": 5003,
-  "about": "Abyssea quest.",
+  "about": "Report to Joachim in Port Jeuno as you tackle three Abyssea zone quests.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 166
@@ -16,18 +15,34 @@
   "requires": [
     "dawn-of-death"
   ],
-  "finished": "Quest complete.",
+  "finished": "Quest complete; next in the story is Death and Rebirth.",
   "steps": [
     {
-      "title": "Go to Joachim",
-      "note": "Joachim, H-8.",
+      "title": "Talk to Joachim",
+      "note": "Joachim, H-8. Start one of the three quests first.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "246:331"
+        }
+      ],
+      "head": "Talk to Joachim in Port Jeuno",
+      "text": "Joachim needs you to have begun one of To Paste a Peiste, A Goldstruck Gigas and Megadrile Menace. Then talk to Joachim in Port Jeuno at H-8 for a cutscene that starts this quest.",
+      "zone": 246,
+      "spot": "joachim"
+    },
+    {
+      "title": "Report back to Joachim",
+      "note": "Joachim, H-8. Finish all three quests first.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Joachim",
-      "text": "",
+      "head": "Report back to Joachim",
+      "text": "Complete all three quests: To Paste a Peiste, A Goldstruck Gigas, and Megadrile Menace. Then return to Joachim in Port Jeuno at H-8 for a cutscene to complete this quest.",
       "zone": 246,
       "spot": "joachim"
     }

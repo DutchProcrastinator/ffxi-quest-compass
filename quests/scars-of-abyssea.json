@@ -1,10 +1,11 @@
 {
   "name": "Scars of Abyssea",
+  "page": "Scars of Abyssea (Quest)",
   "label": "Abyssea quest",
   "order": 5010,
-  "about": "Abyssea quest.",
+  "about": "Assist the resistance across Attohwa, Misareaux, and Vunkerl in Abyssea.",
   "checked": false,
-  "stub": true,
+  "requires": [],
   "current": {
     "log": 224,
     "bit": 175
@@ -13,19 +14,36 @@
     "log": 232,
     "bit": 175
   },
-  "requires": [],
-  "finished": "Quest complete.",
+  "finished": "Quest complete. Next is Death and Rebirth.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Joachim",
+      "note": "Port Jeuno, H-8. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "246:337"
+        }
+      ],
+      "zone": 246,
+      "spot": "joachim",
+      "head": "Talk to Joachim in Port Jeuno",
+      "text": "One of A Delectable Demon, The Beast of Bastore and A Fluttery Fiend must be started before this. Then talk to Joachim in Port Jeuno at H-8 to begin Scars of Abyssea."
+    },
+    {
+      "title": "Return to Joachim",
+      "note": "Port Jeuno, H-8. Cutscene completes the quest.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "zone": 246,
+      "spot": "joachim",
+      "head": "Talk to Joachim to finish",
+      "text": "Complete all three quests: A Delectable Demon, The Beast of Bastore, and A Fluttery Fiend. Then talk to Joachim in Port Jeuno at H-8 for the final cutscene."
     }
   ]
 }

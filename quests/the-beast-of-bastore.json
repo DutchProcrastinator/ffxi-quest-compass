@@ -2,9 +2,8 @@
   "name": "The Beast of Bastore",
   "label": "Abyssea quest",
   "order": 5013,
-  "about": "Abyssea quest.",
+  "about": "Help the survivors of Abyssea - Vunkerl deal with a giant ruszor.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 172
@@ -16,20 +15,42 @@
   "requires": [
     "dawn-of-death"
   ],
-  "finished": "Quest complete.",
+  "finished": "You received a Lunar or Ivory abyssite key item, depending on how many Abyssea storyline quests you have completed.",
   "steps": [
     {
-      "title": "Go to Cavernous Maw",
-      "note": "Cavernous Maw, J-8.",
+      "title": "Examine the Cavernous Maw",
+      "note": "Jugner Forest, J-8. Cutscene with Kuchi Eyjhann.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 104,
+      "spot": "cavernous-maw",
+      "head": "Examine the Cavernous Maw in Jugner Forest",
+      "text": "You must have accepted or finished Dawn of Death and hold a Traverser stone first. Examine the Cavernous Maw at J-8 in Jugner Forest to get a cutscene with Kuchi Eyjhann that starts the quest."
+    },
+    {
+      "title": "Defeat Sedna",
+      "note": "Abyssea - Vunkerl, ??? at K-6.",
+      "done": [],
+      "zone": 217,
+      "spot": "sedna",
+      "head": "Spawn and defeat Sedna",
+      "text": "Enter Abyssea - Vunkerl and spawn Sedna at the ??? at K-6, near Conflux #03. You need two key items: Glossy sea monk sucker (from Iku-Turso or a large gold Sturdy Pyxis) and Shimmering pugil scale (from Hrosshvalur or a large gold Sturdy Pyxis). Sedna is a ruszor notorious monster and resists ice."
+    },
+    {
+      "title": "Exit Abyssea - Vunkerl",
+      "note": "Cavernous Maw, F-4. Cutscene finishes the quest.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Cavernous Maw",
-      "text": "",
-      "zone": 104,
-      "spot": "cavernous-maw"
+      "zone": 217,
+      "spot": "cavernous-maw",
+      "head": "Leave Abyssea - Vunkerl",
+      "text": "Use the Cavernous Maw at F-4 to exit Abyssea - Vunkerl. A cutscene plays in Jugner Forest and finishes the quest. You receive a Lunar or Ivory abyssite key item based on how many Abyssea storyline quests you have completed."
     }
   ]
 }

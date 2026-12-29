@@ -158,7 +158,12 @@ Chaos's blood, Jabbos, Oggbi, Rep. Plat. Medal, Silver Knife, Voracious Psyche, 
 Rashid, Cleades, Argus, Blue acidity tester, Red acidity tester, Fetich Head, Fetich Torso, Fetich Arms, Fetich Legs, Amber
 Quadav, Greater Quadav, Onyx Quadav, Veteran Quadav, Zi'Ghi Boneeater, Ayame, Naji, Faded Crystal, C. L. report, Karst, Letter
 to the consuls, Baraka, Helaku, Warchief Vatgit, Melek, Dark key, Black Dragon, Seeker, Kindred crest, Kindred report,
-Adventurer's Certificate, Makarim, Lucius, Zeruhn report, Alois, Lizard Egg""".replace("\n", " ").split(", ")
+Adventurer's Certificate, Makarim, Lucius, Zeruhn report, Alois, Lizard Egg, Prishe, Abyssite of the cosmos, Primeval Brew, Melo
+Melo, Variegated uragnite shell, Amphitrite, Crimson traverser stone, Ivory abyssite of prosperity, Ivory abyssite of destiny,
+Zuah Lepahnyu, Iratham, Kutharei, Sippoy, Yaanei, Rani, Raja, Abyssite of discernment, A Moonlight Requite, Glavoid, Luxuriant
+manticore mane, Fat-lined cockatrice skin, Sticky gnat wing, Sodden sandworm husk, Blood Weapon, Slowga, Stonega IV, Quake II,
+Sedna, Glossy sea monk sucker, Shimmering pugil scale, Iku-Turso, Hrosshvalur, Kukulkan, Tattered hippogryph wing, Cracked wivre
+horn, Mucid Ahriman eyeball, Cruor Prospector""".replace("\n", " ").split(", ")
 
 
 # Where the page has another name.

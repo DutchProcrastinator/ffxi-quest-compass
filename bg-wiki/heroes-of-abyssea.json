@@ -1,8 +1,9 @@
 {
- "page": "Heroes of Abyssea",
- "taken": "2026-12-28",
- "changed": "",
+ "page": "Heroes of Abyssea (Quest)",
+ "taken": "2026-12-29",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "Related Links\n• Vision of Abyssea\n• Scars of Abyssea\n• Official Website"
+  "• Speak to Joachim in Port Jeuno (H-8) after starting the quests: A Beaked Blusterer, A Man-eating Mite, or An Ulcerous Uragnite.",
+  "• Speak to Joachim after completing all three quests to receive a cutscene completing this quest."
  ]
 }
