@@ -758,6 +758,10 @@ class GuideTest(unittest.TestCase):
             state = {"quests": logs(mission, (), completed, rhapsodies, adoulin, quests, urhgan, errands, abyssea, zilart, cop, addons.values(), nation, current, done, towns=towns),
                      "key_items": [], "items": {}}
             expansion = self.guide.expansion(quest)
+            if quest.get("next") == quest.get("mission", -1):     # an epilogue: completed as soon as it is reached
+                self.assertTrue(self.guide.completed(quest, state))
+                seen.append(quest["id"])
+                continue
             if quest.get("open"):       # its end is never seen: only its own expansion stops there
                 if quest is not self.guide.quests[-1]:      # else it is the last resort
                     self.assertNotEqual(self.guide.current(state)["id"], quest["id"])
@@ -930,6 +934,14 @@ class GuideTest(unittest.TestCase):
         self.assertEqual(step(["104:33"]), 5)
         self.assertEqual(step([], key_items=[1061]), 6)
         self.assertEqual(self.guide.step(knight, {"quests": logs(10)}, [])[0], 8)
+
+    def test_last_aht_urhgan_mission(self):
+        """The game stays on it once the story is over and never flags it as finished."""
+        last = self.guide.by_id["eternal-mercenary"]
+        self.assertFalse(self.guide.completed(last, {"quests": logs(urhgan=46)}))
+        self.assertTrue(self.guide.completed(last, {"quests": logs(urhgan=47)}))
+        toau = next(e for e in self.guide.expansions(last, {"quests": logs(urhgan=47)}) if e["id"] == "toau")
+        self.assertEqual(toau["met"], toau["required"])
 
     def test_any_order(self):
         """A step that can be done in any order doesn't tick off the ones before it."""

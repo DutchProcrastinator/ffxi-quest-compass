@@ -177,6 +177,8 @@ SERIES = {"toau": (128, 20, 0, 1),          # Treasures of Aht Urhgan
           "windurst": (65535, 4, 0, 1)}
 NATIONS = {"sandoria": 0, "bastok": 1, "windurst": 2}     # as the game numbers them, at byte 0 of log 65535
 NIBBLES = {"acp": 0, "amk": 4, "asa": 8}    # where their four bits start
+# Series whose last mission is where the game stays once the story is over, never flagged as finished: being there is enough.
+EPILOGUES = {"toau"}
 
 # The expansions in the sidebar, in order of release: id, name, short name, and the series and quest logs that belong to it.
 EXPANSIONS = [("original", "Final Fantasy XI", "FFXI", ("sandoria", "bastok", "windurst", 80, 88, 96, 104, 112, 120)),
@@ -395,7 +397,7 @@ class Guide:
         for name in SERIES:
             series = [q for q in self.quests if "mission" in q and series_of(q) == name]
             for quest, later in itertools.zip_longest(series, series[1:]):
-                quest["next"] = later["mission"] if later else quest["mission"] + 1
+                quest["next"] = later["mission"] if later else quest["mission"] + (name not in EPILOGUES)
                 # An add-on's last mission stays current after the story, so its end is never seen.
                 quest["open"] = SERIES[name] is None or later is None and name in NIBBLES
         # Each nation's last mission: any of them finishes the first story.
