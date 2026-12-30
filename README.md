@@ -12,7 +12,7 @@ The window shows what Quest Compass's does: the current step, the zone's map, an
 
 | Mythril | Crystal | Cartographer |
 |---|---|---|
-| ![The window in the Mythril style](screenshots/mythril.webp) | ![The window in the Crystal style](screenshots/crystal.webp) | ![The window in the Cartographer style](screenshots/cartographer.webp) |
+| ![The window in the Mythril style](screenshots/window-mythril.webp) | ![The window in the Crystal style](screenshots/window-crystal.webp) | ![The window in the Cartographer style](screenshots/window-cartographer.webp) |
 
 What the game already shows you, such as your character, bags, equipment and currencies, is left out.
 
