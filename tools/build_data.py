@@ -240,9 +240,13 @@ def main():
     guide = Guide(SOURCE / "quests", {}, {})
     ways = guide.ways
     db, words = ROOT / "questcompanion" / "db", ROOT / "questcompanion" / "bg-wiki"
+    models = db / "models.lua"      # made by tools/build_models.py, which needs a LandSandBoat checkout
+    kept = models.read_bytes() if models.exists() else None
     for folder in (db, words):
         shutil.rmtree(folder, ignore_errors=True)
         folder.mkdir(parents=True)
+    if kept:
+        models.write_bytes(kept)
 
     campaign_of = {q: name for name, line in CAMPAIGNS.items() for q in line}
     order = {q["id"]: q["order"] for q in guide.quests}

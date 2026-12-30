@@ -1428,6 +1428,51 @@ do
     events.logout()
 end
 
+do      -- a monster's picture: drawn from a made-up model, and shown in the map window
+    local model, map = require('lib/model'), require('lib/map')
+    local function block(kind, contents)
+        contents = contents .. ('\0'):rep((16 - #contents % 16) % 16)
+        return 'name' .. le32(kind + (#contents / 16 + 1) * 128) .. ('\0'):rep(8) .. contents
+    end
+    local zero, one = '\0\0\0\0', '\0\0\128\63'
+    local bone = le16(0) .. zero:rep(3) .. one .. zero:rep(3)
+    -- One triangle without normals: its list at byte 36, counts at 70, weights at 74, corners at 86 (halved below).
+    local head = le16(0) .. le16(1) .. le16(0) .. le32(18) .. le16(17) .. le32(35) .. le16(0) .. le32(35) .. le16(1)
+        .. le32(37) .. le16(6) .. le32(43) .. le16(18)
+    local list = le16(0x54) .. le16(1) .. le16(0) .. le16(1) .. le16(2) .. zero:rep(6)
+    local corners = zero:rep(3) .. one .. zero:rep(2) .. zero .. one .. zero
+    local mesh = head .. list .. le16(3) .. le16(0) .. zero:rep(3) .. corners
+    local data = block(0x29, le16(0) .. le16(1) .. bone) .. block(0x2A, mesh)
+    local picture = assert(model.picture(data), 'no picture')
+    assert(picture:sub(1, 4) == 'DDS ' and #picture == 128 + 256 * 256 * 4, #picture)
+    local painted = select(2, picture:sub(129):gsub('\160\160\160\255', '')) + select(2, picture:sub(129):gsub('%z%z%z%z', ''))
+    assert(picture:sub(129):find('[^%z]') and painted > 0, 'nothing drawn')
+    assert(model.picture(block(0x29, le16(0) .. le16(0))) == nil)
+    assert(model.file(268) == 1568 and model.file(1500) == 51795 and model.file(3000) == 99907)
+    assert(model.of('Forest Hare', 101) == 268 and model.of('Ding Bats', 88) == 263 and not model.of('Nobody', 1))
+
+    local side, of, dat = require('lib/side'), model.of, map.dat
+    model.of = function() return 1 end
+    map.dat = function() return data end
+    events.login()
+    events.prerender()
+    command('')
+    local places = {{zone = 87, map = 1, dots = {}, boxes = {}, text = 'x'}}
+    side.open('Made-up Monster', nil, places, {1000, 440, 40}, true)
+    need('Drawing...')
+    frames(50)
+    assert(image('model-1.dds'), 'no picture in the window')
+    local small = image('model-1.dds').set_size[1]
+    local at = image('model-1.dds').set_position
+    click(at[1] + 5, at[2] + 5)
+    assert(image('model-1.dds').set_size[1] > small, 'a click makes it large')
+    side.open('Made-up Person', nil, places, {1000, 440, 40})
+    assert(not image('model-1.dds'))
+    model.of, map.dat = of, dat
+    command('off')
+    events.logout()
+end
+
 os.execute('rm -r "' .. root .. '"')
 -- Your floor stays when no ground is right under you, as at a ledge (H-8 in Garlaige Citadel [S]).
 do

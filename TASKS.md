@@ -4,7 +4,7 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
-- Nothing waits for a check in the game. Fix what the owner reports, then the list under Later.
+- Version 0.49 in the game: `//qcm find forest hare`, open it in a zone: after "Drawing..." its picture stands in the map's corner, see-through around the monster; a click makes it large and small again. The game should not stutter.
 
 ## Later
 - No way known yet (route check, 0.45): Middle Delkfutt's Tower, Stellar Fulcrum and Empyreal Paradox (on the way of some missions), and battle or instance zones such as Dynamis, Nyzul Isle, Walk of Echoes, Provenance.
@@ -20,6 +20,7 @@ Port as much of Quest Compass as possible into the add-on.
 - None known.
 
 ## Recently Completed
+- [2026-12-30] Version 0.49: a picture of the monster in the map window. All 1002 models drawn once with LuaJIT without its compiler: 928 pictures, 74 none, no errors, 0.08 s at most. Not tried in the game.
 - [2026-12-30] Version 0.48: a `//qcm` command while there is no player (zoning) no longer swaps the loaded memory for an empty one. The saved file was never at risk. Covered by a test; not tried in the game.
 - [2026-12-30] Versions 0.34 to 0.47: the owner tested all open in-game checks on the private test server and reports they work. Not tried on retail there.
 - [2026-12-30] Version 0.45: the new ways (the four doors and the Abyssea maws tried) were tested by the owner on the private test server: they seem to work. Not tried on retail.

@@ -41,6 +41,7 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 | Fastest missing teleports route | yes, see Teleports route |
 | Names in texts as links, with view map, route and BG Wiki | yes, see Links |
 | Spawn maps of the monsters a step names | yes, in a window of their own |
+| Pictures of monsters | the add-on's own, see Search |
 | Upgrades | yes, see Upgrades |
 | Item icons | left out: they belong to the bag and equipment pages |
 | Desktop notifications | a chat line in the game instead |
@@ -91,6 +92,8 @@ After a click on a name, Go back at the top of the list takes you to where you w
 ## Search
 Click the field on the Search page and type part of a name, or use `//qcm find` and part of a name. While the field has the keyboard the game gets no keys; Enter, Esc or a click anywhere gives it back, as does a minute without typing, leaving the game's window or zoning. The field reads the keys as a US keyboard has them. A quest or mission opens; a zone, monster or NPC shows on a map in the second window, with a route there. With Notorious Monsters (purple) and monsters above your level (orange) marked on the guide's map, point at one for its name. Their positions come from a server emulator and were not checked in the game.
 
+A monster's map window has its picture in the corner; click it to make it larger. The add-on draws it from the monster's model in your own game files and keeps it in `data/`. Which model a monster has comes from the server emulator. Monsters built from equipment parts, and some others, have none.
+
 ## Upgrades
 What your character can still get: storage, jobs and level cap, quested weapon skills, skills below their cap, spells, Trusts, mounts, maps and craft levels, with the next quest to do. Master levels arrive when you change zones.
 
@@ -118,7 +121,7 @@ The Route page puts the teleporters you do not have yet in the quickest order to
 - Keep the map window and the guide apart: where they overlap, texts of one show through the other.
 
 ## Development
-Lua 5.1 as in Windower; test with `luajit tests/test_addon.lua`. The data and icons are made from a `quest-compass` checkout beside this one, with `python3 tools/build_data.py` and `python3 tools/build_icons.py` (ImageMagick). What records wait for is made with `luajit tools/build_locks.lua <Windower>/addons/chronicle`. See `AGENTS.md`, `TASKS.md`, `DECISIONS.md` and `HANDOFF.md`.
+Lua 5.1 as in Windower; test with `luajit tests/test_addon.lua`. The data and icons are made from a `quest-compass` checkout beside this one, with `python3 tools/build_data.py` and `python3 tools/build_icons.py` (ImageMagick). The monsters' model numbers are made with `tools/build_models.py` from a LandSandBoat checkout. What records wait for is made with `luajit tools/build_locks.lua <Windower>/addons/chronicle`. See `AGENTS.md`, `TASKS.md`, `DECISIONS.md` and `HANDOFF.md`.
 
 ## Licence
 GPL-3.0-or-later, see `LICENSE`, except `questcompanion/bg-wiki/`: text from [BG Wiki](https://www.bg-wiki.com) under CC BY-NC-SA 3.0, noncommercial use only (see the README there). Positions come from [LandSandBoat](https://github.com/LandSandBoat/server); the walking lines and distances are computed from its navigation meshes, [xiNavmeshes](https://github.com/LandSandBoat/xiNavmeshes) (GPL-2.0). How teleporter menus list what is open comes from [Superwarp](https://github.com/AkadenTK/superwarp). What opens a Record of Eminence (`questcompanion/db/locks.lua`) comes from [Chronicle](https://github.com/jintawk/ffxi-chronicle) by jintawk, BSD 3-clause (notice in the file). © 2026 DutchProcrastinator. Final Fantasy XI and its maps belong to Square Enix.

@@ -1,8 +1,10 @@
--- A second window with a map, to leave open beside the guide: where a name in a text is, or where a monster appears.
+-- A second window with a map, to leave open beside the guide: where a name in a text is, or where a monster appears,
+-- with a picture of that monster.
 local ui = require('lib/ui')
 local skin = require('lib/skin')
 local map = require('lib/map')
 local floors = require('lib/floors')
+local model = require('lib/model')
 
 local side = {}
 local TITLE, EDGE, GRIP, BELOW = 30, 8, 14, 116     -- BELOW: the room for the words and buttons under the map
@@ -10,7 +12,7 @@ local SMALLEST, DOT = 240, 6
 local surface = ui.surface('questcompanion_map_')
 local app                       -- as in the add-on: res, zone, memory
 local folder, icons
-local shown                     -- {name, url, places, index}
+local shown                     -- {name, url, places, index, monster, big}
 local x, y, size                -- the window's corner and the map's size; nil until first shown
 local drag, held = nil, false
 local live = {}
@@ -79,6 +81,26 @@ local function draw_map(at_x, at_y, place)
     skin.mask(at_x, at_y, size, size)
 end
 
+-- The monster's picture in the map's corner; a click makes it as large as the map, and small again.
+local function draw_picture(at_x, at_y, place)
+    local number = shown.monster and model.of(shown.name, place.zone)
+    if not number then return end
+    local path = model.image(number, folder)
+    if path == false then return end
+    local box = shown.big and size or math.floor(size * 0.4)
+    local left = at_x + size - box
+    if not path then
+        ui.text(at_x + size - 70, at_y + 6, 'Drawing...', {255, 255, 255}, 9, false, true)
+        return
+    end
+    ui.rect(left, at_y, box, box, {20, 24, 29}, 220)
+    ui.image(left, at_y, box, box, path)
+    ui.hit(left, at_y, box, box, function()
+        shown.big = not shown.big
+        side.draw()
+    end)
+end
+
 function side.draw()
     if not shown then return end
     local screen_width, screen_height = screen()
@@ -100,6 +122,7 @@ function side.draw()
     if not sizing then
         local place = shown.places[shown.index]
         draw_map(EDGE, TITLE, place)
+        draw_picture(EDGE, TITLE, place)
         local at = TITLE + size + 6
         local lines = ui.wrap(place.text, size, 9)
         for index = 1, math.min(#lines, 3) do
@@ -161,7 +184,8 @@ end
 function side.forget() x, y, size = nil, nil, nil end
 
 -- places: the maps to look through, each {zone, map, dots, boxes, text, go, to}. beside: the guide's left and width.
-function side.open(name, url, places, beside)
+-- monster: the name is a monster's.
+function side.open(name, url, places, beside, monster)
     if not x then
         local kept = app.memory and app.memory.side
         if kept then x, y, size = kept[1], kept[2], kept[3]
@@ -179,7 +203,7 @@ function side.open(name, url, places, beside)
     for number, place in ipairs(places) do
         if place.zone == app.zone and places[1].zone ~= app.zone and not places[1].boxes[1] then index = number break end
     end
-    shown, drag = {name = name, url = url, places = places, index = index}, nil
+    shown, drag = {name = name, url = url, places = places, index = index, monster = monster}, nil
     side.draw()
 end
 

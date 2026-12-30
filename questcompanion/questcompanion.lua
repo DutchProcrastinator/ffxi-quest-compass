@@ -3,7 +3,7 @@
 -- you click its Superwarp button. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.48'
+_addon.version = '0.49'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -26,6 +26,7 @@ local waits = require('lib/waits')
 local search = require('lib/search')
 local ring = require('lib/ring')
 local field = require('lib/field')
+local model = require('lib/model')
 local pace = require('lib/pace')
 
 local TITLE, CONTROL = 30, 22            -- height of the title bar, width of its buttons
@@ -228,7 +229,7 @@ function app.follow(name, as_quest)
         return app.go('link')
     end
     local places = links.spawns(app.res, name)
-    if places[1] then return app.show_map(name, places) end
+    if places[1] then return app.show_map(name, places, true) end
     if not links.routes(app.res, name)[1] then return app.open_url(links.address(name)) end
     remember()
     app.view.link = {name = name, step = (step_in_view())}
@@ -257,8 +258,8 @@ function app.named(name, as_quest)
     return ui.linked(name, {{1, #name, state = state_of(name, as_quest)}}), {function() app.follow(name, as_quest) end}
 end
 
-function app.show_map(name, places)
-    side.open(name, links.address(name), places, {left, minimized and MINIMIZED_WIDTH or width, top})
+function app.show_map(name, places, monster)
+    side.open(name, links.address(name), places, {left, minimized and MINIMIZED_WIDTH or width, top}, monster)
 end
 
 -- The maps behind a link; step: the one it stood in.
@@ -272,7 +273,7 @@ end
 function app.show_found(row, zone)
     local places = search.maps(row.kind, row.name, zone)
     if places[1] then
-        side.open(row.name, search.url(row.name), places, {left, minimized and MINIMIZED_WIDTH or width, top})
+        side.open(row.name, search.url(row.name), places, {left, minimized and MINIMIZED_WIDTH or width, top}, row.kind == 'monster')
     else
         say('no map of that.')
     end
@@ -1136,6 +1137,9 @@ windower.register_event('prerender', function()
         watch_ring()
     end
     if pace.work() then dirty = shown end
+    local drawn, why = model.work(0.006)
+    if drawn then side.draw() end
+    if why then failure('the picture', why) end
     if not shown then
         cutscenes.work(0.004)       -- a timed cutscene's words are counted also then
         return

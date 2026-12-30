@@ -1,5 +1,6 @@
 # DECISIONS.md — Architecture Decision Log
 
+- [2026-12-30] Monster pictures are rendered on the player's machine from their own game files (`lib/model.lua`), a still three-quarter view facing you — asked by the owner; a Lua add-on can't draw 3D models, and game images can't be shipped. Model numbers are the emulator's (`db/models.lua`).
 - [2026-12-30] The Warp Ring warning comes 5 seconds after you arrive in a zone with the ring on, not while you stand there putting it on — the owner asked for the warning; this moment is my reading of "still equipped".
 - [2026-12-30] A Windower 4 add-on on its own, no desktop app — it follows from the in-game test of the map.
 - [2026-12-30] Maps are read from the player's own game and XIPivot overlays, never shipped — game images can't be distributed.

@@ -161,6 +161,17 @@ function map.file(index)
     return files[index]
 end
 
+-- The contents of a file by its number, from an overlay if one has it, or nil.
+function map.dat(index)
+    local relative = map.file(index)
+    if not relative then return nil end
+    for _, overlay in ipairs(overlays()) do
+        local data = read(overlay .. relative)
+        if data then return data end
+    end
+    return read(windower.ffxi_path .. relative)
+end
+
 -- Where a position in the game is on a map of 512 pixels.
 function map.to_map(entry, x, north)
     return x * entry[2] - entry[3], -north * entry[2] - entry[4]
