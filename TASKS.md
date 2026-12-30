@@ -14,7 +14,7 @@ Port as much of Quest Compass as possible into the add-on.
 
 ## Later
 - No way known yet (route check, 0.45): Middle Delkfutt's Tower, Stellar Fulcrum and Empyreal Paradox (on the way of some missions), and battle or instance zones such as Dynamis, Nyzul Isle, Walk of Echoes, Provenance.
-- Long walk estimates that may be gaps in the walking lines, not real detours: inside Abyssea - La Theine and Altepa, Reisenjima, Castle Oztroja [S], Castle Zvahl Keep [S], Woh Gates, Rala Waterways.
+- Long walk estimates that may be gaps in the walking lines, not real detours: in Reisenjima, Castle Oztroja [S], Castle Zvahl Keep [S], Woh Gates, Rala Waterways. (Abyssea has no walking lines at all: the map shows a straight line there.)
 - Bug hunt not yet done in: `lib/` links, travel, route, floors, roads, collect, tour, upgrades, search, side, cutscenes, banners, skin; `tools/`. Read once, one find: `questcompanion.lua`, `lib/` pages, ui, story, waits, ring, field, clock, records, map.
 - Unproven, from the bug hunt: a `//qcm` command while zoning (no player for a moment) may swap the loaded memory for an empty one (`load_memory`); `store.save` writes over the file in place, so a crash while writing would lose the ticks.
 
