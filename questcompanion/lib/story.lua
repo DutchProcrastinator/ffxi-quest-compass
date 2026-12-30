@@ -338,6 +338,40 @@ function story.follow(memory, progress)
     return changed
 end
 
+-- Whether an expansion's story is over, side quests aside: its missions, the quest marked "finale" where a story is told
+-- in quests, and every quest they wait for. Missions whose end the game never shows are left out: they could never count.
+function story.finished(expansion, memory, progress)
+    local context = context_of(memory, progress)
+    if expansion == 'original' and context.settled then return true end      -- not every mission is needed for it
+    local here, todo = {}, {}
+    for _, quest in ipairs(story.list()) do
+        if quest.exp == expansion and story.mine(quest, memory, progress) then
+            here[quest.id] = quest
+            if quest.mission or quest.finale then todo[#todo + 1] = quest end
+        end
+    end
+    local seen, required = {}, 0
+    while #todo > 0 do
+        local quest = table.remove(todo)
+        if not seen[quest.id] then
+            seen[quest.id] = true
+            for _, id in ipairs(context.plan.requires[quest.id] or {}) do todo[#todo + 1] = here[id] end
+            if not quest.open then
+                required = required + 1
+                local met, campaign = story.done(quest, memory, progress), CAMPAIGN_QUEST[quest.id]
+                if campaign then        -- another nation's quest at this place in its line did the job
+                    for _, line in pairs(CAMPAIGNS) do
+                        local other = story.by_id[line[campaign[2]]]
+                        met = met or other ~= nil and story.completed(other, progress)
+                    end
+                end
+                if not met then return false end
+            end
+        end
+    end
+    return required > 0
+end
+
 -- Steps --------------------------------------------------------------------
 
 local function met(quest, test, progress)

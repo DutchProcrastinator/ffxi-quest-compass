@@ -10,6 +10,8 @@ Port as much of Quest Compass as possible into the add-on.
 4. Fastest way there: teleporters read from the game, cooldowns, claim warnings (`questcompass/travel.py`).
 
 ## Later
+- Remove the back button: the sidebar already lets the user go back.
+- Set scaling / font size.
 - Routes and markers on the map (dotted, as far as known: no line drawing).
 - Upgrades and the missing teleports route.
 - Links inside texts, spawn maps, search for zones, monsters and NPCs, dangerous monsters.
@@ -19,6 +21,7 @@ Port as much of Quest Compass as possible into the add-on.
 - None.
 
 ## Recently Completed
+- [2026-12-30] Version 0.8: an expansion whose story is over is green, also with side quests left. Run with a stand-in and on the saved game logs; not seen in the game.
 - [2026-12-30] Version 0.7: fixed two errors after a reload with a remembered quest (quest list not read yet). Reproduced with a stand-in; works in the game.
 - [2026-12-30] Version 0.6: a completed expansion is green on the Expansions page. Run with a stand-in only.
 - [2026-12-30] Version 0.5: progress from the quest logs, key items, inventory and cutscenes; character, inventory, equipment and currency pages dropped. Run with a stand-in only; the logic was compared with `guide.py` on random progress.

@@ -336,5 +336,43 @@ local progress = {quests = {[200] = set_bits()}, events = {}, key_items = {}, it
 fresh.follow(memory, progress)
 assert(fresh.current(memory, progress).id == 'better-part-of-valor')
 
+-- An expansion's story can be over with side quests left: its missions and what they wait for count.
+local function flags(bytes)
+    local out = {}
+    for at = 0, 127 do out[#out + 1] = ('%02x'):format(bytes[at] or 0) end
+    return table.concat(out)
+end
+local function add_bit(logs, log, bit)
+    logs[log] = logs[log] or {}
+    local at = math.floor(bit / 8)
+    local value = 2 ^ (bit % 8)
+    if math.floor((logs[log][at] or 0) / value) % 2 == 0 then logs[log][at] = (logs[log][at] or 0) + value end
+end
+local bytes = {['65535'] = {[0] = 2}, ['128'] = {[20] = 47}}      -- Windurst, and on Aht Urhgan's last mission
+local quests, needed = {}, {}
+for _, quest in ipairs(fresh.list()) do quests[quest.id] = quest end
+local function require_all(quest)
+    for _, id in ipairs(quest.requires or {}) do
+        if quests[id].exp == 'toau' and not needed[id] then needed[id] = true require_all(quests[id]) end
+    end
+end
+for _, quest in ipairs(fresh.list()) do if quest.exp == 'toau' and quest.mission then require_all(quest) end end
+for id in pairs(needed) do
+    if quests[id].done_bit then add_bit(bytes, tostring(quests[id].done_log), quests[id].done_bit) end
+end
+local function progress_of()
+    local logs = {}
+    for log, held in pairs(bytes) do logs[log] = flags(held) end
+    return {quests = logs, events = {}, key_items = {}, items = {}}
+end
+local none = {ticks = {}}
+assert(fresh.finished('toau', none, progress_of()))
+assert(not fresh.finished('original', none, progress_of()) and not fresh.finished('cop', none, progress_of()))
+bytes['128'][20] = 46
+assert(not fresh.finished('toau', none, progress_of()))
+local final = quests['moon-reading']            -- Windurst's last mission finishes the first story
+add_bit(bytes, tostring(final.done_log), final.done_bit)
+assert(fresh.finished('original', none, progress_of()))
+
 os.execute('rm -r "' .. root .. '"')
 print('ok')

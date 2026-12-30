@@ -3,9 +3,9 @@
 ## Resume here
 **Goal:** port as much of `../quest-compass` as possible.
 
-**Done:** version 0.7: fixed the crash after a reload (`by_id` nil), found in the game with 0.6. 0.6: completed expansions are green on the Expansions page. 0.5: progress is read from the game (`lib/story.lua`, a port of `guide.py`), and the character, inventory, equipment and currency pages are gone.
+**Done:** version 0.8: an expansion is green when its story is over, side quests aside (`story.finished`, from `guide.py`'s `required`). On the user's saved logs that gives the original story, Zilart, CoP and Aht Urhgan. 0.7: fixed the crash after a reload (`by_id` nil), found in the game with 0.6. 0.6: completed expansions are green on the Expansions page. 0.5: progress is read from the game (`lib/story.lua`, a port of `guide.py`), and the character, inventory, equipment and currency pages are gone.
 
-**Waiting for the user:** 0.7 (copied to Windower's folder) in the game (`//lua reload questcompanion`, change zones once, `//qcm`): does it show the right quest and step, does Choose work, do steps tick after cutscenes; also how 0.4's resizing and spacing look.
+**Waiting for the user:** 0.8 (copied to Windower's folder) in the game (`//lua reload questcompanion`, change zones once, `//qcm`): does it show the right quest and step, does Choose work, do steps tick after cutscenes; also how 0.4's resizing and spacing look.
 
 **Next step:** fix what the user reports; then time the waits for a new day, and floors.
 

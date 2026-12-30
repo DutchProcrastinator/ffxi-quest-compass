@@ -223,8 +223,8 @@ function pages.expansions(app)
                 if story.done(quest, memory, progress) then done = done + 1 end
             end
         end
-        -- A completed one is green all over; the one you are on then stands out by its background.
-        local full = total > 0 and done == total
+        -- Green all over when everything is done or its story is over; the one you are on then stands out by its background.
+        local full = total > 0 and done == total or story.finished(expansion.id, memory, progress)
         add(rows, {text = expansion.name, right = done .. '/' .. total, right_color = full and 'ok' or nil,
                    color = full and 'ok' or expansion.id == on and 'go' or 'ink', back = expansion.id == on and 'raise' or 'panel',
                    call = function() choose(expansion.id) end}, gap())

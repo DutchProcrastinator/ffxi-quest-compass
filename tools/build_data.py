@@ -62,7 +62,7 @@ def main():
                       "steps": len(quest["steps"]), "stub": quest.get("stub") or None,
                       # Where the game's quest logs say how far you are, see lib/story.lua.
                       "series": series if mission else None, "mission": quest.get("mission"), "next": quest.get("next"),
-                      "open": quest.get("open") or None, "log": None if mission else now["log"], "bit": now.get("bit"),
+                      "open": quest.get("open") or None, "finale": quest.get("finale") or None, "log": None if mission else now["log"], "bit": now.get("bit"),
                       "done_log": over.get("log"), "done_bit": over.get("bit"),
                       "requires": guide.plain[quest["id"]][1] or None,        # as written: for Bastok's campaign
                       "url": wiki.url(quest.get("page", quest["name"]))})
