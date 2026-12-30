@@ -66,11 +66,11 @@ end
 
 local NATION_CHOICES = {{'sandoria', "San d'Oria"}, {'bastok', 'Bastok'}, {'windurst', 'Windurst'}}
 
--- The buttons under the steps: whose quests in Wings of the Goddess, or whose missions in the original story.
-local function nation_buttons(app, quest)
+-- The buttons above an expansion's list: whose quests in Wings of the Goddess, or whose missions in the original story.
+local function nation_buttons(app, exp)
     local memory, progress = app.memory, app.progress
-    local followed = quest.exp == 'wotg' and story.campaign(memory, progress)
-        or quest.exp == 'original' and story.nation(memory, progress)
+    local followed = exp == 'wotg' and story.campaign(memory, progress)
+        or exp == 'original' and story.nation(memory, progress)
     if not followed then return end
     local buttons = {}
     for _, choice in ipairs(NATION_CHOICES) do
@@ -78,7 +78,7 @@ local function nation_buttons(app, quest)
         buttons[#buttons + 1] = {choice[2], function()
             app.view.peek, memory.running = nil, nil
             tour.stop_route(memory)
-            if quest.exp == 'wotg' then
+            if exp == 'wotg' then
                 memory.campaign, memory.quest, memory.expansion = name, nil, 'wotg'
             else
                 memory.home = nil
@@ -92,6 +92,7 @@ local function nation_buttons(app, quest)
                 end
                 memory.quest, memory.expansion = after and after.id, 'original'
             end
+            app.view.exp, app.view.scroll.choose = exp, nil      -- stay on the list, at the new line's quest
             app.changed()
         end, followed == name}
     end
@@ -366,8 +367,6 @@ function pages.quest(app)
     local ahead = waits.ahead(quest, current, memory, progress)
     if ahead then add(rows, {text = ahead, color = 'claim', size = 9}) end
     add(rows, note(story.told(details.about, quest, memory, progress)), {text = 'Open BG Wiki', color = 'me', call = function() app.open_url(quest.url) end})
-    local nations = nation_buttons(app, quest)
-    if nations then add(rows, nations) end
     if story.active(quest, progress) == nil and not completed then
         add(rows, note(quest.series == 'tvr' and 'The game does not tell how far you are in this one: tick steps yourself.'
             or 'The game has not sent this quest log yet: change zones once.'))
@@ -428,7 +427,7 @@ function pages.choose(app)
                        call = function() open(other.id) end})
         end
     end
-    return rows, title
+    return rows, title, nation_buttons(app, exp)      -- the third: a row that stays above the list
 end
 
 function pages.find(app)

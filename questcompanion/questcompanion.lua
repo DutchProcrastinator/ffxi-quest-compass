@@ -3,7 +3,7 @@
 -- you click its Superwarp button. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.65'
+_addon.version = '0.66'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -837,7 +837,7 @@ local function draw_content()
     else
         x, y, room, bottom = SIDE + 12, TITLE + 8, width - SIDE - 20, height - GRIP - 2
     end
-    local rows, title = pages[view.page](app)
+    local rows, title, pinned = pages[view.page](app)
     if view.back and view.back[1] then table.insert(rows, 1, {buttons = {{'Go back', app.back}}}) end
     local function warn(text, dismiss)
         table.insert(rows, 1, {text = text, color = 'claim', back = 'panel', buttons = {{'OK', function()
@@ -858,6 +858,12 @@ local function draw_content()
         end
         ui.text(x + 4, y + 1, ui.fit(title, room - 4, 12, true), 'ink', 12, true)
         y = y + 32
+    end
+    if pinned then          -- it does not scroll away with the rows below
+        local lines, tall = ui.layout(room, {pinned}), 0
+        for _, line in ipairs(lines) do tall = tall + line.height end
+        ui.list(x, y, room, tall, lines, 0, function() end)
+        y = y + tall
     end
     if skin.name == 'cartographer' then draw_foot() elseif skin.name == 'mythril' then draw_side() end
     list = {page = view.page, x = x, y = y, width = room, height = bottom - y, lines = ui.layout(room, rows)}

@@ -872,8 +872,19 @@ do
     end
     local ticked = need('\226\136\154 ').set_text[1]
     assert(ticked:find('^\\cs%([%d,]+%)\226\136\154\\cr '), ticked)
+    -- The nation is chosen above the list, stays there while it scrolls, and keeps you on the list.
+    local at = need('Nation').set_location[2]
+    wheel(99)
+    assert(not text('Next in the story') and need('Nation').set_location[2] == at)
+    press('Windurst')
+    frames()
+    need('Nation')
+    local x, y, w, h = window()
+    for _ = 1, 99 do mouse(10, x + w / 2, y + h - 60, 1) end
+    events.prerender()
     press('Next in the story')
     frames()
+    assert(not text('Nation'), 'no nation choice on the quest page')
 end
 
 -- The coming days.
