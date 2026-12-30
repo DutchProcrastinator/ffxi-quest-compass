@@ -2,9 +2,8 @@
   "name": "Seeing Blood-red",
   "label": "Crystal War quest",
   "order": 7034,
-  "about": "Crystal War quest.",
+  "about": "Help Erlene track down a man who has gone too far.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 136,
     "bit": 34
@@ -19,17 +18,79 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Erlene",
-      "note": "Erlene, J-8.",
+      "title": "Talk to Erlene",
+      "note": "Erlene, The Eldieme Necropolis [S], J-8. Cutscene that starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 175,
+      "spot": "erlene",
+      "head": "Talk to Erlene",
+      "text": "Finish Downward Helix first. Then wait for the next Vana'diel day and change zones before you start. Do this on Scholar. Erlene asks you to go back to where Schultz was found. You can do the rest on any job. Talk to her again for a little extra dialog.",
+      "wait": {
+        "day": "game",
+        "zone": true,
+        "after": "downward-helix"
+      }
+    },
+    {
+      "title": "Find the sealed letter",
+      "note": "Indescript Markings, Pashhow Marshlands [S], E-11 (north edge, by the wall). You get the unaddressed sealed letter.",
+      "done": [
+        {
+          "key_item": 977
+        }
+      ],
+      "zone": 90,
+      "spot": "indescript-markings",
+      "head": "Examine the Indescript Markings",
+      "text": "Head for the wall at the northern edge of E-11. Examine the Indescript Markings to get a key item, the unaddressed sealed letter. The Recall-Pashh telepoint and the Survival Guide put you at the south end of the zone, and the walk west from there is short."
+    },
+    {
+      "title": "Read the letter and return to Erlene",
+      "note": "Erlene, The Eldieme Necropolis [S], J-8. Cutscene, then you get the porting magic transcript.",
+      "done": [
+        {
+          "key_item": 978
+        }
+      ],
+      "zone": 175,
+      "spot": "erlene",
+      "head": "Read the letter, then talk to Erlene",
+      "text": "Open your Temporary Key Items menu and examine the unaddressed sealed letter to read it. Then talk to Erlene again. She gives you a key item, the porting magic transcript."
+    },
+    {
+      "title": "Examine the shimmering light",
+      "note": "Cave in Grauberg [S], E-10/F-10, opposite the waterfall. Examine the shimmering light on the ground.",
+      "done": [],
+      "zone": 89,
+      "spot": "indescript-markings",
+      "head": "Examine the shimmering light in the cave",
+      "text": "The cave is on the line between E-10 and F-10, on dry land. If you reach the waterfall, you went too far. Examine the shimmering light on the ground inside. The Campaign Arbiters in a Shadowreign city put you closest; the Survival Guide is a bit farther."
+    },
+    {
+      "title": "Fight Ulbrecht",
+      "note": "Indescript Markings on the wall of the same cave. The battle is in Ruhotz Silvermines.",
+      "done": [],
+      "zone": 89,
+      "spot": "indescript-markings",
+      "head": "Enter the instance and defeat Ulbrecht",
+      "text": "Examine the Indescript Markings on the wall of the same cave. Only the party leader, who has the quest active, can take the party in; up to 6 can go. The limit is 30 minutes and you may call Trusts. Ulbrecht is a level 67 Scholar with about 12,000 HP. He casts many spells and uses stratagems. The fight ends when his HP is below 20%. If you lose, trade Erlene a sheet of vellum to get another porting magic transcript."
+    },
+    {
+      "title": "Report to Erlene",
+      "note": "Erlene, The Eldieme Necropolis [S], J-8. You get the Scholar's mortarboard.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Erlene",
-      "text": "",
       "zone": 175,
-      "spot": "erlene"
+      "spot": "erlene",
+      "head": "Return to Erlene",
+      "text": "Talk to Erlene after the battle. She gives you the reward. Keep a free inventory slot."
     }
   ]
 }

@@ -2,33 +2,29 @@
   "name": "Glimmer of Hope",
   "label": "Crystal War quest",
   "order": 7089,
-  "about": "Crystal War quest.",
+  "about": "Trade a voidstone for a crystal made by a moogle.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 136,
-    "bit": 93
-  },
-  "completed": {
-    "log": 200,
-    "bit": 93
-  },
-  "requires": [
-    "third-tour-of-duchy"
-  ],
+  "current": {"log": 136, "bit": 93},
+  "completed": {"log": 200, "bit": 93},
+  "requires": ["third-tour-of-duchy"],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Pashhow Marshlands (S)",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Pashhow Marshlands (S)",
-      "text": "",
-      "zone": 90
+      "title": "Use the Veridical Conflux in Pashhow Marshlands [S]",
+      "note": "Veridical Conflux, J-9. It takes you to Walk of Echoes.",
+      "head": "Use the Veridical Conflux",
+      "text": "You need Third Tour of Duchy done first, and at least one voidstone. A Voidwatch Officer gives voidstones. Go to the Veridical Conflux in Pashhow Marshlands [S] and examine it. It takes you to Walk of Echoes.",
+      "zone": 90,
+      "spot": "veridical-conflux",
+      "done": [{"active": true}]
+    },
+    {
+      "title": "Examine the ??? glimmer in Walk of Echoes",
+      "note": "Where you arrive in Walk of Echoes. Your voidstone is traded for Kupofried's corundum.",
+      "head": "Examine the ??? glimmer",
+      "text": "Examine the ??? glimmer where you arrive in Walk of Echoes. A cutscene plays. Your voidstone is exchanged for Kupofried's corundum. The next quest starts by itself.",
+      "zone": 182,
+      "done": [{"completed": true}]
     }
   ]
 }

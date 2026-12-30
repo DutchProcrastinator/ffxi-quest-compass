@@ -2,9 +2,8 @@
   "name": "Equipped for All Occasions",
   "label": "Aht Urhgan quest",
   "order": 4007,
-  "about": "Aht Urhgan quest.",
+  "about": "Earn a weapon to join the Seagull Phratrie crew.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 128,
     "bit": 24
@@ -16,19 +15,89 @@
   "requires": [
     "luck-of-the-draw"
   ],
-  "finished": "Quest complete.",
+  "finished": "Quest complete. You received a Trump Gun. Navigating the Unfriendly Seas is next.",
   "steps": [
     {
-      "title": "Go to Arrapago Reef",
-      "note": "BG Wiki says what to do.",
+      "title": "Get a Lamian Fang Key",
+      "note": "Arrapago Reef: drops from Lamiae and Draugers. Caedarva Mire, I-7: a ??? gives one each game day.",
+      "head": "Get a Lamian Fang Key",
+      "text": "Before you start, you must have done Luck of the Draw, be a Corsair at level 40 or higher, and have Aht Urhgan fame. Talking to Ratihb at the Shararat Teahouse in Aht Urhgan Whitegate first is how the wiki starts, but the quest only shows in your log after the next step. Lamiae and Draugers in Arrapago Reef drop the key. You can also get one from the ??? in the south of Caedarva Mire, I-7, once each game day. Free a slot in your inventory.",
+      "zone": 54,
+      "done": [
+        {
+          "event": "54:228"
+        },
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Examine the ??? in Arrapago Reef",
+      "note": "Arrapago Reef, H-10: a cutscene starts the quest.",
+      "head": "Examine the ??? in Arrapago Reef",
+      "text": "The Iron Gate at J-10 opens with the Lamian Fang Key. Then go west on the small map to a second Iron Gate; it is not locked. Examine the ??? as a Corsair of level 40 or more. A question is asked in the cutscene. The right answer is Maze of Shakhrami, but a wrong answer does no harm. An Arrapago Reef Survival Guide is the quick way here.",
+      "zone": 54,
+      "spot": "qm6",
+      "done": [
+        {
+          "event": "54:228"
+        },
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Defeat the Lost Soul",
+      "note": "Maze of Shakhrami, map 2, K-9: the Iron Door in the northwest room of K-9 calls it.",
+      "head": "Defeat the Lost Soul",
+      "text": "Go to the Iron Door in the northwest room of K-9, on map 2. Examine it to make the Lost Soul appear, then defeat it. You do not need to be a Corsair for this. On map 1 take exit C to map 2, exit F to map 1, then exit H to map 2.",
+      "zone": 198,
+      "spot": "iron-door",
+      "done": []
+    },
+    {
+      "title": "Examine the Iron Door again",
+      "note": "Maze of Shakhrami, K-9: a cutscene with Imutira, and you get the Wheel lock trigger.",
+      "head": "Examine the Iron Door again",
+      "text": "After the Lost Soul is down, examine the Iron Door once more. A cutscene plays and you receive the key item Wheel lock trigger.",
+      "zone": 198,
+      "spot": "iron-door",
+      "done": [
+        {
+          "event": "198:66"
+        },
+        {
+          "key_item": 849
+        }
+      ]
+    },
+    {
+      "title": "Return to the ??? in Arrapago Reef",
+      "note": "Arrapago Reef, H-10: another cutscene.",
+      "head": "Return to the ??? in Arrapago Reef",
+      "text": "Go back to the ??? at H-10 in Arrapago Reef. A cutscene plays and the Wheel lock trigger is taken from you. You need a Lamian Fang Key again to get through the Iron Gate if you used it up.",
+      "zone": 54,
+      "spot": "qm6",
+      "done": [
+        {
+          "event": "54:231"
+        }
+      ]
+    },
+    {
+      "title": "Speak to Ratihb",
+      "note": "Aht Urhgan Whitegate, J-12: you get the Trump Gun.",
+      "head": "Speak to Ratihb",
+      "text": "Talk to Ratihb at the Shararat Teahouse. You may have to speak to him twice. Free a slot in your inventory for the Trump Gun.",
+      "zone": 50,
+      "spot": "shararat-teahouse",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Arrapago Reef",
-      "text": "",
-      "zone": 54
+      ]
     }
   ]
 }

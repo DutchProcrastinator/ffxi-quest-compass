@@ -2,9 +2,8 @@
   "name": "Three Men and a Closet",
   "label": "Aht Urhgan quest",
   "order": 4065,
-  "about": "Aht Urhgan quest.",
+  "about": "Find out why three soldiers are acting strange.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 128,
     "bit": 31
@@ -19,16 +18,81 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Kubhe Ijyuhla",
-      "note": "Kubhe Ijyuhla, I-8.",
+      "title": "Talk to Kubhe Ijyuhla",
+      "note": "Kubhe Ijyuhla, I-8. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "50:836",
+      "head": "Talk to Kubhe Ijyuhla",
+      "text": "Kubhe Ijyuhla stands in Serpentking Square in Aht Urhgan Whitegate. Talk to her to start the quest. You must have finished Got It All first.",
+      "zone": 50,
+      "spot": "kubhe-ijyuhla"
+    },
+    {
+      "title": "Leave through the Ironbound Gate",
+      "note": "Ironbound Gate, H-10. Cutscene when you enter Wajaom Woodlands.",
+      "done": [
+        {
+          "event": "51:510"
+        }
+      ],
+      "head": "Leave Whitegate through the Ironbound Gate",
+      "text": "Walk out of Aht Urhgan Whitegate through the Ironbound Gate, on the west side near the G/H-10 border. A cutscene plays when you arrive in Wajaom Woodlands. A teleport does not start it: you must walk through the gate.",
+      "zone": 50,
+      "spot": "ironbound-gate"
+    },
+    {
+      "title": "Go back to Kubhe Ijyuhla",
+      "note": "Kubhe Ijyuhla, I-8. Cutscene.",
+      "done": [
+        {
+          "event": "50:838"
+        }
+      ],
+      "head": "Go back to Kubhe Ijyuhla",
+      "text": "Return to Aht Urhgan Whitegate and talk to Kubhe Ijyuhla again for a cutscene.",
+      "zone": 50,
+      "spot": "kubhe-ijyuhla"
+    },
+    {
+      "title": "Talk to Ratihb",
+      "note": "Shararat Teahouse, J-12. Cutscene.",
+      "done": [
+        {
+          "event": "50:840"
+        }
+      ],
+      "head": "Talk to Ratihb",
+      "text": "Ratihb is inside the Shararat Teahouse. If the cutscene does not show Foudeel and Wahboud, talk to Ratihb once more.",
+      "zone": 50,
+      "spot": "shararat-teahouse"
+    },
+    {
+      "title": "Talk to Tehf Kimasnahya",
+      "note": "Tehf Kimasnahya, F-8, on Balrahn's Way. Cutscene.",
+      "done": [
+        {
+          "event": "50:843"
+        }
+      ],
+      "head": "Talk to Tehf Kimasnahya",
+      "text": "Tehf Kimasnahya is on Balrahn's Way. He explains what is going on.",
+      "zone": 50,
+      "spot": "tehf-kimasnahya"
+    },
+    {
+      "title": "Report to Kubhe Ijyuhla",
+      "note": "Kubhe Ijyuhla, I-8. You get an Imperial Bronze Piece.",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "50:845",
-      "head": "Go to Kubhe Ijyuhla",
-      "text": "",
+      "head": "Report to Kubhe Ijyuhla",
+      "text": "Go back to Kubhe Ijyuhla for the last cutscene. She gives you an Imperial Bronze Piece, so keep a free inventory slot.",
       "zone": 50,
       "spot": "kubhe-ijyuhla"
     }

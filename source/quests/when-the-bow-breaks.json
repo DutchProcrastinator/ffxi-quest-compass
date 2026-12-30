@@ -2,9 +2,8 @@
   "name": "When the Bow Breaks",
   "label": "Aht Urhgan quest",
   "order": 4069,
-  "about": "Aht Urhgan quest.",
+  "about": "Help the Galeserpent General with an old arrow.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 128,
     "bit": 45
@@ -14,21 +13,56 @@
     "bit": 45
   },
   "requires": [],
-  "finished": "Quest complete.",
+  "bring": [
+    {
+      "item": 2462,
+      "name": "Frayed Arrow",
+      "until": 2
+    }
+  ],
+  "finished": "Quest complete. You get 500 Imperial Standing and the title Galeserpent Guardian.",
   "steps": [
     {
-      "title": "Go to Gaweesh",
-      "note": "Gaweesh, G-8.",
+      "title": "Talk to Gaweesh",
+      "note": "Gaweesh, G-8, Al Zahbi. Starts the quest.",
+      "head": "Talk to Gaweesh in Al Zahbi",
+      "text": "Ode to the Serpents must be active first. Talk to Gaweesh in Al Zahbi to start the quest. The cutscenes may only play when General Najelith is in Al Zahbi.",
+      "zone": 48,
+      "spot": "gaweesh",
+      "cutscene": "48:280",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "48:280"
+        }
+      ]
+    },
+    {
+      "title": "Get a Frayed Arrow",
+      "note": "Wajaom Woodlands. Aht Urhgan Attercops drop it; three are at Giwahb Watchtower, F-5, more at F-6 and E-8.",
+      "head": "Kill Aht Urhgan Attercops for a Frayed Arrow",
+      "text": "Kill Aht Urhgan Attercops (spiders) in Wajaom Woodlands until one drops a Frayed Arrow. Three stand near Giwahb Watchtower, and more are at F-6 and E-8. The fastest way is the Wajaom Woodlands Survival Guide teleport. You can also walk out of Aht Urhgan Whitegate by the G-10 exit.",
+      "zone": 51,
+      "done": [
+        {
+          "item": 2462
+        }
+      ]
+    },
+    {
+      "title": "Trade the arrow at the watchtower",
+      "note": "Giwahb Watchtower, F-5. A cutscene ends the quest.",
+      "head": "Trade the Frayed Arrow to Giwahb Watchtower",
+      "text": "Trade the Frayed Arrow to the door of Giwahb Watchtower. A cutscene follows and the quest ends. You get 500 Imperial Standing.",
+      "zone": 51,
+      "spot": "giwahb-watchtower",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "48:280",
-      "head": "Go to Gaweesh",
-      "text": "",
-      "zone": 48,
-      "spot": "gaweesh"
+      ]
     }
   ]
 }

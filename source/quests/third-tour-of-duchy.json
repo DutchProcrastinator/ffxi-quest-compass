@@ -2,33 +2,16 @@
   "name": "Third Tour of Duchy",
   "label": "Crystal War quest",
   "order": 7088,
-  "about": "Crystal War quest.",
+  "about": "The Duchy calls you again.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 136,
-    "bit": 92
-  },
-  "completed": {
-    "log": 200,
-    "bit": 92
-  },
-  "requires": [
-    "a-farewell-to-felines"
-  ],
+  "current": {"log": 136, "bit": 92},
+  "completed": {"log": 200, "bit": 92},
+  "requires": ["a-farewell-to-felines"],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Ru'Lude Gardens",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Ru'Lude Gardens",
-      "text": "",
-      "zone": 243
-    }
+    {"title": "Go to the Bulwark Gate", "note": "Sauromugue Champaign [S], E-6. Or the Audience Chamber in Ru'Lude Gardens. A cutscene ends this quest and starts the next.",
+     "done": [{"completed": true}],
+     "zone": 98, "spot": "bulwark-gate",
+     "head": "Go to the Bulwark Gate", "text": "You must have finished A Farewell to Felines first. Examine the Bulwark Gate in Sauromugue Champaign [S] at E-6 for a cutscene. You can also go to the Audience Chamber in Ru'Lude Gardens instead. The cutscene ends this quest and starts Glimmer of Hope."}
   ]
 }

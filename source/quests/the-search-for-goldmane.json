@@ -2,34 +2,62 @@
   "name": "The Search for Goldmane",
   "label": "Outlands quest",
   "order": 15052,
-  "about": "Outlands quest.",
+  "about": "Take a present from Zoriboh to his daughter.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 120,
-    "bit": 200
-  },
-  "completed": {
-    "log": 184,
-    "bit": 200
-  },
-  "requires": [
-    "chasing-dreams"
-  ],
-  "finished": "Quest complete.",
+  "current": {"log": 120, "bit": 200},
+  "completed": {"log": 184, "bit": 200},
+  "requires": ["chasing-dreams"],
+  "finished": "You received a Deluxe Carbine and 3,000 gil.",
   "steps": [
-    {
-      "title": "Go to Zoriboh",
-      "note": "Zoriboh, F-6.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Zoriboh",
-      "text": "",
-      "zone": 247,
-      "spot": "zoriboh"
-    }
+    {"title": "Talk to Zoriboh", "note": "Rabao, F-6. You get the care package.",
+     "done": [{"active": true}, {"key_item": 631}],
+     "zone": 247, "spot": "zoriboh",
+     "head": "Talk to Zoriboh in Rabao",
+     "text": "You need Promathia Mission 2-5 done and Chasing Dreams finished first. You also need a Copper Key later on, so it is good to know that now. Zoriboh gives you the care package, a key item."},
+    {"title": "Speak to Quelveuiat", "note": "Tavnazian Safehold, I-10",
+     "done": [],
+     "zone": 26, "spot": "quelveuiat",
+     "head": "Speak to Quelveuiat",
+     "text": "Quelveuiat is in Tavnazian Safehold at I-10. Talking to Quelveuiat sends you on to Riverne - Site A01."},
+    {"title": "Reach the island in Riverne - Site A01", "note": "Riverne - Site A01, island at I-11. Cutscene.",
+     "done": [],
+     "zone": 30, "spot": "trunk",
+     "head": "Go to the island at I-11",
+     "text": "Go through the portals in Riverne - Site A01 to the island at I-11. A cutscene plays when you arrive."},
+    {"title": "Get a Copper Key", "note": "Riverne - Site A01. Dropped by Riverne Vultures.",
+     "done": [],
+     "zone": 30,
+     "head": "Get a Copper Key",
+     "text": "Riverne Vultures in Riverne - Site A01 drop the Copper Key. Keep killing them until one drops it."},
+    {"title": "Trade the Copper Key to the Trunk", "note": "Riverne - Site A01, I-11. Cutscene.",
+     "done": [],
+     "zone": 30, "spot": "trunk",
+     "head": "Trade the Copper Key to the Trunk",
+     "text": "Trade the Copper Key to the Trunk on the island. A cutscene plays."},
+    {"title": "Talk to Vladinek", "note": "Metalworks, H-8",
+     "done": [],
+     "zone": 237, "spot": "vladinek",
+     "head": "Talk to Vladinek in the Metalworks",
+     "text": "Vladinek is at H-8 in the Metalworks."},
+    {"title": "Go to Purgonorgo Isle", "note": "Bibiki Bay: Manaclipper to Purgonorgo Isle",
+     "done": [],
+     "zone": 4,
+     "head": "Go to Purgonorgo Isle",
+     "text": "Take the Manaclipper from Bibiki Bay to Purgonorgo Isle. With access to Bismarck you can use the Voidwatch teleport instead."},
+    {"title": "Click the Weathered Boat and fight Rohemolipaud", "note": "Purgonorgo Isle, F-9. Cutscene, then a battle.",
+     "done": [],
+     "zone": 4, "spot": "weathered-boat",
+     "head": "Click the Weathered Boat and win the battle",
+     "text": "Click the Weathered Boat at F-9. After the cutscene the notorious monster Rohemolipaud appears. It uses Eagle Eye Shot. After a while it uses Camouflage and the fight ends. If several players in a party need the quest, there is a wait of 3 minutes before it appears again."},
+    {"title": "Click the Weathered Boat again", "note": "Purgonorgo Isle, F-9. Cutscene, then you get the Deluxe Carbine.",
+     "done": [],
+     "zone": 4, "spot": "weathered-boat",
+     "head": "Click the Weathered Boat again",
+     "text": "Click the boat once more for a cutscene. You get a Deluxe Carbine, so keep a free inventory slot."},
+    {"title": "Return to Zoriboh", "note": "Rabao, F-6. You get 3,000 gil.",
+     "done": [{"completed": true}],
+     "zone": 247, "spot": "zoriboh",
+     "head": "Talk to Zoriboh in Rabao to finish",
+     "text": "Go back to Rabao and talk to Zoriboh. You get 3,000 gil and finish the quest."}
   ]
 }

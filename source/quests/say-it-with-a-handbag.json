@@ -2,9 +2,8 @@
   "name": "Say It with a Handbag",
   "label": "Crystal War quest",
   "order": 7041,
-  "about": "Crystal War quest.",
+  "about": "Help a worried father in Windurst Waters [S] get his daughter's handbag back.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 136,
     "bit": 41
@@ -14,20 +13,125 @@
     "bit": 41
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 850,
+      "name": "Sheep Leather",
+      "until": 5
+    },
+    {
+      "item": 816,
+      "name": "Silk Thread",
+      "until": 5
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Hampu-Kampu",
-      "note": "Hampu-Kampu, G-8.",
+      "title": "Talk to Hampu-Kampu",
+      "note": "Windurst Waters [S], south map, G-8. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 94,
+      "spot": "hampu-kampu",
+      "head": "Talk to Hampu-Kampu",
+      "text": "He stands outside the gate that blocks the way to Gingerberry Grove. Before you start, get one Laminated Ram Leather, one Sheep Leather and one Silk Thread: you trade them later. You can buy them at the Auction House, or make or find them yourself."
+    },
+    {
+      "title": "Examine the Acolyte hostel door",
+      "note": "Windurst Waters [S], north map, K-4. Second floor, right side of the left building.",
+      "done": [
+        {
+          "event": "94:171"
+        }
+      ],
+      "zone": 94,
+      "spot": "acolyte-hostel-upstairs",
+      "head": "Examine the door of the Acolyte hostel",
+      "text": "Find the door upstairs, right-hand side of the building on the left. Choose the option that agrees to take the job. If nothing happens, talk to Hampu-Kampu first."
+    },
+    {
+      "title": "Return to Hampu-Kampu",
+      "note": "Windurst Waters [S], G-8. Cutscene, then you get the torn patches of leather.",
+      "done": [
+        {
+          "event": "94:172"
+        },
+        {
+          "key_item": 1052
+        }
+      ],
+      "zone": 94,
+      "spot": "hampu-kampu",
+      "head": "Go back to Hampu-Kampu",
+      "text": "Talk to him again. He gives you the key item Torn patches of leather."
+    },
+    {
+      "title": "Talk to Kipopo",
+      "note": "Southern San d'Oria, D-8, in the room on the first floor.",
+      "done": [
+        {
+          "event": "230:908"
+        }
+      ],
+      "zone": 230,
+      "spot": "kipopo",
+      "head": "Talk to Kipopo in Southern San d'Oria",
+      "text": "She is in a room on the first floor, at D-8. This is the present-day Southern San d'Oria, not the [S] one. Talk to her while you hold the torn patches, and agree when she asks."
+    },
+    {
+      "title": "Have the three materials",
+      "note": "Laminated Ram Leather, Sheep Leather and Silk Thread, from the Auction House or by crafting",
+      "done": [],
+      "zone": 230,
+      "spot": "kipopo",
+      "head": "Get the materials",
+      "text": "You need one Laminated Ram Leather, one Sheep Leather and one Silk Thread. Keep them in your main inventory, because you can't trade from a satchel or a sack. Buy them at the Auction House, or make or find them yourself."
+    },
+    {
+      "title": "Trade the materials to Kipopo",
+      "note": "Southern San d'Oria, D-8. She keeps the torn patches.",
+      "done": [
+        {
+          "event": "230:910"
+        }
+      ],
+      "zone": 230,
+      "spot": "kipopo",
+      "head": "Trade the three materials to Kipopo",
+      "text": "Trade exactly the Laminated Ram Leather, the Sheep Leather and the Silk Thread, and nothing else. She takes your torn patches as well."
+    },
+    {
+      "title": "Zone, then talk to Kipopo again",
+      "note": "Southern San d'Oria, D-8. You get the repaired handbag.",
+      "done": [
+        {
+          "event": "230:912"
+        },
+        {
+          "key_item": 1053
+        }
+      ],
+      "zone": 230,
+      "spot": "kipopo",
+      "head": "Change zones, then talk to Kipopo",
+      "text": "She needs time. Leave the zone and come back, then talk to her. You get the key item Repaired handbag. If she only says it is not ready, zone again."
+    },
+    {
+      "title": "Return to Hampu-Kampu",
+      "note": "Windurst Waters [S], G-8. You get the Trainee's Needle.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Hampu-Kampu",
-      "text": "",
       "zone": 94,
-      "spot": "hampu-kampu"
+      "spot": "hampu-kampu",
+      "head": "Take the handbag to Hampu-Kampu",
+      "text": "Talk to him to finish. He takes the handbag and gives you a Trainee's Needle, so keep one inventory slot free."
     }
   ]
 }

@@ -3,9 +3,8 @@
   "label": "Bastok 7-1",
   "page": "Bastok Mission 7-1",
   "order": 9114,
-  "about": "Bastok mission.",
+  "about": "Investigate the Zilart ruins of Ro'Maeve for Bastok.",
   "checked": false,
-  "stub": true,
   "mission": 18,
   "current": {
     "log": 65535,
@@ -17,18 +16,68 @@
   "finished": "Next is On My Way.",
   "steps": [
     {
-      "title": "Go to Cid",
-      "note": "Cid, H-8.",
+      "title": "Accept the mission",
+      "note": "Any Bastok Gate Guard.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "places": [
+        [236, "argus"],
+        [235, "cleades"],
+        [234, "rashid"],
+        [237, "malduc"]
+      ],
+      "head": "Talk to a Bastok Gate Guard",
+      "text": "To unlock this mission, give a Conquest NPC crystals until your Rank bar goes up. Then talk to any Bastok Gate Guard to accept it: Argus in Port Bastok at L-7, Cleades in Bastok Markets at D-11, Rashid in Bastok Mines at H-10, or Malduc in Metalworks at J-8."
+    },
+    {
+      "title": "Talk to Cid",
+      "note": "Cid, Metalworks H-8.",
+      "done": [
+        {
+          "event": "237:763"
+        }
+      ],
+      "zone": 237,
+      "spot": "cid",
+      "head": "Talk to Cid in Metalworks",
+      "text": "Speak to Cid in Metalworks at H-8 for a cutscene. He sends you to investigate Ro'Maeve."
+    },
+    {
+      "title": "Defeat Mokkurkalfi",
+      "note": "???, Ro'Maeve (moves every 15 minutes). Fight 2 Golem NMs.",
+      "done": [],
+      "zone": 122,
+      "head": "Examine the ??? in Ro'Maeve and defeat Mokkurkalfi",
+      "text": "Enter Ro'Maeve from The Sanctuary of Zi'Tah at F-5, or teleport to the Survival Guide at H-6 or the level 125 Unity Warp at H-11. Everything here aggros magic, and most monsters aggro sound and sight as well. The ??? moves roughly each quarter hour between L-7, L-10, K-11, K-10, J-8, I-8, G-9, E-10/11, E-9 and D-10; skip the M-8 one. Check it to spawn two Golem NMs named Mokkurkalfi and defeat them."
+    },
+    {
+      "title": "Get the Reinforced cermet",
+      "note": "???, Ro'Maeve. Key item: Reinforced cermet.",
+      "done": [
+        {
+          "key_item": 289
+        }
+      ],
+      "zone": 122,
+      "head": "Examine the ??? again",
+      "text": "A second check of the ??? gives the key item, Reinforced cermet. It may have moved to another of its spawn points during the fight. You will not have to fight Mokkurkalfi again unless you zone out or die to them."
+    },
+    {
+      "title": "Return to Cid",
+      "note": "Cid, Metalworks H-8. Completes the mission.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "237:764",
-      "head": "Go to Cid",
-      "text": "",
       "zone": 237,
-      "spot": "cid"
+      "spot": "cid",
+      "head": "Talk to Cid in Metalworks",
+      "text": "Return to Cid in Metalworks at H-8 for a cutscene. This completes the mission and awards rank points."
     }
   ],
   "completed": {

@@ -2,32 +2,27 @@
   "name": "Requiem for the Departed",
   "label": "Crystal War quest",
   "order": 7023,
-  "about": "Crystal War quest.",
+  "about": "Fetch incense for a priest who prays for the fallen.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 136,
-    "bit": 23
-  },
-  "completed": {
-    "log": 200,
-    "bit": 23
-  },
+  "current": {"log": 136, "bit": 23},
+  "completed": {"log": 200, "bit": 23},
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received a Scroll of Recall-Meriph.",
   "steps": [
-    {
-      "title": "Go to Heptachiond",
-      "note": "Heptachiond, H-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Heptachiond",
-      "text": "",
-      "zone": 175,
-      "spot": "heptachiond"
-    }
+    {"title": "Talk to Heptachiond", "note": "The Eldieme Necropolis [S], H-8. This starts the quest.",
+     "done": [{"active": true}, {"event": "175:105"}],
+     "cutscene": "175:105",
+     "zone": 175, "spot": "heptachiond",
+     "head": "Talk to Heptachiond", "text": "You need level 30 or higher and the Bronze Ribbon of Service, a key item from the Campaign. Heptachiond is at H-8. Talking to him starts the quest."},
+    {"title": "Get the incense from Pecca-Pocca", "note": "Fort Karugo-Narugo [S]: Phosphorous Ward at I-9 on map 1, then Pecca-Pocca at G-12 on map 2. You get the sheaf of handmade incense.",
+     "done": [{"key_item": 970}, {"event": "96:234"}],
+     "cutscene": "96:234",
+     "zone": 96, "spot": "pecca-pocca",
+     "head": "Get the incense from Pecca-Pocca", "text": "Go through the Phosphorous Ward at I-9 on map 1. It leads to map 2. Pecca-Pocca stands at G-12. Talk to him to get the sheaf of handmade incense, a key item."},
+    {"title": "Return to Heptachiond", "note": "The Eldieme Necropolis [S], H-8. You get a Scroll of Recall-Meriph.",
+     "done": [{"completed": true}],
+     "cutscene": "175:107",
+     "zone": 175, "spot": "heptachiond",
+     "head": "Give the incense to Heptachiond", "text": "Talk to Heptachiond while you hold the incense. The quest ends and you get the scroll, so keep one inventory slot free. The incense is taken from you."}
   ]
 }

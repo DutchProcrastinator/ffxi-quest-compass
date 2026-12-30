@@ -2,32 +2,42 @@
   "name": "The Prince and the Hopper",
   "label": "Aht Urhgan quest",
   "order": 4064,
-  "about": "Aht Urhgan quest.",
+  "about": "Escort a professor and his toad to Mamook.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 128,
-    "bit": 67
-  },
-  "completed": {
-    "log": 192,
-    "bit": 67
-  },
+  "current": {"log": 128, "bit": 67},
+  "completed": {"log": 192, "bit": 67},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Aht Urhgan Whitegate",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "50:890",
-      "head": "Go to Aht Urhgan Whitegate",
-      "text": "",
-      "zone": 50
-    }
+    {"title": "Talk to Maudaal", "note": "Aht Urhgan Whitegate, E-9. Long cutscene starts the quest.",
+     "done": [{"active": true}],
+     "cutscene": "50:889",
+     "zone": 50, "spot": "maudaal",
+     "head": "Talk to Maudaal", "text": "Maudaal is at E-9 in Aht Urhgan Whitegate. A long cutscene plays and the quest starts. Choose to accept it at the end. The wiki names no requirement to do first."},
+    {"title": "Use the secret entrance to Wajaom Woodlands", "note": "Aht Urhgan Whitegate, G/H-10. Cutscene when you zone in.",
+     "done": [{"event": "51:513"}],
+     "zone": 50,
+     "head": "Take the secret entrance to Wajaom Woodlands", "text": "Go to the secret entrance in Whitegate at G/H-10. You get a cutscene when you arrive in Wajaom Woodlands. It only plays if you come through this entrance, not by a teleporter. Nothing happens if you have not talked to Maudaal first."},
+    {"title": "Examine the first Toad's Footprint", "note": "Mamook, J-7. Cutscene, then more cutscenes by themselves.",
+     "done": [{"event": "65:222"}],
+     "zone": 65, "spot": "toads-footprint-east",
+     "head": "Examine the Toad's Footprint at J-7", "text": "Enter Mamook through the cave at D-12 in Wajaom Woodlands, or use the Mamook Survival Guide. Examine the Toad's Footprint at J-7. The cutscene takes you to Wajaom Woodlands and back to Mamook by itself."},
+    {"title": "Examine the second Toad's Footprint", "note": "Mamook, in the hallway in the south of G-7/H-7. Cutscene.",
+     "done": [{"event": "65:223"}],
+     "zone": 65, "spot": "toads-footprint-west",
+     "head": "Examine the Toad's Footprint in the southern hallway", "text": "Go into the hallway in the south of G-7/H-7 and examine the other Toad's Footprint for a cutscene."},
+    {"title": "Defeat the Poroggo Casanova", "note": "Mamook, same Toad's Footprint. Battle.",
+     "done": [],
+     "zone": 65, "spot": "toads-footprint-west",
+     "head": "Examine the Footprint again and win the fight", "text": "Examining it again starts the fight with a Poroggo Casanova and five helper frogs. All of them are immune to Sleep. Its helpers are plain frogs with weak hits; Casanova casts like a Poroggo: ancient magic, tier IV, Sleepga and Frog Song. Killing the Casanova makes the helpers go away. One of the helpers, Mikilulu, can't be killed, only brought down to 1% HP. One fight counts for the whole party if they are at this stage."},
+    {"title": "Examine the Toad's Footprint after the battle", "note": "Mamook, same place. Cutscene.",
+     "done": [{"event": "65:225"}],
+     "zone": 65, "spot": "toads-footprint-west",
+     "head": "Examine the Toad's Footprint again", "text": "After you win, examine the Footprint once more for a cutscene."},
+    {"title": "Return to Maudaal", "note": "Aht Urhgan Whitegate, E-9. Final cutscene and Chanoix's Gorget.",
+     "done": [{"completed": true}],
+     "cutscene": "50:890",
+     "zone": 50, "spot": "maudaal",
+     "head": "Talk to Maudaal to finish", "text": "Go back to Whitegate and talk to Maudaal for the final cutscene. You receive Chanoix's Gorget, so keep a free inventory slot."}
   ]
 }

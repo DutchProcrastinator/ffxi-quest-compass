@@ -1,8 +1,10 @@
 {
  "page": "Promotion: Superior Private",
- "taken": "2026-12-28",
- "changed": "left out: pictures",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "Rhapsodies of Vanadiel\nCurio Vendor Moogles will sell the Key Item reward once \"Rhapsody in Azure\" is obtained from Rhapsodies of Vanadiel.\n• After accepting the quest, find the Warhorse Hoofprint located somewhere in the Aht Urhgan regions.\n• Click on the Warhorse Hoofprint to receive the Dark Rider hoofprint.\n • The Warhorse Hoofprint now shows up on widescan as of the December 2015 update and is found in four different zones:\n  • Bhaflau Thickets\n  • Caedarva Mire\n  • Mount Zhayolm\n  • Wajaom Woodlands\n• Return to Naja to complete the quest."
+  "",
+  "• After accepting the quest, find the Warhorse Hoofprint located somewhere in the Aht Urhgan regions.\n• Click on the Warhorse Hoofprint to receive the Dark Rider hoofprint.\n • The Warhorse Hoofprint now shows up on widescan as of the December 2015 update and is found in four different zones:\n  • Bhaflau Thickets\n  • Caedarva Mire\n  • Mount Zhayolm\n  • Wajaom Woodlands",
+  "Curio Vendor Moogles will sell the Key Item reward once \"Rhapsody in Azure\" is obtained from Rhapsodies of Vanadiel.\n• Return to Naja to complete the quest."
  ]
 }

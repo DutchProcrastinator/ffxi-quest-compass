@@ -2,32 +2,32 @@
   "name": "Beans Ahoy!",
   "label": "Crystal War quest",
   "order": 7029,
-  "about": "Crystal War quest.",
+  "about": "A fisherman wants a special seasoning for his beans.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 136,
-    "bit": 29
-  },
-  "completed": {
-    "log": 200,
-    "bit": 29
-  },
+  "current": {"log": 136, "bit": 29},
+  "completed": {"log": 200, "bit": 29},
   "requires": [],
-  "finished": "Quest complete.",
+  "bring": [{"item": 1019, "name": "Chunk of Lufet Salt", "until": 3}],
+  "finished": "You received an Angler's Cassoulet and the title Seasoning Connoisseur.",
   "steps": [
-    {
-      "title": "Go to Thierride",
-      "note": "Thierride, F-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Thierride",
-      "text": "",
-      "zone": 80,
-      "spot": "thierride"
-    }
+    {"title": "Talk to Thierride", "note": "Southern San d'Oria [S], F-8. A cutscene starts the quest.",
+     "done": [{"active": true}, {"event": "80:334"}],
+     "cutscene": "80:334",
+     "zone": 80, "spot": "thierride",
+     "head": "Talk to Thierride", "text": "Thierride stands at F-8 in Southern San d'Oria [S]. Talking to him starts the quest. Later you must trade him two Chunks of Lufet Salt, so you can already look for them."},
+    {"title": "Get two Chunks of Lufet Salt", "note": "West Ronfaure, around the Knightwell. River Crabs drop it.",
+     "done": [{"item": 1019}, {"event": "80:337"}],
+     "zone": 100,
+     "head": "Get two Chunks of Lufet Salt", "text": "River Crabs in West Ronfaure drop the salt, level 3 to 6. They stand around the Knightwell. Not every crab drops one, so expect to kill several. You need two, and you give them to Thierride one at a time. The salt can't be bought from the Auction House."},
+    {"title": "Trade the first salt to Thierride", "note": "Southern San d'Oria [S], F-8. Cutscene.",
+     "done": [{"event": "80:337"}],
+     "cutscene": "80:337",
+     "zone": 80, "spot": "thierride",
+     "head": "Trade one Chunk of Lufet Salt to Thierride", "text": "Trade exactly one salt and nothing else. Anything else gives a short refusal. Keep the other salt for the next step."},
+    {"title": "Zone, then trade the second salt", "note": "Southern San d'Oria [S], F-8. Cutscene, then you get the Angler's Cassoulet.",
+     "done": [{"completed": true}],
+     "cutscene": "80:340",
+     "zone": 80, "spot": "thierride",
+     "head": "Change zones, then trade the second salt to Thierride", "text": "After the first trade you must change zones before the next one works. The wiki also says to wait one game day. Then trade the second Chunk of Lufet Salt to Thierride. You get an Angler's Cassoulet, so keep one inventory slot free. When you have finished the quest, talking to him again gives another cassoulet once for each conquest tally."}
   ]
 }

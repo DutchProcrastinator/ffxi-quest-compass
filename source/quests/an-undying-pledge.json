@@ -1,33 +1,84 @@
 {
-  "name": "An Undying Pledge",
-  "label": "Outlands quest",
-  "order": 15039,
-  "about": "Outlands quest.",
-  "checked": false,
-  "stub": true,
-  "current": {
-    "log": 120,
-    "bit": 149
-  },
-  "completed": {
-    "log": 184,
-    "bit": 149
-  },
-  "requires": [],
-  "finished": "Quest complete.",
-  "steps": [
+ "name": "An Undying Pledge",
+ "label": "Outlands quest",
+ "order": 15039,
+ "about": "Help Stray Cloud find a friend in the Sea Serpent Grotto.",
+ "checked": false,
+ "current": {
+  "log": 120,
+  "bit": 149
+ },
+ "completed": {
+  "log": 184,
+  "bit": 149
+ },
+ "requires": [],
+ "finished": "You received a Light Buckler and Norg fame.",
+ "steps": [
+  {
+   "title": "Talk to Stray Cloud",
+   "note": "Norg, H-9. Cutscene; this starts the quest.",
+   "done": [
     {
-      "title": "Go to Stray Cloud",
-      "note": "Stray Cloud, H-9.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Stray Cloud",
-      "text": "",
-      "zone": 252,
-      "spot": "stray-cloud"
+     "active": true
     }
-  ]
+   ],
+   "cutscene": "252:225",
+   "zone": 252,
+   "spot": "stray-cloud",
+   "head": "Talk to Stray Cloud",
+   "text": "You need Norg fame level 4 first. Without it, Stray Cloud only makes small talk. When you have it, talk to him and watch the cutscene. It starts the quest. Check your free inventory space: the reward is an item."
+  },
+  {
+   "title": "Walk to the Sea Serpent Grotto",
+   "note": "Norg, zone line at H-10. Cutscene just before the zone line.",
+   "done": [
+    {
+     "event": "252:226"
+    }
+   ],
+   "zone": 252,
+   "spot": "to-sea-serpent-grotto",
+   "head": "Walk to the exit to Sea Serpent Grotto",
+   "text": "Go to the zone line to Sea Serpent Grotto. A cutscene starts a little before you reach it, when you walk there on foot. If you see nothing, talk to Stray Cloud again for a hint."
+  },
+  {
+   "title": "Examine the ??? to spawn Glyryvilu",
+   "note": "Sea Serpent Grotto, K-6. Glyryvilu appears.",
+   "done": [],
+   "zone": 176,
+   "spot": "qm5",
+   "head": "Examine the ??? at K-6",
+   "text": "Inside the grotto, go to the ??? at K-6 and check it. This makes the notorious monster Glyryvilu appear. It is a Sea Monk below level 52, it attacks on sight and it moves fast. The cutscene in Norg must have played first, or nothing happens."
+  },
+  {
+   "title": "Defeat Glyryvilu, then examine the ??? again",
+   "note": "Sea Serpent Grotto, K-6. You get the Caliginous Blade key item.",
+   "done": [
+    {
+     "key_item": 715
+    },
+    {
+     "event": "176:18"
+    }
+   ],
+   "zone": 176,
+   "spot": "qm5",
+   "head": "Defeat Glyryvilu and check the ??? again",
+   "text": "Defeat Glyryvilu. Then check the ??? again to get the key item Caliginous Blade. If you lose, check the ??? once more to make it appear again."
+  },
+  {
+   "title": "Return to Stray Cloud",
+   "note": "Norg, H-9. You get a Light Buckler.",
+   "done": [
+    {
+     "completed": true
+    }
+   ],
+   "zone": 252,
+   "spot": "stray-cloud",
+   "head": "Take the Caliginous Blade to Stray Cloud",
+   "text": "Talk to Stray Cloud while you hold the Caliginous Blade. You get a Light Buckler, so keep one inventory slot free. The blade is taken from you."
+  }
+ ]
 }

@@ -2,34 +2,33 @@
   "name": "Her Memories: Grave Resolve",
   "label": "Crystal War quest",
   "order": 7067,
-  "about": "Crystal War quest.",
+  "about": "Visit an old gravestone to look for a lost memory.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 136,
-    "bit": 67
-  },
-  "completed": {
-    "log": 200,
-    "bit": 67
-  },
-  "requires": [
-    "her-memories-homecoming-queen"
-  ],
+  "current": {"log": 136, "bit": 67},
+  "completed": {"log": 200, "bit": 67},
+  "requires": ["her-memories-homecoming-queen"],
+  "bring": [{"item": 956, "name": "Lilac", "until": 3}],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Halver",
-      "note": "Halver, I-9.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Halver",
-      "text": "",
-      "zone": 233,
-      "spot": "halver"
-    }
+    {"title": "Talk to Halver", "note": "Chateau d'Oraguille, I-9. Starts the quest.",
+     "done": [{"event": "233:571"}, {"active": true}],
+     "zone": 233, "spot": "halver",
+     "head": "Speak to Halver in Chateau d'Oraguille",
+     "text": "You must have finished Her Memories: Homecoming Queen first. Enter Chateau d'Oraguille from Northern San d'Oria, near Home Point #2, and talk to Halver at I-9. A cutscene starts the quest and sends you to Batallia Downs."},
+    {"title": "Have a Lilac", "note": "Upper Jeuno, H-6, from Areebah",
+     "done": [{"item": 956}, {"event": "105:5"}, {"event": "105:6"}],
+     "zone": 244, "spot": "areebah",
+     "head": "Get a Lilac",
+     "text": "You need one Lilac in your main inventory. Areebah sells it at M&P's Market in Upper Jeuno at H-6, near Home Point #1. If you do not want to buy it, you can also get it from the Auction House."},
+    {"title": "Examine the Weathered Gravestone", "note": "Batallia Downs, I-10. A cutscene plays.",
+     "done": [{"event": "105:5"}, {"event": "105:6"}],
+     "zone": 105, "spot": "gravestone",
+     "head": "Examine the Weathered Gravestone",
+     "text": "The gravestone is on the hill at I-10, just above the entrance to The Eldieme Necropolis. The fastest way is the Survival Guide in The Eldieme Necropolis, then walk outside into Batallia Downs. Examine the gravestone for a cutscene. If nothing happens, check that Halver's cutscene has played."},
+    {"title": "Trade the Lilac to the Weathered Gravestone", "note": "Batallia Downs, I-10. You get a Tiny memory fragment.",
+     "done": [{"completed": true}],
+     "zone": 105, "spot": "gravestone",
+     "head": "Trade the Lilac to the Weathered Gravestone",
+     "text": "Trade one Lilac to the gravestone for a cutscene. You get the key item Tiny memory fragment. If this is the last of the three Her Memories sub-quests you finish, you get a Large memory fragment instead."}
   ]
 }

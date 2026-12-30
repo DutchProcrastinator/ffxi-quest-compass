@@ -2,9 +2,8 @@
   "name": "Between a Rock and Rift",
   "label": "Crystal War quest",
   "order": 7086,
-  "about": "Crystal War quest.",
+  "about": "Follow the trail of the Voidwalkers to the Walk of Echoes.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 136,
     "bit": 90
@@ -19,15 +18,15 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Veridical Conflux",
-      "note": "Veridical Conflux, J-9.",
+      "title": "Examine the Veridical Conflux",
+      "note": "Pashhow Marshlands [S], J-9. Choose \"Warp to the Walk of Echoes\"; the cutscene ends this quest and starts the next one.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Veridical Conflux",
-      "text": "",
+      "head": "Examine the Veridical Conflux and choose \"Warp to the Walk of Echoes\"",
+      "text": "You need to have finished A World in Flux first. Go to the Veridical Conflux in Pashhow Marshlands [S]. Examine it and choose \"Warp to the Walk of Echoes\". A cutscene plays. It ends this quest and starts the next one.",
       "zone": 90,
       "spot": "veridical-conflux"
     }

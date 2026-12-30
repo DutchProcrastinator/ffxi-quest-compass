@@ -2,33 +2,27 @@
   "name": "Delivering the Goods",
   "label": "Aht Urhgan quest",
   "order": 4003,
-  "about": "Aht Urhgan quest.",
+  "about": "Help a cook find her stolen supplies.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 128,
-    "bit": 61
-  },
-  "completed": {
-    "log": 192,
-    "bit": 61
-  },
+  "current": {"log": 128, "bit": 61},
+  "completed": {"log": 192, "bit": 61},
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received 3 Imperial Bronze Pieces. Vanishing Act is next.",
   "steps": [
-    {
-      "title": "Go to Fochacha",
-      "note": "Fochacha, I-9.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "50:41",
-      "head": "Go to Fochacha",
-      "text": "",
-      "zone": 50,
-      "spot": "fochacha"
-    }
+    {"title": "Talk to Fochacha", "note": "Aht Urhgan Whitegate, I-9. Cutscene, the quest starts.",
+     "done": [{"active": true}, {"event": "50:39"}],
+     "cutscene": "50:39",
+     "zone": 50, "spot": "fochacha",
+     "head": "Talk to Fochacha to start the quest", "text": "Fochacha is at I-9 in Aht Urhgan Whitegate. Nothing is needed first. She tells you her cooking supplies were stolen and asks you to help her son Topok-Hippok."},
+    {"title": "Talk to Qutiba or Ulamaal", "note": "Shararat Teahouse, K-12. Cutscene.",
+     "done": [{"event": "50:40"}],
+     "cutscene": "50:40",
+     "zone": 50, "spot": "qutiba-honey",
+     "head": "Talk to Qutiba or Ulamaal in the Shararat Teahouse", "text": "Both stand at K-12 in the Shararat Teahouse. Either one starts the cutscene. Talk to them after you have started the quest, or you only get a short chat."},
+    {"title": "Return to Fochacha", "note": "Aht Urhgan Whitegate, I-9. You get 3 Imperial Bronze Pieces.",
+     "done": [{"completed": true}],
+     "cutscene": "50:41",
+     "zone": 50, "spot": "fochacha",
+     "head": "Talk to Fochacha again to finish", "text": "Go back to Fochacha at I-9 to finish the quest. You get 3 Imperial Bronze Pieces, so keep a free inventory slot. Zone once before you start Vanishing Act."}
   ]
 }

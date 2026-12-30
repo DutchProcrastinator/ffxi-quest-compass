@@ -1,8 +1,11 @@
 {
  "page": "Getting Lucky",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Kurou-Morou (A) at Conflux #2 (I-12) to being this quest.\n• He asks for one purchasable \"Goblin\" item and tells you one of three locations.\n • Possible items:\n  • Goblin Bread\n  • Goblin Pie\n  • Goblin Chocolate\n • Possible locations:\n  • \"Near Abundance of Water\": Northeast corner of (F-11) (Conflux #4)\n  • \"Dark and Cramped\": (K-12)\n  • \"A Narrow Pathway\": Southeast corner of (F-13)\n• Trade the requested item to the Scuff Mark targetable location at the spot specified to make Ramblix (A) appear.\n • Movement speed helps with this quest, as Confluxes are not close to the areas needed.\n• Speak to Cornelia (A) near Conflux #4 to complete the quest.\nZoning is required in order to repeat this quest."
+  "• Speak to Kurou-Morou (A) at Conflux #2 (I-12) to being this quest.\n• He asks for one purchasable \"Goblin\" item and tells you one of three locations.",
+  "• Possible items:\n • Goblin Bread\n • Goblin Pie\n • Goblin Chocolate",
+  " • Possible locations:\n  • \"Near Abundance of Water\": Northeast corner of (F-11) (Conflux #4)\n  • \"Dark and Cramped\": (K-12)\n  • \"A Narrow Pathway\": Southeast corner of (F-13)\n• Trade the requested item to the Scuff Mark targetable location at the spot specified to make Ramblix (A) appear.\n • Movement speed helps with this quest, as Confluxes are not close to the areas needed.",
+  "• Speak to Cornelia (A) near Conflux #4 to complete the quest.\nZoning is required in order to repeat this quest."
  ]
 }

@@ -2,9 +2,8 @@
   "name": "Royal Painter Escort",
   "label": "Aht Urhgan quest",
   "order": 4055,
-  "about": "Aht Urhgan quest.",
+  "about": "Keep the Empress's painter safe while she works.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 128,
     "bit": 102
@@ -16,20 +15,47 @@
   "requires": [
     "scouting-the-ashu-talif"
   ],
+  "bring": [
+    {
+      "item": 2185,
+      "name": "Imperial Silver Piece",
+      "until": 1
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Halshaob",
-      "note": "Halshaob, H-10.",
+      "title": "Trade Halshaob a silver piece",
+      "note": "Halshaob, Nashmau, H-10. Trade one Imperial Silver Piece to start the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Trade an Imperial Silver Piece to Halshaob",
+      "text": "You need to have finished Scouting the Ashu Talif first. Bring one Imperial Silver Piece and trade it to Halshaob in Nashmau. You can do only one quest of this line (Scouting the Ashu Talif, this one, Targeting the Captain) each Earth day.",
+      "zone": 53,
+      "spot": "halshaob"
+    },
+    {
+      "title": "Go to the Cutter",
+      "note": "Cutter, Arrapago Reef, H-8. Open the door for the painter.",
+      "done": [],
+      "head": "Go to the Cutter",
+      "text": "Go to Dvucca Isle Staging Point and leave into Caedarva Mire. Walk east to G-9 and enter Arrapago Reef, then go north to the Cutter at H-8. An Arrapago Ring takes you right to it. Talk to the Cutter and let your party get ready first, because the battle starts when the door opens.",
+      "zone": 54,
+      "spot": "cutter"
+    },
+    {
+      "title": "Keep the painter alive",
+      "note": "Inside the Cutter. The battle has a 30 minute limit. A chest appears when the painting is done.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Halshaob",
-      "text": "",
-      "zone": 53,
-      "spot": "halshaob"
+      "head": "Keep the painter alive until she is done",
+      "text": "Ashu Talif crew keep appearing and rush the painter. Keep her alive: she can be cured, and if she dies you fail. Hitting a crew member makes it attack you. Black Bartholomew also appears. Beating him removes the crew and gives a second chest. When she finishes, open the chest."
     }
   ]
 }

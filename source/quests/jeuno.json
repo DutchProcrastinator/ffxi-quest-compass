@@ -3,9 +3,8 @@
   "label": "Bastok 3-3",
   "page": "Bastok Mission 3-3",
   "order": 9108,
-  "about": "Bastok mission.",
+  "about": "Report to the Bastokan Embassy in Jeuno and investigate Delkfutt's Tower.",
   "checked": false,
-  "stub": true,
   "mission": 12,
   "current": {
     "log": 65535,
@@ -17,18 +16,95 @@
   "finished": "Next is Magicite.",
   "steps": [
     {
-      "title": "Go to Lucius",
-      "note": "Lucius, I-9.",
+      "title": "Accept the mission",
+      "note": "Any Bastok Gate Guard.",
+      "head": "Accept the mission from a Bastok Gate Guard",
+      "text": "Trade crystals to a Conquest NPC to raise your rank bar and unlock this mission (three or more if you skipped To the Forsaken Mines). Then talk to any Bastok Gate Guard (Malduc in Metalworks, Rashid in Bastok Mines, Cleades in Bastok Markets, or Argus in Port Bastok) and accept Jeuno.",
+      "places": [
+        [237, "malduc"],
+        [234, "rashid"],
+        [235, "cleades"],
+        [236, "argus"]
+      ],
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Talk to Lucius",
+      "note": "Metalworks, I-9. Gives Letter to the ambassador.",
+      "head": "Talk to Lucius in Metalworks",
+      "text": "Go to the Aide's Office in Metalworks (I-9) and talk to Lucius for a cutscene. He gives you the Letter to the ambassador key item. If Trust: Bastok triggers instead, talk to him again.",
+      "zone": 237,
+      "spot": "lucius",
+      "done": [
+        {
+          "event": "237:322"
+        },
+        {
+          "key_item": 30
+        }
+      ]
+    },
+    {
+      "title": "Talk to Goggehn",
+      "note": "Ru'Lude Gardens, H-10. Bastokan Embassy.",
+      "head": "Talk to Goggehn in Ru'Lude Gardens",
+      "text": "Visit Goggehn at Ru'Lude Gardens' Bastokan Embassy (H-10). He takes the Letter to the ambassador and sends you to Delkfutt's Tower.",
+      "zone": 243,
+      "spot": "goggehn",
+      "done": [
+        {
+          "event": "243:41"
+        }
+      ]
+    },
+    {
+      "title": "Get the Delkfutt Key",
+      "note": "Upper Delkfutt's Tower, 10F. Dropped by Porphyrion (level 36), or check the ???.",
+      "head": "Get the Delkfutt Key in Upper Delkfutt's Tower",
+      "text": "If you already have the Delkfutt Key or Delkfutt key, skip this climb and go straight to the Basement in Lower Delkfutt's Tower (E-8). Otherwise, enter Lower Delkfutt's Tower from Qufim Island (F-6) and climb through Middle Delkfutt's Tower to Upper Delkfutt's Tower (10F), watching out for Mimas at H-7. Defeat Porphyrion (level 36 Gigas) for the Delkfutt Key item, or check the ??? near the elevator for the Delkfutt key key item, then take the elevator at H-8 and walk down the spiral stairs to the Basement.",
+      "zone": 158,
+      "done": [
+        {
+          "item": 549
+        },
+        {
+          "key_item": 1111
+        },
+        {
+          "event": "184:1"
+        }
+      ]
+    },
+    {
+      "title": "Examine the Cermet Door",
+      "note": "Lower Delkfutt's Tower, Basement K-9. Cutscene.",
+      "head": "Open the Cermet Door in the Basement",
+      "text": "In the Basement of Lower Delkfutt's Tower, head southeast through the large room to the Bastok Cermet Door at K-9. Trade the Delkfutt Key to it, or examine it if you hold the Delkfutt key key item, for a cutscene. Trading the key turns it into the key item.",
+      "zone": 184,
+      "spot": "cermet-door-bastok",
+      "done": [
+        {
+          "event": "184:1"
+        }
+      ]
+    },
+    {
+      "title": "Examine Door:Bastokan Emb.",
+      "note": "Ru'Lude Gardens, H-10. Finishes the mission: Rank 4 and 5,000 gil.",
+      "head": "Return to the Bastokan Embassy",
+      "text": "Return to the embassy (H-10, Ru'Lude Gardens) and check Door:Bastokan Emb., third of the doors inside, for a cutscene. This completes the mission and rewards Rank 4 and 5,000 gil.",
+      "zone": 243,
+      "spot": "door-bastokan-emb",
+      "cutscene": "243:38",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "237:322",
-      "head": "Go to Lucius",
-      "text": "",
-      "zone": 237,
-      "spot": "lucius"
+      ]
     }
   ],
   "completed": {

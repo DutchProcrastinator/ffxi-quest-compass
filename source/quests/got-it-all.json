@@ -2,33 +2,46 @@
   "name": "Got It All",
   "label": "Aht Urhgan quest",
   "order": 4031,
-  "about": "Aht Urhgan quest.",
+  "about": "Help Tehf Kimasnahya with a vial of luminous water.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 128,
-    "bit": 3
-  },
-  "completed": {
-    "log": 192,
-    "bit": 3
-  },
+  "current": {"log": 128, "bit": 3},
+  "completed": {"log": 192, "bit": 3},
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received a Bibiki Seashell.",
   "steps": [
-    {
-      "title": "Go to Tehf Kimasnahya",
-      "note": "Tehf Kimasnahya, F-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "50:528",
-      "head": "Go to Tehf Kimasnahya",
-      "text": "",
-      "zone": 50,
-      "spot": "tehf-kimasnahya"
-    }
+    {"title": "Talk to Tehf Kimasnahya", "note": "Aht Urhgan Whitegate, F-8. Starts the quest.",
+     "done": [{"active": true}],
+     "cutscene": "50:520",
+     "zone": 50, "spot": "tehf-kimasnahya",
+     "head": "Talk to Tehf Kimasnahya", "text": "He is in Aht Urhgan Whitegate at F-8. Talking to him starts the quest. The wiki names no other quest or level you need first."},
+    {"title": "Talk to Ekhu Pesshyadha", "note": "Aht Urhgan Whitegate, H-6",
+     "done": [{"event": "50:522"}],
+     "zone": 50, "spot": "ekhu-pesshyadha",
+     "head": "Talk to Ekhu Pesshyadha", "text": "He is at H-6. He sends you on to Zabahf."},
+    {"title": "Talk to Zabahf", "note": "Aht Urhgan Whitegate, F-8, next to Tehf Kimasnahya",
+     "done": [{"event": "50:523"}],
+     "zone": 50, "spot": "zabahf",
+     "head": "Talk to Zabahf", "text": "Zabahf stands at F-8, near Tehf Kimasnahya."},
+    {"title": "Get the vial from Ekhu Pesshyadha", "note": "Aht Urhgan Whitegate, H-6. You get the vial of luminous water.",
+     "done": [{"key_item": 772}, {"event": "50:524"}],
+     "zone": 50, "spot": "ekhu-pesshyadha",
+     "head": "Go back to Ekhu Pesshyadha", "text": "Talk to him again. He gives you the vial of luminous water, a key item."},
+    {"title": "Give the vial to Tehf Kimasnahya", "note": "Aht Urhgan Whitegate, F-8. The vial is taken.",
+     "done": [{"event": "50:525"}],
+     "zone": 50, "spot": "tehf-kimasnahya",
+     "head": "Show the vial to Tehf Kimasnahya", "text": "Talk to him with the vial. Say yes when he asks, because the quest goes on only then."},
+    {"title": "Go to the lower level near Hajaom", "note": "Aht Urhgan Whitegate, lower level, J-10. A cutscene plays.",
+     "done": [{"event": "50:526"}],
+     "zone": 50, "spot": "hajaom",
+     "head": "Walk to the lower level near Hajaom", "text": "Hajaom is on the lower level at J-10. A cutscene plays when you walk close to him. It only plays after the step with the vial."},
+    {"title": "Talk to Tehf Kimasnahya", "note": "Aht Urhgan Whitegate, F-8",
+     "done": [{"event": "50:527"}],
+     "zone": 50, "spot": "tehf-kimasnahya",
+     "head": "Talk to Tehf Kimasnahya again", "text": "After this talk you must change zones before the quest can end."},
+    {"title": "Zone, then talk to Tehf Kimasnahya", "note": "Aht Urhgan Whitegate, F-8. You get the Bibiki Seashell.",
+     "done": [{"completed": true}],
+     "cutscene": "50:528",
+     "zone": 50, "spot": "tehf-kimasnahya",
+     "head": "Zone, then talk to Tehf Kimasnahya", "text": "Leave Aht Urhgan Whitegate and come back, then talk to him. Keep a free inventory slot: you get a Bibiki Seashell. If he only repeats himself, change zones once more."}
   ]
 }

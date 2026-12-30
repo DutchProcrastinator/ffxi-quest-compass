@@ -2,9 +2,8 @@
   "name": "Getting Lucky",
   "label": "Abyssea quest",
   "order": 5181,
-  "about": "Abyssea quest.",
+  "about": "Bring a lucky Goblin snack to a marked spot in Abyssea - Grauberg.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 62
@@ -17,16 +16,49 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Grauberg",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Kurou-Morou",
+      "note": "Abyssea - Grauberg, I-12 (Conflux #2). Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 254,
+      "spot": "kurou-morou",
+      "head": "Speak to Kurou-Morou",
+      "text": "You need Fame level 1 in Abyssea - Grauberg. Talk to Kurou-Morou near Conflux #2 at I-12 to start the quest. He asks for one of three Goblin food items and gives you a clue to one of three spots."
+    },
+    {
+      "title": "Get the requested Goblin food",
+      "note": "Goblin Bread, Goblin Pie, or Goblin Chocolate",
+      "done": [],
+      "head": "Get the Goblin food Kurou-Morou named",
+      "text": "He asks for Goblin Bread, Goblin Pie, or Goblin Chocolate. Pawkrix in Lower Jeuno (H-10) sells all three: Goblin Bread for 300 gil, Goblin Pie for 650 gil, and Goblin Chocolate for 35 gil. Scamplix in Rabao (F-7) also sells Goblin Bread for 276 gil. You can also buy them on the Auction House or make them with Cooking."
+    },
+    {
+      "title": "Trade the item to the Scuff Mark",
+      "note": "Abyssea - Grauberg: F-11, K-12, or F-13. Ramblix appears.",
+      "done": [],
+      "places": [
+        [254, "scuff-mark-f11"],
+        [254, "scuff-mark-k12"],
+        [254, "scuff-mark-f13"]
+      ],
+      "head": "Trade the food to the right Scuff Mark",
+      "text": "Go to the Scuff Mark that matches Kurou-Morou's clue: \"Near Abundance of Water\" is in the northeast corner of F-11 (near Conflux #4), \"Dark and Cramped\" is at K-12, and \"A Narrow Pathway\" is in the southeast corner of F-13. Trade the requested item to the Scuff Mark to make Ramblix appear. Movement speed helps, as the spots are far from Confluxes."
+    },
+    {
+      "title": "Talk to Cornelia",
+      "note": "Abyssea - Grauberg, G-12 (near Conflux #4). Finishes the quest.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Grauberg",
-      "text": "",
-      "zone": 254
+      "zone": 254,
+      "spot": "cornelia",
+      "head": "Speak to Cornelia to finish",
+      "text": "Talk to Cornelia near Conflux #4 at G-12 to finish the quest. You receive 400 Cruor the first time (200 on repeats) and a chance at Unkai Seal: Hands, Caller's Seal: Hands, Estoqueur's Seal: Hands, or Mavi Seal: Hands. Leave the zone before repeating this quest."
     }
   ]
 }

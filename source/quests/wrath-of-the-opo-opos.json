@@ -2,32 +2,19 @@
   "name": "Wrath of the Opo-opos",
   "label": "Outlands quest",
   "order": 15040,
-  "about": "Outlands quest.",
+  "about": "Give the Opo-opos' red treasure back.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 120,
-    "bit": 160
-  },
-  "completed": {
-    "log": 184,
-    "bit": 160
-  },
+  "current": {"log": 120, "bit": 160},
+  "completed": {"log": 184, "bit": 160},
   "requires": [],
-  "finished": "Quest complete.",
+  "bring": [{"item": 790, "name": "Garnet", "until": 1}],
+  "finished": "You received the Opo-opo Necklace and the title Friend of the Opo-opos.",
   "steps": [
-    {
-      "title": "Go to Yuhtunga Jungle",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "123:202",
-      "head": "Go to Yuhtunga Jungle",
-      "text": "",
-      "zone": 123
-    }
+    {"title": "Trade a Garnet to the Cermet Headstone", "note": "Yuhtunga Jungle, L-7. You get the Opo-opo Necklace.",
+     "done": [{"completed": true}],
+     "cutscene": "123:202",
+     "zone": 123, "spot": "cermet-headstone",
+     "head": "Trade a Garnet to the Cermet Headstone",
+     "text": "This quest starts during Zilart Mission 5 (Headstone Pilgrimage), when the Opo-opos attack you in Yuhtunga Jungle and the quest enters your log. You need a Garnet: buy one at the Auction House or from an NPC shop, or find one by mining or digging. Trade exactly one Garnet and nothing else to the Cermet Headstone at L-7. Keep a free inventory slot for the necklace. If you only examine the headstone, nothing happens."}
   ]
 }

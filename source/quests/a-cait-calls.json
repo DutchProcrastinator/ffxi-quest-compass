@@ -2,32 +2,19 @@
   "name": "A Cait Calls",
   "label": "Crystal War quest",
   "order": 7080,
-  "about": "Crystal War quest.",
+  "about": "Cait Sith has something important to tell you.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 136,
-    "bit": 84
-  },
-  "completed": {
-    "log": 200,
-    "bit": 84
-  },
-  "requires": [
-    "vw-op-126-qufim-incursion"
-  ],
+  "current": {"log": 136, "bit": 84},
+  "completed": {"log": 200, "bit": 84},
+  "requires": ["vw-op-126-qufim-incursion"],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Veridical Conflux",
-      "note": "Veridical Conflux, J-9.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Veridical Conflux",
-      "text": "",
+      "title": "Click the Veridical Conflux",
+      "note": "Pashhow Marshlands [S], J-9, near the gate crystal. A cutscene ends this quest and starts the next one.",
+      "done": [{"completed": true}],
+      "head": "Click the Veridical Conflux in Pashhow Marshlands [S]",
+      "text": "You must have finished VW Op. 126: Qufim Incursion first. Go to Pashhow Marshlands [S], the Pashhow of the past. Click the Veridical Conflux near the gate crystal. The cutscene ends this quest.",
       "zone": 90,
       "spot": "veridical-conflux"
     }

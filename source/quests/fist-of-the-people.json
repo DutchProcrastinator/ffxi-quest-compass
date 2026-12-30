@@ -2,9 +2,8 @@
   "name": "Fist of the People",
   "label": "Aht Urhgan quest",
   "order": 4027,
-  "about": "Aht Urhgan quest.",
+  "about": "Help Talhaal tell the tale of a general's deeds.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 128,
     "bit": 46
@@ -14,21 +13,71 @@
     "bit": 46
   },
   "requires": [],
-  "finished": "Quest complete.",
+  "bring": [
+    {
+      "item": 2461,
+      "name": "Rusty Medal",
+      "until": 3
+    }
+  ],
+  "finished": "Quest complete. You get 500 Imperial Standing and the title Stoneserpent Shocktrooper. Zazarg can now be a Trust.",
   "steps": [
     {
-      "title": "Go to Talhaal",
-      "note": "Talhaal, H-6.",
+      "title": "Talk to Talhaal",
+      "note": "Al Zahbi, H-6. Cutscene; starts the quest.",
+      "head": "Talk to Talhaal in Al Zahbi",
+      "text": "You need the quest Ode to the Serpents to be active first. Talk to Talhaal to start this quest. The cutscenes only play when General Zazarg is in Al Zahbi. If nothing happens, check that.",
+      "zone": 48,
+      "spot": "talhaal",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "48:282"
+    },
+    {
+      "title": "Talk to Fari-Wari",
+      "note": "Aht Urhgan Whitegate, K-12 (Shararat Teahouse). Cutscene.",
+      "head": "Talk to Fari-Wari in Aht Urhgan Whitegate",
+      "text": "Fari-Wari waits in the Shararat Teahouse. Talk to Fari-Wari for a cutscene.",
+      "zone": 50,
+      "spot": "fari-wari",
+      "done": [
+        {
+          "event": "50:884"
+        }
+      ],
+      "cutscene": "50:884"
+    },
+    {
+      "title": "Get a Rusty Medal",
+      "note": "Wajaom Woodlands. Wajaom Tigers drop it; they are near E-8, F-7 and K-9.",
+      "head": "Kill Wajaom Tigers for a Rusty Medal",
+      "text": "Go to Wajaom Woodlands and kill Wajaom Tigers until one drops a Rusty Medal. Tigers appear near E-8, F-7 and K-9. The Wajaom Woodlands Survival Guide teleport is the fastest way there. You can also walk out of the G-10 exit of Aht Urhgan Whitegate.",
+      "zone": 51,
+      "done": [
+        {
+          "item": 2461
+        },
+        {
+          "event": "51:511"
+        }
+      ]
+    },
+    {
+      "title": "Trade the Rusty Medal to the Leypoint",
+      "note": "Wajaom Woodlands, G-8. Cutscene; completes the quest.",
+      "head": "Trade the Rusty Medal to the Leypoint",
+      "text": "Trade the Rusty Medal to the Leypoint in Wajaom Woodlands. A cutscene completes the quest. You get 500 Imperial Standing. Then talk to Fari-Wari in the teahouse again to learn Trust: Zazarg.",
+      "zone": 51,
+      "spot": "leypoint",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "48:282",
-      "head": "Go to Talhaal",
-      "text": "",
-      "zone": 48,
-      "spot": "talhaal"
+      "cutscene": "51:511"
     }
   ]
 }

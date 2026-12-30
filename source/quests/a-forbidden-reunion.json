@@ -2,32 +2,32 @@
   "name": "A Forbidden Reunion",
   "label": "Crystal War quest",
   "order": 7075,
-  "about": "Crystal War quest.",
+  "about": "Lilisette needs your help in the Walk of Echoes.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 136,
-    "bit": 75
-  },
-  "completed": {
-    "log": 200,
-    "bit": 75
-  },
+  "current": {"log": 136, "bit": 75},
+  "completed": {"log": 200, "bit": 75},
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "Quest complete. You can now summon Atomos and you received Cipher: Lilisette and the title Heir of Eternity.",
   "steps": [
-    {
-      "title": "Go to Veridical Conflux",
-      "note": "Veridical Conflux, J-9.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Veridical Conflux",
-      "text": "",
-      "zone": 90,
-      "spot": "veridical-conflux"
-    }
+    {"title": "Enter Walk of Echoes", "note": "Veridical Conflux: Grauberg [S] F-5, or Pashhow Marshlands [S] J-9. Cutscene.",
+     "done": [{"active": true}],
+     "places": [[89, "conflux"], [90, "veridical-conflux"]],
+     "head": "Enter the Walk of Echoes through a Veridical Conflux",
+     "text": "Before you start, you need to have finished Champion of the Dawn and to have unlocked Trusts in San d'Oria, Bastok or Windurst. Use the Veridical Conflux at F-5 in Grauberg [S]. The one at J-9 in Pashhow Marshlands [S] works too, if you opened it with the Voidwatch quests. If you stayed in the Walk of Echoes after Champion of the Dawn, leave through the Veridical Conflux and enter again to get the cutscene."},
+    {"title": "Examine the Ornate Door", "note": "Walk of Echoes. Cutscene, then you get the Butterfly-shaped key.",
+     "done": [{"key_item": 2596}],
+     "zone": 182,
+     "head": "Examine the Ornate Door",
+     "text": "You get the Butterfly-shaped key, a key item. If you examine the door a second time, you may see the cutscene of The Dawn Also Rises instead."},
+    {"title": "Defeat Gloomscale and Gloomtalon", "note": "Walk of Echoes, Ornate Door. Battlefield, with Lilisette.",
+     "done": [],
+     "zone": 182,
+     "head": "Examine the Ornate Door and win the battle",
+     "text": "Examine the Ornate Door again to enter the battle. If you get a message that you can't enter now, leave the zone and come back. Only party members who have this quest active, or have finished it, can enter. You fight a Zilant, Gloomscale, and a Gallu, Gloomtalon, together with Lilisette. Trusts are allowed. If Lilisette is defeated, you lose. You can buff and heal her. Both enemies use Doom, so Holy Water or Hallowed Water helps. Gloomscale gets a Bio aura once Gloomtalon is down."},
+    {"title": "Watch the cutscene after the battle", "note": "You get your rewards after the cutscene.",
+     "done": [{"completed": true}],
+     "zone": 182,
+     "head": "Watch the cutscene to finish the quest",
+     "text": "The cutscene starts after the battle and gives your rewards. If you are on Somber Dreams, its cutscene may come first. Then leave the Walk of Echoes through the Veridical Conflux and enter again to finish this quest."}
   ]
 }

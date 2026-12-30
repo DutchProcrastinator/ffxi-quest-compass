@@ -2,35 +2,55 @@
   "name": "Promotion: Second Lieutenant",
   "label": "Aht Urhgan quest",
   "order": 4048,
-  "about": "Aht Urhgan quest.",
+  "about": "Pass three trials at the Salaheem officer academy to become a Second Lieutenant.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 128,
-    "bit": 97
-  },
-  "completed": {
-    "log": 192,
-    "bit": 97
-  },
-  "requires": [
-    "promotion-chief-sergeant"
+  "current": {"log": 128, "bit": 97},
+  "completed": {"log": 192, "bit": 97},
+  "requires": ["promotion-chief-sergeant"],
+  "bring": [
+    {"item": 2187, "name": "Imperial Gold Piece", "until": 1},
+    {"item": 2186, "name": "Imperial Mythril Piece", "until": 6}
   ],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Salaheem's Sentinels",
-      "note": "Salaheem's Sentinels, I-10.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "50:5078",
-      "head": "Go to Salaheem's Sentinels",
-      "text": "",
-      "zone": 50,
-      "spot": "salaheems-sentinels"
-    }
+    {"title": "Enter Naja's office", "note": "Salaheem's Sentinels, I-10. A cutscene starts the quest.",
+     "done": [{"active": true}, {"event": "50:5071"}],
+     "cutscene": "50:5071",
+     "zone": 50, "spot": "salaheems-sentinels",
+     "head": "Go into Naja's office",
+     "text": "You need to have finished Promotion: Chief Sergeant, with 25 points of Assaults done as Chief Sergeant. Walk into Naja's office in Salaheem's Sentinels, or talk to Abquhbah, to start the quest. You also need 3 Imperial Gold Pieces and 6 Imperial Mythril Pieces for the rest of the quest."},
+    {"title": "Trade 3 Imperial Gold Pieces to Abquhbah", "note": "Salaheem's Sentinels, I-10. You get the Officer Academy manual.",
+     "done": [{"key_item": 896}, {"event": "50:5073"}],
+     "cutscene": "50:5073",
+     "zone": 50, "spot": "abquhbah",
+     "head": "Trade 3 Imperial Gold Pieces to Abquhbah",
+     "text": "Trade exactly 3 Imperial Gold Pieces and nothing else. Abquhbah gives you the Officer Academy manual, a key item."},
+    {"title": "Trial 1: Memory", "note": "Abquhbah, I-10. Trade 2 Imperial Mythril Pieces, then answer questions.",
+     "done": [],
+     "zone": 50, "spot": "abquhbah",
+     "head": "Pay 2 Imperial Mythril Pieces and take the memory trial",
+     "text": "Trade exactly 2 Imperial Mythril Pieces to Abquhbah. You see three short scenes with critters and then answer questions about them: what kind and how many, and twice how many face left, right, up or down. All answers must be right. If you fail, you pay 2 Imperial Mythril Pieces again to retry."},
+    {"title": "Pay for trial 2", "note": "Abquhbah, I-10. Trade 2 Imperial Mythril Pieces.",
+     "done": [{"event": "50:5076"}],
+     "cutscene": "50:5076",
+     "zone": 50, "spot": "abquhbah",
+     "head": "Trade 2 Imperial Mythril Pieces to Abquhbah",
+     "text": "Trade exactly 2 Imperial Mythril Pieces and nothing else. Abquhbah then asks you for a proof of competence: a piece of Aht Urhgan beastmen equipment."},
+    {"title": "Get a piece of beastmen equipment", "note": "From Aht Urhgan beastmen. Any one of the pieces listed.",
+     "done": [{"item": 17716}, {"item": 2227}, {"item": 16121}, {"item": 18409}, {"item": 16166}, {"item": 16167}, {"item": 2160}, {"item": 2161}, {"item": 2167}, {"item": 18688}, {"item": 2165}, {"event": "50:5077"}],
+     "head": "Get one piece of beastmen equipment",
+     "text": "Bring one of: Qutrub Gorget, Lamian Kaman -1, Lamian Armlet, Troll Vambrace, Troll Pauldron, Tariqah -1, Januwiyah -1, Jadagna -1, Mamool Ja Helmet, Mamool Ja Collar or Macuahuitl -1. Upgraded versions, such as Lamian Kaman +1, do not work. Gear of the western beastmen (Yagudo, Orcs, Goblins) does not work either."},
+    {"title": "Trade the equipment to Abquhbah", "note": "Abquhbah, I-10.",
+     "done": [{"event": "50:5077"}],
+     "cutscene": "50:5077",
+     "zone": 50, "spot": "abquhbah",
+     "head": "Trade the equipment to Abquhbah",
+     "text": "Trade exactly one of the pieces and nothing else. Trial 2 is then done."},
+    {"title": "Trial 3: Trivia", "note": "Abquhbah, I-10. Trade 2 Imperial Mythril Pieces, then answer 8 questions. You get the SL Wildcat badge.",
+     "done": [{"completed": true}],
+     "cutscene": "50:5078",
+     "zone": 50, "spot": "abquhbah",
+     "head": "Pay 2 Imperial Mythril Pieces and take the trivia trial",
+     "text": "Trade exactly 2 Imperial Mythril Pieces to Abquhbah. He asks 8 trivia questions, and you need at least 7 right. If you fail, you pay 2 Imperial Mythril Pieces again to retry. Passing ends the quest."}
   ]
 }

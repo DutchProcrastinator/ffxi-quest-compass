@@ -2,9 +2,8 @@
   "name": "Divine Interference",
   "label": "Aht Urhgan quest",
   "order": 4020,
-  "about": "Aht Urhgan quest.",
+  "about": "Help Naja Salaheem send an unwanted visitor away.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 128,
     "bit": 75
@@ -16,21 +15,135 @@
   "requires": [
     "waking-the-colossus"
   ],
-  "finished": "Quest complete.",
+  "bring": [
+    {
+      "item": 2860,
+      "name": "Slab of Plumbago",
+      "until": 4
+    }
+  ],
+  "finished": "You received an Imperial Gold Piece and a reward of your choice: Pact with Alexander, Colossus's Torque, Colossus's Mantle, Colossus's Earring or 10,000 gil. You can repeat the quest after the next Japanese midnight.",
   "steps": [
     {
-      "title": "Go to Naja Salaheem",
-      "note": "Naja Salaheem, I-10.",
+      "title": "Walk up to Naja Salaheem",
+      "note": "Aht Urhgan Whitegate, I-10. Cutscene.",
+      "done": [
+        {
+          "event": "50:930"
+        }
+      ],
+      "cutscene": "50:930",
+      "zone": 50,
+      "spot": "naja-salaheem",
+      "head": "Go to Naja Salaheem",
+      "text": "You need Waking the Colossus finished first, and the Eternal Mercenary mission of Treasures of Aht Urhgan must be your current mission. Walk up to Naja Salaheem at I-10 for a cutscene. If nothing happens, change zones and try again. On a repeat, skip this step."
+    },
+    {
+      "title": "Examine the Imperial Whitegate",
+      "note": "Aht Urhgan Whitegate, L-9. Accept to start the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "50:931",
+      "zone": 50,
+      "spot": "imperial-whitegate",
+      "head": "Examine the Imperial Whitegate",
+      "text": "The gate is at L-9. Examine it and say yes to start the quest. You can only do this after the cutscene with Naja Salaheem."
+    },
+    {
+      "title": "Examine the Acid-eaten Door",
+      "note": "Mount Zhayolm, I-9. Short cutscene.",
+      "done": [
+        {
+          "event": "61:157"
+        }
+      ],
+      "cutscene": "61:157",
+      "zone": 61,
+      "spot": "acid-eaten-door",
+      "head": "Examine the Acid-eaten Door",
+      "text": "The door is at I-9. Examine it once for a short cutscene. It tells you what to bring next."
+    },
+    {
+      "title": "Get 3 Slabs of Plumbago",
+      "note": "Auction House (Smithing), or Mount Zhayolm.",
+      "done": [
+        {
+          "item": 2860
+        },
+        {
+          "event": "61:158"
+        },
+        {
+          "key_item": 1246
+        }
+      ],
+      "head": "Get 3 Slabs of Plumbago",
+      "text": "You need three. Buy them at the Auction House, or go without it: trolls in Mount Zhayolm drop them, and you can also mine them there. Keep them in your main inventory so you can trade them."
+    },
+    {
+      "title": "Trade the plumbago to the door",
+      "note": "Mount Zhayolm, I-9. You get the lightning cell.",
+      "done": [
+        {
+          "event": "61:158"
+        },
+        {
+          "key_item": 1246
+        }
+      ],
+      "cutscene": "61:158",
+      "zone": 61,
+      "spot": "acid-eaten-door",
+      "head": "Trade 3 Slabs of Plumbago to the Acid-eaten Door",
+      "text": "Trade exactly three Slabs of Plumbago and nothing else. You get the lightning cell, a key item. This only works after you examined the door."
+    },
+    {
+      "title": "Examine the Blank Lamp",
+      "note": "Alzadaal Undersea Ruins, J-8. Cutscene.",
+      "done": [
+        {
+          "event": "72:308"
+        }
+      ],
+      "cutscene": "72:308",
+      "zone": 72,
+      "spot": "blank-lamp",
+      "head": "Examine the Blank Lamp",
+      "text": "Take the lightning cell to Alzadaal Undersea Ruins and examine the lamp near the Runic Seal. The wiki calls it the Blank Target and puts it in the Nyzul Isle Staging Point at J-8 and J-9; the server has it in Alzadaal."
+    },
+    {
+      "title": "Beat Alexander",
+      "note": "Alzadaal Undersea Ruins, I-8. Battle, then a cutscene when you come back.",
+      "done": [
+        {
+          "event": "72:309"
+        },
+        {
+          "key_item": 1248
+        }
+      ],
+      "cutscene": "72:309",
+      "zone": 72,
+      "spot": "runic-seal",
+      "head": "Examine the Runic Seal and beat Alexander",
+      "text": "The Runic Seal starts the battle against Alexander. He can call up to three Alexander Images, and Trust magic is not allowed. At low HP he uses Divine Judgment, which hurts everyone near him. After a win, a cutscene plays when you zone into Alzadaal again, and you get the Whisper of Radiance. After a loss, go back in and try again."
+    },
+    {
+      "title": "Choose your reward from Naja Salaheem",
+      "note": "Aht Urhgan Whitegate, I-10. Needs the Whisper of Radiance.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "50:932",
-      "head": "Go to Naja Salaheem",
-      "text": "",
       "zone": 50,
-      "spot": "naja-salaheem"
+      "spot": "naja-salaheem",
+      "head": "Talk to Naja Salaheem to choose your reward",
+      "text": "Talk to Naja Salaheem with the Whisper of Radiance. You get an Imperial Gold Piece and pick one: Pact with Alexander, Colossus's Torque, Colossus's Mantle, Colossus's Earring or 10,000 gil. Keep a free inventory slot."
     }
   ]
 }

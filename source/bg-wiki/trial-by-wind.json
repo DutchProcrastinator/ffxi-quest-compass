@@ -1,8 +1,11 @@
 {
  "page": "Trial by Wind",
- "taken": "2026-12-28",
- "changed": "left out: pictures",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "Warning: Trust Magic CANNOT be used in this BCNM.\n• Speak with Agado-Pugado to obtain quest. If you are positive that you have the required fame but he is not allowing you to undertake this quest, continue speaking with him until his text changes. Once you have received the Tuning fork of wind, you can now safely undertake the quest.\n• Travel to Cape Teriggan (F-5) to enter the Cloister of Gales.\n • Preferably, home point to Cape Teriggan #1. If you don't have it yet, make sure to grab it on the way.\n• Defeat Garuda Prime and you will receive a Whisper of gales.\n• Return to Agado-Pugado with the whisper and she will provide several reward options including the ability to summon Garuda (Avatar).\nNotes\n• Up to 6 party members can enter the arena.\n• Each party member must have their own Tuning fork of wind.\n• Time limit is 30 minutes.\n• You can only select one of the rewards Agado-Pugado offers at any time.\n• You may repeat this quest once per Earth day.\n• You can save yourself a lot of time traveling to the Cloister by using the Mini Fork of Wind given by the quest Trial-Size Trial by Wind. You must be on Summoner as your main job, and obtain the Mini Tuning Fork from Rahi Fohlatti, trade the fork back to Rahi Fohlatti, but enter the Protocrystal normally. So long as you do not clear the level 20 version of the BC, you may warp to the Cloister as many times as you wish.\n• You may also choose to retain the whisper in order to complete the requirements for this quest: The Moonlit Path."
+  "Warning: Trust Magic CANNOT be used in this BCNM.\n• Speak with Agado-Pugado to obtain quest. If you are positive that you have the required fame but he is not allowing you to undertake this quest, continue speaking with him until his text changes. Once you have received the Tuning fork of wind, you can now safely undertake the quest.",
+  "• Travel to Cape Teriggan (F-5) to enter the Cloister of Gales.\n • Preferably, home point to Cape Teriggan #1. If you don't have it yet, make sure to grab it on the way.",
+  "• Defeat Garuda Prime and you will receive a Whisper of gales.",
+  "• Return to Agado-Pugado with the whisper and she will provide several reward options including the ability to summon Garuda (Avatar)."
  ]
 }

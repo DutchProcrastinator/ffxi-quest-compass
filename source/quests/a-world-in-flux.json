@@ -2,32 +2,37 @@
   "name": "A World in Flux",
   "label": "Crystal War quest",
   "order": 7085,
-  "about": "Crystal War quest.",
+  "about": "Win Voidwatch battles in three Shadowreign zones, then report back.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 136,
-    "bit": 89
-  },
-  "completed": {
-    "log": 200,
-    "bit": 89
-  },
-  "requires": [
-    "no-rest-for-the-weary"
-  ],
+  "current": {"log": 136, "bit": 89},
+  "completed": {"log": 200, "bit": 89},
+  "requires": ["no-rest-for-the-weary"],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
-    }
+    {"title": "Win the Voidwatch battle in Vunkerl Inlet [S]", "note": "Planar Rift at F-5, G-8 or G-13. You fight Gaunab.",
+     "done": [], "any_order": true,
+     "places": [[83, "planar-rift-f5"], [83, "planar-rift-g8"], [83, "planar-rift-g13"]],
+     "head": "Win the Voidwatch battle in Vunkerl Inlet [S]",
+     "text": "You need to have finished No Rest for the Weary first; this quest starts by itself after it. Any one of the three Planar Rifts will do. Beat the tier VI Voidwatch fight against Gaunab. The Survival Guide and the Atmacite Refiner teleport both put you near the F-5 rift, at E-7. The Campaign teleport puts you at H-10, between the G-8 and G-13 rifts."},
+    {"title": "Win the Voidwatch battle in Grauberg [S]", "note": "Planar Rift at D-14, G-7 or G-11. You fight Ocythoe.",
+     "done": [], "any_order": true,
+     "places": [[89, "planar-rift-d14"], [89, "planar-rift-g7"], [89, "planar-rift-g11"]],
+     "head": "Win the Voidwatch battle in Grauberg [S]",
+     "text": "Use any one of the three Planar Rifts and beat the tier VI Voidwatch fight against Ocythoe. The G-7 rift is close to where the Campaign teleport to Grauberg [S] puts you."},
+    {"title": "Win the Voidwatch battle in Fort Karugo-Narugo [S]", "note": "Planar Rift at D-12, I-11 or K-8. You fight Kalasutrax.",
+     "done": [], "any_order": true,
+     "places": [[96, "planar-rift-d12"], [96, "planar-rift-i11"], [96, "planar-rift-k8"]],
+     "head": "Win the Voidwatch battle in Fort Karugo-Narugo [S]",
+     "text": "Use any one of the three Planar Rifts and beat the tier VI Voidwatch fight against Kalasutrax. The I-11 rift is a short way south of where the Campaign teleport puts you. For D-12, take the Survival Guide to West Sarutabaruta [S] and zone into Fort Karugo-Narugo [S]."},
+    {"title": "Get a Voidwatch alarum", "note": "Voidwatch Officer in Bastok Markets [S], G-5. You get the Voidwatch alarum, a key item.",
+     "done": [{"key_item": 2048}],
+     "zone": 87, "spot": "voidwatch-officer",
+     "head": "Talk to a Voidwatch Officer",
+     "text": "Any Voidwatch Officer of the Shadowreign era will give you the Voidwatch alarum. The one in Bastok Markets [S] is at G-5. Do the three battles first."},
+    {"title": "Examine the Bulwark Gate", "note": "Sauromugue Champaign [S], E-6. Cutscene, then you get 30,000 gil.",
+     "done": [{"completed": true}],
+     "zone": 98, "spot": "bulwark-gate",
+     "head": "Return to the Bulwark Gate",
+     "text": "Examine the Bulwark Gate in Sauromugue Champaign [S] for the cutscene that ends this quest. You receive 30,000 gil, and the next quest, Between a Rock and Rift, starts."}
   ]
 }

@@ -2,32 +2,32 @@
   "name": "Finding Faults",
   "label": "Aht Urhgan quest",
   "order": 4026,
-  "about": "Aht Urhgan quest.",
+  "about": "Study what makes a dangerous beastman afraid.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 128,
-    "bit": 8
-  },
-  "completed": {
-    "log": 192,
-    "bit": 8
-  },
+  "current": {"log": 128, "bit": 8},
+  "completed": {"log": 192, "bit": 8},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Hishahma",
-      "note": "Hishahma, K-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Hishahma",
-      "text": "",
-      "zone": 50,
-      "spot": "hishahma"
-    }
+    {"title": "Talk to Hishahma", "note": "Aht Urhgan Whitegate, K-8. Starts the quest.",
+     "done": [{"active": true}],
+     "zone": 50, "spot": "hishahma",
+     "head": "Talk to Hishahma", "text": "Hishahma is at K-8 in Aht Urhgan Whitegate. Talking to them starts the quest. No other quest or item is needed first, according to the wiki. You can repeat this quest later."},
+    {"title": "Test a beastman's fear", "note": "Caedarva Mire I-7, Mount Zhayolm L-6 or Wajaom Woodlands E-13. Pick one beastman.",
+     "done": [],
+     "places": [[79, "peculiar-plant"], [61, "peculiar-seed"], [51, "peculiar-bud"]],
+     "head": "Find out what scares one kind of beastman", "text": "Pick one: lamia in Caedarva Mire, trolls on Mount Zhayolm, or Mamool Ja in Wajaom Woodlands. Examine the Peculiar Plant (sound), Peculiar Seed (smell) or Peculiar Bud (smell) there. Then test the effect on a nearby monster: hit the lamia, run from the troll, or lead the Mamool Ja off the ledge. At the bud, make sure the message says a liquid drips and makes your eyes blink. Three more fears are the same for all of them: one weaponskill, a weaponskill from a certain angle, and one element. Two of the five are right, and they change over time."},
+    {"title": "Defeat the monster", "note": "Same zone: touch the ??? to call a notorious monster.",
+     "done": [],
+     "places": [[79, "peculiar-plant"], [61, "peculiar-seed"], [51, "peculiar-bud"]],
+     "head": "Touch the ??? and defeat the monster", "text": "Touching the ??? calls a notorious monster of that kind. Sometimes it is scared. Use this fight to test what you think scares it, then defeat it."},
+    {"title": "Report your theory to Hishahma", "note": "Aht Urhgan Whitegate, K-8",
+     "done": [],
+     "zone": 50, "spot": "hishahma",
+     "head": "Tell Hishahma your theory", "text": "After the fight, go back to Hishahma and say what you think scares the monster. Each kind has two special fears you can test easily, so at least one of your guesses is right."},
+    {"title": "Hear the result", "note": "Aht Urhgan Whitegate, K-8. 200 Imperial Standing, or a ??? Box.",
+     "done": [{"completed": true}],
+     "zone": 50, "spot": "hishahma",
+     "head": "Talk to Hishahma again for the result", "text": "Change zones, wait about one minute, then talk to Hishahma again. One right guess gives 200 Imperial Standing. Two right guesses give a ??? Box too. Keep a free inventory slot."}
   ]
 }

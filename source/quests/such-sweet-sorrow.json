@@ -2,33 +2,27 @@
   "name": "Such Sweet Sorrow",
   "label": "Aht Urhgan quest",
   "order": 4057,
-  "about": "Aht Urhgan quest.",
+  "about": "Dabhuh asks you to bring him something from the sea.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 128,
-    "bit": 13
-  },
-  "completed": {
-    "log": 192,
-    "bit": 13
-  },
+  "current": {"log": 128, "bit": 13},
+  "completed": {"log": 192, "bit": 13},
   "requires": [],
-  "finished": "Quest complete.",
+  "bring": [{"item": 2146, "name": "Merrow Scale", "until": 2}],
+  "finished": "Quest complete. You received Merrow No.17's Locket.",
   "steps": [
-    {
-      "title": "Go to Dabhuh",
-      "note": "Dabhuh, K-11.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "50:583",
-      "head": "Go to Dabhuh",
-      "text": "",
-      "zone": 50,
-      "spot": "dabhuh"
-    }
+    {"title": "Talk to Dabhuh", "note": "Aht Urhgan Whitegate, K-11, near The Pit. Cutscenes, then the quest starts.",
+     "done": [{"active": true}],
+     "cutscene": "50:582",
+     "zone": 50, "spot": "dabhuh",
+     "head": "Talk to Dabhuh", "text": "Dabhuh stands at K-11, near The Pit. Talking to him starts a cutscene that takes you to Caedarva Mire and back to Whitegate, and then the quest begins. You need Aht Urhgan fame. If the quest is not in your log afterwards, talk to him again."},
+    {"title": "Get a Merrow Scale", "note": "Merrow dancers in Arrapago Reef, or the Auction House (Bonecraft)",
+     "done": [{"item": 2146}, {"event": "50:583"}],
+     "zone": 54,
+     "head": "Get a Merrow Scale", "text": "You need one Merrow Scale. Without the Auction House: the Merrow dancers (level 73 to 75) in Arrapago Reef drop it, and so do the Nix dancers (level 81 to 83), at an unknown rate. Keep it in your main inventory, because you can't trade from a satchel or a sack."},
+    {"title": "Trade the scale to Dabhuh", "note": "Aht Urhgan Whitegate, K-11. You get Merrow No.17's Locket.",
+     "done": [{"completed": true}],
+     "cutscene": "50:583",
+     "zone": 50, "spot": "dabhuh",
+     "head": "Trade the Merrow Scale to Dabhuh", "text": "Trade exactly one Merrow Scale and nothing else to Dabhuh. Keep a free inventory slot: you get Merrow No.17's Locket."}
   ]
 }

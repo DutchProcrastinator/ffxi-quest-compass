@@ -2,31 +2,32 @@
   "name": "Guardian of the Void",
   "label": "Crystal War quest",
   "order": 7076,
-  "about": "Crystal War quest.",
+  "about": "Cait Sith and Kupofried ask you to guard Vana'diel from the Voidwalkers.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 136,
-    "bit": 80
-  },
-  "completed": {
-    "log": 200,
-    "bit": 80
-  },
+  "current": {"log": 136, "bit": 80},
+  "completed": {"log": 200, "bit": 80},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Pashhow Marshlands (S)",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Pashhow Marshlands (S)",
-      "text": "",
-      "zone": 90
-    }
+    {"title": "Finish the Voidwatch climb", "note": "Voidwatch Officer, Bastok Markets [S], G-5. Not checked in the game; the wiki gives no test.",
+     "done": [],
+     "zone": 87, "spot": "voidwatch-officer",
+     "head": "Finish the Voidwatch climb of your nation",
+     "text": "You need these first. Be on or past the Cait Sith mission of Wings of the Goddess: it needs one full line of four national quests, then a touch on a Cavernous Maw in the past. Enter Walk of Echoes once through the Veridical Conflux in Xarcabard [S]. Take the first abyssite of your nation from the Voidwatch Officer (here in Bastok Markets [S], or in Bastok Markets). For Bastok it is the Indigo stratum abyssite. Beat the monsters of all four tiers and have it upgraded at an Atmacite Refiner after each tier, up to the Boss NM Celaeno in Dangruf Wadi. That gives you the title Celaeno Silencer."},
+    {"title": "Touch the Veridical Conflux in Xarcabard [S]", "note": "Near the Home Point, H-9. Cutscene, then you get Kupofried's medallion.",
+     "done": [{"key_item": 1599}],
+     "zone": 137, "spot": "veridical-conflux",
+     "head": "Touch the Veridical Conflux",
+     "text": "It stands near the Home Point at H-9. You get Kupofried's medallion, a key item. Do not skip this: you will have to come back for it. To get here, go from Batallia Downs [S] to Beaucedine Glacier [S] and then to Xarcabard [S]."},
+    {"title": "Touch the Veridical Conflux in Pashhow Marshlands [S]", "note": "Near the gate crystal, J-9. Cutscene.",
+     "done": [{"key_item": 2048}],
+     "zone": 90, "spot": "veridical-conflux",
+     "head": "Touch the Veridical Conflux",
+     "text": "It is near the gate crystal at J-9. A cutscene starts. The Survival Guide and the Recall-Pashh spell are both close. If nothing happens, check that you hold Kupofried's medallion."},
+    {"title": "Talk to the Voidwatch Officer", "note": "Bastok Markets [S], G-5. You get the Voidwatch alarum.",
+     "done": [{"completed": true}],
+     "zone": 87, "spot": "voidwatch-officer",
+     "head": "Talk to the Voidwatch Officer",
+     "text": "Go to the Voidwatch Officer of one of the three home nations (Bastok Markets or Bastok Markets [S] for you). It does not work with the officers in Jeuno or other cities. You receive the Voidwatch alarum, a key item. That finishes the quest and opens Drafted by the Duchy."}
   ]
 }

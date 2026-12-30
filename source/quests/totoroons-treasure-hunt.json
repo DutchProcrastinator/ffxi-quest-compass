@@ -2,32 +2,23 @@
   "name": "Totoroon's Treasure Hunt",
   "label": "Aht Urhgan quest",
   "order": 4066,
-  "about": "Aht Urhgan quest.",
+  "about": "Help a Nashmau merchant find a hidden box.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 128,
-    "bit": 18
-  },
-  "completed": {
-    "log": 192,
-    "bit": 18
-  },
+  "current": {"log": 128, "bit": 18},
+  "completed": {"log": 192, "bit": 18},
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "Quest complete. The ??? Box can be identified by Memeroon, behind the Survival Guide in Nashmau.",
   "steps": [
-    {
-      "title": "Go to Totoroon",
-      "note": "Totoroon, G-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Totoroon",
-      "text": "",
-      "zone": 53,
-      "spot": "totoroon"
-    }
+    {"title": "Trade a sweet to Totoroon", "note": "Nashmau, G-8. He tells you which zone has the treasure.",
+     "done": [{"active": true}],
+     "zone": 53, "spot": "totoroon",
+     "head": "Trade a sweet to Totoroon", "text": "Talk to Totoroon first, then trade one Date, Pamamas or Kazham Pineapple. Wild Pamamas do not work. The sweet decides the treasure zone. Date or Pamamas: Bhaflau Thickets or Wajaom Woodlands. Kazham Pineapple: Caedarva Mire or Mount Zhayolm."},
+    {"title": "Find the ??? Box", "note": "Bhaflau Thickets, Wajaom Woodlands, Caedarva Mire or Mount Zhayolm, by gathering",
+     "done": [{"item": 2286}],
+     "head": "Gather in the treasure zone until you find the ??? Box", "text": "Use a Sickle in Bhaflau Thickets or Wajaom Woodlands, a Hatchet in Caedarva Mire, or a Pickaxe in Mount Zhayolm. Bring several, because tools break. A monster may appear while you gather. You do not have to kill it, but if you do, the box is gone from later tries. You can get only one box. On a first completion you may get only a message that you have a feeling you might find something. Then go back to Totoroon."},
+    {"title": "Return to Totoroon", "note": "Nashmau, G-8",
+     "done": [{"completed": true}],
+     "zone": 53, "spot": "totoroon",
+     "head": "Report to Totoroon", "text": "Talk to Totoroon with the ??? Box, or after the message about a feeling, to finish. If you have done this quest before, there is no cutscene."}
   ]
 }

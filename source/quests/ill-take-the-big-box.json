@@ -2,35 +2,53 @@
   "name": "I'll Take the Big Box",
   "label": "Outlands quest",
   "order": 15034,
-  "about": "Outlands quest.",
+  "about": "Help Norg find the real trick box.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 120,
-    "bit": 144
-  },
-  "completed": {
-    "log": 184,
-    "bit": 144
-  },
-  "requires": [
-    "20-in-pirate-years"
-  ],
+  "current": {"log": 120, "bit": 144},
+  "completed": {"log": 184, "bit": 144},
+  "requires": ["20-in-pirate-years"],
+  "bring": [{"item": 17098, "name": "Oak Pole", "until": 4}],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Ryoma",
-      "note": "Ryoma, H-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "252:135",
-      "head": "Go to Ryoma",
-      "text": "",
-      "zone": 252,
-      "spot": "ryoma"
-    }
+    {"title": "Talk to Ryoma", "note": "Ryoma, H-8, Norg. He starts the quest.",
+     "done": [{"active": true}, {"event": "252:135"}], "cutscene": "252:135",
+     "head": "Talk to Ryoma in Norg",
+     "text": "You need to have finished 20 in Pirate Years first, and your main job must be Ninja at level 50 or higher. Later you must give Leodarion an Oak Pole, so look at the Oak Pole step of this guide first. If you only just finished the last quest, zone out of Norg and come back in, or Ryoma will not start this one.",
+     "zone": 252, "spot": "ryoma"},
+    {"title": "Talk to Ensetsu", "note": "Ensetsu, I-5, Port Bastok. He sends you to Leodarion.",
+     "done": [{"event": "236:264"}], "cutscene": "236:264",
+     "head": "Talk to Ensetsu in Port Bastok",
+     "text": "Ensetsu tells you to go and see Leodarion in Rabao.",
+     "zone": 236, "spot": "ensetsu"},
+    {"title": "Talk to Leodarion", "note": "Leodarion, F-8, Rabao, west of the lake near the windmill. He asks for an Oak Pole.",
+     "done": [{"event": "247:90"}], "cutscene": "247:90",
+     "head": "Talk to Leodarion in Rabao",
+     "text": "Find Leodarion near the windmill, on the lake's west shore. He asks you to bring him an Oak Pole.",
+     "zone": 247, "spot": "leodarion"},
+    {"title": "Get an Oak Pole", "note": "Buy it with Sparks from a Records of Eminence NPC.",
+     "done": [{"item": 17098}, {"event": "247:92"}],
+     "head": "Get an Oak Pole",
+     "text": "You can buy an Oak Pole with Sparks of Eminence from a Records of Eminence NPC. In Bastok Markets that is Isakoth at E-11. It costs 156 Sparks and is on page 2, under Equ. Lv. 40 - 50. Other Records of Eminence NPCs sell it too: in Southern San d'Oria, Windurst Woods and Western Adoulin."},
+    {"title": "Trade the Oak Pole to Leodarion", "note": "Leodarion, F-8, Rabao.",
+     "done": [{"event": "247:92"}], "cutscene": "247:92",
+     "head": "Trade the Oak Pole to Leodarion",
+     "text": "Trade one Oak Pole to Leodarion in Rabao. He needs until the next Vana'diel day to finish the trap.",
+     "zone": 247, "spot": "leodarion"},
+    {"title": "Get the Seance Staff", "note": "Leodarion, F-8, Rabao. You get the key item Seance staff.",
+     "done": [{"event": "247:94"}, {"key_item": 465}], "cutscene": "247:94",
+     "wait": {"day": "game"},
+     "head": "Talk to Leodarion again",
+     "text": "Talk to Leodarion on the next Vana'diel day. He gives you the key item Seance staff and tells you to go to Mhaura. If he says the trap is not ready, come back on a later day.",
+     "zone": 247, "spot": "leodarion"},
+    {"title": "Defeat Enagakure on the ferry", "note": "Take the Mhaura to Selbina ferry at night. Enagakure is on the main deck.",
+     "done": [],
+     "head": "Defeat Enagakure on the ferry to Selbina",
+     "text": "Go to Mhaura and take the ferry to Selbina at night. The ferry that leaves at 0:00 already has Enagakure on deck until 4:00. On the one that leaves at 16:00, it appears at 20:00. Unload any FastCS add-on first, or you are sent straight to Selbina when you zone into the ferry at night. Defeat Enagakure, and keep one inventory slot free.",
+     "zone": 249, "spot": "tonasav"},
+    {"title": "Arrive in Selbina", "note": "Stay on the ferry until it docks. A cutscene gives you the Ninja Hakama.",
+     "done": [{"completed": true}], "cutscene": "248:1101",
+     "head": "Wait for the ferry to dock in Selbina",
+     "text": "Stay on the ferry until it docks in Selbina. A cutscene plays and you receive the Ninja Hakama. You need one free inventory slot.",
+     "zone": 248}
   ]
 }

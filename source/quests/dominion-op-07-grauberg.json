@@ -2,9 +2,8 @@
   "name": "Dominion Op 07 (Grauberg)",
   "label": "Abyssea quest",
   "order": 5173,
-  "about": "Abyssea quest.",
+  "about": "Defeat five Sensenmann in Abyssea - Grauberg for the Resistance.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 121
@@ -17,16 +16,41 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Grauberg",
-      "note": "BG Wiki says what to do.",
+      "title": "Accept the op",
+      "note": "Dominion Sergeant, F-10. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to the Dominion Sergeant near Conflux #7",
+      "text": "Talk to the Dominion Sergeant at F-10 near Veridical Conflux #7 in Abyssea - Grauberg and accept Dominion Op 07. You need at least fame level 1 in Abyssea - Grauberg. This quest is repeatable.",
+      "zone": 254,
+      "spot": "dsgt-tosuka"
+    },
+    {
+      "title": "Defeat 5 Sensenmann",
+      "note": "Abyssea - Grauberg, D-8.",
+      "done": [],
+      "head": "Defeat 5 Sensenmann around D-8",
+      "text": "Head to D-8 in Abyssea - Grauberg and defeat 5 Sensenmann. They are level 85 to 100 undead skeletons that detect by sound and low HP.",
+      "zone": 254
+    },
+    {
+      "title": "Report to a Dominion Sergeant",
+      "note": "Dominion Sergeant, F-10, G-12, or L-6. Finishes the quest.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Grauberg",
-      "text": "",
-      "zone": 254
+      "head": "Report to any Dominion Sergeant",
+      "text": "Report back to any Dominion Sergeant in Abyssea - Grauberg (at F-10 near Conflux #7, G-12, or L-6) to complete the quest. You receive experience points, Cruor, and Dominion Notes, with a chance at a random Empyrean Armor +1 Body or Hands seal.",
+      "places": [
+        [254, "dsgt-tosuka"],
+        [254, "dsgt-cornelia"],
+        [254, "dsgt-wolfgang"]
+      ]
     }
   ]
 }

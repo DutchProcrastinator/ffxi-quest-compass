@@ -2,9 +2,9 @@
   "name": "An Empty Vessel",
   "label": "Aht Urhgan quest",
   "order": 4010,
-  "about": "Aht Urhgan quest.",
+  "about": "Waoud wants a rare treasure from the Middle Lands.",
   "checked": false,
-  "stub": true,
+  "requires": [],
   "current": {
     "log": 128,
     "bit": 5
@@ -13,21 +13,97 @@
     "log": 192,
     "bit": 5
   },
-  "requires": [],
-  "finished": "Quest complete.",
+  "bring": [
+    {
+      "item": 576,
+      "name": "Siren's Tear",
+      "until": 4
+    },
+    {
+      "item": 503,
+      "name": "Pinch of Valkurm Sunsand",
+      "until": 4
+    },
+    {
+      "item": 553,
+      "name": "Dangruf Stone",
+      "until": 4
+    }
+  ],
+  "finished": "You received the key item Mark of Zahak and can now change to Blue Mage. Talk to Waoud again and ask him to gaze at your fate: the next quest needs that cutscene.",
   "steps": [
     {
-      "title": "Go to Waoud",
-      "note": "Waoud, J-10.",
+      "title": "Let Waoud tell your fortune",
+      "note": "Waoud, top floor of Aht Urhgan Whitegate, J-10. Ten questions; the quest starts when you pass.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 50,
+      "spot": "waoud",
+      "head": "Speak to Waoud for a divination",
+      "text": "You need to be level 30 or higher. Waoud asks ten questions. If he sees all five serpent symbols, you pass and he gives you the quest. If he sees only one, you can try again on the next game day. Reports say the third answer to every question works, and so does the combination the wiki lists."
+    },
+    {
+      "title": "Come back for the clue",
+      "note": "Waoud, J-10. Wait for a new game day and zone once.",
+      "done": [
+        {
+          "event": "50:65"
+        }
+      ],
+      "zone": 50,
+      "spot": "waoud",
+      "wait": {
+        "day": "game",
+        "zone": true
+      },
+      "head": "Ask Waoud about the treasure",
+      "text": "He only talks after a new Vana'diel day has begun and you have changed zones at least once. Then he gives you a clue about the treasure he wants. It is one of three: sunsand, a jewel or a red stone. Talk to him again if you forget the clue."
+    },
+    {
+      "title": "Find the treasure he asked for",
+      "note": "Sunsand: Valkurm Dunes, H-9. Siren's Tear: North Gustaberg, near J-9. Dangruf Stone: Dangruf Wadi, I/J-5.",
+      "done": [
+        {
+          "item": 503
+        },
+        {
+          "item": 553
+        },
+        {
+          "item": 576
+        }
+      ],
+      "head": "Get the treasure from Waoud's clue",
+      "text": "Golden sand that glows like the sun, on a beach: Pinch of Valkurm Sunsand. It only appears in Valkurm Dunes during dust storms, and it is the only one you can buy at the Auction House (Other, Misc.). A bluish jewel near a river: Siren's Tear, in North Gustaberg along the river near J-9. It shows as ???. Take off your main and sub weapons to pick it up. The Port Bastok home point exit is the closest. A red stone from a land of geysers: Dangruf Stone, in Dangruf Wadi around I-5 and J-5."
+    },
+    {
+      "title": "Show the treasure to Waoud",
+      "note": "Waoud, J-10. He sends you to Aydeewa Subterrane.",
+      "done": [
+        {
+          "event": "50:67"
+        }
+      ],
+      "zone": 50,
+      "spot": "waoud",
+      "head": "Trade the treasure to Waoud",
+      "text": "Trade him the one item he asked for. He does not keep it. Do not lose it: you need it in your inventory for the next step."
+    },
+    {
+      "title": "Take his hand in Aydeewa Subterrane",
+      "note": "Enter from Bhaflau Thickets, G-7. Go to the platform at H-9. You return to Aht Urhgan Whitegate.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Waoud",
-      "text": "",
-      "zone": 50,
-      "spot": "waoud"
+      "cutscene": "68:3",
+      "zone": 68,
+      "head": "Go to the platform in Aydeewa Subterrane",
+      "text": "The entrance is in Bhaflau Thickets at G-7. A cutscene starts when you step on the platform at H-9, and only if you carry the treasure. Choose to take his hand. If you refuse, the quest is cancelled and you must start over. Afterwards you return to Aht Urhgan Whitegate. The Voidwatch warp is a fast way to get there."
     }
   ]
 }

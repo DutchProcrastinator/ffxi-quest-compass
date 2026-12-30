@@ -2,9 +2,8 @@
   "name": "A Thief in Norg!?",
   "label": "Outlands quest",
   "order": 15032,
-  "about": "Outlands quest.",
+  "about": "Help Jaucribaix get back a stolen helm.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 120,
     "bit": 142
@@ -16,21 +15,170 @@
   "requires": [
     "yomi-okuri"
   ],
-  "finished": "Quest complete.",
+  "finished": "Quest complete. You received the Myochin Kabuto and the title Paragon of Samurai Excellence.",
   "steps": [
     {
-      "title": "Go to Jaucribaix",
-      "note": "Jaucribaix, K-8.",
+      "title": "Talk to Jaucribaix",
+      "note": "Jaucribaix, Norg, K-8. This starts the quest.",
+      "head": "Talk to Jaucribaix in Norg",
+      "text": "Finish Yomi Okuri first, then zone once before you start this. You must be a level 50 or higher Samurai (main job). Talk to Jaucribaix and accept the quest. If he only gives a short talk, zone and try again.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "252:158"
+        }
+      ],
+      "zone": 252,
+      "spot": "jaucribaix"
+    },
+    {
+      "title": "Talk to Sanosuke",
+      "note": "Sanosuke, Port Jeuno, H-8 (inside the Duty Free Shop).",
+      "head": "Talk to Sanosuke in Port Jeuno",
+      "text": "Sanosuke is inside the Duty Free Shop. Talk to him and watch the cutscene.",
+      "done": [
+        {
+          "event": "246:304"
+        }
+      ],
+      "zone": 246,
+      "spot": "sanosuke"
+    },
+    {
+      "title": "Talk to Phoochuchu",
+      "note": "Phoochuchu, Mhaura, H-8 (ground level, under the bridge).",
+      "head": "Talk to Phoochuchu in Mhaura",
+      "text": "Phoochuchu stands on the ground level, under the bridge. Talk to him and watch the cutscene.",
+      "done": [
+        {
+          "event": "249:301"
+        }
+      ],
+      "zone": 249,
+      "spot": "phoochuchu"
+    },
+    {
+      "title": "Examine the door in Bastok Mines",
+      "note": "Door, Bastok Mines, J-6 (lower level, near the Alchemy Guild).",
+      "head": "Examine the door in Bastok Mines",
+      "text": "Examine the door on the lower level, near the Alchemy Guild. The door must be closed when you examine it. If another player has it open, the cutscene does not start. Wait until it is shut.",
+      "done": [
+        {
+          "event": "234:186"
+        }
+      ],
+      "zone": 234,
+      "spot": "door-house"
+    },
+    {
+      "title": "Enter Waughroon Shrine",
+      "note": "Waughroon Shrine, through the top floor of Palborough Mines. A cutscene plays when you arrive.",
+      "head": "Enter Waughroon Shrine",
+      "text": "Walk into Waughroon Shrine from the top floor of Palborough Mines. The cutscene plays as you zone in. Domenic in Lower Jeuno can send you there. A Home Point warp is the fastest way if you have one.",
+      "done": [
+        {
+          "event": "144:2"
+        }
+      ],
+      "zone": 144
+    },
+    {
+      "title": "Get the Banishing Charm",
+      "note": "Jaucribaix, Norg, K-8. He gives you a Banishing Charm.",
+      "head": "Talk to Jaucribaix for a Banishing Charm",
+      "text": "Go back to Jaucribaix and talk to him. He gives you a Banishing Charm, so keep one inventory slot free. If you lose it, talk to him again for another.",
+      "done": [
+        {
+          "event": "252:166"
+        },
+        {
+          "item": 1166
+        }
+      ],
+      "zone": 252,
+      "spot": "jaucribaix"
+    },
+    {
+      "title": "Defeat the demons",
+      "note": "Waughroon Shrine. Trade the Banishing Charm to a Burning Circle. You get the key item Charred Helm.",
+      "head": "Trade the Banishing Charm to the Burning Circle and win",
+      "text": "To begin the fight, give the Banishing Charm to Waughroon Shrine's Burning Circle. You face three demons: Rasetsu (Dark Knight), Gaki (Black Mage) and Onki (Summoner). Onki has an elemental summon, and all three can use their two-hour abilities. You have 30 minutes. Trust magic can be used. The reward is the key item Charred Helm.",
+      "done": [
+        {
+          "key_item": 454
+        },
+        {
+          "event": "252:160"
+        }
+      ],
+      "zone": 144
+    },
+    {
+      "title": "Talk to Jaucribaix again",
+      "note": "Jaucribaix, Norg, K-8. He asks for a Gold Thread.",
+      "head": "Talk to Jaucribaix with the Charred Helm",
+      "text": "Bring the Charred Helm to Jaucribaix and talk to him. He asks you for a Spool of Gold Thread.",
+      "done": [
+        {
+          "event": "252:160"
+        }
+      ],
+      "zone": 252,
+      "spot": "jaucribaix"
+    },
+    {
+      "title": "Get a Spool of Gold Thread",
+      "note": "Any source. You need one to trade.",
+      "head": "Get a Spool of Gold Thread",
+      "text": "You need one Spool of Gold Thread. BG Wiki does not say where to get it. Try the Auction House or another player.",
+      "done": [
+        {
+          "item": 823
+        },
+        {
+          "event": "252:162"
+        }
+      ]
+    },
+    {
+      "title": "Trade the Gold Thread",
+      "note": "Jaucribaix, Norg, K-8.",
+      "head": "Trade the Spool of Gold Thread to Jaucribaix",
+      "text": "Trade one Spool of Gold Thread to Jaucribaix while you hold the Charred Helm. Watch the cutscene.",
+      "done": [
+        {
+          "event": "252:162"
+        }
+      ],
+      "zone": 252,
+      "spot": "jaucribaix"
+    },
+    {
+      "title": "Zone, then get your reward",
+      "note": "Jaucribaix, Norg, K-8. You get the Myochin Kabuto.",
+      "head": "Zone out of Norg and talk to Jaucribaix again",
+      "text": "Leave Norg, then come back and talk to Jaucribaix. You get the Myochin Kabuto, so keep one inventory slot free. You may toss the Banishing Charm now.",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "252:164",
-      "head": "Go to Jaucribaix",
-      "text": "",
       "zone": 252,
       "spot": "jaucribaix"
+    }
+  ],
+  "bring": [
+    {
+      "item": 1166,
+      "name": "Banishing Charm",
+      "until": 6
+    },
+    {
+      "item": 823,
+      "name": "Spool of Gold Thread",
+      "until": 9
     }
   ]
 }

@@ -1,8 +1,10 @@
 {
  "page": "Master Missing, Master Missed",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "You do not need to zone after completing The Mysterious Head Patrol to start this quest.\n• Talk to Eight of Clubs (A) at (H-8), southeast of Conflux #5, to begin this quest.\n• Interact with the Faint Glister targetable location at the northwest corner of (J-8) to obtain an Elegant gemstone.\n • This is south of Conflux #8, or a short walk from Eight of Clubs (A).\n• Return to Eight of Clubs (A) to complete the quest."
+  "You do not need to zone after completing The Mysterious Head Patrol to start this quest.\n• Talk to Eight of Clubs (A) at (H-8), southeast of Conflux #5, to begin this quest.",
+  "• Interact with the Faint Glister targetable location at the northwest corner of (J-8) to obtain an Elegant gemstone.\n • This is south of Conflux #8, or a short walk from Eight of Clubs (A).",
+  "• Return to Eight of Clubs (A) to complete the quest."
  ]
 }

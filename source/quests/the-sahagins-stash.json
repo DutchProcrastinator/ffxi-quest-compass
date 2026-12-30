@@ -1,10 +1,9 @@
 {
   "name": "The Sahagin's Stash",
   "label": "Outlands quest",
+  "about": "Bring back something from the Sahagins' storage place.",
   "order": 15026,
-  "about": "Outlands quest.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 120,
     "bit": 136
@@ -17,18 +16,46 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Laisrean",
-      "note": "Laisrean, H-7.",
+      "title": "Talk to Laisrean",
+      "note": "Laisrean, Norg, H-7. Starts the quest.",
+      "head": "Talk to Laisrean in Norg",
+      "text": "Talk to Laisrean and accept. You need fame level 4 in Norg and level 5. Take a Silver Beastcoin and the way to the Sea Serpent Grotto: you need the coin for a door later. If you decline, talk to Laisrean again.",
+      "zone": 252,
+      "spot": "laisrean",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Find the ??? in Sea Serpent Grotto",
+      "note": "??? in Sea Serpent Grotto, H-3. Gives the Sea serpent statue.",
+      "head": "Check the ??? in the Sea Serpent Grotto",
+      "text": "Leave Norg into the Sea Serpent Grotto. Follow the path to the Silver Door in the east (N-14). Examine the door three times, then trade it a Silver Beastcoin; you keep the coin. Drop down to the path below at H-8 and go north to the ??? at H-3. Check it to get the Sea serpent statue.",
+      "zone": 176,
+      "spot": "qm2",
+      "done": [
+        {
+          "key_item": 296
+        },
+        {
+          "event": "176:1"
+        }
+      ]
+    },
+    {
+      "title": "Return to Laisrean",
+      "note": "Laisrean, Norg, H-7. Gives Utsusemi: Ichi (Scroll).",
+      "head": "Take the statue to Laisrean",
+      "text": "Go back to Norg and talk to Laisrean. You get a scroll of Utsusemi: Ichi, so keep one inventory slot free.",
+      "zone": 252,
+      "spot": "laisrean",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "252:35",
-      "head": "Go to Laisrean",
-      "text": "",
-      "zone": 252,
-      "spot": "laisrean"
+      ]
     }
   ]
 }

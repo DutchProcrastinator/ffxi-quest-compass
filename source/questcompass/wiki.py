@@ -6,7 +6,7 @@ from urllib.parse import quote
 BASE = "https://www.bg-wiki.com/ffxi/"
 LICENCE = "https://creativecommons.org/licenses/by-nc-sa/"
 # People, monsters and items in the quest files. Zones and quests are added by the guide.
-TERMS = """Adelbrecht, Amaura, Blatherix, Cernunnos, Cernunnos Bulb, Decrepit Gnole, Elixir, Engelhart, Fusty Gnole, Galarhigg, Gebhardt,
+TERMS = """Ahtapot, Ancients' Key, Aquamarine, Balrahn's Eyepatch, Banishing Charm, Bastore Sardine, Bastore Sweeper, Black Ink, Blue Mage's Testimony, Bottle of Illuminink, Broken Lu Shang's Rod, Bubbly Water, Chunk of Lufet Salt, Chunk of Tin Ore, Cobalt Jellyfish, Corsair's Testimony, Cup of Chai, Damp Scroll, Dangruf Stone, Desert Light, Dragon Fruit, Eastern Gem, Egil's Torch, Elder Branch, Eye of Nept, Flask of Sleeping Potion, Frayed Arrow, Garnet, Heavy Quadav Backplate, Heavy Quadav Chestplate, Hecteyes Eye, Hydrangea, Hydrogauge, Imp Wing, Imperial Bronze Piece, Imperial Gold Piece, Imperial Mythril Piece, Imperial Silver Piece, Istakoz, Istavrit, Istiridye, Jadeite, Kodachi of Trials, Kuftal Coffer Key, Light Cluster, Lump of Bomb Steel, Lump of Oriental Steel, Mercanbaligi, Merrow Scale, Meteorite, Mini Tuning Fork of Fire, Mumeito, Mythril Beastcoin, Mythril Pick, Northern Fur, Oak Pole, Parchment, Pepperoni, Piece of Ancient Lumber, Piece of Eastern Pottery, Pinch of Valkurm Sunsand, Rain Lily, Rust 'B' Gone, Rusty Leggings, Rusty Medal, Rusty Subligar, Saber Shoot, Sacred Branch, Sacred Sprig, Sarameya's Hide, Sheep Leather, Sheet of Parchment, Sheet of Vellum, Shell Bug, Silk Thread, Siren's Tear, Slab of Plumbago, Soil Gem, Soil Geode, Southern Mummy, Spool of Gold Thread, Spool of Opal Silk, Sunstone, Sutlac, Tachi of Trials, Tinnin's Fang, Tremorstone, Tuft of Colorful Hair, Tyger's Tail, Vial of Desert Venom, Walnut, Pot of White Honey, Adelbrecht, Amaura, Blatherix, Cernunnos, Cernunnos Bulb, Decrepit Gnole, Elixir, Engelhart, Fusty Gnole, Galarhigg, Gebhardt,
 Gentle Tiger, Gnole Claw, Gold Beastcoin, Holy Water, Iron Eater, Leadavox, Lobison, Lynx Meat, Nyumomo Doll, Pagdako,
 Raustigne, Roderich, Solitary Ant, Turlough, Wandering Saplings, Wolfram, Cavernous Maw, Count Borel's letter, Radford,
 Velda-Galda, Underpass hatch key, Jeunoan Flag, One-eyed Gwajboj, Biggorf, Dabih Jajalioh, Goblin Belt, Goblin Mess Tin, Goblin
@@ -214,7 +214,31 @@ Hoarmite, Nannakola, Ermit Imp, Akrab, Benumbed Vodoriga, Fear Dearg, Dominion N
 Gauger Plate, Alisa, Moon pendant, Emerald abyssite of expertise, Alisa (A), Malene (A), Sabulous Clay, Bugul Noz, Puppet's
 Blood, Waugyl, Chumimi, Chemioue, Tapoh Lihzeh, Badlands Salt, Badlands Crab, Composite Fishing Rod, Halcyon Rod, Sand Pugil,
 Titus, Military ink package, Somn-Paemn, Windurstian Tea Leaves, Oiheaurese (A), Yachemidot (A), Wyvern egg, Wyvern egg shell,
-Emerald abyssite of lenity""".replace("\n", " ").split(", ")
+Emerald abyssite of lenity, Gaunab, Ocythoe, Kalasutrax, Voidwatch Officer, Voidwatch alarum, Planar Rift, Gulool Ja Ja,
+Gurfurlur the Menacing, Medusa, Battleclad Chariot, Long-Armed Chariot, Long-Bowed Chariot, Armored Chariot, Runic key, Captain
+Wildcat badge, Vigil Weapon, Mythic Weapon, Stray Cloud, Glyryvilu, Caliginous Blade, Light Buckler, Rukususu, Pinch of pixie
+dust, Zazarg (A), Blanga, Benumbed Eye, Rimed Wing, Chillwing Hwitti, Imp Sentry's Horn, Imperial pearl, Vermillion abyssite of
+lenity, Brugaire, Prismatic Elixir, Teekesselchen, Bubbling Oil, Sinister Seidel, Kuoh Rhel, Grauberg Greens, Woozyshroom,
+Indigo abyssite of confluence, Dagger of Trials, Baronial Bat, Annals of Truth, New Fei'Yin seal, Burnt seal, Archlich
+Taber'quoan, Ancient Sorcerer, Ancient Warrior, Cursed Puppet, Magic Flagon, Ark Pentasphere, Ark Angel MR, Ark Angel TT, Ark
+Angel EV, Ark Angel HM, Ark Angel GK, Blank, Monitor Gauger Plate, Stygian Djinn, Abyssea - Grauberg, Faunus Wyvern, Putrid
+Peapuk, Glade Wivre, Sensenmann, Deimobugard Gauger Plate, Peak Pugil, Glen Crab, Seelie, Unseelie, Goblin Plunderer, Goblin
+Meatgrinder, Sierra Tiger, Old piece of wood, Dervo's Ghost, Gizerl's Ghost, Gordov's Ghost, Detzo, Hishahma, Guilboire, Snoll
+reflector, Experiment cheat sheet, Frost Bomb Mk-II, Frosted snoll reflector, Kurou-Morou, Ramblix, Cornelia, Goblin Bread,
+Goblin Pie, Goblin Chocolate, Unkai Seal: Hands, Caller's Seal: Hands, Estoqueur's Seal: Hands, Mavi Seal: Hands, Ekhu
+Pesshyadha, Zabahf, Hajaom, Tehf Kimasnahya, Vial of luminous water, Bibiki Seashell, Cornelia (A), Pursuer's Wing, Dhorme
+Khimaira, Piece of sodden oak lumber, Sodden linen cloth, Dhorme khimaira's mane, Snow God Core, Sisyphus Fragment, High-Quality
+Marid Hide, Tyamah, Purere, Latifah, Valderotaux, Polly, Iceberg Murex, Floe Amoeban, Crag Limule, Range Clionid, Vermillion
+abyssite of avarice, Goggehn, Porphyrion, Mimas, Delkfutt Key, Delkfutt key, Letter to the ambassador, Zauko, Torch coal,
+Baldric, Subniveal mines, Eight of Clubs, Elegant gemstone, Hilda, Letter from Werei, Werei, Sa'Nha Soulsaver, Go'Bha
+Slaughterer, Ku'Jhu Graniteskin, Da'Shu Knightslayer, Nafiwaa, Medicine Eagle, Tall Mountain, Eastern Sphinx, Western Sphinx,
+Altepa moonpebble, Rondipur, Cannau, Wanzo-Unzozo, Olavia, Pea Soup, Emerald Soup, Glyke, Tunnel Worm, Stone Eater, Carrion
+Worm, Tantra Seal: Hands, Sylvan Seal: Hands, Cirque Seal: Hands, Creed Seal: Hands, Ladybug Wing, Ladybug, Michilca (A),
+Perfaumand (A), Resilient Mantle, Triarius IV-XIV, Princeps IV-XLV, Centurio IV-VII, Wivre egg, Mokkurkalfi, Reinforced cermet,
+Quu Bokye, Vellum, Lynx pelt, Eight of Hearts (A), Eight of Clubs (A), Silver pocket watch, Kororo, Adaman Ore, Frag Rock,
+Magma, Salamander, Davyad, Hare Meat, Glocolite, Blind Moby, Smothered Schmidt, Garuda Prime, Wind Protocrystal, Mini Tuning
+Fork of Wind, Azdaja, Decaying Molar, Xibalba, Ominous Skull, Indigo abyssite of lenity, Kaggen, Akvan, Pil, White stratum
+abyssite III, Shadow fragment""".replace("\n", " ").split(", ")
 
 
 # Where the page has another name.
@@ -232,7 +256,13 @@ PAGES = {"Cait Sith": "Cait Sith (Character)", "Wandering Saplings": "Wandering 
          "Ponono": "Ponono (A)", "Red Ghost": "Red Ghost (A)", "Amoeban Pseudopod": "Amb. Pseudopod",
          "Broken Willow Fishing Rod": "Bkn. Willow Rod", "Willow Fishing Rod": "Willow Fish. Rod",
          "Chapi Galepilai": "Chapi Galepilai (A)", "Morlepiche": "Morlepiche (A)", "Ken": "Ken (A)",
-         "Blank Gauger Plate": "B. Gauger Plate", "Alisa": "Alisa (A)", "Titus": "Titus (A)", "Chumimi": "Chumimi (A)"}
+         "Blank Gauger Plate": "B. Gauger Plate", "Alisa": "Alisa (A)", "Titus": "Titus (A)", "Chumimi": "Chumimi (A)",
+         "Rukususu": "Rukususu (A)", "Brugaire": "Brugaire (A)", "Kuoh Rhel": "Kuoh Rhel (A)", "Guilboire": "Guilboire (A)",
+         "Kurou-Morou": "Kurou-Morou (A)", "Ramblix": "Ramblix (A)", "Cornelia": "Cornelia (A)", "Goblin Chocolate": "Gob. Chocolate",
+         "Tyamah": "Tyamah (A)", "Purere": "Purere (A)", "Latifah": "Latifah (A)", "Valderotaux": "Valderotaux (A)",
+         "Polly": "Polly (A)", "Zauko": "Zauko (A)", "Baldric": "Baldric (A)", "Eight of Clubs": "Eight of Clubs (A)",
+         "Rondipur": "Rondipur (A)", "Cannau": "Cannau (A)", "Wanzo-Unzozo": "Wanzo-Unzozo (A)", "Olavia": "Olavia (A)",
+         "Kororo": "Kororo (A)"}
 
 
 def url(name):

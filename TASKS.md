@@ -25,6 +25,7 @@ Port as much of Quest Compass as possible into the add-on.
 - None known.
 
 ## Recently Completed
+- [2026-12-30] Version 0.64: real steps for 212 more quests and missions (Claude 164, `agy` 48). Tests and checker; not read through or checked in the game.
 - [2026-12-30] Versions 0.49 and 0.51 to 0.56: the owner reports them checked in the game. Older "not tried" notes below are out of date.
 - [2026-12-30] Version 0.51: the items a step asks for are looked for in every bag, and about 50 more quests have them listed (`BRING` in `tools/build_data.py`), Dancers in Distress among them. Run with a stand-in only.
 - [2026-12-30] Version 0.49: a picture of the monster in the map window. All 1002 models drawn once with LuaJIT without its compiler: 928 pictures, 74 none, no errors, 0.08 s at most. Not tried in the game.

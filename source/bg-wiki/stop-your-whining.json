@@ -1,8 +1,10 @@
 {
  "page": "Stop Your Whining",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Travel to Norg and enter the Buccaneer's Quarters at (J-8).\n• Talk to Washu.\n• Washu will give you an Empty Barrel. You will need to fill it with Opo-Opo brew found in a Yhoator Jungle tree.\n• You will need to examine a ??? that spawns randomly in Yhoator Jungle.\n• Once you find the ??? the Empty Barrel will turn into a Barrel of Opo-Opo brew.\n• Return to Washu to complete the quest."
+  "• Travel to Norg and enter the Buccaneer's Quarters at (J-8).\n• Talk to Washu.\n• Washu will give you an Empty Barrel. You will need to fill it with Opo-Opo brew found in a Yhoator Jungle tree.",
+  "• You will need to examine a ??? that spawns randomly in Yhoator Jungle.\n• Once you find the ??? the Empty Barrel will turn into a Barrel of Opo-Opo brew.",
+  "• Return to Washu to complete the quest."
  ]
 }

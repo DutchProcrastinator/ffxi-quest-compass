@@ -2,9 +2,8 @@
   "name": "Forging a New Myth",
   "label": "Aht Urhgan quest",
   "order": 4016,
-  "about": "Aht Urhgan quest.",
+  "about": "Nashmeira gives you a mythic weapon that still needs its power.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 128,
     "bit": 72
@@ -16,19 +15,68 @@
   "requires": [
     "duties-tasks-and-deeds"
   ],
-  "finished": "Quest complete.",
+  "bring": [
+    {
+      "item": 2609,
+      "name": "Tinnin's Fang",
+      "until": 2
+    },
+    {
+      "item": 2619,
+      "name": "Sarameya's Hide",
+      "until": 2
+    },
+    {
+      "item": 2629,
+      "name": "Tyger's Tail",
+      "until": 2
+    }
+  ],
+  "finished": "You receive an incomplete Mythic Weapon and an Imperial Gold Piece. Next is Coming Full Circle.",
   "steps": [
     {
-      "title": "Go to Aht Urhgan Whitegate",
-      "note": "BG Wiki says what to do.",
+      "title": "Examine the Palace Door",
+      "note": "Aht Urhgan Whitegate. Cutscene; you get an Imperial Gold Piece and your Mythic Weapon, which has no stats yet.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 50,
+      "head": "Examine the Palace Door",
+      "text": "Before you start, finish Duties, Tasks, and Deeds. A cutscene plays when you check Aht Urhgan Whitegate's Palace Door. Afterwards you have an Imperial Gold Piece and your Mythic Weapon. Keep a free inventory slot."
+    },
+    {
+      "title": "Get Tinnin's Fang, Sarameya's Hide and Tyger's Tail",
+      "note": "From the Zeni NM system. Rarely from the Nyzul Isle Uncharted Campaign or a Gobbie Mystery Box.",
+      "done": [],
+      "head": "Get Tinnin's Fang, Sarameya's Hide and Tyger's Tail",
+      "text": "You need one of each. They come from the Zeni NM system. They also drop at a much lower rate from the Nyzul Isle Uncharted Area campaign and from the Gobbie Mystery Box. You need all three again if you lose the battle later."
+    },
+    {
+      "title": "Trade the three items to the Seaprince's Tombstone",
+      "note": "Caedarva Mire, E-10, in the cemetery west of Nashmau's exit. You get the Serpentking Zahak relief.",
+      "done": [
+        {
+          "key_item": 1023
+        }
+      ],
+      "zone": 79,
+      "spot": "seaprinces-tombstone",
+      "head": "Trade the three items to the Seaprince's Tombstone",
+      "text": "The cemetery is at E-10 in Caedarva Mire, by the west exit of Nashmau. Caedarva Mire Home Point #1 is close. Trade Tinnin's Fang, Sarameya's Hide and Tyger's Tail together to receive the Serpentking Zahak relief, a key item."
+    },
+    {
+      "title": "Win the battle Forging a New Myth",
+      "note": "Nyzul Isle Staging Point, Runic Seal, I-9. You get the Serpentking Zahak relief shard.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Aht Urhgan Whitegate",
-      "text": "",
-      "zone": 50
+      "zone": 77,
+      "head": "Enter the Runic Seal and choose Forging a New Myth",
+      "text": "Choose Forging a New Myth at the Runic Seal at I-9 in the Nyzul Isle Staging Point. Be on the job of your Mythic Weapon and hold the weapon in your main hand. Trust magic is not allowed. Ranger and Corsair need ammunition. If you lose, you must collect the three items again. First you fight Zahak, then Balrahn."
     }
   ]
 }

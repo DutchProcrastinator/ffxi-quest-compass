@@ -2,31 +2,40 @@
   "name": "Champion of the Dawn",
   "label": "Crystal War quest",
   "order": 7073,
-  "about": "Crystal War quest.",
+  "about": "A voice asks you to gather latent energy in three lands.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 136,
-    "bit": 73
-  },
-  "completed": {
-    "log": 200,
-    "bit": 73
-  },
+  "current": {"log": 136, "bit": 73},
+  "completed": {"log": 200, "bit": 73},
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "Quest complete. You choose one reward: the pact with Cait Sith, a Nesanica Torque, Belt or Ring, or 10,000 gil.",
   "steps": [
-    {
-      "title": "Go to Walk of Echoes",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Walk of Echoes",
-      "text": "",
-      "zone": 182
-    }
+    {"title": "Enter Walk of Echoes", "note": "Cutscene when you enter. This starts the quest.",
+     "done": [{"active": true}],
+     "zone": 89, "spot": "conflux",
+     "head": "Enter Walk of Echoes", "text": "You need the Wings of the Goddess story finished up to Lest We Forget, and Fork in the Road done before, because the quest uses the same places as its dawndrops. A cutscene plays when you enter and starts the quest. It does not matter where you enter from. The Veridical Conflux in Grauberg [S] at F-5 is closest to the Campaign Arbiter warp. The one in Pashhow Marshlands [S] at J-9 works if you opened it with Voidwatch quests."},
+    {"title": "Get a Breath of dawn in Beaucedine Glacier [S]", "note": "Beaucedine Glacier [S], border of G-9 and H-9. You get a temporary key item.",
+     "done": [{"key_item": 2528}],
+     "zone": 136, "spot": "blank-fork",
+     "head": "Examine the blank point in Beaucedine Glacier [S]", "text": "Use the Campaign Arbiter warp. Walk down the ramp from the warp. At the bottom is a blank point of interest. Examine it to get a Breath of dawn. The three can be gathered in any order."},
+    {"title": "Get a Breath of dawn in East Ronfaure [S]", "note": "East Ronfaure [S], northwest corner of H-7, by a tree next to the river. You get a temporary key item.",
+     "done": [],
+     "zone": 81, "spot": "blank-cait",
+     "head": "Examine the point by the tree in East Ronfaure [S]", "text": "Find the tree by the river in the northwest corner of H-7. Take the Eastgate exit to get there. Examine the spot to get a second Breath of dawn."},
+    {"title": "Get a Breath of dawn in Jugner Forest [S]", "note": "Jugner Forest [S], southeast corner of Lake Mechieume, border of H-6 and I-6. You get a temporary key item.",
+     "done": [],
+     "zone": 82, "spot": "blank-fork",
+     "head": "Examine the point by Lake Mechieume in Jugner Forest [S]", "text": "The fastest way is the Survival Guide to East Ronfaure [S], then east into Jugner Forest [S]. Examine the spot at the southeast corner of the lake to get a third Breath of dawn."},
+    {"title": "Return to Walk of Echoes", "note": "Enter through the Grauberg [S] or Pashhow Marshlands [S] Veridical Conflux with all three key items.",
+     "done": [],
+     "zone": 89, "spot": "conflux",
+     "head": "Enter Walk of Echoes with the three Breaths of dawn", "text": "Take the three Breaths of dawn back to Walk of Echoes. Use the Veridical Conflux in Grauberg [S] at F-5, or the one in Pashhow Marshlands [S] at J-9 if Voidwatch quests opened it. If you have the Lightsworm key item, you can also go in from the Rolanberry Fields entrance."},
+    {"title": "Check the Ornate Door twice", "note": "Walk of Echoes. Two cutscenes: the second is shorter and introduces the fight.",
+     "done": [],
+     "zone": 89, "spot": "conflux",
+     "head": "Check the Ornate Door for the cutscenes", "text": "Check the Ornate Door once for a cutscene. Check it again for a shorter cutscene that introduces the fight."},
+    {"title": "Defeat Cait Sith", "note": "Walk of Echoes, Ornate Door. Choose a reward after the battle.",
+     "done": [{"completed": true}],
+     "zone": 89, "spot": "conflux",
+     "head": "Check the Ornate Door again and fight Cait Sith", "text": "The third check starts the battle. Up to six players can enter, and you do not need to be a Summoner. You can call Trusts. Expect -ja magic and other enfeebles from Cait Sith, whose Mewing Lullaby can sleep your party. After winning, choose your reward. The option \"For Lilisette to...\" only shows a short line and makes you choose again. If you lose, check the shining Regal Pawprints just outside the Ornate Door, go back to one of the shining spots from the last mission, and then return to the door."}
   ]
 }

@@ -2,33 +2,24 @@
   "name": "The Perils of Kororo",
   "label": "Abyssea quest",
   "order": 5187,
-  "about": "Abyssea quest.",
+  "about": "Check on Eight of Clubs for Kororo.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 224,
-    "bit": 66
-  },
-  "completed": {
-    "log": 232,
-    "bit": 66
-  },
-  "requires": [
-    "master-missing-master-missed"
-  ],
+  "current": {"log": 224, "bit": 66},
+  "completed": {"log": 232, "bit": 66},
+  "requires": ["master-missing-master-missed"],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Abyssea - Grauberg",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Abyssea - Grauberg",
-      "text": "",
-      "zone": 254
-    }
+    {"title": "Talk to Kororo", "note": "Abyssea - Grauberg, H-13, southwest of Conflux #2",
+     "done": [{"active": true}],
+     "zone": 254, "spot": "kororo",
+     "head": "Talk to Kororo", "text": "You need Fame level 2 in Abyssea - Grauberg and Master Missing, Master Missed completed. You do not need to zone after finishing that quest. Talk to Kororo at H-13, southwest of Veridical Conflux #2, to start."},
+    {"title": "Talk to Eight of Clubs", "note": "Abyssea - Grauberg, H-8, near Conflux #5",
+     "done": [],
+     "zone": 254, "spot": "eight-of-clubs",
+     "head": "Talk to Eight of Clubs", "text": "Go to H-8, a short walk from Veridical Conflux #5, and talk to Eight of Clubs."},
+    {"title": "Return to Kororo", "note": "Abyssea - Grauberg, H-13. You get 1,200 Cruor.",
+     "done": [{"completed": true}],
+     "zone": 254, "spot": "kororo",
+     "head": "Return to Kororo to finish", "text": "Go back to Kororo at H-13 and talk to her to finish the quest. You receive 1,200 Cruor."}
   ]
 }

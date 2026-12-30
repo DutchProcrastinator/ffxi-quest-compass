@@ -2,33 +2,30 @@
   "name": "Crystal Guardian",
   "label": "Crystal War quest",
   "order": 7092,
-  "about": "Crystal War quest.",
+  "about": "Face the guardian of the stone from the old songs.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 136,
-    "bit": 96
-  },
-  "completed": {
-    "log": 200,
-    "bit": 96
-  },
-  "requires": [
-    "provenance"
-  ],
-  "finished": "Quest complete.",
+  "current": {"log": 136, "bit": 96},
+  "completed": {"log": 200, "bit": 96},
+  "requires": ["provenance"],
+  "finished": "Quest complete. The next quest, Endings and Beginnings, starts by itself.",
   "steps": [
     {
-      "title": "Go to Provenance",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Provenance",
-      "text": "",
-      "zone": 222
+      "title": "Defeat the Provenance Watcher",
+      "note": "Provenance Protocrystal in Provenance: a battle against the Provenance Watcher.",
+      "done": [],
+      "head": "Examine the Provenance Protocrystal",
+      "text": "Do Provenance first: you need all three petrifact key items from it. Every member of your alliance needs all three. They are used up when you enter. Examine the Provenance Protocrystal in Provenance to start the battle against the Provenance Watcher. If you lose, get the three key items again to try once more.",
+      "zone": 222,
+      "spot": "provenance-protocrystal"
+    },
+    {
+      "title": "Check the Regal Pawprints",
+      "note": "Regal Pawprints in Provenance: a cutscene ends this quest and starts the next.",
+      "done": [{"completed": true}],
+      "head": "Check the Regal Pawprints",
+      "text": "After you win, check the Regal Pawprints for a cutscene. It ends this quest. The next quest begins by itself.",
+      "zone": 222,
+      "spot": "regal-pawprints"
     }
   ]
 }

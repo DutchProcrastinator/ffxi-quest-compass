@@ -3,32 +3,24 @@
   "label": "Outlands quest",
   "page": "A Discerning Eye (Kazham)",
   "order": 15012,
-  "about": "Outlands quest.",
+  "about": "Give a lost item back to its owner on an airship.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 120,
-    "bit": 14
-  },
-  "completed": {
-    "log": 184,
-    "bit": 14
-  },
+  "current": {"log": 120, "bit": 14},
+  "completed": {"log": 184, "bit": 14},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Swift",
-      "note": "Swift, H-7.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Swift",
-      "text": "",
-      "zone": 250,
-      "spot": "swift"
-    }
+    {"title": "Talk to Swift", "note": "Kazham, H-7. Swift gives you the quest and shows a picture.",
+     "done": [{"active": true}],
+     "zone": 250, "spot": "swift",
+     "head": "Talk to Swift and accept the quest", "text": "Swift is in Kazham at H-7. Accept the quest. Swift then shows you a picture of a person. Remember how this person looks. You get a Dropped item key item. Nothing is needed first, and you can do this quest again later."},
+    {"title": "Take the next airship", "note": "Kazham airship dock. Several look-alike NPCs appear on board.",
+     "done": [{"key_item": 348}],
+     "zone": 250,
+     "head": "Board the next airship", "text": "Go to the airship dock in Kazham and board the next ship. On board, several NPCs appear that look much like the one in the picture."},
+    {"title": "Give the item to the right person", "note": "On the airship. Correct: 500 gil. Wrong: the quest fails.",
+     "done": [{"completed": true}],
+     "zone": 250,
+     "head": "Give the Dropped item to the person from the picture", "text": "Talk to the NPCs on the ship. Each one lets you hand back the Dropped item. You get only one try. If you pick the right one, you get 500 gil. If you pick the wrong one, the quest fails."}
   ]
 }

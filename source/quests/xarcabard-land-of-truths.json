@@ -3,9 +3,8 @@
   "label": "Bastok 5-2",
   "page": "Bastok Mission 5-2",
   "order": 9111,
-  "about": "Bastok mission.",
+  "about": "Confront the Shadow Lord in Castle Zvahl's Throne Room.",
   "checked": false,
-  "stub": true,
   "mission": 15,
   "current": {
     "log": 65535,
@@ -17,16 +16,64 @@
   "finished": "Next is Return of the Talekeeper.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Accept the mission",
+      "note": "Any Bastok Gate Guard (Malduc in Metalworks, J-8).",
+      "places": [
+        [237, "malduc"],
+        [234, "rashid"],
+        [235, "cleades"],
+        [236, "argus"]
+      ],
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Accept the mission from a Bastok Gate Guard",
+      "text": "If the mission is not offered yet, trade 2 crystals to a Conquest NPC to raise your Rank bar. Then accept Xarcabard, Land of Truths from any Bastok Gate Guard. Malduc in Metalworks (J-8), beside Naji, is closest to the next step."
+    },
+    {
+      "title": "Talk to President Karst",
+      "note": "Metalworks, J-8. Cutscene.",
+      "zone": 237,
+      "spot": "karst",
+      "done": [
+        {
+          "event": "237:602"
+        }
+      ],
+      "head": "Talk to President Karst in Metalworks",
+      "text": "Click on Door:President's Office next to Iron Eater in Metalworks (J-8) and enter to talk to President Karst for a cutscene. If you are level 55-60 and not using Trusts, bring a full party for the upcoming battle."
+    },
+    {
+      "title": "Defeat the Shadow Lord",
+      "note": "Throne Room. BCNM, then Shadow fragment.",
+      "zone": 165,
+      "spot": "throne-room",
+      "done": [
+        {
+          "event": "165:7"
+        },
+        {
+          "key_item": 74
+        }
+      ],
+      "head": "Defeat the Shadow Lord in the Throne Room",
+      "text": "Reach the Throne Room through Castle Zvahl Baileys (from Xarcabard, D-7/8) and Castle Zvahl Keep, or warp to Castle Zvahl Keep Home Point #1. Check the Throne Room door for a cutscene, then check it again to enter the BCNM The Shadow Lord Battle. The Shadow Lord has two forms: the first switches between physical and magic immunity (Dark Nova signals a switch to physical immunity), and the second has about 4,000 HP and uses only AoE attacks. Winning plays a cutscene, returns you to Castle Zvahl Baileys, and gives the Shadow fragment key item."
+    },
+    {
+      "title": "Return to the President's Office",
+      "note": "Metalworks, J-8. Rank 6 and 20,000 gil.",
+      "zone": 237,
+      "spot": "presidents-office",
+      "cutscene": "237:603",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "237:603",
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Return to the President's Office in Metalworks",
+      "text": "Check Door:President's Office in Metalworks (J-8) for a cutscene to complete the mission. You receive Rank 6 and 20,000 gil, and you can now speak to Lucius in Metalworks (I-9) to learn Trust: Volker."
     }
   ],
   "completed": {

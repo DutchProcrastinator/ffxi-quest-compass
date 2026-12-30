@@ -2,9 +2,8 @@
   "name": "Navigating the Unfriendly Seas",
   "label": "Aht Urhgan quest",
   "order": 4008,
-  "about": "Aht Urhgan quest.",
+  "about": "Find a hydrogauge for the seas around Arrapago Reef.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 128,
     "bit": 25
@@ -16,20 +15,104 @@
   "requires": [
     "equipped-for-all-occasions"
   ],
-  "finished": "Quest complete.",
+  "bring": [
+    {
+      "item": 2341,
+      "name": "Hydrogauge",
+      "until": 4
+    }
+  ],
+  "finished": "You received Corsair's Culotte.",
   "steps": [
     {
-      "title": "Go to Arrapago Reef",
-      "note": "BG Wiki says what to do.",
+      "title": "Get a Lamian Fang Key",
+      "note": "Drops in Arrapago Reef, or the ??? at I-7 in Caedarva Mire",
+      "done": [],
+      "zone": 54,
+      "head": "Get a Lamian Fang Key",
+      "text": "You must have finished Equipped for All Occasions, and be a Corsair of level 50 or higher to start. You need a Lamian Fang Key to reach the ??? in Arrapago Reef. Lamiae and Draugers in Arrapago Reef drop it. You can also get one once every game day from the ??? at I-7 in Caedarva Mire."
+    },
+    {
+      "title": "Examine the ??? in Arrapago Reef",
+      "note": "Arrapago Reef, H-10 (map 1). Cutscene starts the quest.",
+      "done": [
+        {
+          "event": "54:232"
+        },
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "54:232",
+      "zone": 54,
+      "spot": "qm6",
+      "head": "Examine the ??? at H-10",
+      "text": "The cutscene starts the quest. After it you do not have to be a Corsair any more."
+    },
+    {
+      "title": "Fish up a Hydrogauge",
+      "note": "Al Zahbi, Aht Urhgan Whitegate, Nashmau or the Nashmau ferry",
+      "done": [
+        {
+          "item": 2341
+        },
+        {
+          "event": "53:283"
+        }
+      ],
+      "zone": 50,
+      "head": "Fish up a Hydrogauge",
+      "text": "Fish in Al Zahbi, Aht Urhgan Whitegate, Nashmau or on the ferry between Nashmau and Al Zahbi. Any rod and bait will do. The message is the normal item message, so you only know it is the gauge when you reel it in. In Aht Urhgan Whitegate, an insect ball on a rod for large fish leaves fewer other catches to get in the way. Finish the fishing game and reel in when the gauge turns dark grey."
+    },
+    {
+      "title": "Trade the Hydrogauge to Leleroon",
+      "note": "Nashmau, G-7",
+      "done": [
+        {
+          "event": "53:283"
+        }
+      ],
+      "zone": 53,
+      "spot": "leleroon",
+      "head": "Trade the Hydrogauge to Leleroon",
+      "text": "Leleroon is in Nashmau at G-7. Keep the gauge: you need it again in the next step."
+    },
+    {
+      "title": "Trade the Hydrogauge to the Leypoint",
+      "note": "Wajaom Woodlands, G-8",
+      "done": [],
+      "zone": 51,
+      "spot": "leypoint",
+      "head": "Trade the Hydrogauge to the Leypoint",
+      "text": "The Leypoint is at G-8. An Olduum Ring takes you close, and so does the Survival Guide nearby. Trade only the gauge. Talk to Leleroon first, or nothing happens."
+    },
+    {
+      "title": "Examine the Leypoint again",
+      "note": "Wajaom Woodlands, G-8, after one minute",
+      "done": [
+        {
+          "event": "51:508"
+        }
+      ],
+      "cutscene": "51:508",
+      "zone": 51,
+      "spot": "leypoint",
+      "head": "Wait a minute, then examine the Leypoint",
+      "text": "If you examine it too soon, you only get a message about a light. Wait one minute and try again."
+    },
+    {
+      "title": "Return to the ??? in Arrapago Reef",
+      "note": "Arrapago Reef, H-10 (map 1). You get Corsair's Culotte.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "54:233",
-      "head": "Go to Arrapago Reef",
-      "text": "",
-      "zone": 54
+      "zone": 54,
+      "spot": "qm6",
+      "head": "Examine the ??? at H-10 again",
+      "text": "The cutscene ends the quest and gives you the reward. Keep a free inventory slot."
     }
   ]
 }

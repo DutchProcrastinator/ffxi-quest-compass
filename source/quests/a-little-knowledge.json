@@ -2,33 +2,32 @@
   "name": "A Little Knowledge",
   "label": "Crystal War quest",
   "order": 7006,
-  "about": "Crystal War quest.",
+  "about": "Study a famous grimoire for a new job.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 136,
-    "bit": 6
-  },
-  "completed": {
-    "log": 200,
-    "bit": 6
-  },
+  "current": {"log": 136, "bit": 6},
+  "completed": {"log": 200, "bit": 6},
   "requires": [],
-  "finished": "Quest complete.",
+  "bring": [{"item": 2550, "name": "Sheet of Vellum", "until": 2}],
+  "finished": "You received the Grimoire key item and can now change to Scholar. At level 5 or higher on Scholar, talk to Erlene again for Embrava and Kaustra.",
   "steps": [
-    {
-      "title": "Go to Erlene",
-      "note": "Erlene, J-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "175:14",
-      "head": "Go to Erlene",
-      "text": "",
-      "zone": 175,
-      "spot": "erlene"
-    }
+    {"title": "Talk to Erlene", "note": "The Eldieme Necropolis [S], J-8 (first map). Cutscene, the quest starts.",
+     "done": [{"active": true}],
+     "cutscene": "175:10",
+     "zone": 175, "spot": "erlene",
+     "head": "Talk to Erlene to start the quest", "text": "You need a job at level 30 or higher. Erlene is in the room where the tunnel forks north and south. You can enter from Batallia Downs [S] at J-10, or use a survival guide. She asks for twelve sheets of vellum."},
+    {"title": "Get 12 Sheets of Vellum", "note": "Crawlers' Nest [S], K-8 (first map), or the Auction House",
+     "done": [{"item": 2550}, {"event": "175:12"}],
+     "zone": 171, "spot": "tucker",
+     "head": "Get twelve sheets of vellum", "text": "Buy them at the Auction House under Leathercraft, or get them from Tucker. Tucker only deals after the quest has started and you have talked to him. Trade him 4 stacks of 12 Rolanberries at once for 4 sheets. You can do this 3 times, even if you trade less each time, so bring 12 stacks of 12 Rolanberries. Champalpieu in Upper Jeuno sells Rolanberries for 120 gil."},
+    {"title": "Trade the vellum to Erlene", "note": "The Eldieme Necropolis [S], J-8. Cutscene.",
+     "done": [{"event": "175:12"}],
+     "cutscene": "175:12",
+     "zone": 175, "spot": "erlene",
+     "head": "Trade 12 Sheets of Vellum to Erlene", "text": "Trade exactly twelve sheets and nothing else. Do it on Black Mage, Red Mage, Summoner or Blue Mage; the job does not need to be level 30. A cutscene follows, then she asks you to use a special ability."},
+    {"title": "Talk to Erlene with a special ability active", "note": "The Eldieme Necropolis [S], J-8. You get the Grimoire.",
+     "done": [{"completed": true}],
+     "cutscene": "175:14",
+     "zone": 175, "spot": "erlene",
+     "head": "Talk to Erlene while an ability is active", "text": "Use Astral Flow, Chainspell, Azure Lore or Manafont, then talk to Erlene while it is still active. You get the Grimoire and can change your job to Scholar. If she only repeats herself, the ability has run out."}
   ]
 }

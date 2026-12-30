@@ -1,8 +1,9 @@
 {
  "page": "Brace for the Unknown",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Choose to warp to ???? during the previous quest's cutscene to be transported to Provenance.\n • If you chose not to warp, return to the glimmering ??? after the cutscene ends and choose the warp option.\n• After a lengthy cutscene in Provenance, you will be rewarded with a Clairvoy ant and Provenance access."
+  "• Choose to warp to ???? during the previous quest's cutscene to be transported to Provenance.\n • If you chose not to warp, return to the glimmering ??? after the cutscene ends and choose the warp option.",
+  "• After a lengthy cutscene in Provenance, you will be rewarded with a Clairvoy ant and Provenance access."
  ]
 }

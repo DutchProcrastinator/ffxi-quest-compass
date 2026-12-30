@@ -1,8 +1,12 @@
 {
  "page": "Vanishing Act",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Ulamaal to begin this quest.\n• Speak to Fochacha at (I-9).\n• Head to the Alchemy Guild at (G-5) for a cutscene.\n• Begin harvesting Wajaom Woodlands to obtain the Rainbow berry.\n• Speak to Ulamaal for your reward."
+  "• Speak to Ulamaal to begin this quest.",
+  "• Speak to Fochacha at (I-9).",
+  "• Head to the Alchemy Guild at (G-5) for a cutscene.",
+  "• Begin harvesting Wajaom Woodlands to obtain the Rainbow berry.",
+  "• Speak to Ulamaal for your reward."
  ]
 }

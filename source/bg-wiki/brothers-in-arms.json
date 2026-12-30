@@ -1,8 +1,10 @@
 {
  "page": "Brothers in Arms",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Talk to Zazarg (A) at (G-7) Conflux #7.\n• You are tasked to defeat Blanga.\n • He is force popped near Conflux #8. See his page for details.\n• Upon defeating him with this quest active, everyone in the party will receive a Imperial pearl key item.\n• Return to Zazarg (A) for your reward."
+  "• Talk to Zazarg (A) at (G-7) Conflux #7.",
+  "• You are tasked to defeat Blanga.\n • He is force popped near Conflux #8. See his page for details.\n• Upon defeating him with this quest active, everyone in the party will receive a Imperial pearl key item.",
+  "• Return to Zazarg (A) for your reward."
  ]
 }

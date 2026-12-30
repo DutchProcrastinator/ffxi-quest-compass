@@ -1,8 +1,22 @@
 {
  "page": "Waking the Colossus",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "Warning: Trust Magic cannot be used in this BCNM, but the fight is targeted at level 75.\n• Approach Naja Salaheem in Aht Urhgan Whitegate (I-10) for a cutscene that begins the quest.\n• Examine Imperial Whitegate at Aht Urhgan Whitegate (L-8/9) to receive the Imperial missive.\n • The quest now appears under Aht Urhgan: Current Quests.\n• Examine the Audience Chamber in Ru'Lude Gardens at (H-6).\n• You must speak to representatives from the main nations, these can be done in any order.\n • Speak to Halver in Chateau d'Oraguille (I-9) to receive the San d'Orian approval letter.\n • Speak to Iron Eater in Metalworks (J-8) to receive the Bastokan approval letter.\n • Speak to Kupipi in Heavens Tower to receive the Windurstian approval letter.\n• Return to the Audience Chamber in Ru'Lude Gardens at (H-6) for the Jeunoan approval letter.\n• Examine Imperial Whitegate at Aht Urhgan Whitegate (L-8/9) to receive the present for Megomak.\n • To save time buy 3 Slabs of Plumbago from the AH or you can choose to farm them from Troll enemies in Mount Zhayolm or through mining.\n• Examine the Acid-eaten Door in Mount Zhayolm at the northwest corner of (I-9) to receive the Megomak's shopping list.\n • The door is past the Gates of Halvung near Halvung Staging Point, not the other one.\n  • Requires a Cast metal plate to open the Gates of Halvung.\n• Trade 3 Slabs of Plumbago to the Acid-eaten Door to receive the lightning cell.\n• Examine the blank target on the single dark lamp at the Nyzul Isle Staging Point in Alzadaal Undersea Ruins (J-8/9) for a cutscene.\n• Examine the Runic Seal in Alzadaal Undersea Ruins (I-8/9) to start the BCNM fight.\n • In this fight, you will be against Alexander.\n • Alexander can spawn up to three Alexander Images.\n • At low HP, Alexander will use Divine Judgment dealing high damage to everyone in range.\n• Upon defeating the BCNM you will receive the Whisper of radiance.\n• Examine Imperial Whitegate at Aht Urhgan Whitegate (L-8/9) for a cutscene.\n• Speak to Naja Salaheem to choose your reward."
+  "• Approach Naja Salaheem in Aht Urhgan Whitegate (I-10) for a cutscene that begins the quest.",
+  "• Examine Imperial Whitegate at Aht Urhgan Whitegate (L-8/9) to receive the Imperial missive.\n • The quest now appears under Aht Urhgan: Current Quests.",
+  "• Examine the Audience Chamber in Ru'Lude Gardens at (H-6).",
+  "• You must speak to representatives from the main nations, these can be done in any order.\n • Speak to Iron Eater in Metalworks (J-8) to receive the Bastokan approval letter.",
+  "• Speak to Halver in Chateau d'Oraguille (I-9) to receive the San d'Orian approval letter.",
+  "• Speak to Kupipi in Heavens Tower to receive the Windurstian approval letter.",
+  "• Return to the Audience Chamber in Ru'Lude Gardens at (H-6) for the Jeunoan approval letter.",
+  "• Examine Imperial Whitegate at Aht Urhgan Whitegate (L-8/9) to receive the present for Megomak.\n • To save time buy 3 Slabs of Plumbago from the AH or you can choose to farm them from Troll enemies in Mount Zhayolm or through mining.",
+  "• Examine the Acid-eaten Door in Mount Zhayolm at the northwest corner of (I-9) to receive the Megomak's shopping list.\n • The door is past the Gates of Halvung near Halvung Staging Point, not the other one.\n  • Requires a Cast metal plate to open the Gates of Halvung.",
+  "• To save time buy 3 Slabs of Plumbago from the AH or you can choose to farm them from Troll enemies in Mount Zhayolm or through mining.",
+  "• Trade 3 Slabs of Plumbago to the Acid-eaten Door to receive the lightning cell.",
+  "• Examine the blank target on the single dark lamp at the Nyzul Isle Staging Point in Alzadaal Undersea Ruins (J-8/9) for a cutscene.",
+  "Warning: Trust Magic cannot be used in this BCNM, but the fight is targeted at level 75.\n• Examine the Runic Seal in Alzadaal Undersea Ruins (I-8/9) to start the BCNM fight.\n • In this fight, you will be against Alexander.\n • Alexander can spawn up to three Alexander Images.\n • At low HP, Alexander will use Divine Judgment dealing high damage to everyone in range.\n• Upon defeating the BCNM you will receive the Whisper of radiance.",
+  "• Examine Imperial Whitegate at Aht Urhgan Whitegate (L-8/9) for a cutscene.",
+  "• Speak to Naja Salaheem to choose your reward."
  ]
 }

@@ -2,32 +2,36 @@
   "name": "Beast from the East",
   "label": "Crystal War quest",
   "order": 7030,
-  "about": "Crystal War quest.",
+  "about": "Look into the old legend of the Mountain's Eye for a scholar.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 136,
-    "bit": 30
-  },
-  "completed": {
-    "log": 200,
-    "bit": 30
-  },
+  "current": {"log": 136, "bit": 30},
+  "completed": {"log": 200, "bit": 30},
   "requires": [],
-  "finished": "Quest complete.",
+  "bring": [{"item": 17397, "name": "Shell Bug", "until": 4}],
+  "finished": "You received two random jewels and the title Wyrmsworn Protector.",
   "steps": [
-    {
-      "title": "Go to Nichais",
-      "note": "Nichais, L-6.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Nichais",
-      "text": "",
-      "zone": 80,
-      "spot": "nichais"
-    }
+    {"title": "Talk to Nichais", "note": "Southern San d'Oria [S], L-6. Cutscene; this starts the quest.",
+     "done": [{"active": true}],
+     "zone": 80, "spot": "nichais",
+     "head": "Talk to Nichais", "text": "You will need a Shell Bug later in this quest. Fame from the Wings of the Goddess story is also listed as a requirement. Nichais is at L-6. Choose 'Immensely, yes' to go on; if you choose 'Not in the least, no', leave and start the scene again."},
+    {"title": "Check the Timeworn Altar", "note": "Grauberg [S], F-11. Long cutscene.",
+     "done": [],
+     "zone": 89, "spot": "timeworn-altar",
+     "head": "Check the Timeworn Altar", "text": "Go to Grauberg [S] and check the Timeworn Altar at F-11. A long cutscene plays."},
+    {"title": "Return to Nichais", "note": "Southern San d'Oria [S], L-6. Cutscene.",
+     "done": [],
+     "zone": 80, "spot": "nichais",
+     "head": "Report back to Nichais", "text": "Go back to Nichais at L-6 for a cutscene."},
+    {"title": "Get a Shell Bug", "note": "Dropped by Brass Quadav in present-day Vana'diel, for example Beadeaux, Palborough Mines or Pashhow Marshlands.",
+     "done": [{"item": 17397}],
+     "head": "Get a Shell Bug", "text": "A Brass Quadav can drop it. Hunt them in the present-day zones, not the [S] ones. The wiki lists Beadeaux, Palborough Mines and Pashhow Marshlands among the places. Keep it in your main inventory so you can trade it."},
+    {"title": "Trade the Shell Bug to Nichais", "note": "Southern San d'Oria [S], L-6. The fourth scene.",
+     "done": [],
+     "zone": 80, "spot": "nichais",
+     "head": "Trade the Shell Bug to Nichais", "text": "Trade the Shell Bug to Nichais at L-6 for the fourth scene."},
+    {"title": "Return to the Timeworn Altar", "note": "Grauberg [S], F-11. Final cutscene and reward.",
+     "done": [{"completed": true}],
+     "zone": 89, "spot": "timeworn-altar",
+     "head": "Check the Timeworn Altar again", "text": "Go back to the altar at F-11 in Grauberg [S] for the last cutscene. You get two random jewels and the title Wyrmsworn Protector. Keep a free inventory slot."}
   ]
 }

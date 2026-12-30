@@ -1,34 +1,316 @@
 {
-  "name": "Get the Picture",
-  "label": "Aht Urhgan quest",
-  "order": 4028,
-  "about": "Aht Urhgan quest.",
-  "checked": false,
-  "stub": true,
-  "current": {
-    "log": 128,
-    "bit": 4
+ "name": "Get the Picture",
+ "label": "Aht Urhgan quest",
+ "order": 4028,
+ "about": "Balakaf asks you for photos of eight places in Aht Urhgan.",
+ "checked": false,
+ "current": {
+  "log": 128,
+  "bit": 4
+ },
+ "completed": {
+  "log": 192,
+  "bit": 4
+ },
+ "requires": [],
+ "bring": [
+  {
+   "item": 4102,
+   "name": "Light Crystal",
+   "until": 23
   },
-  "completed": {
-    "log": 192,
-    "bit": 4
-  },
-  "requires": [],
-  "finished": "Quest complete.",
-  "steps": [
+  {
+   "item": 4110,
+   "name": "Light Cluster",
+   "until": 23
+  }
+ ],
+ "finished": "You received the Scenic Snapshotter title. For the bonus, zone, wait for the next Japanese midnight, talk to Balakaf, and look at the ??? places again: one has an Imperial Gold Piece. Trade it to Balakaf to unlock Five Seconds of Fame.",
+ "steps": [
+  {
+   "title": "Talk to Balakaf",
+   "note": "Balakaf, Aht Urhgan Whitegate, I-5. Starts the quest and gives you the image recorder.",
+   "done": [
     {
-      "title": "Go to Balakaf",
-      "note": "Balakaf, I-5.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "50:546",
-      "head": "Go to Balakaf",
-      "text": "",
-      "zone": 50,
-      "spot": "balakaf"
+     "active": true
+    },
+    {
+     "key_item": 773
     }
-  ]
+   ],
+   "cutscene": "50:545",
+   "zone": 50,
+   "spot": "balakaf",
+   "head": "Talk to Balakaf to start the quest",
+   "text": "Balakaf gives you the image recorder, a key item. Bring light sources for the photos: 5 Light Crystals and 3 Light Clusters in all, and an Ahriman Lens for each wrong photo. Do not use an Aurora Crystal: he rejects it."
+  },
+  {
+   "title": "Take the first picture",
+   "note": "Wajaom Woodlands, E-6, at the ???. Trade a Light Crystal. Needs cloudy weather (clouds with no other weather; fog does not count).",
+   "done": [
+    {
+     "event": "51:503"
+    }
+   ],
+   "zone": 51,
+   "spot": "qm7",
+   "head": "Photograph the volcano in Wajaom Woodlands",
+   "text": "Trade a Light Crystal to the ??? at E-6, then pick the picture from the menu. It needs cloudy weather (clouds with no other weather; fog does not count); before then, nothing works, and the guide waits until it is right. Pick the right picture or you need an Ahriman Lens."
+  },
+  {
+   "title": "Show the first picture to Balakaf",
+   "note": "Balakaf, Aht Urhgan Whitegate, I-5. You get an Imperial Silver Piece.",
+   "done": [],
+   "zone": 50,
+   "spot": "balakaf",
+   "head": "Show the picture to Balakaf",
+   "text": "Talk to Balakaf. If the picture is right, he gives you an Imperial Silver Piece (keep a free slot). If it is wrong, he keeps the recorder: change zones, talk to him, and trade an Ahriman Lens to repair it, then wait for the next Japanese midnight."
+  },
+  {
+   "title": "Get the recorder back for the second picture",
+   "note": "Balakaf, Aht Urhgan Whitegate, I-5. Wait for the next Japanese midnight and zone first.",
+   "done": [],
+   "wait": {
+    "day": "earth",
+    "zone": true
+   },
+   "zone": 50,
+   "spot": "balakaf",
+   "head": "Talk to Balakaf for the next request",
+   "text": "After a good picture you must change zones and wait until the next Japanese midnight. Then Balakaf hands the image recorder back and tells you where the next picture goes."
+  },
+  {
+   "title": "Take the second picture",
+   "note": "Arrapago Reef, G-8, at the ???. Trade a Light Crystal. Needs snow.",
+   "done": [
+    {
+     "event": "54:208"
+    }
+   ],
+   "zone": 54,
+   "spot": "qm5",
+   "head": "Photograph the Lovers' Rocks in Arrapago Reef",
+   "text": "Trade a Light Crystal to the ??? at G-8, then pick the picture from the menu. It needs snow; before then, nothing works, and the guide waits until it is right. He may say it is too dark: that is no failure. Use a Light Cluster at the same place. Pick the right picture or you need an Ahriman Lens."
+  },
+  {
+   "title": "Show the second picture to Balakaf",
+   "note": "Balakaf, Aht Urhgan Whitegate, I-5. You get an Imperial Silver Piece.",
+   "done": [],
+   "zone": 50,
+   "spot": "balakaf",
+   "head": "Show the picture to Balakaf",
+   "text": "Talk to Balakaf. If the picture is right, he gives you an Imperial Silver Piece (keep a free slot). If it is wrong, he keeps the recorder: change zones, talk to him, and trade an Ahriman Lens to repair it, then wait for the next Japanese midnight."
+  },
+  {
+   "title": "Get the recorder back for the third picture",
+   "note": "Balakaf, Aht Urhgan Whitegate, I-5. Wait for the next Japanese midnight and zone first.",
+   "done": [],
+   "wait": {
+    "day": "earth",
+    "zone": true
+   },
+   "zone": 50,
+   "spot": "balakaf",
+   "head": "Talk to Balakaf for the next request",
+   "text": "After a good picture you must change zones and wait until the next Japanese midnight. Then Balakaf hands the image recorder back and tells you where the next picture goes."
+  },
+  {
+   "title": "Take the third picture",
+   "note": "Arrapago Reef, G-8, at the ???. Trade a Light Cluster. Needs snow.",
+   "done": [],
+   "zone": 54,
+   "spot": "qm5",
+   "head": "Photograph the Lovers' Rocks in Arrapago Reef again",
+   "text": "Trade a Light Cluster to the same ??? in Arrapago Reef, G-8, in snow, and pick the picture from the menu. The first try with a Light Crystal may have been called too dark: this is the retake. A wrong picture needs an Ahriman Lens."
+  },
+  {
+   "title": "Show the third picture to Balakaf",
+   "note": "Balakaf, Aht Urhgan Whitegate, I-5. You get an Imperial Silver Piece.",
+   "done": [],
+   "zone": 50,
+   "spot": "balakaf",
+   "head": "Show the picture to Balakaf",
+   "text": "Talk to Balakaf. If the picture is right, he gives you an Imperial Silver Piece (keep a free slot). If it is wrong, he keeps the recorder: change zones, talk to him, and trade an Ahriman Lens to repair it, then wait for the next Japanese midnight."
+  },
+  {
+   "title": "Get the recorder back for the fourth picture",
+   "note": "Balakaf, Aht Urhgan Whitegate, I-5. Wait for the next Japanese midnight and zone first.",
+   "done": [],
+   "wait": {
+    "day": "earth",
+    "zone": true
+   },
+   "zone": 50,
+   "spot": "balakaf",
+   "head": "Talk to Balakaf for the next request",
+   "text": "After a good picture you must change zones and wait until the next Japanese midnight. Then Balakaf hands the image recorder back and tells you where the next picture goes."
+  },
+  {
+   "title": "Take the fourth picture",
+   "note": "Mount Zhayolm, C-9, at the ???. Trade a Light Crystal. Needs Vana'diel time 16:00 to 20:00.",
+   "done": [
+    {
+     "event": "61:150"
+    }
+   ],
+   "zone": 61,
+   "spot": "qm11",
+   "head": "Photograph the ruins in Mount Zhayolm",
+   "text": "Trade a Light Crystal to the ??? at C-9, then pick the picture from the menu. It needs Vana'diel time 16:00 to 20:00; before then, nothing works, and the guide waits until it is right. Pick the right picture or you need an Ahriman Lens."
+  },
+  {
+   "title": "Show the fourth picture to Balakaf",
+   "note": "Balakaf, Aht Urhgan Whitegate, I-5. You get an Imperial Silver Piece.",
+   "done": [],
+   "zone": 50,
+   "spot": "balakaf",
+   "head": "Show the picture to Balakaf",
+   "text": "Talk to Balakaf. If the picture is right, he gives you an Imperial Silver Piece (keep a free slot). If it is wrong, he keeps the recorder: change zones, talk to him, and trade an Ahriman Lens to repair it, then wait for the next Japanese midnight."
+  },
+  {
+   "title": "Get the recorder back for the fifth picture",
+   "note": "Balakaf, Aht Urhgan Whitegate, I-5. Wait for the next Japanese midnight and zone first.",
+   "done": [],
+   "wait": {
+    "day": "earth",
+    "zone": true
+   },
+   "zone": 50,
+   "spot": "balakaf",
+   "head": "Talk to Balakaf for the next request",
+   "text": "After a good picture you must change zones and wait until the next Japanese midnight. Then Balakaf hands the image recorder back and tells you where the next picture goes."
+  },
+  {
+   "title": "Take the fifth picture",
+   "note": "Halvung, I-8, at the ???. Trade a Light Crystal. Needs Vana'diel time 4:00 to 10:00.",
+   "done": [
+    {
+     "event": "62:2"
+    }
+   ],
+   "zone": 62,
+   "spot": "qm5",
+   "head": "Photograph the lava flows in Halvung",
+   "text": "Trade a Light Crystal to the ??? at I-8, then pick the picture from the menu. It needs Vana'diel time 4:00 to 10:00; before then, nothing works, and the guide waits until it is right. Pick the right picture or you need an Ahriman Lens."
+  },
+  {
+   "title": "Show the fifth picture to Balakaf",
+   "note": "Balakaf, Aht Urhgan Whitegate, I-5. You get an Imperial Silver Piece.",
+   "done": [],
+   "zone": 50,
+   "spot": "balakaf",
+   "head": "Show the picture to Balakaf",
+   "text": "Talk to Balakaf. If the picture is right, he gives you an Imperial Silver Piece (keep a free slot). If it is wrong, he keeps the recorder: change zones, talk to him, and trade an Ahriman Lens to repair it, then wait for the next Japanese midnight."
+  },
+  {
+   "title": "Get the recorder back for the sixth picture",
+   "note": "Balakaf, Aht Urhgan Whitegate, I-5. Wait for the next Japanese midnight and zone first.",
+   "done": [],
+   "wait": {
+    "day": "earth",
+    "zone": true
+   },
+   "zone": 50,
+   "spot": "balakaf",
+   "head": "Talk to Balakaf for the next request",
+   "text": "After a good picture you must change zones and wait until the next Japanese midnight. Then Balakaf hands the image recorder back and tells you where the next picture goes."
+  },
+  {
+   "title": "Take the sixth picture",
+   "note": "Aydeewa Subterrane, G-10, at the ???. Trade a Light Cluster. Needs windy weather.",
+   "done": [
+    {
+     "event": "68:2"
+    }
+   ],
+   "zone": 68,
+   "spot": "qm4",
+   "head": "Photograph the ruins in Aydeewa Subterrane",
+   "text": "Trade a Light Cluster to the ??? at G-10, then pick the picture from the menu. It needs windy weather; before then, nothing works, and the guide waits until it is right. Enter the zone from Wajaom Woodlands, D-9. Pick the right picture or you need an Ahriman Lens."
+  },
+  {
+   "title": "Show the sixth picture to Balakaf",
+   "note": "Balakaf, Aht Urhgan Whitegate, I-5. You get an Imperial Silver Piece.",
+   "done": [],
+   "zone": 50,
+   "spot": "balakaf",
+   "head": "Show the picture to Balakaf",
+   "text": "Talk to Balakaf. If the picture is right, he gives you an Imperial Silver Piece (keep a free slot). If it is wrong, he keeps the recorder: change zones, talk to him, and trade an Ahriman Lens to repair it, then wait for the next Japanese midnight."
+  },
+  {
+   "title": "Get the recorder back for the seventh picture",
+   "note": "Balakaf, Aht Urhgan Whitegate, I-5. Wait for the next Japanese midnight and zone first.",
+   "done": [],
+   "wait": {
+    "day": "earth",
+    "zone": true
+   },
+   "zone": 50,
+   "spot": "balakaf",
+   "head": "Talk to Balakaf for the next request",
+   "text": "After a good picture you must change zones and wait until the next Japanese midnight. Then Balakaf hands the image recorder back and tells you where the next picture goes."
+  },
+  {
+   "title": "Take the seventh picture",
+   "note": "Mamook, E-8, at the ???. Trade a Light Crystal. Needs clear weather and Vana'diel time 7:00 to 11:00.",
+   "done": [
+    {
+     "event": "65:208"
+    }
+   ],
+   "zone": 65,
+   "spot": "qm3",
+   "head": "Photograph the waterfall in Mamook",
+   "text": "Trade a Light Crystal to the ??? at E-8, then pick the picture from the menu. It needs clear weather and Vana'diel time 7:00 to 11:00; before then, nothing works, and the guide waits until it is right. Pick the right picture or you need an Ahriman Lens."
+  },
+  {
+   "title": "Show the seventh picture to Balakaf",
+   "note": "Balakaf, Aht Urhgan Whitegate, I-5. You get an Imperial Silver Piece.",
+   "done": [],
+   "zone": 50,
+   "spot": "balakaf",
+   "head": "Show the picture to Balakaf",
+   "text": "Talk to Balakaf. If the picture is right, he gives you an Imperial Silver Piece (keep a free slot). If it is wrong, he keeps the recorder: change zones, talk to him, and trade an Ahriman Lens to repair it, then wait for the next Japanese midnight."
+  },
+  {
+   "title": "Get the recorder back for the eighth picture",
+   "note": "Balakaf, Aht Urhgan Whitegate, I-5. Wait for the next Japanese midnight and zone first.",
+   "done": [],
+   "wait": {
+    "day": "earth",
+    "zone": true
+   },
+   "zone": 50,
+   "spot": "balakaf",
+   "head": "Talk to Balakaf for the next request",
+   "text": "After a good picture you must change zones and wait until the next Japanese midnight. Then Balakaf hands the image recorder back and tells you where the next picture goes."
+  },
+  {
+   "title": "Take the eighth picture",
+   "note": "Caedarva Mire, E-10, at the ???. Trade a Light Cluster. Needs Vana'diel time 20:00 to 4:00.",
+   "done": [
+    {
+     "event": "79:136"
+    }
+   ],
+   "zone": 79,
+   "spot": "qm5",
+   "head": "Photograph the graveyard in Caedarva Mire",
+   "text": "Trade a Light Cluster to the ??? at E-10, then pick the picture from the menu. It needs Vana'diel time 20:00 to 4:00; before then, nothing works, and the guide waits until it is right. Pick the right picture or you need an Ahriman Lens."
+  },
+  {
+   "title": "Show the eighth picture to Balakaf",
+   "note": "Balakaf, Aht Urhgan Whitegate, I-5. Quest complete.",
+   "done": [
+    {
+     "completed": true
+    }
+   ],
+   "zone": 50,
+   "spot": "balakaf",
+   "head": "Show the picture to Balakaf",
+   "text": "Talk to Balakaf. If the picture is right, the quest ends. If it is wrong, he keeps the recorder: change zones, talk to him, and trade an Ahriman Lens to repair it, then wait for the next Japanese midnight.",
+   "cutscene": "50:546"
+  }
+ ]
 }

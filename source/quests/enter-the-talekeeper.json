@@ -3,9 +3,8 @@
   "label": "Bastok 8-2",
   "page": "Bastok Mission 8-2",
   "order": 9117,
-  "about": "Bastok mission.",
+  "about": "Investigate Kuftal Tunnel for Drake Fang.",
   "checked": false,
-  "stub": true,
   "mission": 21,
   "current": {
     "log": 65535,
@@ -17,17 +16,86 @@
   "finished": "Next is The Salt of the Earth.",
   "steps": [
     {
-      "title": "Go to Drake Fang",
-      "note": "Drake Fang, H-6.",
+      "title": "Accept the mission from a Bastok Gate Guard",
+      "note": "Rashid (H-10), Cleades (D-11), Argus (L-7), or Malduc (J-8).",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "places": [
+        [234, "rashid"],
+        [235, "cleades"],
+        [236, "argus"],
+        [237, "malduc"]
+      ],
+      "head": "Accept Enter the Talekeeper from a Bastok Gate Guard",
+      "text": "If the mission is not offered yet, trade crystals to a Conquest NPC to raise your Rank bar. Then accept the mission from any Bastok Gate Guard: Rashid in Bastok Mines (H-10), Cleades in Bastok Markets (D-11), Argus in Port Bastok (L-7), or Malduc in Metalworks (J-8)."
+    },
+    {
+      "title": "Talk to Drake Fang",
+      "note": "Zeruhn Mines, H-6.",
+      "done": [
+        {
+          "event": "172:202"
+        }
+      ],
+      "zone": 172,
+      "spot": "drake-fang",
+      "head": "Talk to Drake Fang in Zeruhn Mines",
+      "text": "Go to Zeruhn Mines and talk to Drake Fang at H-6. The Survival Guide is the fastest way there."
+    },
+    {
+      "title": "Check the upper ??? in Kuftal Tunnel",
+      "note": "Kuftal Tunnel Map 1, H-8.",
+      "done": [
+        {
+          "event": "174:12"
+        }
+      ],
+      "zone": 174,
+      "spot": "qm5",
+      "head": "Check the upper ??? in Kuftal Tunnel",
+      "text": "Go to Kuftal Tunnel Map 1 via the Survival Guide or from Western Altepa Desert at H-4, then examine the ??? at H-8. Choose yes to extract the piece of wood, and it falls off the cliff. Everyone in your party needs to check this ??? to get the key item later."
+    },
+    {
+      "title": "Defeat the three NM Ghosts",
+      "note": "Kuftal Tunnel Map 1, H-8 (below the cliff).",
+      "done": [],
+      "zone": 174,
+      "spot": "qm6",
+      "head": "Spawn and defeat the three NM Ghosts",
+      "text": "Use Sneak and head down around the cliff to the second ??? directly below the first one at H-8. Three Ghost NMs of level 68 appear when you check it: Gordov's, Gizerl's and Dervo's. Defeat all three (on retail, pulling Gordov's Ghost and letting the other two despawn also works)."
+    },
+    {
+      "title": "Check the lower ??? again",
+      "note": "Kuftal Tunnel Map 1, H-8. Gives Old piece of wood.",
+      "done": [
+        {
+          "event": "174:13"
+        },
+        {
+          "key_item": 293
+        }
+      ],
+      "zone": 174,
+      "spot": "qm6",
+      "head": "Check the lower ??? for the Old piece of wood",
+      "text": "With the ghosts beaten, check the lower ??? (H-8) once more: a cutscene gives you the Old piece of wood key item."
+    },
+    {
+      "title": "Return to Drake Fang",
+      "note": "Zeruhn Mines, H-6. Gives Rank 9 and 80,000 gil.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Drake Fang",
-      "text": "",
+      "cutscene": "172:204",
       "zone": 172,
-      "spot": "drake-fang"
+      "spot": "drake-fang",
+      "head": "Return to Drake Fang in Zeruhn Mines",
+      "text": "Talk to Drake Fang at H-6 in Zeruhn Mines for a cutscene that moves you to Bastok Mines and finishes the mission for Rank 9 and 80,000 gil. For more cutscenes, if you like, visit Iron Eater in Metalworks (J-8), and Detzo (I-6) and Gumbah (J-7) in Bastok Mines."
     }
   ],
   "completed": {

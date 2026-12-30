@@ -3,32 +3,37 @@
   "label": "Crystal War quest",
   "page": "Provenance (Quest)",
   "order": 7091,
-  "about": "Crystal War quest.",
+  "about": "Gather three petrifacts and visit the crystal in Provenance.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 136,
-    "bit": 95
-  },
-  "completed": {
-    "log": 200,
-    "bit": 95
-  },
-  "requires": [
-    "brace-for-the-unknown"
-  ],
-  "finished": "Quest complete.",
+  "current": {"log": 136, "bit": 95},
+  "completed": {"log": 200, "bit": 95},
+  "requires": ["brace-for-the-unknown"],
+  "finished": "Quest complete. Crystal Guardian begins by itself.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "title": "Get the three petrifacts",
+      "note": "Beguiling, Seductive and Maddening petrifact (key items).",
+      "head": "Get the Beguiling, Seductive and Maddening petrifacts",
+      "text": "You need to have finished Brace for the Unknown first. Each petrifact is a key item. A Voidwatch officer sells each one for 330,000 cruor. They also drop rarely in Voidwatch battles, and the matching Radiance (Beguiling, Seductive or Maddening) always drops its own petrifact. You can look at the Regal Pawprints after each one.",
+      "done": []
+    },
+    {
+      "title": "Examine the Regal Pawprints",
+      "note": "Provenance. A cutscene plays for each petrifact you have.",
+      "head": "Examine the Regal Pawprints in Provenance",
+      "text": "Examine the Regal Pawprints after getting one petrifact, again with two, and again with all three. If you wait until you have all three, you see all three cutscenes in a row. Do it once more with all three if nothing happens.",
+      "zone": 222,
+      "spot": "regal-pawprints",
+      "done": []
+    },
+    {
+      "title": "Examine the Provenance Protocrystal",
+      "note": "Provenance. A short cutscene ends the quest.",
+      "head": "Examine the Provenance Protocrystal",
+      "text": "Examine the Provenance Protocrystal for a short cutscene. It completes the quest and starts Crystal Guardian.",
+      "zone": 222,
+      "spot": "provenance-protocrystal",
+      "done": [{"completed": true}]
     }
   ]
 }

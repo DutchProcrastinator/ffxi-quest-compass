@@ -30,7 +30,7 @@ for job in sorted((R / "jobs").iterdir()):
         for n, s in v.get("spots", {}).items():
             if n in old: continue
             spots = places["zones"].setdefault(z, {"spots": {}})["spots"]
-            same = [m for m, t in spots.items() if math.dist(t["world"], s["world"]) < 3 and t.get("map", 0) == s.get("map", 0) and t["label"].split(",")[0] == s["label"].split(",")[0]]
+            same = [m for m, t in spots.items() if math.dist(*zip(*zip(t["world"], s["world"]))) < 3 and t.get("map", 0) == s.get("map", 0) and t["label"].split(",")[0] == s["label"].split(",")[0]]
             if same: m = same[0]
             else:
                 m, k = n, 2

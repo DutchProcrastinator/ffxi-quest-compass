@@ -2,33 +2,16 @@
   "name": "Endings and Beginnings",
   "label": "Crystal War quest",
   "order": 7093,
-  "about": "Crystal War quest.",
+  "about": "A short trip out of Provenance closes this story.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 136,
-    "bit": 97
-  },
-  "completed": {
-    "log": 200,
-    "bit": 97
-  },
-  "requires": [
-    "crystal-guardian"
-  ],
+  "current": {"log": 136, "bit": 97},
+  "completed": {"log": 200, "bit": 97},
+  "requires": ["crystal-guardian"],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Provenance",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Provenance",
-      "text": "",
-      "zone": 222
-    }
+    {"title": "Leave Provenance through the Planar Rift", "note": "Provenance, Planar Rift. Walk of Echoes: final cutscene, which ends this quest and starts the next one.",
+     "done": [{"completed": true}],
+     "zone": 222, "spot": "planar-rift",
+     "head": "Leave Provenance through the Planar Rift", "text": "You need to have finished Crystal Guardian first. Go to the Planar Rift in Provenance and take it back to Walk of Echoes. A last cutscene plays there. It ends this quest and starts Ad Infinitum."}
   ]
 }

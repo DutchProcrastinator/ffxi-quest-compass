@@ -2,9 +2,8 @@
   "name": "Promotion: Lance Corporal",
   "label": "Aht Urhgan quest",
   "order": 4043,
-  "about": "Aht Urhgan quest.",
+  "about": "Help a fellow mercenary make a batch of mythralline.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 128,
     "bit": 92
@@ -19,18 +18,131 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abquhbah",
-      "note": "Abquhbah, I-10.",
+      "title": "Talk to Abquhbah",
+      "note": "Aht Urhgan Whitegate, I-10. Cutscene; the quest starts.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 50,
+      "spot": "abquhbah",
+      "head": "Talk to Abquhbah",
+      "text": "You need to be a Superior Private and have 25 points from Assaults. Finish Promotion: Superior Private first. Talk to Abquhbah near Salaheem's Sentinels in Aht Urhgan Whitegate at I-10 to start the quest."
+    },
+    {
+      "title": "Talk to Nafiwaa",
+      "note": "Aht Urhgan Whitegate, Alchemists' Guild, G-5. You get 5 empty test tubes (key items).",
+      "done": [
+        {
+          "event": "50:5035"
+        },
+        {
+          "key_item": 814
+        }
+      ],
+      "zone": 50,
+      "spot": "nafiwaa",
+      "head": "Talk to Nafiwaa",
+      "text": "Nafiwaa is at the Alchemists' Guild in Aht Urhgan Whitegate, at G-5. He gives you five empty test tubes as key items. If nothing happens, check that Abquhbah's first cutscene is done."
+    },
+    {
+      "title": "Fill test tube #1",
+      "note": "Wajaom Woodlands, H-11. Mythralline Wellspring.",
+      "done": [
+        {
+          "key_item": 819
+        }
+      ],
+      "any_order": true,
+      "zone": 51,
+      "spot": "mythralline-wellspring-1",
+      "head": "Examine the Mythralline Wellspring at H-11",
+      "text": "Examine the Mythralline Wellspring at H-11 in Wajaom Woodlands. Empty test tube #1 becomes test tube #1. Fill all five tubes before you go back to Nafiwaa; you can do them in any order."
+    },
+    {
+      "title": "Fill test tube #2",
+      "note": "Wajaom Woodlands, G-11. Mythralline Wellspring.",
+      "done": [
+        {
+          "key_item": 820
+        }
+      ],
+      "any_order": true,
+      "zone": 51,
+      "spot": "mythralline-wellspring-2",
+      "head": "Examine the Mythralline Wellspring at G-11",
+      "text": "Examine the Mythralline Wellspring at G-11 in Wajaom Woodlands. Empty test tube #2 becomes test tube #2. Fill all five tubes before you go back to Nafiwaa; you can do them in any order."
+    },
+    {
+      "title": "Fill test tube #3",
+      "note": "Wajaom Woodlands, I-7. Mythralline Wellspring.",
+      "done": [
+        {
+          "key_item": 821
+        }
+      ],
+      "any_order": true,
+      "zone": 51,
+      "spot": "mythralline-wellspring-3",
+      "head": "Examine the Mythralline Wellspring at I-7",
+      "text": "Examine the Mythralline Wellspring at I-7 in Wajaom Woodlands. Empty test tube #3 becomes test tube #3. Fill all five tubes before you go back to Nafiwaa; you can do them in any order."
+    },
+    {
+      "title": "Fill test tube #4",
+      "note": "Wajaom Woodlands, J-8. Mythralline Wellspring.",
+      "done": [
+        {
+          "key_item": 822
+        }
+      ],
+      "any_order": true,
+      "zone": 51,
+      "spot": "mythralline-wellspring-4",
+      "head": "Examine the Mythralline Wellspring at J-8",
+      "text": "Examine the Mythralline Wellspring at J-8 in Wajaom Woodlands. Empty test tube #4 becomes test tube #4. Fill all five tubes before you go back to Nafiwaa; you can do them in any order."
+    },
+    {
+      "title": "Fill test tube #5",
+      "note": "Bhaflau Thickets, G-7. Mythralline Wellspring.",
+      "done": [
+        {
+          "key_item": 823
+        }
+      ],
+      "any_order": true,
+      "zone": 52,
+      "spot": "mythralline-wellspring-5",
+      "head": "Examine the Mythralline Wellspring at G-7",
+      "text": "Examine the Mythralline Wellspring at G-7 in Bhaflau Thickets. Empty test tube #5 becomes test tube #5. Fill all five tubes before you go back to Nafiwaa; you can do them in any order."
+    },
+    {
+      "title": "Mix the mythralline with Nafiwaa",
+      "note": "Aht Urhgan Whitegate, G-5. Cutscene and mixing.",
+      "done": [],
+      "cutscene": "50:5038",
+      "zone": 50,
+      "spot": "nafiwaa",
+      "head": "Bring the five test tubes to Nafiwaa",
+      "text": "Talk to Nafiwaa with all five filled tubes. You choose how much of each tube goes into the mixture. A better mixture gives more Imperial Currency. You can throw a mixture out and try again with what is left in the tubes; empty tubes can be filled again at the wellsprings. Only an accepted mixture counts. Luminium is the best result and gives 2 Imperial Gold Pieces: use tube #3 three times, and tubes #2, #4 and #5 once each."
+    },
+    {
+      "title": "Return to Abquhbah",
+      "note": "Aht Urhgan Whitegate, I-10. Wait a game day. Cutscene; choose \"Helping his fellow mercenaries\".",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "50:5031",
-      "head": "Go to Abquhbah",
-      "text": "",
+      "wait": {
+        "day": "game",
+        "zone": true
+      },
       "zone": 50,
-      "spot": "abquhbah"
+      "spot": "abquhbah",
+      "head": "Go back to Abquhbah",
+      "text": "Wait for the next Vana'diel day and change zones at least once. Then walk into Abquhbah's area in Aht Urhgan Whitegate at I-10 for a cutscene. Choose \"Helping his fellow mercenaries\" to finish the quest. Free an inventory slot: you may get Imperial Currency."
     }
   ]
 }

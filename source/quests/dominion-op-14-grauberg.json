@@ -2,9 +2,8 @@
   "name": "Dominion Op 14 (Grauberg)",
   "label": "Abyssea quest",
   "order": 5180,
-  "about": "Abyssea quest.",
+  "about": "Defeat five Goblin Meatgrinders in Abyssea - Grauberg for the Resistance.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 191
@@ -17,16 +16,41 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Grauberg",
-      "note": "BG Wiki says what to do.",
+      "title": "Accept the quest",
+      "note": "Dominion Sergeant, Abyssea - Grauberg G-12",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to the Dominion Sergeant",
+      "text": "Talk to the Dominion Sergeant at G-12 in Abyssea - Grauberg, near Veridical Conflux #4, to accept Dominion Op 14. You need fame level 1 in Abyssea - Grauberg.",
+      "zone": 254,
+      "spot": "dsgt-cornelia"
+    },
+    {
+      "title": "Defeat 5 Goblin Meatgrinders",
+      "note": "Abyssea - Grauberg J-11; level 85 to 100",
+      "done": [],
+      "head": "Defeat 5 Goblin Meatgrinders",
+      "text": "Defeat five Goblin Meatgrinders around J-11 in Abyssea - Grauberg. They are level 85 to 100 Goblins that detect by sight. Your progress is kept if you zone out or change jobs.",
+      "zone": 254
+    },
+    {
+      "title": "Report to a Dominion Sergeant",
+      "note": "Any Dominion Sergeant in Abyssea - Grauberg",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Grauberg",
-      "text": "",
-      "zone": 254
+      "head": "Talk to any Dominion Sergeant",
+      "text": "Report back to any Dominion Sergeant in Abyssea - Grauberg (G-12, F-10, or L-6) to complete the quest. You receive Experience Points, Cruor, Dominion Notes, and a chance at a random Empyrean Armor +1 Body or Hands seal. Make sure you have a free inventory slot for a seal.",
+      "places": [
+        [254, "dsgt-cornelia"],
+        [254, "dsgt-tosuka"],
+        [254, "dsgt-wolfgang"]
+      ]
     }
   ]
 }

@@ -2,9 +2,8 @@
   "name": "Home, Home on the Range",
   "label": "Abyssea quest",
   "order": 5159,
-  "about": "Abyssea quest.",
+  "about": "Help a moogle in Abyssea - Uleguerand gather materials to rebuild.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 69
@@ -17,16 +16,87 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Uleguerand",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to the Moogle",
+      "note": "Abyssea - Uleguerand, F-7. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 253,
+      "spot": "moogle",
+      "head": "Talk to the Moogle",
+      "text": "You need Abyssea - Uleguerand fame level 2. Talk to the Moogle at F-7 near Veridical Conflux #07. He asks you to find materials for him."
+    },
+    {
+      "title": "Get the Piece of sodden oak lumber",
+      "note": "Abyssea - Uleguerand, G-11. Examine the Lumber Chest.",
+      "done": [
+        {
+          "key_item": 1718
+        }
+      ],
+      "zone": 253,
+      "spot": "lumber-chest",
+      "head": "Examine the Lumber Chest",
+      "text": "Go to Veridical Conflux #01 near the Cavernous Maw at G-11. Examine the Lumber Chest to receive the Piece of sodden oak lumber key item."
+    },
+    {
+      "title": "Return to the Moogle",
+      "note": "Abyssea - Uleguerand, F-7. Turn in the lumber.",
+      "done": [],
+      "zone": 253,
+      "spot": "moogle",
+      "head": "Return to the Moogle",
+      "text": "Return to the Moogle at F-7 near Veridical Conflux #07. He takes the Piece of sodden oak lumber and asks you for a Sodden linen cloth."
+    },
+    {
+      "title": "Get the Sodden linen cloth",
+      "note": "Abyssea - Uleguerand, J-5. Examine the Fabric Chest.",
+      "done": [
+        {
+          "key_item": 1719
+        }
+      ],
+      "zone": 253,
+      "spot": "fabric-chest",
+      "head": "Examine the Fabric Chest",
+      "text": "Go to Veridical Conflux #06 at J-5. Examine the Fabric Chest to receive the Sodden linen cloth key item."
+    },
+    {
+      "title": "Return to the Moogle",
+      "note": "Abyssea - Uleguerand, F-7. Turn in the cloth.",
+      "done": [],
+      "zone": 253,
+      "spot": "moogle",
+      "head": "Return to the Moogle",
+      "text": "Return to the Moogle at F-7 near Veridical Conflux #07. He takes the Sodden linen cloth and asks for a Dhorme khimaira's mane."
+    },
+    {
+      "title": "Defeat Dhorme Khimaira",
+      "note": "Abyssea - Uleguerand, F-7. Get Dhorme khimaira's mane.",
+      "done": [
+        {
+          "key_item": 1720
+        }
+      ],
+      "zone": 253,
+      "spot": "qm2",
+      "head": "Spawn and defeat Dhorme Khimaira",
+      "text": "Trade a Snow God Core, a Sisyphus Fragment, and a High-Quality Marid Hide to the ??? at F-7 to spawn Dhorme Khimaira. Defeat it to obtain the Dhorme khimaira's mane key item, which drops to everyone with this quest active."
+    },
+    {
+      "title": "Return to the Moogle",
+      "note": "Abyssea - Uleguerand, F-7. Reward: 1,500 Cruor.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Uleguerand",
-      "text": "",
-      "zone": 253
+      "zone": 253,
+      "spot": "moogle",
+      "head": "Return to the Moogle",
+      "text": "Return to the Moogle at F-7 near Veridical Conflux #07 to finish the quest and receive 1,500 Cruor."
     }
   ]
 }

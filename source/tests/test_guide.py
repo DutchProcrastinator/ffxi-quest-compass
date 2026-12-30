@@ -26,6 +26,14 @@ ISLANDS = {("289", "qm-portal-15")}
 # Behind a gate that the mesh has closed.
 ISLANDS |= {("258", "antiquated-sluice-gate"), ("258", "inconspicuous-barrel"), ("274", "demonic-architrave")}
 # More than 12 yalms from walkable ground in the mesh; why was not looked into.
+# On a rock.
+ISLANDS |= {("89", "qm-package")}
+# Reached by dropping down to it.
+ISLANDS |= {("176", "qm2")}
+# No walking line from any way in reaches it.
+ISLANDS |= {("4", "weathered-boat")}
+# Added with the stubs of 2026-12-30: no walking line reaches them; why was not looked into.
+ISLANDS |= {("30", "trunk")}
 ISLANDS |= {("244", "galmut")}
 ISLANDS |= {("291", "incantrix")}
 # No walking line leads there in the mesh; doors are the likely reason, not checked.

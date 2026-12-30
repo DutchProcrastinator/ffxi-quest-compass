@@ -2,9 +2,8 @@
   "name": "Ode to the Serpents",
   "label": "Aht Urhgan quest",
   "order": 4022,
-  "about": "Aht Urhgan quest.",
+  "about": "Help Fari-Wari with the sequel to his story.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 128,
     "bit": 44
@@ -19,17 +18,62 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Aht Urhgan Whitegate",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Fari-Wari",
+      "note": "Fari-Wari, Aht Urhgan Whitegate (K-12). Cutscene; the quest starts and you get Biyaada's letter.",
+      "head": "Talk to Fari-Wari in Aht Urhgan Whitegate",
+      "text": "You must have finished Saga of the Skyserpent first. The later steps need When the Bow Breaks and Fist of the People to be done before you can finish. Talk to Fari-Wari in Aht Urhgan Whitegate. A cutscene starts the quest and you get the key item Biyaada's letter.",
+      "zone": 50,
+      "spot": "fari-wari",
+      "done": [
+        {
+          "event": "50:882"
+        },
+        {
+          "active": true
+        },
+        {
+          "key_item": 895
+        }
+      ]
+    },
+    {
+      "title": "Talk to Gaweesh",
+      "note": "Gaweesh, Al Zahbi (G-8).",
+      "head": "Talk to Gaweesh in Al Zahbi",
+      "text": "Keep Biyaada's letter with you. Go to Al Zahbi and talk to Gaweesh, one of the adjutants. If nothing happens, check that you still have the letter.",
+      "zone": 48,
+      "spot": "gaweesh",
+      "done": []
+    },
+    {
+      "title": "Talk to Talhaal",
+      "note": "Talhaal, Al Zahbi (H-6).",
+      "head": "Talk to Talhaal in Al Zahbi",
+      "text": "Talk to Talhaal, the other adjutant, in Al Zahbi.",
+      "zone": 48,
+      "spot": "talhaal",
+      "done": []
+    },
+    {
+      "title": "Finish the two other quests",
+      "note": "When the Bow Breaks and Fist of the People.",
+      "head": "Complete When the Bow Breaks and Fist of the People",
+      "text": "Fari-Wari wants you to have completed both of these quests. They have their own steps in this guide. You can do them in any order.",
+      "done": []
+    },
+    {
+      "title": "Talk to Fari-Wari again",
+      "note": "Fari-Wari, Aht Urhgan Whitegate (K-12). The quest ends.",
+      "head": "Talk to Fari-Wari in Aht Urhgan Whitegate",
+      "text": "When both quests are done, talk to Fari-Wari again. A cutscene ends the quest and you get an Imperial Gold Piece. Make sure you have a free inventory slot.",
+      "zone": 50,
+      "spot": "fari-wari",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "50:883",
-      "head": "Go to Aht Urhgan Whitegate",
-      "text": "",
-      "zone": 50
+      "cutscene": "50:883"
     }
   ]
 }

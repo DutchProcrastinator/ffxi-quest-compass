@@ -2,35 +2,46 @@
   "name": "Promotion: Sergeant",
   "label": "Aht Urhgan quest",
   "order": 4045,
-  "about": "Aht Urhgan quest.",
+  "about": "Naja Salaheem sends you after a perfumier's lost trail.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 128,
-    "bit": 94
-  },
-  "completed": {
-    "log": 192,
-    "bit": 94
-  },
-  "requires": [
-    "promotion-corporal"
-  ],
+  "current": {"log": 128, "bit": 94},
+  "completed": {"log": 192, "bit": 94},
+  "requires": ["promotion-corporal"],
+  "bring": [{"item": 5577, "name": "Sutlac", "until": 4}],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Naja Salaheem",
-      "note": "Naja Salaheem, I-10.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "50:5057",
-      "head": "Go to Naja Salaheem",
-      "text": "",
-      "zone": 50,
-      "spot": "naja-salaheem"
-    }
+    {"title": "Talk to Naja Salaheem", "note": "Aht Urhgan Whitegate, I-10. Choose Balrahn Way.",
+     "done": [{"active": true}],
+     "cutscene": "50:5055",
+     "zone": 50, "spot": "naja-salaheem",
+     "head": "Talk to Naja Salaheem", "text": "You need 25 points of Assault as a Corporal and the Promotion: Corporal quest finished. When Naja gives you a choice, pick Balrahn Way. This starts the quest."},
+    {"title": "Go to Balrahn Way", "note": "Aht Urhgan Whitegate, G-9. Another cutscene: choose Where have you been.",
+     "done": [{"event": "50:5056"}],
+     "cutscene": "50:5056",
+     "zone": 50, "spot": "balrahn-way",
+     "head": "Walk to Balrahn Way", "text": "Walk to the spot in Aht Urhgan Whitegate to start a cutscene. When asked, choose Where have you been. If nothing happens, talk to Naja again."},
+    {"title": "Get a Sutlac", "note": "You need one for Totoroon.",
+     "done": [{"item": 5577}, {"event": "53:304"}],
+     "head": "Get a Sutlac", "text": "You need one Sutlac. Keep it in your main inventory. Buy it from the Auction House (Sweets), or make it with Cooking (skill 40, Fire crystal, and the Patissier key item)."},
+    {"title": "Go to Nashmau for the cutscene", "note": "Nashmau, H-9. Choose No, let's keep trying!",
+     "done": [],
+     "cutscene": "53:303",
+     "zone": 53, "spot": "cutscene-area",
+     "head": "Walk to the spot in Nashmau", "text": "Take the boat from Aht Urhgan Whitegate to Nashmau. A cutscene starts at H-9. Choose No, let's keep trying! If you choose the other answer, you must wait for a new game day and walk there again."},
+    {"title": "Trade the Sutlac to Totoroon", "note": "Nashmau, G-8.",
+     "done": [{"event": "53:304"}],
+     "cutscene": "53:304",
+     "zone": 53, "spot": "totoroon",
+     "head": "Trade the Sutlac to Totoroon", "text": "Trade exactly one Sutlac and nothing else."},
+    {"title": "Examine the ??? in Caedarva Mire", "note": "Caedarva Mire, I-10, east side of the pond. Cutscene.",
+     "done": [{"event": "79:20"}],
+     "cutscene": "79:20",
+     "zone": 79, "spot": "qm11",
+     "head": "Examine the ??? by the pond", "text": "Leave Nashmau to the east into Caedarva Mire. Go to I-10 and check the ??? on the east side of the pond."},
+    {"title": "Return to Naja Salaheem", "note": "Aht Urhgan Whitegate, I-10.",
+     "done": [{"completed": true}],
+     "cutscene": "50:5057",
+     "zone": 50, "spot": "naja-salaheem",
+     "head": "Talk to Naja Salaheem to finish", "text": "Talk to Naja to finish the quest. You get the S Wildcat badge and the title Sergeant."}
   ]
 }

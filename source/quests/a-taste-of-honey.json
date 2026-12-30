@@ -2,35 +2,39 @@
   "name": "A Taste of Honey",
   "label": "Aht Urhgan quest",
   "order": 4005,
-  "about": "Aht Urhgan quest.",
+  "about": "A cook in Whitegate wants a sweet ingredient for a dessert.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 128,
-    "bit": 12
-  },
-  "completed": {
-    "log": 192,
-    "bit": 12
-  },
-  "requires": [
-    "vanishing-act"
-  ],
+  "current": {"log": 128, "bit": 12},
+  "completed": {"log": 192, "bit": 12},
+  "requires": ["vanishing-act"],
+  "bring": [{"item": 5562, "name": "Pot of White Honey", "until": 2}],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Qutiba",
-      "note": "Qutiba, J-12.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "50:580",
-      "head": "Go to Qutiba",
-      "text": "",
+      "title": "Talk to Qutiba",
+      "note": "Qutiba, K-12, Aht Urhgan Whitegate. She starts the quest with a cutscene.",
+      "head": "Talk to Qutiba",
+      "text": "You need to have finished Vanishing Act first. Zone once after that and wait about one minute; the Mog House does not count as zoning. Then talk to Qutiba. If she only says something short, talk to her again until the cutscene plays. You may have to agree to hear a recipe.",
       "zone": 50,
-      "spot": "qutiba"
+      "spot": "qutiba-honey",
+      "done": [{"active": true}, {"event": "50:579"}]
+    },
+    {
+      "title": "Get three pots of white honey",
+      "note": "Pephredo Hives, Wajaom Woodlands. Each hive gives one pot of white honey.",
+      "head": "Get three pots of white honey",
+      "text": "Take a free inventory slot. Examine the Pephredo Hives in Wajaom Woodlands: each hive gives you one pot of white honey, once for each Japanese day. The Pephredo monsters near the hives are strong. You can also get white honey from Pephredo monsters, or buy it at the Auction House.",
+      "zone": 51,
+      "done": [{"item": 5562}, {"event": "50:580"}]
+    },
+    {
+      "title": "Trade the honey to Qutiba",
+      "note": "Qutiba, K-12, Aht Urhgan Whitegate. You get Irmik Helvasi and a cutscene.",
+      "head": "Trade three pots of white honey to Qutiba",
+      "text": "Trade three pots of white honey to Qutiba. You get Irmik Helvasi, so keep a free inventory slot. If you forget the recipe, trade her one more pot to hear it again.",
+      "zone": 50,
+      "spot": "qutiba-honey",
+      "done": [{"completed": true}]
     }
   ]
 }

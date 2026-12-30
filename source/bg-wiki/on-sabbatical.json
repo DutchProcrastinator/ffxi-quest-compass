@@ -1,8 +1,11 @@
 {
  "page": "On Sabbatical",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Erlene in The Eldieme Necropolis (S) at (J-8) to begin quest. You will be given Ulbrecht's sealed letter.\n• Speak to Gentle Tiger in Bastok Markets (S) at (H-6) for a cutscene.\n • You may need to speak to him multiple tines if you have not completed the Bastok (S) questline - if, for instance, he mentions that he has never heard of a bundle of half-inscribed scrolls, you will need to speak to him again.\n• Travel to the SW corner of Pashhow Marshlands (S) to touch the Indescript Markings targetable location, on the grid line between (E-11) and (E-10) for a cutscene. You will obtain Schultz's sealed letter.\n • There are level ~80 Virulent Peistes around the Indescript Markings that aggro on sight.\n  • Either come with Invisible handy and wait until they turn, or defeat them with a high enough leveled job.\n• Return to Erlene for your Klimaform Schema."
+  "• Speak to Erlene in The Eldieme Necropolis (S) at (J-8) to begin quest. You will be given Ulbrecht's sealed letter.",
+  "• Speak to Gentle Tiger in Bastok Markets (S) at (H-6) for a cutscene.\n • You may need to speak to him multiple tines if you have not completed the Bastok (S) questline - if, for instance, he mentions that he has never heard of a bundle of half-inscribed scrolls, you will need to speak to him again.",
+  "• Travel to the SW corner of Pashhow Marshlands (S) to touch the Indescript Markings targetable location, on the grid line between (E-11) and (E-10) for a cutscene. You will obtain Schultz's sealed letter.\n • There are level ~80 Virulent Peistes around the Indescript Markings that aggro on sight.\n  • Either come with Invisible handy and wait until they turn, or defeat them with a high enough leveled job.",
+  "• Return to Erlene for your Klimaform Schema."
  ]
 }

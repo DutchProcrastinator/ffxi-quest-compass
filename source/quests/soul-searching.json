@@ -2,32 +2,18 @@
   "name": "Soul Searching",
   "label": "Outlands quest",
   "order": 15042,
-  "about": "Outlands quest.",
+  "about": "Free the restless souls of lost pilgrims.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 120,
-    "bit": 162
-  },
-  "completed": {
-    "log": 184,
-    "bit": 162
-  },
+  "current": {"log": 120, "bit": 162},
+  "completed": {"log": 184, "bit": 162},
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received a Bat Earring and the title Guider of Souls to the Sanctuary.",
   "steps": [
-    {
-      "title": "Go to The Sanctuary of Zi'Tah",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "121:202",
-      "head": "Go to The Sanctuary of Zi'Tah",
-      "text": "",
-      "zone": 121
-    }
+    {"title": "Touch the Cermet Headstone", "note": "The Sanctuary of Zi'Tah, I-7. Cutscene, then you get the Bat Earring.",
+     "done": [{"completed": true}],
+     "cutscene": "121:202",
+     "zone": 121, "spot": "cermet-headstone",
+     "head": "Touch the Cermet Headstone with the prismatic fragment",
+     "text": "You need Zilart Mission 7, The Chamber of Oracles, done first. The quest starts at this same headstone, when you touch it again after the pilgrims are dealt with in that mission. Hold the prismatic fragment (a key item) and touch the headstone. A cutscene plays and the quest ends. Keep one inventory slot free for the Bat Earring. If nothing happens, you may not have the fragment."}
   ]
 }

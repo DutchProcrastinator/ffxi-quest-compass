@@ -2,31 +2,30 @@
   "name": "Refuel and Replenish (Grauberg)",
   "label": "Abyssea quest",
   "order": 5183,
-  "about": "Abyssea quest.",
+  "about": "Refuel a Martello in Abyssea - Grauberg and return the empty vat.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 224,
-    "bit": 150
-  },
-  "completed": {
-    "log": 232,
-    "bit": 150
-  },
+  "current": {"log": 224, "bit": 150},
+  "completed": {"log": 232, "bit": 150},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Abyssea - Grauberg",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Abyssea - Grauberg",
-      "text": "",
-      "zone": 254
-    }
+    {"title": "Talk to the Machine Outfitter", "note": "Abyssea - Grauberg, D-14. You get the Vat of martello fuel.",
+     "done": [{"active": true}, {"key_item": 1559}],
+     "zone": 254, "spot": "machine-outfitter",
+     "head": "Talk to the Machine Outfitter",
+     "text": "The Machine Outfitter is near the entrance at D-14. Choose \"Assist with replenishment\" to start the quest and get the Vat of martello fuel. You can only finish one Refuel and Replenish or A Mightier Martello quest per Vana'diel day across all Abyssea areas. Stay in the zone until you are done: leaving it takes the key item, and you must begin again."},
+    {"title": "Replenish a Martello", "note": "Abyssea - Grauberg. You get the Empty fuel vat.",
+     "done": [{"key_item": 1561}],
+     "places": [
+       [254, "gr-01-martello"], [254, "gr-02-martello"], [254, "gr-03-martello"], [254, "gr-04-martello"],
+       [254, "gr-05-martello"], [254, "gr-06-martello"], [254, "gr-07-martello"], [254, "gr-08-martello"]
+     ],
+     "head": "Replenish any Martello",
+     "text": "Examine any Martello in the zone, usually near a Veridical Conflux. Choose \"Prepare to replenish martello\" and confirm; this works even if the Martello is at 100% energy. Follow the direction shown in the menu rather than the chat log for the best result. The full Vat of martello fuel turns into an Empty fuel vat."},
+    {"title": "Return to the Machine Outfitter", "note": "Abyssea - Grauberg, D-14. Reward: Cruor.",
+     "done": [{"completed": true}],
+     "zone": 254, "spot": "machine-outfitter",
+     "head": "Report to the Machine Outfitter",
+     "text": "Talk to the Machine Outfitter at D-14 with the Empty fuel vat to finish the quest. You receive Cruor, with the amount depending on which Martello you refueled."}
   ]
 }

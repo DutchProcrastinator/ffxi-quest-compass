@@ -1,8 +1,14 @@
 {
  "page": "Led Astray",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Mhasbaf in Aht Urhgan Whitegate at (J-8) to begin this quest.\n• Walk downstairs to the pillar at (J-8) for a cutscene.\n• Speak to Tohka Telposkha at (I-8) for a cutscene.\n • You must tell the Galka to go to Port Ephramad.\n  • If you choose any other option, you must select again until you pick Port Ephramad. (You may find selecting the incorrect port entertaining.)\n• Talk to Rubahah at (F-9) and repeat this process, and then Cacaroon at (G-11) and do the same thing.\n• Walk to (I-11) (Down the ramp beside the ferry) for a cutscene to obtain the Letter from Bernahn.\n• Speak to Tataroon at (G-8) in Nashmau to complete the quest and obtain your reward."
+  "• Speak to Mhasbaf in Aht Urhgan Whitegate at (J-8) to begin this quest.",
+  "• Walk downstairs to the pillar at (J-8) for a cutscene.",
+  "• Speak to Tohka Telposkha at (I-8) for a cutscene.\n • You must tell the Galka to go to Port Ephramad.\n  • If you choose any other option, you must select again until you pick Port Ephramad. (You may find selecting the incorrect port entertaining.)",
+  "• Talk to Rubahah at (F-9) and repeat this process, and then Cacaroon at (G-11) and do the same thing.",
+  "• Talk to Rubahah at (F-9) and repeat this process, and then Cacaroon at (G-11) and do the same thing.",
+  "• Walk to (I-11) (Down the ramp beside the ferry) for a cutscene to obtain the Letter from Bernahn.",
+  "• Speak to Tataroon at (G-8) in Nashmau to complete the quest and obtain your reward."
  ]
 }

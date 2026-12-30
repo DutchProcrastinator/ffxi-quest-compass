@@ -2,9 +2,8 @@
   "name": "Promotion: Superior Private",
   "label": "Aht Urhgan quest",
   "order": 4042,
-  "about": "Aht Urhgan quest.",
+  "about": "Find proof of the Dark Rider for Naja Salaheem.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 128,
     "bit": 91
@@ -19,18 +18,43 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Naja Salaheem",
-      "note": "Naja Salaheem, I-10.",
+      "title": "Accept the quest from Naja Salaheem",
+      "note": "Naja Salaheem, I-10, Aht Urhgan Whitegate. He starts the quest.",
+      "head": "Talk to Naja Salaheem",
+      "text": "You must have finished Promotion: Private First Class first. You also need 25 points from Assaults done as Private First Class. Talk to Naja Salaheem in Aht Urhgan Whitegate to accept the quest. Then you have to change zone before you can go on.",
+      "zone": 50,
+      "spot": "naja-salaheem",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "50:5020"
+    },
+    {
+      "title": "Find the Warhorse Hoofprint",
+      "note": "Bhaflau Thickets, Caedarva Mire, Mount Zhayolm or Wajaom Woodlands. You get the Dark Rider hoofprint.",
+      "head": "Examine a Warhorse Hoofprint",
+      "text": "Go to Bhaflau Thickets, Caedarva Mire, Mount Zhayolm or Wajaom Woodlands. Any one of them will do. Look for a Warhorse Hoofprint on the ground and examine it to get the Dark Rider hoofprint. It shows up on widescan. If you have not zoned since you accepted the quest, zone first.",
+      "done": [
+        {
+          "key_item": 789
+        }
+      ]
+    },
+    {
+      "title": "Return to Naja Salaheem",
+      "note": "Naja Salaheem, I-10, Aht Urhgan Whitegate. You finish the quest.",
+      "head": "Talk to Naja Salaheem",
+      "text": "Bring the Dark Rider hoofprint back to Naja Salaheem in Aht Urhgan Whitegate. He takes it, and your PFC Wildcat badge. You get the SP Wildcat badge and the title Superior Private.",
+      "zone": 50,
+      "spot": "naja-salaheem",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "50:5022",
-      "head": "Go to Naja Salaheem",
-      "text": "",
-      "zone": 50,
-      "spot": "naja-salaheem"
+      "cutscene": "50:5022"
     }
   ]
 }

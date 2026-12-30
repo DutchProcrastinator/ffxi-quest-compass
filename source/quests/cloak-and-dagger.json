@@ -2,33 +2,44 @@
   "name": "Cloak and Dagger",
   "label": "Outlands quest",
   "order": 15011,
-  "about": "Outlands quest.",
+  "about": "Learn a new dagger weapon skill from Jakoh Wahcondalo in Kazham.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 120,
-    "bit": 13
-  },
-  "completed": {
-    "log": 184,
-    "bit": 13
-  },
+  "current": {"log": 120, "bit": 13},
+  "completed": {"log": 184, "bit": 13},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Jakoh Wahcondalo",
-      "note": "Jakoh Wahcondalo, J-9.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "250:284",
-      "head": "Go to Jakoh Wahcondalo",
-      "text": "",
-      "zone": 250,
-      "spot": "jakoh-wahcondalo"
-    }
+    {"title": "Talk to Jakoh Wahcondalo", "note": "Kazham, J-9, the house next to the home point. You get the Weapons Training Guide and the Dagger of Trials.",
+     "done": [{"active": true}, {"key_item": 343}],
+     "cutscene": "250:279",
+     "zone": 250, "spot": "jakoh-wahcondalo",
+     "head": "Talk to Jakoh Wahcondalo",
+     "text": "You need Dagger skill 230 or more and level 71 to start. You can't start if another weapon skill quest is active: quit that one first, with the person who gave it. Free an inventory slot, because you get the Dagger of Trials."},
+    {"title": "Break the latent on the Dagger of Trials", "note": "Anywhere. Use the dagger in fights until its weapon skill points are full.",
+     "done": [],
+     "head": "Break the latent on the Dagger of Trials",
+     "text": "Fight with the Dagger of Trials equipped until it has enough weapon skill points. Jakoh turns it away until it has 300 points. If you lose the dagger, ask Jakoh for a new one."},
+    {"title": "Trade the dagger back to Jakoh", "note": "Kazham, J-9. You get the Map to the Annals of Truth.",
+     "done": [{"event": "250:282"}, {"key_item": 344}],
+     "cutscene": "250:282",
+     "zone": 250, "spot": "jakoh-wahcondalo",
+     "head": "Trade the Dagger of Trials to Jakoh",
+     "text": "Trade only the dagger. Jakoh gives you the Map to the Annals of Truth and sends you to Gustav Tunnel."},
+    {"title": "Defeat the Baronial Bat", "note": "Gustav Tunnel, ??? at I-9 on map 2. Take Silent Oil and Prism Powder.",
+     "done": [],
+     "zone": 212, "spot": "annals-qm",
+     "head": "Examine the ??? and defeat the Baronial Bat",
+     "text": "Bring Silent Oil and Prism Powder. Inside, go to G-9 and take the western tunnel. At the fork go east. At I-8, leave the big room by its east tunnel. The ??? is at I-9 on map 2. Examining it with the map in your key items calls the Baronial Bat. It is weak to wind and light. The level 128 Unity warp drops you inside the tunnel to it."},
+    {"title": "Examine the ??? again", "note": "Gustav Tunnel, I-9 on map 2. You get the Annals of Truth.",
+     "done": [{"key_item": 345}],
+     "zone": 212, "spot": "annals-qm",
+     "head": "Examine the ??? again",
+     "text": "After the Baronial Bat is dead, examine the ??? once more to get the Annals of Truth. You only get it if you killed the bat while holding the Map to the Annals of Truth."},
+    {"title": "Return to Jakoh Wahcondalo", "note": "Kazham, J-9. You learn Evisceration.",
+     "done": [{"completed": true}],
+     "cutscene": "250:284",
+     "zone": 250, "spot": "jakoh-wahcondalo",
+     "head": "Talk to Jakoh Wahcondalo",
+     "text": "Talk to Jakoh with the Annals of Truth to learn the weapon skill Evisceration."}
   ]
 }

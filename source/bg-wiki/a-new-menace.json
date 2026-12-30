@@ -1,8 +1,13 @@
 {
  "page": "A New Menace",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• This quest is flagged upon completion of the previous quest, Re-Drafted by the Duchy.\n• Engage in and complete the three tier IV Voidwatch battles in field areas around the three nations:\n • Lancing Lamorak in West Ronfaure. (H-6), (H-8), (H-10).\n • Bhishani in South Gustaberg. (J-10), (K-7), (L-9).\n • Rw Nw Prt M Hrw in East Sarutabaruta, (G-11), (H-6), (J-5).\n• Return to any Atmacite Refiner to have your White stratum abyssite IV examined and upgraded to White stratum abyssite V.\n • You do not need to return to a refiner after each battle, only once all three are completed.\n• Engage in and complete the three tier V Voidwatch battles in the three crag areas:\n • Stachysaurus in La Theine Plateau. (E-5), (I-11), (L-8).\n • Gwynn Ap Nudd in Konschtat Highlands. (G-4), (I-11), (J-8).\n • Smierc in Tahrongi Canyon. (I-9), (I-12), (J-6).\n• Speak with any present-day Voidwatch Officer to receive a Voidwatch alarum.\n• Return to the Audience Chamber in Ru'Lude Gardens for a cutscene and to receive 50,000 gil."
+  "• This quest is flagged upon completion of the previous quest, Re-Drafted by the Duchy.",
+  "• Engage in and complete the three tier IV Voidwatch battles in field areas around the three nations:\n • Lancing Lamorak in West Ronfaure. (H-6), (H-8), (H-10).\n • Bhishani in South Gustaberg. (J-10), (K-7), (L-9).\n • Rw Nw Prt M Hrw in East Sarutabaruta, (G-11), (H-6), (J-5).",
+  "• Return to any Atmacite Refiner to have your White stratum abyssite IV examined and upgraded to White stratum abyssite V.\n • You do not need to return to a refiner after each battle, only once all three are completed.",
+  "• Engage in and complete the three tier V Voidwatch battles in the three crag areas:\n • Stachysaurus in La Theine Plateau. (E-5), (I-11), (L-8).\n • Gwynn Ap Nudd in Konschtat Highlands. (G-4), (I-11), (J-8).\n • Smierc in Tahrongi Canyon. (I-9), (I-12), (J-6).",
+  "• Speak with any present-day Voidwatch Officer to receive a Voidwatch alarum.",
+  "• Return to the Audience Chamber in Ru'Lude Gardens for a cutscene and to receive 50,000 gil."
  ]
 }

@@ -2,31 +2,27 @@
   "name": "Dominion Op 02 (Grauberg)",
   "label": "Abyssea quest",
   "order": 5168,
-  "about": "Abyssea quest.",
+  "about": "Slay five Monitors in Abyssea - Grauberg for the Dominion.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 224,
-    "bit": 116
-  },
-  "completed": {
-    "log": 232,
-    "bit": 116
-  },
+  "current": {"log": 224, "bit": 116},
+  "completed": {"log": 232, "bit": 116},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Abyssea - Grauberg",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Abyssea - Grauberg",
-      "text": "",
-      "zone": 254
-    }
+    {"title": "Accept the op from the Dominion Sergeant", "note": "Abyssea - Grauberg, L-6, near Conflux #8.",
+     "done": [{"active": true}],
+     "zone": 254, "spot": "dsgt-wolfgang",
+     "head": "Accept Dominion Op 02 from the Dominion Sergeant",
+     "text": "Talk to the Dominion Sergeant near Conflux #8 at L-6 in Abyssea - Grauberg and accept Dominion Op 02. You can only have one Dominion Op active at a time."},
+    {"title": "Defeat 5 Monitors", "note": "Abyssea - Grauberg, around L-5.",
+     "done": [],
+     "zone": 254,
+     "head": "Defeat 5 Monitors",
+     "text": "Defeat 5 Monitors around L-5 in Abyssea - Grauberg. They are level 85 to 100 detectors that detect by sound and magic."},
+    {"title": "Report to a Dominion Sergeant", "note": "Abyssea - Grauberg, L-6, G-12 or F-10.",
+     "done": [{"completed": true}],
+     "places": [[254, "dsgt-wolfgang"], [254, "dsgt-cornelia"], [254, "dsgt-tosuka"]],
+     "head": "Report to any Dominion Sergeant",
+     "text": "Talk to any Dominion Sergeant in Abyssea - Grauberg (at L-6, G-12 or F-10) to complete the op. You receive experience points, Cruor and Dominion Notes, with a chance at a random Empyrean Armor +1 body or hands seal. This op can be repeated."}
   ]
 }

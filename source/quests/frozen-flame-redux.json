@@ -2,9 +2,8 @@
   "name": "Frozen Flame Redux",
   "label": "Abyssea quest",
   "order": 5155,
-  "about": "Abyssea quest.",
+  "about": "Help Guilboire test a snoll explosion in Abyssea - Uleguerand.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 75
@@ -17,16 +16,46 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Uleguerand",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Guilboire",
+      "note": "Abyssea - Uleguerand, F-7 (near Veridical Conflux #07). You get the Snoll reflector and Experiment cheat sheet.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1735
+        }
+      ],
+      "zone": 253,
+      "spot": "guilboire",
+      "head": "Talk to Guilboire to start",
+      "text": "Guilboire stands at F-7 in Abyssea - Uleguerand, near Veridical Conflux #07. Talk to him to begin the quest and receive two key items: the Snoll reflector and the Experiment cheat sheet."
+    },
+    {
+      "title": "Pull Frost Bomb Mk-II to the Impact Point",
+      "note": "Abyssea - Uleguerand, G-5. Raise its HP, pull it to the Impact Point, then examine the Impact Point for the Frosted snoll reflector.",
+      "done": [
+        {
+          "key_item": 1736
+        }
+      ],
+      "zone": 253,
+      "spot": "impact-point",
+      "head": "Bring Frost Bomb Mk-II to the Impact Point and examine it",
+      "text": "Head north to the Impact Point at G-5; Frost Bomb Mk-II spawns to the west. Attack it to raise its HP to at least 50% (higher HP gives more Cruor), then pull it to the Impact Point so it uses Hypothermal Combustion. Do not disengage or you will fail the quest, which can be tricky with Trusts if they pull hate. Examine the Impact Point to get the Frosted snoll reflector; in a party, everyone can get it from the same monster if they examine the Impact Point before it uses Hypothermal Combustion."
+    },
+    {
+      "title": "Return to Guilboire",
+      "note": "Abyssea - Uleguerand, F-7. Reward: 10 to 600 Cruor and a chance at items or Empyrean hand seals.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Uleguerand",
-      "text": "",
-      "zone": 253
+      "zone": 253,
+      "spot": "guilboire",
+      "head": "Speak to Guilboire for your reward",
+      "text": "Return to Guilboire at F-7 to finish the quest. You receive 10 to 600 Cruor depending on the explosion damage, plus a chance at ammo or food and a chance at a hand seal for Dark Knight, Blue Mage, Summoner, or Black Mage. Leave and re-enter the zone if you want to repeat the quest."
     }
   ]
 }

@@ -1,8 +1,11 @@
 {
  "page": "Benevolence Lost",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "You must zone after completing Voices from Beyond before you can start this quest.\n• Talk to Rukususu (A) (F-10)\n • South of Veridical Conflux #7, near the encampment by the waterfall. Do not drop down the river!\n• Head to the Fay Pond at (F-5) in the Witchfire Glen area of the map via Conflux #5.\n• You must trade Twinkle Powder to the Fay Pond for a chance to receive the Pinch of pixie dust.\n • Bring multiples as the chance of obtaining the pixie dust is random.\n• Return to Rukususu (A) to complete this quest.\nZoning is required in order to repeat this quest."
+  "You must zone after completing Voices from Beyond before you can start this quest.\n• Talk to Rukususu (A) (F-10)\n • South of Veridical Conflux #7, near the encampment by the waterfall. Do not drop down the river!",
+  "• Bring multiples as the chance of obtaining the pixie dust is random.",
+  "• Head to the Fay Pond at (F-5) in the Witchfire Glen area of the map via Conflux #5.\n• You must trade Twinkle Powder to the Fay Pond for a chance to receive the Pinch of pixie dust.\n • Bring multiples as the chance of obtaining the pixie dust is random.",
+  "• Return to Rukususu (A) to complete this quest.\nZoning is required in order to repeat this quest."
  ]
 }

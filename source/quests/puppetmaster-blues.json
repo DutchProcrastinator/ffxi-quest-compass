@@ -2,9 +2,8 @@
   "name": "Puppetmaster Blues",
   "label": "Aht Urhgan quest",
   "order": 4051,
-  "about": "Aht Urhgan quest.",
+  "about": "Help Iruki-Waraki get his automaton to listen to him again.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 128,
     "bit": 29
@@ -19,18 +18,113 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Iruki-Waraki",
-      "note": "Iruki-Waraki, K-9.",
+      "title": "Talk to Iruki-Waraki",
+      "note": "Iruki-Waraki, K-9. Cutscene starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "50:782",
+      "zone": 50,
+      "spot": "iruki-waraki",
+      "head": "Talk to Iruki-Waraki",
+      "text": "You need to have finished Operation Teatime first. Your main job must be Puppetmaster, at level 50 or higher, to start. Iruki-Waraki is in Aht Urhgan Whitegate at K-9. After the cutscene you can use any job."
+    },
+    {
+      "title": "Talk to Shamarhaan",
+      "note": "Bastok Markets, F-9. Cutscene, then you get Valkeng's memory chip.",
+      "done": [
+        {
+          "event": "235:437"
+        },
+        {
+          "key_item": 843
+        }
+      ],
+      "cutscene": "235:437",
+      "zone": 235,
+      "spot": "shamarhaan",
+      "head": "Talk to Shamarhaan",
+      "text": "Shamarhaan is in Bastok Markets at F-9. He gives you a key item, Valkeng's memory chip. He also sends you to Mount Zhayolm."
+    },
+    {
+      "title": "Get the Toggle switch",
+      "note": "Mount Zhayolm, L-8. Examine the ??? on the steam vent.",
+      "done": [
+        {
+          "key_item": 844
+        }
+      ],
+      "zone": 61,
+      "spot": "qm8",
+      "head": "Examine the ??? on the steam vent",
+      "text": "The ??? is at L-8 on a round steam vent on the ground. You get the key item Toggle switch. It only works after you have talked to Shamarhaan. A Voidwatch warp is the easiest way there."
+    },
+    {
+      "title": "Defeat Valkeng",
+      "note": "Talacca Cove, Rock Slab in the north-west. Battle against Valkeng.",
+      "done": [],
+      "zone": 57,
+      "spot": "rock-slab",
+      "head": "Examine the Rock Slab and fight Valkeng",
+      "text": "Bring Valkeng's memory chip and the Toggle switch. Talacca Cove is next to the Caedarva Mire Home Point, and the exit to Arrapago Reef is also near. Examine the Rock Slab in the north-west for a cutscene and the battle. Up to 6 players, 30 minutes, and Trust Magic works. Valkeng changes frame every 30 seconds by the kind of damage it took most: melee, ranged or magic. After winning, a cutscene plays; your answer does not matter."
+    },
+    {
+      "title": "Return to Shamarhaan",
+      "note": "Bastok Markets, F-9. Cutscene.",
+      "done": [
+        {
+          "event": "235:439"
+        }
+      ],
+      "cutscene": "235:439",
+      "zone": 235,
+      "spot": "shamarhaan",
+      "head": "Talk to Shamarhaan again",
+      "text": "Go back to Shamarhaan at F-9 in Bastok Markets. Your answer in the cutscene does not matter."
+    },
+    {
+      "title": "Talk to Iruki-Waraki again",
+      "note": "Aht Urhgan Whitegate, K-9. Cutscene.",
+      "done": [
+        {
+          "event": "50:784"
+        }
+      ],
+      "cutscene": "50:784",
+      "zone": 50,
+      "spot": "iruki-waraki",
+      "head": "Talk to Iruki-Waraki",
+      "text": "Go back to Iruki-Waraki in Aht Urhgan Whitegate at K-9 for a cutscene."
+    },
+    {
+      "title": "Talk to Sajhra",
+      "note": "Nashmau, H-9, on the docks. Cutscene.",
+      "done": [
+        {
+          "event": "53:291"
+        }
+      ],
+      "cutscene": "53:291",
+      "zone": 53,
+      "spot": "sajhra",
+      "head": "Talk to Sajhra",
+      "text": "Sajhra is in Nashmau at H-9, on the docks. He only talks to you about this after you saw Iruki-Waraki again."
+    },
+    {
+      "title": "Return to Iruki-Waraki",
+      "note": "Aht Urhgan Whitegate, K-9. Last cutscene, you get the Puppetry Taj.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "50:786",
-      "head": "Go to Iruki-Waraki",
-      "text": "",
       "zone": 50,
-      "spot": "iruki-waraki"
+      "spot": "iruki-waraki",
+      "head": "Talk to Iruki-Waraki to finish",
+      "text": "Talk to Iruki-Waraki one last time. You receive the Puppetry Taj and the title Paragon of Puppetmaster Excellence. Keep a free inventory slot."
     }
   ]
 }

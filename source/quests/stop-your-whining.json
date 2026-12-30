@@ -2,33 +2,26 @@
   "name": "Stop Your Whining",
   "label": "Outlands quest",
   "order": 15022,
-  "about": "Outlands quest.",
+  "about": "Fetch a barrel of brew for a thirsty pirate in Norg.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 120,
-    "bit": 132
-  },
-  "completed": {
-    "log": 184,
-    "bit": 132
-  },
+  "current": {"log": 120, "bit": 132},
+  "completed": {"log": 184, "bit": 132},
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received the scroll of Hojo: Ichi, Norg fame and the title Apprentice Sommelier.",
   "steps": [
-    {
-      "title": "Go to Washu",
-      "note": "Washu, J-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "252:23",
-      "head": "Go to Washu",
-      "text": "",
-      "zone": 252,
-      "spot": "washu"
-    }
+    {"title": "Talk to Washu", "note": "Norg, Buccaneer's Quarters, J-8. You get the empty barrel.",
+     "done": [{"active": true}, {"key_item": 260}],
+     "cutscene": "252:21",
+     "zone": 252, "spot": "washu",
+     "head": "Talk to Washu in Norg", "text": "You need level 10 and Norg fame level 4 to start. Washu is in the Buccaneer's Quarters at J-8. Accept the request in the cutscene to get the empty barrel, a key item. If nothing is offered, check your level and your fame."},
+    {"title": "Examine the ??? in Yhoator Jungle", "note": "Yhoator Jungle. The ??? is a tree and appears at random places. The empty barrel becomes the barrel of Opo-Opo brew.",
+     "done": [{"key_item": 261}],
+     "zone": 124,
+     "head": "Fill the barrel at a ??? in Yhoator Jungle", "text": "Go to Yhoator Jungle and look for a ??? at a tree. It appears in a random place, so you may have to search. Examine it with the empty barrel in your key items to fill it."},
+    {"title": "Return to Washu", "note": "Norg, Buccaneer's Quarters, J-8",
+     "done": [{"completed": true}],
+     "cutscene": "252:23",
+     "zone": 252, "spot": "washu",
+     "head": "Bring the barrel to Washu", "text": "Talk to Washu with the barrel of Opo-Opo brew to finish. Keep a free inventory slot for the scroll."}
   ]
 }

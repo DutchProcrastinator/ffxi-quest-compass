@@ -2,32 +2,41 @@
   "name": "Divine Might",
   "label": "Outlands quest",
   "order": 15043,
-  "about": "Outlands quest.",
+  "about": "Face all five Ark Angels at once in a battlefield.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 120,
-    "bit": 163
-  },
-  "completed": {
-    "log": 184,
-    "bit": 163
-  },
+  "current": {"log": 120, "bit": 163},
+  "completed": {"log": 184, "bit": 163},
   "requires": [],
-  "finished": "Quest complete.",
+  "bring": [
+    {"item": 1408, "name": "Bottle of Illuminink", "until": 3},
+    {"item": 917, "name": "Sheet of Parchment", "until": 3},
+    {"item": 1550, "name": "Ark Pentasphere", "until": 4}
+  ],
+  "finished": "You received a title, a choice of one earring and a shard for each Ark Angel.",
   "steps": [
-    {
-      "title": "Go to The Shrine of Ru'Avitau",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "178:55",
-      "head": "Go to The Shrine of Ru'Avitau",
-      "text": "",
-      "zone": 178
-    }
+    {"title": "Examine the blank target", "note": "The Shrine of Ru'Avitau, G/H-11. Divine Might starts.",
+     "done": [{"active": true}],
+     "cutscene": "178:54",
+     "zone": 178, "spot": "blank-divine-might",
+     "head": "Examine the blank target in the Shrine", "text": "You need Zilart Mission 14, Ark Angels, started: the target only answers then. Enter the Shrine of Ru'Avitau from Ru'Aun Gardens (entrance at H-9) and go north to G/H-11. Examine it once for a cutscene and once more to start Divine Might. You must start the quest at this target, or you get no credit."},
+    {"title": "Get a Bottle of Illuminink", "note": "Drops from Cursed Puppet and Magic Flagon in Ro'Maeve",
+     "done": [{"item": 1408}, {"item": 1550}],
+     "head": "Get a Bottle of Illuminink", "text": "Cursed Puppets and Magic Flagons in Ro'Maeve drop it. Keep it in your main inventory: you will trade it. If someone in your group already has an Ark Pentasphere, you can skip this."},
+    {"title": "Get a Sheet of Parchment", "note": "Auction House, or buy it from an NPC",
+     "done": [{"item": 917}, {"item": 1550}],
+     "head": "Get a Sheet of Parchment", "text": "You need one for the Ark Pentasphere. Keep it in your main inventory. Without the Auction House, look for a vendor that sells parchment. If someone in your group already has an Ark Pentasphere, you can skip this."},
+    {"title": "Make an Ark Pentasphere", "note": "Qu'Hau Spring, Ro'Maeve, H-6. Only at full moon, 18:00 to 06:00.",
+     "done": [{"event": "122:7"}, {"item": 1550}],
+     "zone": 122, "spot": "qu-hau-spring",
+     "head": "Trade the Illuminink and Parchment to Qu'Hau Spring", "text": "Trade exactly one Illuminink and one Parchment, and nothing else. This needs a full moon and a game time from 18:00 to 06:00. You get an Ark Pentasphere. Only one person in the alliance needs it."},
+    {"title": "Defeat the five Ark Angels", "note": "La'Loff Amphitheater, Shimmering Circle. 30 minute limit, up to 18 players.",
+     "done": [],
+     "zone": 180, "spot": "shimmering-circle",
+     "head": "Trade the Ark Pentasphere to a Shimmering Circle", "text": "Any of the Shimmering Circles opens the battlefield. Defeat Ark Angel MR, TT, EV, HM and GK in 30 minutes. They share hate, and each has its own dangers. Bring re-raise. Afterwards you are sent out of the amphitheater."},
+    {"title": "Choose your earring", "note": "The Shrine of Ru'Avitau, blank target, G/H-11",
+     "done": [{"completed": true}],
+     "cutscene": "178:55",
+     "zone": 178, "spot": "blank-divine-might",
+     "head": "Examine the blank target again", "text": "Go back to the blank target in the Shrine and pick one earring: Suppanomimi, Knight's Earring, Abyssal Earring, Beastly Earring or Bushinomimi. Keep a free inventory slot."}
   ]
 }
