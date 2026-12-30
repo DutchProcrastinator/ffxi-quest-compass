@@ -4,13 +4,16 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
-1. Try version 0.11 in the game: the striped line of the way (looks, stutter); the window opening by itself at login and on reload, kept teleporters without zoning; routes and dots, floors in zones with more maps, teleporters read after zoning, any stutter while it plans; green for completed expansions, progress after changing zones, Choose, resizing, spacing of the text, drawing order, text widths, the wheel, flicker while scrolling.
+1. Try version 0.12 in the game: the three styles (rounded corners, see-through parts, gradients, bold and outlined text, text widths); the striped line of the way (looks, stutter); the window opening by itself at login and on reload, kept teleporters without zoning; routes and dots, floors in zones with more maps, teleporters read after zoning, any stutter while it plans; green for completed expansions, progress after changing zones, Choose, resizing, spacing of the text, drawing order, text widths, the wheel, flicker while scrolling.
 2. Time the waits for a new game or real day (`time_waits` in `questcompass/guide.py`).
 3. Fastest missing teleports route (`questcompass/collect.py`); `lib/travel.lua` has the travel times it needs.
 
 ## Later
 - Remove the back button: the sidebar already lets the user go back.
 - Set scaling / font size.
+- List records (and the activated one).
+- List in-progress missions and quests.
+- Remove the button for the fastest teleport route under "My teleports": the button to its left in the sidebar already does it.
 - Upgrades.
 - Links inside texts, spawn maps, search for monsters and NPCs, dangerous monsters.
 - Item icons, expansion banners, the rest of the character page, new-day notifications.
@@ -19,6 +22,7 @@ Port as much of Quest Compass as possible into the add-on.
 - None.
 
 ## Recently Completed
+- [2026-12-30] Version 0.12: three styles, Mythril (default), Crystal and Cartographer, picked under Settings. Drawn from the stand-in only; not tried in the game.
 - [2026-12-30] Version 0.11: the way on the map is a striped line, as in Quest Compass, instead of dots. Run with a stand-in only.
 - [2026-12-30] Version 0.10: the window opens by itself, what the game sent before a reload is kept right away, the bottom bar is gone (`//qcm times` for the coming days), and Windower loads the add-on at start. Run with a stand-in only.
 - [2026-12-30] Version 0.9: routes and teleporting, ported from `travel.py` and `floors.py`. Matches the app on random trips, on floors and on walking lines; drawn with the real maps. Not tried in the game.

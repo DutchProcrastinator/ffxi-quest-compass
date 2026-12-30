@@ -48,9 +48,9 @@ function ui.rect(x, y, width, height, color, alpha)
     return items[#items]
 end
 
-function ui.image(x, y, width, height, path)
+function ui.image(x, y, width, height, path, alpha)
     local name = add('prim', x, y)
-    windower.prim.set_color(name, 255, 255, 255, 255)
+    windower.prim.set_color(name, alpha or 255, 255, 255, 255)
     windower.prim.set_fit_to_texture(name, false)
     windower.prim.set_texture(name, path)
     position(items[#items])
@@ -59,13 +59,16 @@ function ui.image(x, y, width, height, path)
     return items[#items]
 end
 
-function ui.text(x, y, text, color, size)
+function ui.text(x, y, text, color, size, bold)
     local name = add('text', x, y)
     color = ui.colors[color or 'ink'] or color
     windower.text.set_font(name, 'Arial')
     windower.text.set_font_size(name, size or 10)
     windower.text.set_color(name, 255, color[1], color[2], color[3])
     windower.text.set_bg_visibility(name, false)
+    windower.text.set_bold(name, bold or false)
+    windower.text.set_stroke_color(name, 220, 0, 0, 0)
+    windower.text.set_stroke_width(name, ui.stroke and 1 or 0)
     windower.text.set_text(name, text)
     position(items[#items])
     windower.text.set_visibility(name, true)
@@ -100,21 +103,21 @@ local function measure(char, size)
     return em * 0.53
 end
 
-function ui.width(text, size)
+function ui.width(text, size, bold)
     local total = 0
     for char in text:gmatch('[%z\1-\127\194-\244][\128-\191]*') do total = total + measure(char, size or 10) end
-    return total
+    return bold and total * 1.08 or total
 end
 
 -- The text in lines no wider than width. A line that starts with spaces keeps them on the lines after it.
-function ui.wrap(text, width, size)
+function ui.wrap(text, width, size, bold)
     local lines = {}
     for paragraph in (text .. '\n'):gmatch('([^\n]*)\n') do
         local indent = paragraph:match('^ *')
         local line = nil
         for word in paragraph:gmatch('[^ ]+') do
             local longer = line and line .. ' ' .. word or indent .. word
-            if line and ui.width(longer, size) > width then
+            if line and ui.width(longer, size, bold) > width then
                 lines[#lines + 1] = line
                 line = indent .. word
             else
@@ -127,11 +130,11 @@ function ui.wrap(text, width, size)
 end
 
 -- The text, cut off with dots when it is wider than width.
-function ui.fit(text, width, size)
-    if ui.width(text, size) <= width then return text end
+function ui.fit(text, width, size, bold)
+    if ui.width(text, size, bold) <= width then return text end
     local cut = ''
     for char in text:gmatch('[%z\1-\127\194-\244][\128-\191]*') do
-        if ui.width(cut .. char .. '...', size) > width then break end
+        if ui.width(cut .. char .. '...', size, bold) > width then break end
         cut = cut .. char
     end
     return cut .. '...'
@@ -152,8 +155,8 @@ ui.button_width = button_width
 
 function ui.button(x, y, label, call, on, width)
     width = width or button_width(label)
-    ui.rect(x, y, width, BUTTON, on and 'go' or 'raise')
-    ui.text(x + (width - ui.width(label)) / 2, y + 3, label, on and 'bg' or 'ink')
+    local ink = ui.skin.button(x, y, width, BUTTON, on)
+    ui.text(x + (width - ui.width(label)) / 2, y + 3, label, ink)
     ui.hit(x, y, width, BUTTON, call)
     return width
 end
@@ -181,7 +184,7 @@ function ui.list(x, y, width, height, rows, scroll, scrolled)
         -- Buttons sit beside a short text, else on a line of their own below it.
         local below = buttons > 0 and ui.width(row.text or '', size) > room - buttons
         local tall = math.floor(size * 1.8 + 2)
-        local wrapped = (row.text or buttons == 0) and ui.wrap(row.text or '', room, size) or {}
+        local wrapped = (row.text or buttons == 0) and ui.wrap(row.text or '', room, size, row.bold) or {}
         for number, text in ipairs(wrapped) do
             local beside = number == 1 and buttons > 0 and not below
             lines[#lines + 1] = {row = row, text = text, first = number == 1, height = beside and math.max(tall, BUTTON + 4) or tall,
@@ -212,7 +215,10 @@ function ui.list(x, y, width, height, rows, scroll, scrolled)
         if top + tall > y + height then break end
         local left = x + (row.indent or 0)
         if row.back then ui.rect(x, top, width - 8, tall, row.back) end
-        if line.text and line.text ~= '' then ui.text(left + 4, top + 2, line.text, row.color, size) end
+        if row.rule and line.first then ui.rect(x, top, width - 8, 1, 'line') end
+        if row.step then ui.skin.under(row.step, x, top, width - 8, tall) end
+        if row.step and line.first then ui.skin.mark(row.step, x, top) end
+        if line.text and line.text ~= '' then ui.text(left + 4, top + 2, line.text, row.color, size, row.bold) end
         if line.first and row.right then
             ui.text(x + width - 12 - ui.width(row.right, size) - (line.buttons and line.beside or 0), top + 2, row.right, row.right_color or 'mute', size)
         end

@@ -18,3 +18,5 @@
 - [2026-12-30] The window opens by itself once a character is in a zone; closing it lasts until the next login or reload — asked by the owner.
 - [2026-12-30] No bottom bar, asked by the owner; the coming days stay reachable with `//qcm times`.
 - [2026-12-30] The way on the map is many small squares, not a drawn image — Windower's primitives can't slant, and the stand-in can't tell whether the game reloads a rewritten image.
+- [2026-12-30] Three styles, Mythril (default), Crystal and Cartographer, picked under Settings and kept per character — asked by the owner.
+- [2026-12-30] Rounded corners and gradients are small images, coloured when built (`tools/build_icons.py`) — Windower only draws plain rectangles and textures.

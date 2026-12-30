@@ -1,6 +1,7 @@
 -- The pages of quest-compass's window (ui/index.html and ui/app.js), each as a list of rows for ui.list.
 -- app holds what they need: memory, progress, quest, view, res, go(page), open(quest), changed(), redraw().
 local ui = require('lib/ui')
+local skin = require('lib/skin')
 local story = require('lib/story')
 local clock = require('lib/clock')
 local travel = require('lib/travel')
@@ -229,27 +230,30 @@ function pages.quest(app)
     add(rows, gap(), {text = 'Show: ' .. (memory.quest and 'your choice' or 'next in the story'), color = 'mute',
                       buttons = {{'Choose', function() app.go('choose') end}}})
     add(rows, head(quest.label .. ': ' .. quest.name))
-    for index, item in ipairs(details.steps) do
-        local ticked, now = done[index], index == current + 1
-        add(rows, {text = ('%s. %s'):format(ticked and 'x' or tostring(index), item.title), color = now and 'ink' or 'mute',
-                   back = (peek == index - 1 and 'line') or (now and 'raise') or nil,
-                   call = function()
-                       view.peek = view.peek ~= index - 1 and index - 1 or nil
-                       view.scroll.quest = 0
-                       app.redraw()
-                   end})
+    local function tick()
+        memory.ticks[quest.id] = current + 1
+        view.scroll.quest = 0
+        app.changed()
     end
+    local can_tick = current < #details.steps and not peek
+    for index, item in ipairs(details.steps) do
+        local now = index == current + 1
+        local row = {text = item.title, back = peek == index - 1 and 'line' or nil,
+                     call = function()
+                         view.peek = view.peek ~= index - 1 and index - 1 or nil
+                         view.scroll.quest = 0
+                         app.redraw()
+                     end}
+        skin.step(row, done[index] and 'done' or now and 'now' or 'todo', index)
+        if now and can_tick and skin.name == 'cartographer' then row.buttons = {{'Tick', tick}} end
+        add(rows, row)
+    end
+    add(rows, gap())
     local buttons = {}
     if current > 0 and not completed then
         buttons[#buttons + 1] = {'Undo tick', function() story.undo(quest, memory, progress) app.changed() end}
     end
-    if current < #details.steps and not peek then
-        buttons[#buttons + 1] = {'Tick this step', function()
-            memory.ticks[quest.id] = current + 1
-            view.scroll.quest = 0
-            app.changed()
-        end}
-    end
+    if can_tick and skin.name ~= 'cartographer' then buttons[#buttons + 1] = {'Tick this step', tick, true} end
     if #buttons > 0 then add(rows, {buttons = buttons}) end
     add(rows, note(details.about), {text = 'Open BG Wiki', color = 'me', call = function() app.open_url(quest.url) end})
     local nations = nation_buttons(app, quest)
@@ -422,7 +426,15 @@ function pages.settings(app)
             app.changed()
         end
     end
+    local styles = {}
+    for _, choice in ipairs(skin.list) do
+        styles[#styles + 1] = {choice[2], function()
+            memory.style = choice[1]
+            app.changed()
+        end, skin.name == choice[1]}
+    end
     return {
+        {text = 'Style', buttons = styles},
         {text = 'Step text', buttons = {{'Own', wording(nil), memory.wording ~= 'wiki'}, {"BG Wiki's words", wording('wiki'), memory.wording == 'wiki'}}},
         gap(),
         note('Not ported yet: a notification when a new day starts, and dangerous monsters on the map.'),

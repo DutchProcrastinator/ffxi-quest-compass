@@ -201,7 +201,7 @@ end
 
 -- The sidebar: each icon opens its page.
 local function icon(name)
-    local at = assert(image(name .. '.png'), name).set_position
+    local at = assert(image(name .. '-mythril.png') or image(name .. '-mythril-on.png'), name).set_position
     click(at[1] + 5, at[2] + 5)
 end
 icon('tour') need('Missing teleports route')
@@ -374,7 +374,7 @@ local title_text = need('Quest Companion')
 mouse(1, x + 30, y + 10)
 assert(mouse(0, x - 470, y + 60) == true)
 mouse(2, x - 470, y + 60)
-assert(window() == x - 500 and title_text.set_location[1] == x - 500 + 6 and title_text.set_location[2] == y + 50 + 3)
+assert(window() == x - 500 and title_text.set_location[1] == x - 500 + 22 and title_text.set_location[2] == y + 50 + 7)
 assert(mouse(1, 5, 5) == false and not mouse(2, 5, 5) and not mouse(0, 6, 6))
 assert(mouse(10, 5, 5, -1) == false)
 
@@ -409,8 +409,8 @@ assert(window() == x and select(2, window()) == y and select(3, window()) == 440
 button(3)
 local count = 0
 for _ in pairs(prims) do count = count + 1 end
-assert(count == 2 or count == 1)       -- only the title bar
-local title = select(2, next(prims))
+assert(count < 20 and not image('87-1.bmp'))       -- only the title bar
+local title = select(5, window())
 click(title.set_position[1] + title.set_size[1] - 44 - 11, title.set_position[2] + 11)
 assert(image('87-1.bmp'))
 
@@ -428,6 +428,32 @@ events.login()
 events.prerender()
 assert(next(prims), 'open again at the next login')
 events.logout()
+
+-- Every style draws every page, is picked in the settings and kept.
+do
+    events.login()
+    events.prerender()
+    command('size', '440', '720')
+    local function open(name)
+        local style = select(2, quest_title()).style or 'mythril'
+        if style == 'crystal' then return press(({find = 'Search', settings = 'Settings'})[name]) end
+        local at = assert(image(name .. '-' .. style .. '.png') or image(name .. '-' .. style .. '-on.png'), name).set_position
+        click(at[1] + 5, at[2] + 5)
+    end
+    for _, style in ipairs({{'crystal', 'Crystal'}, {'cartographer', 'Cartographer'}, {'mythril', 'Mythril'}}) do
+        open('settings')
+        press(style[2])
+        assert(select(2, quest_title()).style == style[1])
+        need('Step text')
+        open('find')
+        need('Search')
+        press('Back')
+        frames(5)
+        assert(image('87-1.bmp'), style[1])
+        for _, size in ipairs({{'340', '420'}, {'720', '1080'}, {'440', '720'}}) do command('size', size[1], size[2]) end
+    end
+    events.logout()
+end
 
 -- After a reload the quest list isn't read yet, while the memory already names a quest.
 package.loaded['lib/story'] = nil

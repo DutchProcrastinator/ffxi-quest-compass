@@ -15,15 +15,75 @@ def png(path, body, size=SIZE):
                     "-define", "png:exclude-chunks=date,time", f"PNG32:{path}"], input=svg.encode(), check=True)
 
 
+SKIN = OUT / "skin"
+SKIN.mkdir(parents=True, exist_ok=True)
+CORNERS = {"tl": (0, 0), "tr": (1, 0), "bl": (0, 1), "br": (1, 1)}
+
+
+def corners(name, radius, fill, border=None, width=1, fill_below=None):
+    """The four rounded corners of a box; with fill_below the lower two have their own colour."""
+    for corner, (right, bottom) in CORNERS.items():
+        inset = width / 2 if border else 0
+        line = f' stroke="{border}" stroke-width="{width}"' if border else ""
+        rect = (f'<rect x="{inset - right * radius}" y="{inset - bottom * radius}" width="{2 * radius - 2 * inset}" '
+                f'height="{2 * radius - 2 * inset}" rx="{radius - inset}" fill="{fill_below if bottom and fill_below else fill}"{line}/>')
+        png(SKIN / f"{name}-{corner}.png", (f"0 0 {radius} {radius}", rect), radius)
+
+
+def masks(name, radius, color):
+    """What lies outside a rounded corner, to round off a picture."""
+    for corner, (right, bottom) in CORNERS.items():
+        path = (f'<path d="M0 0H{radius}A{radius} {radius} 0 0 0 0 {radius}Z" fill="{color}" '
+                f'transform="translate({right * radius} {bottom * radius}) scale({-1 if right else 1} {-1 if bottom else 1})"/>')
+        png(SKIN / f"{name}-{corner}.png", (f"0 0 {radius} {radius}", path), radius)
+
+
+def fade(name, top, bottom):
+    subprocess.run(["magick", "-size", "4x64", f"gradient:{top}-{bottom}", "-strip",
+                    "-define", "png:exclude-chunks=date,time", f"PNG32:{SKIN / name}.png"], check=True)
+
+
 OUT.mkdir(exist_ok=True)
+# The sidebar's drawings, idle and chosen, in each style that shows icons.
+TINTS = {"mythril": ("#737f8d", "#ff7a5c"), "cartographer": ("#8b939c", "#ffc24d")}
 for name, drawing in re.findall(r'<button id="go(\w+)"[^>]*><svg viewBox="0 0 24 24"[^>]*>(.*?)</svg>', PAGE.read_text(encoding="utf8")):
     if name == "profile":       # the game shows your character itself
         continue
-    lines = f'<g fill="none" stroke="#eee9dc" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{drawing}</g>'
-    png(OUT / f"{name}.png", ("0 0 24 24", lines))
+    for style, tints in TINTS.items():
+        for tint, ending in zip(tints, ("", "-on")):
+            lines = f'<g fill="none" stroke="{tint}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{drawing}</g>'
+            png(OUT / f"{name}-{style}{ending}.png", ("0 0 24 24", lines))
+
+corners("mythril-window", 10, "#12161c", "#2a323d")
+corners("mythril-button", 6, "#262f3b")
+corners("mythril-primary", 6, "#ff7a5c")
+corners("mythril-nav", 8, "#3a272a")
+masks("mythril-mask", 8, "#12161c")
+dot = '<circle cx="9" cy="9" r="8" fill="{}" stroke="{}" stroke-width="1.2"/>'
+png(SKIN / "mythril-done.png", ("0 0 18 18", dot.format("#1d2f28", "#1d2f28") +
+    '<path d="M5.5 9.5 8 12l4.5-5.5" fill="none" stroke="#8ccf9b" stroke-width="1.8"/>'), 18)
+png(SKIN / "mythril-now.png", ("0 0 18 18", dot.format("#ff7a5c", "#ff7a5c")), 18)
+png(SKIN / "mythril-todo.png", ("0 0 18 18", dot.format("none", "#3b4552")), 18)
+
+corners("crystal-box", 6, "#202a5c", "#aeb4c8", 2, "#0d1233")
+fade("crystal-fill", "#202a5c", "#0d1233")
+corners("crystal-on", 4, "#5566b8", "#8f9ce0", 1, "#333f86")
+fade("crystal-on-fill", "#5566b8", "#333f86")
+fade("crystal-now", "#4a5798", "#3b4680")
+png(SKIN / "crystal-done.png", ("0 0 12 12", '<path d="M2 6.5 4.8 9.3 10 3" fill="none" stroke="#7fd18e" stroke-width="2"/>'), 12)
+png(SKIN / "crystal-arrow.png", ("0 0 12 12", '<path d="M3 2 10 6 3 10Z" fill="#ffe9a8" stroke="#000" stroke-width=".8"/>'), 12)
+
+corners("cartographer-window", 12, "#0b0d10")
+corners("cartographer-button", 6, "#262a30")
+corners("cartographer-primary", 6, "#ffc24d")
+corners("cartographer-chip", 12, "#0b0d10")
+fade("cartographer-shade", "#0b0d10f0", "#0b0d1000")
+
+grip = '<path d="M13 4 4 13M13 9 9 13" stroke="#aeb4c8" stroke-width="1.5" stroke-linecap="round"/>'
+png(OUT / "grip.png", ("0 0 14 14", grip), 14)
 # Your arrow in 16 directions, clockwise from north: a game image can't be turned.
 for step in range(16):
     arrow = f'<path d="M0-9 6 7 0 3.3-6 7Z" transform="rotate({step * 22.5})" fill="#1668c7" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>'
     png(OUT / f"me{step}.png", ("-11 -11 22 22", arrow), 20)
-pin = '<circle r="5" fill="#ff7a5c" stroke="#fff" stroke-width="2"/>'
+pin = '<path d="M0-6 6 0 0 6-6 0Z" fill="#ffc24d" stroke="#2b1c00" stroke-width="1.4" stroke-linejoin="round"/>'
 png(OUT / "goal.png", ("-7 -7 14 14", pin), 14)

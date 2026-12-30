@@ -2,10 +2,11 @@
 -- Read-only towards the game: it sends nothing, and writes only in its own data folder.
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.11'
+_addon.version = '0.12'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
+local skin = require('lib/skin')
 local map = require('lib/map')
 local clock = require('lib/clock')
 local story = require('lib/story')
@@ -16,11 +17,12 @@ local travel = require('lib/travel')
 local route = require('lib/route')
 local character = require('lib/character')
 
-local TITLE, SIDE = 22, 40               -- height of the title bar, width of the sidebar
+local TITLE, CONTROL = 30, 22            -- height of the title bar, width of its buttons
+local SIDE, TABS, FOOT = 46, 30, 44      -- the sidebar (Mythril), the tabs (Crystal), the icons below (Cartographer)
 local GRIP = 14
 local SMALLEST_WIDTH, SMALLEST_HEIGHT, MINIMIZED_WIDTH = 340, 420, 256
 local BUTTONS = {{'close', 'X'}, {'max', 'O'}, {'min', '_'}}       -- from the right
-local ICONS = {'tour', 'ports', 'upgrades', 'guides', 'settings'}
+local ICONS = {'find', 'tour', 'ports', 'upgrades', 'guides', 'settings'}
 
 local folder = windower.addon_path .. 'data/'
 local icons = windower.addon_path .. 'icons/'
@@ -243,30 +245,71 @@ local function place_me()
     ui.show(live.me, x >= 0 and x <= 512 and y >= 0 and y <= 512)
 end
 
-local function draw_side()
-    ui.rect(0, TITLE, SIDE, height - TITLE, 'panel')
-    local y = TITLE + 6
-    local function button(page, on, content)
-        if on then
-            ui.rect(3, y, SIDE - 6, 32, 'raise')
-            ui.rect(3, y, 3, 32, 'go')
-        end
-        content()
-        ui.hit(3, y, SIDE - 6, 32, function() app.go(page) end)
-        y = y + 36
-    end
+local LABELS = {find = 'Search', tour = 'Route', ports = 'Teleports', upgrades = 'Upgrades', guides = 'Guides', settings = 'Settings'}
+
+-- The buttons to the pages: {page, the icon's name or a label, whether it is shown}.
+local function pages_shown()
     local page = app.view.page
-    button('find', page == 'find', function() ui.image(8, y + 4, 24, 24, icons .. 'find.png') end)
-    local on = app.quest.exp
     local short = 'All'
     for _, expansion in ipairs(story.ports().expansions) do
-        if expansion.id == on then short = expansion.short end
+        if expansion.id == app.quest.exp then short = expansion.short end
     end
-    button(page == 'expansions' and 'quest' or 'expansions', page == 'expansions' or page == 'quest' or page == 'choose',
-           function() ui.text((SIDE - ui.width(short, 9)) / 2, y + 8, short, 'ink', 9) end)
+    local quest = {page = page == 'expansions' and 'quest' or 'expansions', label = short,
+                   on = page == 'expansions' or page == 'quest' or page == 'choose'}
+    local out = {}
     for _, name in ipairs(ICONS) do
-        local on = page == name or name == 'ports' and page == 'warp'
-        button(name, on, function() ui.image(8, y + 4, 24, 24, icons .. name .. '.png') end)
+        out[#out + 1] = {page = name, icon = name, label = LABELS[name], on = page == name or name == 'ports' and page == 'warp'}
+    end
+    -- The quest comes first, but after the search in Mythril's sidebar.
+    table.insert(out, skin.name == 'mythril' and 2 or 1, quest)
+    return out
+end
+
+local function icon(x, y, button)
+    ui.image(x, y, 22, 22, ('%s%s-%s%s.png'):format(icons, button.icon, skin.name, button.on and '-on' or ''))
+end
+
+local function go(button) return function() app.go(button.page) end end
+
+-- Mythril's sidebar.
+local function draw_side()
+    ui.rect(SIDE - 1, TITLE, 1, height - TITLE - 4, 'line')
+    local y = TITLE + 8
+    for _, button in ipairs(pages_shown()) do
+        if button.on then skin.round(6, y, 34, 34, 'mythril-nav', {radius = 8, color = {58, 39, 42}}) end
+        if button.icon then icon(12, y + 6, button)
+        else ui.text((SIDE - ui.width(button.label, 9, true)) / 2, y + 9, button.label, button.on and 'go' or 'mute', 9, true) end
+        ui.hit(6, y, 34, 34, go(button))
+        y = y + 40
+    end
+end
+
+-- Crystal's row of tabs.
+local function draw_tabs(y)
+    skin.box(0, y, width, TABS)
+    local all, total = pages_shown(), 0
+    for _, button in ipairs(all) do total = total + ui.width(button.label, 9) end
+    local pad = math.max(2, math.floor((width - 12 - total) / #all))
+    local x = 6
+    for _, button in ipairs(all) do
+        local wide = math.floor(ui.width(button.label, 9)) + pad
+        if button.on then skin.button(x, y + 4, wide, TABS - 8, true) end
+        ui.text(x + pad / 2, y + 7, button.label, button.on and 'ink' or 'mute', 9)
+        ui.hit(x, y + 4, wide, TABS - 8, go(button))
+        x = x + wide
+    end
+end
+
+-- Cartographer's row of icons at the bottom.
+local function draw_foot()
+    local all = pages_shown()
+    local y, each = height - FOOT, (width - GRIP) / #all
+    ui.rect(12, y, width - 24, 1, 'line')
+    for index, button in ipairs(all) do
+        local middle = math.floor(each * (index - 0.5))
+        if button.icon then icon(middle - 11, y + 11, button)
+        else ui.text(middle - ui.width(button.label, 10, true) / 2, y + 13, button.label, button.on and 'go' or 'mute', 10, true) end
+        ui.hit(middle - 18, y + 4, 36, 36, go(button))
     end
 end
 
@@ -295,6 +338,7 @@ local function draw_map(x, y, room, size)
 
     local scale = size / 512
     ui.image(x, y, size, size, path)
+    if skin.name == 'cartographer' then skin.shade(x, y, size, 70) end
     local goal_x, goal_y, square
     if spot and spot.map == floor then
         goal_x, goal_y = map.to_map(entry, spot.world[1], spot.world[2])
@@ -331,33 +375,122 @@ local function draw_map(x, y, room, size)
     place_me()
     if #maps > 1 then
         local label = ('Map %d/%d'):format(floor, #maps)
-        ui.button(x + size - ui.button_width(label) - 4, y + 4, label, function()
+        local below = skin.name == 'cartographer' and size - ui.button_height - 6 or 4
+        ui.button(x + size - ui.button_width(label) - 6, y + below, label, function()
             view.floor = floor % #maps + 1
             draw()
         end)
     end
+    skin.mask(x, y, size, size)
     return size
+end
+
+-- The quickest way in a few words, over the map: a click shows the others.
+local function draw_way(x, y, room)
+    local plan = app.current_plan()
+    local t = plan and plan.travel
+    local way = t and t.options[t.chosen]
+    if not way then return false end
+    local cost = way.cost
+    local name = ui.fit(way.name, room - ui.width(cost, 9, true) - 34, 9)
+    local wide = math.floor(ui.width(cost, 9, true) + ui.width(name, 9) + 34)
+    if skin.name == 'mythril' then
+        skin.button(x, y, wide, 26, false)
+    else
+        skin.round(x, y, wide, 26, 'cartographer-chip', {radius = 12, color = ui.colors.bg, alpha = 225})
+    end
+    ui.text(x + 12, y + 5, cost, 'go', 9, true)
+    ui.text(x + 22 + ui.width(cost, 9, true), y + 5, name, 'ink', 9)
+    ui.hit(x, y, wide, 26, function()
+        app.view.routes, app.view.scroll.quest = not app.view.routes, 0
+        draw()
+    end)
+    return true
+end
+
+-- What the quest page says above and around the map. Returns where the list starts and how wide it is.
+local function draw_quest(x, y, room, bottom)
+    local plan, step, quest = app.current_plan(), step_in_view(), app.quest
+    local head = plan and plan.head or step and story.words_of(step, app.progress).head or quest.name
+    local eyebrow = quest.label .. ' - ' .. quest.name
+    local function heading(at, wide)
+        local lines = ui.wrap(head, wide, 12, true)
+        for index = 1, math.min(#lines, 2) do
+            ui.text(x, at, lines[index], 'ink', 12, true)
+            at = at + 21
+        end
+        return at
+    end
+
+    if skin.name == 'cartographer' then
+        local size = math.floor(math.min(width, height - FOOT - 230))       -- the whole width when there is room
+        local left = math.floor((width - size) / 2)
+        local tall = draw_map(left, 0, size, size)
+        ui.text(10, 5, ui.fit(eyebrow, width - 3 * CONTROL - 20, 9), 'ink', 9)
+        ui.text(10, 21, ui.fit(app.res and app.res.zones[app.zone] and app.res.zones[app.zone].en or '', width - 20, 10, true), 'ink', 10, true)
+        draw_way(left + 10, tall - 34, size - 90)
+        y = heading(tall + 8, room) + 2
+        local details = story.details(quest)
+        if details and #details.steps > 1 then
+            local _, done = story.step(quest, app.memory, app.progress)
+            local current = story.step(quest, app.memory, app.progress)
+            local each = (room + 3) / #details.steps
+            for index = 1, #details.steps do
+                ui.rect(x + math.floor((index - 1) * each), y, math.max(1, math.floor(each) - 3), 3,
+                        done[index] and 'ok' or index == current + 1 and 'go' or 'line')
+            end
+            y = y + 10
+        end
+        return y, room
+    end
+
+    if skin.name == 'crystal' then
+        local lines = math.max(1, math.min(#ui.wrap(head, room, 12, true), 2))
+        local tall = 30 + 21 * lines
+        skin.box(0, y, width, tall)
+        ui.text(x, y + 6, ui.fit(eyebrow, room, 9), 'me', 9)
+        heading(y + 23, room)
+        y = y + tall + 6
+        local size = math.floor(math.min(width - 10, (bottom - y) * 0.6))
+        skin.box(0, y, width, size + 10)
+        draw_map(math.floor((width - size) / 2), y + 5, width - 10, size)
+        y = y + size + 16
+        skin.box(0, y, width, height - y)
+        return y + 8, room
+    end
+
+    ui.text(x, y, ui.fit(eyebrow, room, 9), 'mute', 9)
+    y = heading(y + 16, room) + 4
+    local size = math.floor(math.min(room, (bottom - y) * 0.6))
+    y = y + draw_map(x + math.floor((room - size) / 2), y, room, size) + 8
+    if draw_way(x, y, room) then y = y + 34 end
+    return y, room
 end
 
 local function draw_content()
     local view = app.view
-    local x, y, room = SIDE + 8, TITLE + 6, width - SIDE - 12
-    local bottom = height - GRIP - 2
+    local x, y, room, bottom
+    if skin.name == 'crystal' then
+        x, y, room, bottom = 10, TITLE + TABS + 12, width - 20, height - GRIP - 2
+        draw_tabs(TITLE + 6)
+    elseif skin.name == 'cartographer' then
+        x, y, room, bottom = 16, TITLE + 6, width - 28, height - FOOT - 4
+    else
+        x, y, room, bottom = SIDE + 12, TITLE + 8, width - SIDE - 20, height - GRIP - 2
+    end
     local rows, title = pages[view.page](app)
     if view.page == 'quest' then
-        local plan, step = app.current_plan(), step_in_view()
-        local lines = ui.wrap(plan and plan.head or step and story.words_of(step, app.progress).head or app.quest.name, room, 12)
-        for index = 1, math.min(#lines, 2) do
-            ui.text(x, y, lines[index], 'ink', 12)
-            y = y + 24
-        end
-        local size = math.floor(math.min(room - 4, (bottom - y) * 0.6))
-        y = y + draw_map(x + math.floor((room - 4 - size) / 2), y + 2, room, size) + 12
+        y = draw_quest(x, y, room, bottom)
     else
+        if skin.name == 'crystal' then
+            skin.box(0, y, width, height - y)
+            y = y + 8
+        end
         local wide = ui.button(x, y, 'Back', function() app.go('quest') end)
-        ui.text(x + wide + 10, y + 1, ui.fit(title, room - wide - 10, 12), 'ink', 12)
+        ui.text(x + wide + 10, y + 1, ui.fit(title, room - wide - 10, 12, true), 'ink', 12, true)
         y = y + 32
     end
+    if skin.name == 'cartographer' then draw_foot() elseif skin.name == 'mythril' then draw_side() end
     local scroll = view.scroll[view.page]
     if not scroll and view.page ~= 'choose' then scroll = 0 end
     view.scroll[view.page] = ui.list(x, y, room, bottom - y, rows, scroll, function(to)
@@ -374,6 +507,7 @@ draw = function()
     signature = progress_signature()
     ui.clear()
     live = {}
+    app.style = skin.use(memory and memory.style)
     local screen_width, screen_height = screen()
     width = math.floor(math.max(SMALLEST_WIDTH, math.min(width, screen_width)))
     height = math.floor(math.max(SMALLEST_HEIGHT, math.min(height, screen_height)))
@@ -382,20 +516,36 @@ draw = function()
     top = math.max(0, math.min(top or 40, screen_height - (minimized and TITLE or height)))
     ui.x, ui.y = left, top
 
-    local back = not minimized and ui.rect(0, 0, width, height, 'bg', 240)
-    local title = ui.rect(0, 0, wide, TITLE, {20, 30, 60}, 230)
-    ui.text(6, 3, 'Quest Companion')
-    for index, button in ipairs(BUTTONS) do
-        ui.text(wide - index * TITLE + 7, 3, button[2])
-    end
-    if minimized then return end
     -- While the corner is dragged the window is an empty frame: drawing it all again at every step stalls the game.
     local sizing = drag and drag.what == 'size'
-    if not sizing then
-        draw_side()
-        draw_content()
+    -- The window and its title bar as plain rectangles, seen only while resizing: the look is drawn over them.
+    local back = not minimized and ui.rect(0, 0, width, height, 'bg', sizing and 220 or 0)
+    local title = ui.rect(0, 0, wide, TITLE, 'raise', sizing and 230 or 0)
+    local quest_page = app.view.page == 'quest'
+    if not sizing then skin.window(wide, minimized and TITLE or height, minimized, quest_page) end
+    local over_map = skin.name == 'cartographer' and quest_page and not minimized and not sizing
+    if skin.name == 'crystal' and not minimized and not sizing then skin.box(0, 0, width, TITLE) end
+    local function bar()
+        if not over_map then
+            local at = 10
+            if skin.name == 'mythril' then
+                ui.rect(10, 12, 6, 6, 'go')
+                at = 22
+                if not minimized and not sizing then ui.rect(1, TITLE - 1, width - 2, 1, 'line') end
+            end
+            ui.text(at, 7, 'Quest Companion', skin.name == 'crystal' and 'go' or 'ink', 10, true)
+        end
+        for index, button in ipairs(BUTTONS) do
+            ui.text(wide - index * CONTROL + 7, 7, button[2], over_map and 'ink' or 'mute')
+        end
     end
-    local grip = ui.rect(width - GRIP, height - GRIP, GRIP, GRIP, {220, 220, 220}, 180)
+    if minimized or sizing then bar() end
+    if minimized then return end
+    if not sizing then
+        draw_content()
+        bar()       -- after the content: the map may lie under it
+    end
+    local grip = ui.image(width - GRIP - 2, height - GRIP - 2, GRIP, GRIP, icons .. 'grip.png')
     if sizing then live.frame = {back = back, title = title, grip = grip} end
 end
 
@@ -471,7 +621,7 @@ local function grab(x, y)
     local wide = minimized and MINIMIZED_WIDTH or width
     if dx < 0 or dy < 0 or dx >= wide or dy >= (minimized and TITLE or height) then return false end
     if dy < TITLE then
-        local button = BUTTONS[math.floor((wide - dx - 1) / TITLE) + 1]
+        local button = BUTTONS[math.floor((wide - dx - 1) / CONTROL) + 1]
         if button then press(button[1]) else drag = {what = 'move', x = dx, y = dy} end
     elseif dx >= width - GRIP and dy >= height - GRIP then
         drag = {what = 'size', x = width - dx, y = height - dy}
@@ -497,7 +647,7 @@ local function drag_to(x, y)
         -- A window that reaches past the screen at its smallest is moved back when it is drawn.
         ui.size(live.frame.back, width, height)
         ui.size(live.frame.title, width, TITLE)
-        ui.place(live.frame.grip, width - GRIP, height - GRIP)
+        ui.place(live.frame.grip, width - GRIP - 2, height - GRIP - 2)
     end
 end
 

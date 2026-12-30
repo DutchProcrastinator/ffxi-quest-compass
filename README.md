@@ -2,7 +2,13 @@
 
 A Windower 4 add-on for Final Fantasy XI that brings [Quest Compass](https://github.com/DutchProcrastinator/quest-compass) into the game: as much of it as can be ported.
 
-The window follows Quest Compass's: a sidebar, the current step above the zone's map, and the quest and its steps below it.
+The window shows what Quest Compass's does: the current step, the zone's map, and the quest and its steps below it. Pick one of three styles under Settings:
+
+| Style | Looks like |
+|---|---|
+| **Mythril** (default) | dark and clean, with a sidebar |
+| **Crystal** | the game's own blue windows, with tabs |
+| **Cartographer** | the map across the whole window, with the icons at the bottom |
 
 What the game already shows you, such as your character, bags, equipment and currencies, is left out.
 
@@ -20,7 +26,7 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 | Character, inventories, equipment, currencies | left out: the game shows them |
 | Time, day, moon and resets | yes, by command |
 | Guides | yes, opened in your browser |
-| Settings | step text |
+| Settings | style, step text |
 | Routes, fastest way, teleporters to claim, ring cooldowns, Superwarp commands | yes, see Routes |
 | Missing teleports route, upgrades | a page that says so |
 | Links inside texts, spawn maps, dangerous monsters, notifications | not yet |
@@ -45,7 +51,7 @@ To load it every time, add `lua load questcompanion` to Windower's `scripts/init
 | `//qcm pos 100 100` | moves it |
 | `//qcm off` | closes it |
 
-With the mouse: click the sidebar, rows and buttons, scroll lists with the wheel, drag the title bar to move the window and the grey corner to resize it (an empty frame while you drag; the contents are drawn when you let go). The buttons in the title bar minimize (`_`), maximize or restore (`O`) and close (`X`).
+With the mouse: click the sidebar, tabs or icons, rows and buttons, scroll lists with the wheel, drag the title bar to move the window and the lower right corner to resize it (an empty frame while you drag; the contents are drawn when you let go). The buttons in the title bar minimize (`_`), maximize or restore (`O`) and close (`X`).
 
 Ticks, marks, settings and the window's place are kept per character in the add-on's `data` folder.
 
