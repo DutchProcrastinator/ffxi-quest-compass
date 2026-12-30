@@ -2,9 +2,8 @@
   "name": "Better the Demon You Know",
   "label": "Other areas quest",
   "order": 14060,
-  "about": "Other areas quest.",
+  "about": "A goblin in Oldton Movalpolos wants to learn more about demons.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 112,
     "bit": 105
@@ -16,21 +15,107 @@
   "requires": [
     "for-the-birds"
   ],
+  "bring": [
+    {
+      "item": 1653,
+      "name": "Demon Pen",
+      "until": 2
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Koblakiq",
+      "title": "Talk to Koblakiq",
+      "note": "Koblakiq, H-11. The quest starts.",
+      "head": "Talk to Koblakiq in Oldton Movalpolos",
+      "text": "You need For the Birds finished first. Change zones after finishing it, or Koblakiq won't offer this quest. Talk to Koblakiq, who asks for a Demon Pen. If you already have one, bring it and trade it right after.",
+      "zone": 11,
+      "spot": "koblakiq",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "11:20"
+        }
+      ]
+    },
+    {
+      "title": "Get a Demon Pen",
+      "note": "Castle Zvahl Baileys. Dropped by demons.",
+      "head": "Get a Demon Pen in Castle Zvahl Baileys",
+      "text": "Defeat Blood Demons (level 64 to 66) or Demon Generals (level 57 to 59) until one drops a Demon Pen. These demons attack on sight and link with each other. The pen is Rare and Exclusive, so you can't buy it or get it sent to you.",
+      "zone": 161,
+      "done": [
+        {
+          "item": 1653
+        },
+        {
+          "event": "11:22"
+        }
+      ]
+    },
+    {
+      "title": "Trade the Demon Pen",
       "note": "Koblakiq, H-11.",
+      "head": "Trade the Demon Pen to Koblakiq",
+      "text": "Go back to Oldton Movalpolos and trade the Demon Pen to Koblakiq.",
+      "zone": 11,
+      "spot": "koblakiq",
+      "done": [
+        {
+          "event": "11:22"
+        }
+      ]
+    },
+    {
+      "title": "Talk to Koblakiq again",
+      "note": "Koblakiq, H-11. Wait 1 minute first.",
+      "head": "Wait a minute, then talk to Koblakiq",
+      "text": "Wait about 1 minute of real time after the trade. Then talk to Koblakiq again. If you only get a short reply, wait a bit longer. You are sent to Castle Zvahl Baileys.",
+      "zone": 11,
+      "spot": "koblakiq",
+      "done": [
+        {
+          "event": "11:24"
+        }
+      ]
+    },
+    {
+      "title": "Defeat Marquis Andrealphus",
+      "note": "Castle Zvahl Baileys, I-8. A battle.",
+      "head": "Check the ??? and defeat Marquis Andrealphus",
+      "text": "Behind Dark Spark's gate, at I-8, is a ???. Examine it. Marquis Andrealphus comes with two Demon Bannerets and two Demon Secretaries, and nearby demons join in. You only need to defeat the Marquis: the other four then vanish, and they can be slept. The Marquis can throw your target out to Xarcabard, though BG Wiki says not when you fight alone.",
+      "zone": 161,
+      "spot": "demon-qm",
+      "done": []
+    },
+    {
+      "title": "Check the ??? again",
+      "note": "Castle Zvahl Baileys, I-8. Zeelozok's earplug.",
+      "head": "Check the ??? again for Zeelozok's earplug",
+      "text": "After the battle, check the same ??? to get Zeelozok's earplug. Do this before you leave the zone, or you have to fight the Marquis again.",
+      "zone": 161,
+      "spot": "demon-qm",
+      "done": [
+        {
+          "key_item": 634
+        }
+      ]
+    },
+    {
+      "title": "Return to Koblakiq",
+      "note": "Koblakiq, H-11. You get a Goblin Grenade.",
+      "head": "Return to Koblakiq",
+      "text": "Talk to Koblakiq to finish the quest. Keep an inventory slot free for the Goblin Grenade. You also get the title Apostate for Hire.",
+      "zone": 11,
+      "spot": "koblakiq",
+      "cutscene": "11:26",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "11:26",
-      "head": "Go to Koblakiq",
-      "text": "",
-      "zone": 11,
-      "spot": "koblakiq"
+      ]
     }
   ]
 }

@@ -3,9 +3,8 @@
   "label": "Windurst 2-2",
   "page": "Windurst Mission 2-2",
   "order": 9204,
-  "about": "Windurst mission.",
+  "about": "Help the Aurastery standardize a monster-hunting skills test in Tahrongi Canyon.",
   "checked": false,
-  "stub": true,
   "mission": 4,
   "current": {
     "log": 65535,
@@ -17,15 +16,51 @@
   "finished": "Next is The Three Kingdoms.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
+      "title": "Accept the mission",
+      "note": "Any Windurst Gate Guard.",
+      "places": [
+        [238, "mokyokyo"],
+        [240, "janshura-rashura"],
+        [239, "zokima-rokima"],
+        [241, "rakoh-buuma"]
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "done": [
+        {"active": true}
+      ],
+      "head": "Talk to a Windurst Gate Guard",
+      "text": "You must belong to Windurst and have finished Lost for Words. This mission is skippable and not required to progress. Talk to any Windurst Gate Guard: Mokyokyo in Windurst Waters (F-5), Janshura-Rashura in Port Windurst (B-5), Zokima-Rokima in Windurst Walls (H-7), or Rakoh Buuma in Windurst Woods (K-10). Accept A Testing Time."
+    },
+    {
+      "title": "Talk to Moreno-Toeno",
+      "note": "Windurst Waters, L-6. \"Creature Counter\" magic doll.",
+      "zone": 238,
+      "spot": "moreno-toeno",
+      "done": [
+        {"key_item": 38}
+      ],
+      "cutscene": "238:182",
+      "head": "Talk to Moreno-Toeno in Windurst Waters",
+      "text": "Go inside the Aurastery in Windurst Waters (North) at L-6 and talk to Moreno-Toeno. Accept the test to receive the \"Creature Counter\" magic doll key item and start the timer. You have 24 game hours (1 Earth hour) on your first run, or 48 game hours (2 Earth hours) when repeating. To save time, make Windurst Waters your home point and carry something that warps you."
+    },
+    {
+      "title": "Defeat 30 monsters",
+      "note": "Tahrongi Canyon (first time) or Buburimu Peninsula (repeat).",
+      "zone": 117,
+      "done": [],
+      "head": "Defeat at least 30 monsters in Tahrongi Canyon",
+      "text": "Head to Tahrongi Canyon and defeat at least 30 monsters before the 24 game-hour time limit ends. If you are repeating the mission, defeat at least 30 monsters in Buburimu Peninsula within 48 game hours instead. Make sure you leave enough time to return to Moreno-Toeno in the final game hour."
+    },
+    {
+      "title": "Report back to Moreno-Toeno",
+      "note": "Windurst Waters, L-6. In the final game hour.",
+      "zone": 238,
+      "spot": "moreno-toeno",
+      "done": [
+        {"completed": true}
+      ],
+      "cutscene": "238:200",
+      "head": "Talk to Moreno-Toeno in the final game hour",
+      "text": "Return to Moreno-Toeno inside the Aurastery in Windurst Waters (L-6) and talk to him during the final game hour of your time limit. Talking to him earlier only tells you how many game hours remain. Talking to him after the time limit ends or without enough kills fails the mission; if you fail, zone and talk to a Gate Guard to try again. Passing awards 300 rank points."
     }
   ],
   "completed": {

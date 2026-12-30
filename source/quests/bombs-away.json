@@ -1,10 +1,9 @@
 {
   "name": "Bombs Away!",
   "label": "Other areas quest",
+  "about": "An Orc in Uleguerand Range wants help against the snolls.",
   "order": 14053,
-  "about": "Other areas quest.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 112,
     "bit": 96
@@ -14,21 +13,59 @@
     "bit": 96
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 1667,
+      "name": "Cluster Core",
+      "until": 2
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Buffalostalker Dodzbraz",
-      "note": "Buffalostalker Dodzbraz, F-9.",
+      "title": "Talk to Buffalostalker Dodzbraz",
+      "note": "Buffalostalker Dodzbraz, F-9. Accept to start the quest.",
+      "head": "Talk to Buffalostalker Dodzbraz",
+      "text": "BG Wiki says you must be on Chains of Promathia mission 5-3, Flames for the Dead, to do this. Talk to Buffalostalker Dodzbraz in Uleguerand Range and accept the request. Dodzbraz is just southeast of the level 128 Unity warp to the zone.",
+      "zone": 5,
+      "spot": "buffalostalker-dodzbraz",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "5:8"
+        }
+      ],
+      "cutscene": "5:6"
+    },
+    {
+      "title": "Get two Cluster Cores",
+      "note": "Dropped by Cluster-type monsters, or bought at the Auction House.",
+      "head": "Get two Cluster Cores",
+      "text": "Buy them at the Auction House (Alchemy), or hunt Cluster-type monsters, which drop them fairly often. Clusters and Atomic Clusters in Lufaise Meadows are about level 38 to 46. Clusters can use Self-Destruct, which hits an area. This step is ticked when you hold one core, but you need two.",
+      "done": [
+        {
+          "item": 1667
+        },
+        {
+          "event": "5:8"
+        }
+      ]
+    },
+    {
+      "title": "Trade the Cluster Cores to Dodzbraz",
+      "note": "Buffalostalker Dodzbraz, F-9. You get a Chunk of Shu'Meyo Salt.",
+      "head": "Trade two Cluster Cores to Buffalostalker Dodzbraz",
+      "text": "Trade exactly two Cluster Cores to Dodzbraz in one trade, with nothing else. Keep one inventory slot free for the reward.",
+      "zone": 5,
+      "spot": "buffalostalker-dodzbraz",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "5:8",
-      "head": "Go to Buffalostalker Dodzbraz",
-      "text": "",
-      "zone": 5,
-      "spot": "buffalostalker-dodzbraz"
+      "cutscene": "5:8"
     }
   ]
 }

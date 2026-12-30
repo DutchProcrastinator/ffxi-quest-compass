@@ -3,9 +3,8 @@
   "label": "Windurst 5-2",
   "page": "Windurst Mission 5-2",
   "order": 9211,
-  "about": "Windurst mission.",
+  "about": "Journey to Castle Zvahl and face the Shadow Lord for Windurst.",
   "checked": false,
-  "stub": true,
   "mission": 15,
   "current": {
     "log": 65535,
@@ -17,17 +16,75 @@
   "finished": "Next is Full Moon Fountain.",
   "steps": [
     {
-      "title": "Go to Heavens Tower",
-      "note": "BG Wiki says what to do.",
+      "title": "Accept the mission from a Windurst Gate Guard",
+      "note": "Any Windurst Gate Guard. You get the Star crested summons.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "places": [
+        [240, "janshura-rashura"],
+        [239, "zokima-rokima"],
+        [238, "mokyokyo"],
+        [241, "rakoh-buuma"]
+      ],
+      "head": "Talk to a Windurst Gate Guard",
+      "text": "You must belong to Windurst to take this mission. If it is not offered yet, trade two or more crystals to a Conquest NPC to raise your rank bar. Accept The Shadow Awaits from any Windurst Gate Guard (Janshura-Rashura in Port Windurst at B-5, Zokima-Rokima in Windurst Walls at H-7, Mokyokyo in Windurst Waters at F-5, or Rakoh Buuma in Windurst Woods at K-10) to receive the Star crested summons."
+    },
+    {
+      "title": "Check Door: Vestal Chamber",
+      "note": "Top of Heavens Tower. Cutscene.",
+      "done": [
+        {
+          "event": "242:214"
+        }
+      ],
+      "zone": 242,
+      "spot": "vestal-chamber",
+      "head": "Check Door: Vestal Chamber in Heavens Tower",
+      "text": "Go to the top of Heavens Tower (from Windurst Walls, Home Point #1 is nearby) and examine Door: Vestal Chamber for a cutscene. This uses up your Star crested summons and sends you to the Throne Room."
+    },
+    {
+      "title": "Defeat the Shadow Lord",
+      "note": "Throne Room. Battlefield fight; you get the Shadow fragment.",
+      "done": [
+        {
+          "event": "165:7"
+        },
+        {
+          "key_item": 74
+        }
+      ],
+      "zone": 165,
+      "spot": "throne-room",
+      "head": "Defeat the Shadow Lord in the Throne Room",
+      "text": "Reach the Throne Room through Castle Zvahl Baileys and Castle Zvahl Keep (Castle Zvahl Keep Home Point #1 is the fastest way). Check the Throne Room door once for a cutscene, then check it again to enter The Shadow Lord Battle. At level 55-60 without Trusts, bring a full party. The Shadow Lord has two forms: the first switches between physical and magic immunity, and the second has about 4,000 HP and only uses AoE attacks. Winning plays a cutscene, returns you to the entrance of Castle Zvahl Baileys, and gives the Shadow fragment."
+    },
+    {
+      "title": "Enter Heavens Tower",
+      "note": "Heavens Tower. Cutscene on arrival.",
+      "done": [
+        {
+          "event": "242:215"
+        }
+      ],
+      "zone": 242,
+      "head": "Enter Heavens Tower",
+      "text": "Return to Windurst Walls and zone into Heavens Tower for a brief cutscene."
+    },
+    {
+      "title": "Check Door: Vestal Chamber",
+      "note": "Top of Heavens Tower. Rank 6 and 20,000 gil.",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "242:216",
-      "head": "Go to Heavens Tower",
-      "text": "",
-      "zone": 242
+      "zone": 242,
+      "spot": "vestal-chamber",
+      "head": "Check Door: Vestal Chamber in Heavens Tower",
+      "text": "Go back to the top of Heavens Tower and examine Door: Vestal Chamber for the final cutscene, Rank 6, and 20,000 gil. Afterward, you can talk to Apururu in Windurst Woods (H-9) to learn Trust: Ajido-Marujido."
     }
   ],
   "completed": {

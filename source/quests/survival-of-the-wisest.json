@@ -2,9 +2,8 @@
   "name": "Survival of the Wisest",
   "label": "Other areas quest",
   "order": 14029,
-  "about": "Other areas quest.",
+  "about": "A scholar faces a rite of passage.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 112,
     "bit": 33
@@ -17,16 +16,56 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Xarcabard",
-      "note": "BG Wiki says what to do.",
+      "title": "Zone into Xarcabard",
+      "note": "Xarcabard. Cutscene on entering.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Enter Xarcabard for a cutscene",
+      "text": "You need Scholar level 66 or higher and the quest Seeing Blood-red finished, then wait until the next game day. Enter Xarcabard from another zone for a cutscene; the Survival Guide and Teleport-Vahzl work too.",
+      "zone": 112,
+      "wait": {
+        "day": "game",
+        "zone": true,
+        "after": "seeing-blood-red"
+      }
+    },
+    {
+      "title": "Get a Scholar's Testimony",
+      "note": "East Ronfaure [S], I-10 and I-11. Dropped by orcs.",
+      "done": [
+        {
+          "item": 2557
+        }
+      ],
+      "head": "Get a Scholar's Testimony",
+      "text": "Orcish Fodder, Orcish Mesmerizers and Orcish Stonechuckers in East Ronfaure [S] drop it, as do some other orcs. These three are level 62 to 64 and appear around the fires in the northwest corner of I-10 and in I-11. The testimony lasts for three tries at the fight.",
+      "zone": 81,
+      "spot": "orc-fires"
+    },
+    {
+      "title": "Check the Throne Room door",
+      "note": "Throne Room. Cutscene.",
+      "done": [],
+      "head": "Examine the Throne Room door",
+      "text": "Go to the Throne Room and examine the door for a cutscene. Do this before you trade the testimony.",
+      "zone": 165,
+      "spot": "throne-room"
+    },
+    {
+      "title": "Win the battle",
+      "note": "Throne Room. Trade the testimony to the door.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Xarcabard",
-      "text": "",
-      "zone": 112
+      "head": "Trade the testimony and defeat Schultz",
+      "text": "Trade the Scholar's Testimony to the Throne Room door to start the fight. You lose all buffs and your subjob; Trusts can be called only if you have the key item \"Rhapsody in Umber\". Bring Schultz down to about 20% HP; his Crimson Grimoire does not have to die. Start quickly, as both buff themselves if left alone, and they are very hard or impossible to sleep. Without Trusts or with weak gear, kill the Grimoire first, as it has much less HP.",
+      "zone": 165,
+      "spot": "throne-room"
     }
   ]
 }

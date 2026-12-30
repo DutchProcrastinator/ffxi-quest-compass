@@ -2,33 +2,26 @@
   "name": "A Hard Day's Knight",
   "label": "Other areas quest",
   "order": 14031,
-  "about": "Other areas quest.",
+  "about": "A task from a knight in the Tavnazian Safehold.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 112,
-    "bit": 64
-  },
-  "completed": {
-    "log": 176,
-    "bit": 64
-  },
+  "current": {"log": 112, "bit": 64},
+  "completed": {"log": 176, "bit": 64},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Quelveuiat",
-      "note": "Quelveuiat, I-10.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "26:121",
-      "head": "Go to Quelveuiat",
-      "text": "",
-      "zone": 26,
-      "spot": "quelveuiat"
-    }
+    {"title": "Talk to Quelveuiat", "note": "Tavnazian Safehold, I-10, middle floor. This starts the quest.",
+     "done": [{"active": true}],
+     "cutscene": "26:119",
+     "zone": 26, "spot": "quelveuiat",
+     "head": "Talk to Quelveuiat", "text": "Quelveuiat is on the middle floor of the Tavnazian Safehold, at I-10. Accept the task to start the quest. If the quest does not show in your log, talk to Quelveuiat again."},
+    {"title": "Examine the ??? and win the fight", "note": "Lufaise Meadows, H-10, top of the lookout platform. Defeat Splinterspine Grukjuk.",
+     "done": [],
+     "zone": 24, "spot": "hard-days-knight-qm", "from": {"26": "lufaise-south"},
+     "head": "Examine the ??? on the platform", "text": "Leave the Safehold by the south exit at I-6 and go to H-10. Clear the Orcs nearby first, as they link. Splinterspine Grukjuk (an Orc ranger) appears when you check the ??? on top of the platform. Kill it. If you lose, examine the ??? again."},
+    {"title": "Return to Quelveuiat", "note": "Tavnazian Safehold, I-10. You get 2,100 gil and a title.",
+     "done": [{"completed": true}],
+     "cutscene": "26:121",
+     "zone": 26, "spot": "quelveuiat",
+     "head": "Report to Quelveuiat", "text": "Go back to Quelveuiat at I-10 to finish. You get 2,100 gil and the title Tavnazian Squire. If Quelveuiat does not finish the quest, the monster's defeat was not counted: examine the ??? in Lufaise Meadows again."}
   ]
 }

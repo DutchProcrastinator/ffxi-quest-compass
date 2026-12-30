@@ -1,8 +1,13 @@
 {
  "page": "Cargo",
- "taken": "2026-12-28",
- "changed": "left out: tables",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Talk to Vuntar (H-9) in Selbina.\n• Purchase some Rolanberries.\n• Proceed to Crawler's Nest to turn your Rolanberries into higher-quality Rolanberries.\n • Trade the correct berry to the baskets located in the circular rooms.\n • The NMs only have a chance to spawn when you trade a berry. Bring several Rolanberries (possibly multiple stacks) if you are aiming for a higher-tier berry.\n • The NM spawns as an NPC at one of the room's exits, walks slowly towards the basket, and then aggros to you.\n • All of the NMs are guaranteed to drop their upgraded berry when killed.\n• Bring the rolanberries that drop from the crawlers back to Vuntar for your reward.\n • Each progressive Rolanberry grants a higher Gil reward:\n  • Rolanberry 881: 800 Gil\n  • Rolanberry 874: 2,000 Gil\n  • Rolanberry 864: 3,000 Gil\n • The Following Rolanberries may not be used:\n  • Rolanberry 854.\n  • White Rolanberry.\n  • Ripe White Rolanberry.\n  • Withered Rolanberry."
+  "• Talk to Vuntar (H-9) in Selbina.",
+  "• Purchase some Rolanberries.",
+  "• Proceed to Crawler's Nest to turn your Rolanberries into higher-quality Rolanberries.\n • Trade the correct berry to the baskets located in the circular rooms.\n • The NMs only have a chance to spawn when you trade a berry. Bring several Rolanberries (possibly multiple stacks) if you are aiming for a higher-tier berry.\n • The NM spawns as an NPC at one of the room's exits, walks slowly towards the basket, and then aggros to you.\n • All of the NMs are guaranteed to drop their upgraded berry when killed.",
+  "",
+  "",
+  "• Bring the rolanberries that drop from the crawlers back to Vuntar for your reward.\n • Each progressive Rolanberry grants a higher Gil reward:\n  • Rolanberry 881: 800 Gil\n  • Rolanberry 874: 2,000 Gil\n  • Rolanberry 864: 3,000 Gil\n • The Following Rolanberries may not be used:\n  • Rolanberry 854.\n  • White Rolanberry.\n  • Ripe White Rolanberry.\n  • Withered Rolanberry."
  ]
 }

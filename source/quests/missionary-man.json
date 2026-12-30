@@ -2,9 +2,8 @@
   "name": "Missionary Man",
   "label": "Outlands quest",
   "order": 15005,
-  "about": "Outlands quest.",
+  "about": "Help a young missionary in Kazham.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 120,
     "bit": 7
@@ -17,17 +16,117 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Rauteinot",
-      "note": "Rauteinot, G-9.",
+      "title": "Talk to Rauteinot",
+      "note": "Kazham, G-9. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 255
+        },
+        {
+          "key_item": 254
+        }
+      ],
+      "cutscene": "250:137",
+      "zone": 250,
+      "spot": "rauteinot",
+      "head": "Talk to Rauteinot",
+      "text": "You need Windurst fame level 3 to start. Rauteinot is in Kazham at G-9. Accept the request: Rauteinot asks for a slab of Elshimo marble."
+    },
+    {
+      "title": "Get a slab of Elshimo marble",
+      "note": "Ivory Lizards in Yuhtunga Jungle drop it.",
+      "done": [
+        {
+          "item": 1146
+        },
+        {
+          "event": "250:139"
+        },
+        {
+          "key_item": 255
+        },
+        {
+          "key_item": 254
+        }
+      ],
+      "zone": 123,
+      "head": "Get Elshimo marble from Ivory Lizards",
+      "text": "Kill Ivory Lizards in Yuhtunga Jungle until one drops the slab. The drop is very rare. They are level 32 to 35. They are not aggressive, but they link and detect by sound. The slab is Rare and Exclusive, so you can't buy it at the Auction House."
+    },
+    {
+      "title": "Trade the marble to Rauteinot",
+      "note": "Kazham, G-9. You get Rauteinot's parcel.",
+      "done": [
+        {
+          "event": "250:139"
+        },
+        {
+          "key_item": 255
+        },
+        {
+          "key_item": 254
+        }
+      ],
+      "zone": 250,
+      "spot": "rauteinot",
+      "head": "Trade the marble to Rauteinot",
+      "text": "Trade exactly one slab of Elshimo marble and nothing else. You get Rauteinot's parcel, a key item."
+    },
+    {
+      "title": "Take the parcel to Mulaujeant",
+      "note": "Northern San d'Oria, E-5, second floor.",
+      "done": [
+        {
+          "event": "231:698"
+        },
+        {
+          "key_item": 254
+        }
+      ],
+      "zone": 231,
+      "spot": "mulaujeant",
+      "head": "Talk to Mulaujeant",
+      "text": "Mulaujeant is at E-5 in Northern San d'Oria, on the second floor near the Blacksmithing Guild. Talking is enough to hand over the parcel. Mulaujeant then starts on a statue."
+    },
+    {
+      "title": "Get the statue from Mulaujeant",
+      "note": "Wait one real minute, then talk again.",
+      "done": [
+        {
+          "event": "231:700"
+        },
+        {
+          "key_item": 254
+        }
+      ],
+      "zone": 231,
+      "spot": "mulaujeant",
+      "head": "Wait a minute, then talk to Mulaujeant",
+      "text": "Wait one real-world minute. Then talk to Mulaujeant again to get the Sublime statue of the Goddess, a key item. If you don't get it, wait a little longer and talk again."
+    },
+    {
+      "title": "Return to Rauteinot",
+      "note": "Kazham, G-9. You get the reward.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Rauteinot",
-      "text": "",
+      "cutscene": "250:141",
       "zone": 250,
-      "spot": "rauteinot"
+      "spot": "rauteinot",
+      "head": "Bring the statue to Rauteinot",
+      "text": "Talk to Rauteinot in Kazham to finish. Keep one inventory slot free: the reward is a scroll of Teleport-Yhoat. If you don't get it, make room and talk again."
+    }
+  ],
+  "bring": [
+    {
+      "item": 1146,
+      "name": "Slab of Elshimo Marble",
+      "until": 2
     }
   ]
 }

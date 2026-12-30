@@ -2,9 +2,8 @@
   "name": "Everyone's Grudging",
   "label": "Outlands quest",
   "order": 15003,
-  "about": "Outlands quest.",
+  "about": "A Tonberry curse brings you trouble in Kazham.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 120,
     "bit": 4
@@ -19,16 +18,72 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Jakoh Wahcondalo",
-      "note": "Jakoh Wahcondalo, J-9.",
+      "title": "Get an Unlit Lantern",
+      "note": "Temple of Uggalepih. A Tonberry drop.",
+      "done": [
+        {
+          "item": 1139
+        },
+        {
+          "active": true
+        }
+      ],
+      "head": "Get an Unlit Lantern",
+      "text": "First you need A Question of Taste finished and fame level 7 in Windurst, which Kazham shares. Change zones after that quest. Tonberry Maledictors (about level 61 to 67) in the Temple of Uggalepih drop the lantern, as do Tonberry Jinxers in Yhoator Jungle and Tonberry Imprecators in the Den of Rancor. It is Rare and can't be bought at the Auction House, so hunt for it; you can hold only one.",
+      "zone": 159
+    },
+    {
+      "title": "Get a Rancor Flame",
+      "note": "Altar of Rancor, Den of Rancor, D/E-5.",
+      "done": [
+        {
+          "item": 1139
+        },
+        {
+          "active": true
+        }
+      ],
+      "head": "Trade the Unlit Lantern to the Altar of Rancor",
+      "text": "Keep one inventory slot free. You get a Rancor Flame, and this puts the curse on you that the quest needs. With Home Point 1 of the Den of Rancor, go south through the gate, northeast to I-5 and up, then northwest. On foot, you need the Paintbrush of souls for the painting door at I-7 in the Temple of Uggalepih; in the Den, follow the right wall.",
+      "zone": 160,
+      "spot": "altar-of-rancor-flame"
+    },
+    {
+      "title": "Talk to Jakoh Wahcondalo",
+      "note": "Jakoh Wahcondalo, Kazham, J-9. The quest starts.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "250:107"
+        }
+      ],
+      "head": "Talk to Jakoh Wahcondalo",
+      "text": "Jakoh Wahcondalo tells you to leave the village, and you get the title Excommunicate of Kazham. It helps to have the Rancor Flame with you. If nothing happens, check your fame and that you have had a Rancor Flame from the altar, and change zones. Romaa Mihgo at H-11 can tell you how to lift the curse, but you don't have to ask.",
+      "zone": 250,
+      "spot": "jakoh-wahcondalo"
+    },
+    {
+      "title": "Light four lanterns and win",
+      "note": "Altar of Rancor, Den of Rancor, I/J-13. Rancor Torch appears.",
+      "done": [],
+      "head": "Trade four Rancor Flames to the other Altar of Rancor",
+      "text": "Each trade lights one lantern and gives your Unlit Lantern back. Alone, fill it again at the first altar and make four trips; four players with a flame each can do it at once. The fourth lantern calls Rancor Torch, a level 66 bomb that can blow itself up when its HP is low. Sleep, silence and stun do not work on it. If it goes away before you defeat it, light the four lanterns again.",
+      "zone": 160,
+      "spot": "altar-of-rancor-lanterns"
+    },
+    {
+      "title": "Return to Jakoh Wahcondalo",
+      "note": "Jakoh Wahcondalo, Kazham, J-9. 11,000 gil.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "250:110",
-      "head": "Go to Jakoh Wahcondalo",
-      "text": "",
+      "head": "Return to Jakoh Wahcondalo",
+      "text": "Talk to Jakoh Wahcondalo after you have defeated Rancor Torch. You receive 11,000 gil. If the quest does not end, you have not yet been counted for the kill, so do the lanterns again.",
       "zone": 250,
       "spot": "jakoh-wahcondalo"
     }

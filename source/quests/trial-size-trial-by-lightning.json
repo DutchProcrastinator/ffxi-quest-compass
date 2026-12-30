@@ -2,9 +2,8 @@
   "name": "Trial-Size Trial by Lightning",
   "label": "Other areas quest",
   "order": 14024,
-  "about": "Other areas quest.",
+  "about": "A summoner takes on a small trial of lightning for the Rhinostery.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 112,
     "bit": 28
@@ -17,17 +16,46 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Lacia",
-      "note": "Lacia, I-9.",
+      "title": "Talk to Lacia",
+      "note": "Lacia in Mhaura, I-9. You get a Mini Tuning Fork of Lightning.",
+      "head": "Talk to Lacia in Mhaura",
+      "text": "You need Summoner as your main job, at level 20 or higher, and Windurst fame 2. Keep one inventory slot free for the Mini Tuning Fork of Lightning. Talk to Lacia and accept. If nothing happens, check your job, level and fame.",
+      "zone": 249,
+      "spot": "lacia",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "item": 1548
+        }
+      ]
+    },
+    {
+      "title": "Trade the fork to Lacia",
+      "note": "Lacia, I-9. You are sent to the Cloister of Storms.",
+      "head": "Trade the Mini Tuning Fork to Lacia",
+      "text": "Get ready for the fight first. Then trade the Mini Tuning Fork of Lightning to Lacia, with Summoner as your main job. Lacia sends you to the Cloister of Storms. You can also go there yourself, through the Boyahda Tree.",
+      "zone": 249,
+      "spot": "lacia",
+      "done": [
+        {
+          "event": "249:10026"
+        }
+      ]
+    },
+    {
+      "title": "Defeat Ramuh Prime",
+      "note": "Lightning Protocrystal in the Cloister of Storms, entered from the Boyahda Tree, J-12.",
+      "head": "Trade the fork to the Lightning Protocrystal and win",
+      "text": "Trade the Mini Tuning Fork to the Lightning Protocrystal. You fight alone, capped at level 20, with 15 minutes, and only Carbuncle may help (Siren also works, but that seems unintended). Buffs cast outside stay on. Ramuh Prime uses Judgment Bolt at about half health and absorbs lightning; bring pet food such as Grape Daifuku, Dawn Mulsum and juices, or use Astral Flow. If you lose, trade the fork to Lacia or go back yourself and try again; Lacia gives a new fork if yours is gone.",
+      "zone": 153,
+      "spot": "cloister-of-storms",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Lacia",
-      "text": "",
-      "zone": 249,
-      "spot": "lacia"
+      ]
     }
   ]
 }

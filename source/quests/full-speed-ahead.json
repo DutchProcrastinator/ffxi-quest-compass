@@ -2,9 +2,8 @@
   "name": "Full Speed Ahead!",
   "label": "Jeuno quest",
   "order": 13136,
-  "about": "Jeuno quest.",
+  "about": "Learn to ride a new mount for Mapitoto.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 179
@@ -19,17 +18,53 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Mapitoto",
-      "note": "Mapitoto, G-7.",
+      "title": "Talk to Mapitoto",
+      "note": "Upper Jeuno, G-7. Accept to be taken to Batallia Downs.",
+      "head": "Talk to Mapitoto",
+      "text": "You need level 20 on your main job, the Chocobo license and the Map of the Jeuno area. Rusese, nearby, sells the map for 500 gil. Accept the offer to feed the raptor. You are then taken to Batallia Downs on its back.",
+      "zone": 244,
+      "spot": "mapitoto",
+      "cutscene": "244:10223",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Find five foods for the raptor",
+      "note": "Batallia Downs. Follow the marks on your map.",
+      "head": "Ride to five of the raptor's foods",
+      "text": "The marks are under the green NPC markers on your map, and a pillar of light shows each place. Go around the mound to its rectangular entrance. The motivation bar drains, faster uphill, and food refills part of it; use /cheer when the pep bar is at 50% or more. If the raptor runs off, you can retry, also on an easier setting. If you are not riding, talk to Mapitoto in Upper Jeuno again.",
+      "zone": 105,
+      "done": []
+    },
+    {
+      "title": "Meet Syrillia",
+      "note": "Batallia Downs, E-6. Syrillia sends you back to Upper Jeuno.",
+      "head": "Ride to Syrillia",
+      "text": "Go to Syrillia after the fifth food. Stay mounted when you reach Syrillia. You are then taken back to Upper Jeuno.",
+      "zone": 105,
+      "spot": "syrillia",
+      "done": [
+        {
+          "event": "105:24"
+        }
+      ]
+    },
+    {
+      "title": "Return to Mapitoto",
+      "note": "Upper Jeuno, G-7. You get your raptor.",
+      "head": "Talk to Mapitoto again",
+      "text": "Talk to Mapitoto for your reward. You get the Trainer's whistle and the Raptor companion.",
+      "zone": 244,
+      "spot": "mapitoto",
+      "cutscene": "244:10225",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Mapitoto",
-      "text": "",
-      "zone": 244,
-      "spot": "mapitoto"
+      ]
     }
   ]
 }

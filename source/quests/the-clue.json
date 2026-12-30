@@ -2,9 +2,8 @@
   "name": "The Clue",
   "label": "Other areas quest",
   "order": 14005,
-  "about": "Other areas quest.",
+  "about": "Help Mhaura's chef Rycharde once more.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 112,
     "bit": 5
@@ -16,21 +15,56 @@
   "requires": [
     "expertise"
   ],
+  "bring": [
+    {
+      "item": 4357,
+      "name": "Crawler Egg",
+      "until": 2
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Rycharde",
-      "note": "Rycharde, H-8.",
+      "title": "Talk to Rycharde",
+      "note": "Rycharde, Mhaura H-8. Accept the quest.",
+      "head": "Talk to Rycharde and accept",
+      "text": "Finish Expertise first. You also need Windurst fame level 5 and must wait 8 game days (about 8 hours) after Expertise. Rycharde is upstairs in the Sailors' Stay. Accept the request. If Rycharde doesn't offer it, wait longer or check your fame.",
+      "zone": 249,
+      "spot": "rycharde",
+      "cutscene": "249:90",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Get 4 Crawler Eggs",
+      "note": "Auction House, or dropped by crawlers.",
+      "head": "Get 4 Crawler Eggs",
+      "text": "Buy them at the Auction House. Without it, hunt crawlers, for example Soldier Crawlers in Yuhtunga Jungle or crawlers in Crawlers' Nest. You need four, but the guide ticks this step at the first egg.",
+      "done": [
+        {
+          "item": 4357
+        },
+        {
+          "event": "249:92"
+        }
+      ]
+    },
+    {
+      "title": "Trade the eggs to Rycharde",
+      "note": "Rycharde, Mhaura H-8. You get 3,000 gil.",
+      "head": "Trade 4 Crawler Eggs to Rycharde",
+      "text": "Trade all four eggs at once, with nothing else in the trade. Rycharde is upstairs in the Sailors' Stay. You get 3,000 gil and the title Four-star Purveyor.",
+      "zone": 249,
+      "spot": "rycharde",
+      "cutscene": "249:92",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "249:92",
-      "head": "Go to Rycharde",
-      "text": "",
-      "zone": 249,
-      "spot": "rycharde"
+      ]
     }
   ]
 }

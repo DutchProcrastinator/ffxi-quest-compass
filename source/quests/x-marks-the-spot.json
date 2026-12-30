@@ -2,9 +2,8 @@
   "name": "X Marks the Spot",
   "label": "Other areas quest",
   "order": 14032,
-  "about": "Other areas quest.",
+  "about": "Despachiaire asks you to look into a visitor to Tavnazia.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 112,
     "bit": 65
@@ -17,18 +16,117 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Despachiaire",
-      "note": "Despachiaire, K-10.",
+      "title": "Talk to Despachiaire",
+      "note": "Tavnazian Safehold, K-10, top level. Starts the quest.",
+      "head": "Talk to Despachiaire",
+      "text": "You need to have finished the Promathia mission Ancient Vows (2-5). Despachiaire is on the top level of Tavnazian Safehold, behind the Walnut Door at K-9. Talk to them to start the quest. If you have not started Tango with a Tracker, you may have to talk to them twice.",
+      "zone": 26,
+      "spot": "despachiaire",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "26:144"
+        }
+      ]
+    },
+    {
+      "title": "Talk to Parelbriaux",
+      "note": "Tavnazian Safehold, K-7, top level. Cutscene.",
+      "head": "Talk to Parelbriaux",
+      "text": "Talk to Parelbriaux at K-7 on the top level of Tavnazian Safehold. Do this before you go to Odeya.",
+      "zone": 26,
+      "spot": "parelbriaux",
+      "done": [
+        {
+          "event": "26:145"
+        }
+      ]
+    },
+    {
+      "title": "Talk to Odeya",
+      "note": "Tavnazian Safehold, J-10, top level. Cutscene.",
+      "head": "Talk to Odeya",
+      "text": "Talk to Odeya at J-10 on the top level of Tavnazian Safehold. You are asked for a Tavnazian Liver.",
+      "zone": 26,
+      "spot": "odeya",
+      "done": [
+        {
+          "event": "26:141"
+        }
+      ]
+    },
+    {
+      "title": "Get a Tavnazian Liver",
+      "note": "Lufaise Meadows or Misareaux Coast, from Tavnazian Sheep or Orcs.",
+      "head": "Get a Tavnazian Liver",
+      "text": "Defeat Tavnazian Sheep (level 33 to 37) in Lufaise Meadows or Misareaux Coast. They do not aggro, but they link. Orcs in Lufaise Meadows drop the liver too. The liver is Exclusive, so another player cannot sell or send you one.",
+      "zone": 24,
+      "done": [
+        {
+          "item": 5154
+        },
+        {
+          "event": "26:142"
+        }
+      ]
+    },
+    {
+      "title": "Trade the liver to Odeya",
+      "note": "Tavnazian Safehold, J-10. Cutscene.",
+      "head": "Trade the Tavnazian Liver to Odeya",
+      "text": "Go back to Odeya at J-10 in Tavnazian Safehold. Trade them the Tavnazian Liver for a cutscene.",
+      "zone": 26,
+      "spot": "odeya",
+      "done": [
+        {
+          "event": "26:142"
+        }
+      ]
+    },
+    {
+      "title": "Get a Bronze Key",
+      "note": "Phomiuna Aqueducts, from any Fomor. A Thief can pick the lock instead.",
+      "head": "Get a Bronze Key in Phomiuna Aqueducts",
+      "text": "Enter Phomiuna Aqueducts through the Sewer Entrance in Tavnazian Safehold (I-7). Defeat Fomors there until you get a Bronze Key, which opens the Iron Gate on the way. It cannot be bought. A Thief can pick the lock instead: bring several Thief's Tools, as it often takes more than one try. In that case, go on without the key.",
+      "zone": 27,
+      "done": []
+    },
+    {
+      "title": "Open the secret door",
+      "note": "Phomiuna Aqueducts, ??? at J-9 (Map 3).",
+      "head": "Examine the ??? to open the secret door",
+      "text": "Take the F-6 ladder on Map 1, then go right where the path forms a T. On Map 2, open the Iron Gate at J-6 with the Bronze Key or a picked lock, then go to M-8 and climb the ladder. On Map 3, take the south corridor. Examine the ??? in the north-east corner of J-9, behind the ladder against the bookcase. This opens a secret door to a hidden hallway that leads north.",
+      "zone": 27,
+      "spot": "qm-north-door-j9",
+      "done": []
+    },
+    {
+      "title": "Check the Ornate Gate",
+      "note": "Phomiuna Aqueducts, K-8 (Map 3), second Ornate Gate. Cutscene.",
+      "head": "Check the second Ornate Gate",
+      "text": "Follow the hidden hallway north and examine the second Ornate Gate at K-8 for a cutscene. If nothing happens, check that you have traded the liver to Odeya. If the secret door is closed, examine the ??? at J-9 again.",
+      "zone": 27,
+      "spot": "ornate-gate",
+      "done": [
+        {
+          "event": "27:37"
+        }
+      ]
+    },
+    {
+      "title": "Return to Odeya",
+      "note": "Tavnazian Safehold, J-10. You get 4,000 gil.",
+      "head": "Talk to Odeya again",
+      "text": "Go back to Odeya at J-10 in Tavnazian Safehold and talk to them. After the cutscene the quest is complete and you get 4,000 gil.",
+      "zone": 26,
+      "spot": "odeya",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "26:143",
-      "head": "Go to Despachiaire",
-      "text": "",
-      "zone": 26,
-      "spot": "despachiaire"
+      ]
     }
   ]
 }

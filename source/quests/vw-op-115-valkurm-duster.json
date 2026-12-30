@@ -2,9 +2,8 @@
   "name": "VW Op. 115: Valkurm Duster",
   "label": "Jeuno quest",
   "order": 13134,
-  "about": "Jeuno quest.",
+  "about": "Take on a Voidwatch operation in Valkurm Dunes.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 168
@@ -17,17 +16,42 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Mawl'gofaur",
-      "note": "Mawl'gofaur, H-6.",
+      "title": "Get White stratum abyssite VI",
+      "note": "Bulwark Gate in Sauromugue Champaign [S]. You get it at the end of No Rest for the Weary.",
+      "done": [
+        {
+          "key_item": 1452
+        }
+      ],
+      "head": "Finish No Rest for the Weary to get White stratum abyssite VI",
+      "text": "This quest starts by itself when you finish A New Menace, but you need White stratum abyssite VI to make Ig-Alima appear. For No Rest for the Weary, get a Voidwatch alarum from a Voidwatch Officer in a [S] area, then go to the Bulwark Gate. If the officer gives no alarum, first see the earlier scene at the Bulwark Gate, then wait for the next game day, change zones and talk to the officer again.",
+      "zone": 98,
+      "spot": "bulwark-gate"
+    },
+    {
+      "title": "Defeat Ig-Alima",
+      "note": "A Planar Rift in Valkurm Dunes, F-8, K-7 or K-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Mawl'gofaur",
-      "text": "",
-      "zone": 243,
-      "spot": "mawlgofaur"
+      "head": "Defeat Ig-Alima at a Planar Rift",
+      "text": "Examine any of the three Planar Rifts to make Ig-Alima appear. You need a Voidstone: a Voidwatch Officer gives you one for free, and they recharge every 20 hours. Ig-Alima is level 120, has strong area attacks and can put Doom on you with Oblivion's Mantle. Defeating it completes the quest.",
+      "places": [
+        [
+          103,
+          "planar-rift-1"
+        ],
+        [
+          103,
+          "planar-rift-2"
+        ],
+        [
+          103,
+          "planar-rift-3"
+        ]
+      ]
     }
   ]
 }

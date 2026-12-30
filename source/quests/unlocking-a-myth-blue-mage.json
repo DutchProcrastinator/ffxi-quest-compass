@@ -3,32 +3,27 @@
   "label": "Jeuno quest",
   "page": "Unlocking a Myth",
   "order": 13114,
-  "about": "Jeuno quest.",
+  "about": "Jeuno quest about a Blue Mage's weapon.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 104,
-    "bit": 117
-  },
-  "completed": {
-    "log": 168,
-    "bit": 117
-  },
+  "current": {"log": 104, "bit": 117},
+  "completed": {"log": 168, "bit": 117},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Zalsuhm",
-      "note": "Zalsuhm, H-9.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Zalsuhm",
-      "text": "",
-      "zone": 245,
-      "spot": "zalsuhm"
-    }
+    {"title": "Have a Wightslayer", "note": "Nyzul Isle Investigation: drops from Notorious Monsters",
+     "done": [{"item": 17743}, {"active": true}],
+     "zone": 50, "spot": "runic-portal",
+     "head": "Get a Wightslayer", "text": "You need this Vigil Weapon first, and Blue Mage as your main job. It drops in the Nyzul Isle Investigation assault, which needs the rank Private Second Class; it can't be bought. The floor 100 boss always drops it if a Blue Mage's Runic Disc chose the starting floor, and other Notorious Monsters there can drop it too. Take an Imperial Army I.D. tag, pick that assault, and use the Runic Portal (L-7) to reach the Nyzul Isle Staging Point."},
+    {"title": "Talk to Zalsuhm", "note": "Muckvix's Junk Shop, Lower Jeuno, H-9. Starts the quest.",
+     "done": [{"active": true}],
+     "zone": 245, "spot": "zalsuhm",
+     "head": "Talk to Zalsuhm with the Wightslayer equipped", "text": "Be on Blue Mage and equip the Wightslayer in your main hand. Zalsuhm is inside Muckvix's Junk Shop. If you turn the offer down, change zones before you talk to Zalsuhm again."},
+    {"title": "Collect 250 weapon skill points", "note": "Weapon skills with the Wightslayer on enemies that give experience",
+     "done": [],
+     "head": "Use weapon skills with the Wightslayer", "text": "Keep the Wightslayer in your main hand and use weapon skills on enemies that check as Incredibly Easy Prey or better. A weapon skill alone gives 5 points; with a level 1, 2 or 3 skillchain it gives 7, 9 or 11. Only points earned after the quest started count, and storing the sword with Ghanraam resets them. When you have 250, Expiacion shows in your weapon skill list while the sword is equipped."},
+    {"title": "Trade the Wightslayer to Zalsuhm", "note": "Lower Jeuno, H-9. You keep the sword.",
+     "done": [{"completed": true}],
+     "zone": 245, "spot": "zalsuhm",
+     "head": "Trade the Wightslayer to Zalsuhm", "text": "Be on Blue Mage and trade only the Wightslayer. You get it back, and you can then use Expiacion with any sword. If you do not have enough points yet, Zalsuhm only tells you roughly how far along you are."}
   ]
 }

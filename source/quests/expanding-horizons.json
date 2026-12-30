@@ -2,9 +2,8 @@
   "name": "Expanding Horizons",
   "label": "Jeuno quest",
   "order": 13122,
-  "about": "Jeuno quest.",
+  "about": "The Nomad Moogle in Ru'Lude Gardens offers to push your limits further.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 134
@@ -19,18 +18,52 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Nomad Moogle",
-      "note": "Nomad Moogle, H-5.",
+      "title": "Talk to the Nomad Moogle",
+      "note": "Nomad Moogle, Ru'Lude Gardens (H-5). Accept the quest.",
+      "head": "Talk to the Nomad Moogle",
+      "text": "You need New Worlds Await finished, the Limit breaker key item and a main job of level 76 or higher. Talk to the Nomad Moogle next to Maat and accept the offer.",
+      "zone": 243,
+      "spot": "nomad-moogle",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Have 4 merit points",
+      "note": "You need them when you trade the crests.",
+      "head": "Save up 4 merit points",
+      "text": "Have at least 4 merit points unspent. With the Limit breaker key item, every 10,000 limit points give you 1 merit point. Finishing the quest uses up 4 of them.",
+      "done": []
+    },
+    {
+      "title": "Get 5 Kindred's Crests",
+      "note": "From monsters of level 70 or higher, Shami, Shemo or Login Points.",
+      "head": "Get 5 Kindred's Crests",
+      "text": "Monsters of level 70 or higher drop Kindred's Crests. If you stored crests with Shami in Port Jeuno (H-8), take 5 back. Shemo in Port Jeuno (H-8) gives 1 crest for 3 seals or crests of another type. You can also get them with Login Points during some Login Campaigns.",
+      "done": [
+        {
+          "item": 2955
+        },
+        {
+          "event": "243:10136"
+        }
+      ]
+    },
+    {
+      "title": "Trade the 5 crests",
+      "note": "Nomad Moogle, Ru'Lude Gardens (H-5). Your level cap rises to 85.",
+      "head": "Trade the crests to the Nomad Moogle",
+      "text": "Trade exactly 5 Kindred's Crests to the Nomad Moogle while you have at least 4 merit points. If nothing happens, check the number of crests and your merit points.",
+      "zone": 243,
+      "spot": "nomad-moogle",
+      "cutscene": "243:10136",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "243:10136",
-      "head": "Go to Nomad Moogle",
-      "text": "",
-      "zone": 243,
-      "spot": "nomad-moogle"
+      ]
     }
   ]
 }

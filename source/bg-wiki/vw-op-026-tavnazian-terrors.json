@@ -1,8 +1,13 @@
 {
  "page": "VW Op. 026: Tavnazian Terrors",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak with the NPC Owain in Tavnazian Safehold at (H-6) (Homepoint #1) for a cutscene.\n• Choose to participate in voidwatch operations to receive key item Hyacinth stratum abyssite.\n• Defeat the following Voidwatch notorious monsters in Promathia areas\n • Abununnu in Lufaise Meadows, Rift Locations: (H-9), (F-8), (G-7)\n • Tsui-Goab in Misareaux Coast, Rift Locations: (J-8), (I-7), (J-10)\n • Isarukitsck in Uleguerand Range, Rift Locations: (G-11), (G-10), (J-10/11)\n • Fjalar in Attohwa Chasm, Rift Locations: (I-9), (K-7), (K-10)\n• Return to Owain to complete the quest and begin the following quest automatically."
+  "• Speak with the NPC Owain in Tavnazian Safehold at (H-6) (Homepoint #1) for a cutscene.\n• Choose to participate in voidwatch operations to receive key item Hyacinth stratum abyssite.",
+  "• Defeat the following Voidwatch notorious monsters in Promathia areas\n • Abununnu in Lufaise Meadows, Rift Locations: (H-9), (F-8), (G-7)",
+  "• Tsui-Goab in Misareaux Coast, Rift Locations: (J-8), (I-7), (J-10)",
+  "• Isarukitsck in Uleguerand Range, Rift Locations: (G-11), (G-10), (J-10/11)",
+  "• Fjalar in Attohwa Chasm, Rift Locations: (I-9), (K-7), (K-10)",
+  "• Return to Owain to complete the quest and begin the following quest automatically."
  ]
 }

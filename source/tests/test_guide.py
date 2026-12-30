@@ -26,6 +26,9 @@ ISLANDS = {("289", "qm-portal-15")}
 # Behind a gate that the mesh has closed.
 ISLANDS |= {("258", "antiquated-sluice-gate"), ("258", "inconspicuous-barrel"), ("274", "demonic-architrave")}
 # More than 12 yalms from walkable ground in the mesh; why was not looked into.
+# Zones whose lines are drawn for the steps here: no line from another spot or a way in reaches these (ledges, other floors, Riverne's islands).
+ISLANDS |= {("27", "wooden-ladder"), ("29", "spatial-displacement-gobmuffin"), ("29", "monarch-linn-entrance"), ("30", "stone-monument"),
+            ("105", "stone-monument"), ("197", "drone-basket-2")}
 # On a rock.
 ISLANDS |= {("89", "qm-package")}
 # Reached by dropping down to it.

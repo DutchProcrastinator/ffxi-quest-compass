@@ -28,6 +28,7 @@ Port as much of Quest Compass as possible into the add-on.
 - None known.
 
 ## Recently Completed
+- [2026-12-30] Version 0.74: real steps for 129 more quests and missions (Claude 115, `agy` 14); 418 stubs left. Tests and checker; not read through or checked in the game.
 - [2026-12-30] Version 0.69: real steps for 21 more main missions (`agy`); 547 stubs left. Tests; not read through or checked in the game.
 - [2026-12-30] Version 0.64: real steps for 212 more quests and missions (Claude 164, `agy` 48). Tests and checker; not read through or checked in the game.
 - [2026-12-30] Versions 0.49 and 0.51 to 0.56: the owner reports them checked in the game. Older "not tried" notes below are out of date.

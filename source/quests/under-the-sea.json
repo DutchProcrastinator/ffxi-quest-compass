@@ -2,9 +2,8 @@
   "name": "Under the Sea",
   "label": "Other areas quest",
   "order": 14013,
-  "about": "Other areas quest.",
+  "about": "Help someone in Selbina get back a lost ring.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 112,
     "bit": 17
@@ -14,18 +13,111 @@
     "bit": 17
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 4501,
+      "name": "Fat Greedie",
+      "until": 5
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Oswald",
-      "note": "Oswald, I-9.",
+      "title": "Talk to Yaya",
+      "note": "Selbina, H-9",
+      "done": [
+        {
+          "event": "248:31"
+        }
+      ],
+      "head": "Talk to Yaya",
+      "text": "You need Selbina and Rabao fame level 2. Talk to Yaya in Selbina. Do this before you go to Oswald.",
+      "zone": 248,
+      "spot": "yaya"
+    },
+    {
+      "title": "Talk to Oswald",
+      "note": "Selbina, I-9",
+      "done": [
+        {
+          "event": "248:32"
+        }
+      ],
+      "head": "Talk to Oswald",
+      "text": "Oswald is inside the Shepherd's Muster building, by the Nomad Moogles. Oswald is looking for a lost ring.",
+      "zone": 248,
+      "spot": "oswald"
+    },
+    {
+      "title": "Talk to Jimaida",
+      "note": "Selbina, H-9. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Jimaida",
+      "text": "Jimaida tells you to go and see Zaldon. The quest is now in your log. If nothing happens, talk to Yaya and then Oswald first.",
+      "zone": 248,
+      "spot": "jimaida"
+    },
+    {
+      "title": "Talk to Zaldon",
+      "note": "Selbina, H-9",
+      "done": [
+        {
+          "event": "248:34"
+        }
+      ],
+      "head": "Talk to Zaldon",
+      "text": "Talk to Zaldon before you trade anything. Zaldon does not take the fish until you have had this talk.",
+      "zone": 248,
+      "spot": "zaldon"
+    },
+    {
+      "title": "Fish up a Fat Greedie",
+      "note": "Fishing in Selbina",
+      "done": [
+        {
+          "item": 4501
+        },
+        {
+          "event": "248:35"
+        },
+        {
+          "key_item": 93
+        }
+      ],
+      "head": "Catch a Fat Greedie",
+      "text": "Fish in Selbina. The Fat Greedie is a large saltwater fish with a skill cap of 24. Sardine Ball, Lugworm, Minnow and Sinking Minnow work as bait. You can't buy it at the Auction House or get it sent to you, so you have to catch it. A normal Greedie is not the right fish.",
+      "zone": 248
+    },
+    {
+      "title": "Trade the fish to Zaldon",
+      "note": "Selbina, H-9. You get the Etched ring.",
+      "done": [
+        {
+          "event": "248:35"
+        },
+        {
+          "key_item": 93
+        }
+      ],
+      "head": "Trade the Fat Greedie to Zaldon",
+      "text": "Trade one Fat Greedie and nothing else. You get the Etched ring, a key item. BG Wiki says you may have to catch and trade more than one before the ring turns up.",
+      "zone": 248,
+      "spot": "zaldon"
+    },
+    {
+      "title": "Return to Oswald",
+      "note": "Selbina, I-9. You get an Amber Earring.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Oswald",
-      "text": "",
+      "head": "Bring the ring to Oswald",
+      "text": "Keep one inventory slot free for the Amber Earring. Talk to Oswald to finish the quest.",
       "zone": 248,
       "spot": "oswald"
     }

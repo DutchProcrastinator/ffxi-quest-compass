@@ -1,8 +1,11 @@
 {
  "page": "Mithran Delicacies",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Anguenet at (J-10) and select the 4th option (Newtpool) to begin the quest.\n • He is right next to the Survival Guide.\n• Fish up a Muddy Siredon in the Newt Pool area of Phanauet Channel.\n • You can simply buy one from the Auction House. There is no need to actually fish one up.\n• Trade the Muddy Siredon to Lourdaude, he will then \"ask\" for 100 gil.\n• Trade him 100 gil and he will give you the Blackened Siredon reward."
+  "• Speak to Anguenet at (J-10) and select the 4th option (Newtpool) to begin the quest.\n • He is right next to the Survival Guide.",
+  "• Fish up a Muddy Siredon in the Newt Pool area of Phanauet Channel.\n • You can simply buy one from the Auction House. There is no need to actually fish one up.",
+  "• Trade the Muddy Siredon to Lourdaude, he will then \"ask\" for 100 gil.",
+  "• Trade him 100 gil and he will give you the Blackened Siredon reward."
  ]
 }

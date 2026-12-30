@@ -2,9 +2,8 @@
   "name": "The Basics",
   "label": "Other areas quest",
   "order": 14006,
-  "about": "Other areas quest.",
+  "about": "Carry a chef's dish to Selbina and bring the answer back.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 112,
     "bit": 6
@@ -19,18 +18,52 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Rycharde",
-      "note": "Rycharde, H-8.",
+      "title": "Talk to Rycharde",
+      "note": "Rycharde, H-8. Accept to get the Mhauran couscous.",
+      "head": "Talk to Rycharde in Mhaura",
+      "text": "You need The Clue finished and Windurst fame 5. After The Clue there is a wait: the wiki says 8 real hours, so if Rycharde doesn't offer the quest, try again later and change zones. Accept to get the Mhauran couscous for Valgeir in Selbina.",
+      "zone": 249,
+      "spot": "rycharde",
+      "cutscene": "249:94",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 92
+        }
+      ]
+    },
+    {
+      "title": "Deliver the couscous to Valgeir",
+      "note": "Valgeir in Selbina, J-9. You get a baked popoto.",
+      "head": "Talk to Valgeir in Selbina",
+      "text": "Keep a free inventory slot, then talk to Valgeir. You get a baked popoto for Rycharde. The wiki says Rycharde offers you a ferry ticket, but you can travel to Selbina any way you like.",
+      "zone": 248,
+      "spot": "valgeir",
+      "done": [
+        {
+          "event": "248:106"
+        },
+        {
+          "active": true,
+          "item": 4436,
+          "not_key_item": 92
+        }
+      ]
+    },
+    {
+      "title": "Trade the baked popoto to Rycharde",
+      "note": "Rycharde, H-8. You get a Tea Set.",
+      "head": "Trade the baked popoto to Rycharde",
+      "text": "Keep a free inventory slot and trade one baked popoto to Rycharde in Mhaura. You get a Tea Set. If you lost the popoto, any baked popoto will do: buy one at the Auction House or from Tomasa in Metalworks, or cook it.",
+      "zone": 249,
+      "spot": "rycharde",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "249:96",
-      "head": "Go to Rycharde",
-      "text": "",
-      "zone": 249,
-      "spot": "rycharde"
+      ]
     }
   ]
 }

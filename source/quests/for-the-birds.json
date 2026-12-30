@@ -2,9 +2,8 @@
   "name": "For the Birds",
   "label": "Other areas quest",
   "order": 14059,
-  "about": "Other areas quest.",
+  "about": "Koblakiq has a delivery for you to make.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 112,
     "bit": 104
@@ -16,19 +15,111 @@
   "requires": [
     "missionary-moblin"
   ],
-  "finished": "Quest complete.",
+  "bring": [
+    {
+      "item": 1663,
+      "name": "Arnica Root",
+      "until": 2
+    }
+  ],
+  "finished": "Quest complete. You received the Jaguar Mantle.",
   "steps": [
     {
-      "title": "Go to Koblakiq",
-      "note": "Koblakiq, H-11.",
+      "title": "Talk to Koblakiq",
+      "note": "Koblakiq, H-11. Accept the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Koblakiq",
+      "text": "Talk to Koblakiq in Oldton Movalpolos and accept the quest. You need Missionary Moblin finished. If Koblakiq does not offer it, change zones and come back. You will visit all three beastmen strongholds, so their Survival Guides help.",
+      "zone": 11,
+      "spot": "koblakiq"
+    },
+    {
+      "title": "Get an Arnica Root",
+      "note": "Auction House, or Cactuar-type monsters in the Altepa Deserts.",
+      "done": [
+        {
+          "item": 1663
+        },
+        {
+          "event": "151:87"
+        }
+      ],
+      "head": "Get an Arnica Root",
+      "text": "Buy an Arnica Root at the Auction House, under Materials, Alchemy. Without it, beat Sabotenders in Eastern Altepa Desert (level 42-46) or Cactuars in Western Altepa Desert (level 48-53)."
+    },
+    {
+      "title": "Trade the root to Daa Bola",
+      "note": "Daa Bola the Seer, Castle Oztroja, I-7.",
+      "done": [
+        {
+          "event": "151:87"
+        }
+      ],
+      "head": "Trade the Arnica Root to Daa Bola the Seer",
+      "text": "In Castle Oztroja, go to the Brass Door at I-8. One of its two handles opens it, the other drops you through a trap. Pull one and step back from the door at once. If the trap opens, wait for it to close and pull the other. On the next map take the exit at G-7, follow the ledge north and trade the Arnica Root to Daa Bola the Seer.",
+      "zone": 151,
+      "spot": "daa-bola-the-seer"
+    },
+    {
+      "title": "Return to Koblakiq",
+      "note": "Koblakiq, H-11. You get the Glittering fragment.",
+      "done": [
+        {
+          "event": "11:16"
+        },
+        {
+          "key_item": 632
+        }
+      ],
+      "head": "Return to Koblakiq",
+      "text": "Go back to Oldton Movalpolos and talk to Koblakiq. You receive the key item Glittering fragment. Before you leave for Beadeaux, take Echo Drops or Holy Water, or bring someone who can cast Cursna.",
+      "zone": 11,
+      "spot": "koblakiq"
+    },
+    {
+      "title": "Talk to Ge'Fhu Yagudoeye",
+      "note": "Ge'Fhu Yagudoeye, Beadeaux, G-10. Four Quadav attack.",
+      "done": [
+        {
+          "event": "11:16",
+          "not_key_item": 632
+        },
+        {
+          "event": "147:124"
+        }
+      ],
+      "head": "Talk to Ge'Fhu Yagudoeye",
+      "text": "In Beadeaux, go underground at H-7 and come out at F-8. Go up at E-10 and find Ge'Fhu Yagudoeye on the large island at G-10. The Afflictor devices curse you, unless you are silenced; touching The Mute at G-7 silences you. Be ready to fight: talking to Ge'Fhu takes the Glittering fragment and four Quadav attack.",
+      "zone": 147,
+      "spot": "gefhu-yagudoeye"
+    },
+    {
+      "title": "Beat the Quadav, then talk again",
+      "note": "Two Nickel Quadav and two Magnes Quadav, then Ge'Fhu, G-10.",
+      "done": [
+        {
+          "event": "147:124"
+        }
+      ],
+      "head": "Beat the four Quadav and talk to Ge'Fhu again",
+      "text": "Beat all four Quadav, level 43-45: two are Paladins and two are Black Mages. A level 75 can do this alone. Then talk to Ge'Fhu Yagudoeye again. If you lost, talk to Ge'Fhu to call them again. If nothing happens after the fight, leave Beadeaux, come back and fight again.",
+      "zone": 147,
+      "spot": "gefhu-yagudoeye"
+    },
+    {
+      "title": "Report to Koblakiq",
+      "note": "Koblakiq, H-11. You get the Jaguar Mantle.",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "11:18",
-      "head": "Go to Koblakiq",
-      "text": "",
+      "head": "Report to Koblakiq",
+      "text": "Go back to Oldton Movalpolos and talk to Koblakiq to finish the quest. Keep one inventory slot free for the Jaguar Mantle.",
       "zone": 11,
       "spot": "koblakiq"
     }

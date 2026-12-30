@@ -1,10 +1,10 @@
 {
   "name": "The Firebloom Tree",
   "label": "Outlands quest",
+  "about": "Find wood that will not burn for a resident of Kazham.",
   "order": 15000,
-  "about": "Outlands quest.",
   "checked": false,
-  "stub": true,
+  "requires": [],
   "current": {
     "log": 120,
     "bit": 1
@@ -13,21 +13,207 @@
     "log": 184,
     "bit": 1
   },
-  "requires": [],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Soun Abralah",
-      "note": "Soun Abralah, H-9.",
+      "title": "Talk to Soun Abralah",
+      "note": "Kazham, H-9. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 250,
+      "spot": "soun-abralah",
+      "head": "Talk to Soun Abralah",
+      "text": "Soun Abralah is in Kazham, at H-9. You need Kazham fame level 6 to get the quest. Soun Abralah asks for wood from the Firebloom Tree that will not burn."
+    },
+    {
+      "title": "Take the northern vine",
+      "note": "Firebloom Tree Root, Yuhtunga Jungle, H-9. You get the northern vine.",
+      "any_order": true,
+      "done": [
+        {
+          "key_item": 204
+        }
+      ],
+      "places": [
+        [
+          123,
+          "firebloom-root-1"
+        ],
+        [
+          123,
+          "firebloom-root-2"
+        ],
+        [
+          123,
+          "firebloom-root-3"
+        ],
+        [
+          123,
+          "firebloom-root-4"
+        ]
+      ],
+      "head": "Harvest the Northern vine",
+      "text": "Go to the Firebloom Tree in Yuhtunga Jungle, at H-9, and click on its roots until you have the Northern vine. The Survival Guide or the Outpost warp gets you to the zone; then head northeast. You don't need a Hatchet."
+    },
+    {
+      "title": "Take the eastern vine",
+      "note": "Firebloom Tree Root, Yuhtunga Jungle, H-9. You get the eastern vine.",
+      "any_order": true,
+      "done": [
+        {
+          "key_item": 206
+        }
+      ],
+      "places": [
+        [
+          123,
+          "firebloom-root-1"
+        ],
+        [
+          123,
+          "firebloom-root-2"
+        ],
+        [
+          123,
+          "firebloom-root-3"
+        ],
+        [
+          123,
+          "firebloom-root-4"
+        ]
+      ],
+      "head": "Harvest the Eastern vine",
+      "text": "Go to the Firebloom Tree in Yuhtunga Jungle, at H-9, and click on its roots until you have the Eastern vine. You don't need a Hatchet."
+    },
+    {
+      "title": "Take the western vine",
+      "note": "Firebloom Tree Root, Yuhtunga Jungle, H-9. You get the western vine.",
+      "any_order": true,
+      "done": [
+        {
+          "key_item": 207
+        }
+      ],
+      "places": [
+        [
+          123,
+          "firebloom-root-1"
+        ],
+        [
+          123,
+          "firebloom-root-2"
+        ],
+        [
+          123,
+          "firebloom-root-3"
+        ],
+        [
+          123,
+          "firebloom-root-4"
+        ]
+      ],
+      "head": "Harvest the Western vine",
+      "text": "Go to the Firebloom Tree in Yuhtunga Jungle, at H-9, and click on its roots until you have the Western vine. This one is in the tunnel. You don't need a Hatchet."
+    },
+    {
+      "title": "Take the southern vine",
+      "note": "Firebloom Tree Root, Yuhtunga Jungle, H-9. You get the southern vine.",
+      "any_order": true,
+      "done": [
+        {
+          "key_item": 205
+        }
+      ],
+      "places": [
+        [
+          123,
+          "firebloom-root-1"
+        ],
+        [
+          123,
+          "firebloom-root-2"
+        ],
+        [
+          123,
+          "firebloom-root-3"
+        ],
+        [
+          123,
+          "firebloom-root-4"
+        ]
+      ],
+      "head": "Harvest the Southern vine",
+      "text": "Go to the Firebloom Tree in Yuhtunga Jungle, at H-9, and click on its roots until you have the Southern vine. You don't need a Hatchet."
+    },
+    {
+      "title": "Test the vines at the Flame Spouts",
+      "note": "Ifrit's Cauldron. Touch 3 Flame Spouts.",
+      "done": [],
+      "places": [
+        [
+          205,
+          "flame-spout-1"
+        ],
+        [
+          205,
+          "flame-spout-2"
+        ],
+        [
+          205,
+          "flame-spout-3"
+        ],
+        [
+          205,
+          "flame-spout-4"
+        ]
+      ],
+      "head": "Test the vines in Ifrit's Cauldron",
+      "text": "Touch three Flame Spouts to test how well the vines resist fire. The Survival Guide warp is the recommended way in. The Ash Dragon, a level 85 aggressive monster that detects by True Sound, can be in this area, around F-8 and F-9. Some spouts block the way: trade one Ice Cluster to such a spout, or wait, as they go out for a short time every 3 game hours. Tick this step by hand when you are done."
+    },
+    {
+      "title": "Get the Firebloom Tree wood",
+      "note": "Firebloom Tree Root, Yuhtunga Jungle, H-9. You get the wood.",
+      "done": [
+        {
+          "key_item": 212
+        }
+      ],
+      "places": [
+        [
+          123,
+          "firebloom-root-1"
+        ],
+        [
+          123,
+          "firebloom-root-2"
+        ],
+        [
+          123,
+          "firebloom-root-3"
+        ],
+        [
+          123,
+          "firebloom-root-4"
+        ]
+      ],
+      "head": "Get the wood from the right side of the tree",
+      "text": "Go back to the Firebloom Tree at H-9. Only one root works: the one on the side that matches the vine you still have. You don't need a Hatchet."
+    },
+    {
+      "title": "Return to Soun Abralah",
+      "note": "Kazham, H-9. You get 5,000 gil.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Soun Abralah",
-      "text": "",
       "zone": 250,
-      "spot": "soun-abralah"
+      "spot": "soun-abralah",
+      "head": "Bring the wood to Soun Abralah",
+      "text": "Talk to Soun Abralah in Kazham, at H-9, to get your reward of 5,000 gil. The quest can be repeated."
     }
   ]
 }

@@ -3,9 +3,8 @@
   "label": "Other areas quest",
   "page": "Records of Eminence (Quest)",
   "order": 14065,
-  "about": "Other areas quest.",
+  "about": "Start on A.M.A.N.'s Records of Eminence objectives.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 112,
     "bit": 110
@@ -18,15 +17,45 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Activate First Step Forward",
+      "note": "In the menu, under Quests. No place to go to.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Activate the First Step Forward objective",
+      "text": "The wiki names nothing you need first. Open the menu and choose Quests. In the Records of Eminence menu, open Objective List, then Tutorial, then Basics. Activate First Step Forward there."
+    },
+    {
+      "title": "Talk to an A.M.A.N. NPC",
+      "note": "Isakoth, Bastok Markets (E-11), or one in another town. You get the Memorandoll.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "cutscene": "235:24",
+      "head": "Talk to Isakoth or another Records of Eminence NPC",
+      "places": [
+        [
+          235,
+          "isakoth"
+        ],
+        [
+          230,
+          "rolandienne"
+        ],
+        [
+          241,
+          "fhelm-jobeizat"
+        ],
+        [
+          256,
+          "eternal-flame"
+        ]
+      ],
+      "text": "Talk to Isakoth in Bastok Markets. Rolandienne, Fhelm Jobeizat and Eternal Flame also do. Keep one inventory slot free for the Meat Jerky reward. You get the Memorandoll key item, and more objectives open up. If nothing happens, check that First Step Forward is active."
     }
   ]
 }

@@ -1,8 +1,16 @@
 {
  "page": "X Marks the Spot",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Talk to Despachiaire (K-10 Upper Level) behind the Walnut Door at (K-9) to start the quest.\n • You may have to talk to him twice if you haven't started the quest Tango with a Tracker.\n• Talk to Parelbriaux. (K-7 Upper Level)\n• Talk to Odeya. (J-10 Upper Level)\n• Obtain a Tavnazian Liver from the Orcs in Lufaise Meadows or the Tavnazian Sheep in Lufaise Meadows or Misareaux Coast.\n• Return to Tavnazian Safehold and trade the Tavnazian Liver to Odeya.\n• Proceed to Phomiuna Aqueducts:\n • Map 1: Climb the ladder at F-6. Follow the path, and when you reach a T intersection, turn right.\n • Map 2: From this point, go to M-8 and climb the ladder.\n  • To get there you'll need to open the Iron Gate at J-6 with a Bronze Key or use a Thief to pick the lock, bring several Thief's Tools as it usually takes more than one try.\n • Map 3: Take the south corridor. Check the ??? at the north-east corner of (J-9) (behind the laddder against the bookcase) to open the secret door to the hidden hallway which heads to the north.\n • Hidden Hallway: Check the 2nd Ornate Gate at (K-8) for a cutscene.\n• Return to Odeya for the next cutscene and your reward."
+  "• Talk to Despachiaire (K-10 Upper Level) behind the Walnut Door at (K-9) to start the quest.\n • You may have to talk to him twice if you haven't started the quest Tango with a Tracker.",
+  "• Talk to Parelbriaux. (K-7 Upper Level)",
+  "• Talk to Odeya. (J-10 Upper Level)",
+  "• Obtain a Tavnazian Liver from the Orcs in Lufaise Meadows or the Tavnazian Sheep in Lufaise Meadows or Misareaux Coast.",
+  "• Return to Tavnazian Safehold and trade the Tavnazian Liver to Odeya.",
+  "• To get there you'll need to open the Iron Gate at J-6 with a Bronze Key or use a Thief to pick the lock, bring several Thief's Tools as it usually takes more than one try.",
+  "• Proceed to Phomiuna Aqueducts:\n • Map 1: Climb the ladder at F-6. Follow the path, and when you reach a T intersection, turn right.\n • Map 2: From this point, go to M-8 and climb the ladder.\n • Map 3: Take the south corridor. Check the ??? at the north-east corner of (J-9) (behind the laddder against the bookcase) to open the secret door to the hidden hallway which heads to the north.",
+  "• Hidden Hallway: Check the 2nd Ornate Gate at (K-8) for a cutscene.",
+  "• Return to Odeya for the next cutscene and your reward."
  ]
 }

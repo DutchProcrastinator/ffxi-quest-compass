@@ -2,9 +2,8 @@
   "name": "The Real Gift",
   "label": "Other areas quest",
   "order": 14018,
-  "about": "Other areas quest.",
+  "about": "Oswald in Selbina needs help with another present for his girlfriend.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 112,
     "bit": 22
@@ -19,17 +18,46 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Oswald",
-      "note": "Oswald, I-9.",
+      "title": "Talk to Oswald",
+      "note": "Selbina, Oswald, I-9. He asks for a shall shell.",
+      "head": "Talk to Oswald in Selbina",
+      "text": "You must have finished The Sand Charm before Oswald offers this quest. Talk to Oswald and accept: he wants a shall shell to make a pearl necklace.",
+      "zone": 248,
+      "spot": "oswald",
+      "cutscene": "248:73",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Get a shall shell",
+      "note": "Buy it or fish it up.",
+      "head": "Get a shall shell",
+      "text": "Buy a Shall Shell at the Auction House, under Fish. Without the Auction House, Mep Nhapopoluko, the fishing guild merchant in Bibiki Bay (H-7), sells it for about 1,350 gil. You can also fish it up in salt water, for example in Valkurm Dunes or Buburimu Peninsula; its fishing skill cap is 53.",
+      "done": [
+        {
+          "item": 4484
+        },
+        {
+          "event": "248:75"
+        }
+      ]
+    },
+    {
+      "title": "Trade the shell to Oswald",
+      "note": "Selbina, Oswald, I-9. You get a Glass Fiber F. Rod.",
+      "head": "Trade the shall shell to Oswald",
+      "text": "Keep a free inventory slot, then trade one Shall Shell to Oswald. You receive a Glass Fiber F. Rod and the title The Love Doctor. If your inventory is full, make room and trade again.",
+      "zone": 248,
+      "spot": "oswald",
+      "cutscene": "248:75",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Oswald",
-      "text": "",
-      "zone": 248,
-      "spot": "oswald"
+      ]
     }
   ]
 }

@@ -1,8 +1,10 @@
 {
  "page": "VW Op. 004: Bibiki Bombardment",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speaking with Owain at the end of the previous quest will reward you with an upgrade to Hyacinth stratum abyssite II and automatically begin this quest.\n• Defeat Bismarck in Bibiki Bay, Rift Locations: Map 2 (Purgonorgo Isle) at (F-9), (J-9), or (I-10).\n • Fastest transportation is to use Voidwatch Teleportation, otherwise the Manaclipper ferry.\n• Return to Owain to complete the quest."
+  "• Speaking with Owain at the end of the previous quest will reward you with an upgrade to Hyacinth stratum abyssite II and automatically begin this quest.",
+  "• Defeat Bismarck in Bibiki Bay, Rift Locations: Map 2 (Purgonorgo Isle) at (F-9), (J-9), or (I-10).\n • Fastest transportation is to use Voidwatch Teleportation, otherwise the Manaclipper ferry.",
+  "• Return to Owain to complete the quest."
  ]
 }

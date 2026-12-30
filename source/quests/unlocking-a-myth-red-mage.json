@@ -3,9 +3,8 @@
   "label": "Jeuno quest",
   "page": "Unlocking a Myth",
   "order": 13103,
-  "about": "Jeuno quest.",
+  "about": "Zalsuhm says your Vigil Weapon hides a great power.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 106
@@ -15,18 +14,73 @@
     "bit": 106
   },
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "Quest complete. You can use Death Blossom with any sword, and you keep the Vorpal Sword.",
   "steps": [
     {
-      "title": "Go to Zalsuhm",
-      "note": "Zalsuhm, H-9.",
+      "title": "Get Nyzul Isle Assault orders",
+      "note": "Sorrowful Sage, Aht Urhgan Whitegate, L-9. Key item.",
+      "done": [
+        {
+          "key_item": 878
+        },
+        {
+          "item": 17742
+        },
+        {
+          "active": true
+        }
+      ],
+      "head": "Get assault orders from the Sorrowful Sage",
+      "text": "You need the Vorpal Sword. To enter Nyzul Isle for it, you must be level 75 or higher and at least Private Second Class (Aht Urhgan mission Immortal Sentries). With an Imperial Army I.D. tag, take a Nyzul Isle Investigation mission from the Sorrowful Sage to get the orders. If you already have the sword, skip to Zalsuhm.",
+      "zone": 50,
+      "spot": "sorrowful-sage"
+    },
+    {
+      "title": "Get the Vorpal Sword in Nyzul Isle",
+      "note": "Runic Seal, Alzadaal Undersea Ruins, I-9. Item from monsters inside.",
+      "done": [
+        {
+          "item": 17742
+        },
+        {
+          "active": true
+        }
+      ],
+      "head": "Get a Vorpal Sword",
+      "text": "Take the Runic Portal to Nyzul Isle Staging Point and enter at the Runic Seal. Any normal Notorious Monster can drop it, and so can the enemy leaders on floors 20, 40, 60 and 80. The floor 100 boss always drops it if the person who started the run is a Red Mage. It can't be bought at the Auction House.",
+      "zone": 72,
+      "spot": "runic-seal"
+    },
+    {
+      "title": "Talk to Zalsuhm",
+      "note": "Zalsuhm, Lower Jeuno, H-9. The quest starts.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Zalsuhm with the Vorpal Sword equipped",
+      "text": "Be Red Mage as your main job and equip the Vorpal Sword. Zalsuhm is inside Muckvix's Junk Shop. If you turn Zalsuhm down, change zones once before you ask again.",
+      "zone": 245,
+      "spot": "zalsuhm"
+    },
+    {
+      "title": "Earn 250 weapon skill points",
+      "note": "Fight with the Vorpal Sword in your main hand.",
+      "done": [],
+      "head": "Use weapon skills with the Vorpal Sword",
+      "text": "Keep the Vorpal Sword in your main hand and use weapon skills on monsters that give experience (Incredibly Easy Prey or better). A weapon skill gives 5 points, or 7, 9 or 11 with a level 1, 2 or 3 skillchain; you need 250. Death Blossom then appears in your weapon skill list while the sword is equipped. Trade the sword to Zalsuhm to hear how far you are; storing it with Ghanraam resets the points."
+    },
+    {
+      "title": "Trade the Vorpal Sword to Zalsuhm",
+      "note": "Zalsuhm, Lower Jeuno, H-9. Cutscene and reward.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Zalsuhm",
-      "text": "",
+      "head": "Trade the Vorpal Sword to Zalsuhm",
+      "text": "When you have the points, trade only the Vorpal Sword to Zalsuhm while Red Mage is your main job. Zalsuhm gives the sword back and you can use Death Blossom with other swords too.",
       "zone": 245,
       "spot": "zalsuhm"
     }

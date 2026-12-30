@@ -1,8 +1,13 @@
 {
  "page": "The Sand Charm",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Blandine to begin this quest.\n• Speak to Zexu.\n• Exit the dock, then talk to Blandine again.\n• Speak to Celestina in the nearby Goldsmithing guild.\n • The quest will now show in your log.\n• Trade Celestina a Sand Charm to complete this quest.\n • Sand Charm drops off Crossbones on the Ferry - Mhaura/Selbina.\n • Crossbones appear on the ferry only when pirates attack, which is a rare occurrence."
+  "• Speak to Blandine to begin this quest.",
+  "• Speak to Zexu.",
+  "• Exit the dock, then talk to Blandine again.",
+  "• Speak to Celestina in the nearby Goldsmithing guild.\n • The quest will now show in your log.",
+  "• Sand Charm drops off Crossbones on the Ferry - Mhaura/Selbina.\n• Crossbones appear on the ferry only when pirates attack, which is a rare occurrence.",
+  "• Trade Celestina a Sand Charm to complete this quest."
  ]
 }

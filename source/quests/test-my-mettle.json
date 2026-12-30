@@ -2,33 +2,26 @@
   "name": "Test My Mettle",
   "label": "Other areas quest",
   "order": 14021,
-  "about": "Other areas quest.",
+  "about": "A wager in Selbina that is a race against time.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 112,
-    "bit": 25
-  },
-  "completed": {
-    "log": 176,
-    "bit": 25
-  },
+  "current": {"log": 112, "bit": 25},
+  "completed": {"log": 176, "bit": 25},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Devean",
-      "note": "Devean, I-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "248:122",
-      "head": "Go to Devean",
-      "text": "",
-      "zone": 248,
-      "spot": "devean"
-    }
+    {"title": "Bet with Devean", "note": "Selbina, I-8. You pay a bet and pick a time limit.",
+     "done": [{"active": true}],
+     "cutscene": "248:120",
+     "zone": 248, "spot": "devean",
+     "head": "Talk to Devean and place a bet", "text": "You need level 10, rank 2 in your nation and fame level 2 in Selbina and Rabao. Bet 100, 250, 500 or 1,000 gil that you can bring Power Sandals from Davoi in time. A shorter limit pays more: up to three times your bet. One game hour is 2 minutes 24 seconds, so 24 game hours is just under an hour. The clock starts as soon as you accept."},
+    {"title": "Get the Power Sandals from a Jar", "note": "Davoi. The Jar is in one of several places. You get the Power Sandals.",
+     "done": [{"item": 13012}, {"event": "248:122"}],
+     "zone": 149,
+     "head": "Find the Jar in Davoi", "text": "Keep an inventory slot free and examine the Jar to get the sandals. It can be at F-6, F-7, F-9, G-9, H-8, H-9, I-8, J-8, J-9 or K-9, and it moves after it has given a pair. The Jar gives nothing if you already have Power Sandals. Many monsters in Davoi are aggressive and level 20 or higher."},
+    {"title": "Trade the sandals to Devean", "note": "Selbina, I-8. You get your prize.",
+     "done": [{"completed": true}],
+     "cutscene": "248:122",
+     "zone": 248, "spot": "devean",
+     "head": "Trade the Power Sandals to Devean", "text": "Trade one pair before the time runs out to get your prize. Talk to Devean to hear how much time is left. If you are too late, you lose the bet, and a trade still takes the sandals. To keep them instead, let the time run out and do not trade them; the quest then fails. After winning or losing you can bet again after midnight in Japan."}
   ]
 }

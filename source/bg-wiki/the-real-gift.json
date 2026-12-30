@@ -1,8 +1,10 @@
 {
  "page": "The Real Gift",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Oswald to begin this quest.\n • The Sand Charm must be completed before being offered this quest.\n• Trade Oswald a Shall Shell to complete this quest."
+  "• Speak to Oswald to begin this quest.\n • The Sand Charm must be completed before being offered this quest.",
+  "",
+  "• Trade Oswald a Shall Shell to complete this quest."
  ]
 }

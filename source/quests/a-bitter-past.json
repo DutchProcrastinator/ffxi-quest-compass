@@ -2,33 +2,38 @@
   "name": "A Bitter Past",
   "label": "Other areas quest",
   "order": 14033,
-  "about": "Other areas quest.",
+  "about": "Help a father in the Tavnazian Safehold learn what became of his daughter.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 112,
-    "bit": 66
-  },
-  "completed": {
-    "log": 176,
-    "bit": 66
-  },
+  "current": {"log": 112, "bit": 66},
+  "completed": {"log": 176, "bit": 66},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Frescheque",
-      "note": "Frescheque, H-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "26:154",
-      "head": "Go to Frescheque",
-      "text": "",
-      "zone": 26,
-      "spot": "frescheque"
-    }
+    {"title": "Talk to Frescheque", "note": "Tavnazian Safehold, H-8, 3rd floor. This starts the quest.",
+     "done": [{"active": true}],
+     "cutscene": "26:151",
+     "zone": 26, "spot": "frescheque",
+     "head": "Talk to Frescheque", "text": "Frescheque is on the 3rd floor of the Tavnazian Safehold, at H-8. Talk to Frescheque to start the quest. It is about a little girl who was kidnapped in a forest near the safehold."},
+    {"title": "Talk to Raminey", "note": "Tavnazian Safehold, J-7, 3rd floor.",
+     "done": [{"event": "26:152"}],
+     "zone": 26, "spot": "raminey",
+     "head": "Talk to Raminey", "text": "Raminey is on the 3rd floor, at J-7. Talk to Raminey before you go to Equette: Equette has nothing for this quest until then."},
+    {"title": "Talk to Equette", "note": "Tavnazian Safehold, I-9, 2nd floor.",
+     "done": [{"event": "26:153"}],
+     "zone": 26, "spot": "equette",
+     "head": "Talk to Equette", "text": "Equette is on the 2nd floor, at I-9. After this talk you can go to Lufaise Meadows."},
+    {"title": "Fight the two Orcs", "note": "Lufaise Meadows, ??? at I-8. Two notorious Orcs appear.",
+     "done": [],
+     "zone": 24, "spot": "qm-bitter-past",
+     "head": "Examine the ??? and defeat both Orcs", "text": "Examine the ??? in Lufaise Meadows at I-8. Blackbone Frazdiz (Dark Knight) and Rainbringer Yjatvot (Black Mage) appear, both level 40 to 41. Defeat both. They can be slept, but only very briefly, and other Orcs nearby will link. If nothing appears, check that you have talked to Raminey and then Equette. If you lose, examine the ??? again."},
+    {"title": "Examine the ??? again", "note": "Lufaise Meadows, I-8. You get the tiny wristlet.",
+     "done": [{"key_item": 602}],
+     "zone": 24, "spot": "qm-bitter-past",
+     "head": "Examine the ??? for the wristlet", "text": "After both Orcs are dead, examine the same ??? again. You get the tiny wristlet, a key item."},
+    {"title": "Return to Frescheque", "note": "Tavnazian Safehold, H-8, 3rd floor. You get the Yinyang Lorgnette.",
+     "done": [{"completed": true}],
+     "cutscene": "26:154",
+     "zone": 26, "spot": "frescheque",
+     "head": "Bring the wristlet to Frescheque", "text": "Talk to Frescheque on the 3rd floor, at H-8, to finish the quest. Keep one inventory slot free for the Yinyang Lorgnette. Afterwards you can talk to Equette on the 2nd floor, at I-9, for one more cutscene."}
   ]
 }

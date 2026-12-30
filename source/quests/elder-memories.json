@@ -2,9 +2,8 @@
   "name": "Elder Memories",
   "label": "Other areas quest",
   "order": 14020,
-  "about": "Other areas quest.",
+  "about": "Prove yourself to Isacio in Selbina.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 112,
     "bit": 24
@@ -17,18 +16,122 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Isacio",
-      "note": "Isacio, G-10.",
+      "title": "Talk to Isacio",
+      "note": "Selbina, G-10. Starts the quest.",
+      "head": "Talk to Isacio in Selbina",
+      "text": "You need to be level 18 or higher. Talk to Isacio and accept the quest. You can't start it if you have started or finished The Old Lady in Mhaura. If you have Gilgamesh's introductory letter from the Rhapsodies mission Set Free, you won't need the three items.",
+      "zone": 248,
+      "spot": "isacio",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Get a Magicked Skull",
+      "note": "Ghouls drop it.",
+      "head": "Get a Magicked Skull",
+      "text": "Defeat Ghouls until one drops it. In Gusgen Mines they are around level 20 to 27 and appear at any time. In Valkurm Dunes they only appear at night. The skull is Rare and Exclusive, so you can't buy it.",
+      "zone": 196,
+      "done": [
+        {
+          "item": 538
+        },
+        {
+          "event": "248:115"
+        },
+        {
+          "active": true,
+          "key_item": 2825
+        }
+      ]
+    },
+    {
+      "title": "Trade the Magicked Skull",
+      "note": "Isacio, Selbina, G-10.",
+      "head": "Trade the Magicked Skull to Isacio",
+      "text": "Trade the skull to Isacio. Talk first if you want to hear which item is wanted. BG Wiki lists the Damselfly Worm before the skull, so trade the item that Isacio names.",
+      "zone": 248,
+      "spot": "isacio",
+      "done": [
+        {
+          "event": "248:115"
+        },
+        {
+          "active": true,
+          "key_item": 2825
+        }
+      ]
+    },
+    {
+      "title": "Get a Damselfly Worm",
+      "note": "Damselflies, Valkurm Dunes.",
+      "head": "Get a Damselfly Worm",
+      "text": "Defeat Damselflies in Valkurm Dunes until one drops it. They are around level 20 to 23. The worm is Rare and Exclusive, so you can't buy it.",
+      "zone": 103,
+      "done": [
+        {
+          "item": 537
+        },
+        {
+          "event": "248:116"
+        },
+        {
+          "active": true,
+          "key_item": 2825
+        }
+      ]
+    },
+    {
+      "title": "Trade the Damselfly Worm",
+      "note": "Isacio, Selbina, G-10.",
+      "head": "Trade the Damselfly Worm to Isacio",
+      "text": "Trade the worm to Isacio. If nothing happens, talk to Isacio to hear which item is wanted now.",
+      "zone": 248,
+      "spot": "isacio",
+      "done": [
+        {
+          "event": "248:116"
+        },
+        {
+          "active": true,
+          "key_item": 2825
+        }
+      ]
+    },
+    {
+      "title": "Get a Crab Apron",
+      "note": "Snippers, Valkurm Dunes.",
+      "head": "Get a Crab Apron",
+      "text": "Defeat Snippers in Valkurm Dunes until one drops it. They are around level 18 to 22. The apron is Rare and Exclusive, so you can't buy it.",
+      "zone": 103,
+      "done": [
+        {
+          "item": 539
+        },
+        {
+          "event": "248:117"
+        },
+        {
+          "active": true,
+          "key_item": 2825
+        }
+      ]
+    },
+    {
+      "title": "Trade the Crab Apron",
+      "note": "Isacio, Selbina, G-10. Unlocks support jobs.",
+      "head": "Trade the Crab Apron to Isacio",
+      "text": "Trade the apron to Isacio to finish the quest and unlock support jobs. With Gilgamesh's introductory letter, just talk to Isacio instead.",
+      "zone": 248,
+      "spot": "isacio",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "248:117",
-      "head": "Go to Isacio",
-      "text": "",
-      "zone": 248,
-      "spot": "isacio"
+      "cutscene": "248:117"
     }
   ]
 }

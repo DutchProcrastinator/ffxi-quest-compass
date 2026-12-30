@@ -2,9 +2,8 @@
   "name": "A Trial in Tandem",
   "label": "Jeuno quest",
   "order": 13127,
-  "about": "Jeuno quest.",
+  "about": "Help your Adventuring Fellow regain confidence through a Magian trial.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 160
@@ -19,17 +18,72 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Luto Mewrilah",
-      "note": "Luto Mewrilah, G-8.",
+      "title": "Talk to Luto Mewrilah",
+      "note": "Upper Jeuno, G-8. Starts the quest; you get the Magian Mooglehood missive.",
+      "head": "Talk to Luto Mewrilah in Upper Jeuno",
+      "text": "Finish Clash of the Comrades first. You need job level 75 or higher, an Adventuring Fellow of level 66 or higher and the Magian trial log, which the Magian Moogle in Ru'Lude Gardens (H-5) gives. Talk to Luto Mewrilah for a cutscene. You get the Magian Mooglehood missive.",
+      "zone": 244,
+      "spot": "luto-mewrilah",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1768
+        }
+      ]
+    },
+    {
+      "title": "Talk to the Magian Moogle",
+      "note": "Ru'Lude Gardens, H-5. Cutscene; you get the Tandem Necklace.",
+      "head": "Talk to the Magian Moogle with the orange ball",
+      "text": "In Ru'Lude Gardens, pick the Magian Moogle with the orange ball on its head, on the left by the crates. After the cutscene you get the Tandem Necklace. Keep a free inventory slot for it.",
+      "zone": 243,
+      "spot": "magian-moogle-orange",
+      "done": [
+        {
+          "active": true,
+          "not_key_item": 1768
+        }
+      ]
+    },
+    {
+      "title": "Start the trial",
+      "note": "Ru'Lude Gardens, H-5. Trade the Tandem Necklace to the blue Magian Moogle.",
+      "head": "Trade the Tandem Necklace to the blue Magian Moogle",
+      "text": "Trade the Tandem Necklace to the Magian Moogle (Blue), not the one that gave it to you. This starts Magian Trial 4444.",
+      "zone": 243,
+      "spot": "magian-moogle",
+      "done": []
+    },
+    {
+      "title": "Defeat 30 monsters",
+      "note": "Any family, with your Fellow present and the Tandem Necklace equipped.",
+      "head": "Defeat 30 monsters with your Adventuring Fellow",
+      "text": "Equip the Tandem Necklace and have your Adventuring Fellow with you. Any kind of monster counts if it gives your Fellow experience. The chat log shows how many are left. The guide can't count them, so go on to the next step when you have 30.",
+      "done": []
+    },
+    {
+      "title": "Turn in the trial",
+      "note": "Ru'Lude Gardens, H-5. Trade the necklace; you get a Copper Meed.",
+      "head": "Trade the Tandem Necklace to the blue Magian Moogle again",
+      "text": "When the count reaches 30, give the Tandem Necklace to the blue Magian Moogle. You get a Copper Meed. Keep a free inventory slot for it.",
+      "zone": 243,
+      "spot": "magian-moogle",
+      "done": []
+    },
+    {
+      "title": "Trade the Copper Meed",
+      "note": "Upper Jeuno, G-8. Completes the quest.",
+      "head": "Trade the Copper Meed to Luto Mewrilah",
+      "text": "Trade the Copper Meed to Luto Mewrilah in Upper Jeuno. This completes the quest and raises your Adventuring Fellow's level cap to 75.",
+      "zone": 244,
+      "spot": "luto-mewrilah",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Luto Mewrilah",
-      "text": "",
-      "zone": 244,
-      "spot": "luto-mewrilah"
+      ]
     }
   ]
 }
