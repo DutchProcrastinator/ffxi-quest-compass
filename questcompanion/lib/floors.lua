@@ -23,25 +23,70 @@ local function f32(data, at)
     return sign * (rest + 8388608) * 2 ^ (power - 150)
 end
 
+-- The ground of a zone is some megabytes, most of which is never looked at: unscrambling all of it took longer
+-- than everything else of a route. So it is done a block at a time, when the block is read.
+local BLOCK, EVERY = 4096, 64        -- bytes in a block, pieces between two marks
+
 local function unscramble(data)
     if data:byte(4) < 0x1B then return data end
     local finish = u32(data, 0) % 16777216
     local key = keys:byte(255 - data:byte(8) + 1)
-    local parts, done, at, count = {}, 0, 8, 0
-    while at < finish do
+    local at, count = 8, 0
+    local marks, blocks = {{at, key, count}}, {}        -- where the walk over the pieces can be taken up again
+
+    local function step(at, key, count)
         local size = math.floor(key / 16) % 8 + 16
-        if key % 2 == 1 and at + size < finish then
-            parts[#parts + 1] = data:sub(done + 1, at)
-            parts[#parts + 1] = data:sub(at + 1, at + size):gsub('.', flip)
-            done = at + size
-        end
-        count = count + 1
-        key = key + count
-        at = at + size
-        if count % 100 == 0 then budget.pause() end
+        return at + size, key + count + 1, count + 1, key % 2 == 1 and at + size < finish and size
     end
-    parts[#parts + 1] = data:sub(done + 1)
-    return table.concat(parts)
+
+    local function make(number)
+        local first = number * BLOCK
+        local last = math.min(first + BLOCK, #data)
+        while marks[#marks][1] <= first and marks[#marks][1] < finish do
+            local a, k, c = unpack(marks[#marks])
+            for _ = 1, EVERY do
+                if a >= finish then break end
+                a, k, c = step(a, k, c)
+            end
+            marks[#marks + 1] = {a, k, c}
+            if #marks % 8 == 0 then budget.pause() end
+        end
+        local low, high = 1, #marks
+        while low < high do
+            local middle = math.ceil((low + high) / 2)
+            if marks[middle][1] <= first then low = middle else high = middle - 1 end
+        end
+        local a, k, c = unpack(marks[low])
+        local parts, done = {}, first
+        while a < last and a < finish do
+            local from = a
+            local size
+            a, k, c, size = step(a, k, c)
+            if size and a > first then
+                local start, stop = math.max(from, first), math.min(a, last)
+                parts[#parts + 1] = data:sub(done + 1, start)
+                parts[#parts + 1] = data:sub(start + 1, stop):gsub('.', flip)
+                done = stop
+            end
+        end
+        parts[#parts + 1] = data:sub(done + 1, last)
+        blocks[number] = table.concat(parts)
+        budget.pause()
+        return blocks[number]
+    end
+
+    -- Read like the string it stands for: byte(from, to), counted from 1.
+    local plain = {}
+    function plain.byte(_, from, to)
+        to = to or from
+        local number = math.floor((from - 1) / BLOCK)
+        local block, o = blocks[number] or make(number), (from - 1) % BLOCK
+        if o + to - from < BLOCK then return block:byte(o + 1, o + 1 + to - from) end
+        local out = {}
+        for i = from, to do out[#out + 1] = plain.byte(nil, i) end
+        return unpack(out)
+    end
+    return plain
 end
 
 local function read(path)

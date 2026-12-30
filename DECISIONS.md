@@ -24,3 +24,5 @@
 - [2026-12-30] No Back button, asked by the owner: the expansion's button leads to the quest from any other page, as in `quest-compass`.
 - [2026-12-30] The teleports route is planned one job at a time with the route to the step, which goes first — both run on the game's thread.
 - [2026-12-30] Cutscene reading times are worked out in the game by a port of `cutscenes.py`, over several frames, with no `pcall` around its pauses — no game text may be stored, and Lua 5.1 can't yield across one.
+- [2026-12-30] A redraw takes over the objects of the last one (`ui.begin`/`ui.finish`) and sends only what differs — deleting and making everything flashed and left the map white while it loaded.
+- [2026-12-30] No native drawing DLL as Chronicle has: scrolling stays on Windower's primitives, redrawing only the list — a DLL would be a second program to build and ship.

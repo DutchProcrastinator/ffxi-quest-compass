@@ -68,10 +68,14 @@ windower = {
         end,
     },
 }
+local made_count = 0
 local function objects(made)
     return setmetatable({}, {__index = function(_, call)
         return function(name, ...)
-            if call == 'create' then assert(not made[name], name) made[name] = {}
+            if call == 'create' then
+                assert(not made[name], name)
+                made_count = made_count + 1
+                made[name] = {order = made_count}
             elseif call == 'delete' then made[name] = nil
             else made[name][call] = {...} end
         end
@@ -123,6 +127,7 @@ end
 local function wheel(times)
     local x, y, w, h = window()
     for _ = 1, times do assert(mouse(10, x + w / 2, y + h - 60, -1) == true) end
+    events.prerender()      -- the first notch is drawn at once, the rest at the next frame
 end
 
 events.load()
@@ -228,6 +233,74 @@ assert(opened:find('New_Player_Leveling_Guide', 1, true))
 icon('settings') press("BG Wiki's words")
 assert(select(2, quest_title()).wording == 'wiki')
 icon('find') need('Search')
+
+-- A redraw takes over what is there: nothing is made again, so nothing flashes. What it ends up with looks
+-- the same as a window drawn from nothing, also in what lies on what.
+do
+    local function look()
+        local out, under = {}, {}
+        for _, object in pairs(texts) do
+            if visible(object) then
+                local at, c = object.set_location, object.set_color
+                out[#out + 1] = table.concat({object.set_text[1], at[1], at[2], c[2], c[3], c[4], tostring(object.set_bg_visibility[1])}, ' ')
+            end
+        end
+        table.sort(out)
+        local shown_prims = {}
+        for _, object in pairs(prims) do
+            if visible(object) and object.set_color[1] > 0 then shown_prims[#shown_prims + 1] = object end
+        end
+        table.sort(shown_prims, function(a, b) return a.order < b.order end)
+        for _, o in ipairs(shown_prims) do
+            local at, size = o.set_position, o.set_size
+            local what = table.concat({o.set_texture and o.set_texture[1] or '', table.concat(o.set_color, ','), at[1], at[2], size[1], size[2]}, ' ')
+            for x = math.ceil(at[1] / 8), math.floor((at[1] + size[1] - 0.01) / 8) do
+                for y = math.ceil(at[2] / 8), math.floor((at[2] + size[2] - 0.01) / 8) do
+                    under[x .. ',' .. y] = (under[x .. ',' .. y] or '') .. '|' .. what
+                end
+            end
+        end
+        local points = {}
+        for point, stack in pairs(under) do points[#points + 1] = point .. stack end
+        table.sort(points)
+        return table.concat(out, '\n') .. '\n' .. table.concat(points, '\n')
+    end
+    local function fresh_is_the_same(what)
+        local kept = look()
+        command('off')
+        command('')
+        frames()
+        assert(look() == kept, 'differs from a fresh window: ' .. what)
+    end
+    quest_button()
+    frames()
+    local made = made_count
+    command('')
+    assert(made_count == made, 'a redraw made objects again')
+    local map_before = assert(image('87-1.bmp')).order
+    wheel(3) fresh_is_the_same('scrolled down')
+    wheel(20) fresh_is_the_same('at the end')
+    local x, y, w, h = window()
+    for _ = 1, 4 do mouse(10, x + w / 2, y + h - 60, 1) end
+    frames(2) fresh_is_the_same('scrolled up')
+    map_before = image('87-1.bmp').order
+    wheel(5)
+    assert(image('87-1.bmp').order == map_before, 'scrolling made the map again')
+    command('a-1') fresh_is_the_same('another square marked')
+    local arrow, square = assert(image('me4.png')), nil
+    for _, object in pairs(prims) do
+        if object.set_color[1] == 90 then square = object end
+    end
+    assert(arrow.order > square.order, 'the marked square lies over you')
+    command('h-7') fresh_is_the_same('a square marked')
+    icon('settings') fresh_is_the_same('another page')
+    press('Crystal') fresh_is_the_same('another style')
+    press('Cartographer') fresh_is_the_same('the third style')
+    press('Mythril') fresh_is_the_same('back')
+    quest_button()
+    frames() fresh_is_the_same('the quest again')
+end
+
 
 -- My teleporters: fold a kind open and mark one.
 icon('ports')

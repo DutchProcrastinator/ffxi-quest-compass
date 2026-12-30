@@ -6,31 +6,91 @@ local ui = {x = 0, y = 0}
 local BUTTON, GAP = 22, 6    -- height of a button, space between the rows of a list
 ui.button_height = BUTTON
 
-local items = {}        -- {kind = 'prim' or 'text', name, x, y}
+local items = {}        -- {kind = 'prim' or 'text', name, x, y, ...}, in the order they were asked for
 local hits = {}         -- {x, y, width, height, call, wheel}
-local count = 0
+local spare = {}        -- key -> the objects of the last drawing that have not been taken again
+local count, highest = 0, 0
 
+-- Drawing everything anew makes the window flash, and a new picture is white until it is loaded. So a drawing
+-- takes over the objects of the last one, and only what differs is sent to Windower:
+--     ui.begin()  ...draw...  ui.finish()
 ui.colors = {
     bg = {20, 24, 29}, panel = {28, 34, 41}, raise = {38, 46, 55}, line = {53, 64, 75}, ink = {238, 233, 220},
     mute = {169, 176, 179}, go = {255, 122, 92}, me = {109, 182, 255}, ok = {140, 207, 155}, claim = {255, 194, 77},
 }
 
-local function add(kind, x, y)
-    count = count + 1
-    local name = 'questcompanion_' .. count
-    items[#items + 1] = {kind = kind, name = name, x = x, y = y}
-    windower[kind].create(name)
-    return name
+-- Primitives lie in the order they were made. An old one can only be used again if it is not under one that
+-- was asked for before it. What is moved after it is made has a reach: the part of the window it can be in.
+local function above(old, x, y, width, height)
+    if old.order > highest then return true end
+    for _, item in ipairs(items) do
+        if item.kind == 'prim' and item.order > old.order then
+            local at = item.reach or item
+            if at.x < x + width and x < at.x + at.width and at.y < y + height and y < at.y + at.height then return false end
+        end
+    end
+    return true
+end
+
+-- The object for what is asked for, and whether it was made just now.
+local function add(kind, key, x, y, width, height, reach)
+    local list = spare[key]
+    local item = list and list[list.next]
+    local area = reach or {x = x, y = y, width = width, height = height}
+    local fresh = not item or kind == 'prim' and not above(item, area.x, area.y, area.width, area.height)
+    if fresh then
+        count = count + 1
+        item = {kind = kind, key = key, name = 'questcompanion_' .. count, order = count, shown = false}
+        windower[kind].create(item.name)
+    else
+        list.next = list.next + 1
+    end
+    item.x, item.y, item.width, item.height, item.reach = x, y, width, height, reach
+    if kind == 'prim' then highest = math.max(highest, item.order) end
+    items[#items + 1] = item
+    return item, fresh
+end
+
+local function delete(list, from)
+    for index = from or 1, #list do windower[list[index].kind].delete(list[index].name) end
 end
 
 function ui.clear()
-    for _, item in ipairs(items) do windower[item.kind].delete(item.name) end
-    items, hits, count = {}, {}, 0
+    delete(items)
+    for _, list in pairs(spare) do delete(list, list.next) end
+    items, hits, spare, count, highest = {}, {}, {}, 0, 0
+end
+
+-- Where the drawing is now. ui.begin(mark) keeps all that was drawn before that, and draws from there on.
+function ui.mark() return {#items, #hits} end
+
+function ui.begin(mark)
+    local keep, kept_hits = mark and mark[1] or 0, mark and mark[2] or 0
+    local old = items
+    items, spare, highest = {}, {}, 0
+    for index, item in ipairs(old) do
+        if index <= keep then
+            items[index] = item
+            if item.kind == 'prim' then highest = math.max(highest, item.order) end
+        else
+            spare[item.key] = spare[item.key] or {next = 1}
+            table.insert(spare[item.key], item)
+        end
+    end
+    for index = #hits, kept_hits + 1, -1 do hits[index] = nil end
+end
+
+function ui.finish()
+    for _, list in pairs(spare) do delete(list, list.next) end
+    spare = {}
 end
 
 local function position(item)
+    local x, y = ui.x + item.x, ui.y + item.y
+    if x == item.at_x and y == item.at_y then return end
+    item.at_x, item.at_y = x, y
     local call = item.kind == 'prim' and windower.prim.set_position or windower.text.set_location
-    call(item.name, ui.x + item.x, ui.y + item.y)
+    call(item.name, x, y)
 end
 
 function ui.move(x, y)
@@ -38,55 +98,90 @@ function ui.move(x, y)
     for _, item in ipairs(items) do position(item) end
 end
 
-function ui.rect(x, y, width, height, color, alpha)
-    local name = add('prim', x, y)
-    color = ui.colors[color] or color
-    windower.prim.set_color(name, alpha or 255, color[1], color[2], color[3])
-    position(items[#items])
-    windower.prim.set_size(name, width, height)
-    windower.prim.set_visibility(name, true)
-    return items[#items]
+-- Sends a setting only when it differs from what the object has.
+local function set(item, field, value, call, ...)
+    if item[field] ~= value then
+        item[field] = value
+        call(item.name, ...)
+    end
 end
 
-function ui.image(x, y, width, height, path, alpha)
-    local name = add('prim', x, y)
-    windower.prim.set_color(name, alpha or 255, 255, 255, 255)
-    windower.prim.set_fit_to_texture(name, false)
-    windower.prim.set_texture(name, path)
-    position(items[#items])
-    windower.prim.set_size(name, width, height)
-    windower.prim.set_visibility(name, true)
-    return items[#items]
+local function show(item, visible)
+    set(item, 'shown', visible, windower[item.kind].set_visibility, visible)
 end
 
-function ui.text(x, y, text, color, size, bold)
-    local name = add('text', x, y)
+local function sized(item, width, height)
+    if item.sent_width ~= width or item.sent_height ~= height then
+        item.sent_width, item.sent_height = width, height
+        windower.prim.set_size(item.name, width, height)
+    end
+end
+
+local function paint(item, color, alpha)
+    set(item, 'color', ('%d %d %d %d'):format(alpha, color[1], color[2], color[3]), windower.prim.set_color,
+        alpha, color[1], color[2], color[3])
+end
+
+-- pool: the reach of one of a pool that is shown and placed later. One that is used again is left as it is.
+function ui.rect(x, y, width, height, color, alpha, pool)
+    local item, fresh = add('prim', 'rect', x, y, width, height, pool)
+    paint(item, ui.colors[color] or color, alpha or 255)
+    if fresh or not pool then
+        position(item)
+        sized(item, width, height)
+        show(item, not pool)
+    end
+    return item
+end
+
+function ui.image(x, y, width, height, path, alpha, reach)
+    local item, fresh = add('prim', 'image ' .. path, x, y, width, height, reach)
+    paint(item, {255, 255, 255}, alpha or 255)
+    if fresh then
+        windower.prim.set_fit_to_texture(item.name, false)
+        windower.prim.set_texture(item.name, path)
+    end
+    position(item)
+    sized(item, width, height)
+    show(item, true)
+    return item
+end
+
+-- backed: on a dark backing, so it reads on a light map.
+function ui.text(x, y, text, color, size, bold, backed)
+    size, bold = size or 10, bold or false
+    local stroke = ui.stroke and 1 or 0
+    local item, fresh = add('text', ('text %s %s %s %s'):format(size, tostring(bold), stroke, tostring(backed or false)), x, y, 0, 0)
     color = ui.colors[color or 'ink'] or color
-    windower.text.set_font(name, 'Arial')
-    windower.text.set_font_size(name, size or 10)
-    windower.text.set_color(name, 255, color[1], color[2], color[3])
-    windower.text.set_bg_visibility(name, false)
-    windower.text.set_bold(name, bold or false)
-    windower.text.set_stroke_color(name, 220, 0, 0, 0)
-    windower.text.set_stroke_width(name, ui.stroke and 1 or 0)
-    windower.text.set_text(name, text)
-    position(items[#items])
-    windower.text.set_visibility(name, true)
-    return items[#items]
-end
-
--- A dark backing behind a text, so it reads on a light map.
-function ui.back(item)
-    windower.text.set_bg_color(item.name, 190, 20, 24, 29)
-    windower.text.set_bg_visibility(item.name, true)
+    local name = item.name
+    if fresh then
+        windower.text.set_font(name, 'Arial')
+        windower.text.set_font_size(name, size)
+        windower.text.set_bg_visibility(name, backed or false)
+        if backed then windower.text.set_bg_color(name, 190, 20, 24, 29) end
+        windower.text.set_bold(name, bold)
+        windower.text.set_stroke_color(name, 220, 0, 0, 0)
+        windower.text.set_stroke_width(name, stroke)
+    end
+    set(item, 'color', ('%d %d %d'):format(color[1], color[2], color[3]), windower.text.set_color, 255, color[1], color[2], color[3])
+    set(item, 'text', text, windower.text.set_text, text)
+    position(item)
+    show(item, true)
     return item
 end
 
 -- Changes what is drawn, without drawing the window again.
-function ui.set_text(item, text) windower.text.set_text(item.name, text) end
-function ui.set_image(item, path) windower.prim.set_texture(item.name, path) end
-function ui.size(item, width, height) windower.prim.set_size(item.name, width, height) end
-function ui.show(item, visible) windower[item.kind].set_visibility(item.name, visible) end
+function ui.set_text(item, text) set(item, 'text', text, windower.text.set_text, text) end
+function ui.set_image(item, path)
+    if item.key == 'image ' .. path then return end
+    item.key = 'image ' .. path
+    windower.prim.set_texture(item.name, path)
+end
+function ui.size(item, width, height)
+    item.width, item.height = width, height
+    sized(item, width, height)
+end
+ui.show = show
 function ui.place(item, x, y)
     item.x, item.y = x, y
     position(item)
@@ -172,8 +267,9 @@ end
 
 -- A list that scrolls a row at a time, so nothing needs to be cut off at its edges.
 -- rows: {text, color, size, right, right_color, indent, call, back, tight, buttons = {{label, call, on}}}; a long text wraps.
+-- ui.layout cuts them into lines once, so that scrolling only has to draw.
 -- A tight row has no space below it. With scroll nil the list opens a little above the row that has focus.
-function ui.list(x, y, width, height, rows, scroll, scrolled)
+function ui.layout(width, rows)
     local lines = {}
     for _, row in ipairs(rows) do
         local size, indent = row.size or 10, row.indent or 0
@@ -196,6 +292,10 @@ function ui.list(x, y, width, height, rows, scroll, scrolled)
         ending.height = ending.height + ending.gap
     end
 
+    return lines
+end
+
+function ui.list(x, y, width, height, lines, scroll, scrolled)
     -- The furthest it scrolls is where the last line is at the bottom.
     local last, used = #lines, 0
     while last > 0 and used + lines[last].height - (used == 0 and lines[last].gap or 0) <= height do used, last = used + lines[last].height - (used == 0 and lines[last].gap or 0), last - 1 end
@@ -235,7 +335,11 @@ function ui.list(x, y, width, height, rows, scroll, scrolled)
         ui.rect(x + width - 5, y, 4, height, 'panel')
         ui.rect(x + width - 5, y + (height - thumb) * scroll / last, 4, thumb, 'line')
     end
-    ui.wheel(x, y, width, height, function(by) scrolled(math.max(0, math.min(scroll + by, last))) end)
+    local to = scroll       -- notches may come faster than the list is drawn
+    ui.wheel(x, y, width, height, function(by)
+        to = math.max(0, math.min(to + by, last))
+        scrolled(to)
+    end)
     return scroll
 end
 

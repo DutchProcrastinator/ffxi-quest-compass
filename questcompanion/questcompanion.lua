@@ -2,7 +2,7 @@
 -- Read-only towards the game: it sends nothing, and writes only in its own data folder.
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.15'
+_addon.version = '0.16'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -39,6 +39,9 @@ local dirty = false              -- draw again at the next frame
 local live = {}                  -- what changes while the window stands: the arrow and the way, or the frame
 local opening = false            -- the window opens by itself, as soon as a character is in a zone
 local next_dot, next_second = 0, 0
+local list                       -- the list under the rest, as last drawn: what scrolling draws again
+local done_this_frame = {}       -- scroll, move: whether that was drawn in this frame already
+local waiting = {}               -- and what is to be drawn at the next
 
 local QUEST_LOG, DIALOG_CHOICE = 0x056, 0x05B
 local logs = {}                  -- the quest logs the game sent since you logged in: log -> hex flags
@@ -178,7 +181,7 @@ end
 local function hide()
     if shown then keep_window() end
     ui.clear()
-    shown, drag, dirty, live = false, nil, false, {}
+    shown, drag, dirty, live, list, waiting = false, nil, false, {}, nil, {}
 end
 
 local function press(button)
@@ -249,13 +252,18 @@ local function place_route()
     end)
 end
 
+-- The arrow that points the way you face.
+local function arrow(me)
+    return ('%sme%d.png'):format(icons, math.floor(((math.deg(me and me.facing or 0) + 90) % 360) / 22.5 + 0.5) % 16)
+end
+
 local function place_me()
     if not live.me then return end
     local me = windower.ffxi.get_mob_by_target('me')
     if not me then return ui.show(live.me, false) end
     local x, y = map.to_map(live.entry, me.x, me.y)
     local scale = live.map_size / 512
-    ui.set_image(live.me, ('%sme%d.png'):format(icons, math.floor(((math.deg(me.facing or 0) + 90) % 360) / 22.5 + 0.5) % 16))
+    ui.set_image(live.me, arrow(me))
     ui.place(live.me, live.map_x + x * scale - 10, live.map_y + y * scale - 10)
     ui.show(live.me, x >= 0 and x <= 512 and y >= 0 and y <= 512)
 end
@@ -366,12 +374,10 @@ local function draw_map(x, y, room, size)
         ui.rect(x + (16 + 32 * square[1]) * scale, y + (16 + 32 * square[2]) * scale, 32 * scale, 32 * scale, {255, 40, 40}, 90)
     end
     -- All of the line comes before the stripes, so these are drawn on top.
-    local function squares(count, size, color)
+    local area = {x = x, y = y, width = size, height = size}       -- where the squares and your arrow can be
+    local function squares(count, side, color)
         local pool = {}
-        for index = 1, count do
-            pool[index] = ui.rect(x, y, size, size, color)
-            ui.show(pool[index], false)
-        end
+        for index = 1, count do pool[index] = ui.rect(x, y, side, side, color, 255, area) end
         return pool
     end
     live.line = squares(LINE, 6, {255, 248, 230})
@@ -386,9 +392,10 @@ local function draw_map(x, y, room, size)
     place_route()
     if goal_x then
         ui.image(x + goal_x * scale - 7, y + goal_y * scale - 7, 14, 14, icons .. 'goal.png')
-        ui.back(ui.text(x + math.max(0, math.min(goal_x * scale + 9, size - ui.width(spot.label, 9) - 6)), y + goal_y * scale - 8, spot.label, {255, 255, 255}, 9))
+        ui.text(x + math.max(0, math.min(goal_x * scale + 9, size - ui.width(spot.label, 9) - 6)), y + goal_y * scale - 8, spot.label,
+                {255, 255, 255}, 9, false, true)
     end
-    live.me = ui.image(x, y, 20, 20, icons .. 'me0.png')
+    live.me = ui.image(x, y, 20, 20, arrow(windower.ffxi.get_mob_by_target('me')), 255, area)
     place_me()
     if #maps > 1 then
         local label = ('Map %d/%d'):format(floor, #maps)
@@ -507,12 +514,30 @@ local function draw_content()
         y = y + 32
     end
     if skin.name == 'cartographer' then draw_foot() elseif skin.name == 'mythril' then draw_side() end
-    local scroll = view.scroll[view.page]
-    if not scroll and view.page ~= 'choose' then scroll = 0 end
-    view.scroll[view.page] = ui.list(x, y, room, bottom - y, rows, scroll, function(to)
-        view.scroll[view.page] = to
-        draw()
-    end)
+    list = {page = view.page, x = x, y = y, width = room, height = bottom - y, lines = ui.layout(room, rows)}
+end
+
+local draw_list
+
+local function scrolled(to)
+    app.view.scroll[list.page] = to
+    -- The game waits for every mouse event: the first notch of a frame is drawn at once, the rest with the next one.
+    if done_this_frame.scroll then waiting.scroll = true
+    else
+        done_this_frame.scroll = true
+        ui.begin(list.mark)
+        draw_list()
+        ui.finish()
+    end
+end
+
+draw_list = function()
+    waiting.scroll = nil
+    if not list then return end
+    local scroll = app.view.scroll[list.page]
+    if not scroll and list.page ~= 'choose' then scroll = 0 end
+    list.mark = ui.mark()
+    app.view.scroll[list.page] = ui.list(list.x, list.y, list.width, list.height, list.lines, scroll, scrolled)
 end
 
 draw = function()
@@ -521,8 +546,8 @@ draw = function()
     read_progress()
     choose_quest()
     signature = progress_signature()
-    ui.clear()
-    live = {}
+    ui.begin()
+    live, list = {}, nil
     app.style = skin.use(memory and memory.style)
     local screen_width, screen_height = screen()
     width = math.floor(math.max(SMALLEST_WIDTH, math.min(width, screen_width)))
@@ -556,13 +581,16 @@ draw = function()
         end
     end
     if minimized or sizing then bar() end
-    if minimized then return end
-    if not sizing then
-        draw_content()
-        bar()       -- after the content: the map may lie under it
+    if not minimized then
+        if not sizing then
+            draw_content()
+            bar()       -- after the content: the map may lie under it
+        end
+        local grip = ui.image(width - GRIP - 2, height - GRIP - 2, GRIP, GRIP, icons .. 'grip.png')
+        if sizing then live.frame = {back = back, title = title, grip = grip} end
+        draw_list()     -- last: scrolling draws from here on
     end
-    local grip = ui.image(width - GRIP - 2, height - GRIP - 2, GRIP, GRIP, icons .. 'grip.png')
-    if sizing then live.frame = {back = back, title = title, grip = grip} end
+    ui.finish()
 end
 
 local function superwarp_here()
@@ -637,7 +665,8 @@ local function plan_route(now)
         end
         start_plan()
     end
-    local ok, result = resume(job, 0.004)
+    -- With nothing to show yet you are waiting for it, so it may take more of the frame.
+    local ok, result = resume(job, app.current_plan() and 0.004 or 0.012)
     if coroutine.status(job) ~= 'dead' then return end
     job = nil
     if not ok then
@@ -687,7 +716,11 @@ local function drag_to(x, y)
         local wide = minimized and MINIMIZED_WIDTH or width
         left = math.max(0, math.min(x - drag.x, screen_width - wide))
         top = math.max(0, math.min(y - drag.y, screen_height - (minimized and TITLE or height)))
-        ui.move(left, top)
+        if done_this_frame.move then waiting.move = true
+        else
+            done_this_frame.move = true
+            ui.move(left, top)
+        end
     else        -- the corner follows the mouse, the top left stays
         width = math.floor(math.max(SMALLEST_WIDTH, math.min(x - left + drag.x, screen_width - left)))
         height = math.floor(math.max(SMALLEST_HEIGHT, math.min(y - top + drag.y, screen_height - top)))
@@ -765,7 +798,14 @@ windower.register_event('prerender', function()
         end
     end
     if not shown then return end
-    if dirty then draw() end
+    done_this_frame = {}
+    if waiting.move then waiting.move = nil ui.move(left, top) end
+    if dirty then draw()
+    elseif waiting.scroll and list then
+        ui.begin(list.mark)
+        draw_list()
+        ui.finish()
+    end
     local now = os.clock()
     plan_route(now)
     if not (minimized or drag) and cutscenes.work(0.004) then dirty = true end
@@ -789,6 +829,7 @@ windower.register_event('mouse', function(kind, x, y, delta, blocked)
     if kind == 2 and held then
         local was = drag and drag.what
         held, drag = false, nil
+        if waiting.move then waiting.move = nil ui.move(left, top) end
         if was == 'size' then draw() end
         if was then keep_window() end
         return true
