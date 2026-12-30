@@ -3,7 +3,7 @@
   "label": "Crystal War quest",
   "order": 7025,
   "about": "Crystal War quest of San d'Oria.",
-  "checked": false,
+  "checked": true,
   "current": {
     "log": 136,
     "bit": 25
