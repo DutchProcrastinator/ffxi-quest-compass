@@ -34,7 +34,7 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 | Ring warning, expansion banners | yes, switch the warning off under Settings |
 | Warp Ring still equipped after you arrive somewhere | the add-on's own, switch off under Settings |
 | Dangerous monsters on the map | yes, switch off under Settings, or show them only where you can't ride |
-| Scanning for gathering points | the add-on's own: on steps that gather, the points near you and those seen before are marked on the map |
+| Scanning for gathering points | the add-on's own: on steps that gather, the points near you and those seen before are marked on their own floor when known |
 | Guides | left out: a page of links adds nothing |
 | Quests and missions under way, Records of Eminence | the add-on's own, see Log |
 | Settings | size, style, step text, dangers on the map, warnings, timing of cutscenes, extra step icons |

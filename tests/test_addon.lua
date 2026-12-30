@@ -243,7 +243,8 @@ do
     assert(view.times == 2 and not zoom.frame(view, 'goal', {{10, 10}, {20, 20}}))
     assert(zoom.frame(view, 'other', {{10, 10}, {20, 20}}), 'a new goal frames again')
     shows(128, 0, 0)
-    zoom.unframe(view)
+    assert(zoom.unframe(view), 'the whole map needs a redraw')
+    assert(not zoom.unframe(view), 'already whole')
     shows(512, 0, 0)
     -- Keeping on zooming: smaller steps as you get closer, down to an eighth of the map; off goes back to a quarter.
     local goal = {260, 140}
@@ -1666,11 +1667,16 @@ do
     logged_in.id = 7
     events.login() events.prerender()
     side.open('a', nil, places, {1000, 440, 40})
+    local first = prims.questcompanion_map_1.set_position
+    assert(side.mouse(10, first[1] + 200, first[2] + 200, 1, false))
+    side.work()
+    assert(image('87-1-2x-128-128.bmp'), 'first character zoomed in')
     events.logout()
     logged_in.id = 8
     events.login() events.prerender()
     side.open('a', nil, places, {1000, 440, 40})
     local at = prims.questcompanion_map_1.set_position
+    assert(image('87-1.bmp'), 'second character sees the whole map')
     assert(at[1] == 100 and at[2] == 200, at[1] .. ' ' .. at[2])
     events.logout()
 end
@@ -1926,6 +1932,21 @@ do
     scan.init(file)
     scan.look(81, 'Logging Point')
     only(false)
+    -- Two points directly above one another stay separate, even after reloading the saved spots.
+    local floors = require('lib/floors')
+    local at = floors.at
+    floors.at = function(_, _, _, height) return height + 1 end
+    mobs = {point}
+    scan.look(81, 'Logging Point')
+    point.z = 1
+    assert(scan.look(81, 'Logging Point'))
+    scan.forget()
+    scan.init(file)
+    scan.look(81, 'Logging Point')
+    local points = scan.points()
+    assert(#points == 2)
+    for _, spot in ipairs(points) do assert(spot.live == (spot.floor == 2)) end
+    floors.at = at
     os.remove(file)
     ffxi.get_mob_array = array
 end
