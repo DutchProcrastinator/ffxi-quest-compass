@@ -869,6 +869,7 @@ assert(fresh.current(memory, progress).id == 'better-part-of-valor')
 do
     fresh.list()
     local quest = fresh.by_id['dancers-in-distress']
+    assert(fresh.details(fresh.by_id['wrath-of-the-griffon']).extras[1].text:find('20,147', 1, true))
     assert(quest.extras == 1 and fresh.details(quest).extras[1].title == 'Get a Cernunnos Bulb')
     local kept = {running = quest.id, ticks = {[quest.id] = quest.steps}, logs = {}, events = {}}
     local seen = {quests = {[200] = ('0'):rep(256)}, events = {}, key_items = {}, items = {}}

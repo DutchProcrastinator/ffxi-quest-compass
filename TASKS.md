@@ -4,6 +4,7 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
+- Version 0.54 in the game: `//qcm find wrath of the griffon`, open it: the Optional line names Wyatt and 20,147 gil, and can be ticked.
 - Version 0.53 in the game: open Dancers in Distress and San d'Oria 5-2: the Optional line stands below the steps. Finish a quest that has one: the window stays on it until the tick; Undo optional tick brings it back.
 - Version 0.52 in the game: My teleporters, switch Use Warp in routes and one kind (say Home Points) off; the way to a far step no longer uses them. Reload the add-on: still off.
 - Version 0.51 in the game: `//qcm find dancers in distress`, open it: each of the three items says where it is (inventory, another bag, or none). Put one in the Mog Safe or Satchel and see the line change.

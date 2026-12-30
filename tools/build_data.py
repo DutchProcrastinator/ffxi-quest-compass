@@ -168,6 +168,25 @@ AFTER = {
     "tuning-out": [after("Speak to Leepe-Hoppe", "Speak to Leepe-Hoppe for a Cache-nez.")],
     "vegetable-vegetable-frustration": [after("Check Amchuchu's Laboratory",
         "In Western Adoulin (J-10), for a cutscene and Midras's Helm +1.")],
+    # Picked from the full BG Wiki pages; quest-compass keeps a shortened text.
+    "wrath-of-the-griffon": [after('Sell the Military scrip to Wyatt', "Wyatt in Southern San d'Oria [S] (L-6) gives 20,147 gil for the Military scrip.")],
+    "boy-and-the-beast": [after('Keep the Carbon Fishing Rod', 'A later quest has you fish: keep the rod if you have no other.')],
+    "glimmer-of-life": [after('Get a Punch Bug', 'The next mission needs one. While you wait for the new game day, farm it from Quadav in Pashhow Marshlands [S] or Beadeaux [S].')],
+    "at-journeys-end": [after('Get Trust: Romaa Mihgo', 'Speak to Romaa Mihgo in Windurst Waters [S] (G-11). You need the Bundle of half-inscribed scrolls.')],
+    "bonds-of-mythril": [after('Get Trust: Klara', 'Speak to Gentle Tiger again. You need the Bundle of half-inscribed scrolls.')],
+    "face-of-the-future": [after('Get Trust: Excenmille [S]', "Speak to Rholont in Southern San d'Oria [S]. You need the Bundle of half-inscribed scrolls.")],
+    "embers-of-his-past": [after('Get Trust: Gadalar', 'Speak to Fari-Wari.')],
+    "fist-of-the-people": [after('Get Trust: Zazarg', 'Go back to the teahouse and speak to Fari-Wari again.')],
+    "xarcabard-land-of-truths": [after('Get Trust: Volker', "Speak to Lucius at the back of the Aide's Office in Metalworks (I-9).")],
+    "the-shadow-awaits": [after('Get Trust: Ajido-Marujido', 'Speak to Apururu in Windurst Woods (H-9).')],
+    "three-paths": [after('Get Trust: Shikaree Z', 'Speak to Perih Vashai in Windurst Woods (K-7).')],
+    "dawn": [after('Get Trust: Ulmia and Trust: Prishe', 'Examine the Dilapidated Gate in Misareaux Coast (I-11) for Ulmia, and the Walnut Door on the top floor of Tavnazian Safehold (K-7) for Prishe.')],
+    "the-path-untraveled": [after('Get Cipher: Halver and Cipher: Semih', "Speak to Halver in Chateau d'Oraguille (I-9) and Kupipi in Heavens Tower. Both need your Rank 2-3 mission finished.")],
+    "president-salaheem": [after('Get Trust: Abquhbah', 'If you have finished Rhapsodies 2-7, Ever Forward, speak to Abquhbah.')],
+    "ever-forward": [after('Get Trust: Abquhbah', 'Speak to Abquhbah in Aht Urhgan Whitegate.')],
+    "written-in-the-stars": [after('Get the Portal charm', 'Trade a Rolanberry to Kupipi.')],
+    "im-on-a-boat": [after('Get the title Toxin Tussler', 'At the cast-off, choose to dive right in: a short cutscene.')],
+    "tateeyas-worries": [after('Keep the Thunder Hammer', "A later mission needs it: don't throw it away.")],
 }
 
 
