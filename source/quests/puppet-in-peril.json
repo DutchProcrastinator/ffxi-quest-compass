@@ -3,9 +3,8 @@
   "label": "Aht Urhgan 29",
   "page": "Aht Urhgan Mission 29",
   "order": 3028,
-  "about": "Treasures of Aht Urhgan mission.",
+  "about": "Escort Aphmau to Jade Sepulcher.",
   "checked": false,
-  "stub": true,
   "mission": 28,
   "current": {
     "log": 128,
@@ -17,16 +16,30 @@
   "finished": "Next is Prevalence of Pirates.",
   "steps": [
     {
-      "title": "Go to Jade Sepulcher",
-      "note": "BG Wiki says what to do.",
+      "title": "Examine the Ornamental Door",
+      "note": "Jade Sepulcher, Ornamental Door. Cutscene.",
+      "done": [
+        {
+          "event": "67:4"
+        }
+      ],
+      "zone": 67,
+      "spot": "ornamental-door",
+      "head": "Examine the Ornamental Door in Jade Sepulcher",
+      "text": "Go to Jade Sepulcher from Bhaflau Thickets (I-9). Home Point #1 in Bhaflau Thickets is the fastest way; from the Mamool Ja Staging Point, head north with Sneak and Invisible or a mount. Examine the Ornamental Door for a cutscene."
+    },
+    {
+      "title": "Defeat Lancelord Gaheel Ja",
+      "note": "Jade Sepulcher, Ornamental Door. Battlefield.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Jade Sepulcher",
-      "text": "",
-      "zone": 67
+      "zone": 67,
+      "spot": "ornamental-door",
+      "head": "Enter Puppet in Peril and defeat Lancelord Gaheel Ja",
+      "text": "Examine the Ornamental Door again and choose Puppet in Peril to enter the battlefield (level 75 cap, 30 minutes, up to 6 players). You fight Lancelord Gaheel Ja, a Paladin who casts Flash, Holy, and Cure up to Cure IV. Watch out for his area attacks Clobber and Blazing Angon; Granite Skin blocks attacks from the front, so hit him from behind until it wears off. Winning plays the cutscene that finishes the mission."
     }
   ]
 }

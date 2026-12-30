@@ -3,30 +3,22 @@
   "label": "Aht Urhgan 39",
   "page": "Aht Urhgan Mission 39",
   "order": 3038,
-  "about": "Treasures of Aht Urhgan mission.",
+  "about": "Treasures of Aht Urhgan mission. Report to the Allied Military Council in Ru'Lude Gardens.",
   "checked": false,
-  "stub": true,
   "mission": 38,
-  "current": {
-    "log": 128,
-    "series": "toau"
-  },
-  "requires": [
-    "stirrings-of-war"
-  ],
+  "current": {"log": 128, "series": "toau"},
+  "requires": ["stirrings-of-war"],
   "finished": "Next is Unraveling Reason.",
   "steps": [
     {
-      "title": "Go to Ru'Lude Gardens",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Ru'Lude Gardens",
-      "text": "",
-      "zone": 243
+      "title": "Approach the palace in Ru'Lude Gardens",
+      "note": "H-7. Cutscene completes the mission.",
+      "done": [{"completed": true}],
+      "cutscene": "243:10097",
+      "zone": 243,
+      "spot": "mystic-retriever",
+      "head": "Go to the palace entrance in Ru'Lude Gardens",
+      "text": "Walk up to the palace doors at H-7 in Ru'Lude Gardens for a cutscene that completes the mission. Several cutscenes can play here, so if another one starts first, approach the doors again until you get the one where you speak directly with Trion."
     }
   ]
 }

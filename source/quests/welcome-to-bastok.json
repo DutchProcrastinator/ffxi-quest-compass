@@ -2,9 +2,8 @@
   "name": "Welcome to Bastok",
   "label": "Bastok quest",
   "order": 11002,
-  "about": "Bastok quest.",
+  "about": "Greet Powhatan's guest at the Port Bastok air travel agency.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 88,
     "bit": 2
@@ -14,21 +13,69 @@
     "bit": 2
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 12415,
+      "name": "Shell Shield",
+      "until": 2
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Powhatan",
-      "note": "Powhatan, E-6.",
+      "title": "Talk to Powhatan",
+      "note": "Port Bastok, E-6, inside the Steaming Sheep.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "236:50",
+      "zone": 236,
+      "spot": "powhatan",
+      "head": "Talk to Powhatan",
+      "text": "Powhatan is inside the Steaming Sheep. Agree to help him to start the quest. To finish it, you will need a Shell Shield and a job that can equip it: level 7 or higher Warrior, Red Mage, Paladin, Beastmaster, or Samurai."
+    },
+    {
+      "title": "Have a Shell Shield",
+      "note": "Auction House, 50 Sparks, or Young Quadav.",
+      "done": [
+        {
+          "item": 12415
+        },
+        {
+          "event": "236:52"
+        }
+      ],
+      "head": "Get a Shell Shield",
+      "text": "You can buy a Shell Shield from the Auction House or for 50 Sparks from Isakoth in Bastok Markets. Without buying one, Young Quadav drop it in North Gustaberg (level 3 to 8), South Gustaberg, Palborough Mines, and Konschtat Highlands. You must be level 7 or higher as Warrior, Red Mage, Paladin, Beastmaster, or Samurai to equip it."
+    },
+    {
+      "title": "Equip the Shell Shield and talk to Bartolomeo",
+      "note": "Port Bastok, F-7, downstairs in the Air Travel Agency.",
+      "done": [
+        {
+          "event": "236:52"
+        }
+      ],
+      "zone": 236,
+      "spot": "bartolomeo",
+      "head": "Equip the Shell Shield and talk to Bartolomeo",
+      "text": "Equip the Shell Shield before speaking to Bartolomeo, or the cutscene will not start. He is downstairs in the Air Travel Agency; enter through the Arrival's Exit."
+    },
+    {
+      "title": "Return to Powhatan",
+      "note": "Port Bastok, E-6, inside the Steaming Sheep. You get a Spatha.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "236:53",
-      "head": "Go to Powhatan",
-      "text": "",
       "zone": 236,
-      "spot": "powhatan"
+      "spot": "powhatan",
+      "head": "Return to Powhatan",
+      "text": "Talk to Powhatan inside the Steaming Sheep to finish the quest. Keep a free inventory slot for the Spatha."
     }
   ]
 }

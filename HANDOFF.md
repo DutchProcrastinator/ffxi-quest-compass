@@ -3,7 +3,7 @@
 ## Resume here
 **Goal (owner, 2026-12-30):** real steps for all stubs, in `quest-companion` only (`quest-compass` is outdated; never write there). All runs on the small-scripts container. Abyssea first, then the main missions from the start of the game, then other quests. Let `agy` run until the weekly Gemini limit is spent (resets 2027-01-06 19:04 UTC). Check every 15 minutes that it runs and how far it is; when the five-hour limit stops it, collect and import, then restart. Keep doing this without asking again.
 
-**State at 2026-12-30 22:45 UTC:** version 0.74 holds 129 more quests (Claude 115, `agy` 14); 418 stubs left. `agy` runs since 21:52 UTC (unit `qc-agy-order`, weekly 69% left at 22:16): check it every 15 minutes and import when it stops. The Claude writer stopped at its five-hour limit (resets 2026-12-31 02:40 UTC).
+**State at 2026-12-30 23:58 UTC:** version 0.87 holds everything written so far (agy 81 quests tonight, Claude 115); 351 stubs left. `agy` stopped at its five-hour limit (weekly 49% left); timer `qc-agy-order.timer` restarts it 2026-12-31 02:51 UTC: then check every 15 minutes and import when it stops. The Claude writer is stopped.
 
 - Status: `systemctl is-active qc-agy-order; grep -c ": written" order.log; grep quota order.log`, and `SSH_CONNECTION="x 1 y 22" /root/.local/bin/agy usage`.
 - Restart: `systemd-run --unit=qc-agy-order --collect /usr/bin/python3 /root/quest-compass-agy/tools/run_order.py` (the container's copy is current: it skips what Claude wrote).

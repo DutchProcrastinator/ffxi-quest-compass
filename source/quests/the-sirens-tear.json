@@ -2,33 +2,26 @@
   "name": "The Siren's Tear",
   "label": "Bastok quest",
   "order": 11000,
-  "about": "Bastok quest.",
+  "about": "Find a rare gem along the river in North Gustaberg for Wahid.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 88,
-    "bit": 0
-  },
-  "completed": {
-    "log": 152,
-    "bit": 0
-  },
+  "current": {"log": 88, "bit": 0},
+  "completed": {"log": 152, "bit": 0},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Wahid",
-      "note": "Wahid, I-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "234:82",
-      "head": "Go to Wahid",
-      "text": "",
-      "zone": 234,
-      "spot": "wahid"
-    }
+    {"title": "Talk to Wahid", "note": "Bastok Mines, I-8.",
+     "done": [{"active": true}],
+     "cutscene": "234:81",
+     "zone": 234, "spot": "wahid",
+     "head": "Talk to Wahid", "text": "Talk to Wahid in Bastok Mines to start the quest. He asks you to find a Siren's Tear along the river in North Gustaberg. You can also talk to Otto and Carmelo in the Steaming Sheep Restaurant in Port Bastok for hints, though that is optional."},
+    {"title": "Get a Siren's Tear", "note": "North Gustaberg, J-9. Examine the ??? with empty hands.",
+     "done": [{"item": 576}, {"event": "234:82"}],
+     "zone": 106, "spot": "sirens-tear",
+     "head": "Examine the ??? along the river", "text": "Look for a ??? along the river in North Gustaberg; it moves randomly up and down the river. Make sure you have a free inventory slot, then unequip anything in your Main and Sub slots before examining it to receive a Siren's Tear. If you still have a weapon or shield equipped, the tear slips away and the ??? moves to another spot."},
+    {"title": "Trade the tear to Wahid", "note": "Bastok Mines, I-8.",
+     "done": [{"completed": true}],
+     "cutscene": "234:82",
+     "zone": 234, "spot": "wahid",
+     "head": "Trade the Siren's Tear to Wahid", "text": "Trade the Siren's Tear to Wahid to finish the quest. You receive 150 gil and the title Tearjerker. The quest can be repeated as many times as you like."}
   ]
 }

@@ -341,8 +341,28 @@ Taber'quoan, Ancient Sorcerer, Ancient Warrior, New Fei'Yin seal, Burnt seal, Po
 Ambrotien, Grilau, Endracion, Arnau, Prince Trion, Death Clan Destroyer, Yukvok of Clan Death, Warlord Rojgnoj, San d'Orian
 Flag, Sama Gohjima, Cracked Mana Orb, Leepe-Hoppe, Laa Mozi, Ghoo Pakya, Food offering, Drink offering, Rhinostery, Map of
 Giddeus, Star crested summons, Shadow fragment, Heruze-Moruze, Kasaroro, Patt-Pott, Pius, Grohm, Dark Dragon, Starway Stairway
-bauble, Rhy Epocan, Ajido-Marujido, Zubaba, Charm of light, Rusty Dagger, Toraimarai Turmoil, Slab of Elshimo Marble,
-Slice of Land Crab Meat, Stick of Selbina Butter""".replace("\n", " ").split(", ")
+bauble, Rhy Epocan, Ajido-Marujido, Zubaba, Charm of light, Rusty Dagger, Toraimarai Turmoil, Slab of Elshimo Marble, Slice of
+Land Crab Meat, Stick of Selbina Butter, Gudav, Dog Collar, Black Wolf, Map of the Gusgen Mines, Salaheem's Sentinels, Mokyokyo,
+Zokima-Rokima, Janshura-Rashura, Rakoh Buuma, Leepe-Hoppe, Kerutoto, Bonze Marberry, Cursed Key, Book of the Gods, Rukususu,
+Vanono, Talib, Parraggoh, Zinc Ore, Palborough Mines logs, Bronze Knife, Teerth, Celestina, Horatius, Dangruf Stone, Raillefal's
+letter, Guilerme, Star Sibyl, Goobbue Humus, Goobbue Gardener, Old Goobbue, Letter from Zonpa-Zippa, Imperial Bronze Piece,
+Glory Crown, Mythril mirror, Luminian dagger, Powhatan, Steel Bones, Maul, Replica Maul, Targe, Letter from Domien, Garnet
+Quadav, Amulya, Vicious Eye, Brigandine, Homam Corazza, Nashira Manteel, Elki, Bouquet for the pioneers, Sitabaki, Supplies
+package, Staging Points, Nareema, Nahshib, Daswil, Waudeen, Meyaada, Runic Portal, PSC Wildcat Badge, Imperial Standing, Mog
+Locker, Balrahn's Ring, Ulthalam's Ring, Jalzahn's Ring, Imperial Standard, Cacaroon, The Road to Aht Urhgan, Rodin-Comidin,
+Nyzul Isle route, Jazaraat, Ephramadian gold coin, Vial of spectral scent, Rishfee, Ancient Verse of Ro'Maeve, Ancient Verse of
+Altepa, Ancient Verse of Uggalepih, Uggalepih Key, Tonberry Cutter, Ajido-Marujido, Windurstian Flag, Atma of the Full Moon,
+Raubahn, Razfahd, Ronan, Shell Bug, Monk's Headgear, Amnaf, Imperial Gear, Soulflayer, Rytaal, Fubruhn, Assault, Arrapago Ring,
+Imperial Silver Piece, Periqia Assault area entry permit, Lancelord Gaheel Ja, Pyopyoroon, Jody's Acid, Ameretat, Great
+Ameretat, Holy One's invitation, Balga champion certificate, Nuu Kofu the Gentle, Chaa Paqa the Profound, Buu Xolo the
+Bloodfaced, Juu Zeni the Poisonmist, Judgment Key, Yagudo Flagellant, Brass Statue, Kaa Toru the Just, Holy One's oath, Ashura
+Necklace, Dvucca Isle Staging Point, K23H1-LAMIA, Khimaira 13, Allied Council Summons, Percipient eye, Ashu Talif Crew, Ashu
+Talif Captain, Malene, Gwill, Steam Clock, Bubbly Bernie, Quus, Babenn, Old toolbox, Small Sword, Manustery ring, Rhinostery
+ring, Sedal-Godjal, Aurastery ring, Optistery ring, Orastery ring, Queen of Coins, Queen of Swords, Glove of perpetual twilight,
+Three Mage Gate, Corann, Quadav Backplate, Amethyst Quadav, Bronze Subligar, Wahid, Siren's Tear, Otto, Carmelo, Blank Book of
+the Gods, Rhinostery certificate, Hinge Oil, Astral compass, Bhaflau Remnants, Kamih Mapokhalam, Pherimociel, Moreno-Toeno,
+Dirtyhanded Gochakzuk, Curse Wand, "Star Seeker", Magic-drained "Star Seeker", Bartolomeo, Shell Shield, Young Quadav, Spatha,
+Isakoth, Raillefal's note, Imp Wing""".replace("\n", " ").split(", ")
 
 
 # Where the page has another name.
@@ -361,8 +381,7 @@ PAGES = {"Cait Sith": "Cait Sith (Character)", "Wandering Saplings": "Wandering 
          "Broken Willow Fishing Rod": "Bkn. Willow Rod", "Willow Fishing Rod": "Willow Fish. Rod",
          "Chapi Galepilai": "Chapi Galepilai (A)", "Morlepiche": "Morlepiche (A)", "Ken": "Ken (A)",
          "Blank Gauger Plate": "B. Gauger Plate", "Alisa": "Alisa (A)", "Titus": "Titus (A)", "Chumimi": "Chumimi (A)",
-         "Jack of Batons": "Jack of Batons (Monster)", "Jack of Coins": "Jack of Coins (Monster)",
-         "Jack of Cups": "Jack of Cups (Monster)", "Jack of Swords": "Jack of Swords (Monster)"}
+         "Imperial Bronze Piece": "Imp. Brz. Piece"}
 
 
 def url(name):

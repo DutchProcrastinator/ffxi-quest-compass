@@ -3,9 +3,8 @@
   "label": "Windurst 8-1",
   "page": "Windurst Mission 8-1",
   "order": 9216,
-  "about": "Windurst mission.",
+  "about": "Track down a runaway Windurst minister.",
   "checked": false,
-  "stub": true,
   "mission": 20,
   "current": {
     "log": 65535,
@@ -17,18 +16,108 @@
   "finished": "Next is The Jester Who'd Be King.",
   "steps": [
     {
-      "title": "Go to Moreno-Toeno",
-      "note": "Moreno-Toeno, L-6.",
+      "title": "Accept the mission from a Windurst Gate Guard",
+      "note": "Any Windurst Gate Guard.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "places": [
+        [238, "mokyokyo"],
+        [239, "zokima-rokima"],
+        [240, "janshura-rashura"],
+        [241, "rakoh-buuma"]
+      ],
+      "head": "Accept Vain from a Windurst Gate Guard",
+      "text": "You must be a citizen of Windurst to do Windurst missions; if you belong to Bastok, switch allegiance to Windurst first. Crystals given to a Windurst Conquest NPC fill your Rank bar and open the mission; a Windurst Gate Guard then gives it to you."
+    },
+    {
+      "title": "Talk to Moreno-Toeno",
+      "note": "Windurst Waters, L-6. Cutscene and \"Star Seeker\".",
+      "done": [
+        {
+          "event": "238:752"
+        },
+        {
+          "key_item": 275
+        }
+      ],
+      "zone": 238,
+      "spot": "moreno-toeno",
+      "head": "Talk to Moreno-Toeno in the Aurastery",
+      "text": "Go to the Aurastery in the northern section of Windurst Waters (Home Point #2 is closest) and talk to Moreno-Toeno at L-6. You get a cutscene, the \"Star Seeker\" key item, and the title Fugitive Minister Bounty Hunter."
+    },
+    {
+      "title": "Examine Qu'Hau Spring",
+      "note": "Ro'Maeve, H-6. Cutscene.",
+      "done": [
+        {
+          "event": "122:2"
+        }
+      ],
+      "zone": 122,
+      "spot": "quhau-spring",
+      "head": "Examine Qu'Hau Spring in Ro'Maeve",
+      "text": "Head to Ro'Maeve (the Survival Guide is the fastest way) and examine Qu'Hau Spring at H-6 for a cutscene. While you hold the \"Star Seeker\", entering outdoor zones plays a short direction hint."
+    },
+    {
+      "title": "Get a Curse Wand from Dirtyhanded Gochakzuk",
+      "note": "Davoi, H-8. Level 71 NM.",
+      "done": [
+        {
+          "item": 17437
+        },
+        {
+          "event": "149:120"
+        }
+      ],
+      "zone": 149,
+      "head": "Defeat Dirtyhanded Gochakzuk in Davoi",
+      "text": "Go to the center island in Davoi at H-8 by passing through Monastic Cavern: enter at H-11, take the exit at I-8, follow the road west around the hill to the wooden elevator, pull the lever, and go through two Oak Doors. Defeat Dirtyhanded Gochakzuk (level 71 Orc Black Mage NM, detects by sight, uses Manafont, 5-minute respawn) for a Curse Wand. It drops two wands per kill, but will not drop one if you already have a Curse Wand in storage."
+    },
+    {
+      "title": "Talk to Sedal-Godjal",
+      "note": "Davoi, J-8. Cutscene and Magic-drained \"Star Seeker\".",
+      "done": [
+        {
+          "event": "149:118"
+        },
+        {
+          "key_item": 279
+        }
+      ],
+      "zone": 149,
+      "spot": "sedal-godjal",
+      "head": "Talk to Sedal-Godjal in Davoi",
+      "text": "Take the elevator back down and cross the bridge off the center island without dropping into the river. Talk to Sedal-Godjal at J-8 for a cutscene that turns your \"Star Seeker\" into the Magic-drained \"Star Seeker\". You may need to talk to him more than once, and this step can also be done before getting the Curse Wand."
+    },
+    {
+      "title": "Trade the Curse Wand to Sedal-Godjal",
+      "note": "Davoi, J-8. Cutscene.",
+      "done": [
+        {
+          "event": "149:120"
+        }
+      ],
+      "zone": 149,
+      "spot": "sedal-godjal",
+      "head": "Trade the Curse Wand to Sedal-Godjal",
+      "text": "Trade the Curse Wand to Sedal-Godjal at J-8 for a cutscene. You can talk to him again afterward for optional dialogue."
+    },
+    {
+      "title": "Return to Moreno-Toeno",
+      "note": "Windurst Waters, L-6. Completes the mission.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "238:758",
-      "head": "Go to Moreno-Toeno",
-      "text": "",
       "zone": 238,
-      "spot": "moreno-toeno"
+      "spot": "moreno-toeno",
+      "head": "Return to Moreno-Toeno in Windurst Waters",
+      "text": "Go back to Moreno-Toeno at L-6 in Windurst Waters for the final cutscene. This removes the Magic-drained \"Star Seeker\" and completes the mission, rewarding Rank Points."
     }
   ],
   "completed": {

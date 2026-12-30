@@ -3,9 +3,8 @@
   "label": "Windurst 9-1",
   "page": "Windurst Mission 9-1",
   "order": 9218,
-  "about": "Windurst mission.",
+  "about": "Investigate a disturbance at Heavens Tower and seek a prisoner in The Boyahda Tree.",
   "checked": false,
-  "stub": true,
   "mission": 22,
   "current": {
     "log": 65535,
@@ -14,20 +13,118 @@
   "requires": [
     "the-jester-whod-be-king"
   ],
+  "bring": [
+    {
+      "item": 1181,
+      "name": "Goobbue Humus",
+      "until": 6
+    }
+  ],
   "finished": "Next is Moon Reading.",
   "steps": [
     {
-      "title": "Go to Apururu",
-      "note": "Apururu, H-9.",
-      "done": [
-        {
-          "completed": true
-        }
+      "title": "Accept the mission",
+      "note": "Any Windurst Gate Guard.",
+      "places": [
+        [241, "rakoh-buuma"],
+        [238, "mokyokyo"],
+        [240, "janshura-rashura"],
+        [239, "zokima-rokima"]
       ],
-      "head": "Go to Apururu",
-      "text": "",
+      "done": [
+        {"active": true}
+      ],
+      "head": "Talk to a Windurst Gate Guard",
+      "text": "You must belong to Windurst, have finished The Jester Who'd be King, and trade enough crystals to a Conquest NPC to raise your rank bar. Talk to any Windurst Gate Guard: Rakoh Buuma in Windurst Woods (K-10), Mokyokyo in Windurst Waters (F-5), Janshura-Rashura in Port Windurst (B-5), or Zokima-Rokima in Windurst Walls (H-7). Accept Doll of the Dead."
+    },
+    {
+      "title": "Talk to Apururu",
+      "note": "Windurst Woods, H-9. Cutscene.",
       "zone": 241,
-      "spot": "apururu"
+      "spot": "apururu",
+      "done": [
+        {"event": "241:619"}
+      ],
+      "head": "Talk to Apururu in Windurst Woods",
+      "text": "Go to the northern Manustery building in Windurst Woods (H-9), near Home Point #1. Talk to Apururu for a cutscene."
+    },
+    {
+      "title": "Enter Heavens Tower",
+      "note": "Heavens Tower. Cutscene on entry.",
+      "zone": 242,
+      "done": [
+        {"event": "242:335"}
+      ],
+      "head": "Zone into Heavens Tower",
+      "text": "Enter Heavens Tower for a cutscene on arrival. If you like, talk to the NPCs upstairs behind the Starway Stairway door: each has something of their own to say now."
+    },
+    {
+      "title": "Check Door: Vestal Chamber",
+      "note": "Heavens Tower, top floor. Cutscene with the Star Sibyl.",
+      "zone": 242,
+      "spot": "vestal-chamber",
+      "done": [
+        {"event": "242:362"}
+      ],
+      "head": "Check Door: Vestal Chamber",
+      "text": "Go to the top floor of Heavens Tower and check the Door: Vestal Chamber. This starts a cutscene with the Star Sibyl."
+    },
+    {
+      "title": "Return to Apururu",
+      "note": "Windurst Woods, H-9. Cutscene.",
+      "zone": 241,
+      "spot": "apururu",
+      "done": [
+        {"event": "241:620"}
+      ],
+      "head": "Talk to Apururu in Windurst Woods",
+      "text": "Return to Apururu in the Manustery in Windurst Woods (H-9) for another cutscene."
+    },
+    {
+      "title": "Get Goobbue Humus",
+      "note": "The Sanctuary of Zi'Tah. Drop from Goobbue Gardener.",
+      "zone": 121,
+      "done": [
+        {"item": 1181},
+        {"event": "153:13"}
+      ],
+      "head": "Farm Goobbue Humus",
+      "text": "Goobbue Humus is Rare/Exclusive and cannot be bought on the Auction House. It is a very rare drop from Goobbue Gardener (level 40-43) in the north-east and south-east of The Sanctuary of Zi'Tah, and an ultra rare drop from Old Goobbue (level 65-68) in The Boyahda Tree. The level 122 Sanctuary of Zi'Tah Unity warp is a quick way to reach the 13 Goobbue Gardener spawns."
+    },
+    {
+      "title": "Trade Goobbue Humus to Mandragora Warden",
+      "note": "The Boyahda Tree, F-4. Letter from Zonpa-Zippa.",
+      "zone": 153,
+      "spot": "mandragora-warden",
+      "done": [
+        {"event": "153:13"},
+        {"key_item": 475}
+      ],
+      "head": "Trade Goobbue Humus to the single Mandragora Warden",
+      "text": "Go to the hidden area of Map 1 in The Boyahda Tree (F-4). Trade Goobbue Humus to the single Mandragora Warden there for a cutscene and the Letter from Zonpa-Zippa key item. The pair of Mandragora Wardens are the wrong ones."
+    },
+    {
+      "title": "Return to Apururu",
+      "note": "Windurst Woods, H-9. Cutscene.",
+      "zone": 241,
+      "spot": "apururu",
+      "done": [
+        {"event": "241:621"}
+      ],
+      "head": "Talk to Apururu in Windurst Woods",
+      "text": "Return to Apururu in Windurst Woods (H-9) for a cutscene. She takes the Letter from Zonpa-Zippa."
+    },
+    {
+      "title": "Enter Full Moon Fountain",
+      "note": "Toraimarai Canal, G-7. Cutscene finishes the mission.",
+      "zone": 169,
+      "spot": "to-full-moon-fountain",
+      "done": [
+        {"completed": true}
+      ],
+      "cutscene": "170:61",
+      "head": "Zone into Full Moon Fountain",
+      "text": "Go to Toraimarai Canal (Home Point #1 is the fastest way) and enter Full Moon Fountain at G-7. A cutscene plays on entry and finishes the mission."
     }
   ],
   "completed": {

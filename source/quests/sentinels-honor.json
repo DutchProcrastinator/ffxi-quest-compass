@@ -3,9 +3,8 @@
   "label": "Aht Urhgan 33",
   "page": "Aht Urhgan Mission 33",
   "order": 3032,
-  "about": "Treasures of Aht Urhgan mission.",
+  "about": "Report back to Naja Salaheem after a day's wait.",
   "checked": false,
-  "stub": true,
   "mission": 32,
   "current": {
     "log": 128,
@@ -17,16 +16,23 @@
   "finished": "Next is Testing the Waters.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Naja Salaheem",
+      "note": "Aht Urhgan Whitegate, I-10. Cutscene; completes the mission.",
+      "zone": 50,
+      "spot": "naja-salaheem",
+      "wait": {
+        "day": "game",
+        "zone": true,
+        "after": "in-the-blood"
+      },
+      "cutscene": "50:3130",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "138:3",
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Talk to Naja Salaheem",
+      "text": "Wait for the next Vana'diel day and change zones after In the Blood, then talk to Naja Salaheem in Aht Urhgan Whitegate (I-10). If she repeats her earlier dialog, you still need to wait for the next game day or zone. This cutscene completes the mission."
     }
   ]
 }

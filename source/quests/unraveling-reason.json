@@ -3,9 +3,8 @@
   "label": "Aht Urhgan 40",
   "page": "Aht Urhgan Mission 40",
   "order": 3039,
-  "about": "Treasures of Aht Urhgan mission.",
+  "about": "Board the airship in Ru'Lude Gardens for the Wajaom infiltration operation.",
   "checked": false,
-  "stub": true,
   "mission": 39,
   "current": {
     "log": 128,
@@ -17,17 +16,23 @@
   "finished": "Next is Light of Judgment.",
   "steps": [
     {
-      "title": "Go to Leypoint",
-      "note": "Leypoint, G-8.",
+      "title": "Talk to Pherimociel",
+      "note": "Ru'Lude Gardens, G-6. Wait a game day and zone first.",
+      "head": "Talk to Pherimociel in Ru'Lude Gardens",
+      "text": "Wait until the next Vana'diel day and change zones after Allied Rumblings, then talk to Pherimociel on the first floor of the Palace Guard Post at G-6. Agree to depart to watch a series of cutscenes that end at the Leypoint in Wajaom Woodlands and grant the title Endymion Paratrooper. If you talk to him too early, you get an optional cutscene and must change zones again before you can proceed. If you decline to depart, you can talk to him again without zoning.",
+      "zone": 243,
+      "spot": "pherimociel",
+      "wait": {
+        "day": "game",
+        "zone": true,
+        "after": "allied-rumblings"
+      },
+      "cutscene": "243:10098",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Leypoint",
-      "text": "",
-      "zone": 51,
-      "spot": "leypoint"
+      ]
     }
   ]
 }

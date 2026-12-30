@@ -3,9 +3,8 @@
   "label": "Aht Urhgan 37",
   "page": "Aht Urhgan Mission 37",
   "order": 3036,
-  "about": "Treasures of Aht Urhgan mission.",
+  "about": "Deliver Nashmeira's message to Naja Salaheem.",
   "checked": false,
-  "stub": true,
   "mission": 36,
   "current": {
     "log": 128,
@@ -17,16 +16,18 @@
   "finished": "Next is Stirrings of War.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Enter Salaheem's Sentinels",
+      "note": "Aht Urhgan Whitegate, I-10. Cutscene; completes the mission.",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "156:10",
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "cutscene": "50:3131",
+      "zone": 50,
+      "spot": "salaheems-sentinels",
+      "head": "Enter Salaheem's Sentinels",
+      "text": "Walk into Salaheem's Sentinels at I-10 in Aht Urhgan Whitegate for a cutscene. A second cutscene follows right after it and finishes the mission."
     }
   ]
 }

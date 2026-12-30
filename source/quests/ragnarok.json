@@ -3,9 +3,8 @@
   "label": "Aht Urhgan 45",
   "page": "Aht Urhgan Mission 45",
   "order": 3044,
-  "about": "Treasures of Aht Urhgan mission.",
+  "about": "Return to Salaheem's Sentinels to report to Naja Salaheem.",
   "checked": false,
-  "stub": true,
   "mission": 44,
   "current": {
     "log": 128,
@@ -17,16 +16,18 @@
   "finished": "Next is Imperial Coronation.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Approach Naja Salaheem",
+      "note": "Aht Urhgan Whitegate, I-10. Cutscene.",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "89:35",
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "cutscene": "50:3139",
+      "zone": 50,
+      "spot": "naja-salaheem",
+      "head": "Approach Naja Salaheem",
+      "text": "Walk into Salaheem's Sentinels and approach Naja Salaheem for a cutscene. That finishes the mission."
     }
   ]
 }

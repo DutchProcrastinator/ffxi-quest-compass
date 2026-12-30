@@ -3,9 +3,8 @@
   "label": "Aht Urhgan 46",
   "page": "Aht Urhgan Mission 46",
   "order": 3045,
-  "about": "Treasures of Aht Urhgan mission.",
+  "about": "Attend the coronation at the palace in proper attire.",
   "checked": false,
-  "stub": true,
   "mission": 45,
   "current": {
     "log": 128,
@@ -17,16 +16,18 @@
   "finished": "Next is The Empress Crowned.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Examine the Imperial Whitegate",
+      "note": "Aht Urhgan Whitegate, L-9. Cutscene and reward.",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "182:2",
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "cutscene": "50:3140",
+      "zone": 50,
+      "spot": "imperial-whitegate",
+      "head": "Check the Imperial Whitegate in proper attire",
+      "text": "Put on royal palace body armor (the same list as in Aht Urhgan Mission 17, such as Homam Corazza or Nashira Manteel from the Curio Vendor Moogle with Rhapsody in White), along with any gloves, legs, and boots. Unequip your main weapon and sub weapon or shield. Leave two inventory slots free to take your choice of Balrahn's Ring, Ulthalam's Ring, or Jalzahn's Ring and the Imperial Standard, then examine the Imperial Whitegate for the cutscene. If you decline or lack space, you can return to the Imperial Whitegate later to claim them."
     }
   ]
 }

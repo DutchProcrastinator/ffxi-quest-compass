@@ -3,9 +3,8 @@
   "label": "Aht Urhgan 36",
   "page": "Aht Urhgan Mission 36",
   "order": 3035,
-  "about": "Treasures of Aht Urhgan mission.",
+  "about": "Hurry to the Hazhalm Testing Grounds to protect Nashmeira.",
   "checked": false,
-  "stub": true,
   "mission": 35,
   "current": {
     "log": 128,
@@ -17,16 +16,30 @@
   "finished": "Next is Path of Blood.",
   "steps": [
     {
-      "title": "Go to Hazhalm Testing Grounds",
-      "note": "BG Wiki says what to do.",
+      "title": "Enter Hazhalm Testing Grounds",
+      "note": "From Caedarva Mire (D-9). Cutscene on arrival.",
+      "done": [
+        {
+          "event": "78:6"
+        }
+      ],
+      "zone": 78,
+      "head": "Go to Hazhalm Testing Grounds",
+      "text": "Enter Hazhalm Testing Grounds from Caedarva Mire at D-9 on Map 1 for a cutscene. The Caedarva Mire Home Point #1 is the closest warp. You can also warp to Nashmau and take the western exit."
+    },
+    {
+      "title": "Check the Entry Gate",
+      "note": "Hazhalm Testing Grounds. Final cutscene and Luminian dagger.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Hazhalm Testing Grounds",
-      "text": "",
-      "zone": 78
+      "cutscene": "78:7",
+      "zone": 78,
+      "spot": "entry-gate",
+      "head": "Check the Entry Gate",
+      "text": "Examine the Entry Gate ahead of you for the final cutscene. You receive the Luminian dagger key item and the title Emissary of the Empress."
     }
   ]
 }

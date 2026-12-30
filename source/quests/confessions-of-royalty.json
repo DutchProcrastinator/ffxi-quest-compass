@@ -3,9 +3,8 @@
   "label": "Aht Urhgan 5",
   "page": "Aht Urhgan Mission 5",
   "order": 3004,
-  "about": "Treasures of Aht Urhgan mission.",
+  "about": "Deliver Raillefal's letter to Halver in Chateau d'Oraguille.",
   "checked": false,
-  "stub": true,
   "mission": 4,
   "current": {
     "log": 128,
@@ -17,17 +16,18 @@
   "finished": "Next is Easterly Winds.",
   "steps": [
     {
-      "title": "Go to Halver",
-      "note": "Halver, I-9.",
+      "title": "Talk to Halver",
+      "note": "Halver, I-9. Hands over Raillefal's letter.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Halver",
-      "text": "",
+      "cutscene": "233:564",
       "zone": 233,
-      "spot": "halver"
+      "spot": "halver",
+      "head": "Talk to Halver",
+      "text": "Enter Chateau d'Oraguille from Northern San d'Oria (I-6) and talk to Halver at I-9 to hand over Raillefal's letter. If you are below Bastok Rank 3 and have not reached Mission 2-3 (The Emissary), you cannot enter the chateau normally; talk to Guilerme at the gate in Northern San d'Oria (I-7) instead to be let in for the cutscene. Choosing to hand over the letter finishes the mission."
     }
   ]
 }

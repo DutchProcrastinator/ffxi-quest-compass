@@ -1,8 +1,9 @@
 {
  "page": "Aht Urhgan Mission 29",
- "taken": "2026-12-28",
- "changed": "left out: Plot Details",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• After the last mission's cutscene is over, you will need to head to Jade Sepulcher.\n • It is recommended that you use Homepoint #1 to Bhaflau Thickets.\n • If you don't have the Homepoint, go to Mamool Ja Staging Point. Once you take the staging point, head north to the Jade Sepulcher zoneline located at (I-9).\n  • You will need both Sneak and Invisible (Status). (Or a mount)\n• Examine the Ornamental Door for a cutscene.\n• Check the door again and select \"Puppet in Peril\" to enter the battlefield.\n• The fight is against Lancelord Gaheel Ja.\n • Lancelord Gaheel Ja is a Paladin and can use spells such as Flash, Holy, Cure - Cure IV.\n • Lancelord Gaheel Ja can use the following abilities:\n  • Clobber: Large radius AoE DMG.\n  • Granite Skin: Stoneskin effect that cannot be dispelled. All attacks to the front of him will have no effect, but attacks done behind him will. This effects wears quickly.\n  • Blazing Angon: AoE DMG centered around his target.\n• Upon winning the battle, you will automatically watch another cutscene that completes this mission.\nRelated Links"
+  "• After the last mission's cutscene is over, you will need to head to Jade Sepulcher.\n • It is recommended that you use Homepoint #1 to Bhaflau Thickets.\n • If you don't have the Homepoint, go to Mamool Ja Staging Point. Once you take the staging point, head north to the Jade Sepulcher zoneline located at (I-9).\n  • You will need both Sneak and Invisible (Status). (Or a mount)\n• Examine the Ornamental Door for a cutscene.",
+  "• Check the door again and select \"Puppet in Peril\" to enter the battlefield.\n• The fight is against Lancelord Gaheel Ja.\n • Lancelord Gaheel Ja is a Paladin and can use spells such as Flash, Holy, Cure - Cure IV.\n • Lancelord Gaheel Ja can use the following abilities:\n  • Clobber: Large radius AoE DMG.\n  • Granite Skin: Stoneskin effect that cannot be dispelled. All attacks to the front of him will have no effect, but attacks done behind him will. This effects wears quickly.\n  • Blazing Angon: AoE DMG centered around his target.\n• Upon winning the battle, you will automatically watch another cutscene that completes this mission."
  ]
 }

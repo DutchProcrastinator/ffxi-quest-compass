@@ -3,9 +3,8 @@
   "label": "Aht Urhgan 41",
   "page": "Aht Urhgan Mission 41",
   "order": 3040,
-  "about": "Treasures of Aht Urhgan mission.",
+  "about": "Report back to Rodin-Comidin in Aht Urhgan Whitegate.",
   "checked": false,
-  "stub": true,
   "mission": 40,
   "current": {
     "log": 128,
@@ -17,15 +16,16 @@
   "finished": "Next is Path of Darkness.",
   "steps": [
     {
-      "title": "Go to Rodin-Comidin",
-      "note": "Rodin-Comidin, I-7.",
+      "title": "Talk to Rodin-Comidin",
+      "note": "Rodin-Comidin, I-7. Cutscene, Nyzul Isle route.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Rodin-Comidin",
-      "text": "",
+      "cutscene": "50:3137",
+      "head": "Talk to Rodin-Comidin",
+      "text": "Rodin-Comidin stands outside the Automaton Workshop (Aht Urhgan Whitegate, I-7). Talking to Rodin-Comidin starts a cutscene. You receive the key item Nyzul Isle route, and the mission ends. Prepare for a battle at the Nyzul Isle Staging Point for the next mission.",
       "zone": 50,
       "spot": "rodin-comidin"
     }

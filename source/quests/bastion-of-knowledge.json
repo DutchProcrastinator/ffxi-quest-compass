@@ -3,30 +3,22 @@
   "label": "Aht Urhgan 28",
   "page": "Aht Urhgan Mission 28",
   "order": 3027,
-  "about": "Treasures of Aht Urhgan mission.",
+  "about": "Look for Aphmau in Walahra Temple.",
   "checked": false,
-  "stub": true,
   "mission": 27,
-  "current": {
-    "log": 128,
-    "series": "toau"
-  },
-  "requires": [
-    "misplaced-nobility"
-  ],
+  "current": {"log": 128, "series": "toau"},
+  "requires": ["misplaced-nobility"],
   "finished": "Next is Puppet in Peril.",
   "steps": [
     {
-      "title": "Go to Aht Urhgan Whitegate",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Aht Urhgan Whitegate",
-      "text": "",
-      "zone": 50
+      "title": "Enter Walahra Temple",
+      "note": "Aht Urhgan Whitegate, J-7 to K-8. Cutscene, title: Aphmau's Mercenary.",
+      "done": [{"completed": true}],
+      "cutscene": "50:3112",
+      "zone": 50,
+      "spot": "walahra-temple",
+      "head": "Enter Walahra Temple in Aht Urhgan Whitegate",
+      "text": "Walk into Walahra Temple in Aht Urhgan Whitegate (J-7 to K-8) for a cutscene. The cutscene finishes the mission and grants the title Aphmau's Mercenary."
     }
   ]
 }

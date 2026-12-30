@@ -38,6 +38,7 @@ Port as much of Quest Compass as possible into the add-on.
 - None known.
 
 ## Recently Completed
+- [2026-12-31] Version 0.87: real steps for 67 more quests and missions (`agy`), Aht Urhgan missions among them; 351 stubs left. Tests and checker; not read through or checked in the game.
 - Version 0.86: fixed five progress and map bugs with regression tests in `tests/test_addon.lua` and `source/tests/test_guide.py`.
 - [2026-12-31] Version 0.82: regression tests for ending route framing, gathering spots at the same coordinates on different floors and clearing the second map's zoom on logout.
 - [2026-12-30] Version 0.74: real steps for 129 more quests and missions (Claude 115, `agy` 14); 418 stubs left. Tests and checker; not read through or checked in the game.

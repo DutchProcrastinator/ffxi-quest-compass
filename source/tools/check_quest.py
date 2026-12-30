@@ -2,7 +2,7 @@
 """Check the numbers in quest files against a LandSandBoat checkout (GPL-3.0), to catch wrong and made-up ones.
 
   git clone --depth 1 --filter=blob:none --sparse https://github.com/LandSandBoat/server.git FOLDER
-  git -C FOLDER sparse-checkout set data/enums data/zones scripts/enum scripts/globals scripts/quests/crystalWar scripts/missions/wotg scripts/missions/rov scripts/missions/rotz scripts/missions/cop scripts/missions/soa scripts/quests/adoulin scripts/quests/sandoria scripts/quests/bastok scripts/quests/windurst scripts/quests/jeuno scripts/quests/otherAreas scripts/quests/outlands scripts/quests/ahtUrhgan scripts/quests/abyssea scripts/missions/acp scripts/missions/amk scripts/missions/asa scripts/missions/sandoria scripts/missions/bastok scripts/missions/windurst scripts/missions/tvr
+  git -C FOLDER sparse-checkout set data/enums data/zones scripts/enum scripts/globals scripts/quests/crystalWar scripts/missions/wotg scripts/missions/toau scripts/missions/rov scripts/missions/rotz scripts/missions/cop scripts/missions/soa scripts/quests/adoulin scripts/quests/sandoria scripts/quests/bastok scripts/quests/windurst scripts/quests/jeuno scripts/quests/otherAreas scripts/quests/outlands scripts/quests/ahtUrhgan scripts/quests/abyssea scripts/missions/acp scripts/missions/amk scripts/missions/asa scripts/missions/sandoria scripts/missions/bastok scripts/missions/windurst scripts/missions/tvr
   python3 -B tools/check_quest.py FOLDER [quest id ...]        without a quest id: every quest
 
 Stubs (tools/import_wiki.py) are skipped: their numbers come from the emulator.
@@ -33,7 +33,7 @@ SERVER_NAMES = {"MELVIEN_DE_MALECROIX": "Melvien de Malecroix (Mission)", "PREDA
                 "THE_LIGHT_OF_DAWN_COMES": "The Light of Dawn Comes from the East",
                 "DAZBOGS_101": "101 Dazbogs", "GEOLOGICAL_SURVEY": "A Geological Survey", "OSHASHAS_VIOLATION": "Oshasha Violation"}
 STEP_KEYS = {"title", "note", "done", "zone", "spot", "places", "from", "head", "text", "after", "wait", "any_order", "cutscene"}
-SERIES = ("WOTG", "ROV", "SOA", "ZILART", "COP", "ACP", "AMK", "ASA",
+SERIES = ("WOTG", "TOAU", "ROV", "SOA", "ZILART", "COP", "ACP", "AMK", "ASA",
           "SANDORIA", "BASTOK", "WINDURST", "TVR")         # the server's names of the mission series
 NATIONS = ("sandoria", "bastok", "windurst")      # as in the log of finished missions
 NAMED = ("soa", "zilart", "cop", "acp", "amk", "asa", "tvr", *NATIONS)      # series a mission's "current" names
@@ -62,7 +62,7 @@ class Server:
         self.missions = {name: self.numbers("scripts/globals/missions.lua", f"xi.mission.log_id.{name}") for name in SERIES}
         self.scripts = {}
         for place in (*(f"scripts/quests/{folder}" for *_, folder in QUEST_LOGS.values()),
-                      "scripts/missions/wotg", "scripts/missions/rov", "scripts/missions/soa",
+                      "scripts/missions/wotg", "scripts/missions/toau", "scripts/missions/rov", "scripts/missions/soa",
                       "scripts/missions/rotz", "scripts/missions/cop", "scripts/missions/acp",
                       "scripts/missions/amk", "scripts/missions/asa",
                       "scripts/missions/sandoria", "scripts/missions/bastok", "scripts/missions/windurst", "scripts/missions/tvr"):
@@ -209,11 +209,12 @@ class Check:
         log = quest["current"]["log"]
         number = quest["mission"] if is_mission else quest["current"].get("bit")
         if is_mission:
-            series = quest["current"]["series"].upper() if quest["current"].get("series") in NAMED else "ROV" if log == 65535 else "WOTG"
+            series = quest["current"]["series"].upper() if quest["current"].get("series") in (*NAMED, "toau") else "ROV" if log == 65535 else "WOTG"
             table = self.server.missions[series]
             right = {**{name.upper(): ({"log": 65535, "series": name}, None) for name in NAMED},
                      **{name.upper(): ({"log": 65535, "series": name}, {"log": 208, "bit": i * 64 + number}) for i, name in enumerate(NATIONS)},
                      "TVR": ({"log": 65534, "series": "tvr"}, None),
+                     "TOAU": ({"log": 128, "series": "toau"}, None),
                      "ROV": ({"log": 65535}, None),
                      "WOTG": ({"log": 128}, {"log": 216, "bit": 64 + number})}[series]
         else:

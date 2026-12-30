@@ -2,9 +2,8 @@
   "name": "A Foreman's Best Friend",
   "label": "Bastok quest",
   "order": 11009,
-  "about": "Bastok quest.",
+  "about": "Help Gudav find out what happened to his crew's foreman.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 88,
     "bit": 9
@@ -14,21 +13,56 @@
     "bit": 9
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 13096,
+      "name": "Dog Collar",
+      "until": 2
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Gudav",
-      "note": "Gudav, H-5.",
+      "title": "Talk to Gudav",
+      "note": "Port Bastok, H-5. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "236:110",
+      "zone": 236,
+      "spot": "gudav",
+      "head": "Talk to Gudav",
+      "text": "Talk to Gudav to start the quest. He asks you to look into what happened to his crew's foreman. Bastok fame level 1 is needed."
+    },
+    {
+      "title": "Get a Dog Collar",
+      "note": "Auction House, or Black Wolf in North Gustaberg at night (20:00-04:00).",
+      "done": [
+        {
+          "item": 13096
+        },
+        {
+          "event": "236:112"
+        }
+      ],
+      "head": "Get a Dog Collar",
+      "text": "You need one Dog Collar. You can buy it from the Auction House, or fight Black Wolf (level 5 to 8) in North Gustaberg between 20:00 and 04:00 game time, around F-8 and F-9. Black Wolves are aggressive to sound and low HP, and do not link."
+    },
+    {
+      "title": "Trade the Dog Collar to Gudav",
+      "note": "Port Bastok, H-5. You get Map of the Gusgen Mines (or 2,000 EXP if you own it).",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "236:112",
-      "head": "Go to Gudav",
-      "text": "",
       "zone": 236,
-      "spot": "gudav"
+      "spot": "gudav",
+      "head": "Trade the Dog Collar to Gudav",
+      "text": "Trade one Dog Collar to Gudav to finish the quest. You receive the Map of the Gusgen Mines, or 2,000 experience points if you already own the map."
     }
   ]
 }

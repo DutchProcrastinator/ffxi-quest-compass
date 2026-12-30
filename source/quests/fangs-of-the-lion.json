@@ -3,9 +3,8 @@
   "label": "Aht Urhgan 43",
   "page": "Aht Urhgan Mission 43",
   "order": 3042,
-  "about": "Treasures of Aht Urhgan mission.",
+  "about": "Report back to Salaheem's Sentinels after the last mission.",
   "checked": false,
-  "stub": true,
   "mission": 42,
   "current": {
     "log": 128,
@@ -18,14 +17,15 @@
   "steps": [
     {
       "title": "Go to Naja Salaheem",
-      "note": "Naja Salaheem, I-10.",
+      "note": "Aht Urhgan Whitegate, I-10. Cutscene; gives Mythril mirror.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Naja Salaheem",
-      "text": "",
+      "cutscene": "50:3138",
+      "head": "Approach Naja Salaheem",
+      "text": "Walk up to Naja Salaheem at Salaheem's Sentinels in Aht Urhgan Whitegate (I-10) to start a cutscene. This completes the mission and gives you the Mythril mirror key item and the title Nashmeira's Loyalist.",
       "zone": 50,
       "spot": "naja-salaheem"
     }
