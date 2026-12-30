@@ -328,5 +328,13 @@ command('off')
 assert(not next(prims) and not next(texts))
 events.logout()
 
+-- After a reload the quest list isn't read yet, while the memory already names a quest.
+package.loaded['lib/story'] = nil
+local fresh = require('lib/story')
+local memory = {quest = 'better-part-of-valor', running = 'better-part-of-valor', ticks = {}, logs = {}, events = {}}
+local progress = {quests = {[200] = set_bits()}, events = {}, key_items = {}, items = {}}
+fresh.follow(memory, progress)
+assert(fresh.current(memory, progress).id == 'better-part-of-valor')
+
 os.execute('rm -r "' .. root .. '"')
 print('ok')

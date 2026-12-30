@@ -319,6 +319,7 @@ end
 -- Returns whether the memory changed.
 function story.follow(memory, progress)
     if not next(progress.quests) then return false end      -- without the logs nothing can be told
+    story.list()                                            -- fills by_id
     local running = memory.running and story.by_id[memory.running]
     local changed = false
     if running and memory.quest == running.id and story.completed(running, progress) then
