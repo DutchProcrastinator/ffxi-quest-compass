@@ -959,5 +959,16 @@ do
     assert(waits.watch(memory, progress, later) and not next(memory.waits))
 end
 
+-- A ring's bonus that ran out is told after a moment, until you have it again.
+do
+    local ring = require('lib/ring')
+    local memory = {}
+    assert(ring.watch(memory, {249, 579}, 0) and not ring.warning(memory))
+    assert(not ring.watch(memory, {}, 100) and not ring.watch(memory, {}, 105) and not ring.warning(memory))
+    assert(ring.watch(memory, {}, 110))
+    assert(ring.warning(memory):find('experience point and capacity point bonuses have', 1, true))
+    assert(ring.watch(memory, {249}, 120) and ring.warning(memory):find('Your capacity point bonus has', 1, true))
+end
+
 os.execute('rm -r "' .. root .. '"')
 print('ok')

@@ -168,8 +168,15 @@ local function travel_rows(app, rows)
                     {text = way.note .. '. ' .. way.cost .. '.', color = 'mute', size = 9, call = function() app.choose_way(way.id) end})
             end
             if way.ask and (chosen or view.routes) then
-                add(rows, {text = 'Do you have ' .. way.ask.name .. '?', color = 'claim', buttons = have_buttons(app, way.ask.id, nil, false)},
-                    note(way.ask.check[2]))
+                local buttons = have_buttons(app, way.ask.id, nil, false)
+                buttons[#buttons + 1] = {'?', function()
+                    view.help = view.help ~= way.ask.id and way.ask.id or nil
+                    app.redraw()
+                end, view.help == way.ask.id}
+                add(rows, {text = 'Do you have ' .. way.ask.name .. '?', color = 'claim', buttons = buttons})
+                if view.help == way.ask.id then
+                    add(rows, note('Let the add-on check: ' .. way.ask.check[1]), note('Check it yourself: ' .. way.ask.check[2]))
+                end
             end
         end
         if t.wait then add(rows, {text = t.wait, color = 'claim'}) end

@@ -22,6 +22,7 @@ local links = require('lib/links')
 local side = require('lib/side')
 local records = require('lib/records')
 local waits = require('lib/waits')
+local ring = require('lib/ring')
 
 local TITLE, CONTROL = 30, 22            -- height of the title bar, width of its buttons
 local SIDE, TABS, FOOT = 46, 30, 44      -- the sidebar (Mythril), the tabs below (Crystal), the icons below (Cartographer)
@@ -620,6 +621,13 @@ local function draw_content()
     end
     local rows, title = pages[view.page](app)
     if view.back and view.back[1] then table.insert(rows, 1, {buttons = {{'Go back', app.back}}}) end
+    local ran_out = memory and ring.warning(memory)
+    if ran_out then
+        table.insert(rows, 1, {text = ran_out, color = 'claim', back = 'panel', buttons = {{'OK', function()
+            memory.lost = {}
+            app.changed()
+        end}}})
+    end
     if view.page == 'quest' then
         y = draw_quest(x, y, room, bottom)
     else
@@ -718,6 +726,16 @@ local function watch_waits()
     local told, set = waits.notice(app.quest, memory, app.progress, now)
     if told then say(told) end
     if changed or set then
+        keep()
+        dirty = shown
+    end
+end
+
+-- Warns when the bonus of an experience or capacity ring has run out.
+local function watch_ring()
+    local player = windower.ffxi.get_player()
+    if not (memory_of and player and player.buffs) or windower.ffxi.get_info().zone == 0 then return ring.forget() end
+    if ring.watch(memory, player.buffs, os.time()) then
         keep()
         dirty = shown
     end
@@ -951,6 +969,7 @@ windower.register_event('prerender', function()
             choose_quest()
         end
         watch_waits()
+        watch_ring()
     end
     if not shown then return end
     done_this_frame = {}
@@ -1042,6 +1061,7 @@ windower.register_event('logout', function()
     tour.forget()
     character.forget()
     records.forget()
+    ring.forget()
     app.view = {page = 'quest', scroll = {}, open = {}}
 end)
 windower.register_event('unload', function()
