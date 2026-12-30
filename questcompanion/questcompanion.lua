@@ -3,7 +3,7 @@
 -- you click its Superwarp button. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.68'
+_addon.version = '0.69'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
