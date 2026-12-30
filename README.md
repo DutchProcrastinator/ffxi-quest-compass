@@ -26,10 +26,13 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 | BG Wiki's words for a step | yes |
 | How long a cutscene's dialog takes to read | yes, read from your game's files |
 | Map with you on it, the step's place and the walking way as a striped line | yes, with the map of your floor |
-| Search | quests, missions and zones, by command |
+| Search for quests, missions, zones, monsters and NPCs | yes, by command, see Search |
 | My teleporters | yes, read from the game where it tells; your own marks count first |
 | Character, inventories, equipment, currencies | left out: the game shows them |
 | Time, day, moon and resets | yes, by command |
+| Waits for a new game or real day | yes: how long is left, and a chat line when it starts |
+| Ring warning, expansion banners | yes |
+| Dangerous monsters on the map | yes, switch off under Settings |
 | Guides | yes, opened in your browser |
 | Quests and missions under way, Records of Eminence | the add-on's own, see Log |
 | Settings | size, style, step text |
@@ -37,8 +40,9 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 | Fastest missing teleports route | yes, see Teleports route |
 | Names in texts as links, with view map, route and BG Wiki | yes, see Links |
 | Spawn maps of the monsters a step names | yes, in a window of their own |
-| Upgrades | a page that says so |
-| Search for monsters and NPCs, dangerous monsters, notifications | not yet |
+| Upgrades | yes, see Upgrades |
+| Item icons | left out: they belong to the bag and equipment pages |
+| Desktop notifications | a chat line in the game instead |
 
 ## Install
 Copy the folder `questcompanion` into Windower's `addons` folder, then type in the game:
@@ -53,7 +57,7 @@ To load it every time, add `lua load questcompanion` to Windower's `scripts/init
 | `//qcm` | shows the window |
 | `//qcm times` | the coming days, moons and resets |
 | `//qcm quests`, `//qcm records` | the log: what is under way, or your records |
-| `//qcm find fire in the hole` | searches quests and missions |
+| `//qcm find fire in the hole` | searches quests, missions, zones, monsters and NPCs |
 | `//qcm go batallia downs` | shows the way to a zone; `//qcm go` follows the quest again |
 | `//qcm h-7` | marks square H-7 on the map |
 | `//qcm next` | the zone's next map, in zones with more than one |
@@ -82,6 +86,12 @@ Maps open in a second window, which stays open beside the guide: you are on it w
 
 After a click on a name, Go back at the top of the list takes you to where you were, also after opening a quest or a route from there.
 
+## Search
+`//qcm find` and part of a name. A quest or mission opens; a zone, monster or NPC shows on a map in the second window, with a route there. With Notorious Monsters (purple) and monsters above your level (orange) marked on the guide's map, point at one for its name. Their positions come from a server emulator and were not checked in the game.
+
+## Upgrades
+What your character can still get: storage, jobs and level cap, quested weapon skills, skills below their cap, spells, Trusts, mounts, maps and craft levels, with the next quest to do. Master levels arrive when you change zones.
+
 ## Progress
 The add-on reads your quest and mission logs, so it shows the first thing you still have to do, and steps tick as you play. Change zones once after loading it the first time: that is when the game sends the logs. They and your teleporters are then kept per character and used until the game sends them again. Cutscenes are only noticed while the add-on runs.
 
@@ -98,7 +108,7 @@ The add-on reads your teleporters when the game sends them, on changing zones, a
 The Route page puts the teleporters you do not have yet in the quickest order to claim them. Pick which kinds count, then Start: the window leads you to the next one, and moves on when you have it. You can skip stops and put them back. Planning takes some seconds when much is missing.
 
 ## Limits
-- Waiting for a new game or real day is mentioned, not timed.
+- A wait for a new day is counted from when the add-on first saw it begin, so it can say so later than needed, never sooner.
 - Other add-ons' text can be drawn over the window.
 - Keep the map window and the guide apart: where they overlap, texts of one show through the other.
 

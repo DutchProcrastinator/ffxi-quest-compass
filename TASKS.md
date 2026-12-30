@@ -4,29 +4,18 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
--5. Version 0.22 in the game: Settings, Size (and `//qcm scale`): text and layout at 80% and 150%, clicks on buttons and names, both windows, the striped line of the way; My teleporters without the Route button.
--4. Version 0.21 in the game: change zones once, then Log: the quests under way against the game's quest log, the records active and their counts (also while fighting), a finished one with a full inventory under "not claimed", the new sidebar button.
--3. Version 0.20 in the game: still to see are the ♦ behind a quest you are on, and clicks on names late in a marked line (the √ works).
--2. Try version 0.19 in the game: from the west side of Sauromugue Champaign, then and now, the way to the Cavernous Maw goes through Garlaige Citadel and out at J-10; from that exit the line reaches the maw. Also Go back after a click on a name (0.18).
--1. Try version 0.17 in the game: names coloured in the texts, a click lands on the right name (also late in a line), the menu, the map window (move, resize, `<` `>`, Route, BG Wiki, your arrow), any stutter when the window is redrawn.
-0. Try version 0.16 in the game: how long a route to Garlaige Citadel takes and whether it freezes; scrolling; whether the window flashes or the map turns white on a redraw; anything drawn over what it shouldn't be.
-1. Try version 0.15 in the game: the reading time under a step's text (any stutter when a step is opened); the teleports route (stutter and how long it plans, the next stop, moving on after a claim), Warp Ring at a home point, getting back to the quest without Back; Crystal's tabs at the bottom; the striped line of the way (looks, stutter); the window opening by itself at login and on reload, kept teleporters without zoning; routes and dots, floors in zones with more maps, teleporters read after zoning, any stutter while it plans; green for completed expansions, progress after changing zones, Choose, resizing, spacing of the text, drawing order, text widths, the wheel, flicker while scrolling.
-2. Time the waits for a new game or real day (`time_waits` in `questcompass/guide.py`).
+1. Version 0.27 in the game: a step that needs a new day (time left, chat line, New day setting); the warning when an XP or CP ring runs out; "?" beside "Do you have"; `//qcm find` a monster, its map and Route; danger marks, their names on hover, any stutter; the Upgrades page against the game's menus; banners on the Expansions page.
+2. Version 0.20 in the game: still to see are the ♦ behind a quest you are on, and clicks on names late in a marked line (the √ works).
 
 ## Later
 - Records: say which are locked for you, and search all of them.
-- Upgrades.
-- Search for monsters and NPCs, dangerous monsters.
-- Add more monster spawns on the map.
-- Item icons, expansion banners, the rest of the character page, new-day notifications.
+- A field to type a search in the window, instead of the command.
 
 ## From Quest Compass (relevant here, not yet done)
 - Regenerate the add-on's data after new quest steps or stubs land in `quest-compass` (`tools/build_data.py`); the new Rhapsodies, Adoulin, Abyssea and Crystal War steps are not in the add-on yet.
 - Check the teleporter menus in the game (step 2 there): which page each region is on, and whether the add-on's menu reading matches.
-- Map: mark Notorious Monsters and monsters above your level; check the danger marks against the real spawns (step 32 there).
-- Warp Ring and Cudgel cooldown shown with the way, with the wait it would take.
+- Check the danger marks against the real spawns (step 32 there).
 - Warn the player if the Warp Ring is still on after warping.
-- Ring warning: an XP or CP ring's bonus is read from the game, and the warning stops while it lasts.
 - Upgrades page: check storage, jobs, weapon skills, Trusts, mounts and maps against the game's menus (step 43 there).
 - Windower's add-on collection (Final Task there): BSD 3-clause for the add-on file, a readme and an `addons.xml` entry, and ask before opening the pull request.
 
@@ -34,6 +23,8 @@ Port as much of Quest Compass as possible into the add-on.
 - Standing at H-8 on map 1 of Garlaige Citadel [S] sometimes quickly switches to map 4 and back again.
 
 ## Recently Completed
+- [2026-12-30] Versions 0.24 to 0.27: the rest of Quest Compass — day waits and their notice, ring warning, "?" help, monster and NPC search, danger marks (same as the app on 4 zones with the real maps), Upgrades page, expansion banners (rendered from the real files). Item icons left out with the bag pages. Not tried in the game.
+- [2026-12-30] Owner reported these in-game checks as done (versions 0.15 to 0.22: reading time, teleports route, Warp Ring, Crystal tabs, striped line, window at login, Choose, resizing, text, wheel, Go back, Garlaige route, Log page, Size setting). No results given beyond "done".
 - [2026-12-30] Version 0.23: text no longer runs past the window (Arial's real widths). Run with a stand-in only.
 - [2026-12-30] Version 0.22: a Size setting (80% to 150%) for the windows and their text, and no teleports route row under My teleporters. Run with a stand-in only.
 - [2026-12-30] Version 0.21: a Log page with the quests and missions under way and the Records of Eminence (not claimed, active, suggestions). Run with a stand-in only.

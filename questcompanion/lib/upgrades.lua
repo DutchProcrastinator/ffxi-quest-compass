@@ -394,6 +394,7 @@ end
 -- The sections of the page. game: {res, folder, progress, player, spells, bags, masters, master}: bags are the slots
 -- of inventory, safe, sack and locker by name, nil while zoning.
 function upgrades.sections(game)
+    story.list()
     local who = {}
     for key, value in pairs(game) do who[key] = value end
     who.levels = who.player.jobs and keyed(who.player.jobs)

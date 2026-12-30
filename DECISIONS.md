@@ -37,3 +37,8 @@
 - [2026-12-30] Suggested records are the ones from Basics never done and repeatable general combat ones — neither quest-compass nor the game says which records are easy or unlocked.
 - [2026-12-30] One Size setting scales the whole window, applied in `lib/ui.lua` to what goes to Windower and to the mouse — a font size alone would not fit the fixed layout. Font sizes are rounded down.
 - [2026-12-30] Text widths are Arial's advance widths (from the metric-compatible Liberation Sans) plus 4% — the rough estimate let lines run past the window, and Windower only measures what it has drawn.
+- [2026-12-30] The new-day notification is a chat line in the game, also while the window is closed — the add-on only reads and runs no programs.
+- [2026-12-30] Item icons are not ported — Quest Compass shows them only on the bag and equipment pages, which are left out.
+- [2026-12-30] Monsters and people are kept per zone in `db/zones/`, with one file of names — one table would be more than a Lua chunk may hold.
+- [2026-12-30] A monster in more zones than one lists its zones under its name, and the map window shows one zone — working out all their floors at once would freeze the game.
+- [2026-12-30] Banners are cut out of the game's compressed textures into DDS files in `data/` — the game's images can't be shipped.
