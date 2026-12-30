@@ -30,7 +30,7 @@
      "done": [],
      "zone": 213, "spot": "qm1",
      "head": "Examine the ??? and defeat Megapod Megalops",
-     "text": "Take Silent Oil and Prism Powder with you. Walk to H-9 and take the eastern tunnel, go northeast through the large room to the tunnel at J-8, then follow the eastern wall of the next room to the tunnel at H-7. At the next crossing go north to the ???. The crab is weak to Ice and Lightning. A level 71 Ninja can solo it with care, and one support job makes it easy. You can use the Survival Guide teleport if you have it."},
+     "text": "Take Silent Oil and Prism Powder with you. Walk to H-9 and take the eastern tunnel, go northeast through the large room to the tunnel at J-8, then follow the eastern wall of the next room to the tunnel at H-7. At the next crossing go north to the ???. The crab is weak to Ice and Lightning. A level 71 Ninja can solo it with care, and one support job makes it easy."},
     {"title": "Examine the ??? again", "note": "Labyrinth of Onzozo, I-5. You get the Annals of Truth.",
      "done": [{"key_item": 345}],
      "zone": 213, "spot": "qm1",

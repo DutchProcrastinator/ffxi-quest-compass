@@ -18,6 +18,7 @@ Port as much of Quest Compass as possible into the add-on.
 - Version 0.57 in the game: on Daughter of a Knight's "Get a Cernunnos Bulb" step without a bulb, the route leads to a Wandering Sapling.
 - Version 0.50 in the game: pick The original story under the expansion's button, log out and in: the window shows Wings of the Goddess again (for a character past Cavernous Maws).
 
+- Version 0.80 in the game: The Price of Valor step 6 only says to examine the Felled Trees; steps elsewhere have no warp advice.
 - `agy` run of the stubs (unit `qc-agy-order` on the small-scripts container, started 2026-12-30): check every 15 minutes, import each batch.
 
 ## Later

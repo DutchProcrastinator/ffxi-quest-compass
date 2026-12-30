@@ -63,7 +63,7 @@
     {"title": "Examine the ??? in Vunkerl Inlet [S]", "note": "Vunkerl Inlet [S], F-6, east of the bridge",
      "done": [{"event": "83:113"}],
      "zone": 83, "spot": "qm8",
-     "head": "Examine the ??? at F-6", "text": "Go to Vunkerl Inlet [S] and examine the ??? at F-6, just east of the bridge, for a cutscene. The Survival Guide in Vunkerl Inlet [S] is a fast way to get there."},
+     "head": "Examine the ??? at F-6", "text": "Go to Vunkerl Inlet [S] and examine the ??? at F-6, just east of the bridge, for a cutscene."},
     {"title": "Return to Blatherix", "note": "Bastok Markets [S], F-8. You get a Goblin Belt.",
      "done": [{"completed": true}],
      "cutscene": "87:185",

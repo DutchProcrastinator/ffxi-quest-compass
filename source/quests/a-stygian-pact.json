@@ -54,7 +54,7 @@
    "done": [],
    "zone": 54,
    "head": "Get a Timeworn Talisman",
-   "text": "Ephramadian Shades drop it in Arrapago Reef or Caedarva Mire. It is west of Dvucca Isle Staging Point (about G-10); the Survival Guide in Caedarva Mire is also close. A talisman you got before starting the quest still counts."
+   "text": "Ephramadian Shades drop it in Arrapago Reef or Caedarva Mire. It is west of Dvucca Isle Staging Point (about G-10). A talisman you got before starting the quest still counts."
   },
   {
    "title": "Trade the talisman to Yoyoroon",
@@ -98,7 +98,7 @@
    "zone": 78,
    "spot": "entry-gate",
    "head": "Examine the Entry Gate",
-   "text": "This is the Einherjar zone. The quickest way is the Home Point in Caedarva Mire. The first time you examine the gate, you see a cutscene."
+   "text": "This is the Einherjar zone. The first time you examine the gate, you see a cutscene."
   },
   {
    "title": "Defeat Odin Prime",

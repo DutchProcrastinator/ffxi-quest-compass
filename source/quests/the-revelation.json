@@ -27,7 +27,7 @@
       "note": "Wajaom Woodlands, I-6. Cutscene on zoning.",
       "done": [],
       "head": "Enter Aydeewa Subterrane from Wajaom Woodlands",
-      "text": "Zone into Aydeewa Subterrane from the Wajaom Woodlands entrance at I-6 for a cutscene. Quickest is the H-10 exit of Al Zahbi or Aht Urhgan Whitegate. Or take the Survival Guide to Aydeewa Subterrane and cast Escape, which puts you at the I-6 entrance.",
+      "text": "Zone into Aydeewa Subterrane from the Wajaom Woodlands entrance at I-6 for a cutscene.",
       "zone": 51,
       "spot": "aydeewa-subterrane"
     },
@@ -45,7 +45,7 @@
       "note": "Aydeewa Subterrane, Map 2, I-9/J-9. Cutscene.",
       "done": [],
       "head": "Examine the Survey Point at I-9/J-9",
-      "text": "Head south, then hug the wall west to the intersection of I-9 and J-9 on Map 2. Examine the Survey Point there for another cutscene. If you do not have the Aydeewa Subterrane Survival Guide yet, this is a good time to unlock it.",
+      "text": "Head south, then hug the wall west to the intersection of I-9 and J-9 on Map 2. Examine the Survey Point there for another cutscene.",
       "zone": 68,
       "spot": "survey-point-2"
     },

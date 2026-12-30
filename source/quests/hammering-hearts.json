@@ -17,7 +17,7 @@
      "done": [{"active": true}, {"event": "87:40"}],
      "cutscene": "87:40",
      "zone": 87, "spot": "scarred-shark",
-     "head": "Talk to Scarred Shark", "text": "He stands at G-5 in Bastok Markets [S]. The Survival Guide warp is the quickest way there. You need no other quest first. Accept when he asks, or the quest does not start."},
+     "head": "Talk to Scarred Shark", "text": "He stands at G-5 in Bastok Markets [S]. You need no other quest first. Accept when he asks, or the quest does not start."},
     {"title": "Get a Heavy Quadav Chestplate", "note": "Dropped by heavily armored Quadavs in the Shadowreign zones.",
      "done": [{"item": 2504}],
      "any_order": true,

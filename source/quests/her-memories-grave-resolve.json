@@ -24,7 +24,7 @@
      "done": [{"event": "105:5"}, {"event": "105:6"}],
      "zone": 105, "spot": "gravestone",
      "head": "Examine the Weathered Gravestone",
-     "text": "The gravestone is on the hill at I-10, just above the entrance to The Eldieme Necropolis. The fastest way is the Survival Guide in The Eldieme Necropolis, then walk outside into Batallia Downs. Examine the gravestone for a cutscene. If nothing happens, check that Halver's cutscene has played."},
+     "text": "The gravestone is on the hill at I-10, just above the entrance to The Eldieme Necropolis. Examine the gravestone for a cutscene. If nothing happens, check that Halver's cutscene has played."},
     {"title": "Trade the Lilac to the Weathered Gravestone", "note": "Batallia Downs, I-10. You get a Tiny memory fragment.",
      "done": [{"completed": true}],
      "zone": 105, "spot": "gravestone",

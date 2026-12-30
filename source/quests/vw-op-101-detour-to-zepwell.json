@@ -46,7 +46,7 @@
       "any_order": true,
       "zone": 208,
       "head": "Beat Malleator Maurok at the rift",
-      "text": "The rift is on map 3 at G-9 or F-9. The closest teleport is Unity 125 in Western Altepa Desert. From there go to entrance 2 of Quicksand Caves. Win the Tier I Voidwatch battle against Malleator Maurok."
+      "text": "The rift is on map 3 at G-9 or F-9. From there go to entrance 2 of Quicksand Caves. Win the Tier I Voidwatch battle against Malleator Maurok."
     },
     {
       "title": "Defeat Tangaroa",
@@ -55,7 +55,7 @@
       "any_order": true,
       "zone": 174,
       "head": "Beat Tangaroa at a rift",
-      "text": "Find a rift on map 2 at F-8 or J-9, or on map 3 at I-8. The closest teleport is Unity Warp 125, which takes you to map 2. Win the Tier I Voidwatch battle against Tangaroa."
+      "text": "Find a rift on map 2 at F-8 or J-9, or on map 3 at I-8. Win the Tier I Voidwatch battle against Tangaroa."
     },
     {
       "title": "Return to Gushing Spring",

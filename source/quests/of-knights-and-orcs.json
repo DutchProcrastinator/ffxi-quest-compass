@@ -18,7 +18,7 @@
       "note": "Auction House, or Manipulator in Temple of Uggalepih.",
       "done": [],
       "head": "Obtain a Doll Gizmo",
-      "text": "You need a Doll Gizmo before heading into Fei'Yin. You can buy one on the Auction House under Others, Misc. 1. To farm it instead, defeat Manipulator, a level 60 notorious monster on Map 2 of Temple of Uggalepih at I-10/J-10 that respawns every 15 minutes. The Proto-Waypoint or the level 125 Unity Concord warp are quick ways to reach it, though the Unity warp requires defeating the door guardian."
+      "text": "You need a Doll Gizmo before heading into Fei'Yin. You can buy one on the Auction House under Others, Misc. 1. To farm it instead, defeat Manipulator, a level 60 notorious monster on Map 2 of Temple of Uggalepih at I-10/J-10 that respawns every 15 minutes. Reaching it by Unity Concord warp means defeating the door guardian."
     },
     {
       "title": "Enter Fei'Yin from Beaucedine Glacier",
@@ -27,7 +27,7 @@
       "zone": 111,
       "spot": "feiyin",
       "head": "Walk into Fei'Yin from Beaucedine Glacier",
-      "text": "Enter Fei'Yin on foot from Beaucedine Glacier at J-4 to trigger a cutscene. A teleporter straight into Fei'Yin will not start it. The level 125 Unity Concord warp to Beaucedine Glacier puts you fairly close to the entrance."
+      "text": "Enter Fei'Yin on foot from Beaucedine Glacier at J-4 to trigger a cutscene. A teleporter straight into Fei'Yin will not start it."
     },
     {
       "title": "Trade the Doll Gizmo to Talos",
@@ -36,7 +36,7 @@
       "zone": 204,
       "spot": "talos",
       "head": "Trade the Doll Gizmo to Talos",
-      "text": "Head to Fei'Yin Map 2 at H-7 and trade the Doll Gizmo to Talos for a cutscene. Talos looks like a heap of doll parts before a door, down the south hall of the big room at H-6. Wide Scan does not find it. If you warped out to get the Doll Gizmo, Home Point #2 for the Cloister of Frost is faster than walking through Map 1 to exit A."
+      "text": "Head to Fei'Yin Map 2 at H-7 and trade the Doll Gizmo to Talos for a cutscene. Talos looks like a heap of doll parts before a door, down the south hall of the big room at H-6. Wide Scan does not find it."
     },
     {
       "title": "Check the Point of Interest",

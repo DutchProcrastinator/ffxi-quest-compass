@@ -70,7 +70,7 @@
       "title": "Hang the painting",
       "note": "Stone Picture Frame, Temple of Uggalepih, G-8. A monster appears.",
       "head": "Examine the Stone Picture Frame",
-      "text": "The frame is on the south wall of the Paintbrush Room, on the first map. The Survival Guide warp of the temple puts you close to it. Hanging the painting spawns Trompe L'Oeil, a level 60 golem with about 16,000 HP. It is aggressive and detects by sight and magic, so be ready to fight before you do it.",
+      "text": "The frame is on the south wall of the Paintbrush Room, on the first map. Hanging the painting spawns Trompe L'Oeil, a level 60 golem with about 16,000 HP. It is aggressive and detects by sight and magic, so be ready to fight before you do it.",
       "zone": 159,
       "spot": "stone-picture-frame",
       "done": [

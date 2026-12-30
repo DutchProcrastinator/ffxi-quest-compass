@@ -25,7 +25,7 @@
     {"title": "Examine the ??? in Mamook", "note": "Mamook, L-9, at the tunnel exit. Cutscene.",
      "done": [{"event": "65:211"}],
      "zone": 65, "spot": "tunnel-exit", "from": {"51": "to-mamook"},
-     "head": "Examine the ??? at the tunnel exit", "text": "Enter Mamook from Wajaom Woodlands by the entrance at E-12. A Voidwatch teleport to Mamook (Entrance) is the fastest way. The ??? is at L-9, by the tunnel exit. Examining it plays a cutscene."},
+     "head": "Examine the ??? at the tunnel exit", "text": "Enter Mamook from Wajaom Woodlands by the entrance at E-12. The ??? is at L-9, by the tunnel exit. Examining it plays a cutscene."},
     {"title": "Return to Mishhar for your reward", "note": "Aht Urhgan Whitegate, H-8. You get an Imperial Silver Piece.",
      "done": [{"completed": true}],
      "cutscene": "50:576",

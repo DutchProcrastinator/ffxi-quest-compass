@@ -13,7 +13,7 @@
     {"title": "Get the Waterway facility crank", "note": "Storage Container, H-6. Key item.",
      "done": [{"key_item": 2450}],
      "zone": 258, "spot": "storage-container",
-     "head": "Check the Storage Container in Rala Waterways", "text": "Check the Storage Container at H-6 to get the Waterway facility crank key item. If you are already at the Sluice Gate from the last mission, you can run straight there with Sneak; Invisible is not needed. From town, the fastest way is via the Big Bridge Waypoint in Western Adoulin (K-8)."},
+     "head": "Check the Storage Container in Rala Waterways", "text": "Check the Storage Container at H-6 to get the Waterway facility crank key item. If you are already at the Sluice Gate from the last mission, you can run straight there with Sneak; Invisible is not needed."},
     {"title": "Return to the Sluice Gate", "note": "Sluice Gate, C-6. Cutscene.",
      "done": [{"event": "258:359"}],
      "zone": 258, "spot": "sluice-gate",

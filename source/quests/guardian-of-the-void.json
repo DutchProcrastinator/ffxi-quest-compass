@@ -23,7 +23,7 @@
      "done": [{"key_item": 2048}],
      "zone": 90, "spot": "veridical-conflux",
      "head": "Touch the Veridical Conflux",
-     "text": "It is near the gate crystal at J-9. A cutscene starts. The Survival Guide and the Recall-Pashh spell are both close. If nothing happens, check that you hold Kupofried's medallion."},
+     "text": "It is near the gate crystal at J-9. A cutscene starts. If nothing happens, check that you hold Kupofried's medallion."},
     {"title": "Talk to the Voidwatch Officer", "note": "Bastok Markets [S], G-5. You get the Voidwatch alarum.",
      "done": [{"completed": true}],
      "zone": 87, "spot": "voidwatch-officer",

@@ -29,7 +29,7 @@
      "done": [],
      "zone": 212, "spot": "annals-qm",
      "head": "Examine the ??? and defeat the Baronial Bat",
-     "text": "Bring Silent Oil and Prism Powder. Inside, go to G-9 and take the western tunnel. At the fork go east. At I-8, leave the big room by its east tunnel. The ??? is at I-9 on map 2. Examining it with the map in your key items calls the Baronial Bat. It is weak to wind and light. The level 128 Unity warp drops you inside the tunnel to it."},
+     "text": "Bring Silent Oil and Prism Powder. Inside, go to G-9 and take the western tunnel. At the fork go east. At I-8, leave the big room by its east tunnel. The ??? is at I-9 on map 2. Examining it with the map in your key items calls the Baronial Bat. It is weak to wind and light."},
     {"title": "Examine the ??? again", "note": "Gustav Tunnel, I-9 on map 2. You get the Annals of Truth.",
      "done": [{"key_item": 345}],
      "zone": 212, "spot": "annals-qm",

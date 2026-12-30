@@ -114,6 +114,7 @@ In `places.json`, under the zone's number: `"short-name": {"world": [x, north, h
 
 ## Texts
 - Simple English, short sentences, spoken to the player ("Talk to..."). Own words: never copy sentences from the wiki.
+- Don't write how to get to a step: no "go to G-7", no warps, Home Points, Survival Guides or "the fastest way". The route does that. Write only what a route can't know: an entrance that matters for the cutscene, that teleporting in won't trigger it, and the way through doors, maps and instances.
 - Say what triggers it, what to bring, what you get, what a battle is like (levels, dangers, solo or not), waits for a new game day, what to do after losing, and what to check when nothing happens.
 - Mention a free inventory slot only when the script gives an item, not for key items.
 - If a step needs an item from the Auction House, also say how to get it without.

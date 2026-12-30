@@ -24,7 +24,7 @@
     {"title": "Beat Ildebrann in Ifrit's Cauldron", "note": "Ifrit's Cauldron. Rifts on map 3 at F-9, on map 5 at F-9 and I-6. A Tier I Voidwatch battle.",
      "done": [], "any_order": true,
      "zone": 205,
-     "head": "Beat Ildebrann at a rift in Ifrit's Cauldron", "text": "Find a rift on map 3 at F-9, or on map 5 at F-9 or I-6, and fight the Voidwalker Ildebrann there. It is a Tier I Voidwatch battle. The closest teleport is Unity Warp 125, which takes you to map 5. You can do the three battles in any order."},
+     "head": "Beat Ildebrann at a rift in Ifrit's Cauldron", "text": "Find a rift on map 3 at F-9, or on map 5 at F-9 or I-6, and fight the Voidwalker Ildebrann there. It is a Tier I Voidwatch battle. You can do the three battles in any order."},
     {"title": "Return to Hildegard", "note": "Kazham, F-9.",
      "done": [{"completed": true}],
      "zone": 250, "spot": "hildegard",

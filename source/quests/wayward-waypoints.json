@@ -23,7 +23,7 @@
     {"title": "Return to Sharuru", "note": "Eastern Adoulin, F-8.",
      "done": [],
      "zone": 257, "spot": "sharuru",
-     "head": "Return to Sharuru", "text": "Report back to Sharuru in Eastern Adoulin at F-8. You can use the Lower Jeuno waypoint to travel straight to her."},
+     "head": "Return to Sharuru", "text": "Report back to Sharuru in Eastern Adoulin at F-8."},
     {"title": "Talk to Shipilolo", "note": "Western Adoulin, J-9. You get the Waypoint recalibration kit.",
      "done": [{"key_item": 2380}],
      "zone": 256, "spot": "shipilolo",

@@ -13,6 +13,6 @@
     {"title": "Examine a Cavernous Maw", "note": "Batallia Downs, Rolanberry Fields or Sauromugue Champaign (present or [S]). Cutscene and teleport.",
      "done": [{"completed": true}],
      "places": [[105, "maw"], [110, "maw"], [120, "maw"], [84, "maw"], [91, "maw"], [98, "maw"]],
-     "head": "Examine a Cavernous Maw", "text": "Examine the Cavernous Maw in Batallia Downs, Rolanberry Fields or Sauromugue Champaign, in the present or in [S]. A Survival Guide to any of the three present-day zones puts you right next to its maw. The cutscene completes the mission and sends you through the maw."}
+     "head": "Examine a Cavernous Maw", "text": "Examine the Cavernous Maw in Batallia Downs, Rolanberry Fields or Sauromugue Champaign, in the present or in [S]. The cutscene completes the mission and sends you through the maw."}
   ]
 }

@@ -24,7 +24,7 @@
         }
       ],
       "head": "Get the Earth fragment",
-      "text": "Take the level 125 Unity warp, or go from J-9 through the Quicksand Caves. Head to the Cermet Headstone near H-8 and examine it. No fight. The seven headstones can be done in any order; you got the Dark fragment with the last mission. Check that you really received each fragment: standing too far away looks almost the same.",
+      "text": "Head to the Cermet Headstone near H-8 and examine it. No fight. The seven headstones can be done in any order; you got the Dark fragment with the last mission. Check that you really received each fragment: standing too far away looks almost the same.",
       "zone": 125,
       "spot": "cermet-headstone",
       "any_order": true
@@ -38,7 +38,7 @@
         }
       ],
       "head": "Get the Water fragment",
-      "text": "Go through Ordelle's Caves, from F-7 on the plateau or by Survival Guide, and come out in the valley with the headstone at G-11. No fight.",
+      "text": "Go through Ordelle's Caves, from F-7 on the plateau, and come out in the valley with the headstone at G-11. No fight.",
       "zone": 102,
       "spot": "cermet-headstone",
       "any_order": true
@@ -93,7 +93,7 @@
         }
       ],
       "head": "Get the Wind fragment",
-      "text": "Home Point and the level 128 Unity warp are close. Go through the hidden tunnels at F-7 and G-5 to the headstone at H-5. Defeat Axesarion the Wanderer and examine it again. With a Rain Lily you can get a Flagellant's Rope afterwards.",
+      "text": "Go through the hidden tunnels at F-7 and G-5 to the headstone at H-5. Defeat Axesarion the Wanderer and examine it again. With a Rain Lily you can get a Flagellant's Rope afterwards.",
       "zone": 113,
       "spot": "cermet-headstone",
       "any_order": true

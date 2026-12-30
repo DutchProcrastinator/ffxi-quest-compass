@@ -14,7 +14,7 @@
      "done": [{"active": true}, {"event": "61:7"}],
      "cutscene": "61:7",
      "zone": 61, "spot": "zurtermor",
-     "head": "Examine Zurtermor on the manhole cover", "text": "Zurtermor is an unnamed target on a manhole cover at L-7. Examine it to start the quest. You need Aht Urhgan fame and access to Mount Zhayolm. A Voidwatch Warp to Mount Zhayolm lands close by. Later you need a Pickaxe and a Mythril Pick: you can already get them while you walk here."},
+     "head": "Examine Zurtermor on the manhole cover", "text": "Zurtermor is an unnamed target on a manhole cover at L-7. Examine it to start the quest. You need Aht Urhgan fame and access to Mount Zhayolm. Later you need a Pickaxe and a Mythril Pick: you can already get them while you walk here."},
     {"title": "Get a Pickaxe", "note": "Sold by NPCs in most towns, about 184 to 200 gil. Or craft it with Smithing.",
      "done": [{"item": 605}, {"event": "61:8"}],
      "head": "Get a Pickaxe", "text": "Buy one from an NPC shop: Blingbrix in Bastok Markets [S] (I-7), Boytz in Bastok Mines (H-7) or Numa in Port Bastok (E-7). It can also be crafted with Smithing, or come from a Goblin Box. Keep it in your main inventory, because you can't trade from a satchel or a sack."},

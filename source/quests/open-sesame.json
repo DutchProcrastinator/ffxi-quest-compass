@@ -23,7 +23,7 @@
     {"title": "Get a Tremorstone", "note": "Cloister of Tremors, entered from Quicksand Caves, C-8",
      "done": [{"item": 2796}, {"event": "114:22"}],
      "zone": 208, "spot": "cloister-of-tremors",
-     "head": "Get a Tremorstone in the Cloister of Tremors", "text": "The Cloister of Tremors is in the west of Quicksand Caves. Unity Warp 125 or Home Point #2 (Kuzotz to Quicksand Caves) puts you close to the entrance. The Tremorstone is the prize inside."},
+     "head": "Get a Tremorstone in the Cloister of Tremors", "text": "The Cloister of Tremors is in the west of Quicksand Caves. The Tremorstone is the prize inside."},
     {"title": "Get a Meteorite, Soil Gem or 12 Soil Geodes", "note": "One of the three is enough",
      "done": [{"item": 582}, {"item": 3319}, {"event": "114:22"}],
      "head": "Get a Meteorite, a Soil Gem or 12 Soil Geodes", "text": "Crawlers drop a Meteorite on Starfall Hillock in West Sarutabaruta. You can also get one from Colonization Reives, or by digging in a Mog Garden at Mineral Vein rank 3. A Soil Gem is made by a goldsmith. Or collect 12 Soil Geodes."},

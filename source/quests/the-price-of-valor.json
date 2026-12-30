@@ -36,11 +36,11 @@
     {"title": "Examine the Felled Trees", "note": "Jugner Forest [S], G-7. Cutscene, starts the quest.",
      "done": [{"active": true}, {"event": "82:211"}],
      "zone": 82, "spot": "felled-trees",
-     "head": "Examine the Felled Trees", "text": "Go to western G-7 in Jugner Forest [S]. Recall-Jugner or the Campaign warp is fastest; otherwise run north and northwest from the Survival Guide. Examine the Felled Trees for a cutscene that puts the quest in your log."},
+     "head": "Examine the Felled Trees", "text": "Examine the Felled Trees for a cutscene that puts the quest in your log."},
     {"title": "Examine the first Toppled Cresset", "note": "Vunkerl Inlet [S], I-8. Cutscene.",
      "done": [{"event": "83:202"}],
      "zone": 83, "spot": "toppled-cresset-1",
-     "head": "Examine the Toppled Cresset at I-8", "text": "In Vunkerl Inlet [S], a Campaign warp lands you nearer than the Survival Guide does. Examine the Toppled Cresset at I-8 first for a short cutscene pointing you west."},
+     "head": "Examine the Toppled Cresset at I-8", "text": "Examine the Toppled Cresset at I-8 first for a short cutscene pointing you west."},
     {"title": "Examine the second Toppled Cresset", "note": "Vunkerl Inlet [S], F-9. Cutscene.",
      "done": [{"event": "83:203"}],
      "zone": 83, "spot": "toppled-cresset-2",
@@ -57,6 +57,6 @@
      "done": [{"completed": true}],
      "cutscene": "90:105",
      "zone": 90, "spot": "shimmering-pondweed",
-     "head": "Examine the Shimmering Pondweed", "text": "Go to the northwest corner of G-6 in Pashhow Marshlands [S]. The Campaign warp is fastest, or use the Survival Guide in Rolanberry Fields [S] and enter from the north. Have a free inventory slot for the Peiste Skin, then examine the Shimmering Pondweed to finish."}
+     "head": "Examine the Shimmering Pondweed", "text": "Go to the northwest corner of G-6 in Pashhow Marshlands [S]. Enter from the north. Have a free inventory slot for the Peiste Skin, then examine the Shimmering Pondweed to finish."}
   ]
 }

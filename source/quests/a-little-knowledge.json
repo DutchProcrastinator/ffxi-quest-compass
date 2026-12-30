@@ -14,7 +14,7 @@
      "done": [{"active": true}],
      "cutscene": "175:10",
      "zone": 175, "spot": "erlene",
-     "head": "Talk to Erlene to start the quest", "text": "You need a job at level 30 or higher. Erlene is in the room where the tunnel forks north and south. You can enter from Batallia Downs [S] at J-10, or use a survival guide. She asks for twelve sheets of vellum."},
+     "head": "Talk to Erlene to start the quest", "text": "You need a job at level 30 or higher. Erlene is in the room where the tunnel forks north and south. She asks for twelve sheets of vellum."},
     {"title": "Get 12 Sheets of Vellum", "note": "Crawlers' Nest [S], K-8 (first map), or the Auction House",
      "done": [{"item": 2550}, {"event": "175:12"}],
      "zone": 171, "spot": "tucker",

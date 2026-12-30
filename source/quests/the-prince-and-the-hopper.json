@@ -22,7 +22,7 @@
      "done": [{"event": "65:222"}],
      "cutscene": ["65:222", "51:20"],
      "zone": 65, "spot": "toads-footprint-east",
-     "head": "Examine the Toad's Footprint at J-7", "text": "Enter Mamook through the cave at D-12 in Wajaom Woodlands, or use the Mamook Survival Guide. Examine the Toad's Footprint at J-7. The cutscene takes you to Wajaom Woodlands and back to Mamook by itself."},
+     "head": "Examine the Toad's Footprint at J-7", "text": "Enter Mamook through the cave at D-12 in Wajaom Woodlands. Examine the Toad's Footprint at J-7. The cutscene takes you to Wajaom Woodlands and back to Mamook by itself."},
     {"title": "Examine the second Toad's Footprint", "note": "Mamook, in the hallway in the south of G-7/H-7. Cutscene.",
      "done": [{"event": "65:223"}],
      "zone": 65, "spot": "toads-footprint-west",

@@ -45,7 +45,7 @@
       "zone": 124,
       "spot": "qm-bloodlet-spring",
       "head": "Examine the ??? to call the Sahagin",
-      "text": "Be ready to fight before you examine it. Three Sahagin NMs appear. A Survival Guide teleport from Elshimo Uplands to Yhoator Jungle is the quickest way; there is one east of Home Point #1 in Norg. Unity Warp puts you at J-7."
+      "text": "Be ready to fight before you examine it. Three Sahagin NMs appear."
     },
     {
       "title": "Defeat one of the Sahagin",
@@ -107,7 +107,7 @@
       ],
       "zone": 174,
       "head": "Get a Kuftal Coffer Key",
-      "text": "Scavenger Crabs in Kuftal Tunnel (level 60 to 62) drop it. Without that, the Curio Vendor Moogle in Port San d'Oria, Port Bastok or Port Windurst sells one for 5,000 gil, but you need the key item \"Rhapsody in Umber\". The fastest ways are a Survival Guide teleport from Vollbow, or Unity Warp, to Kuftal Tunnel. You need a free inventory slot."
+      "text": "Scavenger Crabs in Kuftal Tunnel (level 60 to 62) drop it. Without that, the Curio Vendor Moogle in Port San d'Oria, Port Bastok or Port Windurst sells one for 5,000 gil, but you need the key item \"Rhapsody in Umber\". You need a free inventory slot."
     },
     {
       "title": "Open the Treasure Coffer",

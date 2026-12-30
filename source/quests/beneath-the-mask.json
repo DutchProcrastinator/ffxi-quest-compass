@@ -22,7 +22,7 @@
     {"title": "Enter Beadeaux [S]", "note": "From Pashhow Marshlands [S], L-11. Cutscene on arrival.",
      "done": [{"event": "92:1"}],
      "zone": 90, "spot": "beadeaux",
-     "head": "Enter Beadeaux [S]", "text": "Walk into Beadeaux [S] from Pashhow Marshlands [S] at L-11 for a cutscene. The Survival Guide in Pashhow Marshlands [S] is right next to this entrance."},
+     "head": "Enter Beadeaux [S]", "text": "Walk into Beadeaux [S] from Pashhow Marshlands [S] at L-11 for a cutscene."},
     {"title": "Return to Gentle Tiger", "note": "Bastok Markets [S], H-6.",
      "done": [{"event": "87:346"}],
      "zone": 87, "spot": "tiger",
@@ -30,7 +30,7 @@
     {"title": "Talk to Red Axe", "note": "The Eldieme Necropolis [S], I-8.",
      "done": [{"event": "175:42"}],
      "zone": 175, "spot": "red-axe",
-     "head": "Speak to Red Axe", "text": "Go to The Eldieme Necropolis [S] and talk to Red Axe at I-8. Arriving by Campaign Arbiter puts you very close to him."},
+     "head": "Speak to Red Axe", "text": "Go to The Eldieme Necropolis [S] and talk to Red Axe at I-8."},
     {"title": "Have a Beeswax", "note": "Auction House (Alchemy), or Alchemy craft.",
      "done": [{"item": 913}, {"event": "83:2"}],
      "head": "Get a Beeswax", "text": "You need one Beeswax in your main inventory to trade. Buy it on the Auction House under Alchemy, or craft it with level 5 Alchemy from a Fire Crystal, three Beehive Chips, and Distilled Water."},
@@ -40,7 +40,7 @@
     {"title": "Trade Beeswax and Red Textile Dye to Leadavox", "note": "Vunkerl Inlet [S], J-6. You get the Wax seal.",
      "done": [{"event": "83:2"}, {"key_item": 1170}],
      "zone": 83, "spot": "leadavox",
-     "head": "Trade Beeswax and Red Textile Dye to Leadavox", "text": "Go to Leadavox at J-6 in Vunkerl Inlet [S], behind the Cyclopean Gates. Trade her exactly one Beeswax and one Red Textile Dye to receive the Wax seal key item. Arriving by Campaign Arbiter puts you due south of her, so you can ride north on a mount."},
+     "head": "Trade Beeswax and Red Textile Dye to Leadavox", "text": "Go to Leadavox at J-6 in Vunkerl Inlet [S], behind the Cyclopean Gates. Trade her exactly one Beeswax and one Red Textile Dye to receive the Wax seal key item."},
     {"title": "Return to Red Axe", "note": "The Eldieme Necropolis [S], I-8.",
      "done": [{"event": "175:43"}],
      "zone": 175, "spot": "red-axe",
@@ -53,6 +53,6 @@
      "done": [{"completed": true}],
      "cutscene": "136:7",
      "zone": 136, "spot": "hoarfang",
-     "head": "Examine Hoarfang to finish", "text": "Go to Beaucedine Glacier [S] and examine Hoarfang at F-10 for a cutscene and a Super Reraiser. Arriving by Campaign Arbiter puts you closest. Keep a free inventory slot and do not already carry a Super Reraiser; if you miss it, make room and examine Hoarfang again."}
+     "head": "Examine Hoarfang to finish", "text": "Go to Beaucedine Glacier [S] and examine Hoarfang at F-10 for a cutscene and a Super Reraiser. Keep a free inventory slot and do not already carry a Super Reraiser; if you miss it, make room and examine Hoarfang again."}
   ]
 }

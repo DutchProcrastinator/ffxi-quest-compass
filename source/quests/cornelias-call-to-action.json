@@ -27,7 +27,7 @@
       "note": "North Gustaberg, K-3: walk in for a cutscene.",
       "done": [],
       "head": "Enter Palborough Mines from North Gustaberg",
-      "text": "Walk into Palborough Mines from North Gustaberg (K-3) to trigger a cutscene; teleporting directly into the mines does not start it. The closest warp is the Abyssea - Grauberg Cavernous Maw, or you can use Escape from the Palborough Mines Home Point to land right outside the entrance.",
+      "text": "Walk into Palborough Mines from North Gustaberg (K-3) to trigger a cutscene; teleporting directly into the mines does not start it.",
       "zone": 106,
       "spot": "to-palborough-mines"
     },

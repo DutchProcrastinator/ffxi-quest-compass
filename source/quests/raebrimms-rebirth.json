@@ -36,7 +36,7 @@
       "note": "???, G-11 (Map 7). Cutscene.",
       "done": [],
       "head": "Examine the ??? at G-11 in Quicksand Caves",
-      "text": "Enter Quicksand Caves from Western Altepa Desert at G-5; the fastest way is the Survival Guide to Kuftal Tunnel and exiting into Western Altepa Desert. Pass through the weight trigger door at H-8, which needs a Loadstone key item, a Galka, two Humes, Mithra or Elvaan, or three Tarutaru, then examine the ??? at the statue at G-11 on Map 7 for a cutscene. The next mission needs the Altepa Gate: while here, you can go out at C-8 to Western Altepa Desert and press the sapphire column.",
+      "text": "Enter Quicksand Caves from Western Altepa Desert at G-5. Pass through the weight trigger door at H-8, which needs a Loadstone key item, a Galka, two Humes, Mithra or Elvaan, or three Tarutaru, then examine the ??? at the statue at G-11 on Map 7 for a cutscene. The next mission needs the Altepa Gate: while here, you can go out at C-8 to Western Altepa Desert and press the sapphire column.",
       "zone": 208,
       "spot": "qm-statue"
     },
@@ -45,7 +45,7 @@
       "note": "???, H-8 (Map 6). Battle with six monsters.",
       "done": [],
       "head": "Examine the ??? at H-8 in Quicksand Caves and win the battle",
-      "text": "Enter Quicksand Caves from Western Altepa Desert at D-12, or use the Proto-Waypoint to Quicksand Caves without falling off the ledge. From K-8 on Map 5, take the entrance marked D to H-8 on Map 6 and examine the ??? to fight two Spelunking Sabotenders (MNK), two Sand Lizards, and two Sand Tarantulas (WAR). Call Trusts before you start: the sabotenders can use 1,000 Needles, and the monsters resist Sleep and Petrify.",
+      "text": "Enter Quicksand Caves from Western Altepa Desert at D-12. From K-8 on Map 5, take the entrance marked D to H-8 on Map 6 and examine the ??? to fight two Spelunking Sabotenders (MNK), two Sand Lizards, and two Sand Tarantulas (WAR). Call Trusts before you start: the sabotenders can use 1,000 Needles, and the monsters resist Sleep and Petrify.",
       "zone": 208,
       "spot": "qm-battle"
     },

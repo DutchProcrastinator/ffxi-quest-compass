@@ -1,5 +1,6 @@
 # DECISIONS.md — Architecture Decision Log
 
+- [2026-12-31] Step texts no longer say how to get there (warps, Home Points, Survival Guides, "the fastest way"): the route does that — asked by the owner. Ways in that trigger a cutscene and ways through maps and instances stay.
 - [2026-12-30] "Keep zooming in as you get closer" (off by default, shown only with "Zoom map to your route" on) takes the smallest part from 128 to 64 map pixels, with steps of 32 and half the margin — asked by the owner.
 - [2026-12-30] "Zoom map to your route" (off by default) cuts parts of 128 to 512 map pixels in steps of 64, and keeps one while you are well inside it, so the picture doesn't change at every step; the wheel overrides it until the goal changes. Main map only.
 - [2026-12-30] The wheel zooms a map by cutting the part in view out of its image into a file of its own (`lib/zoom.lua`, `map.crop`), in three steps (whole, 2x, 4x) — Windower can't show part of a picture. The part moves in eighths, so there are not too many files.

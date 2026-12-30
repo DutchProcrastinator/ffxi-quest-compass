@@ -76,7 +76,7 @@
       "title": "Enter Waughroon Shrine",
       "note": "Waughroon Shrine, through the top floor of Palborough Mines. A cutscene plays when you arrive.",
       "head": "Enter Waughroon Shrine",
-      "text": "Walk into Waughroon Shrine from the top floor of Palborough Mines. The cutscene plays as you zone in. Domenic in Lower Jeuno can send you there. A Home Point warp is the fastest way if you have one.",
+      "text": "Walk into Waughroon Shrine from the top floor of Palborough Mines. The cutscene plays as you zone in.",
       "done": [
         {
           "event": "144:2"

@@ -57,7 +57,7 @@
         }
       ],
       "head": "Walk into Jugner Forest [S] from East Ronfaure [S]",
-      "text": "Travel to East Ronfaure [S] and walk into Jugner Forest [S] at K-11 for a cutscene. The Survival Guide to East Ronfaure [S] puts you close by. Entering Jugner Forest [S] from any other zone or by teleporter does not trigger the cutscene.",
+      "text": "Travel to East Ronfaure [S] and walk into Jugner Forest [S] at K-11 for a cutscene. Entering Jugner Forest [S] from any other zone or by teleporter does not trigger the cutscene.",
       "zone": 81,
       "spot": "jugner"
     },

@@ -37,7 +37,7 @@
       "any_order": true,
       "done": [],
       "head": "Copy the West Ronfaure monument",
-      "text": "It is hidden among the ruins in the southwest part of I-10, east-southeast of the Outpost and its Survival Guide. Trade the Selbina clay to the Stone Monument, then trade the clay tablet to Abelard in Selbina and take new clay. Tick this step yourself: the guide can't tell which monument you copied.",
+      "text": "It is hidden among the ruins in the southwest part of I-10. Trade the Selbina clay to the Stone Monument, then trade the clay tablet to Abelard in Selbina and take new clay. Tick this step yourself: the guide can't tell which monument you copied.",
       "zone": 100,
       "spot": "stone-monument"
     },
@@ -77,7 +77,7 @@
       "any_order": true,
       "done": [],
       "head": "Copy the Jugner Forest monument",
-      "text": "It is at H-12, a short walk from the Davoi Survival Guide. Trade the Selbina clay to the Stone Monument, then trade the clay tablet to Abelard in Selbina and take new clay. Tick this step yourself: the guide can't tell which monument you copied.",
+      "text": "It is at H-12. Trade the Selbina clay to the Stone Monument, then trade the clay tablet to Abelard in Selbina and take new clay. Tick this step yourself: the guide can't tell which monument you copied.",
       "zone": 104,
       "spot": "stone-monument"
     },
@@ -147,7 +147,7 @@
       "any_order": true,
       "done": [],
       "head": "Copy the West Sarutabaruta monument",
-      "text": "It is at the southern end of the western ridge at G-9. Walk south along the top of the cliff from the Outpost and its Survival Guide. Trade the Selbina clay to the Stone Monument, then trade the clay tablet to Abelard in Selbina and take new clay. Tick this step yourself: the guide can't tell which monument you copied.",
+      "text": "It is at the southern end of the western ridge at G-9. Walk south along the top of the cliff. Trade the Selbina clay to the Stone Monument, then trade the clay tablet to Abelard in Selbina and take new clay. Tick this step yourself: the guide can't tell which monument you copied.",
       "zone": 115,
       "spot": "stone-monument"
     },
@@ -167,7 +167,7 @@
       "any_order": true,
       "done": [],
       "head": "Copy the Tahrongi Canyon monument",
-      "text": "It is in a cave at E-5, a short way from the Survival Guide. Trade the Selbina clay to the Stone Monument, then trade the clay tablet to Abelard in Selbina and take new clay. Tick this step yourself: the guide can't tell which monument you copied.",
+      "text": "It is in a cave at E-5. Trade the Selbina clay to the Stone Monument, then trade the clay tablet to Abelard in Selbina and take new clay. Tick this step yourself: the guide can't tell which monument you copied.",
       "zone": 117,
       "spot": "stone-monument"
     },
@@ -177,7 +177,7 @@
       "any_order": true,
       "done": [],
       "head": "Copy the Buburimu Peninsula monument",
-      "text": "It is in the far northeast corner at J-5. The Labyrinth of Onzozo Survival Guide is close: walk out from there. Trade the Selbina clay to the Stone Monument, then trade the clay tablet to Abelard in Selbina and take new clay. Tick this step yourself: the guide can't tell which monument you copied.",
+      "text": "It is in the far northeast corner at J-5. Trade the Selbina clay to the Stone Monument, then trade the clay tablet to Abelard in Selbina and take new clay. Tick this step yourself: the guide can't tell which monument you copied.",
       "zone": 118,
       "spot": "stone-monument"
     },

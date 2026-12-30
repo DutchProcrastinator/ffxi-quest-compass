@@ -46,7 +46,7 @@
       "zone": 90,
       "spot": "indescript-markings",
       "head": "Examine the Indescript Markings",
-      "text": "Head for the wall at the northern edge of E-11. Examine the Indescript Markings to get a key item, the unaddressed sealed letter. The Recall-Pashh telepoint and the Survival Guide put you at the south end of the zone, and the walk west from there is short."
+      "text": "Head for the wall at the northern edge of E-11. Examine the Indescript Markings to get a key item, the unaddressed sealed letter."
     },
     {
       "title": "Read the letter and return to Erlene",
@@ -68,7 +68,7 @@
       "zone": 89,
       "spot": "indescript-markings",
       "head": "Examine the shimmering light in the cave",
-      "text": "The cave is on the line between E-10 and F-10, on dry land. If you reach the waterfall, you went too far. Examine the shimmering light on the ground inside. The Campaign Arbiters in a Shadowreign city put you closest; the Survival Guide is a bit farther."
+      "text": "The cave is on the line between E-10 and F-10, on dry land. If you reach the waterfall, you went too far. Examine the shimmering light on the ground inside."
     },
     {
       "title": "Fight Ulbrecht",

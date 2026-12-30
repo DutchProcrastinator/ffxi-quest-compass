@@ -53,7 +53,7 @@
       "note": "Ephramadian Shades in Arrapago Reef or Caedarva Mire drop it.",
       "done": [],
       "head": "Get a Timeworn Talisman",
-      "text": "Ephramadian Shades in Arrapago Reef and Caedarva Mire drop it. It is west of Dvucca Isle Staging Point in Caedarva Mire (about G-10), also close to the Survival Guide. A talisman you got before the quest also works.",
+      "text": "Ephramadian Shades in Arrapago Reef and Caedarva Mire drop it. A talisman you got before the quest also works.",
       "zone": 79
     },
     {
@@ -123,7 +123,7 @@
       "note": "Hazhalm Testing Grounds. A cutscene plays.",
       "done": [],
       "head": "Examine the Entry Gate in Hazhalm Testing Grounds",
-      "text": "This is the same area as Einherjar. The Caedarva Mire Home Point is the quickest way there.",
+      "text": "This is the same area as Einherjar.",
       "zone": 78,
       "spot": "entry-gate"
     },

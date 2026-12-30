@@ -60,7 +60,7 @@
       "zone": 148,
       "spot": "magicite",
       "head": "Examine the Magicite in Qulun Dome",
-      "text": "Go to Beadeaux (from Pashhow Marshlands at L-11, or by Survival Guide) and head to the tunnel at H-7. Follow the left wall to the door to Qulun Dome; if your key items only glow faintly, move closer and try again. Inside Qulun Dome, examine the Magicite at F-9 for the Shard of aurastone."
+      "text": "Go to Beadeaux and head to the tunnel at H-7. Follow the left wall to the door to Qulun Dome; if your key items only glow faintly, move closer and try again. Inside Qulun Dome, examine the Magicite at F-9 for the Shard of aurastone."
     },
     {
       "title": "Get the shard of orastone",
@@ -74,7 +74,7 @@
       "zone": 152,
       "spot": "magicite",
       "head": "Examine the Magicite in Altar Room",
-      "text": "Go to Castle Oztroja (from Meriphataud Mountains at L-8, or by Survival Guide) and pass the lever door at I-8. On the second floor, exit to the courtyard at G-7, go north to I-7, and follow the right wall to the torch door at H-9. Light the torch, go south and right through the brass door to Altar Room, and examine the Magicite at G-8 for the Shard of orastone."
+      "text": "Go to Castle Oztroja and pass the lever door at I-8. On the second floor, exit to the courtyard at G-7, go north to I-7, and follow the right wall to the torch door at H-9. Light the torch, go south and right through the brass door to Altar Room, and examine the Magicite at G-8 for the Shard of orastone."
     },
     {
       "title": "Talk to Velda-Galda",

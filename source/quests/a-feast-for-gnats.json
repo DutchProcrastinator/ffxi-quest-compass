@@ -16,7 +16,7 @@
     {"title": "Talk to Mham Lahrih", "note": "Sauromugue Champaign [S], K-9. Upper floor of the fort.",
      "done": [],
      "zone": 98, "spot": "mham-lahrih",
-     "head": "Talk to Mham Lahrih at the fort", "text": "Go to Sauromugue Champaign [S] and climb to the upper floor of the fort at K-9, right next to the Cavernous Maw and just north of the Survival Guide. Talk to Mham Lahrih for a cutscene. Talking to her again gives optional flavor text."},
+     "head": "Talk to Mham Lahrih at the fort", "text": "Climb to the upper floor of the fort at K-9 in Sauromugue Champaign [S]. Talk to Mham Lahrih for a cutscene. Talking to her again gives optional flavor text."},
     {"title": "Examine the Abandoned Mineshaft", "note": "Sauromugue Champaign [S], K-9. You get the Signal firecracker.",
      "done": [{"key_item": 1050}],
      "zone": 98, "spot": "abandoned-mineshaft",

@@ -13,7 +13,7 @@
     {"title": "Enter Throne Room [S]", "note": "Castle Zvahl Keep [S] G-7 (map 4). Cutscene on arrival.",
      "done": [{"event": "156:8"}],
      "zone": 155, "spot": "throne-room",
-     "head": "Enter Throne Room [S]", "text": "Go through Castle Zvahl Baileys [S] and Castle Zvahl Keep [S] to the Throne Room [S] entrance at G-7, or warp to Castle Zvahl Keep [S] Home Point #1 if you have it. Zone in for a cutscene."},
+     "head": "Enter Throne Room [S]", "text": "Go through Castle Zvahl Baileys [S] and Castle Zvahl Keep [S] to the Throne Room [S] entrance at G-7. Zone in for a cutscene."},
     {"title": "Win the Darkness Descends battle", "note": "Throne Room [S], Throne Room door. Fight Aquila and Haudrale with Lilisette.",
      "done": [{"completed": true}],
      "zone": 155, "spot": "throne-room",
