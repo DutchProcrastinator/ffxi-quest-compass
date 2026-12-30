@@ -234,7 +234,7 @@ local function icon(name)
     click(at[1] + 5, at[2] + 5)
 end
 icon('tour') need('Teleports route')
-icon('upgrades') need('What your character can still get.')
+icon('upgrades') need('Missing') need('Storage')
 icon('guides') press('New Player Leveling Guide')
 assert(opened:find('New_Player_Leveling_Guide', 1, true))
 icon('settings') press("BG Wiki's words")
@@ -997,6 +997,37 @@ frames()
 need('Gnole')
 command('h-7')
 frames()
+
+-- Upgrades: each section says what is left, with the quest to do next.
+do
+    local upgrades = require('lib/upgrades')
+    local res = {jobs = {{en = 'Warrior', ens = 'WAR'}, [7] = {en = 'Paladin', ens = 'PLD'}}, items = {[500] = {en = 'Dhalmel Leather'}},
+                 skills = {[3] = {en = 'Sword', category = 'Combat'}, [49] = {en = 'Cooking', category = 'Synthesis'}},
+                 spells = {[1] = {en = 'Cure', type = 'WhiteMagic', levels = {[7] = 5}}, [900] = {en = 'Shantotto', type = 'Trust'}},
+                 key_items = {[9] = {en = '\226\153\170chocobo companion', category = 'Mounts'}}}
+    local game = {res = res, folder = addon, progress = {quests = {}, events = {}, key_items = {}, items = {[500] = 1}},
+                  player = {main_job_id = 7, main_job_level = 75, jobs = {PLD = 75, WAR = 0}, skills = {sword = 200, cooking = 3}},
+                  spells = {[900] = true}, bags = {inventory = 30, safe = 50, sack = 0, locker = 0}}
+    local by_id = {}
+    for _, found in ipairs(upgrades.sections(game)) do by_id[found.id] = found end
+    local bag = by_id.storage.rows[1]
+    assert(bag.note == '30 of 80 slots' and bag.items[1][2] == true and bag.items[2][2] == false and bag.quest)
+    assert(by_id.storage.rows[4].done == false)                                 -- no Mog Sack
+    assert(by_id.skills.rows[1].name == 'Sword' and by_id.skills.rows[1].note:find('200 of ', 1, true) == 1)
+    assert(by_id['spells-WhiteMagic'].rows[1].note == 'PLD 5')
+    assert(by_id.trusts.rows[1].done and by_id.mounts.rows[1].name == 'Chocobo companion')
+    assert(by_id.crafts.rows[1].note == 'level 3' and not by_id.crafts.counted)
+end
+command('records')
+frames()
+do
+    local at = assert(image('upgrades-mythril.png'), 'sidebar').set_position
+    click(at[1] + 5, at[2] + 5)
+end
+need('Storage')
+press('+ Storage')
+-- The made-up bags are full size, so only the flowers are left to do.
+need('Mog Safe 2')
 
 os.execute('rm -r "' .. root .. '"')
 print('ok')

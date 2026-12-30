@@ -5,6 +5,7 @@ local skin = require('lib/skin')
 local story = require('lib/story')
 local waits = require('lib/waits')
 local search = require('lib/search')
+local upgrades = require('lib/upgrades')
 local clock = require('lib/clock')
 local travel = require('lib/travel')
 local tour = require('lib/tour')
@@ -662,11 +663,69 @@ function pages.log(app)
     return rows, 'Log'
 end
 
-function pages.upgrades()
-    return {
-        {text = 'What your character can still get.', color = 'mute'},
-        {text = 'Not ported yet (questcompass/upgrades.py).', color = 'claim'},
-    }, 'Upgrades'
+local BAG_IDS = {inventory = 0, safe = 1, locker = 4, sack = 6}
+
+-- What upgrades.sections needs of the game, nil when nobody is logged in.
+local function character_now(app)
+    local player = windower.ffxi.get_player()
+    if not player then return end
+    local bags = {}
+    for name, id in pairs(BAG_IDS) do
+        local bag = windower.ffxi.get_bag_info(id)
+        bags[name] = bag and (bag.enabled == false and 0 or bag.max) or 0
+    end
+    if bags.inventory == 0 then bags = nil end      -- while zoning
+    return {res = app.res, folder = windower.addon_path, progress = app.progress, player = player,
+            spells = windower.ffxi.get_spells and windower.ffxi.get_spells(), bags = bags, master = app.memory.master}
+end
+
+local function upgrade_rows(app, rows, found, all)
+    add(rows, {text = found.name, right = found.note, indent = 10, tight = true,
+               color = found.done and 'ok' or found.done == nil and 'mute' or 'ink'})
+    if found.need ~= '' then add(rows, {text = found.need, color = 'mute', size = 9, indent = 20, tight = true}) end
+    for _, item in ipairs(found.items) do
+        add(rows, {text = item[1], right = item[2] and 'carried' or '', color = item[2] and 'ok' or 'mute', size = 9, indent = 20, tight = true})
+    end
+    local buttons = {}
+    if found.quest then buttons[1] = {'Open quest', function() app.open(found.quest) end} end
+    if found.wiki then buttons[#buttons + 1] = {'BG Wiki', function() app.open_url(found.wiki) end} end
+    if buttons[1] then add(rows, {buttons = buttons}) end
+end
+
+function pages.upgrades(app)
+    local view = app.view
+    local game = app.progress and character_now(app)
+    if not game then return {note('Log in to see what your character can still get.')}, 'Upgrades' end
+    local function show_all(value)
+        return function()
+            view.all_upgrades = value
+            app.redraw()
+        end
+    end
+    local rows = {{text = 'Show', buttons = {{'Missing', show_all(false), not view.all_upgrades}, {'All', show_all(true), view.all_upgrades == true}}}}
+    if not next(app.progress.quests) then add(rows, note('The game has not sent your quest log yet: change zones once.')) end
+    for _, found in ipairs(upgrades.sections(game)) do
+        local have, open = 0, 0
+        for _, row in ipairs(found.rows) do
+            if row.done then have = have + 1 elseif row.done == nil then open = open + 1 end
+        end
+        local count = ''
+        if found.counted then
+            count = open == #found.rows and 'not known yet' or ('%d of %d%s'):format(have, #found.rows, open > 0 and ', ' .. open .. ' not known' or '')
+        end
+        fold(app, 'up ' .. found.id, found.name, count, rows, function()
+            if found.note then add(rows, note(found.note)) end
+            local shown = 0
+            for _, row in ipairs(found.rows) do
+                if view.all_upgrades or not found.counted or not row.done then
+                    shown = shown + 1
+                    upgrade_rows(app, rows, row)
+                end
+            end
+            if shown == 0 then add(rows, note('Nothing missing.')) end
+        end)
+    end
+    return rows, 'Upgrades'
 end
 
 local GUIDES = {

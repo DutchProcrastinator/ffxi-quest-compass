@@ -4,12 +4,13 @@ local travel = require('lib/travel')
 
 local character = {}
 local STATUS, MENU, MENU_UPDATE, CHARACTER, DIALOG_CHOICE = 0x063, 0x034, 0x05C, 0x061, 0x05B
+local JOB_INFO = 0x01B
 local ARBITERS = {['80:458'] = true, ['87:458'] = true, ['94:458'] = true}    -- these send their list after a choice
 local ARBITER_TELEPORT = 50
 local SPELLS = {81, 82, 83, 120, 121, 122, 123, 124, 139, 241, 261}           -- teleport, recall, retrace, warp
 local WARDROBES = {8, 10, 11, 12, 13, 14, 15, 16}
 local GAME_EPOCH = 1009810800               -- 2002-01-01 in Japan: item times count from here
-character.incoming = {STATUS, MENU, MENU_UPDATE, CHARACTER}
+character.incoming = {STATUS, MENU, MENU_UPDATE, CHARACTER, JOB_INFO}
 
 local seen = {menus = {}}                   -- what the game sent since you logged in
 local asked                                 -- the arbiter's menu that is about to answer
@@ -45,6 +46,11 @@ function character.read(id, data)
         seen.menus[asked], asked = hex(data:sub(5, 36)), nil
     elseif id == CHARACTER and #data >= 92 then
         seen.unity = data:byte(89) % 32 > 0
+        if #data >= 112 then seen.master = data:byte(102) end      -- the master level of your job
+    elseif id == JOB_INFO and #data >= 131 then
+        local masters = {}
+        for job = 1, 22 do masters[job] = data:byte(109 + job) end     -- one byte each from the first job on
+        seen.masters = table.concat(masters, ',')
     else
         return false
     end
@@ -62,7 +68,7 @@ end
 function character.keep(memory)
     local changed = false
     memory.menus = memory.menus or {}
-    for _, key in ipairs({'teleports', 'unity'}) do
+    for _, key in ipairs({'teleports', 'unity', 'master', 'masters'}) do
         if seen[key] ~= nil and memory[key] ~= seen[key] then memory[key], changed = seen[key], true end
     end
     for key, value in pairs(seen.menus) do

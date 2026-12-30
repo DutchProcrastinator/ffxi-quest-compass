@@ -222,6 +222,8 @@ def main():
     write_travel(db, ways)
     write_links(db, guide)
     write_search(db, guide)
+    write(db / "skills.lua", json.loads((SOURCE / "questcompass" / "skills.json").read_text(encoding="utf8")),
+          "Skill ranks of the jobs and caps by level, from quest-compass (GPL-3.0-or-later).")
     write(db / "ports.lua", {
         "expansions": [{"id": i, "name": name, "short": short} for i, name, short, _ in EXPANSIONS],
     }, "The expansions, from quest-compass (GPL-3.0-or-later).")

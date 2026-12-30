@@ -90,6 +90,8 @@ local function number_at(flags, at)     -- four bytes, the lowest first
     return value
 end
 
+function story.has_bit(logs, log, bit) return has_bit(logs, log, bit) end
+
 -- The nation the game says you belong to (NATIONS), nil while unknown.
 local function nation(logs)
     local flags = logs['65535']
