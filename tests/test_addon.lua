@@ -21,7 +21,7 @@ local palette = ('\10\20\30\128'):rep(256)
 local pixels = ('\5'):rep(16)
 put('ROM/0/3.DAT', 'm_087_00' .. le32(40) .. le32(4) .. le32(4) .. ('\0'):rep(28) .. ('\0'):rep(4) .. palette .. pixels)
 
-local events, prims, said = {}, {}, nil
+local events, prims, texts, said = {}, {}, {}, nil
 _addon = {}
 windower = {
     addon_path = root .. '/addon/', ffxi_path = root .. '/game/', windower_path = root .. '/none/',
@@ -29,15 +29,18 @@ windower = {
     add_to_chat = function(_, text) said = text end,
     dir_exists = function() return false end,
     create_dir = function(path) os.execute('mkdir -p "' .. path .. '"') end,
-    get_windower_settings = function() return {ui_x_res = 1920} end,
+    get_windower_settings = function() return {ui_x_res = 1920, ui_y_res = 1080} end,
     ffxi = {get_info = function() return {zone = 87} end, get_mob_by_target = function() return {x = 100, y = -100} end},
-    prim = setmetatable({}, {__index = function(_, call)
-        return function(name, ...)
-            if call == 'create' then prims[name] = {} elseif call == 'delete' then prims[name] = nil
-            else prims[name][call] = {...} end
-        end
-    end}),
 }
+local function objects(made)
+    return setmetatable({}, {__index = function(_, call)
+        return function(name, ...)
+            if call == 'create' then made[name] = {} elseif call == 'delete' then made[name] = nil
+            else made[name][call] = {...} end
+        end
+    end})
+end
+windower.prim, windower.text = objects(prims), objects(texts)
 dofile((arg[0]:match('^(.*)tests/') or '') .. 'questcompanion/questcompanion.lua')
 
 events.load()
@@ -49,10 +52,71 @@ local image = file:read('*a')
 file:close()
 assert(image:sub(1, 2) == 'BM' and #image == 1078 + 16)
 assert(image:sub(55, 58) == '\10\20\30\0' and image:sub(-16) == pixels)
-assert(box.set_position[1] - map.set_position[1] == 240 and box.set_position[2] - map.set_position[2] == 208)
-assert(dot.set_position[1] == map.set_position[1] + 80 - 4 and dot.set_position[2] == map.set_position[2] + 80 - 4)
+-- The square and the dot, in the place on the map that goes with its size.
+local function check(size)
+    assert(map.set_size[1] == size and map.set_size[2] == size)
+    local x, y = map.set_position[1], map.set_position[2]
+    assert(box.set_position[1] - x == 240 * size / 512 and box.set_position[2] - y == 208 * size / 512)
+    assert(dot.set_position[1] == x + 80 * size / 512 - 4 and dot.set_position[2] == y + 80 * size / 512 - 4)
+end
+check(512)
+
+local title = prims.questcompanion_title
+local function mouse(kind, x, y) return events.mouse(kind, x, y, 0, false) end
+local function click(x, y)
+    assert(mouse(1, x, y) == true)
+    assert(mouse(2, x, y) == true)
+end
+local function button(from_right)       -- 1 close, 2 maximize, 3 minimize
+    click(title.set_position[1] + title.set_size[1] - (from_right - 1) * 22 - 11, title.set_position[2] + 11)
+end
+local function at() return title.set_position[1], title.set_position[2] end
+
+assert(mouse(1, 5, 5) == false and not mouse(2, 5, 5) and not mouse(0, 6, 6))
+
+-- Drag the title bar: the whole window moves.
+local x, y = at()
+mouse(1, x + 30, y + 10)
+assert(mouse(0, x - 470, y + 60) == true)
+mouse(2, x - 470, y + 60)
+assert(title.set_position[1] == x - 500 and title.set_position[2] == y + 50)
+check(512)
+
+-- Drag the corner: the map and what is on it grow, then stop at the smallest and largest size.
+x, y = at()
+mouse(1, x + 510, y + 22 + 510)
+mouse(0, x + 638, y + 22 + 600)
+check(640)
+assert(title.set_size[1] == 640 and title.set_position[1] == x)
+mouse(0, 0, 0)
+check(256)
+mouse(0, 5000, 5000)
+assert(map.set_position[1] + map.set_size[1] <= 1920 and map.set_position[2] + map.set_size[2] <= 1080)
+mouse(2, 5000, 5000)
+
+x, y = at()
+local before = map.set_size[1]
+button(2)
+check(1058)
+assert(title.set_position[1] == 431 and title.set_position[2] == 0)
+button(2)
+check(before)
+assert(title.set_position[1] == x and title.set_position[2] == y)
+
+button(3)
+for _, part in ipairs({map, box, dot, prims.questcompanion_grip}) do assert(part.set_visibility[1] == false) end
+assert(title.set_size[1] == 256)
+button(3)
+assert(map.set_visibility[1] and box.set_visibility[1] and dot.set_visibility[1])
+check(before)
+
+button(1)
+assert(not next(prims) and not next(texts))
+events['addon command']('size', '384')
+map, box, dot = prims.questcompanion_map, prims.questcompanion_box, prims.questcompanion_dot
+check(384)
 events['addon command']('off')
-assert(not prims.questcompanion_map and not prims.questcompanion_box)
+assert(not next(prims) and not next(texts))
 
 os.execute('rm -r "' .. root .. '"')
 print('ok')

@@ -1,13 +1,21 @@
--- Quest Companion: the game's own map in the game, with a square highlighted.
+-- Quest Companion: the game's own map in a window in the game, with a square highlighted.
 -- Read-only towards the game: it sends nothing, and writes only the map images in its own data folder.
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.1'
+_addon.version = '0.2'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local FILE_BASES = {53295, 5312}
 local MAP, BOX, DOT = 'questcompanion_map', 'questcompanion_box', 'questcompanion_dot'
+local TITLE, GRIP, TEXT = 'questcompanion_title', 'questcompanion_grip', 'questcompanion_text'
+local BUTTONS = {       -- from the right
+    {name = 'close', label = 'X'},
+    {name = 'max', label = 'O'},
+    {name = 'min', label = '_'},
+}
 local DOT_SIZE = 8
+local BAR, GRIP_SIZE = 22, 16                       -- title bar height (and button width), resize corner
+local SMALLEST, MINIMIZED_WIDTH = 256, 256
 
 local folder = windower.addon_path .. 'data/'
 local zones                     -- zone -> {{number, scale, dx, dy, file}, ...}
@@ -15,6 +23,9 @@ local files                     -- file index -> path below the game's folder
 local size, left, top = 512, nil, 40
 local zone, floor, square       -- what is asked for: square is {column, row} from 0
 local shown = false
+local minimized, restore = false, nil       -- restore: {size, left, top} from before maximizing
+local drag                                  -- {what = 'move' or 'size', x, y}: the mouse's offset
+local held = false                          -- a press on the window: its release is not for the game
 local next_dot = 0
 
 local function say(text)
@@ -146,27 +157,121 @@ local function convert(data)
 end
 
 local function hide()
-    for _, name in ipairs({MAP, BOX, DOT}) do windower.prim.delete(name) end
-    shown = false
+    for _, name in ipairs({MAP, BOX, DOT, GRIP, TITLE}) do windower.prim.delete(name) end
+    windower.text.delete(TEXT)
+    for _, button in ipairs(BUTTONS) do windower.text.delete(TEXT .. button.name) end
+    shown, drag = false, nil
 end
 
-local function rectangle(name, x, y, width, height, alpha, red, green, blue)
+local function rectangle(name, alpha, red, green, blue)
     windower.prim.create(name)
     windower.prim.set_color(name, alpha, red, green, blue)
+    windower.prim.set_visibility(name, true)
+end
+
+local function label(name, text)
+    windower.text.create(name)
+    windower.text.set_font(name, 'Arial')
+    windower.text.set_font_size(name, 10)
+    windower.text.set_color(name, 255, 255, 255, 255)
+    windower.text.set_bg_visibility(name, false)
+    windower.text.set_text(name, text)
+    windower.text.set_visibility(name, true)
+end
+
+local function place(name, x, y, width, height)
     windower.prim.set_position(name, x, y)
     windower.prim.set_size(name, width, height)
-    windower.prim.set_visibility(name, true)
+end
+
+local function screen()
+    local settings = windower.get_windower_settings()
+    return settings.ui_x_res, settings.ui_y_res
+end
+
+-- The largest map that fits on the screen below a title bar.
+local function largest()
+    local width, height = screen()
+    return math.max(SMALLEST, math.min(width, height - BAR))
+end
+
+local function window_width()
+    return minimized and MINIMIZED_WIDTH or size
 end
 
 local function place_dot()
     local me = windower.ffxi.get_mob_by_target('me')
     local entry = zones[zone] and zones[zone][floor]
-    if not me or not entry then return end
+    if minimized or not me or not entry then return windower.prim.set_visibility(DOT, false) end
     local x = (me.x * entry[2] - entry[3]) * size / 512
     local y = (-me.y * entry[2] - entry[4]) * size / 512
     local inside = x >= 0 and x <= size and y >= 0 and y <= size
-    windower.prim.set_position(DOT, left + x - DOT_SIZE / 2, top + y - DOT_SIZE / 2)
+    windower.prim.set_position(DOT, left + x - DOT_SIZE / 2, top + BAR + y - DOT_SIZE / 2)
     windower.prim.set_visibility(DOT, inside)
+end
+
+-- Puts every part of the window where its size and position say, keeping it on the screen.
+local function layout()
+    local screen_width, screen_height = screen()
+    size = math.floor(math.max(SMALLEST, math.min(size, largest())))
+    local width = window_width()
+    local height = minimized and BAR or BAR + size
+    left = math.max(0, math.min(left or screen_width - width - 20, screen_width - width))
+    top = math.max(0, math.min(top, screen_height - height))
+
+    place(TITLE, left, top, width, BAR)
+    windower.text.set_location(TEXT, left + 6, top + 3)
+    for index, button in ipairs(BUTTONS) do
+        windower.text.set_location(TEXT .. button.name, left + width - index * BAR + 7, top + 3)
+    end
+    place(MAP, left, top + BAR, size, size)
+    if square then
+        local side = 32 * size / 512
+        place(BOX, left + (16 + 32 * square[1]) * size / 512, top + BAR + (16 + 32 * square[2]) * size / 512, side, side)
+        windower.prim.set_visibility(BOX, not minimized)
+    end
+    place(GRIP, left + size - GRIP_SIZE, top + BAR + size - GRIP_SIZE, GRIP_SIZE, GRIP_SIZE)
+    for _, name in ipairs({MAP, GRIP}) do windower.prim.set_visibility(name, not minimized) end
+    place_dot()
+end
+
+local function press(button)
+    if button == 'close' then return hide()
+    elseif button == 'min' then minimized = not minimized
+    elseif restore and not minimized then
+        size, left, top, restore = restore[1], restore[2], restore[3], nil
+    else
+        if not restore then restore = {size, left, top} end
+        local screen_width, screen_height = screen()
+        minimized, size = false, largest()
+        left, top = math.floor((screen_width - size) / 2), math.floor((screen_height - size - BAR) / 2)
+    end
+    layout()
+end
+
+-- A left press at x, y: true if it was on the window.
+local function grab(x, y)
+    local dx, dy = x - left, y - top
+    if dx < 0 or dy < 0 or dx >= window_width() or dy >= (minimized and BAR or BAR + size) then return false end
+    if dy < BAR then
+        local button = BUTTONS[math.floor((window_width() - dx - 1) / BAR) + 1]
+        if button then press(button.name) else drag = {what = 'move', x = dx, y = dy} end
+    elseif dx >= size - GRIP_SIZE and dy >= BAR + size - GRIP_SIZE then
+        drag = {what = 'size', x = size - dx, y = BAR + size - dy}
+    end
+    return true
+end
+
+local function drag_to(x, y)
+    if drag.what == 'move' then
+        left, top = x - drag.x, y - drag.y
+    else        -- the corner follows the mouse, the top left stays
+        local screen_width, screen_height = screen()
+        local wanted = math.max(x - left + drag.x, y - top - BAR + drag.y)
+        size = math.min(wanted, screen_width - left, screen_height - top - BAR)
+    end
+    restore = nil
+    layout()
 end
 
 local function show()
@@ -188,21 +293,18 @@ local function show()
     file:write(image)
     file:close()
 
-    left = left or windower.get_windower_settings().ui_x_res - size - 20
     windower.prim.create(MAP)
     windower.prim.set_color(MAP, 255, 255, 255, 255)
-    windower.prim.set_position(MAP, left, top)
     windower.prim.set_fit_to_texture(MAP, false)
     windower.prim.set_texture(MAP, path)
-    windower.prim.set_size(MAP, size, size)
     windower.prim.set_visibility(MAP, true)
-    if square then
-        local side = 32 * size / 512
-        local x, y = left + (16 + 32 * square[1]) * size / 512, top + (16 + 32 * square[2]) * size / 512
-        rectangle(BOX, x, y, side, side, 90, 255, 40, 40)
-    end
-    rectangle(DOT, left, top, DOT_SIZE, DOT_SIZE, 255, 40, 120, 255)
-    place_dot()
+    if square then rectangle(BOX, 90, 255, 40, 40) end
+    rectangle(DOT, 255, 40, 120, 255)
+    rectangle(GRIP, 180, 220, 220, 220)
+    rectangle(TITLE, 230, 20, 30, 60)
+    label(TEXT, ('Quest Companion  %d/%d'):format(floor, #maps))
+    for _, button in ipairs(BUTTONS) do label(TEXT .. button.name, button.label) end
+    layout()
     shown = true
     say(('map %d of %d, %.0f ms.'):format(floor, #maps, (os.clock() - started) * 1000))
 end
@@ -210,7 +312,7 @@ end
 windower.register_event('load', function()
     if not windower.dir_exists(folder) then windower.create_dir(folder) end
     floor = 1
-    say('//qcm H-7 marks a square, //qcm next shows the zone\'s next map, //qcm size 768, //qcm pos 100 100, //qcm off.')
+    say('//qcm H-7 marks a square, //qcm next shows the zone\'s next map, //qcm off. Drag the title bar or the corner.')
 end)
 
 windower.register_event('addon command', function(command, a, b)
@@ -219,10 +321,11 @@ windower.register_event('addon command', function(command, a, b)
     if command == 'off' then return hide()
     elseif column and tonumber(row) >= 1 and tonumber(row) <= 15 then square = {column:byte() - 97, tonumber(row) - 1}
     elseif command == 'next' then floor = floor + 1
-    elseif command == 'size' and tonumber(a) then size, left = tonumber(a), nil
-    elseif command == 'pos' and tonumber(a) and tonumber(b) then left, top = tonumber(a), tonumber(b)
+    elseif command == 'size' and tonumber(a) then size, restore = tonumber(a), nil
+    elseif command == 'pos' and tonumber(a) and tonumber(b) then left, top, restore = tonumber(a), tonumber(b), nil
     elseif command ~= '' then return say('unknown command.')
     end
+    minimized = false
     show()
 end)
 
@@ -230,6 +333,22 @@ windower.register_event('prerender', function()
     if shown and os.clock() >= next_dot then
         next_dot = os.clock() + 0.1
         place_dot()
+    end
+end)
+
+-- Mouse: 0 moved, 1 left pressed, 2 left released. Returning true keeps it from the game.
+windower.register_event('mouse', function(kind, x, y, _, blocked)
+    if kind == 2 and held then
+        held, drag = false, nil
+        return true
+    end
+    if blocked or not shown then return end
+    if kind == 0 and drag then
+        drag_to(x, y)
+        return true
+    elseif kind == 1 then
+        held = grab(x, y)
+        return held
     end
 end)
 

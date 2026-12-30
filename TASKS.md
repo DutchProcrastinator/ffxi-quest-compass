@@ -12,10 +12,11 @@ Port as much of Quest Compass as possible into the add-on.
 ## Later
 - Routes and markers on the map (dotted, as far as known: no line drawing).
 - Choosing quests, search, upgrades, settings: menus built by hand.
-- Remember size and position; drag to move.
+- Remember the window's size and position between loads.
 
 ## Active Bugs / Blockers
 - None.
 
 ## Recently Completed
+- [2026-12-30] The map sits in a window: drag to move, resize at the corner, minimize, maximize, close. Run with a stand-in only; not tried in the game.
 - [2026-12-30] Initialized project scaffold and repository, from the map test in `quest-compass`. That test worked in the game; this renamed copy was run with a stand-in only.
