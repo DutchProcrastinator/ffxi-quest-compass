@@ -1,45 +1,57 @@
--- Gathering points the game has loaded around you (about 50 yalms), for a step that asks for one. A point seen is
--- kept while you are away, and forgotten once you are close again and it is no longer there.
+-- Gathering points the game has loaded around you (about 50 yalms), for a step that asks for one. Every spot where one
+-- was seen is kept, for all characters: the points move between set spots, so an old one is still worth a look.
+local floors = require('lib/floors')
+local store = require('lib/store')
 
 local scan = {}
 
-local CLOSE = 30        -- within this many yalms a point that is there is surely loaded
-local seen = {}         -- id -> {x, y, live}
+local path              -- the file in the add-on's data folder
+local spots             -- zone -> name -> "x y" -> {x, y, floor}, read when first needed
+local live = {}         -- the spots with a point loaded now: "x y" -> true
 local of, shown         -- what is scanned for, and where; what the marks were last
 
-function scan.forget() seen, of, shown = {}, nil, nil end
+function scan.init(file) path, spots = file, nil end
+
+function scan.forget() live, of, shown = {}, nil, nil end
+
+local function known(zone, name)
+    spots = spots or store.load(path)
+    spots[zone] = spots[zone] or {}
+    spots[zone][name] = spots[zone][name] or {}
+    return spots[zone][name]
+end
 
 -- name: what the points are called. True when the marks changed.
 function scan.look(zone, name)
-    local key = zone .. ' ' .. name
-    if key ~= of then
-        scan.forget()
-        of = key
-    end
-    local there = {}
+    of, live = {zone, name}, {}
+    local here, added = known(zone, name), false
     for _, mob in pairs(windower.ffxi.get_mob_array()) do
-        if mob.name == name and mob.valid_target and (mob.x ~= 0 or mob.y ~= 0) then there[mob.id] = mob end
-    end
-    for id, mob in pairs(there) do seen[id] = {x = mob.x, y = mob.y, live = true} end
-    local me = windower.ffxi.get_mob_by_target('me')
-    for id, point in pairs(seen) do
-        if not there[id] then
-            point.live = false
-            if me and (point.x - me.x) ^ 2 + (point.y - me.y) ^ 2 < CLOSE ^ 2 then seen[id] = nil end
+        if mob.name == name and mob.valid_target and (mob.x ~= 0 or mob.y ~= 0) then
+            local key = ('%.0f %.0f'):format(mob.x, mob.y)
+            live[key] = true
+            if not here[key] then
+                here[key], added = {x = mob.x, y = mob.y, floor = floors.at(zone, mob.x, mob.y, mob.z or 0)}, true
+            end
         end
     end
-    local parts = {}
-    for id, point in pairs(seen) do
-        parts[#parts + 1] = ('%d %d %d %s'):format(id, point.x, point.y, tostring(point.live))
-    end
-    table.sort(parts)
+    if added then store.save(path, spots) end
+    local parts = {zone, name}
+    for key in pairs(here) do parts[#parts + 1] = key .. tostring(live[key]) end
+    table.sort(parts, function(a, b) return tostring(a) < tostring(b) end)
     local now = table.concat(parts, ',')
-    local changed = now ~= (shown or '')
+    local changed = now ~= shown
     shown = now
     return changed
 end
 
--- The points to mark: {x, y, live}.
-function scan.points() return seen end
+-- The spots to mark for what was looked for last: {x, y, floor, live}.
+function scan.points()
+    local out = {}
+    if not of then return out end
+    for key, spot in pairs(known(of[1], of[2])) do
+        out[#out + 1] = {x = spot.x, y = spot.y, floor = spot.floor, live = live[key] == true}
+    end
+    return out
+end
 
 return scan

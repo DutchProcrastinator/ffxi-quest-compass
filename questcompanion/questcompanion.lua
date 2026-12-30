@@ -3,7 +3,7 @@
 -- you click its Superwarp button. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.77'
+_addon.version = '0.79'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -30,6 +30,7 @@ local field = require('lib/field')
 local model = require('lib/model')
 local pace = require('lib/pace')
 local scan = require('lib/scan')
+local floors = require('lib/floors')
 
 local TITLE, CONTROL = 30, 22            -- height of the title bar, width of its buttons
 local SIDE, TABS, FOOT = 46, 30, 44      -- the sidebar (Mythril), the tabs below (Crystal), the icons below (Cartographer)
@@ -657,7 +658,14 @@ end
 -- What the step in view has you scan for, when you are in its zone.
 local function scanning()
     local step = app.quest and step_in_view()
-    if step and step.scan and step.zone == app.zone then return step.scan end
+    return step and step.scan and step.scan[app.zone]
+end
+
+-- The map you are on, for a step that gathers and leads to no one place.
+local function gathering_floor()
+    if not scanning() then return end
+    local me = windower.ffxi.get_mob_by_target('me')
+    return me and floors.mine(app.zone, me.x, me.y, me.z)
 end
 
 -- The gathering points found: bright when loaded now, faint when only remembered.
@@ -671,7 +679,7 @@ local function draw_scan()
         local x, y = map.to_map(live.entry, point.x, point.y)
         local seen
         x, y, seen = zoom.point(live.zoom, x, y, live.map_size)
-        if seen then
+        if seen and (not point.floor or point.floor == live.floor) then
             local alpha = point.live and 255 or 110
             ui.rect(live.map_x + x - 6, live.map_y + y - 6, 12, 12, {20, 24, 29}, alpha)
             ui.rect(live.map_x + x - 5, live.map_y + y - 5, 10, 10, {60, 235, 90}, alpha)
@@ -731,7 +739,7 @@ local function draw_map(x, y, room, size)
     local spot
     if plan then spot = plan.target
     elseif not app.destination() and step and step.zone == zone then spot = route.spot(zone, step.spot) end
-    local floor = view.floor or plan and plan.floor or spot and spot.map or 1
+    local floor = view.floor or plan and plan.floor or spot and spot.map or gathering_floor() or 1
     if not maps[floor] then floor = 1 end
     local entry = maps[floor]
     local path, why = map.image(zone, floor, folder)
@@ -747,7 +755,14 @@ local function draw_map(x, y, room, size)
     end
     square = view.square or square
     local goal = goal_x and {goal_x, goal_y}
-    live.frame_way = function() return frame_way(entry, floor, goal, square) end
+    live.frame_way = function()
+        local moved = frame_way(entry, floor, goal, square)
+        -- With nowhere to go on this map, a zoomed one follows you. Not one of another floor that you picked.
+        if goal or square or #way_on(app.current_plan(), floor) > 0 then return moved end
+        local me = windower.ffxi.get_mob_by_target('me')
+        if not me or view.floor and #maps > 1 and floors.mine(zone, me.x, me.y, me.z) ~= floor then return moved end
+        return zoom.follow(view_of, map.to_map(entry, me.x, me.y)) or moved
+    end
     live.frame_way()
     ui.image(x, y, size, size, zoom.image(view_of, path))
     ui.wheel(x, y, size, size, function(by, at_x, at_y)
@@ -1308,7 +1323,8 @@ windower.register_event('prerender', function()
             dirty = true
         end
         local name = scanning()
-        if name and app.view.page == 'quest' and not minimized and not drag and scan.look(app.zone, name) then
+        if name and app.view.page == 'quest' and not minimized and not drag and (scan.look(app.zone, name)
+                or not app.view.floor and not app.current_plan() and (gathering_floor() or live.floor) ~= live.floor) then
             dirty = true
         end
         local info = windower.ffxi.get_info()
@@ -1420,4 +1436,5 @@ end)
 
 search.init(windower.addon_path)
 pace.init(folder .. 'reading.lua')
+scan.init(folder .. 'points.lua')
 side.init(app, folder, icons)

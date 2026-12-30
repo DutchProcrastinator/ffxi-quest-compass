@@ -38,7 +38,7 @@
       "spot": "eppel-treppel"
     },
     {
-      "title": "Harvest a Hennebloom leaf",
+      "title": "Harvest a Hennebloom leaf", "scan": {"262": "Harvesting Point"},
       "note": "Foret de Hennetiel. Key item: Hennebloom leaf.",
       "done": [
         {

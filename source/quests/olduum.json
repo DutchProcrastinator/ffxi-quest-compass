@@ -54,7 +54,7 @@
       "cutscene": "50:4"
     },
     {
-      "title": "Dig in Aydeewa Subterrane",
+      "title": "Dig in Aydeewa Subterrane", "scan": {"68": "Excavation Site"},
       "note": "Excavation Site, H-9, Aydeewa Subterrane. You get Electrocell, Electropot or Electrolocomotive.",
       "done": [
         {

@@ -511,7 +511,7 @@ def main():
                                  **dict(zip(("zone", "spot"), HUNTS.get(quest["id"], {}).get(i, [[s.get("zone"), s.get("spot")]])[0])),
                                  "battle": BATTLES.get(quest["id"], {}).get(i),
                                  "places": HUNTS.get(quest["id"], {}).get(i) or s.get("places"), "from": {int(z): n for z, n in s.get("from", {}).items()} or None,
-                                 "done": s["done"], "cutscene": s.get("cutscene"), "any_order": s.get("any_order"), "after": s.get("after"), "scan": s.get("scan")} for i, s in enumerate(quest["steps"])]})
+                                 "done": s["done"], "cutscene": s.get("cutscene"), "any_order": s.get("any_order"), "after": s.get("after"), "scan": {int(z): n for z, n in s.get("scan", {}).items()} or None} for i, s in enumerate(quest["steps"])]})
         page = pages.get(quest["id"])
         texts.append(page and {"page": page["page"], "url": wiki.url(page["page"]), "changed": page["changed"] or None,
                                "steps": page["steps"]})

@@ -16,7 +16,7 @@
   "finished": "Next is Curses! A Horrifically Harrowing Hex.",
   "steps": [
     {
-      "title": "Mine for a sturdy metal strip",
+      "title": "Mine for a sturdy metal strip", "scan": {"196": "Mining Point", "143": "Mining Point", "205": "Mining Point"},
       "note": "Gusgen Mines, Palborough Mines, or Ifrit's Cauldron; key item",
       "any_order": true,
       "done": [
@@ -31,7 +31,7 @@
       "text": "Use a Pickaxe at a Mining Point in Gusgen Mines, Palborough Mines, or Ifrit's Cauldron until you get a Sturdy metal strip. The three key items can be gathered in any order. Getting one is random and can take many tries, so bring at least a stack of Pickaxes. If your inventory is full, the node stays put when you fail to receive an item, letting you keep trying in one spot."
     },
     {
-      "title": "Log for a piece of rugged tree bark",
+      "title": "Log for a piece of rugged tree bark", "scan": {"101": "Logging Point", "104": "Logging Point", "140": "Logging Point", "123": "Logging Point"},
       "note": "East Ronfaure, Jugner Forest, Ghelsba Outpost, or Yuhtunga Jungle; key item",
       "any_order": true,
       "done": [
@@ -46,7 +46,7 @@
       "text": "Use a Hatchet at a Logging Point in East Ronfaure, Jugner Forest, Ghelsba Outpost, or Yuhtunga Jungle until you get a Piece of rugged tree bark. Bring at least a stack of Hatchets. Keeping your inventory full lets you repeat attempts on the same node."
     },
     {
-      "title": "Harvest a savory lamb roast",
+      "title": "Harvest a savory lamb roast", "scan": {"145": "Harvesting Point", "115": "Harvesting Point"},
       "note": "Giddeus or West Sarutabaruta; key item",
       "any_order": true,
       "done": [

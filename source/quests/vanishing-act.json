@@ -63,7 +63,7 @@
       ]
     },
     {
-      "title": "Harvest a Rainbow berry",
+      "title": "Harvest a Rainbow berry", "scan": {"51": "Harvesting Point"},
       "note": "Wajaom Woodlands. You get the key item Rainbow berry.",
       "head": "Harvest a Rainbow berry in Wajaom Woodlands",
       "text": "Go to Wajaom Woodlands and trade a Sickle to a Harvesting Point. You get the key item Rainbow berry. A harvest that breaks the Sickle gives nothing, so try again with another one.",

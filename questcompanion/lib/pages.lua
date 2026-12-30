@@ -287,6 +287,9 @@ function pages.quest(app)
         else
             add(rows, note('No text for this step.'))
         end
+        if step.scan then
+            add(rows, note('Run around with the map open. Green squares are gathering points near you, faint ones spots where you saw one before. The circle is how far it sees.'))
+        end
         local length = cutscenes.length(step, quest.stub)
         if length then add(rows, note(length)) end
         for _, bring in ipairs(details.bring) do

@@ -29,7 +29,7 @@
       "text": "Speak to Regine at E-3 in Abyssea - La Theine, near Veridical Conflux #01. Have a free inventory slot: she gives you three Hatchets and asks you to gather three Plateau Chestnuts for her sister."
     },
     {
-      "title": "Log three Plateau Chestnuts",
+      "title": "Log three Plateau Chestnuts", "scan": {"132": "Logging Point"},
       "note": "Abyssea - La Theine, Logging Points",
       "done": [],
       "zone": 132,

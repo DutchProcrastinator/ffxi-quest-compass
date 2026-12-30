@@ -13,7 +13,7 @@
      "done": [{"active": true}],
      "zone": 53, "spot": "totoroon",
      "head": "Trade a sweet to Totoroon", "text": "Talk to Totoroon first, then trade one Date, Pamamas or Kazham Pineapple. Wild Pamamas do not work. The sweet decides the treasure zone. Date or Pamamas: Bhaflau Thickets or Wajaom Woodlands. Kazham Pineapple: Caedarva Mire or Mount Zhayolm."},
-    {"title": "Find the ??? Box", "note": "Bhaflau Thickets, Wajaom Woodlands, Caedarva Mire or Mount Zhayolm, by gathering",
+    {"title": "Find the ??? Box", "scan": {"51": "Harvesting Point", "52": "Harvesting Point", "79": "Logging Point", "61": "Mining Point"}, "note": "Bhaflau Thickets, Wajaom Woodlands, Caedarva Mire or Mount Zhayolm, by gathering",
      "done": [{"item": 2286}],
      "head": "Gather in the treasure zone until you find the ??? Box", "text": "Use a Sickle in Bhaflau Thickets or Wajaom Woodlands, a Hatchet in Caedarva Mire, or a Pickaxe in Mount Zhayolm. Bring several, because tools break. A monster may appear while you gather. You do not have to kill it, but if you do, the box is gone from later tries. You can get only one box. On a first completion you may get only a message that you have a feeling you might find something. Then go back to Totoroon."},
     {"title": "Return to Totoroon", "note": "Nashmau, G-8",

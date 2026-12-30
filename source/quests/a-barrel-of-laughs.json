@@ -78,7 +78,7 @@
       "text": "Go to Door: Svenja's Manor at I-8 in Western Adoulin, near the Couriers' Coalition waypoint, and examine it for a cutscene. If you have already started Flowers for Svenja, enter Celennia Memorial Library for its cutscene first, then examine the door again until you get the cutscene with Musto-Rusto, Svenja, and Othellius."
     },
     {
-      "title": "Harvest a Guffawshroom",
+      "title": "Harvest a Guffawshroom", "scan": {"268": "Harvesting Point"},
       "note": "Sih Gates, any Harvesting Point. You get the Guffawshroom.",
       "done": [
         {

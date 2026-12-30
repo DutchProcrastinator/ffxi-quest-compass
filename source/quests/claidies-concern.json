@@ -39,7 +39,7 @@
       "text": "Walk west from the Central Garden toward Queen Leaute's Memorial Garden at F-7 in Chateau d'Oraguille. A cutscene plays as you approach."
     },
     {
-      "title": "Harvest a Solidago flower",
+      "title": "Harvest a Solidago flower", "scan": {"7": "Harvesting Point"},
       "note": "Attohwa Chasm, H-8. Key item: Solidago flower.",
       "zone": 7,
       "spot": "harvesting-point",

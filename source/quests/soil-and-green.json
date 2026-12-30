@@ -32,7 +32,7 @@
       "spot": "sieglinde"
     },
     {
-      "title": "Check a Logging Point",
+      "title": "Check a Logging Point", "scan": {"216": "Logging Point"},
       "note": "Abyssea - Misareaux. Test the soil.",
       "done": [],
       "head": "Examine a Logging Point in Abyssea - Misareaux",
@@ -40,7 +40,7 @@
       "zone": 216
     },
     {
-      "title": "Return to Sieglinde",
+      "title": "Return to Sieglinde", "scan": {"216": "Logging Point"},
       "note": "Abyssea - Misareaux, K-7. Finishes the quest.",
       "done": [
         {

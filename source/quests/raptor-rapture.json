@@ -37,7 +37,7 @@
       "text": "Go back to Pagnelle near the Mummers' Coalition in Western Adoulin for another cutscene."
     },
     {
-      "title": "Harvest three Rockberries",
+      "title": "Harvest three Rockberries", "scan": {"261": "Harvesting Point"},
       "note": "Ceizak Battlegrounds, Harvesting Points (bring multiple Sickles).",
       "done": [{"key_item": 2203}],
       "head": "Harvest three Rockberries in Ceizak Battlegrounds",

@@ -20,7 +20,7 @@
       "done": [{"active": true}]
     },
     {
-      "title": "Get a Puffball",
+      "title": "Get a Puffball", "scan": {"123": "Harvesting Point"},
       "note": "Auction House, or harvesting.",
       "head": "Get a Puffball",
       "text": "Rycharde needs one Puffball. You can buy it at the Auction House, under Ingredients. You can also get one by harvesting in Yuhtunga Jungle with a Sickle, but it is very rare there.",

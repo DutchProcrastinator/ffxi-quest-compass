@@ -1820,7 +1820,7 @@ do
     story.step_at = function(...)
         local step = {}
         for key, value in pairs(step_at(...) or {}) do step[key] = value end
-        step.zone, step.scan, step.spot, step.places = 87, 'Logging Point', nil, nil
+        step.zone, step.scan, step.spot, step.places = 87, {[87] = 'Logging Point'}, nil, nil
         return step
     end
     ffxi.get_mob_array = function() return {{id = 1, name = 'Logging Point', x = 100, y = -100, valid_target = true}} end
@@ -1840,7 +1840,14 @@ do
     assert(details(own_story.by_id['the-price-of-valor']).bring[1].several)
     own_story.details = function(quest)
         local made = {}
-        for key, value in pairs(details(quest)) do made[key] = value end
+        local made_from = details(quest)
+        for key, value in pairs(made_from) do made[key] = value end
+        made.steps = {}
+        for index, step in ipairs(made_from.steps) do
+            made.steps[index] = {}
+            for key, value in pairs(step) do made.steps[index][key] = value end
+            made.steps[index].scan = {[87] = 'Logging Point'}
+        end
         made.bring = {{item = 500, name = 'Test Item', ['until'] = 99, several = 'It can break on any try.'}}
         return made
     end
@@ -1850,6 +1857,7 @@ do
     frames(50)
     need('Bring several: Test Item')
     need('It can break on any try.')
+    need('Run around with the map')
     assert(marks() == 1, 'no mark for the logging point: ' .. marks())
     assert(ringed > 0, 'no circle for the range')
     command('off')
@@ -1858,29 +1866,53 @@ do
 end
 
 os.execute('rm -r "' .. root .. '"')
--- Gathering points are marked while loaded, kept when you walk off, and dropped once you are back and they are gone.
+-- Every spot where a gathering point was seen is kept, also over a reload; one is bright only while loaded.
 do
     local scan = require('lib/scan')
-    local ffxi, mobs, at = windower.ffxi, {}, {x = 0, y = 0}
-    local array, target = ffxi.get_mob_array, ffxi.get_mob_by_target
-    ffxi.get_mob_array, ffxi.get_mob_by_target = function() return mobs end, function() return at end
-    local point = {id = 1, name = 'Logging Point', x = 40, y = 0, valid_target = true}
+    local ffxi, mobs = windower.ffxi, {}
+    local array, file = ffxi.get_mob_array, os.tmpname()
+    os.remove(file)
+    ffxi.get_mob_array = function() return mobs end
+    scan.init(file)
+    local point = {id = 1, name = 'Logging Point', x = 40, y = 0, z = 0, valid_target = true}
+    local function only(live)
+        local points = scan.points()
+        assert(#points == 1 and points[1].x == 40 and points[1].live == live, #points)
+    end
     mobs = {point, {id = 2, name = 'Logging Point', x = 0, y = 0, valid_target = true},
             {id = 3, name = 'Rabbit', x = 5, y = 5, valid_target = true}}
-    assert(scan.look(81, 'Logging Point') and scan.points()[1].live)
-    assert(not scan.points()[2] and not scan.points()[3])
+    assert(scan.look(81, 'Logging Point'))
+    only(true)
     assert(not scan.look(81, 'Logging Point'))
-    mobs, at = {}, {x = 200, y = 0}
-    assert(scan.look(81, 'Logging Point') and not scan.points()[1].live)
-    at = {x = 35, y = 0}
-    assert(scan.look(81, 'Logging Point') and not scan.points()[1])
-    mobs = {point}
-    scan.look(81, 'Logging Point')
     mobs = {}
+    assert(scan.look(81, 'Logging Point'))
+    only(false)
     scan.look(82, 'Logging Point')
-    assert(not scan.points()[1], 'another zone')
-    ffxi.get_mob_array, ffxi.get_mob_by_target = array, target
+    assert(#scan.points() == 0, 'another zone')
+    scan.forget()
+    scan.init(file)
+    scan.look(81, 'Logging Point')
+    only(false)
+    os.remove(file)
+    ffxi.get_mob_array = array
 end
+-- A zoomed map with nowhere to go follows you, but leaves a part you zoomed to elsewhere.
+do
+    local zoom = require('lib/zoom')
+    local view = zoom.new()
+    zoom.on(view, 'a')
+    assert(not zoom.follow(view, 500, 500), 'the whole map moved')
+    assert(zoom.turn(view, true, 0.5, 0.5))         -- 128..384
+    assert(not zoom.follow(view, 500, 500), 'left the part zoomed to')
+    assert(not zoom.follow(view, 256, 256), 'moved while in the middle')
+    for _, at in ipairs({360, 440, 512, 60, 0}) do      -- also a jump, as with a teleport
+        zoom.follow(view, at, 256)
+        local x, _, seen = zoom.point(view, at, 256, 512)
+        assert(seen, 'off the map at ' .. at)
+        assert(x >= 128 and x <= 384 or view.x == 0 or view.x == 256, 'near the edge at ' .. at)
+    end
+end
+
 -- Your floor stays when no ground is right under you, as at a ledge (H-8 in Garlaige Citadel [S]).
 do
     local floors = require('lib/floors')

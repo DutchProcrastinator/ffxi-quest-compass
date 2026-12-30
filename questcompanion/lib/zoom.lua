@@ -11,7 +11,7 @@ function zoom.new() return {times = 1, x = 0, y = 0} end
 
 -- Before drawing: another map is shown whole.
 function zoom.on(view, key)
-    if view.key ~= key then view.key, view.times, view.x, view.y, view.fit, view.held = key, 1, 0, 0, nil, nil end
+    if view.key ~= key then view.key, view.times, view.x, view.y, view.fit, view.held, view.mine = key, 1, 0, 0, nil, nil, nil end
 end
 
 -- A notch in (closer) or out, at across, down: where the mouse is on the drawn map, from 0 to 1.
@@ -30,6 +30,7 @@ function zoom.turn(view, closer, across, down)
         return math.max(0, math.min(512 - new, math.floor(at / (new / 8) + 0.5) * (new / 8)))
     end
     view.x, view.y, view.times = from(view.x, across), from(view.y, down), times
+    view.mine = nil
     return true
 end
 
@@ -68,6 +69,23 @@ end
 -- No more framing: a framed map is shown whole again.
 function zoom.unframe(view)
     if view.fit then view.times, view.x, view.y, view.fit, view.held = 1, 0, 0, nil, nil end
+end
+
+-- Keeps you, at x, y on the map, in the middle half of a zoomed part. A part the wheel was zoomed to elsewhere stays
+-- until you walk into it. True when what is shown changes.
+function zoom.follow(view, x, y)
+    if view.times == 1 then return false end
+    local part = 512 / view.times
+    view.mine = view.mine or x >= view.x and y >= view.y and x <= view.x + part and y <= view.y + part
+    if not view.mine then return false end
+    local function corner(from, at)
+        if at >= from + part / 4 and at <= from + part * 3 / 4 then return from end
+        return math.max(0, math.min(512 - part, math.floor((at - part / 2) / (part / 8) + 0.5) * (part / 8)))
+    end
+    local new_x, new_y = corner(view.x, x), corner(view.y, y)
+    if new_x == view.x and new_y == view.y then return false end
+    view.x, view.y = new_x, new_y
+    return true
 end
 
 -- Where a place on the map is on the drawn one of size pixels, and whether that is in view.

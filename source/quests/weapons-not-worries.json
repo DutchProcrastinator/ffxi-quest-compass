@@ -14,7 +14,7 @@
      "done": [{"active": true}],
      "zone": 45, "spot": "peshi-yohnts",
      "head": "Talk to Peshi Yohnts", "text": "Peshi Yohnts (A) is at F-9 in the Western Encampment, near Veridical Conflux #03. Talk to Kupipi (A) at H-12 first if you have never spoken to her before. Have a free inventory slot: Peshi Yohnts gives you one Pickaxe and asks for a Hardened Bone. She only gives you one, so bring your own Pickaxes if it breaks or when repeating the quest."},
-    {"title": "Get a Hardened Bone", "note": "Abyssea - Tahrongi, E-5 (Excavation Points), or Auction House",
+    {"title": "Get a Hardened Bone", "scan": {"45": "Excavation Point"}, "note": "Abyssea - Tahrongi, E-5 (Excavation Points), or Auction House",
      "done": [{"item": 2639}],
      "zone": 45, "spot": "excavation-point",
      "head": "Excavate or buy a Hardened Bone", "text": "Trade a Pickaxe to the Excavation Points at E-5, scattered around the dragon skeleton near Veridical Conflux #06, until you find a Hardened Bone. You may get other items instead, and the points take time to respawn, though you can mine more than one bone in a session. You can also buy a Hardened Bone on the Auction House under Bonecraft. Keep it in your main inventory."},

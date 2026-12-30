@@ -43,7 +43,7 @@
       "spot": "rahal"
     },
     {
-      "title": "Mine in Ifrit's Cauldron",
+      "title": "Mine in Ifrit's Cauldron", "scan": {"205": "Mining Point"},
       "note": "Ifrit's Cauldron. Ember-encrusted orichalcum.",
       "done": [
         {
