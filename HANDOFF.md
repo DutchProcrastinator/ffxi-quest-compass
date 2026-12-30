@@ -2,18 +2,17 @@
 Written 2026-12-30. How things work and what was found out: `docs/notes.md` (look up the part you need).
 
 ## Completed
-- Routes turn where two walkable lines cross (`joined` in `questcompass/guide.py`): in Southern San d'Oria [S] the way to the Survival Guide no longer runs south and back. Committed inside `9bb2056` and `b949ec4`, as two sessions shared this folder.
-- Steps show about how long their cutscene's dialog takes to read (`questcompass/cutscenes.py`, `docs/notes.md` "Cutscene length"). Not compared with the game: the owner could time a few, after restarting the app. Only steps with an event number show it; `tools/build_cutscenes.py` added 284 `cutscene` numbers, then 406 (stubs and the other quest logs' scripts). After an `agy` run, run it again. The server checkout needs the folders in `docs/adding-quests.md` (more than before).
-- Warp Ring and Cudgel cooldown under the ways, with what waiting would give: `Travel.cooldown` in `questcompass/travel.py`, `Guide.warp_wait` in `questcompass/guide.py`, `ui/app.js`, `tests/test_guide.py`, and the docs. Older work: "Recently Completed" in `TASKS.md`.
+- 32 Abyssea side quests got real steps (`agy`): `quests/`, `quests/places.json`, `bg-wiki/`, `questcompass/wiki.py`, `tools/build_wiki.py`, and walking lines for zone 119 (`tools/build_roads.py`, `quests/roads.json`, `walks.json`). `tools/build_cutscenes.py` found no new numbers in them.
+- Before that: routes turn where walkable lines cross, the reading time of a step's cutscene (`questcompass/cutscenes.py`, `docs/notes.md` "Cutscene length"), Warp Ring and Cudgel cooldown under the ways. Older work: "Recently Completed" in `TASKS.md`.
 
 ## Current State
 - 177 tests pass. Everything is committed and pushed.
-- Installed copy is at `21241ba` (the 284 new `cutscene` numbers); the owner still has to restart the app. Add-on 0.13 needs `//lua reload questcompass`.
+- Installed copy was last updated to `21241ba`, so it lacks the 32 new quests; the owner still has to restart the app. Add-on 0.13 needs `//lua reload questcompass`.
 - The cooldown line was seen in a browser only, not in the app's window or against a real cooldown.
 - Not checked in the game: 110 Abyssea side quests (`agy`, not read through either; some texts name the square next to the one on the map), the San d'Oria and Windurst nation quests (the two Castle Oztroja [S] Iron Grilles show as H-7, the step text says E-7 and G-9), the travel times for a second teleport.
 - Not seen in the app's own window: the Upgrades and Guides pages, "View map", the sidebar check marks. The new-day notification fix is not seen with a real wait.
 - Windower pull request open: https://github.com/Windower/Lua/pull/2626 (add-on 0.12, see `docs/windower-submission.md`; local branch in `~/Documents/Projects/windower-lua`).
-- `agy` queue (small-scripts container, `/root/quest-compass-agy`): all finished jobs collected. 780 stubs left, 36 of them Abyssea side quests (the run of 2026-12-30 ended at the weekly Gemini limit after 32 of 68). Start a run only after the owner approves; `git pull` in its `repo/` first (it was at `d7d8070`). Abyssea side quests: `systemd-run --unit=qc-agy-abyssea --collect /usr/bin/python3 /root/quest-compass-agy/tools/run_side.py abyssea-side` (log `abyssea-side.log`). Everything else: unit `qc-agy-chain`, `tools/chain.py`.
+- `agy` queue (small-scripts container, `/root/quest-compass-agy`): all finished jobs collected. 780 stubs left, 36 of them Abyssea side quests (the run of 2026-12-30 ended at the weekly Gemini limit after 32 of 68). Start a run only after the owner approves; `git pull` in its `repo/` first. The weekly Gemini limit resets 2026-12-30 19:04 UTC (`agy usage`, `/root/.local/bin`, needs `SSH_CONNECTION` set as in `tools/run_side.py`). Abyssea side quests: `systemd-run --unit=qc-agy-abyssea --collect /usr/bin/python3 /root/quest-compass-agy/tools/run_side.py abyssea-side` (log `abyssea-side.log`). Everything else: unit `qc-agy-chain`, `tools/chain.py`.
 - Abyssea has scripts for only 71 quests, and its zones have no walking lines (not in `NAMES` of `tools/build_roads.py`).
 - Updating the installed copy: `tools/build_release.sh FOLDER`, keep the old one aside (`cp -a`), unpack over it with `unzip` (Python's `zipfile` drops the executable bit), `test -x` the launcher, ask the owner to restart the app.
 - With more than one session at work, use a git worktree per change and rebase on `main`.
