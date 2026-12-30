@@ -1,0 +1,35 @@
+{
+  "name": "A Boy's Dream",
+  "label": "San d'Oria quest",
+  "order": 10057,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 91
+  },
+  "completed": {
+    "log": 144,
+    "bit": 91
+  },
+  "requires": [
+    "sharpening-the-sword"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ailbeche",
+      "note": "Ailbeche, J-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ailbeche",
+      "text": "",
+      "zone": 231,
+      "spot": "ailbeche"
+    }
+  ]
+}

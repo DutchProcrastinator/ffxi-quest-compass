@@ -1,0 +1,56 @@
+{
+  "name": "Desert Rain I (Misareaux)",
+  "label": "Abyssea quest",
+  "order": 5084,
+  "about": "Pack battle provisions from a Repair Trunk and return them to the Resistance Sapper.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 131
+  },
+  "completed": {
+    "log": 232,
+    "bit": 131
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Talk to Resistance Sapper",
+      "note": "Abyssea - Misareaux, I-7; start the quest and get the Magicked flaxen sack",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1628
+        }
+      ],
+      "head": "Talk to Resistance Sapper",
+      "text": "Talk to the Resistance Sapper at (I-7) in Abyssea - Misareaux, near Veridical Conflux #00, to start the quest. You need Abyssea - Misareaux Fame level 1, and only one Ward Warden, Desert Rain, or Crimson Carpet quest can be completed per Vana'diel day across all Abyssea areas. You receive a Magicked flaxen sack and a Target marker appears on your map.",
+      "zone": 216,
+      "spot": "resistance-sapper"
+    },
+    {
+      "title": "Pack provisions at the Repair Trunk",
+      "note": "Abyssea - Misareaux, near Veridical Conflux #04; fill your sack without tearing it",
+      "done": [],
+      "head": "Examine the smaller Repair Trunk at the Target marker",
+      "text": "Go to the Target marker on your map, near Veridical Conflux #04, and examine the smaller Repair Trunk. Pack oil cloths, triangular flasks, and elongated flasks into your sack; packing more increases your Cruor and Resistance Credits, but overpacking tears the sack and fails the quest. Watch the sack's condition messages, then choose Finish cramming when you are ready.",
+      "zone": 216
+    },
+    {
+      "title": "Return to Resistance Sapper",
+      "note": "Abyssea - Misareaux, I-7; finish the quest for Cruor, Resistance Credits, and a chance at a legs seal",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Return to Resistance Sapper",
+      "text": "Return to the Resistance Sapper at (I-7) in Abyssea - Misareaux to finish the quest. You receive Cruor and Resistance Credits based on how much you packed, plus a chance at an Empyrean Armor +1 legs seal regardless of how much you packed. Leave a free inventory slot if you want to receive a seal.",
+      "zone": 216,
+      "spot": "resistance-sapper"
+    }
+  ]
+}

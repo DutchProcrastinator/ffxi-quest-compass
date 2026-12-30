@@ -1,0 +1,12 @@
+{
+ "page": "Promathia Mission 7-4",
+ "taken": "2026-12-28",
+ "changed": "split over the steps, shortened",
+ "steps": [
+  "• After your conversation with Cid, you will be off to fight 3 monsters all across the globe. They can be defeated in any order.\n*If you zone without checking the NM trigger for the cutscene after the fight, then the fight will reset and the NM must be fought again.\nBoggelmann\n• Travel to (E-7) in Misareaux Coast and check the Storage Compartment there to spawn a Bugard named Boggelmann.\n • Unity Warp 122 will take you near it.\n • It has high defense and uses Blood Weapon.\n• Check the Storage Compartment again after it is defeated for a cutscene and obtain the Vessel of light.",
+  "Cryptonberry Executor\n• Head to Carpenters' Landing from the east entrance in Jugner Forest (J-8).\n • Survival Guide to Carpenters' Landing is fastest.\n • Alternatively the Unity Warp (Level 119) will bring you close.\n • The Abyssea - Vunkerl maw is also nearby.\n• Travel to (I-9) in Carpenters' Landing and look for a ??? near the water. Clicking this ??? spawns a Cryptonberry Executor (NIN).\n • Shortly after he pops, 3 Cryptonberry Assassins (THF, SMN, BLM) will appear.\n • They can all use their respective job's 2 hour ability. Avoid Mijin Gakure by killing the Executor first, and very quickly.\n • Astral Flow is the next concern, but it is still significantly weaker then the Executor's Mijin Gakure.\n • Make sure your party's HP remains high until the NIN and SMN are defeated.\n• Check the ??? again once the Tonberries are dead to receive a cutscene.",
+  "Dalham\n• Travel to (F-6) in Bibiki Bay and look for a ??? inside a cave. Clicking this spawns a Kraken-type mob named Dalham.\n • Both the Survival Guide and Unity Warp 119 are similarly close.\n • It doesn't use any 2 hour ability although it may appear that it has been using Hundred Fists by the time the fight is over.\n • The familiar \"Dust Cloud\" 2 hour animation can be seen at several points during the fight, however, they only indicate that Dalham is increasing its multiattack rate (roughly 1x 100-75%HP, 2x 75~50% HP, 3x 50-25% HP, 4x 25-0% HP), not using a 2 hour.\n• Check the ??? after defeating Dalham for a cutscene.",
+  "Finishing Up\n• After all of the monsters have been defeated, return to Cid to obtain Letters from Ulmia and Prishe.",
+  "• Talk to Sueleen in the Sealion's Den (H-6) (near Tavnazian Safehold Home Point #2) for a cutscene."
+ ]
+}

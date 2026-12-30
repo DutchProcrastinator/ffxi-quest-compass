@@ -1,0 +1,35 @@
+{
+  "name": "Lure of the Wildcat",
+  "label": "Jeuno quest",
+  "page": "Lure of the Wildcat (Jeuno)",
+  "order": 13087,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 90
+  },
+  "completed": {
+    "log": 168,
+    "bit": 90
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ajithaam",
+      "note": "Ajithaam, F-5.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "244:10091",
+      "head": "Go to Ajithaam",
+      "text": "",
+      "zone": 244,
+      "spot": "ajithaam"
+    }
+  ]
+}

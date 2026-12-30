@@ -1,0 +1,31 @@
+{
+  "name": "Unexpected Treasure",
+  "label": "San d'Oria quest",
+  "order": 10037,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 70
+  },
+  "completed": {
+    "log": 144,
+    "bit": 70
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

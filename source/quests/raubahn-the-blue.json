@@ -1,0 +1,66 @@
+{
+  "name": "Raubahn the Blue",
+  "label": "Voracious Resurgence 4-4",
+  "page": "The Voracious Resurgence Mission 4-4",
+  "order": 8317,
+  "about": "Investigate a soulflayer and a strange seal in Caedarva Mire.",
+  "checked": false,
+  "mission": 17,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is Ghatsad's Quandary.",
+  "steps": [
+    {
+      "title": "Check the Imperial Whitegate",
+      "note": "Aht Urhgan Whitegate, L-9. Cutscene.",
+      "done": [],
+      "zone": 50,
+      "spot": "imperial-whitegate",
+      "head": "Check the Imperial Whitegate",
+      "text": "Go to the Imperial Whitegate in Aht Urhgan Whitegate at L-9, near Home Point #2, for a cutscene. Progress can be blocked if a mission NPC was captured during Besieged and has not been freed yet."
+    },
+    {
+      "title": "Touch the Savage Scars in Caedarva Mire",
+      "note": "Caedarva Mire, I-6 (Map 4). Cutscene.",
+      "done": [],
+      "zone": 79,
+      "spot": "savage-scars",
+      "head": "Touch the Savage Scars",
+      "text": "On Hediva Isle (Caedarva Mire, map 4), follow the faint path north-east to I-6. Check the Savage Scars next to the Engraved Tablet. The fastest route is the Lv. 135 Shedu Unity Warp, which needs Captain rank or a Remnants Permit. Otherwise, take the Runic Portal to Nyzul Isle Staging Point, walk west-northwest to H-8 for teleporter D on Map 5, take teleporter J on your left on Map 4, then go north into Caedarva Mire. Summon your trusts on the way if you want Protectra V and Shellra V up before the next step."
+    },
+    {
+      "title": "Defeat the Arisen Soulflayer and its slimes",
+      "note": "Caedarva Mire, I-6 (Map 4). Battle.",
+      "done": [],
+      "zone": 79,
+      "spot": "savage-scars",
+      "head": "Fight at the Savage Scars",
+      "text": "Touch the Savage Scars again to fight an Arisen Soulflayer and three Descended Winebibber slimes, with a 15-minute limit. You must defeat the slimes as well as the soulflayer; watch out for Fluid Toss, a strong physical TP move. Uran-Mafran fights alongside you as a Black Mage and stays at range unless he draws hate. Keep him alive by curing him if needed, as the battle is lost if he is KOed; the fight is soloable at iLvl 119 with medium difficulty."
+    },
+    {
+      "title": "Touch the Savage Scars again",
+      "note": "Caedarva Mire, I-6 (Map 4). Cutscene.",
+      "done": [],
+      "zone": 79,
+      "spot": "savage-scars",
+      "head": "Touch the Savage Scars again",
+      "text": "Select the Savage Scars one more time after the battle for a cutscene."
+    },
+    {
+      "title": "Return to the Imperial Whitegate",
+      "note": "Aht Urhgan Whitegate, L-9. Mission ends.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "zone": 50,
+      "spot": "imperial-whitegate",
+      "head": "Return to the Imperial Whitegate",
+      "text": "Go back to the Imperial Whitegate in Aht Urhgan Whitegate at L-9 for the closing cutscene. You receive Mnejing's receiver, which lets you hear Besieged messages outside Aht Urhgan, and the title Bond Renewer. Completing A Stygian Pact unlocks an extra dialogue option about Odin."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Mirror Images",
+  "label": "Jeuno quest",
+  "order": 13080,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 83
+  },
+  "completed": {
+    "log": 168,
+    "bit": 83
+  },
+  "requires": [
+    "blessed-radiance"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Luto Mewrilah",
+      "note": "Luto Mewrilah, G-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Luto Mewrilah",
+      "text": "",
+      "zone": 244,
+      "spot": "luto-mewrilah"
+    }
+  ]
+}

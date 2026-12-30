@@ -1,0 +1,59 @@
+{
+  "name": "It Never Goes Out of Style",
+  "label": "Adoulin quest",
+  "order": 2067,
+  "about": "Veldeth in Marjami Ravine wants Velkk trophies.",
+  "checked": false,
+  "current": {
+    "log": 240,
+    "bit": 31
+  },
+  "completed": {
+    "log": 248,
+    "bit": 31
+  },
+  "requires": [],
+  "finished": "You received 500 Experience Points and 300 Bayld. The quest is repeatable, though repeating it does not raise Adoulin fame.",
+  "steps": [
+    {
+      "title": "Talk to Veldeth",
+      "note": "Marjami Ravine, L-7. Needs Adoulin fame level 5.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 266,
+      "spot": "veldeth",
+      "head": "Talk to Veldeth",
+      "text": "Veldeth stands near the Frontier Station in Marjami Ravine at L-7. You need Seekers of Adoulin fame level 5 to start this quest. Talk to Veldeth to begin."
+    },
+    {
+      "title": "Have two Velkk Necklaces or Velkk Masks",
+      "note": "Auction House, or from Velkks in Foret de Hennetiel or Marjami Ravine.",
+      "done": [
+        {
+          "item": 3928
+        },
+        {
+          "item": 3929
+        }
+      ],
+      "head": "Get two Velkk Necklaces or two Velkk Masks",
+      "text": "You need two of the same item: either two Velkk Necklaces or two Velkk Masks. On the Auction House, both are listed under Beast-made. Without the Auction House, Velkks drop them in Foret de Hennetiel northeast of Frontier Bivouac #3 (level 104 to 107; needs Watercrafting from I'm on a Boat) and in Marjami Ravine down the Scalable Area at K-10 southwest of Frontier Bivouac #1 (level 107 to 109; needs Climbing from Hide and Go Peak)."
+    },
+    {
+      "title": "Trade them to Veldeth",
+      "note": "Marjami Ravine, L-7. Reward: 500 XP and 300 Bayld.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "zone": 266,
+      "spot": "veldeth",
+      "head": "Trade the items to Veldeth",
+      "text": "Return to Veldeth near the Frontier Station in Marjami Ravine at L-7. Trade either two Velkk Necklaces or two Velkk Masks to complete the quest."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "name": "Desert Rain II (Misareaux)",
+  "label": "Abyssea quest",
+  "order": 5085,
+  "about": "Escort a pack chocobo to load battle supplies in Abyssea - Misareaux.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 134
+  },
+  "completed": {
+    "log": 232,
+    "bit": 134
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Talk to Resistance Sapper",
+      "note": "Abyssea - Misareaux I-7; start the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Resistance Sapper",
+      "text": "Talk to Resistance Sapper (Misareaux) at I-7, near Veridical Conflux #00, to begin the quest. You can only complete one Ward Warden, Desert Rain, or Crimson Carpet quest per Vana'diel day across all Abyssea areas. A target marker appears on your map showing where to go.",
+      "zone": 216,
+      "spot": "resistance-sapper"
+    },
+    {
+      "title": "Talk to Chocobo Tamer",
+      "note": "Abyssea - Misareaux I-7; buy Chocobo Blinkers and begin the escort.",
+      "done": [],
+      "head": "Talk to Chocobo Tamer",
+      "text": "Talk to Chocobo Tamer (Misareaux) at I-7, near the Resistance Sapper, to buy supplies and start the escort. Get at least 6 Chocobo Blinkers. Trade them from your inventory to the chocobo during the run so it only sees directly ahead; each lasts about one real minute, and the log tells you when it wears off.",
+      "zone": 216,
+      "spot": "chocobo-tamer"
+    },
+    {
+      "title": "Escort chocobo to Repair Trunk",
+      "note": "Abyssea - Misareaux H-9; load supplies onto the chocobo.",
+      "done": [],
+      "head": "Escort the chocobo to the Repair Trunk",
+      "text": "Guide the chocobo to the large Repair Trunk at H-9 quickly, because its HP drains over time. Keep monsters out of its line of sight; if it says \"Kweh!?\" and runs back toward a safe spot, catch up and interact with it to stop it. When the log says it is close enough, examine the Repair Trunk to gather supplies, examine the chocobo to load them (one supply is enough to finish, and more slows it down), then select Depart.",
+      "zone": 216,
+      "spot": "repair-trunk"
+    },
+    {
+      "title": "Return to Chocobo Tamer",
+      "note": "Abyssea - Misareaux I-7; finish the escort.",
+      "done": [],
+      "head": "Guide the chocobo back to Chocobo Tamer",
+      "text": "Guide the chocobo back to Chocobo Tamer (Misareaux) at I-7 while avoiding monsters. Talk to Chocobo Tamer (Misareaux) to finish the escort.",
+      "zone": 216,
+      "spot": "chocobo-tamer"
+    },
+    {
+      "title": "Report to Resistance Sapper",
+      "note": "Abyssea - Misareaux I-7; finish the quest.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Talk to Resistance Sapper",
+      "text": "Talk to Resistance Sapper (Misareaux) at I-7 to complete the quest. You receive Cruor, Resistance Credits, and possibly an Empyrean Armor +1 legs seal.",
+      "zone": 216,
+      "spot": "resistance-sapper"
+    }
+  ]
+}

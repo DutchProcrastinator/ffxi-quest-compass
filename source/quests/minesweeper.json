@@ -1,0 +1,35 @@
+{
+  "name": "Minesweeper",
+  "label": "Bastok quest",
+  "page": "Minesweeper",
+  "order": 11039,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 39
+  },
+  "completed": {
+    "log": 152,
+    "bit": 39
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Gerbaum",
+      "note": "Gerbaum, F-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "234:109",
+      "head": "Go to Gerbaum",
+      "text": "",
+      "zone": 234,
+      "spot": "gerbaum"
+    }
+  ]
+}

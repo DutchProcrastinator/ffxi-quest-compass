@@ -1,0 +1,35 @@
+{
+  "name": "Hitting the Marquisate",
+  "label": "Windurst quest",
+  "order": 12064,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 71
+  },
+  "completed": {
+    "log": 160,
+    "bit": 71
+  },
+  "requires": [
+    "as-thick-as-thieves"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Nanaa Mihgo",
+      "note": "Nanaa Mihgo, J-3.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Nanaa Mihgo",
+      "text": "",
+      "zone": 241,
+      "spot": "nanaa-mihgo"
+    }
+  ]
+}

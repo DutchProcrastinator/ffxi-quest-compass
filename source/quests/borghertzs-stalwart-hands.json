@@ -1,0 +1,33 @@
+{
+  "name": "Borghertz's Stalwart Hands",
+  "label": "Jeuno quest",
+  "order": 13042,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 50
+  },
+  "completed": {
+    "log": 168,
+    "bit": 50
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Guslam",
+      "note": "Guslam, H-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Guslam",
+      "text": "",
+      "zone": 244,
+      "spot": "guslam"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "The Rescue",
+  "label": "Other areas quest",
+  "order": 14019,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 23
+  },
+  "completed": {
+    "log": 176,
+    "bit": 23
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Thunder Hawk",
+      "note": "Thunder Hawk, F-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "248:81",
+      "head": "Go to Thunder Hawk",
+      "text": "",
+      "zone": 248,
+      "spot": "thunder-hawk"
+    }
+  ]
+}

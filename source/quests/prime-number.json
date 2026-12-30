@@ -1,0 +1,18 @@
+{
+  "name": "Prime Number",
+  "label": "Rhapsodies 2-12",
+  "page": "Rhapsodies of Vanadiel Mission 2-12",
+  "order": 101,
+  "about": "Rhapsodies of Vana'diel mission. Head to the Alzadaal Undersea Ruins.",
+  "checked": false,
+  "mission": 68,
+  "current": {"log": 65535},
+  "requires": ["take-wing"],
+  "finished": "Next is From the Ruins.",
+  "steps": [
+    {"title": "Enter Alzadaal Undersea Ruins", "note": "Any entrance or teleporter. Cutscene on arrival.",
+     "done": [{"completed": true}],
+     "zone": 50, "spot": "runic-portal",
+     "head": "Enter Alzadaal Undersea Ruins", "text": "Zone into Alzadaal Undersea Ruins for a cutscene, which is the whole mission. From the Runic Portal in the Chamber of Passage (L-7) in Aht Urhgan Whitegate, you can warp to the Nyzul Isle Staging Point for 200 Imperial Standing. If you do not have the staging point or Imperial Standing, you can trade a Copper A.M.A.N. Voucher for Imperial Standing, or take an Imperial Army I.D. tag and pick the Nyzul Isle Investigation Assault to port in."}
+  ]
+}

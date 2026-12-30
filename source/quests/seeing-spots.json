@@ -1,0 +1,34 @@
+{
+  "name": "Seeing Spots",
+  "label": "Crystal War quest",
+  "order": 7010,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 10
+  },
+  "completed": {
+    "log": 200,
+    "bit": 10
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Wyatt",
+      "note": "Wyatt, L-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "80:4",
+      "head": "Go to Wyatt",
+      "text": "",
+      "zone": 80,
+      "spot": "wyatt"
+    }
+  ]
+}

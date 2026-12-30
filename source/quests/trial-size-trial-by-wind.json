@@ -1,0 +1,33 @@
+{
+  "name": "Trial-Size Trial by Wind",
+  "label": "Outlands quest",
+  "order": 15050,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 197
+  },
+  "completed": {
+    "log": 184,
+    "bit": 197
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Rahi Fohlatti",
+      "note": "Rahi Fohlatti, G-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Rahi Fohlatti",
+      "text": "",
+      "zone": 247,
+      "spot": "rahi-fohlatti"
+    }
+  ]
+}

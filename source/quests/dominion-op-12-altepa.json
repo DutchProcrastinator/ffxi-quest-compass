@@ -1,0 +1,25 @@
+{
+  "name": "Dominion Op 12 (Altepa)",
+  "label": "Abyssea quest",
+  "order": 5126,
+  "about": "Hunt akrabs in Abyssea - Altepa for the Resistance.",
+  "checked": false,
+  "current": {"log": 224, "bit": 98},
+  "completed": {"log": 232, "bit": 98},
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {"title": "Accept the quest from the Dominion Sergeant", "note": "Abyssea - Altepa, G-8",
+     "done": [{"active": true}],
+     "zone": 218, "spot": "dsgt-volker",
+     "head": "Talk to the Dominion Sergeant", "text": "Talk to the Dominion Sergeant at G-8 in Abyssea - Altepa to accept Dominion Op #12. This quest is repeatable."},
+    {"title": "Defeat 5 Akrabs", "note": "Abyssea - Altepa, around H-6",
+     "done": [],
+     "zone": 218,
+     "head": "Defeat 5 Akrabs", "text": "Defeat 5 Akrabs around H-6 in Abyssea - Altepa. They are level 85 to 100 scorpions that detect by sound, resist Poison, and are weak to Ice and Light."},
+    {"title": "Report to a Dominion Sergeant", "note": "Abyssea - Altepa, G-8, C-11, or G-11",
+     "done": [{"completed": true}],
+     "places": [[218, "dsgt-volker"], [218, "dsgt-nanaa"], [218, "dsgt-excenmille"]],
+     "head": "Report to a Dominion Sergeant", "text": "Report back to any Dominion Sergeant in Abyssea - Altepa to finish the quest. You receive Experience Points, Cruor, and Dominion Notes, with a chance at a random Empyrean Armor +1 Body or Hands seal."}
+  ]
+}

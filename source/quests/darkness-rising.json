@@ -1,0 +1,36 @@
+{
+  "name": "Darkness Rising",
+  "label": "Bastok 5-1",
+  "page": "Bastok Mission 5-1",
+  "order": 9110,
+  "about": "Bastok mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 14,
+  "current": {
+    "log": 65535,
+    "series": "bastok"
+  },
+  "requires": [
+    "magicite-bastok"
+  ],
+  "finished": "Next is Xarcabard, Land of Truths.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "237:722",
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 78
+  }
+}

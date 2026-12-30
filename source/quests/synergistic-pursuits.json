@@ -1,0 +1,33 @@
+{
+  "name": "Synergistic Pursuits",
+  "label": "Bastok quest",
+  "order": 11089,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 89
+  },
+  "completed": {
+    "log": 152,
+    "bit": 89
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Hildolf",
+      "note": "Hildolf, F-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Hildolf",
+      "text": "",
+      "zone": 237,
+      "spot": "hildolf"
+    }
+  ]
+}

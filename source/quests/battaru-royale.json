@@ -1,0 +1,32 @@
+{
+  "name": "Battaru Royale",
+  "label": "Shantotto Ascension 10",
+  "page": "A Shantotto Ascension Mission 10",
+  "order": 8209,
+  "about": "Enter the battlefield at Full Moon Fountain.",
+  "checked": false,
+  "mission": 9,
+  "current": {
+    "log": 65535,
+    "series": "asa"
+  },
+  "requires": [
+    "fountain-of-trouble"
+  ],
+  "finished": "You receive the Chocobo key, which can be used at the Treasure Coffer in Tenshodo Headquarters in Lower Jeuno. Next is Romancing the Clone.",
+  "steps": [
+    {
+      "title": "Win the Battaru Royale battle",
+      "note": "Moon Spiral in Full Moon Fountain. Gives Chocobo key.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "zone": 170,
+      "spot": "moon-spiral",
+      "head": "Examine the Moon Spiral and win the battle",
+      "text": "You need at least one elemental sap key item from Fountain of Trouble to enter. Examine the Moon Spiral in Full Moon Fountain and choose Battaru Royale. You fight eight Tarutaru Fomor clones, one for each element, and Trusts can be used. Each casts elemental and enfeebling spells of its element and summons its avatar at about 50% HP to use Astral Flow before despawning. Winning gives the Chocobo key."
+    }
+  ]
+}

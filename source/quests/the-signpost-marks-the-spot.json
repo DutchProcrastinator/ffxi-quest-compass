@@ -1,0 +1,36 @@
+{
+  "name": "The Signpost Marks the Spot",
+  "label": "Bastok quest",
+  "order": 11022,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 22
+  },
+  "completed": {
+    "log": 152,
+    "bit": 22
+  },
+  "requires": [
+    "mom-the-adventurer"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Nbu Latteh",
+      "note": "Nbu Latteh, J-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "235:235",
+      "head": "Go to Nbu Latteh",
+      "text": "",
+      "zone": 235,
+      "spot": "nbu-latteh"
+    }
+  ]
+}

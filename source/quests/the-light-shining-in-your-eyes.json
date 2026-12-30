@@ -1,0 +1,19 @@
+{
+  "name": "The Light Shining in Your Eyes",
+  "label": "Adoulin 2-1-1",
+  "page": "Seekers of Adoulin Mission 2-1-1",
+  "order": 1009,
+  "about": "Report back to Levil at the Pioneers' Coalition.",
+  "checked": false,
+  "mission": 12,
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["budding-prospects"],
+  "finished": "Next is The Heirloom.",
+  "steps": [
+    {"title": "Talk to Levil", "note": "Western Adoulin, E-8. Cutscene.",
+     "done": [{"completed": true}],
+     "cutscene": "256:9",
+     "zone": 256, "spot": "levil",
+     "head": "Talk to Levil at the Pioneers' Coalition", "text": "Go to the Pioneers' Coalition in Western Adoulin (E-8) and talk to Levil to report your findings. This starts a cutscene and completes the mission."}
+  ]
+}

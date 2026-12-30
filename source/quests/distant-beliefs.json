@@ -1,0 +1,52 @@
+{
+  "name": "Distant Beliefs",
+  "label": "Promathia 2-3",
+  "page": "Promathia Mission 2-3",
+  "order": 6105,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "mission": 228,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "the-lost-city"
+  ],
+  "finished": "Next is An Eternal Melody.",
+  "steps": [
+    {
+      "title": "Defeat the Minotaur",
+      "note": "Phomiuna Aqueducts.",
+      "done": [],
+      "head": "Defeat the Minotaur",
+      "text": "Enter from the Sewer Entrance. The Minotaur is near J-2 on map 2; reach that map through point A on map 1. Turn your back to Mortal Ray, which gives Doom. No cutscene plays. Leave before it returns.",
+      "zone": 27
+    },
+    {
+      "title": "Climb the wooden ladder past the Iron Gate",
+      "note": "Phomiuna Aqueducts.",
+      "done": [
+        {
+          "event": "27:36"
+        }
+      ],
+      "head": "Climb the wooden ladder past the Iron Gate",
+      "text": "The Iron Gate is at G-8 on map 2. A Thief can pick it, or get a Bronze Key from Fomors. Find the Wooden Ladder at E-8 for a cutscene. No cutscene with Nag'molada means the Minotaur did not count. The rest of the way to the second Ornate Gate leads past the lamps that match the day.",
+      "zone": 27
+    },
+    {
+      "title": "Talk to Justinius",
+      "note": "Tavnazian Safehold.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "26:113",
+      "head": "Talk to Justinius",
+      "text": "Leave the aqueducts and talk to Justinius at J-6 on the top floor, near Home Point #3. If the cutscene freezes, set your frame rate back to normal.",
+      "zone": 26
+    }
+  ]
+}

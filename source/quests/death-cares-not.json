@@ -1,0 +1,17 @@
+{
+  "name": "Death Cares Not",
+  "label": "Rhapsodies 3-16",
+  "page": "Rhapsodies of Vanadiel Mission 3-16",
+  "order": 146,
+  "about": "Head deeper into Desuetia - Empyreal Paradox.",
+  "checked": false,
+  "mission": 178,
+  "current": {"log": 65535},
+  "requires": ["what-remains-of-hope"],
+  "finished": "Next is No Time like the Future.",
+  "steps": [
+    {"title": "Examine the Transcendental Radiance", "note": "Desuetia - Empyreal Paradox: cutscene.",
+     "done": [{"completed": true}],
+     "head": "Examine the Transcendental Radiance", "text": "Examine the Transcendental Radiance ahead in Desuetia - Empyreal Paradox for a cutscene that finishes the mission."}
+  ]
+}

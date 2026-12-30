@@ -1,0 +1,34 @@
+{
+  "name": "The Old Monument",
+  "label": "Jeuno quest",
+  "order": 13014,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 11
+  },
+  "completed": {
+    "log": 168,
+    "bit": 11
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Mertaire",
+      "note": "Mertaire, I-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "245:102",
+      "head": "Go to Mertaire",
+      "text": "",
+      "zone": 245,
+      "spot": "mertaire"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "The Kind Cardian",
+  "label": "Jeuno quest",
+  "order": 13011,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 8
+  },
+  "completed": {
+    "log": 168,
+    "bit": 8
+  },
+  "requires": [
+    "the-lost-cardian"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Panta-Putta",
+      "note": "Panta-Putta, G-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Panta-Putta",
+      "text": "",
+      "zone": 244,
+      "spot": "panta-putta"
+    }
+  ]
+}

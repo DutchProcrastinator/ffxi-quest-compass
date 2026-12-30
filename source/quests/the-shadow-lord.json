@@ -1,0 +1,36 @@
+{
+  "name": "The Shadow Lord",
+  "label": "San d'Oria 5-2",
+  "page": "San d'Oria Mission 5-2",
+  "order": 9011,
+  "about": "San d'Oria mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 15,
+  "current": {
+    "log": 65535,
+    "series": "sandoria"
+  },
+  "requires": [
+    "the-ruins-of-feiyin"
+  ],
+  "finished": "Next is Leaute's Last Wishes.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "233:548",
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 15
+  }
+}

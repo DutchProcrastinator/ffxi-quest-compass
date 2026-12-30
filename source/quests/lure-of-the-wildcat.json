@@ -1,0 +1,35 @@
+{
+  "name": "Lure of the Wildcat",
+  "label": "San d'Oria quest",
+  "page": "Lure of the Wildcat (San d'Oria)",
+  "order": 10077,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 113
+  },
+  "completed": {
+    "log": 144,
+    "bit": 113
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Amutiyaal",
+      "note": "Amutiyaal, L-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "230:815",
+      "head": "Go to Amutiyaal",
+      "text": "",
+      "zone": 230,
+      "spot": "amutiyaal"
+    }
+  ]
+}

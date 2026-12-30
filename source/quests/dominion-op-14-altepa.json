@@ -1,0 +1,56 @@
+{
+  "name": "Dominion Op 14 (Altepa)",
+  "label": "Abyssea quest",
+  "order": 5128,
+  "about": "Slay five Barrens Treants in Abyssea - Altepa for the Resistance.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 100
+  },
+  "completed": {
+    "log": 232,
+    "bit": 100
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Accept the quest",
+      "note": "Abyssea - Altepa (C-11), Dominion Sergeant near Conflux #8",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to the Dominion Sergeant near Conflux #8",
+      "text": "Talk to the Dominion Sergeant near Veridical Conflux #08 at (C-11) in Abyssea - Altepa to accept Dominion Op 14. You need fame level 1 in Abyssea - Altepa. This quest is repeatable.",
+      "zone": 218,
+      "spot": "dsgt-nanaa"
+    },
+    {
+      "title": "Defeat 5 Barrens Treants",
+      "note": "Abyssea - Altepa (F-11), Barrens Treants",
+      "done": [],
+      "head": "Defeat 5 Barrens Treants",
+      "text": "Defeat 5 Barrens Treants in Abyssea - Altepa. The quest page places them around (F-11) and their monster page around (E-10) and (F-10). They are level 85 to 100 on the wiki (83 to 84 in LandSandBoat), detect by sound, and are weak to Fire and Dark.",
+      "zone": 218
+    },
+    {
+      "title": "Report to a Dominion Sergeant",
+      "note": "Abyssea - Altepa, any Dominion Sergeant; rewards XP, Cruor, Dominion Notes, and a chance at a seal",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Report back to any Dominion Sergeant",
+      "text": "Report back to any Dominion Sergeant in Abyssea - Altepa at (C-11), (G-8), or (G-11) to complete the quest. You receive Experience Points, Cruor, Dominion Notes, and a chance at a random Empyrean Armor +1 body or hands seal.",
+      "places": [
+        [218, "dsgt-nanaa"],
+        [218, "dsgt-volker"],
+        [218, "dsgt-excenmille"]
+      ]
+    }
+  ]
+}

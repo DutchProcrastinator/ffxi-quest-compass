@@ -1,0 +1,34 @@
+{
+  "name": "Growing Flowers",
+  "label": "San d'Oria quest",
+  "order": 10025,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 58
+  },
+  "completed": {
+    "log": 144,
+    "bit": 58
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Kuu Mohzolhi",
+      "note": "Kuu Mohzolhi, F-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "231:605",
+      "head": "Go to Kuu Mohzolhi",
+      "text": "",
+      "zone": 231,
+      "spot": "kuu-mohzolhi"
+    }
+  ]
+}

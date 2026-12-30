@@ -1,0 +1,25 @@
+{
+  "name": "Unsullied Lands",
+  "label": "Adoulin quest",
+  "order": 2063,
+  "about": "Collect a sample of uncorrupted sand from an Ergon Locus in Foret de Hennetiel.",
+  "checked": false,
+  "current": {"log": 240, "bit": 12},
+  "completed": {"log": 248, "bit": 12},
+  "requires": [],
+  "finished": "You received 2,000 experience points and 200 bayld.",
+  "steps": [
+    {"title": "Talk to Inmot-Pinmot", "note": "Foret de Hennetiel, J-10, Bivouac #2. Starts the quest.",
+     "done": [{"active": true}],
+     "zone": 262, "spot": "inmot-pinmot",
+     "head": "Talk to Inmot-Pinmot at Bivouac #2", "text": "You need the \"Watercrafting\" key item and Adoulin fame level 1 first. Talk to Inmot-Pinmot at Bivouac #2 in Foret de Hennetiel (J-10) to accept the quest. He asks you to collect a sample of sand from a nearby Ergon Locus."},
+    {"title": "Examine the Ergon Locus", "note": "Foret de Hennetiel, J-11. You get a Fistful of pristine sand.",
+     "done": [{"key_item": 2186}],
+     "zone": 262, "spot": "ergon-locus-j11",
+     "head": "Examine the Ergon Locus on the secret beach", "text": "Head west toward the beach with the tree reive, but do not cross the tree. Go south along the coast until you reach the secret beach at J-11. Examine the Ergon Locus there to receive the Fistful of pristine sand key item."},
+    {"title": "Return to Inmot-Pinmot", "note": "Foret de Hennetiel, J-10, Bivouac #2.",
+     "done": [{"completed": true}],
+     "zone": 262, "spot": "inmot-pinmot",
+     "head": "Return to Inmot-Pinmot", "text": "Go back to Inmot-Pinmot at Bivouac #2 (J-10) and talk to him to hand over the sand and finish the quest."}
+  ]
+}

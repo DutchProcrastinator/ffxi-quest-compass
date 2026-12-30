@@ -1,0 +1,33 @@
+{
+  "name": "The Die Is Cast",
+  "label": "Aht Urhgan quest",
+  "order": 4062,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 16
+  },
+  "completed": {
+    "log": 192,
+    "bit": 16
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Aht Urhgan Whitegate",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "50:593",
+      "head": "Go to Aht Urhgan Whitegate",
+      "text": "",
+      "zone": 50
+    }
+  ]
+}

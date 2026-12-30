@@ -1,0 +1,33 @@
+{
+  "name": "Mama Mia",
+  "label": "Outlands quest",
+  "order": 15021,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 131
+  },
+  "completed": {
+    "log": 184,
+    "bit": 131
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Mamaulabion",
+      "note": "Mamaulabion, G-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Mamaulabion",
+      "text": "",
+      "zone": 252,
+      "spot": "mamaulabion"
+    }
+  ]
+}

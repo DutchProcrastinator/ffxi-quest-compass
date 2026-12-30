@@ -1,0 +1,34 @@
+{
+  "name": "Waking the Beast",
+  "label": "Other areas quest",
+  "order": 14028,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 32
+  },
+  "completed": {
+    "log": 176,
+    "bit": 32
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Carbuncle",
+      "note": "Carbuncle, G-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "102:208",
+      "head": "Go to Carbuncle",
+      "text": "",
+      "zone": 102,
+      "spot": "carbuncle"
+    }
+  ]
+}

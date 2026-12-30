@@ -1,0 +1,35 @@
+{
+  "name": "Crying Over Onions",
+  "label": "Windurst quest",
+  "order": 12069,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 76
+  },
+  "completed": {
+    "log": 160,
+    "bit": 76
+  },
+  "requires": [
+    "onion-rings"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Kohlo-Lakolo",
+      "note": "Kohlo-Lakolo, G-5.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Kohlo-Lakolo",
+      "text": "",
+      "zone": 240,
+      "spot": "kohlo-lakolo"
+    }
+  ]
+}

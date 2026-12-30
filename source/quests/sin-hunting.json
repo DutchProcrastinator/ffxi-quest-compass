@@ -1,0 +1,36 @@
+{
+  "name": "Sin Hunting",
+  "label": "Windurst quest",
+  "order": 12065,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 72
+  },
+  "completed": {
+    "log": 160,
+    "bit": 72
+  },
+  "requires": [
+    "the-fanged-one"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Perih Vashai",
+      "note": "Perih Vashai, K-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "241:527",
+      "head": "Go to Perih Vashai",
+      "text": "",
+      "zone": 241,
+      "spot": "perih-vashai"
+    }
+  ]
+}

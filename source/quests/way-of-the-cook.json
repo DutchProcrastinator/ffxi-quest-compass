@@ -1,0 +1,35 @@
+{
+  "name": "Way of the Cook",
+  "label": "Other areas quest",
+  "order": 14001,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 1
+  },
+  "completed": {
+    "log": 176,
+    "bit": 1
+  },
+  "requires": [
+    "rycharde-the-chef"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Rycharde",
+      "note": "Rycharde, H-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Rycharde",
+      "text": "",
+      "zone": 249,
+      "spot": "rycharde"
+    }
+  ]
+}

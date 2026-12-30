@@ -1,0 +1,25 @@
+{
+  "name": "Ward Warden I (Attohwa)",
+  "label": "Abyssea quest",
+  "order": 5070,
+  "about": "Transport repair materials for the pulse martello and clone wards in Abyssea - Attohwa.",
+  "checked": false,
+  "current": {"log": 224, "bit": 124},
+  "completed": {"log": 232, "bit": 124},
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {"title": "Talk to the Resistance Sapper", "note": "Abyssea - Attohwa, F-9. You get the Magicked hempen sack.",
+     "done": [{"active": true}, {"key_item": 1627}],
+     "zone": 215, "spot": "resistance-sapper",
+     "head": "Talk to the Resistance Sapper", "text": "The Resistance Sapper is at F-9 near Veridical Conflux #00. Talk to them to start the quest and receive the Magicked hempen sack, a key item. You can only complete one Ward Warden, Desert Rain, or Crimson Carpet quest per Vana'diel day across all Abyssea areas."},
+    {"title": "Fill the sack at the Repair Trunk", "note": "Abyssea - Attohwa, G-6",
+     "done": [],
+     "zone": 215, "spot": "repair-trunk-2",
+     "head": "Fill your sack at the Repair Trunk", "text": "Warp to Veridical Conflux #06, go west across the bridge past the wrong crates, and hug the right wall through the tunnel. Use Sneak past the skeletons, avoid the true sound NM Gieremund by the hounds, and keep hugging the right wall through a crack to a rock bridge and the nook at G-6. Examine the small Repair Trunk to pack pointy, jagged, or round materials; fuller sacks give more reward, but packing too much tears the sack and fails the quest. Start with pointy materials, switch to round when the message changes, and stop when warned it is near its limit."},
+    {"title": "Return to the Resistance Sapper", "note": "Abyssea - Attohwa, F-9",
+     "done": [{"completed": true}],
+     "zone": 215, "spot": "resistance-sapper",
+     "head": "Return to the Resistance Sapper", "text": "Walk back to Veridical Conflux #06 by hugging the left wall, then return to the Resistance Sapper at F-9. Do not warp, zone, or log out while the sack is filled, or it will disappear and you will have to start over. You receive up to 1,000 Cruor, up to 70 Resistance Credits, and possibly an Empyrean Armor +1 head seal, and the Martello and Clone Wards recover HP."}
+  ]
+}

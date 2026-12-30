@@ -1,0 +1,34 @@
+{
+  "name": "Waking Dreams",
+  "label": "Windurst quest",
+  "order": 12086,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 93
+  },
+  "completed": {
+    "log": 160,
+    "bit": 93
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Kerutoto",
+      "note": "Kerutoto, J-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "238:920",
+      "head": "Go to Kerutoto",
+      "text": "",
+      "zone": 238,
+      "spot": "kerutoto"
+    }
+  ]
+}

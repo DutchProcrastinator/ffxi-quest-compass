@@ -1,0 +1,35 @@
+{
+  "name": "Can Cardians Cry?",
+  "label": "Windurst quest",
+  "order": 12047,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 47
+  },
+  "completed": {
+    "log": 160,
+    "bit": 47
+  },
+  "requires": [
+    "the-all-new-c-3000"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Apururu",
+      "note": "Apururu, H-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Apururu",
+      "text": "",
+      "zone": 241,
+      "spot": "apururu"
+    }
+  ]
+}

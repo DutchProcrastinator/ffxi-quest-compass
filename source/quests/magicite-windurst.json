@@ -1,0 +1,38 @@
+{
+  "name": "Magicite",
+  "label": "Windurst 4-1",
+  "page": "Windurst Mission 4-1",
+  "order": 9209,
+  "about": "Windurst mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 13,
+  "current": {
+    "log": 65535,
+    "series": "windurst"
+  },
+  "requires": [
+    "a-new-journey"
+  ],
+  "finished": "Next is The Final Seal.",
+  "steps": [
+    {
+      "title": "Go to Pakh Jatalfih",
+      "note": "Pakh Jatalfih, I-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "243:37",
+      "head": "Go to Pakh Jatalfih",
+      "text": "",
+      "zone": 243,
+      "spot": "pakh-jatalfih"
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 141
+  }
+}

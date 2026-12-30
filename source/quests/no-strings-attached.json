@@ -1,0 +1,33 @@
+{
+  "name": "No Strings Attached",
+  "label": "Aht Urhgan quest",
+  "order": 4035,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 7
+  },
+  "completed": {
+    "log": 192,
+    "bit": 7
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Shamarhaan",
+      "note": "Shamarhaan, F-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Shamarhaan",
+      "text": "",
+      "zone": 235,
+      "spot": "shamarhaan"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Gourmet",
+  "label": "Bastok quest",
+  "page": "Gourmet",
+  "order": 11012,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 12
+  },
+  "completed": {
+    "log": 152,
+    "bit": 12
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Salimah",
+      "note": "Salimah, L-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Salimah",
+      "text": "",
+      "zone": 235,
+      "spot": "salimah"
+    }
+  ]
+}

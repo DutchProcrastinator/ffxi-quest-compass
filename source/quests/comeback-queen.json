@@ -1,0 +1,35 @@
+{
+  "name": "Comeback Queen",
+  "label": "Jeuno quest",
+  "order": 13095,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 98
+  },
+  "completed": {
+    "log": 168,
+    "bit": 98
+  },
+  "requires": [
+    "the-road-to-divadom"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Laila",
+      "note": "Laila, G-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Laila",
+      "text": "",
+      "zone": 244,
+      "spot": "laila"
+    }
+  ]
+}

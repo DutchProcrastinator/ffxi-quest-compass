@@ -1,0 +1,94 @@
+{
+  "name": "Chains and Bonds",
+  "label": "Promathia 7-1",
+  "page": "Promathia Mission 7-1",
+  "order": 6124,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "mission": 648,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "one-to-be-feared"
+  ],
+  "finished": "Next is Flames in the Darkness.",
+  "steps": [
+    {
+      "title": "Get the Ducal Guard's Ring",
+      "note": "Lufaise Meadows.",
+      "done": [
+        {
+          "event": "24:111"
+        }
+      ],
+      "head": "Get the Ducal Guard's Ring",
+      "text": "Keep one inventory slot free. With no room, check the ??? near the gate later.",
+      "zone": 24
+    },
+    {
+      "title": "Enter Tavnazian Safehold",
+      "note": "Tavnazian Safehold.",
+      "done": [
+        {
+          "event": "26:114"
+        }
+      ],
+      "head": "Enter Tavnazian Safehold",
+      "text": "A cutscene plays. A Tavnazia Home Point works too.",
+      "zone": 26
+    },
+    {
+      "title": "Enter Sealion's Den",
+      "note": "Sealion's Den.",
+      "done": [
+        {
+          "event": "32:14"
+        }
+      ],
+      "head": "Enter Sealion's Den",
+      "text": "A cutscene plays. The last three things can be done in any order.",
+      "zone": 32,
+      "any_order": true
+    },
+    {
+      "title": "Check the Sewer Entrance",
+      "note": "Tavnazian Safehold.",
+      "done": [
+        {
+          "event": "26:116"
+        }
+      ],
+      "head": "Check the Sewer Entrance",
+      "text": "On the bottom floor. A cutscene with Louverance plays.",
+      "zone": 26,
+      "any_order": true
+    },
+    {
+      "title": "Check the north Walnut Door",
+      "note": "Walnut Door, K-7.",
+      "done": [
+        {
+          "event": "26:115"
+        }
+      ],
+      "head": "Check the north Walnut Door",
+      "text": "The door at K-7 on the top floor. A cutscene with Ulmia plays.",
+      "zone": 26,
+      "spot": "walnut-door-3",
+      "any_order": true
+    },
+    {
+      "title": "Finish all three scenes",
+      "note": "Any order; the last one finishes it.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Finish all three scenes",
+      "text": "The mission completes with the last of the three."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "Puppetmaster Blues",
+  "label": "Aht Urhgan quest",
+  "order": 4051,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 29
+  },
+  "completed": {
+    "log": 192,
+    "bit": 29
+  },
+  "requires": [
+    "operation-teatime"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Iruki-Waraki",
+      "note": "Iruki-Waraki, K-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "50:786",
+      "head": "Go to Iruki-Waraki",
+      "text": "",
+      "zone": 50,
+      "spot": "iruki-waraki"
+    }
+  ]
+}

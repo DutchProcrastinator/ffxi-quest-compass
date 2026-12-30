@@ -1,0 +1,35 @@
+{
+  "name": "Embers of His Past",
+  "label": "Aht Urhgan quest",
+  "order": 4024,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 48
+  },
+  "completed": {
+    "log": 192,
+    "bit": 48
+  },
+  "requires": [
+    "soothing-waters"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Aht Urhgan Whitegate",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "50:920",
+      "head": "Go to Aht Urhgan Whitegate",
+      "text": "",
+      "zone": 50
+    }
+  ]
+}

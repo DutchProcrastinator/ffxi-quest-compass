@@ -1,0 +1,19 @@
+{
+  "name": "Salvation",
+  "label": "Adoulin 3-6-4",
+  "page": "Seekers of Adoulin Mission 3-6-4",
+  "order": 1054,
+  "about": "Return to the Crawling Cave in Kamihr Drifts to help Arciela.",
+  "checked": false,
+  "mission": 69,
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["stonewalled"],
+  "finished": "You hand over the Soul siphon. Next is Glimmer of Portent.",
+  "steps": [
+    {"title": "Examine Crawling Cave", "note": "Crawling Cave, F-11. Cutscene and mission end.",
+     "done": [{"completed": true}],
+     "cutscene": "267:33",
+     "zone": 267, "spot": "crawling-cave",
+     "head": "Examine Crawling Cave in Kamihr Drifts", "text": "Go back to the Crawling Cave at F-11 in Kamihr Drifts and examine it for a cutscene. Choose the third option, \"Her hilt-clutching hands.\" to use the Soul siphon and finish the mission."}
+  ]
+}

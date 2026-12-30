@@ -1,0 +1,36 @@
+{
+  "name": "Yomi Okuri",
+  "label": "Outlands quest",
+  "order": 15031,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 141
+  },
+  "completed": {
+    "log": 184,
+    "bit": 141
+  },
+  "requires": [
+    "the-sacred-katana"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Gilgamesh",
+      "note": "Gilgamesh, L-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "252:156",
+      "head": "Go to Gilgamesh",
+      "text": "",
+      "zone": 252,
+      "spot": "gilgamesh"
+    }
+  ]
+}

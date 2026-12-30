@@ -1,0 +1,34 @@
+{
+  "name": "The Rumor",
+  "label": "San d'Oria quest",
+  "order": 10028,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 61
+  },
+  "completed": {
+    "log": 144,
+    "bit": 61
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Novalmauge",
+      "note": "Novalmauge, F-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "167:12",
+      "head": "Go to Novalmauge",
+      "text": "",
+      "zone": 167,
+      "spot": "novalmauge"
+    }
+  ]
+}

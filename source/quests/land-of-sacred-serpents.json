@@ -1,0 +1,29 @@
+{
+  "name": "Land of Sacred Serpents",
+  "label": "Aht Urhgan 1",
+  "page": "Aht Urhgan Mission 1",
+  "order": 3000,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 0,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [],
+  "finished": "Next is Immortal Sentries.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

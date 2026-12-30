@@ -1,0 +1,19 @@
+{
+  "name": "Cait Sith",
+  "label": "Mission 3",
+  "order": 8,
+  "page": "Cait Sith (Mission)",
+  "about": "Wings of the Goddess mission.",
+  "checked": true,
+  "mission": 2,
+  "current": {"log": 128},
+  "completed": {"log": 216, "bit": 66},
+  "requires": ["back-to-the-beginning", "burden-of-suspicion"],
+  "finished": "Mission 4 is open now, though the game may make you wait a day.",
+  "steps": [
+    {"title": "Enter Southern San d'Oria [S] from East Ronfaure [S]", "note": "The exit at G-6. Cutscene on arrival.",
+     "done": [{"completed": true}],
+     "zone": 81, "spot": "sandoria",
+     "head": "Walk into Southern San d'Oria [S]", "text": "The cutscene only plays when you come in on foot from East Ronfaure [S], not by teleporter. If you are already in the city, go out and come straight back in. The cutscene is the whole mission."}
+  ]
+}

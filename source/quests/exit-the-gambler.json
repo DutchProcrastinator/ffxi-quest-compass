@@ -1,0 +1,33 @@
+{
+  "name": "Exit the Gambler",
+  "label": "San d'Oria quest",
+  "order": 10066,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 101
+  },
+  "completed": {
+    "log": 144,
+    "bit": 101
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Aurege",
+      "note": "Aurege, F-3.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Aurege",
+      "text": "",
+      "zone": 231,
+      "spot": "aurege"
+    }
+  ]
+}

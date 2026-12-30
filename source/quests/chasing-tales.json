@@ -1,0 +1,36 @@
+{
+  "name": "Chasing Tales",
+  "label": "Windurst quest",
+  "order": 12015,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 13
+  },
+  "completed": {
+    "log": 160,
+    "bit": 13
+  },
+  "requires": [
+    "early-bird-catches-the-bookworm"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Tosuka-Porika",
+      "note": "Tosuka-Porika, G-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "238:410",
+      "head": "Go to Tosuka-Porika",
+      "text": "",
+      "zone": 238,
+      "spot": "tosuka-porika"
+    }
+  ]
+}

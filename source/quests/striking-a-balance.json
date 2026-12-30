@@ -1,0 +1,34 @@
+{
+  "name": "Striking a Balance",
+  "label": "Aht Urhgan quest",
+  "order": 4056,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 63
+  },
+  "completed": {
+    "log": 192,
+    "bit": 63
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Wazyih",
+      "note": "Wazyih, F-11.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "50:696",
+      "head": "Go to Wazyih",
+      "text": "",
+      "zone": 50,
+      "spot": "wazyih"
+    }
+  ]
+}

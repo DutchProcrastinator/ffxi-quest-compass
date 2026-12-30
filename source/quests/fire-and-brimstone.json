@@ -1,0 +1,35 @@
+{
+  "name": "Fire and Brimstone",
+  "label": "Windurst quest",
+  "order": 12066,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 73
+  },
+  "completed": {
+    "log": 160,
+    "bit": 73
+  },
+  "requires": [
+    "sin-hunting"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Perih Vashai",
+      "note": "Perih Vashai, K-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Perih Vashai",
+      "text": "",
+      "zone": 241,
+      "spot": "perih-vashai"
+    }
+  ]
+}

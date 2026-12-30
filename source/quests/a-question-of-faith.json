@@ -1,0 +1,36 @@
+{
+  "name": "A Question of Faith",
+  "label": "Bastok quest",
+  "order": 11077,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 77
+  },
+  "completed": {
+    "log": 152,
+    "bit": 77
+  },
+  "requires": [
+    "out-of-the-depths"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ayame",
+      "note": "Ayame, K-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "237:875",
+      "head": "Go to Ayame",
+      "text": "",
+      "zone": 237,
+      "spot": "ayame"
+    }
+  ]
+}

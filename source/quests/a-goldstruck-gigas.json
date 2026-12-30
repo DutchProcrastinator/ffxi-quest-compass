@@ -1,0 +1,55 @@
+{
+  "name": "A Goldstruck Gigas",
+  "label": "Abyssea quest",
+  "order": 5005,
+  "about": "Defeat the Gigas notorious monster Briareus in Abyssea - La Theine.",
+  "checked": false,
+  "requires": [],
+  "current": {
+    "log": 224,
+    "bit": 163
+  },
+  "completed": {
+    "log": 232,
+    "bit": 163
+  },
+  "finished": "You received a Lunar abyssite or an Ivory abyssite, depending on how many Abyssea storyline quests you have finished.",
+  "steps": [
+    {
+      "title": "Examine the Cavernous Maw",
+      "note": "La Theine Plateau, E-4. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "102:9",
+      "zone": 102,
+      "spot": "cavernous-maw",
+      "head": "Examine the Cavernous Maw in La Theine Plateau",
+      "text": "You need a Traverser stone before you go. Get one from Joachim in Port Jeuno at H-8. Examine the Cavernous Maw at E-4 in La Theine Plateau while holding a Traverser stone to start the quest and enter Abyssea - La Theine."
+    },
+    {
+      "title": "Defeat Briareus",
+      "note": "Abyssea - La Theine, G-6. Spawn at the ???.",
+      "done": [],
+      "zone": 132,
+      "spot": "briareus",
+      "head": "Spawn and defeat Briareus",
+      "text": "Briareus is a level 90 Gigas notorious monster. Spawn him at the ??? at G-6 with the Dented Gigas shield, Warped Gigas armband, and Severed Gigas collar key items. Watch out for Lightning Roar (strong Shock Spikes, stun if you can), Catapult (bypasses shadows and dispels), and Colossal Slam (heavy AoE damage and Zombie). Mercurial Strike deals 111 to 1111 damage and triggers a follow-up move; 1111 triggers Meikyo Shisui and three Colossal Slams, so kite without running more than 30 yalms away."
+    },
+    {
+      "title": "Exit Abyssea - La Theine",
+      "note": "Abyssea - La Theine, E-3. Cutscene finishes the quest.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "zone": 132,
+      "spot": "cavernous-maw",
+      "head": "Leave Abyssea - La Theine",
+      "text": "Return to the Cavernous Maw at E-3 and exit Abyssea - La Theine. A cutscene plays and completes the quest, awarding a Lunar abyssite or an Ivory abyssite depending on your Abyssea storyline progress."
+    }
+  ]
+}

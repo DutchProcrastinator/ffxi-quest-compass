@@ -1,0 +1,34 @@
+{
+  "name": "Fear of the Dark",
+  "label": "San d'Oria quest",
+  "order": 10044,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 78
+  },
+  "completed": {
+    "log": 144,
+    "bit": 78
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Secodiand",
+      "note": "Secodiand, E-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "231:18",
+      "head": "Go to Secodiand",
+      "text": "",
+      "zone": 231,
+      "spot": "secodiand"
+    }
+  ]
+}

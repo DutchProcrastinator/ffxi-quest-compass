@@ -1,0 +1,34 @@
+{
+  "name": "Two Horn the Savage",
+  "label": "Aht Urhgan quest",
+  "order": 4067,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 17
+  },
+  "completed": {
+    "log": 192,
+    "bit": 17
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Milazahn",
+      "note": "Milazahn, G-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "50:596",
+      "head": "Go to Milazahn",
+      "text": "",
+      "zone": 50,
+      "spot": "milazahn"
+    }
+  ]
+}

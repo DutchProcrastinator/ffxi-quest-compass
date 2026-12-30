@@ -1,0 +1,32 @@
+{
+  "name": "Easterly Winds",
+  "label": "Aht Urhgan 6",
+  "page": "Aht Urhgan Mission 6",
+  "order": 3005,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 5,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "confessions-of-royalty"
+  ],
+  "finished": "Next is Westerly Winds.",
+  "steps": [
+    {
+      "title": "Go to Ru'Lude Gardens",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ru'Lude Gardens",
+      "text": "",
+      "zone": 243
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Warding Vampires",
+  "label": "San d'Oria quest",
+  "order": 10045,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 79
+  },
+  "completed": {
+    "log": 144,
+    "bit": 79
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Maloquedil",
+      "note": "Maloquedil, J-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "231:23",
+      "head": "Go to Maloquedil",
+      "text": "",
+      "zone": 231,
+      "spot": "maloquedil"
+    }
+  ]
+}

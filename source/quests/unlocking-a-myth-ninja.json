@@ -1,0 +1,34 @@
+{
+  "name": "Unlocking a Myth (Ninja)",
+  "label": "Jeuno quest",
+  "page": "Unlocking a Myth",
+  "order": 13111,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 114
+  },
+  "completed": {
+    "log": 168,
+    "bit": 114
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Zalsuhm",
+      "note": "Zalsuhm, H-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Zalsuhm",
+      "text": "",
+      "zone": 245,
+      "spot": "zalsuhm"
+    }
+  ]
+}

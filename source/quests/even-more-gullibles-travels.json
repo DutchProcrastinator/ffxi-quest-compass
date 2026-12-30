@@ -1,0 +1,35 @@
+{
+  "name": "Even More Gullible's Travels",
+  "label": "Outlands quest",
+  "order": 15007,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 9
+  },
+  "completed": {
+    "log": 184,
+    "bit": 9
+  },
+  "requires": [
+    "gullibles-travels"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Magriffon",
+      "note": "Magriffon, I-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Magriffon",
+      "text": "",
+      "zone": 250,
+      "spot": "magriffon"
+    }
+  ]
+}

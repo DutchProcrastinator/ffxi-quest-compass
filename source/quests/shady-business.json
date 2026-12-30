@@ -1,0 +1,36 @@
+{
+  "name": "Shady Business",
+  "label": "Bastok quest",
+  "order": 11008,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 8
+  },
+  "completed": {
+    "log": 152,
+    "bit": 8
+  },
+  "requires": [
+    "beauty-and-the-galka"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Talib",
+      "note": "Talib, F-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "236:91",
+      "head": "Go to Talib",
+      "text": "",
+      "zone": 236,
+      "spot": "talib"
+    }
+  ]
+}

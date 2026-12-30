@@ -1,0 +1,57 @@
+{
+  "name": "Desert Rain I (Vunkerl)",
+  "label": "Abyssea quest",
+  "order": 5103,
+  "about": "Pack battle provisions from a stockpile in Abyssea - Vunkerl and bring them back to the Resistance Sapper.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 132
+  },
+  "completed": {
+    "log": 232,
+    "bit": 132
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Talk to the Resistance Sapper",
+      "note": "Abyssea - Vunkerl, I-9; starts the quest and gives Magicked flaxen sack",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1628
+        }
+      ],
+      "head": "Talk to the Resistance Sapper in Abyssea - Vunkerl",
+      "text": "You need Fame level 1 in Abyssea - Vunkerl. Only one Ward Warden, Desert Rain, or Crimson Carpet quest can be completed per Vana'diel day across all Abyssea areas. Talk to the Resistance Sapper at I-9, near Veridical Conflux #00, to begin the quest and receive the Magicked flaxen sack key item. A Target marker will be placed on your map.",
+      "zone": 217,
+      "spot": "resistance-sapper"
+    },
+    {
+      "title": "Pack the sack at the Repair Trunk",
+      "note": "Abyssea - Vunkerl, F-8; fill the Magicked flaxen sack without tearing it",
+      "done": [],
+      "head": "Examine the smaller Repair Trunk at F-8",
+      "text": "Go to the Target marker on your map near Veridical Conflux #04. Examine the smaller Repair Trunk and pack it with oil cloth, triangular flasks, and elongated flasks. Packing more items increases your Cruor and Resistance Credits reward, but packing too much tears the sack and fails the quest. Watch the sack's condition, and choose Finish cramming when you are ready.",
+      "zone": 217,
+      "spot": "repair-trunk"
+    },
+    {
+      "title": "Return to the Resistance Sapper",
+      "note": "Abyssea - Vunkerl, I-9; completes the quest",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Talk to the Resistance Sapper in Abyssea - Vunkerl",
+      "text": "Return to the Resistance Sapper at I-9 to finish the quest. You receive Cruor and Resistance Credits based on how much you packed, and a chance at an Empyrean Armor +1 feet seal that does not depend on how much you packed.",
+      "zone": 217,
+      "spot": "resistance-sapper"
+    }
+  ]
+}

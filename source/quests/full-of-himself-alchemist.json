@@ -1,0 +1,25 @@
+{
+  "name": "Full-of-Himself Alchemist",
+  "label": "Abyssea quest",
+  "order": 5030,
+  "about": "Supply an alchemist in Abyssea - Konschtat with rare mushrooms.",
+  "checked": false,
+  "current": {"log": 224, "bit": 13},
+  "completed": {"log": 232, "bit": 13},
+  "requires": ["rose-on-the-heath"],
+  "finished": "Quest complete.",
+  "steps": [
+    {"title": "Talk to Julio", "note": "Abyssea - Konschtat, F-10. He asks for three Purple Polypores.",
+     "done": [{"active": true}],
+     "zone": 15, "spot": "julio",
+     "head": "Speak to Julio", "text": "Requires fame level 1 in Abyssea - Konschtat and completion of Rose on the Heath. Julio stands at F-10, northwest of Conflux #02. Talk to him to start the quest; he asks for three Purple Polypores."},
+    {"title": "Get three Purple Polypores", "note": "Abyssea - Konschtat, G-8 to H-8. Dropped by Shadow Funguars.",
+     "done": [],
+     "zone": 15,
+     "head": "Collect three Purple Polypores", "text": "Defeat Shadow Funguars to the northeast, around G-8 and H-8 near Conflux #04. They are level 75 to 90, detect by sound, do not aggro, and link. The drop rate is low, so Thief with Treasure Hunter helps."},
+    {"title": "Trade the mushrooms to Julio", "note": "Abyssea - Konschtat, F-10. You get two Soothing Potions.",
+     "done": [{"completed": true}],
+     "zone": 15, "spot": "julio",
+     "head": "Trade three Purple Polypores to Julio", "text": "Return to Julio at F-10 and trade him three Purple Polypores to finish. Make sure you have two free inventory slots for the two Soothing Potions (they do not stack). You can repeat this quest without zoning, and saving the potions helps with the follow-up quest The Walking Wounded at fame level 4."}
+  ]
+}

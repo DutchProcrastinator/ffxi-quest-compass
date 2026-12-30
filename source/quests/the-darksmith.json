@@ -1,0 +1,34 @@
+{
+  "name": "The Darksmith",
+  "label": "Bastok quest",
+  "order": 11040,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 40
+  },
+  "completed": {
+    "log": 152,
+    "bit": 40
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Mighty Fist",
+      "note": "Mighty Fist, G-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "237:566",
+      "head": "Go to Mighty Fist",
+      "text": "",
+      "zone": 237,
+      "spot": "mighty-fist"
+    }
+  ]
+}

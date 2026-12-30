@@ -1,0 +1,34 @@
+{
+  "name": "Brygid the Stylist",
+  "label": "Bastok quest",
+  "order": 11044,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 44
+  },
+  "completed": {
+    "log": 152,
+    "bit": 44
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Brygid",
+      "note": "Brygid, K-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "235:311",
+      "head": "Go to Brygid",
+      "text": "",
+      "zone": 235,
+      "spot": "brygid"
+    }
+  ]
+}

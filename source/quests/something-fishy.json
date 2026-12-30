@@ -1,0 +1,33 @@
+{
+  "name": "Something Fishy",
+  "label": "Windurst quest",
+  "order": 12051,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 52
+  },
+  "completed": {
+    "log": 160,
+    "bit": 52
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Tokaka",
+      "note": "Tokaka, C-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Tokaka",
+      "text": "",
+      "zone": 240,
+      "spot": "tokaka"
+    }
+  ]
+}

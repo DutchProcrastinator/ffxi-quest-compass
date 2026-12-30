@@ -1,0 +1,24 @@
+{
+  "name": "A Good Pair of Crocs",
+  "label": "Adoulin quest",
+  "order": 2031,
+  "about": "Bring Felmsy proof that you are fighting the Velkk.",
+  "checked": false,
+  "requires": ["it-sets-my-heart-aflutter"],
+  "current": {"log": 240, "bit": 93},
+  "completed": {"log": 248, "bit": 93},
+  "finished": "You received 500 experience points and 200 Bayld. This questline is repeatable, starting from It Sets My Heart Aflutter.",
+  "steps": [
+    {"title": "Talk to Felmsy", "note": "Eastern Adoulin, G-6. Starts the quest.",
+     "done": [{"active": true}],
+     "zone": 257, "spot": "felmsy",
+     "head": "Speak to Felmsy to start the quest", "text": "Felmsy stands across from the Wharf to Yahse waypoint (Waypoint #4) at G-6 in Eastern Adoulin. Talk to him and accept the quest. You need Adoulin fame level 1 and It Sets My Heart Aflutter completed first."},
+    {"title": "Get a Velkk Mask or Velkk Necklace", "note": "Auction House (Beast-made), or from Velkks in Foret de Hennetiel or Marjami Ravine.",
+     "done": [{"item": 3928}, {"item": 3929}, {"event": "257:3002"}],
+     "head": "Obtain a Velkk Mask or Velkk Necklace", "text": "You need one Velkk Mask or one Velkk Necklace in your main inventory. On the Auction House, both are under Beast-made. Without the Auction House, defeat Velkks in Foret de Hennetiel (a camp of 4 northeast of Frontier Bivouac #3 on the southern island near Sih Gates, levels 104 to 107; needs Watercrafting from I'm on a Boat) or in Marjami Ravine (a larger camp of levels 107 to 109 down the Scalable Area at K-10, southwest of Frontier Bivouac #1; needs Climbing from Hide and Go Peak)."},
+    {"title": "Trade the item to Felmsy", "note": "Eastern Adoulin, G-6. You get 500 EXP and 200 Bayld.",
+     "done": [{"completed": true}],
+     "zone": 257, "spot": "felmsy",
+     "head": "Trade a Velkk Mask or Velkk Necklace to Felmsy", "text": "Return to Felmsy at G-6 in Eastern Adoulin. Trade him one Velkk Mask or one Velkk Necklace to finish the quest. You receive 500 experience points and 200 Bayld."}
+  ]
+}

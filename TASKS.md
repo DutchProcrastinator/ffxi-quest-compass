@@ -7,6 +7,8 @@ Port as much of Quest Compass as possible into the add-on.
 - Version 0.57 in the game: on Daughter of a Knight's "Get a Cernunnos Bulb" step without a bulb, the route leads to a Wandering Sapling.
 - Version 0.50 in the game: pick The original story under the expansion's button, log out and in: the window shows Wings of the Goddess again (for a character past Cavernous Maws).
 
+- `agy` run of the stubs (unit `qc-agy-order` on the small-scripts container, started 2026-12-30): check every 15 minutes, import each batch.
+
 ## Later
 - No way known yet (route check, 0.45): Middle Delkfutt's Tower, Stellar Fulcrum and Empyreal Paradox (on the way of some missions), and battle or instance zones such as Dynamis, Nyzul Isle, Walk of Echoes, Provenance.
 - Long walk estimates that may be gaps in the walking lines, not real detours: in Reisenjima, Castle Oztroja [S], Castle Zvahl Keep [S], Woh Gates, Rala Waterways. (Abyssea has no walking lines at all: the map shows a straight line there.)
@@ -14,7 +16,6 @@ Port as much of Quest Compass as possible into the add-on.
 - Unproven, from the bug hunt: `store.save` writes over the file in place, so a crash while writing would lose the ticks.
 
 ## From Quest Compass (relevant here, not yet done)
-- Regenerate the add-on's data (`tools/build_data.py`) if quest steps change in `quest-compass`. Current on 2026-12-30: a rebuild changes nothing.
 - Windower's add-on collection (Final Task there): BSD 3-clause for the add-on file, a readme and an `addons.xml` entry, and ask before opening the pull request.
 
 ## Active Bugs / Blockers

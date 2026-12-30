@@ -1,0 +1,36 @@
+{
+  "name": "Whence Blows the Wind",
+  "label": "Jeuno quest",
+  "order": 13070,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 130
+  },
+  "completed": {
+    "log": 168,
+    "bit": 130
+  },
+  "requires": [
+    "atop-the-highest-mountains"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Maat",
+      "note": "Maat, H-5.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "243:87",
+      "head": "Go to Maat",
+      "text": "",
+      "zone": 243,
+      "spot": "maat"
+    }
+  ]
+}

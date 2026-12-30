@@ -1,0 +1,19 @@
+{
+  "name": "Aiming for Ygnas",
+  "label": "Adoulin 2-6",
+  "page": "Seekers of Adoulin Mission 2-6",
+  "order": 1020,
+  "about": "Hurry to Castle Adoulin to check on the chancellor.",
+  "checked": false,
+  "mission": 26,
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["for-whom-do-we-toil"],
+  "finished": "Next is Calamity in the Kitchen.",
+  "steps": [
+    {"title": "Talk to Ploh Trishbahk", "note": "Eastern Adoulin, K-9. Cutscene.",
+     "done": [{"completed": true}],
+     "cutscene": "257:1505",
+     "zone": 257, "spot": "ploh-trishbahk",
+     "head": "Talk to Ploh Trishbahk", "text": "Go to the Castle Adoulin gates in Eastern Adoulin (K-9) and talk to Ploh Trishbahk for a cutscene. If you are also on Rhapsodies of Vana'diel Mission 3-6 (Tears of the Generals), that cutscene plays first, so talk to her a second time. The cutscene is the whole mission."}
+  ]
+}

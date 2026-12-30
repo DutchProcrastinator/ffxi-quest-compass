@@ -1,0 +1,70 @@
+{
+  "name": "Naja the Ambitious",
+  "label": "Voracious Resurgence 4-3",
+  "page": "The Voracious Resurgence Mission 4-3",
+  "order": 8316,
+  "about": "Investigate a monster in Wajaom Woodlands for Salaheem's Sentinels.",
+  "checked": false,
+  "mission": 16,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is Raubahn the Blue.",
+  "steps": [
+    {
+      "title": "Talk to Naja Salaheem",
+      "note": "Aht Urhgan Whitegate, I-10. Cutscene.",
+      "zone": 50,
+      "spot": "naja-salaheem",
+      "done": [],
+      "head": "Talk to Naja Salaheem",
+      "text": "You must have finished the Treasures of Aht Urhgan storyline first. Talk to Naja Salaheem in Aht Urhgan Whitegate at I-10 for a cutscene to begin the mission. You have the right cutscene when Naja sings alone and mentions A.M.A.N."
+    },
+    {
+      "title": "Check Savage Scars",
+      "note": "Wajaom Woodlands, H-13. Cutscene.",
+      "zone": 51,
+      "spot": "savage-scars",
+      "done": [],
+      "head": "Check the Savage Scars",
+      "text": "The glowing Savage Scars behind the Engraved Tablet (H-13, Wajaom Woodlands) start a cutscene. Unity Warp 125 to Wajaom Woodlands or the Survival Guide to Aydeewa Subterrane is quicker."
+    },
+    {
+      "title": "Defeat Returned Soulflayer",
+      "note": "Wajaom Woodlands, H-13. Battle (15 min).",
+      "zone": 51,
+      "spot": "savage-scars",
+      "done": [],
+      "head": "Defeat the Returned Soulflayer",
+      "text": "Check the Savage Scars again to fight the Returned Soulflayer, a Blue Mage with about 100,000 HP and a 15-minute time limit. It uses Azure Lore and Unbridled Learning to spam spells, including Water Bomb (AoE damage and silence), Yawn (AoE sleep), Gates of Hades (AoE fire and burn), Pyric Bulwark, and self-cures, as well as Mind Purge to strip buffs from one player. A well-geared Red Mage can silence it to stop its Azure Lore spells."
+    },
+    {
+      "title": "Get Lock of golden hair",
+      "note": "Wajaom Woodlands, H-13. Key item.",
+      "zone": 51,
+      "spot": "savage-scars",
+      "done": [
+        {
+          "key_item": 3259
+        }
+      ],
+      "head": "Check the Savage Scars again",
+      "text": "After winning the battle, check the Savage Scars once more for a cutscene. You receive the Lock of golden hair key item."
+    },
+    {
+      "title": "Return to Naja Salaheem",
+      "note": "Aht Urhgan Whitegate, I-10. Ziamet armor set.",
+      "zone": 50,
+      "spot": "naja-salaheem",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Return to Naja Salaheem",
+      "text": "Have five free inventory slots ready, then talk to Naja Salaheem in Aht Urhgan Whitegate at I-10 for a cutscene. You receive the Ziamet armor set: Ziamet Khud, Ziamet Peti, Ziamet Bazubands, Ziamet Salvars, and Ziamet Nails."
+    }
+  ]
+}

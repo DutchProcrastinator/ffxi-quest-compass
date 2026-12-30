@@ -1,0 +1,56 @@
+{
+  "name": "A Delectable Demon",
+  "label": "Abyssea quest",
+  "order": 5012,
+  "about": "Help the survivors of Abyssea - Misareaux deal with a giant orobon.",
+  "checked": false,
+  "requires": [
+    "dawn-of-death"
+  ],
+  "current": {
+    "log": 224,
+    "bit": 173
+  },
+  "completed": {
+    "log": 232,
+    "bit": 173
+  },
+  "finished": "You received a Lunar or Ivory abyssite key item, depending on how many Abyssea storyline quests you have completed.",
+  "steps": [
+    {
+      "title": "Examine the Cavernous Maw",
+      "note": "Valkurm Dunes, I-9. Cutscene with Kuchi Eyjhann.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "103:56",
+      "zone": 103,
+      "spot": "cavernous-maw",
+      "head": "Examine the Cavernous Maw in Valkurm Dunes",
+      "text": "You must have finished Dawn of Death and hold a Traverser stone first. Examine the Cavernous Maw at I-9 in Valkurm Dunes to get a cutscene with Kuchi Eyjhann that starts the quest."
+    },
+    {
+      "title": "Defeat Cirein-croin",
+      "note": "Abyssea - Misareaux, ??? at H-5.",
+      "done": [],
+      "zone": 216,
+      "head": "Spawn and defeat Cirein-croin",
+      "text": "Enter Abyssea - Misareaux and spawn Cirein-croin at the ??? at H-5. You need two key items: Glistening orobon liver (from Cep-Kamuy or a large gold Sturdy Pyxis) and Doffed Poroggo hat (from Heqet or a large gold Sturdy Pyxis). Fight away from the ???, because its charm move Mayhem Lantern can let it despawn if it goes idle at its pop location."
+    },
+    {
+      "title": "Exit Abyssea - Misareaux",
+      "note": "Cavernous Maw, K-7. Cutscene finishes the quest.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "zone": 216,
+      "spot": "cavernous-maw",
+      "head": "Leave Abyssea - Misareaux",
+      "text": "Use the Cavernous Maw at K-7 to exit Abyssea - Misareaux. A cutscene plays and finishes the quest. You receive a Lunar or Ivory abyssite key item based on how many Abyssea storyline quests you have completed."
+    }
+  ]
+}

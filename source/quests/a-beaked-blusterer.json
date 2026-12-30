@@ -1,0 +1,69 @@
+{
+  "name": "A Beaked Blusterer",
+  "label": "Abyssea quest",
+  "order": 5017,
+  "about": "Hunt a giant roc in Abyssea - Altepa.",
+  "checked": false,
+  "requires": [
+    "dawn-of-death"
+  ],
+  "current": {
+    "log": 224,
+    "bit": 176
+  },
+  "completed": {
+    "log": 232,
+    "bit": 176
+  },
+  "finished": "You received a Lunar or Ivory Abyssite key item, depending on how many Abyssea storyline quests you have finished. This counts toward Heroes of Abyssea (Quest).",
+  "steps": [
+    {
+      "title": "Examine the Cavernous Maw",
+      "note": "South Gustaberg, J-10. Cutscene with Orgis.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "107:0",
+      "zone": 107,
+      "spot": "cavernous-maw",
+      "head": "Examine the Cavernous Maw",
+      "text": "You need a Traverser stone and must have finished Dawn of Death. The quest starts at the Cavernous Maw in South Gustaberg (J-10): examine it and watch Orgis."
+    },
+    {
+      "title": "Get the Resplendent roc quill",
+      "note": "Abyssea - Altepa, I-8 to J-9. From Ouzelum or a Large Gold Sturdy Pyxis.",
+      "done": [
+        {
+          "key_item": 1522
+        }
+      ],
+      "zone": 218,
+      "head": "Get the Resplendent roc quill",
+      "text": "Enter Abyssea - Altepa through the Cavernous Maw. Defeat Ouzelum, a timed-spawn Notorious Monster that appears every 10 to 15 minutes between I-8 and J-9, northeast of Veridical Conflux #04. Trigger a red stagger to obtain the Resplendent roc quill key item. It can also drop from a Large Gold Sturdy Pyxis."
+    },
+    {
+      "title": "Defeat Bennu",
+      "note": "Abyssea - Altepa, ??? at I-8.",
+      "done": [],
+      "zone": 218,
+      "spot": "bennu",
+      "head": "Spawn and defeat Bennu",
+      "text": "Examine one of the ??? spots at I-8 with the Resplendent roc quill to spawn Bennu. Watch out for Dread Wind, an area attack that deals damage, inflicts Terror, and wipes Utsusemi. Any hit Bennu lands while you are under Terror is a critical hit. It is weak to Fire and resists Wind."
+    },
+    {
+      "title": "Return to South Gustaberg",
+      "note": "Enter South Gustaberg. Cutscene finishes the quest.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "107:1",
+      "zone": 107,
+      "head": "Enter South Gustaberg",
+      "text": "Return to South Gustaberg after defeating Bennu for a cutscene that finishes the quest. You receive a Lunar or Ivory Abyssite key item depending on how many Abyssea storyline quests you have completed."
+    }
+  ]
+}

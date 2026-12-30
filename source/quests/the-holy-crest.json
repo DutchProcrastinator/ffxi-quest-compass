@@ -1,0 +1,33 @@
+{
+  "name": "The Holy Crest",
+  "label": "San d'Oria quest",
+  "order": 10059,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 93
+  },
+  "completed": {
+    "log": 144,
+    "bit": 93
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ceraulian",
+      "note": "Ceraulian, H-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ceraulian",
+      "text": "",
+      "zone": 232,
+      "spot": "ceraulian"
+    }
+  ]
+}

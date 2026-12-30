@@ -1,0 +1,27 @@
+{
+  "name": "Storm's Crescendo",
+  "label": "Mission 32",
+  "order": 43,
+  "about": "Help the Republican army detonate charges in Ghoyu's Reverie.",
+  "checked": false,
+  "mission": 31,
+  "current": {"log": 128},
+  "completed": {"log": 216, "bit": 95},
+  "requires": ["prelude-to-a-storm"],
+  "finished": "Next is Into the Beast's Maw.",
+  "steps": [
+    {"title": "Examine Rally Point: Blue in Xarcabard [S]", "note": "Northwest H-8. You get the Alchemical signal flare.",
+     "done": [{"event": "137:19"}, {"key_item": 1238}],
+     "zone": 137, "spot": "rally-blue",
+     "head": "Examine Rally Point: Blue", "text": "Go to the northwest corner of H-8 in Xarcabard [S] and examine Rally Point: Blue. You receive the Alchemical signal flare key item."},
+    {"title": "Clear the battlefield at Excavated Snow", "note": "H-8, next to Rally Point: Blue. Detonate all 24 charges, then watch the cutscene.",
+     "done": [{"event": "137:20"}],
+     "zone": 137, "spot": "excavated-snow",
+     "head": "Enter Excavated Snow and complete the operation", "text": "Examine Excavated Snow right next to Rally Point: Blue to enter; this uses up your Alchemical signal flare. Inside, talk to Antje and reach all 24 Republic Operatives while under Flee (starting south of Antje and going counter-clockwise, following the smoke flashes), then report back to Antje; tigers do not remove Flee, and Flee may wear off after the 24th operative. In a party, let one person run it solo because another player's Flee cancels yours, and one winner clears it for the whole party. If your Flee wears off, you can use the Flee job ability or Powder Boots (bring several pairs, as operatives do not refresh them), or if you fail, get a new flare from Rally Point: Blue on the next Vana'diel day."},
+    {"title": "Examine Rally Point: Red in Xarcabard [S]", "note": "F-8. Cutscene finishes the mission.",
+     "done": [{"completed": true}],
+     "cutscene": "137:39",
+     "zone": 137, "spot": "rally-point-red",
+     "head": "Examine Rally Point: Red", "text": "After the post-battle cutscene, go to F-8 in Xarcabard [S] and examine Rally Point: Red. A cutscene plays and finishes the mission."}
+  ]
+}

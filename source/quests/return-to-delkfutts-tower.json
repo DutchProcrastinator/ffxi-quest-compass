@@ -1,0 +1,55 @@
+{
+  "name": "Return to Delkfutt's Tower",
+  "label": "Zilart 8",
+  "page": "Zilart Mission 8",
+  "order": 6007,
+  "about": "Rise of the Zilart mission.",
+  "checked": false,
+  "mission": 16,
+  "current": {
+    "log": 65535,
+    "series": "zilart"
+  },
+  "requires": [
+    "the-chamber-of-oracles"
+  ],
+  "finished": "Next is Ro'Maeve.",
+  "steps": [
+    {
+      "title": "Enter Lower Delkfutt's Tower",
+      "note": "Lower Delkfutt's Tower.",
+      "done": [
+        {
+          "event": "184:15"
+        }
+      ],
+      "head": "Enter Lower Delkfutt's Tower",
+      "text": "A cutscene plays when you zone in from Qufim Island or by Survival Guide. Talking to Aldo in Lower Jeuno before this is optional.",
+      "zone": 184
+    },
+    {
+      "title": "Enter the Stellar Fulcrum",
+      "note": "Stellar Fulcrum.",
+      "done": [
+        {
+          "event": "179:0"
+        }
+      ],
+      "head": "Enter the Stellar Fulcrum",
+      "text": "With a Delkfutt Key, take the basement way at E-8 and J-8 and the ??? at H-8 to the 10th floor. Without one, climb the tower. From Upper Delkfutt's Tower, go on to F-10 on the 12th floor, or use its Home Point #1. Use Sneak and Invisible. A cutscene plays.",
+      "zone": 158
+    },
+    {
+      "title": "Defeat Kam'lanaut",
+      "note": "Stellar Fulcrum.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Defeat Kam'lanaut",
+      "text": "Click the Qe'lov Gate to enter the battle. Buffs wear off when you enter. Trusts can be used. Winning finishes the mission.",
+      "zone": 158
+    }
+  ]
+}

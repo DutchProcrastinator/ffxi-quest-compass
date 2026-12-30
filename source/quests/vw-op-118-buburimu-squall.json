@@ -1,0 +1,33 @@
+{
+  "name": "VW Op. 118: Buburimu Squall",
+  "label": "Jeuno quest",
+  "order": 13135,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 169
+  },
+  "completed": {
+    "log": 168,
+    "bit": 169
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Mawl'gofaur",
+      "note": "Mawl'gofaur, H-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Mawl'gofaur",
+      "text": "",
+      "zone": 243,
+      "spot": "mawlgofaur"
+    }
+  ]
+}

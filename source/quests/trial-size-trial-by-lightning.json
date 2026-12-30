@@ -1,0 +1,33 @@
+{
+  "name": "Trial-Size Trial by Lightning",
+  "label": "Other areas quest",
+  "order": 14024,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 28
+  },
+  "completed": {
+    "log": 176,
+    "bit": 28
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Lacia",
+      "note": "Lacia, I-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Lacia",
+      "text": "",
+      "zone": 249,
+      "spot": "lacia"
+    }
+  ]
+}

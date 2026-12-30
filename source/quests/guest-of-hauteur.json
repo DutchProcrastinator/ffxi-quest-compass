@@ -1,0 +1,36 @@
+{
+  "name": "Guest of Hauteur",
+  "label": "Bastok quest",
+  "order": 11003,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 3
+  },
+  "completed": {
+    "log": 152,
+    "bit": 3
+  },
+  "requires": [
+    "welcome-to-bastok"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Powhatan",
+      "note": "Powhatan, E-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "236:58",
+      "head": "Go to Powhatan",
+      "text": "",
+      "zone": 236,
+      "spot": "powhatan"
+    }
+  ]
+}

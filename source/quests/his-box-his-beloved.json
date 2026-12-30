@@ -1,0 +1,67 @@
+{
+  "name": "His Box, His Beloved",
+  "label": "Abyssea quest",
+  "order": 5041,
+  "about": "Fetch a ripe starfruit from Kopuro-Popuro's box for Apururu.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 20
+  },
+  "completed": {
+    "log": 232,
+    "bit": 20
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Talk to Apururu",
+      "note": "Abyssea - Tahrongi, H-12. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Apururu",
+      "text": "Talk to Apururu at H-12 in Abyssea - Tahrongi to start the quest. You need fame level 1 in Abyssea - Tahrongi. If you have never spoken to Kupipi at H-12 before, talk to her first.",
+      "zone": 45,
+      "spot": "apururu"
+    },
+    {
+      "title": "Talk to Kopuro-Popuro",
+      "note": "Abyssea - Tahrongi, F-9. Western Encampment near Veridical Conflux #03.",
+      "done": [],
+      "head": "Talk to Kopuro-Popuro",
+      "text": "Go to the Western Encampment near Veridical Conflux #03 and talk to Kopuro-Popuro at F-9. He wants a Ripe starfruit out of the Bottomless Box beside him.",
+      "zone": 45,
+      "spot": "kopuro-popuro"
+    },
+    {
+      "title": "Get Ripe starfruit",
+      "note": "Abyssea - Tahrongi, F-9. Emote at the Bottomless Box, then check it.",
+      "done": [
+        {
+          "key_item": 1591
+        }
+      ],
+      "head": "Get a Ripe starfruit from the Bottomless Box",
+      "text": "Use emotes such as /cheer, /clap, /praise, /smile, or /joy on the Bottomless Box next to Kopuro-Popuro at F-9, then check it to get the Ripe starfruit key item. Repeat the emotes a few times to raise your chances, though it can drop without them.",
+      "zone": 45,
+      "spot": "bottomless-box"
+    },
+    {
+      "title": "Return to Apururu",
+      "note": "Abyssea - Tahrongi, H-12. Reward: 200 Cruor.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Return to Apururu",
+      "text": "Bring the Ripe starfruit back to Apururu at H-12 in Abyssea - Tahrongi to finish the quest and receive 200 Cruor.",
+      "zone": 45,
+      "spot": "apururu"
+    }
+  ]
+}

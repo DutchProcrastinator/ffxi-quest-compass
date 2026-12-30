@@ -1,0 +1,34 @@
+{
+  "name": "Lufet's Lake Salt",
+  "label": "San d'Oria quest",
+  "order": 10047,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 81
+  },
+  "completed": {
+    "log": 144,
+    "bit": 81
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Nogelle",
+      "note": "Nogelle, G-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "232:11",
+      "head": "Go to Nogelle",
+      "text": "",
+      "zone": 232,
+      "spot": "nogelle"
+    }
+  ]
+}

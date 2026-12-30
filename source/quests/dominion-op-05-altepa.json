@@ -1,0 +1,53 @@
+{
+  "name": "Dominion Op 05 (Altepa)",
+  "label": "Abyssea quest",
+  "order": 5119,
+  "about": "Hunt five Manigordos in Abyssea - Altepa for the Resistance.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 91
+  },
+  "completed": {
+    "log": 232,
+    "bit": 91
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Accept the op",
+      "note": "Dominion Sergeant, G-8 — start the op",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to the Dominion Sergeant",
+      "text": "Talk to the Dominion Sergeant at G-8 in Abyssea - Altepa (Volker's Camp, near Veridical Conflux #04; the wiki says Conflux #7) to accept Dominion Op 05. You need Abyssea - Altepa fame level 1. This op is repeatable.",
+      "zone": 218,
+      "spot": "dsgt-volker"
+    },
+    {
+      "title": "Defeat 5 Manigordos",
+      "note": "Abyssea - Altepa, G-8 — defeat 5 tigers",
+      "done": [],
+      "head": "Defeat 5 Manigordos",
+      "text": "Hunt and defeat 5 Manigordos around G-8 (the Manigordo page says F-7) in Abyssea - Altepa. They are level 85 to 100 tigers that aggro by sight.",
+      "zone": 218
+    },
+    {
+      "title": "Report back",
+      "note": "Dominion Sergeant, G-8 — finish the op",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Report to any Dominion Sergeant",
+      "text": "Return to the Dominion Sergeant at G-8, or any other Dominion Sergeant in Abyssea - Altepa, to report your kills and finish the op. You receive Experience Points, Cruor, Dominion Notes, and a chance at a random Empyrean Armor +1 body or hands seal.",
+      "zone": 218,
+      "spot": "dsgt-volker"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "name": "Cookbook of Hope Restoring",
+  "label": "Abyssea quest",
+  "order": 5081,
+  "about": "Recover a lost cookbook page for Jonette in Abyssea - Misareaux.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 52
+  },
+  "completed": {
+    "log": 232,
+    "bit": 52
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Talk to Jonette",
+      "note": "Abyssea - Misareaux, G-7. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Jonette",
+      "text": "Speak to Jonette (A) at G-7 in Abyssea - Misareaux, by Veridical Conflux #3. She dropped her cookbook while fleeing monsters and asks you to recover it.",
+      "zone": 216,
+      "spot": "jonette"
+    },
+    {
+      "title": "Find the Torn recipe page",
+      "note": "Abyssea - Misareaux. Key item: Torn recipe page.",
+      "done": [
+        {
+          "key_item": 1609
+        }
+      ],
+      "head": "Examine the ??? for a Torn recipe page",
+      "text": "Find and examine the ??? in Abyssea - Misareaux to receive the key item Torn recipe page. It moves every 10 minutes in order between four spots: among the spiders at I-7 by Veridical Conflux #0, among the colibris at H-8, among the peistes at J-11, and among the bugards at K-11 northwest of Veridical Conflux #8.",
+      "zone": 216
+    },
+    {
+      "title": "Return to Jonette",
+      "note": "Abyssea - Misareaux, G-7. Reward: Cruor and a chance at a Legs seal.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Return to Jonette",
+      "text": "Return to Jonette (A) at G-7 by Veridical Conflux #3. You receive 400 Cruor the first time (200 Cruor on repeats) and a chance at an Orison Seal: Legs, Raider's Seal: Legs, Ferine Seal: Legs, or Unkai Seal: Legs. Keep a free inventory slot for a seal. You must zone before repeating this quest.",
+      "zone": 216,
+      "spot": "jonette"
+    }
+  ]
+}

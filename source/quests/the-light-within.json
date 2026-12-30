@@ -1,0 +1,54 @@
+{
+  "name": "The Light Within",
+  "label": "Adoulin 5-5-1",
+  "page": "Seekers of Adoulin Mission 5-5-1",
+  "order": 1104,
+  "about": "Peace returns to Adoulin and your journey reaches its end.",
+  "checked": false,
+  "mission": 129,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "undying-light"
+  ],
+  "finished": "You received 1,000 XP, the title Bringer of Hope, Councilor's Garb, Councilor's Cuffs, and your chosen ring. Talk to Ploh Trishbahk again and examine the Sandy Overlook in Ceizak Battlegrounds (J-10) for Trust: Arciela.",
+  "steps": [
+    {
+      "title": "Enter Ceizak Battlegrounds",
+      "note": "Wait a game day after Undying Light, then enter for a cutscene.",
+      "wait": {
+        "day": "game",
+        "after": "undying-light"
+      },
+      "done": [
+        {
+          "event": "261:30"
+        },
+        {
+          "event": "281:13"
+        },
+        {
+          "key_item": 2630
+        }
+      ],
+      "head": "Wait a game day, then enter Ceizak Battlegrounds",
+      "text": "Wait until the next Vana'diel day after finishing Undying Light, then enter Ceizak Battlegrounds for a cutscene that continues in Leafallia. You lose the Pristine Hair Ribbon and receive Arciela's skirt. Choosing \"No?\" about a dozen times gives extra dialogue and Arciela's spare bonnet, though it lowers your bond with Arciela. If the cutscene freezes at 60 fps, set FrameRateDivisor to 2."
+    },
+    {
+      "title": "Talk to Ploh Trishbahk",
+      "note": "Eastern Adoulin (K-9), Castle Gates. Final cutscene and reward.",
+      "zone": 257,
+      "spot": "ploh-trishbahk",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "257:1555",
+      "head": "Talk to Ploh Trishbahk at the Castle Gates",
+      "text": "Return to Eastern Adoulin and talk to Ploh Trishbahk at the Castle Gates (K-9) for the final cutscene and your reward. Make sure you have three free inventory slots for Councilor's Garb, Councilor's Cuffs, and your choice of one of twelve rings. If you ever drop a piece, wait a game day and talk to her to get it back; to swap rings, trade your ring to her with 300,000 Bayld."
+    }
+  ]
+}

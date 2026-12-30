@@ -1,0 +1,54 @@
+{
+  "name": "Orobon Appetit",
+  "label": "Adoulin quest",
+  "order": 2061,
+  "about": "A fisherman in Foret de Hennetiel wants a rare cut of orobon meat.",
+  "checked": false,
+  "current": {
+    "log": 240,
+    "bit": 59
+  },
+  "completed": {
+    "log": 248,
+    "bit": 59
+  },
+  "requires": [],
+  "finished": "You received the Paresis resilience key item and 500 Bayld.",
+  "steps": [
+    {
+      "title": "Talk to Nestroh",
+      "note": "Foret de Hennetiel, H-9, near Bivouac #3",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 262,
+      "spot": "nestroh",
+      "head": "Talk to Nestroh to start the quest",
+      "text": "Bring a fishing rod and bait or lures, since you will need to fish for the next step. Nestroh stands near Bivouac #3 in Foret de Hennetiel at H-9. Talk to him to accept the quest."
+    },
+    {
+      "title": "Fish up a Delectable Orobon Steak",
+      "note": "Foret de Hennetiel, shores near H-9",
+      "done": [],
+      "zone": 262,
+      "spot": "nestroh",
+      "head": "Fish up and defeat a Delectable Orobon",
+      "text": "Fish from the west or north shores of the island near Nestroh, such as the dock just north-west of him at G-9. Baits and lures such as Minnow, Little Worm, Insect Ball, or Shell Bug can hook a Delectable Orobon. Defeating one always drops a Delectable Orobon Steak, which is randomly one of five cuts: tail, stomach, cheeks, back, or liver."
+    },
+    {
+      "title": "Trade the steak to Nestroh",
+      "note": "Foret de Hennetiel, H-9. You get Paresis resilience and 500 Bayld.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "zone": 262,
+      "spot": "nestroh",
+      "head": "Trade the Delectable Orobon Steak to Nestroh",
+      "text": "Return to Nestroh at H-9 and trade him the Delectable Orobon Steak. Only a liver cut finishes the quest. If he rejects the cut, fish up another Delectable Orobon and trade the new steak until you get a liver cut."
+    }
+  ]
+}

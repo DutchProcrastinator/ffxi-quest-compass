@@ -1,0 +1,34 @@
+{
+  "name": "Shoot First, Ask Questions Later",
+  "label": "Bastok quest",
+  "order": 11067,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 67
+  },
+  "completed": {
+    "log": 152,
+    "bit": 67
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Cid",
+      "note": "Cid, H-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "237:799",
+      "head": "Go to Cid",
+      "text": "",
+      "zone": 237,
+      "spot": "cid"
+    }
+  ]
+}

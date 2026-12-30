@@ -1,0 +1,12 @@
+{
+ "page": "Boy and the Beast",
+ "taken": "2026-12-29",
+ "changed": "split over the steps, shortened",
+ "steps": [
+  "• Speak to Raustigne (I-7) of Southern San d'Oria (S) to trigger a cutscene.\n • It appears that if the above cutscene isnt triggered, Rholont will not tell you anything new.",
+  "• Speak with Rholont (E-7) of Southern San d'Oria (S)",
+  "• Go to Vunkerl Inlet (S) (H-6) and touch the ??? near the bridge.\n • The quickest way there is to use the Survival Guide in the zone that you may have picked up on the way to San d'Oria your first time.\n• You will receive a Vunkerl herb memo after the cutscene is finished.\n • On it is written the following:\n  • 00:00~07:59 San d'Oria (Red)\n  • 08:00~15:59 Bastok (Blue)\n  • 16:00~23:59 Windurst (Green)",
+  "• Travel to Vunkerl Inlet (S) at the top left corner of (F-5) and look for a Leafy Patch. Touch it, and it will ask you which color corresponds with the current time of day as listed above.\n • Select the correct color from the list above to obtain a Vunkerl herb\n  • Note: You will still receive the herb if you pick the wrong option. However Excenmille will note that the herb is not working and will have you go fetch the right one.",
+  "• Bring the herb back to Vunkerl Inlet (S) (H-6) and touch the ??? near the bridge to complete quest."
+ ]
+}

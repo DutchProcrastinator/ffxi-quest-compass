@@ -1,0 +1,25 @@
+{
+  "name": "Gift of Light",
+  "label": "Abyssea quest",
+  "order": 5053,
+  "about": "Help Amaura gather a rare ingredient for her medicine in Abyssea - La Theine.",
+  "checked": false,
+  "current": {"log": 224, "bit": 1},
+  "completed": {"log": 232, "bit": 1},
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {"title": "Talk to Amaura", "note": "Abyssea - La Theine, E-3, near Veridical Conflux #01",
+     "done": [{"active": true}],
+     "zone": 132, "spot": "amaura",
+     "head": "Talk to Amaura to start", "text": "Amaura is at E-3 in Abyssea - La Theine, near Veridical Conflux #01. Talk to her to begin the quest. She asks you to bring her a Sunbeam fragment."},
+    {"title": "Examine the Jagged Cliff", "note": "Abyssea - La Theine, J-6, near Veridical Conflux #07. Daytime only (06:00 to 18:00).",
+     "done": [{"key_item": 1579}],
+     "zone": 132, "spot": "jagged-cliff",
+     "head": "Get the Sunbeam fragment at the Jagged Cliff", "text": "Examine the Jagged Cliff at the southeast corner of J-6, near Veridical Conflux #07, during Vana'diel daytime (06:00 to 18:00). In the bungee jumping mini-game, press the NOW prompt right after your descent ends and you start to rise to grab the Sunbeam fragment. You get three tries; even if you miss all three, you can still return to Amaura to finish the quest for 60 Cruor."},
+    {"title": "Return to Amaura", "note": "Abyssea - La Theine, E-3. You get a Hi-Reraiser and 120 Cruor.",
+     "done": [{"completed": true}],
+     "zone": 132, "spot": "amaura",
+     "head": "Return to Amaura for your reward", "text": "Talk to Amaura at E-3 with the Sunbeam fragment to receive a Hi-Reraiser and 120 Cruor, or 60 Cruor if you failed the mini-game. Make sure you have a free inventory slot, and drop or use any Hi-Reraiser you already carry so you can finish. Zoning is required if you want to repeat this quest."}
+  ]
+}

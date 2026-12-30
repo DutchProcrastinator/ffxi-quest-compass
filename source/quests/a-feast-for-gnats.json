@@ -1,0 +1,33 @@
+{
+  "name": "A Feast for Gnats",
+  "label": "Crystal War quest",
+  "order": 7040,
+  "about": "The Cobra Unit and Cheetah Volunteers plan a joint diversion in Sauromugue Champaign [S].",
+  "checked": false,
+  "current": {"log": 136, "bit": 40},
+  "completed": {"log": 200, "bit": 40},
+  "requires": ["when-one-man-is-not-enough"],
+  "finished": "Quest complete.",
+  "steps": [
+    {"title": "Zone into Windurst Waters [S]", "note": "Cutscene on entry starts the quest.",
+     "done": [{"active": true}],
+     "zone": 94,
+     "head": "Enter Windurst Waters [S]", "text": "You must be allied with Windurst in the Crystal War and have completed When One Man Is Not Enough. Enter Windurst Waters [S] for a cutscene that starts the quest. Optionally, talk to Dhea Prandoleh at H-10 for extra dialogue urging you to hurry to Sauromugue Champaign [S]."},
+    {"title": "Talk to Mham Lahrih", "note": "Sauromugue Champaign [S], K-9. Upper floor of the fort.",
+     "done": [],
+     "zone": 98, "spot": "mham-lahrih",
+     "head": "Talk to Mham Lahrih at the fort", "text": "Go to Sauromugue Champaign [S] and climb to the upper floor of the fort at K-9, right next to the Cavernous Maw and just north of the Survival Guide. Talk to Mham Lahrih for a cutscene. Talking to her again gives optional flavor text."},
+    {"title": "Examine the Abandoned Mineshaft", "note": "Sauromugue Champaign [S], K-9. You get the Signal firecracker.",
+     "done": [{"key_item": 1050}],
+     "zone": 98, "spot": "abandoned-mineshaft",
+     "head": "Examine the Abandoned Mineshaft", "text": "Head to the bottom of the stairs near Mham Lahrih at K-9 and examine the Abandoned Mineshaft. After a cutscene, you receive the Signal firecracker key item."},
+    {"title": "Win the battlefield in Ghoyu's Reverie", "note": "Sauromugue Champaign [S], K-9. Enter via the Abandoned Mineshaft.",
+     "done": [],
+     "zone": 98, "spot": "abandoned-mineshaft",
+     "head": "Enter Ghoyu's Reverie and destroy the Confederate Belfry", "text": "The battlefield is in Ghoyu's Reverie: get there by examining the Abandoned Mineshaft a second time. Up to six players may enter if they hold a Signal firecracker or have completed the quest before; the party leader must have the Signal firecracker. Destroy the Confederate Belfry (about 14,000 HP), which spawns Quadav as it takes damage, while Quadav are present at the start and Gigas arrive later as reinforcements. Romaa Mihgo and Wildcat Volunteers fight alongside you; you cannot buff them, but you can cure them, and if Romaa Mihgo dies you fail. Trusts can be summoned, making it easy at level 99. If you lose, talk to Mham Lahrih on the next Vana'diel day for a new Signal firecracker."},
+    {"title": "Return to Dhea Prandoleh", "note": "Windurst Waters [S], H-10. You get a Ruby.",
+     "done": [{"completed": true}],
+     "zone": 94, "spot": "dhea-prandoleh",
+     "head": "Talk to Dhea Prandoleh to finish", "text": "Return to Windurst Waters [S] and talk to Dhea Prandoleh at H-10 to complete the quest. Keep a free inventory slot for the Ruby reward."}
+  ]
+}

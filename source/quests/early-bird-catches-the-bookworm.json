@@ -1,0 +1,36 @@
+{
+  "name": "Early Bird Catches the Bookworm",
+  "label": "Windurst quest",
+  "order": 12014,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 20
+  },
+  "completed": {
+    "log": 160,
+    "bit": 20
+  },
+  "requires": [
+    "glyph-hanger"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Tosuka-Porika",
+      "note": "Tosuka-Porika, G-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "238:400",
+      "head": "Go to Tosuka-Porika",
+      "text": "",
+      "zone": 238,
+      "spot": "tosuka-porika"
+    }
+  ]
+}

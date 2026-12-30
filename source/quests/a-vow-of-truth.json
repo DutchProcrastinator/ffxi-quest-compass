@@ -1,0 +1,18 @@
+{
+  "name": "A Vow of Truth",
+  "label": "Adoulin 4-2-3",
+  "page": "Seekers of Adoulin Mission 4-2-3",
+  "order": 1065,
+  "about": "Head into Woh Gates to continue the search.",
+  "checked": false,
+  "mission": 80,
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["studying-up"],
+  "finished": "Next is Darrcuiln.",
+  "steps": [
+    {"title": "Enter Woh Gates", "note": "Any entrance. Cutscene on arrival.",
+     "done": [{"completed": true}],
+     "zone": 267, "spot": "woh-gates",
+     "head": "Enter Woh Gates", "text": "Walk into Woh Gates from any entrance to watch a cutscene that finishes the mission. From Kamihr Drifts, the closest entrance is at K-11 near the Frontier Station. From the city, use Marjami Ravine Waypoint #4 and walk northwest to the entrance."}
+  ]
+}

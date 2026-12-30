@@ -1,0 +1,36 @@
+{
+  "name": "Making the Grade",
+  "label": "Windurst quest",
+  "order": 12005,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 4
+  },
+  "completed": {
+    "log": 160,
+    "bit": 4
+  },
+  "requires": [
+    "teachers-pet"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Fuepepe",
+      "note": "Fuepepe, L-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "238:458",
+      "head": "Go to Fuepepe",
+      "text": "",
+      "zone": 238,
+      "spot": "fuepepe"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Out of the Depths",
+  "label": "Bastok quest",
+  "order": 11075,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 75
+  },
+  "completed": {
+    "log": 152,
+    "bit": 75
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ayame",
+      "note": "Ayame, K-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ayame",
+      "text": "",
+      "zone": 237,
+      "spot": "ayame"
+    }
+  ]
+}

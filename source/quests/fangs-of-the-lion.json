@@ -1,0 +1,33 @@
+{
+  "name": "Fangs of the Lion",
+  "label": "Aht Urhgan 43",
+  "page": "Aht Urhgan Mission 43",
+  "order": 3042,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 42,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "path-of-darkness"
+  ],
+  "finished": "Next is Nashmeira's Plea.",
+  "steps": [
+    {
+      "title": "Go to Naja Salaheem",
+      "note": "Naja Salaheem, I-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Naja Salaheem",
+      "text": "",
+      "zone": 50,
+      "spot": "naja-salaheem"
+    }
+  ]
+}

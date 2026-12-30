@@ -1,0 +1,36 @@
+{
+  "name": "Scattered Into Shadow",
+  "label": "Jeuno quest",
+  "order": 13045,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 61
+  },
+  "completed": {
+    "log": 168,
+    "bit": 61
+  },
+  "requires": [
+    "wings-of-gold"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Brutus",
+      "note": "Brutus, G-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "244:135",
+      "head": "Go to Brutus",
+      "text": "",
+      "zone": 244,
+      "spot": "brutus"
+    }
+  ]
+}

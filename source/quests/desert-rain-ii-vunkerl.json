@@ -1,0 +1,33 @@
+{
+  "name": "Desert Rain II (Vunkerl)",
+  "label": "Abyssea quest",
+  "order": 5104,
+  "about": "Escort a pack chocobo to haul battle provisions across Abyssea - Vunkerl.",
+  "checked": false,
+  "current": {"log": 224, "bit": 135},
+  "completed": {"log": 232, "bit": 135},
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {"title": "Talk to the Resistance Sapper", "note": "Abyssea - Vunkerl, I-9, near Veridical Conflux #00.",
+     "done": [{"active": true}],
+     "zone": 217, "spot": "resistance-sapper",
+     "head": "Talk to the Resistance Sapper", "text": "Speak to the Resistance Sapper at I-9, near Veridical Conflux #00, to begin the quest. You can only complete one Ward Warden, Desert Rain, or Crimson Carpet quest per Vana'diel day across all Abyssea areas. A target marker appears on your map to show your destination."},
+    {"title": "Talk to the Chocobo Tamer", "note": "Abyssea - Vunkerl, I-9, near the Resistance Sapper.",
+     "done": [],
+     "zone": 217, "spot": "chocobo-tamer",
+     "head": "Buy supplies and start the escort", "text": "Speak to the Chocobo Tamer near the Resistance Sapper to buy supplies and start the escort. Buy at least six Chocobo Blinkers (200 Cruor each) and trade them to the chocobo to narrow its sight to straight ahead; each lasts about one real minute. Its HP drops slowly during the trip, so consider buying Azouph Greens (300 Cruor each) to restore about 5% HP per bunch on a cooldown."},
+    {"title": "Escort to the Repair Trunk and load supplies", "note": "Abyssea - Vunkerl, F-8.",
+     "done": [],
+     "zone": 217, "spot": "repair-trunk",
+     "head": "Guide the chocobo to the Repair Trunk", "text": "Lead the chocobo to the Repair Trunk at F-8 while keeping monsters out of its sight. If it spots a monster, it yells \"Kweh!?\" and bolts back to the last safe spot; run back and interact with it to stop it. Take the north path past the Marids and Smilodons, dropping down cliffs along the south wall as shortcuts. When the log says the chocobo is close enough, examine the Repair Trunk to gather supplies, interact with the chocobo to load one supply (more slows it down), and choose Depart."},
+    {"title": "Escort back to the Chocobo Tamer", "note": "Abyssea - Vunkerl, I-9.",
+     "done": [],
+     "zone": 217, "spot": "chocobo-tamer",
+     "head": "Return to the Chocobo Tamer", "text": "Guide the chocobo back to the Chocobo Tamer at I-9. On the return trip, go past the Aestutars along the left wall, pausing the chocobo to clear threats, and clear the bats and Lord Varney if needed before reaching the camp. Speak to the Chocobo Tamer to finish the escort."},
+    {"title": "Return to the Resistance Sapper", "note": "Abyssea - Vunkerl, I-9. Reward: Cruor, Resistance Credits, and 0 to 1 Empyrean Armor +1 feet seals.",
+     "done": [{"completed": true}],
+     "zone": 217, "spot": "resistance-sapper",
+     "head": "Report to the Resistance Sapper", "text": "Talk to the Resistance Sapper at I-9 to complete the quest. You receive Cruor, Resistance Credits, and possibly an Empyrean Armor +1 feet seal."}
+  ]
+}

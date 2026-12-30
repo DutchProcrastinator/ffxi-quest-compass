@@ -1,0 +1,33 @@
+{
+  "name": "Empty Memories",
+  "label": "Jeuno quest",
+  "order": 13062,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 70
+  },
+  "completed": {
+    "log": 168,
+    "bit": 70
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Harith",
+      "note": "Harith, H-5.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Harith",
+      "text": "",
+      "zone": 243,
+      "spot": "harith"
+    }
+  ]
+}

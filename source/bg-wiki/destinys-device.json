@@ -1,0 +1,16 @@
+{
+ "page": "Destiny's Device",
+ "taken": "2026-12-29",
+ "changed": "split over the steps, shortened",
+ "steps": [
+  "• Speak to Octavien at Eastern Adoulin (I-8) while on Rune Fencer, He will give you the Key Item Runic kinegraver.",
+  "• Speak to Gaddiux at the Inventors' Coalition (Western Adoulin (J-10)), selecting the option referencing Adoulinian Kelp.\n • Next, Pick the top 2 options. (Ask if the rune stone is still there) and (The trial objectives.) until he mention the Yahse wildflower petal.",
+  "• Click the Yahse Wildflower in Yahse Hunting Grounds at (K-7) to receive a Yahse wildflower petal.",
+  "• In Marjami Ravine, travel to the ??? at the base of the waterfall east of Bivouac #2 at (I-8). Use Ignis three times, and then interact with the ??? for a cutscene and a Vial of vivid rainbow extract.\n • If you get stuck and don't get the cutscene return to Gaddiux and repeat the above until he tells you to first get a Yahse Wildflower petal and then head to Marjami.",
+  "• Speak to Gaddiux once more, again selecting the option referencing Adoulinian Kelp, for another cutscene.",
+  "• Speak to Octavien.",
+  "• Travel to the secret beach at (J-11) in Foret de Hennetiel (south of Bivouac #2) and examine the Bloodstained Glove on the shoreline for a cutscene.",
+  "• After all party members have watched the cutscene, click the Bloodstained Glove once more to spawn Insidio. This cutscene and fight can be done as any job, and Trusts are usable.\n • Insidio is an Orobon NM which notably has access to Mayhem Lantern (AoE Charm).\n  • Upon each usage of Mayhem Lantern, Insidio will gain a significant reduction to physical damage taken until it takes nearly no physical damage.\n • Party members actively participating in the quest will receive a Insidio's extinguished lantern upon defeat. Other members who are assisting will receive up to 10,000 Bayld (depending on the size of the party), if they have never assisted in this battle before.\n • Strategy for Insidio - If attempting to solo this fight, the easiest way to do so is to summon your trusts, preferably those that can deal magic damage, your best dps, and those that can Skillchain. Now pop Insidio and let your trusts get hate. Once they've gained a decent amount of hate, move well out of range of charm AoE. Alternatively use Tenebrae with Pflug and other Magic Evasion buffs. Now sit back and watch your trusts do all the work. Using this strategy with ilvl 119 gear trusts easily took down NM within 8-10 minutes.\n• (Optional) Examine the Bloodstained Glove after defeating Insidio.",
+  "• Return to Octavien to complete the quest and receive your reward.\n• (Optional) Talk to Zurko-Bazurko in Mhaura at the proto-waypoint for an additional cutscene. He will ask you to give him the runic kinegraver."
+ ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "The Salt of the Earth",
+  "label": "Bastok 9-1",
+  "page": "Bastok Mission 9-1",
+  "order": 9118,
+  "about": "Bastok mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 22,
+  "current": {
+    "log": 65535,
+    "series": "bastok"
+  },
+  "requires": [
+    "enter-the-talekeeper"
+  ],
+  "finished": "Next is Where Two Paths Converge.",
+  "steps": [
+    {
+      "title": "Go to Alois",
+      "note": "Alois, J-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "237:776",
+      "head": "Go to Alois",
+      "text": "",
+      "zone": 237,
+      "spot": "alois"
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 86
+  }
+}

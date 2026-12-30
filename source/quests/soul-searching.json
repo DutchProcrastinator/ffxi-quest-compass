@@ -1,0 +1,33 @@
+{
+  "name": "Soul Searching",
+  "label": "Outlands quest",
+  "order": 15042,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 162
+  },
+  "completed": {
+    "log": 184,
+    "bit": 162
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to The Sanctuary of Zi'Tah",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "121:202",
+      "head": "Go to The Sanctuary of Zi'Tah",
+      "text": "",
+      "zone": 121
+    }
+  ]
+}

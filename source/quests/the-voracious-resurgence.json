@@ -1,0 +1,30 @@
+{
+  "name": "The Voracious Resurgence",
+  "label": "Voracious Resurgence 1-1",
+  "page": "The Voracious Resurgence Mission 1-1",
+  "order": 8300,
+  "about": "The first Voracious Resurgence mission, starting in Bastok Mines.",
+  "checked": false,
+  "mission": 0,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is The Gloom Phantom's Approach.",
+  "steps": [
+    {
+      "title": "Talk to Gumbah",
+      "note": "Bastok Mines, J-7. Cutscene.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Talk to Gumbah in Bastok Mines",
+      "text": "To start this mission, you must have finished all Rhapsodies of Vana'diel missions and learned the Trust from Cipher: Iroha II. If you lost the cipher, you can get it again from the Mystic Retriever in Reisenjima Sanctorium. Home Point #3 is the nearest. You find Gumbah in the back of the house on the upper walkway (J-7). Talking to him plays a cutscene and finishes the mission.",
+      "zone": 234,
+      "spot": "gumbah"
+    }
+  ]
+}

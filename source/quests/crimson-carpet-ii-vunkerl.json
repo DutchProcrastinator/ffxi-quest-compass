@@ -1,0 +1,63 @@
+{
+  "name": "Crimson Carpet II (Vunkerl)",
+  "label": "Abyssea quest",
+  "order": 5102,
+  "about": "Infuse a fore trap in Abyssea - Vunkerl with weakening trap fluid from the right distance.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 141
+  },
+  "completed": {
+    "log": 232,
+    "bit": 141
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Talk to Resistance Sapper",
+      "note": "Abyssea - Vunkerl (I-9); start the quest and get Weakening trap fluid.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1631
+        }
+      ],
+      "head": "Talk to Resistance Sapper",
+      "text": "Talk to Resistance Sapper at I-9 in Abyssea - Vunkerl, near Veridical Conflux #00, to start the quest and receive the Weakening trap fluid key item. Only one Ward Warden, Desert Rain, or Crimson Carpet quest can be completed per Vana'diel day across all Abyssea areas.",
+      "zone": 217,
+      "spot": "resistance-sapper"
+    },
+    {
+      "title": "Infuse a Fore Trap",
+      "note": "Abyssea - Vunkerl (H-5 or J-12); check twice at the right distance.",
+      "done": [
+        {
+          "key_item": 1632
+        }
+      ],
+      "head": "Check a Fore Trap twice to infuse it",
+      "text": "Go to a Fore Trap at H-5 (north of Veridical Conflux #02, past the River Murex) or at J-12. Check the Fore Trap once to learn how far away to stand: 1 yalm is just inside the fringe, 2 yalms is right next to it without touching, and 5 yalms is the maximum distance. Move into position and check the Fore Trap again to infuse it; when done right, you are told to report back and silently receive the Weakening trap fluid bottle key item.",
+      "places": [
+        [217, "fore-trap-h5"],
+        [217, "fore-trap-j12"]
+      ]
+    },
+    {
+      "title": "Return to Resistance Sapper",
+      "note": "Abyssea - Vunkerl (I-9); complete the quest.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Report back to Resistance Sapper",
+      "text": "Return to Resistance Sapper at I-9 in Abyssea - Vunkerl to finish the quest. You receive 100 to 1,000 Cruor and 35 to 80 Resistance Credits based on how accurately you stood from the trap, plus a chance at an Empyrean Armor +1 feet seal.",
+      "zone": 217,
+      "spot": "resistance-sapper"
+    }
+  ]
+}

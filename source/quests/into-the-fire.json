@@ -1,0 +1,19 @@
+{
+  "name": "...Into the Fire",
+  "label": "Adoulin 4-1",
+  "page": "Seekers of Adoulin Mission 4-1",
+  "order": 1056,
+  "about": "Check on a problem at the Couriers' Coalition.",
+  "checked": false,
+  "mission": 71,
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["glimmer-of-portent"],
+  "finished": "Next is Melvien de Malecroix (Mission).",
+  "steps": [
+    {"title": "Talk to Kipligg", "note": "Kipligg, G-7.",
+     "done": [{"completed": true}],
+     "cutscene": "256:155",
+     "zone": 256, "spot": "kipligg",
+     "head": "Talk to Kipligg at the Couriers' Coalition", "text": "Go to the entrance of the Couriers' Coalition in Western Adoulin at G-7 and talk to Kipligg. After the cutscene, he asks you to head to the Waterfront in Western Adoulin, which completes this mission and starts Melvien de Malecroix (Mission)."}
+  ]
+}

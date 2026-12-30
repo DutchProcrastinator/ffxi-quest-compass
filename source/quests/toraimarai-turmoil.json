@@ -1,0 +1,36 @@
+{
+  "name": "Toraimarai Turmoil",
+  "label": "Windurst quest",
+  "order": 12073,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 80
+  },
+  "completed": {
+    "log": 160,
+    "bit": 80
+  },
+  "requires": [
+    "blue-ribbon-blues"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ohbiru-Dohbiru",
+      "note": "Ohbiru-Dohbiru, J-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "238:791",
+      "head": "Go to Ohbiru-Dohbiru",
+      "text": "",
+      "zone": 238,
+      "spot": "ohbiru-dohbiru"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "The Heart of the Matter",
+  "label": "Windurst 1-2",
+  "page": "Windurst Mission 1-2",
+  "order": 9201,
+  "about": "Windurst mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 1,
+  "current": {
+    "log": 65535,
+    "series": "windurst"
+  },
+  "requires": [
+    "the-horutoto-ruins-experiment"
+  ],
+  "finished": "Next is The Price of Peace.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 129
+  }
+}

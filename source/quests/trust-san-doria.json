@@ -1,0 +1,33 @@
+{
+  "name": "Trust: San d'Oria",
+  "label": "San d'Oria quest",
+  "order": 10081,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 119
+  },
+  "completed": {
+    "log": 144,
+    "bit": 119
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Gondebaud",
+      "note": "Gondebaud, L-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Gondebaud",
+      "text": "",
+      "zone": 230,
+      "spot": "gondebaud"
+    }
+  ]
+}

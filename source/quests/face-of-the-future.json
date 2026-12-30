@@ -1,0 +1,67 @@
+{
+  "name": "Face of the Future",
+  "label": "Crystal War quest",
+  "order": 7061,
+  "about": "A San d'Oria Crystal War quest in present-day Jugner Forest and Yughott Grotto.",
+  "checked": false,
+  "current": {"log": 136, "bit": 61},
+  "completed": {"log": 200, "bit": 61},
+  "requires": ["chasing-shadows"],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Enter Jugner Forest from Batallia Downs",
+      "note": "Batallia Downs, F-9. Walk into Jugner Forest for a cutscene.",
+      "done": [{"event": "104:44"}],
+      "zone": 105,
+      "spot": "jugner",
+      "head": "Walk into Jugner Forest from Batallia Downs",
+      "text": "This quest starts automatically after Chasing Shadows. You must walk into present-day Jugner Forest from present-day Batallia Downs through the F-9 exit; teleporting directly to Jugner Forest will not trigger the cutscene."
+    },
+    {
+      "title": "Examine the Metallic Hodgepodge",
+      "note": "Jugner Forest, F-9. Cutscene.",
+      "done": [{"event": "104:45"}],
+      "zone": 104,
+      "spot": "metallic-hodgepodge",
+      "head": "Examine the Metallic Hodgepodge",
+      "text": "Find the Metallic Hodgepodge at the base of a tree near the F-9/G-9 border in present-day Jugner Forest. Examine it for a cutscene."
+    },
+    {
+      "title": "Enter Ghelsba Outpost",
+      "note": "Ghelsba Outpost. Cutscene and Orcish infiltration kit.",
+      "done": [{"event": "140:57"}, {"key_item": 1278}],
+      "zone": 140,
+      "head": "Zone into Ghelsba Outpost",
+      "text": "Zoning into Ghelsba Outpost plays a cutscene that hands you the Orcish infiltration kit, a key item. You can reach it quickly via the Fort Ghelsba Survival Guide, Domenic in Lower Jeuno (J-7) for 750 gil, or by casting Escape from the Yughott Grotto Home Point. If you need another Orcish infiltration kit later, examine the Clandestine Marking at I-10."
+    },
+    {
+      "title": "Examine the Scrape Mark",
+      "note": "Yughott Grotto, Map 1, G-9. Cutscene.",
+      "done": [{"event": "142:1"}],
+      "zone": 142,
+      "spot": "scrape-mark",
+      "head": "Examine the Scrape Mark in Yughott Grotto",
+      "text": "Travel from Ghelsba Outpost into Map 1 of Yughott Grotto. At G-9, check the Scrape Mark. A cutscene comes before the fight."
+    },
+    {
+      "title": "Win the Face of the Future battlefield",
+      "note": "Yughott Grotto, Map 1, G-9. Defeat Fangmonger Colossus.",
+      "done": [{"event": "142:2"}],
+      "zone": 142,
+      "spot": "scrape-mark",
+      "head": "Enter the battlefield at the Scrape Mark",
+      "text": "Examine the Scrape Mark again to enter the battlefield. Drawing your weapon starts the fight immediately, even from a distance. Defeat Fangmonger Colossus to win; destroying the six Tombstones lowers its damage resistance, though more may respawn. Watch for Seismostomp and conal paralysis from Numbing Glare; all of them move slowly and can be kited while curing Excenmille and the other allies, making it doable solo or in a small group."
+    },
+    {
+      "title": "Examine the Cavernous Maw",
+      "note": "Batallia Downs, H-5. Cutscene and Griffon Ring.",
+      "done": [{"completed": true}],
+      "cutscene": "105:507",
+      "zone": 105,
+      "spot": "maw",
+      "head": "Examine the Cavernous Maw in Batallia Downs",
+      "text": "After the battle you are placed in Ghelsba Outpost. Head to the Cavernous Maw in present-day Batallia Downs at H-5, which must already be unlocked from the past. Have a free inventory slot for the Griffon Ring; if your inventory is full, you can claim it from a ??? near the maw in Batallia Downs [S] after making space."
+    }
+  ]
+}

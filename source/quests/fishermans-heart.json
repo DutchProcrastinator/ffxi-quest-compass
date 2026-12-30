@@ -1,0 +1,33 @@
+{
+  "name": "Fisherman's Heart",
+  "label": "Other areas quest",
+  "order": 14011,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 11
+  },
+  "completed": {
+    "log": 176,
+    "bit": 11
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Katsunaga",
+      "note": "Katsunaga, G-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Katsunaga",
+      "text": "",
+      "zone": 249,
+      "spot": "katsunaga"
+    }
+  ]
+}

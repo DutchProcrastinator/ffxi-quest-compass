@@ -1,0 +1,35 @@
+{
+  "name": "To Cure a Cough",
+  "label": "San d'Oria quest",
+  "order": 10019,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 20
+  },
+  "completed": {
+    "log": 144,
+    "bit": 20
+  },
+  "requires": [
+    "the-medicine-woman"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Nenne",
+      "note": "Nenne, F-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Nenne",
+      "text": "",
+      "zone": 230,
+      "spot": "nenne"
+    }
+  ]
+}

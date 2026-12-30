@@ -1,0 +1,70 @@
+{
+  "name": "Velkkovert Operations",
+  "label": "Adoulin quest",
+  "order": 2054,
+  "about": "Investigate the Blackthorn Coven's dealings with the Velkk.",
+  "checked": false,
+  "current": {
+    "log": 240,
+    "bit": 123
+  },
+  "completed": {
+    "log": 248,
+    "bit": 123
+  },
+  "requires": [
+    "thorn-in-the-side"
+  ],
+  "finished": "You receive 500 EXP and 1,000 Bayld. Next is The Good, the Bad, the Clement.",
+  "steps": [
+    {
+      "title": "Talk to Zaffeld",
+      "note": "Eastern Adoulin, J-8. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Zaffeld in Eastern Adoulin",
+      "text": "You must finish Thorn in the Side first. Talk to Zaffeld at J-8 in Eastern Adoulin to start the quest.",
+      "zone": 257,
+      "spot": "zaffeld"
+    },
+    {
+      "title": "Check Congregation Site",
+      "note": "Cirdas Caverns, east side of E-7. Cutscene.",
+      "done": [],
+      "head": "Examine the Congregation Site in Cirdas Caverns",
+      "text": "Head to Cirdas Caverns and examine the Congregation Site on the east side of E-7 for a cutscene. One route is Marjami Ravine waypoint #4, west into Woh Gates, then north and east into Cirdas Caverns, which requires climbing. If you have the Augural Conveyor at H-3 in Cirdas Caverns, you can use that instead.",
+      "zone": 270
+    },
+    {
+      "title": "Check Rocky Outcrop",
+      "note": "Dho Gates, G-8. Cutscene.",
+      "done": [],
+      "head": "Examine the Rocky Outcrop in Dho Gates",
+      "text": "Go to Dho Gates and examine the Rocky Outcrop at G-8 for a cutscene. The closest waypoint is the Marjami Ravine Frontier Station.",
+      "zone": 272
+    },
+    {
+      "title": "Defeat 5 Velkk",
+      "note": "Dho Gates, west of G-8.",
+      "done": [],
+      "head": "Defeat 5 Velkk west of the Rocky Outcrop",
+      "text": "Defeat 5 Velkk in the area west of the Rocky Outcrop in Dho Gates. Velkk in other parts of the zone do not count.",
+      "zone": 272
+    },
+    {
+      "title": "Return to Rocky Outcrop",
+      "note": "Dho Gates, G-8. Finishes the quest.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Examine the Rocky Outcrop again",
+      "text": "Examine the Rocky Outcrop at G-8 in Dho Gates again to complete the quest.",
+      "zone": 272
+    }
+  ]
+}

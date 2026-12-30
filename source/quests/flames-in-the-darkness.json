@@ -1,0 +1,69 @@
+{
+  "name": "Flames in the Darkness",
+  "label": "Promathia 7-2",
+  "page": "Promathia Mission 7-2",
+  "order": 6125,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "mission": 718,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "chains-and-bonds"
+  ],
+  "finished": "Next is Fire in the Eyes of Men.",
+  "steps": [
+    {
+      "title": "Check the north Dilapidated Gate",
+      "note": "Misareaux Coast.",
+      "done": [
+        {
+          "event": "25:12"
+        }
+      ],
+      "head": "Check the north Dilapidated Gate",
+      "text": "At F-7. The level 122 Unity warp is just south of it.",
+      "zone": 25
+    },
+    {
+      "title": "Talk to Sueleen",
+      "note": "Sueleen, H-6.",
+      "done": [
+        {
+          "event": "32:16"
+        }
+      ],
+      "head": "Talk to Sueleen",
+      "text": "In Sealion's Den.",
+      "zone": 32,
+      "spot": "sueleen"
+    },
+    {
+      "title": "Walk towards the palace",
+      "note": "Ru'Lude Gardens.",
+      "done": [
+        {
+          "event": "243:10051"
+        }
+      ],
+      "head": "Walk towards the palace",
+      "text": "A cutscene plays. The Ducal Guard's Ring can take you there.",
+      "zone": 243
+    },
+    {
+      "title": "Check the Marble Bridge Tavern door",
+      "note": "Upper Jeuno.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "244:10012",
+      "head": "Check the Marble Bridge Tavern door",
+      "text": "A last cutscene plays. On Rhapsodies missions you may have to click twice.",
+      "zone": 244
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Missionary Moblin",
+  "label": "Other areas quest",
+  "order": 14058,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 103
+  },
+  "completed": {
+    "log": 176,
+    "bit": 103
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Koblakiq",
+      "note": "Koblakiq, H-11.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "11:9",
+      "head": "Go to Koblakiq",
+      "text": "",
+      "zone": 11,
+      "spot": "koblakiq"
+    }
+  ]
+}

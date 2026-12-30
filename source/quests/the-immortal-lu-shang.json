@@ -1,0 +1,33 @@
+{
+  "name": "The Immortal Lu Shang",
+  "label": "Outlands quest",
+  "order": 15049,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 196
+  },
+  "completed": {
+    "log": 184,
+    "bit": 196
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Irmilant",
+      "note": "Irmilant, G-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Irmilant",
+      "text": "",
+      "zone": 247,
+      "spot": "irmilant"
+    }
+  ]
+}

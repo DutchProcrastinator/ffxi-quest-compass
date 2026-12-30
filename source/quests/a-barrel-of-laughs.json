@@ -1,0 +1,114 @@
+{
+  "name": "A Barrel of Laughs",
+  "label": "Adoulin quest",
+  "order": 2027,
+  "about": "Help Tarutaru Sauce recover a stolen mannequin in Adoulin.",
+  "checked": false,
+  "current": {
+    "log": 240,
+    "bit": 105
+  },
+  "completed": {
+    "log": 248,
+    "bit": 105
+  },
+  "requires": [
+    "to-laugh-is-to-love"
+  ],
+  "bring": [
+    {
+      "item": 1020,
+      "name": "Sickle",
+      "until": 5
+    }
+  ],
+  "finished": "You received 1,000 Experience Points and the title Sauce Supreme. Talk to Peladi Shalmohr at the Mummers' Coalition in Western Adoulin (G-10) with a free inventory slot to choose an earring reward (Anastasi Earring, Burana Earring, Gelos Earring, or Hija Earring).",
+  "steps": [
+    {
+      "title": "Examine the Mischief Marker",
+      "note": "Western Adoulin, J-11. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "wait": {
+        "day": "game",
+        "after": "to-laugh-is-to-love"
+      },
+      "zone": 256,
+      "spot": "mischief-marker",
+      "head": "Examine the Mischief Marker",
+      "text": "Wait until a new Vana'diel day after finishing To Laugh Is to Love. Then examine the Mischief Marker at J-11 in Western Adoulin for a cutscene to start the quest."
+    },
+    {
+      "title": "Examine Door: Depository",
+      "note": "Western Adoulin, J-11. Cutscene.",
+      "done": [],
+      "zone": 256,
+      "spot": "door-depository",
+      "head": "Examine Door: Depository",
+      "text": "Look to the left of the Mischief Marker for Door: Depository. Examine it for a cutscene."
+    },
+    {
+      "title": "Examine Entrance: Coliseum",
+      "note": "Rala Waterways, M-6. Cutscene.",
+      "done": [],
+      "zone": 258,
+      "spot": "entrance-coliseum",
+      "head": "Examine Entrance: Coliseum",
+      "text": "Enter Rala Waterways from Eastern Adoulin at F-7 near the Peacekeepers' Coalition waypoint, and go to M-6. Examine Entrance: Coliseum behind Yeggha Dolashi for a cutscene."
+    },
+    {
+      "title": "Win the battlefield",
+      "note": "Rala Waterways, M-6. Defeat Pupadi Dollmohr.",
+      "done": [],
+      "zone": 258,
+      "spot": "entrance-coliseum",
+      "head": "Enter the battlefield and defeat Pupadi Dollmohr",
+      "text": "Examine Entrance: Coliseum again to fight Celestin, Fabioso, and the mannequin Pupadi Dollmohr. You only need to defeat Pupadi Dollmohr (about 55,000 HP) to win, and Fabioso can cast Charm. Tuffle-Buffle and Musto-Rusto assist you, but they are frail and you lose immediately if either falls; hold the enemies away from them. If you fail, examine the Sauce Barrel on the Western Adoulin waterfront pier next to Jorin, buy the demanded food from a town vendor, trade it to the Sauce Barrel, and return here to retry."
+    },
+    {
+      "title": "Examine Door: Svenja's Manor",
+      "note": "Western Adoulin, I-8. Cutscene.",
+      "done": [],
+      "zone": 256,
+      "spot": "door-svenjas-manor",
+      "head": "Examine Door: Svenja's Manor",
+      "text": "Go to Door: Svenja's Manor at I-8 in Western Adoulin, near the Couriers' Coalition waypoint, and examine it for a cutscene. If you have already started Flowers for Svenja, enter Celennia Memorial Library for its cutscene first, then examine the door again until you get the cutscene with Musto-Rusto, Svenja, and Othellius."
+    },
+    {
+      "title": "Harvest a Guffawshroom",
+      "note": "Sih Gates, any Harvesting Point. You get the Guffawshroom.",
+      "done": [
+        {
+          "key_item": 2962
+        }
+      ],
+      "head": "Harvest a Guffawshroom in Sih Gates",
+      "text": "Bring extra Sickles; Tevigogo near the Western Adoulin exit sells them. Go to Sih Gates, target any Harvesting Point, and use /laugh at least once before trading a Sickle to get the Guffawshroom key item. Extra /laugh emotes may improve your odds."
+    },
+    {
+      "title": "Examine Door:Hospital",
+      "note": "Western Adoulin, I-9. Cutscene.",
+      "done": [],
+      "zone": 256,
+      "spot": "door-hospital",
+      "head": "Examine Door:Hospital",
+      "text": "Go to Door:Hospital at I-9 in Western Adoulin and examine it for a cutscene. If you get a message that the door is firmly shut, you are at a blocking stage of Flowers for Svenja and must progress further in that quest first."
+    },
+    {
+      "title": "Return to the Mischief Marker",
+      "note": "Western Adoulin, J-11. Finishes the quest.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "zone": 256,
+      "spot": "mischief-marker",
+      "head": "Examine the Mischief Marker to finish",
+      "text": "Return to the Mischief Marker at J-11 in Western Adoulin for the final cutscene. The quest finishes here with 1,000 Experience Points and the title Sauce Supreme. Afterward, talk to Peladi Shalmohr at the Mummers' Coalition in Western Adoulin (G-10) with a free inventory slot to pick your reward earring: Anastasi Earring, Burana Earring, Gelos Earring, or Hija Earring."
+    }
+  ]
+}

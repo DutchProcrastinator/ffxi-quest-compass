@@ -1,0 +1,34 @@
+{
+  "name": "Hook, Line, and Sinker",
+  "label": "Jeuno quest",
+  "order": 13063,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 71
+  },
+  "completed": {
+    "log": 168,
+    "bit": 71
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Omer",
+      "note": "Omer, G-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "245:10042",
+      "head": "Go to Omer",
+      "text": "",
+      "zone": 245,
+      "spot": "omer"
+    }
+  ]
+}

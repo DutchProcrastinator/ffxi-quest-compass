@@ -1,0 +1,33 @@
+{
+  "name": "An Explorer's Footsteps",
+  "label": "Other areas quest",
+  "order": 14015,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 19
+  },
+  "completed": {
+    "log": 176,
+    "bit": 19
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Abelard",
+      "note": "Abelard, G-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Abelard",
+      "text": "",
+      "zone": 248,
+      "spot": "abelard"
+    }
+  ]
+}

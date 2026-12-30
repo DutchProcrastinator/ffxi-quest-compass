@@ -1,0 +1,33 @@
+{
+  "name": "Trial by Wind",
+  "label": "Outlands quest",
+  "order": 15047,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 194
+  },
+  "completed": {
+    "log": 184,
+    "bit": 194
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Agado-Pugado",
+      "note": "Agado-Pugado, G-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Agado-Pugado",
+      "text": "",
+      "zone": 247,
+      "spot": "agado-pugado"
+    }
+  ]
+}

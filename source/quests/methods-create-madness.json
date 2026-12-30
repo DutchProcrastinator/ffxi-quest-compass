@@ -1,0 +1,34 @@
+{
+  "name": "Methods Create Madness",
+  "label": "San d'Oria quest",
+  "order": 10064,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 98
+  },
+  "completed": {
+    "log": 144,
+    "bit": 98
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Balasiel",
+      "note": "Balasiel, F-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "230:13",
+      "head": "Go to Balasiel",
+      "text": "",
+      "zone": 230,
+      "spot": "balasiel"
+    }
+  ]
+}

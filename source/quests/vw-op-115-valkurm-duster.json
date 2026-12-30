@@ -1,0 +1,33 @@
+{
+  "name": "VW Op. 115: Valkurm Duster",
+  "label": "Jeuno quest",
+  "order": 13134,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 168
+  },
+  "completed": {
+    "log": 168,
+    "bit": 168
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Mawl'gofaur",
+      "note": "Mawl'gofaur, H-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Mawl'gofaur",
+      "text": "",
+      "zone": 243,
+      "spot": "mawlgofaur"
+    }
+  ]
+}

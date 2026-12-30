@@ -1,0 +1,32 @@
+{
+  "name": "Sweets for the Soul",
+  "label": "Aht Urhgan 19",
+  "page": "Aht Urhgan Mission 19",
+  "order": 3018,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 18,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "passing-glory"
+  ],
+  "finished": "Next is Teahouse Tumult.",
+  "steps": [
+    {
+      "title": "Go to Aht Urhgan Whitegate",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Aht Urhgan Whitegate",
+      "text": "",
+      "zone": 50
+    }
+  ]
+}

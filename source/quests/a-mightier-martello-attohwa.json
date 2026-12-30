@@ -1,0 +1,93 @@
+{
+  "name": "A Mightier Martello (Attohwa)",
+  "label": "Abyssea quest",
+  "order": 5077,
+  "about": "Upgrade a Martello's fuel capacity in Abyssea - Attohwa.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 154
+  },
+  "completed": {
+    "log": 232,
+    "bit": 154
+  },
+  "requires": [],
+  "finished": "You receive Cruor, depending on the direction you stood when upgrading the Martello.",
+  "steps": [
+    {
+      "title": "Talk to the Machine Outfitter",
+      "note": "Abyssea - Attohwa, G-10. Get the Fuel reservoir.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1560
+        }
+      ],
+      "head": "Talk to the Machine Outfitter in Abyssea - Attohwa",
+      "text": "You need Fame level 3 in Abyssea - Attohwa. Talk to the Machine Outfitter at G-10 near the entrance and choose \"Assist with upgrades\" to start the quest and get the Fuel reservoir key item. You can only complete one Refuel and Replenish or A Mightier Martello quest per Vana'dielian day across all Abyssea areas. Do not leave the zone while on this quest, or you lose the Fuel reservoir and must restart.",
+      "zone": 215,
+      "spot": "machine-outfitter"
+    },
+    {
+      "title": "Upgrade a Martello",
+      "note": "Abyssea - Attohwa, any Martello. Get the Cracked fuel reservoir.",
+      "done": [
+        {
+          "key_item": 1562
+        }
+      ],
+      "head": "Upgrade a Martello in Abyssea - Attohwa",
+      "text": "Find any Martello in Abyssea - Attohwa, even if it is already at 100%, examine it, choose \"Prepare to upgrade martello\", and confirm. The chat log and the menu show different directions to stand; follow the direction in the menu for the best results. Your Fuel reservoir is replaced with a Cracked fuel reservoir, though the log does not announce it.",
+      "places": [
+        [
+          215,
+          "at-01-martello"
+        ],
+        [
+          215,
+          "at-02-martello"
+        ],
+        [
+          215,
+          "at-03-martello"
+        ],
+        [
+          215,
+          "at-04-martello"
+        ],
+        [
+          215,
+          "at-05-martello"
+        ],
+        [
+          215,
+          "at-06-martello"
+        ],
+        [
+          215,
+          "at-07-martello"
+        ],
+        [
+          215,
+          "at-08-martello"
+        ]
+      ]
+    },
+    {
+      "title": "Return to the Machine Outfitter",
+      "note": "Abyssea - Attohwa, G-10. Quest complete.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Return to the Machine Outfitter in Abyssea - Attohwa",
+      "text": "Talk to the Machine Outfitter at G-10 to turn in the Cracked fuel reservoir and finish the quest. You receive a Cruor reward based on the direction you stood when upgrading the Martello.",
+      "zone": 215,
+      "spot": "machine-outfitter"
+    }
+  ]
+}

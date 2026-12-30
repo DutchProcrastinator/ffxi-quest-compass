@@ -1,0 +1,34 @@
+{
+  "name": "Father and Son",
+  "label": "San d'Oria quest",
+  "order": 10004,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 4
+  },
+  "completed": {
+    "log": 144,
+    "bit": 4
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ailbeche",
+      "note": "Ailbeche, J-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "231:509",
+      "head": "Go to Ailbeche",
+      "text": "",
+      "zone": 231,
+      "spot": "ailbeche"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "name": "Vegetable Vegetable Crisis",
+  "label": "Adoulin quest",
+  "order": 2022,
+  "about": "Bring Amchuchu crafting materials and deliver her missive to Cid in Metalworks.",
+  "checked": false,
+  "current": {
+    "log": 240,
+    "bit": 110
+  },
+  "completed": {
+    "log": 248,
+    "bit": 110
+  },
+  "requires": [
+    "vegetable-vegetable-evolution"
+  ],
+  "finished": "You received 12 Rarab Tails, 2,000 bayld, and the title Inventor Extraordinaire. Next is Vegetable Vegetable Frustration.",
+  "steps": [
+    {
+      "title": "Check Amchuchu's Laboratory",
+      "note": "Western Adoulin, J-10 -- starts the quest.",
+      "wait": {
+        "day": "game",
+        "after": "vegetable-vegetable-evolution"
+      },
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Check Amchuchu's Laboratory",
+      "text": "You must have finished Raptor Rapture and waited one game day after clearing Vegetable Vegetable Evolution. Check Amchuchu's Laboratory at the Inventors' Coalition in Western Adoulin (J-10) to start the quest. Amchuchu asks you to bring a Midrium Ingot, Urunday Lumber, and Raaz Leather before she sends a missive to Cid.",
+      "zone": 256,
+      "spot": "amchuchus-laboratory"
+    },
+    {
+      "title": "Trade materials to Chanteillie",
+      "note": "Western Adoulin, J-10 -- Midrium Ingot, Urunday Lumber, Raaz Leather.",
+      "done": [],
+      "head": "Trade the three materials to Chanteillie",
+      "text": "Bring a Midrium Ingot, Urunday Lumber, and Raaz Leather. You can buy them on the Auction House or craft them (Smithing 93, Woodworking 92, and Leathercraft 84). Trade all three to Chanteillie at the Inventors' Coalition in Western Adoulin (J-10). If she does not say Amchuchu is ready, wait a game day and talk to her again.",
+      "zone": 256,
+      "spot": "chanteillie"
+    },
+    {
+      "title": "Get Amchuchu's Missive",
+      "note": "Western Adoulin, J-10 -- key item Amchuchu's Missive.",
+      "done": [
+        {
+          "key_item": 2505
+        }
+      ],
+      "head": "Check Amchuchu's Laboratory",
+      "text": "Check Amchuchu's Laboratory at the Inventors' Coalition in Western Adoulin (J-10) to receive the key item Amchuchu's Missive.",
+      "zone": 256,
+      "spot": "amchuchus-laboratory"
+    },
+    {
+      "title": "Talk to Cid",
+      "note": "Metalworks, H-8 -- deliver Amchuchu's Missive.",
+      "done": [],
+      "head": "Talk to Cid in Metalworks",
+      "text": "Go to Metalworks (H-8) and talk to Cid to deliver Amchuchu's Missive.",
+      "zone": 237,
+      "spot": "cid"
+    },
+    {
+      "title": "Check Amchuchu's Laboratory",
+      "note": "Western Adoulin, J-10 -- 12 Rarab Tails and 2,000 bayld.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Check Amchuchu's Laboratory for your reward",
+      "text": "Return to the Inventors' Coalition in Western Adoulin (J-10) and check Amchuchu's Laboratory to finish the quest. Keep a free inventory slot for the 12 Rarab Tails. You also receive 2,000 bayld and the title Inventor Extraordinaire.",
+      "zone": 256,
+      "spot": "amchuchus-laboratory"
+    }
+  ]
+}

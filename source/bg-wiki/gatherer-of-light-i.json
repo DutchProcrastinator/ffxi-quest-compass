@@ -1,0 +1,14 @@
+{
+ "page": "Crystalline Mission 3",
+ "taken": "2026-12-29",
+ "changed": "split over the steps, shortened",
+ "steps": [
+  "Retrieve a Key Item dropped from any Goblins in each of the three surrounding Jeuno field areas, used to pop a respective Goblin NM in that zone.\n• Any characters currently on (or previously completed) this mission can receive the goblin food key items as long as they are in the same party/alliance.\n• These Key Items have a low (5-10%?) obtainment rate, expect to kill dozens of Goblins. If you are in a party/alliance, one character at random will be chosen to receive it (if they don't have it already).\n• Party/alliance members do not have to be nearby to receive the key item, they can be anywhere in the zone.\n• NOTE: You must have the respective Goblin food Key Item when the NM is killed in order to obtain the Seedspall Key Item.\nSeedspall Roseum\n• Kill Goblins in Batallia Downs to obtain the Key Item Bowl of bland Goblin salad.\n • They are scattered around the west side of the zone.",
+  "• Examine the ??? at (F-5) (middle) to pop Vegnix Greenthumb, and kill it to receive Seedspall Roseum.\n • The ??? is on the upper level of the area, which is connected to Beaucedine Glacier.\n  • If you've unlocked the Lycopodium Warps in the past, trade a flower to the glowing spot at Batallia Downs (F-5) to teleport up.\n  • The Survival Guide will bring you to (H-9) in Beaucedine Glacier. From there, navigate the area to reach the connection at (H-11).\n  • You can teleport to Beaucedine Glacier via Voidwatch NPC (requires level 75 and Adventurer's Certificate). Walking there requires going through Ranguemont Pass (requires Adventurer's Certificate).",
+  "Seedspall Caerulum\n• Kill Goblins in Rolanberry Fields to obtain the Key Item Jug of greasy Goblin juice.",
+  "• Examine the ??? at (D-11) (NE corner) to pop Chuglix Berrypaws, and kill it to receive Seedspall Caerulum.\n • The ??? is on the upper level of the area, which is connected to Crawlers' Nest.\n  • The Unity Warp 125 to Rolanberry Fields will bring you to (D-11).\n  • As it shares the same area as Simurgh, it can be reached by Voidwatch NPC teleport (Jeuno -> Crawlers' Nest (entrance)).",
+  "Seedspall Viridis\n• Kill Goblins in Sauromugue Champaign to obtain the Key Item Chunk of smoked Goblin grub.\n • Some are scattered around the Survival Guide area, which is conveniently close to the ???.",
+  "• Examine the ??? at (J-9) (almost exactly at the I/J-9/10 intersection) to pop Dribblix Greasemaw, and kill it to receive Seedspall Viridis.\n • The Survival Guide to Sauromugue Champaign will bring you to (J-10).\n • As it shares the same area as Roc, it can be reached by Voidwatch NPC teleport (Jeuno > Garlaige Citadel (entrance)).",
+  "Finally, examine the ??? at (G-6) in Qufim Island with the 3 Seedspall Key Items for a cutscene."
+ ]
+}

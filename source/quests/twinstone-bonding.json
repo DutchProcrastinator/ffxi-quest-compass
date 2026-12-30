@@ -1,0 +1,33 @@
+{
+  "name": "Twinstone Bonding",
+  "label": "Windurst quest",
+  "order": 12055,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 62
+  },
+  "completed": {
+    "log": 160,
+    "bit": 62
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Gioh Ajihri",
+      "note": "Gioh Ajihri, K-5.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Gioh Ajihri",
+      "text": "",
+      "zone": 241,
+      "spot": "gioh-ajihri"
+    }
+  ]
+}

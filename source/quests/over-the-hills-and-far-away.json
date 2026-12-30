@@ -1,0 +1,35 @@
+{
+  "name": "Over the Hills and Far Away",
+  "label": "San d'Oria quest",
+  "order": 10076,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 112
+  },
+  "completed": {
+    "log": 144,
+    "bit": 112
+  },
+  "requires": [
+    "a-squires-test-ii"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Antreneau",
+      "note": "Antreneau, G-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Antreneau",
+      "text": "",
+      "zone": 232,
+      "spot": "antreneau"
+    }
+  ]
+}

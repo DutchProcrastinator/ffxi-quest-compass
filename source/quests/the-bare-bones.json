@@ -1,0 +1,34 @@
+{
+  "name": "The Bare Bones",
+  "label": "Bastok quest",
+  "order": 11038,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 38
+  },
+  "completed": {
+    "log": 152,
+    "bit": 38
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Degenhard",
+      "note": "Degenhard, I-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "235:258",
+      "head": "Go to Degenhard",
+      "text": "",
+      "zone": 235,
+      "spot": "degenhard"
+    }
+  ]
+}

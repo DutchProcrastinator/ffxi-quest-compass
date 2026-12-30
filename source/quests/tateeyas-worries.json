@@ -1,0 +1,66 @@
+{
+  "name": "Tateeya's Worries",
+  "label": "Voracious Resurgence 5-3",
+  "page": "The Voracious Resurgence Mission 5-3",
+  "order": 8320,
+  "about": "Check on Ghatsad's latest Olduum discovery in Aht Urhgan Whitegate.",
+  "checked": false,
+  "mission": 20,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is The Seagull Phratrie.",
+  "steps": [
+    {
+      "title": "Talk to Tateeya",
+      "note": "Aht Urhgan Whitegate (I-7), Automaton Workshop, cutscene.",
+      "done": [],
+      "head": "Talk to Tateeya in Aht Urhgan Whitegate",
+      "text": "Go to the Automaton Workshop at I-7 in Aht Urhgan Whitegate and talk to Tateeya for a cutscene.",
+      "zone": 50,
+      "spot": "tateeya"
+    },
+    {
+      "title": "Talk to Ghatsad",
+      "note": "Aht Urhgan Whitegate (I-7), Automaton Workshop, cutscene.",
+      "done": [],
+      "head": "Talk to Ghatsad in Aht Urhgan Whitegate",
+      "text": "Talk to Ghatsad in the Automaton Workshop at I-7 for another cutscene. If you are in the middle of No Strings Attached, you may not be able to continue until you finish it.",
+      "zone": 50,
+      "spot": "ghatsad"
+    },
+    {
+      "title": "Check the Ornamental Door",
+      "note": "Jade Sepulcher, via Bhaflau Thickets Map 2 (H-9), cutscene.",
+      "done": [],
+      "head": "Go to Jade Sepulcher and examine the Ornamental Door",
+      "text": "Enter Jade Sepulcher from Bhaflau Thickets Map 2 at H-9. The fastest way is Home Point #1 in Bhaflau Thickets, or you can take the Mamool Ja Staging Point and head north. Inside Jade Sepulcher, examine the Ornamental Door for a cutscene.",
+      "zone": 52,
+      "spot": "jade-sepulcher"
+    },
+    {
+      "title": "Win the battlefield",
+      "note": "Jade Sepulcher, Ornamental Door, fight four foes.",
+      "done": [],
+      "head": "Examine the Ornamental Door again and win the fight",
+      "text": "Examine the Ornamental Door again to enter the Tateeya's Worries battlefield. The four foes are Drakeweaver Hageel Ja (PLD), Riftweaver Pomaal Ja (BLU) and Fistweaver Mufaal Ja (MNK) with 60k HP each, and Glyphweaver Sikool Ja (BLM) with 100k HP. Trusts can be used, and all foes use their 1-hour abilities and can be slept or silenced. Glyphweaver Sikool Ja casts Stun, Thunder V, Thunder VI, Ionohelix II, and Thundaja, which hit Trusts hard, and he stays at 1% HP until you break his weapon by using a weaponskill during or right after his melee attack.",
+      "zone": 52,
+      "spot": "jade-sepulcher"
+    },
+    {
+      "title": "Examine Imperial Whitegate",
+      "note": "Aht Urhgan Whitegate (L-9), cutscene and Thunder Hammer.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Examine Imperial Whitegate in Aht Urhgan Whitegate",
+      "text": "Return to Aht Urhgan Whitegate and examine Imperial Whitegate at L-9 for the final cutscene and the Thunder Hammer. Make sure you have a free inventory slot, and do not discard the Thunder Hammer because you will need it for a later mission.",
+      "zone": 50,
+      "spot": "imperial-whitegate"
+    }
+  ]
+}

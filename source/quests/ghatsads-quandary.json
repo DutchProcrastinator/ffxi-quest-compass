@@ -1,0 +1,101 @@
+{
+  "name": "Ghatsad's Quandary",
+  "label": "Voracious Resurgence 5-1",
+  "page": "The Voracious Resurgence Mission 5-1",
+  "order": 8318,
+  "about": "Ghatsad asks you to follow up on old Goblin legends in Mount Zhayolm.",
+  "checked": false,
+  "mission": 18,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is The Revelation.",
+  "steps": [
+    {
+      "title": "Talk to Ghatsad",
+      "note": "Aht Urhgan Whitegate, I-7. Receive Gift for Megomak.",
+      "done": [
+        {
+          "key_item": 3263
+        }
+      ],
+      "head": "Talk to Ghatsad in the Automaton Workshop",
+      "text": "Speak with Ghatsad at I-7 in Aht Urhgan Whitegate, near Home Point #1, for a cutscene. You receive the Gift for Megomak key item. You will need the permanent Cast metal plate key item for the next step in Mount Zhayolm.",
+      "zone": 50,
+      "spot": "ghatsad"
+    },
+    {
+      "title": "Examine the Acid-eaten Door",
+      "note": "Mount Zhayolm, I-9. Lose Gift for Megomak.",
+      "done": [],
+      "head": "Examine the Acid-eaten Door in Mount Zhayolm",
+      "text": "Travel to Mount Zhayolm via the Halvung Staging Point. Open the Gates of Halvung at J-7 with your Cast metal plate key item, then head southwest and take the ramp in central I-8. Go west and south to the Acid-eaten Door in the northwest corner of I-9 for a cutscene. You lose the Gift for Megomak.",
+      "zone": 61,
+      "spot": "acid-eaten-door"
+    },
+    {
+      "title": "Examine the Entry Gate",
+      "note": "Hazhalm Testing Grounds. Cutscene.",
+      "done": [],
+      "head": "Examine the Entry Gate in Hazhalm Testing Grounds",
+      "text": "Enter Hazhalm Testing Grounds from Caedarva Mire at D-10; Caedarva Mire Home Point #1 is the fastest way there. Examine the Entry Gate inside for a cutscene.",
+      "zone": 78,
+      "spot": "entry-gate"
+    },
+    {
+      "title": "Examine Vexing Sniffles",
+      "note": "Caedarva Mire, E-10. Cutscene.",
+      "done": [],
+      "head": "Examine the Vexing Sniffles in Caedarva Mire",
+      "text": "Step back out into Caedarva Mire and go to the graveyard outside Hazhalm Testing Grounds. Examine the Vexing Sniffles at E-10 for a cutscene.",
+      "zone": 79,
+      "spot": "vexing-sniffles"
+    },
+    {
+      "title": "Win the battle",
+      "note": "Caedarva Mire, E-10. Receive Pure white ampoule.",
+      "done": [
+        {
+          "key_item": 3264
+        }
+      ],
+      "head": "Examine Vexing Sniffles again and win the fight",
+      "text": "Back at the Vexing Sniffles (E-10) you fight Gloom Phantom (WAR/DRK), Magh Bihu (MNK) and Dazbog (PLD). Each has about 60,000 HP. Mnejing fights alongside you and must be kept alive. After winning, you receive the Pure white ampoule key item.",
+      "zone": 79,
+      "spot": "vexing-sniffles"
+    },
+    {
+      "title": "Examine Vexing Sniffles again",
+      "note": "Caedarva Mire, E-10. Cutscene.",
+      "done": [],
+      "head": "Examine the Vexing Sniffles a final time",
+      "text": "Examine the Vexing Sniffles at E-10 in Caedarva Mire one more time for a cutscene.",
+      "zone": 79,
+      "spot": "vexing-sniffles"
+    },
+    {
+      "title": "Return to the Acid-eaten Door",
+      "note": "Mount Zhayolm, I-9. Lose Pure white ampoule.",
+      "done": [],
+      "head": "Return to the Acid-eaten Door in Mount Zhayolm",
+      "text": "Go back to the Acid-eaten Door at I-9 in Mount Zhayolm and examine it for a cutscene. You lose the Pure white ampoule.",
+      "zone": 61,
+      "spot": "acid-eaten-door"
+    },
+    {
+      "title": "Return to Ghatsad",
+      "note": "Aht Urhgan Whitegate, I-7. 20,000 gil.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Return to Ghatsad in Aht Urhgan Whitegate",
+      "text": "Ghatsad (I-7, Aht Urhgan Whitegate) ends the mission and gives you 20,000 gil.",
+      "zone": 50,
+      "spot": "ghatsad"
+    }
+  ]
+}

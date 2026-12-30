@@ -1,0 +1,33 @@
+{
+  "name": "The Postman Always K.O.'s Twice",
+  "label": "Windurst quest",
+  "order": 12026,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 19
+  },
+  "completed": {
+    "log": 160,
+    "bit": 19
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ambrosius",
+      "note": "Ambrosius, J-12.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ambrosius",
+      "text": "",
+      "zone": 239,
+      "spot": "ambrosius"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "Path of the Beastmaster",
+  "label": "Jeuno quest",
+  "order": 13020,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 19
+  },
+  "completed": {
+    "log": 168,
+    "bit": 19
+  },
+  "requires": [
+    "save-my-son"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Brutus",
+      "note": "Brutus, G-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "244:70",
+      "head": "Go to Brutus",
+      "text": "",
+      "zone": 244,
+      "spot": "brutus"
+    }
+  ]
+}

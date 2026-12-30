@@ -1,0 +1,34 @@
+{
+  "name": "All at Sea",
+  "label": "Windurst quest",
+  "order": 12028,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 23
+  },
+  "completed": {
+    "log": 160,
+    "bit": 23
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Paytah",
+      "note": "Paytah, I-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "240:295",
+      "head": "Go to Paytah",
+      "text": "",
+      "zone": 240,
+      "spot": "paytah"
+    }
+  ]
+}

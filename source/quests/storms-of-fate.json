@@ -1,0 +1,34 @@
+{
+  "name": "Storms of Fate",
+  "label": "Jeuno quest",
+  "order": 13083,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 86
+  },
+  "completed": {
+    "log": 168,
+    "bit": 86
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Esha'ntarl",
+      "note": "Esha'ntarl, H-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "243:143",
+      "head": "Go to Esha'ntarl",
+      "text": "",
+      "zone": 243,
+      "spot": "eshantarl"
+    }
+  ]
+}

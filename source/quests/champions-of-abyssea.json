@@ -1,0 +1,23 @@
+{
+  "name": "Champions of Abyssea",
+  "label": "Abyssea quest",
+  "order": 5015,
+  "about": "Gilgamesh investigates a strange breakdown of the land in Abyssea.",
+  "checked": false,
+  "requires": ["tenuous-existence"],
+  "current": {"log": 224, "bit": 171},
+  "completed": {"log": 232, "bit": 171},
+  "finished": "A Sea Dog's Summons starts automatically.",
+  "steps": [
+    {
+      "title": "Talk to Joachim",
+      "note": "Port Jeuno, H-8. Needs seven of the nine Abyssea zone quests.",
+      "done": [{"completed": true}],
+      "cutscene": "246:342",
+      "zone": 246,
+      "spot": "joachim",
+      "head": "Talk to Joachim in Port Jeuno",
+      "text": "This quest starts automatically when you finish Tenuous Existence. Before Joachim gives you the cutscene, you must complete any seven of the nine Abyssea zone quests: A Goldstruck Gigas, To Paste a Peiste, Megadrile Menace, The Beast of Bastore, A Delectable Demon, A Fluttery Fiend, A Beaked Blusterer, A Man-eating Mite, and An Ulcerous Uragnite. Then talk to Joachim at H-8 in Port Jeuno for a cutscene to finish this quest and start A Sea Dog's Summons."
+    }
+  ]
+}

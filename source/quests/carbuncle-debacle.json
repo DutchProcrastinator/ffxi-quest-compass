@@ -1,0 +1,35 @@
+{
+  "name": "Carbuncle Debacle",
+  "label": "Windurst quest",
+  "order": 12076,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 83
+  },
+  "completed": {
+    "log": 160,
+    "bit": 83
+  },
+  "requires": [
+    "class-reunion"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Carbuncle",
+      "note": "Carbuncle, H-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Carbuncle",
+      "text": "",
+      "zone": 239,
+      "spot": "carbuncle"
+    }
+  ]
+}

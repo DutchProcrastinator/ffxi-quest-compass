@@ -1,0 +1,39 @@
+{
+  "name": "The Celestial Nexus",
+  "label": "Zilart 16",
+  "page": "Zilart Mission 16",
+  "order": 6015,
+  "about": "Rise of the Zilart mission.",
+  "checked": false,
+  "mission": 28,
+  "current": {
+    "log": 65535,
+    "series": "zilart"
+  },
+  "requires": [
+    "the-sealed-shrine"
+  ],
+  "finished": "Next is Awakening.",
+  "steps": [
+    {
+      "title": "Cross the Shrine of Ru'Avitau",
+      "note": "The Shrine of Ru'Avitau.",
+      "done": [],
+      "head": "Cross the Shrine of Ru'Avitau",
+      "text": "Much here detects magic: bring Silent Oils and Prism Powders. The yellow doors need the east monolith at H-10 to be active; you reach it from the H-8 entrance. Then enter from I-6, go through the yellow door past J-7, through the rooms at H-7 and H-10, and north down the stairs to H-9.",
+      "zone": 178
+    },
+    {
+      "title": "Defeat Eald'narche",
+      "note": "The Celestial Nexus.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Defeat Eald'narche",
+      "text": "The battle has two forms. First break the Exoplates around him; keep mages far away and put shadows up before each Phase Shift. The second form teleports and casts black magic. Winning finishes the mission and puts you in the Hall of the Gods.",
+      "zone": 181
+    }
+  ]
+}

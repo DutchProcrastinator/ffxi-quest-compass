@@ -1,0 +1,33 @@
+{
+  "name": "VW Op. 026: Tavnazian Terrors",
+  "label": "Other areas quest",
+  "order": 14051,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 84
+  },
+  "completed": {
+    "log": 176,
+    "bit": 84
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Owain",
+      "note": "Owain, H-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Owain",
+      "text": "",
+      "zone": 26,
+      "spot": "owain"
+    }
+  ]
+}

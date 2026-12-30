@@ -1,0 +1,33 @@
+{
+  "name": "The Amazin' Scorpio",
+  "label": "Windurst quest",
+  "order": 12054,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 61
+  },
+  "completed": {
+    "log": 160,
+    "bit": 61
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Soni-Muni",
+      "note": "Soni-Muni, H-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Soni-Muni",
+      "text": "",
+      "zone": 241,
+      "spot": "soni-muni"
+    }
+  ]
+}

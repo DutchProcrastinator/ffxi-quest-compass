@@ -1,0 +1,35 @@
+{
+  "name": "Groceries",
+  "label": "Bastok quest",
+  "page": "Groceries",
+  "order": 11037,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 37
+  },
+  "completed": {
+    "log": 152,
+    "bit": 37
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Tami",
+      "note": "Tami, J-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "234:113",
+      "head": "Go to Tami",
+      "text": "",
+      "zone": 234,
+      "spot": "tami"
+    }
+  ]
+}

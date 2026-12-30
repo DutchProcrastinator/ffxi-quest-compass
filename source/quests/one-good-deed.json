@@ -1,0 +1,34 @@
+{
+  "name": "One Good Deed?",
+  "label": "Windurst quest",
+  "order": 12085,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 92
+  },
+  "completed": {
+    "log": 160,
+    "bit": 92
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Chipmy-Popmy",
+      "note": "Chipmy-Popmy, C-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "240:597",
+      "head": "Go to Chipmy-Popmy",
+      "text": "",
+      "zone": 240,
+      "spot": "chipmy-popmy"
+    }
+  ]
+}

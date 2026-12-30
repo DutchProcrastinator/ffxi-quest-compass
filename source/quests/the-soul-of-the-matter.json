@@ -1,0 +1,64 @@
+{
+  "name": "The Soul of The Matter",
+  "label": "Abyssea quest",
+  "order": 5033,
+  "about": "Capture notorious monsters on Gauger Plates for Cleades in Abyssea - Konschtat.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 17
+  },
+  "completed": {
+    "log": 232,
+    "bit": 17
+  },
+  "requires": [
+    "rose-on-the-heath"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Talk to Cleades",
+      "note": "Abyssea - Konschtat, G-5. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Cleades",
+      "text": "You need Abyssea - Konschtat fame level 1 and Rose on the Heath completed. Take Veridical Conflux #06 and head southeast to G-5, then talk to Cleades to start the quest.",
+      "zone": 15,
+      "spot": "cleades"
+    },
+    {
+      "title": "Get a Soulgauger SGR-1 and Gauger Plates",
+      "note": "Abyssea - Konschtat, G-5. Lined Casket next to Cleades.",
+      "done": [],
+      "head": "Examine the Lined Casket next to Cleades",
+      "text": "Check the Lined Casket beside Cleades to get a Soulgauger SGR-1 and buy Gauger Plates for 5 Cruor each. One purchase can be as many as 12 Gauger Plates. Keep free inventory slots for them.",
+      "zone": 15,
+      "spot": "lined-casket"
+    },
+    {
+      "title": "Capture an NM on a Gauger Plate",
+      "note": "Abyssea - Konschtat. Use Soulgauger SGR-1 on an NM.",
+      "done": [],
+      "head": "Capture an Abyssea - Konschtat NM",
+      "text": "Equip the Soulgauger SGR-1 and Gauger Plates, then use them on an NM in Abyssea - Konschtat (it does not work in other Abyssea zones). Stand about 5 yalms in front of the NM for a better appraisal; you do not need to lower its HP. Guimauve and Pavan are close by and do not aggro.",
+      "zone": 15
+    },
+    {
+      "title": "Trade a captured plate to Cleades",
+      "note": "Abyssea - Konschtat, G-5. Cruor and augmented Behemoth Ring.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Trade your captured Gauger Plate to Cleades",
+      "text": "Return to Cleades at G-5 and trade him a captured Gauger Plate for appraisal. If he rejects it, trade another until he accepts one. You receive 400 to 520 Cruor and an augmented Behemoth Ring the first time (keep a free inventory slot), or 200 to 260 Cruor on repeats; repeatable once per Vana'diel day.",
+      "zone": 15,
+      "spot": "cleades"
+    }
+  ]
+}

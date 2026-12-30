@@ -1,0 +1,33 @@
+{
+  "name": "A Job for the Consortium",
+  "label": "San d'Oria quest",
+  "order": 10034,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 67
+  },
+  "completed": {
+    "log": 144,
+    "bit": 67
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Portaure",
+      "note": "Portaure, H-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Portaure",
+      "text": "",
+      "zone": 232,
+      "spot": "portaure"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Trial-Size Trial by Fire",
+  "label": "Outlands quest",
+  "order": 15013,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 15
+  },
+  "completed": {
+    "log": 184,
+    "bit": 15
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Dodmos",
+      "note": "Dodmos, J-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Dodmos",
+      "text": "",
+      "zone": 250,
+      "spot": "dodmos"
+    }
+  ]
+}

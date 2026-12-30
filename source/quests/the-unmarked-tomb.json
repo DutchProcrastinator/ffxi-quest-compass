@@ -1,0 +1,84 @@
+{
+  "name": "The Unmarked Tomb",
+  "label": "Abyssea quest",
+  "order": 5139,
+  "about": "Help Doctor Oiheaurese search for a buried wyvern egg.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 84
+  },
+  "completed": {
+    "log": 232,
+    "bit": 84
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Talk to Oiheaurese",
+      "note": "Abyssea - Altepa, G-7. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Oiheaurese",
+      "text": "Requires Abyssea - Altepa fame level 6. Talk to Oiheaurese (A) at G-7, near Veridical Conflux #07 at the Oasis of Revelation Rock. He asks you for a Wyvern egg.",
+      "zone": 218,
+      "spot": "oiheaurese"
+    },
+    {
+      "title": "Talk to Yachemidot",
+      "note": "Abyssea - Altepa, J-9. Gives Wyvern egg.",
+      "done": [
+        {
+          "key_item": 1762
+        }
+      ],
+      "head": "Talk to Yachemidot",
+      "text": "Walk to Yachemidot (A) at J-9 in Abyssea - Altepa and talk to him. You receive the Wyvern egg key item.",
+      "zone": 218,
+      "spot": "yachemidot"
+    },
+    {
+      "title": "Examine ??? in Meriphataud Mountains",
+      "note": "Meriphataud Mountains, K-8. Gives Wyvern egg shell.",
+      "done": [
+        {
+          "key_item": 1763
+        }
+      ],
+      "head": "Examine the ??? at K-8",
+      "text": "Travel to Meriphataud Mountains and follow the Spine's east side to K-8. Taking the Survival Guide to Castle Oztroja is the fastest way there. Examine the ??? to receive the Wyvern egg shell key item.",
+      "zone": 119,
+      "spot": "qm1"
+    },
+    {
+      "title": "Return to Yachemidot",
+      "note": "Abyssea - Altepa, J-9. Gives Emerald abyssite of lenity.",
+      "done": [
+        {
+          "key_item": 1420
+        }
+      ],
+      "head": "Return to Yachemidot",
+      "text": "Go back to Yachemidot (A) at J-9 in Abyssea - Altepa and talk to him. You receive the Emerald abyssite of lenity key item.",
+      "zone": 218,
+      "spot": "yachemidot"
+    },
+    {
+      "title": "Return to Oiheaurese",
+      "note": "Abyssea - Altepa, G-7. Ends the quest.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Return to Oiheaurese",
+      "text": "Talk to Oiheaurese (A) at G-7 in Abyssea - Altepa to finish the quest. You receive 1,200 Cruor.",
+      "zone": 218,
+      "spot": "oiheaurese"
+    }
+  ]
+}

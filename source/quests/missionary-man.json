@@ -1,0 +1,33 @@
+{
+  "name": "Missionary Man",
+  "label": "Outlands quest",
+  "order": 15005,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 7
+  },
+  "completed": {
+    "log": 184,
+    "bit": 7
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Rauteinot",
+      "note": "Rauteinot, G-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Rauteinot",
+      "text": "",
+      "zone": 250,
+      "spot": "rauteinot"
+    }
+  ]
+}

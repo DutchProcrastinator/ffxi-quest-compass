@@ -1,0 +1,36 @@
+{
+  "name": "Shattering Stars",
+  "label": "Jeuno quest",
+  "order": 13072,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 132
+  },
+  "completed": {
+    "log": 168,
+    "bit": 132
+  },
+  "requires": [
+    "riding-on-the-clouds"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Maat",
+      "note": "Maat, H-5.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "243:93",
+      "head": "Go to Maat",
+      "text": "",
+      "zone": 243,
+      "spot": "maat"
+    }
+  ]
+}

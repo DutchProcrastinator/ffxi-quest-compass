@@ -1,0 +1,38 @@
+{
+  "name": "Magicite",
+  "label": "Bastok 4-1",
+  "page": "Bastok Mission 4-1",
+  "order": 9109,
+  "about": "Bastok mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 13,
+  "current": {
+    "log": 65535,
+    "series": "bastok"
+  },
+  "requires": [
+    "jeuno"
+  ],
+  "finished": "Next is Darkness Rising.",
+  "steps": [
+    {
+      "title": "Go to Goggehn",
+      "note": "Goggehn, H-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "243:37",
+      "head": "Go to Goggehn",
+      "text": "",
+      "zone": 243,
+      "spot": "goggehn"
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 77
+  }
+}

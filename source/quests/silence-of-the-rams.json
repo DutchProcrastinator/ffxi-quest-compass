@@ -1,0 +1,34 @@
+{
+  "name": "Silence of the Rams",
+  "label": "Bastok quest",
+  "order": 11048,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 48
+  },
+  "completed": {
+    "log": 152,
+    "bit": 48
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Paujean",
+      "note": "Paujean, F-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "236:196",
+      "head": "Go to Paujean",
+      "text": "",
+      "zone": 236,
+      "spot": "paujean"
+    }
+  ]
+}

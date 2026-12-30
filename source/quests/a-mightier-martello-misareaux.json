@@ -1,0 +1,93 @@
+{
+  "name": "A Mightier Martello (Misareaux)",
+  "label": "Abyssea quest",
+  "order": 5094,
+  "about": "Install a new fuel reservoir in a martello in Abyssea - Misareaux.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 155
+  },
+  "completed": {
+    "log": 232,
+    "bit": 155
+  },
+  "requires": [],
+  "finished": "You receive Cruor, in an amount that depends on the direction you stood when upgrading the martello.",
+  "steps": [
+    {
+      "title": "Talk to Machine Outfitter",
+      "note": "Abyssea - Misareaux, K-7. Choose Assist with upgrades for a Fuel reservoir.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1560
+        }
+      ],
+      "head": "Talk to Machine Outfitter in Abyssea - Misareaux",
+      "text": "You need Fame level 2 in Abyssea - Misareaux. Talk to the Machine Outfitter near the entrance at K-7 and choose \"Assist with upgrades\" to start the quest and receive the Fuel reservoir key item. Do not leave the zone during this quest, or you will lose the key item and have to start over. Refuel and Replenish and A Mightier Martello share one turn per game day, in all of Abyssea together.",
+      "zone": 216,
+      "spot": "machine-outfitter"
+    },
+    {
+      "title": "Upgrade a Martello",
+      "note": "Abyssea - Misareaux. Stand in the direction the menu asks for.",
+      "done": [
+        {
+          "key_item": 1562
+        }
+      ],
+      "head": "Upgrade any Martello in Abyssea - Misareaux",
+      "text": "Go to any Martello in Abyssea - Misareaux (MS-01 through MS-08); you can upgrade one even if it is already at 100%. Examine it, choose \"Prepare to upgrade martello\", and confirm. The log and the menu name different directions to stand in; follow the direction given in the menu for the best results. Your Fuel reservoir is replaced with a Cracked fuel reservoir.",
+      "places": [
+        [
+          216,
+          "ms-01-martello"
+        ],
+        [
+          216,
+          "ms-02-martello"
+        ],
+        [
+          216,
+          "ms-03-martello"
+        ],
+        [
+          216,
+          "ms-04-martello"
+        ],
+        [
+          216,
+          "ms-05-martello"
+        ],
+        [
+          216,
+          "ms-06-martello"
+        ],
+        [
+          216,
+          "ms-07-martello"
+        ],
+        [
+          216,
+          "ms-08-martello"
+        ]
+      ]
+    },
+    {
+      "title": "Return to Machine Outfitter",
+      "note": "Abyssea - Misareaux, K-7. Receive Cruor.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Return to Machine Outfitter in Abyssea - Misareaux",
+      "text": "Return to the Machine Outfitter at K-7 without leaving the zone to turn in the Cracked fuel reservoir and finish the quest. You receive Cruor, with the amount depending on the direction you stood when upgrading the martello.",
+      "zone": 216,
+      "spot": "machine-outfitter"
+    }
+  ]
+}

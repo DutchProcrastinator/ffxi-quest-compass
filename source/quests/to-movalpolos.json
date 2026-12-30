@@ -1,0 +1,55 @@
+{
+  "name": "To Movalpolos!",
+  "label": "Voracious Resurgence 10-1",
+  "page": "The Voracious Resurgence Mission 10-1",
+  "order": 8337,
+  "about": "Follow up on a report of a Galka sighted in Movalpolos.",
+  "checked": false,
+  "mission": 37,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is Magh Bihu on the Prowl.",
+  "steps": [
+    {
+      "title": "Talk to Gumbah",
+      "note": "Gumbah, J-7.",
+      "done": [],
+      "head": "Talk to Gumbah in Bastok Mines",
+      "text": "You must first see the Newfound Family epilogue cutscene with Jabbos in Oldton Movalpolos after the Chains of Promathia mission Dawn. Talk to Gumbah at J-7 in the back room of the house on the upper walkway, near Home Point #3, for a cutscene.",
+      "zone": 234,
+      "spot": "gumbah"
+    },
+    {
+      "title": "Talk to Tarnotik",
+      "note": "Tarnotik, K-10.",
+      "done": [],
+      "head": "Talk to Tarnotik in Oldton Movalpolos",
+      "text": "Talk to Tarnotik at K-10 for a cutscene. The Proto-Waypoint warp lands at K-10 right next to him, or take the Survival Guide to Oldton Movalpolos.",
+      "zone": 11,
+      "spot": "tarnotik"
+    },
+    {
+      "title": "Check the Shaft Entrance",
+      "note": "Mine Shaft #2716.",
+      "done": [],
+      "head": "Check the Shaft Entrance in Mine Shaft #2716",
+      "text": "Go to Mine Shaft #2716 and check the Shaft Entrance for a cutscene. The Newton Movalpolos Home Point is closest. You can also trade a Snow Lily to Tarnotik, or trade 10,000 gil to Twinkbrix at E-13 in Oldton Movalpolos, to warp straight there.",
+      "zone": 13
+    },
+    {
+      "title": "Win the battle",
+      "note": "Mine Shaft #2716, 20,000 gil.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Enter the battlefield at the Shaft Entrance",
+      "text": "Check the Shaft Entrance again and pick To Movalpolos! to enter the battle. You fight Gloom Phantom, Awoken Vampyr Jarl, Awoken Ariri Samariri (casts Death), and Awoken Hildesvini. Trusts are allowed, and Jabbos fights alongside you as soon as you draw your weapon. A cutscene plays after you win and you receive 20,000 gil.",
+      "zone": 13
+    }
+  ]
+}

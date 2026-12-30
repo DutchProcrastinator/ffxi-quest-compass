@@ -1,0 +1,36 @@
+{
+  "name": "The Usual",
+  "label": "Bastok quest",
+  "order": 11027,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 27
+  },
+  "completed": {
+    "log": 152,
+    "bit": 27
+  },
+  "requires": [
+    "cids-secret"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Hilda",
+      "note": "Hilda, E-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "236:136",
+      "head": "Go to Hilda",
+      "text": "",
+      "zone": 236,
+      "spot": "hilda"
+    }
+  ]
+}

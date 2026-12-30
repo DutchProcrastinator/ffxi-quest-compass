@@ -1,0 +1,19 @@
+{
+  "name": "Wildcat with a Gold Pelt",
+  "label": "Adoulin 3-5-1",
+  "page": "Seekers of Adoulin Mission 3-5-1",
+  "order": 1047,
+  "about": "Report back to Castle Adoulin with the latest news.",
+  "checked": false,
+  "mission": 58,
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["beauty-and-the-beast"],
+  "finished": "Next is In Search of Arciela.",
+  "steps": [
+    {"title": "Approach the Castle Adoulin gates", "note": "Eastern Adoulin, K-9. Cutscene on approach.",
+     "done": [{"completed": true}],
+     "cutscene": "257:1515",
+     "zone": 257, "spot": "ploh-trishbahk",
+     "head": "Approach the Castle Adoulin gates", "text": "Walk up to the Castle Adoulin gates in Eastern Adoulin, near Ploh Trishbahk at K-9. A cutscene plays as you approach and completes the mission."}
+  ]
+}

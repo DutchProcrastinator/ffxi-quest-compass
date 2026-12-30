@@ -1,0 +1,33 @@
+{
+  "name": "Beast from the East",
+  "label": "Crystal War quest",
+  "order": 7030,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 30
+  },
+  "completed": {
+    "log": 200,
+    "bit": 30
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Nichais",
+      "note": "Nichais, L-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Nichais",
+      "text": "",
+      "zone": 80,
+      "spot": "nichais"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "The Decisive Heroine",
+  "label": "Rhapsodies 2-30",
+  "page": "Rhapsodies of Vanadiel Mission 2-30",
+  "order": 119,
+  "about": "Rhapsodies of Vana'diel mission. Look for Iroha in Escha - Ru'Aun.",
+  "checked": false,
+  "mission": 114,
+  "current": {"log": 65535},
+  "requires": ["escha-ruaun"],
+  "finished": "You receive the \"Rhapsody in Emerald\" and Siren's plume key items. Next is Fall from Grace.",
+  "steps": [
+    {"title": "Examine the ??? in Escha - Ru'Aun", "note": "H-10, at the top of the stairs. Cutscene.",
+     "done": [{"completed": true}],
+     "zone": 289, "spot": "qm",
+     "head": "Examine the blue ???", "text": "From the entrance of Escha - Ru'Aun, head north up the ramp, then take the first left heading west-northwest to H-10. Examine the blue ??? at the top of the stairs for a cutscene. You receive the \"Rhapsody in Emerald\" key item and the temporary key item Siren's plume."}
+  ]
+}

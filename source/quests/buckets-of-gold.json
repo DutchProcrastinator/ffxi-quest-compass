@@ -1,0 +1,34 @@
+{
+  "name": "Buckets of Gold",
+  "label": "Bastok quest",
+  "order": 11041,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 41
+  },
+  "completed": {
+    "log": 152,
+    "bit": 41
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Foss",
+      "note": "Foss, F-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "235:272",
+      "head": "Go to Foss",
+      "text": "",
+      "zone": 235,
+      "spot": "foss"
+    }
+  ]
+}

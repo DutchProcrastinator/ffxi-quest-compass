@@ -1,0 +1,43 @@
+{
+  "name": "Ark Angels",
+  "label": "Zilart 14",
+  "page": "Zilart Mission 14",
+  "order": 6013,
+  "about": "Rise of the Zilart mission.",
+  "checked": false,
+  "mission": 26,
+  "current": {
+    "log": 65535,
+    "series": "zilart"
+  },
+  "requires": [
+    "the-gate-of-the-gods"
+  ],
+  "finished": "Next is The Sealed Shrine.",
+  "steps": [
+    {
+      "title": "Examine the blank target in the Shrine",
+      "note": "The Shrine of Ru'Avitau.",
+      "done": [
+        {
+          "event": "178:53"
+        }
+      ],
+      "head": "Examine the blank target in the Shrine",
+      "text": "Entering Ru'Aun Gardens shows a short cutscene. Take the teleporter ahead and enter the Shrine of Ru'Avitau at H-8. Head north and examine the blank target at G/H-11. To do all five fights at once instead, follow the Divine Might quest.",
+      "zone": 178
+    },
+    {
+      "title": "Defeat the five Ark Angels",
+      "note": "La'Loff Amphitheater.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Defeat the five Ark Angels",
+      "text": "Each Ark Angel has its own tower around Ru'Aun Gardens. Red portals lead to the small islands with the towers. To go on, use the pincer stone on the side of the island, then the blue warp point, going from west to east. Stay away from the dolls on blue pads. Each fight is for up to six players and gives a shard. With all five, the mission is complete.",
+      "zone": 180
+    }
+  ]
+}

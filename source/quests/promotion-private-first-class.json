@@ -1,0 +1,34 @@
+{
+  "name": "Promotion: Private First Class",
+  "label": "Aht Urhgan quest",
+  "order": 4041,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 90
+  },
+  "completed": {
+    "log": 192,
+    "bit": 90
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Naja Salaheem",
+      "note": "Naja Salaheem, I-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "50:5002",
+      "head": "Go to Naja Salaheem",
+      "text": "",
+      "zone": 50,
+      "spot": "naja-salaheem"
+    }
+  ]
+}

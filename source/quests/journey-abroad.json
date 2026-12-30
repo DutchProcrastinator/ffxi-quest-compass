@@ -1,0 +1,38 @@
+{
+  "name": "Journey Abroad",
+  "label": "San d'Oria 2-3",
+  "page": "San d'Oria Mission 2-3",
+  "order": 9005,
+  "about": "San d'Oria mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 5,
+  "current": {
+    "log": 65535,
+    "series": "sandoria"
+  },
+  "requires": [
+    "the-davoi-report"
+  ],
+  "finished": "Next is Infiltrate Davoi.",
+  "steps": [
+    {
+      "title": "Go to Halver",
+      "note": "Halver, I-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "233:507",
+      "head": "Go to Halver",
+      "text": "",
+      "zone": 233,
+      "spot": "halver"
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 5
+  }
+}

@@ -1,0 +1,251 @@
+"""Links to BG Wiki pages for names in the guide's texts, and the wiki's own texts. No GUI code here."""
+import json
+from pathlib import Path
+from urllib.parse import quote
+
+BASE = "https://www.bg-wiki.com/ffxi/"
+LICENCE = "https://creativecommons.org/licenses/by-nc-sa/"
+# People, monsters and items in the quest files. Zones and quests are added by the guide.
+TERMS = """Adelbrecht, Amaura, Blatherix, Cernunnos, Cernunnos Bulb, Decrepit Gnole, Elixir, Engelhart, Fusty Gnole, Galarhigg, Gebhardt,
+Gentle Tiger, Gnole Claw, Gold Beastcoin, Holy Water, Iron Eater, Leadavox, Lobison, Lynx Meat, Nyumomo Doll, Pagdako,
+Raustigne, Roderich, Solitary Ant, Turlough, Wandering Saplings, Wolfram, Cavernous Maw, Count Borel's letter, Radford,
+Velda-Galda, Underpass hatch key, Jeunoan Flag, One-eyed Gwajboj, Biggorf, Dabih Jajalioh, Goblin Belt, Goblin Mess Tin, Goblin
+Mushpot, Goblin Skirmisher, Paul, Pawkrix, Twinkle Powder, Upih Khachla, Wilhelmina, Arch Ahriman, Elixir Tank, Five Moons,
+Flare grenade, Volker, Shadow bug, Cait Sith, Cait Sith Aon, Cait Sith Ceithir, Cait Sith Coig, Cait Sith Naoi, Cait Sith
+Seachd, Cait Sith Tri, Lilisette, Portia, Count Halphas, Dark Demon, Aurfet, Corseihaut, Farouel, Oxblood Orb, Rongelouts N
+Distaud, Vichauxdat, Aroma bug, Firesand, Goblin Reaver, Ratstail Explosive, Umbra bug, Beeswax, Hoarfang, Red Axe, Red Textile
+Dye, Super Reraiser, Fourth Staff, Halver, Areebah, Lilac, Magelight signal flare, Vile Elixir, Vile Elixir +1, Powder Boots,
+Count Bifrons, Distress signal flare, Aquila, Haudrale, Curio Vendor Moogle, Displaced Block, Rakke, Rikke, Rokke, Sanctus
+Rosary, Excelsis Ring, Gargouille Warden, Marquis Amon, Zeid, Abioleget, Bertenont, Thierride, Fey stone, Lightsworm, Monberaux,
+Nightmare Vase, Overlord Bakgodek, Tzee Xicu the Manifest, Za'Dha Adamantking, Amalasanda, Ground Wasabi, Holy Basil, Jabbar,
+Rice Vinegar, Veridical Conflux, Ancient Quadav, Gold Quadav, Lou Carcolh, Punch Bug, Vajra Quadav, Ronfaure dawndrop, Lilith,
+Lilith Ascendant, Elemental Gyves, Primal glow, Wedding invitation, Moonshade Earring, Philosopher's Stone, Tales' Beginning,
+Naillina, Numi Adaligo, Abelard, Ekokoko, Huge Wasp, Pygmaioi, Bee Pollen, Mandragora Dewdrop, Copper Voucher, Gilgamesh's
+introductory letter, Pacomart, Tonasav, Reisenjima Sanctorium orb, Rhapsody in White, Shattered Telepoint, Lion, Kupipi, Cipher:
+Halver, Cipher: Semih, Undulating Confluence, Ophiotaurus, Rhapsody in Umber, Cipher: Lion II, Iroha, Shadow Lord, Mousse,
+Marilleune, Siren, Rhapsody in Azure, Cipher: Zeid II, Gilgamesh, Cipher: Tenzen II, Mystic Retriever, Cipher: Prishe II,
+Faursel, Boarding permit, Tenzen, Imperial Whitegate, Cipher: Nashmeira II, Abquhbah, Cipher: Abquhbah, Aphmau, Nadeey, Walahra
+Temple, The Rider Cometh, Shararat Teahouse, Chamber of Passage, Nyzul Isle Staging Point, Copper A.M.A.N. Voucher, Imperial
+Army I.D. tag, Nyzul Isle Investigation, Cipher: Lilisette II, Warp Ring, Instant Warp, Cetus, Beef Stewpot, Spicy Cracker, Zaru
+Soba, Jakoh Wahcondalo, Grav'iton, Rhapsody in Emerald, Siren's plume, Crag of Holla, Crag of Dem, Crag of Mea, Shantotto, Most
+curious curio, Cid, Dremi, Eschan Droplets, Balamor, Cipher: Balamor, Dimensional Portal, Cipher: Selh'teus, motionless plume,
+Rhapsody in Mauve, Ploh Trishbahk, Rigobertine, Erminold, Eternal flame, Vial of untainted holy water, Piece of a stone wall,
+Weather vane wings, Levil, Pioneers' Coalition, Sainene, Stout Weir, Broken fuse, Lerene, Ancestral Cloth, Starblessed scale,
+Silvery plate, Moontouched scale, Sunkissed scale, World Tree sapling, Ergon Locus, Masad, Cipher: Iroha, Imprimatur, Arciela,
+Pristine hair ribbon, Bight Uragnite, Twigtrip Lapinion, Dimensional compass, Rhapsody in Fuchsia, Dim. Ring (Dem), Waterway
+facility crank, Berghent, Teodor, Flavors of Our Lives, Mummers' Coalition, Chalvava, Box of Adoulinian tomatoes, Bayld, Eft
+Skin, Manticore Hair, Buffalo Horn, Buffalo Leather, Shiftrix, Map of Reisenjima, Mollifier, Cumulus Masque +1, Tuft of golden
+fur, Silent Oil, Prism Powder, Kipligg, Couriers' Coalition, Tintinnabulum, Elmric, Esha'ntarl, Ashen stratum abyssite III, Note
+detailing seditious plans, Drained orb, Obstreperous Panopt, Ascended Panopt, Founder king's orb, Breath of the avatars,
+Yorcia's tear, Rosulatia's pome, Sickle, Aureate ball of fur, Brenton, Dinner invitation, Dimmian, Wegellion, Scouts' Coalition,
+Sajj'aka's protective ward, Rhapsody in Ochre, Sempurne, Shinryu, Cait Sith's whisker, Waypoint, Watercrafting, Climbing,
+Demolishing, Rhapsody in Puce, Pioneer's Badge, Map of Adoulin, Task Delegator, Darcia, Geomagnetron, Soul siphon,
+Eppel-Treppel, Perfervid Naraka, Ascended Naraka, Yefafa, Vainrachault, Order Up, Reja Ygridhi, Celennia Memorial Library card,
+Patient Snake, Umbril, Adoulinian charter permit, Lasthenes, Jammer Leech, Tribulens, Hippogryph, Adoulin's Refuge, Arciela's
+Grace, Ygnas's Resolve, Card Jailer Teodor, Cloud of Darkness, Phoenix's blessing, Scintillating Rhapsody, Cipher: Iroha II,
+Oscairn, Peacekeepers' Coalition, Yeggha Dolashi, Metus, Extradimensional scar, Song of hope, Cipher: Arciela II, Yeggha
+Dolashi, Tuffle-Buffle, Musto-Rusto, Jorin, Svenja, Guffawshroom, Sickle, Tevigogo, Peladi Shalmohr, Anastasi Earring, Burana
+Earring, Gelos Earring, Hija Earring, Rising Solstice, Western Adoulin patrol route, Zaoso, Clemmar, Kongramm, Virsaint,
+Shipilolo, Dangueubert, Nylene, Waypoint, Bayld, Geomancer, Sylvie, Felmsy, Velkk Mask, Velkk Necklace, Merleg, Fleuricette,
+Ionis, F.A.I.L. badge, Sky blue pome, Sun yellow pome, Leafkin Cap +1, Pudith, Umbril Ooze, Bloodmoon Umbril, Appetent Umbril,
+Roskin, Polished Pebble, Weathered Haverton hat, Forgotten memory, Palomel, Frontier Soda, Bernegeois, Wegellion, Quwi Orihbhe,
+Elder wooden box, Imprint device S, Nikkhail, Javolio, Pickaxe, Royal fiat banning colonization, Copy of the alliance agreement,
+Record of the 17th Assembly, Ulbukan navigation chart, Ulbuconut Milk, Greebly, Amaury, Louisareaux, Fontis Xanira, Sivalda,
+Nhili Uvolep, Hades (Second Form), Arciela, Teodor, Awakened crystallized psyche, Mummers' Coalition, Tarutaru Sauce invoice,
+Defliaa, Hujette, Flapano, Malgrom, Tarutaru Sauce receipt, Westerly Breeze, Vegetable Gruel, Medicinal Gruel, Cursed Beverage,
+Ploh Trishbahk, Adoulin's Refuge, Arciela's Grace, Ygnas's Resolve, Hastily scribbled note, Pristine hair ribbon, Consummate
+simulacrum, Waterway Pugil, New Moon Bats, Yocile, Elshimo Coconut, Ghemi Sinterilo, Borghest, Chanteillie, Urunday Lumber,
+Damascus Ingot, Fire Crystal, Audibert, Corpo-Vorpo, Barenngo, Dewalt, Rusted pickaxe, Insect Ball, Bataron, Belaboring Wasp,
+Saffron, Saffron Blossom, Wind Crystal, Barnacle, Carrier Crab Carapace, Barnacle Crab, Depthswalker Crab, Sabiki Rig, Shrimp
+Lure, Mussel, Robber Rig, Rogue Rig, Crayfish Ball, Flapano's Paella, Behsa Alehgo, Erfimia, Galdeo, Clautaire, Hunk of bedrock,
+Green Thumb Moogle, Full Fields, Chalvava, Bottle of fertilizer X, Berghent, Masad, Blightberry, Floralie, Tallula,
+Eppel-Treppel, Hennebloom leaf, Trbl. Sickle, Alienor, Anastase, Jillia, Zurko-Bazurko, Wistful Bison, Tray of Adoulinian
+delicacies, Small bag of Adoulinian delicacies, Elmric, "Logging", Wisdom Soup, Frost Turnip, Slime Oil, Tibelda, Odoba, Jovial
+Ahriman, Homiliary, Saldinor, Pioneer's Badge, Twitherym Wing, Twitherym, Andreine, Celennia Memorial Library, Suffering
+Sacchariferous, Yahse Humus, Pinetorum, Tiny seed, Sharuru, Waypoint scanner kit, Rigobertine, Purple purgation cloth, Ingrid,
+Headless Torturer, Popoto, Selbina Butter, Dhalmel Meat, Olive Oil, Black Pepper, Faerie Apple, Maple Sugar, Cinnamon,
+Ansegusele, Chomo Jinjahl, Kanil, Malfud, Kopopo, Benaige, Oscairn, Ergon Locus, Fritha, Pungent Patricia, Glorious Earring,
+Chelidoine, Risen Hackles, Patient Snake, Celennia Memorial Library card, Reja Ygridhi, Twelve Orders dossier, Jozhud,
+Oingo-Zoingo, Chumli-Mojumli, Terwok, Marjoirelle, Grevan, Mastan, Oka Qhantari, Scouts' Coalition, Pagnelle, Gontrain,
+Rockberry, Relentless Storm, Jaroney-Baroney, Hades (First Form), Crystallized psyche, Levil, Pioneers' Coalition, Eamonn, Fomor
+Pioneer, Reive unity, Emjook-Renook, Nicked dagger, Sepulcher ensign, Ash runic board, Adoulin's Refuge +1, Arciela's Grace +1,
+Ygnas's Resolve +1, Estelle, Margret's writ of summons, Portrait of Melvien, Melvien's turn, Melvien's death?, Margret's memo,
+Ring of supernal disjunction, Gladiatorial writ of summons, H-P Bayld, Zaffeld, Velkk Sentinel, Arciela's skirt, Arciela's spare
+bonnet, Councilor's Cuffs, Councilor's Garb, Vastran, Fostaig, Lamaron, Irate Destrier, Cunegonde, Ndah Tolohjin, Eastern
+Adoulin patrol route, Peacekeepers' Coalition, Broken harpoon, Extravagant harpoon, Inventors' Coalition, Unblemished pioneer's
+badge, Yeggah Dolashi, Goblin Drink, Mligni-Vorgut, Barkarole Earring, Snapweed, Snapweed Tendril, Snapweed Secretion,
+Fernfelling Chapuli, Mantid bait, Truculent Mantis, Flayed mantid corpse, Qiqirn Hood, Senroh Skewer, Vaulois, Misdelivered
+parcel, Midrium Ingot, Raaz Leather, Amchuchu's Missive, Rarab Tail, Midras's explosive sample, Report on Midras's explosive,
+Tenshodo, Midras, Amchuchu, Raibaht, Packet of Midras's explosives, Incensed Pineapple, Tarnished ring, Rusty locket, Midras's
+Helm +1, Cid's Secret, The Usual, Apex Leech, Memo from Midras, Cid's catalyst, Chunk of milky white minerals, Blank ash runic
+board, Dread Spikes, Sanguine Blade, Aged undying Naakual crest, Teodor's blood sigil, Prototype sigil pearl, Waypoint
+recalibration kit, Dhokmak, Ashrakk, Malignant Acuex, Hell-spawned Orthrus, Dhokmak's blood sigil, Ashrakk's blood sigil,
+Fallion, Hot Spring, Apolliane, Marble Nugget, Pickaxe, Floralie, Tevigogo, Ionis, Bedrock Crag, "Demolishing", Trbl. Pickaxe,
+Leautiere, Magma survey report, Colonization Reive, Traiffeaux, Rabbit Hide, Raaz Tusk, Cicatricose Raaz, Serac Rabbit, Cletae,
+Pair of fuzzy earmuffs, Octavien, Yahse wildflower petal, Sowilo Claymore, Rune Fencer, Sylvie, Petrified Log, Fistful of
+homeland soil, Matre Bell, Geomancer, Gaddiux, Runic kinegraver, Vial of vivid rainbow extract, Insidio, Insidio's extinguished
+lantern, Runeist Coat, Ignis, Tenebrae, Pflug, Udip Ferawoh, Spinescent Protuberance, Bullwhip Belt, Restrainment resilience,
+Mano-Amano, Fistful of numbing soil, Oblor, Alluring Orobon, Startled Uragnite, Dabnorrin, Vessel of summoning, Yeggha Dolashi,
+Zurko-Bazurko, Octavernost, Arcus Blades, Strange Apparatus, Refined Ra'Kaznar fiber, Iridal core of the tomb, Iridal core of
+the ruins, Iridal core of the pass, Arcus fiber, Erilaz Surcoat, Codex of Etchings, Numbing Blossom, Nhili Uvolep, Vestavius,
+Ergon Locus, Silver luopan, Deranged Ameretat, Filiae Bell, Dowser's Wand, Bayld, Trial Wand, Ifritite, Beorc Sword, Staumarth,
+Apex Eft, Rune saber, Frost-encrusted flame gem, Flask of fruiserum, Exudation, Toppled Tree, Large strip of Velkk hide, Pair of
+Velkk gloves, "Climbing", Chya Mindorah, Calfcleaving Chapuli, Bothersome Chapuli, Chapuli horn, Choubollet, Dhalmel Leather,
+Umbril Ooze, Twitherym Scale, Watercraft, Watercrafting, Veldeth, Velkk Necklace, Velkk Mask, Ohruru, Letter from Octavien,
+Gelus, Flabra, Tellus, Sulpor, Unda, Lux, Secrets of Runic Enhancement, Runeist Trousers, Lerene, Ancestral Cloth, Lerene's
+paten, Pulverizing, Peppe-Aleppe, Ruszor Hide, Slobbering Ruszor, Algor resilience, Peppe-Aleppe's superlative tonic, Hegnor,
+Inthius, Rime ice fragment, Nestroh, Delectable Orobon, Delectable Orobon Steak, Paresis resilience, Fritha, Cunning Craklaw,
+Vial of toxic Zoldeff water, Trailblazing Pickaxe, Runje Desaali, High-Purity Bayld, Lexeme Blade I, Epeolatry, Vial of crimson
+catalyst, Broken rapier hilt, Numbing blossom seed, Trial Blade, Dimidiation, Geosuke, Bygone Geomancer, H-P Bayld, Rusted
+handbell, Emblazoned handbell, Nodal Wand I, Idris, Coalition Ether, Coalition Potion, Orsa-Porsa, Apkallu Egg, Felicifruit,
+Uleguerand Milk, Hot springs care package, Calor resilience, Wescolina, Acuex Ore, Putrid Acuex, Flatus Acuex, Geomancy
+Mitaines, Lhaiso Neftereh's bell, Geomancy Pants, Rumin-Flumin, Land of Milk and Honey hive, Full Land of Milk and Honey hive,
+Ndah Tolohjin, Toxin resilience, Helina, Azimuth Coat, Holla crystal of gales, Dem crystal of dunes, Mea crystal of flames, Pale
+azure cloth, Treatise on azimuth clothcraft, Crystallized lifestream essence, Kupon A-AF +3, Fiendish Skin, Siren's Hair,
+Arachne Thread, Khroma Ore, Star Sapphire, Climbing, Gurren-Murren, Cupful of dust-laden sap, Inmot-Pinmot, "Watercrafting",
+Fistful of pristine sand, Jhen Durheka, Ravine water testing kit, Goblin Grenadier, Map of the Northlands area, pocket mogbomb,
+Trivia Challenge Kupon, Gauntlet Challenge Kupon, Festival Souvenir Kupon, Mega Bonanza Kupon, Mirke Wardecors, Nuevo Coselete,
+Royal Redingote, Atma of Echoes, Omnis Stone, Squintrox Dryeyes, Beastmen's Seal, Anwig Salade, Champion's Galea, Selenian Cap,
+Atma of Dread, Angel skin key, Behemoth key, Blitzer Poleyn, Desultor Tassets, Tatsu. Sitagoromo, Atma of Ambition, Custom
+Cardian, Orb of Batons, Orb of Coins, Orb of Cups, Orb of Swords, Peach coral key, Seed Fragment, Seed Afterglow, Destrier
+Beret, Sprinter's Shoes, Amicitia Stone, Veritas Stone, Sapientia Stone, Sanctitas Stone, Felicitas Stone, Divitia Stone,
+Studium Stone, Amoris Stone, Caritas Stone, Constantia Stone, Spei Stone, Salus Stone, Chocobo key, Orc. Armor Plate, Quadav
+Backscale, Yagudo Caulk, Andrause, Black book, Mtl. Beastcoin, Silver Beastcoin, Soul Plate, Soultrapper, Renfred, Bompupu,
+Gorattz, Cactuar key, Goblin Footprint, Phalanx, Gustav Tunnel, Dark sap crystal, Bowl of bland Goblin salad, Vegnix Greenthumb,
+Seedspall Roseum, Jug of greasy Goblin juice, Chuglix Berrypaws, Seedspall Caerulum, Chunk of smoked Goblin grub, Dribblix
+Greasemaw, Seedspall Viridis, Adventurer's Certificate, Seed Mandragora, Amber Key, Sahagin Key, Gimb, Bou the Righteous, Hurr
+the Betrayer, Seed Crystal, Ebon Key, Prismatic Key, D. Shantotto, Tonberry key, Map of the Quicksand Caves, Goblin Geologist,
+Navaratna talisman, Loadstone, Open Sesame, Nanaa Mihgo, Bopa Greso, Cha Lebagta, Red coral key, Aldo, Lode Golem, Fired Urn,
+Steely Weapon, Holey Horror, Skeleton Scuffler, Blest Bones, Luminous blue fragment, Luminous purple fragment, Luminous yellow
+fragment, Luminous green fragment, Luminous red fragment, Luminous beige fragment, Gysahl Greens, Chocobo Digging, Tablet of
+Hexes: Blight, Riko Kupenreich, Henchman Moogle, Oxblood key, Abd-al-Raziq, Kuroido-Moido, Faulpie, Trodden Snow, Padded Box,
+Fine Parchment, Enchanted Ink, Earth Crystal, Seedspall Lux, Seedspall Luna, Seedspall Astrum, Mark of Seed, Azure Key, Ivory
+Key, Seed Yagudo, Seed Quadav, Seed Orc, Seed Goblin, Hatchet, Sturdy metal strip, Piece of rugged tree bark, Savory lamb roast,
+Traverser stone, Ouzelum, Resplendent roc quill, Sturdy Pyxis, Bennu, Abyssite, Cirein-croin, Glistening orobon liver, Doffed
+Poroggo hat, Cep-Kamuy, Heqet, Itzpapalotl, Venomous wamoura feeler, Bulbous crawler cocoon, Distended chigoe abdomen, Lunar
+abyssite, Joachim, Briareus, Dented Gigas shield, Warped Gigas armband, Severed Gigas collar, Alberic, Decaying diremite fang,
+Awahondo, Resheph, Machine Outfitter (Altepa), Fuel reservoir, Martello, Cracked fuel reservoir, Cruor, Machine Outfitter,
+Machine Outfitter (Uleguerand), Ohbiru-Dohbiru (A), Kenapa-Keppa (A), Bucket of compound compost, Rubicund Adenium, Dance Shoes,
+Stream Amoeban, Sanguinet, Resistance Credits, Silver Owl (A), Pinch of moist Dangruf sulfur, Azure abyssite of prosperity,
+Forbidden Key, Yoran-Oran (A), Rockhopper, Phial of counteragent, Jupiter's Ring, Fluorite Ring, Curilla (A), Vial of lambent
+potion, Lugarhoo, Lugarhoo's eyeball, Filthy Gnole Claw, Luison, Scarlet abyssite of furtherance, Garnev, Malachite, Elite
+Beret, Maahes, Ayame, Repair Trunk, Rainbow pearl, Chipped wind cluster, Piece of dried ebony lumber, Lambent Scale, Farfadet,
+Coeurl Mantle, Vat of martello fuel, Empty fuel vat, Gasponia stamen, Cura II, Boulder Eater, Fat Worm Meat, Hedrov, Sheet of
+Destiny Destroyer tunes, Rahal, Trion's directive, Ostalie, Ember-encrusted orichalcum, Elite Royal Collar, Gumbah, Drangord,
+Drake Fang, Do'Bho Venomtail, Old Quadav, Brass Quadav, Copper Quadav, Naji's Loop, Chalvatot, Solidago flower, Naji, Domenic,
+Iapetus, Seafood Gratin, Missive to Altennia, Altennia, Curilla, Twinned Shield, Mighty Strikes, Invincible, Survival Guide,
+Reikuu, Nii Aquu, Gessho, Tengu Shawl, Tengu War Fan, Quemaricond, Orcish battle plan, Quemaricond's report, Manafont, Shami,
+Elijah, Valaineral R Davilles, Voucheramme, Hinrich, Dallus-Mallus, Noillurie, Hi-Elixir, Chac-chacs, Loughnashade, Duban,
+Despairing psyche, Ghatsad, Gift for Megomak, Cast metal plate, Halvung Staging Point, Gloom Phantom, Magh Bihu, Dazbog, Pure
+white ampoule, Tarnotik, Snow Lily, Twinkbrix, Koru-Moru, Spectral Crimson, Spect. Goldenrod, Luminicloth, Sibyl Scarf, Fomor
+Bard, Fomor Paladin, Fomor Red Mage, Haunt, Srei Ap, Revenant, Utukku, Wekufe, Qaitu, Sassa-Kotassa, Sheelala, Habida-Jubida,
+Pellio, Red Grass Cloth, Yagudo Drink, Dream Flower Petal, Alraune, White Rolanberry, Ripe White Rolanberry, Rolanberry 854,
+Rolanberry, Guardian Crawler, Drone Crawler, Matron Crawler, Queen Crawler, Awd Goggie, Maat, Muckvix, Miladi-Nildi, Beastmen's
+Seal, Mumor, Cloth-lined basket, Map to the woman's home, Maat's pillow, Acidic Humus, Alkaline Humus, Watermelon, Mandragora
+Warden, Scamplix, Gancanagh, Pachypodium, Plat. Mog. Belt, Naja Salaheem, Lock of golden hair, Ziamet Khud, Ziamet Peti, Ziamet
+Bazubands, Ziamet Salvars, Ziamet Nails, Incantrix, Aspirant's canteen, Tokkosho, Cornelia's Belt, Suffering psyche, Anguished
+psyche, Rancorous psyche, Determined psyche, Raebrimm's memento, Doll Gizmo, Manipulator, Talos, Maat's Mix, Twinned Blade,
+Brash Gramk-Droog, Velkk Defiler, Velkk Inquisitor, Liber Daemonium, Oshasha's Treatise, Romaa Mihgo, Dancing Wolf,
+Agado-Pugado, Rahi Fohlatti, Loadstone, Altepa Gate, Spelunking Sabotender, Sand Tarantula, Mnejing's receiver, Uran-Mafran,
+Remnants Permit, A Stygian Pact, Engraved Tablet, Carmine Swallows' map, Hi-Elixir Tank, Glowing Hearth, Oscarnot, Zemerine,
+Gama-Shama, Esthete's Masque, Esthete's Coat, Esthete's Hose, Kupon AW-WK, Mog Kupon AW-WK, Hoptoad, Eastern Ginger, Fly Lure,
+Lufaise Fly, Reaper, Gavoroi, Chocobucks, Tosuka-Porika, Kohlo-Lakolo, Piece of evidence, Sublime lucky egg, Oden, Tateeya, No
+Strings Attached, Thunder Hammer, Brygid, Ruenda, Nbu Latteh, Azima, Bronze Harness, Scale Cuisses, Scale Greaves, Witch Hat,
+Marduk's Jubbah, Marduk's Dastanas, Marduk's Shalwar, Sorcerer's Sabots, Omelette Sandwich, Magicked doll, Per. Lucky Egg,
+Stygian Ash, Bronze-hued tag, Silver Knife membership card, Abda-Lurabda, Apkallu Guide, Olduum Ring, Aeropearl, Dkhaaya,
+Man-made solution, Repaired aeropearl, Lamian Fang Key, Apkallu Scepter, Hamsi, Wahnid, Skeleton Key, Chainspell, Vial of
+Chaos's blood, Jabbos, Oggbi, Rep. Plat. Medal, Silver Knife, Voracious Psyche, Star-crested summons, Strange doll, Malduc,
+Rashid, Cleades, Argus, Blue acidity tester, Red acidity tester, Fetich Head, Fetich Torso, Fetich Arms, Fetich Legs, Amber
+Quadav, Greater Quadav, Onyx Quadav, Veteran Quadav, Zi'Ghi Boneeater, Ayame, Naji, Faded Crystal, C. L. report, Karst, Letter
+to the consuls, Baraka, Helaku, Warchief Vatgit, Melek, Dark key, Black Dragon, Seeker, Kindred crest, Kindred report,
+Adventurer's Certificate, Makarim, Lucius, Zeruhn report, Alois, Lizard Egg, Prishe, Abyssite of the cosmos, Primeval Brew, Melo
+Melo, Variegated uragnite shell, Amphitrite, Crimson traverser stone, Ivory abyssite of prosperity, Ivory abyssite of destiny,
+Zuah Lepahnyu, Iratham, Kutharei, Sippoy, Yaanei, Rani, Raja, Abyssite of discernment, A Moonlight Requite, Glavoid, Luxuriant
+manticore mane, Fat-lined cockatrice skin, Sticky gnat wing, Sodden sandworm husk, Blood Weapon, Slowga, Stonega IV, Quake II,
+Sedna, Glossy sea monk sucker, Shimmering pugil scale, Iku-Turso, Hrosshvalur, Kukulkan, Tattered hippogryph wing, Cracked wivre
+horn, Mucid Ahriman eyeball, Cruor Prospector, High Bear (A), High Bear, Ferdechiond (A), Espionage pearlsack, Diegai (A),
+Baladanzo (A), Bog Body, Gpwdr. Swathe, Regine, Rugiette, Plateau Chestnut, Abyssea - Altepa, Manigordo, Manigordo Tusk, Jonette
+(A), Torn recipe page, Orison Seal: Legs, Raider's Seal: Legs, Ferine Seal: Legs, Unkai Seal: Legs, Resistance Sapper, Paralysis
+trap fluid, Paralysis trap fluid bottle, Resistance Sapper (Misareaux), Resistance Sapper (Attohwa), Weakening trap fluid, Chasm
+Gnat, Weakening trap fluid bottle, River Murex, Magicked flaxen sack, Stamina Apple, Azouph Greens, M. Counteragent, Schnitter,
+Chocobo Tamer (Misareaux), Chocobo Blinkers, Lord Varney, Gukumatz, Sanguine Spike, Sapphire abyssite of sojourn, Sand Sweeper,
+Surveyor, Bonfire, Dune Manticore, Desert Puk, Powder Casket, Brine Crab, Versa Breeches, Fontoumant (A), Dark Fissure, Pasture
+Funguar, Smudged letter, Yellow linkpearl, Taru Tot Toyset, Clionid Wing, Veld Clionid, Jade abyssite of prosperity, Tantra
+Seal: Head, Creed Seal: Head, Aoidos' Seal: Head, Mavi Seal: Head, Caoineag, Cup of Tahrongi cactus water, Viridian abyssite of
+lenity, Naruru, Ranpi-Monpi, Sieglinde Putty, Damaged stewpot, Naruru's stewpot, Orblight, Spuk, Julio, Purple Polypore, Shadow
+Funguar, Soothing Potion, The Walking Wounded, Sunbeam fragment, Hi-Reraiser, Miasmal counteragent recipe, Salinator, Distilled
+Water, Seashell, Shih Tayuun, Jade abyssite of lenity, Water Crystal, Apururu, Kopuro-Popuro, Woodworker's belt, Viscous
+Spittle, Spitting Spider, Crimson abyssite of lenity, Colti (A), Parradamo supply pack, Iron Eater's pearlsack, Rainbow-colored
+linkpearl, Scarlet abyssite of kismet, Naji's linkpearl, Soulgauger SGR-1, Gauger Plate, Cleades (A), Turul, Fistule, Bloodeye
+Vileberry, Eccentric Eve, Depths Digester, Azure abyssite of merit, Black Mantle, Machine Outfitter (Attohwa), Machine Outfitter
+(La Theine), Mesa Wivre, Captain Rashid's linkpearl, Captain Argus's linkpearl, Captain Helga's linkpearl, Seal of the
+resistance, Piketo-Puketo (A), Vial of flower-wower fertilizer, Tahrongi tree nut, Aladoverre, Chipped linkshell, Cracked
+linkshell, Grimy linkshell, Helter-skelter, Peapuk, Russet Rarab, Aestutaur, Black Earring, Darkness Earring, Helga (A), Naji
+(A), Naji's gauger plate, Evolith, Talib (A), Limule Pincer, Bopa Greso (A), Hastily scrawled poster, W. Spider's Web, Hungry
+Wolf, Galkan Sausage, Giant Sheep Meat, Rosswald, Mad Sheep, Guild Flyers, Sieglinde, Mineral gauge for dummies, Tube of
+alchemical fertilizer, Cuelebre, Adze, Minhocao, Chukwa, Mictlantecuhtli, Bloodied arrow, Crimson bloodstone, Exoroche, Rusty
+Kunai, Rusty Spear, Rusty Zaghnal, Rusty Shield, Sentinel Crab, Deraquien (A), Elmemague (A), Pocket supply pack, Standard
+supply pack, Hefty supply pack, Pack of molten slag, Letter of receipt, Guimauve, Pavan, Behemoth Ring, Ponono, Red Ghost,
+Crevice Amoeban, Amoeban Pseudopod, Joulet (A), Gallijaux (A), Broken Willow Fishing Rod, Willow Fishing Rod, Light Crystal,
+Gelzerio, Lusiane, Murex Spicule, Escarp Murex, Apple Pie, Apple Pie +1, Yasuji (A), Medical supply chest, Sapphire abyssite of
+merit, Gieremund, Magicked hempen sack, Flame Skimmer, Inugami, Resistance Sapper (Vunkerl), Chocobo Tamer (Vunkerl), Abyssea -
+Attohwa, Chapi Galepilai, Morlepiche, Treacle Slug, Peshi Yohnts (A), Hardened Bone, Viridian abyssite of guerdon, Black
+Whisker, Slaughterous Smilodon, Crimson abyssite of celerity, Dhea Prandoleh, Mham Lahrih, Signal firecracker, Confederate
+Belfry, Wildcat Volunteer, Ghoyu's Reverie, Ruby, Rotih Moalghett, Fort key, Laa Yaku the Austere, Mihgo Mithkabob, Mithran
+Bivouac, Poet god's key, Karaha-Baruha, Robel-Akbel, Lehko Habhoka, Zodiac Ring, Bundle of half-inscribed scrolls, Vial of
+military prism powder, Excenmille, Kingslayer Doggvdegg, Gherrmoga, Bloodwing Deathrainer, Bloodwing Maimer, Ram Staff, Rholont,
+Letter to Count Aurchiat, Geltpix, Length of Jugner ivy, Young Behemoth, Behemoth Horn, Vunkerl herb memo, Vunkerl herb, Carbon
+Fish. Rod, Menechme, Darksteel Sheet, Fingerfilcher Dradzad, Angelstone, Orcish infiltration kit, Fangmonger Colossus,
+Tombstone, Griffon Ring, Louxiard, Machionage, Illeuse, Sabiliont, Elnonde, Loillie, Plume d'Or, Deathstone, Retrace,
+Mainchelite, Miah Riyuh, Windurstian Bulwark, Cobra Staff, Shard of optistone, Shard of aurastone, Shard of orastone, Magicite,
+Yagudo Parivir, Giganotaur, Kindred Incantor, Blurry Eye, Protective Ward, Tiny Lycopodium, Diordinne, Number eight shelter key,
+Orcish Turret, Fullmetal Bullet, 108-Knot Quipu, Dorter Key, Yagudo Eradicator, Yagudo Knight Templar, Yagudo Prioress, Yagudo
+Prelate, Iron Grille, Air Elemental, Daigraffeaux, Orcish warmachine body, Succulent Cactus, Succulent dragon fruit, Sunken
+Hollow, Nhev Befrathi, Syu Befrathi, Kitty Rod, Green recommendation letter, Zonpa-Zippa's All-Purpose Putty, Goliath Worm,
+Paladin lobster, Scutum crab, Lance fish, Flint Stone, Orcish Bloodletter, Icarus Wing, Randecque, Red recommendation letter,
+Charred propeller, Oxidized plate, Piece of shattered lumber, Irradiant strand, Scintillant strand, Refulgent strand, Bottled
+Pixie, Yagudo High Priest, Adrasteia, Scholar's Testimony, Hauberliond, Darkfire cinder, Striking Snake, Liquid quicksilver,
+Gelid sulfur, Beastbane bullets, Count Furfur, Count Murmur, Tartalo, Stellar Earring, Ronfaure maple syrup, Long-life biscuits,
+Flask of Kingdom water, Biscuit a la Rholont, Peiste Skin, Recall-Jugner, Small starfruit, Starfall Hillock, Inky black Yagudo
+feather, War Lynx, Star Globe, Blackened Siredon, Forest Carp, Greedie, Pipira, Red Rose, Babubu, Cobraclaw Buchzvotch, Military
+scrip, Wyatt, Oruga (A), Frostbloom, Stearc Subligar, Mechanical Menace, Spectator, Abyssea - Uleguerand, Sub-zero Gear,
+Snowflake, Verglas Golem, Camelopardalis, Olyphant, Svelldrake, Ergdrake, Adasaurus, Dune Cockatrice, Ectozoon, Gastornis,
+Hoarmite, Nannakola, Ermit Imp, Akrab, Benumbed Vodoriga, Fear Dearg, Dominion Notes, Bluffalo, Barrens Treant, Ken, Blank
+Gauger Plate, Alisa, Moon pendant, Emerald abyssite of expertise, Alisa (A), Malene (A), Sabulous Clay, Bugul Noz, Puppet's
+Blood, Waugyl, Chumimi, Chemioue, Tapoh Lihzeh, Badlands Salt, Badlands Crab, Composite Fishing Rod, Halcyon Rod, Sand Pugil,
+Titus, Military ink package, Somn-Paemn, Windurstian Tea Leaves, Oiheaurese (A), Yachemidot (A), Wyvern egg, Wyvern egg shell,
+Emerald abyssite of lenity""".replace("\n", " ").split(", ")
+
+
+# Where the page has another name.
+PAGES = {"Cait Sith": "Cait Sith (Character)", "Wandering Saplings": "Wandering Sapling", "Philosopher's Stone": "Phil. Stone",
+         "Mandragora Dewdrop": "Mandra. Dewdrop", "Siren": "Siren (Notorious Monster)", "Rhapsody in Azure": '"Rhapsody in Azure"',
+         "Gilgamesh": "Gilgamesh (Character)", "Rhapsody in White": '"Rhapsody in White"', "Rhapsody in Umber": '"Rhapsody in Umber"',
+         "Rhapsody in Emerald": '"Rhapsody in Emerald"', "Rhapsody in Mauve": '"Rhapsody in Mauve"',
+         "Copper A.M.A.N. Voucher": "Copper A.M.A.N. voucher", "Numbing Blossom": "Numbing blossom",
+         "Chapuli horn": "Chapuli Horn (Key Item)", "Watercrafting": '"Watercrafting"',
+         "Secrets of Runic Enhancement": '"Secrets of Runic Enhancement"', "Pulverizing": '"Pulverizing"',
+         "Delectable Orobon Steak": "D. Oro. Steak", "Climbing": '"Climbing"', "Argus": "Argus (NPC)", "High Bear": "High Bear (A)",
+         "Regine": "Regine (A)", "Rugiette": "Rugiette (A)", "Plateau Chestnut": "Plat. Chestnut", "Chocobo Blinkers": "Chocobo Blnk.",
+         "Bonfire": "Bonfire (Monster)", "Naruru": "Naruru (A)", "Julio": "Julio (A)", "Aladoverre": "Aladoverre (A)",
+         "Hungry Wolf": "Hungry Wolf (A)", "Giant Sheep Meat": "G. Sheep Meat", "Sieglinde": "Sieglinde (A)", "Exoroche": "Exoroche (A)",
+         "Ponono": "Ponono (A)", "Red Ghost": "Red Ghost (A)", "Amoeban Pseudopod": "Amb. Pseudopod",
+         "Broken Willow Fishing Rod": "Bkn. Willow Rod", "Willow Fishing Rod": "Willow Fish. Rod",
+         "Chapi Galepilai": "Chapi Galepilai (A)", "Morlepiche": "Morlepiche (A)", "Ken": "Ken (A)",
+         "Blank Gauger Plate": "B. Gauger Plate", "Alisa": "Alisa (A)", "Titus": "Titus (A)", "Chumimi": "Chumimi (A)"}
+
+
+def url(name):
+    name = PAGES.get(name, name)
+    return BASE + quote(name.replace("[S]", "(S)").replace(" ", "_"), safe="()_',!")
+
+
+def links(names):
+    """{name in our texts: page address}"""
+    return {name: url(name) for name in [*TERMS, *names] if name}
+
+
+def texts(folder):
+    """(licence, {quest id: its file}) of the texts copied from BG Wiki."""
+    licence = json.loads((Path(folder) / "licence.json").read_text(encoding="utf8"))
+    return licence, {f.stem: json.loads(f.read_text(encoding="utf8")) for f in Path(folder).glob("*.json") if f.name != "licence.json"}

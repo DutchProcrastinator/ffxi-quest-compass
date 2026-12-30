@@ -1,0 +1,24 @@
+{
+  "name": "Grind to Sawdust",
+  "label": "Adoulin quest",
+  "order": 2057,
+  "about": "Prove your mettle in a Colonization Reive to learn Logging.",
+  "checked": false,
+  "requires": [],
+  "current": {"log": 240, "bit": 53},
+  "completed": {"log": 248, "bit": 53},
+  "finished": "You received the \"Logging\" key item and 500 Bayld.",
+  "steps": [
+    {"title": "Talk to Elmric", "note": "Ceizak Battlegrounds, K-7. Needs Adoulin fame level 1.",
+     "done": [{"active": true}],
+     "zone": 261, "spot": "elmric",
+     "head": "Talk to Elmric", "text": "You need Adoulin fame level 1 first. Elmric stands by the Frontier Station at K-7 in Ceizak Battlegrounds. Talk to him to start the quest. If you have already taken part in a Colonization Reive and received an evaluation, this conversation both starts and completes the quest."},
+    {"title": "Join a Colonization Reive", "note": "Any Colonization Reive. Stay until you get an evaluation.",
+     "done": [],
+     "head": "Participate in a Colonization Reive", "text": "Take part in at least one Colonization Reive battle. You do not need to stay until the Reive finishes, as long as you participate and receive an evaluation."},
+    {"title": "Return to Elmric", "note": "Ceizak Battlegrounds, K-7. You get \"Logging\" and 500 Bayld.",
+     "done": [{"completed": true}],
+     "zone": 261, "spot": "elmric",
+     "head": "Speak to Elmric to finish", "text": "Return to Elmric at K-7 in Ceizak Battlegrounds. Talk to him to complete the quest and receive the \"Logging\" key item and 500 Bayld."}
+  ]
+}

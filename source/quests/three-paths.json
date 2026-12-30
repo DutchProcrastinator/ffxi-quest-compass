@@ -1,0 +1,355 @@
+{
+  "name": "Three Paths",
+  "label": "Promathia 5-3",
+  "page": "Promathia Mission 5-3",
+  "order": 6119,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "mission": 530,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "desires-of-emptiness"
+  ],
+  "finished": "Next is For Whom the Verse is Sung.",
+  "steps": [
+    {
+      "title": "Louverance: talk to Despachiaire",
+      "note": "Despachiaire, K-10.",
+      "done": [
+        {
+          "event": "26:118"
+        }
+      ],
+      "head": "Louverance: talk to Despachiaire",
+      "text": "The three paths can be done in any order. Cid in the Metalworks first offers you a choice; it does not matter which you pick.",
+      "zone": 26,
+      "spot": "despachiaire"
+    },
+    {
+      "title": "Louverance: talk to Perih Vashai",
+      "note": "Perih Vashai, K-7.",
+      "done": [
+        {
+          "event": "241:686"
+        }
+      ],
+      "head": "Louverance: talk to Perih Vashai",
+      "text": "At K-7 in Windurst Woods.",
+      "zone": 241,
+      "spot": "perih-vashai"
+    },
+    {
+      "title": "Louverance: check the Warmachine",
+      "note": "Warmachine, H-11.",
+      "done": [
+        {
+          "event": "4:33"
+        }
+      ],
+      "head": "Louverance: check the Warmachine",
+      "text": "In Bibiki Bay. A cutscene plays.",
+      "zone": 4
+    },
+    {
+      "title": "Louverance: enter Oldton Movalpolos",
+      "note": "Oldton Movalpolos.",
+      "done": [
+        {
+          "event": "11:1"
+        }
+      ],
+      "head": "Louverance: enter Oldton Movalpolos",
+      "text": "A cutscene plays as you zone in.",
+      "zone": 11
+    },
+    {
+      "title": "Louverance: win A Century of Hardship",
+      "note": "Mine Shaft 2716.",
+      "done": [],
+      "head": "Louverance: win A Century of Hardship",
+      "text": "The battle is in Mine Shaft #2716.",
+      "zone": 13
+    },
+    {
+      "title": "Louverance: talk to Cid",
+      "note": "Cid, H-8.",
+      "done": [
+        {
+          "event": "237:852"
+        }
+      ],
+      "head": "Louverance: talk to Cid",
+      "text": "A cutscene plays.",
+      "zone": 237,
+      "spot": "cid"
+    },
+    {
+      "title": "Louverance: trade the Gold Key",
+      "note": "Mine Shaft 2716.",
+      "done": [
+        {
+          "event": "13:3"
+        }
+      ],
+      "head": "Louverance: trade the Gold Key",
+      "text": "Get a Gold Key and trade it to the door in Mine Shaft #2716.",
+      "zone": 13
+    },
+    {
+      "title": "Louverance: report to Cid",
+      "note": "Cid, H-8.",
+      "done": [
+        {
+          "event": "237:853"
+        }
+      ],
+      "head": "Louverance: report to Cid",
+      "text": "This ends the path.",
+      "zone": 237,
+      "spot": "cid"
+    },
+    {
+      "title": "Tenzen: check the ??? in La Theine Plateau",
+      "note": "La Theine Plateau.",
+      "done": [
+        {
+          "event": "102:203"
+        }
+      ],
+      "head": "Tenzen: check the ??? in La Theine Plateau",
+      "text": "A cutscene plays.",
+      "zone": 102,
+      "any_order": true
+    },
+    {
+      "title": "Tenzen: check the door in Pso'Xja",
+      "note": "Pso'Xja.",
+      "done": [
+        {
+          "event": "9:3"
+        }
+      ],
+      "head": "Tenzen: check the door in Pso'Xja",
+      "text": "A cutscene plays.",
+      "zone": 9,
+      "any_order": true
+    },
+    {
+      "title": "Tenzen: talk to Monberaux",
+      "note": "Monberaux, G-10.",
+      "done": [
+        {
+          "event": "244:74"
+        },
+        {
+          "key_item": 612
+        }
+      ],
+      "head": "Tenzen: talk to Monberaux",
+      "text": "You get an envelope.",
+      "zone": 244,
+      "spot": "monberaux",
+      "any_order": true
+    },
+    {
+      "title": "Tenzen: talk to Pherimociel",
+      "note": "Pherimociel, G-6.",
+      "done": [
+        {
+          "event": "243:58"
+        }
+      ],
+      "head": "Tenzen: talk to Pherimociel",
+      "text": "In the palace.",
+      "zone": 243,
+      "spot": "pherimociel",
+      "any_order": true
+    },
+    {
+      "title": "Tenzen: check the ??? in Batallia Downs",
+      "note": "Batallia Downs.",
+      "done": [
+        {
+          "event": "105:1"
+        },
+        {
+          "key_item": 613
+        }
+      ],
+      "head": "Tenzen: check the ??? in Batallia Downs",
+      "text": "Check it until you get the Delkfutt recognition device.",
+      "zone": 105,
+      "any_order": true
+    },
+    {
+      "title": "Tenzen: defeat the Disaster Idol",
+      "note": "Lower Delkfutt's Tower.",
+      "done": [
+        {
+          "event": "184:25"
+        }
+      ],
+      "head": "Tenzen: defeat the Disaster Idol",
+      "text": "With the device, check the Cermet Door to make it appear. Defeat it and check the door again.",
+      "zone": 184,
+      "any_order": true
+    },
+    {
+      "title": "Tenzen: enter Pso'Xja",
+      "note": "Pso'Xja.",
+      "done": [
+        {
+          "event": "9:4"
+        }
+      ],
+      "head": "Tenzen: enter Pso'Xja",
+      "text": "A cutscene plays as you zone in.",
+      "zone": 9,
+      "any_order": true
+    },
+    {
+      "title": "Tenzen: check the next door in Pso'Xja",
+      "note": "Pso'Xja.",
+      "done": [
+        {
+          "event": "9:5"
+        }
+      ],
+      "head": "Tenzen: check the next door in Pso'Xja",
+      "text": "A cutscene plays.",
+      "zone": 9,
+      "any_order": true
+    },
+    {
+      "title": "Tenzen: report to Cid",
+      "note": "Cid, H-8.",
+      "done": [
+        {
+          "event": "237:854"
+        }
+      ],
+      "head": "Tenzen: report to Cid",
+      "text": "This ends the path.",
+      "zone": 237,
+      "spot": "cid",
+      "any_order": true
+    },
+    {
+      "title": "Ulmia: talk to Hinaree",
+      "note": "Hinaree, A-6.",
+      "done": [
+        {
+          "event": "230:22"
+        }
+      ],
+      "head": "Ulmia: talk to Hinaree",
+      "text": "In Southern San d'Oria.",
+      "zone": 230,
+      "spot": "hinaree",
+      "any_order": true
+    },
+    {
+      "title": "Ulmia: enter Port San d'Oria",
+      "note": "Port San d'Oria.",
+      "done": [
+        {
+          "event": "232:4"
+        }
+      ],
+      "head": "Ulmia: enter Port San d'Oria",
+      "text": "A cutscene plays as you zone in.",
+      "zone": 232,
+      "any_order": true
+    },
+    {
+      "title": "Ulmia: talk to Chasalvige",
+      "note": "Chasalvige, L-6.",
+      "done": [
+        {
+          "event": "231:762"
+        }
+      ],
+      "head": "Ulmia: talk to Chasalvige",
+      "text": "In the Cathedral of Northern San d'Oria.",
+      "zone": 231,
+      "spot": "chasalvige",
+      "any_order": true
+    },
+    {
+      "title": "Ulmia: talk to Kerutoto",
+      "note": "Kerutoto, J-8.",
+      "done": [
+        {
+          "event": "238:876"
+        }
+      ],
+      "head": "Ulmia: talk to Kerutoto",
+      "text": "In Windurst Waters.",
+      "zone": 238,
+      "spot": "kerutoto",
+      "any_order": true
+    },
+    {
+      "title": "Ulmia: talk to Yoran-Oran",
+      "note": "Yoran-Oran, E-5.",
+      "done": [
+        {
+          "event": "239:473"
+        }
+      ],
+      "head": "Ulmia: talk to Yoran-Oran",
+      "text": "In Windurst Walls.",
+      "zone": 239,
+      "spot": "yoran-oran",
+      "any_order": true
+    },
+    {
+      "title": "Ulmia: win Head Wind",
+      "note": "Boneyard Gully.",
+      "done": [],
+      "head": "Ulmia: win Head Wind",
+      "text": "The battle is in Boneyard Gully.",
+      "zone": 8,
+      "any_order": true
+    },
+    {
+      "title": "Ulmia: win Flames for the Dead",
+      "note": "Bearclaw Pinnacle.",
+      "done": [],
+      "head": "Ulmia: win Flames for the Dead",
+      "text": "The battle is in Bearclaw Pinnacle.",
+      "zone": 6,
+      "any_order": true
+    },
+    {
+      "title": "Ulmia: report to Cid",
+      "note": "Cid, H-8.",
+      "done": [
+        {
+          "event": "237:855"
+        }
+      ],
+      "head": "Ulmia: report to Cid",
+      "text": "This ends the path.",
+      "zone": 237,
+      "spot": "cid",
+      "any_order": true
+    },
+    {
+      "title": "Finish all three paths",
+      "note": "Cid, H-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Finish all three paths",
+      "text": "The mission is complete when you have reported the third path to Cid. Then Perih Vashai can give you Shikaree Z as a Trust, if you have the Windurst Trust permit.",
+      "zone": 237,
+      "spot": "cid"
+    }
+  ]
+}

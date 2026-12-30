@@ -1,0 +1,35 @@
+{
+  "name": "Full Speed Ahead!",
+  "label": "Jeuno quest",
+  "order": 13136,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 179
+  },
+  "completed": {
+    "log": 168,
+    "bit": 179
+  },
+  "requires": [
+    "chocobos-wounds"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Mapitoto",
+      "note": "Mapitoto, G-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Mapitoto",
+      "text": "",
+      "zone": 244,
+      "spot": "mapitoto"
+    }
+  ]
+}

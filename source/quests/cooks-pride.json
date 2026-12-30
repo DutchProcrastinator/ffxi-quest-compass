@@ -1,0 +1,35 @@
+{
+  "name": "Cook's Pride",
+  "label": "Jeuno quest",
+  "order": 13009,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 16
+  },
+  "completed": {
+    "log": 168,
+    "bit": 16
+  },
+  "requires": [
+    "the-wonder-magic-set"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Naruru",
+      "note": "Naruru, H-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Naruru",
+      "text": "",
+      "zone": 245,
+      "spot": "naruru"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Dominion Op 10 (Altepa)",
+  "label": "Abyssea quest",
+  "order": 5124,
+  "about": "Defeat five Gastornis in Abyssea - Altepa for the Resistance.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 96
+  },
+  "completed": {
+    "log": 232,
+    "bit": 96
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Talk to Dominion Sergeant",
+      "note": "Abyssea - Altepa, G-11. Starts the op.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to the Dominion Sergeant",
+      "text": "Talk to the Dominion Sergeant near Veridical Conflux #5 at G-11 (Excenmille's camp) and accept Dominion Op 10. This op is repeatable.",
+      "zone": 218,
+      "spot": "dsgt-excenmille"
+    },
+    {
+      "title": "Defeat 5 Gastornis",
+      "note": "Abyssea - Altepa, I-8. Five Greater Birds.",
+      "done": [],
+      "head": "Defeat 5 Gastornis",
+      "text": "Defeat five Gastornis around I-8. They are level 85 to 100 Greater Birds that detect by sight, are weak to piercing damage, and resist slashing damage.",
+      "zone": 218,
+      "spot": "gastornis"
+    },
+    {
+      "title": "Report to Dominion Sergeant",
+      "note": "Abyssea - Altepa, G-11. Finishes the op.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Report back to any Dominion Sergeant",
+      "text": "Return to the Dominion Sergeant at G-11, or any other Dominion Sergeant in Abyssea - Altepa, to finish the op. You receive Experience Points, Cruor, Dominion Notes, and a chance at a random Empyrean Armor +1 Body or Hands seal.",
+      "zone": 218,
+      "spot": "dsgt-excenmille"
+    }
+  ]
+}

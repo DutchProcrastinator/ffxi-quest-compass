@@ -1,0 +1,36 @@
+{
+  "name": "Intermediate Teamwork",
+  "label": "San d'Oria quest",
+  "order": 10031,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 64
+  },
+  "completed": {
+    "log": 144,
+    "bit": 64
+  },
+  "requires": [
+    "introduction-to-teamwork"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Vilatroire",
+      "note": "Vilatroire, H-5.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "100:129",
+      "head": "Go to Vilatroire",
+      "text": "",
+      "zone": 100,
+      "spot": "vilatroire"
+    }
+  ]
+}

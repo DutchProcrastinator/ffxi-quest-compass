@@ -1,0 +1,38 @@
+{
+  "name": "Vain",
+  "label": "Windurst 8-1",
+  "page": "Windurst Mission 8-1",
+  "order": 9216,
+  "about": "Windurst mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 20,
+  "current": {
+    "log": 65535,
+    "series": "windurst"
+  },
+  "requires": [
+    "awakening-of-the-gods"
+  ],
+  "finished": "Next is The Jester Who'd Be King.",
+  "steps": [
+    {
+      "title": "Go to Moreno-Toeno",
+      "note": "Moreno-Toeno, L-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "238:758",
+      "head": "Go to Moreno-Toeno",
+      "text": "",
+      "zone": 238,
+      "spot": "moreno-toeno"
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 148
+  }
+}

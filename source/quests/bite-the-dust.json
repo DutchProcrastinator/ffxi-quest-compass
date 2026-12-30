@@ -1,0 +1,34 @@
+{
+  "name": "Bite the Dust",
+  "label": "Bastok quest",
+  "order": 11046,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 46
+  },
+  "completed": {
+    "log": 152,
+    "bit": 46
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Yazan",
+      "note": "Yazan, H-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "236:193",
+      "head": "Go to Yazan",
+      "text": "",
+      "zone": 236,
+      "spot": "yazan"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "At the Heavens' Door",
+  "label": "Rhapsodies 1-8",
+  "page": "Rhapsodies of Vanadiel Mission 1-8",
+  "order": 79,
+  "about": "Rhapsodies of Vana'diel mission. Follow Lion to Qufim Island.",
+  "checked": false,
+  "mission": 18,
+  "current": {"log": 65535},
+  "requires": ["the-path-untraveled"],
+  "finished": "Next is The Lion's Roar.",
+  "steps": [
+    {"title": "Examine the Undulating Confluence", "note": "Qufim Island, G-8. Cutscene.",
+     "done": [{"completed": true}],
+     "cutscene": "126:63",
+     "zone": 126, "spot": "confluence",
+     "head": "Examine the Undulating Confluence", "text": "Go to Qufim Island and examine the Undulating Confluence at G-8, close to the Qufim Home Point. The cutscene is the whole mission. Solo players are recommended to reach at least level 40 before the next mission, as its fight is tougher than some expect."}
+  ]
+}

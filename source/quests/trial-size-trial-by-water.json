@@ -1,0 +1,33 @@
+{
+  "name": "Trial-Size Trial by Water",
+  "label": "Outlands quest",
+  "order": 15038,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 148
+  },
+  "completed": {
+    "log": 184,
+    "bit": 148
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Verctissa",
+      "note": "Verctissa, H-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Verctissa",
+      "text": "",
+      "zone": 252,
+      "spot": "verctissa"
+    }
+  ]
+}

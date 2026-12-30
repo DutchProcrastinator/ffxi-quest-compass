@@ -1,0 +1,37 @@
+{
+  "name": "The Shadow Awaits",
+  "label": "Windurst 5-2",
+  "page": "Windurst Mission 5-2",
+  "order": 9211,
+  "about": "Windurst mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 15,
+  "current": {
+    "log": 65535,
+    "series": "windurst"
+  },
+  "requires": [
+    "the-final-seal"
+  ],
+  "finished": "Next is Full Moon Fountain.",
+  "steps": [
+    {
+      "title": "Go to Heavens Tower",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "242:216",
+      "head": "Go to Heavens Tower",
+      "text": "",
+      "zone": 242
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 143
+  }
+}

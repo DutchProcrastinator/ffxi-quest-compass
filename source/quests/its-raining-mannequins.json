@@ -1,0 +1,34 @@
+{
+  "name": "It's Raining Mannequins",
+  "label": "Other areas quest",
+  "order": 14025,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 29
+  },
+  "completed": {
+    "log": 176,
+    "bit": 29
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Fyi Chalmwoh",
+      "note": "Fyi Chalmwoh, G-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "249:311",
+      "head": "Go to Fyi Chalmwoh",
+      "text": "",
+      "zone": 249,
+      "spot": "fyi-chalmwoh"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Donate to Recycling",
+  "label": "Other areas quest",
+  "order": 14012,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 16
+  },
+  "completed": {
+    "log": 176,
+    "bit": 16
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Romeo",
+      "note": "Romeo, H-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Romeo",
+      "text": "",
+      "zone": 248,
+      "spot": "romeo"
+    }
+  ]
+}

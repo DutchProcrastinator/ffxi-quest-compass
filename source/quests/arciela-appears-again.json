@@ -1,0 +1,21 @@
+{
+  "name": "Arciela Appears Again",
+  "label": "Adoulin 1-8",
+  "page": "Seekers of Adoulin Mission 1-8",
+  "order": 1007,
+  "about": "Build your standing in Adoulin and report back to the Pioneers' Coalition.",
+  "checked": false,
+  "mission": 9,
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["meeting-of-the-minds"],
+  "finished": "Next is Budding Prospects.",
+  "steps": [
+    {"title": "Spend 15 Imprimaturs, reach fame 2", "note": "Coalition Assignments and Adoulin quests.",
+     "done": [],
+     "head": "Do Coalition Assignments and raise your fame", "text": "Use 15 Imprimaturs on Coalition Assignments and reach Adoulin fame rank 2. For quick assignments, repeat Gather Materials: Rala Waterways of the Inventors' Coalition with 3 Bloodthread, or do the deliveries of the Couriers' Coalition. If you did this before the mission started, wait until the next game day."},
+    {"title": "Talk to Levil", "note": "Western Adoulin, E-8. Cutscene; completes the mission.",
+     "done": [{"completed": true}],
+     "zone": 256, "spot": "levil",
+     "head": "Talk to Levil", "text": "Talk to Levil in the Pioneers' Coalition at E-8 for a cutscene that finishes the mission. If nothing happens, you may need more Imprimaturs or fame, or a new game day."}
+  ]
+}

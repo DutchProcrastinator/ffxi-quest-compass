@@ -1,0 +1,34 @@
+{
+  "name": "Her Father's Legacy",
+  "label": "Abyssea quest",
+  "order": 5182,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 224,
+    "bit": 63
+  },
+  "completed": {
+    "log": 232,
+    "bit": 63
+  },
+  "requires": [
+    "getting-lucky"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Abyssea - Grauberg",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Abyssea - Grauberg",
+      "text": "",
+      "zone": 254
+    }
+  ]
+}

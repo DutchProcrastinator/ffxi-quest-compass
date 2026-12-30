@@ -1,0 +1,33 @@
+{
+  "name": "Tenshodo Membership",
+  "label": "Jeuno quest",
+  "order": 13019,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 17
+  },
+  "completed": {
+    "log": 168,
+    "bit": 17
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ghebi Damomohe",
+      "note": "Ghebi Damomohe, I-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ghebi Damomohe",
+      "text": "",
+      "zone": 245,
+      "spot": "ghebi-damomohe"
+    }
+  ]
+}

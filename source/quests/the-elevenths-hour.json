@@ -1,0 +1,36 @@
+{
+  "name": "The Eleventh's Hour",
+  "label": "Bastok quest",
+  "order": 11007,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 7
+  },
+  "completed": {
+    "log": 152,
+    "bit": 7
+  },
+  "requires": [
+    "hearts-of-mythril"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Elki",
+      "note": "Elki, H-5.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "234:45",
+      "head": "Go to Elki",
+      "text": "",
+      "zone": 234,
+      "spot": "elki"
+    }
+  ]
+}

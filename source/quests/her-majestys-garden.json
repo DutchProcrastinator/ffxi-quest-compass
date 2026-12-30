@@ -1,0 +1,34 @@
+{
+  "name": "Her Majesty's Garden",
+  "label": "San d'Oria quest",
+  "order": 10029,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 62
+  },
+  "completed": {
+    "log": 144,
+    "bit": 62
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Chalvatot",
+      "note": "Chalvatot, F-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "233:83",
+      "head": "Go to Chalvatot",
+      "text": "",
+      "zone": 233,
+      "spot": "chalvatot"
+    }
+  ]
+}

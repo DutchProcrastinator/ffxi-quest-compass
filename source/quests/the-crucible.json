@@ -1,0 +1,18 @@
+{
+  "name": "The Crucible",
+  "label": "Rhapsodies 3-4",
+  "page": "Rhapsodies of Vanadiel Mission 3-4",
+  "order": 134,
+  "about": "Head toward Adoulin to gather more light for your orb.",
+  "checked": false,
+  "mission": 154,
+  "current": {"log": 65535},
+  "requires": ["the-river-runs-red"],
+  "finished": "Next is Forward Thinking.",
+  "steps": [
+    {"title": "Zone into a starting city or Ceizak Battlegrounds", "note": "Bastok, San d'Oria, Windurst (optional cutscene), or Ceizak Battlegrounds.",
+     "done": [{"completed": true}],
+     "places": [[234, "tales-beginning"], [235, "tales-beginning"], [236, "tales-beginning"], [230, "tales-beginning"], [231, "tales-beginning"], [232, "tales-beginning"], [238, "tales-beginning"], [239, "tales-beginning"], [240, "tales-beginning"], [241, "tales-beginning"]],
+     "head": "Zone into a starting city or Ceizak Battlegrounds", "text": "Before the cutscene will start, you must complete the quest The Geomagnetron (after The River Runs Red you already have the item you need, so talk to Darcia in Lower Jeuno at H-7) and finish Seekers of Adoulin Mission 1-7: Meeting of the Minds. Optionally, zone into any starting city area with a Mog House entrance in Bastok, San d'Oria or Windurst for a cutscene telling you to go to Ceizak Battlegrounds, which advances you to Forward Thinking. You can also enter Ceizak Battlegrounds directly via the Waypoint in Lower Jeuno or Adoulin, a Home Point crystal, or on foot from a connected Adoulin zone."}
+  ]
+}

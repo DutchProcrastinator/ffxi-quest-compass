@@ -1,0 +1,19 @@
+{
+  "name": "The Will of the World",
+  "label": "Mission 25",
+  "order": 34,
+  "about": "Wings of the Goddess mission.",
+  "checked": false,
+  "mission": 24,
+  "current": {"log": 128},
+  "completed": {"log": 216, "bit": 88},
+  "requires": ["distorter-of-time"],
+  "finished": "Next is Beneath the Mask.",
+  "steps": [
+    {"title": "Talk to Raustigne", "note": "Southern San d'Oria [S], I-7. Cutscene.",
+     "done": [{"completed": true}],
+     "cutscene": "80:149",
+     "zone": 80, "spot": "raustigne",
+     "head": "Talk to Raustigne in Southern San d'Oria [S]", "text": "Talk to Raustigne at I-7 in Southern San d'Oria [S] for a cutscene that finishes the mission. If the cutscene freezes on Windower, try pressing PrintScreen, or unload fastCS, set FrameRateDivisor to 2, or unload timers."}
+  ]
+}

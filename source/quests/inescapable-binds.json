@@ -1,0 +1,19 @@
+{
+  "name": "Inescapable Binds",
+  "label": "Rhapsodies 2-5",
+  "page": "Rhapsodies of Vanadiel Mission 2-5",
+  "order": 94,
+  "about": "Rhapsodies of Vana'diel mission. Head to Aht Urhgan Whitegate.",
+  "checked": false,
+  "mission": 52,
+  "current": {"log": 65535},
+  "requires": ["numbering-days"],
+  "finished": "Next is Desert Winds (or Ever Forward if you already had a Boarding permit).",
+  "steps": [
+    {"title": "Enter Aht Urhgan Whitegate", "note": "Any entrance or teleporter into Aht Urhgan Whitegate. Cutscene on arrival.",
+     "done": [{"completed": true}],
+     "cutscene": "50:165",
+     "zone": 50, "spot": "home-point-1",
+     "head": "Go to Aht Urhgan Whitegate", "text": "Zone into Aht Urhgan Whitegate by any route for a cutscene that finishes the mission. If you do not yet have access to Aht Urhgan Whitegate, you need a Boarding permit first. Talk to Faursel in the Tenshodo in Lower Jeuno (J-8), pick the third invisible option twice, and then ask where Tenzen is to get access."}
+  ]
+}

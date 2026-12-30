@@ -1,0 +1,34 @@
+{
+  "name": "Ghosts of the Past",
+  "label": "Bastok quest",
+  "order": 11051,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 51
+  },
+  "completed": {
+    "log": 152,
+    "bit": 51
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Oggbi",
+      "note": "Oggbi, D-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "236:232",
+      "head": "Go to Oggbi",
+      "text": "",
+      "zone": 236,
+      "spot": "oggbi"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Way to Divinity",
+  "label": "Rhapsodies 3-25",
+  "page": "Rhapsodies of Vanadiel Mission 3-25",
+  "order": 155,
+  "about": "Watch the cutscene that carries you onward after the previous mission.",
+  "checked": false,
+  "mission": 200,
+  "current": {"log": 65535},
+  "requires": ["tackling-the-problem"],
+  "finished": "Title: The Ascended. Next is The Winds of Time.",
+  "steps": [
+    {"title": "Watch the cutscene", "note": "Continues from Tackling the Problem; takes you to Empyreal Paradox.",
+     "done": [{"completed": true}],
+     "head": "Watch the cutscene", "text": "This mission plays out in the cutscene that starts during Tackling the Problem. You do not need to go anywhere. During the cutscene you are transported to the Empyreal Paradox, and when it ends you receive the title The Ascended and move on to The Winds of Time."}
+  ]
+}

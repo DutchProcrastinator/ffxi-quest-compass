@@ -1,0 +1,34 @@
+{
+  "name": "Fear of Flying",
+  "label": "Bastok quest",
+  "order": 11035,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 35
+  },
+  "completed": {
+    "log": 152,
+    "bit": 35
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Kurando",
+      "note": "Kurando, H-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "236:171",
+      "head": "Go to Kurando",
+      "text": "",
+      "zone": 236,
+      "spot": "kurando"
+    }
+  ]
+}

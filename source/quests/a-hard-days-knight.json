@@ -1,0 +1,34 @@
+{
+  "name": "A Hard Day's Knight",
+  "label": "Other areas quest",
+  "order": 14031,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 64
+  },
+  "completed": {
+    "log": 176,
+    "bit": 64
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Quelveuiat",
+      "note": "Quelveuiat, I-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "26:121",
+      "head": "Go to Quelveuiat",
+      "text": "",
+      "zone": 26,
+      "spot": "quelveuiat"
+    }
+  ]
+}

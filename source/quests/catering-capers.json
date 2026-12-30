@@ -1,0 +1,53 @@
+{
+  "name": "Catering Capers",
+  "label": "Abyssea quest",
+  "order": 5051,
+  "about": "Gather plateau chestnuts for Regine in Abyssea - La Theine.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 0
+  },
+  "completed": {
+    "log": 232,
+    "bit": 0
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Talk to Regine",
+      "note": "Abyssea - La Theine, E-3, near Veridical Conflux #01",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 132,
+      "spot": "regine",
+      "head": "Talk to Regine near Veridical Conflux #01",
+      "text": "Speak to Regine at E-3 in Abyssea - La Theine, near Veridical Conflux #01. Have a free inventory slot: she gives you three Hatchets and asks you to gather three Plateau Chestnuts for her sister."
+    },
+    {
+      "title": "Log three Plateau Chestnuts",
+      "note": "Abyssea - La Theine, Logging Points",
+      "done": [],
+      "zone": 132,
+      "head": "Log three Plateau Chestnuts in Abyssea - La Theine",
+      "text": "Use Hatchets at Logging Points in Abyssea - La Theine until you have three Plateau Chestnuts. You can also bring your own Hatchets. Logging Points appear between Veridical Conflux #01 and #02, around the Puks, west and south of Veridical Conflux #07, and among the Opo-opo."
+    },
+    {
+      "title": "Trade the chestnuts to Rugiette",
+      "note": "Abyssea - La Theine, H-7, near Veridical Conflux #04. Reward: 360 Cruor.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "zone": 132,
+      "spot": "rugiette",
+      "head": "Trade three Plateau Chestnuts to Rugiette",
+      "text": "Go to Rugiette at H-7, near Veridical Conflux #04, and trade her the three Plateau Chestnuts. You receive 360 Cruor. You do not need to change zones to repeat this quest."
+    }
+  ]
+}

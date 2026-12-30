@@ -1,0 +1,36 @@
+{
+  "name": "Behind the Smile",
+  "label": "Other areas quest",
+  "order": 14044,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 77
+  },
+  "completed": {
+    "log": 176,
+    "bit": 77
+  },
+  "requires": [
+    "its-raining-mannequins"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Enaremand",
+      "note": "Enaremand, J-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "26:534",
+      "head": "Go to Enaremand",
+      "text": "",
+      "zone": 26,
+      "spot": "enaremand"
+    }
+  ]
+}

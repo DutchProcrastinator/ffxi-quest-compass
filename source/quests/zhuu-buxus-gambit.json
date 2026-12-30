@@ -1,0 +1,73 @@
+{
+  "name": "Zhuu Buxu's Gambit",
+  "label": "Voracious Resurgence 2-3",
+  "page": "The Voracious Resurgence Mission 2-3",
+  "order": 8306,
+  "about": "Recover a stolen doll from the Yagudo in Giddeus for Heavens Tower.",
+  "checked": false,
+  "mission": 6,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is Star Onion Fortune.",
+  "steps": [
+    {
+      "title": "Talk to Kupipi",
+      "note": "Heavens Tower - receive Star-crested summons.",
+      "done": [
+        {
+          "key_item": 3229
+        }
+      ],
+      "head": "Talk to Kupipi in Heavens Tower",
+      "text": "Speak to Kupipi in Heavens Tower for a cutscene and the Star-crested summons key item. You can reach Heavens Tower from Windurst Walls (Home Point #1). Zoning after the previous mission is not required.",
+      "zone": 242
+    },
+    {
+      "title": "Talk to Tosuka-Porika",
+      "note": "Windurst Waters (G-8) - cutscene.",
+      "done": [],
+      "head": "Talk to Tosuka-Porika in Windurst Waters",
+      "text": "Speak to Tosuka-Porika in the east wing of the Optistery at G-8 (Map 1) in Windurst Waters, near Home Point #1, for a cutscene.",
+      "zone": 238,
+      "spot": "tosuka-porika"
+    },
+    {
+      "title": "Defeat the Yagudo Lookout",
+      "note": "Giddeus (Map 2, F-6) - Worn Chest battle.",
+      "done": [],
+      "head": "Touch the Worn Chest in Giddeus and defeat the Yagudo Lookout",
+      "text": "Go to Giddeus and drop down through E on Map 1 to reach the basement on Map 2. Click the door, not the Yagudo guard, to enter the storage room at F-6, then touch the Worn Chest. There is no cutscene beforehand: a Yagudo Lookout (Samurai, about 30,000 HP) immediately attacks from behind. You have 15 minutes. Expect Meikyo Shisui near 66% HP and Yaegasumi near 33% HP.",
+      "zone": 145,
+      "spot": "worn-chest"
+    },
+    {
+      "title": "Check the Worn Chest",
+      "note": "Giddeus (Map 2, F-6) - receive Strange doll.",
+      "done": [
+        {
+          "key_item": 3230
+        }
+      ],
+      "head": "Touch the Worn Chest again",
+      "text": "After defeating the Yagudo Lookout, touch the Worn Chest at F-6 (Map 2) again for a cutscene and the Strange doll key item. If you zone out before touching it, you can return and check the chest without fighting again.",
+      "zone": 145,
+      "spot": "worn-chest"
+    },
+    {
+      "title": "Return to Tosuka-Porika",
+      "note": "Windurst Waters (G-8) - 20,000 gil.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Return to Tosuka-Porika in Windurst Waters",
+      "text": "Return to Tosuka-Porika in the Optistery at G-8 (Map 1) in Windurst Waters for a cutscene and 20,000 gil.",
+      "zone": 238,
+      "spot": "tosuka-porika"
+    }
+  ]
+}

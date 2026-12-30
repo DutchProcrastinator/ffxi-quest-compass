@@ -1,0 +1,75 @@
+{
+  "name": "Aqua Pura",
+  "label": "Abyssea quest",
+  "order": 5099,
+  "about": "Collect plant samples from three ponds in Abyssea - Vunkerl for High Bear.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 35
+  },
+  "completed": {
+    "log": 232,
+    "bit": 35
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Talk to High Bear",
+      "note": "Abyssea - Vunkerl (I-9), near Conflux #00. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to High Bear in Abyssea - Vunkerl",
+      "text": "Talk to High Bear (A) at (I-9) near Veridical Conflux #00 to start the quest. He asks you to gather plant samples from three ponds around the zone.",
+      "zone": 217,
+      "spot": "high-bear"
+    },
+    {
+      "title": "Examine Watergrass (E-5)",
+      "note": "Abyssea - Vunkerl (E-5), near Conflux #01. Any order.",
+      "any_order": true,
+      "done": [],
+      "head": "Examine the Watergrass at (E-5)",
+      "text": "Go to (E-5) near Veridical Conflux #01 and examine the Watergrass target. You can check the three Watergrass spots in any order.",
+      "zone": 217,
+      "spot": "watergrass-e5"
+    },
+    {
+      "title": "Examine Watergrass (G-10)",
+      "note": "Abyssea - Vunkerl (G-10), near Conflux #05. Any order.",
+      "any_order": true,
+      "done": [],
+      "head": "Examine the Watergrass at (G-10)",
+      "text": "Go to (G-10) near Veridical Conflux #05 and examine the Watergrass target. You can check the three Watergrass spots in any order.",
+      "zone": 217,
+      "spot": "watergrass-g10"
+    },
+    {
+      "title": "Examine Watergrass (F-13)",
+      "note": "Abyssea - Vunkerl (F-13), near Conflux #06. Any order.",
+      "any_order": true,
+      "done": [],
+      "head": "Examine the Watergrass at (F-13)",
+      "text": "Go to the north-east corner of (F-13) near Veridical Conflux #06 and examine the Watergrass target. You can check the three Watergrass spots in any order.",
+      "zone": 217,
+      "spot": "watergrass-f13"
+    },
+    {
+      "title": "Return to High Bear",
+      "note": "Abyssea - Vunkerl (I-9). Reward: 400 Cruor.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Return to High Bear in Abyssea - Vunkerl",
+      "text": "Go back to High Bear (A) at (I-9) near Veridical Conflux #00 after examining all three Watergrass spots. You receive 400 Cruor.",
+      "zone": 217,
+      "spot": "high-bear"
+    }
+  ]
+}

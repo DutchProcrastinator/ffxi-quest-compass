@@ -1,0 +1,33 @@
+{
+  "name": "Trial by Water",
+  "label": "Outlands quest",
+  "order": 15023,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 133
+  },
+  "completed": {
+    "log": 184,
+    "bit": 133
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Edal-Tahdal",
+      "note": "Edal-Tahdal, H-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Edal-Tahdal",
+      "text": "",
+      "zone": 252,
+      "spot": "edal-tahdal"
+    }
+  ]
+}

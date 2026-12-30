@@ -1,0 +1,65 @@
+{
+  "name": "Dominion Op 04 (Altepa)",
+  "label": "Abyssea quest",
+  "order": 5118,
+  "about": "Defeat five Dune Manticores in Abyssea - Altepa for the Dominion.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 90
+  },
+  "completed": {
+    "log": 232,
+    "bit": 90
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Accept Dominion Op 04",
+      "note": "Abyssea - Altepa, G-8. Talk to the Dominion Sergeant.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to the Dominion Sergeant",
+      "text": "Talk to the Dominion Sergeant at G-8 near Veridical Conflux #7 in Abyssea - Altepa and accept Dominion Op 04. This repeatable quest asks you to defeat five Dune Manticores.",
+      "zone": 218,
+      "spot": "dsgt-volker"
+    },
+    {
+      "title": "Defeat 5 Dune Manticores",
+      "note": "Abyssea - Altepa, F-6. Defeat 5 Dune Manticores.",
+      "done": [],
+      "head": "Defeat 5 Dune Manticores",
+      "text": "Head to F-6 in Abyssea - Altepa and defeat five Dune Manticores. They are level 85 to 100 beasts that detect by sight.",
+      "zone": 218
+    },
+    {
+      "title": "Report to a Dominion Sergeant",
+      "note": "Abyssea - Altepa. Talk to any Dominion Sergeant to finish.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Report to any Dominion Sergeant",
+      "text": "Report back to any Dominion Sergeant in Abyssea - Altepa (G-8, G-11 or C-11) to complete the quest. You receive experience points, Cruor, Dominion Notes, and a chance at a random Empyrean Armor +1 body or hands seal.",
+      "places": [
+        [
+          218,
+          "dsgt-volker"
+        ],
+        [
+          218,
+          "dsgt-excenmille"
+        ],
+        [
+          218,
+          "dsgt-nanaa"
+        ]
+      ]
+    }
+  ]
+}

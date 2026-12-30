@@ -1,0 +1,35 @@
+{
+  "name": "Prelude of Black and White",
+  "label": "San d'Oria quest",
+  "order": 10054,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 88
+  },
+  "completed": {
+    "log": 144,
+    "bit": 88
+  },
+  "requires": [
+    "messenger-from-beyond"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Pieuje",
+      "note": "Pieuje, H-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Pieuje",
+      "text": "",
+      "zone": 233,
+      "spot": "pieuje"
+    }
+  ]
+}

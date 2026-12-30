@@ -1,0 +1,32 @@
+{
+  "name": "Dominion Op 11 (Grauberg)",
+  "label": "Abyssea quest",
+  "order": 5177,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 224,
+    "bit": 188
+  },
+  "completed": {
+    "log": 232,
+    "bit": 188
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Abyssea - Grauberg",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Abyssea - Grauberg",
+      "text": "",
+      "zone": 254
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Exploring the Ruins",
+  "label": "Rhapsodies 3-12",
+  "page": "Rhapsodies of Vanadiel Mission 3-12",
+  "order": 142,
+  "about": "Follow Esha'ntarl further into the ruins.",
+  "checked": false,
+  "mission": 166,
+  "current": {"log": 65535},
+  "requires": ["eyes-on-you"],
+  "finished": "Next is Become Something More.",
+  "steps": [
+    {"title": "Examine the Cermet Grate", "note": "Cermet Grate, H-6. Cutscene.",
+     "done": [{"completed": true}],
+     "zone": 251, "spot": "cermet-grate",
+     "head": "Examine the Cermet Grate in Hall of the Gods", "text": "Walk up to the Cermet Grate at H-6 in the Hall of the Gods and examine it. The cutscene that plays completes the mission."}
+  ]
+}

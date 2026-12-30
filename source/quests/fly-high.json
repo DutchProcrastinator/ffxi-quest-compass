@@ -1,0 +1,33 @@
+{
+  "name": "Fly High",
+  "label": "Other areas quest",
+  "order": 14038,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 71
+  },
+  "completed": {
+    "log": 176,
+    "bit": 71
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ferchinne",
+      "note": "Ferchinne, G-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ferchinne",
+      "text": "",
+      "zone": 26,
+      "spot": "ferchinne"
+    }
+  ]
+}

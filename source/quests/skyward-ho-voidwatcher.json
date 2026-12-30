@@ -1,0 +1,33 @@
+{
+  "name": "Skyward Ho, Voidwatcher!",
+  "label": "Outlands quest",
+  "order": 15018,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 104
+  },
+  "completed": {
+    "log": 184,
+    "bit": 104
+  },
+  "requires": [
+    "vw-op-115-litelor-variant"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

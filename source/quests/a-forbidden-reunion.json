@@ -1,0 +1,33 @@
+{
+  "name": "A Forbidden Reunion",
+  "label": "Crystal War quest",
+  "order": 7075,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 75
+  },
+  "completed": {
+    "log": 200,
+    "bit": 75
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Veridical Conflux",
+      "note": "Veridical Conflux, J-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Veridical Conflux",
+      "text": "",
+      "zone": 90,
+      "spot": "veridical-conflux"
+    }
+  ]
+}

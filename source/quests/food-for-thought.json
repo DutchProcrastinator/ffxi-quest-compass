@@ -1,0 +1,36 @@
+{
+  "name": "Food for Thought",
+  "label": "Windurst quest",
+  "order": 12018,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 14
+  },
+  "completed": {
+    "log": 160,
+    "bit": 14
+  },
+  "requires": [
+    "say-it-with-flowers"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Kerutoto",
+      "note": "Kerutoto, J-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "238:332",
+      "head": "Go to Kerutoto",
+      "text": "",
+      "zone": 238,
+      "spot": "kerutoto"
+    }
+  ]
+}

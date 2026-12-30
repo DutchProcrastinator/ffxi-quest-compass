@@ -1,0 +1,28 @@
+{
+  "name": "Dominion Op 01 (Altepa)",
+  "label": "Abyssea quest",
+  "order": 5115,
+  "about": "Slay five Sand Sweepers in Abyssea - Altepa for the Dominion.",
+  "checked": false,
+  "current": {"log": 224, "bit": 87},
+  "completed": {"log": 232, "bit": 87},
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {"title": "Accept the op from the Dominion Sergeant", "note": "Abyssea - Altepa, C-11, near Conflux #8.",
+     "done": [{"active": true}],
+     "zone": 218, "spot": "dsgt-nanaa",
+     "head": "Accept Dominion Op 01 from the Dominion Sergeant",
+     "text": "Talk to the Dominion Sergeant near Conflux #8 at C-11 in Abyssea - Altepa and accept Dominion Op 01. You can only have one Dominion Op active at a time."},
+    {"title": "Defeat 5 Sand Sweepers", "note": "Abyssea - Altepa, around D-10.",
+     "done": [],
+     "zone": 218,
+     "head": "Defeat 5 Sand Sweepers",
+     "text": "Defeat 5 Sand Sweepers around D-10 in Abyssea - Altepa. They are level 85 to 100 dolls that detect by sound and magic."},
+    {"title": "Report to a Dominion Sergeant", "note": "Abyssea - Altepa, C-11, G-8 or G-11.",
+     "done": [{"completed": true}],
+     "places": [[218, "dsgt-nanaa"], [218, "dsgt-volker"], [218, "dsgt-excenmille"]],
+     "head": "Report to any Dominion Sergeant",
+     "text": "Talk to any Dominion Sergeant in Abyssea - Altepa (at C-11, G-8 or G-11) to complete the op. You receive experience points, Cruor and Dominion Notes, with a chance at a random Empyrean Armor +1 body or hands seal. This op can be repeated."}
+  ]
+}

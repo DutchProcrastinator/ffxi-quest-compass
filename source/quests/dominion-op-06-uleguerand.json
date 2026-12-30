@@ -1,0 +1,28 @@
+{
+  "name": "Dominion Op 06 (Uleguerand)",
+  "label": "Abyssea quest",
+  "order": 5146,
+  "about": "Slay five Olyphants in Abyssea - Uleguerand for the Dominion.",
+  "checked": false,
+  "current": {"log": 224, "bit": 106},
+  "completed": {"log": 232, "bit": 106},
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {"title": "Accept the op from the Dominion Sergeant", "note": "Abyssea - Uleguerand, J-5, near Conflux #6.",
+     "done": [{"active": true}],
+     "zone": 253, "spot": "dominion-sergeant-maat",
+     "head": "Accept Dominion Op 06 from the Dominion Sergeant",
+     "text": "Talk to the Dominion Sergeant near Conflux #6 at J-5 in Abyssea - Uleguerand and accept Dominion Op 06. You can only have one Dominion Op active at a time."},
+    {"title": "Defeat 5 Olyphants", "note": "Abyssea - Uleguerand, around F-6.",
+     "done": [],
+     "zone": 253,
+     "head": "Defeat 5 Olyphants",
+     "text": "Defeat 5 Olyphants around F-6 in Abyssea - Uleguerand. They are level 85 to 100 marids that detect by sight."},
+    {"title": "Report to a Dominion Sergeant", "note": "Abyssea - Uleguerand, G-7, J-5 or K-9.",
+     "done": [{"completed": true}],
+     "places": [[253, "dominion-sergeant-maat"], [253, "dominion-sergeant-romaa"], [253, "dominion-sergeant-zazarg"]],
+     "head": "Report to any Dominion Sergeant",
+     "text": "Talk to any Dominion Sergeant in Abyssea - Uleguerand (at G-7, J-5 or K-9) to complete the op. You receive experience points, Cruor and Dominion Notes, with a chance at a random Empyrean Armor +1 body or hands seal. This op can be repeated."}
+  ]
+}

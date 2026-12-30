@@ -1,0 +1,34 @@
+{
+  "name": "Master Missing, Master Missed",
+  "label": "Abyssea quest",
+  "order": 5186,
+  "about": "Abyssea quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 224,
+    "bit": 65
+  },
+  "completed": {
+    "log": 232,
+    "bit": 65
+  },
+  "requires": [
+    "the-mysterious-head-patrol"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Abyssea - Grauberg",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Abyssea - Grauberg",
+      "text": "",
+      "zone": 254
+    }
+  ]
+}

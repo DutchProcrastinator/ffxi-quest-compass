@@ -1,0 +1,33 @@
+{
+  "name": "A Question of Taste",
+  "label": "Outlands quest",
+  "order": 15002,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 3
+  },
+  "completed": {
+    "log": 184,
+    "bit": 3
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Etteh Sulaej",
+      "note": "Etteh Sulaej, J-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Etteh Sulaej",
+      "text": "",
+      "zone": 250,
+      "spot": "etteh-sulaej"
+    }
+  ]
+}

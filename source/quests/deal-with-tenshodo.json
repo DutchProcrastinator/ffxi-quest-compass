@@ -1,0 +1,34 @@
+{
+  "name": "Deal with Tenshodo",
+  "label": "Jeuno quest",
+  "order": 13003,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 26
+  },
+  "completed": {
+    "log": 168,
+    "bit": 26
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Garnev",
+      "note": "Garnev, J-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "245:166",
+      "head": "Go to Garnev",
+      "text": "",
+      "zone": 245,
+      "spot": "garnev"
+    }
+  ]
+}

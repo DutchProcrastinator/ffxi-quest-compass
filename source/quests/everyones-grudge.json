@@ -1,0 +1,33 @@
+{
+  "name": "Everyone's Grudge",
+  "label": "Outlands quest",
+  "order": 15024,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 134
+  },
+  "completed": {
+    "log": 184,
+    "bit": 134
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Magephaud",
+      "note": "Magephaud, I-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Magephaud",
+      "text": "",
+      "zone": 252,
+      "spot": "magephaud"
+    }
+  ]
+}

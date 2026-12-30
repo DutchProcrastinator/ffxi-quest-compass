@@ -1,0 +1,36 @@
+{
+  "name": "Wings of Gold",
+  "label": "Jeuno quest",
+  "order": 13044,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 60
+  },
+  "completed": {
+    "log": 168,
+    "bit": 60
+  },
+  "requires": [
+    "path-of-the-beastmaster"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Brutus",
+      "note": "Brutus, G-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "244:138",
+      "head": "Go to Brutus",
+      "text": "",
+      "zone": 244,
+      "spot": "brutus"
+    }
+  ]
+}

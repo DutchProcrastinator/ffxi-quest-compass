@@ -1,0 +1,35 @@
+{
+  "name": "Drachenfall",
+  "label": "Bastok quest",
+  "page": "Drachenfall",
+  "order": 11031,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 31
+  },
+  "completed": {
+    "log": 152,
+    "bit": 31
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Black Mud",
+      "note": "Black Mud, J-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "234:103",
+      "head": "Go to Black Mud",
+      "text": "",
+      "zone": 234,
+      "spot": "black-mud"
+    }
+  ]
+}

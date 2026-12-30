@@ -1,0 +1,65 @@
+{
+  "name": "Kipdrix the Faithful",
+  "label": "Voracious Resurgence 10-4",
+  "page": "The Voracious Resurgence Mission 10-4",
+  "order": 8340,
+  "about": "Follow your allies into Movalpolos and the Throne Room.",
+  "checked": false,
+  "mission": 40,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is Duke Alloces's Decision.",
+  "steps": [
+    {
+      "title": "Talk to Tarnotik",
+      "note": "Oldton Movalpolos, K-10. Cutscene.",
+      "done": [],
+      "head": "Talk to Tarnotik in Oldton Movalpolos",
+      "text": "Speak to Tarnotik at K-10 in Oldton Movalpolos for a cutscene. The Proto-Waypoint puts you right at K-10, or you can use the Survival Guide to Oldton Movalpolos.",
+      "zone": 11,
+      "spot": "tarnotik"
+    },
+    {
+      "title": "Enter Mine Shaft #2716",
+      "note": "Mine Shaft #2716. Cutscene on arrival.",
+      "done": [],
+      "head": "Enter Mine Shaft #2716",
+      "text": "Enter Mine Shaft #2716 for a cutscene. You can trade a Snow Lily to Tarnotik at K-10 or 10,000 gil to Twinkbrix in Oldton Movalpolos to warp straight there, or use the Home Point in Newton Movalpolos.",
+      "zone": 13
+    },
+    {
+      "title": "Return to Tarnotik",
+      "note": "Oldton Movalpolos, K-10. Cutscene.",
+      "done": [],
+      "head": "Talk to Tarnotik again",
+      "text": "Return to Tarnotik at K-10 in Oldton Movalpolos for another cutscene.",
+      "zone": 11,
+      "spot": "tarnotik"
+    },
+    {
+      "title": "Check the Throne Room door",
+      "note": "Throne Room. Cutscene.",
+      "done": [],
+      "head": "Check the Throne Room door",
+      "text": "Go to the Throne Room and examine the Throne Room door for a cutscene. The Home Point in Castle Zvahl Keep is the closest warp.",
+      "zone": 165,
+      "spot": "throne-room"
+    },
+    {
+      "title": "Win Kipdrix the Faithful",
+      "note": "Throne Room. Battlefield, then 20,000 gil.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Enter and win the battlefield",
+      "text": "Examine the Throne Room door again to enter the battlefield Kipdrix the Faithful. You fight an Orcish Warchief (PLD, Blind aura), a Yagudo Inquisitor (SAM, Addle aura), and a Topaz Quadav (WHM, Slow aura); they use their one-hour abilities, can be enfeebled including Silence and Sleep, and each aura fades when its owner dies. Magh Bihu and Dazbog help once you draw your weapon. Keep your frame rate at 30 FPS or lower before the cutscene after the fight, as higher frame rates can bug or crash the game. After the cutscene you exit into Xarcabard and receive 20,000 gil.",
+      "zone": 165,
+      "spot": "throne-room"
+    }
+  ]
+}

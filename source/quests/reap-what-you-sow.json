@@ -1,0 +1,33 @@
+{
+  "name": "Reap What You Sow",
+  "label": "Windurst quest",
+  "order": 12032,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 29
+  },
+  "completed": {
+    "log": 160,
+    "bit": 29
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Mashuu-Ajuu",
+      "note": "Mashuu-Ajuu, K-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Mashuu-Ajuu",
+      "text": "",
+      "zone": 238,
+      "spot": "mashuu-ajuu"
+    }
+  ]
+}

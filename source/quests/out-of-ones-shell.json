@@ -1,0 +1,36 @@
+{
+  "name": "Out of One's Shell",
+  "label": "Bastok quest",
+  "order": 11005,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 5
+  },
+  "completed": {
+    "log": 152,
+    "bit": 5
+  },
+  "requires": [
+    "the-quadavs-curse"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ronan",
+      "note": "Ronan, K-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "236:86",
+      "head": "Go to Ronan",
+      "text": "",
+      "zone": 236,
+      "spot": "ronan"
+    }
+  ]
+}

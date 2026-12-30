@@ -1,0 +1,36 @@
+{
+  "name": "Never to Return",
+  "label": "Jeuno quest",
+  "order": 13017,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 14
+  },
+  "completed": {
+    "log": 168,
+    "bit": 14
+  },
+  "requires": [
+    "your-crystal-ball"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Kurou-Morou",
+      "note": "Kurou-Morou, I-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "245:201",
+      "head": "Go to Kurou-Morou",
+      "text": "",
+      "zone": 245,
+      "spot": "kurou-morou"
+    }
+  ]
+}

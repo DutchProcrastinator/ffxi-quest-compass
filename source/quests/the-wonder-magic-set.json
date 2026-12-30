@@ -1,0 +1,33 @@
+{
+  "name": "The Wonder Magic Set",
+  "label": "Jeuno quest",
+  "order": 13008,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 7
+  },
+  "completed": {
+    "log": 168,
+    "bit": 7
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Panta-Putta",
+      "note": "Panta-Putta, G-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Panta-Putta",
+      "text": "",
+      "zone": 245,
+      "spot": "panta-putta"
+    }
+  ]
+}

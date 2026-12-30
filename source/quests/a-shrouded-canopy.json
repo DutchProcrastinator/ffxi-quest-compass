@@ -1,0 +1,18 @@
+{
+  "name": "A Shrouded Canopy",
+  "label": "Adoulin 4-3-5",
+  "page": "Seekers of Adoulin Mission 4-3-5",
+  "order": 1072,
+  "about": "Check out a rumor of a strange forest deep in Kamihr Drifts.",
+  "checked": false,
+  "mission": 88,
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["tree-grafting"],
+  "finished": "You now have access to Leafallia. Next is Leafallia.",
+  "steps": [
+    {"title": "Enter Leafallia", "note": "Blockaded Path, G-11 (almost F-11). Cutscene on arrival.",
+     "done": [{"completed": true}],
+     "zone": 267, "spot": "blockaded-path",
+     "head": "Examine the Blockaded Path in Kamihr Drifts", "text": "Travel to G-11 (near F-11) in Kamihr Drifts; Bivouac #2 is the closest teleport. The Blockaded Path is a small rocky outcrop southeast of the Hollowed Pathway from Soul Siphon, in a spot that looks like it leads outside the zone. Examine it to enter Leafallia and watch the cutscene that completes the mission."}
+  ]
+}

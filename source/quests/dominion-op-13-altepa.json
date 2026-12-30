@@ -1,0 +1,56 @@
+{
+  "name": "Dominion Op 13 (Altepa)",
+  "label": "Abyssea quest",
+  "order": 5127,
+  "about": "Defeat five Fear Deargs in Abyssea - Altepa for the Resistance.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 99
+  },
+  "completed": {
+    "log": 232,
+    "bit": 99
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Accept Dominion Op 13",
+      "note": "Abyssea - Altepa, C-11. Talk to the Dominion Sergeant near Conflux #8.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to the Dominion Sergeant near Conflux #8",
+      "text": "Talk to the Dominion Sergeant at C-11 near Veridical Conflux #8 in Abyssea - Altepa and accept Dominion Op #13. You need at least fame rank 1 in Abyssea - Altepa.",
+      "zone": 218,
+      "spot": "dsgt-nanaa"
+    },
+    {
+      "title": "Defeat 5 Fear Deargs",
+      "note": "Abyssea - Altepa, E-9. Defeat 5 Fear Deargs.",
+      "done": [],
+      "head": "Defeat 5 Fear Deargs around E-9",
+      "text": "Head to E-9 near Veridical Conflux #6 and defeat 5 Fear Deargs. They are level 85 to 100 mandragoras that detect by sound.",
+      "zone": 218
+    },
+    {
+      "title": "Report to a Dominion Sergeant",
+      "note": "Abyssea - Altepa. Report to any Dominion Sergeant for your reward.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Report to any Dominion Sergeant",
+      "text": "Return to any Dominion Sergeant in Abyssea - Altepa (at C-11, G-8, or G-11) to complete the op. You receive experience points, Cruor, Dominion Notes, and a chance at a body or hands Empyrean armor seal. This op can be repeated.",
+      "places": [
+        [218, "dsgt-nanaa"],
+        [218, "dsgt-volker"],
+        [218, "dsgt-excenmille"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Absolute Trust",
+  "label": "Rhapsodies 3-33",
+  "page": "Rhapsodies of Vanadiel Mission 3-33",
+  "order": 163,
+  "about": "Touch the Reisen Crystal in Reisenjima Sanctorium.",
+  "checked": false,
+  "mission": 222,
+  "current": {"log": 65535},
+  "requires": ["iroha-in-distress"],
+  "finished": "Next is The Orb's Radiance.",
+  "steps": [
+    {"title": "Touch the Reisen Crystal", "note": "Reisenjima Sanctorium, cutscene",
+     "done": [{"completed": true}],
+     "head": "Touch the Reisen Crystal", "text": "Touch the Reisen Crystal in Reisenjima Sanctorium for a cutscene."}
+  ]
+}

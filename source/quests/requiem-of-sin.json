@@ -1,0 +1,35 @@
+{
+  "name": "Requiem of Sin",
+  "label": "Other areas quest",
+  "order": 14050,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 83
+  },
+  "completed": {
+    "log": 176,
+    "bit": 83
+  },
+  "requires": [
+    "tango-with-a-tracker"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Despachiaire",
+      "note": "Despachiaire, K-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Despachiaire",
+      "text": "",
+      "zone": 26,
+      "spot": "despachiaire"
+    }
+  ]
+}

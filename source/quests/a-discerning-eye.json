@@ -1,0 +1,34 @@
+{
+  "name": "A Discerning Eye",
+  "label": "San d'Oria quest",
+  "page": "A Discerning Eye (San d'Oria)",
+  "order": 10069,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 104
+  },
+  "completed": {
+    "log": 144,
+    "bit": 104
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Eddy",
+      "note": "Eddy, H-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Eddy",
+      "text": "",
+      "zone": 232,
+      "spot": "eddy"
+    }
+  ]
+}

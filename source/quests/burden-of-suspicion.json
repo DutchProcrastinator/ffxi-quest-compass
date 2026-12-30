@@ -1,0 +1,32 @@
+{
+  "name": "Burden of Suspicion",
+  "label": "Bastok quest 5",
+  "order": 7,
+  "about": "Crystal War quest of Bastok.",
+  "checked": true,
+  "current": {"log": 136, "bit": 20},
+  "completed": {"log": 200, "bit": 20},
+  "requires": ["light-in-the-darkness"],
+  "finished": "Next, mission 3: walk into Southern San d'Oria [S] from East Ronfaure [S].",
+  "steps": [
+    {"title": "Talk to Gentle Tiger", "note": "Bastok Markets [S], H-6",
+     "wait": {"day": "game", "zone": true, "after": "light-in-the-darkness"},
+     "done": [{"active": true}],
+     "cutscene": "87:30",
+     "zone": 87, "spot": "tiger",
+     "head": "Talk to Gentle Tiger", "text": "This starts the quest. It needs a zone change and a new game day since Light in the Darkness. If there is nothing new to hear, one of those two is still missing."},
+    {"title": "Talk to Engelhart", "note": "Bastok Markets [S], K-10",
+     "done": [{"event": "87:32"}],
+     "zone": 87, "spot": "engelhart",
+     "head": "Talk to Engelhart", "text": "Engelhart is in the music shop at K-10. The Sarcophagus in the next step does nothing until you have had this conversation."},
+    {"title": "Examine the Sarcophagus", "note": "The Eldieme Necropolis [S], map 3, I-7. Enter at J-10 in Batallia Downs [S].",
+     "done": [{"event": "175:17"}],
+     "zone": 84, "spot": "eldieme", "from": {"175": "sarcophagus"},
+     "head": "Examine the Sarcophagus in the Eldieme Necropolis [S]", "text": "Enter at J-10 in Batallia Downs [S]; the entrance at J-11 doesn't connect to it. On map 1, go to the southern room at G-9 and drop into the middle hole. It leads to map 3, and you can't climb back up. The Sarcophagus is at I-7, in the northern room, and starts a cutscene."},
+    {"title": "Report to Gentle Tiger", "note": "Bastok Markets [S], H-6",
+     "done": [{"completed": true}],
+     "cutscene": "87:34",
+     "zone": 87, "spot": "tiger",
+     "head": "Report to Gentle Tiger", "text": "Gentle Tiger is at H-6, at the entrance of the Metalworks. This conversation finishes the quest and clears the way for mission 4."}
+  ]
+}

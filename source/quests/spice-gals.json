@@ -1,0 +1,33 @@
+{
+  "name": "Spice Gals",
+  "label": "San d'Oria quest",
+  "order": 10075,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 110
+  },
+  "completed": {
+    "log": 144,
+    "bit": 110
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Rouva",
+      "note": "Rouva, I-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Rouva",
+      "text": "",
+      "zone": 230,
+      "spot": "rouva"
+    }
+  ]
+}

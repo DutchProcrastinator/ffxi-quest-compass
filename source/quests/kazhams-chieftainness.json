@@ -1,0 +1,33 @@
+{
+  "name": "Kazham's Chieftainness",
+  "label": "Zilart 3",
+  "page": "Zilart Mission 3",
+  "order": 6002,
+  "about": "Rise of the Zilart mission.",
+  "checked": false,
+  "mission": 6,
+  "current": {
+    "log": 65535,
+    "series": "zilart"
+  },
+  "requires": [
+    "welcome-tnorg"
+  ],
+  "finished": "Next is The Temple of Uggalepih.",
+  "steps": [
+    {
+      "title": "Talk to Jakoh Wahcondalo",
+      "note": "Jakoh Wahcondalo, J-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "250:114",
+      "head": "Talk to Jakoh Wahcondalo",
+      "text": "Talk to Jakoh Wahcondalo at J-9. You get the Sacrificial Chamber key. Home Point #1 is next to the house.",
+      "zone": 250,
+      "spot": "jakoh-wahcondalo"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "The Purgation",
+  "label": "Adoulin 3-1-3",
+  "page": "Seekers of Adoulin Mission 3-1-3",
+  "order": 1030,
+  "about": "Return to Castle Adoulin with the four key items from A Curse from the Past.",
+  "checked": false,
+  "mission": 40,
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["a-curse-from-the-past"],
+  "finished": "The four key items are taken. Next is The Key, after waiting a game day.",
+  "steps": [
+    {"title": "Approach the Castle Adoulin Gates", "note": "Eastern Adoulin, K-9. Cutscene on approach.",
+     "done": [{"completed": true}],
+     "cutscene": "257:1510",
+     "zone": 257, "spot": "ploh-trishbahk",
+     "head": "Approach the Castle Adoulin Gates", "text": "Walk up to the Castle Adoulin Gates in Eastern Adoulin (K-9) by Ploh Trishbahk with the four key items from A Curse from the Past. A cutscene starts as you approach and completes the mission, taking the four key items. You do not need to talk to anyone to trigger it."}
+  ]
+}

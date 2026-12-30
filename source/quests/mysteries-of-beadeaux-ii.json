@@ -1,0 +1,34 @@
+{
+  "name": "Mysteries of Beadeaux II",
+  "label": "Jeuno quest",
+  "order": 13032,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 32
+  },
+  "completed": {
+    "log": 168,
+    "bit": 32
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Sattal-Mansal",
+      "note": "Sattal-Mansal, J-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "245:92",
+      "head": "Go to Sattal-Mansal",
+      "text": "",
+      "zone": 245,
+      "spot": "sattal-mansal"
+    }
+  ]
+}

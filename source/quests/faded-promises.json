@@ -1,0 +1,36 @@
+{
+  "name": "Faded Promises",
+  "label": "Bastok quest",
+  "order": 11073,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 73
+  },
+  "completed": {
+    "log": 152,
+    "bit": 73
+  },
+  "requires": [
+    "ayame-and-kaede"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Romualdo",
+      "note": "Romualdo, K-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "237:805",
+      "head": "Go to Romualdo",
+      "text": "",
+      "zone": 237,
+      "spot": "romualdo"
+    }
+  ]
+}

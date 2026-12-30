@@ -1,0 +1,18 @@
+{
+  "name": "Emissary from the Seas",
+  "label": "Rhapsodies 1-3",
+  "page": "Rhapsodies of Vanadiel Mission 1-3",
+  "order": 74,
+  "about": "Rhapsodies of Vana'diel mission. Meet the town's leader.",
+  "checked": false,
+  "mission": 3,
+  "current": {"log": 65535},
+  "requires": ["resonance"],
+  "finished": "Next is Set Free.",
+  "steps": [
+    {"title": "Talk to Naillina or Numi Adaligo", "note": "Selbina (F-9) or Mhaura (F-9), whichever town you entered for Resonance.",
+     "done": [{"completed": true}],
+     "places": [[248, "naillina"], [249, "numi-adaligo"]],
+     "head": "Talk to the town's leader", "text": "Go to the town you entered for Resonance, as that locks your path for this mission. In Selbina, talk to Naillina at F-9 in the Mayor's Residence and choose \"You wanted an adventurer?\". In Mhaura, talk to Numi Adaligo at F-9 in the Governor's House and choose \"You're searching for adventurers?\"."}
+  ]
+}

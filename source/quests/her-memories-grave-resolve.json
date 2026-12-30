@@ -1,0 +1,35 @@
+{
+  "name": "Her Memories: Grave Resolve",
+  "label": "Crystal War quest",
+  "order": 7067,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 67
+  },
+  "completed": {
+    "log": 200,
+    "bit": 67
+  },
+  "requires": [
+    "her-memories-homecoming-queen"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Halver",
+      "note": "Halver, I-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Halver",
+      "text": "",
+      "zone": 233,
+      "spot": "halver"
+    }
+  ]
+}

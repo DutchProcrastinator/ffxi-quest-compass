@@ -1,0 +1,36 @@
+{
+  "name": "Searching for the Right Words",
+  "label": "Jeuno quest",
+  "order": 13058,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 66
+  },
+  "completed": {
+    "log": 168,
+    "bit": 66
+  },
+  "requires": [
+    "a-candlelight-vigil"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ilumida",
+      "note": "Ilumida, G-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "244:198",
+      "head": "Go to Ilumida",
+      "text": "",
+      "zone": 244,
+      "spot": "ilumida"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Project: Shantottofication",
+  "label": "Shantotto Ascension 13",
+  "page": "A Shantotto Ascension Mission 13",
+  "order": 8212,
+  "about": "Face the Shantottofication curse in the Sacrificial Chamber battlefield.",
+  "checked": false,
+  "mission": 12,
+  "current": {
+    "log": 65535,
+    "series": "asa"
+  },
+  "requires": [
+    "sisters-in-arms"
+  ],
+  "finished": "You receive the Tonberry key (redeemable at the Treasure Coffer in Tenshodo Headquarters in Lower Jeuno). Next is An Uneasy Peace.",
+  "steps": [
+    {
+      "title": "Win the Project: Shantottofication battlefield",
+      "note": "Mahogany Door in Sacrificial Chamber. Fight D. Shantotto and Shantotto.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "zone": 163,
+      "spot": "mahogany-door",
+      "head": "Enter the battlefield at the Mahogany Door",
+      "text": "Check the Mahogany Door in Sacrificial Chamber to enter the Project: Shantottofication battlefield. Any tablet key items you collected are consumed on entry for buffs (a full set gives +150 to all attributes and elemental resistances, 3x HP and MP, and Reraise without Weakness), though tablets are not required and most jobs in 119 gear can solo it with Trusts. You fight D. Shantotto (casts high-level magic and Salvation Scythe, AoE damage with poison and paralysis) and Shantotto (casts high-level magic and Divine Malison, AoE damage with stun, slow, silence and plague). At 50% HP, one enters a rage mode where she cannot drop below 1% HP until it ends and calls the other for skillchains; if you wipe after triggering it, rage mode will not repeat on a second attempt without leaving the battlefield."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "Rock Racketeer",
+  "label": "Windurst quest",
+  "order": 12030,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 26
+  },
+  "completed": {
+    "log": 160,
+    "bit": 26
+  },
+  "requires": [
+    "mihgos-amigo"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Nanaa Mihgo",
+      "note": "Nanaa Mihgo, J-3.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "241:102",
+      "head": "Go to Nanaa Mihgo",
+      "text": "",
+      "zone": 241,
+      "spot": "nanaa-mihgo"
+    }
+  ]
+}

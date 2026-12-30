@@ -1,0 +1,28 @@
+{
+  "name": "Dominion Op 09 (Uleguerand)",
+  "label": "Abyssea quest",
+  "order": 5149,
+  "about": "Slay five Ectozoons in Abyssea - Uleguerand for the Dominion.",
+  "checked": false,
+  "current": {"log": 224, "bit": 109},
+  "completed": {"log": 232, "bit": 109},
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {"title": "Accept the op from the Dominion Sergeant", "note": "Abyssea - Uleguerand, K-9, near Conflux #5.",
+     "done": [{"active": true}],
+     "zone": 253, "spot": "dominion-sergeant-romaa",
+     "head": "Accept Dominion Op 09 from the Dominion Sergeant",
+     "text": "Talk to the Dominion Sergeant near Conflux #5 at K-9 in Abyssea - Uleguerand and accept Dominion Op 09. You can only have one Dominion Op active at a time."},
+    {"title": "Defeat 5 Ectozoons", "note": "Abyssea - Uleguerand, around L-8.",
+     "done": [],
+     "zone": 253,
+     "head": "Defeat 5 Ectozoons",
+     "text": "Defeat 5 Ectozoons around L-8 (and K-7/K-8) in Abyssea - Uleguerand. They are level 85 to 100 worms that detect by sound."},
+    {"title": "Report to a Dominion Sergeant", "note": "Abyssea - Uleguerand, K-9, J-5 or G-7.",
+     "done": [{"completed": true}],
+     "places": [[253, "dominion-sergeant-romaa"], [253, "dominion-sergeant-maat"], [253, "dominion-sergeant-zazarg"]],
+     "head": "Report to any Dominion Sergeant",
+     "text": "Talk to any Dominion Sergeant in Abyssea - Uleguerand (at K-9, J-5 or G-7) to complete the op. You receive experience points, Cruor and Dominion Notes, with a chance at a random Empyrean Armor +1 body or hands seal. This op can be repeated."}
+  ]
+}

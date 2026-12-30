@@ -1,0 +1,19 @@
+{
+  "name": "Fate in Haze",
+  "label": "Mission 26",
+  "order": 37,
+  "about": "Wings of the Goddess mission.",
+  "checked": false,
+  "mission": 25,
+  "current": {"log": 128},
+  "completed": {"log": 216, "bit": 89},
+  "requires": ["the-will-of-the-world", "what-price-loyalty"],
+  "finished": "Next is The Scent of Battle.",
+  "steps": [
+    {"title": "Check the Lion Springs door", "note": "Southern San d'Oria [S], K-6. Cutscene.",
+     "done": [{"completed": true}],
+     "cutscene": "80:155",
+     "zone": 80, "spot": "lion-springs",
+     "head": "Check the Lion Springs Tavern door", "text": "Examine the door of the Lion Springs Tavern at K-6 in Southern San d'Oria [S] for a cutscene. This finishes the mission and starts The Scent of Battle."}
+  ]
+}

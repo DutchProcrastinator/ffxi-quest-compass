@@ -1,0 +1,35 @@
+{
+  "name": "The Real Gift",
+  "label": "Other areas quest",
+  "order": 14018,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 22
+  },
+  "completed": {
+    "log": 176,
+    "bit": 22
+  },
+  "requires": [
+    "the-gift"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Oswald",
+      "note": "Oswald, I-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Oswald",
+      "text": "",
+      "zone": 248,
+      "spot": "oswald"
+    }
+  ]
+}

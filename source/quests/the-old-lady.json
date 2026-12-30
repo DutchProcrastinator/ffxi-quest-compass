@@ -1,0 +1,34 @@
+{
+  "name": "The Old Lady",
+  "label": "Other areas quest",
+  "order": 14010,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 10
+  },
+  "completed": {
+    "log": 176,
+    "bit": 10
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Vera",
+      "note": "Vera, G-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "249:137",
+      "head": "Go to Vera",
+      "text": "",
+      "zone": 249,
+      "spot": "vera"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Shady Business Redux",
+  "label": "Abyssea quest",
+  "order": 5032,
+  "about": "Gather four limule pincers for Talib in Abyssea - Konschtat.",
+  "checked": false,
+  "current": {"log": 224, "bit": 15},
+  "completed": {"log": 232, "bit": 15},
+  "requires": ["rose-on-the-heath"],
+  "bring": [{"item": 2889, "name": "Limule Pincer", "until": 2}],
+  "finished": "Quest complete.",
+  "steps": [
+    {"title": "Talk to Talib (A)", "note": "Abyssea - Konschtat, D-7",
+     "done": [{"active": true}],
+     "zone": 15, "spot": "talib",
+     "head": "Talk to Talib (A)", "text": "You need Abyssea - Konschtat fame level 1 and Rose on the Heath completed first. Find Talib (A) at D-7, slightly northeast of Veridical Conflux #03. He runs around this area, so look around if you do not see him right away. Talk to him to start the quest."},
+    {"title": "Get 4 Limule Pincers", "note": "Auction House, or from limules in Abyssea - Konschtat, E-8/F-8",
+     "done": [{"item": 2889}],
+     "head": "Get 4 Limule Pincers", "text": "You need four Limule Pincers. You can buy them on the Auction House under Misc 1. Without the Auction House, defeat monsters of the limule family in Abyssea zones; some spawn nearby in Abyssea - Konschtat around E-8 and F-8."},
+    {"title": "Trade the pincers to Talib (A)", "note": "Abyssea - Konschtat, D-7. You get 400 Cruor.",
+     "done": [{"completed": true}],
+     "zone": 15, "spot": "talib",
+     "head": "Trade 4 Limule Pincers to Talib (A)", "text": "Return to Talib (A) at D-7 and trade him the four Limule Pincers to finish the quest. You receive 400 Cruor. The quest is repeatable without zoning."}
+  ]
+}

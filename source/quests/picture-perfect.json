@@ -1,0 +1,33 @@
+{
+  "name": "Picture Perfect",
+  "label": "Other areas quest",
+  "order": 14027,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 31
+  },
+  "completed": {
+    "log": 176,
+    "bit": 31
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Diederik",
+      "note": "Diederik, G-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Diederik",
+      "text": "",
+      "zone": 248,
+      "spot": "diederik"
+    }
+  ]
+}

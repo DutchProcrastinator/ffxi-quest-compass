@@ -1,0 +1,32 @@
+{
+  "name": "Astral Waves",
+  "label": "Aht Urhgan 10",
+  "page": "Aht Urhgan Mission 10",
+  "order": 3009,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 9,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "undersea-scouting"
+  ],
+  "finished": "Next is Imperial Schemes.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "230:941",
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

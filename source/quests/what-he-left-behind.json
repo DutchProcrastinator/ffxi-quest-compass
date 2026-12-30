@@ -1,0 +1,18 @@
+{
+  "name": "What He Left Behind",
+  "label": "Rhapsodies 3-7",
+  "page": "Rhapsodies of Vanadiel Mission 3-7",
+  "order": 137,
+  "about": "Search Rala Waterways for signs of Balamor.",
+  "checked": false,
+  "mission": 158,
+  "current": {"log": 65535},
+  "requires": ["tears-of-the-generals"],
+  "finished": "You received Cipher: Arciela II and unlocked all Seekers of Adoulin mission cutscenes. Next is Gone but Not Forgotten.",
+  "steps": [
+    {"title": "Examine ??? near Augural Conveyor", "note": "Rala Waterways, B-6. Cutscene, Cipher: Arciela II.",
+     "done": [{"completed": true}],
+     "zone": 258, "spot": "augural-conveyor",
+     "head": "Examine the glowing ??? in the Augural Conveyor room", "text": "Go to the Augural Conveyor room in Rala Waterways (B-6). Enter from Western Adoulin (F-5) near the Adoulin Waterfront Waypoint, then head east and enter B-6 from C-7, or warp there with the enigmatic device Waypoint option if unlocked. Examine the glowing ??? near the room's entrance for a cutscene. You receive Cipher: Arciela II, so keep a free inventory slot, and unlock all Seekers of Adoulin mission cutscenes."}
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Eco-Warrior",
+  "label": "Bastok quest",
+  "page": "Eco-Warrior (Bastok)",
+  "order": 11065,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 65
+  },
+  "completed": {
+    "log": 152,
+    "bit": 65
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Raifa",
+      "note": "Raifa, D-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "236:282",
+      "head": "Go to Raifa",
+      "text": "",
+      "zone": 236,
+      "spot": "raifa"
+    }
+  ]
+}

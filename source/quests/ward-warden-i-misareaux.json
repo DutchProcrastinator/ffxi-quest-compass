@@ -1,0 +1,57 @@
+{
+  "name": "Ward Warden I (Misareaux)",
+  "label": "Abyssea quest",
+  "order": 5092,
+  "about": "Carry repair materials in a magic sack to restore the pulse martello and clone wards.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 125
+  },
+  "completed": {
+    "log": 232,
+    "bit": 125
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Talk to Resistance Sapper",
+      "note": "Abyssea - Misareaux, I-7. Starts the quest and gives Magicked hempen sack.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1627
+        }
+      ],
+      "head": "Talk to Resistance Sapper",
+      "text": "Talk to Resistance Sapper near Veridical Conflux #00 to begin the quest and receive the Magicked hempen sack. You need Abyssea - Misareaux fame level 1. Only one Ward Warden, Desert Rain, or Crimson Carpet quest can be completed per Vana'diel day across all Abyssea areas.",
+      "zone": 216,
+      "spot": "resistance-sapper"
+    },
+    {
+      "title": "Fill the sack at Repair Trunk",
+      "note": "Abyssea - Misareaux, near Veridical Conflux #05. Pack repair materials.",
+      "done": [],
+      "head": "Examine the Repair Trunk",
+      "text": "Go to the Target marked on your map near Veridical Conflux #05, watching out for Flame Skimmer, and examine the small Repair Trunk. Pack pointy materials first, switch to round materials when the message changes, and stop when warned the sack is near its limit, or it will tear and fail the quest. Once filled, do not zone or log out or the sack will disappear.",
+      "zone": 216,
+      "spot": "repair-trunk-2"
+    },
+    {
+      "title": "Return to Resistance Sapper",
+      "note": "Abyssea - Misareaux, I-7. Completes the quest.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Talk to Resistance Sapper",
+      "text": "Return to Resistance Sapper at I-7 to hand over the repair materials and finish the quest. Keep a free inventory slot for a possible Empyrean Armor +1 Legs seal, in addition to Cruor, Resistance Credits, and restored HP for the Martello and Clone Wards.",
+      "zone": 216,
+      "spot": "resistance-sapper"
+    }
+  ]
+}

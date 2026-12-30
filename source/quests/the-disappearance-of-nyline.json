@@ -1,0 +1,19 @@
+{
+  "name": "The Disappearance of Nyline",
+  "label": "Adoulin 3-3-3",
+  "page": "Seekers of Adoulin Mission 3-3-3",
+  "order": 1038,
+  "about": "Follow Nyline into Foret de Hennetiel.",
+  "checked": false,
+  "mission": 48,
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["adoulin-calling"],
+  "finished": "Next is Shared Consciousness.",
+  "steps": [
+    {"title": "Approach the Ergon Locus", "note": "Ergon Locus, K-7. Cutscene.",
+     "done": [{"completed": true}],
+     "cutscene": "262:517",
+     "zone": 262, "spot": "ergon-locus",
+     "head": "Approach the Ergon Locus in Foret de Hennetiel", "text": "Use the Frontier Station waypoint in Foret de Hennetiel and head to the Ergon Locus (Torchbloom) at J-7/K-7. Approach it for a cutscene with Nyline to finish the mission."}
+  ]
+}

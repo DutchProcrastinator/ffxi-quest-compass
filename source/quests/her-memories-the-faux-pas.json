@@ -1,0 +1,35 @@
+{
+  "name": "Her Memories: The Faux Pas",
+  "label": "Crystal War quest",
+  "order": 7066,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 66
+  },
+  "completed": {
+    "log": 200,
+    "bit": 66
+  },
+  "requires": [
+    "her-memories-homecoming-queen"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Abioleget",
+      "note": "Abioleget, M-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Abioleget",
+      "text": "",
+      "zone": 231,
+      "spot": "abioleget"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "Curses, Foiled A-Golem!?",
+  "label": "Windurst quest",
+  "order": 12056,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 63
+  },
+  "completed": {
+    "log": 160,
+    "bit": 63
+  },
+  "requires": [
+    "curses-foiledagain"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Shantotto",
+      "note": "Shantotto, K-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "239:342",
+      "head": "Go to Shantotto",
+      "text": "",
+      "zone": 239,
+      "spot": "shantotto"
+    }
+  ]
+}

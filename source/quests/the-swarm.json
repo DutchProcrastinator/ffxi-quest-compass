@@ -1,0 +1,32 @@
+{
+  "name": "The Swarm",
+  "label": "Crystal War quest",
+  "order": 7031,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 31
+  },
+  "completed": {
+    "log": 200,
+    "bit": 31
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Rolanberry Fields (S)",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Rolanberry Fields (S)",
+      "text": "",
+      "zone": 91
+    }
+  ]
+}

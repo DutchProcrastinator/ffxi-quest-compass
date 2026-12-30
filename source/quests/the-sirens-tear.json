@@ -1,0 +1,34 @@
+{
+  "name": "The Siren's Tear",
+  "label": "Bastok quest",
+  "order": 11000,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 0
+  },
+  "completed": {
+    "log": 152,
+    "bit": 0
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Wahid",
+      "note": "Wahid, I-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "234:82",
+      "head": "Go to Wahid",
+      "text": "",
+      "zone": 234,
+      "spot": "wahid"
+    }
+  ]
+}

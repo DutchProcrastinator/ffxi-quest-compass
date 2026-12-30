@@ -1,0 +1,118 @@
+{
+  "name": "The Long March North",
+  "label": "Crystal War quest",
+  "order": 7046,
+  "about": "Windurst's army prepares to march north with San d'Oria's help.",
+  "checked": false,
+  "requires": ["a-feast-for-gnats"],
+  "current": {"log": 136, "bit": 46},
+  "completed": {"log": 200, "bit": 46},
+  "bring": [{"item": 605, "name": "Pickaxe", "until": 6}],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Enter Windurst Waters [S]",
+      "note": "Cutscene on zoning in starts the quest.",
+      "done": [{"active": true}],
+      "zone": 94,
+      "head": "Zone into Windurst Waters [S]",
+      "text": "Enter Windurst Waters [S] after finishing A Feast for Gnats to get a cutscene and start the quest."
+    },
+    {
+      "title": "Talk to Raustigne",
+      "note": "Southern San d'Oria [S], I-7",
+      "done": [],
+      "zone": 80,
+      "spot": "raustigne",
+      "head": "Talk to Raustigne",
+      "text": "Go to Southern San d'Oria [S] and speak with Raustigne at I-7 for a cutscene."
+    },
+    {
+      "title": "Talk to Hauberliond",
+      "note": "Southern San d'Oria [S], H-9",
+      "done": [],
+      "zone": 80,
+      "spot": "hauberliond",
+      "head": "Talk to Hauberliond",
+      "text": "Speak with Hauberliond at H-9 in Southern San d'Oria [S] for a cutscene. Your answers choose which of three zones holds the New-turned Earth you need to check next."
+    },
+    {
+      "title": "Check New-turned Earth",
+      "note": "East Ronfaure [S] J-11, La Vaule [S] K-9, or Jugner Forest [S] J-5. You get Darkfire cinder.",
+      "done": [{"key_item": 1076}],
+      "places": [[81, "new-turned-earth"], [85, "new-turned-earth"], [82, "new-turned-earth"]],
+      "head": "Examine the New-turned Earth",
+      "text": "Hauberliond's zone decides where the New-turned Earth is. East Ronfaure [S]: J-11, by the Survival Guide. La Vaule [S]: K-9, on a rock with the hut on one side and the stable on the other. Jugner Forest [S]: J-5, by the little stone tower. In La Vaule [S], the target may not appear during a Campaign battle. Checking it gives a cutscene and the Darkfire cinder key item."
+    },
+    {
+      "title": "Talk to Striking Snake",
+      "note": "Metalworks, H-7 (Gunpowder Room)",
+      "done": [],
+      "zone": 237,
+      "spot": "striking-snake",
+      "head": "Talk to Striking Snake",
+      "text": "Go to the Gunpowder Room in present-day Metalworks and speak with Striking Snake at H-7 for a cutscene."
+    },
+    {
+      "title": "Get some Pickaxes",
+      "note": "Buy from NPCs such as Blingbrix in Bastok Markets [S], I-7",
+      "done": [{"item": 605}, {"key_item": 1078}],
+      "head": "Bring several Pickaxes",
+      "text": "Get multiple Pickaxes before heading out to mine, since they can break. You can buy them from vendors like Blingbrix in Bastok Markets [S] at I-7, craft them with Smithing, or buy them from the Auction House."
+    },
+    {
+      "title": "Mine in North Gustaberg [S]",
+      "note": "Mining Points for Liquid quicksilver and Gelid sulfur",
+      "done": [],
+      "zone": 88,
+      "head": "Mine Liquid quicksilver and Gelid sulfur",
+      "text": "Find Mining Points in North Gustaberg [S] and use Pickaxes until you obtain both the Liquid quicksilver and Gelid sulfur key items. Both can come from the same Mining Point, though it may take several tries."
+    },
+    {
+      "title": "Return to Striking Snake",
+      "note": "Metalworks, H-7",
+      "done": [],
+      "zone": 237,
+      "spot": "striking-snake",
+      "head": "Speak with Striking Snake",
+      "text": "Bring both key items back to Striking Snake at H-7 in Metalworks for a brief cutscene. Afterwards, you must change zones and wait one game day."
+    },
+    {
+      "title": "Get Beastbane bullets",
+      "note": "Metalworks, H-7, after zoning and 1 game day",
+      "done": [{"key_item": 1080}],
+      "wait": {"day": "game", "zone": true},
+      "zone": 237,
+      "spot": "striking-snake",
+      "head": "Talk to Striking Snake again",
+      "text": "After changing zones and waiting until the next Vana'diel day, talk to Striking Snake at H-7 in Metalworks to receive the Beastbane bullets key item."
+    },
+    {
+      "title": "Talk to Rotih Moalghett",
+      "note": "Fort Karugo-Narugo [S], I-8 (map 2)",
+      "done": [],
+      "zone": 96,
+      "spot": "rotih-moalghett",
+      "head": "Talk to Rotih Moalghett",
+      "text": "Rotih Moalghett, at I-8 on map 2 of Fort Karugo-Narugo [S], has a scene for you."
+    },
+    {
+      "title": "Fight at the Warding Door",
+      "note": "Fort Karugo-Narugo [S], E-7",
+      "done": [],
+      "zone": 96,
+      "spot": "warding-door",
+      "head": "Examine the Warding Door for battle",
+      "text": "Summon Trusts before examining the Warding Door at E/F-7, because the battle starts immediately with no cutscene. You have 30 minutes to defeat five enemies: Count Furfur (Dark Knight), two Count Murmur (Warriors), and two Tartalo (Ahriman Black Mages that cast -ga spells including Sleepga). Up to six players may enter, and the fight is easy at level 99."
+    },
+    {
+      "title": "Check the Warding Door again",
+      "note": "Fort Karugo-Narugo [S], E-7. Reward: Stellar Earring.",
+      "done": [{"completed": true}],
+      "zone": 96,
+      "spot": "warding-door",
+      "head": "Examine the Warding Door to finish",
+      "text": "After winning the battle, examine the Warding Door at E/F-7 again for the final cutscene and the Stellar Earring. Have a free inventory slot; if your inventory is full, examine the door again later to claim it."
+    }
+  ]
+}

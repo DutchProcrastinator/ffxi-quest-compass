@@ -1,0 +1,34 @@
+{
+  "name": "A Bitter Past",
+  "label": "Other areas quest",
+  "order": 14033,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 66
+  },
+  "completed": {
+    "log": 176,
+    "bit": 66
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Frescheque",
+      "note": "Frescheque, H-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "26:154",
+      "head": "Go to Frescheque",
+      "text": "",
+      "zone": 26,
+      "spot": "frescheque"
+    }
+  ]
+}

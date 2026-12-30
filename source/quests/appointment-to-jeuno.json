@@ -1,0 +1,38 @@
+{
+  "name": "Appointment to Jeuno",
+  "label": "San d'Oria 3-3",
+  "page": "San d'Oria Mission 3-3",
+  "order": 9008,
+  "about": "San d'Oria mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 12,
+  "current": {
+    "log": 65535,
+    "series": "sandoria"
+  },
+  "requires": [
+    "the-crystal-spring"
+  ],
+  "finished": "Next is Magicite.",
+  "steps": [
+    {
+      "title": "Go to Halver",
+      "note": "Halver, I-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "233:508",
+      "head": "Go to Halver",
+      "text": "",
+      "zone": 233,
+      "spot": "halver"
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 12
+  }
+}

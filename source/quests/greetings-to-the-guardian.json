@@ -1,0 +1,33 @@
+{
+  "name": "Greetings to the Guardian",
+  "label": "Outlands quest",
+  "order": 15001,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 2
+  },
+  "completed": {
+    "log": 184,
+    "bit": 2
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Hari Pakhroib",
+      "note": "Hari Pakhroib, I-11.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Hari Pakhroib",
+      "text": "",
+      "zone": 250,
+      "spot": "hari-pakhroib"
+    }
+  ]
+}

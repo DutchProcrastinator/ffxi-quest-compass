@@ -1,0 +1,35 @@
+{
+  "name": "A Furious Finale",
+  "label": "Jeuno quest",
+  "order": 13096,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 99
+  },
+  "completed": {
+    "log": 168,
+    "bit": 99
+  },
+  "requires": [
+    "comeback-queen"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Laila",
+      "note": "Laila, G-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Laila",
+      "text": "",
+      "zone": 244,
+      "spot": "laila"
+    }
+  ]
+}

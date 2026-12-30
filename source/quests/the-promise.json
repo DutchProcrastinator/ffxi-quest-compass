@@ -1,0 +1,35 @@
+{
+  "name": "The Promise",
+  "label": "Windurst quest",
+  "order": 12071,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 78
+  },
+  "completed": {
+    "log": 160,
+    "bit": 78
+  },
+  "requires": [
+    "wild-card"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Kohlo-Lakolo",
+      "note": "Kohlo-Lakolo, G-5.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Kohlo-Lakolo",
+      "text": "",
+      "zone": 240,
+      "spot": "kohlo-lakolo"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Whispers of Dawn",
+  "label": "Mission 47",
+  "order": 64,
+  "about": "Wings of the Goddess mission.",
+  "checked": false,
+  "mission": 46,
+  "current": {"log": 128},
+  "completed": {"log": 216, "bit": 110},
+  "requires": ["when-wills-collide"],
+  "finished": "Next is A Dreamy Interlude, at the Veridical Conflux in Grauberg [S] after you zone and wait a game day.",
+  "steps": [
+    {"title": "Examine the Veridical Conflux", "note": "Grauberg [S], F-5. Unequip weapons first.",
+     "done": [{"completed": true}],
+     "cutscene": "89:26",
+     "zone": 89, "spot": "conflux",
+     "head": "Examine the Veridical Conflux in Grauberg [S]", "text": "Take off your main and sub weapons before you examine the Veridical Conflux at F-5 in Grauberg [S]. The cutscene completes the mission. The next cutscene is at the same spot, but you must zone and wait for the next game day first."}
+  ]
+}

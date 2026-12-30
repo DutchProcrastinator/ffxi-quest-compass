@@ -1,0 +1,33 @@
+{
+  "name": "Borghertz's Healing Hands",
+  "label": "Jeuno quest",
+  "order": 13038,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 46
+  },
+  "completed": {
+    "log": 168,
+    "bit": 46
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Guslam",
+      "note": "Guslam, H-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Guslam",
+      "text": "",
+      "zone": 244,
+      "spot": "guslam"
+    }
+  ]
+}

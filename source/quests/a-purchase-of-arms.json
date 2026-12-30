@@ -1,0 +1,36 @@
+{
+  "name": "A Purchase of Arms",
+  "label": "San d'Oria quest",
+  "order": 10022,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 27
+  },
+  "completed": {
+    "log": 144,
+    "bit": 27
+  },
+  "requires": [
+    "father-and-son"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Helbort",
+      "note": "Helbort, K-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "230:607",
+      "head": "Go to Helbort",
+      "text": "",
+      "zone": 230,
+      "spot": "helbort"
+    }
+  ]
+}

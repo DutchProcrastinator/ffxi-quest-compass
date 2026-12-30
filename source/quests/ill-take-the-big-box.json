@@ -1,0 +1,36 @@
+{
+  "name": "I'll Take the Big Box",
+  "label": "Outlands quest",
+  "order": 15034,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 144
+  },
+  "completed": {
+    "log": 184,
+    "bit": 144
+  },
+  "requires": [
+    "20-in-pirate-years"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ryoma",
+      "note": "Ryoma, H-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "252:135",
+      "head": "Go to Ryoma",
+      "text": "",
+      "zone": 252,
+      "spot": "ryoma"
+    }
+  ]
+}

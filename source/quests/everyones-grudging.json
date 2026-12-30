@@ -1,0 +1,36 @@
+{
+  "name": "Everyone's Grudging",
+  "label": "Outlands quest",
+  "order": 15003,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 4
+  },
+  "completed": {
+    "log": 184,
+    "bit": 4
+  },
+  "requires": [
+    "a-question-of-taste"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Jakoh Wahcondalo",
+      "note": "Jakoh Wahcondalo, J-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "250:110",
+      "head": "Go to Jakoh Wahcondalo",
+      "text": "",
+      "zone": 250,
+      "spot": "jakoh-wahcondalo"
+    }
+  ]
+}

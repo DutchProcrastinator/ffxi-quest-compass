@@ -1,0 +1,86 @@
+{
+  "name": "Talk About Wrinkly Skin",
+  "label": "Adoulin quest",
+  "order": 2073,
+  "about": "Help Orsa-Porsa lure an old man out of the Morimar hot springs.",
+  "checked": false,
+  "requires": [],
+  "current": {
+    "log": 240,
+    "bit": 60
+  },
+  "completed": {
+    "log": 248,
+    "bit": 60
+  },
+  "bring": [
+    {
+      "item": 5568,
+      "name": "Apkallu Egg",
+      "until": 2
+    },
+    {
+      "item": 5703,
+      "name": "Uleguerand Milk",
+      "until": 2
+    }
+  ],
+  "finished": "You received 500 bayld and the Calor resilience key item.",
+  "steps": [
+    {
+      "title": "Talk to Orsa-Porsa",
+      "note": "Morimar Basalt Fields, K-10 (Frontier Station).",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 265,
+      "spot": "orsa-porsa",
+      "head": "Talk to Orsa-Porsa",
+      "text": "Orsa-Porsa is at the Frontier Station in Morimar Basalt Fields at K-10. Talk to him to start the quest. He asks you to bring an Apkallu Egg, a Felicifruit, and a jug of Uleguerand Milk."
+    },
+    {
+      "title": "Get the three items",
+      "note": "Apkallu Egg, Felicifruit, and Uleguerand Milk.",
+      "done": [],
+      "head": "Get an Apkallu Egg, a Felicifruit, and Uleguerand Milk",
+      "text": "All three are sold on the Auction House under Ingredients. Without the Auction House: Apkallu Egg drops from Apkallu in Mount Zhayolm (level 70 to 80) or Arrapago Reef (level 70 to 83). Felicifruit comes from harvesting in Ceizak Battlegrounds or from your Mog Garden. Uleguerand Milk is sold by the Curio Vendor Moogle in Port Bastok at K-13 for 170 gil if you have Rhapsody in White, or drops from Buffalo in Uleguerand Range (level 62 to 65)."
+    },
+    {
+      "title": "Trade the items to Orsa-Porsa",
+      "note": "Morimar Basalt Fields, K-10. You get the Hot springs care package.",
+      "done": [
+        {
+          "key_item": 2277
+        }
+      ],
+      "zone": 265,
+      "spot": "orsa-porsa",
+      "head": "Trade the three items to Orsa-Porsa",
+      "text": "Return to Orsa-Porsa at the Frontier Station (K-10) and trade him the Apkallu Egg, Felicifruit, and Uleguerand Milk. He gives you the Hot springs care package key item."
+    },
+    {
+      "title": "Examine the Hot Spring",
+      "note": "Morimar Basalt Fields, H-7 (Bivouac #2 is closest). Remove gear first.",
+      "done": [],
+      "zone": 265,
+      "spot": "hot-spring-h7",
+      "head": "Remove your gear and examine the Hot Spring",
+      "text": "Head to the Hot Spring at H-7 in Morimar Basalt Fields; Bivouac #2 is the closest waypoint. Remove all of your equipment except rings and earrings, then examine the Hot Spring for a cutscene."
+    },
+    {
+      "title": "Return to Orsa-Porsa",
+      "note": "Morimar Basalt Fields, K-10. You get 500 bayld and Calor resilience.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "zone": 265,
+      "spot": "orsa-porsa",
+      "head": "Speak to Orsa-Porsa to finish",
+      "text": "Go back to Orsa-Porsa at the Frontier Station (K-10) and talk to him. You finish the quest and receive 500 bayld and the Calor resilience key item."
+    }
+  ]
+}

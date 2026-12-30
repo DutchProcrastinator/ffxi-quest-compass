@@ -1,0 +1,32 @@
+{
+  "name": "Borghertz's Shadowy Hands",
+  "label": "Jeuno quest",
+  "order": 13043,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 51
+  },
+  "completed": {
+    "log": 168,
+    "bit": 51
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to The Eldieme Necropolis",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to The Eldieme Necropolis",
+      "text": "",
+      "zone": 195
+    }
+  ]
+}

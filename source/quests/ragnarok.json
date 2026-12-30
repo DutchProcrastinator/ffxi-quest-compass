@@ -1,0 +1,32 @@
+{
+  "name": "Ragnarok",
+  "label": "Aht Urhgan 45",
+  "page": "Aht Urhgan Mission 45",
+  "order": 3044,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 44,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "nashmeiras-plea"
+  ],
+  "finished": "Next is Imperial Coronation.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "89:35",
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

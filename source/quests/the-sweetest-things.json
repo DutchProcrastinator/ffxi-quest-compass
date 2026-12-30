@@ -1,0 +1,34 @@
+{
+  "name": "The Sweetest Things",
+  "label": "San d'Oria quest",
+  "order": 10009,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 8
+  },
+  "completed": {
+    "log": 144,
+    "bit": 8
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Raimbroy",
+      "note": "Raimbroy, E-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "230:535",
+      "head": "Go to Raimbroy",
+      "text": "",
+      "zone": 230,
+      "spot": "raimbroy"
+    }
+  ]
+}

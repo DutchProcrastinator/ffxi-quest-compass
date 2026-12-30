@@ -1,0 +1,36 @@
+{
+  "name": "Dormant Powers Dislodged",
+  "label": "Jeuno quest",
+  "order": 13124,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 136
+  },
+  "completed": {
+    "log": 168,
+    "bit": 136
+  },
+  "requires": [
+    "beyond-the-stars"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Nomad Moogle",
+      "note": "Nomad Moogle, H-5.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "243:10192",
+      "head": "Go to Nomad Moogle",
+      "text": "",
+      "zone": 243,
+      "spot": "nomad-moogle"
+    }
+  ]
+}

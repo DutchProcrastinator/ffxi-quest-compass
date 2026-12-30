@@ -1,0 +1,34 @@
+{
+  "name": "Rosel the Armorer",
+  "label": "San d'Oria quest",
+  "order": 10002,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 2
+  },
+  "completed": {
+    "log": 144,
+    "bit": 2
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Rosel",
+      "note": "Rosel, K-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "230:527",
+      "head": "Go to Rosel",
+      "text": "",
+      "zone": 230,
+      "spot": "rosel"
+    }
+  ]
+}

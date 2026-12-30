@@ -1,0 +1,96 @@
+{
+  "name": "A Thirst for the Ages",
+  "label": "Adoulin quest",
+  "order": 2033,
+  "about": "Gather historical documents across Adoulin and Ulbuka for Roskin.",
+  "checked": false,
+  "current": {"log": 240, "bit": 114},
+  "completed": {"log": 248, "bit": 114},
+  "requires": [],
+  "bring": [{"item": 605, "name": "Pickaxe", "until": 3}],
+  "finished": "You received 1,000 Bayld (or 502 Bayld if you marked all five documents as important) and up to 2,010 EXP. This leads to A Thirst for the Eons.",
+  "steps": [
+    {
+      "title": "Talk to Roskin",
+      "note": "Eastern Adoulin, H-8. Starts the quest.",
+      "done": [{"active": true}],
+      "zone": 257,
+      "spot": "roskin",
+      "head": "Speak to Roskin",
+      "text": "Talk to Roskin in Eastern Adoulin at H-8 to start the quest. You need Adoulin fame level 1. He asks for a Frontier Soda, and you will also need a Pickaxe later."
+    },
+    {
+      "title": "Buy a Frontier Soda",
+      "note": "Bernegeois in Eastern Adoulin, G-8, for 125 gil.",
+      "done": [],
+      "zone": 257,
+      "spot": "bernegeois",
+      "head": "Buy a Frontier Soda",
+      "text": "Buy a Frontier Soda from Bernegeois at G-8 in Eastern Adoulin for 125 gil. Preterig at H-9 in Western Adoulin also sells it for 125 gil."
+    },
+    {
+      "title": "Bring the Frontier Soda to Roskin",
+      "note": "Eastern Adoulin, H-8. Cutscene.",
+      "done": [],
+      "zone": 257,
+      "spot": "roskin",
+      "head": "Return to Roskin with the Frontier Soda",
+      "text": "Return to Roskin at H-8 in Eastern Adoulin with the Frontier Soda for a cutscene. He sends you to gather clues from Adoulin and the surrounding areas."
+    },
+    {
+      "title": "Use a Pickaxe at the ??? in Ceizak",
+      "note": "Ceizak Battlegrounds, F-6. You get Royal fiat banning colonization and 1,500 EXP.",
+      "done": [{"key_item": 2265}],
+      "zone": 261,
+      "spot": "qm-f6",
+      "head": "Use a Pickaxe on the ??? at F-6",
+      "text": "Go to the ??? on the line between E-6 and F-6 in Ceizak Battlegrounds (Bivouac #2 is closest) and use a Pickaxe on it to receive Royal fiat banning colonization and 1,500 EXP. Treants in this area aggro by sound, so keep Sneak up. You can buy a Pickaxe for 200 gil from Tallula in Eastern Adoulin (G-6) or Tevigogo in Western Adoulin (D-9)."
+    },
+    {
+      "title": "Talk to Nikkhail",
+      "note": "Pioneers' Coalition, Western Adoulin, E-8. You get Copy of the alliance agreement and 150 EXP.",
+      "done": [{"key_item": 2267}],
+      "zone": 256,
+      "spot": "nikkhail",
+      "head": "Speak to Nikkhail in Western Adoulin",
+      "text": "Go to the Pioneers' Coalition at E-8 in Western Adoulin and talk to Nikkhail. You receive Copy of the alliance agreement and 150 EXP."
+    },
+    {
+      "title": "Examine the ???s in Scouts' Coalition",
+      "note": "Eastern Adoulin, F-9. You get Record of the 17th Assembly and Copy of \"Adoulin's Patroness\".",
+      "done": [{"key_item": 2266}],
+      "zone": 257,
+      "spot": "scouts-qm",
+      "head": "Check both ???s in the Scouts' Coalition",
+      "text": "Examine the two ???s right next to each other in the Scouts' Coalition at F-9 in Eastern Adoulin. They give you Record of the 17th Assembly (100 EXP) and Copy of \"Adoulin's Patroness\" (10 EXP)."
+    },
+    {
+      "title": "Optional: Talk to Javolio",
+      "note": "Yahse Hunting Grounds, K-9. You get Ulbukan navigation chart and 250 EXP.",
+      "done": [{"key_item": 2268}],
+      "zone": 260,
+      "spot": "javolio",
+      "head": "Optionally speak to Javolio",
+      "text": "This step is optional. Talk to Javolio at K-9 in Yahse Hunting Grounds to receive Ulbukan navigation chart and 250 EXP."
+    },
+    {
+      "title": "Report to Roskin",
+      "note": "Eastern Adoulin, H-8. You get 500 Bayld.",
+      "done": [],
+      "zone": 257,
+      "spot": "roskin",
+      "head": "Tell Roskin which documents are important",
+      "text": "Return to Roskin at H-8 in Eastern Adoulin. Answer that Royal fiat banning colonization, Record of the 17th Assembly, and Copy of the alliance agreement are important, but not Copy of \"Adoulin's Patroness\" or Ulbukan navigation chart (he may ask about the chart even if you skipped it). You receive 500 Bayld and he asks you to come back another day."
+    },
+    {
+      "title": "Wait a game day and talk to Roskin",
+      "note": "Eastern Adoulin, H-8. You get 500 more Bayld.",
+      "wait": {"day": "game"},
+      "done": [{"completed": true}],
+      "zone": 257,
+      "spot": "roskin",
+      "head": "Speak to Roskin after one game day",
+      "text": "Wait until the next Vana'diel day, then talk to Roskin at H-8 in Eastern Adoulin. He gives you 500 more Bayld to finish the quest, or only 2 Bayld if you told him all five documents were important."
+    }
+  ]
+}

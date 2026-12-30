@@ -1,0 +1,46 @@
+{
+  "name": "The Lost City",
+  "label": "Promathia 2-2",
+  "page": "Promathia Mission 2-2",
+  "order": 6104,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "mission": 218,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "an-invitation-west"
+  ],
+  "finished": "Next is Distant Beliefs.",
+  "steps": [
+    {
+      "title": "Talk to Despachiaire",
+      "note": "Walnut Door, K-9.",
+      "done": [
+        {
+          "event": "26:102"
+        }
+      ],
+      "head": "Talk to Despachiaire",
+      "text": "Open the Walnut Door at K-9 on the top floor, not the one at K-7. Despachiaire is inside.",
+      "zone": 26,
+      "spot": "walnut-door-2"
+    },
+    {
+      "title": "Check the Sewer Entrance",
+      "note": "Sewer Entrance, I-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "26:103",
+      "head": "Check the Sewer Entrance",
+      "text": "Go down to the lowest level and check the Sewer Entrance at I-7.",
+      "zone": 26,
+      "spot": "sewer-entrance"
+    }
+  ]
+}

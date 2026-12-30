@@ -1,0 +1,35 @@
+{
+  "name": "A Feather in One's Cap",
+  "label": "Windurst quest",
+  "order": 12001,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 1
+  },
+  "completed": {
+    "log": 160,
+    "bit": 1
+  },
+  "requires": [
+    "hat-in-hand"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Baren-Moren",
+      "note": "Baren-Moren, H-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Baren-Moren",
+      "text": "",
+      "zone": 238,
+      "spot": "baren-moren"
+    }
+  ]
+}

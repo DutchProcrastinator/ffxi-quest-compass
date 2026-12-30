@@ -1,0 +1,33 @@
+{
+  "name": "A Crisis in the Making",
+  "label": "Windurst quest",
+  "order": 12002,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 2
+  },
+  "completed": {
+    "log": 160,
+    "bit": 2
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ranpi-Monpi",
+      "note": "Ranpi-Monpi, D-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ranpi-Monpi",
+      "text": "",
+      "zone": 238,
+      "spot": "ranpi-monpi"
+    }
+  ]
+}

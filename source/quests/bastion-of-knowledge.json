@@ -1,0 +1,32 @@
+{
+  "name": "Bastion of Knowledge",
+  "label": "Aht Urhgan 28",
+  "page": "Aht Urhgan Mission 28",
+  "order": 3027,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 27,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "misplaced-nobility"
+  ],
+  "finished": "Next is Puppet in Peril.",
+  "steps": [
+    {
+      "title": "Go to Aht Urhgan Whitegate",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Aht Urhgan Whitegate",
+      "text": "",
+      "zone": 50
+    }
+  ]
+}

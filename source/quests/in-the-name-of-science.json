@@ -1,0 +1,33 @@
+{
+  "name": "In the Name of Science",
+  "label": "Other areas quest",
+  "order": 14043,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 76
+  },
+  "completed": {
+    "log": 176,
+    "bit": 76
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Yurim",
+      "note": "Yurim, J-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Yurim",
+      "text": "",
+      "zone": 26,
+      "spot": "yurim"
+    }
+  ]
+}

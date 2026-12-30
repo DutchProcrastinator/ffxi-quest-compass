@@ -1,0 +1,34 @@
+{
+  "name": "You Call That a Knife?",
+  "label": "Outlands quest",
+  "order": 15004,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 6
+  },
+  "completed": {
+    "log": 184,
+    "bit": 6
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Mhebi Juhbily",
+      "note": "Mhebi Juhbily, I-11.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "250:133",
+      "head": "Go to Mhebi Juhbily",
+      "text": "",
+      "zone": 250,
+      "spot": "mhebi-juhbily"
+    }
+  ]
+}

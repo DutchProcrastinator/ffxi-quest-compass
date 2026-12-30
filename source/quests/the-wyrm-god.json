@@ -1,0 +1,70 @@
+{
+  "name": "The Wyrm God",
+  "label": "Abyssea quest",
+  "order": 5024,
+  "about": "Face Shinryu in Abyssea - Empyreal Paradox.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 184
+  },
+  "completed": {
+    "log": 232,
+    "bit": 184
+  },
+  "requires": [
+    "beneath-a-blood-red-sky"
+  ],
+  "finished": "Quest complete. Meanwhile, Back on Abyssea starts next.",
+  "steps": [
+    {
+      "title": "Enter Abyssea - Empyreal Paradox",
+      "note": "Transcendental Radiance, F-7. Get Crimson traverser stone.",
+      "done": [
+        {
+          "key_item": 1538
+        }
+      ],
+      "head": "Enter Abyssea - Empyreal Paradox",
+      "text": "This quest starts automatically after finishing Beneath a Blood-red Sky. Examine the Transcendental Radiance at F-7 in Qufim Island to enter Abyssea - Empyreal Paradox. You need a Traverser stone and 10,000 Cruor to receive the Crimson traverser stone key item and enter.",
+      "zone": 126,
+      "spot": "transcendental-radiance"
+    },
+    {
+      "title": "Examine Transcendental Radiance",
+      "note": "Transcendental Radiance. Cutscene.",
+      "done": [
+        {
+          "event": "255:208"
+        }
+      ],
+      "head": "Examine the Transcendental Radiance",
+      "text": "Inside Abyssea - Empyreal Paradox, examine the Transcendental Radiance for a short cutscene.",
+      "zone": 255,
+      "spot": "transcendental-radiance"
+    },
+    {
+      "title": "Defeat Shinryu",
+      "note": "Transcendental Radiance. Battlefield against Shinryu.",
+      "done": [],
+      "head": "Enter the battlefield and defeat Shinryu",
+      "text": "Examine the Transcendental Radiance again to enter the battlefield (30 minutes, up to 6 players) against Shinryu. When its wings are spread, it absorbs damage while readying a weaponskill or casting a spell. Watch out for Mighty Guard (damage reduction), Cosmic Breath (conal damage with Plague and Attack Down), and Gyre Charge (area damage with Paralyze). Its regular melee attacks count as weaponskills for staggers.",
+      "zone": 255,
+      "spot": "transcendental-radiance"
+    },
+    {
+      "title": "Talk to Prishe",
+      "note": "Prishe. Quest complete.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "255:203",
+      "head": "Talk to Prishe",
+      "text": "After defeating Shinryu, talk to Prishe in Abyssea - Empyreal Paradox for a cutscene. This completes the quest and starts Meanwhile, Back on Abyssea.",
+      "zone": 255,
+      "spot": "prishe"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "name": "I Dream of Flowers",
+  "label": "Abyssea quest",
+  "order": 5086,
+  "about": "Goraow wants flowers for a fallen friend's grave in Abyssea - Misareaux.",
+  "checked": false,
+  "current": {"log": 224, "bit": 49},
+  "completed": {"log": 232, "bit": 49},
+  "requires": [],
+  "bring": [{"item": 956, "name": "Lilac", "until": 3}],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Talk to Goraow",
+      "note": "Abyssea - Misareaux, G-5, northeast of Conflux #5.",
+      "done": [{"active": true}],
+      "zone": 216,
+      "spot": "goraow",
+      "head": "Speak to Goraow in Abyssea - Misareaux",
+      "text": "Goraow is at G-5 in Abyssea - Misareaux, northeast of Veridical Conflux #5. Talk to him to start the quest. You will need a Lilac for the next steps."
+    },
+    {
+      "title": "Get a Lilac",
+      "note": "Upper Jeuno, H-6, from Areebah for 120 gil.",
+      "done": [{"item": 956}],
+      "zone": 244,
+      "spot": "areebah",
+      "head": "Buy or get a Lilac",
+      "text": "Buy a Lilac from Areebah in Upper Jeuno at H-6 for 120 gil. Dabih Jajalioh in Ru'Lude Gardens at F-9 also sells it for 120 gil when her shop is tier 1 through 3, or you can buy one from the Auction House under Alchemy. Keep it in your main inventory so you can trade it."
+    },
+    {
+      "title": "Trade the Lilac to Goraow",
+      "note": "Abyssea - Misareaux, G-5.",
+      "done": [],
+      "zone": 216,
+      "spot": "goraow",
+      "head": "Trade a Lilac to Goraow",
+      "text": "Return to Goraow at G-5 in Abyssea - Misareaux and trade him the Lilac. He will ask you to place it at the grave."
+    },
+    {
+      "title": "Examine the Grassy Mound and trade the Lilac",
+      "note": "Abyssea - Misareaux, K-12, near Conflux #8.",
+      "done": [],
+      "zone": 216,
+      "spot": "grassy-mound",
+      "head": "Examine the Grassy Mound, then trade the Lilac",
+      "text": "Head to the Grassy Mound at K-12 in Abyssea - Misareaux, near Veridical Conflux #8. Examine it first, then trade it the Lilac."
+    },
+    {
+      "title": "Return to Goraow",
+      "note": "Abyssea - Misareaux, G-5. You receive 800 Cruor.",
+      "done": [{"completed": true}],
+      "zone": 216,
+      "spot": "goraow",
+      "head": "Speak to Goraow to finish",
+      "text": "Go back to Goraow at G-5 in Abyssea - Misareaux and talk to him to complete the quest and receive 800 Cruor."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Wondering Minstrel",
+  "label": "Windurst quest",
+  "order": 12007,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 6
+  },
+  "completed": {
+    "log": 160,
+    "bit": 6
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Jatan-Paratan",
+      "note": "Jatan-Paratan, F-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "238:638",
+      "head": "Go to Jatan-Paratan",
+      "text": "",
+      "zone": 238,
+      "spot": "jatan-paratan"
+    }
+  ]
+}

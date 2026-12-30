@@ -1,0 +1,34 @@
+{
+  "name": "Tiger's Teeth",
+  "label": "San d'Oria quest",
+  "order": 10020,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 23
+  },
+  "completed": {
+    "log": 144,
+    "bit": 23
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Taumila",
+      "note": "Taumila, F-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "230:572",
+      "head": "Go to Taumila",
+      "text": "",
+      "zone": 230,
+      "spot": "taumila"
+    }
+  ]
+}

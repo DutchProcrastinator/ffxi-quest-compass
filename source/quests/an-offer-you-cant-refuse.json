@@ -1,0 +1,53 @@
+{
+  "name": "An Offer You Can't Refuse",
+  "label": "Abyssea quest",
+  "order": 5079,
+  "about": "Bring a piece of malachite to Garnev in Abyssea - Attohwa.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 43
+  },
+  "completed": {
+    "log": 232,
+    "bit": 43
+  },
+  "requires": [],
+  "finished": "You received an augmented Elite Beret and possibly an Empyrean head seal.",
+  "steps": [
+    {
+      "title": "Talk to Garnev",
+      "note": "Abyssea - Attohwa, F-9 (Veridical Conflux #00). Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 215,
+      "spot": "garnev",
+      "head": "Speak to Garnev",
+      "text": "You need Fame rank 3 in Abyssea - Attohwa first. Garnev is at F-9, by Veridical Conflux #00. Talk to him to start the quest."
+    },
+    {
+      "title": "Get a Malachite",
+      "note": "Abyssea - Attohwa. From Gold Sturdy Pyxis or NMs such as Maahes.",
+      "done": [],
+      "zone": 215,
+      "head": "Obtain a Malachite",
+      "text": "Malachite is Rare and Exclusive, so it cannot be bought on the Auction House. Find one in a Gold Sturdy Pyxis in Abyssea - Attohwa, or as a drop from Abyssea - Attohwa NMs such as Maahes."
+    },
+    {
+      "title": "Trade the Malachite to Garnev",
+      "note": "Abyssea - Attohwa, F-9. Augmented Elite Beret and a chance at a head seal.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "zone": 215,
+      "spot": "garnev",
+      "head": "Trade the Malachite to Garnev",
+      "text": "Return to Garnev at F-9 by Veridical Conflux #00 and trade him the Malachite. Leave free inventory slots for the augmented Elite Beret and a possible Empyrean head seal. You can repeat this quest after changing zones."
+    }
+  ]
+}

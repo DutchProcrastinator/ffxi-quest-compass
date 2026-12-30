@@ -1,0 +1,131 @@
+{
+  "name": "Meg-alomaniac",
+  "label": "Adoulin quest",
+  "order": 2042,
+  "about": "Scan the waypoints in Western Adoulin for a virus.",
+  "checked": false,
+  "current": {
+    "log": 240,
+    "bit": 89
+  },
+  "completed": {
+    "log": 248,
+    "bit": 89
+  },
+  "requires": [
+    "fertile-ground"
+  ],
+  "finished": "You got 1000 EXP, 500 Bayld, 3000 Kinetic Units, and the title Waypoint Warrior. Next: Wayward Waypoints.",
+  "steps": [
+    {
+      "title": "Talk to Sharuru",
+      "note": "Eastern Adoulin (F-8). Get the Waypoint scanner kit.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 2264
+        }
+      ],
+      "head": "Talk to Sharuru in Eastern Adoulin",
+      "text": "You need Adoulin Fame level 3 and to have finished Western Waypoints, Ho!, Wes...Eastern Waypoints, Ho!, and Fertile Ground first. Talk to Sharuru at F-8 in Eastern Adoulin to start the quest. She gives you the Waypoint scanner kit key item to check the waypoints in Western Adoulin.",
+      "zone": 257,
+      "spot": "sharuru"
+    },
+    {
+      "title": "Scan Waypoint (H-8)",
+      "note": "Western Adoulin (H-8), Platea Triumphus.",
+      "done": [],
+      "head": "Examine the Waypoint at Platea Triumphus",
+      "text": "Go to Western Adoulin and examine the Waypoint at H-8 in Platea Triumphus near the Couriers' Coalition. You can scan the nine Western Adoulin waypoints in any order.",
+      "zone": 256,
+      "spot": "waypoint-h8"
+    },
+    {
+      "title": "Scan Waypoint (E-8)",
+      "note": "Western Adoulin (E-8), Pioneers' Coalition.",
+      "done": [],
+      "head": "Examine the Waypoint at Pioneers' Coalition",
+      "text": "Examine the Waypoint at E-8 in Western Adoulin outside the Pioneers' Coalition.",
+      "zone": 256,
+      "spot": "waypoint-e8"
+    },
+    {
+      "title": "Scan Waypoint (G-10)",
+      "note": "Western Adoulin (G-10), Mummers' Coalition.",
+      "done": [],
+      "head": "Examine the Waypoint at Mummers' Coalition",
+      "text": "Examine the Waypoint at G-10 in Western Adoulin near the Mummers' Coalition.",
+      "zone": 256,
+      "spot": "waypoint-g10"
+    },
+    {
+      "title": "Scan Waypoint (J-9)",
+      "note": "Western Adoulin (J-9), Inventors' Coalition.",
+      "done": [],
+      "head": "Examine the Waypoint at Inventors' Coalition",
+      "text": "Examine the Waypoint at J-9 in Western Adoulin near the Inventors' Coalition.",
+      "zone": 256,
+      "spot": "waypoint-j9"
+    },
+    {
+      "title": "Scan Waypoint (F-10)",
+      "note": "Western Adoulin (F-10), Auction House.",
+      "done": [],
+      "head": "Examine the Waypoint at the Auction House",
+      "text": "Examine the Waypoint at F-10 in Western Adoulin near the Auction House.",
+      "zone": 256,
+      "spot": "waypoint-f10"
+    },
+    {
+      "title": "Scan Waypoint (H-11)",
+      "note": "Western Adoulin (H-11), Rent-a-Room.",
+      "done": [],
+      "head": "Examine the Waypoint at your Rent-a-Room",
+      "text": "Examine the Waypoint at H-11 in Western Adoulin outside your Rent-a-Room.",
+      "zone": 256,
+      "spot": "waypoint-h11"
+    },
+    {
+      "title": "Scan Waypoint (L-9)",
+      "note": "Western Adoulin (L-9), Big Bridge.",
+      "done": [],
+      "head": "Examine the Waypoint at Big Bridge",
+      "text": "Examine the Waypoint at L-9 in Western Adoulin by Big Bridge.",
+      "zone": 256,
+      "spot": "waypoint-l9"
+    },
+    {
+      "title": "Scan Waypoint (H-4)",
+      "note": "Western Adoulin (H-4), Airship docks.",
+      "done": [],
+      "head": "Examine the Waypoint at the Airship docks",
+      "text": "Examine the Waypoint at H-4 in Western Adoulin by the Airship docks.",
+      "zone": 256,
+      "spot": "waypoint-h4"
+    },
+    {
+      "title": "Scan Waypoint (I-5)",
+      "note": "Western Adoulin (I-5), Adoulin Waterfront.",
+      "done": [],
+      "head": "Examine the Waypoint at Adoulin Waterfront",
+      "text": "Examine the Waypoint at I-5 in Western Adoulin along the Adoulin Waterfront.",
+      "zone": 256,
+      "spot": "waypoint-i5"
+    },
+    {
+      "title": "Return to Sharuru",
+      "note": "Eastern Adoulin (F-8). Complete the quest.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Talk to Sharuru in Eastern Adoulin",
+      "text": "Once you have scanned all nine waypoints in Western Adoulin, return to Sharuru at F-8 in Eastern Adoulin to finish the quest. You receive 1000 EXP, 500 Bayld, 3000 Kinetic Units, and the title Waypoint Warrior.",
+      "zone": 257,
+      "spot": "sharuru"
+    }
+  ]
+}

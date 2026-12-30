@@ -1,0 +1,34 @@
+{
+  "name": "The Dawn Also Rises",
+  "label": "Crystal War quest",
+  "order": 7074,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 74
+  },
+  "completed": {
+    "log": 200,
+    "bit": 74
+  },
+  "requires": [
+    "champion-of-the-dawn"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Walk of Echoes",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Walk of Echoes",
+      "text": "",
+      "zone": 182
+    }
+  ]
+}

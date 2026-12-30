@@ -1,0 +1,36 @@
+{
+  "name": "Overnight Delivery",
+  "label": "Windurst quest",
+  "order": 12019,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 15
+  },
+  "completed": {
+    "log": 160,
+    "bit": 15
+  },
+  "requires": [
+    "food-for-thought"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Kenapa-Keppa",
+      "note": "Kenapa-Keppa, J-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "238:348",
+      "head": "Go to Kenapa-Keppa",
+      "text": "",
+      "zone": 238,
+      "spot": "kenapa-keppa"
+    }
+  ]
+}

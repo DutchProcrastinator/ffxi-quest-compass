@@ -1,0 +1,35 @@
+{
+  "name": "A Stygian Pact",
+  "label": "Aht Urhgan quest",
+  "order": 4002,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 78
+  },
+  "completed": {
+    "log": 192,
+    "bit": 78
+  },
+  "requires": [
+    "unwavering-resolve"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Naja Salaheem",
+      "note": "Naja Salaheem, I-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Naja Salaheem",
+      "text": "",
+      "zone": 50,
+      "spot": "naja-salaheem"
+    }
+  ]
+}

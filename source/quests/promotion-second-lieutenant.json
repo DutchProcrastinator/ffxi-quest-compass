@@ -1,0 +1,36 @@
+{
+  "name": "Promotion: Second Lieutenant",
+  "label": "Aht Urhgan quest",
+  "order": 4048,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 97
+  },
+  "completed": {
+    "log": 192,
+    "bit": 97
+  },
+  "requires": [
+    "promotion-chief-sergeant"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Salaheem's Sentinels",
+      "note": "Salaheem's Sentinels, I-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "50:5078",
+      "head": "Go to Salaheem's Sentinels",
+      "text": "",
+      "zone": 50,
+      "spot": "salaheems-sentinels"
+    }
+  ]
+}

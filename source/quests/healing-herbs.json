@@ -1,0 +1,32 @@
+{
+  "name": "Healing Herbs",
+  "label": "Crystal War quest",
+  "order": 7003,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 3
+  },
+  "completed": {
+    "log": 200,
+    "bit": 3
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Windurst Waters (S)",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Windurst Waters (S)",
+      "text": "",
+      "zone": 94
+    }
+  ]
+}

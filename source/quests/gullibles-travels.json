@@ -1,0 +1,33 @@
+{
+  "name": "Gullible's Travels",
+  "label": "Outlands quest",
+  "order": 15006,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 8
+  },
+  "completed": {
+    "log": 184,
+    "bit": 8
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Magriffon",
+      "note": "Magriffon, I-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Magriffon",
+      "text": "",
+      "zone": 250,
+      "spot": "magriffon"
+    }
+  ]
+}

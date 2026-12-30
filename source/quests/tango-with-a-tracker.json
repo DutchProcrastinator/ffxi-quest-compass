@@ -1,0 +1,33 @@
+{
+  "name": "Tango with a Tracker",
+  "label": "Other areas quest",
+  "order": 14049,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 82
+  },
+  "completed": {
+    "log": 176,
+    "bit": 82
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Despachiaire",
+      "note": "Despachiaire, K-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Despachiaire",
+      "text": "",
+      "zone": 26,
+      "spot": "despachiaire"
+    }
+  ]
+}

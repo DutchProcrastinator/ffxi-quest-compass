@@ -1,0 +1,33 @@
+{
+  "name": "The Missing Piece",
+  "label": "Outlands quest",
+  "order": 15046,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 193
+  },
+  "completed": {
+    "log": 184,
+    "bit": 193
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Alfesar",
+      "note": "Alfesar, H-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Alfesar",
+      "text": "",
+      "zone": 247,
+      "spot": "alfesar"
+    }
+  ]
+}

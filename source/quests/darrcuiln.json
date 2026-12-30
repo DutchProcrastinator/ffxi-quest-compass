@@ -1,0 +1,19 @@
+{
+  "name": "Darrcuiln",
+  "label": "Adoulin 4-2-4",
+  "page": "Seekers of Adoulin Mission 4-2-4",
+  "order": 1066,
+  "about": "Follow Darrcuiln's lead in Woh Gates.",
+  "checked": false,
+  "mission": 81,
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["a-vow-of-truth"],
+  "finished": "You receive the Tuft of golden fur key item. Next is The Gates.",
+  "steps": [
+    {"title": "Examine Darkened Crevice", "note": "Woh Gates, G-7/G-8 border. Cutscene and Tuft of golden fur.",
+     "done": [{"completed": true}],
+     "cutscene": "273:8",
+     "zone": 273, "spot": "darkened-crevice",
+     "head": "Examine the Darkened Crevice in Woh Gates", "text": "From Kamihr Drifts, drop down at I-5 and again at H-6, then head to the G-7/G-8 border; from Marjami Ravine, hug the left wall to bypass the H-9 Colonization Reive, though you must still clear the one at H-7. Use Sneak and Invisible from a distance, or use Silent Oil and Prism Powder, because nearby monsters detect magic, sound, and sight. The Darkened Crevice is just inside a tunnel before the downward slope. Examining it plays a cutscene and gives you the Tuft of golden fur key item, which is consumed when entering the upcoming battle."}
+  ]
+}

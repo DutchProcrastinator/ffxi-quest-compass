@@ -1,0 +1,35 @@
+{
+  "name": "Making Amens!",
+  "label": "Windurst quest",
+  "order": 12009,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 8
+  },
+  "completed": {
+    "log": 160,
+    "bit": 8
+  },
+  "requires": [
+    "making-amends"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Kuroido-Moido",
+      "note": "Kuroido-Moido, E-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Kuroido-Moido",
+      "text": "",
+      "zone": 240,
+      "spot": "kuroido-moido"
+    }
+  ]
+}

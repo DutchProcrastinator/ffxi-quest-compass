@@ -1,0 +1,38 @@
+{
+  "name": "The Chains That Bind Us",
+  "label": "Bastok 8-1",
+  "page": "Bastok Mission 8-1",
+  "order": 9116,
+  "about": "Bastok mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 20,
+  "current": {
+    "log": 65535,
+    "series": "bastok"
+  },
+  "requires": [
+    "on-my-way"
+  ],
+  "finished": "Next is Enter the Talekeeper.",
+  "steps": [
+    {
+      "title": "Go to Iron Eater",
+      "note": "Iron Eater, J-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "237:768",
+      "head": "Go to Iron Eater",
+      "text": "",
+      "zone": 237,
+      "spot": "iron-eater"
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 84
+  }
+}

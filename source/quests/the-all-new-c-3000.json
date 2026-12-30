@@ -1,0 +1,35 @@
+{
+  "name": "The All-New C-3000",
+  "label": "Windurst quest",
+  "order": 12025,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 18
+  },
+  "completed": {
+    "log": 160,
+    "bit": 18
+  },
+  "requires": [
+    "legendary-plan-b"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Kopuro-Popuro",
+      "note": "Kopuro-Popuro, H-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Kopuro-Popuro",
+      "text": "",
+      "zone": 241,
+      "spot": "kopuro-popuro"
+    }
+  ]
+}

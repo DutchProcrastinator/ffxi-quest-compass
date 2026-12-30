@@ -1,0 +1,34 @@
+{
+  "name": "Escort for Hire",
+  "label": "Bastok quest",
+  "page": "Escort for Hire (Bastok)",
+  "order": 11070,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 70
+  },
+  "completed": {
+    "log": 152,
+    "bit": 70
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Trilok",
+      "note": "Trilok, D-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Trilok",
+      "text": "",
+      "zone": 236,
+      "spot": "trilok"
+    }
+  ]
+}

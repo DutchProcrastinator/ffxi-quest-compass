@@ -1,0 +1,18 @@
+{
+  "name": "Uncertain Futures",
+  "label": "Rhapsodies 2-41",
+  "page": "Rhapsodies of Vanadiel Mission 2-41",
+  "order": 130,
+  "about": "A cutscene in a starting nation opens the way forward.",
+  "checked": false,
+  "mission": 144,
+  "current": {"log": 65535},
+  "requires": ["the-man-behind-the-mask"],
+  "finished": "You received Song of hope (and Lightsworm if you did not already have it). Next is Darkness Beckons.",
+  "steps": [
+    {"title": "Zone into a starting nation", "note": "Any Bastok, San d'Oria or Windurst area with a Mog House entrance. Cutscene; Song of hope.",
+     "done": [{"completed": true}],
+     "places": [[234, "tales-beginning"], [235, "tales-beginning"], [236, "tales-beginning"], [230, "tales-beginning"], [231, "tales-beginning"], [232, "tales-beginning"], [238, "tales-beginning"], [239, "tales-beginning"], [240, "tales-beginning"], [241, "tales-beginning"]],
+     "head": "Zone into a starting nation", "text": "Zone into any area in Bastok, San d'Oria or Windurst that has a Mog House entrance for a cutscene. You receive the key item Song of hope. If you did not already get Lightsworm during Cauterize (because you had already finished Wings of the Goddess), you receive it here as well. The cutscene is the whole mission."}
+  ]
+}

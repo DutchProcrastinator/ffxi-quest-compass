@@ -1,0 +1,10 @@
+{
+ "page": "Of Malnourished Martellos",
+ "taken": "2026-12-29",
+ "changed": "split over the steps, shortened",
+ "steps": [
+  "• Speak to Raibaht (A) at (I-13)\n • He will give you a Vat of martello fuel.\n • If you zone out of Abyssea - Konschtat at any point during this quest, you may have to restart it.",
+  "• Examine one of the Martellos in Abyssea - Konschtat. It does not matter what health it is at. The nearest one is slightly to the north.\n• Select the option to \"Prepare to replenish martello\" in the menu.\n• Move to the side of the Martello that is mentioned within the menu, and replenish the Martello.\n • Although not told to you, the Vat of martello fuel is replaced with an Empty fuel vat.",
+  "• Return to Raibaht (A), he will request that you replenish a Martello via the Refuel and Replenish (Konschtat) quest."
+ ]
+}

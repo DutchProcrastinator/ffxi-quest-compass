@@ -1,0 +1,17 @@
+{
+  "name": "What Remains of Hope",
+  "label": "Rhapsodies 3-15",
+  "page": "Rhapsodies of Vanadiel Mission 3-15",
+  "order": 145,
+  "about": "Head further into the Walk of Echoes.",
+  "checked": false,
+  "mission": 174,
+  "current": {"log": 65535},
+  "requires": ["unshakable-nightmares"],
+  "finished": "You received Cait Sith's whisker. Next is Death Cares Not.",
+  "steps": [
+    {"title": "Touch the white glowing ???", "note": "Walk of Echoes. Cutscene, teleport to Desuetia - Empyreal Paradox, and Cait Sith's whisker.",
+     "done": [{"completed": true}],
+     "head": "Examine the white glowing ??? in Walk of Echoes", "text": "In Walk of Echoes, look east toward Atomos in the sky and examine the white glowing ??? for a cutscene. If you entered from Xarcabard [S], you are in the wrong section and need to enter through one of the other entrances from Unshakable Nightmares instead. The cutscene teleports you to Desuetia - Empyreal Paradox and gives you Cait Sith's whisker, which completes the mission."}
+  ]
+}

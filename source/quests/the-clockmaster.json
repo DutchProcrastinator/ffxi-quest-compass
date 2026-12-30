@@ -1,0 +1,36 @@
+{
+  "name": "The Clockmaster",
+  "label": "Jeuno quest",
+  "order": 13022,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 21
+  },
+  "completed": {
+    "log": 168,
+    "bit": 21
+  },
+  "requires": [
+    "save-the-clock-tower"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Galmut",
+      "note": "Galmut, H-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "244:152",
+      "head": "Go to Galmut",
+      "text": "",
+      "zone": 244,
+      "spot": "galmut"
+    }
+  ]
+}

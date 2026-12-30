@@ -1,0 +1,36 @@
+{
+  "name": "True Strength",
+  "label": "Bastok quest",
+  "order": 11053,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 53
+  },
+  "completed": {
+    "log": 152,
+    "bit": 53
+  },
+  "requires": [
+    "the-first-meeting"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ayame",
+      "note": "Ayame, K-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "237:749",
+      "head": "Go to Ayame",
+      "text": "",
+      "zone": 237,
+      "spot": "ayame"
+    }
+  ]
+}

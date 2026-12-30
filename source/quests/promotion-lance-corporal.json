@@ -1,0 +1,36 @@
+{
+  "name": "Promotion: Lance Corporal",
+  "label": "Aht Urhgan quest",
+  "order": 4043,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 92
+  },
+  "completed": {
+    "log": 192,
+    "bit": 92
+  },
+  "requires": [
+    "promotion-superior-private"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Abquhbah",
+      "note": "Abquhbah, I-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "50:5031",
+      "head": "Go to Abquhbah",
+      "text": "",
+      "zone": 50,
+      "spot": "abquhbah"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "name": "For Want of a Pot",
+  "label": "Abyssea quest",
+  "order": 5080,
+  "about": "Recover and repair Naruru's favorite stewpot.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 47
+  },
+  "completed": {
+    "log": 232,
+    "bit": 47
+  },
+  "requires": [],
+  "bring": [
+    {
+      "item": 1886,
+      "name": "Sieglinde Putty",
+      "until": 5
+    }
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Talk to Naruru",
+      "note": "Abyssea - Attohwa, G-10. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Naruru in Abyssea - Attohwa",
+      "text": "You need Abyssea - Attohwa fame level 3 first. Talk to Naruru at G-10, near Veridical Conflux #01, to start the quest.",
+      "zone": 215,
+      "spot": "naruru"
+    },
+    {
+      "title": "Check the Cargo Crate",
+      "note": "Abyssea - Attohwa, H-8. Get Damaged stewpot.",
+      "done": [
+        {
+          "key_item": 1625
+        }
+      ],
+      "head": "Examine the Cargo Crate at H-8",
+      "text": "Go to H-8 in Abyssea - Attohwa and examine the Cargo Crate to get the Damaged stewpot key item. The fastest way is from Veridical Conflux #06, heading south past the Spuks.",
+      "zone": 215,
+      "spot": "cargo-crate"
+    },
+    {
+      "title": "Return to Naruru",
+      "note": "Abyssea - Attohwa, G-10. Show the Damaged stewpot.",
+      "done": [],
+      "head": "Talk to Naruru in Abyssea - Attohwa",
+      "text": "Go back to Naruru at G-10 and talk to her to hand over the Damaged stewpot.",
+      "zone": 215,
+      "spot": "naruru"
+    },
+    {
+      "title": "Talk to Ranpi-Monpi",
+      "note": "Windurst Waters, D-9. Cooking Guild.",
+      "done": [],
+      "head": "Talk to Ranpi-Monpi in Windurst Waters",
+      "text": "Go to the Cooking Guild in Windurst Waters (North) at D-9 and talk to Ranpi-Monpi.",
+      "zone": 238,
+      "spot": "ranpi-monpi"
+    },
+    {
+      "title": "Get Sieglinde Putty",
+      "note": "Auction House, Alchemy Guild, or craft.",
+      "done": [
+        {
+          "item": 1886
+        }
+      ],
+      "head": "Obtain a bottle of Sieglinde Putty",
+      "text": "Get a bottle of Sieglinde Putty. Get it at the Auction House, or as an Apprentice Alchemist from Odoba (Alchemy Guild, Bastok Mines) for 4,000 gil, or make it yourself at Alchemy 30."
+    },
+    {
+      "title": "Trade Sieglinde Putty to Ranpi-Monpi",
+      "note": "Windurst Waters, D-9. Get Naruru's stewpot.",
+      "done": [
+        {
+          "key_item": 1626
+        }
+      ],
+      "head": "Trade Sieglinde Putty to Ranpi-Monpi",
+      "text": "Trade the Sieglinde Putty to Ranpi-Monpi at D-9 in Windurst Waters (North) to get Naruru's stewpot key item.",
+      "zone": 238,
+      "spot": "ranpi-monpi"
+    },
+    {
+      "title": "Return to Naruru",
+      "note": "Abyssea - Attohwa, G-10. Finish the quest.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Talk to Naruru in Abyssea - Attohwa",
+      "text": "Return to Naruru at G-10 in Abyssea - Attohwa and talk to her to complete the quest and receive Orblight. Make sure you have a free inventory slot.",
+      "zone": 215,
+      "spot": "naruru"
+    }
+  ]
+}

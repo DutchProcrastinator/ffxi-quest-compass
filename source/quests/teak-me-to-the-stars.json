@@ -1,0 +1,34 @@
+{
+  "name": "Teak Me to the Stars",
+  "label": "Bastok quest",
+  "order": 11079,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 79
+  },
+  "completed": {
+    "log": 152,
+    "bit": 79
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Raibaht",
+      "note": "Raibaht, G-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "237:865",
+      "head": "Go to Raibaht",
+      "text": "",
+      "zone": 237,
+      "spot": "raibaht"
+    }
+  ]
+}

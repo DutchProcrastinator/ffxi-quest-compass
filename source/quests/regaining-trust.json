@@ -1,0 +1,33 @@
+{
+  "name": "Regaining Trust",
+  "label": "Jeuno quest",
+  "order": 13082,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 85
+  },
+  "completed": {
+    "log": 168,
+    "bit": 85
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Luto Mewrilah",
+      "note": "Luto Mewrilah, G-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Luto Mewrilah",
+      "text": "",
+      "zone": 244,
+      "spot": "luto-mewrilah"
+    }
+  ]
+}

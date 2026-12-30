@@ -1,0 +1,35 @@
+{
+  "name": "Northward",
+  "label": "Jeuno quest",
+  "page": "Northward",
+  "order": 13025,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 24
+  },
+  "completed": {
+    "log": 168,
+    "bit": 24
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Radeivepart",
+      "note": "Radeivepart, H-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "243:61",
+      "head": "Go to Radeivepart",
+      "text": "",
+      "zone": 243,
+      "spot": "radeivepart"
+    }
+  ]
+}

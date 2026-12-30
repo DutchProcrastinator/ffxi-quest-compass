@@ -1,0 +1,34 @@
+{
+  "name": "Souls in Shadow",
+  "label": "San d'Oria quest",
+  "order": 10065,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 99
+  },
+  "completed": {
+    "log": 144,
+    "bit": 99
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Novalmauge",
+      "note": "Novalmauge, F-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "167:5",
+      "head": "Go to Novalmauge",
+      "text": "",
+      "zone": 167,
+      "spot": "novalmauge"
+    }
+  ]
+}

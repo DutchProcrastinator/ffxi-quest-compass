@@ -1,0 +1,65 @@
+{
+  "name": "In a Haze of Glory",
+  "label": "Crystal War quest",
+  "order": 7038,
+  "about": "Crystal War quest of San d'Oria.",
+  "checked": false,
+  "current": {
+    "log": 136,
+    "bit": 38
+  },
+  "completed": {
+    "log": 200,
+    "bit": 38
+  },
+  "requires": [
+    "perils-of-the-griffon"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Talk to Diordinne",
+      "note": "Garlaige Citadel [S], Map 1, I-6. You get the Number eight shelter key.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1051
+        }
+      ],
+      "cutscene": "164:31",
+      "zone": 164,
+      "spot": "diordinne",
+      "head": "Talk to Diordinne",
+      "text": "Diordinne is at I-6 on the first map of Garlaige Citadel [S]. After a long cutscene, you receive the Number eight shelter key. You must have completed Perils of the Griffon first."
+    },
+    {
+      "title": "Defeat the Orcish Turret",
+      "note": "Wooden Crates at Garlaige Citadel [S], Map 2, H-9. Battlefield in Ghoyu's Reverie.",
+      "done": [
+        {
+          "event": "164:33"
+        }
+      ],
+      "zone": 164,
+      "spot": "wooden-crates",
+      "head": "Examine the Wooden Crates and defeat the Orcish Turret",
+      "text": "Head east to Map 2 of Garlaige Citadel [S] and examine the Wooden Crates at H-9 for a cutscene, then have the party leader examine them again to enter Ghoyu's Reverie. Buffs wear on entry, and you have 30 minutes to find and defeat the Orcish Turret in the south around H-10 along the western walls. Watch out for heavy poison from Noxious Spray; you do not need to destroy the Effluvial Flasks or other enemies, and the fight is trivial at level 99. Winning warps you out into a cutscene. If you fail, talk to Diordinne and wait a game day to get another Number eight shelter key."
+    },
+    {
+      "title": "Return to Rholont",
+      "note": "Southern San d'Oria [S], E-7, between 18:00 and 0:00. Reward: Fullmetal Bullet.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "80:82",
+      "zone": 80,
+      "spot": "rholont",
+      "head": "Speak to Rholont at night",
+      "text": "Go back to Southern San d'Oria [S] and talk to Rholont at E-7 between 18:00 and 0:00 game time. Keep one inventory slot free for the Fullmetal Bullet reward. If nothing happens, check the game clock and wait until 18:00."
+    }
+  ]
+}

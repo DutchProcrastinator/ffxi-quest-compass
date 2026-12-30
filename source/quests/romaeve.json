@@ -1,0 +1,33 @@
+{
+  "name": "Ro'Maeve",
+  "label": "Zilart 9",
+  "page": "Zilart Mission 9",
+  "order": 6008,
+  "about": "Rise of the Zilart mission.",
+  "checked": false,
+  "mission": 18,
+  "current": {
+    "log": 65535,
+    "series": "zilart"
+  },
+  "requires": [
+    "return-to-delkfutts-tower"
+  ],
+  "finished": "Next is The Temple of Desolation.",
+  "steps": [
+    {
+      "title": "Open the Oaken Door",
+      "note": "Oaken Door, K-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "252:3",
+      "head": "Open the Oaken Door",
+      "text": "Open the door at K-8 and choose \"Open the door\", even if you are on other missions too. A cutscene with Lion and Gilgamesh follows. Talking to Aldo first is optional.",
+      "zone": 252,
+      "spot": "oaken-door"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Unwavering Resolve",
+  "label": "Aht Urhgan quest",
+  "order": 4001,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 77
+  },
+  "completed": {
+    "log": 192,
+    "bit": 77
+  },
+  "requires": [
+    "the-rider-cometh"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Naja Salaheem",
+      "note": "Naja Salaheem, I-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Naja Salaheem",
+      "text": "",
+      "zone": 50,
+      "spot": "naja-salaheem"
+    }
+  ]
+}

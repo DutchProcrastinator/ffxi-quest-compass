@@ -1,0 +1,36 @@
+{
+  "name": "Divine Interference",
+  "label": "Aht Urhgan quest",
+  "order": 4020,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 75
+  },
+  "completed": {
+    "log": 192,
+    "bit": 75
+  },
+  "requires": [
+    "waking-the-colossus"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Naja Salaheem",
+      "note": "Naja Salaheem, I-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "50:932",
+      "head": "Go to Naja Salaheem",
+      "text": "",
+      "zone": 50,
+      "spot": "naja-salaheem"
+    }
+  ]
+}

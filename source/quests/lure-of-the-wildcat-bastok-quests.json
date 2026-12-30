@@ -1,0 +1,35 @@
+{
+  "name": "Lure of the Wildcat",
+  "label": "Bastok quest",
+  "page": "Lure of the Wildcat (Bastok)",
+  "order": 11084,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 84
+  },
+  "completed": {
+    "log": 152,
+    "bit": 84
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Alib-Mufalib",
+      "note": "Alib-Mufalib, K-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "236:360",
+      "head": "Go to Alib-Mufalib",
+      "text": "",
+      "zone": 236,
+      "spot": "alib-mufalib"
+    }
+  ]
+}

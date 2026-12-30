@@ -1,0 +1,19 @@
+{
+  "name": "Cait in the Woods",
+  "label": "Mission 49",
+  "order": 66,
+  "about": "Wings of the Goddess mission.",
+  "checked": false,
+  "mission": 48,
+  "current": {"log": 128},
+  "completed": {"log": 216, "bit": 112},
+  "requires": ["a-dreamy-interlude"],
+  "finished": "You received the Ronfaure dawndrop. Next is Fork in the Road.",
+  "steps": [
+    {"title": "Check the Blank Target in East Ronfaure [S]", "note": "NW corner of H-7. Cutscene and Ronfaure dawndrop.",
+     "done": [{"completed": true}],
+     "cutscene": "81:16",
+     "zone": 81, "spot": "blank-cait",
+     "head": "Examine the Blank Target", "text": "Go to East Ronfaure [S] and examine the Blank Target in the northwest corner of H-7. You get a cutscene and the Ronfaure dawndrop key item, which finishes the mission."}
+  ]
+}

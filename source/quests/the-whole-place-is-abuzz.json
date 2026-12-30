@@ -1,0 +1,61 @@
+{
+  "name": "The Whole Place Is Abuzz",
+  "label": "Adoulin quest",
+  "order": 2075,
+  "about": "Collect bees in Yahse Hunting Grounds to earn Toxin resilience.",
+  "checked": false,
+  "current": {
+    "log": 240,
+    "bit": 58
+  },
+  "completed": {
+    "log": 248,
+    "bit": 58
+  },
+  "requires": [],
+  "finished": "You received the Toxin resilience key item and 500 Bayld.",
+  "steps": [
+    {
+      "title": "Talk to Rumin-Flumin",
+      "note": "Yahse Hunting Grounds, H-9. Receive the Land of Milk and Honey hive.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 2288
+        }
+      ],
+      "head": "Talk to Rumin-Flumin at Bivouac #3",
+      "text": "Go to Bivouac #3 in Yahse Hunting Grounds at H-9 and talk to Rumin-Flumin. He starts the quest and gives you the Land of Milk and Honey hive key item.",
+      "zone": 260,
+      "spot": "rumin-flumin"
+    },
+    {
+      "title": "Collect 10 bees",
+      "note": "Yahse Hunting Grounds, G-10. Examine Pollinating Swarm and /heal.",
+      "done": [
+        {
+          "key_item": 2289
+        }
+      ],
+      "head": "Collect ten bees at the Pollinating Swarm",
+      "text": "Head southwest to the dead end at G-10 and examine the Pollinating Swarm. Use /heal and wait quietly until it counts ten bees caught, then stand up. Examine the Pollinating Swarm again to receive the Full Land of Milk and Honey hive key item.",
+      "zone": 260,
+      "spot": "pollinating-swarm"
+    },
+    {
+      "title": "Talk to Ndah Tolohjin",
+      "note": "Eastern Adoulin, G-9. Receive Toxin resilience and 500 Bayld.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Talk to Ndah Tolohjin outside the Scouts' Coalition",
+      "text": "You may optionally speak to Rumin-Flumin again, then head to Eastern Adoulin near Waypoint #2. Talk to Ndah Tolohjin at G-9 on the north side outside the Scouts' Coalition to finish the quest and receive Toxin resilience and 500 Bayld.",
+      "zone": 257,
+      "spot": "ndah-tolohjin"
+    }
+  ]
+}

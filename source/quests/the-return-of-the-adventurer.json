@@ -1,0 +1,36 @@
+{
+  "name": "The Return of the Adventurer",
+  "label": "Bastok quest",
+  "order": 11030,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 30
+  },
+  "completed": {
+    "log": 152,
+    "bit": 30
+  },
+  "requires": [
+    "father-figure"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Gwill",
+      "note": "Gwill, E-11.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "235:243",
+      "head": "Go to Gwill",
+      "text": "",
+      "zone": 235,
+      "spot": "gwill"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Blessed Radiance",
+  "label": "Jeuno quest",
+  "order": 13079,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 82
+  },
+  "completed": {
+    "log": 168,
+    "bit": 82
+  },
+  "requires": [
+    "blighted-gloom"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Luto Mewrilah",
+      "note": "Luto Mewrilah, G-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Luto Mewrilah",
+      "text": "",
+      "zone": 244,
+      "spot": "luto-mewrilah"
+    }
+  ]
+}

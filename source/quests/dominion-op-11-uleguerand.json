@@ -1,0 +1,25 @@
+{
+  "name": "Dominion Op 11 (Uleguerand)",
+  "label": "Abyssea quest",
+  "order": 5151,
+  "about": "Defeat five Ermit Imps in Abyssea - Uleguerand for the Resistance.",
+  "checked": false,
+  "current": {"log": 224, "bit": 111},
+  "completed": {"log": 232, "bit": 111},
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {"title": "Accept the op from the Dominion Sergeant", "note": "Abyssea - Uleguerand, G-7, near Conflux #7.",
+     "done": [{"active": true}],
+     "zone": 253, "spot": "dominion-sergeant-zazarg",
+     "head": "Talk to the Dominion Sergeant at G-7", "text": "Talk to the Dominion Sergeant near Conflux #7 and Zazarg at G-7 in Abyssea - Uleguerand, and accept Dominion Op #11. You can enter Abyssea - Uleguerand from Xarcabard at H-8. This op is repeatable."},
+    {"title": "Defeat five Ermit Imps", "note": "Abyssea - Uleguerand, E-8 and E-9. Level 85 to 100.",
+     "done": [],
+     "zone": 253,
+     "head": "Defeat five Ermit Imps", "text": "Hunt five Ermit Imps around E-8 and E-9. They are level 85 to 100 Black Mage demons that detect by True Sight and True Sound, and resist Dark. Your kill count stays if you leave the zone or change jobs."},
+    {"title": "Report to a Dominion Sergeant", "note": "Abyssea - Uleguerand, G-7, J-5, or K-9.",
+     "done": [{"completed": true}],
+     "places": [[253, "dominion-sergeant-zazarg"], [253, "dominion-sergeant-maat"], [253, "dominion-sergeant-romaa"]],
+     "head": "Report to any Dominion Sergeant", "text": "Speak to any Dominion Sergeant in Abyssea - Uleguerand (G-7 near Conflux #7, J-5 near Conflux #6, or K-9 near Conflux #5) to finish. You receive Experience Points, Cruor, and Dominion Notes, with a chance at a random Empyrean Armor +1 body or hands seal. Keep a free inventory slot in case a seal drops."}
+  ]
+}

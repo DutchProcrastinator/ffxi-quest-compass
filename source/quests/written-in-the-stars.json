@@ -1,0 +1,36 @@
+{
+  "name": "Written in the Stars",
+  "label": "Windurst 3-2",
+  "page": "Windurst Mission 3-2",
+  "order": 9207,
+  "about": "Windurst mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 11,
+  "current": {
+    "log": 65535,
+    "series": "windurst"
+  },
+  "requires": [
+    "to-each-his-own-right"
+  ],
+  "finished": "Next is A New Journey.",
+  "steps": [
+    {
+      "title": "Go to Heavens Tower",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Heavens Tower",
+      "text": "",
+      "zone": 242
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 139
+  }
+}

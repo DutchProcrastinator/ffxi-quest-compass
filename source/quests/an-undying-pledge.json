@@ -1,0 +1,33 @@
+{
+  "name": "An Undying Pledge",
+  "label": "Outlands quest",
+  "order": 15039,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 149
+  },
+  "completed": {
+    "log": 184,
+    "bit": 149
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Stray Cloud",
+      "note": "Stray Cloud, H-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Stray Cloud",
+      "text": "",
+      "zone": 252,
+      "spot": "stray-cloud"
+    }
+  ]
+}

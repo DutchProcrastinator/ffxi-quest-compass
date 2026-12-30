@@ -1,0 +1,33 @@
+{
+  "name": "A Proper Burial",
+  "label": "Bastok quest",
+  "order": 11087,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 87
+  },
+  "completed": {
+    "log": 152,
+    "bit": 87
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Offa",
+      "note": "Offa, F-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Offa",
+      "text": "",
+      "zone": 235,
+      "spot": "offa"
+    }
+  ]
+}

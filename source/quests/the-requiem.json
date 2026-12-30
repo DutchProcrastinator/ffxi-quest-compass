@@ -1,0 +1,36 @@
+{
+  "name": "The Requiem",
+  "label": "Jeuno quest",
+  "order": 13048,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 64
+  },
+  "completed": {
+    "log": 168,
+    "bit": 64
+  },
+  "requires": [
+    "painful-memory"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Bki Tbujhja",
+      "note": "Bki Tbujhja, H-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "245:150",
+      "head": "Go to Bki Tbujhja",
+      "text": "",
+      "zone": 245,
+      "spot": "bki-tbujhja"
+    }
+  ]
+}

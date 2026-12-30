@@ -1,0 +1,34 @@
+{
+  "name": "Your Crystal Ball",
+  "label": "Jeuno quest",
+  "order": 13012,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 9
+  },
+  "completed": {
+    "log": 168,
+    "bit": 9
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Kurou-Morou",
+      "note": "Kurou-Morou, I-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "245:196",
+      "head": "Go to Kurou-Morou",
+      "text": "",
+      "zone": 245,
+      "spot": "kurou-morou"
+    }
+  ]
+}

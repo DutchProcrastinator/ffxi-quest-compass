@@ -1,0 +1,38 @@
+{
+  "name": "Leaute's Last Wishes",
+  "label": "San d'Oria 6-1",
+  "page": "San d'Oria Mission 6-1",
+  "order": 9012,
+  "about": "San d'Oria mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 16,
+  "current": {
+    "log": 65535,
+    "series": "sandoria"
+  },
+  "requires": [
+    "the-shadow-lord"
+  ],
+  "finished": "Next is Ranperre's Final Rest.",
+  "steps": [
+    {
+      "title": "Go to Halver",
+      "note": "Halver, I-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "233:111",
+      "head": "Go to Halver",
+      "text": "",
+      "zone": 233,
+      "spot": "halver"
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 16
+  }
+}

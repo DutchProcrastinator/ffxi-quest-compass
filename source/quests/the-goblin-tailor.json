@@ -1,0 +1,34 @@
+{
+  "name": "The Goblin Tailor",
+  "label": "Jeuno quest",
+  "order": 13034,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 42
+  },
+  "completed": {
+    "log": 168,
+    "bit": 42
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Guttrix",
+      "note": "Guttrix, H-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "245:10018",
+      "head": "Go to Guttrix",
+      "text": "",
+      "zone": 245,
+      "spot": "guttrix"
+    }
+  ]
+}

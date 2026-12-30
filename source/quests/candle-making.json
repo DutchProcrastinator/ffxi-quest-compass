@@ -1,0 +1,37 @@
+{
+  "name": "Candle-making",
+  "label": "Jeuno quest",
+  "page": "Candle-making",
+  "order": 13023,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 22
+  },
+  "completed": {
+    "log": 168,
+    "bit": 22
+  },
+  "requires": [
+    "a-candlelight-vigil"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Rouliette",
+      "note": "Rouliette, H-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "244:37",
+      "head": "Go to Rouliette",
+      "text": "",
+      "zone": 244,
+      "spot": "rouliette"
+    }
+  ]
+}

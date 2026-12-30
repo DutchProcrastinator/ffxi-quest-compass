@@ -1,0 +1,265 @@
+{
+  "name": "A Thirst for the Eons",
+  "label": "Adoulin quest",
+  "order": 2034,
+  "about": "Gather clues about the Great Expedition across Adoulin and Ulbuka for Roskin.",
+  "checked": false,
+  "current": {
+    "log": 240,
+    "bit": 115
+  },
+  "completed": {
+    "log": 248,
+    "bit": 115
+  },
+  "requires": [
+    "a-thirst-for-the-ages"
+  ],
+  "bring": [
+    {
+      "item": 605,
+      "name": "Pickaxe",
+      "until": 11
+    }
+  ],
+  "finished": "2,000 EXP and up to 6,000 Bayld (plus an optional 10,000 Bayld in Rala Waterways). Next: A Thirst for Eternity.",
+  "steps": [
+    {
+      "title": "Trade Ulbuconut Milk to Roskin",
+      "note": "Eastern Adoulin, H-8. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Roskin and trade Ulbuconut Milk",
+      "text": "Zone after finishing A Thirst for the Ages, then talk to Roskin in Eastern Adoulin (H-8) and trade him Ulbuconut Milk. You can buy Ulbuconut Milk from Bernegeois in Eastern Adoulin (G-8) if you completed Cafe...teria during the current Conquest Tally, or get it from Cooking or the Auction House. For this quest you also need 2,000 Bayld, a Pickaxe (or Trailblazing Pickaxe), and the quest Order Up completed for Celennia Memorial Library.",
+      "zone": 257,
+      "spot": "roskin"
+    },
+    {
+      "title": "Check the Scouts' Coalition ???",
+      "note": "Eastern Adoulin, F-9. Two key items.",
+      "done": [
+        {
+          "key_item": 2580
+        }
+      ],
+      "head": "Check both ??? points in Scouts' Coalition",
+      "text": "Go to the Scouts' Coalition in Eastern Adoulin (F-9) and examine both ??? points to receive Copy of \"Adoulin's Patroness\" and Copy of \"Wrath of the Land\".",
+      "zone": 257,
+      "spot": "scouts-qm"
+    },
+    {
+      "title": "Buy Copy of \"Hallowed Wood\"",
+      "note": "Eastern Adoulin, G-6. Costs 2,000 Bayld.",
+      "done": [
+        {
+          "key_item": 2581
+        },
+        {
+          "key_item": 2582
+        }
+      ],
+      "head": "Talk to Greebly and pay 2,000 Bayld",
+      "text": "Talk to Greebly in Eastern Adoulin (G-6), southeast of the Wharf to Yahse waypoint. Pay 2,000 Bayld to receive Copy of \"Hallowed Wood\".",
+      "zone": 257,
+      "spot": "greebly"
+    },
+    {
+      "title": "Talk to Amaury",
+      "note": "Eastern Adoulin, J-11. Key item.",
+      "done": [
+        {
+          "key_item": 2583
+        }
+      ],
+      "head": "Talk to Amaury in Eastern Adoulin",
+      "text": "Talk to Amaury in Eastern Adoulin (J-11), south-southwest of the Castle Adoulin Gates waypoint, to receive Copy of \"Shrouded in Enigma\".",
+      "zone": 257,
+      "spot": "amaury"
+    },
+    {
+      "title": "Check Celennia Memorial Library",
+      "note": "Celennia Memorial Library. Two key items.",
+      "done": [
+        {
+          "key_item": 2586
+        }
+      ],
+      "head": "Check History and Geography in the library",
+      "text": "Enter Celennia Memorial Library from Eastern Adoulin (F-10); this requires having completed Order Up. Examine the History shelf for Giant sheep export record and the Geography shelf for Copy of \"The Verdancy\".",
+      "zone": 284
+    },
+    {
+      "title": "Talk to Louisareaux",
+      "note": "Western Adoulin, F-8. Key item.",
+      "done": [
+        {
+          "key_item": 2584
+        }
+      ],
+      "head": "Talk to Louisareaux in Western Adoulin",
+      "text": "Talk to Louisareaux in Western Adoulin (F-8), east of the Pioneers' Coalition waypoint, to receive Report of a sorcerous nation.",
+      "zone": 256,
+      "spot": "louisareaux"
+    },
+    {
+      "title": "Check Fontis Xanira",
+      "note": "Western Adoulin, H-9. Key item.",
+      "done": [
+        {
+          "key_item": 2592
+        }
+      ],
+      "head": "Check Fontis Xanira in Western Adoulin",
+      "text": "Examine the fountain Fontis Xanira in Western Adoulin (H-9), southeast of the Platea Triumphus waypoint, to receive Piece of a SCT Coalition report.",
+      "zone": 256,
+      "spot": "fontis-xanira"
+    },
+    {
+      "title": "Talk to Wegellion",
+      "note": "Eastern Adoulin, F-9. Clue for Foret de Hennetiel.",
+      "done": [],
+      "head": "Talk to Wegellion in Scouts' Coalition",
+      "text": "After getting Piece of a SCT Coalition report, talk to Wegellion in the Scouts' Coalition in Eastern Adoulin (F-9). He gives you a clue needed before you can obtain the key item in Foret de Hennetiel.",
+      "zone": 257,
+      "spot": "wegellion"
+    },
+    {
+      "title": "Talk to Sivalda",
+      "note": "Rala Waterways, F-11. Key item.",
+      "done": [
+        {
+          "key_item": 2588
+        }
+      ],
+      "head": "Talk to Sivalda in Rala Waterways",
+      "text": "Use the Your Rent-a-Room waypoint in Western Adoulin and enter Rala Waterways at J-12. Talk to Sivalda at F-11 to receive Adoulinian agricultural treatise.",
+      "zone": 258,
+      "spot": "sivalda"
+    },
+    {
+      "title": "Check the ??? in Rala Waterways",
+      "note": "Rala Waterways, M-9. Two key items.",
+      "done": [
+        {
+          "key_item": 2587
+        }
+      ],
+      "head": "Check the ??? at northeast M-9",
+      "text": "Enter Rala Waterways from Eastern Adoulin (F-7) and travel to the ??? at northeast M-9 with Sneak or by fighting through. Examine it for Dictum on colonization and Memo found in Rala Waterways. Optional: while holding Memo found in Rala Waterways, you can check the blank spot at N-10 and type ERGISADE in all capital letters for 10,000 Bayld.",
+      "zone": 258,
+      "spot": "qm-m9"
+    },
+    {
+      "title": "Check the ??? in Foret de Hennetiel",
+      "note": "Foret de Hennetiel, F-7. Key item.",
+      "done": [
+        {
+          "key_item": 2593
+        }
+      ],
+      "head": "Check the ??? along the north shore at F-7",
+      "text": "From Bivouac #4 in Foret de Hennetiel, head north to the castoff point at G-7 and choose Upstream. Examine the ??? at F-7 along the north shore (more than once if needed) to receive Cryptic memorandum. Make sure you spoke to Wegellion first.",
+      "zone": 262,
+      "spot": "qm-f7"
+    },
+    {
+      "title": "Dig at the ??? in Woh Gates",
+      "note": "Woh Gates, F-8. Bring a Pickaxe.",
+      "done": [
+        {
+          "key_item": 2589
+        },
+        {
+          "key_item": 2590
+        },
+        {
+          "key_item": 2591
+        }
+      ],
+      "head": "Dig up the metal rod at the ??? in F-8",
+      "text": "Go south from Kamihr Drifts Frontier Station into Woh Gates and reach the small room at F-8 from the north path. Use a Pickaxe (or Trailblazing Pickaxe) on the ??? to dig up mystifying metal rod.",
+      "zone": 273,
+      "spot": "qm-f8"
+    },
+    {
+      "title": "Talk to Palomel",
+      "note": "Eastern Adoulin, G-9. Show Copy of \"Hallowed Wood\".",
+      "done": [],
+      "head": "Talk to Palomel twice in Eastern Adoulin",
+      "text": "Talk to Palomel in Eastern Adoulin (G-9), across from the Scouts' Coalition entrance, to open new options. Talk to her again to show her Copy of \"Hallowed Wood\" so Nhili Uvolep will appraise it.",
+      "zone": 257,
+      "spot": "palomel"
+    },
+    {
+      "title": "Talk to Nhili Uvolep",
+      "note": "Eastern Adoulin, I-7. Key item.",
+      "done": [
+        {
+          "key_item": 2582
+        }
+      ],
+      "head": "Have Nhili Uvolep appraise Copy of \"Hallowed Wood\"",
+      "text": "Talk to Nhili Uvolep in Eastern Adoulin (I-7), by the Sverdhreid Hill waypoint. She replaces Copy of \"Hallowed Wood\" with \"Hallowed Wood\" replica.",
+      "zone": 257,
+      "spot": "nhili-uvolep"
+    },
+    {
+      "title": "Talk to Polished Pebble",
+      "note": "Western Adoulin, J-10. Key item.",
+      "done": [
+        {
+          "key_item": 2590
+        },
+        {
+          "key_item": 2591
+        }
+      ],
+      "head": "Have Polished Pebble refurbish the metal rod",
+      "text": "Talk to Polished Pebble in the hallway of the Inventors' Coalition in Western Adoulin (J-10). He turns mystifying metal rod into rusty katana.",
+      "zone": 256,
+      "spot": "polished-pebble"
+    },
+    {
+      "title": "Ask Palomel about the katana",
+      "note": "Eastern Adoulin, G-9. Key item.",
+      "done": [
+        {
+          "key_item": 2591
+        }
+      ],
+      "head": "Talk to Palomel and ask about the katana",
+      "text": "Return to Palomel in Eastern Adoulin (G-9) and ask about the katana to turn rusty katana into Traditional Adoulinian katana.",
+      "zone": 257,
+      "spot": "palomel"
+    },
+    {
+      "title": "Report to Roskin",
+      "note": "Eastern Adoulin, H-8. 2,000 EXP and 1,000 Bayld.",
+      "done": [],
+      "head": "Bring all the findings to Roskin",
+      "text": "Talk to Roskin in Eastern Adoulin (H-8) and choose Yes for: Copy of \"Wrath of the Land\", Report of a sorcerous nation, Copy of \"The Verdancy\", Giant sheep export record, and Dictum on colonization. Choose No for the other five items. You receive 2,000 EXP and 1,000 Bayld.",
+      "zone": 257,
+      "spot": "roskin"
+    },
+    {
+      "title": "Return to Roskin for your reward",
+      "note": "Eastern Adoulin, H-8. Next game day; 5,000 Bayld.",
+      "wait": {
+        "day": "game",
+        "zone": true
+      },
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Wait one game day, zone, and talk to Roskin",
+      "text": "Wait until the next Vana'diel day and change zones, then return to Roskin in Eastern Adoulin (H-8). He rewards you with 5,000 Bayld for a perfect report, or 2 Bayld if there were mistakes.",
+      "zone": 257,
+      "spot": "roskin"
+    }
+  ]
+}

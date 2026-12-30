@@ -1,0 +1,32 @@
+{
+  "name": "Foiled Ambition",
+  "label": "Aht Urhgan 24",
+  "page": "Aht Urhgan Mission 24",
+  "order": 3023,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 23,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "social-graces"
+  ],
+  "finished": "Next is Playing the Part.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "136:19",
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

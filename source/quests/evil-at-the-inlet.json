@@ -1,0 +1,33 @@
+{
+  "name": "Evil at the Inlet",
+  "label": "Crystal War quest",
+  "order": 7021,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 21
+  },
+  "completed": {
+    "log": 200,
+    "bit": 21
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Rodeupansat",
+      "note": "Rodeupansat, J-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Rodeupansat",
+      "text": "",
+      "zone": 171,
+      "spot": "rodeupansat"
+    }
+  ]
+}

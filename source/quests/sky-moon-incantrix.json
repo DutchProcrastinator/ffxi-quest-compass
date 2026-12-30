@@ -1,0 +1,73 @@
+{
+  "name": "Sky, Moon, Incantrix",
+  "label": "Voracious Resurgence 6-1",
+  "page": "The Voracious Resurgence Mission 6-1",
+  "order": 8323,
+  "about": "Seek word of the black sword from the Goblin Incantrix in Reisenjima.",
+  "checked": false,
+  "mission": 23,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is Nii's Last Stand.",
+  "steps": [
+    {
+      "title": "Talk to Reikuu",
+      "note": "Reikuu, K-8. Cutscene.",
+      "done": [],
+      "head": "Talk to Reikuu",
+      "text": "Go to Reikuu at K-8 in Reisenjima, near Ethereal Ingress #6, and talk to him for a cutscene. Bringing 3 Hoptoad and an Eastern Ginger now will save a trip later.",
+      "zone": 291,
+      "spot": "reikuu"
+    },
+    {
+      "title": "Talk to Incantrix",
+      "note": "Incantrix, G-14. Cutscene.",
+      "done": [],
+      "head": "Talk to Incantrix",
+      "text": "Head to Ethereal Ingress #10 in Reisenjima and talk to Incantrix for a cutscene. Choose \"No, of course not\" to move the mission on.",
+      "zone": 291,
+      "spot": "incantrix"
+    },
+    {
+      "title": "Check the Suspicious Overgrowth",
+      "note": "Suspicious Overgrowth, H-6. Cutscene.",
+      "done": [],
+      "head": "Examine the Suspicious Overgrowth",
+      "text": "Go to H-6 in Reisenjima, between Ethereal Ingress #3 and #5, and examine the Suspicious Overgrowth for a cutscene. Gessho asks you to bring 3 Hoptoad and an Eastern Ginger.",
+      "zone": 291,
+      "spot": "suspicious-overgrowth"
+    },
+    {
+      "title": "Get 3 Hoptoad and an Eastern Ginger",
+      "note": "Reisenjima or Auction House.",
+      "done": [],
+      "head": "Get 3 Hoptoad and an Eastern Ginger",
+      "text": "You can buy both on the Auction House or gather them yourself. Catch a Hoptoad from the bridge by Ethereal Ingress #2 in Reisenjima, with any rod and a Fly Lure or Lufaise Fly. Harvest Eastern Ginger in Reisenjima (touching Grimslight needs the Reaper key item, sold by Shiftrix at F-12 for 50 Silt) or Bhaflau Thickets, find it in Reisenjima treasure caskets, or buy it from Gavoroi in Bastok Mines at J-9 for 3 Chocobucks."
+    },
+    {
+      "title": "Trade the items",
+      "note": "Suspicious Overgrowth, H-6. Cutscene.",
+      "done": [],
+      "head": "Trade 3 Hoptoad and an Eastern Ginger",
+      "text": "Trade 3 Hoptoad and an Eastern Ginger to the Suspicious Overgrowth at H-6 in Reisenjima for a cutscene.",
+      "zone": 291,
+      "spot": "suspicious-overgrowth"
+    },
+    {
+      "title": "Return to Reikuu",
+      "note": "Reikuu, K-8. 20,000 gil.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Talk to Reikuu",
+      "text": "Go back to Reikuu at K-8 in Reisenjima, near Ethereal Ingress #6, for the final cutscene and 20,000 gil.",
+      "zone": 291,
+      "spot": "reikuu"
+    }
+  ]
+}

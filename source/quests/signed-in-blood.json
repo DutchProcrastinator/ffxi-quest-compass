@@ -1,0 +1,34 @@
+{
+  "name": "Signed in Blood",
+  "label": "San d'Oria quest",
+  "order": 10073,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 108
+  },
+  "completed": {
+    "log": 144,
+    "bit": 108
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Sobane",
+      "note": "Sobane, D-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "230:736",
+      "head": "Go to Sobane",
+      "text": "",
+      "zone": 230,
+      "spot": "sobane"
+    }
+  ]
+}

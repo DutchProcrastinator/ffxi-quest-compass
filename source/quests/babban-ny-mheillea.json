@@ -1,0 +1,33 @@
+{
+  "name": "Babban Ny Mheillea",
+  "label": "Windurst quest",
+  "order": 12088,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 95
+  },
+  "completed": {
+    "log": 160,
+    "bit": 95
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Khoto Rokkorah",
+      "note": "Khoto Rokkorah, H-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Khoto Rokkorah",
+      "text": "",
+      "zone": 238,
+      "spot": "khoto-rokkorah"
+    }
+  ]
+}

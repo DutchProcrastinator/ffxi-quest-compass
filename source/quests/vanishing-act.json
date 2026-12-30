@@ -1,0 +1,35 @@
+{
+  "name": "Vanishing Act",
+  "label": "Aht Urhgan quest",
+  "order": 4004,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 62
+  },
+  "completed": {
+    "log": 192,
+    "bit": 62
+  },
+  "requires": [
+    "delivering-the-goods"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Aht Urhgan Whitegate",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "50:45",
+      "head": "Go to Aht Urhgan Whitegate",
+      "text": "",
+      "zone": 50
+    }
+  ]
+}

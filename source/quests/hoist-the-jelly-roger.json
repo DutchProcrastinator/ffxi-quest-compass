@@ -1,0 +1,33 @@
+{
+  "name": "Hoist the Jelly, Roger",
+  "label": "Windurst quest",
+  "order": 12050,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 51
+  },
+  "completed": {
+    "log": 160,
+    "bit": 51
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Maysoon",
+      "note": "Maysoon, E-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Maysoon",
+      "text": "",
+      "zone": 238,
+      "spot": "maysoon"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Fear of the Dark II",
+  "label": "Aht Urhgan quest",
+  "order": 4025,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 14
+  },
+  "completed": {
+    "log": 192,
+    "bit": 14
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Suldiran",
+      "note": "Suldiran, J-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "48:16",
+      "head": "Go to Suldiran",
+      "text": "",
+      "zone": 48,
+      "spot": "suldiran"
+    }
+  ]
+}

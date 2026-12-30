@@ -1,0 +1,96 @@
+{
+  "name": "Not-So-Clean Bill",
+  "label": "Adoulin quest",
+  "order": 2026,
+  "about": "Track down Svenja's runaway patient in Ulbuka.",
+  "checked": false,
+  "current": {
+    "log": 240,
+    "bit": 139
+  },
+  "completed": {
+    "log": 248,
+    "bit": 139
+  },
+  "requires": [
+    "sick-and-tired"
+  ],
+  "finished": "You receive the Glorious Earring, 1,000 Bayld, 1,000 experience points and the title Good Dew-er.",
+  "steps": [
+    {
+      "title": "Check Door: Svenja's Manor",
+      "note": "Western Adoulin, I-8. Starts the quest.",
+      "zone": 256,
+      "spot": "door-svenjas-manor",
+      "wait": {
+        "day": "game",
+        "after": "sick-and-tired"
+      },
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Check Door: Svenja's Manor",
+      "text": "Wait a game day after finishing Sick and Tired, then check Door: Svenja's Manor in Western Adoulin at I-8. This starts the quest."
+    },
+    {
+      "title": "Talk to Borghest",
+      "note": "Morimar Basalt Fields, K-10. Frontier Station.",
+      "zone": 265,
+      "spot": "borghest",
+      "done": [],
+      "head": "Talk to Borghest",
+      "text": "Go to the Frontier Station in Morimar Basalt Fields at K-10 and talk to Borghest."
+    },
+    {
+      "title": "Talk to Fritha",
+      "note": "Foret de Hennetiel, J-7. Frontier Station.",
+      "zone": 262,
+      "spot": "fritha",
+      "done": [],
+      "head": "Talk to Fritha",
+      "text": "Go to the Frontier Station in Foret de Hennetiel at J-7 and talk to Fritha."
+    },
+    {
+      "title": "Check Foreboding Vineprints",
+      "note": "Foret de Hennetiel, J-10. West of Bivouac #2; cutscene.",
+      "zone": 262,
+      "spot": "foreboding-vineprints",
+      "done": [],
+      "head": "Check Foreboding Vineprints",
+      "text": "Head to the Foreboding Vineprints in Foret de Hennetiel at J-10, west of Bivouac #2. Check them for a cutscene."
+    },
+    {
+      "title": "Defeat Pungent Patricia",
+      "note": "Foret de Hennetiel, J-10. Morbol NM.",
+      "zone": 262,
+      "spot": "foreboding-vineprints",
+      "done": [],
+      "head": "Defeat Pungent Patricia",
+      "text": "Check the Foreboding Vineprints again to spawn Pungent Patricia, a Morbol NM. It is rather weak, but uses Bad Breath, Sweet Breath and Bloody Breath. Bloody Breath inflicts a 50-count Doom that clears when you defeat it or remove it with Cursna."
+    },
+    {
+      "title": "Check Foreboding Vineprints again",
+      "note": "Foret de Hennetiel, J-10. Cutscene after the fight.",
+      "zone": 262,
+      "spot": "foreboding-vineprints",
+      "done": [],
+      "head": "Check Foreboding Vineprints again",
+      "text": "After defeating Pungent Patricia, check the Foreboding Vineprints once more for a cutscene."
+    },
+    {
+      "title": "Check Door: Hospital",
+      "note": "Western Adoulin, I-9. Glorious Earring, 1,000 Bayld and 1,000 EXP.",
+      "zone": 256,
+      "spot": "door-hospital",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Check Door: Hospital",
+      "text": "Make sure you have a free inventory slot, then check Door: Hospital in Western Adoulin at I-9 to finish the quest and receive the Glorious Earring, 1,000 Bayld and 1,000 experience points. If you ever drop the earring, wait until the next game day and check Door: Svenja's Manor to buy it back for 10,000 Bayld."
+    }
+  ]
+}

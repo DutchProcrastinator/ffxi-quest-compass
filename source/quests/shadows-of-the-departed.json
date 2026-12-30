@@ -1,0 +1,36 @@
+{
+  "name": "Shadows of the Departed",
+  "label": "Jeuno quest",
+  "order": 13085,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 88
+  },
+  "completed": {
+    "log": 168,
+    "bit": 88
+  },
+  "requires": [
+    "storms-of-fate"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Esha'ntarl",
+      "note": "Esha'ntarl, H-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "243:162",
+      "head": "Go to Esha'ntarl",
+      "text": "",
+      "zone": 243,
+      "spot": "eshantarl"
+    }
+  ]
+}

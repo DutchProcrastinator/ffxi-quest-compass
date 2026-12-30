@@ -1,0 +1,33 @@
+{
+  "name": "Creepy Crawlies",
+  "label": "Windurst quest",
+  "order": 12041,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 39
+  },
+  "completed": {
+    "log": 160,
+    "bit": 39
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Illu Bohjaa",
+      "note": "Illu Bohjaa, I-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Illu Bohjaa",
+      "text": "",
+      "zone": 241,
+      "spot": "illu-bohjaa"
+    }
+  ]
+}

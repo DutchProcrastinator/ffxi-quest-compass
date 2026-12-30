@@ -1,0 +1,34 @@
+{
+  "name": "The Quadav's Curse",
+  "label": "Bastok quest",
+  "order": 11004,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 4
+  },
+  "completed": {
+    "log": 152,
+    "bit": 4
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Corann",
+      "note": "Corann, K-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "236:81",
+      "head": "Go to Corann",
+      "text": "",
+      "zone": 236,
+      "spot": "corann"
+    }
+  ]
+}

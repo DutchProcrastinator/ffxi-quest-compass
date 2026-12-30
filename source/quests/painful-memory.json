@@ -1,0 +1,35 @@
+{
+  "name": "Painful Memory",
+  "label": "Jeuno quest",
+  "order": 13047,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 63
+  },
+  "completed": {
+    "log": 168,
+    "bit": 63
+  },
+  "requires": [
+    "path-of-the-bard"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Mertaire",
+      "note": "Mertaire, I-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Mertaire",
+      "text": "",
+      "zone": 245,
+      "spot": "mertaire"
+    }
+  ]
+}

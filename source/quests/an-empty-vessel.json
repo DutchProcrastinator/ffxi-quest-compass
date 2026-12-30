@@ -1,0 +1,33 @@
+{
+  "name": "An Empty Vessel",
+  "label": "Aht Urhgan quest",
+  "order": 4010,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 5
+  },
+  "completed": {
+    "log": 192,
+    "bit": 5
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Waoud",
+      "note": "Waoud, J-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Waoud",
+      "text": "",
+      "zone": 50,
+      "spot": "waoud"
+    }
+  ]
+}

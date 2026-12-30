@@ -1,0 +1,34 @@
+{
+  "name": "Unlocking a Myth (Samurai)",
+  "label": "Jeuno quest",
+  "page": "Unlocking a Myth",
+  "order": 13110,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 113
+  },
+  "completed": {
+    "log": 168,
+    "bit": 113
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Zalsuhm",
+      "note": "Zalsuhm, H-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Zalsuhm",
+      "text": "",
+      "zone": 245,
+      "spot": "zalsuhm"
+    }
+  ]
+}

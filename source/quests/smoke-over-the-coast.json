@@ -1,0 +1,58 @@
+{
+  "name": "Smoke over The Coast",
+  "label": "Abyssea quest",
+  "order": 5090,
+  "about": "Bring a Galkan Sausage to Hungry Wolf in Abyssea - Misareaux.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 53
+  },
+  "completed": {
+    "log": 232,
+    "bit": 53
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Talk to Hungry Wolf",
+      "note": "Abyssea - Misareaux, G-7. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Hungry Wolf",
+      "text": "Talk to Hungry Wolf at G-7 in Abyssea - Misareaux, near Veridical Conflux #03, to start the quest.",
+      "zone": 216,
+      "spot": "hungry-wolf"
+    },
+    {
+      "title": "Get a Galkan Sausage",
+      "note": "Abyssea - Misareaux, E-7. Cook one at the campfire or buy from the Auction House.",
+      "done": [
+        {
+          "item": 4395
+        }
+      ],
+      "head": "Get a Galkan Sausage",
+      "text": "Buy a Galkan Sausage from the Auction House, or cook one at the campfire ??? at E-7 near Veridical Conflux #06 by trading a Giant Sheep Meat. You can buy Giant Sheep Meat from Rosswald in Port Bastok at J-7 when Bastok controls Zulkheim, or get it from Mad Sheep in Konschtat Highlands or La Theine Plateau. While cooking, choose whether to stop or keep going for a higher quality sausage (+1, +2, or +3); it can randomly burn into a Galkan Sausage -1 or nothing, and Hungry Wolf will not accept a Galkan Sausage -1.",
+      "zone": 216,
+      "spot": "campfire"
+    },
+    {
+      "title": "Trade the sausage to Hungry Wolf",
+      "note": "Abyssea - Misareaux, G-7. Finishes the quest.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Trade the sausage to Hungry Wolf",
+      "text": "Trade your Galkan Sausage (normal, +1, +2, or +3) to Hungry Wolf at G-7. Have a free inventory slot for the rewards: 200 to 600 Cruor depending on sausage quality (doubled on first completion), Guild Flyers on first completion, and a chance at an Empyrean Armor +1 legs seal. Zoning is required to repeat this quest.",
+      "zone": 216,
+      "spot": "hungry-wolf"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Lighting the Way",
+  "label": "Adoulin 4-2",
+  "page": "Seekers of Adoulin Mission 4-2",
+  "order": 1062,
+  "about": "Find a path up Mount Kamihr through Kamihr Drifts.",
+  "checked": false,
+  "mission": 77,
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["a-day-in-the-life-of-a-pioneer"],
+  "finished": "You receive the title Knower of Untruths. Next is Sajj'aka.",
+  "steps": [
+    {"title": "Examine the Alpine Trail", "note": "Kamihr Drifts, H-5. Cutscene on Mount Kamihr.",
+     "done": [{"completed": true}],
+     "cutscene": "267:44",
+     "zone": 267, "spot": "alpine-trail",
+     "head": "Examine the Alpine Trail in Kamihr Drifts", "text": "Check the Alpine Trail at H-5, at the northern middle edge of Kamihr Drifts, and choose to proceed for a cutscene on Mount Kamihr. From Frontier Bivouac #3, take the northern tunnel and follow the left wall north; the Home Point is also nearby. You are returned to Kamihr Drifts afterward and the mission finishes. Avoid using FastCS here, as it disconnects you from the server."}
+  ]
+}

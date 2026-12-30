@@ -1,0 +1,61 @@
+{
+  "name": "The Savage",
+  "label": "Promathia 4-2",
+  "page": "Promathia Mission 4-2",
+  "order": 6114,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "mission": 418,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "sheltering-doubt"
+  ],
+  "finished": "Next is The Secrets of Worship.",
+  "steps": [
+    {
+      "title": "Check the gate at F-7",
+      "note": "Dilapidated Gate, F-7.",
+      "done": [
+        {
+          "event": "25:8"
+        }
+      ],
+      "head": "Check the gate at F-7",
+      "text": "A cutscene plays and you go to Riverne - Site #B01. A Fly High Mistmelt, optional, helps against the boss.",
+      "zone": 25,
+      "spot": "dilapidated-gate-2"
+    },
+    {
+      "title": "Cross Riverne to Monarch Linn",
+      "note": "Riverne - Site B01.",
+      "done": [],
+      "head": "Cross Riverne to Monarch Linn",
+      "text": "Trade a Giant Scale, dropped by the wyverns here, to the Unstable Displacement at G-8. Go north-west, then south through two displacements. Sneak for morbols, Invisible for bombs and wyverns, and avoid Hippogryphs.",
+      "zone": 29
+    },
+    {
+      "title": "Defeat Ouryu",
+      "note": "Monarch Linn.",
+      "done": [],
+      "head": "Defeat Ouryu",
+      "text": "Check the Spatial Displacement and choose The Savage. Enter first, then buff. Without Mistmelts Ouryu stays out of reach of melee for most of the fight.",
+      "zone": 29
+    },
+    {
+      "title": "Talk to Justinius",
+      "note": "Tavnazian Safehold.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "26:110",
+      "head": "Talk to Justinius",
+      "text": "At J-6 on the top floor, near Home Point #3.",
+      "zone": 26
+    }
+  ]
+}

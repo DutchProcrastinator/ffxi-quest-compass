@@ -1,0 +1,37 @@
+{
+  "name": "Balamor, the Deathborne Xol",
+  "label": "Adoulin 4-5",
+  "page": "Seekers of Adoulin Mission 4-5",
+  "order": 1082,
+  "about": "Return to Castle Adoulin after the recessed assembly.",
+  "checked": false,
+  "mission": 99,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "an-emergency-convocation"
+  ],
+  "finished": "Next is Anagnorisis.",
+  "steps": [
+    {
+      "title": "Talk to Ploh Trishbahk",
+      "note": "Ploh Trishbahk, K-9. Wait for the next game day.",
+      "wait": {
+        "day": "game",
+        "after": "an-emergency-convocation"
+      },
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "257:1536",
+      "head": "Talk to Ploh Trishbahk",
+      "text": "Wait until the next Vana'diel day after An Emergency Convocation, then talk to Ploh Trishbahk at the Castle Adoulin gates in Eastern Adoulin (K-9) for a cutscene. You do not need to zone.",
+      "zone": 257,
+      "spot": "ploh-trishbahk"
+    }
+  ]
+}

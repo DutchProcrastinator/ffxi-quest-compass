@@ -1,0 +1,33 @@
+{
+  "name": "Trial by Lightning",
+  "label": "Other areas quest",
+  "order": 14023,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 27
+  },
+  "completed": {
+    "log": 176,
+    "bit": 27
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ripapa",
+      "note": "Ripapa, I-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ripapa",
+      "text": "",
+      "zone": 249,
+      "spot": "ripapa"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Chocobo's Wounds",
+  "label": "Jeuno quest",
+  "order": 13005,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 4
+  },
+  "completed": {
+    "log": 168,
+    "bit": 4
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Brutus",
+      "note": "Brutus, G-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "244:64",
+      "head": "Go to Brutus",
+      "text": "",
+      "zone": 244,
+      "spot": "brutus"
+    }
+  ]
+}

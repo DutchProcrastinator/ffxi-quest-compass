@@ -1,0 +1,32 @@
+{
+  "name": "Keep Your Bloomers On, Erisa",
+  "label": "Adoulin quest",
+  "order": 2040,
+  "about": "Help Erisa make fertilizer for a new plant.",
+  "checked": false,
+  "current": {"log": 240, "bit": 71},
+  "completed": {"log": 248, "bit": 71},
+  "requires": [],
+  "finished": "You received 1,000 Bayld.",
+  "steps": [
+    {"title": "Check Door: Research Chamber", "note": "Eastern Adoulin, J-8. Cutscene starts the quest.",
+     "done": [{"active": true}],
+     "zone": 257, "spot": "door-research-chamber",
+     "head": "Examine Door: Research Chamber", "text": "Go to the Door: Research Chamber at J-8 in Eastern Adoulin, on the ramp near the Sverdhried Hillock waypoint. Examine the door for a cutscene to start the quest. You need Adoulin fame level 1."},
+    {"title": "Get Yahse Humus", "note": "Auction House, or from Pinetorum in Yahse Hunting Grounds, J-9",
+     "done": [],
+     "head": "Get a clump of Yahse Humus", "text": "You need one Yahse Humus to trade. You can buy it on the Auction House under Others, Misc. Without the Auction House, it is an uncommon drop from Pinetorum, level 100 mandragoras in Yahse Hunting Grounds. A group of five or six spawns just south of the Frontier Station waypoint at J-9; they do not aggro or link."},
+    {"title": "Trade Yahse Humus to the door", "note": "Eastern Adoulin, J-8. Cutscene.",
+     "done": [],
+     "zone": 257, "spot": "door-research-chamber",
+     "head": "Trade Yahse Humus to Door: Research Chamber", "text": "Return to the Door: Research Chamber at J-8 in Eastern Adoulin. Trade the Yahse Humus to the door for a cutscene."},
+    {"title": "Check the northern Alluring Plant", "note": "Rala Waterways, F-10. You get the Tiny seed.",
+     "done": [{"key_item": 2262}],
+     "zone": 258, "spot": "alluring-plant",
+     "head": "Examine the northern Alluring Plant", "text": "Enter Rala Waterways; the closest entrance is at I-12 in Western Adoulin, near the Your Rent-a-Room waypoint. Go to F-10 and examine the northern Alluring Plant, described as having bulky leaves and fruit covered with a hard shell. You receive the Tiny seed key item."},
+    {"title": "Return to Door: Research Chamber", "note": "Eastern Adoulin, J-8. Finishes the quest.",
+     "done": [{"completed": true}],
+     "zone": 257, "spot": "door-research-chamber",
+     "head": "Examine Door: Research Chamber to finish", "text": "Go back to the Door: Research Chamber at J-8 in Eastern Adoulin. Examine the door with the Tiny seed to finish the quest and receive 1,000 Bayld."}
+  ]
+}

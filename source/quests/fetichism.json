@@ -1,0 +1,87 @@
+{
+  "name": "Fetichism",
+  "label": "Bastok 1-3",
+  "page": "Bastok Mission 1-3",
+  "order": 9102,
+  "about": "Collect the four parts of a Quadav fetich for Bastok.",
+  "checked": false,
+  "mission": 2,
+  "current": {
+    "log": 65535,
+    "series": "bastok"
+  },
+  "requires": [
+    "a-geological-survey"
+  ],
+  "bring": [
+    {
+      "item": 606,
+      "name": "Fetich Head",
+      "until": 2
+    },
+    {
+      "item": 607,
+      "name": "Fetich Torso",
+      "until": 2
+    },
+    {
+      "item": 608,
+      "name": "Fetich Arms",
+      "until": 2
+    },
+    {
+      "item": 609,
+      "name": "Fetich Legs",
+      "until": 2
+    }
+  ],
+  "finished": "Next is The Crystal Line.",
+  "completed": {
+    "log": 208,
+    "bit": 66
+  },
+  "steps": [
+    {
+      "title": "Accept the mission from a Gate Guard",
+      "note": "Any Bastok Gate Guard. Starts the mission.",
+      "places": [
+        [234, "rashid"],
+        [235, "cleades"],
+        [236, "argus"],
+        [237, "malduc"]
+      ],
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to any Bastok Gate Guard",
+      "text": "Talk to Rashid in Bastok Mines (H-10), Cleades in Bastok Markets (D-11), Argus in Port Bastok (L-7), or Malduc in Metalworks (J-8) and accept Fetichism."
+    },
+    {
+      "title": "Collect the four Fetich pieces",
+      "note": "Palborough Mines (or Auction House). Get Head, Torso, Arms, and Legs.",
+      "zone": 143,
+      "done": [],
+      "head": "Obtain Fetich Head, Torso, Arms, and Legs",
+      "text": "Get a Fetich Head, Fetich Torso, Fetich Arms, and Fetich Legs. You can buy them from the Auction House (Others, Beast-made) or Bazaars, or hunt Quadav for them. In Palborough Mines (entered from North Gustaberg at K-3), Amber Quadav on the first floor and level 13 Onyx Quadav, Greater Quadav, and Veteran Quadav on the second floor drop them; watch out for the level 15-16 NM Zi'Ghi Boneeater, and do not take the boat at H-8 on the second floor or you will end up behind a locked gate in Zeruhn Mines. Second-tier Quadav in Konschtat Highlands and Pashhow Marshlands also drop the pieces."
+    },
+    {
+      "title": "Trade the four Fetich pieces to a Gate Guard",
+      "note": "Any Bastok Gate Guard. Rewards Rank 2 and 1,000 gil.",
+      "places": [
+        [234, "rashid"],
+        [235, "cleades"],
+        [236, "argus"],
+        [237, "malduc"]
+      ],
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Trade all four pieces to any Bastok Gate Guard",
+      "text": "Trade the Fetich Head, Fetich Torso, Fetich Arms, and Fetich Legs all at once to Rashid in Bastok Mines (H-10), Cleades in Bastok Markets (D-11), Argus in Port Bastok (L-7), or Malduc in Metalworks (J-8) to finish the mission and receive Rank 2 and 1,000 gil."
+    }
+  ]
+}

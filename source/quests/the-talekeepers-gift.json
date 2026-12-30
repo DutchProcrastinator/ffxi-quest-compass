@@ -1,0 +1,35 @@
+{
+  "name": "The Talekeeper's Gift",
+  "label": "Bastok quest",
+  "order": 11056,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 56
+  },
+  "completed": {
+    "log": 152,
+    "bit": 56
+  },
+  "requires": [
+    "the-talekeepers-truth"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Deidogg",
+      "note": "Deidogg, H-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Deidogg",
+      "text": "",
+      "zone": 234,
+      "spot": "deidogg"
+    }
+  ]
+}

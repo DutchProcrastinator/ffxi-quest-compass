@@ -1,0 +1,107 @@
+{
+  "name": "Legacies Lost and Found",
+  "label": "Adoulin quest",
+  "order": 2093,
+  "about": "Investigate ancient runic contraptions across the Middle Lands with Ohruru.",
+  "checked": false,
+  "current": {
+    "log": 240,
+    "bit": 24
+  },
+  "completed": {
+    "log": 248,
+    "bit": 24
+  },
+  "requires": [
+    "forging-new-bonds"
+  ],
+  "finished": "You receive Runeist Trousers and 6,000 to 22,000 Bayld (2,000 per Stone key item obtained). Next is Destiny's Device.",
+  "steps": [
+    {
+      "title": "Talk to Octavien",
+      "note": "Eastern Adoulin, I-8; Letter from Octavien.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 2357
+        }
+      ],
+      "head": "Talk to Octavien as Rune Fencer",
+      "text": "Change your main job to Rune Fencer and talk to Octavien at I-8 in Eastern Adoulin. You must have zoned at least once after completing Forging New Bonds for the quest to start. You receive the Letter from Octavien key item.",
+      "zone": 257,
+      "spot": "octavien"
+    },
+    {
+      "title": "Talk to Ohruru",
+      "note": "Port Windurst, E-7; use Ignis.",
+      "done": [],
+      "head": "Talk to Ohruru and use Ignis",
+      "text": "Go to the back of the Orastery at E-7 in Port Windurst and talk to Ohruru. Use Ignis, then talk to Ohruru two more times for a cutscene.",
+      "zone": 240,
+      "spot": "ohruru"
+    },
+    {
+      "title": "Visit three Strange Apparatuses",
+      "note": "Any 3 of 8 elemental Hazy Runes.",
+      "done": [],
+      "head": "Examine at least three Hazy Runes",
+      "text": "Visit at least three of the eight elemental Strange Apparatuses, use the matching rune three times, and examine the Hazy Rune for its Stone key item: Dangruf Wadi E-11 (Unda), Gusgen Mines Map 2 J-5 (Flabra), Crawlers' Nest Map 3 K-8 (Sulpor), Ordelle's Caves E-12 (Gelus), The Eldieme Necropolis Map 2 K-13 (Ignis), Outer Horutoto Ruins Map 5 E-6 (Tellus), Garlaige Citadel Map 3 K-8 (Tenebrae), or Maze of Shakhrami Map 2 L-10 (Lux). Each Stone adds 2,000 Bayld to your reward; three optional non-elemental apparatuses also grant extra Stones, but three of the eight above are required.",
+      "places": [
+        [196, "hazy-rune"],
+        [197, "hazy-rune"],
+        [194, "hazy-rune"],
+        [200, "hazy-rune"],
+        [198, "hazy-rune"]
+      ]
+    },
+    {
+      "title": "Answer Ohruru's questions",
+      "note": "Port Windurst, E-7; Secrets of Runic Enhancement.",
+      "done": [
+        {
+          "key_item": 2369
+        }
+      ],
+      "head": "Talk to Ohruru and pass her quiz",
+      "text": "Return to Ohruru at E-7 in Port Windurst and answer her questions about Rune Fencer abilities, elemental resistances, ward effects, or which question number you are on. Keep track of the question count yourself, as she can ask the same question more than once. After the cutscene, you receive the Secrets of Runic Enhancement key item.",
+      "zone": 240,
+      "spot": "ohruru"
+    },
+    {
+      "title": "Return to Octavien",
+      "note": "Eastern Adoulin, I-8.",
+      "done": [],
+      "head": "Talk to Octavien",
+      "text": "Return to Eastern Adoulin and talk to Octavien at I-8 for a cutscene.",
+      "zone": 257,
+      "spot": "octavien"
+    },
+    {
+      "title": "Examine Inconspicuous Barrel",
+      "note": "Western Adoulin, I-4; hand over key item.",
+      "done": [],
+      "head": "Examine the Inconspicuous Barrel",
+      "text": "Go to I-4 in Western Adoulin near the Adoulin Waterfront waypoint and examine the Inconspicuous Barrel. You hand over the Secrets of Runic Enhancement key item.",
+      "zone": 256,
+      "spot": "inconspicuous-barrel"
+    },
+    {
+      "title": "Examine barrel next game day",
+      "note": "Western Adoulin, I-4; Runeist Trousers.",
+      "wait": {
+        "day": "game"
+      },
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Examine the Inconspicuous Barrel again",
+      "text": "Wait until the next Vana'diel day and examine the Inconspicuous Barrel at I-4 in Western Adoulin again. Have a free inventory slot for Runeist Trousers; you also receive 6,000 to 22,000 Bayld depending on how many Stone key items you collected.",
+      "zone": 256,
+      "spot": "inconspicuous-barrel"
+    }
+  ]
+}

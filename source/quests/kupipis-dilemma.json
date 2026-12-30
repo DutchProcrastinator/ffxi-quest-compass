@@ -1,0 +1,87 @@
+{
+  "name": "Kupipi's Dilemma",
+  "label": "Voracious Resurgence 2-1",
+  "page": "The Voracious Resurgence Mission 2-1",
+  "order": 8304,
+  "about": "A dispute between Shantotto and Kupipi in Heavens Tower.",
+  "checked": false,
+  "mission": 4,
+  "current": {"log": 65534, "series": "tvr"},
+  "requires": [],
+  "bring": [
+    {"item": 1829, "name": "Red Grass Cloth", "until": 3},
+    {"item": 4558, "name": "Yagudo Drink", "until": 3}
+  ],
+  "finished": "Next is The Cardian's Duty.",
+  "steps": [
+    {
+      "title": "Talk to Kupipi",
+      "note": "Heavens Tower. Cutscene.",
+      "done": [],
+      "zone": 242,
+      "head": "Talk to Kupipi in Heavens Tower",
+      "text": "Speak to Kupipi in Heavens Tower for a cutscene. Windurst Walls Home Point #1 is the closest warp."
+    },
+    {
+      "title": "Trade Red Grass Cloth to Sassa-Kotassa",
+      "note": "Heavens Tower lobby.",
+      "any_order": true,
+      "done": [],
+      "zone": 242,
+      "head": "Trade a Red Grass Cloth to Sassa-Kotassa",
+      "text": "Speak to Sassa-Kotassa in the lobby outside Kupipi's office and trade a Red Grass Cloth. You can buy one from the Auction House under Materials, Clothcraft."
+    },
+    {
+      "title": "Trade Yagudo Drink to Sheelala",
+      "note": "Heavens Tower lobby.",
+      "any_order": true,
+      "done": [],
+      "zone": 242,
+      "head": "Trade a Yagudo Drink to Sheelala",
+      "text": "Speak to Sheelala in the lobby outside Kupipi's office and trade a Yagudo Drink. You can buy one from a Curio Vendor Moogle, or from the Auction House under Food, Meals, Drinks."
+    },
+    {
+      "title": "Trade Dream Flower Petal to Habida-Jubida",
+      "note": "Heavens Tower lobby.",
+      "any_order": true,
+      "done": [],
+      "zone": 242,
+      "head": "Trade a Dream Flower Petal to Habida-Jubida",
+      "text": "Speak to Habida-Jubida in the lobby outside Kupipi's office and trade a Dream Flower Petal. You can buy one from the Auction House under Materials, Alchemy 1, or defeat Alraune on Purgonorgo Isle in Bibiki Bay after it uses Dream Flower. Lowering its HP to 20% and casting Dia repeatedly speeds this up."
+    },
+    {
+      "title": "Return to Kupipi",
+      "note": "Heavens Tower. Cutscene.",
+      "done": [],
+      "zone": 242,
+      "head": "Talk to Kupipi again",
+      "text": "Return to Kupipi in Heavens Tower for another cutscene. She asks for a White Rolanberry (a Ripe White Rolanberry also works)."
+    },
+    {
+      "title": "Get a White Rolanberry",
+      "note": "Auction House, or Pellio at F-11 in Rolanberry Fields.",
+      "done": [],
+      "zone": 110,
+      "spot": "pellio",
+      "head": "Get a White Rolanberry or Ripe White Rolanberry",
+      "text": "Buy a White Rolanberry, Ripe White Rolanberry, or Rolanberry 854 from the Auction House under Food, Ingredients. To farm Rolanberry 854 instead, defeat the Crawler NM chain in Crawler's Nest: Guardian Crawler (Rolanberry) to Drone Crawler (Rolanberry 881) to Matron Crawler or Queen Crawler (Rolanberry 874) to Awd Goggie (Rolanberry 864). Trade a Rolanberry 854 to Pellio in Rolanberry Fields at F-11 (fastest via the Crawler's Nest Survival Guide, then exit) for a White Rolanberry or Ripe White Rolanberry. Pellio only accepts it after Kupipi asks for one."
+    },
+    {
+      "title": "Trade the White Rolanberry to Kupipi",
+      "note": "Heavens Tower. Cutscene.",
+      "done": [],
+      "zone": 242,
+      "head": "Trade a White Rolanberry to Kupipi",
+      "text": "Return to Kupipi in Heavens Tower and trade her either a White Rolanberry or a Ripe White Rolanberry for a cutscene. The dialogue differs slightly depending on which one you bring."
+    },
+    {
+      "title": "Talk to Shantotto",
+      "note": "Windurst Walls, K-7. Final cutscene and 20,000 gil.",
+      "done": [{"completed": true}],
+      "zone": 239,
+      "spot": "shantotto",
+      "head": "Talk to Shantotto in Windurst Walls",
+      "text": "Speak to Shantotto in Windurst Walls at K-7 for the final cutscene, 20,000 gil, and the title Fully-Baked Hero."
+    }
+  ]
+}

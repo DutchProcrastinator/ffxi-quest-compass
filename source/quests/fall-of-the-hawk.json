@@ -1,0 +1,19 @@
+{
+  "name": "Fall of the Hawk",
+  "label": "Mission 36",
+  "order": 47,
+  "about": "Wings of the Goddess mission.",
+  "checked": false,
+  "mission": 35,
+  "current": {"log": 128},
+  "completed": {"log": 216, "bit": 99},
+  "requires": ["flight-of-the-lion"],
+  "finished": "Next is Darkness Descends.",
+  "steps": [
+    {"title": "Enter Castle Zvahl Baileys [S]", "note": "Cutscene on arrival.",
+     "done": [{"completed": true}],
+     "cutscene": "138:4",
+     "zone": 138, "spot": "guide",
+     "head": "Go to Castle Zvahl Baileys [S]", "text": "The cutscene plays as soon as you enter Castle Zvahl Baileys [S], by any route. The fastest way is the Survival Guide warp. The cutscene is the whole mission."}
+  ]
+}

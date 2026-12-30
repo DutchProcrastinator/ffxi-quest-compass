@@ -1,0 +1,34 @@
+{
+  "name": "Forever to Hold",
+  "label": "Bastok quest",
+  "order": 11017,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 17
+  },
+  "completed": {
+    "log": 152,
+    "bit": 17
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Qiji",
+      "note": "Qiji, I-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "236:126",
+      "head": "Go to Qiji",
+      "text": "",
+      "zone": 236,
+      "spot": "qiji"
+    }
+  ]
+}

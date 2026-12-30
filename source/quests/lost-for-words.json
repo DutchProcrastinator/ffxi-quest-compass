@@ -1,0 +1,38 @@
+{
+  "name": "Lost for Words",
+  "label": "Windurst 2-1",
+  "page": "Windurst Mission 2-1",
+  "order": 9203,
+  "about": "Windurst mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 3,
+  "current": {
+    "log": 65535,
+    "series": "windurst"
+  },
+  "requires": [
+    "the-price-of-peace"
+  ],
+  "finished": "Next is A Testing Time.",
+  "steps": [
+    {
+      "title": "Go to Tosuka-Porika",
+      "note": "Tosuka-Porika, G-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "238:168",
+      "head": "Go to Tosuka-Porika",
+      "text": "",
+      "zone": 238,
+      "spot": "tosuka-porika"
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 131
+  }
+}

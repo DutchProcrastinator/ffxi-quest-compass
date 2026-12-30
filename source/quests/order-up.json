@@ -1,0 +1,176 @@
+{
+  "name": "Order Up",
+  "label": "Adoulin quest",
+  "order": 2029,
+  "about": "Check the library's records on Adoulin's Twelve Orders.",
+  "checked": false,
+  "current": {
+    "log": 240,
+    "bit": 30
+  },
+  "completed": {
+    "log": 248,
+    "bit": 30
+  },
+  "requires": [],
+  "finished": "1,000 experience points, 500 Bayld, access to the books in Celennia Memorial Library, and achievement rewards from Reja Ygridhi.",
+  "steps": [
+    {
+      "title": "Get the library card",
+      "note": "Patient Snake, Eastern Adoulin, F-9. Celennia Memorial Library card.",
+      "done": [
+        {
+          "key_item": 2411
+        }
+      ],
+      "head": "Talk to Patient Snake in Eastern Adoulin",
+      "text": "You need the Celennia Memorial Library card before you can start this quest. Talk to Patient Snake at the Scouts' Coalition in Eastern Adoulin (F-9) to get the Celennia Memorial Library card.",
+      "zone": 257,
+      "spot": "patient-snake"
+    },
+    {
+      "title": "Talk to Reja Ygridhi",
+      "note": "Reja Ygridhi, Celennia Memorial Library. Twelve Orders dossier.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 2381
+        }
+      ],
+      "head": "Talk to Reja Ygridhi in Celennia Memorial Library",
+      "text": "Enter Celennia Memorial Library from Eastern Adoulin (F-10), next to the Scouts' Coalition. Talk to Reja Ygridhi and accept the quest to receive the Twelve Orders dossier.",
+      "zone": 284
+    },
+    {
+      "title": "Talk to Jozhud",
+      "note": "Jozhud, Eastern Adoulin, G-9. Order of Haverton.",
+      "done": [],
+      "head": "Talk to Jozhud in Eastern Adoulin",
+      "text": "Leave the library and talk to Jozhud in Eastern Adoulin (G-9) about the Order of Haverton. Talk to Jozhud before speaking with Palomel.",
+      "zone": 257,
+      "spot": "jozhud"
+    },
+    {
+      "title": "Talk to Palomel",
+      "note": "Palomel, Eastern Adoulin, G-9. Order of Haverton.",
+      "done": [],
+      "head": "Talk to Palomel in Eastern Adoulin",
+      "text": "Talk to Palomel nearby in Eastern Adoulin (G-9) about the Order of Haverton. If she mentions Maester Svenja instead, finish A Thirst for the Ages first. If you are on A Thirst for the Eons and she only gives its dialogue, you can skip Palomel and still finish this quest.",
+      "zone": 257,
+      "spot": "palomel"
+    },
+    {
+      "title": "Talk to Oscairn",
+      "note": "Oscairn, Eastern Adoulin, G-7. Order of Vocane.",
+      "done": [],
+      "head": "Talk to Oscairn in Eastern Adoulin",
+      "text": "Talk to Oscairn in Eastern Adoulin (G-7) to check the record on the Order of Vocane.",
+      "zone": 257,
+      "spot": "oscairn"
+    },
+    {
+      "title": "Talk to Nhili Uvolep",
+      "note": "Nhili Uvolep, Eastern Adoulin, I-7. Order of Renaye.",
+      "done": [],
+      "head": "Talk to Nhili Uvolep in Eastern Adoulin",
+      "text": "Talk to Nhili Uvolep in Eastern Adoulin (I-7) to check the record on the Order of Renaye.",
+      "zone": 257,
+      "spot": "nhili-uvolep"
+    },
+    {
+      "title": "Talk to Rigobertine",
+      "note": "Rigobertine, Eastern Adoulin, J-7. Order of Weatherspoon.",
+      "done": [],
+      "head": "Talk to Rigobertine in Eastern Adoulin",
+      "text": "Climb to the very top of the area at J-7 in Eastern Adoulin and talk to Rigobertine about the Order of Weatherspoon. If she starts a cutscene, talk to her again until she mentions documents.",
+      "zone": 257,
+      "spot": "rigobertine"
+    },
+    {
+      "title": "Talk to Oingo-Zoingo",
+      "note": "Oingo-Zoingo, Eastern Adoulin, K-9. Order of Gorney.",
+      "done": [],
+      "head": "Talk to Oingo-Zoingo in Eastern Adoulin",
+      "text": "Talk to Oingo-Zoingo in Eastern Adoulin (K-9) to check the record on the Order of Gorney.",
+      "zone": 257,
+      "spot": "oingo-zoingo"
+    },
+    {
+      "title": "Talk to Ploh Trishbahk",
+      "note": "Ploh Trishbahk, Eastern Adoulin, K-9. Order of Adoulin.",
+      "done": [],
+      "head": "Talk to Ploh Trishbahk in Eastern Adoulin",
+      "text": "Talk to Ploh Trishbahk at the main gate in Eastern Adoulin (K-9) about the Order of Adoulin. Between 15:00 and 22:00 she may talk about a dinner invitation if Meeting of the Minds is active; finish that mission or talk to her outside those hours.",
+      "zone": 257,
+      "spot": "ploh-trishbahk"
+    },
+    {
+      "title": "Talk to Chumli-Mojumli",
+      "note": "Chumli-Mojumli, Eastern Adoulin, K-10. Order of Woltaris.",
+      "done": [],
+      "head": "Talk to Chumli-Mojumli in Eastern Adoulin",
+      "text": "Talk to Chumli-Mojumli in Eastern Adoulin (K-10) to check the record on the Order of Woltaris. That finishes the orders in Eastern Adoulin.",
+      "zone": 257,
+      "spot": "chumli-mojumli"
+    },
+    {
+      "title": "Talk to Terwok",
+      "note": "Terwok, Western Adoulin, K-10. Order of Orvail.",
+      "done": [],
+      "head": "Talk to Terwok in Western Adoulin",
+      "text": "Cross into Western Adoulin and talk to Terwok at K-10 to check the record on the Order of Orvail.",
+      "zone": 256,
+      "spot": "terwok"
+    },
+    {
+      "title": "Talk to Marjoirelle",
+      "note": "Marjoirelle, Western Adoulin, H-12. Order of Thurandaut.",
+      "done": [],
+      "head": "Talk to Marjoirelle in Western Adoulin",
+      "text": "Talk to Marjoirelle in Western Adoulin (H-12) to check the record on the Order of Thurandaut.",
+      "zone": 256,
+      "spot": "marjoirelle"
+    },
+    {
+      "title": "Talk to Grevan",
+      "note": "Grevan, Western Adoulin, I-8. Order of Janniston.",
+      "done": [],
+      "head": "Talk to Grevan in Western Adoulin",
+      "text": "Talk to Grevan in Western Adoulin (I-8) to check the record on the Order of Janniston.",
+      "zone": 256,
+      "spot": "grevan"
+    },
+    {
+      "title": "Talk to Mastan",
+      "note": "Mastan, Western Adoulin, G-6. Order of Shneddick.",
+      "done": [],
+      "head": "Talk to Mastan in Western Adoulin",
+      "text": "Talk to Mastan in Western Adoulin (G-6) to check the record on the Order of Shneddick.",
+      "zone": 256,
+      "spot": "mastan"
+    },
+    {
+      "title": "Talk to Oka Qhantari",
+      "note": "Oka Qhantari, Western Adoulin, D-8. Order of Karieyh.",
+      "done": [],
+      "head": "Talk to Oka Qhantari in Western Adoulin",
+      "text": "Talk to Oka Qhantari in Western Adoulin (D-8) to check the record on the Order of Karieyh.",
+      "zone": 256,
+      "spot": "oka-qhantari"
+    },
+    {
+      "title": "Return to Reja Ygridhi",
+      "note": "Reja Ygridhi, Celennia Memorial Library. Quest complete.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Return to Reja Ygridhi in Celennia Memorial Library",
+      "text": "Go back to Celennia Memorial Library from Eastern Adoulin (F-10) and talk to Reja Ygridhi to finish the quest. You receive 1,000 experience points, 500 Bayld, access to the library's books, and achievement rewards from her.",
+      "zone": 284
+    }
+  ]
+}

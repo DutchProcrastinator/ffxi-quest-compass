@@ -1,0 +1,39 @@
+{
+  "name": "Your Decision",
+  "label": "Voracious Resurgence 11-3",
+  "page": "The Voracious Resurgence Mission 11-3",
+  "order": 8345,
+  "about": "Claim your final unlocks from Gama-Shama and Elijah after the story ends.",
+  "checked": false,
+  "mission": 45,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "This was the last mission.",
+  "steps": [
+    {
+      "title": "Talk to Gama-Shama",
+      "note": "Silver Knife (via Eastern Adoulin, H-6), unlocks full Prime Weapon upgrades and 100,000,000 Gallimaufry cap",
+      "zone": 257,
+      "spot": "glowing-hearth",
+      "done": [],
+      "head": "Talk to Gama-Shama in the Silver Knife",
+      "text": "This mission starts on its own after the cutscene at the end of The Voracious Beast. Enter the Silver Knife through the Glowing Hearth in Eastern Adoulin (H-6) and talk to Gama-Shama. He unlocks upgrading Prime Weapons to Stage 3 and beyond, and raises your Gallimaufry cap to 100,000,000."
+    },
+    {
+      "title": "Talk to Elijah",
+      "note": "Upper Jeuno, F-6, unlocks Voracious Psyches",
+      "zone": 244,
+      "spot": "elijah",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Talk to Elijah in Upper Jeuno",
+      "text": "Talk to Elijah in Upper Jeuno (F-6) for his post-story dialogue. Leave Upper Jeuno and come back to talk to him a second time. After that, he rewards Voracious Psyche for completing the Peculiar Foes Records of Eminence objectives."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Legendary Plan B",
+  "label": "Windurst quest",
+  "order": 12024,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 44
+  },
+  "completed": {
+    "log": 160,
+    "bit": 44
+  },
+  "requires": [
+    "a-greeting-cardian"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Kopuro-Popuro",
+      "note": "Kopuro-Popuro, H-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Kopuro-Popuro",
+      "text": "",
+      "zone": 241,
+      "spot": "kopuro-popuro"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Lure of the Wildcat",
+  "label": "Windurst quest",
+  "page": "Lure of the Wildcat (Windurst)",
+  "order": 12087,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 94
+  },
+  "completed": {
+    "log": 160,
+    "bit": 94
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ibwam",
+      "note": "Ibwam, G-11.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "241:739",
+      "head": "Go to Ibwam",
+      "text": "",
+      "zone": 241,
+      "spot": "ibwam"
+    }
+  ]
+}

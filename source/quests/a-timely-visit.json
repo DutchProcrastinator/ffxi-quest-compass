@@ -1,0 +1,34 @@
+{
+  "name": "A Timely Visit",
+  "label": "San d'Oria quest",
+  "order": 10070,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 105
+  },
+  "completed": {
+    "log": 144,
+    "bit": 105
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Deraquien",
+      "note": "Deraquien, G-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "230:14",
+      "head": "Go to Deraquien",
+      "text": "",
+      "zone": 230,
+      "spot": "deraquien"
+    }
+  ]
+}

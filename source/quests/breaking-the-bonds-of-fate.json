@@ -1,0 +1,33 @@
+{
+  "name": "Breaking the Bonds of Fate",
+  "label": "Aht Urhgan quest",
+  "order": 4014,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 41
+  },
+  "completed": {
+    "log": 192,
+    "bit": 41
+  },
+  "requires": [
+    "against-all-odds"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

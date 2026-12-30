@@ -1,0 +1,34 @@
+{
+  "name": "Grimy Signposts",
+  "label": "San d'Oria quest",
+  "order": 10033,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 66
+  },
+  "completed": {
+    "log": 144,
+    "bit": 66
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Maugie",
+      "note": "Maugie, L-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "230:44",
+      "head": "Go to Maugie",
+      "text": "",
+      "zone": 230,
+      "spot": "maugie"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "VW Op. 115: Li'Telor Variant",
+  "label": "Outlands quest",
+  "order": 15017,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 103
+  },
+  "completed": {
+    "log": 184,
+    "bit": 103
+  },
+  "requires": [
+    "voidwatch-ops-border-crossing"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Kieran",
+      "note": "Kieran, I-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Kieran",
+      "text": "",
+      "zone": 252,
+      "spot": "kieran"
+    }
+  ]
+}

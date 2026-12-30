@@ -1,0 +1,60 @@
+{
+  "name": "Fertile Ground",
+  "label": "Adoulin quest",
+  "order": 2041,
+  "about": "Get fertilizer from the Inventors' Coalition for Chalvava in Rala Waterways.",
+  "checked": false,
+  "current": {
+    "log": 240,
+    "bit": 85
+  },
+  "completed": {
+    "log": 248,
+    "bit": 85
+  },
+  "requires": [
+    "the-old-man-and-the-harpoon"
+  ],
+  "finished": "You received 500 EXP and 300 Bayld. Next is Meg-alomaniac.",
+  "steps": [
+    {
+      "title": "Talk to Chalvava",
+      "note": "Rala Waterways, F-11. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Chalvava",
+      "text": "You need Adoulin fame level 2 and must have finished The Old Man and the Harpoon. Enter Rala Waterways from Western Adoulin at I-12, near the Mog House, and talk to Chalvava at F-11. If she talks about a Blightberry for Flavors of Our Lives instead, talk to her again to start this quest.",
+      "zone": 258,
+      "spot": "chalvava"
+    },
+    {
+      "title": "Talk to Shipilolo",
+      "note": "Western Adoulin, J-9. Gives Bottle of fertilizer X.",
+      "done": [
+        {
+          "key_item": 2263
+        }
+      ],
+      "head": "Talk to Shipilolo",
+      "text": "Go to Western Adoulin and talk to Shipilolo at J-9, in front of the Inventors' Coalition. She gives you the key item Bottle of fertilizer X.",
+      "zone": 256,
+      "spot": "shipilolo"
+    },
+    {
+      "title": "Return to Chalvava",
+      "note": "Rala Waterways, F-11. Ends the quest.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Return to Chalvava",
+      "text": "Return to Chalvava in Rala Waterways at F-11 to finish the quest. Finishing this quest can conflict with Keep Your Bloomers On, Erisa, so complete that quest first. You receive 500 EXP and 300 Bayld.",
+      "zone": 258,
+      "spot": "chalvava"
+    }
+  ]
+}

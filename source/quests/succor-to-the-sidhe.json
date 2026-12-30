@@ -1,0 +1,33 @@
+{
+  "name": "Succor to the Sidhe",
+  "label": "Crystal War quest",
+  "order": 7055,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 55
+  },
+  "completed": {
+    "log": 200,
+    "bit": 55
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Callisto",
+      "note": "Callisto, F-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Callisto",
+      "text": "",
+      "zone": 89,
+      "spot": "callisto"
+    }
+  ]
+}

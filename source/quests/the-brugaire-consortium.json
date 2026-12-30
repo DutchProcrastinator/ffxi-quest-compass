@@ -1,0 +1,34 @@
+{
+  "name": "The Brugaire Consortium",
+  "label": "San d'Oria quest",
+  "order": 10013,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 12
+  },
+  "completed": {
+    "log": 144,
+    "bit": 12
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Fontoumant",
+      "note": "Fontoumant, H-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "232:515",
+      "head": "Go to Fontoumant",
+      "text": "",
+      "zone": 232,
+      "spot": "fontoumant"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "name": "A Mightier Martello (Uleguerand)",
+  "label": "Abyssea quest",
+  "order": 5163,
+  "about": "Install a fuel reservoir in a Martello in Abyssea - Uleguerand and return the old parts.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 158
+  },
+  "completed": {
+    "log": 232,
+    "bit": 158
+  },
+  "requires": [],
+  "finished": "You received Cruor.",
+  "steps": [
+    {
+      "title": "Talk to Machine Outfitter",
+      "note": "Abyssea - Uleguerand, G-11. Get the Fuel reservoir.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1560
+        }
+      ],
+      "head": "Talk to Machine Outfitter",
+      "text": "You need Fame level 3 in Abyssea - Uleguerand. Refuel and Replenish and A Mightier Martello share one turn per game day, in all of Abyssea together. Talk to Machine Outfitter near the entrance and choose \"Assist with upgrades\" to receive the Fuel reservoir key item. Stay in this zone: leaving takes the key item and you begin again.",
+      "zone": 253,
+      "spot": "machine-outfitter"
+    },
+    {
+      "title": "Upgrade a Martello",
+      "note": "Abyssea - Uleguerand, any Martello. Get the Cracked fuel reservoir.",
+      "done": [
+        {
+          "key_item": 1562
+        }
+      ],
+      "head": "Upgrade a Martello",
+      "text": "Find any Martello in Abyssea - Uleguerand; UL-01 Martello is closest at G-11. You can upgrade a Martello even if it is at 100% energy. Choose \"Prepare to upgrade martello\" and confirm, then follow the direction shown in the menu rather than the chat log for the best reward. Your Fuel reservoir is replaced with the Cracked fuel reservoir key item.",
+      "places": [
+        [
+          253,
+          "ul-01-martello"
+        ],
+        [
+          253,
+          "ul-02-martello"
+        ],
+        [
+          253,
+          "ul-03-martello"
+        ],
+        [
+          253,
+          "ul-04-martello"
+        ],
+        [
+          253,
+          "ul-05-martello"
+        ],
+        [
+          253,
+          "ul-06-martello"
+        ],
+        [
+          253,
+          "ul-07-martello"
+        ],
+        [
+          253,
+          "ul-08-martello"
+        ]
+      ]
+    },
+    {
+      "title": "Return to Machine Outfitter",
+      "note": "Abyssea - Uleguerand, G-11. Quest complete.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Return to Machine Outfitter",
+      "text": "Talk to Machine Outfitter at G-11 to turn in the Cracked fuel reservoir and finish the quest. You receive a Cruor reward based on the direction you upgraded the Martello from.",
+      "zone": 253,
+      "spot": "machine-outfitter"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "name": "Did You Feel That?",
+  "label": "Adoulin quest",
+  "order": 2069,
+  "about": "Investigate the spinescent protuberances in Marjami Ravine for Udip Ferawoh.",
+  "checked": false,
+  "current": {
+    "log": 240,
+    "bit": 62
+  },
+  "completed": {
+    "log": 248,
+    "bit": 62
+  },
+  "requires": [],
+  "finished": "You received 500 bayld and the Restrainment resilience key item.",
+  "steps": [
+    {
+      "title": "Talk to Udip Ferawoh",
+      "note": "Marjami Ravine, M-7, by the Frontier Station.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 266,
+      "spot": "udip-ferawoh",
+      "head": "Talk to Udip Ferawoh",
+      "text": "Udip Ferawoh stands next to the Frontier Station in Marjami Ravine at M-7. Talk to her to start the quest."
+    },
+    {
+      "title": "Get amnesia five times",
+      "note": "Marjami Ravine, H-10 or L-12, from Spinescent Protuberance.",
+      "done": [],
+      "head": "Suffer amnesia five times from Spinescent Protuberance",
+      "text": "Let a Spinescent Protuberance in Marjami Ravine hit you with amnesia five times; ones in other zones do not count. You can find them around H-10 past the tunnel with the Riverscum, or at L-12 near Bivouac #1. Remove Shell and magic evasion gear so the effect lands; wearing only a Bullwhip Belt with no other gear makes it almost certain, though nearby Velkk will hit hard. Keep going until you see the message that you have learned all you can and should report back to Udip Ferawoh."
+    },
+    {
+      "title": "Return to Udip Ferawoh",
+      "note": "Marjami Ravine, M-7. You get 500 bayld and Restrainment resilience.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "zone": 266,
+      "spot": "udip-ferawoh",
+      "head": "Report back to Udip Ferawoh",
+      "text": "Return to Udip Ferawoh at the Frontier Station in Marjami Ravine, M-7. Talk to her to finish the quest and receive 500 bayld and the Restrainment resilience key item."
+    }
+  ]
+}

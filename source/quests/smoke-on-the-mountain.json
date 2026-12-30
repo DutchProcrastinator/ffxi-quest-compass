@@ -1,0 +1,34 @@
+{
+  "name": "Smoke on the Mountain",
+  "label": "Bastok quest",
+  "order": 11015,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 15
+  },
+  "completed": {
+    "log": 152,
+    "bit": 15
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Hungry Wolf",
+      "note": "Hungry Wolf, G-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "237:429",
+      "head": "Go to Hungry Wolf",
+      "text": "",
+      "zone": 237,
+      "spot": "hungry-wolf"
+    }
+  ]
+}

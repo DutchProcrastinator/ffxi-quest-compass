@@ -1,0 +1,33 @@
+{
+  "name": "The Moonlit Path",
+  "label": "Windurst quest",
+  "order": 12010,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 9
+  },
+  "completed": {
+    "log": 160,
+    "bit": 9
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Leepe-Hoppe",
+      "note": "Leepe-Hoppe, J-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Leepe-Hoppe",
+      "text": "",
+      "zone": 238,
+      "spot": "leepe-hoppe"
+    }
+  ]
+}

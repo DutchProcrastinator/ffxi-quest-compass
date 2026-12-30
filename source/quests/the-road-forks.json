@@ -1,0 +1,262 @@
+{
+  "name": "The Road Forks",
+  "label": "Promathia 3-3",
+  "page": "Promathia Mission 3-3",
+  "order": 6110,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "mission": 325,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "a-vessel-without-a-captain"
+  ],
+  "finished": "Next is Tending Aged Wounds.",
+  "steps": [
+    {
+      "title": "Enter Northern San d'Oria",
+      "note": "Northern San d'Oria.",
+      "done": [
+        {
+          "event": "231:14"
+        }
+      ],
+      "head": "Enter Northern San d'Oria",
+      "text": "San d'Oria path. A cutscene plays as you zone in. The two paths can be done in either order.",
+      "zone": 231
+    },
+    {
+      "title": "Talk to Arnau",
+      "note": "Arnau, M-6.",
+      "done": [
+        {
+          "event": "231:51"
+        }
+      ],
+      "head": "Talk to Arnau",
+      "text": "At the altar of the Cathedral, M-6.",
+      "zone": 231,
+      "spot": "arnau"
+    },
+    {
+      "title": "Talk to Chasalvige",
+      "note": "Chasalvige, L-6.",
+      "done": [
+        {
+          "event": "231:38"
+        }
+      ],
+      "head": "Talk to Chasalvige",
+      "text": "In the Cathedral's Manuscript room, L-6.",
+      "zone": 231,
+      "spot": "chasalvige"
+    },
+    {
+      "title": "Defeat Overgrown Ivy and talk to Guilloud",
+      "note": "Guilloud, H-10.",
+      "done": [
+        {
+          "event": "2:0"
+        }
+      ],
+      "head": "Defeat Overgrown Ivy and talk to Guilloud",
+      "text": "Enter from E-6 in Jugner Forest. Talk to Guilloud at H-10, defeat the Overgrown Ivy that appears, then talk again. It can use Hundred Fists.",
+      "zone": 2,
+      "spot": "guilloud"
+    },
+    {
+      "title": "Talk to Hinaree",
+      "note": "Hinaree, A-6.",
+      "done": [
+        {
+          "event": "230:23"
+        }
+      ],
+      "head": "Talk to Hinaree",
+      "text": "Upstairs in the Count's Manor at B-6. This ends the San d'Oria path.",
+      "zone": 230,
+      "spot": "hinaree"
+    },
+    {
+      "title": "Enter Windurst Waters",
+      "note": "Windurst Waters.",
+      "done": [
+        {
+          "event": "238:871"
+        }
+      ],
+      "head": "Enter Windurst Waters",
+      "text": "Windurst path. A cutscene plays as you zone in.",
+      "zone": 238,
+      "any_order": true
+    },
+    {
+      "title": "Talk to Ohbiru-Dohbiru",
+      "note": "Ohbiru-Dohbiru, J-9.",
+      "done": [
+        {
+          "event": "238:872"
+        }
+      ],
+      "head": "Talk to Ohbiru-Dohbiru",
+      "text": "Inside the Rhinostery at J-9, near Home Point #3.",
+      "zone": 238,
+      "spot": "ohbiru-dohbiru",
+      "any_order": true
+    },
+    {
+      "title": "Talk to Yoran-Oran",
+      "note": "Yoran-Oran, E-5.",
+      "done": [
+        {
+          "event": "239:469"
+        }
+      ],
+      "head": "Talk to Yoran-Oran",
+      "text": "At E-5, near Home Point #1. Talk again if you get a scene for another quest.",
+      "zone": 239,
+      "spot": "yoran-oran",
+      "any_order": true
+    },
+    {
+      "title": "Talk to Kyume-Romeh",
+      "note": "Kyume-Romeh, F-10.",
+      "done": [
+        {
+          "event": "238:873"
+        }
+      ],
+      "head": "Talk to Kyume-Romeh",
+      "text": "In the tavern at F-10, near Home Point #4.",
+      "zone": 238,
+      "spot": "kyume-romeh",
+      "any_order": true
+    },
+    {
+      "title": "Talk to Honoi-Gomoi",
+      "note": "Honoi-Gomoi, E-7.",
+      "done": [
+        {
+          "event": "238:874"
+        }
+      ],
+      "head": "Talk to Honoi-Gomoi",
+      "text": "Upstairs behind the house at E-7. You get the Cracked Mimeo Mirror.",
+      "zone": 238,
+      "spot": "honoi-gomoi",
+      "any_order": true
+    },
+    {
+      "title": "Show Yoran-Oran the mirror",
+      "note": "Yoran-Oran, E-5.",
+      "done": [
+        {
+          "event": "239:470"
+        }
+      ],
+      "head": "Show Yoran-Oran the mirror",
+      "text": "Go back to Yoran-Oran at E-5.",
+      "zone": 239,
+      "spot": "yoran-oran",
+      "any_order": true
+    },
+    {
+      "title": "Defeat Lioumere and take the Mimeo Jewel",
+      "note": "Loose Sand, K-8.",
+      "done": [],
+      "head": "Defeat Lioumere and take the Mimeo Jewel",
+      "text": "Check the Loose Sand at K-8 to make Lioumere appear, a level 51 antlion. Pull it away, or it goes back and heals. After the win, stand on the sand and check it again. You then have 30 minutes to reach the top of Parradamo Tor. Zoning or a mount breaks the jewel; get a new one at the sand.",
+      "zone": 7,
+      "spot": "loose-sand",
+      "any_order": true
+    },
+    {
+      "title": "Climb to the Cradle of Rebirth",
+      "note": "At the top of Parradamo Tor.",
+      "done": [
+        {
+          "event": "7:2"
+        },
+        {
+          "key_item": 587
+        }
+      ],
+      "head": "Climb to the Cradle of Rebirth",
+      "text": "The way up starts near K-9, behind a rock. At the top, check the Cradle of Rebirth for three Mimeo Feathers.",
+      "zone": 7,
+      "any_order": true
+    },
+    {
+      "title": "Bring the feathers to Yoran-Oran",
+      "note": "Yoran-Oran, E-5.",
+      "done": [
+        {
+          "event": "239:471"
+        }
+      ],
+      "head": "Bring the feathers to Yoran-Oran",
+      "text": "Talk to Yoran-Oran at E-5.",
+      "zone": 239,
+      "spot": "yoran-oran",
+      "any_order": true
+    },
+    {
+      "title": "Talk to Yujuju",
+      "note": "Yujuju, M-6.",
+      "done": [
+        {
+          "event": "240:592"
+        }
+      ],
+      "head": "Talk to Yujuju",
+      "text": "At M-6, near Home Point #3.",
+      "zone": 240,
+      "spot": "yujuju",
+      "any_order": true
+    },
+    {
+      "title": "Talk to Tosuka-Porika",
+      "note": "Tosuka-Porika, G-8.",
+      "done": [
+        {
+          "event": "238:875"
+        }
+      ],
+      "head": "Talk to Tosuka-Porika",
+      "text": "In the east half of the Optistery, G-8 on the north map.",
+      "zone": 238,
+      "spot": "tosuka-porika",
+      "any_order": true
+    },
+    {
+      "title": "Talk to Yoran-Oran again",
+      "note": "Yoran-Oran, E-5.",
+      "done": [
+        {
+          "event": "239:472"
+        }
+      ],
+      "head": "Talk to Yoran-Oran again",
+      "text": "This ends the Windurst path.",
+      "zone": 239,
+      "spot": "yoran-oran",
+      "any_order": true
+    },
+    {
+      "title": "Talk to Cid",
+      "note": "Cid, H-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "237:847",
+      "head": "Talk to Cid",
+      "text": "With both paths done, talk to Cid.",
+      "zone": 237,
+      "spot": "cid"
+    }
+  ]
+}

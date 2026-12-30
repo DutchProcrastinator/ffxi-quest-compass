@@ -1,0 +1,33 @@
+{
+  "name": "In a Pickle",
+  "label": "Windurst quest",
+  "order": 12006,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 5
+  },
+  "completed": {
+    "log": 160,
+    "bit": 5
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Chamama",
+      "note": "Chamama, F-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Chamama",
+      "text": "",
+      "zone": 238,
+      "spot": "chamama"
+    }
+  ]
+}

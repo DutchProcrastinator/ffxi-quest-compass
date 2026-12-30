@@ -1,0 +1,35 @@
+{
+  "name": "Unforgiven",
+  "label": "Other areas quest",
+  "page": "Unforgiven",
+  "order": 14039,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 72
+  },
+  "completed": {
+    "log": 176,
+    "bit": 72
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Elysia",
+      "note": "Elysia, G-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "26:204",
+      "head": "Go to Elysia",
+      "text": "",
+      "zone": 26,
+      "spot": "elysia"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "The Rivalry",
+  "label": "San d'Oria quest",
+  "page": "The Rivalry/The Competition",
+  "order": 10041,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 75
+  },
+  "completed": {
+    "log": 144,
+    "bit": 75
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Joulet",
+      "note": "Joulet, H-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "232:303",
+      "head": "Go to Joulet",
+      "text": "",
+      "zone": 232,
+      "spot": "joulet"
+    }
+  ]
+}

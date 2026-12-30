@@ -1,0 +1,33 @@
+{
+  "name": "Wrath of the Opo-opos",
+  "label": "Outlands quest",
+  "order": 15040,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 160
+  },
+  "completed": {
+    "log": 184,
+    "bit": 160
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Yuhtunga Jungle",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "123:202",
+      "head": "Go to Yuhtunga Jungle",
+      "text": "",
+      "zone": 123
+    }
+  ]
+}

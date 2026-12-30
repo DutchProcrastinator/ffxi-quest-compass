@@ -1,0 +1,34 @@
+{
+  "name": "The Sand Charm",
+  "label": "Other areas quest",
+  "order": 14008,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 8
+  },
+  "completed": {
+    "log": 176,
+    "bit": 8
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Blandine",
+      "note": "Blandine, I-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "249:127",
+      "head": "Go to Blandine",
+      "text": "",
+      "zone": 249,
+      "spot": "blandine"
+    }
+  ]
+}

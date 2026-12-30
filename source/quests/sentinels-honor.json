@@ -1,0 +1,32 @@
+{
+  "name": "Sentinels' Honor",
+  "label": "Aht Urhgan 33",
+  "page": "Aht Urhgan Mission 33",
+  "order": 3032,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 32,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "in-the-blood"
+  ],
+  "finished": "Next is Testing the Waters.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "138:3",
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

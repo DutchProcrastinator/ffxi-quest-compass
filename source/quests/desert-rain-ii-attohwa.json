@@ -1,0 +1,72 @@
+{
+  "name": "Desert Rain II (Attohwa)",
+  "label": "Abyssea quest",
+  "order": 5066,
+  "about": "Escort a pack chocobo to haul battle provisions across Abyssea - Attohwa.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 133
+  },
+  "completed": {
+    "log": 232,
+    "bit": 133
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Talk to Resistance Sapper",
+      "note": "Abyssea - Attohwa, F-9",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Resistance Sapper",
+      "text": "Talk to Resistance Sapper at F-9 near Veridical Conflux #00 to begin the quest. You can only complete one Ward Warden, Desert Rain, or Crimson Carpet quest per Vana'diel day across all Abyssea areas. A target marker will appear on your map.",
+      "zone": 215,
+      "spot": "resistance-sapper"
+    },
+    {
+      "title": "Buy supplies and start escort",
+      "note": "Chocobo Tamer, Abyssea - Attohwa, F-9",
+      "done": [],
+      "head": "Talk to Chocobo Tamer to buy supplies and start the escort",
+      "text": "Talk to Chocobo Tamer at F-9, near Resistance Sapper, to buy escort supplies and start the trip. Bring at least 6 Chocobo Blinkers (limit the chocobo's vision for 90 seconds), 6 Stamina Apples (slow HP drain for 60 seconds; do not stack with Blinkers), 6 Azouph Greens (restore 5% HP), and a few M. Counteragents to clear Dark Miasma. The chocobo loses HP steadily during the escort, so move quickly.",
+      "zone": 215,
+      "spot": "tamer"
+    },
+    {
+      "title": "Escort chocobo to Repair Trunk",
+      "note": "Abyssea - Attohwa, G-7, load supplies",
+      "done": [],
+      "head": "Guide the chocobo to the Repair Trunk and load supplies",
+      "text": "Lead the chocobo to the large Repair Trunk at G-7 in the tunnel near the Schnitter, avoiding aggro. Silent Oil and Prism Powder on yourself are fine: the chocobo keeps following. If a monster enters its line of sight, it will say 'Kweh!?' and flee to the last safe spot; run back and interact with it to stop it. Once you get the message that it is close enough, check the Repair Trunk to gather supplies, click the chocobo to load them (one load is enough to finish faster), and choose Depart.",
+      "zone": 215,
+      "spot": "trunk"
+    },
+    {
+      "title": "Return chocobo to Chocobo Tamer",
+      "note": "Abyssea - Attohwa, F-9",
+      "done": [],
+      "head": "Guide the chocobo back to Chocobo Tamer",
+      "text": "Lead the chocobo back to Chocobo Tamer at F-9 by retracing your route. Speak to Chocobo Tamer once you arrive to finish the escort.",
+      "zone": 215,
+      "spot": "tamer"
+    },
+    {
+      "title": "Return to Resistance Sapper",
+      "note": "Abyssea - Attohwa, F-9, Cruor and Resistance Credits",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Talk to Resistance Sapper to finish",
+      "text": "Talk to Resistance Sapper at F-9 to complete the quest. You receive Cruor, Resistance Credits, and a chance at an Empyrean Armor +1 head seal.",
+      "zone": 215,
+      "spot": "resistance-sapper"
+    }
+  ]
+}

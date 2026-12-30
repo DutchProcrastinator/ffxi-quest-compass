@@ -1,0 +1,35 @@
+{
+  "name": "A Testing Time",
+  "label": "Windurst 2-2",
+  "page": "Windurst Mission 2-2",
+  "order": 9204,
+  "about": "Windurst mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 4,
+  "current": {
+    "log": 65535,
+    "series": "windurst"
+  },
+  "requires": [
+    "lost-for-words"
+  ],
+  "finished": "Next is The Three Kingdoms.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 132
+  }
+}

@@ -1,0 +1,12 @@
+{
+ "page": "The Voracious Resurgence Mission 8-2",
+ "taken": "2026-12-29",
+ "changed": "split over the steps, shortened",
+ "steps": [
+  "• Speak with Muckvix in Lower Jeuno (H-10) for a cutscene to begin the mission.",
+  "• Head to Qufim Island near the entrance to Lower Delkfutt's Tower and examine the targetable location called Before Delkfutt's Tower at (G-6) for a cutscene.\n • Fastest route is the Survival Guide to Qufim Island.",
+  "• Interact with the Before Delkfutt's Tower spot again to begin a confrontation with Echion (Gigas WAR).\n • Has approximately 200k HP.\n • Trusts may be used in the fight.\n • You will be assisted by the Destiny Destroyers, and the battle will end prematurely if any of them are defeated. You will be unable to heal any of them.\n • Echion gains an unremovable Ice Spikes effect following his first Ice Roar that increases in potency after an SP ability is used.\n  • Can reach up to 500 damage per spike without defense gear.\n  • Damage can be reduced significantly with Barspells, Carols, and/or Magic Evasion.\n  • NM can use Mighty Strikes and Hundred Fists multiple times.\n • Gains access to Colossal Slam (AoE Knockback + Zombie) < 50% HP.\n  • Can also use Daunting Hurl (Terror) throughout the fight.",
+  "• Interact with the Before Delkfutt's Tower location after the fight for a cutscene.",
+  "• Return to Muckvix for the final cutscene and your reward."
+ ]
+}

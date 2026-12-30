@@ -1,0 +1,70 @@
+{
+  "name": "\"Always more,\" Quoth the Ravenous",
+  "label": "Adoulin quest",
+  "order": 2002,
+  "about": "Help Westerly Breeze with one more craving in Western Adoulin.",
+  "checked": false,
+  "current": {
+    "log": 240,
+    "bit": 88
+  },
+  "completed": {
+    "log": 248,
+    "bit": 88
+  },
+  "requires": [
+    "the-starving"
+  ],
+  "bring": [
+    {
+      "item": 4234,
+      "name": "Cursed Beverage",
+      "until": 2
+    }
+  ],
+  "finished": "You received 1,500 experience points, 1,000 bayld and the title Friend to Gluttons.",
+  "steps": [
+    {
+      "title": "Talk to Westerly Breeze",
+      "note": "Western Adoulin, I-5. Starts the quest.",
+      "wait": {
+        "day": "game",
+        "zone": true,
+        "after": "the-starving"
+      },
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 256,
+      "spot": "westerly-breeze",
+      "head": "Talk to Westerly Breeze",
+      "text": "You need Adoulin fame level 3 and must have completed The Starving. Change zones and wait until the next Vana'diel day after finishing The Starving. Then speak to Westerly Breeze at I-5 in Western Adoulin to start the quest."
+    },
+    {
+      "title": "Have a Cursed Beverage",
+      "note": "Auction House (Cursed), Cooking 99, or Goblin Mystery Box.",
+      "done": [
+        {
+          "item": 4234
+        }
+      ],
+      "head": "Get a Cursed Beverage",
+      "text": "Keep a Cursed Beverage in your main inventory so you can trade it. You can buy one from the Auction House under Cursed. Without the Auction House, craft it with level 99 Cooking using a Dark Crystal, Kitron, Selbina Milk, Malboro Vine, Distilled Water and Divine Sap, or get one from the Goblin Mystery Box."
+    },
+    {
+      "title": "Trade the Cursed Beverage to Westerly Breeze",
+      "note": "Western Adoulin, I-5. Finishes the quest.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "zone": 256,
+      "spot": "westerly-breeze",
+      "head": "Trade the Cursed Beverage to Westerly Breeze",
+      "text": "Return to Westerly Breeze at I-5 in Western Adoulin. Trade him the Cursed Beverage to complete the quest and receive 1,500 experience points, 1,000 bayld and the title Friend to Gluttons."
+    }
+  ]
+}

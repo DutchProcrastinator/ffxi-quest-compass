@@ -1,0 +1,36 @@
+{
+  "name": "Downward Helix",
+  "label": "Crystal War quest",
+  "order": 7033,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 33
+  },
+  "completed": {
+    "log": 200,
+    "bit": 33
+  },
+  "requires": [
+    "on-sabbatical"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Erlene",
+      "note": "Erlene, J-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "175:27",
+      "head": "Go to Erlene",
+      "text": "",
+      "zone": 175,
+      "spot": "erlene"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Sugarcoated Salvation",
+  "label": "Adoulin 4-5-3",
+  "page": "Seekers of Adoulin Mission 4-5-3",
+  "order": 1085,
+  "about": "Bring the book from the library to Castle Adoulin.",
+  "checked": false,
+  "mission": 102,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "just-the-thing"
+  ],
+  "finished": "You receive the Sepulcher ensign key item. Next is Arciela's Resolve.",
+  "steps": [
+    {
+      "title": "Talk to Ploh Trishbahk",
+      "note": "Ploh Trishbahk, K-9. Cutscene; you get the Sepulcher ensign.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "257:1537",
+      "head": "Talk to Ploh Trishbahk",
+      "text": "Go to Eastern Adoulin (K-9) and talk to Ploh Trishbahk at the gate to Castle Adoulin for a cutscene. You hand over the book and receive the Sepulcher ensign key item, which completes the mission and starts Arciela's Resolve.",
+      "zone": 257,
+      "spot": "ploh-trishbahk"
+    }
+  ]
+}

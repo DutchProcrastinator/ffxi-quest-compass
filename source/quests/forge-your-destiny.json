@@ -1,0 +1,34 @@
+{
+  "name": "Forge Your Destiny",
+  "label": "Outlands quest",
+  "order": 15019,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 129
+  },
+  "completed": {
+    "log": 184,
+    "bit": 129
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Jaucribaix",
+      "note": "Jaucribaix, K-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "252:29",
+      "head": "Go to Jaucribaix",
+      "text": "",
+      "zone": 252,
+      "spot": "jaucribaix"
+    }
+  ]
+}

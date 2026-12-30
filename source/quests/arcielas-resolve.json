@@ -1,0 +1,33 @@
+{
+  "name": "Arciela's Resolve",
+  "label": "Adoulin 4-5-4",
+  "page": "Seekers of Adoulin Mission 4-5-4",
+  "order": 1086,
+  "about": "Head to the founder king's tomb in Rala Waterways.",
+  "checked": false,
+  "mission": 103,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "sugarcoated-salvation"
+  ],
+  "finished": "Next is Balamor's Ruse.",
+  "steps": [
+    {
+      "title": "Check Royal Sepulcher",
+      "note": "Royal Sepulcher, N-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "258:368",
+      "head": "Check the Royal Sepulcher",
+      "text": "Enter Rala Waterways from Eastern Adoulin at F-7, next to Waypoints #1 and #4. Head to N-10 in the southeastern corner and check the Royal Sepulcher for a cutscene.",
+      "zone": 258,
+      "spot": "royal-sepulcher"
+    }
+  ]
+}

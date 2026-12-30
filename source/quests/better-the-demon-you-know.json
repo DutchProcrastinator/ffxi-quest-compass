@@ -1,0 +1,36 @@
+{
+  "name": "Better the Demon You Know",
+  "label": "Other areas quest",
+  "order": 14060,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 105
+  },
+  "completed": {
+    "log": 176,
+    "bit": 105
+  },
+  "requires": [
+    "for-the-birds"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Koblakiq",
+      "note": "Koblakiq, H-11.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "11:26",
+      "head": "Go to Koblakiq",
+      "text": "",
+      "zone": 11,
+      "spot": "koblakiq"
+    }
+  ]
+}

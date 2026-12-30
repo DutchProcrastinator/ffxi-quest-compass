@@ -1,0 +1,36 @@
+{
+  "name": "A Greeting Cardian",
+  "label": "Windurst quest",
+  "order": 12023,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 43
+  },
+  "completed": {
+    "log": 160,
+    "bit": 43
+  },
+  "requires": [
+    "the-all-new-c-2000"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Kororo",
+      "note": "Kororo, H-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "241:303",
+      "head": "Go to Kororo",
+      "text": "",
+      "zone": 241,
+      "spot": "kororo"
+    }
+  ]
+}

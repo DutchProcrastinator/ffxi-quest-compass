@@ -1,0 +1,35 @@
+{
+  "name": "Sorcery of the North",
+  "label": "San d'Oria quest",
+  "order": 10049,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 83
+  },
+  "completed": {
+    "log": 144,
+    "bit": 83
+  },
+  "requires": [
+    "healing-the-land"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Eperdur",
+      "note": "Eperdur, M-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Eperdur",
+      "text": "",
+      "zone": 231,
+      "spot": "eperdur"
+    }
+  ]
+}

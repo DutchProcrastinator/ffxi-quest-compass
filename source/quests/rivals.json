@@ -1,0 +1,35 @@
+{
+  "name": "Rivals",
+  "label": "Bastok quest",
+  "page": "Rivals",
+  "order": 11020,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 20
+  },
+  "completed": {
+    "log": 152,
+    "bit": 20
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Detzo",
+      "note": "Detzo, I-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "234:94",
+      "head": "Go to Detzo",
+      "text": "",
+      "zone": 234,
+      "spot": "detzo"
+    }
+  ]
+}

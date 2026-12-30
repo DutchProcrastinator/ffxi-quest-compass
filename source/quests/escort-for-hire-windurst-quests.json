@@ -1,0 +1,34 @@
+{
+  "name": "Escort for Hire",
+  "label": "Windurst quest",
+  "page": "Escort for Hire (Windurst)",
+  "order": 12081,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 88
+  },
+  "completed": {
+    "log": 160,
+    "bit": 88
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Dehn Harzhapan",
+      "note": "Dehn Harzhapan, G-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Dehn Harzhapan",
+      "text": "",
+      "zone": 240,
+      "spot": "dehn-harzhapan"
+    }
+  ]
+}

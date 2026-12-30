@@ -1,0 +1,19 @@
+{
+  "name": "Tree Grafting",
+  "label": "Adoulin 4-3-4",
+  "page": "Seekers of Adoulin Mission 4-3-4",
+  "order": 1071,
+  "about": "Visit the Pioneers' Coalition in Western Adoulin to talk to Levil.",
+  "checked": false,
+  "mission": 87,
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["the-sacred-sapling"],
+  "finished": "Next is A Shrouded Canopy.",
+  "steps": [
+    {"title": "Talk to Levil", "note": "Levil, E-8. Cutscene, finishes the mission.",
+     "done": [{"completed": true}],
+     "cutscene": "256:160",
+     "zone": 256, "spot": "levil",
+     "head": "Talk to Levil at the Pioneers' Coalition", "text": "Go to Western Adoulin and talk to Levil at the Pioneers' Coalition (E-8). A cutscene plays and finishes the mission."}
+  ]
+}

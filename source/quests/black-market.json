@@ -1,0 +1,33 @@
+{
+  "name": "Black Market",
+  "label": "Outlands quest",
+  "order": 15020,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 130
+  },
+  "completed": {
+    "log": 184,
+    "bit": 130
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Muzaffar",
+      "note": "Muzaffar, I-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Muzaffar",
+      "text": "",
+      "zone": 252,
+      "spot": "muzaffar"
+    }
+  ]
+}

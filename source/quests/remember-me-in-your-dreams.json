@@ -1,0 +1,32 @@
+{
+  "name": "Remember Me in Your Dreams",
+  "label": "Crystalline Prophecy 8",
+  "page": "Crystalline Mission 8",
+  "order": 8007,
+  "about": "A cutscene awaits in the Hall of the Gods.",
+  "checked": false,
+  "mission": 7,
+  "current": {
+    "log": 65535,
+    "series": "acp"
+  },
+  "requires": [
+    "those-who-lurk-in-shadows-iii"
+  ],
+  "finished": "Next is Born of Her Nightmares.",
+  "steps": [
+    {
+      "title": "Enter Hall of the Gods",
+      "note": "Ro'Maeve, H-6. Cutscene on entering Hall of the Gods.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Enter Hall of the Gods from Ro'Maeve",
+      "text": "Walk into the Hall of the Gods from Ro'Maeve (H-6) for a cutscene. If you arrive in the Hall of the Gods from Ru'Aun Gardens, exit to Ro'Maeve and walk back in. The Ro'Maeve Survival Guide drops you right outside the entrance.",
+      "zone": 122,
+      "spot": "hall-of-the-gods"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Totoroon's Treasure Hunt",
+  "label": "Aht Urhgan quest",
+  "order": 4066,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 18
+  },
+  "completed": {
+    "log": 192,
+    "bit": 18
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Totoroon",
+      "note": "Totoroon, G-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Totoroon",
+      "text": "",
+      "zone": 53,
+      "spot": "totoroon"
+    }
+  ]
+}

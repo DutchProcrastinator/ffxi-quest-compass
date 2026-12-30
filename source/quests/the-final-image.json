@@ -1,0 +1,38 @@
+{
+  "name": "The Final Image",
+  "label": "Bastok 7-1",
+  "page": "Bastok Mission 7-1",
+  "order": 9114,
+  "about": "Bastok mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 18,
+  "current": {
+    "log": 65535,
+    "series": "bastok"
+  },
+  "requires": [
+    "the-pirates-cove"
+  ],
+  "finished": "Next is On My Way.",
+  "steps": [
+    {
+      "title": "Go to Cid",
+      "note": "Cid, H-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "237:764",
+      "head": "Go to Cid",
+      "text": "",
+      "zone": 237,
+      "spot": "cid"
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 82
+  }
+}

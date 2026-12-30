@@ -1,0 +1,36 @@
+{
+  "name": "Riding on the Clouds",
+  "label": "Jeuno quest",
+  "order": 13071,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 131
+  },
+  "completed": {
+    "log": 168,
+    "bit": 131
+  },
+  "requires": [
+    "whence-blows-the-wind"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Maat",
+      "note": "Maat, H-5.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "243:90",
+      "head": "Go to Maat",
+      "text": "",
+      "zone": 243,
+      "spot": "maat"
+    }
+  ]
+}

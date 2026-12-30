@@ -1,0 +1,77 @@
+{
+  "name": "Star Onion Fortune",
+  "label": "Voracious Resurgence 2-4",
+  "page": "The Voracious Resurgence Mission 2-4",
+  "order": 8307,
+  "about": "Return the doll from Giddeus to its owner in Windurst.",
+  "checked": false,
+  "mission": 7,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is The Doll Whisperer.",
+  "steps": [
+    {
+      "title": "Talk to Tosuka-Porika",
+      "note": "Windurst Waters, G-8 (Map 1): cutscene.",
+      "zone": 238,
+      "spot": "tosuka-porika",
+      "done": [],
+      "head": "Talk to Tosuka-Porika in Windurst Waters",
+      "text": "Speak to Tosuka-Porika at G-8 (Map 1) for a cutscene. You do not need to change zones after the previous mission."
+    },
+    {
+      "title": "Talk to Kohlo-Lakolo",
+      "note": "Port Windurst, G-5: cutscene, Piece of evidence.",
+      "zone": 240,
+      "spot": "kohlo-lakolo",
+      "done": [
+        {
+          "key_item": 3231
+        }
+      ],
+      "head": "Talk to Kohlo-Lakolo in Port Windurst",
+      "text": "Go to Port Windurst (G-5, behind Warehouse 1 near Home Point #1) and talk to Kohlo-Lakolo for a cutscene and the Piece of evidence temporary key item."
+    },
+    {
+      "title": "Check the evidence and talk to Kohlo-Lakolo",
+      "note": "Port Windurst, G-5: cutscene.",
+      "zone": 240,
+      "spot": "kohlo-lakolo",
+      "done": [],
+      "head": "Examine the Piece of evidence and talk to Kohlo-Lakolo",
+      "text": "Open your Temporary Key Items menu and examine the Piece of evidence to see a cipher. Then talk to Kohlo-Lakolo again and answer \"yup\" when he asks if you deciphered it."
+    },
+    {
+      "title": "Defeat Templar Crawler",
+      "note": "The Boyahda Tree, D-5 / H-6 / H-9 (Map 1): Sublime lucky egg.",
+      "places": [
+        [153, "muggy-air-d5"],
+        [153, "muggy-air-h6"],
+        [153, "muggy-air-h9"]
+      ],
+      "done": [
+        {
+          "key_item": 3232
+        }
+      ],
+      "head": "Find the glowing Muggy Air in The Boyahda Tree and defeat Templar Crawler",
+      "text": "Go to Map 1 (bottom floor) of The Boyahda Tree, via the Proto-Waypoint (D-4) or the Level 125 Unity Warp (turn around to zone to Map 1). Only one Muggy Air site glows white. Look at D-5, H-6 and H-9. Touching it spawns Templar Crawler, which uses enhanced Poison Breath and gains extra Protect after Cocoon. Defeating it gives each party member a Sublime lucky egg."
+    },
+    {
+      "title": "Return to Kohlo-Lakolo",
+      "note": "Port Windurst, G-5: cutscene, Oden x12.",
+      "zone": 240,
+      "spot": "kohlo-lakolo",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Return to Kohlo-Lakolo in Port Windurst",
+      "text": "Go back to Kohlo-Lakolo in Port Windurst (G-5) for a cutscene and Oden x12. Make sure you have a free inventory slot."
+    }
+  ]
+}

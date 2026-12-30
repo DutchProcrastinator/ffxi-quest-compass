@@ -1,0 +1,56 @@
+{
+  "name": "Dominion Op 13 (Uleguerand)",
+  "label": "Abyssea quest",
+  "order": 5153,
+  "about": "Slay a quota of bluffaloes in Abyssea - Uleguerand for the Resistance.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 113
+  },
+  "completed": {
+    "log": 232,
+    "bit": 113
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Talk to Dominion Sergeant",
+      "note": "Abyssea - Uleguerand, K-9. Accept the op.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Accept Dominion Op 13 from the Dominion Sergeant",
+      "text": "Talk to the Dominion Sergeant at K-9 near Veridical Conflux #5 in Abyssea - Uleguerand and accept Op #13. You need Heroes of Abyssea to enter Abyssea - Uleguerand from Xarcabard at H-8.",
+      "zone": 253,
+      "spot": "dominion-sergeant-romaa"
+    },
+    {
+      "title": "Defeat 5 Bluffalo",
+      "note": "Abyssea - Uleguerand, K-9. Level 85-100 beasts.",
+      "done": [],
+      "head": "Defeat 5 Bluffalo",
+      "text": "Defeat five Bluffalo around J-9, J-10, and K-9 in Abyssea - Uleguerand. They are level 85 to 100 beasts that detect by sight and are weak to Water.",
+      "zone": 253
+    },
+    {
+      "title": "Report to a Dominion Sergeant",
+      "note": "Abyssea - Uleguerand, K-9, J-5, or G-7. Rewards XP, Cruor, and Dominion Notes.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Report back to any Dominion Sergeant",
+      "text": "Talk to any Dominion Sergeant in Abyssea - Uleguerand (at K-9, J-5, or G-7) to finish the op. You receive Experience Points, Cruor, Dominion Notes, and a chance at an Empyrean Armor +1 body or hands seal. The quest is repeatable.",
+      "places": [
+        [253, "dominion-sergeant-romaa"],
+        [253, "dominion-sergeant-maat"],
+        [253, "dominion-sergeant-zazarg"]
+      ]
+    }
+  ]
+}

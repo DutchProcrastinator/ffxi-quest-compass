@@ -1,0 +1,27 @@
+{
+  "name": "The Tigress Stirs",
+  "label": "Crystal War quest",
+  "order": 7017,
+  "about": "Crystal War quest of Windurst.",
+  "checked": false,
+  "current": {"log": 136, "bit": 17},
+  "completed": {"log": 200, "bit": 17},
+  "requires": ["the-fighting-fourth"],
+  "finished": "Quest complete.",
+  "steps": [
+    {"title": "Talk to Dhea Prandoleh", "note": "Windurst Waters [S], H-10",
+     "done": [{"active": true}],
+     "cutscene": "94:128",
+     "zone": 94, "spot": "dhea-prandoleh",
+     "head": "Talk to Dhea Prandoleh", "text": "You must have finished one of the first Crystal War nation quests (The Fighting Fourth, Snake on the Plains, or Steamed Rams). Entering Windurst Waters [S] for the first time plays a cutscene and gives you the Inky black Yagudo feather. Talk to Dhea Prandoleh at H-10 for a cutscene to start the quest."},
+    {"title": "Examine the ??? at Starfall Hillock", "note": "West Sarutabaruta [S], I-6. You get the Small starfruit.",
+     "done": [{"key_item": 958}],
+     "zone": 95, "spot": "starfall-hillock",
+     "head": "Examine the ??? on Starfall Hillock", "text": "Climb Starfall Hillock, at I-6 in West Sarutabaruta [S], all the way up. Examine the ??? there to receive the Small starfruit key item."},
+    {"title": "Examine Door:Acolyte Hostel", "note": "Windurst Waters [S], K-5. Reward: Hi-Elixir.",
+     "done": [{"completed": true}],
+     "cutscene": "94:129",
+     "zone": 94, "spot": "acolyte-hostel",
+     "head": "Check the door to Acolyte Hostel", "text": "Return to Windurst Waters [S] and examine Door:Acolyte Hostel at K-5. Make sure you have a free inventory slot for the Hi-Elixir reward."}
+  ]
+}

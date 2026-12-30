@@ -1,0 +1,19 @@
+{
+  "name": "Proof of Valor",
+  "label": "Mission 21",
+  "order": 30,
+  "about": "Wings of the Goddess mission.",
+  "checked": false,
+  "mission": 20,
+  "current": {"log": 128},
+  "completed": {"log": 216, "bit": 84},
+  "requires": ["on-thin-ice"],
+  "finished": "If you turned in 30 or more signatures, you received an item reward. Next is A Sanguinary Prelude.",
+  "steps": [
+    {"title": "Gather 20 signatures and talk to Raustigne", "note": "Southern San d'Oria [S], I-7. At least 20 signatures.",
+     "done": [{"completed": true}],
+     "cutscene": "80:148",
+     "zone": 80, "spot": "raustigne",
+     "head": "Gather at least 20 signatures, then talk to Raustigne", "text": "Collect at least 20 signatures in Southern San d'Oria [S] and return to Raustigne at I-7 to confirm your submission. For a quick 24 signatures with no items, answer the quizzes from Farouel (K-7), Vichauxdat (I-8), Aurfet (G-9, upper level), and Corseihaut (F-6), or trade a Gnole Claw to Rongelouts N Distaud (I-9) and beat him three times at his game for 35 signatures. Ten other knights around the city also give 1 signature each just for talking to them. Turning in 30 or more signatures earns an extra item reward (starting with an Oxblood Orb at 30), so keep a free inventory slot if you do. If you talk to Raustigne with fewer than 20 signatures or cancel the turn-in, zone out and back in before talking to him again."}
+  ]
+}

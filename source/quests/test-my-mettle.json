@@ -1,0 +1,34 @@
+{
+  "name": "Test My Mettle",
+  "label": "Other areas quest",
+  "order": 14021,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 25
+  },
+  "completed": {
+    "log": 176,
+    "bit": 25
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Devean",
+      "note": "Devean, I-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "248:122",
+      "head": "Go to Devean",
+      "text": "",
+      "zone": 248,
+      "spot": "devean"
+    }
+  ]
+}

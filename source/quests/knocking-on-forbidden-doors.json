@@ -1,0 +1,36 @@
+{
+  "name": "Knocking on Forbidden Doors",
+  "label": "Other areas quest",
+  "order": 14045,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 78
+  },
+  "completed": {
+    "log": 176,
+    "bit": 78
+  },
+  "requires": [
+    "behind-the-smile"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Enaremand",
+      "note": "Enaremand, J-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "26:535",
+      "head": "Go to Enaremand",
+      "text": "",
+      "zone": 26,
+      "spot": "enaremand"
+    }
+  ]
+}

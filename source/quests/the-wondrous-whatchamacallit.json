@@ -1,0 +1,35 @@
+{
+  "name": "The Wondrous Whatchamacallit",
+  "label": "Bastok quest",
+  "order": 11090,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 90
+  },
+  "completed": {
+    "log": 152,
+    "bit": 90
+  },
+  "requires": [
+    "synergistic-pursuits"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Selliste",
+      "note": "Selliste, K-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Selliste",
+      "text": "",
+      "zone": 234,
+      "spot": "selliste"
+    }
+  ]
+}

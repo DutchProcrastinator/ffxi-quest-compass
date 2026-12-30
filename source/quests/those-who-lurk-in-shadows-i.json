@@ -1,0 +1,31 @@
+{
+  "name": "Those Who Lurk in Shadows (I)",
+  "label": "Crystalline Prophecy 5",
+  "page": "Crystalline Mission 5",
+  "order": 8004,
+  "about": "A Crystalline Prophecy mission set in the ruined city of Fei'Yin.",
+  "checked": false,
+  "mission": 4,
+  "current": {
+    "log": 65535,
+    "series": "acp"
+  },
+  "requires": [
+    "gatherer-of-light-ii"
+  ],
+  "finished": "Next is Those Who Lurk in Shadows (II).",
+  "steps": [
+    {
+      "title": "Enter Fei'Yin",
+      "note": "Cutscene on arrival.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Enter Fei'Yin",
+      "text": "Go to Fei'Yin to trigger a cutscene. The cutscene is the whole mission.",
+      "zone": 204
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Those Who Lurk in Shadows (II)",
+  "label": "Crystalline Prophecy 6",
+  "page": "Crystalline Mission 6",
+  "order": 8005,
+  "about": "Gather nine Seed Afterglows in Fei'Yin to gain entry to Qu'Bia Arena.",
+  "checked": false,
+  "mission": 5,
+  "current": {
+    "log": 65535,
+    "series": "acp"
+  },
+  "requires": [
+    "those-who-lurk-in-shadows-i"
+  ],
+  "finished": "You received the Mark of Seed. Next is Those Who Lurk in Shadows (III).",
+  "steps": [
+    {
+      "title": "Gather 9 Seed Afterglows in Fei'Yin",
+      "note": "Fei'Yin. Touch all 9 lights within 30 minutes and choose the Mark of Seed.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "zone": 204,
+      "head": "Gather 9 Seed Afterglows in Fei'Yin",
+      "text": "Fei'Yin has 9 Seed Afterglows of different colours. Touch every one of them. You have 30 Earth minutes to collect all 9; if time runs out, zone out and back in to start over. They move periodically within their areas, and the yellow one can appear in either the big room or the small round room at H/I-9. Once you have all 9, choose the Mark of Seed to move on to the next mission (choosing the Azure Key gives a reward instead, and you can only repeat this once per Earth day)."
+    }
+  ]
+}

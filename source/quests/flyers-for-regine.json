@@ -1,0 +1,33 @@
+{
+  "name": "Flyers for Regine",
+  "label": "San d'Oria quest",
+  "order": 10015,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 16
+  },
+  "completed": {
+    "log": 144,
+    "bit": 16
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Regine",
+      "note": "Regine, J-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Regine",
+      "text": "",
+      "zone": 232,
+      "spot": "regine"
+    }
+  ]
+}

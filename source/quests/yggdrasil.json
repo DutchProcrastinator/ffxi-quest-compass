@@ -1,0 +1,18 @@
+{
+  "name": "Yggdrasil",
+  "label": "Adoulin 2-7-3",
+  "page": "Seekers of Adoulin Mission 2-7-3",
+  "order": 1026,
+  "about": "Report back to the Pioneers' Coalition after learning about Yggdrasil.",
+  "checked": false,
+  "mission": 35,
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["the-leafkin-monarch"],
+  "finished": "Next is Return of the Exorcist.",
+  "steps": [
+    {"title": "Talk to Levil", "note": "Levil, E-8 (Western Adoulin). Cutscene; completes the mission.",
+     "done": [{"completed": true}], "cutscene": "256:129", "wait": {"day": "game", "after": "the-leafkin-monarch"},
+     "zone": 256, "spot": "levil",
+     "head": "Talk to Levil", "text": "Wait until the next game day after finishing The Leafkin Monarch. Then talk to Levil at the Pioneers' Coalition in Western Adoulin (E-8) for a cutscene, and accept to finish the mission. If nothing happens, you may need to spend more Imprimaturs or raise your Adoulin fame; 15 Imprimaturs spent and Adoulin fame 2 (about 9 quests) is enough."}
+  ]
+}

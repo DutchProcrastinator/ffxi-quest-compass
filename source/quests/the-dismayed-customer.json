@@ -1,0 +1,36 @@
+{
+  "name": "The Dismayed Customer",
+  "label": "San d'Oria quest",
+  "order": 10007,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 6
+  },
+  "completed": {
+    "log": 144,
+    "bit": 6
+  },
+  "requires": [
+    "a-taste-for-meat"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Gulemont",
+      "note": "Gulemont, G-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "232:607",
+      "head": "Go to Gulemont",
+      "text": "",
+      "zone": 232,
+      "spot": "gulemont"
+    }
+  ]
+}

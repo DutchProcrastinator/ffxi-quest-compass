@@ -1,0 +1,34 @@
+{
+  "name": "Get the Picture",
+  "label": "Aht Urhgan quest",
+  "order": 4028,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 4
+  },
+  "completed": {
+    "log": 192,
+    "bit": 4
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Balakaf",
+      "note": "Balakaf, I-5.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "50:546",
+      "head": "Go to Balakaf",
+      "text": "",
+      "zone": 50,
+      "spot": "balakaf"
+    }
+  ]
+}

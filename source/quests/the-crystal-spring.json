@@ -1,0 +1,35 @@
+{
+  "name": "The Crystal Spring",
+  "label": "San d'Oria 3-2",
+  "page": "San d'Oria Mission 3-2",
+  "order": 9007,
+  "about": "San d'Oria mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 11,
+  "current": {
+    "log": 65535,
+    "series": "sandoria"
+  },
+  "requires": [
+    "infiltrate-davoi"
+  ],
+  "finished": "Next is Appointment to Jeuno.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 11
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Collect Tarut Cards",
+  "label": "Jeuno quest",
+  "order": 13013,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 10
+  },
+  "completed": {
+    "log": 168,
+    "bit": 10
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Chululu",
+      "note": "Chululu, I-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "245:200",
+      "head": "Go to Chululu",
+      "text": "",
+      "zone": 245,
+      "spot": "chululu"
+    }
+  ]
+}

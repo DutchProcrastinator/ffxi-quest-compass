@@ -1,0 +1,33 @@
+{
+  "name": "Mithran Delicacies",
+  "label": "Other areas quest",
+  "order": 14054,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 97
+  },
+  "completed": {
+    "log": 176,
+    "bit": 97
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Anguenet",
+      "note": "Anguenet, J-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Anguenet",
+      "text": "",
+      "zone": 2,
+      "spot": "anguenet"
+    }
+  ]
+}

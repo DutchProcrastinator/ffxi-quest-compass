@@ -1,0 +1,33 @@
+{
+  "name": "The Doorman",
+  "label": "Bastok quest",
+  "order": 11054,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 54
+  },
+  "completed": {
+    "log": 152,
+    "bit": 54
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Phara",
+      "note": "Phara, J-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Phara",
+      "text": "",
+      "zone": 234,
+      "spot": "phara"
+    }
+  ]
+}

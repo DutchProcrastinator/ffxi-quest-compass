@@ -1,0 +1,63 @@
+{
+  "name": "No Mercy for the Wicked",
+  "label": "Adoulin quest",
+  "order": 2051,
+  "about": "Help Ingrid through troubling times at the Peacekeepers' Coalition.",
+  "checked": false,
+  "current": {
+    "log": 240,
+    "bit": 128
+  },
+  "completed": {
+    "log": 248,
+    "bit": 128
+  },
+  "requires": [],
+  "finished": "You received 4,000 experience points and 1,000 Bayld. Next: Mistress of Ceremonies.",
+  "steps": [
+    {
+      "title": "Talk to Rigobertine",
+      "note": "Eastern Adoulin, J-7. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Rigobertine",
+      "text": "You must first complete the final Seekers of Adoulin mission, The Light Within (mission 5-5-1). Use the Castle Adoulin gates Waypoint in Eastern Adoulin, then talk to Rigobertine outside the Order of Weatherspoon to start the quest.",
+      "zone": 257,
+      "spot": "rigobertine"
+    },
+    {
+      "title": "Approach Oscairn",
+      "note": "Eastern Adoulin, G-7. Cutscene outside the Peacekeepers' Coalition.",
+      "done": [],
+      "head": "Approach Oscairn",
+      "text": "Go to the Peacekeepers' Coalition in Eastern Adoulin and approach Oscairn at G-7 for a cutscene.",
+      "zone": 257,
+      "spot": "oscairn"
+    },
+    {
+      "title": "Examine the Ergon Locus ???",
+      "note": "Yorcia Weald, I-8. Cutscene in the grove of Numbing Blossoms.",
+      "done": [],
+      "head": "Examine the Ergon Locus ???",
+      "text": "Head to Yorcia Weald from Frontier Bivouac #1 (heading south) or Bivouac #2 (heading north). Approach the south part of I-8 from H-8, not from I-7, to reach the grove of Numbing Blossoms. Examine the Ergon Locus ??? there for a cutscene; do not confuse it with the regular Ergon Locus.",
+      "zone": 263,
+      "spot": "ergon-locus-qm"
+    },
+    {
+      "title": "Return to Oscairn",
+      "note": "Eastern Adoulin, G-7. Finishes the quest.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Return to Oscairn",
+      "text": "Return to Oscairn outside the Peacekeepers' Coalition in Eastern Adoulin to finish the quest and receive 4,000 experience points and 1,000 Bayld.",
+      "zone": 257,
+      "spot": "oscairn"
+    }
+  ]
+}

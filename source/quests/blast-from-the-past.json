@@ -1,0 +1,36 @@
+{
+  "name": "Blast from the Past",
+  "label": "Windurst quest",
+  "order": 12012,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 11
+  },
+  "completed": {
+    "log": 160,
+    "bit": 11
+  },
+  "requires": [
+    "star-struck"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Koru-Moru",
+      "note": "Koru-Moru, E-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "239:224",
+      "head": "Go to Koru-Moru",
+      "text": "",
+      "zone": 239,
+      "spot": "koru-moru"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Only the Best",
+  "label": "Other areas quest",
+  "order": 14014,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 18
+  },
+  "completed": {
+    "log": 176,
+    "bit": 18
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Melyon",
+      "note": "Melyon, I-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Melyon",
+      "text": "",
+      "zone": 248,
+      "spot": "melyon"
+    }
+  ]
+}

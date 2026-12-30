@@ -1,0 +1,91 @@
+{
+  "name": "The Communion",
+  "label": "Adoulin quest",
+  "order": 2086,
+  "about": "Check on Lhaiso Neftereh with Sylvie after anomalies in the earth make him ill.",
+  "checked": false,
+  "current": {
+    "log": 240,
+    "bit": 38
+  },
+  "completed": {
+    "log": 248,
+    "bit": 38
+  },
+  "requires": [
+    "the-bloodline-of-zacariah"
+  ],
+  "finished": "You received Geomancy Pants and the title Storied Geomancer. This unlocks Geomancer Relic Armor and Saved by the Bell.",
+  "steps": [
+    {
+      "title": "Talk to Sylvie",
+      "note": "Western Adoulin, I-5. Start the quest as a level 90+ Geomancer.",
+      "wait": {
+        "day": "game",
+        "after": "the-bloodline-of-zacariah"
+      },
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Sylvie",
+      "text": "You must be a level 90 or higher Geomancer on your main job to start this quest, and you must wait until the next game day after completing The Bloodline of Zacariah. Talk to Sylvie at Western Adoulin Waterfront (I-5), near Waypoint #9. After starting, you can finish the rest of the quest on any job.",
+      "zone": 256,
+      "spot": "sylvie"
+    },
+    {
+      "title": "Talk to Nhili Uvolep",
+      "note": "Eastern Adoulin, I-7. Get Lhaiso Neftereh's bell.",
+      "done": [
+        {
+          "key_item": 2375
+        }
+      ],
+      "head": "Talk to Nhili Uvolep",
+      "text": "Talk to Nhili Uvolep at Sverdhried Hillock (I-7), near Waypoint #7, for a cutscene and the key item Lhaiso Neftereh's bell. If you still have the Trial Wand or receive the quest Geomancerrific first, talk to her again. Unload the FastCS add-on and set your frame rate to 30 fps before talking to her, as otherwise this cutscene can freeze.",
+      "zone": 257,
+      "spot": "nhili-uvolep"
+    },
+    {
+      "title": "Examine the Overgrown Grave",
+      "note": "Cirdas Caverns, M-8. Watch the cutscene.",
+      "done": [],
+      "head": "Examine the Overgrown Grave",
+      "text": "Go to M-8/9 in Cirdas Caverns and examine the Overgrown Grave for a cutscene. The fastest way is warping to Cirdas Caverns - Augural Conveyor, or entering from Yorcia Weald Frontier Station. A Colonization Reive may block the path and must be cleared first.",
+      "zone": 270,
+      "spot": "overgrown-grave"
+    },
+    {
+      "title": "Defeat Ancestral Rage",
+      "note": "Cirdas Caverns, M-8. Examine the Overgrown Grave to spawn the NM.",
+      "done": [],
+      "head": "Spawn and defeat Ancestral Rage",
+      "text": "Examine the Overgrown Grave again to spawn Ancestral Rage. It has about 70,000 HP, is a Gravitation elemental with very high physical damage reduction, and Monk's Formless Strikes does not work on it. It casts Sleepga II, AOE Drain, AOE Aspir, Entomb (AOE earth damage, Slow, Petrify, and hate reset), and Tenebral Crush (AOE darkness damage and Defense Down), and can be slept with Repose and Lullaby. Helpers without Lhaiso Neftereh's bell can receive up to 10,000 Bayld once for assisting.",
+      "zone": 270,
+      "spot": "overgrown-grave"
+    },
+    {
+      "title": "Examine the Overgrown Grave again",
+      "note": "Cirdas Caverns, M-8. Cutscene after the battle.",
+      "done": [],
+      "head": "Examine the Overgrown Grave",
+      "text": "After defeating Ancestral Rage, examine the Overgrown Grave once more for a cutscene.",
+      "zone": 270,
+      "spot": "overgrown-grave"
+    },
+    {
+      "title": "Return to Sylvie",
+      "note": "Western Adoulin, I-5. Receive Geomancy Pants.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Talk to Sylvie",
+      "text": "Return to Sylvie in Western Adoulin (I-5) with a free inventory slot for the final cutscene. You lose Lhaiso Neftereh's bell and receive Geomancy Pants and the title Storied Geomancer.",
+      "zone": 256,
+      "spot": "sylvie"
+    }
+  ]
+}

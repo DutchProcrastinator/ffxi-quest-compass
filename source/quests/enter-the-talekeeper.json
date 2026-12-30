@@ -1,0 +1,37 @@
+{
+  "name": "Enter the Talekeeper",
+  "label": "Bastok 8-2",
+  "page": "Bastok Mission 8-2",
+  "order": 9117,
+  "about": "Bastok mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 21,
+  "current": {
+    "log": 65535,
+    "series": "bastok"
+  },
+  "requires": [
+    "the-chains-that-bind-us"
+  ],
+  "finished": "Next is The Salt of the Earth.",
+  "steps": [
+    {
+      "title": "Go to Drake Fang",
+      "note": "Drake Fang, H-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Drake Fang",
+      "text": "",
+      "zone": 172,
+      "spot": "drake-fang"
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 85
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "The Fanged One",
+  "label": "Windurst quest",
+  "order": 12033,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 31
+  },
+  "completed": {
+    "log": 160,
+    "bit": 31
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Perih Vashai",
+      "note": "Perih Vashai, K-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "241:357",
+      "head": "Go to Perih Vashai",
+      "text": "",
+      "zone": 241,
+      "spot": "perih-vashai"
+    }
+  ]
+}

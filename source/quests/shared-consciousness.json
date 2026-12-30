@@ -1,0 +1,19 @@
+{
+  "name": "Shared Consciousness",
+  "label": "Adoulin 3-3-4",
+  "page": "Seekers of Adoulin Mission 3-3-4",
+  "order": 1039,
+  "about": "Return to Nyline's boarding house in Eastern Adoulin.",
+  "checked": false,
+  "mission": 49,
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["the-disappearance-of-nyline"],
+  "finished": "You received 1,000 Experience Points, 1,000 Bayld, and the title Sunshine Cadet. Next is Clear Skies.",
+  "steps": [
+    {"title": "Check Door: Boarding House", "note": "Door: Boarding House, H-9. Cutscene; 1,000 XP, 1,000 Bayld, title.",
+     "done": [{"completed": true}],
+     "cutscene": "257:1513",
+     "zone": 257, "spot": "door-boarding-house",
+     "head": "Check the Door: Boarding House", "text": "Go to the Door: Boarding House at H-9 in Eastern Adoulin, near Waypoint #3. Check the door for a cutscene that finishes the mission. You get 1,000 Experience Points, 1,000 Bayld, and the title Sunshine Cadet."}
+  ]
+}

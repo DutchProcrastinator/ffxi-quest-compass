@@ -1,0 +1,34 @@
+{
+  "name": "A Sea Dog's Summons",
+  "label": "Abyssea quest",
+  "order": 5020,
+  "about": "Gilgamesh asks to meet you at the Hall of the Gods.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 180
+  },
+  "completed": {
+    "log": 232,
+    "bit": 180
+  },
+  "requires": [
+    "champions-of-abyssea"
+  ],
+  "finished": "Next is Death and Rebirth.",
+  "steps": [
+    {
+      "title": "Enter the Hall of the Gods",
+      "note": "Ro'Maeve, H-5. Enter between 18:00 and 5:00 for a cutscene.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Enter the Hall of the Gods",
+      "text": "This quest starts when you finish Champions of Abyssea by talking to Joachim in Port Jeuno (H-8) after completing seven of the nine Abyssea zone quests. Enter the Hall of the Gods from Ro'Maeve (H-5) between 18:00 and 5:00 Vana'diel time for a cutscene. This completes the quest and starts Death and Rebirth.",
+      "zone": 122,
+      "spot": "hall-of-the-gods"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "name": "Death and Rebirth",
+  "label": "Abyssea quest",
+  "order": 5021,
+  "about": "Report back to Joachim after clearing the nine Abyssea zone quests and return to the Hall of the Gods.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 181
+  },
+  "completed": {
+    "log": 232,
+    "bit": 181
+  },
+  "requires": [
+    "a-sea-dogs-summons",
+    "the-forbidden-frontier",
+    "to-paste-a-peiste",
+    "a-goldstruck-gigas",
+    "megadrile-menace",
+    "scars-of-abyssea",
+    "a-fluttery-fiend",
+    "a-delectable-demon",
+    "the-beast-of-bastore",
+    "heroes-of-abyssea",
+    "a-beaked-blusterer",
+    "a-man-eating-mite",
+    "an-ulcerous-uragnite"
+  ],
+  "finished": "Quest complete. This flags Emissaries of God.",
+  "steps": [
+    {
+      "title": "Talk to Joachim",
+      "note": "Port Jeuno, H-8. Cutscene.",
+      "done": [
+        {
+          "event": "246:343"
+        }
+      ],
+      "head": "Talk to Joachim",
+      "text": "This quest starts automatically after A Sea Dog's Summons. All nine zone quests of Abyssea must be done. With that, visit Joachim at H-8 in Port Jeuno and watch the scene. You receive the Ivory abyssite of prosperity after eight of them and the Ivory abyssite of destiny after all nine; talk to him again if needed until he sends you back to the Hall of the Gods.",
+      "zone": 246,
+      "spot": "joachim"
+    },
+    {
+      "title": "Enter the Hall of the Gods",
+      "note": "Hall of the Gods, 18:00-5:00. Cutscene.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "251:7",
+      "head": "Enter the Hall of the Gods",
+      "text": "Go into the Hall of the Gods at night (18:00 to 5:00 Vana'diel time) and watch the cutscene. This completes the quest and flags Emissaries of God.",
+      "zone": 251
+    }
+  ]
+}

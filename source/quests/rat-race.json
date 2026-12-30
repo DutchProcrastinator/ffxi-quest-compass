@@ -1,0 +1,34 @@
+{
+  "name": "Rat Race",
+  "label": "Aht Urhgan quest",
+  "order": 4052,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 66
+  },
+  "completed": {
+    "log": 192,
+    "bit": 66
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Kakkaroon",
+      "note": "Kakkaroon, H-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "53:312",
+      "head": "Go to Kakkaroon",
+      "text": "",
+      "zone": 53,
+      "spot": "kakkaroon"
+    }
+  ]
+}

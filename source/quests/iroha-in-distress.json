@@ -1,0 +1,17 @@
+{
+  "name": "Iroha in Distress",
+  "label": "Rhapsodies 3-32",
+  "page": "Rhapsodies of Vanadiel Mission 3-32",
+  "order": 162,
+  "about": "Return to Reisenjima Sanctorium.",
+  "checked": false,
+  "mission": 220,
+  "current": {"log": 65535},
+  "requires": ["guardians"],
+  "finished": "You can now view all Rise of the Zilart mission cutscenes. Next is Absolute Trust.",
+  "steps": [
+    {"title": "Enter Reisenjima Sanctorium", "note": "Cutscene on arrival.",
+     "done": [{"completed": true}],
+     "head": "Enter Reisenjima Sanctorium", "text": "Return to Reisenjima Sanctorium for a cutscene that finishes the mission. You can reach it quickly using The Garden of Ru'Hmet home point and the Dimensional Portal in Empyreal Paradox. Afterward, you gain the ability to view all Rise of the Zilart mission cutscenes."}
+  ]
+}

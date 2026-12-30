@@ -1,0 +1,34 @@
+{
+  "name": "A Clock Most Delicate",
+  "label": "Jeuno quest",
+  "order": 13002,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 2
+  },
+  "completed": {
+    "log": 168,
+    "bit": 2
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Collet",
+      "note": "Collet, G-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "244:202",
+      "head": "Go to Collet",
+      "text": "",
+      "zone": 244,
+      "spot": "collet"
+    }
+  ]
+}

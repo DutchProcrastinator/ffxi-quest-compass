@@ -1,0 +1,35 @@
+{
+  "name": "The Gobbiebag Part X",
+  "label": "Jeuno quest",
+  "order": 13120,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 124
+  },
+  "completed": {
+    "log": 168,
+    "bit": 124
+  },
+  "requires": [
+    "the-gobbiebag-part-ix"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Bluffnix",
+      "note": "Bluffnix, H-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Bluffnix",
+      "text": "",
+      "zone": 245,
+      "spot": "bluffnix"
+    }
+  ]
+}

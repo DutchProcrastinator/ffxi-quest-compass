@@ -1,0 +1,34 @@
+{
+  "name": "Uninvited Guests",
+  "label": "Other areas quest",
+  "order": 14048,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 81
+  },
+  "completed": {
+    "log": 176,
+    "bit": 81
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Justinius",
+      "note": "Justinius, J-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "26:570",
+      "head": "Go to Justinius",
+      "text": "",
+      "zone": 26,
+      "spot": "justinius"
+    }
+  ]
+}

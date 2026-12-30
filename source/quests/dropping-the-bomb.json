@@ -1,0 +1,54 @@
+{
+  "name": "Dropping The Bomb",
+  "label": "Abyssea quest",
+  "order": 5097,
+  "about": "Retrieve a lost gunpowder casket for Veit in Abyssea - Misareaux.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 55
+  },
+  "completed": {
+    "log": 232,
+    "bit": 55
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Talk to Veit",
+      "note": "Abyssea - Misareaux, H-4, northeast of Conflux #5.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 216,
+      "spot": "veit",
+      "head": "Talk to Veit",
+      "text": "You need Fame level 3 in Abyssea - Misareaux before Veit will offer this quest. Find him at H-4, northeast of Veridical Conflux #5. Talk to him to start the quest; he asks you to recover a Powder Casket."
+    },
+    {
+      "title": "Get a Powder Casket",
+      "note": "Abyssea - Misareaux, H-4. Fish up Brine Crab in the nearby stream.",
+      "done": [],
+      "zone": 216,
+      "spot": "veit",
+      "head": "Fish up Brine Crab for a Powder Casket",
+      "text": "Fish in the stream near Veit at H-4 to pull up a Brine Crab. Almost any rod and bait combination works, and the crab gives the 'ferociously bites' message. Defeat it for a Powder Casket; the drop is uncommon, so Treasure Hunter helps."
+    },
+    {
+      "title": "Trade the Powder Casket to Veit",
+      "note": "Abyssea - Misareaux, H-4. Reward: 1,200 Cruor and Versa Breeches.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "zone": 216,
+      "spot": "veit",
+      "head": "Trade the Powder Casket to Veit",
+      "text": "Trade the Powder Casket to Veit at H-4 with a free inventory slot. There is a chance he rejects it due to moisture inside, in which case you must fish up another one. When he accepts a dry casket, you receive 1,200 Cruor and Versa Breeches with random augments. Change zones if you want to repeat the quest."
+    }
+  ]
+}

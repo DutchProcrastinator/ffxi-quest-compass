@@ -1,0 +1,17 @@
+{
+  "name": "The Orb's Radiance",
+  "label": "Rhapsodies 3-34",
+  "page": "Rhapsodies of Vanadiel Mission 3-34",
+  "order": 164,
+  "about": "Stop the Cloud of Darkness at the Reisen Crystal.",
+  "checked": false,
+  "mission": 224,
+  "current": {"log": 65535},
+  "requires": ["absolute-trust"],
+  "finished": "You receive the Phoenix's blessing and Scintillating Rhapsody key items, Cipher: Iroha II, and the title Seer of Songs. Next is A Rhapsody for the Ages.",
+  "steps": [
+    {"title": "Fight the Cloud of Darkness at the Reisen Crystal", "note": "Reisenjima Sanctorium. Battlefield; gives Phoenix's blessing, Scintillating Rhapsody, and Cipher: Iroha II.",
+     "done": [{"completed": true}],
+     "head": "Examine the Reisen Crystal", "text": "Examine the Reisen Crystal in Reisenjima Sanctorium to enter the battlefield against the Cloud of Darkness. Keep a free inventory slot for Cipher: Iroha II (if your inventory is full, you can claim it later from the Mystic Retriever in Reisenjima Sanctorium). Iroha fights beside you, casts Protect V, Shell V, and Embrava, and casts Arise on herself and on mission players within range; if you accept Arise, move away before resummoning Trusts. Reposition if using a Trust tank so conal moves do not hit your other Trusts, and when the gem on its head glows red after Primordial Surge, watch Iroha to see whether physical or magical damage is being absorbed so you do not power up Waning Vigor or Expunge. If you lose, get another Breath of the avatars from the Stone Circle at G-6 in La Theine Plateau."}
+  ]
+}

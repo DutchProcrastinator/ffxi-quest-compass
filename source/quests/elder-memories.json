@@ -1,0 +1,34 @@
+{
+  "name": "Elder Memories",
+  "label": "Other areas quest",
+  "order": 14020,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 24
+  },
+  "completed": {
+    "log": 176,
+    "bit": 24
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Isacio",
+      "note": "Isacio, G-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "248:117",
+      "head": "Go to Isacio",
+      "text": "",
+      "zone": 248,
+      "spot": "isacio"
+    }
+  ]
+}

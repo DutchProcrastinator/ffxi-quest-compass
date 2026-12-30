@@ -1,0 +1,33 @@
+{
+  "name": "Acting in Good Faith",
+  "label": "Windurst quest",
+  "order": 12057,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 64
+  },
+  "completed": {
+    "log": 160,
+    "bit": 64
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Gantineux",
+      "note": "Gantineux, E-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Gantineux",
+      "text": "",
+      "zone": 238,
+      "spot": "gantineux"
+    }
+  ]
+}

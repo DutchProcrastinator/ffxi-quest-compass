@@ -1,0 +1,36 @@
+{
+  "name": "In a Stew",
+  "label": "Windurst quest",
+  "order": 12045,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 45
+  },
+  "completed": {
+    "log": 160,
+    "bit": 45
+  },
+  "requires": [
+    "chocobilious"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Kuoh Rhel",
+      "note": "Kuoh Rhel, K-12.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "241:239",
+      "head": "Go to Kuoh Rhel",
+      "text": "",
+      "zone": 241,
+      "spot": "kuoh-rhel"
+    }
+  ]
+}

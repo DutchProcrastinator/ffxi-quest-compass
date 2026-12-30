@@ -1,0 +1,35 @@
+{
+  "name": "The Wayward Automaton",
+  "label": "Aht Urhgan quest",
+  "order": 4039,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 27
+  },
+  "completed": {
+    "log": 192,
+    "bit": 27
+  },
+  "requires": [
+    "no-strings-attached"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Iruki-Waraki",
+      "note": "Iruki-Waraki, K-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Iruki-Waraki",
+      "text": "",
+      "zone": 50,
+      "spot": "iruki-waraki"
+    }
+  ]
+}

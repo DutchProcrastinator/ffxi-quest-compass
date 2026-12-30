@@ -1,0 +1,34 @@
+{
+  "name": "Making Amends",
+  "label": "Windurst quest",
+  "order": 12003,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 3
+  },
+  "completed": {
+    "log": 160,
+    "bit": 3
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Hakkuru-Rinkuru",
+      "note": "Hakkuru-Rinkuru, E-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "240:277",
+      "head": "Go to Hakkuru-Rinkuru",
+      "text": "",
+      "zone": 240,
+      "spot": "hakkuru-rinkuru"
+    }
+  ]
+}

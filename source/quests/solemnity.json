@@ -1,0 +1,17 @@
+{
+  "name": "Solemnity",
+  "label": "Rhapsodies 3-10",
+  "page": "Rhapsodies of Vanadiel Mission 3-10",
+  "order": 140,
+  "about": "Visit Celennia Memorial Library for the next part of the story.",
+  "checked": false,
+  "mission": 162,
+  "current": {"log": 65535},
+  "requires": ["august-artifacts"],
+  "finished": "Next is Eyes on You.",
+  "steps": [
+    {"title": "Enter Celennia Memorial Library", "note": "Eastern Adoulin, F-10. Cutscene on entering.",
+     "done": [{"completed": true}],
+     "head": "Enter Celennia Memorial Library", "text": "Go to Eastern Adoulin and enter Celennia Memorial Library at F-10 for a cutscene. This completes the mission."}
+  ]
+}

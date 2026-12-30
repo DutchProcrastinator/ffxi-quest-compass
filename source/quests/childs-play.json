@@ -1,0 +1,34 @@
+{
+  "name": "Child's Play",
+  "label": "Jeuno quest",
+  "order": 13024,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 23
+  },
+  "completed": {
+    "log": 168,
+    "bit": 23
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Karl",
+      "note": "Karl, H-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "246:1",
+      "head": "Go to Karl",
+      "text": "",
+      "zone": 246,
+      "spot": "karl"
+    }
+  ]
+}

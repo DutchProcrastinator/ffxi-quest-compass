@@ -1,0 +1,22 @@
+{
+  "name": "The Geomagnetron",
+  "label": "Adoulin 1-2",
+  "page": "Seekers of Adoulin Mission 1-2",
+  "order": 1001,
+  "about": "Attune the Geomagnetron to a Geomagnetic Fount to earn an Adoulinian charter permit.",
+  "checked": false,
+  "mission": 1,
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["rumors-from-the-west"],
+  "finished": "You received the Adoulinian charter permit, granting access to Adoulin. Next is Onward to Adoulin.",
+  "steps": [
+    {"title": "Attune the Geomagnetron", "note": "Geomagnetic Fount, Korroloka Tunnel (G-9), Map 4.",
+     "done": [],
+     "zone": 173, "spot": "geomagnetic-fount",
+     "head": "Touch a Geomagnetic Fount", "text": "You should already have the Geomagnetron from Darcia. Travel to any of the listed dungeons and touch its Geomagnetic Fount. From Bastok, enter Zeruhn Mines from Bastok Mines (D-7), talk to Lasthenes to pass the gate, and enter Korroloka Tunnel. Take the left at (K-8), right over the bridge at (G-9), and left at (D-8) across the bridge at (C-9), then use Sneak and Invisible (or Silent Oil and Prism Powder) past the aggressive monsters to the fount in the water at (G-9) on Map 4; Jammer Leeches aggro even at level 99 without Sneak. You can instead pay Darcia 1,000,000 gil to skip this, or skip it via Rhapsodies of Vana'diel mission The River Runs Red."},
+    {"title": "Return to Darcia", "note": "Darcia, Lower Jeuno (H-7).",
+     "done": [{"completed": true}],
+     "zone": 245, "spot": "darcia",
+     "head": "Talk to Darcia", "text": "Bring the attuned Geomagnetron back to Darcia in Lower Jeuno at (H-7). She will give you the Adoulinian charter permit, which opens the way to Adoulin."}
+  ]
+}

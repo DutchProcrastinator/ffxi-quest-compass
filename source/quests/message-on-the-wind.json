@@ -1,0 +1,33 @@
+{
+  "name": "Message on the Wind",
+  "label": "Crystal War quest",
+  "order": 7001,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 1
+  },
+  "completed": {
+    "log": 200,
+    "bit": 1
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Romualdo",
+      "note": "Romualdo, K-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Romualdo",
+      "text": "",
+      "zone": 237,
+      "spot": "romualdo"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Blue Ribbon Blues",
+  "label": "Windurst quest",
+  "order": 12021,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 17
+  },
+  "completed": {
+    "log": 160,
+    "bit": 17
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Kerutoto",
+      "note": "Kerutoto, J-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "238:362",
+      "head": "Go to Kerutoto",
+      "text": "",
+      "zone": 238,
+      "spot": "kerutoto"
+    }
+  ]
+}

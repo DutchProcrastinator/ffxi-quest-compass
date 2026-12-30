@@ -1,0 +1,81 @@
+{
+  "name": "An Errand! The Professor's Price",
+  "label": "Moogle Kupo d'Etat 6",
+  "page": "Kupo Mission 6",
+  "order": 8105,
+  "about": "Gather Cardian orbs in Outer Horutoto Ruins and pay Shantotto for her help.",
+  "checked": false,
+  "mission": 5,
+  "current": {
+    "log": 65535,
+    "series": "amk"
+  },
+  "requires": [
+    "curses-a-horrifically-harrowing-hex"
+  ],
+  "finished": "You received 500 experience points, a Ripe starfruit, and a Peach coral key (usable on the red treasure coffer at Lower Jeuno J-8). Next is Shock! Arrant Abuse of Authority.",
+  "steps": [
+    {
+      "title": "Get Orb key items in Outer Horutoto Ruins",
+      "note": "Enter from West Sarutabaruta (F-11) and defeat Cardians for Orbs.",
+      "done": [
+        {
+          "key_item": 1139
+        },
+        {
+          "key_item": 1140
+        },
+        {
+          "key_item": 1141
+        },
+        {
+          "key_item": 1142
+        }
+      ],
+      "zone": 194,
+      "head": "Defeat Cardians for Orb key items",
+      "text": "Enter Outer Horutoto Ruins from West Sarutabaruta at F-11 and defeat Cardians until you have at least one Orb key item: Orb of Swords, Orb of Cups, Orb of Batons, or Orb of Coins. You only need one to start the battle, but more orbs weaken the fight. Each orb removes a damage immunity: Swords removes slashing, Batons removes blunt, Cups removes piercing, and Coins removes magic. Bringing 1 or 2 orbs spawns 15 Custom Cardians, 3 orbs spawns 10, and all 4 orbs spawns 5."
+    },
+    {
+      "title": "Defeat the Custom Cardians",
+      "note": "Outer Horutoto Ruins, H-6 (enter from East Sarutabaruta H-3).",
+      "done": [
+        {
+          "key_item": 1143
+        }
+      ],
+      "zone": 194,
+      "spot": "qm1",
+      "head": "Examine the ??? at H-6 and win the battle",
+      "text": "Enter Outer Horutoto Ruins from East Sarutabaruta at H-3 and examine the ??? on the platform at H-6 to begin the battle. Trust Magic cannot be used here, and up to 15 Custom Cardians will attack. They are susceptible to sleep and detect by sound and magic. Starting the fight consumes all orbs held by you and your party, and only the starter's orbs count. If you win, you get a Peach coral key, a Ripe starfruit and 500 experience points."
+    },
+    {
+      "title": "Pay Shantotto 5,000 gil",
+      "note": "Windurst Walls, K-7. Give her 5,000 gil and the Ripe starfruit.",
+      "done": [
+        {
+          "event": "239:507",
+          "not_key_item": 1143
+        }
+      ],
+      "zone": 239,
+      "spot": "shantotto",
+      "head": "Talk to Shantotto and pay 5,000 gil",
+      "text": "Return to Shantotto in Windurst Walls at K-7 with 5,000 gil and the Ripe starfruit. Choose to pay her 5,000 gil to hand over the starfruit and advance the mission. If you refuse to pay, you will need to zone before talking to her again."
+    },
+    {
+      "title": "Examine the Inconspicuous Door",
+      "note": "Upper Jeuno, H-8 (across from Durable Shields). Cutscene completes the mission.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "244:10182",
+      "zone": 244,
+      "spot": "inconspicuous-door",
+      "head": "Examine the Inconspicuous Door in Upper Jeuno",
+      "text": "Go to Upper Jeuno and examine the Inconspicuous Door at H-8, across from Durable Shields, for a cutscene. This completes the mission and starts Shock! Arrant Abuse of Authority."
+    }
+  ]
+}

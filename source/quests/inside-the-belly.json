@@ -1,0 +1,36 @@
+{
+  "name": "Inside the Belly",
+  "label": "Other areas quest",
+  "order": 14022,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 26
+  },
+  "completed": {
+    "log": 176,
+    "bit": 26
+  },
+  "requires": [
+    "the-real-gift"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Zaldon",
+      "note": "Zaldon, H-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "248:161",
+      "head": "Go to Zaldon",
+      "text": "",
+      "zone": 248,
+      "spot": "zaldon"
+    }
+  ]
+}

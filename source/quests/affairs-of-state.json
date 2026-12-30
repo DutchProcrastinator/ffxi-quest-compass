@@ -1,0 +1,23 @@
+{
+  "name": "Affairs of State",
+  "label": "Mission 12",
+  "order": 19,
+  "about": "Wings of the Goddess mission.",
+  "checked": false,
+  "mission": 11,
+  "current": {"log": 128},
+  "completed": {"log": 216, "bit": 75},
+  "requires": ["a-spoonful-of-sugar"],
+  "finished": "You receive Count Borel's letter. Next is Borne by the Wind.",
+  "steps": [
+    {"title": "Talk to Radford", "note": "Bastok Markets [S], H-6. Cutscene.",
+     "done": [{"event": "87:175"}, {"event": "87:176"}],
+     "zone": 87, "spot": "radford",
+     "head": "Talk to Radford in Bastok Markets [S]", "text": "Go to Bastok Markets [S] and talk to Radford near the Metalworks at H-6 for a cutscene. The Survival Guide warp is the closest way there. You can visit Bastok Markets [S] and Windurst Waters [S] in either order."},
+    {"title": "Talk to Velda-Galda", "note": "Windurst Waters [S], K-9. Gives Count Borel's letter.",
+     "done": [{"completed": true}],
+     "cutscene": "94:179",
+     "zone": 94, "spot": "velda-galda",
+     "head": "Talk to Velda-Galda in Windurst Waters [S]", "text": "Go to Windurst Waters [S] (North) and talk to Velda-Galda at K-9, near the exit to Windurst Walls, for a cutscene. The Home Point is the closest warp. After you have spoken to both officials, you receive Count Borel's letter."}
+  ]
+}

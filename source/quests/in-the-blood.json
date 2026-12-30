@@ -1,0 +1,32 @@
+{
+  "name": "In the Blood",
+  "label": "Aht Urhgan 32",
+  "page": "Aht Urhgan Mission 32",
+  "order": 3031,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 31,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "shades-of-vengeance"
+  ],
+  "finished": "Next is Sentinels' Honor.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "137:39",
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

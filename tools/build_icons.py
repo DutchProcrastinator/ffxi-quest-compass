@@ -4,7 +4,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGE = ROOT.parent / "quest-compass" / "ui" / "index.html"
+PAGE = ROOT / "source" / "ui" / "index.html"
 OUT = ROOT / "questcompanion" / "icons"
 SIZE = 24
 

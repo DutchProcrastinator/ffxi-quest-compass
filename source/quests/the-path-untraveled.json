@@ -1,0 +1,18 @@
+{
+  "name": "The Path Untraveled",
+  "label": "Rhapsodies 1-7",
+  "page": "Rhapsodies of Vanadiel Mission 1-7",
+  "order": 78,
+  "about": "Rhapsodies of Vana'diel mission. Look for Lion near one of the three Crags.",
+  "checked": false,
+  "mission": 12,
+  "current": {"log": 65535},
+  "requires": ["flames-of-prayer"],
+  "finished": "Next is At the Heavens' Door. If you finished your Rank 2-3 mission earlier, you can now get Cipher: Halver from Halver in Chateau d'Oraguille (I-9) and Cipher: Semih from Kupipi in Heavens Tower.",
+  "steps": [
+    {"title": "Examine a Shattered Telepoint", "note": "Konschtat Highlands (I-7), La Theine Plateau (J-8) or Tahrongi Canyon (I-6). Cutscene.",
+     "done": [{"completed": true}],
+     "places": [[108, "shattered-telepoint"], [102, "shattered-telepoint"], [117, "shattered-telepoint"]],
+     "head": "Examine a Shattered Telepoint", "text": "You need Nation Rank 3 first, by finishing The Emissary for Bastok (other nations have their own Rank 2-3 mission). Go to the Crag of Dem in Konschtat Highlands (I-7), the Crag of Holla in La Theine Plateau (J-8) or the Crag of Mea in Tahrongi Canyon (I-6). Look around the crag for the Shattered Telepoint, not the whole Telepoint, and examine it. Choose the Qufim Island option during the cutscene to finish the mission."}
+  ]
+}

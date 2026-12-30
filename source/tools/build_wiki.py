@@ -1,0 +1,713 @@
+#!/usr/bin/env python3
+"""Make bg-wiki/<quest>.json: BG Wiki's words for each step, from the local copy of BG Wiki (see AGENTS.md).
+
+    tools/build_wiki.py                       write the files from the local copy
+    tools/build_wiki.py --lines [QUEST ...]   print the numbered lines of the pages, to fill in LOCAL
+    tools/build_wiki.py --chronicle FOLDER    the quests in PICK, from the Windower add-on Chronicle (also with --lines)
+
+A quest with one step gets its whole page, unless LOCAL picks lines. One with more steps needs its lines in LOCAL.
+
+BG Wiki refuses automated reading. Chronicle (https://github.com/jintawk/ffxi-chronicle) carries its walkthroughs
+with every visible word kept. Only the markup is taken out here. The words stay under BG Wiki's licence, see bg-wiki/README.md.
+"""
+import argparse
+import html
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from search_wiki import FOLDER, pages   # noqa: E402
+
+# From Chronicle. quest: (number of lines on the page, [the lines for each step, as "3-5 8"])
+PICK = {
+    "cavernous-maws": (11, ["1-10"]),
+    "the-fighting-fourth": (9, ["1-3", "4", "5", "6", "7"]),
+    "better-part-of-valor": (13, ["1-2", "3", "4-6", "7-8 10-11", "9", "12"]),
+    "fires-of-discontent": (15, ["1-2", "3-4", "5", "6", "7-8", "9", "10", "11 13-14"]),
+    "back-to-the-beginning": (56, ["53-55"]),       # the rest is about the quests before it
+    "cait-sith": (6, ["1-5"]),
+    "light-in-the-darkness": (19, ["1-3", "4", "5-6", "5-6", "7-9", "10-12", "13-18"]),
+    "burden-of-suspicion": (13, ["1-2", "3", "4-8", "9-12"]),
+    "the-queen-of-the-dance": (6, ["1-3", "4", "5"]),
+    "while-the-cat-is-away": (4, ["1-3"]),
+    "a-timeswept-butterfly": (16, ["1-2 4-15"]),
+    "purple-the-new-black": (16, ["1 7-12", "2-5 14-15"]),
+    "storm-on-the-horizon": (10, ["", "1-2", "3", "4-5", "6-9"]),
+    "fire-in-the-hole": (20, ["1", "2-3", "4-14", "15", "16", "17 19"]),
+    "in-the-name-of-the-father": (7, ["1-6"]),
+    "dancers-in-distress": (15, ["2", "3-4", "5-12 14"]),
+    "daughter-of-a-knight": (22, ["2-4", "5", "6-7", "8-11", "12-14", "15-16", "17-18", "19-21"]),
+}
+# From the local copy, in the same way.
+LOCAL = {
+    "raebrimms-rebirth": (23, ["0", "1-2", "3-9", "10-17", "18"]),
+    "calm-before-the-storm": (27, ["0-6", "7-17", "18-23", "24-25", "26"]),
+    "the-warriors-path": (9, ["0", "1-7", "8"]),
+    "garden-of-antiquity": (13, ["0-2", "3-6", "7", "8", "9-12"]),
+    "a-fate-decided": (31, ["0-16", "17-27", "28-30"]),
+    "when-angels-fall": (52, ["0", "1-12", "13-31", "32-35", "36-47", "48-50", "51"]),
+    "dawn": (71, ["0-2", "3", "4-21", "22-70"]),
+    "for-whom-the-verse-is-sung": (5, ["0", "1-3", "4"]),
+    "a-place-to-return": (7, ["0-1", "2-5", "6"]),
+    "more-questions-than-answers": (23, ["0", "1-2", "3-22"]),
+    "one-to-be-feared": (18, ["0", "1-2", "3-4", "5-17"]),
+    "chains-and-bonds": (7, ["0", "1-2", "3-4", "5", "6", ""]),
+    "flames-in-the-darkness": (9, ["0-2", "3", "4-5", "6-8"]),
+    "fire-in-the-eyes-of-men": (12, ["0-6", "7", "8-11"]),
+    "sheltering-doubt": (19, ["0", "1-2", "3-18"]),
+    "the-savage": (30, ["0-8", "9-17", "18-21 23", "22 24-29"]),
+    "the-secrets-of-worship": (46, ["0-2", "3-4", "5-28", "29-37", "38-45"]),
+    "slanderous-utterings": (3, ["0", "1-2"]),
+    "the-enduring-tumult-of-war": (20, ["0-9", "10", "11", "12-14", "15-19"]),
+    "desires-of-emptiness": (33, ["0-8", "9-12", "13-16", "17-18", "19-21 24", "22 25-32", "23"]),
+    "three-paths": (9, ["0-2", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "3-8"]),
+    "ancient-vows": (21, ["0-1", "2", "3-10", "11-20"]),
+    "the-call-of-the-wyrmking": (6, ["0", "1-4", "5"]),
+    "a-vessel-without-a-captain": (9, ["0", "1-8"]),
+    "the-road-forks": (72, ["0-6", "7-8", "9-10", "11-14", "15-16", "17-19", "20", "21-22", "23", "24-25", "26", "27-44", "45-53", "54", "55", "56", "57-58", "59-71"]),
+    "tending-aged-wounds": (5, ["0", "1-4"]),
+    "darkness-named": (44, ["0-3", "4", "5-16", "17-29", "30-31", "32-33 35", "34 36-43"]),
+    "the-rites-of-life": (8, ["0 4-7", "1", "2-3"]),
+    "below-the-arks": (11, ["0 3-4", "1-2 5-10"]),
+    "the-mothercrystals": (43, ["0-23", "", "", "24-42"]),
+    "an-invitation-west": (6, ["0", "1-5"]),
+    "the-lost-city": (15, ["0-4", "5-14"]),
+    "distant-beliefs": (36, ["0-12", "13-28", "29-35"]),
+    "an-eternal-melody": (7, ["0-2", "3-4", "5-6"]),
+    "the-gate-of-the-gods": (4, ["0-3"]),
+    "ark-angels": (25, ["0-7", "8-24"]),
+    "the-sealed-shrine": (3, ["0", "1-2"]),
+    "the-celestial-nexus": (42, ["0-4", "5-41"]),
+    "awakening": (4, ["0", "1-3"]),
+    "the-new-frontier": (11, ["0-10"]),
+    "welcome-tnorg": (1, ["0"]),
+    "kazhams-chieftainness": (2, ["0-1"]),
+    "the-temple-of-uggalepih": (45, ["0-3 15-17", "4-14 18-26", "27-38", "39-44"]),
+    "headstone-pilgrimage": (88, ["0-17", "18-29", "30-33", "34-56", "57-68", "69-77", "78-87", "87"]),
+    "through-the-quicksand-caves": (15, ["0-9", "10-14"]),
+    "the-chamber-of-oracles": (1, ["0"]),
+    "return-to-delkfutts-tower": (19, ["0-1", "2-13", "14-18"]),
+    "romaeve": (6, ["0-5"]),
+    "the-temple-of-desolation": (6, ["0-3", "4-5"]),
+    "the-hall-of-the-gods": (3, ["0-2"]),
+    "the-mithra-and-the-crystal": (15, ["0-2", "3-10", "11", "12-14"]),
+    "a-hawk-in-repose": (5, ["0", "1-3", "4"]),
+    "a-nation-on-the-brink": (20, ["0-1", "3-12 14-19"]),
+    "a-token-of-troth": (2, ["0", "1"]),
+    "affairs-of-state": (4, ["0-1", "0 2-3"]),
+    "another-world": (5, ["0", "1-4"]),
+    "beneath-the-mask": (14, ["0-1", "2-3", "4", "5-6", "7", "7", "7-8", "9", "10", "11-13"]),
+    "betrayal-at-beaucedine": (5, ["0", "1-4"]),
+    "bonds-of-mythril": (18, ["0", "1", "2-6", "7", "8-14", "15-17"]),
+    "darkness-descends": (9, ["0-1", "2-8"]),
+    "dungeons-and-dancers": (24, ["0-1", "2-23"]),
+    "escha-ruaun": (2, ["0", "1"]),
+    "fork-in-the-road": (20, ["0-3", "4-5", "6-7", "8-9", "10-11", "12-13", "14-19"]),
+    "her-memories-azure-footfalls": (6, ["0", "1", "2", "3", "4", "5"]),
+    "her-memories-homecoming-queen": (6, ["0-5", "", "", "", "", "", "", "", ""]),
+    "her-memories-of-malign-maladies": (13, ["0", "1", "2", "8", "3-8", "9-11", "12"]),
+    "her-memories-operation-cupid": (12, ["0-1", "2-4", "5-8", "9", "10-11"]),
+    "honor-under-fire": (16, ["0", "1-3", "4", "5", "6", "7-12", "13-15"]),
+    "into-the-beasts-maw": (7, ["0-2", "3", "4-6"]),
+    "maiden-of-the-dusk": (26, ["0-1", "2", "2-25"]),
+    "prelude-to-a-storm": (9, ["0", "1-8"]),
+    "pretender-to-the-throne": (6, ["0-3", "4-5"]),
+    "quelling-the-storm": (22, ["0-2", "3", "4-5", "4 6", "4 7", "8", "9-10", "11-13", "11 14", "11 15-16", "11", "17", "18-20", "21"]),
+    "set-free": (14, ["0-5 7-9", "1 6-7 10-13"]),
+    "somber-dreams": (21, ["0-5 8-18", "6-7 19-20"]),
+    "storms-crescendo": (16, ["0", "1-12", "13"]),
+    "the-battle-of-xarcabard": (2, ["0", "1"]),
+    "the-cursed-temple": (14, ["0-5", "6-13"]),
+    "the-truth-lies-hid": (17, ["0 2", "3", "1", "4-14", "15", "16"]),
+    "time-slips-away": (4, ["1", "0 2-3"]),
+    "traitor-in-the-midst": (20, ["0-5", "6-10", "6-8 11-12", "6-8 13-14", "15-18", "19"]),
+    "what-price-loyalty": (15, ["0", "1-2", "3", "4", "5", "5-12", "13-14"]),
+    "when-wills-collide": (14, ["0-1", "1-9"]),
+    "a-curse-from-the-past": (8, ["0", "1-2", "3", "4", "5-7"]),
+    "a-grave-mistake": (8, ["0-3", "2 4", "2 5-6", "7"]),
+    "a-new-force-arises": (13, ["0-3 8", "4-5", "6 8", "7-10", "11"]),
+    "behind-the-sluices": (39, ["0-2", "3", "4-5", "6-38"]),
+    "darkness-beckons": (12, ["1-6", "0 7-11"]),
+    "for-whom-do-we-toil": (10, ["0-1", "2-9"]),
+    "in-the-presence-of-royalty": (14, ["0-7 12-13", "8-11"]),
+    "the-celennia-memorial-library": (5, ["0-3", "4"]),
+    "the-geomagnetron": (56, ["0-22 24-40", "23-25"]),
+    "arciela-appears-again": (18, ["1-17", "0"]),
+    "budding-prospects": (7, ["1-2", "3-4", "0 5-6"]),
+    "courier-catastrophe": (9, ["0-6", "7"]),
+    "life-on-the-frontier": (7, ["0-5", "6"]),
+    "a-barrel-of-laughs": (29, ["0-1", "2", "3", "4-13", "14-15", "16-20", "21-22", "23-28"]),
+    "a-certain-substitute-patrolman": (17, ["0", "1-3", "4-5", "6-7", "8-9", "10-11", "12-13", "14-15", "16"]),
+    "a-good-pair-of-crocs": (6, ["0", "2-3", "1 4-5"]),
+    "a-pioneers-best-imaginary-friend": (4, ["0 2", "1", "3"]),
+    "a-shot-in-the-dark": (6, ["0", "1-3", "1 4-5"]),
+    "a-thirst-before-time": (20, ["0-2", "3", "4", "5", "6-9", "10", "11", "12", "13", "14-19"]),
+    "a-thirst-for-eternity": (77, ["0-1", "2", "3", "4", "5-8", "5 9-11", "5 12-13", "5 14-15", "16"]),
+    "a-thirst-for-the-ages": (22, ["0", "2", "1", "3-8", "9-10", "11-13", "14-15", "16-19", "20-21"]),
+    "a-thirst-for-the-eons": (46, ["0-3", "4-5", "6", "7", "8-9", "10", "11", "12", "13-14", "15-16 42-45", "17-21", "22-23", "24-25", "26", "27", "28", "29-39", "40-41"]),
+    "all-the-way-to-the-bank": (30, ["0-1", "2-10", "11", "12-29"]),
+    "always-more-quoth-the-ravenous": (2, ["0", "", "1"]),
+    "balamors-ruse": (19, ["0-3", "4-18"]),
+    "cafeteria": (5, ["0", "2", "1 3-4"]),
+    "do-not-go-into-the-light": (8, ["0-1", "2", "3", "4", "5-6", "7"]),
+    "dont-ever-leaf-me": (25, ["0-2", "3", "3-4", "5", "5-7", "8", "9-20", "2 4 7 11 21-24"]),
+    "empty-nest": (6, ["0", "1-4", "5"]),
+    "exotic-delicacies": (7, ["0", "1-5", "6"]),
+    "eye-of-the-beholder": (8, ["0", "1-2", "3", "3-5", "6-7"]),
+    "failure-is-not-an-option": (7, ["0", "1-2 5-6", "3"]),
+    "fertile-ground": (6, ["0-1 5", "2", "3-4"]),
+    "flavors-of-our-lives": (8, ["0", "1", "2", "3-4", "5-6", "7"]),
+    "flowers-for-svenja": (9, ["0", "1", "2-4", "5"]),
+    "granddaddy-dearest": (11, ["0", "1", "2-7", "8", "9-10"]),
+    "grind-to-sawdust": (3, ["2", "0-1", "0"]),
+    "hunger-strikes": (2, ["0", "1", "1"]),
+    "hypocritical-oath": (8, ["0-1", "2-3", "4", "5", "6", "7"]),
+    "in-the-land-of-the-blind": (11, ["0", "1", "2-3", "4-8", "9", "10"]),
+    "it-sets-my-heart-aflutter": (12, ["0-1", "2-6", "2 7-11"]),
+    "keep-your-bloomers-on-erisa": (7, ["0", "2", "1", "3-5", "6"]),
+    "meg-alomaniac": (12, ["0", "1 2", "1 3", "1 4", "1 5", "1 6", "1 7", "1 8", "1 9", "1 10", "11"]),
+    "mistress-of-ceremonies": (13, ["0-1", "2-4", "5-11", "12"]),
+    "no-laughing-matter": (18, ["0", "1-2", "3-7", "8-11", "12-17"]),
+    "no-mercy-for-the-wicked": (8, ["0-1", "2", "3-6", "7"]),
+    "not-so-clean-bill": (10, ["0-1", "2", "3", "4-5", "6", "7", "8-9"]),
+    "one-good-turn": (15, ["0-13", "14"]),
+    "open-the-floodgates": (4, ["0", "1-2", "3"]),
+    "order-up": (21, ["0", "1-2", "3-4", "4-6", "7", "8", "9-10", "11", "12-13", "14", "15", "16", "17", "18", "19", "20"]),
+    "raptor-rapture": (19, ["0", "1", "2", "3-15", "16", "17", "18"]),
+    "scaredy-cats": (11, ["0", "1-2", "3-8", "9", "10"]),
+    "sick-and-tired": (9, ["0-1", "2", "3", "4-6", "7", "8"]),
+    "the-curious-case-of-melvien": (21, ["0", "1-2", "3-5", "6-8", "9", "10-14", "15-16", "17-20"]),
+    "the-good-the-bad-the-clement": (10, ["0", "1", "2-6", "7-8", "9"]),
+    "the-light-within": (32, ["0-3", "4-7 17-31"]),
+    "the-longest-way-round": (11, ["0", "1-2", "3", "4", "5-6", "7", "8", "9", "10"]),
+    "the-old-man-and-the-harpoon": (3, ["0", "1", "2"]),
+    "the-secret-to-success": (19, ["0", "1-2", "3-4", "5-16", "17", "18"]),
+    "the-starving": (2, ["0", "1", "1"]),
+    "the-weatherspoon-inquisition": (15, ["0", "1", "2-5", "2 6-7", "2 8-10", "11-13", "14"]),
+    "the-weatherspoon-war": (16, ["0", "1-2", "3-7", "8-9", "10", "11", "12 13-15"]),
+    "thorn-in-the-side": (4, ["0", "1-2", "3", "3"]),
+    "to-catch-a-predator": (5, ["0", "1", "2-3", "4"]),
+    "to-laugh-is-to-love": (8, ["0-1", "2-4", "5-6", "7"]),
+    "transporting": (7, ["0-1", "2", "3-5", "6"]),
+    "undying-light": (3, ["0", "1-2"]),
+    "vegetable-vegetable-crisis": (7, ["0-1 6", "2", "3", "4", "5"]),
+    "vegetable-vegetable-evolution": (8, ["0-1", "2-5", "6", "7"]),
+    "vegetable-vegetable-frustration": (26, ["0-2", "3", "4-6", "7", "9", "8-9", "10-20", "21", "22", "23-25"]),
+    "vegetable-vegetable-revolution": (12, ["0", "1-4", "5", "6-7", "8-11"]),
+    "velkkovert-operations": (8, ["0", "1-3", "4-5", "6", "7"]),
+    "wayward-waypoints": (8, ["0", "1", "2", "3-4", "5", "6", "7"]),
+    "weseastern-waypoints-ho": (13, ["0-1", "2-11", "12"]),
+    "western-waypoints-ho": (13, ["0-1", "2-11", "12"]),
+    "yggdrasil-beckons": (31, ["0-1 4-9", "2-3 10-16 29-30", "17-20", "2-3 21-30"]),
+    "a-geothermal-expedition": (43, ["0", "1-5 7-42", "6"]),
+    "a-stones-throw-away": (26, ["0", "1-10 12-25", "11"]),
+    "boiling-over": (6, ["0", "1-4", "5"]),
+    "breaking-the-ice": (18, ["0-6", "7-10", "7", "11-16"]),
+    "children-of-the-rune": (18, ["0", "1-2", "3-17"]),
+    "dances-with-luopans": (17, ["0", "1-4", "5", "5", "6-13", "14-16"]),
+    "destinys-device": (17, ["0", "1-2", "3", "4-5", "6", "7", "8", "9-14", "15-16"]),
+    "did-you-feel-that": (10, ["0", "1-8", "9"]),
+    "dirt-cheap": (4, ["0", "1-2", "3"]),
+    "dont-clam-up-on-me-now": (8, ["0", "1-6", "7"]),
+    "elementary-my-dear-sylvie": (19, ["1-2 17-18", "3-4 16", "0 5-14", "15"]),
+    "endeavoring-to-awaken": (14, ["0-1", "2-9", "10-13"]),
+    "epiphany": (66, ["0-2", "3-4", "5-8", "9-50", "51-53", "54-65"]),
+    "flower-power": (10, ["0-1 6-7", "2-4", "5 6 8-9"]),
+    "for-whom-the-bell-tolls": (17, ["0-1", "2-3", "4", "5-6", "7-12", "13-14", "15-16"]),
+    "forging-new-bonds": (24, ["0-2", "3-4", "5-7", "8-12", "13-19", "20", "21", "22-23"]),
+    "geomancerrific": (7, ["0-1", "2-5", "6"]),
+    "hide-and-go-peak": (7, ["0", "1-3", "4", "5-6"]),
+    "hop-to-it": (7, ["0", "1-3", "4-5", "6"]),
+    "im-on-a-boat": (9, ["0", "1", "1-2", "3-6", "7", "8"]),
+    "it-never-goes-out-of-style": (4, ["0", "1", "1-3"]),
+    "legacies-lost-and-found": (41, ["0-1", "2-3", "4-28", "29-35", "36-37", "38-39", "38 40"]),
+    "lerenes-lament": (3, ["0", "2", "1"]),
+    "no-love-lost": (3, ["0", "2", "1"]),
+    "no-rime-like-the-present": (5, ["0", "1-3", "4"]),
+    "orobon-appetit": (25, ["0", "1-2 7-24", "3-6"]),
+    "poisoning-the-well": (5, ["0", "1", "2", "3"]),
+    "quiescence": (75, ["0-3", "4-6", "7-14", "15", "16-20", "21", "22-31", "32-34"]),
+    "rune-fencing-the-night-away": (6, ["0", "1-4", "5"]),
+    "saved-by-the-bell": (81, ["0-4", "5-7", "8", "9", "10-13", "14-15", "16-29", "30-31"]),
+    "talk-about-wrinkly-skin": (5, ["0", "1", "1", "2-3", "4"]),
+    "the-bloodline-of-zacariah": (8, ["0-1", "2-3", "2", "4-6", "7"]),
+    "the-communion": (19, ["0-1", "2-6", "7-9", "10-16", "17", "18"]),
+    "the-whole-place-is-abuzz": (6, ["0", "1-3", "4-5"]),
+    "treasures-of-the-earth": (47, ["0-3", "4", "5-6", "7-10", "11-35", "37", "38", "39", "40-41"]),
+    "twitherym-dust": (3, ["0", "1", "2"]),
+    "unsullied-lands": (4, ["0", "1-2", "3"]),
+    "water-water-everywhere": (12, ["0", "1-4", "1 5-7", "1 8-10", "11"]),
+    "a-challenge-you-could-be-a-winner": (56, ["0-1", "2", "3-4", "5-17", "18", "19-37", "38-42", "43-47", "48-49", "50-52", "53-55"]),
+    "an-errand-the-professors-price": (28, ["0-5", "6-20", "21", "22"]),
+    "banishing-the-echo": (30, ["0-9", "10", "11", "12-13", "14-15", "16", "17", "18", "19", "20", "21-22", "23-24", "25", "26", "27-28", "29"]),
+    "drenched-it-began-with-a-raindrop": (11, ["1", "2", "3", "0 4"]),
+    "enemy-of-the-empire-i": (22, ["0-4", "5-16", "17-18", "19-21"]),
+    "enemy-of-the-empire-ii": (26, ["0-13", "14"]),
+    "fountain-of-trouble": (17, ["0-12", "13"]),
+    "gatherer-of-light-i": (38, ["0-7", "8-12", "13-14", "15-18", "19-21", "22-24", "25"]),
+    "gatherer-of-light-ii": (16, ["0-4", "5"]),
+    "lender-beware-read-the-fine-print": (6, ["0-1", "2-4", "5"]),
+    "ode-of-life-bestowing": (20, ["0", "1-13"]),
+    "rescue-a-moogles-labor-of-love": (43, ["0-4 14", "5-13 15-31 42", "32", "33-40"]),
+    "shantotto-in-chains": (28, ["0-1", "2-6 8-10", "2-6 11-12", "2-6 13-15", "2-6 16-19", "2-6 16 20-22", "2-6 16 23-25", "26-27"]),
+    "shock-arrant-abuse-of-authority": (22, ["0-5 14-21", "6"]),
+    "sisters-in-arms": (31, ["0-21", "22"]),
+    "sugar-coated-directive": (26, ["0-6", "7-12"]),
+    "that-which-curdles-blood": (26, ["0-13 15-16", "14"]),
+    "the-echo-awakens": (15, ["0-2", "0 3-4", "0 5-6", "7-8"]),
+    "those-who-lurk-in-shadows-iii": (21, ["0", "0-14"]),
+    "welcome-to-my-decrepit-domicile": (16, ["0 5-9", "1", "2", "3-4"]),
+    "a-beaked-blusterer": (5, ["0", "2", "1-2", "3-4"]),
+    "a-delectable-demon": (5, ["0", "1-2", "3-4"]),
+    "a-fluttery-fiend": (5, ["0", "1-2", "3-4"]),
+    "a-goldstruck-gigas": (4, ["0", "1", "2-3"]),
+    "a-journey-begins": (3, ["0 2", "1"]),
+    "a-man-eating-mite": (5, ["0", "2", "1-2", "3-4"]),
+    "a-mightier-martello-altepa": (10, ["0-3", "4-8", "9"]),
+    "a-mightier-martello-attohwa": (10, ["0-3", "4-8", "9"]),
+    "a-mightier-martello-grauberg": (10, ["0-3", "4-8", "9"]),
+    "a-mightier-martello-konschtat": (10, ["0-3", "4-8", "9"]),
+    "a-mightier-martello-la-theine": (10, ["0-3", "4-8", "9"]),
+    "a-mightier-martello-misareaux": (10, ["0-3", "4-8", "9"]),
+    "a-mightier-martello-tahrongi": (10, ["0-3", "4-8", "9"]),
+    "a-mightier-martello-uleguerand": (10, ["0-3", "4-8", "9"]),
+    "a-mightier-martello-vunkerl": (10, ["0-3", "4-8", "9"]),
+    "a-sterling-specimen": (16, ["0-1", "2", "3-4", "5-15"]),
+    "a-ward-to-end-all-wards": (9, ["0", "1-7", "8"]),
+    "addled-mind-undying-dreams": (8, ["0-1", "2-6", "7"]),
+    "an-acrididaen-anodyne": (14, ["0-1", "2-3", "4", "5", "6-13"]),
+    "an-eye-for-revenge": (4, ["0", "2", "1-2", "3"]),
+    "an-offer-you-cant-refuse": (11, ["0", "2", "1 3-10"]),
+    "dawn-of-death": (28, ["0-1", "2-27"]),
+    "hope-blooms-on-the-battlefield": (9, ["0", "1", "2-6", "7", "8"]),
+    "lost-memories": (9, ["0-1", "2", "3-6"]),
+    "of-malnourished-martellos": (8, ["0-2", "3-6", "7"]),
+    "something-in-the-air": (4, ["0", "1-2", "3"]),
+    "the-truth-beckons": (21, ["0-17 20", "18-19"]),
+    "101-dazbogs": (10, ["0-3", "4-8", "9"]),
+    "altennia-burns-bright": (4, ["", "", "", ""]),
+    "best-served-cold": (14, ["0", "1", "2-3", "4", "5-10", "11"]),
+    "claidies-concern": (11, ["0", "1", "2-8", "9", "10"]),
+    "cornelias-call-to-action": (16, ["0-1", "2-4", "5-7", "8-10", "11", "12-13"]),
+    "curilla-unleashed": (21, ["0-2", "3-8", "9", "10", "11", "12-18", "19-20"]),
+    "dance-of-the-tengu": (26, ["0", "1", "2-8", "9-20", "21"]),
+    "dancing-prince": (14, ["0", "1", "2-5", "6-10", "11-12", "13"]),
+    "delkfutt-the-great": (21, ["0-1", "2-4", "5-6", "7-9", "10-16", "17", "18"]),
+    "duke-allocess-decision": (18, ["0-2", "3-5", "6-14", "15"]),
+    "ghatsads-quandary": (20, ["0-1", "2-6", "7-8", "9", "10-13", "14", "15-16", "17"]),
+    "kipdrix-the-faithful": (20, ["0-3", "4-7", "8", "9-10", "11-19"]),
+    "koru-morus-hypothesis": (30, ["0-1", "2-5", "6-7", "8-10", "11-12"]),
+    "kupipis-dilemma": (19, ["0", "1-2", "1 3", "1 4-6", "7", "8-14", "15-16", "17-18"]),
+    "maat-on-the-rampage": (27, ["0-1", "2-3", "4", "5-7", "8-21", "22-23", "24"]),
+    "magh-bihu-on-the-prowl": (16, ["0-5", "0 6", "7-12", "13", "14", "15"]),
+    "moglesse-oblige": (12, ["0", "1-2", "3-5", "6-9"]),
+    "naja-the-ambitious": (28, ["0-1", "2-3", "4-23", "24", "25-27"]),
+    "niis-last-stand": (15, ["0", "1", "2", "3", "4-5", "6-12"]),
+    "not-just-a-pretty-face": (17, ["0", "1-2", "3-12", "13", "14"]),
+    "odins-eye": (19, ["0-3", "4-6 10", "7 10", "8 10", "9-10", "11-13", "14-16"]),
+    "of-knights-and-orcs": (27, ["0-6", "7-8", "9-14", "15-17", "18-21", "22", "23"]),
+    "oshasha-violation": (15, ["0-1", "2-11", "12-13", "14"]),
+    "phantasmic-heroes": (20, ["0", "1", "2", "3-16", "17"]),
+    "raubahn-the-blue": (26, ["0", "1-10", "11-16", "17", "18-20"]),
+    "run-excenmille-run": (25, ["0-7", "8", "9-16", "17", "18-22"]),
+    "skokkr-undrborns-temptation": (21, ["0-1", "2-3", "4", "5-7", "8-10", "11-13", "14-16", "17", "18"]),
+    "sky-moon-incantrix": (15, ["0-1", "2-3", "4-5", "6-10", "11", "12"]),
+    "star-onion-fortune": (18, ["0", "1-3", "4-7", "8-16", "17"]),
+    "tateeyas-worries": (22, ["0", "1-2", "3-6", "7-19", "20-21"]),
+    "the-brygid-cup": (27, ["0-1", "2-20", "21-22 24-26", "23"]),
+    "the-cardians-duty": (13, ["0", "1-2", "3-4", "5-10", "11", "12"]),
+    "the-destiny-destroyers": (14, ["0", "1-4", "5-11", "12", "13"]),
+    "the-doll-whisperer": (19, ["0-2", "3-4", "5-14", "15", "16-17", "18"]),
+    "the-gloom-phantoms-approach": (9, ["0-2", "3", "4-6", "7-8"]),
+    "the-prime-weapons": (20, ["", "", "", "", "0-8"]),
+    "the-revelation": (24, ["0", "1-3", "4", "5-6", "7-8", "9-19", "20", "21"]),
+    "the-sea-sage": (33, ["0-2", "3-5", "6-14", "15", "16-17", "18-20", "21-23", "24", "24-25", "26-28"]),
+    "the-seagull-phratrie": (27, ["0-10", "11-16", "17-19", "20", "21-23", "24-26"]),
+    "the-voracious-beast": (32, ["0", "1", "2-8", "9-24", "25-29"]),
+    "to-movalpolos": (16, ["0", "1-4", "5-9", "10-15"]),
+    "uran-mafran-of-the-maelstrom": (24, ["0", "1-2", "3-16", "17-18", "19"]),
+    "your-decision": (5, ["0-2", "3-4"]),
+    "zhuu-buxus-gambit": (13, ["0", "1", "2-8", "9-10", "11"]),
+    "a-geological-survey": (8, ["0-1", "2", "3-6", "7"]),
+    "fetichism": (14, ["0", "1-9 12-13", "10"]),
+    "the-crystal-line": (18, ["0-1 14-15", "2", "4-9 16-17", "3 10", "11-12"]),
+    "the-emissary": (62, ["0", "1-3", "4-9", "9", "10-14", "15-16", "17", "18-23", "24-27", "28-29", "30", "31-32"]),
+    "the-zeruhn-report": (9, ["0-4", "5-6", "7-8"]),
+    "wading-beasts": (6, ["0-1", "2-4", "5"]),
+    "an-ulcerous-uragnite": (5, ["0", "2", "1-2", "3-4"]),
+    "death-and-rebirth": (23, ["0-20", "21-22"]),
+    "emissaries-of-god": (14, ["0-10", "11", "12-13"]),
+    "heroes-of-abyssea": (2, ["0", "1"]),
+    "meanwhile-back-on-abyssea": (2, ["0", "1", ""]),
+    "megadrile-menace": (4, ["0", "1", "2-3"]),
+    "scars-of-abyssea": (2, ["0", "1"]),
+    "tenuous-existence": (23, ["0-20", "21-22"]),
+    "the-beast-of-bastore": (5, ["0", "1-2", "3-4"]),
+    "the-forbidden-frontier": (2, ["0", "1"]),
+    "the-wyrm-god": (9, ["0", "1", "1-7", "8"]),
+    "to-paste-a-peiste": (5, ["0", "1-2", "3-4"]),
+    "aqua-pura": (7, ["0", "1 2 5", "1 3 5", "1 4 5", "6"]),
+    "aqua-puraga": (21, ["0-1", "2-15", "16-18", "19-20"]),
+    "bad-communication": (11, ["0-1", "2-3", "2-3", "2-3", "4-10"]),
+    "bringing-down-the-mountain": (6, ["0", "1", "2", "3-5"]),
+    "catering-capers": (6, ["0-1", "1-3", "4-5"]),
+    "classrooms-without-borders": (5, ["0", "1", "2-4"]),
+    "cleansing-the-canyon": (4, ["0", "1-2", "3"]),
+    "cookbook-of-hope-restoring": (9, ["0", "1-6", "7-8"]),
+    "crimson-carpet-i-attohwa": (13, ["0-2", "3-10", "11-12"]),
+    "crimson-carpet-i-misareaux": (13, ["0-2", "3-10", "11-12"]),
+    "crimson-carpet-i-vunkerl": (13, ["0-2", "3-10", "11-12"]),
+    "crimson-carpet-ii-attohwa": (14, ["0-2", "3-11", "12-13"]),
+    "crimson-carpet-ii-misareaux": (14, ["0-2", "3-11", "12-13"]),
+    "crimson-carpet-ii-vunkerl": (14, ["0-2", "3-11", "12-13"]),
+    "desert-rain-i-attohwa": (10, ["0-2", "3-6", "7-9"]),
+    "desert-rain-i-misareaux": (10, ["0-2", "3-6", "7-9"]),
+    "desert-rain-i-vunkerl": (10, ["0-2", "3-6", "7-9"]),
+    "desert-rain-ii-attohwa": (24, ["0-2", "3-10", "11-20", "21-22", "23"]),
+    "desert-rain-ii-misareaux": (18, ["0-2", "3-6", "7-15", "16", "17"]),
+    "desert-rain-ii-vunkerl": (23, ["0-2", "3-6 18-22", "7-15", "16", "17"]),
+    "destiny-odyssey": (5, ["0-1", "2-3", "4"]),
+    "dominion-op-01-altepa": (4, ["0", "1", "2"]),
+    "dominion-op-02-altepa": (4, ["0", "1", "2"]),
+    "dominion-op-03-altepa": (4, ["0", "1", "2"]),
+    "dominion-op-04-altepa": (4, ["0", "1", "2-3"]),
+    "dominion-op-05-altepa": (4, ["0", "1", "2-3"]),
+    "dominion-op-07-altepa": (4, ["0", "1", "2"]),
+    "dropping-the-bomb": (9, ["0", "1-3", "4-8"]),
+    "explosive-endeavors": (8, ["0-1", "2-3 5", "2 4-5", "2 4-5", "6-7"]),
+    "family-ties": (13, ["0-3", "4-5", "6-12"]),
+    "fear-of-the-dark-iii": (6, ["0", "2-3", "1 4-5"]),
+    "flown-the-coop": (14, ["0-1", "2-10", "11-13"]),
+    "for-love-of-a-daughter": (6, ["0", "1-2", "3-5"]),
+    "for-want-of-a-pot": (10, ["0", "1-2", "3", "4-5", "6-7", "8", "9"]),
+    "full-of-himself-alchemist": (9, ["0-1", "2-3", "4-8"]),
+    "gift-of-light": (10, ["0", "1-6", "7-9"]),
+    "hazy-prospects": (13, ["0-1", "2-7", "8-11", "12"]),
+    "his-box-his-beloved": (8, ["0-1", "2", "3-6", "7"]),
+    "his-bridge-his-beloved": (18, ["0-1", "2-6", "7-8"]),
+    "i-dream-of-flowers": (5, ["0", "", "1", "2-3", "4"]),
+    "looking-for-lookouts": (10, ["0-1", "2-3", "2 4", "2 5", "2 6", "2 7", "8-9"]),
+    "missing-in-action": (5, ["0", "1", "2", "3", "4"]),
+    "out-of-touch": (6, ["0-1", "2-4", "5"]),
+    "playing-paparazzi": (8, ["0-1", "2-5", "6-7"]),
+    "refuel-and-replenish-attohwa": (10, ["0-3", "4-8", "9"]),
+    "refuel-and-replenish-konschtat": (10, ["0-3", "4-8", "9"]),
+    "refuel-and-replenish-la-theine": (10, ["0-3", "4-8", "9"]),
+    "refuel-and-replenish-misareaux": (10, ["0-3", "4-8", "9"]),
+    "refuel-and-replenish-tahrongi": (10, ["0-3", "4-8", "9"]),
+    "refuel-and-replenish-vunkerl": (10, ["0-3", "4-8", "9"]),
+    "rose-on-the-heath": (9, ["0-4", "5", "6", "7", "8"]),
+    "savory-salvation": (7, ["0-1", "2-3", "4", "5-6"]),
+    "scattered-shells-scattered-mind": (18, ["0-1", "2-8", "2-8", "2-8", "9-17"]),
+    "secret-agent-man": (6, ["0", "1-4", "5"]),
+    "shady-business-redux": (6, ["0-1", "2-3", "4-5"]),
+    "sisters-in-crime": (9, ["0", "1-3", "1-2 4", "1-2 5", "1-2 6", "7-8"]),
+    "smoke-over-the-coast": (11, ["0", "1-8", "9-10"]),
+    "soil-and-green": (11, ["0", "1-5", "6-10"]),
+    "tangling-with-tongue-twisters": (7, ["0", "1-4", "5-6"]),
+    "the-angling-armorer": (10, ["0", "6", "1-5 7-9"]),
+    "the-boxwatchers-behest": (15, ["0-8", "9-11", "12-14"]),
+    "the-soul-of-the-matter": (10, ["0", "1", "2-5", "6-9"]),
+    "the-walking-wounded": (5, ["0", "1", "2-4"]),
+    "threadbare-tribulations": (7, ["0-1", "2-3", "4-6"]),
+    "unbreak-his-heart": (6, ["0-1", "2", "3-5"]),
+    "unidentified-research-object": (8, ["0-3", "4", "5-7"]),
+    "wanted-medical-supplies": (7, ["0", "1-4", "5-6"]),
+    "ward-warden-i-attohwa": (12, ["0-3", "4-7", "8-11"]),
+    "ward-warden-i-misareaux": (11, ["0-3", "4-6", "7-10"]),
+    "ward-warden-i-vunkerl": (11, ["0-3", "4-6", "7-10"]),
+    "ward-warden-ii-attohwa": (25, ["0-1", "2-9", "10-19", "20", "21-24"]),
+    "ward-warden-ii-misareaux": (18, ["0-1", "2-5", "6-12", "13", "14-17"]),
+    "ward-warden-ii-vunkerl": (18, ["0-1", "2-5", "6-12", "13", "14-17"]),
+    "water-of-life": (14, ["0-5", "6-11", "6-11", "6-11", "6-11", "12-13"]),
+    "wayward-wares": (7, ["0-1", "2-5", "6"]),
+    "weapons-not-worries": (11, ["0-3", "4-6", "7-10"]),
+    "when-good-cardians-go-bad": (11, ["0-1", "2-7", "8-10"]),
+    "whither-the-whisker": (4, ["0", "1-2", "3"]),
+    "a-feast-for-gnats": (25, ["0-1", "2-4", "5", "6-20", "21-24"]),
+    "a-manifest-problem": (15, ["0", "1-3", "4-5", "6-12", "13-14"]),
+    "at-journeys-end": (12, ["0", "1", "2-5", "6", "7", "8", "9-11"]),
+    "blood-of-heroes": (11, ["0-1", "2", "3", "4", "4-8", "9-10"]),
+    "bonds-that-never-die": (21, ["0-2", "3-6", "7-9", "10-13", "14", "15", "16-17", "18-20"]),
+    "boy-and-the-beast": (14, ["0-1", "2", "3-9", "10-12", "13"]),
+    "chasing-shadows": (19, ["0-1", "2-3", "4", "5", "6", "7", "8-10", "11", "12-16", "17-18"]),
+    "claws-of-the-griffon": (13, ["0 1", "1", "2-3", "4", "4-5", "6 7-8"]),
+    "face-of-the-future": (24, ["0-1", "2", "3-8", "9", "10-17", "18-23"]),
+    "gifts-of-the-griffon": (20, ["0-1", "2-3", "4", "4-5", "4 6", "4 7", "4 8", "4 9", "4 10", "4 11", "12"]),
+    "her-memories-carnelian-footfalls": (8, ["0", "1", "2", "3-4", "3 5", "3 6", "7"]),
+    "her-memories-verdure-footfalls": (4, ["0", "1", "2", "2", "2", "3"]),
+    "howl-from-the-heavens": (24, ["0-1", "2", "2", "2", "3", "4", "5", "6-20", "21", "22-23"]),
+    "in-a-haze-of-glory": (18, ["0-1", "2-10 13-16", "11 17"]),
+    "knot-quite-there": (17, ["0 4-5", "1-3", "6-9", "10-15", "16"]),
+    "manifest-destiny": (21, ["0", "1-2", "3", "4-5", "6-11", "12-13", "14-20"]),
+    "perils-of-the-griffon": (8, ["0-1", "2", "3", "4", "5-6", "7"]),
+    "sins-of-the-mothers": (16, ["0", "0", "1", "2-3", "4", "5-13", "14-15"]),
+    "snake-on-the-plains": (5, ["0-2", "3", "3", "3", "4"]),
+    "songbirds-in-a-snowstorm": (15, ["0-2", "3", "4", "5", "6", "7", "8", "9", "10", "1", "11", "12", "13", "14"]),
+    "steamed-rams": (12, ["0-2", "3-5", "3 6-7", "3 8-9", "10-11"]),
+    "the-forbidden-path": (18, ["0-2", "3-4", "8", "5-7 9", "12", "10-11 13", "14-15", "16-17"]),
+    "the-long-march-north": (31, ["0", "1-2", "3", "4-10", "11", "12", "13-15", "16-17", "18", "19", "20-28", "29-30"]),
+    "the-price-of-valor": (23, ["0-2", "3 6", "3 7", "3-5", "8", "9-10", "11-12", "11 13", "14", "14-18", "19-22"]),
+    "the-tigress-stirs": (6, ["0-3", "4", "5"]),
+    "the-tigress-strikes": (11, ["0", "1-2", "3-4", "5-6", "7"]),
+    "when-one-man-is-not-enough": (14, ["1", "2-3", "4-5", "0", "6-13"]),
+    "wrath-of-the-griffon": (15, ["0", "1-3", "4-5 9-13", "6", "7-8 14"]),
+    "boreal-blossoms": (8, ["0-2", "2-3", "2 4", "2 5", "6-7"]),
+    "brygid-the-stylist-strikes-back": (7, ["0-1", "2-6"]),
+    "dominion-op-01-uleguerand": (4, ["0", "1", "2-3"]),
+    "dominion-op-02-uleguerand": (4, ["0", "1", "2-3"]),
+    "dominion-op-03-uleguerand": (4, ["0", "1", "2"]),
+    "dominion-op-04-uleguerand": (4, ["0", "1", "2"]),
+    "dominion-op-05-uleguerand": (4, ["0", "1", "2"]),
+    "dominion-op-06-altepa": (4, ["0", "1", "2-3"]),
+    "dominion-op-06-uleguerand": (4, ["0", "1", "2"]),
+    "dominion-op-07-uleguerand": (4, ["0", "1", "2-3"]),
+    "dominion-op-08-altepa": (4, ["0", "1", "2-3"]),
+    "dominion-op-08-uleguerand": (4, ["0", "1", "2"]),
+    "dominion-op-09-altepa": (4, ["0", "1", "2-3"]),
+    "dominion-op-09-uleguerand": (4, ["0", "1", "2"]),
+    "dominion-op-10-altepa": (4, ["0", "1", "2-3"]),
+    "dominion-op-10-uleguerand": (4, ["0", "1", "2-3"]),
+    "dominion-op-11-altepa": (4, ["0", "1", "2"]),
+    "dominion-op-11-uleguerand": (4, ["0", "1", "2-3"]),
+    "dominion-op-12-altepa": (4, ["0", "1", "2-3"]),
+    "dominion-op-12-uleguerand": (4, ["0", "1", "2-3"]),
+    "dominion-op-13-altepa": (4, ["0", "1", "2"]),
+    "dominion-op-13-uleguerand": (4, ["0", "1", "2"]),
+    "dominion-op-14-altepa": (4, ["0", "1", "2"]),
+    "help-not-wanted": (6, ["0-1", "2", "3", "4-5"]),
+    "look-to-the-sky": (7, ["0-2", "3-5", "6"]),
+    "motherly-love": (7, ["0", "1", "2", "3-4", "5", "6"]),
+    "proof-of-the-lion": (6, ["0", "1", "2-3", "4-5"]),
+    "refuel-and-replenish-altepa": (10, ["0-3", "4-8", "9"]),
+    "slacking-subordinates": (63, ["0-1", "2-3", "2 4", "2 5", "6-62"]),
+    "the-secret-ingredient": (6, ["0-1", "2-3", "4-5"]),
+    "the-titus-touch": (7, ["0", "1", "2-3", "4-6"]),
+    "the-unmarked-tomb": (9, ["0", "1-3", "4-6", "7", "8"]),
+}
+ICONS = {"zone map", "ki", "itemicon", "icon", "verification", "sound", "magic", "ja", "hp", "detonation", "fragmentation", "lightsc",      # pictures, and notes to the wiki's writers
+         "gdrop", "cdrop", "vdrop", "urdrop", "keyitem", "key item", "promathia", "vcdrop", "rare", "yellow!", "physical", "rdrop", "clear", "udrop", "aug", "ex", "disambiguation", "question", "reflist", "pagename", "int:show", "int:hide",
+         "fire", "ice", "wind", "earth", "lightning", "thunder", "water", "light", "dark"}
+SKIP = re.compile(r"plot details", re.I)     # sections that tell the story
+
+
+def clean(text):
+    """The visible words of a line: {n:Name|Page|1} is Name, {@k} is an icon."""
+    text = re.sub(r"\{@[^{}]*\}\s*", "", text).replace("{br}", "\n")
+    while (new := re.sub(r"\{(?:c=)?\w+:([^{}|]*)(?:\|[^{}]*)?\}", r"\1", text)) != text:
+        text = new
+    return re.sub(r"\*\*(.+?)\*\*", r"\1", re.sub(r"__(.+?)__", r"\1", text)).strip()
+
+
+def lines(body):
+    """[(depth, words)]. Depth 0 is a paragraph or heading, 1 and up a list."""
+    out = []
+    for line in body.splitlines():
+        mark, words = re.match(r"([:*#]+(?= |\*? ))?(.*)", line).groups()
+        if words := clean(re.sub(r"^(=\d |\\)", "", words)):
+            out.append((sum(c in "*#" for c in mark or "") + (mark or "").count(":"), words))
+    return out
+
+
+def chosen(spec):
+    for part in spec.split():
+        first, _, last = part.partition("-")
+        yield from range(int(first), int(last or first) + 1)
+
+
+def passage(found, spec):
+    """The chosen lines as text, the list's shape kept with bullets."""
+    numbers = list(chosen(spec))
+    top = min((found[n][0] for n in numbers if found[n][0]), default=0)
+    return "\n".join("\u2003" * max(0, found[n][0] - top) + ("• " if found[n][0] else "") + found[n][1] for n in numbers)
+
+
+def wiki_clean(text):
+    """The visible words of a line of wiki source text."""
+    text = re.sub(r"\[\[(?:File|Image|Category):[^\[\]]*\]\]", "", text, flags=re.I)
+    text = re.sub(r"\[\[:?(?:[^\[\]|]*\|)?([^\[\]|]*)\]\]", r"\1", text)
+    text = re.sub(r"\[https?:\S+ ([^\]]*)\]", r"\1", text)
+
+    def template(match):
+        name, *rest = match[1].split("|")
+        name, named = name.strip().lower(), dict(r.split("=", 1) for r in rest if "=" in r)
+        plain = [r for r in rest if "=" not in r]
+        if name in ("item tooltip", "tooltip"):
+            return named.get("alt") or named.get("text") or (plain[0] if plain else "")
+        if name in ("color", "imgpop"):
+            return plain[1 if name == "color" else 0]
+        if name == "math" and plain == ["ge"]:
+            return "≥"
+        if name.startswith("#replace:"):     # another page's box with words swapped
+            return ""
+        if name == "h:text":        # text with more in a tooltip
+            return plain[-1]
+        if name == "!":
+            return "|"
+        if name == "information needed":
+            return "(information needed)"
+        if name in ("true sight", "true sound", "sight", "links", "slashing", "ranged", "piercing", "blunt", "magical", "scent"):
+            return name.title()
+        if name in ICONS or name.startswith(":"):       # {{:Page}} shows another page's box
+            return ""
+        raise SystemExit(f"Unknown template: {match[0]}")
+    while (new := re.sub(r"\{\{([^{}]*)\}\}", template, text)) != text:
+        text = new
+    text = html.unescape(re.sub(r"</?\w+[^<>]*>", "", text)).replace("\xa0", " ")
+    return re.sub(r" {2,}", " ", re.sub(r"'{2,}|[{}]", "", text)).strip()      # some pages have a brace too many
+
+
+def drop_tables(body, unwrap):
+    """(body without its tables, how many were left out). unwrap: keep the words of a table that only lays out a list."""
+    dropped = 0
+
+    def table(match):
+        nonlocal dropped
+        text = match[0]
+        if not unwrap or "wikitable" in text or re.search(r"^!", text, re.M) or not re.search(r"^\|?\*", text, re.M):
+            dropped += 1
+            return ""
+        text = re.sub(r"^:*(?:\{\||\|-|\|\}|\|\+).*$", "", text, flags=re.M)
+        return re.sub(r'^\|\|?[ \t]*(?:[^|\[{\n]*=[^|\[\n]*\|)?', "", text, flags=re.M)
+    while True:     # the innermost first
+        body, count = re.subn(r"^:*\{\|(?:(?!^:*\{\|).)*?^:*\|\}", table, body, flags=re.S | re.M)
+        if not count:
+            return body, dropped
+
+
+def first_heading(source):
+    """Where the page's own text starts: at its first heading, or without one after the box at the top."""
+    found = re.search(r"^==", source, re.M) or re.search(r"^=", source, re.M)
+    if found:
+        return found.start()
+    depth = 0
+    box = re.search(r"\{\{(?:Quest|Mission) Header", source)
+    for brace in re.finditer(r"\{\{|\}\}", source[box.start():] if box else ""):
+        depth += 1 if brace[0] == "{{" else -1
+        if not depth:
+            return box.start() + brace.end()
+    return 0
+
+
+def wiki_lines(given, unwrap=False, battles=False):
+    """([(depth, words)], what was left out) of a page's source text, like lines(). The boxes at the top are not part of it."""
+    source = re.sub(r"<!--.*?-->|<gallery.*?</gallery>", "", given, flags=re.S | re.I)
+    # The words of a section that other pages show too, and the tables that only lay those out.
+    source = re.sub(r"\{\{#ifeq:\{\{\{transcludesection\|(\w+)\}\}\}\|\1\|(.*?)\}\}(?=\s*</onlyinclude>)", r"\2", source, flags=re.S)
+    if battles:     # else a table or list right after one of these tags is not seen
+        source = re.sub(r"</?onlyinclude>", "", source)
+    source = source.replace("{{!}}", "|")     # how a page writes "|" inside a template, mostly for tables
+    body, tables = drop_tables(source[first_heading(source):], unwrap)
+    out, skipped, left_out = [], 0, ["tables"] if tables or "{{:" in body else []
+    if re.search(r"\[\[(?:File|Image):", body, re.I) or "<gallery" in given:
+        left_out.append("pictures")
+    body = re.sub(r"\[\[(?:File|Image):(?:[^\[\]]|\[\[[^\[\]]*\]\])*\]\]", "", body, flags=re.I)       # captions have links of their own
+    # Battles and recipes described in templates over several lines: keep its words as lines.
+    def fight(match):
+        text = re.sub(r"^\|[^=\n]*(?:Battle Row|Synth Template)\s*=[ \t]*$|^\{\{[^|{}\n]*(?:Battle (?:Table|Row)|Synth(?: Table)?)[ \t]*$|^\}\}[ \t]*$", "", match[0], flags=re.M)
+        text = re.sub(r"^\|[^=\n]+=[ \t]*$\n?", "", text, flags=re.M)      # empty fields
+        text = re.sub(r"^\|([^=\n]+)=[ \t]*(?=\*)", "\\1:\n", text, flags=re.M)     # a list starts on its own line
+        return re.sub(r"^\|([^=\n]+)=[ \t]*", r"\1: ", text, flags=re.M)
+    if battles:
+        body = re.sub(r"^\{\{[^|{}\n]*(?:Battle|Synth) Table\b.*?(?=^=|\Z)", fight, body, flags=re.S | re.M)
+    # Maps drawn with templates over several lines: nothing in them is text.
+    while (new := re.sub(r"\{\{Map(?: Overlay)?\s*\n\|[^{}]*\}\}", "", body)) != body:
+        body, left_out = new, [*left_out, "maps"] if "maps" not in left_out else left_out
+    for line in re.sub(r"<br\s*/?>", "\n", body).splitlines():
+        if heading := re.match(r"(=+)\s*(.*?)\s*=+\s*$", line):
+            level, words = len(heading[1]), wiki_clean(heading[2])
+            if skipped and level > skipped:
+                continue
+            skipped = level if SKIP.search(words) else 0
+            if skipped:
+                left_out.append(words)
+            elif words != "Walkthrough":
+                out.append((0, words))
+            continue
+        mark, words = re.match(r"([:*#]*)(.*)", line).groups()
+        if not skipped and (words := wiki_clean(words)) and not re.fullmatch(r"-{4,}", words):
+            out.append((len(mark), words))
+    return out, left_out
+
+
+def write(name, page, changed, steps):
+    out = {"page": page, "taken": date.today().isoformat(), "changed": changed, "steps": steps}
+    (ROOT / "bg-wiki" / f"{name}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf8")
+
+
+def show(name, page, quest, found):
+    print(f"\n## {name}: {page}\n   steps: {[s['title'] for s in quest['steps']]}")
+    print("\n".join(f"{n:3} {'  ' * depth}{words}" for n, (depth, words) in enumerate(found)))
+
+
+def check(name, found, count, specs, quest):
+    if len(found) != count or len(specs) != len(quest["steps"]):
+        raise SystemExit(f"{name}: the page has {len(found)} lines, not {count}, or the steps changed. Check its lines with --lines.")
+
+
+def from_chronicle(folder, quests, only_lines):
+    for name, quest in quests.items():
+        if name not in PICK:
+            continue
+        place = f"missions/wotg/{quest['mission']}" if "mission" in quest else f"quests/wotg/{quest['current']['bit']}"
+        source = (folder / "pages" / f"{place}.lua").read_text(encoding="utf8")
+        page = re.search(r"^    page = '(.*)',$", source, re.M)[1].replace("\\'", "'")
+        found = lines(re.search(r"body = \[(=*)\[\n(.*?)\]\1\]", source, re.S)[2])
+        if only_lines:
+            show(name, page, quest, found)
+            continue
+        count, specs = PICK[name]
+        check(name, found, count, specs, quest)
+        write(name, page, "split over the steps, shortened", [passage(found, s) for s in specs])
+
+
+def from_copy(folder, quests, only_lines):
+    titles = {}     # page -> the quests it is about: one page can hold more than one
+    for name, q in quests.items():
+        if name not in PICK:
+            titles.setdefault(q.get("page", q["name"]).lower(), []).append(name)
+    source = {name: p for p in pages(folder) for name in titles.get(p["title"].lower(), ())}
+    for name in (name for names in titles.values() for name in names):
+        if name not in source:
+            print(f"{name}: no page with this name in the local copy", file=sys.stderr)
+            continue
+        quest, page = quests[name], source[name]["title"]
+        found, left_out = wiki_lines(source[name]["wikitext"], quest.get("stub", False) or quest["current"].get("series") in ("zilart", "cop"), quest.get("stub", False))
+        # Some lines in LOCAL were numbered while the quest was a stub, with a layout table's words kept.
+        if name in LOCAL and len(found) != LOCAL[name][0]:
+            unwrapped = wiki_lines(source[name]["wikitext"], True, False)
+            if len(unwrapped[0]) == LOCAL[name][0]:
+                found, left_out = unwrapped
+        if only_lines:
+            show(name, page, quest, found)
+        elif name in LOCAL:
+            count, specs = LOCAL[name]
+            check(name, found, count, specs, quest)
+            write(name, page, "split over the steps, shortened" if len(specs) > 1 else "shortened", [passage(found, s) for s in specs])
+        elif len(quest["steps"]) == 1:
+            write(name, page, f"left out: {', '.join(left_out)}" if left_out else "", [passage(found, f"0-{len(found) - 1}")])
+        else:
+            print(f"{name}: has {len(quest['steps'])} steps, pick its lines in LOCAL", file=sys.stderr)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("quests", nargs="*", help="only these, by file name (all)")
+    parser.add_argument("--lines", action="store_true")
+    parser.add_argument("--chronicle", type=Path)
+    parser.add_argument("--folder", type=Path, default=FOLDER, help="the local copy of BG Wiki")
+    options = parser.parse_args()
+    quests = {f.stem: json.loads(f.read_text(encoding="utf8")) for f in sorted((ROOT / "quests").glob("*.json"))}
+    quests = {name: q for name, q in quests.items() if "steps" in q and (not options.quests or name in options.quests)}
+    if options.chronicle:
+        from_chronicle(options.chronicle, quests, options.lines)
+    else:
+        from_copy(options.folder, quests, options.lines)
+
+
+if __name__ == "__main__":
+    main()

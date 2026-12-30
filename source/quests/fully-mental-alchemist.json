@@ -1,0 +1,33 @@
+{
+  "name": "Fully Mental Alchemist",
+  "label": "Bastok quest",
+  "order": 11088,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 88
+  },
+  "completed": {
+    "log": 152,
+    "bit": 88
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Titus",
+      "note": "Titus, L-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Titus",
+      "text": "",
+      "zone": 234,
+      "spot": "titus"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "name": "A Vessel Without a Captain",
+  "label": "Promathia 3-2",
+  "page": "Promathia Mission 3-2",
+  "order": 6109,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "mission": 318,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "the-call-of-the-wyrmking"
+  ],
+  "finished": "Next is The Road Forks.",
+  "steps": [
+    {
+      "title": "Click the Neptune's Spire door",
+      "note": "Door:\"Neptune's Spire\", J-7.",
+      "done": [
+        {
+          "event": "245:86"
+        }
+      ],
+      "head": "Click the Neptune's Spire door",
+      "text": "The door to the Tenshodo headquarters at F-7. A cutscene plays.",
+      "zone": 245,
+      "spot": "door-neptunes-spire"
+    },
+    {
+      "title": "Walk towards the Audience Chamber",
+      "note": "Ru'Lude Gardens.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "243:65",
+      "head": "Walk towards the Audience Chamber",
+      "text": "Head for H-7 in the palace. A cutscene plays at the stairs.",
+      "zone": 243
+    }
+  ]
+}

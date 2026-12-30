@@ -1,0 +1,34 @@
+{
+  "name": "Keeping Notes",
+  "label": "Aht Urhgan quest",
+  "order": 4032,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 0
+  },
+  "completed": {
+    "log": 192,
+    "bit": 0
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ahkk Jharcham",
+      "note": "Ahkk Jharcham, I-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "50:11",
+      "head": "Go to Ahkk Jharcham",
+      "text": "",
+      "zone": 50,
+      "spot": "ahkk-jharcham"
+    }
+  ]
+}

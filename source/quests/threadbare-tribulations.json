@@ -1,0 +1,53 @@
+{
+  "name": "Threadbare Tribulations",
+  "label": "Abyssea quest",
+  "order": 5069,
+  "about": "Abyssea - Attohwa quest to bring a tailor thread substitutes.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 42
+  },
+  "completed": {
+    "log": 232,
+    "bit": 42
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Talk to Ponono",
+      "note": "Abyssea - Attohwa, H-7. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 215,
+      "spot": "ponono",
+      "head": "Talk to Ponono",
+      "text": "Ponono is at H-7 in Abyssea - Attohwa, near Veridical Conflux #08. If you have not been there yet, talk to Red Ghost to be teleported above the ledge. You need Abyssea - Attohwa fame level 1 to start this quest."
+    },
+    {
+      "title": "Get three Amoeban Pseudopods",
+      "note": "Auction House, or Crevice Amoeban in Abyssea - Attohwa, G-9",
+      "done": [],
+      "zone": 215,
+      "head": "Get three Amoeban Pseudopods",
+      "text": "You need three Amoeban Pseudopods. You can buy them on the Auction House under Misc 1, or farm them from Crevice Amoeban in Abyssea - Attohwa around G-9, southeast and southwest of Veridical Conflux #00. Crevice Amoeban are level 80 to 95 and detect magic."
+    },
+    {
+      "title": "Trade the pseudopods to Ponono",
+      "note": "Abyssea - Attohwa, H-7. You get 200 Cruor and a chance at a head seal.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "zone": 215,
+      "spot": "ponono",
+      "head": "Trade three Amoeban Pseudopods to Ponono",
+      "text": "Return to Ponono at H-7 and trade her three Amoeban Pseudopods. You receive 200 Cruor and a chance at an Empyrean Armor +1 head seal (Orison, Raider's, Ferine, or Unkai). You can repeat this quest without zoning, and 25 completions max fame in Abyssea - Attohwa."
+    }
+  ]
+}

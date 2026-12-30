@@ -1,0 +1,35 @@
+{
+  "name": "Ode to the Serpents",
+  "label": "Aht Urhgan quest",
+  "order": 4022,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 44
+  },
+  "completed": {
+    "log": 192,
+    "bit": 44
+  },
+  "requires": [
+    "saga-of-the-skyserpent"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Aht Urhgan Whitegate",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "50:883",
+      "head": "Go to Aht Urhgan Whitegate",
+      "text": "",
+      "zone": 50
+    }
+  ]
+}

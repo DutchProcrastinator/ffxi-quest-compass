@@ -1,0 +1,32 @@
+{
+  "name": "The Charlatan",
+  "label": "Adoulin 4-6-1",
+  "page": "Seekers of Adoulin Mission 4-6-1",
+  "order": 1088,
+  "about": "Visit Castle Adoulin to claim an upgraded necklace.",
+  "checked": false,
+  "mission": 105,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "balamors-ruse"
+  ],
+  "finished": "You received 500 experience points and an upgraded necklace. Next is Royal Blessings.",
+  "steps": [
+    {
+      "title": "Talk to Ploh Trishbahk",
+      "note": "Eastern Adoulin, K-9. Choose an upgraded necklace.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Talk to Ploh Trishbahk",
+      "text": "Talk to Ploh Trishbahk at the Castle Adoulin gate in Eastern Adoulin (K-9) with a free inventory slot. Choose one of three permanent +1 necklaces: Adoulin's Refuge +1, Arciela's Grace +1, or Ygnas's Resolve +1 (your earlier choice does not matter). If you are unsure, pick the top option and talk to her again when ready. If you are on the Rhapsodies mission Solemnity, finish it first or she will send you to Celennia Memorial Library.",
+      "zone": 257,
+      "spot": "ploh-trishbahk"
+    }
+  ]
+}

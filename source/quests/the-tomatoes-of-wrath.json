@@ -1,0 +1,19 @@
+{
+  "name": "The Tomatoes of Wrath",
+  "label": "Adoulin 4-4-2",
+  "page": "Seekers of Adoulin Mission 4-4-2",
+  "order": 1079,
+  "about": "Return to Castle Adoulin to hear what Arciela has to share.",
+  "checked": false,
+  "mission": 95,
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["seeds-of-doubt"],
+  "finished": "Next is A Grave Mistake.",
+  "steps": [
+    {"title": "Talk to Ploh Trishbahk", "note": "Eastern Adoulin, K-9, cutscene with Arciela.",
+     "done": [{"completed": true}],
+     "cutscene": "257:1533",
+     "zone": 257, "spot": "ploh-trishbahk",
+     "head": "Talk to Ploh Trishbahk at Castle Adoulin", "text": "Go to Eastern Adoulin (K-9) and talk to Ploh Trishbahk at the gates of Castle Adoulin. Watch the long cutscene with Arciela and the Order of Renaye. The mission ends when the cutscene finishes."}
+  ]
+}

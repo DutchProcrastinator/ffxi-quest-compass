@@ -1,0 +1,32 @@
+{
+  "name": "Just the Thing",
+  "label": "Adoulin 4-5-2",
+  "page": "Seekers of Adoulin Mission 4-5-2",
+  "order": 1084,
+  "about": "Look for a gift to cheer up Arciela.",
+  "checked": false,
+  "mission": 101,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "anagnorisis"
+  ],
+  "finished": "You received the key item \"Suffering Sacchariferous\". Next is Sugarcoated Salvation.",
+  "steps": [
+    {
+      "title": "Talk to Andreine",
+      "note": "Celennia Memorial Library. Cutscene and \"Suffering Sacchariferous\".",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "284:7",
+      "head": "Talk to Andreine",
+      "text": "Enter Celennia Memorial Library from Eastern Adoulin (F-10) and talk to Andreine for a cutscene. You receive the key item \"Suffering Sacchariferous\".",
+      "zone": 284
+    }
+  ]
+}

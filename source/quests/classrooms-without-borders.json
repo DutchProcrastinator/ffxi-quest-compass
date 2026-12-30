@@ -1,0 +1,54 @@
+{
+  "name": "Classrooms Without Borders",
+  "label": "Abyssea quest",
+  "order": 5114,
+  "about": "Bring three Manigordo Tusks to Moreno-Toeno in Abyssea - Altepa for his science class.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 77
+  },
+  "completed": {
+    "log": 232,
+    "bit": 77
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Talk to Moreno-Toeno",
+      "note": "Abyssea - Altepa (K-5), near Veridical Conflux #01.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Moreno-Toeno in Abyssea - Altepa",
+      "text": "You need fame level 1 in Abyssea - Altepa to start this quest. Talk to Moreno-Toeno at (K-5), near Veridical Conflux #01, to begin.",
+      "zone": 218,
+      "spot": "moreno-toeno"
+    },
+    {
+      "title": "Get three Manigordo Tusks",
+      "note": "Abyssea - Altepa (F-7), near Veridical Conflux #07. Drops from Manigordo, or buy on the Auction House.",
+      "done": [],
+      "head": "Get three Manigordo Tusks",
+      "text": "Go to Veridical Conflux #07 and defeat Manigordo (level 85-100 tigers, detect by sight) around (F-7) until you have three Manigordo Tusks. You can also buy Manigordo Tusks on the Auction House.",
+      "zone": 218,
+      "spot": "veridical-conflux-7"
+    },
+    {
+      "title": "Trade the tusks to Moreno-Toeno",
+      "note": "Abyssea - Altepa (K-5). Reward: 400 Cruor (200 on repeats) and a chance at an Empyrean Armor +1 hands seal.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Trade three Manigordo Tusks to Moreno-Toeno",
+      "text": "Return to Moreno-Toeno at (K-5) and trade him the three Manigordo Tusks to complete the quest. You receive 400 Cruor on the first completion (200 Cruor on repeats) and a chance at a Ferine, Ravager's, Creed, or Iga hands seal; keep a free inventory slot for a seal. You do not need to zone to repeat the quest.",
+      "zone": 218,
+      "spot": "moreno-toeno"
+    }
+  ]
+}

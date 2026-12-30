@@ -1,0 +1,33 @@
+{
+  "name": "The Miraculous Dale",
+  "label": "Jeuno quest",
+  "order": 13097,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 100
+  },
+  "completed": {
+    "log": 168,
+    "bit": 100
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Rakuru-Rakoru",
+      "note": "Rakuru-Rakoru, I-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Rakuru-Rakoru",
+      "text": "",
+      "zone": 245,
+      "spot": "rakuru-rakoru"
+    }
+  ]
+}

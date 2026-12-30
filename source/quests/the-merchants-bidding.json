@@ -1,0 +1,34 @@
+{
+  "name": "The Merchant's Bidding",
+  "label": "San d'Oria quest",
+  "order": 10036,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 69
+  },
+  "completed": {
+    "log": 144,
+    "bit": 69
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Parvipon",
+      "note": "Parvipon, E-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "230:89",
+      "head": "Go to Parvipon",
+      "text": "",
+      "zone": 230,
+      "spot": "parvipon"
+    }
+  ]
+}

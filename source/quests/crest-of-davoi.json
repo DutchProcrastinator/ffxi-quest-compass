@@ -1,0 +1,35 @@
+{
+  "name": "Crest of Davoi",
+  "label": "Jeuno quest",
+  "page": "Crest of Davoi (Quest)",
+  "order": 13000,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 0
+  },
+  "completed": {
+    "log": 168,
+    "bit": 0
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Baudin",
+      "note": "Baudin, G-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "244:171",
+      "head": "Go to Baudin",
+      "text": "",
+      "zone": 244,
+      "spot": "baudin"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Monstrosity",
+  "label": "Other areas quest",
+  "page": "Monstrosity (Quest)",
+  "order": 14030,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 34
+  },
+  "completed": {
+    "log": 176,
+    "bit": 34
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Suspicious Hume",
+      "note": "Suspicious Hume, E-12.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Suspicious Hume",
+      "text": "",
+      "zone": 109,
+      "spot": "suspicious-hume"
+    }
+  ]
+}

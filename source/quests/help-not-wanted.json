@@ -1,0 +1,28 @@
+{
+  "name": "Help Not Wanted",
+  "label": "Abyssea quest",
+  "order": 5129,
+  "about": "Capture a soul print of an Abyssea Notorious Monster for Ken in Abyssea - Altepa.",
+  "checked": false,
+  "current": {"log": 224, "bit": 79},
+  "completed": {"log": 232, "bit": 79},
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {"title": "Talk to Ken", "note": "Abyssea - Altepa, G-8, north of Conflux #4.",
+     "done": [{"active": true}],
+     "zone": 218, "spot": "ken",
+     "head": "Talk to Ken", "text": "Ken is at G-8, north of Veridical Conflux #4. Talk to him to start the quest. If you have not completed All by Myself, you may need to talk to him twice."},
+    {"title": "Get a Soulgauger SGR-1 and Blank Gauger Plates", "note": "Crates behind Ken in Abyssea - Altepa, G-8.",
+     "done": [],
+     "zone": 218, "spot": "ken",
+     "head": "Examine the crates behind Ken", "text": "Examine the two crates behind Ken. Take the Soulgauger SGR-1 from one crate and buy Blank Gauger Plates from the other. You need free inventory slots for the device and the plates."},
+    {"title": "Capture a Gauger Plate", "note": "Use the Soulgauger SGR-1 on any Notorious Monster in Abyssea.",
+     "done": [],
+     "head": "Capture a Gauger Plate from an Abyssea NM", "text": "Equip the Soulgauger SGR-1 and set a Blank Gauger Plate, then use it on any Notorious Monster in Abyssea to obtain a Gauger Plate."},
+    {"title": "Return the Gauger Plate to Ken", "note": "Abyssea - Altepa, G-8. Reward: 650 Cruor (first time) and a chance at an Empyrean hands seal.",
+     "done": [{"completed": true}],
+     "zone": 218, "spot": "ken",
+     "head": "Return the Gauger Plate to Ken", "text": "Bring the Gauger Plate back to Ken at G-8 to finish the quest. The first completion gives 650 Cruor, and you also have a chance at an Empyrean hands seal for DRG, PUP, DNC, or WHM. You can repeat the quest once per Vana'diel day without zoning."}
+  ]
+}

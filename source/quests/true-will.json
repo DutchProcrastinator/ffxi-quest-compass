@@ -1,0 +1,35 @@
+{
+  "name": "True Will",
+  "label": "Outlands quest",
+  "order": 15035,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 145
+  },
+  "completed": {
+    "log": 184,
+    "bit": 145
+  },
+  "requires": [
+    "ill-take-the-big-box"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ryoma",
+      "note": "Ryoma, H-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ryoma",
+      "text": "",
+      "zone": 252,
+      "spot": "ryoma"
+    }
+  ]
+}

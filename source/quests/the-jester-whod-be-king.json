@@ -1,0 +1,38 @@
+{
+  "name": "The Jester Who'd Be King",
+  "label": "Windurst 8-2",
+  "page": "Windurst Mission 8-2",
+  "order": 9217,
+  "about": "Windurst mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 21,
+  "current": {
+    "log": 65535,
+    "series": "windurst"
+  },
+  "requires": [
+    "vain"
+  ],
+  "finished": "Next is Doll of the Dead.",
+  "steps": [
+    {
+      "title": "Go to Apururu",
+      "note": "Apururu, H-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "241:609",
+      "head": "Go to Apururu",
+      "text": "",
+      "zone": 241,
+      "spot": "apururu"
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 149
+  }
+}

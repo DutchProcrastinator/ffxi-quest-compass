@@ -1,0 +1,35 @@
+{
+  "name": "Personal Hygiene",
+  "label": "Outlands quest",
+  "order": 15008,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 10
+  },
+  "completed": {
+    "log": 184,
+    "bit": 10
+  },
+  "requires": [
+    "even-more-gullibles-travels"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Gatih Mijurabi",
+      "note": "Gatih Mijurabi, I-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Gatih Mijurabi",
+      "text": "",
+      "zone": 250,
+      "spot": "gatih-mijurabi"
+    }
+  ]
+}

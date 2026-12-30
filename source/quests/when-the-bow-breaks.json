@@ -1,0 +1,34 @@
+{
+  "name": "When the Bow Breaks",
+  "label": "Aht Urhgan quest",
+  "order": 4069,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 45
+  },
+  "completed": {
+    "log": 192,
+    "bit": 45
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Gaweesh",
+      "note": "Gaweesh, G-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "48:280",
+      "head": "Go to Gaweesh",
+      "text": "",
+      "zone": 48,
+      "spot": "gaweesh"
+    }
+  ]
+}

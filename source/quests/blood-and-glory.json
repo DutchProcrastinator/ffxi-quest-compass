@@ -1,0 +1,34 @@
+{
+  "name": "Blood and Glory",
+  "label": "Windurst quest",
+  "order": 12080,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 87
+  },
+  "completed": {
+    "log": 160,
+    "bit": 87
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Shantotto",
+      "note": "Shantotto, K-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "239:450",
+      "head": "Go to Shantotto",
+      "text": "",
+      "zone": 239,
+      "spot": "shantotto"
+    }
+  ]
+}

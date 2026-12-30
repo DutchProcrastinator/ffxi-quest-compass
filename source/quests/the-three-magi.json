@@ -1,0 +1,32 @@
+{
+  "name": "The Three Magi",
+  "label": "Windurst quest",
+  "order": 12059,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 66
+  },
+  "completed": {
+    "log": 160,
+    "bit": 66
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Heavens Tower",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Heavens Tower",
+      "text": "",
+      "zone": 242
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "Return to the Depths",
+  "label": "Bastok quest",
+  "order": 11078,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 78
+  },
+  "completed": {
+    "log": 152,
+    "bit": 78
+  },
+  "requires": [
+    "a-question-of-faith"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ayame",
+      "note": "Ayame, K-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "237:881",
+      "head": "Go to Ayame",
+      "text": "",
+      "zone": 237,
+      "spot": "ayame"
+    }
+  ]
+}

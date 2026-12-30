@@ -1,0 +1,35 @@
+{
+  "name": "The Art of War",
+  "label": "Aht Urhgan quest",
+  "order": 4059,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 10
+  },
+  "completed": {
+    "log": 192,
+    "bit": 10
+  },
+  "requires": [
+    "finding-faults"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Hishahma",
+      "note": "Hishahma, K-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Hishahma",
+      "text": "",
+      "zone": 50,
+      "spot": "hishahma"
+    }
+  ]
+}

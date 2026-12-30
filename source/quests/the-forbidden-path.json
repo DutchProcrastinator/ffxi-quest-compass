@@ -1,0 +1,117 @@
+{
+  "name": "The Forbidden Path",
+  "label": "Crystal War quest",
+  "order": 7047,
+  "about": "Gather three strands for Karaha-Baruha's research in Windurst Waters [S].",
+  "checked": false,
+  "current": {
+    "log": 136,
+    "bit": 47
+  },
+  "completed": {
+    "log": 200,
+    "bit": 47
+  },
+  "requires": [
+    "the-long-march-north"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Zone into Windurst Waters [S]",
+      "note": "Cutscene starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 94,
+      "head": "Zone into Windurst Waters [S]",
+      "text": "Enter Windurst Waters [S] for a cutscene that starts the quest. You are asked to gather three strands in any order: an Irradiant strand, a Scintillant strand, and a Refulgent strand."
+    },
+    {
+      "title": "Examine the Gate of Darkness",
+      "note": "Inner Horutoto Ruins, I-7 (Map 4). You get the Irradiant strand.",
+      "done": [
+        {
+          "key_item": 1084
+        }
+      ],
+      "any_order": true,
+      "zone": 192,
+      "spot": "gate-of-darkness",
+      "head": "Examine the Gate of Darkness",
+      "text": "Go to Inner Horutoto Ruins, Map 4, Rose Tower at I-7. The Toraimarai Canal Survival Guide puts you right next to the entrance. Examine the Gate of Darkness to receive the Irradiant strand."
+    },
+    {
+      "title": "Get a Bottled Pixie",
+      "note": "Guaranteed drop from Yagudo High Priest in Meriphataud Mountains [S] or Castle Oztroja [S].",
+      "done": [],
+      "any_order": true,
+      "zone": 97,
+      "head": "Get a Bottled Pixie",
+      "text": "Obtain a Bottled Pixie for the Fey Blossoms in Grauberg [S]. It is a guaranteed drop from Yagudo High Priest (level 76 to 78) near the Meriphataud Mountains [S] Survival Guide, or inside Castle Oztroja [S] (level 77 to 79). It is Rare and Exclusive, so you cannot buy it on the Auction House."
+    },
+    {
+      "title": "Trade Bottled Pixie to Fey Blossoms",
+      "note": "Grauberg [S], F-5 (18:00-6:00). You get the Scintillant strand.",
+      "done": [
+        {
+          "key_item": 1082
+        }
+      ],
+      "any_order": true,
+      "zone": 89,
+      "spot": "fey-blossoms",
+      "head": "Check Fey Blossoms and trade Bottled Pixie",
+      "text": "Go to Fey Blossoms in Grauberg [S] at F-5. Check it once for a cutscene, check it again to be asked for a Bottled Pixie, then trade the Bottled Pixie between 18:00 and 6:00 to receive the Scintillant strand from Adrasteia. You can reach Witchfire Glen across Grauberg [S], or faster via the Veridical Conflux in Walk of Echoes from Pashhow Marshlands [S] if you have enough mission and Jeuno Voidwatch progress."
+    },
+    {
+      "title": "Get any Job Testimony",
+      "note": "Any Job Testimony works; does not need to match your job.",
+      "done": [],
+      "any_order": true,
+      "head": "Get any Job Testimony",
+      "text": "Obtain any Job Testimony to trade to the Writhing Flame in Castle Oztroja [S]. It does not have to match your current job. For a Scholar's Testimony, try the Orcs at I-11, west of the Survival Guide in East Ronfaure [S]: three of the four drop it often."
+    },
+    {
+      "title": "Trade Job Testimony to Writhing Flame",
+      "note": "Castle Oztroja [S], G-7. You get the Refulgent strand.",
+      "done": [
+        {
+          "key_item": 1083
+        }
+      ],
+      "any_order": true,
+      "zone": 99,
+      "spot": "writhing-flame",
+      "head": "Check Writhing Flame and trade Job Testimony",
+      "text": "Go to Castle Oztroja [S] at G-7 on the ground floor, in the north hallway north of the large central room. Examine the Writhing Flame for a cutscene, then trade it any Job Testimony to receive the Refulgent strand. You cannot complete this part on Geomancer or Rune Fencer."
+    },
+    {
+      "title": "Talk to Velda-Galda three times",
+      "note": "Windurst Waters [S], K-9. One cutscene per strand.",
+      "done": [],
+      "zone": 94,
+      "spot": "velda-galda",
+      "head": "Speak to Velda-Galda three times",
+      "text": "Return to Velda-Galda in Windurst Waters [S] at K-9 and speak to her three times. Each key item turn-in plays a separate cutscene."
+    },
+    {
+      "title": "Speak to Velda-Galda after one game day",
+      "note": "Windurst Waters [S], K-9. Final cutscene and reward.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "zone": 94,
+      "spot": "velda-galda",
+      "wait": {
+        "day": "game"
+      },
+      "head": "Wait one game day, then speak to Velda-Galda",
+      "text": "Wait until the next Vana'diel day, then speak to Velda-Galda at K-9 for the final cutscene and a stat potion depending on your job. Have a free inventory slot for the reward. If you are working on Wings of the Goddess missions, return to Crossroads of Time afterwards."
+    }
+  ]
+}

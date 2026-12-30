@@ -1,0 +1,77 @@
+{
+  "name": "Vegetable Vegetable Evolution",
+  "label": "Adoulin quest",
+  "order": 2015,
+  "about": "Check on Midras in Yorcia Weald after he heads out to research fertilizer ingredients.",
+  "checked": false,
+  "current": {
+    "log": 240,
+    "bit": 109
+  },
+  "completed": {
+    "log": 248,
+    "bit": 109
+  },
+  "requires": [
+    "vegetable-vegetable-revolution"
+  ],
+  "finished": "You received 12 Rarab Tails, 2,000 Bayld, and the title Vegetable Evolutionary. Next in this line is Vegetable Vegetable Crisis.",
+  "steps": [
+    {
+      "title": "Check Amchuchu's Laboratory",
+      "note": "Western Adoulin, J-10: start the quest at Inventors' Coalition.",
+      "wait": {
+        "day": "game",
+        "zone": true,
+        "after": "vegetable-vegetable-revolution"
+      },
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Check Amchuchu's Laboratory in Western Adoulin",
+      "text": "You need Adoulin fame level 4, Seekers of Adoulin Mission 2-2-1 or further, and Bastok Rank 5 (having completed the Rank 4 Magicite mission). Wait until the next Vana'diel day and change zones after finishing Vegetable Vegetable Revolution. Go to the back of the Inventors' Coalition in Western Adoulin at J-10 and check Amchuchu's Laboratory for a cutscene.",
+      "zone": 256,
+      "spot": "amchuchus-laboratory"
+    },
+    {
+      "title": "Check the ??? in Yorcia Weald",
+      "note": "Yorcia Weald, I-8: near Bryophitic Boulder Ergon Locus.",
+      "done": [
+        {
+          "key_item": 2376
+        },
+        {
+          "key_item": 2377
+        }
+      ],
+      "head": "Check the ??? in Yorcia Weald at I-8",
+      "text": "Head north from Frontier Station in Yorcia Weald to the ??? at I-8, near the Bryophitic Boulder Ergon Locus and close to the I-7/I-8 border. You can also go east from Bivouac #1, though a Reive may block that path. Do not confuse it with the Ergon Locus in the field of Numbing Blossoms at I-8. Checking the ??? gives you Midras's explosive sample and Report on Midras's explosive.",
+      "zone": 263,
+      "spot": "qm-bryophitic-boulder"
+    },
+    {
+      "title": "Enter the Tenshodo H.Q.",
+      "note": "Lower Jeuno, J-8: cutscene on entering.",
+      "done": [],
+      "head": "Enter the Tenshodo H.Q. in Lower Jeuno",
+      "text": "Go to Lower Jeuno and enter the Tenshodo H.Q. at J-8 for a cutscene.",
+      "zone": 245,
+      "spot": "door-tenshodo-hq"
+    },
+    {
+      "title": "Return to Amchuchu's Laboratory",
+      "note": "Western Adoulin, J-10: finish the quest.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Check Amchuchu's Laboratory in Western Adoulin",
+      "text": "Return to the Inventors' Coalition in Western Adoulin and check Amchuchu's Laboratory at J-10 for a cutscene. Keep a free inventory slot for your reward: 12 Rarab Tails, 2,000 Bayld, and the title Vegetable Evolutionary.",
+      "zone": 256,
+      "spot": "amchuchus-laboratory"
+    }
+  ]
+}

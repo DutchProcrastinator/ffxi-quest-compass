@@ -1,0 +1,68 @@
+{
+  "name": "Mistress of Ceremonies",
+  "label": "Adoulin quest",
+  "order": 2052,
+  "about": "Follow Ingrid into Yorcia Weald to find out what is happening with Faustoise.",
+  "checked": false,
+  "current": {
+    "log": 240,
+    "bit": 129
+  },
+  "completed": {
+    "log": 248,
+    "bit": 129
+  },
+  "requires": [
+    "no-mercy-for-the-wicked"
+  ],
+  "finished": "12,000 experience points, 3,000 Bayld, and an Elixir Tank.",
+  "steps": [
+    {
+      "title": "Talk to Rigobertine",
+      "note": "Eastern Adoulin, J-7. Starts the quest and gives Purple purgation cloth.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 2810
+        }
+      ],
+      "head": "Talk to Rigobertine",
+      "text": "Complete No Mercy for the Wicked first. Talk to Rigobertine outside the Order of Weatherspoon in Eastern Adoulin (J-7), near the Castle Adoulin gates Waypoint. You receive the Purple purgation cloth key item.",
+      "zone": 257,
+      "spot": "rigobertine"
+    },
+    {
+      "title": "Examine Suspicious Roots",
+      "note": "Yorcia Weald, G-6. Cutscene.",
+      "done": [],
+      "head": "Examine Suspicious Roots",
+      "text": "Go to Yorcia Weald (G-6) and examine the Suspicious Roots for a cutscene. From Bivouac #1, head north/northwest, take the first right going north, then take the first left going north. The roots are in an open area with Leafkin and Opo-opo, near the Pool of Clarity Ergon Locus.",
+      "zone": 263,
+      "spot": "suspicious-roots"
+    },
+    {
+      "title": "Defeat Headless Torturer",
+      "note": "Yorcia Weald, G-6. Battlefield at Suspicious Roots.",
+      "done": [],
+      "head": "Defeat Headless Torturer",
+      "text": "Examine the Suspicious Roots again to enter the battlefield against Headless Torturer, a Dullahan NM. Trusts can be summoned inside, and Ingrid fights alongside you; if Ingrid is defeated, you lose immediately. Headless Torturer uses Dullahan TP moves along with Tier V single-target, AoE elemental, and enfeebling spells. Party members who have not completed the quest also need a Purple purgation cloth to enter. If you lose, return to Rigobertine in Eastern Adoulin (J-7) for a new Purple purgation cloth.",
+      "zone": 263,
+      "spot": "suspicious-roots"
+    },
+    {
+      "title": "Examine Suspicious Roots",
+      "note": "Yorcia Weald, G-6. Final cutscene and reward.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Examine Suspicious Roots again",
+      "text": "After winning the fight, make sure you have a free inventory slot and examine the Suspicious Roots again. You get the final cutscene, 12,000 experience points, 3,000 Bayld, and an Elixir Tank.",
+      "zone": 263,
+      "spot": "suspicious-roots"
+    }
+  ]
+}

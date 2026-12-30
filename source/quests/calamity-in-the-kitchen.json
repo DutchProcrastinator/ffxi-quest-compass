@@ -1,0 +1,18 @@
+{
+  "name": "Calamity in the Kitchen",
+  "label": "Adoulin 2-6-1",
+  "page": "Seekers of Adoulin Mission 2-6-1",
+  "order": 1021,
+  "about": "Look into the castle's missing provisions from the Civic Arboretum.",
+  "checked": false,
+  "mission": 27,
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["aiming-for-ygnas"],
+  "finished": "You receive the Box of Adoulinian tomatoes key item. Next is Arciela's Promise.",
+  "steps": [
+    {"title": "Talk to Chalvava", "note": "Rala Waterways, F-11. Cutscene, Box of Adoulinian tomatoes.",
+     "done": [{"completed": true}],
+     "zone": 258, "spot": "chalvava",
+     "head": "Talk to Chalvava in Rala Waterways", "text": "Enter Rala Waterways from Western Adoulin at I-12, near the Rent-a-Room Waypoint and Home Point #2, for the shortest route to Chalvava at F-11. Talk to Chalvava and accept during the cutscene to receive the Box of Adoulinian tomatoes key item. If you decline, talk to Chalvava again and accept."}
+  ]
+}

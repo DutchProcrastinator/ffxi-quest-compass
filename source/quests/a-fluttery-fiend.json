@@ -1,0 +1,57 @@
+{
+  "name": "A Fluttery Fiend",
+  "label": "Abyssea quest",
+  "order": 5011,
+  "about": "Hunt the dread wamoura haunting Abyssea - Attohwa.",
+  "checked": false,
+  "requires": [
+    "dawn-of-death"
+  ],
+  "current": {
+    "log": 224,
+    "bit": 174
+  },
+  "completed": {
+    "log": 232,
+    "bit": 174
+  },
+  "finished": "You received a Lunar abyssite or an Ivory abyssite, depending on how many Abyssea storyline quests you have finished.",
+  "steps": [
+    {
+      "title": "Examine the Cavernous Maw",
+      "note": "Buburimu Peninsula, F-7. Cutscene with Reinhard.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "118:62",
+      "zone": 118,
+      "spot": "cavernous-maw",
+      "head": "Examine the Cavernous Maw in Buburimu Peninsula",
+      "text": "You must have a Traverser stone before you examine the Cavernous Maw at F-7. Examining it starts a cutscene with Reinhard and begins the quest."
+    },
+    {
+      "title": "Defeat Itzpapalotl",
+      "note": "Abyssea - Attohwa, ??? at K-10 near Veridical Conflux #7.",
+      "done": [],
+      "zone": 215,
+      "spot": "itzpapalotl",
+      "head": "Spawn and defeat Itzpapalotl",
+      "text": "Inside Abyssea - Attohwa, examine the ??? at K-10 near Veridical Conflux #7 while holding Venomous wamoura feeler, Bulbous crawler cocoon, and Distended chigoe abdomen. Itzpapalotl is a Fire-aligned wamoura that resists Fire, is weak to Water, and casts Firaga IV. It gains Blaze Spikes when readying and using a TP move, and Exuviation heals it for at least 3,000 HP based on the debuffs on it."
+    },
+    {
+      "title": "Exit Abyssea - Attohwa",
+      "note": "Cavernous Maw, E-3. Cutscene finishes the quest.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "zone": 215,
+      "spot": "cavernous-maw",
+      "head": "Leave Abyssea - Attohwa through the Cavernous Maw",
+      "text": "After defeating Itzpapalotl, exit Abyssea - Attohwa through the Cavernous Maw at E-3. A cutscene plays and completes the quest. Your reward is a Lunar abyssite or an Ivory abyssite, depending on how many Abyssea storyline quests you have completed."
+    }
+  ]
+}

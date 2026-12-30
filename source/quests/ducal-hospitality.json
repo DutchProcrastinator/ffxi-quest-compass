@@ -1,0 +1,34 @@
+{
+  "name": "Ducal Hospitality",
+  "label": "Jeuno quest",
+  "order": 13060,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 68
+  },
+  "completed": {
+    "log": 168,
+    "bit": 68
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Taillegeas",
+      "note": "Taillegeas, I-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "243:10058",
+      "head": "Go to Taillegeas",
+      "text": "",
+      "zone": 243,
+      "spot": "taillegeas"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "A Minstrel in Despair",
+  "label": "Jeuno quest",
+  "order": 13015,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 12
+  },
+  "completed": {
+    "log": 168,
+    "bit": 12
+  },
+  "requires": [
+    "the-old-monument"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Mertaire",
+      "note": "Mertaire, I-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "245:101",
+      "head": "Go to Mertaire",
+      "text": "",
+      "zone": 245,
+      "spot": "mertaire"
+    }
+  ]
+}

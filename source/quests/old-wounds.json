@@ -1,0 +1,34 @@
+{
+  "name": "Old Wounds",
+  "label": "San d'Oria quest",
+  "order": 10067,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 102
+  },
+  "completed": {
+    "log": 144,
+    "bit": 102
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Curilla",
+      "note": "Curilla, I-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "233:48",
+      "head": "Go to Curilla",
+      "text": "",
+      "zone": 233,
+      "spot": "curilla"
+    }
+  ]
+}

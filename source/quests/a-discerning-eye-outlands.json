@@ -1,0 +1,34 @@
+{
+  "name": "A Discerning Eye",
+  "label": "Outlands quest",
+  "page": "A Discerning Eye (Kazham)",
+  "order": 15012,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 14
+  },
+  "completed": {
+    "log": 184,
+    "bit": 14
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Swift",
+      "note": "Swift, H-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Swift",
+      "text": "",
+      "zone": 250,
+      "spot": "swift"
+    }
+  ]
+}

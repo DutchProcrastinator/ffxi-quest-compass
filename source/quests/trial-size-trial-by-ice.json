@@ -1,0 +1,33 @@
+{
+  "name": "Trial-Size Trial by Ice",
+  "label": "San d'Oria quest",
+  "order": 10072,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 107
+  },
+  "completed": {
+    "log": 144,
+    "bit": 107
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Castilchat",
+      "note": "Castilchat, E-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Castilchat",
+      "text": "",
+      "zone": 231,
+      "spot": "castilchat"
+    }
+  ]
+}

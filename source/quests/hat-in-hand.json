@@ -1,0 +1,33 @@
+{
+  "name": "Hat in Hand",
+  "label": "Windurst quest",
+  "order": 12000,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 0
+  },
+  "completed": {
+    "log": 160,
+    "bit": 0
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Baren-Moren",
+      "note": "Baren-Moren, H-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Baren-Moren",
+      "text": "",
+      "zone": 238,
+      "spot": "baren-moren"
+    }
+  ]
+}

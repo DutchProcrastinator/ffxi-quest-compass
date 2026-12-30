@@ -1,0 +1,36 @@
+{
+  "name": "Water Way to Go!",
+  "label": "Windurst quest",
+  "order": 12020,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 16
+  },
+  "completed": {
+    "log": 160,
+    "bit": 16
+  },
+  "requires": [
+    "overnight-delivery"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ohbiru-Dohbiru",
+      "note": "Ohbiru-Dohbiru, J-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "238:355",
+      "head": "Go to Ohbiru-Dohbiru",
+      "text": "",
+      "zone": 238,
+      "spot": "ohbiru-dohbiru"
+    }
+  ]
+}

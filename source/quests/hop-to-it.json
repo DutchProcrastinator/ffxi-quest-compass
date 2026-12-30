@@ -1,0 +1,67 @@
+{
+  "name": "Hop to It",
+  "label": "Adoulin quest",
+  "order": 2078,
+  "about": "Drive off a chapuli leader troubling the crops in Yahse Hunting Grounds.",
+  "checked": false,
+  "current": {
+    "log": 240,
+    "bit": 6
+  },
+  "completed": {
+    "log": 248,
+    "bit": 6
+  },
+  "requires": [],
+  "finished": "2,000 experience points and 200 Bayld.",
+  "steps": [
+    {
+      "title": "Talk to Chya Mindorah",
+      "note": "Chya Mindorah, I-8.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Chya Mindorah",
+      "text": "Talk to Chya Mindorah next to Bivouac #1 in Yahse Hunting Grounds (I-8) to start the quest. She asks you to deal with a chapuli that has been eating the local crops.",
+      "zone": 260,
+      "spot": "chya-mindorah"
+    },
+    {
+      "title": "Defeat Calfcleaving Chapuli",
+      "note": "Around the ??? at I-6/I-7.",
+      "done": [],
+      "head": "Defeat Calfcleaving Chapuli",
+      "text": "Head north to the border of I-6 and I-7, where a ??? sits between two small areas of Calfcleaving Chapuli. Defeat Calfcleaving Chapuli until you see the message \"You are suddenly overcome with a sense of foreboding...\" or \"The smell of bloodlust hangs thick in the air!\" The number needed is random. Calfcleaving Chapuli link, and checking the ??? too early only shows \"You feel something approaching from the shadows.\"",
+      "zone": 260,
+      "spot": "qm-chapuli"
+    },
+    {
+      "title": "Defeat Bothersome Chapuli",
+      "note": "???, I-6/I-7. Chapuli horn.",
+      "done": [
+        {
+          "key_item": 2221
+        }
+      ],
+      "head": "Examine ??? and defeat Bothersome Chapuli",
+      "text": "Examine the ??? at the border of I-6 and I-7 to spawn the notorious monster Bothersome Chapuli. Defeat it to receive the key item Chapuli horn.",
+      "zone": 260,
+      "spot": "qm-chapuli"
+    },
+    {
+      "title": "Return to Chya Mindorah",
+      "note": "Chya Mindorah, I-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Return to Chya Mindorah",
+      "text": "Return to Chya Mindorah at Bivouac #1 (I-8) to finish the quest. You receive 2,000 experience points and 200 Bayld.",
+      "zone": 260,
+      "spot": "chya-mindorah"
+    }
+  ]
+}

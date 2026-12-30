@@ -1,0 +1,66 @@
+{
+  "name": "Dance of the Tengu",
+  "label": "Voracious Resurgence 6-3",
+  "page": "The Voracious Resurgence Mission 6-3",
+  "order": 8325,
+  "about": "Track down Zhuu Buxu at the waterfall in Reisenjima.",
+  "checked": false,
+  "mission": 25,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is Raebrimm's Rebirth.",
+  "steps": [
+    {
+      "title": "Talk to Reikuu",
+      "note": "Reikuu, K-8. Cutscene.",
+      "done": [],
+      "head": "Talk to Reikuu in Reisenjima",
+      "text": "Go to Reisenjima near Ethereal Ingress #6 and talk to Reikuu at K-8. A cutscene begins the mission.",
+      "zone": 291,
+      "spot": "reikuu"
+    },
+    {
+      "title": "Examine the Babbling Brook",
+      "note": "Babbling Brook, F-5. Cutscene.",
+      "done": [],
+      "head": "Examine the Babbling Brook in Reisenjima",
+      "text": "Head to F-5 near Ethereal Ingress #4 in Reisenjima and examine the Babbling Brook for a cutscene.",
+      "zone": 291,
+      "spot": "babbling-brook"
+    },
+    {
+      "title": "Defeat Zhuu Buxu",
+      "note": "Babbling Brook, F-5. 15-minute battle.",
+      "done": [],
+      "head": "Enter the battle against Zhuu Buxu",
+      "text": "Examine the Babbling Brook at F-5 again to enter the Dance of the Tengu battlefield against Zhuu Buxu. It has a 15-minute time limit and uses the normal Omen queue; Trusts can be used. Zhuu Buxu has about 125,000 HP and can use Mijin Gakure. Nii Aquu fights alongside you and must be kept alive. Winning starts a cutscene automatically.",
+      "zone": 291,
+      "spot": "babbling-brook"
+    },
+    {
+      "title": "Defeat Reikuu",
+      "note": "Babbling Brook, F-5. 15-minute battle.",
+      "done": [],
+      "head": "Enter the battle against Reikuu",
+      "text": "Examine the Babbling Brook at F-5 again to enter the second Dance of the Tengu battlefield, this time against Reikuu. It has a 15-minute time limit and uses the normal Omen queue; Trusts can be used. Reikuu has about 90,000 HP and can use Mijin Gakure for over 2,000 damage even in full damage-taken gear. Gessho fights alongside you and must be kept alive, though he can still win even if all party members are KOed. Both Reikuu and Gessho summon clones; damaging the real Reikuu can trigger a blue stagger that removes all of Reikuu's clones. Winning starts a cutscene automatically.",
+      "zone": 291,
+      "spot": "babbling-brook"
+    },
+    {
+      "title": "Return to Reikuu",
+      "note": "Reikuu, K-8. Tengu Shawl and Tengu War Fan.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Talk to Reikuu in Reisenjima",
+      "text": "Return to Reikuu at K-8 near Ethereal Ingress #6 in Reisenjima for the final cutscene. Make sure you have two free inventory slots for the Tengu Shawl and Tengu War Fan rewards, along with the title Tireless Tracker.",
+      "zone": 291,
+      "spot": "reikuu"
+    }
+  ]
+}

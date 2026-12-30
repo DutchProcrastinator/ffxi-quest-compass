@@ -1,0 +1,184 @@
+{
+  "name": "The Emissary",
+  "label": "Bastok 2-3",
+  "page": "Bastok Mission 2-3",
+  "order": 9105,
+  "about": "Visit the Bastokan consulates in San d'Oria and Windurst to gather intelligence.",
+  "checked": false,
+  "mission": 5,
+  "current": {
+    "log": 65535,
+    "series": "bastok"
+  },
+  "requires": [
+    "wading-beasts"
+  ],
+  "finished": "You are now Rank 3, with 3,000 gil and the Adventurer's Certificate. Next is The Four Musketeers.",
+  "steps": [
+    {
+      "title": "Accept the mission from a Gate Guard",
+      "note": "Malduc, J-8 in Metalworks (or any Bastok Gate Guard).",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 237,
+      "spot": "malduc",
+      "head": "Accept The Emissary from a Bastok Gate Guard",
+      "text": "If the mission is not offered yet, trade three or more crystals to a Conquest NPC to raise your rank bar. Then talk to Malduc in the Metalworks, or any other Bastok Gate Guard, and accept The Emissary."
+    },
+    {
+      "title": "Talk to Naji",
+      "note": "Metalworks, J-8. Gives Letter to the consuls.",
+      "done": [
+        {
+          "event": "237:713"
+        },
+        {
+          "key_item": 6
+        }
+      ],
+      "zone": 237,
+      "spot": "naji",
+      "head": "Talk to Naji outside the President's Office",
+      "text": "Talk to Naji at J-8 in the Metalworks to meet President Karst. You can choose \"No questions.\" to skip his questions. You receive the Letter to the consuls key item and can visit San d'Oria or Windurst in either order; this guide takes San d'Oria first."
+    },
+    {
+      "title": "Talk to Baraka in Northern San d'Oria",
+      "note": "Consulate of Bastok, K-10.",
+      "done": [
+        {
+          "event": "231:581"
+        }
+      ],
+      "zone": 231,
+      "spot": "baraka",
+      "head": "Talk to Baraka at the Consulate of Bastok",
+      "text": "Travel to Northern San d'Oria and enter the Consulate of Bastok at K-10. Speak with the receptionist Baraka to begin the San d'Oria leg of the mission."
+    },
+    {
+      "title": "Talk to Helaku",
+      "note": "Northern San d'Oria, K-10 (back room).",
+      "done": [
+        {
+          "event": "231:536"
+        }
+      ],
+      "zone": 231,
+      "spot": "helaku",
+      "head": "Talk to Helaku in the back room",
+      "text": "Go into the back room of the Consulate of Bastok and talk to Helaku. He sends you to Chateau d'Oraguille."
+    },
+    {
+      "title": "Talk to Halver in Chateau d'Oraguille",
+      "note": "Chateau d'Oraguille, I-9.",
+      "done": [
+        {
+          "event": "233:501"
+        }
+      ],
+      "zone": 233,
+      "spot": "halver",
+      "head": "Talk to Halver",
+      "text": "Enter Chateau d'Oraguille and speak to Halver at I-9. He asks you to defeat Warchief Vatgit in Ghelsba Outpost. If you get a cutscene for The Voracious Resurgence instead, zone out and back in and talk to him again."
+    },
+    {
+      "title": "Defeat Warchief Vatgit",
+      "note": "Ghelsba Outpost, H-7. Timed spawn (level 16).",
+      "done": [],
+      "zone": 140,
+      "spot": "warchief-vatgit",
+      "head": "Defeat Warchief Vatgit in Ghelsba Outpost",
+      "text": "Head to H-7 in Ghelsba Outpost and defeat Warchief Vatgit, a level 16 Orc notorious monster that respawns every 16 minutes. If you have the Survival Guide in Fort Ghelsba, warp there and zone back out to Ghelsba Outpost."
+    },
+    {
+      "title": "Return to Helaku",
+      "note": "Northern San d'Oria, K-10.",
+      "done": [
+        {
+          "event": "231:543"
+        }
+      ],
+      "zone": 231,
+      "spot": "helaku",
+      "head": "Report back to Helaku",
+      "text": "Return to the Consulate of Bastok in Northern San d'Oria and talk to Helaku. He finishes the San d'Oria portion and directs you to Windurst."
+    },
+    {
+      "title": "Talk to Melek in Port Windurst",
+      "note": "Consulate of Bastok, F-6.",
+      "done": [
+        {
+          "event": "240:61"
+        }
+      ],
+      "zone": 240,
+      "spot": "melek",
+      "head": "Talk to Melek at the Consulate of Bastok",
+      "text": "Travel to Port Windurst and enter the Consulate of Bastok at F-6. Talk to Melek behind the Bastokan Consul door on the right."
+    },
+    {
+      "title": "Talk to Kupipi in Heavens Tower",
+      "note": "Heavens Tower, H-7. Gives Dark key.",
+      "done": [
+        {
+          "event": "242:242"
+        },
+        {
+          "key_item": 34
+        }
+      ],
+      "zone": 242,
+      "head": "Talk to Kupipi at the Clerical Chamber door",
+      "text": "Enter Heavens Tower from Windurst Walls (H-7). Kupipi is behind the Clerical Chamber door. You receive the Dark key key item."
+    },
+    {
+      "title": "Defeat the Black Dragon in Balga's Dais",
+      "note": "Enter Balga's Dais from Giddeus. Gives Kindred crest.",
+      "done": [
+        {
+          "key_item": 13
+        }
+      ],
+      "zone": 145,
+      "spot": "balgas-dais",
+      "head": "Enter Balga's Dais and win the battlefield",
+      "text": "Go through Giddeus to Balga's Dais. The Burning Circle starts a fight with the level 25 Black Dragon and Seeker. Trusts can be summoned. Winning awards the Kindred crest key item."
+    },
+    {
+      "title": "Return to Melek",
+      "note": "Port Windurst, F-6. Gives Kindred report.",
+      "done": [
+        {
+          "event": "240:66"
+        },
+        {
+          "key_item": 29
+        }
+      ],
+      "zone": 240,
+      "spot": "melek",
+      "head": "Report back to Melek",
+      "text": "Return to the Consulate of Bastok in Port Windurst and talk to Melek. He gives you the Kindred report key item and tells you to return to Bastok."
+    },
+    {
+      "title": "Return to Naji",
+      "note": "Metalworks, J-8. Completes the mission.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "237:714",
+      "zone": 237,
+      "spot": "naji",
+      "head": "Talk to Naji to complete the mission",
+      "text": "Return to the Metalworks and talk to Naji outside the President's Office at J-8. You advance to Rank 3 and receive 3,000 gil and the Adventurer's Certificate."
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 69
+  }
+}

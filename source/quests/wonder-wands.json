@@ -1,0 +1,35 @@
+{
+  "name": "Wonder Wands",
+  "label": "Windurst quest",
+  "order": 12048,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 48
+  },
+  "completed": {
+    "log": 160,
+    "bit": 48
+  },
+  "requires": [
+    "making-amens"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Hakkuru-Rinkuru",
+      "note": "Hakkuru-Rinkuru, E-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Hakkuru-Rinkuru",
+      "text": "",
+      "zone": 240,
+      "spot": "hakkuru-rinkuru"
+    }
+  ]
+}

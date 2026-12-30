@@ -1,0 +1,52 @@
+{
+  "name": "Western Waypoints, Ho!",
+  "label": "Adoulin quest",
+  "order": 2012,
+  "about": "Attune your geomagnetron to every Waypoint in Western Adoulin for Alienor.",
+  "checked": false,
+  "current": {
+    "log": 240,
+    "bit": 50
+  },
+  "completed": {
+    "log": 248,
+    "bit": 50
+  },
+  "requires": [],
+  "finished": "You received 1000 Experience Points, 500 Bayld, and 3000 Kinetic Units.",
+  "steps": [
+    {
+      "title": "Talk to Alienor",
+      "note": "Western Adoulin, E-8 (outside the Pioneers' Coalition).",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Alienor outside the Pioneers' Coalition",
+      "text": "Talk to Alienor at E-8 in Western Adoulin, outside the Pioneers' Coalition, to start the quest. She asks you to attune your geomagnetron to all 9 Waypoints in Western Adoulin. If you have already attuned to all of them, talk to her again to finish.",
+      "zone": 256,
+      "spot": "alienor"
+    },
+    {
+      "title": "Attune all 9 Waypoints",
+      "note": "Western Adoulin (all 9 Waypoints).",
+      "done": [],
+      "head": "Attune your geomagnetron to all 9 Waypoints in Western Adoulin",
+      "text": "Visit and attune to all 9 Waypoints in Western Adoulin: Platea Triumphus at H-8, Pioneers' Coalition at E-8, Mummers' Coalition at G-10, Inventors' Coalition at J-9, Auction House at F-10, Rent-a-Room at H-11, Big Bridge at L-9, Airship Docks at H-4, and Adoulin Waterfront at I-5."
+    },
+    {
+      "title": "Return to Alienor",
+      "note": "Western Adoulin, E-8. Gives 1000 EXP, 500 Bayld, 3000 Kinetic Units.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Return to Alienor in Western Adoulin",
+      "text": "Talk to Alienor at E-8 in Western Adoulin once all 9 Waypoints are attuned. She rewards you with 1000 Experience Points, 500 Bayld, and 3000 Kinetic Units.",
+      "zone": 256,
+      "spot": "alienor"
+    }
+  ]
+}

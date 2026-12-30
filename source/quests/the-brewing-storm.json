@@ -1,0 +1,18 @@
+{
+  "name": "The Brewing Storm",
+  "label": "Rhapsodies 3-2",
+  "page": "Rhapsodies of Vanadiel Mission 3-2",
+  "order": 132,
+  "about": "Help Iroha hold back the narakas in Reisenjima.",
+  "checked": false,
+  "mission": 150,
+  "current": {"log": 65535},
+  "requires": ["darkness-beckons"],
+  "finished": "Next is The River Runs Red.",
+  "steps": [
+    {"title": "Defeat three Perfervid Narakas", "note": "Reisenjima, K-8, near Ethereal Ingress #6 (20:00 to 4:00). Automatically advances to the next mission.",
+     "done": [{"completed": true}],
+     "zone": 291, "spot": "ingress-6",
+     "head": "Defeat three Perfervid Narakas near Ethereal Ingress #6", "text": "Go to Reisenjima near Ethereal Ingress #6 (K-8) between 20:00 and 4:00 and defeat three Perfervid Narakas. They are normally level 123 to 125 with True Sight aggro, but Rhapsody in Mauve lowers their level to 107 when you gain enmity. Buy a Mollifier from Shiftrix at F-12 for 500 Silt first so defeating one does not spawn a level 126 Ascended Naraka; it wears off if you leave the zone. If you are in a party or alliance, do not leave the party or zone out during combat or their level and HP will reset. Defeating the third one automatically starts the next mission."}
+  ]
+}

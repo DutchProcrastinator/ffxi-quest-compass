@@ -1,0 +1,61 @@
+{
+  "name": "Crimson Carpet I (Attohwa)",
+  "label": "Abyssea quest",
+  "order": 5063,
+  "about": "Infuse a rear trap in Abyssea - Attohwa with paralysis trap fluid.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 136
+  },
+  "completed": {
+    "log": 232,
+    "bit": 136
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Talk to the Resistance Sapper",
+      "note": "Abyssea - Attohwa (F-9); Paralysis trap fluid.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1629
+        }
+      ],
+      "head": "Talk to the Resistance Sapper",
+      "text": "Talk to the Resistance Sapper near Veridical Conflux #00 to start the quest and receive the key item Paralysis trap fluid. Only one Ward Warden, Desert Rain, or Crimson Carpet quest can be completed per Vana'diel day across all Abyssea areas.",
+      "zone": 215,
+      "spot": "resistance-sapper"
+    },
+    {
+      "title": "Infuse a Rear Trap",
+      "note": "Abyssea - Attohwa; Paralysis trap fluid bottle.",
+      "done": [
+        {
+          "key_item": 1630
+        }
+      ],
+      "head": "Infuse a Rear Trap",
+      "text": "Walk southwest from the Resistance Sapper to the nearest Rear Trap. Check it to learn what distance to stand at: 1 yalm is just inside the fringe, 2 yalms is right next to the trap without touching it, and 5 yalms is the maximum distance. Move into place and check the Rear Trap again to infuse it; when done right, you are told to report back and silently receive the key item Paralysis trap fluid bottle.",
+      "zone": 215,
+      "spot": "rear-trap"
+    },
+    {
+      "title": "Return to the Resistance Sapper",
+      "note": "Abyssea - Attohwa (F-9); quest complete.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Return to the Resistance Sapper",
+      "text": "Return to the Resistance Sapper to finish the quest. You receive 30 to 1,000 Cruor and 15 to 70 Resistance Credits depending on how accurate your distance from the trap was, and possibly an Empyrean Armor +1 head seal.",
+      "zone": 215,
+      "spot": "resistance-sapper"
+    }
+  ]
+}

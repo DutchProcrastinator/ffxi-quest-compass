@@ -1,0 +1,33 @@
+{
+  "name": "Redeeming Rocks",
+  "label": "Crystal War quest",
+  "order": 7004,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 4
+  },
+  "completed": {
+    "log": 200,
+    "bit": 4
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Kocco Ehllek",
+      "note": "Kocco Ehllek, H-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Kocco Ehllek",
+      "text": "",
+      "zone": 94,
+      "spot": "kocco-ehllek"
+    }
+  ]
+}

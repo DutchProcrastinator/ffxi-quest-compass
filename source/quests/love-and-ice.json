@@ -1,0 +1,34 @@
+{
+  "name": "Love and Ice",
+  "label": "Bastok quest",
+  "order": 11043,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 43
+  },
+  "completed": {
+    "log": 152,
+    "bit": 43
+  },
+  "requires": [
+    "the-sirens-tear"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "236:186",
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

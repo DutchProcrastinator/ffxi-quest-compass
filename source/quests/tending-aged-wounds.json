@@ -1,0 +1,45 @@
+{
+  "name": "Tending Aged Wounds",
+  "label": "Promathia 3-4",
+  "page": "Promathia Mission 3-4",
+  "order": 6111,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "mission": 350,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "the-road-forks"
+  ],
+  "finished": "Next is Darkness Named.",
+  "steps": [
+    {
+      "title": "Enter Lower Jeuno",
+      "note": "Lower Jeuno.",
+      "done": [
+        {
+          "event": "245:70"
+        }
+      ],
+      "head": "Enter Lower Jeuno",
+      "text": "A cutscene plays as you zone in.",
+      "zone": 245
+    },
+    {
+      "title": "Click the Neptune's Spire door",
+      "note": "Door:\"Neptune's Spire\", J-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "245:22",
+      "head": "Click the Neptune's Spire door",
+      "text": "The door to the Tenshodo headquarters. Another cutscene plays.",
+      "zone": 245,
+      "spot": "door-neptunes-spire"
+    }
+  ]
+}

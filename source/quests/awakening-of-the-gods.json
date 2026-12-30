@@ -1,0 +1,38 @@
+{
+  "name": "Awakening of the Gods",
+  "label": "Windurst 7-2",
+  "page": "Windurst Mission 7-2",
+  "order": 9215,
+  "about": "Windurst mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 19,
+  "current": {
+    "log": 65535,
+    "series": "windurst"
+  },
+  "requires": [
+    "the-sixth-ministry"
+  ],
+  "finished": "Next is Vain.",
+  "steps": [
+    {
+      "title": "Go to Leepe-Hoppe",
+      "note": "Leepe-Hoppe, J-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "238:742",
+      "head": "Go to Leepe-Hoppe",
+      "text": "",
+      "zone": 238,
+      "spot": "leepe-hoppe"
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 147
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "name": "Moglesse Oblige",
+  "label": "Voracious Resurgence 11-1",
+  "page": "The Voracious Resurgence Mission 11-1",
+  "order": 8343,
+  "about": "The Voracious Resurgence mission in La Theine Plateau.",
+  "checked": false,
+  "mission": 43,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is The Voracious Beast.",
+  "steps": [
+    {
+      "title": "Talk to your Moogle in Bastok",
+      "note": "Your home nation Mog House. Cutscene.",
+      "done": [],
+      "head": "Talk to your Moogle in your Bastok Mog House",
+      "text": "Enter your Mog House in Bastok (from Bastok Mines, Bastok Markets or Port Bastok) and speak to your Moogle for a cutscene."
+    },
+    {
+      "title": "Examine ??? at the Stone Circle",
+      "note": "La Theine Plateau, G-6. Cutscene.",
+      "done": [],
+      "zone": 102,
+      "spot": "stone-circle",
+      "head": "Examine the ??? at the Stone Circle in La Theine Plateau",
+      "text": "Head to the Stone Circle at G-6 in La Theine Plateau and examine the ??? for a cutscene. The quickest way is Unity Warp (99) to La Theine Plateau, or use a Survival Guide or Teleport-Holla."
+    },
+    {
+      "title": "Examine Moogle Meeting",
+      "note": "La Theine Plateau, H-10. Cutscene.",
+      "done": [],
+      "zone": 102,
+      "spot": "moogle-meeting",
+      "head": "Examine the Moogle Meeting in La Theine Plateau",
+      "text": "Go to H-10 in La Theine Plateau and examine the Moogle Meeting for a cutscene. The Proto-Waypoint to La Theine Plateau is quickest. Without it, warp by Survival Guide to Ordelle's Caves and go to B. Take path D from map 1 to map 2, drop down the hole at H-11 (south-east) to map 3, and use the third exit to La Theine Plateau."
+    },
+    {
+      "title": "Win the Moglesse Oblige battlefield",
+      "note": "La Theine Plateau, H-10. Battle; Plat. Mog. Belt.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "zone": 102,
+      "spot": "moogle-meeting",
+      "head": "Examine the Moogle Meeting again for the battle",
+      "text": "Go to the Moogle Meeting (H-10) once more for the Moglesse Oblige battlefield: Spikehelm Argok (Orc DRK), Tethys (Gigas MNK), Garmatur the Merciless (Troll RDM) and Antican Curule Aedillis (BLM). Trusts may be used, and all four foes can be slept and silenced. Winning starts a cutscene automatically and awards Plat. Mog. Belt, so keep a free inventory slot."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "A Smudge on One's Record",
+  "label": "Windurst quest",
+  "order": 12016,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 12
+  },
+  "completed": {
+    "log": 160,
+    "bit": 12
+  },
+  "requires": [
+    "chasing-tales"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Hariga-Origa",
+      "note": "Hariga-Origa, F-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "238:417",
+      "head": "Go to Hariga-Origa",
+      "text": "",
+      "zone": 238,
+      "spot": "hariga-origa"
+    }
+  ]
+}

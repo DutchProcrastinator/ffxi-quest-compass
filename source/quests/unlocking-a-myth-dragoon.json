@@ -1,0 +1,34 @@
+{
+  "name": "Unlocking a Myth (Dragoon)",
+  "label": "Jeuno quest",
+  "page": "Unlocking a Myth",
+  "order": 13112,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 115
+  },
+  "completed": {
+    "log": 168,
+    "bit": 115
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Zalsuhm",
+      "note": "Zalsuhm, H-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Zalsuhm",
+      "text": "",
+      "zone": 245,
+      "spot": "zalsuhm"
+    }
+  ]
+}

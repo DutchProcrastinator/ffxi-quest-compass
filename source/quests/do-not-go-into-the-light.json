@@ -1,0 +1,84 @@
+{
+  "name": "Do Not Go Into the Light",
+  "label": "Adoulin quest",
+  "order": 2019,
+  "about": "Help a young man at the infirmary in Western Adoulin.",
+  "checked": false,
+  "current": {
+    "log": 240,
+    "bit": 122
+  },
+  "completed": {
+    "log": 248,
+    "bit": 122
+  },
+  "requires": [
+    "flowers-for-svenja"
+  ],
+  "bring": [
+    {"item": 658, "name": "Damascus Ingot", "until": 4},
+    {"item": 4096, "name": "Fire Crystal", "until": 4}
+  ],
+  "finished": "You receive 1,000 Bayld. This unlocks Hypocritical Oath.",
+  "steps": [
+    {
+      "title": "Check Door: Svenja's Manor",
+      "note": "Door: Svenja's Manor, I-8. Wait one game day after Flowers for Svenja.",
+      "done": [
+        {"active": true}
+      ],
+      "wait": {"day": "game", "after": "flowers-for-svenja"},
+      "head": "Check Door: Svenja's Manor in Western Adoulin",
+      "text": "You must finish Flowers for Svenja and wait one game day before you can start this quest. Check Door: Svenja's Manor at I-8 in Western Adoulin, near the Couriers' Coalition Waypoint.",
+      "zone": 256,
+      "spot": "door-svenjas-manor"
+    },
+    {
+      "title": "Check Door: Hospital",
+      "note": "Door: Hospital, I-9.",
+      "done": [],
+      "head": "Check Door: Hospital in Western Adoulin",
+      "text": "Go to I-9 in Western Adoulin, to the left as you leave Svenja's Manor. Check Door: Hospital.",
+      "zone": 256,
+      "spot": "door-hospital"
+    },
+    {
+      "title": "Talk to Borghest",
+      "note": "Borghest, K-10 in Morimar Basalt Fields.",
+      "done": [],
+      "head": "Talk to Borghest at the Morimar Basalt Fields Frontier Station",
+      "text": "Go to the Frontier Station at K-10 in Morimar Basalt Fields and talk to Borghest.",
+      "zone": 265,
+      "spot": "borghest"
+    },
+    {
+      "title": "Get Urunday Lumber, Damascus Ingot, and Fire Crystal",
+      "note": "One of each item.",
+      "done": [],
+      "head": "Obtain a piece of Urunday Lumber, a Damascus Ingot, and a Fire Crystal",
+      "text": "Get one piece of Urunday Lumber, one Damascus Ingot, and one Fire Crystal. You can buy them on the Auction House. Without it, Urunday Lumber is made with Woodworking (level 92) from an Urunday Log and a Wind Crystal; Damascus Ingot is made with Smithing (level 103) from Relic Iron, Wootz Ore, two Vanadium Ores, and a Fire Crystal, or traded from Antiqix in Castle Oztroja (F-8) for 28 L. Jadeshells; Fire Crystals drop from fire-based monsters that grant experience points while under Signet, Sanction, Sigil, or Ionis."
+    },
+    {
+      "title": "Trade items to Chanteillie",
+      "note": "Chanteillie, J-10. Key item: Inventors' Coalition pickaxe.",
+      "done": [
+        {"key_item": 2459}
+      ],
+      "head": "Trade the items to Chanteillie at the Inventors' Coalition",
+      "text": "Go to the Inventors' Coalition at J-10 in Western Adoulin. Trade the Urunday Lumber, Damascus Ingot, and Fire Crystal to Chanteillie to receive the Inventors' Coalition pickaxe key item. She will not take them if she is waiting for items for Vegetable Vegetable Crisis.",
+      "zone": 256,
+      "spot": "chanteillie"
+    },
+    {
+      "title": "Return to Door: Hospital",
+      "note": "Door: Hospital, I-9. Reward: 1,000 Bayld.",
+      "done": [
+        {"completed": true}
+      ],
+      "head": "Check Door: Hospital in Western Adoulin",
+      "text": "Return to Door: Hospital at I-9 in Western Adoulin and check it to finish the quest and receive 1,000 Bayld.",
+      "zone": 256,
+      "spot": "door-hospital"
+    }
+  ]
+}

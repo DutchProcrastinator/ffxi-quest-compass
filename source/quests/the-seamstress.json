@@ -1,0 +1,34 @@
+{
+  "name": "The Seamstress",
+  "label": "San d'Oria quest",
+  "order": 10005,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 5
+  },
+  "completed": {
+    "log": 144,
+    "bit": 5
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Hanaa Punaa",
+      "note": "Hanaa Punaa, E-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "230:530",
+      "head": "Go to Hanaa Punaa",
+      "text": "",
+      "zone": 230,
+      "spot": "hanaa-punaa"
+    }
+  ]
+}

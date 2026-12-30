@@ -1,0 +1,38 @@
+{
+  "name": "Where Two Paths Converge",
+  "label": "Bastok 9-2",
+  "page": "Bastok Mission 9-2",
+  "order": 9119,
+  "about": "Bastok mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 23,
+  "current": {
+    "log": 65535,
+    "series": "bastok"
+  },
+  "requires": [
+    "the-salt-of-the-earth"
+  ],
+  "finished": "This was the last mission.",
+  "steps": [
+    {
+      "title": "Go to Iron Eater",
+      "note": "Iron Eater, J-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "237:782",
+      "head": "Go to Iron Eater",
+      "text": "",
+      "zone": 237,
+      "spot": "iron-eater"
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 87
+  }
+}

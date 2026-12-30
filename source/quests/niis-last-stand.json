@@ -1,0 +1,79 @@
+{
+  "name": "Nii's Last Stand",
+  "label": "Voracious Resurgence 6-2",
+  "page": "The Voracious Resurgence Mission 6-2",
+  "order": 8324,
+  "about": "Investigate a forgotten Yagudo incident in Reisenjima with Incantrix's help.",
+  "checked": false,
+  "mission": 24,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is Dance of the Tengu.",
+  "steps": [
+    {
+      "title": "Talk to Reikuu",
+      "note": "Reikuu, K-8. Cutscene.",
+      "done": [],
+      "head": "Talk to Reikuu",
+      "text": "Speak with Reikuu near Ethereal Ingress #6 in Reisenjima (K-8) for a cutscene to begin the mission. You do not need to change zones after the previous mission.",
+      "zone": 291,
+      "spot": "reikuu"
+    },
+    {
+      "title": "Talk to Incantrix",
+      "note": "Incantrix, G-14. Cutscene.",
+      "done": [],
+      "head": "Talk to Incantrix",
+      "text": "Warp to Ethereal Ingress #10 in Reisenjima and speak with Incantrix (G-14) for a cutscene.",
+      "zone": 291,
+      "spot": "incantrix"
+    },
+    {
+      "title": "Examine Babbling Brook",
+      "note": "Babbling Brook, F-5. Cutscene.",
+      "done": [],
+      "head": "Examine the Babbling Brook",
+      "text": "Take Ethereal Ingress #4 in Reisenjima, then touch the Babbling Brook in the river (F-5) and watch.",
+      "zone": 291,
+      "spot": "babbling-brook"
+    },
+    {
+      "title": "Return to Incantrix",
+      "note": "Incantrix, G-14. Cutscene.",
+      "done": [],
+      "head": "Return to Incantrix",
+      "text": "Return to Incantrix near Ethereal Ingress #10 in Reisenjima (G-14) and speak with him for another cutscene.",
+      "zone": 291,
+      "spot": "incantrix"
+    },
+    {
+      "title": "Examine Aspirants' Grounds",
+      "note": "Aspirants' Grounds, K-7. Aspirant's canteen.",
+      "done": [
+        {
+          "key_item": 3269
+        }
+      ],
+      "head": "Examine Aspirants' Grounds",
+      "text": "Warp to Ethereal Ingress #6 in Reisenjima and examine Aspirants' Grounds (K-7) for a cutscene. You receive the key item Aspirant's canteen.",
+      "zone": 291,
+      "spot": "aspirants-grounds"
+    },
+    {
+      "title": "Win Nii's Last Stand",
+      "note": "Aspirants' Grounds, K-7. Solo battle. Tokkosho.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Enter and win Nii's Last Stand",
+      "text": "Leave your party first, then examine Aspirants' Grounds (K-7) again to enter the 10-minute solo battlefield with no Trusts. The enemies hit for 1 HP, and you must match Nii Aquu's defeat count by each defeating half of them; use area attacks without finishing enemies off so Nii Aquu can keep pace, and watch his messages to see who is ahead. The cutscene afterwards tells you if you passed; winning awards a Tokkosho and the title Destiny Master.",
+      "zone": 291,
+      "spot": "aspirants-grounds"
+    }
+  ]
+}

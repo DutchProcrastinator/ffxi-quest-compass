@@ -1,0 +1,33 @@
+{
+  "name": "Borghertz's Sorcerous Hands",
+  "label": "Jeuno quest",
+  "order": 13039,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 47
+  },
+  "completed": {
+    "log": 168,
+    "bit": 47
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Guslam",
+      "note": "Guslam, H-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Guslam",
+      "text": "",
+      "zone": 244,
+      "spot": "guslam"
+    }
+  ]
+}

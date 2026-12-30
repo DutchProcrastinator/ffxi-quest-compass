@@ -1,0 +1,35 @@
+{
+  "name": "Peace for the Spirit",
+  "label": "San d'Oria quest",
+  "order": 10052,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 86
+  },
+  "completed": {
+    "log": 144,
+    "bit": 86
+  },
+  "requires": [
+    "enveloped-in-darkness"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Curilla",
+      "note": "Curilla, I-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Curilla",
+      "text": "",
+      "zone": 233,
+      "spot": "curilla"
+    }
+  ]
+}

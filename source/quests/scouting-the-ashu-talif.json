@@ -1,0 +1,33 @@
+{
+  "name": "Scouting the Ashu Talif",
+  "label": "Aht Urhgan quest",
+  "order": 4054,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 101
+  },
+  "completed": {
+    "log": 192,
+    "bit": 101
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Halshaob",
+      "note": "Halshaob, H-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Halshaob",
+      "text": "",
+      "zone": 53,
+      "spot": "halshaob"
+    }
+  ]
+}

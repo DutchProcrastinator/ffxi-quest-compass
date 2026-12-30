@@ -1,0 +1,33 @@
+{
+  "name": "Flower Child",
+  "label": "Windurst quest",
+  "order": 12058,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 65
+  },
+  "completed": {
+    "log": 160,
+    "bit": 65
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ojha Rhawash",
+      "note": "Ojha Rhawash, C-13.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ojha Rhawash",
+      "text": "",
+      "zone": 239,
+      "spot": "ojha-rhawash"
+    }
+  ]
+}

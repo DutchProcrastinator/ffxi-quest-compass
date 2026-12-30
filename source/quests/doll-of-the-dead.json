@@ -1,0 +1,37 @@
+{
+  "name": "Doll of the Dead",
+  "label": "Windurst 9-1",
+  "page": "Windurst Mission 9-1",
+  "order": 9218,
+  "about": "Windurst mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 22,
+  "current": {
+    "log": 65535,
+    "series": "windurst"
+  },
+  "requires": [
+    "the-jester-whod-be-king"
+  ],
+  "finished": "Next is Moon Reading.",
+  "steps": [
+    {
+      "title": "Go to Apururu",
+      "note": "Apururu, H-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Apururu",
+      "text": "",
+      "zone": 241,
+      "spot": "apururu"
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 150
+  }
+}

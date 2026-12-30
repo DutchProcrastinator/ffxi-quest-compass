@@ -1,0 +1,76 @@
+{
+  "name": "The Bloodline of Zacariah",
+  "label": "Adoulin quest",
+  "order": 2085,
+  "about": "Help Sylvie prepare a funeral ritual in Western Adoulin and Cirdas Caverns.",
+  "checked": false,
+  "current": {
+    "log": 240,
+    "bit": 37
+  },
+  "completed": {
+    "log": 248,
+    "bit": 37
+  },
+  "requires": [
+    "for-whom-the-bell-tolls"
+  ],
+  "finished": "You received Geomancy Mitaines. The next Geomancer artifact quest is The Communion.",
+  "steps": [
+    {
+      "title": "Talk to Sylvie",
+      "note": "Western Adoulin, I-5. Start the quest as Geomancer level 90+.",
+      "wait": {
+        "day": "game",
+        "after": "for-whom-the-bell-tolls"
+      },
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Sylvie",
+      "text": "You must wait until the next Vana'diel day after finishing For Whom the Bell Tolls, and have Geomancer level 90 or higher as your main job to start this quest. Talk to Sylvie at I-5 in Western Adoulin, near Waypoint #9. After starting, you can finish the rest of the quest on any job. Flagging this quest also lets you commission the three non-quested Geomancer artifact armor pieces from Wescolina at H-7 in Western Adoulin.",
+      "zone": 256,
+      "spot": "sylvie"
+    },
+    {
+      "title": "Get 3 Acuex Ore",
+      "note": "Auction House or Cirdas Caverns.",
+      "done": [],
+      "head": "Get 3 Acuex Ore",
+      "text": "Obtain three chunks of Acuex Ore. You can buy them from the Auction House under Materials > Smithing, or farm them from Putrid Acuex (level 107-109) and Flatus Acuex (level 103-105) in Cirdas Caverns."
+    },
+    {
+      "title": "Trade Acuex Ore to Sylvie",
+      "note": "Western Adoulin, I-5. Trade 3 Acuex Ore for a cutscene.",
+      "done": [],
+      "head": "Trade 3 Acuex Ore to Sylvie",
+      "text": "Return to Sylvie at I-5 in Western Adoulin, near Waypoint #9, and trade her the three chunks of Acuex Ore for a cutscene.",
+      "zone": 256,
+      "spot": "sylvie"
+    },
+    {
+      "title": "Examine Overgrown Grave",
+      "note": "Cirdas Caverns, M-9. Cutscene.",
+      "done": [],
+      "head": "Examine the Overgrown Grave",
+      "text": "Go to M-8/9 in Cirdas Caverns and examine the Overgrown Grave on the ground to the right of the Ergon Locus for a cutscene. The fastest way is the Cirdas Caverns Augural Conveyor, or Yorcia Weald Frontier Station. A Colonization Reive at M-8 may block the way and must be cleared first.",
+      "zone": 270,
+      "spot": "overgrown-grave"
+    },
+    {
+      "title": "Talk to Nhili Uvolep",
+      "note": "Eastern Adoulin, I-7. Cutscene and Geomancy Mitaines.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Talk to Nhili Uvolep",
+      "text": "Talk to Nhili Uvolep at I-7 in Eastern Adoulin (Sverdhried Hillock, Waypoint #7) for a cutscene and your reward, Geomancy Mitaines. Make sure you have a free inventory slot.",
+      "zone": 257,
+      "spot": "nhili-uvolep"
+    }
+  ]
+}

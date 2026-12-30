@@ -1,0 +1,32 @@
+{
+  "name": "Shield of Diplomacy",
+  "label": "Aht Urhgan 22",
+  "page": "Aht Urhgan Mission 22",
+  "order": 3021,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 21,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "finders-keepers"
+  ],
+  "finished": "Next is Social Graces.",
+  "steps": [
+    {
+      "title": "Go to Navukgo Execution Chamber",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Navukgo Execution Chamber",
+      "text": "",
+      "zone": 64
+    }
+  ]
+}

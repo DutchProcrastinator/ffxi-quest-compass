@@ -1,0 +1,34 @@
+{
+  "name": "The Call of the Sea",
+  "label": "Other areas quest",
+  "order": 14034,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 67
+  },
+  "completed": {
+    "log": 176,
+    "bit": 67
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Anteurephiaux",
+      "note": "Anteurephiaux, J-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "26:174",
+      "head": "Go to Anteurephiaux",
+      "text": "",
+      "zone": 26,
+      "spot": "anteurephiaux"
+    }
+  ]
+}

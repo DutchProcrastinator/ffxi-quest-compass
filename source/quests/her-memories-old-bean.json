@@ -1,0 +1,35 @@
+{
+  "name": "Her Memories: Old Bean",
+  "label": "Crystal War quest",
+  "order": 7065,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 65
+  },
+  "completed": {
+    "log": 200,
+    "bit": 65
+  },
+  "requires": [
+    "her-memories-homecoming-queen"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Thierride",
+      "note": "Thierride, G-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Thierride",
+      "text": "",
+      "zone": 232,
+      "spot": "thierride"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Impurity",
+  "label": "Rhapsodies 1-15",
+  "page": "Rhapsodies of Vanadiel Mission 1-15",
+  "order": 86,
+  "about": "Rhapsodies of Vana'diel mission. Follow the trail into Yuhtunga Jungle.",
+  "checked": false,
+  "mission": 34,
+  "current": {"log": 65535},
+  "requires": ["the-ties-that-bind"],
+  "finished": "Next is The Lost Avatar. Solo players should be at least level 80 before its fight.",
+  "steps": [
+    {"title": "Examine ??? in Yuhtunga Jungle", "note": "At F-11. Cutscene.",
+     "done": [{"completed": true}],
+     "cutscene": "123:212",
+     "zone": 123, "spot": "qm11",
+     "head": "Examine the ??? in Yuhtunga Jungle", "text": "Go to F-11 in Yuhtunga Jungle and examine the sparkling ??? for a cutscene. If you are still in Sea Serpent Grotto, you can cast Escape or walk out to Yuhtunga Jungle; from Norg, you can rent a Chocobo from Marilleune at H-9 near the exit. You can also use the Level 119 Unity Wanted teleport to Yuhtunga Jungle, and grab the Survival Guide at the zone exit on your way. Solo players should be at least level 80 before proceeding to the next mission."}
+  ]
+}

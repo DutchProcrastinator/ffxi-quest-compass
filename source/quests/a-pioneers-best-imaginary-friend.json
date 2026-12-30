@@ -1,0 +1,25 @@
+{
+  "name": "A Pioneer's Best (Imaginary) Friend",
+  "label": "Adoulin quest",
+  "order": 2004,
+  "about": "Show a group of children in Western Adoulin the aura of a true pioneer.",
+  "checked": false,
+  "current": {"log": 240, "bit": 75},
+  "completed": {"log": 248, "bit": 75},
+  "requires": [],
+  "finished": "You received the F.A.I.L. badge, 500 EXP and 200 Bayld. This unlocks F.A.I.L.ure Is Not an Option.",
+  "steps": [
+    {"title": "Talk to Merleg", "note": "Western Adoulin, H-11. Starts the quest.",
+     "done": [{"active": true}],
+     "zone": 256, "spot": "merleg",
+     "head": "Talk to Merleg", "text": "Merleg is at H-11 in Western Adoulin, near the Rent-a-Room Waypoint. You need Ionis active to finish this quest. If you already have Ionis when you talk to Merleg, the quest finishes in the same conversation."},
+    {"title": "Get Ionis from Fleuricette", "note": "Western Adoulin, D-8. Ask for Ionis.",
+     "done": [],
+     "zone": 256, "spot": "fleuricette",
+     "head": "Get Ionis from Fleuricette", "text": "Fleuricette is at D-8 in Western Adoulin, near the Pioneers' Coalition Waypoint. Talk to her to receive Ionis."},
+    {"title": "Return to Merleg", "note": "Western Adoulin, H-11. You get the F.A.I.L. badge, 500 EXP and 200 Bayld.",
+     "done": [{"completed": true}],
+     "zone": 256, "spot": "merleg",
+     "head": "Return to Merleg", "text": "Go back to Merleg at H-11 in Western Adoulin with Ionis active. Talk to him to finish the quest and get the F.A.I.L. badge, 500 EXP and 200 Bayld."}
+  ]
+}

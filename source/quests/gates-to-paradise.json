@@ -1,0 +1,33 @@
+{
+  "name": "Gates to Paradise",
+  "label": "San d'Oria quest",
+  "order": 10016,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 18
+  },
+  "completed": {
+    "log": 144,
+    "bit": 18
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Olbergieut",
+      "note": "Olbergieut, L-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Olbergieut",
+      "text": "",
+      "zone": 231,
+      "spot": "olbergieut"
+    }
+  ]
+}

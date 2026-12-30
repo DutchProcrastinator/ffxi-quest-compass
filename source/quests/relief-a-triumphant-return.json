@@ -1,0 +1,33 @@
+{
+  "name": "Relief! A Triumphant Return",
+  "label": "Moogle Kupo d'Etat 11",
+  "page": "Kupo Mission 11",
+  "order": 8110,
+  "about": "Return to the Rent-a-Room in Upper Jeuno.",
+  "checked": false,
+  "mission": 10,
+  "current": {
+    "log": 65535,
+    "series": "amk"
+  },
+  "requires": [
+    "roar-a-cat-burglar-bares-her-fangs"
+  ],
+  "finished": "Next is Joy! Summoned to a Fabulous Fete.",
+  "steps": [
+    {
+      "title": "Examine Inconspicuous Door",
+      "note": "Upper Jeuno, H-8; cutscene",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "244:10185",
+      "head": "Examine the Inconspicuous Door in Upper Jeuno",
+      "text": "Return to the Inconspicuous Door at H-8 in Upper Jeuno, across from Durable Shields. Examine it for a cutscene that completes this mission and starts Joy! Summoned to a Fabulous Fete.",
+      "zone": 244,
+      "spot": "inconspicuous-door"
+    }
+  ]
+}

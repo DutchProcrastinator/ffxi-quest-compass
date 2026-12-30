@@ -1,0 +1,35 @@
+{
+  "name": "Path of the Bard",
+  "label": "Jeuno quest",
+  "order": 13021,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 20
+  },
+  "completed": {
+    "log": 168,
+    "bit": 20
+  },
+  "requires": [
+    "a-minstrel-in-despair"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Bki Tbujhja",
+      "note": "Bki Tbujhja, H-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Bki Tbujhja",
+      "text": "",
+      "zone": 245,
+      "spot": "bki-tbujhja"
+    }
+  ]
+}

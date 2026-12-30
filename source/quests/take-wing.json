@@ -1,0 +1,19 @@
+{
+  "name": "Take Wing",
+  "label": "Rhapsodies 2-11",
+  "page": "Rhapsodies of Vanadiel Mission 2-11",
+  "order": 100,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "mission": 66,
+  "current": {"log": 65535},
+  "requires": ["reunited"],
+  "finished": "Next is Prime Number.",
+  "steps": [
+    {"title": "Go to Shararat Teahouse", "note": "Aht Urhgan Whitegate, J-12 to K-12. Cutscene on arrival.",
+     "done": [{"completed": true}],
+     "cutscene": "50:168",
+     "zone": 50, "spot": "shararat-teahouse",
+     "head": "Go to Shararat Teahouse", "text": "Head to Shararat Teahouse at J-12 to K-12 in Aht Urhgan Whitegate. A cutscene starts automatically when you arrive and completes the mission."}
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Unlocking a Myth (Summoner)",
+  "label": "Jeuno quest",
+  "page": "Unlocking a Myth",
+  "order": 13113,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 116
+  },
+  "completed": {
+    "log": 168,
+    "bit": 116
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Zalsuhm",
+      "note": "Zalsuhm, H-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Zalsuhm",
+      "text": "",
+      "zone": 245,
+      "spot": "zalsuhm"
+    }
+  ]
+}

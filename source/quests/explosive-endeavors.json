@@ -1,0 +1,67 @@
+{
+  "name": "Explosive Endeavors",
+  "label": "Abyssea quest",
+  "order": 5058,
+  "about": "Neutralize three dark fissures in Abyssea - La Theine.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 5
+  },
+  "completed": {
+    "log": 232,
+    "bit": 5
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Talk to Fontoumant",
+      "note": "Abyssea - La Theine, H-7. You get three Anti-Abyssean grenades.",
+      "done": [{"active": true}, {"key_item": 1569}],
+      "zone": 132,
+      "spot": "fontoumant",
+      "head": "Talk to Fontoumant",
+      "text": "You need Abyssea - La Theine fame level 3 to start this quest. Fontoumant stands at H-7 near Veridical Conflux #04. Speak to him to receive three key items: Anti-Abyssean grenade #01, #02, and #03."
+    },
+    {
+      "title": "Examine the Dark Fissure at H-6",
+      "note": "Abyssea - La Theine, H-6, canyon past Fontoumant",
+      "done": [],
+      "any_order": true,
+      "zone": 132,
+      "spot": "dark-fissure-h6",
+      "head": "Use a grenade on the Dark Fissure at H-6",
+      "text": "Head into the canyon just past Fontoumant, among the Pasture Funguars. Examine the Dark Fissure and choose \"Attack the darkness!\" to toss a grenade. You may randomly gain experience points, which does not affect quest progress."
+    },
+    {
+      "title": "Examine the Dark Fissure at F-6",
+      "note": "Abyssea - La Theine, F-6, western chasm",
+      "done": [],
+      "any_order": true,
+      "zone": 132,
+      "spot": "dark-fissure-f6",
+      "head": "Use a grenade on the Dark Fissure at F-6",
+      "text": "Go to the chasm at F-6, where Ordelle's Caves sits in the regular La Theine Plateau. Running from Veridical Conflux #04 is the quickest way. Examine the Dark Fissure and choose \"Attack the darkness!\"."
+    },
+    {
+      "title": "Examine the Dark Fissure at F-7",
+      "note": "Abyssea - La Theine, F-7, western chasm",
+      "done": [],
+      "any_order": true,
+      "zone": 132,
+      "spot": "dark-fissure-f7",
+      "head": "Use a grenade on the Dark Fissure at F-7",
+      "text": "In the same chasm, head south to F-7. Examine the Dark Fissure and choose \"Attack the darkness!\" to use your last grenade."
+    },
+    {
+      "title": "Return to Fontoumant",
+      "note": "Abyssea - La Theine, H-7. Reward: 240 Cruor.",
+      "done": [{"completed": true}],
+      "zone": 132,
+      "spot": "fontoumant",
+      "head": "Report back to Fontoumant",
+      "text": "Return to Fontoumant at H-7 to complete the quest and receive 240 Cruor. You must change zones before you can repeat this quest."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Orlando's Antiques",
+  "label": "Other areas quest",
+  "order": 14007,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 7
+  },
+  "completed": {
+    "log": 176,
+    "bit": 7
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Orlando",
+      "note": "Orlando, G-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Orlando",
+      "text": "",
+      "zone": 249,
+      "spot": "orlando"
+    }
+  ]
+}

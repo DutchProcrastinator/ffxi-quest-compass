@@ -1,0 +1,207 @@
+{
+  "name": "Banishing the Echo",
+  "label": "Crystalline Prophecy 10",
+  "page": "Crystalline Mission 10",
+  "order": 8009,
+  "about": "Climb Delkfutt's Tower under a level 30 cap to gather twelve stone key items.",
+  "checked": false,
+  "mission": 9,
+  "current": {
+    "log": 65535,
+    "series": "acp"
+  },
+  "requires": [
+    "born-of-her-nightmares"
+  ],
+  "finished": "You received the Omnis Stone key item. Next is Ode of Life Bestowing.",
+  "steps": [
+    {
+      "title": "Touch the Lower Delkfutt's Seed Fragment",
+      "note": "Lower Delkfutt's Tower 1F, H-10. Level 30 cap.",
+      "zone": 184,
+      "spot": "seed-fragment",
+      "done": [],
+      "head": "Examine the Seed Fragment in Lower Delkfutt's Tower",
+      "text": "Touch the first floor's Seed Fragment (H-10). It caps you at level 30, and only then do this zone's Seed Afterglows give their stones. While capped, Trust Magic is disabled and uncapped players cannot cure you, but you do not lose experience if you die. Bring Silent Oil and Prism Powder if going solo, since monsters detect by sight and magic; Destrier Beret and Sprinter's Shoes also help."
+    },
+    {
+      "title": "Get the Amicitia Stone",
+      "note": "Lower Delkfutt's Tower 1F, J-10. Seed Afterglow.",
+      "zone": 184,
+      "spot": "seed-afterglow-1f",
+      "done": [
+        {
+          "key_item": 1092
+        }
+      ],
+      "head": "Examine the Seed Afterglow on the first floor",
+      "text": "Keep the cap and go to the Seed Afterglow at J-10 for the Amicitia Stone. Wait for nearby sight-aggro monsters to face away before dropping invisibility."
+    },
+    {
+      "title": "Get the Veritas Stone",
+      "note": "Lower Delkfutt's Tower 2F, H-7. Seed Afterglow.",
+      "zone": 184,
+      "spot": "seed-afterglow-2f",
+      "done": [
+        {
+          "key_item": 1093
+        }
+      ],
+      "head": "Examine the Seed Afterglow on the second floor",
+      "text": "Take the stairs at B up to the second floor. Examine the Seed Afterglow at H-7 to receive the Veritas Stone key item."
+    },
+    {
+      "title": "Get the Sapientia Stone",
+      "note": "Lower Delkfutt's Tower 3F, I-9. Seed Afterglow.",
+      "zone": 184,
+      "spot": "seed-afterglow-3f",
+      "done": [
+        {
+          "key_item": 1094
+        }
+      ],
+      "head": "Examine the Seed Afterglow on the third floor",
+      "text": "Take the stairs at D up to the third floor. Examine the Seed Afterglow at I-9 to receive the Sapientia Stone key item, then take the teleport at G-6 to Middle Delkfutt's Tower."
+    },
+    {
+      "title": "Touch the Middle Delkfutt's Seed Fragment",
+      "note": "Middle Delkfutt's Tower 4F, G-6. Level 30 cap.",
+      "zone": 157,
+      "done": [],
+      "head": "Examine the Seed Fragment in Middle Delkfutt's Tower",
+      "text": "The cap is gone after changing zones. Get it back at this floor's Seed Fragment (G-6). Reapply movement speed buffs such as Sprinter's Shoes after touching it."
+    },
+    {
+      "title": "Get the Sanctitas Stone",
+      "note": "Middle Delkfutt's Tower 4F, H-10. Seed Afterglow.",
+      "zone": 157,
+      "done": [
+        {
+          "key_item": 1095
+        }
+      ],
+      "head": "Examine the Seed Afterglow on the fourth floor",
+      "text": "Keep the cap and go to the Seed Afterglow at H-10 for the Sanctitas Stone."
+    },
+    {
+      "title": "Get the Felicitas Stone",
+      "note": "Middle Delkfutt's Tower 5F, G-7. Seed Afterglow.",
+      "zone": 157,
+      "done": [
+        {
+          "key_item": 1096
+        }
+      ],
+      "head": "Examine the Seed Afterglow on the fifth floor",
+      "text": "Take the stairs at E up to the fifth floor. Examine the Seed Afterglow at G-7 to receive the Felicitas Stone key item."
+    },
+    {
+      "title": "Get the Divitia Stone",
+      "note": "Middle Delkfutt's Tower 6F, F-8. Seed Afterglow.",
+      "zone": 157,
+      "done": [
+        {
+          "key_item": 1097
+        }
+      ],
+      "head": "Examine the Seed Afterglow on the sixth floor",
+      "text": "Go through the corridor at F to reach the sixth floor. Examine the Seed Afterglow at F-8 to receive the Divitia Stone key item."
+    },
+    {
+      "title": "Get the Studium Stone",
+      "note": "Middle Delkfutt's Tower 7F, H-9. Seed Afterglow.",
+      "zone": 157,
+      "done": [
+        {
+          "key_item": 1098
+        }
+      ],
+      "head": "Examine the Seed Afterglow on the seventh floor",
+      "text": "Take the teleport at G up to the seventh floor. Examine the Seed Afterglow at H-9 to receive the Studium Stone key item."
+    },
+    {
+      "title": "Get the Amoris Stone",
+      "note": "Middle Delkfutt's Tower 8F, I-8. Seed Afterglow.",
+      "zone": 157,
+      "done": [
+        {
+          "key_item": 1099
+        }
+      ],
+      "head": "Examine the Seed Afterglow on the eighth floor",
+      "text": "Take the stairs at K up to the eighth floor. Examine the Seed Afterglow at I-8 to receive the Amoris Stone key item."
+    },
+    {
+      "title": "Get the Caritas Stone",
+      "note": "Middle Delkfutt's Tower 9F, G-8. Seed Afterglow.",
+      "zone": 157,
+      "done": [
+        {
+          "key_item": 1100
+        }
+      ],
+      "head": "Examine the Seed Afterglow on the ninth floor",
+      "text": "Take the stairs at L, then N, then M to reach the ninth floor. Examine the Seed Afterglow at G-8 to receive the Caritas Stone key item, then take the teleport at F-6 to Upper Delkfutt's Tower."
+    },
+    {
+      "title": "Touch the Upper Delkfutt's Seed Fragment",
+      "note": "Upper Delkfutt's Tower 10F, F-7. Level 30 cap.",
+      "zone": 158,
+      "spot": "seed-fragment",
+      "done": [],
+      "head": "Examine the Seed Fragment in Upper Delkfutt's Tower",
+      "text": "Upper Delkfutt's Tower needs its own cap: touch the Seed Fragment at F-7. Reapply movement speed buffs such as Sprinter's Shoes after touching it."
+    },
+    {
+      "title": "Get the Constantia Stone",
+      "note": "Upper Delkfutt's Tower 10F, F-10. Seed Afterglow.",
+      "zone": 158,
+      "spot": "seed-afterglow-10f",
+      "done": [
+        {
+          "key_item": 1101
+        }
+      ],
+      "head": "Examine the Seed Afterglow on the tenth floor",
+      "text": "Keep the cap and go to the Seed Afterglow at F-10 for the Constantia Stone."
+    },
+    {
+      "title": "Get the Spei Stone",
+      "note": "Upper Delkfutt's Tower 11F, H-7. Seed Afterglow.",
+      "zone": 158,
+      "spot": "seed-afterglow-11f",
+      "done": [
+        {
+          "key_item": 1102
+        }
+      ],
+      "head": "Examine the Seed Afterglow on the eleventh floor",
+      "text": "Take the stairs up to the eleventh floor. Examine the Seed Afterglow at H-7 to receive the Spei Stone key item."
+    },
+    {
+      "title": "Get the Salus Stone",
+      "note": "Upper Delkfutt's Tower 12F, H-7. Seed Afterglow.",
+      "zone": 158,
+      "spot": "seed-afterglow-12f",
+      "done": [
+        {
+          "key_item": 1103
+        }
+      ],
+      "head": "Examine the Seed Afterglow on the twelfth floor",
+      "text": "Take the stairs at B up to the twelfth floor. Examine the Seed Afterglow at H-7 to receive the Salus Stone key item, then take the teleport at F-10 to Stellar Fulcrum."
+    },
+    {
+      "title": "Touch the Stellar Fulcrum Seed Fragment",
+      "note": "Stellar Fulcrum. Omnis Stone.",
+      "zone": 179,
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Examine the Seed Fragment in Stellar Fulcrum",
+      "text": "With all twelve stone key items, examine the Seed Fragment in Stellar Fulcrum. You receive the Omnis Stone key item and finish the mission."
+    }
+  ]
+}

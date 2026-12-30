@@ -1,0 +1,44 @@
+{
+  "name": "An Invitation West",
+  "label": "Promathia 2-1",
+  "page": "Promathia Mission 2-1",
+  "order": 6103,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "mission": 138,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "the-mothercrystals"
+  ],
+  "finished": "Next is The Lost City.",
+  "steps": [
+    {
+      "title": "Watch the arrival in Lufaise Meadows",
+      "note": "Lufaise Meadows.",
+      "done": [
+        {
+          "event": "24:110"
+        }
+      ],
+      "head": "Watch the arrival in Lufaise Meadows",
+      "text": "A cutscene plays when you arrive, after your third Promyvion. Your amulet is stolen.",
+      "zone": 24
+    },
+    {
+      "title": "Go to Tavnazian Safehold",
+      "note": "Tavnazian Safehold.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "26:101",
+      "head": "Go to Tavnazian Safehold",
+      "text": "Go west to the entrance at F-10; a mount avoids the monsters. A cutscene plays when you enter.",
+      "zone": 26
+    }
+  ]
+}

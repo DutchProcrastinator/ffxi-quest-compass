@@ -1,0 +1,35 @@
+{
+  "name": "Save the Children",
+  "label": "San d'Oria 1-3",
+  "page": "San d'Oria Mission 1-3",
+  "order": 9002,
+  "about": "San d'Oria mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 2,
+  "current": {
+    "log": 65535,
+    "series": "sandoria"
+  },
+  "requires": [
+    "bat-hunt"
+  ],
+  "finished": "Next is The Rescue Drill.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 2
+  }
+}

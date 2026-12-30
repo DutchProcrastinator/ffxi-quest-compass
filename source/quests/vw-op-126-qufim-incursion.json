@@ -1,0 +1,33 @@
+{
+  "name": "VW Op. 126: Qufim Incursion",
+  "label": "Crystal War quest",
+  "order": 7079,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 83
+  },
+  "completed": {
+    "log": 200,
+    "bit": 83
+  },
+  "requires": [
+    "battle-on-a-new-front"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

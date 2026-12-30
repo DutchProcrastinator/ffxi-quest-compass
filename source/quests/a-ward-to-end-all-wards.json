@@ -1,0 +1,53 @@
+{
+  "name": "A Ward to End All Wards",
+  "label": "Abyssea quest",
+  "order": 5098,
+  "about": "Test Belgidiveau's searing ward in Abyssea - Vunkerl with a monster part.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 30
+  },
+  "completed": {
+    "log": 232,
+    "bit": 30
+  },
+  "requires": [],
+  "finished": "You received 450 to 550 Cruor and 8 to 12 Resistance Credits. You can repeat this quest without changing zones for 225 to 275 Cruor and 8 to 12 Resistance Credits.",
+  "steps": [
+    {
+      "title": "Talk to Belgidiveau",
+      "note": "Abyssea - Vunkerl, F-4 (base camp). Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 217,
+      "spot": "belgidiveau",
+      "head": "Talk to Belgidiveau at base camp",
+      "text": "Belgidiveau is at F-4 in Abyssea - Vunkerl, at the base camp near Veridical Conflux #01. Talk to him to start the quest. He asks for a part from an Abyssean monster to test his searing ward."
+    },
+    {
+      "title": "Get an Abyssean monster part",
+      "note": "Abyssea - Vunkerl. Drops from Abyssea monsters, such as Stream Amoebans at F-4 and G-5.",
+      "done": [],
+      "zone": 217,
+      "head": "Get a part from an Abyssean monster",
+      "text": "You need a body part from an Abyssean monster, such as a tier 1 notorious monster pop item or a Voragean part. For a nearby option, Stream Amoebans around F-4 and G-5 (level 80 to 95, detect magic) drop stackable Amoeban Pseudopods and Sanguinets. The most fame and the best rewards come from strong items: Avian Remex, Black Whisker, Djinn Ashes, Fortune Wing, Gnarled Taurus Horn, Gory Pincer, High-Quality Limule Pincer, High-Quality Rabbit Hide, Mocking Beak, Opaque Wing or Transparent Insect Wing. Magian Trial drops do not work."
+    },
+    {
+      "title": "Trade the monster part to Belgidiveau",
+      "note": "Abyssea - Vunkerl, F-4. You get Cruor and Resistance Credits.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "zone": 217,
+      "spot": "belgidiveau",
+      "head": "Trade the monster part to Belgidiveau",
+      "text": "Return to Belgidiveau at F-4 and trade him the monster part to finish the quest. You receive 450 to 550 Cruor and 8 to 12 Resistance Credits the first time, and 225 to 275 Cruor and 8 to 12 Resistance Credits on repeats. You do not need to change zones to repeat the quest."
+    }
+  ]
+}

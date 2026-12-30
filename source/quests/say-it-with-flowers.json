@@ -1,0 +1,33 @@
+{
+  "name": "Say It with Flowers",
+  "label": "Windurst quest",
+  "order": 12017,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 50
+  },
+  "completed": {
+    "log": 160,
+    "bit": 50
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Moari-Kaaori",
+      "note": "Moari-Kaaori, C-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Moari-Kaaori",
+      "text": "",
+      "zone": 238,
+      "spot": "moari-kaaori"
+    }
+  ]
+}

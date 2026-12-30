@@ -1,0 +1,34 @@
+{
+  "name": "The Fumbling Friar",
+  "label": "Crystal War quest",
+  "order": 7022,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 22
+  },
+  "completed": {
+    "log": 200,
+    "bit": 22
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Fondactiont",
+      "note": "Fondactiont, I-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "164:28",
+      "head": "Go to Fondactiont",
+      "text": "",
+      "zone": 164,
+      "spot": "fondactiont"
+    }
+  ]
+}

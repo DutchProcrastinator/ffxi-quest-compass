@@ -1,0 +1,38 @@
+{
+  "name": "The Sixth Ministry",
+  "label": "Windurst 7-1",
+  "page": "Windurst Mission 7-1",
+  "order": 9214,
+  "about": "Windurst mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 18,
+  "current": {
+    "log": 65535,
+    "series": "windurst"
+  },
+  "requires": [
+    "saintly-invitation"
+  ],
+  "finished": "Next is Awakening of the Gods.",
+  "steps": [
+    {
+      "title": "Go to Tosuka-Porika",
+      "note": "Tosuka-Porika, G-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "238:724",
+      "head": "Go to Tosuka-Porika",
+      "text": "",
+      "zone": 238,
+      "spot": "tosuka-porika"
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 146
+  }
+}

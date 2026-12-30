@@ -1,0 +1,36 @@
+{
+  "name": "The Sacred Katana",
+  "label": "Outlands quest",
+  "order": 15030,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 140
+  },
+  "completed": {
+    "log": 184,
+    "bit": 140
+  },
+  "requires": [
+    "forge-your-destiny"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Jaucribaix",
+      "note": "Jaucribaix, K-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "252:141",
+      "head": "Go to Jaucribaix",
+      "text": "",
+      "zone": 252,
+      "spot": "jaucribaix"
+    }
+  ]
+}

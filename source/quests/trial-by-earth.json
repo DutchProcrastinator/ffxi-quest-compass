@@ -1,0 +1,34 @@
+{
+  "name": "Trial by Earth",
+  "label": "Bastok quest",
+  "order": 11061,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 61
+  },
+  "completed": {
+    "log": 152,
+    "bit": 61
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Juroro",
+      "note": "Juroro, I-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "236:252",
+      "head": "Go to Juroro",
+      "text": "",
+      "zone": 236,
+      "spot": "juroro"
+    }
+  ]
+}

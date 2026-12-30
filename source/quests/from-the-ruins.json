@@ -1,0 +1,19 @@
+{
+  "name": "From the Ruins",
+  "label": "Rhapsodies 2-13",
+  "page": "Rhapsodies of Vanadiel Mission 2-13",
+  "order": 102,
+  "about": "Rhapsodies of Vana'diel mission.",
+  "checked": false,
+  "mission": 70,
+  "current": {"log": 65535},
+  "requires": ["prime-number"],
+  "finished": "You receive Rhapsody in Crimson (up to 5 alter egos at once, more experience and skill gains, and more items at Curio Vendor Moogles). Next is Cauterize.",
+  "steps": [
+    {"title": "Check Imperial Whitegate", "note": "Aht Urhgan Whitegate, L-9. Cutscene and Rhapsody in Crimson.",
+     "done": [{"completed": true}],
+     "cutscene": "50:169",
+     "zone": 50, "spot": "imperial-whitegate",
+     "head": "Check Imperial Whitegate", "text": "Go to Aht Urhgan Whitegate and check the Imperial Whitegate palace door at L-9. The cutscene finishes the mission and gives you the Rhapsody in Crimson key item."}
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "The Key to the Turris",
+  "label": "Adoulin 5-2-2",
+  "page": "Seekers of Adoulin Mission 5-2-2",
+  "order": 1096,
+  "about": "Reach the bottom of Ra'Kaznar Turris to face what awaits there.",
+  "checked": false,
+  "mission": 114,
+  "current": {
+    "log": 65535,
+    "series": "soa"
+  },
+  "requires": [
+    "returning-to-the-trees"
+  ],
+  "finished": "You receive the title Protected by Ulbukan Spirits. Next is Teodor's Summons.",
+  "steps": [
+    {
+      "title": "Examine the Ominous Postern",
+      "note": "Ra'Kaznar Inner Court (Map 2, I-8) to Ra'Kaznar Turris; long cutscene",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Enter Ra'Kaznar Turris and examine the Ominous Postern",
+      "text": "If you have Ra'Kaznar Inner Court Home Point #1, warp there and use the Vertical Transit Device at (I-8) on Map 2 to enter Ra'Kaznar Turris. Otherwise, reach Ra'Kaznar Inner Court via a Naakual crest shortcut (Yorcia Weald I-11 with Aged Ligneous Naakual crest is shortest) or walk through Outer Ra'Kaznar and Ra'Kaznar Inner Court, which needs \"Demolishing\", a Silvery plate from Outer Ra'Kaznar (Map 1, C-7), and four Colonization Reives. Grab Home Point #1 next to the Vertical Transit Device, enter Ra'Kaznar Turris, go all the way to the bottom, and examine the Ominous Postern for a long cutscene. Afterward, you are moved to Kamihr Drifts (F-8) and the mission ends.",
+      "zone": 276
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "Unending Chase",
+  "label": "Other areas quest",
+  "order": 14002,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 2
+  },
+  "completed": {
+    "log": 176,
+    "bit": 2
+  },
+  "requires": [
+    "way-of-the-cook"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Rycharde",
+      "note": "Rycharde, H-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "249:83",
+      "head": "Go to Rycharde",
+      "text": "",
+      "zone": 249,
+      "spot": "rycharde"
+    }
+  ]
+}

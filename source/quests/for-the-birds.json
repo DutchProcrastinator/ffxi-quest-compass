@@ -1,0 +1,36 @@
+{
+  "name": "For the Birds",
+  "label": "Other areas quest",
+  "order": 14059,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 104
+  },
+  "completed": {
+    "log": 176,
+    "bit": 104
+  },
+  "requires": [
+    "missionary-moblin"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Koblakiq",
+      "note": "Koblakiq, H-11.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "11:18",
+      "head": "Go to Koblakiq",
+      "text": "",
+      "zone": 11,
+      "spot": "koblakiq"
+    }
+  ]
+}

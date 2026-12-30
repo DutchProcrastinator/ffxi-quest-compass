@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Quest Compass</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<p id="notice" role="status" hidden></p>
+<div id="bonus" role="alert" hidden><span id="bonustext"></span><button>OK</button></div>
+<div id="shell">
+<nav id="side" aria-label="Expansions and tools">
+<div id="top">
+<button id="gofind" title="Search (Ctrl+F)" aria-label="Search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+<button id="goexpansion" aria-haspopup="true" aria-controls="games"></button>
+</div>
+<div id="apps">
+<button id="gotour" title="Fastest missing teleports route" aria-label="Fastest missing teleports route"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><path d="M8.5 18.5H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5" transform="translate(0 .5)"/></svg></button>
+<button id="goports" title="My teleporters" aria-label="My teleporters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 17.5 9 12 21.5 6.5 9ZM6.5 9h11M12 2.5 10 9l2 12.5L14 9Z"/></svg></button>
+<button id="goprofile" title="Character" aria-label="Character"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21c0-4.4 3.4-7 7.5-7s7.5 2.6 7.5 7"/></svg></button>
+<button id="goupgrades" title="Upgrades" aria-label="Upgrades"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 4.500 11H9v9.500h6V11h4.500Z"/></svg></button>
+<button id="goguides" title="Guides" aria-label="Guides"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.5 4.3 6.5 4 3 4.5v14c3.500-.5 6.500-.2 9 1.500 2.500-1.700 5.500-2 9-1.500v-14c-3.500-.5-6.500-.2-9 1.500Zm0 0v14"/></svg></button>
+<button id="gosettings" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2.5h3.4l.5 2.7 1.7.7 2.3-1.5 2.4 2.4-1.5 2.3.7 1.7 2.7.5v3.4l-2.7.5-.7 1.7 1.5 2.3-2.4 2.4-2.3-1.5-1.7.7-.5 2.7h-3.4l-.5-2.7-1.7-.7-2.3 1.5-2.4-2.4 1.5-2.3-.7-1.7-2.7-.5v-3.4l2.7-.5.7-1.7-1.5-2.3 2.4-2.4 2.3 1.5 1.7-.7Z"/><circle cx="12" cy="12" r="3.2"/></svg></button>
+</div>
+</nav>
+<nav id="tabs" class="row" aria-label="Your character" hidden><button data-page="profile">Character</button><button data-page="inventory">Inventories</button><button data-page="equipment">Equipment</button><button data-page="currencies">Currencies</button></nav>
+<main>
+<section id="todo"><p id="finished" role="status" hidden></p><div id="reading" hidden><span></span><div class="row"><button id="resume">Continue from here</button><button id="readback">Back</button></div></div><div id="trip" hidden><div id="tripname"></div><div class="row"><button id="triphave">I have it</button><button id="tripskip">Skip</button><button id="triplist">All stops</button><button id="tripback"></button></div></div><h1 id="head"></h1><div id="wait" hidden><b></b><span></span></div><p id="text"></p><p id="length"></p><figure id="quote" hidden></figure><p id="noquote" hidden>No BG Wiki text for this step. This is Quest Compass's own.</p><p id="bring"></p><div id="claims" role="status" hidden></div></section>
+<section id="map">
+<svg id="svg" viewBox="0 0 512 512" role="img">
+<image id="img" width="512" height="512"/>
+<rect id="box" width="32" height="32"/>
+<path id="r1"/><path id="r2"/>
+<g id="dangers"></g>
+<g id="spots"></g>
+<g id="goal"><circle class="ping" r="10"/><circle class="pin" r="5"/></g>
+<g id="tag"><rect id="tagbox" y="-11" height="16" rx="2.5"/><text id="tagtext" x="5" y="1"/></g>
+<g id="me"><path d="M0-9 6 7 0 3.3-6 7Z"/></g>
+</svg>
+<p id="nomap" hidden></p>
+<p id="dangerkey" hidden><span class="nm"></span><span class="high"></span></p>
+<div id="tools"><button id="fit">Zoom to route</button><select id="floor" aria-label="Map of this zone" hidden></select></div>
+</section>
+<section id="travel" hidden></section>
+<section id="quest"><label class="field">Show<select id="pick"></select></label><h2 id="name"></h2><p id="needs" hidden></p><ol id="steps"></ol>
+<div class="row"><button id="undo">Undo tick</button><button id="tick">Tick this step</button></div><p id="ahead" hidden></p><p id="about"></p><label class="field" id="nationpick" hidden>Nation<select id="nation"><option value="sandoria">San d'Oria</option><option value="bastok">Bastok</option><option value="windurst">Windurst</option></select></label></section>
+</main>
+<section id="ports" class="page" hidden aria-labelledby="portshead">
+<div class="bar"><button id="portsback">Back</button><h1 id="portshead">My teleporters</h1></div>
+<p id="portsnote" class="note"></p>
+<button id="portstour">Fastest missing teleports route</button>
+<label class="field">Warp takes me to<select id="warp"></select></label>
+<label class="field">Search<input id="filter" type="search" placeholder="Place or teleporter"></label>
+<div id="groups"></div>
+</section>
+<section id="tour" class="page" hidden aria-labelledby="tourhead">
+<div class="bar"><button id="tourback">Back</button><h1 id="tourhead">Fastest missing teleports route</h1></div>
+<p class="note">The quickest order to claim the teleporters you don't have yet. What you claim on the way counts as a way to travel for the stops after it.</p>
+<fieldset id="tourkinds"><legend>Claim these</legend></fieldset>
+<div id="toursum" role="status"></div>
+<div class="row"><button id="tourstart"></button><button id="touragain">Plan again from here</button></div>
+<ol id="tourrows"></ol>
+<div id="tourrest"></div>
+</section>
+<section id="currencies" class="page" hidden aria-labelledby="currencieshead">
+<div class="bar"><button id="currenciesback">Back</button><h1 id="currencieshead">Currencies</h1></div>
+<p class="note">The game sends these only when you open the menu: in the game, open Status, then Currencies and Currencies 2.</p>
+<p id="currenciesseen" class="note"></p>
+<label class="check"><input id="currenciesall" type="checkbox">Show what you have none of</label>
+<div id="currencieslist"></div>
+</section>
+<section id="profile" class="page" hidden aria-labelledby="profilehead">
+<div class="bar"><button id="profileback">Back</button><h1 id="profilehead">Character</h1></div>
+<div id="profilestats"></div>
+<div id="profilebody"></div>
+</section>
+<section id="inventory" class="page" hidden aria-labelledby="inventoryhead">
+<div class="bar"><button id="inventoryback">Back</button><h1 id="inventoryhead">Inventories</h1></div>
+<label class="field">Search<input id="itemfilter" type="search" placeholder="Item"></label>
+<div id="bags"></div>
+</section>
+<section id="equipment" class="page" hidden aria-labelledby="equipmenthead">
+<div class="bar"><button id="equipmentback">Back</button><h1 id="equipmenthead">Equipment</h1></div>
+<div id="worn"></div>
+</section>
+<section id="upgrades" class="page" hidden aria-labelledby="upgradeshead">
+<div class="bar"><button id="upgradesback">Back</button><h1 id="upgradeshead">Upgrades</h1></div>
+<p class="note">What your character can still get.</p>
+<label class="check"><input id="upgradesall" type="checkbox">Show what you already have</label>
+<div id="upgradeslist"></div>
+</section>
+<section id="guides" class="page" hidden aria-labelledby="guideshead">
+<div class="bar"><button id="guidesback">Back</button><h1 id="guideshead">Guides</h1></div>
+<p class="note">Players' guides on BG Wiki. They open in your browser.</p>
+<h2>Levelling</h2>
+<ul>
+<li><a href="https://www.bg-wiki.com/ffxi/New_Player_Leveling_Guide">New Player Leveling Guide</a><span>From installing the game to level 99.</span></li>
+<li><a href="https://www.bg-wiki.com/ffxi/Returning_to_Vana'diel">Returning to Vana'diel</a><span>What changed, for players who come back after a long break.</span></li>
+<li><a href="https://www.bg-wiki.com/ffxi/Fantastic_EXPs_and_Where_to_Find_Them">Fantastic EXPs and Where to Find Them</a><span>Where to get experience, capacity and exemplar points.</span></li>
+<li><a href="https://www.bg-wiki.com/ffxi/Level_Cap_Playguide">Level Cap Playguide</a><span>Play the story in order, with old content near its old level cap.</span></li>
+</ul>
+<h2>At level 99</h2>
+<ul>
+<li><a href="https://www.bg-wiki.com/ffxi/Fresh_99/RoE_Intermediate_Quest/119_Gear_Guide">Fresh 99: 119 gear</a><span>A fast way to item level 119 through Records of Eminence, for players without veterans to help.</span></li>
+<li><a href="https://www.bg-wiki.com/ffxi/Endgame_Progression_Guide">Endgame Progression Guide</a><span>What to do from your first minute at 99, mostly solo.</span></li>
+</ul>
+<h2>Good to know</h2>
+<ul>
+<li><a href="https://www.bg-wiki.com/ffxi/Beginner_story-focused_hermit_guide">Story-focused beginner guide</a><span>For players who are here for the stories.</span></li>
+<li><a href="https://www.bg-wiki.com/ffxi/Daily,_Weekly,_and_Monthly_Content_Guide">Daily, weekly and monthly content</a><span>What resets when.</span></li>
+<li><a href="https://www.bg-wiki.com/ffxi/Inventory_101">Inventory 101</a><span>All the places you can keep your things.</span></li>
+<li><a href="https://www.bg-wiki.com/ffxi/Monthly_Stop_Asking_What_to_Buy_with_Login_Points_Guide">What to buy with login points</a><span>This month's rewards, and which are worth it.</span></li>
+</ul>
+<h2>More</h2>
+<ul>
+<li><a href="https://www.bg-wiki.com/ffxi/Category:Job_Guides">Job guides</a><span>Guides for each job.</span></li>
+<li><a href="https://www.bg-wiki.com/ffxi/Category:Craft_Guides">Craft guides</a><span>Guides for crafting.</span></li>
+<li><a href="https://www.bg-wiki.com/ffxi/Category:Guides">All guides</a><span>BG Wiki's own list.</span></li>
+</ul>
+</section>
+<section id="settings" class="page" hidden aria-labelledby="settingshead">
+<div class="bar"><button id="settingsback">Back</button><h1 id="settingshead">Settings</h1></div>
+<label class="field">Step text<select id="wording"><option value="own">Quest Compass's own</option><option value="wiki">BG Wiki's exact words</option></select></label>
+<label class="check"><input id="notify" type="checkbox">Notify when a new day starts</label>
+<label class="check"><input id="dangerous" type="checkbox">Mark dangerous monsters on the map</label>
+<label class="check"><input id="savemaps" type="checkbox">Save maps for offline use</label>
+<button id="folder">Choose game folder…</button>
+</section>
+</div>
+<footer id="bar" aria-label="Time and character">
+<button id="bartime" title="Vana'diel time, day and moon" aria-haspopup="dialog"><time id="barclock"></time><span id="barday" class="day"></span><span id="barmoon"></span><span id="barmoonshort"></span></button><span id="barjob" title="Main and support job"></span><span id="barbag" title="Inventory slots used"></span>
+</footer>
+<dialog id="find" aria-label="Search">
+<input id="findtext" type="text" role="combobox" aria-label="Zone, monster, NPC or quest" aria-expanded="false" aria-controls="findrows" aria-autocomplete="list" placeholder="Zone, monster, NPC or quest" autocomplete="off" spellcheck="false">
+<ul id="findrows" role="listbox" aria-label="Found"></ul>
+<p id="findnone" role="status"></p>
+</dialog>
+<dialog id="spawns" aria-labelledby="spawnhead">
+<h2 id="spawnhead"></h2><p id="spawntext"></p>
+<label class="field" id="spawnpick">Zone<select id="spawnzone"></select></label>
+<label class="field" id="spawnfloorpick">Map<select id="spawnfloor"></select></label>
+<svg id="spawnmap" viewBox="0 0 512 512" role="img"><image id="spawnimg" width="512" height="512"/><g id="spawnboxes"></g><g id="spawndots"></g>
+<g id="spawnme"><path d="M0-9 6 7 0 3.3-6 7Z"/></g></svg>
+<p id="spawnnomap" hidden>No map of this zone.</p>
+<div class="row"><button id="spawnroute"></button><a id="spawnwiki">Open BG Wiki</a><button id="spawnclose">Close</button></div>
+</dialog>
+<dialog id="times" aria-labelledby="timeshead">
+<h2 id="timeshead">Vana'diel <time id="timesclock"></time></h2>
+<div id="timesbody"></div>
+<p class="note">Worked out from your computer's clock, not read from the game.</p>
+<div class="row"><button id="timesclose">Close</button></div>
+</dialog>
+<div id="menu" popover aria-label="What to do with this link"></div>
+<div id="tip" popover="manual" role="tooltip"></div>
+<div id="games" popover aria-label="Expansions"></div>
+<script src="app.js"></script></body></html>

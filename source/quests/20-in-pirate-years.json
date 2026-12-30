@@ -1,0 +1,33 @@
+{
+  "name": "20 in Pirate Years",
+  "label": "Outlands quest",
+  "order": 15033,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 143
+  },
+  "completed": {
+    "log": 184,
+    "bit": 143
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ryoma",
+      "note": "Ryoma, H-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ryoma",
+      "text": "",
+      "zone": 252,
+      "spot": "ryoma"
+    }
+  ]
+}

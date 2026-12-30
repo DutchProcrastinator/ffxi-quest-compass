@@ -1,0 +1,38 @@
+{
+  "name": "Return of the Talekeeper",
+  "label": "Bastok 6-1",
+  "page": "Bastok Mission 6-1",
+  "order": 9112,
+  "about": "Bastok mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 16,
+  "current": {
+    "log": 65535,
+    "series": "bastok"
+  },
+  "requires": [
+    "xarcabard-land-of-truths"
+  ],
+  "finished": "Next is The Pirates' Cove.",
+  "steps": [
+    {
+      "title": "Go to Medicine Eagle",
+      "note": "Medicine Eagle, H-5.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "234:182",
+      "head": "Go to Medicine Eagle",
+      "text": "",
+      "zone": 234,
+      "spot": "medicine-eagle"
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 80
+  }
+}

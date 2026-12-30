@@ -1,0 +1,35 @@
+{
+  "name": "Inheritance",
+  "label": "Bastok quest",
+  "page": "Inheritance",
+  "order": 11068,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 68
+  },
+  "completed": {
+    "log": 152,
+    "bit": 68
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Gumbah",
+      "note": "Gumbah, J-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "234:194",
+      "head": "Go to Gumbah",
+      "text": "",
+      "zone": 234,
+      "spot": "gumbah"
+    }
+  ]
+}

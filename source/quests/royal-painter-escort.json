@@ -1,0 +1,35 @@
+{
+  "name": "Royal Painter Escort",
+  "label": "Aht Urhgan quest",
+  "order": 4055,
+  "about": "Aht Urhgan quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 128,
+    "bit": 102
+  },
+  "completed": {
+    "log": 192,
+    "bit": 102
+  },
+  "requires": [
+    "scouting-the-ashu-talif"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Halshaob",
+      "note": "Halshaob, H-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Halshaob",
+      "text": "",
+      "zone": 53,
+      "spot": "halshaob"
+    }
+  ]
+}

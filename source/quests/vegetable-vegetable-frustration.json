@@ -1,0 +1,103 @@
+{
+  "name": "Vegetable Vegetable Frustration",
+  "label": "Adoulin quest",
+  "order": 2028,
+  "about": "Help Amchuchu find out what first inspired Midras to become an inventor.",
+  "checked": false,
+  "requires": ["vegetable-vegetable-crisis"],
+  "current": {"log": 240, "bit": 111},
+  "completed": {"log": 248, "bit": 111},
+  "bring": [{"item": 17399, "name": "Sabiki Rig", "until": 5}],
+  "finished": "You received 2,000 Bayld and the title Vegetable Hero. You can optionally check Amchuchu's Laboratory at J-10 in Western Adoulin for a cutscene and Midras's Helm +1.",
+  "steps": [
+    {
+      "title": "Check Amchuchu's Laboratory",
+      "note": "Western Adoulin, J-10. Cutscene starts the quest.",
+      "wait": {"day": "game", "after": "vegetable-vegetable-crisis"},
+      "done": [{"active": true}],
+      "zone": 256,
+      "spot": "amchuchus-laboratory",
+      "head": "Check Amchuchu's Laboratory",
+      "text": "Wait one game day after finishing Vegetable Vegetable Crisis, and make sure you have completed the Bastok quests Cid's Secret and The Usual. Examine Amchuchu's Laboratory at the Inventors' Coalition in Western Adoulin at J-10 for a cutscene to start the quest."
+    },
+    {
+      "title": "Talk to Raibaht",
+      "note": "Metalworks, G-8",
+      "done": [],
+      "zone": 237,
+      "spot": "raibaht",
+      "head": "Speak with Raibaht in Metalworks",
+      "text": "Go to Metalworks in Bastok and talk to Raibaht at G-8."
+    },
+    {
+      "title": "Examine the Peculiar Fissure",
+      "note": "Palborough Mines, Map 3, G-8",
+      "done": [],
+      "zone": 143,
+      "spot": "peculiar-fissure",
+      "head": "Examine the Peculiar Fissure",
+      "text": "Go to Palborough Mines, Map 3, at G-8; the Palborough Mines Home Point is the fastest way. Examine the Peculiar Fissure, bang on the rock three times, and then think."
+    },
+    {
+      "title": "Return to Raibaht",
+      "note": "Metalworks, G-8",
+      "done": [],
+      "zone": 237,
+      "spot": "raibaht",
+      "head": "Return to Raibaht",
+      "text": "Go back to Metalworks and speak with Raibaht at G-8."
+    },
+    {
+      "title": "Have a Sabiki Rig",
+      "note": "Auction House, Fishing Guild merchant, or Goldsmithing 21",
+      "done": [{"item": 17399}, {"key_item": 3027}],
+      "head": "Get a Sabiki Rig",
+      "text": "You need a Sabiki Rig in your main inventory to trade. You can buy one on the Auction House under Fishing Gear. Without the Auction House, buy one for 2,394 gil from a Fishing Guild merchant (Babubu in Port Windurst at C-8, Graegham or Mendoline in Selbina at H-9, Wahnid in Aht Urhgan Whitegate at H-11, or on the ferries), or craft one with Goldsmithing 21 and Clothcraft 6."
+    },
+    {
+      "title": "Trade Sabiki Rig to Contemplation Site",
+      "note": "Western Adoulin, I-5. You get Packet of Midras's explosives.",
+      "done": [{"key_item": 3027}],
+      "zone": 256,
+      "spot": "contemplation-site",
+      "head": "Trade a Sabiki Rig at the Contemplation Site",
+      "text": "Go to Western Adoulin near the Adoulin Waterfront Waypoint and examine the Contemplation Site at I-5. Trade a Sabiki Rig to it to receive the Packet of Midras's explosives key item."
+    },
+    {
+      "title": "Defeat Incensed Pineapple",
+      "note": "Palborough Mines, Map 3, G-8. Bomb NM.",
+      "done": [],
+      "zone": 143,
+      "spot": "peculiar-fissure",
+      "head": "Spawn and defeat Incensed Pineapple",
+      "text": "Return to the Peculiar Fissure in Palborough Mines, Map 3, at G-8 and examine it for a short cutscene. Examine it again to spawn Incensed Pineapple, a bomb NM; only players at this step or who have finished the quest can help. Dispel its Berserk right away so it does not use Self-Destruct, and bring multiple dispels or stuns because it spams Blaze Spikes and Berserk; Trusts that dispel such as Qultada, Koru-Moru, Arciela, Ovjang, and Ajido-Marujido help. If it uses Self-Destruct before 1 HP, you fail and must re-examine the Contemplation Site and trade another Sabiki Rig for a new key item."
+    },
+    {
+      "title": "Examine the Peculiar Fissure again",
+      "note": "Palborough Mines, Map 3, G-8. You get Tarnished ring and Rusty locket.",
+      "done": [{"key_item": 3028}, {"key_item": 3029}],
+      "zone": 143,
+      "spot": "peculiar-fissure",
+      "head": "Examine the Peculiar Fissure after the fight",
+      "text": "Examine the Peculiar Fissure again for a cutscene and two key items: Tarnished ring and Rusty locket."
+    },
+    {
+      "title": "Return to Raibaht",
+      "note": "Metalworks, G-8",
+      "done": [],
+      "zone": 237,
+      "spot": "raibaht",
+      "head": "Return to Raibaht",
+      "text": "Go back to Metalworks and talk to Raibaht at G-8."
+    },
+    {
+      "title": "Return to the Contemplation Site",
+      "note": "Western Adoulin, I-5. Quest complete.",
+      "done": [{"completed": true}],
+      "zone": 256,
+      "spot": "contemplation-site",
+      "head": "Return to the Contemplation Site to finish",
+      "text": "Examine the Contemplation Site at I-5 in Western Adoulin for a cutscene, 2,000 Bayld, and the title Vegetable Hero. Afterward, you can optionally check Amchuchu's Laboratory at J-10 with a free inventory slot for another cutscene and Midras's Helm +1."
+    }
+  ]
+}

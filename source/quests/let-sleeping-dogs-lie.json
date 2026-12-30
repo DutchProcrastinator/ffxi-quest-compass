@@ -1,0 +1,36 @@
+{
+  "name": "Let Sleeping Dogs Lie",
+  "label": "Windurst quest",
+  "order": 12046,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 46
+  },
+  "completed": {
+    "log": 160,
+    "bit": 46
+  },
+  "requires": [
+    "reap-what-you-sow"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Paku-Nakku",
+      "note": "Paku-Nakku, K-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "238:497",
+      "head": "Go to Paku-Nakku",
+      "text": "",
+      "zone": 238,
+      "spot": "paku-nakku"
+    }
+  ]
+}

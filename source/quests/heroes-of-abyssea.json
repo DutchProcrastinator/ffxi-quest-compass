@@ -1,0 +1,50 @@
+{
+  "name": "Heroes of Abyssea",
+  "page": "Heroes of Abyssea (Quest)",
+  "label": "Abyssea quest",
+  "order": 5016,
+  "about": "Report your progress against the three Abyssean threats to Joachim.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 179
+  },
+  "completed": {
+    "log": 232,
+    "bit": 179
+  },
+  "requires": [],
+  "finished": "Quest complete. This leads to Death and Rebirth.",
+  "steps": [
+    {
+      "title": "Talk to Joachim",
+      "note": "Port Jeuno, H-8. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "246:340"
+        }
+      ],
+      "zone": 246,
+      "spot": "joachim",
+      "head": "Talk to Joachim in Port Jeuno",
+      "text": "One of A Beaked Blusterer, A Man-eating Mite and An Ulcerous Uragnite must be started before this. Then talk to Joachim in Port Jeuno at H-8 for a cutscene that starts this quest."
+    },
+    {
+      "title": "Report back to Joachim",
+      "note": "Port Jeuno, H-8. Finishes the quest.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "246:341",
+      "zone": 246,
+      "spot": "joachim",
+      "head": "Talk to Joachim after all three quests",
+      "text": "Complete A Beaked Blusterer, A Man-eating Mite, and An Ulcerous Uragnite. Then talk to Joachim in Port Jeuno at H-8 for a cutscene that finishes this quest."
+    }
+  ]
+}

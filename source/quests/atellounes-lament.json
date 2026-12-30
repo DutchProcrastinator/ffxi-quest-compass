@@ -1,0 +1,34 @@
+{
+  "name": "Atelloune's Lament",
+  "label": "San d'Oria quest",
+  "order": 10078,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 114
+  },
+  "completed": {
+    "log": 144,
+    "bit": 114
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Atelloune",
+      "note": "Atelloune, L-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "230:891",
+      "head": "Go to Atelloune",
+      "text": "",
+      "zone": 230,
+      "spot": "atelloune"
+    }
+  ]
+}

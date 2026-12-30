@@ -1,0 +1,38 @@
+{
+  "name": "Jeuno",
+  "label": "Bastok 3-3",
+  "page": "Bastok Mission 3-3",
+  "order": 9108,
+  "about": "Bastok mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 12,
+  "current": {
+    "log": 65535,
+    "series": "bastok"
+  },
+  "requires": [
+    "to-the-forsaken-mines"
+  ],
+  "finished": "Next is Magicite.",
+  "steps": [
+    {
+      "title": "Go to Lucius",
+      "note": "Lucius, I-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "237:322",
+      "head": "Go to Lucius",
+      "text": "",
+      "zone": 237,
+      "spot": "lucius"
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 76
+  }
+}

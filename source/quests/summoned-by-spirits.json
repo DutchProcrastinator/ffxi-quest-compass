@@ -1,0 +1,18 @@
+{
+  "name": "Summoned by Spirits",
+  "label": "Adoulin 3-3",
+  "page": "Seekers of Adoulin Mission 3-3",
+  "order": 1035,
+  "about": "Visit Celennia Memorial Library to learn more about the spirits.",
+  "checked": false,
+  "mission": 45,
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["the-smallest-of-favors"],
+  "finished": "Evil Entities is next.",
+  "steps": [
+    {"title": "Enter Celennia Memorial Library", "note": "Eastern Adoulin, F-10. Cutscene on arrival.",
+     "done": [{"completed": true}],
+     "zone": 257, "spot": "eppel-treppel",
+     "head": "Enter Celennia Memorial Library", "text": "Go to the Celennia Memorial Library entrance in Eastern Adoulin at F-10, next to Eppel-Treppel, and zone inside. A cutscene plays on arrival and finishes the mission."}
+  ]
+}

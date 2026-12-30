@@ -1,0 +1,34 @@
+{
+  "name": "Pretty Little Things",
+  "label": "Jeuno quest",
+  "order": 13035,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 43
+  },
+  "completed": {
+    "log": 168,
+    "bit": 43
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Zona Shodhun",
+      "note": "Zona Shodhun, E-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "246:10023",
+      "head": "Go to Zona Shodhun",
+      "text": "",
+      "zone": 246,
+      "spot": "zona-shodhun"
+    }
+  ]
+}

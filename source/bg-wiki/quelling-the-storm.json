@@ -1,0 +1,21 @@
+{
+ "page": "Quelling the Storm",
+ "taken": "2026-12-28",
+ "changed": "split over the steps, shortened",
+ "steps": [
+  "Notice: Wait one game day and re-zone after completing Fire in the Hole before starting this quest.\n• Zone into Bastok Markets (S) from North Gustaberg (S) for a cutscene.\n • You must have received an Elixir from Blatherix after completing Burden of Suspicion in order to trigger this event.",
+  "• Speak to Gentle Tiger in Bastok Markets (S) (H-6) for a cutscene.",
+  "• Visit the following townfolk in any order:\n • Paul at (H-5).",
+  "• Visit the following townfolk in any order:\n • Biggorf at (H-10).",
+  "• Visit the following townfolk in any order:\n • Wilhelmina at (I-9).",
+  "• Return to Gentle Tiger for a cutscene.",
+  "• Speak to Blatherix at (F-8) for a cutscene.\n • If you don't get the cutscene, talk to to Paul, Biggorf, and Wilhelmina more until they talk about \"Darksteel Hurricane\".",
+  "• Trade Blatherix a Goblin Mess Tin, Goblin Mushpot, and Twinkle Powder for another cutscene.\n • Goblin Mess Tins drop from Goblin Skirmishers and other goblins (more on https://www.ffxidb.com/items/2542) . (buy from Auction House, Other -> Beast-made).\n  • Notice: Goblin Skirmisher have very few (3-4) spawn points in their areas.",
+  "• Trade Blatherix a Goblin Mess Tin, Goblin Mushpot, and Twinkle Powder for another cutscene.\n • Goblin Mushpots can be bought from Pawkrix in Lower Jeuno (H-10).",
+  "• Trade Blatherix a Goblin Mess Tin, Goblin Mushpot, and Twinkle Powder for another cutscene.\n • Twinkle Powder can be bought from Upih Khachla in Windurst Waters (north map) (H-9).\n  • Occasionally Dabih Jajalioh in Ru'Lude Gardens (F-9) will have Twinkle Powder in stock.",
+  "• Trade Blatherix a Goblin Mess Tin, Goblin Mushpot, and Twinkle Powder for another cutscene.",
+  "• Return to Gentle Tiger again for another cutscene.",
+  "• Examine the ??? at Vunkerl Inlet (S) (F-6) for a cutscene.\n • Located just east of the bridge\n • Survival Guide in Vunkerl Inlet (S), or Atmacite Refiner are quickest ways.",
+  "• Return to Blatherix to receive your reward."
+ ]
+}

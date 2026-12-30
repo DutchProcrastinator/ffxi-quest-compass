@@ -1,0 +1,57 @@
+{
+  "name": "Flown The Coop",
+  "label": "Abyssea quest",
+  "order": 5074,
+  "about": "Track down and capture an escaped chocobo in Abyssea - Attohwa.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 41
+  },
+  "completed": {
+    "log": 232,
+    "bit": 41
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Talk to Brutus",
+      "note": "Abyssea - Attohwa, H-8. Start the quest and get Gysahl Greens.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Brutus in Abyssea - Attohwa",
+      "text": "You need Fame level 2 in Abyssea - Attohwa to start this quest. Talk to Brutus at H-8, near Veridical Conflux #08. If you have not reached this ledge before, talk to Red Ghost to be teleported up. Brutus gives you Gysahl Greens, so leave a free inventory slot.",
+      "zone": 215,
+      "spot": "brutus"
+    },
+    {
+      "title": "Lure and capture the Chocobo",
+      "note": "Abyssea - Attohwa, I-8, I-9 or J-10. Trade Gysahl Greens to a Chocobo Spoor.",
+      "done": [],
+      "head": "Trade Gysahl Greens to a Chocobo Spoor and catch the Chocobo",
+      "text": "Trade the Gysahl Greens to a Chocobo Spoor at I-8, I-9, or J-10. The closest one is through the southeast tunnel from Brutus, or you can use Veridical Conflux #07 or #03. A Chocobo appears and runs around before stopping to look around; sneak up behind it and examine it to catch it. It sees through Invisible and bolts if it spots you. If it runs away after too much time or too many spooks, wait one minute and trade another Gysahl Greens of your own.",
+      "places": [
+        [215, "chocobo-spoor-1"],
+        [215, "chocobo-spoor-2"],
+        [215, "chocobo-spoor-3"]
+      ]
+    },
+    {
+      "title": "Return to Brutus",
+      "note": "Abyssea - Attohwa, H-8. Claim your reward.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Talk to Brutus in Abyssea - Attohwa",
+      "text": "Talk to Brutus at H-8 after catching the Chocobo. Your first clear rewards the Jade abyssite of prosperity key item, and repeat clears give 400 Cruor (you must zone before repeating). You also have a chance at a Tantra Seal: Head, Creed Seal: Head, Aoidos' Seal: Head, or Mavi Seal: Head. Party members get credit together, but other parties in an alliance do not.",
+      "zone": 215,
+      "spot": "brutus"
+    }
+  ]
+}

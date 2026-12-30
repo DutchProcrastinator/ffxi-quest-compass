@@ -1,0 +1,33 @@
+{
+  "name": "Don't Forget the Antidote",
+  "label": "Outlands quest",
+  "order": 15045,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 192
+  },
+  "completed": {
+    "log": 184,
+    "bit": 192
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Edigey",
+      "note": "Edigey, F-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Edigey",
+      "text": "",
+      "zone": 247,
+      "spot": "edigey"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "name": "Boiling Over",
+  "label": "Adoulin quest",
+  "order": 2076,
+  "about": "Survey the magma in Moh Gates for Leautiere.",
+  "checked": false,
+  "current": {
+    "log": 240,
+    "bit": 9
+  },
+  "completed": {
+    "log": 248,
+    "bit": 9
+  },
+  "requires": [],
+  "finished": "You received 2,000 experience points and 200 bayld.",
+  "steps": [
+    {
+      "title": "Talk to Leautiere",
+      "note": "Yahse Hunting Grounds, G-7 (Bivouac #2)",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 260,
+      "spot": "leautiere",
+      "head": "Talk to Leautiere at Bivouac #2",
+      "text": "Find Leautiere at Bivouac #2 in Yahse Hunting Grounds, at G-7. Talk to her to start the quest. She asks you to survey the magma in Moh Gates."
+    },
+    {
+      "title": "Examine the Magma Vein",
+      "note": "Moh Gates, K-5. You get the Magma survey report.",
+      "done": [
+        {
+          "key_item": 2232
+        }
+      ],
+      "zone": 269,
+      "head": "Examine the Magma Vein in Moh Gates",
+      "text": "Go to K-5 in Moh Gates and examine the Magma Vein to receive the Magma survey report, a key item. Entering from the Morimar Basalt Fields Frontier Station is the fastest route. A Colonization Reive normally blocks this area, and there are many Apex monsters nearby, so bring Sneak and Invisible."
+    },
+    {
+      "title": "Return to Leautiere",
+      "note": "Yahse Hunting Grounds, G-7 (Bivouac #2)",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "zone": 260,
+      "spot": "leautiere",
+      "head": "Report back to Leautiere",
+      "text": "Go back to Leautiere at Bivouac #2 in Yahse Hunting Grounds, at G-7. Talk to her with the Magma survey report to finish the quest and collect your reward."
+    }
+  ]
+}

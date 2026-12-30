@@ -1,0 +1,36 @@
+{
+  "name": "Chasing Quotas",
+  "label": "San d'Oria quest",
+  "order": 10061,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 95
+  },
+  "completed": {
+    "log": 144,
+    "bit": 95
+  },
+  "requires": [
+    "a-craftsmans-work"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ceraulian",
+      "note": "Ceraulian, H-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "232:15",
+      "head": "Go to Ceraulian",
+      "text": "",
+      "zone": 232,
+      "spot": "ceraulian"
+    }
+  ]
+}

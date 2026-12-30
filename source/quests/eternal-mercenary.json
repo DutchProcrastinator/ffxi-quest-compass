@@ -1,0 +1,32 @@
+{
+  "name": "Eternal Mercenary",
+  "label": "Aht Urhgan 48",
+  "page": "Aht Urhgan Mission 48",
+  "order": 3047,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 47,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "the-empress-crowned"
+  ],
+  "finished": "This was the last mission.",
+  "steps": [
+    {
+      "title": "Follow BG Wiki's walkthrough",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "89:36",
+      "head": "Follow BG Wiki's walkthrough",
+      "text": ""
+    }
+  ]
+}

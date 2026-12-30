@@ -1,0 +1,34 @@
+{
+  "name": "Recycling Rods",
+  "label": "Other areas quest",
+  "order": 14026,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 30
+  },
+  "completed": {
+    "log": 176,
+    "bit": 30
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Keshab-Menjab",
+      "note": "Keshab-Menjab, H-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "249:317",
+      "head": "Go to Keshab-Menjab",
+      "text": "",
+      "zone": 249,
+      "spot": "keshab-menjab"
+    }
+  ]
+}

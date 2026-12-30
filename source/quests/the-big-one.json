@@ -1,0 +1,33 @@
+{
+  "name": "The Big One",
+  "label": "Other areas quest",
+  "page": "The Big One (Quest)",
+  "order": 14037,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 70
+  },
+  "completed": {
+    "log": 176,
+    "bit": 70
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Tavnazian Safehold",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Tavnazian Safehold",
+      "text": "",
+      "zone": 26
+    }
+  ]
+}

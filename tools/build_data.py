@@ -1,4 +1,4 @@
-"""Makes questcompanion/db/ and questcompanion/bg-wiki/ from the sibling project quest-compass: python3 tools/build_data.py
+"""Makes questcompanion/db/ and questcompanion/bg-wiki/ from source/: python3 tools/build_data.py
 
 The order of the story, the expansions and the teleporter list come from quest-compass's own code."""
 import json
@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT.parent / "quest-compass"
+SOURCE = ROOT / "source"
 sys.path.insert(0, str(SOURCE))
 
 from questcompass import travel, wiki                                                 # noqa: E402

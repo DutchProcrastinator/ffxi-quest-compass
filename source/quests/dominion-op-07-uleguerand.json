@@ -1,0 +1,53 @@
+{
+  "name": "Dominion Op 07 (Uleguerand)",
+  "label": "Abyssea quest",
+  "order": 5147,
+  "about": "Defeat five Svelldrakes in Abyssea - Uleguerand for the Resistance.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 107
+  },
+  "completed": {
+    "log": 232,
+    "bit": 107
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Talk to Dominion Sergeant",
+      "note": "Abyssea - Uleguerand (J-5), near Conflux #6",
+      "head": "Accept the op from the Dominion Sergeant",
+      "text": "Talk to the Dominion Sergeant at J-5 near Veridical Conflux #6 in Abyssea - Uleguerand and accept Dominion Op 07. You need Abyssea - Uleguerand Fame rank 1, and you can repeat this op after finishing it.",
+      "zone": 253,
+      "spot": "dominion-sergeant-maat",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Defeat 5 Svelldrakes",
+      "note": "Abyssea - Uleguerand (H-5)/(I-5)",
+      "head": "Defeat 5 Svelldrakes",
+      "text": "Hunt 5 Svelldrakes around H-5 and I-5 in Abyssea - Uleguerand. They are level 85 to 100 wyverns that detect by sight.",
+      "zone": 253,
+      "done": []
+    },
+    {
+      "title": "Report to a Dominion Sergeant",
+      "note": "Abyssea - Uleguerand (J-5), or any Dominion Sergeant",
+      "head": "Report back to a Dominion Sergeant",
+      "text": "Return to the Dominion Sergeant at J-5 near Veridical Conflux #6, or any other Dominion Sergeant in Abyssea - Uleguerand, to complete the op. You receive Experience Points, Cruor, Dominion Notes, and a chance at an Empyrean Armor +1 Body or Hands seal.",
+      "zone": 253,
+      "spot": "dominion-sergeant-maat",
+      "done": [
+        {
+          "completed": true
+        }
+      ]
+    }
+  ]
+}

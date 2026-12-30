@@ -1,0 +1,131 @@
+{
+  "name": "The Sea Sage",
+  "label": "Voracious Resurgence 5-5",
+  "page": "The Voracious Resurgence Mission 5-5",
+  "order": 8322,
+  "about": "Search for a breathing pearl to dive into the sea.",
+  "checked": false,
+  "mission": 22,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "bring": [
+    {
+      "item": 22032,
+      "name": "Thunder Hammer",
+      "until": 2
+    }
+  ],
+  "finished": "Next is Sky, Moon, Incantrix.",
+  "steps": [
+    {
+      "title": "Talk to Apkallu Guide",
+      "note": "Arrapago Reef, F-7 (Map 3). Cutscene.",
+      "done": [],
+      "zone": 54,
+      "spot": "apkallu-guide",
+      "head": "Talk to Apkallu Guide in Arrapago Reef",
+      "text": "Bring the Thunder Hammer from Mission 5-3. Use the Caedarva Mire Survival Guide and zone east into Arrapago Reef, then speak with Apkallu Guide at F-7 on Map 3 for a cutscene. If the cutscene freezes, cap your frame rate at 30 FPS and unload FastCS, or press Print Screen."
+    },
+    {
+      "title": "Examine the Leypoint",
+      "note": "Wajaom Woodlands, G-8. Cutscene.",
+      "done": [],
+      "zone": 51,
+      "spot": "leypoint",
+      "head": "Examine the Leypoint in Wajaom Woodlands",
+      "text": "Go to G-8 in Wajaom Woodlands and check the Leypoint for a cutscene. The Olduum Ring takes you right there. The Survival Guide in Wajaom Woodlands and Unity Warp 125 also work."
+    },
+    {
+      "title": "Approach the Marolith",
+      "note": "Wajaom Woodlands, G-9 (via Aydeewa Subterrane). Receive Aeropearl.",
+      "done": [
+        {
+          "key_item": 3265
+        }
+      ],
+      "zone": 51,
+      "spot": "marolith",
+      "head": "Approach the Marolith with Thunder Hammer equipped",
+      "text": "Enter Aydeewa Subterrane (Map 3) from Wajaom Woodlands at E-10 (Entrance 8), follow the left wall without dropping down, and take Exit 7 at J-8. Outside, drop down the first ledge into an open area (raptors or spiders mean you took the wrong exit). With the Thunder Hammer as your main weapon, walk to the Marolith at G-9, which you can't target. You watch a cutscene and get the Aeropearl key item. Go around the Hydra if it is there."
+    },
+    {
+      "title": "Return to Apkallu Guide",
+      "note": "Arrapago Reef, F-7 (Map 3). Cutscene.",
+      "done": [],
+      "zone": 54,
+      "spot": "apkallu-guide",
+      "head": "Speak with Apkallu Guide again",
+      "text": "Return to Arrapago Reef via the Caedarva Mire Survival Guide and talk to Apkallu Guide at F-7 on Map 3 for a cutscene."
+    },
+    {
+      "title": "Talk to Ghatsad",
+      "note": "Aht Urhgan Whitegate, I-7. Cutscene.",
+      "done": [],
+      "zone": 50,
+      "spot": "ghatsad",
+      "head": "Speak with Ghatsad in Aht Urhgan Whitegate",
+      "text": "Go to I-7 in Aht Urhgan Whitegate and speak with Ghatsad for a cutscene. Talking to Dkhaaya first gives an optional short cutscene directing you to Ghatsad."
+    },
+    {
+      "title": "Defeat Panaiveriyamman",
+      "note": "Alzadaal Undersea Ruins. Receive Man-made solution.",
+      "done": [
+        {
+          "key_item": 3266
+        }
+      ],
+      "zone": 72,
+      "head": "Spawn and defeat Panaiveriyamman in Alzadaal Undersea Ruins",
+      "text": "Summon Trusts first and defeat Qiqirns in Alzadaal Undersea Ruins until the Acrolith NM Panaiveriyamman (WAR) spawns right after a kill. It has about 150,000 HP, uses Mighty Strikes, resists magic (especially Dark), and is weak to Water. Winning grants the Man-made solution key item to everyone in the party or alliance."
+    },
+    {
+      "title": "Return to Ghatsad",
+      "note": "Aht Urhgan Whitegate, I-7. Receive Repaired aeropearl.",
+      "done": [
+        {
+          "key_item": 3267
+        }
+      ],
+      "zone": 50,
+      "spot": "ghatsad",
+      "head": "Return to Ghatsad for a cutscene",
+      "text": "Speak with Ghatsad at I-7 in Aht Urhgan Whitegate for a cutscene and the Repaired aeropearl key item. Unload FastCS beforehand or press Print Screen if the screen freezes black."
+    },
+    {
+      "title": "Get a Lamian Fang Key",
+      "note": "Caedarva Mire (I-7 ???) or Arrapago Reef drops.",
+      "done": [
+        {
+          "item": 2219
+        }
+      ],
+      "head": "Obtain a Lamian Fang Key",
+      "text": "You need a Lamian Fang Key to pass the locked door in Arrapago Reef. You can pick one up once per game day from the ??? at I-7 on Azouph Isle in Caedarva Mire, or farm one from level 72-83 Draugar, Merrow, and Nix in Arrapago Reef and Caedarva Mire."
+    },
+    {
+      "title": "Examine ??? in Arrapago Reef",
+      "note": "Arrapago Reef, H-10 (Map 1).",
+      "done": [],
+      "zone": 54,
+      "spot": "qm6",
+      "head": "Check the ??? at H-10 in Arrapago Reef",
+      "text": "Use the Arrapago Reef Survival Guide and make your way to the ??? at H-10 on Map 1, using your Lamian Fang Key along the way."
+    },
+    {
+      "title": "Return to Apkallu Guide",
+      "note": "Arrapago Reef, F-7 (Map 3). Receive Apkallu Scepter.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "zone": 54,
+      "spot": "apkallu-guide",
+      "head": "Return to Apkallu Guide for your reward",
+      "text": "Return to Arrapago Reef via the Caedarva Mire Survival Guide and speak with Apkallu Guide at F-7 on Map 3 for the final cutscene and the Apkallu Scepter. Make sure you have a free inventory slot, and unload FastCS or hold Print Screen for a few seconds if the cutscene ends on a black screen."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "All by Myself",
+  "label": "Bastok quest",
+  "order": 11076,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 76
+  },
+  "completed": {
+    "log": 152,
+    "bit": 76
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Marin",
+      "note": "Marin, E-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Marin",
+      "text": "",
+      "zone": 235,
+      "spot": "marin"
+    }
+  ]
+}

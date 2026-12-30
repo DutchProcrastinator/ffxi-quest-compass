@@ -1,0 +1,70 @@
+{
+  "name": "Savory Salvation",
+  "label": "Abyssea quest",
+  "order": 5045,
+  "about": "Use a culinarian's fertilizer on a tree in Abyssea - Tahrongi and bring back what grows.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 23
+  },
+  "completed": {
+    "log": 232,
+    "bit": 23
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Talk to Piketo-Puketo (A)",
+      "note": "Abyssea - Tahrongi F-9; get Vial of flower-wower fertilizer",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1592
+        }
+      ],
+      "head": "Talk to Piketo-Puketo (A) in Abyssea - Tahrongi",
+      "text": "You need Fame level 2 in Abyssea - Tahrongi to start this quest. Piketo-Puketo (A) is who you want: Western Encampment, F-9, by Veridical Conflux #03. He gives you the key item Vial of flower-wower fertilizer.",
+      "zone": 45,
+      "spot": "piketo-puketo"
+    },
+    {
+      "title": "Examine the Gnarled Root",
+      "note": "Abyssea - Tahrongi G-7; inject the fertilizer",
+      "done": [],
+      "head": "Examine the Gnarled Root at G-7",
+      "text": "Go to the large tree at G-7, near Veridical Conflux #04. Examine the Gnarled Root down in the pathway below to inject the Vial of flower-wower fertilizer.",
+      "zone": 45,
+      "spot": "gnarled-root"
+    },
+    {
+      "title": "Examine the Fragmented Nutshell",
+      "note": "Abyssea - Tahrongi G-7; get Tahrongi tree nut",
+      "done": [
+        {
+          "key_item": 1593
+        }
+      ],
+      "head": "Examine the Fragmented Nutshell at G-7",
+      "text": "Go up onto the slope by the large tree at G-7 and examine the Fragmented Nutshell. You receive the key item Tahrongi tree nut.",
+      "zone": 45,
+      "spot": "fragmented-nutshell"
+    },
+    {
+      "title": "Return to Piketo-Puketo (A)",
+      "note": "Abyssea - Tahrongi F-9; 200 Cruor",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Return to Piketo-Puketo (A) at F-9",
+      "text": "Bring the Tahrongi tree nut back to Piketo-Puketo (A) at F-9 to finish the quest and receive 200 Cruor. You must change zones before you can repeat this quest.",
+      "zone": 45,
+      "spot": "piketo-puketo"
+    }
+  ]
+}

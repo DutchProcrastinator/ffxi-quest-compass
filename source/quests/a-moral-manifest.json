@@ -1,0 +1,34 @@
+{
+  "name": "A Moral Manifest?",
+  "label": "Other areas quest",
+  "order": 14063,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 108
+  },
+  "completed": {
+    "log": 176,
+    "bit": 108
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Hooknox",
+      "note": "Hooknox, H-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "152:50",
+      "head": "Go to Hooknox",
+      "text": "",
+      "zone": 152,
+      "spot": "hooknox"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "The Vicasque's Sermon",
+  "label": "San d'Oria quest",
+  "order": 10010,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 9
+  },
+  "completed": {
+    "log": 144,
+    "bit": 9
+  },
+  "requires": [
+    "waters-of-the-cheval"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Abioleget",
+      "note": "Abioleget, M-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "231:600",
+      "head": "Go to Abioleget",
+      "text": "",
+      "zone": 231,
+      "spot": "abioleget"
+    }
+  ]
+}

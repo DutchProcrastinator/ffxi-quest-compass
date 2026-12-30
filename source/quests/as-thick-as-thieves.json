@@ -1,0 +1,36 @@
+{
+  "name": "As Thick as Thieves",
+  "label": "Windurst quest",
+  "order": 12063,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 70
+  },
+  "completed": {
+    "log": 160,
+    "bit": 70
+  },
+  "requires": [
+    "the-tenshodo-showdown"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Nanaa Mihgo",
+      "note": "Nanaa Mihgo, J-3.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "241:508",
+      "head": "Go to Nanaa Mihgo",
+      "text": "",
+      "zone": 241,
+      "spot": "nanaa-mihgo"
+    }
+  ]
+}

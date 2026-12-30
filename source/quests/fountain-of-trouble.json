@@ -1,0 +1,66 @@
+{
+  "name": "Fountain of Trouble",
+  "label": "Shantotto Ascension 9",
+  "page": "A Shantotto Ascension Mission 9",
+  "order": 8208,
+  "about": "Gather elemental sap in Toraimarai Canal and head to Full Moon Fountain.",
+  "checked": false,
+  "mission": 8,
+  "current": {
+    "log": 65535,
+    "series": "asa"
+  },
+  "requires": [
+    "shantotto-in-chains"
+  ],
+  "finished": "Next is Battaru Royale.",
+  "steps": [
+    {
+      "title": "Collect a sap crystal",
+      "note": "Toraimarai Canal, F-8 (Map 1) — any sap crystal key item.",
+      "done": [
+        {
+          "key_item": 1217
+        },
+        {
+          "key_item": 1210
+        },
+        {
+          "key_item": 1211
+        },
+        {
+          "key_item": 1212
+        },
+        {
+          "key_item": 1213
+        },
+        {
+          "key_item": 1214
+        },
+        {
+          "key_item": 1215
+        },
+        {
+          "key_item": 1216
+        }
+      ],
+      "head": "Collect at least one sap crystal in Toraimarai Canal",
+      "text": "Check a glowing ??? in Toraimarai Canal to collect at least one elemental sap crystal key item. At level 99, warp to Home Point #1 and grab the Dark sap crystal at F-8 on Map 1 right nearby. Below level 99, collecting more of the eight saps weakens the avatars' Astral Flow in the next mission's battle.",
+      "zone": 169,
+      "spot": "qm-dark-sap"
+    },
+    {
+      "title": "Check the Moon Spiral",
+      "note": "Full Moon Fountain (from Toraimarai Canal, G-8) — cutscene.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Enter Full Moon Fountain and check the Moon Spiral",
+      "text": "Head into Full Moon Fountain from Toraimarai Canal at G-8 on Map 1. Once inside, check the Moon Spiral to watch a cutscene and finish the mission. You must hold at least one sap crystal key item for the cutscene to play.",
+      "zone": 169,
+      "spot": "to-full-moon-fountain"
+    }
+  ]
+}

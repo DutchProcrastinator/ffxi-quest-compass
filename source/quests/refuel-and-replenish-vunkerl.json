@@ -1,0 +1,69 @@
+{
+  "name": "Refuel and Replenish (Vunkerl)",
+  "label": "Abyssea quest",
+  "order": 5105,
+  "about": "Refuel a Martello in Abyssea - Vunkerl.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 147
+  },
+  "completed": {
+    "log": 232,
+    "bit": 147
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Talk to Machine Outfitter",
+      "note": "Abyssea - Vunkerl, F-4. You get the Vat of martello fuel.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1559
+        }
+      ],
+      "zone": 217,
+      "spot": "machine-outfitter",
+      "head": "Speak to Machine Outfitter near the entrance",
+      "text": "Talk to Machine Outfitter at F-4 and choose \"Assist with replenishment\" to start the quest and receive the Vat of martello fuel. This quest and A Mightier Martello share one turn per Vana'diel day for the whole of Abyssea. Stay in the zone until you are done: leaving loses the key item, and you start again."
+    },
+    {
+      "title": "Refuel a Martello",
+      "note": "Any Martello in Abyssea - Vunkerl. You get the Empty fuel vat.",
+      "done": [
+        {
+          "key_item": 1561
+        }
+      ],
+      "places": [
+        [217, "vk-01-martello"],
+        [217, "vk-02-martello"],
+        [217, "vk-03-martello"],
+        [217, "vk-04-martello"],
+        [217, "vk-05-martello"],
+        [217, "vk-06-martello"],
+        [217, "vk-07-martello"],
+        [217, "vk-08-martello"]
+      ],
+      "head": "Replenish any Martello in the zone",
+      "text": "Go to any Martello in Abyssea - Vunkerl; VK-01 Martello is right nearby at F-4, and others are near the Confluxes. You can replenish a Martello even if it is already at 100% energy. Examine it, choose \"Prepare to replenish martello\", and confirm. The chat log and the menu name different directions to stand; follow the direction in the menu for the best results. You then hold an Empty fuel vat instead of the Vat of martello fuel."
+    },
+    {
+      "title": "Return to Machine Outfitter",
+      "note": "Abyssea - Vunkerl, F-4. Reward: Cruor.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "zone": 217,
+      "spot": "machine-outfitter",
+      "head": "Report back to Machine Outfitter",
+      "text": "Return to Machine Outfitter at F-4 with the Empty fuel vat to complete the quest. You receive Cruor, with the amount depending on which Martello you refueled."
+    }
+  ]
+}

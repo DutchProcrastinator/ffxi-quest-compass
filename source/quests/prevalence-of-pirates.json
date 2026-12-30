@@ -1,0 +1,32 @@
+{
+  "name": "Prevalence of Pirates",
+  "label": "Aht Urhgan 30",
+  "page": "Aht Urhgan Mission 30",
+  "order": 3029,
+  "about": "Treasures of Aht Urhgan mission.",
+  "checked": false,
+  "stub": true,
+  "mission": 29,
+  "current": {
+    "log": 128,
+    "series": "toau"
+  },
+  "requires": [
+    "puppet-in-peril"
+  ],
+  "finished": "Next is Shades of Vengeance.",
+  "steps": [
+    {
+      "title": "Go to Arrapago Reef",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Arrapago Reef",
+      "text": "",
+      "zone": 54
+    }
+  ]
+}

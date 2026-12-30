@@ -1,0 +1,33 @@
+{
+  "name": "Beauty and the Galka",
+  "label": "Bastok quest",
+  "order": 11001,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 1
+  },
+  "completed": {
+    "log": 152,
+    "bit": 1
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Talib",
+      "note": "Talib, F-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Talib",
+      "text": "",
+      "zone": 236,
+      "spot": "talib"
+    }
+  ]
+}

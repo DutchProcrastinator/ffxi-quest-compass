@@ -1,0 +1,38 @@
+{
+  "name": "Her Memories: Operation Cupid",
+  "label": "Her Memories quest 3",
+  "order": 56,
+  "about": "One of the Her Memories quests.",
+  "checked": false,
+  "requires": ["edge-of-existence"],
+  "current": {"log": 136, "bit": 68},
+  "completed": {"log": 200, "bit": 68},
+  "bring": [
+    {"item": 1652, "name": "Rice Vinegar", "until": 2},
+    {"item": 5164, "name": "Ground Wasabi", "until": 2},
+    {"item": 1590, "name": "Holy Basil", "until": 2}
+  ],
+  "finished": "You received a large memory fragment. Next: Her Memories: Azure Footfalls.",
+  "steps": [
+    {"title": "Enter Batallia Downs [S] from Jugner Forest [S]", "note": "Jugner Forest [S], L-4. Cutscene starts the quest.",
+     "done": [{"active": true}],
+     "zone": 82, "spot": "batallia",
+     "head": "Walk into Batallia Downs [S] from Jugner Forest [S]", "text": "You must cross the zone line on foot from Jugner Forest [S] at L-4; teleporting straight to Batallia Downs [S] does not start the cutscene. You need to be on the mission Her Memories."},
+    {"title": "Examine the Bulwark Gate", "note": "Sauromugue Champaign [S], E-6.",
+     "done": [{"event": "98:11"}],
+     "zone": 98, "spot": "bulwark-gate",
+     "head": "Examine the Bulwark Gate", "text": "The Bulwark Gate is at E-6 in Sauromugue Champaign [S]. Examine it for a cutscene before going to Leadavox."},
+    {"title": "Trade three ingredients to Leadavox", "note": "Vunkerl Inlet [S], J-6. You get the pot of martial relish.",
+     "done": [{"event": "83:4"}, {"key_item": 1603}],
+     "zone": 83, "spot": "leadavox",
+     "head": "Trade Rice Vinegar, Ground Wasabi and Holy Basil to Leadavox", "text": "Bring one Rice Vinegar, one Ground Wasabi and one Holy Basil in your main inventory. All three are sold by Amalasanda at Lower Jeuno (J-8) in the Tenshodo, or by Jabbar at Port Bastok (F-6, open 1:00 to 23:00), or on the Auction House under Ingredients. Trade all three together to Leadavox at J-6 to receive the pot of martial relish, a key item."},
+    {"title": "Return to the Bulwark Gate", "note": "Sauromugue Champaign [S], E-6.",
+     "done": [{"event": "98:13"}],
+     "zone": 98, "spot": "bulwark-gate",
+     "head": "Examine the Bulwark Gate again", "text": "Go back to the Bulwark Gate at E-6 in Sauromugue Champaign [S] and examine it with the pot of martial relish. The cutscene takes the key item and moves the quest to its final step."},
+    {"title": "Enter Batallia Downs [S] from Rolanberry Fields [S]", "note": "Rolanberry Fields [S], I-4. Cutscene finishes the quest.",
+     "done": [{"completed": true}],
+     "zone": 91, "spot": "batallia",
+     "head": "Walk into Batallia Downs [S] from Rolanberry Fields [S]", "text": "Cross into Batallia Downs [S] on foot from Rolanberry Fields [S] at I-4; teleporting does not trigger it. A cutscene finishes the quest and gives you a large memory fragment."}
+  ]
+}

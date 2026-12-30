@@ -1,0 +1,35 @@
+{
+  "name": "A New Dawn",
+  "label": "Jeuno quest",
+  "order": 13056,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 62
+  },
+  "completed": {
+    "log": 168,
+    "bit": 62
+  },
+  "requires": [
+    "scattered-into-shadow"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Dietmund",
+      "note": "Dietmund, G-11.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Dietmund",
+      "text": "",
+      "zone": 245,
+      "spot": "dietmund"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "name": "Lost Memories",
+  "label": "Abyssea quest",
+  "order": 5060,
+  "about": "Bring Halver two scales to help restore Curilla's memory.",
+  "checked": false,
+  "requires": [],
+  "current": {
+    "log": 224,
+    "bit": 9
+  },
+  "completed": {
+    "log": 232,
+    "bit": 9
+  },
+  "bring": [
+    {
+      "item": 2874,
+      "name": "Lambent Scale",
+      "until": 2
+    }
+  ],
+  "finished": "You received 480 Cruor and the Vial of lambent potion, used in An Eye for Revenge.",
+  "steps": [
+    {
+      "title": "Talk to Halver",
+      "note": "Abyssea - La Theine, L-11, near Veridical Conflux #06",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "132:165",
+      "zone": 132,
+      "spot": "halver",
+      "head": "Talk to Halver",
+      "text": "You need Fame level 5 in Abyssea - La Theine to start this quest. Talk to Halver at L-11, near Veridical Conflux #06, and agree to bring him two Lambent Scales."
+    },
+    {
+      "title": "Get two Lambent Scales",
+      "note": "Abyssea - La Theine, from Farfadets around G-7 and H-7",
+      "done": [
+        {
+          "item": 2874
+        },
+        {
+          "event": "132:164"
+        }
+      ],
+      "zone": 132,
+      "head": "Get two Lambent Scales",
+      "text": "Lambent Scales are Exclusive, so you must farm them yourself. Defeat Farfadets (level 75 to 90) around G-7 and H-7 in Abyssea - La Theine; they detect by sound. Bring Treasure Hunter if you can, as the drop rate is low."
+    },
+    {
+      "title": "Trade the scales to Halver",
+      "note": "Abyssea - La Theine, L-11. You get 480 Cruor and Vial of lambent potion.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "zone": 132,
+      "spot": "halver",
+      "head": "Trade two Lambent Scales to Halver",
+      "text": "Return to Halver at L-11, near Veridical Conflux #06, and trade him two Lambent Scales. You receive 480 Cruor and the Vial of lambent potion key item, which is used for An Eye for Revenge. You can repeat this quest without zoning for an augmented Coeurl Mantle."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Apocalypse Nigh",
+  "label": "Jeuno quest",
+  "order": 13086,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 89
+  },
+  "completed": {
+    "log": 168,
+    "bit": 89
+  },
+  "requires": [
+    "shadows-of-the-departed"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Esha'ntarl",
+      "note": "Esha'ntarl, H-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Esha'ntarl",
+      "text": "",
+      "zone": 243,
+      "spot": "eshantarl"
+    }
+  ]
+}

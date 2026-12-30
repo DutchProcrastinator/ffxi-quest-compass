@@ -1,0 +1,82 @@
+{
+  "name": "An Acrididaen Anodyne",
+  "label": "Abyssea quest",
+  "order": 5078,
+  "about": "Catch a rockhopper for Yoran-Oran and test his counteragent on the gasponia in Abyssea - Attohwa.",
+  "checked": false,
+  "current": {
+    "log": 224,
+    "bit": 45
+  },
+  "completed": {
+    "log": 232,
+    "bit": 45
+  },
+  "requires": [
+    "something-in-the-air"
+  ],
+  "finished": "You received an augmented Jupiter's Ring or Fluorite Ring, and a chance at an Empyrean Armor +1 head seal. This quest is repeatable.",
+  "steps": [
+    {
+      "title": "Talk to Yoran-Oran (A)",
+      "note": "Abyssea - Attohwa, G-10. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Yoran-Oran (A) at the base camp",
+      "text": "You need Abyssea - Attohwa fame level 3 and to have finished Something in the Air. Yoran-Oran (A) gives you the quest (Abyssea - Attohwa, G-10). He needs a rockhopper to prepare a formula against the gasponia fumes.",
+      "zone": 215,
+      "spot": "yoran-oran"
+    },
+    {
+      "title": "Catch a Rockhopper",
+      "note": "Abyssea - Attohwa, I-10. Key item: Rockhopper.",
+      "done": [
+        {
+          "key_item": 1623
+        }
+      ],
+      "head": "Use /clap in the grass at I-10",
+      "text": "Look for a little grass beside the bones, south-east in I-10. Veridical Conflux #03 is nearby, though smoke at J-9 can block the way, so running from base camp can be easier. Move around in the grass and use /clap until a glowing Rockhopper target appears, then examine it for the Rockhopper key item.",
+      "zone": 215,
+      "spot": "rockhopper"
+    },
+    {
+      "title": "Return to Yoran-Oran (A)",
+      "note": "Abyssea - Attohwa, G-10. Key item: Phial of counteragent.",
+      "done": [
+        {
+          "key_item": 1624
+        }
+      ],
+      "head": "Talk to Yoran-Oran (A) at G-10",
+      "text": "Bring the Rockhopper back to Yoran-Oran (A) at the base camp (G-10). He will give you the Phial of counteragent key item.",
+      "zone": 215,
+      "spot": "yoran-oran"
+    },
+    {
+      "title": "Examine a Gasponia",
+      "note": "Abyssea - Attohwa, F-8/F-9. Uses the counteragent.",
+      "done": [],
+      "head": "Examine the Gasponia flowers near F-8/F-9",
+      "text": "Head to the Gasponia flowers around F-8 and F-9, near Veridical Conflux #00. Examine a targetable Gasponia to use the Phial of counteragent.",
+      "zone": 215,
+      "spot": "gasponia"
+    },
+    {
+      "title": "Report to Yoran-Oran (A)",
+      "note": "Abyssea - Attohwa, G-10. Reward: Jupiter's Ring or Fluorite Ring.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Talk to Yoran-Oran (A) for your reward",
+      "text": "Return to Yoran-Oran (A) at the base camp (G-10) to finish the quest. Keep a free inventory slot for an augmented Jupiter's Ring or Fluorite Ring, plus a chance at an Empyrean Armor +1 head seal.",
+      "zone": 215,
+      "spot": "yoran-oran"
+    }
+  ]
+}

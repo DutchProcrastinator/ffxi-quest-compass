@@ -1,0 +1,56 @@
+{
+  "name": "The Temple of Uggalepih",
+  "label": "Zilart 4",
+  "page": "Zilart Mission 4",
+  "order": 6003,
+  "about": "Rise of the Zilart mission.",
+  "checked": false,
+  "mission": 8,
+  "current": {
+    "log": 65535,
+    "series": "zilart"
+  },
+  "requires": [
+    "kazhams-chieftainness"
+  ],
+  "finished": "Next is Headstone Pilgrimage.",
+  "steps": [
+    {
+      "title": "Get an Unlit Lantern",
+      "note": "Yhoator Jungle.",
+      "done": [],
+      "head": "Get an Unlit Lantern",
+      "text": "Tonberry Jinxers in Yhoator Jungle drop it, and so do some Tonberries in the Temple of Uggalepih and the Den of Rancor. It is Rare, so you can hold only one. You do not need it when someone opens the doors for you from the Den of Rancor Home Point.",
+      "zone": 124
+    },
+    {
+      "title": "Get to the Den of Rancor",
+      "note": "Den of Rancor.",
+      "done": [],
+      "head": "Get to the Den of Rancor",
+      "text": "Warp there if you have the Home Point, or use the level 128 Unity warp. On foot, you need the Paintbrush of Souls for the painting door at I-7 in the Temple of Uggalepih: check the empty frame, wait 30 seconds without moving, and check again.",
+      "zone": 160
+    },
+    {
+      "title": "Light the four lanterns",
+      "note": "Den of Rancor.",
+      "done": [],
+      "head": "Light the four lanterns",
+      "text": "Use Sneak and Invisible. Trade the Unlit Lantern to the northern Altar of Rancor at D/E-5 to get a Rancor Flame. Drop down the hole at F-7 and trade a flame to each of the four lanterns outside the gate. Alone, that is four trips. Someone who has done this mission can open the door for you instead.",
+      "zone": 160
+    },
+    {
+      "title": "Win The Temple of Uggalepih battle",
+      "note": "Sacrificial Chamber.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "163:8",
+      "head": "Win The Temple of Uggalepih battle",
+      "text": "Examine the door to enter. You fight three Tonberry monsters with no level limit. Buffs wear off when you enter. A cutscene plays after you win, and you leave on the other side.",
+      "zone": 163
+    }
+  ]
+}

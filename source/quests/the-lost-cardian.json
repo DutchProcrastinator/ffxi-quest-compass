@@ -1,0 +1,35 @@
+{
+  "name": "The Lost Cardian",
+  "label": "Jeuno quest",
+  "order": 13010,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 18
+  },
+  "completed": {
+    "log": 168,
+    "bit": 18
+  },
+  "requires": [
+    "cooks-pride"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Monberaux",
+      "note": "Monberaux, G-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Monberaux",
+      "text": "",
+      "zone": 244,
+      "spot": "monberaux"
+    }
+  ]
+}

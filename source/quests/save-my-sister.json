@@ -1,0 +1,36 @@
+{
+  "name": "Save My Sister",
+  "label": "Jeuno quest",
+  "order": 13001,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 1
+  },
+  "completed": {
+    "log": 168,
+    "bit": 1
+  },
+  "requires": [
+    "crest-of-davoi"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Baudin",
+      "note": "Baudin, G-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "244:107",
+      "head": "Go to Baudin",
+      "text": "",
+      "zone": 244,
+      "spot": "baudin"
+    }
+  ]
+}

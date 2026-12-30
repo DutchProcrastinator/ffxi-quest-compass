@@ -1,0 +1,34 @@
+{
+  "name": "Sleepless Nights",
+  "label": "San d'Oria quest",
+  "order": 10046,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 80
+  },
+  "completed": {
+    "log": 144,
+    "bit": 80
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Paouala",
+      "note": "Paouala, M-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "230:84",
+      "head": "Go to Paouala",
+      "text": "",
+      "zone": 230,
+      "spot": "paouala"
+    }
+  ]
+}

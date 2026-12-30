@@ -1,0 +1,33 @@
+{
+  "name": "Fistful of Fury",
+  "label": "Jeuno quest",
+  "order": 13033,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 41
+  },
+  "completed": {
+    "log": 168,
+    "bit": 41
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Vola",
+      "note": "Vola, J-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Vola",
+      "text": "",
+      "zone": 245,
+      "spot": "vola"
+    }
+  ]
+}

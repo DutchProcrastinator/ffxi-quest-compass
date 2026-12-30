@@ -1,0 +1,34 @@
+{
+  "name": "Paradise, Salvation, and Maps",
+  "label": "Other areas quest",
+  "order": 14035,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 68
+  },
+  "completed": {
+    "log": 176,
+    "bit": 68
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Nivorajean",
+      "note": "Nivorajean, I-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "26:228",
+      "head": "Go to Nivorajean",
+      "text": "",
+      "zone": 26,
+      "spot": "nivorajean"
+    }
+  ]
+}

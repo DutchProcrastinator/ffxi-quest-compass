@@ -1,0 +1,57 @@
+{
+  "name": "For Whom the Verse is Sung",
+  "label": "Promathia 6-1",
+  "page": "Promathia Mission 6-1",
+  "order": 6120,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "mission": 578,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "three-paths"
+  ],
+  "finished": "Next is A Place to Return.",
+  "steps": [
+    {
+      "title": "Talk to Pherimociel",
+      "note": "Pherimociel, G-6.",
+      "done": [
+        {
+          "event": "243:10046"
+        }
+      ],
+      "head": "Talk to Pherimociel",
+      "text": "Pherimociel is at G-6.",
+      "zone": 243,
+      "spot": "pherimociel"
+    },
+    {
+      "title": "Check the Marble Bridge door",
+      "note": "Upper Jeuno.",
+      "done": [
+        {
+          "event": "244:10011"
+        }
+      ],
+      "head": "Check the Marble Bridge door",
+      "text": "The Marble Bridge at F-7. A cutscene plays.",
+      "zone": 244
+    },
+    {
+      "title": "Zone back into Ru'Lude Gardens",
+      "note": "Ru'Lude Gardens.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "243:10047",
+      "head": "Zone back into Ru'Lude Gardens",
+      "text": "Enter the area again for the last cutscene.",
+      "zone": 243
+    }
+  ]
+}

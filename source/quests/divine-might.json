@@ -1,0 +1,33 @@
+{
+  "name": "Divine Might",
+  "label": "Outlands quest",
+  "order": 15043,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 163
+  },
+  "completed": {
+    "log": 184,
+    "bit": 163
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to The Shrine of Ru'Avitau",
+      "note": "BG Wiki says what to do.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "178:55",
+      "head": "Go to The Shrine of Ru'Avitau",
+      "text": "",
+      "zone": 178
+    }
+  ]
+}

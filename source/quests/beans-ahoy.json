@@ -1,0 +1,33 @@
+{
+  "name": "Beans Ahoy!",
+  "label": "Crystal War quest",
+  "order": 7029,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 29
+  },
+  "completed": {
+    "log": 200,
+    "bit": 29
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Thierride",
+      "note": "Thierride, F-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Thierride",
+      "text": "",
+      "zone": 80,
+      "spot": "thierride"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Teacher's Pet",
+  "label": "Windurst quest",
+  "order": 12004,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 28
+  },
+  "completed": {
+    "log": 160,
+    "bit": 28
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Moreno-Toeno",
+      "note": "Moreno-Toeno, L-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "238:440",
+      "head": "Go to Moreno-Toeno",
+      "text": "",
+      "zone": 238,
+      "spot": "moreno-toeno"
+    }
+  ]
+}

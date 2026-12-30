@@ -1,0 +1,33 @@
+{
+  "name": "To Bee or Not to Bee?",
+  "label": "Windurst quest",
+  "order": 12037,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 35
+  },
+  "completed": {
+    "log": 160,
+    "bit": 35
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Raamimi",
+      "note": "Raamimi, F-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Raamimi",
+      "text": "",
+      "zone": 239,
+      "spot": "raamimi"
+    }
+  ]
+}

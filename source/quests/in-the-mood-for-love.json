@@ -1,0 +1,34 @@
+{
+  "name": "In the Mood for Love",
+  "label": "Jeuno quest",
+  "order": 13061,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 69
+  },
+  "completed": {
+    "log": 168,
+    "bit": 69
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Odasel",
+      "note": "Odasel, H-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "245:10036",
+      "head": "Go to Odasel",
+      "text": "",
+      "zone": 245,
+      "spot": "odasel"
+    }
+  ]
+}

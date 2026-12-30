@@ -1,0 +1,19 @@
+{
+  "name": "Volto Oscuro",
+  "label": "Rhapsodies 1-17",
+  "page": "Rhapsodies of Vanadiel Mission 1-17",
+  "order": 88,
+  "about": "Rhapsodies of Vana'diel mission. Report back to Gilgamesh in Norg.",
+  "checked": false,
+  "mission": 40,
+  "current": {"log": 65535},
+  "requires": ["the-lost-avatar"],
+  "finished": "You receive Cipher: Zeid II. Next is Ring My Bell.",
+  "steps": [
+    {"title": "Check the Oaken Door in Norg", "note": "Oaken Door, K-8. Cutscene and Cipher: Zeid II.",
+     "done": [{"completed": true}],
+     "cutscene": "252:279",
+     "zone": 252, "spot": "oaken-door",
+     "head": "Examine the Oaken Door", "text": "Go to Norg and examine the Oaken Door to Gilgamesh's room at K-8 for a cutscene. Keep a free inventory slot for Cipher: Zeid II. If your inventory is full, make room and examine the door again to finish the mission."}
+  ]
+}

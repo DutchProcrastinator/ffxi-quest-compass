@@ -1,0 +1,58 @@
+{
+  "name": "Twitherym Dust",
+  "label": "Adoulin quest",
+  "order": 2059,
+  "about": "Collect dust-laden sap from a tree in Ceizak Battlegrounds for Gurren-Murren.",
+  "checked": false,
+  "current": {
+    "log": 240,
+    "bit": 0
+  },
+  "completed": {
+    "log": 248,
+    "bit": 0
+  },
+  "requires": [],
+  "finished": "1,000 Experience Points and 100 Bayld.",
+  "steps": [
+    {
+      "title": "Talk to Gurren-Murren",
+      "note": "Gurren-Murren, K-7, at the Frontier Station.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Gurren-Murren",
+      "text": "Talk to Gurren-Murren at the Frontier Station in Ceizak Battlegrounds (K-7) to start the quest. He asks you to collect sap with twitherym dust from the trees to the south.",
+      "zone": 261,
+      "spot": "gurren-murren"
+    },
+    {
+      "title": "Examine the Twinkling Tree",
+      "note": "Twinkling Tree, I-10; get Cupful of dust-laden sap.",
+      "done": [
+        {
+          "key_item": 2179
+        }
+      ],
+      "head": "Examine the Twinkling Tree",
+      "text": "Head south to the northern part of I-10 in Ceizak Battlegrounds. Examine the Twinkling Tree there to receive the Cupful of dust-laden sap key item.",
+      "zone": 261,
+      "spot": "twinkling-tree"
+    },
+    {
+      "title": "Return to Gurren-Murren",
+      "note": "Gurren-Murren, K-7; 1,000 EXP and 100 Bayld.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Return to Gurren-Murren",
+      "text": "Return to Gurren-Murren at the Frontier Station (K-7) and talk to him to finish the quest. You receive 1,000 Experience Points and 100 Bayld.",
+      "zone": 261,
+      "spot": "gurren-murren"
+    }
+  ]
+}

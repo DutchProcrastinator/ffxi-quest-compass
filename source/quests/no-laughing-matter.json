@@ -1,0 +1,83 @@
+{
+  "name": "No Laughing Matter",
+  "label": "Adoulin quest",
+  "order": 2006,
+  "about": "Track down the Mummers' Coalition duo Tarutaru Sauce in Western Adoulin.",
+  "checked": false,
+  "current": {
+    "log": 240,
+    "bit": 102
+  },
+  "completed": {
+    "log": 248,
+    "bit": 102
+  },
+  "requires": [],
+  "bring": [
+    {"item": 4096, "name": "Fire Crystal", "until": 4},
+    {"item": 619, "name": "Popoto", "until": 2},
+    {"item": 615, "name": "Selbina Butter", "until": 4},
+    {"item": 4359, "name": "Dhalmel Meat", "until": 3},
+    {"item": 633, "name": "Olive Oil", "until": 3},
+    {"item": 626, "name": "Black Pepper", "until": 3},
+    {"item": 4363, "name": "Faerie Apple", "until": 4},
+    {"item": 627, "name": "Maple Sugar", "until": 4},
+    {"item": 628, "name": "Cinnamon", "until": 4}
+  ],
+  "finished": "You received 900 Experience Points and the title Apprentice Tarutaru Sauce Manager. This unlocks All the Way to the Bank.",
+  "steps": [
+    {
+      "title": "Talk to Peladi Shalmohr",
+      "note": "Western Adoulin, G-10, inside the Mummers' Coalition. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Speak to Peladi Shalmohr",
+      "text": "Peladi Shalmohr is inside the Mummers' Coalition at G-10 (G-11 on the wiki). You need Adoulin fame level 1. Talk to her for a cutscene asking you to find the Tarutaru duo Tarutaru Sauce.",
+      "zone": 256,
+      "spot": "peladi-shalmohr"
+    },
+    {
+      "title": "Examine the Mischief Marker",
+      "note": "Western Adoulin, J-11. Cutscene with Tuffle-Buffle and Musto-Rusto.",
+      "done": [],
+      "head": "Examine the Mischief Marker",
+      "text": "Go to J-11 in Western Adoulin and examine the Mischief Marker. In the cutscene, Tuffle-Buffle asks you for ingredients to make an appetizer: a Fire Crystal, a Popoto, and Selbina Butter.",
+      "zone": 256,
+      "spot": "mischief-marker"
+    },
+    {
+      "title": "Trade the appetizer ingredients",
+      "note": "Mischief Marker, J-11. Fire Crystal, Popoto, Selbina Butter.",
+      "done": [],
+      "head": "Trade the appetizer ingredients to the Mischief Marker",
+      "text": "Trade a Fire Crystal, a Popoto, and Selbina Butter to the Mischief Marker at J-11. Tuffle-Buffle can fail any synth in this quest, even more than once, so bring extra ingredients. Buy Popoto from Ansegusele in Western Adoulin (I-11). Buy Selbina Butter from Chomo Jinjahl in the Windurst Waters Cooking Guild with Cooking 28+, craft it, or buy it on the Auction House.",
+      "zone": 256,
+      "spot": "mischief-marker"
+    },
+    {
+      "title": "Trade the main course ingredients",
+      "note": "Mischief Marker, J-11. Fire Crystal, Dhalmel Meat, Olive Oil, Black Pepper.",
+      "done": [],
+      "head": "Trade the main course ingredients to the Mischief Marker",
+      "text": "Trade a Fire Crystal, Dhalmel Meat, Olive Oil, and Black Pepper to the Mischief Marker at J-11. Bring extras in case Tuffle-Buffle fails the synth. Buy Dhalmel Meat from a Kolshushu regional vendor, Olive Oil from Kanil in Western Adoulin (K-8) or Malfud in Aht Urhgan Whitegate (F-8), and Black Pepper from Malfud.",
+      "zone": 256,
+      "spot": "mischief-marker"
+    },
+    {
+      "title": "Trade the dessert ingredients",
+      "note": "Mischief Marker, J-11. Fire Crystal, Selbina Butter, Faerie Apple, Maple Sugar, Cinnamon.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Trade the dessert ingredients to the Mischief Marker",
+      "text": "Trade a Fire Crystal, Selbina Butter, a Faerie Apple, Maple Sugar, and Cinnamon to the Mischief Marker at J-11. Bring extras in case Tuffle-Buffle fails. Buy Faerie Apple from Ansegusele in Western Adoulin (I-11) or Kopopo in the Windurst Waters Cooking Guild (E-8), Maple Sugar from Benaige in Southern San d'Oria (F-7, when San d'Oria is at least 2nd in Conquest) or Chomo Jinjahl (Cooking 18+), and Cinnamon from Kopopo or Ghemi Sinterilo in Kazham (G-7). Peladi Shalmohr appears in the final cutscene to finish the quest.",
+      "zone": 256,
+      "spot": "mischief-marker"
+    }
+  ]
+}

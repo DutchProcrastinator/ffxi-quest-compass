@@ -1,0 +1,19 @@
+{
+  "name": "Flight of the Lion",
+  "label": "Mission 35",
+  "order": 46,
+  "about": "Wings of the Goddess mission.",
+  "checked": false,
+  "mission": 34,
+  "current": {"log": 128},
+  "completed": {"log": 216, "bit": 98},
+  "requires": ["the-hunter-ensnared"],
+  "finished": "Next is Fall of the Hawk.",
+  "steps": [
+    {"title": "Examine Bulwark Gate", "note": "Sauromugue Champaign [S], E-6. Cutscene.",
+     "done": [{"completed": true}],
+     "cutscene": "98:10",
+     "zone": 98, "spot": "bulwark-gate",
+     "head": "Examine the Bulwark Gate", "text": "Go to the Bulwark Gate at E-6 in Sauromugue Champaign [S] and examine it. A cutscene plays with the survivors of Operation Snowstorm, and that completes the mission."}
+  ]
+}

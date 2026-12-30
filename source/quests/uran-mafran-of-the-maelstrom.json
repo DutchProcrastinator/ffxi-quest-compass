@@ -1,0 +1,66 @@
+{
+  "name": "Uran-Mafran of the Maelstrom",
+  "label": "Voracious Resurgence 7-2",
+  "page": "The Voracious Resurgence Mission 7-2",
+  "order": 8327,
+  "about": "Protect the Altepa Gate as Galka on their journey of rebirth are targeted.",
+  "checked": false,
+  "mission": 27,
+  "current": {
+    "log": 65534,
+    "series": "tvr"
+  },
+  "requires": [],
+  "finished": "Next is Koru-Moru's Hypothesis.",
+  "steps": [
+    {
+      "title": "Talk to Dancing Wolf",
+      "note": "Rabao, G-6, for a cutscene.",
+      "done": [],
+      "head": "Talk to Dancing Wolf in Rabao",
+      "text": "Speak with Dancing Wolf at G-6 in Rabao, near Home Point #2, for a cutscene to begin the mission.",
+      "zone": 247,
+      "spot": "dancing-wolf"
+    },
+    {
+      "title": "Enter Quicksand Caves via Altepa Gate",
+      "note": "Western Altepa Desert, I-6/7, for a cutscene.",
+      "done": [],
+      "head": "Enter Quicksand Caves through the Altepa Gate",
+      "text": "Zone into Quicksand Caves through the Altepa Gate at I-6/7 in Western Altepa Desert for a cutscene. The gate is on the lower level and cannot be reached by dropping from above. Open it first by activating all four colored columns in Western Altepa Desert.",
+      "zone": 125,
+      "spot": "quicksand-caves-altepa-gate"
+    },
+    {
+      "title": "Defeat Uran-Mafran",
+      "note": "Quicksand Caves, Journey's End at K-10.",
+      "done": [],
+      "head": "Touch Journey's End and defeat Uran-Mafran",
+      "text": "Touch Journey's End at K-10 in Quicksand Caves to start the fight with Uran-Mafran (BLM/RDM, about 185,000 HP) right away. Trusts can be used, and Oggbi (MNK) fights alongside you and must be kept alive. Uran-Mafran uses Manafont several times, clearing debuffs and casting high-tier spells, Meteor, Impact, Comet, and AoE enfeebles. He also self-skillchains with club weapon skills like Black Halo into heavy magic bursts that can exceed 10,000 damage; wear damage-taken gear and do not rely on trust tanks to survive them. He is heavily resistant to silence, though not immune.",
+      "zone": 208,
+      "spot": "journeys-end"
+    },
+    {
+      "title": "Examine Journey's End",
+      "note": "Quicksand Caves, K-10, for a cutscene.",
+      "done": [],
+      "head": "Touch Journey's End again",
+      "text": "Touch Journey's End at K-10 in Quicksand Caves after the fight for a cutscene. Credit for defeating Uran-Mafran is kept even if you are defeated.",
+      "zone": 208,
+      "spot": "journeys-end"
+    },
+    {
+      "title": "Talk to Gumbah",
+      "note": "Bastok Mines, J-7, for the final cutscene and reward.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Talk to Gumbah in Bastok Mines",
+      "text": "Speak with Gumbah at J-7 in Bastok Mines, near Home Point #1, for the final cutscene. Leave a free inventory slot for the Rep. Plat. Medal reward; you also receive the title Galkan Hazard.",
+      "zone": 234,
+      "spot": "gumbah"
+    }
+  ]
+}

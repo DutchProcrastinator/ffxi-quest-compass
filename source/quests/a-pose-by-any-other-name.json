@@ -1,0 +1,34 @@
+{
+  "name": "A Pose by Any Other Name",
+  "label": "Windurst quest",
+  "order": 12008,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 7
+  },
+  "completed": {
+    "log": 160,
+    "bit": 7
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Angelica",
+      "note": "Angelica, F-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "238:96",
+      "head": "Go to Angelica",
+      "text": "",
+      "zone": 238,
+      "spot": "angelica"
+    }
+  ]
+}

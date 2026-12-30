@@ -1,0 +1,13 @@
+{
+ "page": "The Communion",
+ "taken": "2026-12-29",
+ "changed": "split over the steps, shortened",
+ "steps": [
+  "• Speak to Sylvie at Western Adoulin Waterfront (I-5) Waypoint #9 to begin the quest.\n • Geomancer must be set as your main job to activate the quest. Can be completed as any job.",
+  "• WARNING: The following two Windower addons will crash your game if you attempt this quest while running them:\n • \"FastCS\" causes this cutscene to freeze. Unload the addon (//lua u fastcs) before speaking to Nhili Uvolep if you use it. Also make sure you're at 30 fps (//config FrameRateDivisor 2) - froze Apr '23 because of this.\n• Speak to Nhili Uvolep at Eastern Adoulin (I-7), Sverdhried Hillock Waypoint #7, for another cutscene and to receive the Lhaiso Neftereh's bell Key Item.\n • If you still have the Trial Wand or receive the quest Geomancerrific instead from Nhili Uvolep, talk to her twice to trigger the right cutscene.\n • Those not in possession of Lhaiso Neftereh's bell Key Item will receive a Bayld reward. The size of the reward depends on the number of players present for assisting with defeating the Ancestral Rage. You can only receive this reward once.",
+  "• Travel to M-8/9 in Cirdas Caverns and examine the Overgrown Grave for a cutscene.\n • Cirdas Caverns - Augural Conveyor is the fastest warp, otherwise Yorcia Weald Frontier Station.\n • A Colonization Reive may block the way and will need to be cleared to reach the grave.",
+  "• Examine the Overgrown Grave again to spawn an Ancestral Rage NM.\n • Has approximately 70k HP.\n • This NM is a Gravitation elemental (earth and darkness) with very high physical damage reduction.\n • Uses high level Earth and Darkness magic including Sleepga 2, AOE Drain, and AOE Aspir.\n • Can use Entomb (AOE Earth damage, Slow, Petrify, and Hate Reset) and Tenebral Crush (AOE Darkness damage, Defense Down).\n • Monk job ability Formless Strikes does not work on this NM.\n • Can be slept with Repose and Lullaby.",
+  "• Upon defeating the Ancestral Rage, examine the Overgrown Grave again for a cutscene.",
+  "• Return to Sylvie for one last cutscene, your reward, and title. You will also lose Lhaiso Neftereh's bell."
+ ]
+}

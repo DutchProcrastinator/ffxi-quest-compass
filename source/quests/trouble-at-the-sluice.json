@@ -1,0 +1,36 @@
+{
+  "name": "Trouble at the Sluice",
+  "label": "San d'Oria quest",
+  "order": 10035,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 68
+  },
+  "completed": {
+    "log": 144,
+    "bit": 68
+  },
+  "requires": [
+    "the-rumor"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Belgidiveau",
+      "note": "Belgidiveau, G-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "231:56",
+      "head": "Go to Belgidiveau",
+      "text": "",
+      "zone": 231,
+      "spot": "belgidiveau"
+    }
+  ]
+}

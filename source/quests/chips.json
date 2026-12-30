@@ -1,0 +1,35 @@
+{
+  "name": "Chips",
+  "label": "Bastok quest",
+  "page": "Chips",
+  "order": 11082,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 82
+  },
+  "completed": {
+    "log": 152,
+    "bit": 82
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ghebi Damomohe",
+      "note": "Ghebi Damomohe, I-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "245:169",
+      "head": "Go to Ghebi Damomohe",
+      "text": "",
+      "zone": 245,
+      "spot": "ghebi-damomohe"
+    }
+  ]
+}

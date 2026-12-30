@@ -1,0 +1,36 @@
+{
+  "name": "The Clue",
+  "label": "Other areas quest",
+  "order": 14005,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 5
+  },
+  "completed": {
+    "log": 176,
+    "bit": 5
+  },
+  "requires": [
+    "expertise"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Rycharde",
+      "note": "Rycharde, H-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "249:92",
+      "head": "Go to Rycharde",
+      "text": "",
+      "zone": 249,
+      "spot": "rycharde"
+    }
+  ]
+}

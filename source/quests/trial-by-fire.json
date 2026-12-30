@@ -1,0 +1,34 @@
+{
+  "name": "Trial by Fire",
+  "label": "Outlands quest",
+  "order": 15010,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 12
+  },
+  "completed": {
+    "log": 184,
+    "bit": 12
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ronta-Onta",
+      "note": "Ronta-Onta, J-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "250:273",
+      "head": "Go to Ronta-Onta",
+      "text": "",
+      "zone": 250,
+      "spot": "ronta-onta"
+    }
+  ]
+}

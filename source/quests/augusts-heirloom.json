@@ -1,0 +1,19 @@
+{
+  "name": "August's Heirloom",
+  "label": "Adoulin 3-4-4",
+  "page": "Seekers of Adoulin Mission 3-4-4",
+  "order": 1045,
+  "about": "Follow up on the riddle at Castle Adoulin.",
+  "checked": false,
+  "mission": 56,
+  "current": {"log": 65535, "series": "soa"},
+  "requires": ["the-orders-treasures"],
+  "finished": "Next is Beauty and the Beast.",
+  "steps": [
+    {"title": "Talk to Ploh Trishbahk", "note": "Castle gate in Eastern Adoulin, K-9. Cutscene.",
+     "done": [{"completed": true}],
+     "cutscene": "257:1514",
+     "zone": 257, "spot": "ploh-trishbahk",
+     "head": "Talk to Ploh Trishbahk", "text": "Go to the castle gate in Eastern Adoulin at K-9 and talk to Ploh Trishbahk. A cutscene plays and starts the next mission, Beauty and the Beast. This cutscene is the whole mission."}
+  ]
+}

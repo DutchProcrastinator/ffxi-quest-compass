@@ -1,0 +1,33 @@
+{
+  "name": "To Catch a Falling Star",
+  "label": "Windurst quest",
+  "order": 12052,
+  "about": "Windurst quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 96,
+    "bit": 53
+  },
+  "completed": {
+    "log": 160,
+    "bit": 53
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Sigismund",
+      "note": "Sigismund, E-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Sigismund",
+      "text": "",
+      "zone": 240,
+      "spot": "sigismund"
+    }
+  ]
+}

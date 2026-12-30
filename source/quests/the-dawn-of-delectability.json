@@ -1,0 +1,33 @@
+{
+  "name": "The Dawn of Delectability",
+  "label": "Crystal War quest",
+  "order": 7005,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 5
+  },
+  "completed": {
+    "log": 200,
+    "bit": 5
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Ranpi-Monpi",
+      "note": "Ranpi-Monpi, E-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Ranpi-Monpi",
+      "text": "",
+      "zone": 94,
+      "spot": "ranpi-monpi"
+    }
+  ]
+}

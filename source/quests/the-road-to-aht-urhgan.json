@@ -1,0 +1,33 @@
+{
+  "name": "The Road to Aht Urhgan",
+  "label": "Jeuno quest",
+  "order": 13088,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 91
+  },
+  "completed": {
+    "log": 168,
+    "bit": 91
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Faursel",
+      "note": "Faursel, J-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Faursel",
+      "text": "",
+      "zone": 245,
+      "spot": "faursel"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Where It All Began",
+  "label": "Mission 52",
+  "order": 69,
+  "about": "Wings of the Goddess mission.",
+  "checked": false,
+  "mission": 51,
+  "current": {"log": 128},
+  "completed": {"log": 216, "bit": 115},
+  "requires": ["maiden-of-the-dusk"],
+  "finished": "You receive the Wedding invitation key item. Next is A Token of Troth.",
+  "steps": [
+    {"title": "Examine the Lion Springs door in Southern San d'Oria [S]", "note": "K-6. Cutscene, Wedding invitation key item.",
+     "done": [{"completed": true}],
+     "cutscene": "80:175",
+     "zone": 80, "spot": "lion-springs",
+     "head": "Examine the Lion Springs door", "text": "Go to the Lion Springs Tavern door at K-6 in Southern San d'Oria [S] and examine it. A cutscene plays and you receive the Wedding invitation key item, finishing the mission."}
+  ]
+}

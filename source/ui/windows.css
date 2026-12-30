@@ -1,0 +1,8 @@
+#toasts{position:fixed;left:8px;right:8px;bottom:56px;z-index:20;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+#toasts button{pointer-events:auto;max-width:60ch;box-shadow:0 4px 14px #0008}
+#setup{max-width:600px;width:100%;margin:auto;padding:24px 16px;display:flex;flex-direction:column;gap:14px;text-align:center;overflow-y:auto}
+#setup>p{color:var(--mute)}
+#setup>button{align-self:center}
+.found{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;text-align:left}
+.found div{flex:1;min-width:0;display:flex;flex-direction:column}
+.found code{color:var(--mute);overflow-wrap:anywhere;user-select:text}

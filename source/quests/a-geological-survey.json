@@ -1,0 +1,76 @@
+{
+  "name": "A Geological Survey",
+  "label": "Bastok 1-2",
+  "page": "Bastok Mission 1-2",
+  "order": 9101,
+  "about": "Help Cid test the gas emissions in Dangruf Wadi.",
+  "checked": false,
+  "mission": 1,
+  "current": {
+    "log": 65535,
+    "series": "bastok"
+  },
+  "requires": [
+    "the-zeruhn-report"
+  ],
+  "finished": "Next is Fetichism.",
+  "steps": [
+    {
+      "title": "Accept the mission",
+      "note": "Any Bastok Gate Guard.",
+      "places": [
+        [237, "malduc"],
+        [234, "rashid"],
+        [235, "cleades"],
+        [236, "argus"]
+      ],
+      "done": [
+        {"active": true}
+      ],
+      "head": "Talk to a Bastok Gate Guard",
+      "text": "You must belong to Bastok and have finished The Zeruhn Report. Talk to any Bastok Gate Guard: Malduc in Metalworks (J-8), Rashid in Bastok Mines (H-10), Cleades in Bastok Markets (D-11), or Argus in Port Bastok (L-7). Accept A Geological Survey."
+    },
+    {
+      "title": "Talk to Cid",
+      "note": "Metalworks, H-8. Blue acidity tester.",
+      "zone": 237,
+      "spot": "cid",
+      "done": [
+        {"event": "237:503"},
+        {"key_item": 3}
+      ],
+      "head": "Talk to Cid in Metalworks",
+      "text": "Go to Cid's Lab on the top floor of Metalworks and talk to Cid for a cutscene. He gives you the Blue acidity tester key item."
+    },
+    {
+      "title": "Stand on a geyser",
+      "note": "Dangruf Wadi, I-8. Red acidity tester.",
+      "zone": 191,
+      "spot": "geyser",
+      "done": [
+        {"event": "191:10"},
+        {"event": "191:11"},
+        {"event": "191:12"},
+        {"key_item": 4}
+      ],
+      "head": "Stand on the geyser in Dangruf Wadi",
+      "text": "Enter Dangruf Wadi from South Gustaberg (D-9). Turn right at the fork and head north to the south-east corner of (I-8). Stand on the geyser until it pushes you onto the ledge, and check that your Blue acidity tester has changed to a Red acidity tester."
+    },
+    {
+      "title": "Return to Cid",
+      "note": "Metalworks, H-8. Finishes the mission.",
+      "zone": 237,
+      "spot": "cid",
+      "done": [
+        {"completed": true}
+      ],
+      "cutscene": "237:504",
+      "head": "Talk to Cid in Metalworks",
+      "text": "Return to Cid in Metalworks for a cutscene. He takes the Red acidity tester and finishes the mission."
+    }
+  ],
+  "completed": {
+    "log": 208,
+    "bit": 65
+  }
+}

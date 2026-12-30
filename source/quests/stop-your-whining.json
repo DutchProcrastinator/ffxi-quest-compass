@@ -1,0 +1,34 @@
+{
+  "name": "Stop Your Whining",
+  "label": "Outlands quest",
+  "order": 15022,
+  "about": "Outlands quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 120,
+    "bit": 132
+  },
+  "completed": {
+    "log": 184,
+    "bit": 132
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Washu",
+      "note": "Washu, J-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "252:23",
+      "head": "Go to Washu",
+      "text": "",
+      "zone": 252,
+      "spot": "washu"
+    }
+  ]
+}

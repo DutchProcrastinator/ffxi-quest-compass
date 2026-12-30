@@ -1,0 +1,34 @@
+{
+  "name": "The Weekly Adventurer",
+  "label": "Crystal War quest",
+  "order": 7002,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 2
+  },
+  "completed": {
+    "log": 200,
+    "bit": 2
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Naiko-Paneiko",
+      "note": "Naiko-Paneiko, L-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "171:19",
+      "head": "Go to Naiko-Paneiko",
+      "text": "",
+      "zone": 171,
+      "spot": "naiko-paneiko"
+    }
+  ]
+}

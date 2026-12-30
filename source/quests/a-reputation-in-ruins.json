@@ -1,0 +1,33 @@
+{
+  "name": "A Reputation in Ruins",
+  "label": "Jeuno quest",
+  "order": 13065,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 73
+  },
+  "completed": {
+    "log": 168,
+    "bit": 73
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Migliorozz",
+      "note": "Migliorozz, H-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Migliorozz",
+      "text": "",
+      "zone": 244,
+      "spot": "migliorozz"
+    }
+  ]
+}

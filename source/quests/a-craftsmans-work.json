@@ -1,0 +1,35 @@
+{
+  "name": "A Craftsman's Work",
+  "label": "San d'Oria quest",
+  "order": 10060,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 94
+  },
+  "completed": {
+    "log": 144,
+    "bit": 94
+  },
+  "requires": [
+    "the-holy-crest"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Miaux",
+      "note": "Miaux, E-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Miaux",
+      "text": "",
+      "zone": 231,
+      "spot": "miaux"
+    }
+  ]
+}

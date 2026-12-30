@@ -1,0 +1,18 @@
+{
+  "name": "Good Things Come in Threes",
+  "label": "Rhapsodies 3-23",
+  "page": "Rhapsodies of Vanadiel Mission 3-23",
+  "order": 153,
+  "about": "Return to the entrance of the Reisenjima Sanctorium to meet your allies.",
+  "checked": false,
+  "mission": 196,
+  "current": {"log": 65535},
+  "requires": ["from-west-to-east"],
+  "finished": "Next is Tackling the Problem.",
+  "steps": [
+    {"title": "Examine the Etched Rock", "note": "Reisenjima, K-9. Cutscene.",
+     "done": [{"completed": true}],
+     "zone": 291, "spot": "etched-rock",
+     "head": "Examine the Etched Rock", "text": "Go to Reisenjima and examine the Etched Rock at K-9, near Ethereal Ingress #6 by the Reisenjima Sanctorium entrance, for a cutscene. This completes the mission."}
+  ]
+}

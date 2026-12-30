@@ -1,0 +1,34 @@
+{
+  "name": "The Antique Collector",
+  "label": "Jeuno quest",
+  "order": 13026,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 25
+  },
+  "completed": {
+    "log": 168,
+    "bit": 25
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Imasuke",
+      "note": "Imasuke, E-6.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "246:15",
+      "head": "Go to Imasuke",
+      "text": "",
+      "zone": 246,
+      "spot": "imasuke"
+    }
+  ]
+}

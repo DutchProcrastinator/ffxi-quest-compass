@@ -1,0 +1,19 @@
+{
+  "name": "Wisdom of Our Forefathers",
+  "label": "Rhapsodies 2-25",
+  "page": "Rhapsodies of Vanadiel Mission 2-25",
+  "order": 114,
+  "about": "Rhapsodies of Vana'diel mission. Hear what Grav'iton has to say at the Temple of Uggalepih.",
+  "checked": false,
+  "mission": 103,
+  "current": {"log": 65535},
+  "requires": ["the-cursed-temple"],
+  "finished": "Next is Where Divinities Collide.",
+  "steps": [
+    {"title": "Examine the Granite Door", "note": "Temple of Uggalepih, J-6. Cutscene.",
+     "done": [{"completed": true}],
+     "cutscene": "159:94",
+     "zone": 159, "spot": "granite-door",
+     "head": "Examine the Granite Door", "text": "Examine the Granite Door at J-6 in the Temple of Uggalepih. Grav'iton has offered to guide you, and a cutscene begins when you check the door. The cutscene is the whole mission."}
+  ]
+}

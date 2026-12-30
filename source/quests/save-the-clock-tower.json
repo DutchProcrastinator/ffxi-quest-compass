@@ -1,0 +1,36 @@
+{
+  "name": "Save the Clock Tower",
+  "label": "Jeuno quest",
+  "order": 13004,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 3
+  },
+  "completed": {
+    "log": 168,
+    "bit": 3
+  },
+  "requires": [
+    "deal-with-tenshodo"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Derrick",
+      "note": "Derrick, H-7.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "245:231",
+      "head": "Go to Derrick",
+      "text": "",
+      "zone": 245,
+      "spot": "derrick"
+    }
+  ]
+}

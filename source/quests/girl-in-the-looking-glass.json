@@ -1,0 +1,35 @@
+{
+  "name": "Girl in the Looking Glass",
+  "label": "Jeuno quest",
+  "order": 13075,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 78
+  },
+  "completed": {
+    "log": 168,
+    "bit": 78
+  },
+  "requires": [
+    "unlisted-qualities"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Luto Mewrilah",
+      "note": "Luto Mewrilah, G-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Luto Mewrilah",
+      "text": "",
+      "zone": 244,
+      "spot": "luto-mewrilah"
+    }
+  ]
+}

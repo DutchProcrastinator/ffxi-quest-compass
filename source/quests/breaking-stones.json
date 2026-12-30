@@ -1,0 +1,34 @@
+{
+  "name": "Breaking Stones",
+  "label": "Bastok quest",
+  "order": 11010,
+  "about": "Bastok quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 88,
+    "bit": 10
+  },
+  "completed": {
+    "log": 152,
+    "bit": 10
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Horatius",
+      "note": "Horatius, I-9.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "235:101",
+      "head": "Go to Horatius",
+      "text": "",
+      "zone": 235,
+      "spot": "horatius"
+    }
+  ]
+}

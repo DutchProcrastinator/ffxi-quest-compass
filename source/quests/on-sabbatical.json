@@ -1,0 +1,36 @@
+{
+  "name": "On Sabbatical",
+  "label": "Crystal War quest",
+  "order": 7032,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 32
+  },
+  "completed": {
+    "log": 200,
+    "bit": 32
+  },
+  "requires": [
+    "a-little-knowledge"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Erlene",
+      "note": "Erlene, J-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "175:20",
+      "head": "Go to Erlene",
+      "text": "",
+      "zone": 175,
+      "spot": "erlene"
+    }
+  ]
+}

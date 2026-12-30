@@ -1,0 +1,34 @@
+{
+  "name": "Distant Loyalties",
+  "label": "San d'Oria quest",
+  "order": 10040,
+  "about": "San d'Oria quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 80,
+    "bit": 74
+  },
+  "completed": {
+    "log": 144,
+    "bit": 74
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Femitte",
+      "note": "Femitte, I-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "230:665",
+      "head": "Go to Femitte",
+      "text": "",
+      "zone": 230,
+      "spot": "femitte"
+    }
+  ]
+}

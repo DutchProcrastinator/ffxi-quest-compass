@@ -1,0 +1,33 @@
+{
+  "name": "Say It with a Handbag",
+  "label": "Crystal War quest",
+  "order": 7041,
+  "about": "Crystal War quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 136,
+    "bit": 41
+  },
+  "completed": {
+    "log": 200,
+    "bit": 41
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Hampu-Kampu",
+      "note": "Hampu-Kampu, G-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Hampu-Kampu",
+      "text": "",
+      "zone": 94,
+      "spot": "hampu-kampu"
+    }
+  ]
+}

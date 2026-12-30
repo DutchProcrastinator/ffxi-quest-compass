@@ -1,0 +1,70 @@
+{
+  "name": "One to be Feared",
+  "label": "Promathia 6-4",
+  "page": "Promathia Mission 6-4",
+  "order": 6123,
+  "about": "Chains of Promathia mission.",
+  "checked": false,
+  "mission": 638,
+  "current": {
+    "log": 65535,
+    "series": "cop"
+  },
+  "requires": [
+    "more-questions-than-answers"
+  ],
+  "finished": "Next is Chains and Bonds.",
+  "steps": [
+    {
+      "title": "Talk to Cid",
+      "note": "Cid, H-8.",
+      "done": [
+        {
+          "event": "237:856"
+        }
+      ],
+      "head": "Talk to Cid",
+      "text": "A cutscene plays.",
+      "zone": 237,
+      "spot": "cid"
+    },
+    {
+      "title": "Enter Sealion's Den",
+      "note": "Sealion's Den.",
+      "done": [
+        {
+          "event": "32:15"
+        }
+      ],
+      "head": "Enter Sealion's Den",
+      "text": "At the bottom of the stone ramps in Tavnazian Safehold, near Home Point #2. A cutscene plays.",
+      "zone": 32
+    },
+    {
+      "title": "Check the Iron Gate",
+      "note": "Iron Gate, H-6.",
+      "done": [
+        {
+          "event": "32:31"
+        }
+      ],
+      "head": "Check the Iron Gate",
+      "text": "You are then aboard the airship.",
+      "zone": 32,
+      "spot": "iron-gate"
+    },
+    {
+      "title": "Defeat the Mammets, Omega and Ultima",
+      "note": "Sealion's Den.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "32:33",
+      "head": "Defeat the Mammets, Omega and Ultima",
+      "text": "Click the door on the airship, then enter One to be Feared and buff inside. There are three stages and 45 minutes. After each stage you return to the deck with full HP and MP; click the door to go on. After Ultima you appear in Lufaise Meadows and receive the Ducal Guard's Ring. Taillegeas in Ru'Lude Gardens can then give you Cherukiki as a Trust.",
+      "zone": 32
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "A Potter's Preference",
+  "label": "Other areas quest",
+  "order": 14009,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 9
+  },
+  "completed": {
+    "log": 176,
+    "bit": 9
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Nereus",
+      "note": "Nereus, I-8.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "head": "Go to Nereus",
+      "text": "",
+      "zone": 249,
+      "spot": "nereus"
+    }
+  ]
+}

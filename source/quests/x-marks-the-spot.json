@@ -1,0 +1,34 @@
+{
+  "name": "X Marks the Spot",
+  "label": "Other areas quest",
+  "order": 14032,
+  "about": "Other areas quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 112,
+    "bit": 65
+  },
+  "completed": {
+    "log": 176,
+    "bit": 65
+  },
+  "requires": [],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Despachiaire",
+      "note": "Despachiaire, K-10.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "26:143",
+      "head": "Go to Despachiaire",
+      "text": "",
+      "zone": 26,
+      "spot": "despachiaire"
+    }
+  ]
+}

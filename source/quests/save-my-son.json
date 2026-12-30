@@ -1,0 +1,36 @@
+{
+  "name": "Save My Son",
+  "label": "Jeuno quest",
+  "order": 13006,
+  "about": "Jeuno quest.",
+  "checked": false,
+  "stub": true,
+  "current": {
+    "log": 104,
+    "bit": 5
+  },
+  "completed": {
+    "log": 168,
+    "bit": 5
+  },
+  "requires": [
+    "chocobos-wounds"
+  ],
+  "finished": "Quest complete.",
+  "steps": [
+    {
+      "title": "Go to Dietmund",
+      "note": "Dietmund, G-11.",
+      "done": [
+        {
+          "completed": true
+        }
+      ],
+      "cutscene": "245:163",
+      "head": "Go to Dietmund",
+      "text": "",
+      "zone": 245,
+      "spot": "dietmund"
+    }
+  ]
+}
