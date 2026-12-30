@@ -770,6 +770,15 @@ do
     press('Next in the story')
     frames()
     assert(not text('The whole story') and not text('Next in the story'))
+    -- A finished quest has the green tick before it.
+    expansion_button()
+    for _, expansion in ipairs(story.ports().expansions) do
+        if expansion.id == 'wotg' then press(expansion.name) end
+    end
+    local ticked = need('\226\136\154 ').set_text[1]
+    assert(ticked:find('^\\cs%([%d,]+%)\226\136\154\\cr '), ticked)
+    press('Next in the story')
+    frames()
 end
 
 -- The coming days.

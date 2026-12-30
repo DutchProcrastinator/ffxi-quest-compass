@@ -185,7 +185,9 @@ local LINK = OPEN .. '([^' .. CLOSE .. ']*)' .. CLOSE .. '?'
 -- Behind a quest you finished or are on, inside its link (markQuests in quest-compass's ui/app.js). Arial has no
 -- U+2713 or U+25C6, so a root sign and the card diamond. DONE starts the check mark's own colour.
 local DONE = '\4'
-local MARKS = {done = JOIN .. DONE .. '\226\136\154', now = JOIN .. '\226\153\166'}
+local CHECK = DONE .. '\226\136\154'
+ui.done = CHECK -- the same mark for a text of its own
+local MARKS = {done = JOIN .. CHECK, now = JOIN .. '\226\153\166'}
 
 -- The text with the names at these places ({from, to}, in order) marked as links. state: 'done' or 'now', for a
 -- mark behind the name.
@@ -237,12 +239,14 @@ function ui.text(x, y, text, color, size, bold, backed, calls)
     end
     set(item, 'color', ('%d %d %d'):format(color[1], color[2], color[3]), windower.text.set_color, 255, color[1], color[2], color[3])
     local shown = text
-    if text:find(OPEN, 1, true) then
+    if text:find(OPEN, 1, true) or text:find(DONE, 1, true) then
         local c, ok = ui.colors.me, ui.colors.ok
         local check = ('\\cr\\cs(%d,%d,%d)'):format(ok[1], ok[2], ok[3])
-        shown = plain(text:gsub(LINK, function(name)
+        shown = text:gsub(LINK, function(name)
             return ('\\cs(%d,%d,%d)%s\\cr'):format(c[1], c[2], c[3], (name:gsub(DONE, check)))
-        end))
+        end)
+        -- A mark outside a link.
+        shown = plain((shown:gsub(CHECK, ('\\cs(%d,%d,%d)\226\136\154\\cr'):format(ok[1], ok[2], ok[3]))))
         local whole, number, from = ui.width(plain(text), size, bold), 0, 1
         while true do
             local at, to, name = text:find(LINK, from)

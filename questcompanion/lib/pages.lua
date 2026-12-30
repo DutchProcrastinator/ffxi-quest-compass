@@ -421,7 +421,7 @@ function pages.choose(app)
     for _, other in ipairs(story.list()) do
         if other.exp == exp and story.mine(other, memory, progress) then
             local done = story.done(other, memory, progress)
-            local mark = done and 'x ' or story.active(other, progress) and '> ' or ''
+            local mark = done and ui.done .. ' ' or story.active(other, progress) and '> ' or ''
             local wait = not done and waits.waits_for(other, memory, os.time()) and ' (wait)' or ''
             add(rows, {text = mark .. other.label .. ': ' .. other.name .. wait, focus = other.id == quest.id,
                        color = other.id == quest.id and 'go' or done and 'mute' or 'ink',
