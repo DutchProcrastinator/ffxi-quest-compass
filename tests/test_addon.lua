@@ -608,6 +608,19 @@ key_items = {918}
 log(200, set_bits())
 log(136, set_bits(12))
 need('Bring the hair to Engelhart')     -- on the quest, and past the step that gives the key item
+do      -- a wait counts down on its own
+    local waits = require('lib/waits')
+    local warning, minutes = waits.warning, 5
+    waits.warning = function() return 'Wait until 18:00', minutes .. ' min to go', false end
+    wait()
+    need('5 min to go')
+    minutes = 4
+    wait()
+    need('4 min to go')
+    waits.warning = warning
+    wait()
+    assert(not text('min to go'))
+end
 scene(87, 116)
 wait()
 need('Examine the ??? by the waterfall')

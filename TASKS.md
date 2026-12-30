@@ -21,6 +21,7 @@ Port as much of Quest Compass as possible into the add-on.
 - None known.
 
 ## Recently Completed
+- [2026-12-30] Version 0.39: a wait's countdown updates by itself. Run with a stand-in only.
 - [2026-12-30] Version 0.38: a Superwarp button types a route's command in chat and sends it. Run with a stand-in only.
 - [2026-12-30] Version 0.37: 17 more steps with set hours show the wait (Hall of the Gods, night monsters and others). Run with a stand-in only.
 - [2026-12-30] Version 0.36: Rholont's step in In a Haze of Glory shows a wait until 18:00 game time. Run with a stand-in only.

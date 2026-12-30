@@ -3,7 +3,7 @@
 -- you click its Superwarp button. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.38'
+_addon.version = '0.39'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -118,6 +118,10 @@ local function progress_signature()
     local quest = app.quest
     local parts = {quest.id, (story.step(quest, memory, app.progress))}
     for _, bring in ipairs(story.details(quest).bring) do parts[#parts + 1] = app.progress.items[bring.item] or 0 end
+    -- A wait counts down and ends on its own.
+    local head, more = waits.warning(quest, app.view.peek or parts[2], memory, os.time())
+    parts[#parts + 1] = head
+    parts[#parts + 1] = more
     return table.concat(parts, ' ')
 end
 
