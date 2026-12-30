@@ -1824,11 +1824,15 @@ do
         return step
     end
     ffxi.get_mob_array = function() return {{id = 1, name = 'Logging Point', x = 100, y = -100, valid_target = true}} end
+    local ringed
     local function marks()
         local count = 0
+        ringed = 0
         for _, prim in pairs(prims) do
             local color = prim.set_color
-            if color and color[2] == 60 and color[3] == 235 and color[4] == 90 and visible(prim) then count = count + 1 end
+            if color and color[2] == 60 and color[3] == 235 and color[4] == 90 and visible(prim) then
+                if prim.set_size[1] == 3 then ringed = ringed + 1 else count = count + 1 end
+            end
         end
         return count
     end
@@ -1837,6 +1841,7 @@ do
     command('')
     frames(50)
     assert(marks() == 1, 'no mark for the logging point: ' .. marks())
+    assert(ringed > 0, 'no circle for the range')
     command('off')
     events.logout()
     story.step_at, ffxi.get_mob_array = step_at, array

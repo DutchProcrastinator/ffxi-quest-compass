@@ -3,7 +3,7 @@
 -- you click its Superwarp button. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.75'
+_addon.version = '0.76'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -501,9 +501,27 @@ end
 
 local dangers, dangers_of        -- the marks of the map drawn last
 
+-- The circle around you in which gathering points are loaded.
+local SCAN_RANGE, RING = 50, 48       -- yalms, and the squares the circle is made of
+
+local function place_ring(me)
+    if not live.ring then return end
+    for index, square in ipairs(live.ring) do
+        local seen = false
+        if me then
+            local turn = 2 * math.pi * index / #live.ring
+            local x, y = map.to_map(live.entry, me.x + SCAN_RANGE * math.cos(turn), me.y + SCAN_RANGE * math.sin(turn))
+            x, y, seen = zoom.point(live.zoom, x, y, live.map_size)
+            ui.place(square, live.map_x + x - 1, live.map_y + y - 1)
+        end
+        ui.show(square, seen)
+    end
+end
+
 local function place_me()
     if not live.me then return end
     local me = windower.ffxi.get_mob_by_target('me')
+    place_ring(me)
     if not me then return ui.show(live.me, false) end
     local x, y = map.to_map(live.entry, me.x, me.y)
     local at_x, at_y, seen = zoom.point(live.zoom, x, y, live.map_size)
@@ -647,6 +665,8 @@ local function draw_scan()
     local name = scanning()
     if not name then return end
     scan.look(app.zone, name)
+    live.ring = {}
+    for index = 1, RING do live.ring[index] = ui.rect(live.map_x, live.map_y, 3, 3, {60, 235, 90}, 200) end
     for _, point in pairs(scan.points()) do
         local x, y = map.to_map(live.entry, point.x, point.y)
         local seen
