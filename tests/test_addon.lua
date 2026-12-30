@@ -19,10 +19,10 @@ end
 -- Zones 87 and 88 with one map each, scales 0.8 and 0.2, the middle of the zone in the middle of the map. Zone 87's image is file 5312.
 local function entry(zone, index) return le16(zone) .. '\0\1\1\1' .. le16(0) .. le16(index) .. le16(65280) .. le16(65280) end
 local anchor = '\87\0\0\1\1\4' .. ('\0'):rep(2) .. le16(0) .. le16(65280) .. le16(65280)
-put('FFXiMain.dll', ('\0'):rep(32) .. anchor .. entry(88, 1) .. ('\0'):rep(32))
+put('FFXiMain.dll', ('\0'):rep(32) .. anchor .. entry(88, 1) .. entry(82, 1) .. ('\0'):rep(32))
 -- Files 5907 and 6507 are zone 87's event scripts and dialog.
-put('VTABLE.DAT', ('\0'):rep(5312) .. '\1' .. ('\0'):rep(594) .. '\1' .. ('\0'):rep(599) .. '\1')
-put('FTABLE.DAT', ('\0'):rep(5312 * 2) .. le16(3) .. ('\0'):rep(594 * 2) .. le16(4) .. ('\0'):rep(599 * 2) .. le16(5))
+put('VTABLE.DAT', ('\0'):rep(5312) .. '\1\1' .. ('\0'):rep(593) .. '\1' .. ('\0'):rep(599) .. '\1')
+put('FTABLE.DAT', ('\0'):rep(5312 * 2) .. le16(3) .. le16(6) .. ('\0'):rep(593 * 2) .. le16(4) .. ('\0'):rep(599 * 2) .. le16(5))
 -- One actor with event 1, which says line 0 (0x1D with constant 0) and ends.
 local script = le32(5) .. le32(1) .. le16(0) .. le16(1) .. le32(1) .. le32(0) .. le32(4) .. '\29' .. le16(32768) .. '\0'
 put('ROM/0/4.DAT', le32(1) .. le32(#script) .. script)
@@ -31,6 +31,8 @@ put('ROM/0/5.DAT', le32(#dialog) .. dialog:gsub('.', function(c) return string.c
 local palette = ('\10\20\30\128'):rep(256)
 local pixels = ('\5'):rep(16)
 put('ROM/0/3.DAT', 'm_087_00' .. le32(40) .. le32(4) .. le32(4) .. ('\0'):rep(28) .. ('\0'):rep(4) .. palette .. pixels)
+
+put('ROM/0/6.DAT', 'm_082_00' .. le32(40) .. le32(4) .. le32(4) .. ('\0'):rep(28) .. ('\0'):rep(4) .. palette .. pixels)
 
 local events, prims, texts, said, opened = {}, {}, {}, nil, nil
 local logged_in = {id = 7, name = 'Tester', main_job = 'WAR', main_job_id = 1, main_job_level = 75, jobs = {WAR = 75},
@@ -94,10 +96,13 @@ local function click(x, y)
     assert(mouse(2, x, y) == true)
 end
 local function visible(object) return not object.set_visibility or object.set_visibility[1] end
+local function words(object)     -- as read, without the colours of links
+    return (object.set_text[1]:gsub('\\cs%([%d,]+%)', ''):gsub('\\cr', ''))
+end
 local function text(wanted)     -- the highest on the screen, so a run is always the same
     local found
     for _, object in pairs(texts) do
-        if object.set_text[1]:find(wanted, 1, true) and visible(object) then
+        if words(object):find(wanted, 1, true) and visible(object) then
             local at, best = object.set_location, found and found.set_location
             if not best or at[2] < best[2] or at[2] == best[2] and at[1] < best[1] then found = object end
         end
@@ -106,7 +111,7 @@ local function text(wanted)     -- the highest on the screen, so a run is always
 end
 local function labelled(wanted)      -- a text that is exactly this
     for _, object in pairs(texts) do
-        if object.set_text[1] == wanted and visible(object) then return object end
+        if words(object) == wanted and visible(object) then return object end
     end
 end
 local function need(wanted) return assert(text(wanted), 'no text: ' .. wanted) end
@@ -191,7 +196,9 @@ local pages = require('lib/pages')
 local nothing = {quests = {}, events = {}, key_items = {}, items = {}}
 local app = {memory = {ticks = {}, marks = {}, logs = {}, events = {}}, view = {open = {}, scroll = {}}, res = require('resources'),
              zone = 87, progress = nothing, quest = story.list()[1],
-             current_plan = function() end, destination = function() end}
+             current_plan = function() end, destination = function() end,
+             linked = function(words) return words, {} end, named = function(name) return name, {} end}
+app.view.link = {name = 'Test Zone'}
 for name, page in pairs(pages) do
     if name ~= 'zone_name' and name ~= 'zones_like' then assert(#page(app) > 0, name) end
 end
@@ -684,6 +691,70 @@ assert(cutscenes.length(step, true) == 'About 2 min of dialog in one of the cuts
 -- A zone without files says nothing, and is not tried again.
 assert(cutscenes.length({done = {}, cutscene = '99:1'}) == nil and cutscenes.work(1))
 assert(cutscenes.length({done = {}, cutscene = '99:1'}) == nil and not cutscenes.work(1))
+
+-- Names in texts are links, as in quest-compass.
+do
+    local links = require('lib/links')
+    local ui = require('lib/ui')
+    local res = {zones = {[82] = {en = 'Jugner Forest'}, [105] = {en = 'Batallia Downs'}}}
+    local function found(words)
+        local out = {}
+        for _, at in ipairs(links.find(res, words)) do out[#out + 1] = at.name .. (at.as_quest and '*' or '') end
+        return table.concat(out, '|')
+    end
+    assert(found('Kill a Decrepit Gnole in Jugner Forest.') == 'Decrepit Gnole|Jugner Forest')
+    assert(found('Decrepit Gnoles, or theGnole Claw.') == '')
+    assert(found('Accept the mission A Crystalline Prophecy.') == 'A Crystalline Prophecy*')
+    assert(links.url('Cait Sith') == 'https://www.bg-wiki.com/ffxi/Cait_Sith_(Character)')
+    assert(links.url("Count Borel's letter") == "https://www.bg-wiki.com/ffxi/Count_Borel's_letter")
+    assert(#links.routes(res, 'Jugner Forest') == 1 and #links.routes(res, 'Iron Eater') <= 1)
+
+    -- A name is not wrapped apart, and its calls stay with its line.
+    local marked = ui.linked('Go and see the Decrepit Gnole', {{16, 29}})
+    local lines = ui.wrap(marked, 110, 10)
+    local shared = ui.share(lines, {'call'})
+    assert(#lines == 2 and shared[2][1] == 'call' and #shared[1] == 0, #lines)
+
+    local spawns = links.spawns(res, 'Decrepit Gnole')
+    assert(#spawns == 1 and #spawns[1].dots == 45 and spawns[1].go.zone == 82, #spawns)
+    assert(spawns[1].text:find('Jugner Forest, level 73 to 75. 45 spawn points, most at ', 1, true), spawns[1].text)
+    local maps = links.maps(res, 'Jugner Forest', {zone = 82, text = 'See Jugner Forest (G-7).'}, 82, 1)
+    assert(#maps == 1 and #maps[1].boxes == 1 and maps[1].text == 'Jugner Forest. G-7.', maps[1].text)
+
+    -- The map window: opened beside the guide, moved, and closed.
+    local side = require('lib/side')
+    events.logout()
+    events.login()
+    events.prerender()
+    local gx, gy, gw = window()
+    side.open('Decrepit Gnole', links.url('Decrepit Gnole'), spawns, {gx, gw, gy})
+    local title = assert(labelled('Decrepit Gnole'), 'no map window').set_location
+    assert(title[1] < gx, title[1])
+    assert(image('82-1.bmp'), 'no map of the spawns')
+    press('Route to ')
+    frames()
+    need('Go to ')
+    assert(image('82-1.bmp'), 'the map window stays')
+    press('Open BG Wiki')
+    assert(opened:find('bg-wiki.com', 1, true))
+    local bx, by = title[1] + 40, title[2] + 3
+    assert(mouse(1, bx, by) and mouse(0, bx - 100, by + 20) and mouse(2, bx - 100, by + 20))
+    assert(labelled('Decrepit Gnole').set_location[1] == title[1] - 100)
+    command('off')
+    assert(not next(prims) and not next(texts))
+
+    -- A click on a name in the guide.
+    command('find', 'crystalline', 'prophecy')
+    press('A Crystalline Prophecy (Crystalline Prophecy 1)')
+    frames()
+    wheel(20)
+    opened = nil
+    local row = need('Crystalline Prophecy 1: A Crystalline Prophecy')
+    assert(row.set_text[1]:find('\\cs(', 1, true), row.set_text[1])
+    click(row.set_location[1] + 200, row.set_location[2] + 6)
+    assert(opened and opened:find('Crystalline_Mission_1', 1, true), opened)
+    command('off')
+end
 
 os.execute('rm -r "' .. root .. '"')
 print('ok')

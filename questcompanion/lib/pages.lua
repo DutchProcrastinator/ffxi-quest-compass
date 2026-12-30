@@ -7,12 +7,20 @@ local clock = require('lib/clock')
 local travel = require('lib/travel')
 local tour = require('lib/tour')
 local cutscenes = require('lib/cutscenes')
+local links = require('lib/links')
 
 local pages = {}
 
 local function head(text) return {text = text, size = 12} end
 local function note(text) return {text = text, color = 'mute', size = 9} end
 local function gap() return {text = '', size = 4} end
+
+-- A row whose names are links: before it, a text of which every name is one.
+local function linked(app, row, before)
+    local text, calls = app.linked(row.text)
+    row.text, row.links = (before or '') .. text, calls
+    return row
+end
 
 local function number(value)
     local text = tostring(value)
@@ -215,18 +223,25 @@ function pages.quest(app)
     elseif step then
         if current == 0 and (quest.mission or not story.active(quest, progress)) then
             local needs = story.needs(quest, memory, progress)
-            if #needs > 0 then add(rows, {text = 'First: ' .. table.concat(needs, ', ') .. '.', color = 'claim', back = 'panel'}) end
+            if #needs > 0 then
+                local names, calls = {}, {}
+                for index, name in ipairs(needs) do
+                    local text, does = app.named(name, true)
+                    names[index], calls[index] = text, does[1]
+                end
+                add(rows, {text = 'First: ' .. table.concat(names, ', ') .. '.', links = calls, color = 'claim', back = 'panel'})
+            end
         end
         if step.wait then add(rows, {text = 'Needs a new ' .. (step.wait == 'game' and 'game day' or 'real day') .. '.', color = 'claim', back = 'panel'}) end
         local text = story.words_of(step, progress).text
         local words = story.words(quest)
         local quoted = words and words.steps[shown + 1] or ''
         if text ~= '' and not (memory.wording == 'wiki' and quoted ~= '') then
-            add(rows, {text = text, color = 'mute'})
+            add(rows, linked(app, {text = text, color = 'mute'}))
         elseif quoted ~= '' then
             for line in quoted:gmatch('[^\n]+') do
                 -- The wiki's indents are em spaces, its bullets dots.
-                add(rows, {text = line:gsub('\226\128\131', '   '), back = 'panel', tight = true})
+                add(rows, linked(app, {text = (line:gsub('\226\128\131', '   ')), back = 'panel', tight = true}))
             end
             rows[#rows].tight = nil
             add(rows, {text = ('From BG Wiki: %s, CC BY-NC-SA 3.0.%s'):format(words.page, words.changed and ' Changed: ' .. words.changed .. '.' or ' Not changed.'),
@@ -239,17 +254,19 @@ function pages.quest(app)
         for _, bring in ipairs(details.bring) do
             if current <= bring['until'] then
                 local held = progress.items[bring.item] or 0
-                add(rows, {text = 'Bring: ' .. bring.name, right = held > 0 and held .. ' in your inventory' or 'not in your inventory',
+                local name, calls = app.named(bring.name)
+                add(rows, {text = 'Bring: ' .. name, links = calls, right = held > 0 and held .. ' in your inventory' or 'not in your inventory',
                            right_color = held > 0 and 'ok' or 'mute'})
             end
         end
     else
-        add(rows, head('Quest complete'), {text = details.finished, color = 'mute'})
+        add(rows, head('Quest complete'), linked(app, {text = details.finished, color = 'mute'}))
     end
 
     add(rows, gap(), {text = 'Show: ' .. (memory.quest and 'your choice' or 'next in the story'), color = 'mute',
                       buttons = {{'Choose', function() app.go('choose') end}}})
-    add(rows, head(quest.label .. ': ' .. quest.name))
+    local name, calls = app.named(quest.name)
+    add(rows, {text = quest.label .. ': ' .. name, links = calls, size = 12})
     local function tick()
         memory.ticks[quest.id] = current + 1
         view.scroll.quest = 0
@@ -283,6 +300,36 @@ function pages.quest(app)
             or 'The game has not sent this quest log yet: change zones once.'))
     end
     return rows
+end
+
+-- What a name in a text offers (openMenu in quest-compass's ui/app.js).
+function pages.link(app)
+    local found, progress = app.view.link, app.progress
+    local name, rows = found.name, {}
+    local function row(text, call) add(rows, {text = text, back = 'panel', call = call}, gap()) end
+    for _, to in ipairs(found.as_quest and links.quests(name, app.quest.id) or {}) do
+        story.list()
+        local quest = story.by_id[to.id]
+        if quest then
+            local state = story.completed(quest, progress) and ' (completed)' or story.active(quest, progress) and ' (you are on it)' or ''
+            row('Open ' .. to.label .. state, function() app.open(to.id) end)
+        end
+    end
+    local routes = links.routes(app.res, name)
+    for _, to in ipairs(routes) do
+        row('Route to ' .. links.label(app.res, to), function() app.go_to({zone = to.zone, spot = to.spot}) end)
+    end
+    if routes[1] then
+        row('View map', function()
+            app.go('quest')
+            app.view_map(name, found.step)
+        end)
+    end
+    row('Open BG Wiki', function()
+        app.open_url(links.address(name))
+        app.go('quest')
+    end)
+    return rows, name
 end
 
 function pages.choose(app)

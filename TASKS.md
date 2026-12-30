@@ -4,6 +4,7 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
+-1. Try version 0.17 in the game: names coloured in the texts, a click lands on the right name (also late in a line), the menu, the map window (move, resize, `<` `>`, Route, BG Wiki, your arrow), any stutter when the window is redrawn.
 0. Try version 0.16 in the game: how long a route to Garlaige Citadel takes and whether it freezes; scrolling; whether the window flashes or the map turns white on a redraw; anything drawn over what it shouldn't be.
 1. Try version 0.15 in the game: the reading time under a step's text (any stutter when a step is opened); the teleports route (stutter and how long it plans, the next stop, moving on after a claim), Warp Ring at a home point, getting back to the quest without Back; Crystal's tabs at the bottom; the striped line of the way (looks, stutter); the window opening by itself at login and on reload, kept teleporters without zoning; routes and dots, floors in zones with more maps, teleporters read after zoning, any stutter while it plans; green for completed expansions, progress after changing zones, Choose, resizing, spacing of the text, drawing order, text widths, the wheel, flicker while scrolling.
 2. Time the waits for a new game or real day (`time_waits` in `questcompass/guide.py`).
@@ -13,9 +14,8 @@ Port as much of Quest Compass as possible into the add-on.
 - List records (and the activated one).
 - List in-progress missions and quests.
 - Remove the button for the fastest teleport route under "My teleports": the button to its left in the sidebar already does it.
-- Make items clickable (map names, enemies), with the same options as Quest Compass (view map, open BG Wiki, etc.). View map can open another window, to leave open on the side (like clicking an enemy to see its spawns).
 - Upgrades.
-- Links inside texts, spawn maps, search for monsters and NPCs, dangerous monsters.
+- Search for monsters and NPCs, dangerous monsters.
 - Item icons, expansion banners, the rest of the character page, new-day notifications.
 
 ## From Quest Compass (relevant here, not yet done)
@@ -32,6 +32,7 @@ Port as much of Quest Compass as possible into the add-on.
 - None.
 
 ## Recently Completed
+- [2026-12-30] Version 0.17: names in texts are links, as in Quest Compass, and maps open in a second window. The same names are found as by the app on all 8244 step texts; drawn with the real maps; not tried in the game.
 - [2026-12-30] Version 0.16: faster route planning, lighter scrolling, no rebuild of unchanged parts on a redraw. Run with a stand-in only.
 - [2026-12-30] Version 0.15: how long a step's cutscene dialog takes to read, as in Quest Compass. Matches the app on all 1070 events; not seen in the game.
 - [2026-12-30] Version 0.14: the fastest missing teleports route, a Warp button at each home point, and no Back button. The order matches the app on 30 random trips; the window was run with a stand-in only.

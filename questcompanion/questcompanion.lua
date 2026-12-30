@@ -2,7 +2,7 @@
 -- Read-only towards the game: it sends nothing, and writes only in its own data folder.
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.16'
+_addon.version = '0.17'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -18,6 +18,8 @@ local route = require('lib/route')
 local tour = require('lib/tour')
 local character = require('lib/character')
 local cutscenes = require('lib/cutscenes')
+local links = require('lib/links')
+local side = require('lib/side')
 
 local TITLE, CONTROL = 30, 22            -- height of the title bar, width of its buttons
 local SIDE, TABS, FOOT = 46, 30, 44      -- the sidebar (Mythril), the tabs below (Crystal), the icons below (Cartographer)
@@ -58,7 +60,7 @@ local LINE, STRIPES = 260, 220
 
 travel.zone_name = function(id) return pages.zone_name(app, id) end
 
-local draw
+local draw, show
 
 local function say(text)
     windower.add_to_chat(207, 'Quest Companion: ' .. text)
@@ -141,7 +143,7 @@ function app.current_plan()
 end
 
 function app.redraw() draw() end
-function app.changed() stale, next_plan, next_tour = true, 0, 0 keep() draw() end
+function app.changed() stale, next_plan, next_tour = true, 0, 0 keep() draw() side.draw() end
 -- A route of your own, instead of the step's: {zone, spot}, or nil to follow the quest again.
 function app.go_to(destination)
     app.view.destination, app.view.option, app.view.routes, app.view.peek, app.view.floor = destination, nil, nil, nil, nil
@@ -173,6 +175,54 @@ function app.open_url(url)
     windower.open_url(url)
     say('opened in your browser.')
 end
+-- What a click on a name does (openMenu, openSpawns and anchor in quest-compass's ui/app.js). as_quest: the
+-- name means the quest here, so it can be opened; nil to leave it to the words.
+function app.follow(name, as_quest)
+    if as_quest and #links.quests(name, app.quest.id) > 0 then
+        app.view.link = {name = name, as_quest = true, step = (step_in_view())}
+        return app.go('link')
+    end
+    local places = links.spawns(app.res, name)
+    if places[1] then return app.show_map(name, places) end
+    if not links.routes(app.res, name)[1] then return app.open_url(links.address(name)) end
+    app.view.link = {name = name, step = (step_in_view())}
+    app.go('link')
+end
+
+-- The text with its names as links, and what they do, for a row of a list.
+function app.linked(text)
+    local found = links.find(app.res, text)
+    local calls = {}
+    for index, at in ipairs(found) do calls[index] = function() app.follow(at.name, at.as_quest) end end
+    return ui.linked(text, found), calls
+end
+
+-- The same for a text that is a name and nothing else.
+function app.named(name, as_quest)
+    links.routes(app.res, name)
+    return ui.linked(name, {{1, #name}}), {function() app.follow(name, as_quest) end}
+end
+
+function app.show_map(name, places)
+    side.open(name, links.address(name), places, {left, minimized and MINIMIZED_WIDTH or width, top})
+end
+
+-- The maps behind a link; step: the one it stood in.
+function app.view_map(name, step)
+    local me = app.current_plan()
+    local places = links.maps(app.res, name, step, app.zone, me and me.floor or 1)
+    if places[1] then app.show_map(name, places) else say('no map of that.') end
+end
+
+-- From the map window: the guide comes back if it was closed or folded away.
+function app.route_to(destination)
+    if not shown then show() end
+    minimized = false
+    app.go_to(destination)
+end
+
+app.keep = keep
+
 local function screen()
     local settings = windower.get_windower_settings()
     return settings.ui_x_res, settings.ui_y_res
@@ -279,7 +329,7 @@ local function pages_shown()
     end
     -- From any other page it goes back to the quest; on the quest it opens the expansions.
     local quest = {page = page == 'quest' and 'expansions' or 'quest', label = short,
-                   on = page == 'expansions' or page == 'quest' or page == 'choose'}
+                   on = page == 'expansions' or page == 'quest' or page == 'choose' or page == 'link'}
     local out = {}
     for _, name in ipairs(ICONS) do
         out[#out + 1] = {page = name, icon = name, label = LABELS[name], on = page == name or name == 'ports' and page == 'warp'}
@@ -437,10 +487,12 @@ local function draw_quest(x, y, room, bottom)
     local plan, step, quest = app.current_plan(), step_in_view(), app.quest
     local head = plan and plan.head or step and story.words_of(step, app.progress).head or quest.name
     local eyebrow = quest.label .. ' - ' .. quest.name
+    local marked, calls = app.linked(head)
     local function heading(at, wide)
-        local lines = ui.wrap(head, wide, 12, true)
+        local lines = ui.wrap(marked, wide, 12, true)
+        local each = ui.share(lines, calls)
         for index = 1, math.min(#lines, 2) do
-            ui.text(x, at, lines[index], 'ink', 12, true)
+            ui.text(x, at, lines[index], 'ink', 12, true, false, each[index])
             at = at + 21
         end
         return at
@@ -451,7 +503,11 @@ local function draw_quest(x, y, room, bottom)
         local left = math.floor((width - size) / 2)
         local tall = draw_map(left, 0, size, size)
         ui.text(10, 5, ui.fit(eyebrow, width - 3 * CONTROL - 20, 9), 'ink', 9)
-        ui.text(10, 21, ui.fit(app.res and app.res.zones[app.zone] and app.res.zones[app.zone].en or '', width - 20, 10, true), 'ink', 10, true)
+        local zone = app.res and app.res.zones[app.zone] and app.res.zones[app.zone].en
+        if zone then
+            local name, does = app.linked(zone)
+            ui.text(10, 21, ui.fit(name, width - 20, 10, true), 'ink', 10, true, false, does)
+        end
         draw_way(left + 10, tall - 34, size - 90)
         y = heading(tall + 8, room) + 2
         local details = story.details(quest)
@@ -469,7 +525,7 @@ local function draw_quest(x, y, room, bottom)
     end
 
     if skin.name == 'crystal' then
-        local lines = math.max(1, math.min(#ui.wrap(head, room, 12, true), 2))
+        local lines = math.max(1, math.min(#ui.wrap(marked, room, 12, true), 2))
         local tall = 30 + 21 * lines
         skin.box(0, y, width, tall)
         ui.text(x, y + 6, ui.fit(eyebrow, room, 9), 'me', 9)
@@ -682,7 +738,7 @@ local function plan_route(now)
     if changed then dirty = true else place_route() end
 end
 
-local function show()
+show = function()
     load_memory()
     app.zone = windower.ffxi.get_info().zone
     local ok, res = pcall(require, 'resources')
@@ -698,7 +754,8 @@ local function grab(x, y)
     if dx < 0 or dy < 0 or dx >= wide or dy >= (minimized and TITLE or height) then return false end
     if dy < TITLE then
         local button = BUTTONS[math.floor((wide - dx - 1) / CONTROL) + 1]
-        if button then press(button[1]) else drag = {what = 'move', x = dx, y = dy} end
+        local link = ui.find(x, y, 'link')       -- the zone's name lies on the title bar in Cartographer
+        if button then press(button[1]) elseif link then link() else drag = {what = 'move', x = dx, y = dy} end
     elseif dx >= width - GRIP and dy >= height - GRIP then
         drag = {what = 'size', x = width - dx, y = height - dy}
         draw()
@@ -766,7 +823,7 @@ windower.register_event('addon command', function(command, ...)
     local a, b = ...
     command = (command or ''):lower()
     local column, row = command:match('^([a-o])%-(%d+)$')
-    if command == 'off' then return hide() end
+    if command == 'off' then side.close() return hide() end
     load_memory()
     local view = app.view
     if column and tonumber(row) >= 1 and tonumber(row) <= 15 then view.square, view.page = {column:byte() - 97, tonumber(row) - 1}, 'quest'
@@ -797,6 +854,12 @@ windower.register_event('prerender', function()
             show()
         end
     end
+    local now = os.clock()
+    if now >= next_dot then
+        next_dot = now + 0.1
+        place_me()
+        side.place_me()
+    end
     if not shown then return end
     done_this_frame = {}
     if waiting.move then waiting.move = nil ui.move(left, top) end
@@ -806,13 +869,8 @@ windower.register_event('prerender', function()
         draw_list()
         ui.finish()
     end
-    local now = os.clock()
     plan_route(now)
     if not (minimized or drag) and cutscenes.work(0.004) then dirty = true end
-    if now >= next_dot then
-        next_dot = now + 0.1
-        place_me()
-    end
     if now >= next_second then
         next_second = now + 1
         read_progress()
@@ -834,6 +892,8 @@ windower.register_event('mouse', function(kind, x, y, delta, blocked)
         if was then keep_window() end
         return true
     end
+    -- The map window comes first, unless the guide is being dragged.
+    if not (drag or held) and side.mouse(kind, x, y, delta, blocked) then return true end
     if blocked or not shown then return end
     if kind == 0 and drag then
         drag_to(x, y)
@@ -877,6 +937,7 @@ windower.register_event('zone change', function(zone)
 end)
 
 windower.register_event('logout', function()
+    side.close()
     hide()
     memory, memory_of, app.memory, left, top = nil, nil, nil, nil, nil
     logs, app.progress, app.quest, stale = {}, nil, nil, true
@@ -885,4 +946,9 @@ windower.register_event('logout', function()
     character.forget()
     app.view = {page = 'quest', scroll = {}, open = {}}
 end)
-windower.register_event('unload', hide)
+windower.register_event('unload', function()
+    side.close()
+    hide()
+end)
+
+side.init(app, folder, icons)

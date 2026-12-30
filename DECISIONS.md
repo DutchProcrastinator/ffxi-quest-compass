@@ -26,3 +26,5 @@
 - [2026-12-30] Cutscene reading times are worked out in the game by a port of `cutscenes.py`, over several frames, with no `pcall` around its pauses — no game text may be stored, and Lua 5.1 can't yield across one.
 - [2026-12-30] A redraw takes over the objects of the last one (`ui.begin`/`ui.finish`) and sends only what differs — deleting and making everything flashed and left the map white while it loaded.
 - [2026-12-30] No native drawing DLL as Chronicle has: scrolling stays on Windower's primitives, redrawing only the list — a DLL would be a second program to build and ship.
+- [2026-12-30] Links are colour codes inside one text, and their places come from the estimated widths, scaled by the drawn width — Windower has no rich text, and separate texts would not line up.
+- [2026-12-30] What a name offers takes a page of the guide, as Windower can't pop a menu up over text; maps open in a second window on a drawing surface of its own — asked by the owner.

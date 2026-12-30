@@ -6,10 +6,27 @@ local ui = {x = 0, y = 0}
 local BUTTON, GAP = 22, 6    -- height of a button, space between the rows of a list
 ui.button_height = BUTTON
 
+-- Each window draws on a surface of its own; these are the current one's.
 local items = {}        -- {kind = 'prim' or 'text', name, x, y, ...}, in the order they were asked for
 local hits = {}         -- {x, y, width, height, call, wheel}
 local spare = {}        -- key -> the objects of the last drawing that have not been taken again
 local count, highest = 0, 0
+local prefix = 'questcompanion_'
+local current = {}
+
+function ui.surface(name)
+    return {x = 0, y = 0, items = {}, hits = {}, spare = {}, count = 0, highest = 0, prefix = name}
+end
+
+-- Draws on another surface from here on: returns the one before, to go back to.
+function ui.use(surface)
+    local was = current
+    was.x, was.y, was.items, was.hits, was.spare, was.count, was.highest, was.prefix = ui.x, ui.y, items, hits, spare, count, highest, prefix
+    current = surface
+    ui.x, ui.y, items, hits = surface.x, surface.y, surface.items, surface.hits
+    spare, count, highest, prefix = surface.spare, surface.count, surface.highest, surface.prefix
+    return was
+end
 
 -- Drawing everything anew makes the window flash, and a new picture is white until it is loaded. So a drawing
 -- takes over the objects of the last one, and only what differs is sent to Windower:
@@ -40,7 +57,7 @@ local function add(kind, key, x, y, width, height, reach)
     local fresh = not item or kind == 'prim' and not above(item, area.x, area.y, area.width, area.height)
     if fresh then
         count = count + 1
-        item = {kind = kind, key = key, name = 'questcompanion_' .. count, order = count, shown = false}
+        item = {kind = kind, key = key, name = prefix .. count, order = count, shown = false}
         windower[kind].create(item.name)
     else
         list.next = list.next + 1
@@ -147,8 +164,40 @@ function ui.image(x, y, width, height, path, alpha, reach)
     return item
 end
 
--- backed: on a dark backing, so it reads on a light map.
-function ui.text(x, y, text, color, size, bold, backed)
+-- In a text, a name between OPEN and CLOSE is a link; JOIN stands for a space in it, so it is not wrapped apart.
+local OPEN, CLOSE, JOIN = '\2', '\3', '\31'
+local LINK = OPEN .. '([^' .. CLOSE .. ']*)' .. CLOSE .. '?'
+
+-- The text with the names at these places ({from, to}, in order) marked as links.
+function ui.linked(text, spans)
+    local parts, at = {}, 1
+    for _, span in ipairs(spans) do
+        parts[#parts + 1] = text:sub(at, span[1] - 1)
+        parts[#parts + 1] = OPEN .. text:sub(span[1], span[2]):gsub(' ', JOIN) .. CLOSE
+        at = span[2] + 1
+    end
+    parts[#parts + 1] = text:sub(at)
+    return table.concat(parts)
+end
+
+-- The calls of each line's links, out of all the text's calls in order.
+function ui.share(lines, calls)
+    local shared, at = {}, 0
+    for index, line in ipairs(lines) do
+        local own = {}
+        for _ in line:gmatch(OPEN) do
+            at = at + 1
+            own[#own + 1] = calls and calls[at]
+        end
+        shared[index] = own
+    end
+    return shared
+end
+
+local function plain(text) return (text:gsub('[' .. OPEN .. CLOSE .. ']', ''):gsub(JOIN, ' ')) end
+
+-- backed: on a dark backing, so it reads on a light map. calls: what the links in the text do, in order.
+function ui.text(x, y, text, color, size, bold, backed, calls)
     size, bold = size or 10, bold or false
     local stroke = ui.stroke and 1 or 0
     local item, fresh = add('text', ('text %s %s %s %s'):format(size, tostring(bold), stroke, tostring(backed or false)), x, y, 0, 0)
@@ -164,7 +213,23 @@ function ui.text(x, y, text, color, size, bold, backed)
         windower.text.set_stroke_width(name, stroke)
     end
     set(item, 'color', ('%d %d %d'):format(color[1], color[2], color[3]), windower.text.set_color, 255, color[1], color[2], color[3])
-    set(item, 'text', text, windower.text.set_text, text)
+    local shown = text
+    if text:find(OPEN, 1, true) then
+        local c = ui.colors.me
+        shown = plain(text:gsub(LINK, function(name) return ('\\cs(%d,%d,%d)%s\\cr'):format(c[1], c[2], c[3], name) end))
+        local whole, number, from = ui.width(plain(text), size, bold), 0, 1
+        while true do
+            local at, to, name = text:find(LINK, from)
+            if not at then break end
+            number, from = number + 1, to + 1
+            if calls and calls[number] then
+                hits[#hits + 1] = {x = x, y = y - 2, width = ui.width(name, size, bold), height = math.floor(size * 1.8 + 2),
+                                   before = ui.width(plain(text:sub(1, at - 1)), size, bold), whole = whole, item = item,
+                                   link = calls[number]}
+            end
+        end
+    end
+    set(item, 'text', shown, windower.text.set_text, shown)
     position(item)
     show(item, true)
     return item
@@ -191,6 +256,8 @@ end
 local NARROW, WIDE = "[ijlI%.,:;'!|]", '[mwMW@%%]'
 local function measure(char, size)
     local em = size * 4 / 3
+    if char == OPEN or char == CLOSE then return 0 end
+    if char == JOIN then char = ' ' end
     if char:match(NARROW) then return em * 0.26 end
     if char:match(WIDE) then return em * 0.86 end
     if char:match('[%u%d]') then return em * 0.64 end
@@ -258,6 +325,20 @@ end
 
 -- The topmost thing at a point of the screen that takes clicks or the wheel.
 function ui.find(x, y, what)
+    -- A link lies over the row it is in. Where it is comes from the estimated widths, set right by the width
+    -- Windower drew the whole text with.
+    -- what: 'call', 'wheel', or 'link' for links alone.
+    if what == 'call' or what == 'link' then
+        for index = #hits, 1, -1 do
+            local hit = hits[index]
+            if hit.link then
+                local drawn = windower.text.get_extents(hit.item.name)
+                local scale = drawn and drawn > 0 and hit.whole > 0 and drawn / hit.whole or 1
+                local dx, dy = x - ui.x - hit.x - hit.before * scale, y - ui.y - hit.y
+                if dx >= -2 and dy >= 0 and dx < hit.width * scale + 2 and dy < hit.height then return hit.link end
+            end
+        end
+    end
     for index = #hits, 1, -1 do
         local hit = hits[index]
         local dx, dy = x - ui.x - hit.x, y - ui.y - hit.y
@@ -281,9 +362,10 @@ function ui.layout(width, rows)
         local below = buttons > 0 and ui.width(row.text or '', size) > room - buttons
         local tall = math.floor(size * 1.8 + 2)
         local wrapped = (row.text or buttons == 0) and ui.wrap(row.text or '', room, size, row.bold) or {}
+        local calls = ui.share(wrapped, row.links)
         for number, text in ipairs(wrapped) do
             local beside = number == 1 and buttons > 0 and not below
-            lines[#lines + 1] = {row = row, text = text, first = number == 1, height = beside and math.max(tall, BUTTON + 4) or tall,
+            lines[#lines + 1] = {row = row, text = text, calls = calls[number], first = number == 1, height = beside and math.max(tall, BUTTON + 4) or tall,
                                  buttons = beside and row.buttons, beside = buttons}
         end
         if below or #wrapped == 0 then lines[#lines + 1] = {row = row, height = BUTTON + 4, buttons = row.buttons, beside = buttons, left = true} end
@@ -318,7 +400,7 @@ function ui.list(x, y, width, height, lines, scroll, scrolled)
         if row.rule and line.first then ui.rect(x, top, width - 8, 1, 'line') end
         if row.step then ui.skin.under(row.step, x, top, width - 8, tall) end
         if row.step and line.first then ui.skin.mark(row.step, x, top) end
-        if line.text and line.text ~= '' then ui.text(left + 4, top + 2, line.text, row.color, size, row.bold) end
+        if line.text and line.text ~= '' then ui.text(left + 4, top + 2, line.text, row.color, size, row.bold, false, line.calls) end
         if line.first and row.right then
             ui.text(x + width - 12 - ui.width(row.right, size) - (line.buttons and line.beside or 0), top + 2, row.right, row.right_color or 'mute', size)
         end

@@ -30,8 +30,10 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 | Settings | style, step text |
 | Routes, fastest way, teleporters to claim, ring cooldowns, Superwarp commands | yes, see Routes |
 | Fastest missing teleports route | yes, see Teleports route |
+| Names in texts as links, with view map, route and BG Wiki | yes, see Links |
+| Spawn maps of the monsters a step names | yes, in a window of their own |
 | Upgrades | a page that says so |
-| Links inside texts, spawn maps, dangerous monsters, notifications | not yet |
+| Search for monsters and NPCs, dangerous monsters, notifications | not yet |
 
 ## Install
 Copy the folder `questcompanion` into Windower's `addons` folder, then type in the game:
@@ -59,6 +61,11 @@ From any other page, the sidebar's (or tab's) button with the expansion's name t
 
 Ticks, marks, settings and the window's place are kept per character in the add-on's `data` folder.
 
+## Links
+Names of zones, monsters, people, items, quests and missions in the texts are coloured: click one. As in Quest Compass, you get what it offers: open that quest, a route there, View map, or its BG Wiki page. A name with only a wiki page opens your browser right away, and a monster whose spawns are known shows them on a map.
+
+Maps open in a second window, which stays open beside the guide: you are on it while it shows your map, `<` and `>` go through the zones or floors, and you can route from it. Drag its title bar to move it, its corner to resize it. `//qcm off` closes both windows.
+
 ## Progress
 The add-on reads your quest and mission logs, so it shows the first thing you still have to do, and steps tick as you play. Change zones once after loading it the first time: that is when the game sends the logs. They and your teleporters are then kept per character and used until the game sends them again. Cutscenes are only noticed while the add-on runs.
 
@@ -77,6 +84,7 @@ The Route page puts the teleporters you do not have yet in the quickest order to
 ## Limits
 - Waiting for a new game or real day is mentioned, not timed.
 - Other add-ons' text can be drawn over the window.
+- Keep the map window and the guide apart: where they overlap, texts of one show through the other.
 
 ## Development
 Lua 5.1 as in Windower; test with `luajit tests/test_addon.lua`. The data and icons are made from a `quest-compass` checkout beside this one, with `python3 tools/build_data.py` and `python3 tools/build_icons.py` (ImageMagick). See `AGENTS.md`, `TASKS.md`, `DECISIONS.md` and `HANDOFF.md`.

@@ -93,6 +93,18 @@ def write_travel(db, ways):
     write_roads(db / "roads", roads)
 
 
+def write_links(db, guide):
+    """The names that become links (questcompass/wiki.py and guide.py). Zone names are the game's, added in the add-on."""
+    places = json.loads((SOURCE / "quests" / "places.json").read_text(encoding="utf8"))
+    spawns = json.loads((SOURCE / "quests" / "spawns.json").read_text(encoding="utf8"))
+    write(db / "links.lua", {
+        "names": sorted(guide.links), "pages": wiki.PAGES, "quests": guide.quest_links,
+        "spawns": {name: [{"zone": p["zone"], "level": p["level"], "at": numbers([at[:2] for at in p["at"]])} for p in found]
+                   for name, found in spawns.items()},
+        "sources": places["sources"],
+    }, "Names that are links, from quest-compass (GPL-3.0-or-later; positions from LandSandBoat).")
+
+
 def main():
     guide = Guide(SOURCE / "quests", {}, {})
     ways = guide.ways
@@ -148,6 +160,7 @@ def main():
     write(db / "places.lua", spots, "Places the steps point at, from quest-compass (GPL-3.0-or-later; positions from LandSandBoat).")
 
     write_travel(db, ways)
+    write_links(db, guide)
     write(db / "ports.lua", {
         "expansions": [{"id": i, "name": name, "short": short} for i, name, short, _ in EXPANSIONS],
     }, "The expansions, from quest-compass (GPL-3.0-or-later).")
