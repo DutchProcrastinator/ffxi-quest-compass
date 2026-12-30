@@ -7,7 +7,7 @@
 
 ## Current State
 - Clean working tree on `main`, pushed to GitHub.
-- The window was not tried in the game: check button clicks, dragging, that text draws over the title bar, and that clicks on the window don't reach the game.
+- The window worked in the game (2026-12-30, version 0.2).
 - The test version worked in the game (2026-12-30, upscaled 2048-pixel maps). This renamed copy and the game's own 512-pixel maps were not tried there.
 - Windower's `addons` folder is below the `drive_c` named in `~/.config/quest-compass/config.json`.
 

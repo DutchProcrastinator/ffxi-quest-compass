@@ -18,5 +18,5 @@ Port as much of Quest Compass as possible into the add-on.
 - None.
 
 ## Recently Completed
-- [2026-12-30] The map sits in a window: drag to move, resize at the corner, minimize, maximize, close. Run with a stand-in only; not tried in the game.
+- [2026-12-30] The map sits in a window: drag to move, resize at the corner, minimize, maximize, close. Worked in the game.
 - [2026-12-30] Initialized project scaffold and repository, from the map test in `quest-compass`. That test worked in the game; this renamed copy was run with a stand-in only.
