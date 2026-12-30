@@ -46,7 +46,10 @@ def fade(name, top, bottom):
 OUT.mkdir(exist_ok=True)
 # The sidebar's drawings, idle and chosen, in each style that shows icons.
 TINTS = {"mythril": ("#737f8d", "#ff7a5c"), "cartographer": ("#8b939c", "#ffc24d")}
-for name, drawing in re.findall(r'<button id="go(\w+)"[^>]*><svg viewBox="0 0 24 24"[^>]*>(.*?)</svg>', PAGE.read_text(encoding="utf8")):
+# The log has no button in quest-compass: its drawing is the add-on's own, a list.
+LOG = '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'
+drawings = re.findall(r'<button id="go(\w+)"[^>]*><svg viewBox="0 0 24 24"[^>]*>(.*?)</svg>', PAGE.read_text(encoding="utf8"))
+for name, drawing in drawings + [("log", LOG)]:
     if name == "profile":       # the game shows your character itself
         continue
     for style, tints in TINTS.items():

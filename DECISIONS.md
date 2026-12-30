@@ -32,3 +32,6 @@
 - [2026-12-30] Cliffs that quest-compass's lines climb are mended in `tools/build_data.py` (a wall, the climbing lines left out, the way round added, no measured distances for the zone) — quest-compass is no longer kept up, and its meshes are not here to rebuild from.
 - [2026-12-30] Sauromugue Champaign's barrier and cliffs are walls in `tools/build_data.py`, with no way round: the maw side is only reached from the Citadel. Replaces the way round by H-9, which crossed the barrier.
 - [2026-12-30] The marks behind quest names are √ and ♦, not Quest Compass's ✓ and ◆ — the game's Arial has neither.
+- [2026-12-30] Quests under way and Records of Eminence share one Log button with two lists — one more button still fits Crystal's tabs at the narrowest width.
+- [2026-12-30] Record names, goals and rewards are read from Windower's resources in the game, not built into `db/` — they are there and stay current with Windower.
+- [2026-12-30] Suggested records are the ones from Basics never done and repeatable general combat ones — neither quest-compass nor the game says which records are easy or unlocked.

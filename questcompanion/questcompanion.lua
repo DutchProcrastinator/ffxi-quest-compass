@@ -2,7 +2,7 @@
 -- Read-only towards the game: it sends nothing, and writes only in its own data folder.
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.20'
+_addon.version = '0.21'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -20,13 +20,14 @@ local character = require('lib/character')
 local cutscenes = require('lib/cutscenes')
 local links = require('lib/links')
 local side = require('lib/side')
+local records = require('lib/records')
 
 local TITLE, CONTROL = 30, 22            -- height of the title bar, width of its buttons
 local SIDE, TABS, FOOT = 46, 30, 44      -- the sidebar (Mythril), the tabs below (Crystal), the icons below (Cartographer)
 local GRIP = 14
 local SMALLEST_WIDTH, SMALLEST_HEIGHT, MINIMIZED_WIDTH = 340, 420, 256
 local BUTTONS = {{'close', 'X'}, {'max', 'O'}, {'min', '_'}}       -- from the right
-local ICONS = {'find', 'tour', 'ports', 'upgrades', 'guides', 'settings'}
+local ICONS = {'find', 'log', 'tour', 'ports', 'upgrades', 'guides', 'settings'}
 
 local folder = windower.addon_path .. 'data/'
 local icons = windower.addon_path .. 'icons/'
@@ -75,7 +76,8 @@ local function load_memory()
     memory.ticks, memory.marks, memory.logs, memory.events = memory.ticks or {}, memory.marks or {}, memory.logs or {}, memory.events or {}
     memory.currencies = nil
     for log, flags in pairs(logs) do memory.logs[log] = flags end
-    if character.keep(memory) or next(logs) then
+    local told = records.keep(memory)
+    if character.keep(memory) or told or next(logs) then
         if id then store.save(folder .. 'memory-' .. id .. '.lua', memory) end
     end
     app.memory, stale = memory, true
@@ -351,7 +353,7 @@ local function place_me()
     ui.show(live.me, x >= 0 and x <= 512 and y >= 0 and y <= 512)
 end
 
-local LABELS = {find = 'Search', tour = 'Route', ports = 'Teleports', upgrades = 'Upgrades', guides = 'Guides', settings = 'Settings'}
+local LABELS = {find = 'Search', log = 'Log', tour = 'Route', ports = 'Teleports', upgrades = 'Upgrades', guides = 'Guides', settings = 'Settings'}
 
 -- The buttons to the pages: {page, the icon's name or a label, whether it is shown}.
 local function pages_shown()
@@ -845,9 +847,11 @@ end
 windower.register_event('load', function()
     if not windower.dir_exists(folder) then windower.create_dir(folder) end
     -- The quest log comes last: reading it loads what is kept, which then takes these along.
-    for _, id in ipairs(character.incoming) do
-        local data = windower.packets and windower.packets.last_incoming(id)
-        if data then character.read(id, data) end
+    for _, from in ipairs({character, records}) do
+        for _, id in ipairs(from.incoming) do
+            local data = windower.packets and windower.packets.last_incoming(id)
+            if data then from.read(id, data) end
+        end
     end
     local data = windower.packets and windower.packets.last_incoming(QUEST_LOG)
     if data then read_quest_log(data) end
@@ -869,6 +873,7 @@ windower.register_event('addon command', function(command, ...)
     if column and tonumber(row) >= 1 and tonumber(row) <= 15 then view.square, view.page = {column:byte() - 97, tonumber(row) - 1}, 'quest'
     elseif command == 'next' then view.floor, view.page = (view.floor or 1) + 1, 'quest'
     elseif command == 'times' then view.page = 'times'
+    elseif command == 'quests' or command == 'records' then view.log, view.page, view.scroll.log = command, 'log', 0
     elseif command == 'find' then view.find, view.page, view.scroll.find = table.concat({...}, ' '), 'find', 0
     elseif command == 'go' then
         local words = table.concat({...}, ' ')
@@ -954,6 +959,10 @@ windower.register_event('incoming chunk', function(id, data)
     elseif character.read(id, data) and memory_of and character.keep(memory) then
         next_plan, dirty = 0, shown
         keep()
+    elseif records.read(id, data) and memory_of and records.keep(memory) then
+        -- Your counts go up as you fight: only the page that shows them is drawn again.
+        if app.view.page == 'log' then dirty = shown end
+        keep()
     end
 end)
 
@@ -984,6 +993,7 @@ windower.register_event('logout', function()
     job, touring, app.plan = nil, nil, nil
     tour.forget()
     character.forget()
+    records.forget()
     app.view = {page = 'quest', scroll = {}, open = {}}
 end)
 windower.register_event('unload', function()

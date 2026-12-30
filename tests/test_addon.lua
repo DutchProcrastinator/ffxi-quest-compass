@@ -729,10 +729,10 @@ do
 
         local item = ui.text(0, 0, ui.linked('See Prophecy.', {{5, 12, state = 'done'}}), 'ink', 10, false, false, {})
         local c, ok = ui.colors.me, ui.colors.ok
-        assert(texts[item.name].text == ('See \\cs(%d,%d,%d)Prophecy \\cr\\cs(%d,%d,%d)\226\136\154\\cr.'):format(
-                   c[1], c[2], c[3], ok[1], ok[2], ok[3]), texts[item.name].text)
+        assert(texts[item.name].set_text[1] == ('See \\cs(%d,%d,%d)Prophecy \\cr\\cs(%d,%d,%d)\226\136\154\\cr.'):format(
+                   c[1], c[2], c[3], ok[1], ok[2], ok[3]), texts[item.name].set_text[1])
         item = ui.text(0, 0, ui.linked('See Prophecy.', {{5, 12, state = 'now'}}), 'ink', 10, false, false, {})
-        assert(texts[item.name].text:find('Prophecy \226\153\166\\cr.', 1, true))
+        assert(texts[item.name].set_text[1]:find('Prophecy \226\153\166\\cr.', 1, true))
     end
 
     -- A name is not wrapped apart, and its calls stay with its line.
@@ -810,6 +810,83 @@ do
         assert(lines:reaches({264, -388}, maw) and lines:length({264, -388}, maw) < 300)
         for _, west in ipairs({{-104, -426}, {310, -165}}) do assert(not lines:reaches(west, maw)) end
     end
+end
+
+-- The log: quests under way, and Records of Eminence from the game's two packets.
+do
+    local resources = require('resources')
+    local function record(name, count, sparks, repeatable)
+        return {en = name, count = count, sparks = sparks, exp = 500, accolades = 0, repeatable = repeatable, endesc = 'What to do for ' .. name}
+    end
+    resources.roe_objectives = {[1] = record('First Step', 1, 100), [2] = record('One Enemy', 1, 100), [3] = record('Old Step', 1, 100),
+                                [12] = record('Many Enemies', 200, 1000, true), [16] = record('Big Hits', 200, 1000, true),
+                                [1100] = record('Hourly', 10, 0, true)}
+    resources.roe_categories = {[48] = {objectives = {1, 2, 3}}, [50] = {objectives = {12, 16}}}
+    events.logout()
+    events.login()
+    events.prerender()
+    command('records')
+    need('has not sent your records yet')
+    assert(not text('Easy ones'))
+    local function le(value, bytes)
+        local out = {}
+        for index = 1, bytes do out[index] = string.char(value % 256) value = math.floor(value / 256) end
+        return table.concat(out)
+    end
+    local function active(slots)
+        local out = {'\0\0\0\0'}
+        for index = 0, 63 do out[#out + 1] = le(slots[index] and slots[index][1] + slots[index][2] * 4096 or 0, 4) end
+        return table.concat(out)
+    end
+    local function done(quarter, first) return '\0\0\0\0' .. string.char(first) .. ('\0'):rep(127) .. le(quarter, 4) end
+    events['incoming chunk'](0x112, done(0, 8))       -- record 3 is done
+    events['incoming chunk'](0x112, done(1, 0))
+    events['incoming chunk'](0x111, active({[0] = {2, 1}, [5] = {12, 57}, [63] = {1100, 3}}))
+    events.prerender()
+    need('Complete, not claimed (1)') need('One Enemy') need('1/1')
+    need('Active (2)') need('57/200') need('limited time, 3/10')
+    read_more('Easy ones not done yet (1)')
+    read_more('First Step')
+    assert(not text('Old Step'))
+    read_more('Big Hits')
+    assert(not text('Fill up while you fight (2)'))       -- the one you have set is left out
+    press('+ Big Hits')
+    read_more('Reward: 1,000 sparks, 500 experience. Can be done again.')
+    command('records')      -- from the top
+    events['incoming chunk'](0x111, active({[5] = {12, 58}}))
+    events.prerender()
+    need('58/200')
+    local kept = require('lib/store').load(root .. '/addon/data/memory-7.lua').records
+    assert(kept.active and kept.done[0] and kept.done[1])
+
+    -- Under way: what the log says is on, and not completed.
+    local story = require('lib/story')
+    local running
+    for _, quest in ipairs(story.list()) do
+        if not quest.mission and quest.exp == 'original' and quest.log and quest.log < 256 then running = quest break end
+    end
+    local flags = {}
+    for at = 0, 31 do flags[at + 1] = string.char(at == math.floor(running.bit / 8) and 2 ^ (running.bit % 8) or 0) end
+    events['incoming chunk'](0x056, '\0\0\0\0' .. table.concat(flags) .. le(running.log, 2) .. '\0\0')
+    command('quests')
+    events.prerender()
+    read_more(running.name)
+    press(running.name)
+    frames()
+    read_more('Show: your choice')
+    -- With one button more, the tabs below still fit in the narrowest window.
+    command('size', '340', '420')
+    local at = assert(image('settings-mythril.png'), 'settings').set_position
+    click(at[1] + 5, at[2] + 5)
+    press('Crystal')
+    local ui = require('lib/ui')
+    local x, _, w = window()
+    for _, label in ipairs({'Search', 'Log', 'Route', 'Teleports', 'Upgrades', 'Guides', 'Settings'}) do
+        local tab = assert(labelled(label), label)
+        assert(tab.set_location[1] + ui.width(label, 9) <= x + w - 14, label .. ' is cut off')
+    end
+    press('Mythril')
+    command('off')
 end
 
 os.execute('rm -r "' .. root .. '"')

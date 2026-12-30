@@ -31,6 +31,7 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 | Character, inventories, equipment, currencies | left out: the game shows them |
 | Time, day, moon and resets | yes, by command |
 | Guides | yes, opened in your browser |
+| Quests and missions under way, Records of Eminence | the add-on's own, see Log |
 | Settings | style, step text |
 | Routes, fastest way, teleporters to claim, ring cooldowns, Superwarp commands | yes, see Routes |
 | Fastest missing teleports route | yes, see Teleports route |
@@ -51,6 +52,7 @@ To load it every time, add `lua load questcompanion` to Windower's `scripts/init
 |---|---|
 | `//qcm` | shows the window |
 | `//qcm times` | the coming days, moons and resets |
+| `//qcm quests`, `//qcm records` | the log: what is under way, or your records |
 | `//qcm find fire in the hole` | searches quests and missions |
 | `//qcm go batallia downs` | shows the way to a zone; `//qcm go` follows the quest again |
 | `//qcm h-7` | marks square H-7 on the map |
@@ -64,6 +66,13 @@ With the mouse: click the sidebar, tabs or icons, rows and buttons, scroll lists
 From any other page, the sidebar's (or tab's) button with the expansion's name takes you back to the quest.
 
 Ticks, marks, settings and the window's place are kept per character in the add-on's `data` folder.
+
+## Log
+The Log button has two lists. Quests shows every quest and mission under way, by expansion; a click opens it.
+
+Records shows your Records of Eminence: those complete but not claimed (when a reward could not be given, claim it in the game's menu), those active with their counts, and two kinds of suggestion: records from Basics you never did, and repeatable combat records you have not set, which fill up while you fight. A click on a record says what to do and what it gives. The add-on does not know which records the game has unlocked for you.
+
+The names come from Windower's own resources, your progress from what the game sends when you change zones.
 
 ## Links
 Names of zones, monsters, people, items, quests and missions in the texts are coloured: click one. As in Quest Compass, you get what it offers: open that quest, a route there, View map, or its BG Wiki page. A name with only a wiki page opens your browser right away, and a monster whose spawns are known shows them on a map. A quest or mission named in a text has a √ behind it when you finished it, and a ♦ while you are on it.

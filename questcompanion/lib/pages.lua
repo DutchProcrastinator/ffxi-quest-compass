@@ -8,6 +8,7 @@ local travel = require('lib/travel')
 local tour = require('lib/tour')
 local cutscenes = require('lib/cutscenes')
 local links = require('lib/links')
+local records = require('lib/records')
 
 local pages = {}
 
@@ -504,6 +505,129 @@ function pages.tour(app)
     box(data.skipped, 'Skipped', 'Not in the route until you put them back.', 'Put back',
         function(id) return function() choice.skip[id] = nil app.changed() end end)
     return rows, 'Teleports route'
+end
+
+-- The quests and missions under way, as the game's logs say, by expansion.
+local function log_quests(app, rows)
+    local progress = app.progress
+    if not next(progress.quests) then
+        add(rows, note('The game has not sent your quest logs yet: change zones once.'))
+        return
+    end
+    story.list()
+    local found = 0
+    for _, expansion in ipairs(story.ports().expansions) do
+        local first = true
+        -- Missions first. A quest stays in the game's log after it is completed: those are left out.
+        for _, missions in ipairs({true, false}) do
+            for _, quest in ipairs(story.list()) do
+                if quest.exp == expansion.id and (quest.mission ~= nil) == missions and story.active(quest, progress)
+                        and not story.completed(quest, progress) then
+                    if first then add(rows, gap(), head(expansion.name)) first = false end
+                    found = found + 1
+                    add(rows, {text = quest.name, right = quest.mission and 'mission' or nil, back = 'panel', tight = true,
+                               call = function() app.open(quest.id) end})
+                end
+            end
+        end
+    end
+    if found == 0 then add(rows, note('Nothing under way.')) end
+end
+
+local BASICS, COMBAT = 48, 50     -- categories of records, as Windower's roe_categories numbers them
+
+-- A table of Windower's resources, nil where this Windower has none.
+local function resource(app, name)
+    local ok, found = pcall(function() return app.res[name] end)
+    return ok and found or nil
+end
+
+local function reward(record)
+    local parts = {}
+    for _, kind in ipairs({{'sparks', 'sparks'}, {'exp', 'experience'}, {'accolades', 'accolades'}}) do
+        local amount = record[kind[1]] or 0
+        if amount > 0 then parts[#parts + 1] = number(amount) .. ' ' .. kind[2] end
+    end
+    if #parts == 0 then return nil end
+    return 'Reward: ' .. table.concat(parts, ', ') .. (record.repeatable and '. Can be done again.' or '.')
+end
+
+-- A record as a part that folds open to say what to do and what it gives.
+local function record_row(app, rows, record, id, right)
+    fold(app, 'record ' .. id, record and record.en or 'Record ' .. id, right, rows, function()
+        if not record then return end
+        for line in (record.endesc or ''):gmatch('[^\n]+') do add(rows, {text = line, indent = 10, tight = true}) end
+        local gives = reward(record)
+        if gives then add(rows, note(gives)) end
+    end)
+end
+
+local function log_records(app, rows)
+    local memory = app.memory
+    local active = records.active(memory)
+    local all, categories = resource(app, 'roe_objectives'), resource(app, 'roe_categories')
+    if not all then add(rows, note('Windower has no list of records: update Windower.')) end
+    all = all or {}
+    if not active then add(rows, note('The game has not sent your records yet: change zones once.')) end
+
+    local claim, set, on = {}, {}, {}
+    for _, slot in ipairs(active or {}) do
+        on[slot.id] = true
+        local goal = all[slot.id] and all[slot.id].count
+        local list = goal and slot.count >= goal and claim or set
+        list[#list + 1] = slot
+    end
+    local function listed(title, list, about)
+        if not list[1] then return end
+        add(rows, gap(), head(('%s (%d)'):format(title, #list)))
+        if about then add(rows, note(about)) end
+        for _, slot in ipairs(list) do
+            local record = all[slot.id]
+            local goal = record and record.count
+            local count = goal and number(math.min(slot.count, goal)) .. '/' .. number(goal) or number(slot.count)
+            record_row(app, rows, record, slot.id, (slot.timed and 'limited time, ' or '') .. count)
+        end
+    end
+    listed('Complete, not claimed', claim, "Claim these in the game's Records of Eminence menu.")
+    listed('Active', set)
+    if active and not set[1] and not claim[1] then add(rows, note('No record is active.')) end
+
+    -- Recommendations: the first steps you never took, and combat records that fill up while you play.
+    local function offered(title, about, category, wanted)
+        local found = {}
+        local ids = categories and categories[category] and categories[category].objectives or {}
+        for _, id in ipairs(ids) do
+            if all[id] and not on[id] and records.done(memory, id) ~= nil and wanted(all[id], id) then found[#found + 1] = id end
+        end
+        if not found[1] then return end
+        add(rows, gap(), head(('%s (%d)'):format(title, #found)), note(about))
+        for _, id in ipairs(found) do
+            local sparks = all[id].sparks or 0
+            record_row(app, rows, all[id], id, sparks > 0 and number(sparks) .. ' sparks' or nil)
+        end
+    end
+    offered('Easy ones not done yet', 'From Basics, the game\'s first records: most are quick.', BASICS,
+            function(_, id) return not records.done(memory, id) end)
+    offered('Fill up while you fight', 'Repeatable combat records you have not set. Set them in the game.', COMBAT,
+            function(record) return record.repeatable end)
+end
+
+local LOGS = {{'quests', 'Quests'}, {'records', 'Records'}}
+
+-- What you have under way: quests and missions, or Records of Eminence.
+function pages.log(app)
+    local view = app.view
+    local shown = view.log or 'quests'
+    local buttons = {}
+    for _, choice in ipairs(LOGS) do
+        buttons[#buttons + 1] = {choice[2], function()
+            view.log, view.scroll.log = choice[1], 0
+            app.redraw()
+        end, shown == choice[1]}
+    end
+    local rows = {{buttons = buttons}}
+    if shown == 'records' then log_records(app, rows) else log_quests(app, rows) end
+    return rows, 'Log'
 end
 
 function pages.upgrades()
