@@ -3,6 +3,7 @@
 local ui = require('lib/ui')
 local story = require('lib/story')
 local clock = require('lib/clock')
+local travel = require('lib/travel')
 
 local pages = {}
 
@@ -28,10 +29,6 @@ local function zone_name(app, id)
     return entry(app, 'zones', id) or 'zone ' .. id
 end
 pages.zone_name = zone_name
-
-local function named(app, text)
-    return (text:gsub('{(%d+)}', function(id) return zone_name(app, tonumber(id)) end))
-end
 
 -- A part that folds open and shut.
 local function fold(app, key, text, right, rows, content, open_by_default)
@@ -82,6 +79,94 @@ local function nation_buttons(app, quest)
     return {text = 'Nation', buttons = buttons}
 end
 
+-- Zones with a way into them whose name holds the words: {id, name}, an exact name and then the shortest first.
+function pages.zones_like(app, words)
+    words = words:lower()
+    local found = {}
+    for _, id in ipairs(travel.zones()) do
+        local name = entry(app, 'zones', id)
+        if name and name:lower():find(words, 1, true) then found[#found + 1] = {id = id, name = name} end
+    end
+    table.sort(found, function(a, b)
+        local x, y = a.name:lower() == words, b.name:lower() == words
+        if x ~= y then return x end
+        if #a.name ~= #b.name then return #a.name < #b.name end
+        return a.name < b.name
+    end)
+    return found
+end
+
+local function have_buttons(app, id, have, game)
+    local marks = app.memory.marks
+    local function mark(value)
+        return function()
+            -- Pressing your own answer again takes it back.
+            if have == value and not game then marks[id] = nil else marks[id] = value end
+            app.changed()
+        end
+    end
+    return {{'Have', mark(true), have == true}, {"Don't have", mark(false), have == false}}
+end
+
+-- The way there and what to claim here (drawTravel and drawClaims in ui/app.js).
+local function travel_rows(app, rows)
+    local view, plan = app.view, app.current_plan()
+    if view.destination then
+        add(rows, {text = 'Your own route' .. (plan and plan.label and ': ' .. plan.label or ''), color = 'me', back = 'panel',
+                   buttons = {{'Back to the quest', function() app.go_to(nil) end}}})
+    end
+    if not plan then
+        local step = story.details(app.quest).steps[(view.peek or story.step(app.quest, app.memory, app.progress)) + 1]
+        if view.destination or step and step.zone and step.zone ~= app.zone then add(rows, note('Finding the way...')) end
+        return
+    end
+    if plan.note then add(rows, {text = plan.note, color = 'me', back = 'panel'}) end
+    local t = plan.travel
+    if t then
+        add(rows, head((view.routes and 'Ways to ' or 'Way to ') .. t.to))
+        if not t.options[1] then add(rows, note(t.locked or 'No route known from here yet.')) end
+        for index, way in ipairs(t.options) do
+            local chosen = index == t.chosen
+            if chosen then
+                for _, leg in ipairs(way.legs) do
+                    add(rows, {text = leg.from .. ': ' .. leg.text, back = 'panel', tight = true})
+                    if leg.command then add(rows, {text = leg.command, color = 'me', indent = 10, back = 'panel', tight = true}) end
+                end
+                if not way.legs[1] then add(rows, {text = way.name, back = 'panel', tight = true}) end
+                add(rows, note(way.note .. '. ' .. way.cost .. '.'))
+            elseif view.routes then
+                add(rows, {text = way.name, back = 'raise', tight = true, call = function() app.choose_way(way.id) end},
+                    {text = way.note .. '. ' .. way.cost .. '.', color = 'mute', size = 9, call = function() app.choose_way(way.id) end})
+            end
+            if way.ask and (chosen or view.routes) then
+                add(rows, {text = 'Do you have ' .. way.ask.name .. '?', color = 'claim', buttons = have_buttons(app, way.ask.id, nil, false)},
+                    note(way.ask.check[2]))
+            end
+        end
+        if t.wait then add(rows, {text = t.wait, color = 'claim'}) end
+        if t.warp then add(rows, {text = t.warp, color = 'claim', buttons = {{'Set it', function() app.go('warp') end}}}) end
+        local buttons = {}
+        if #t.options > 1 then
+            buttons[1] = {view.routes and 'Fewer routes' or ('More routes (%d)'):format(#t.options - 1),
+                          function() view.routes = not view.routes app.redraw() end}
+        end
+        buttons[#buttons + 1] = {'My teleporters', function() app.go('ports') end}
+        add(rows, {buttons = buttons})
+    end
+    if plan.claims[1] then
+        add(rows, head(plan.claims[2] and 'Claim these teleporters while you are here' or 'Claim this teleporter while you are here'))
+        for _, claim in ipairs(plan.claims) do
+            local buttons = {}
+            if claim.point then
+                local going = view.destination and view.destination.spot == claim.point
+                buttons[1] = {'Route', function() app.go_to(not going and {zone = app.zone, spot = claim.point} or nil) end, going}
+            end
+            if claim.mark then buttons[#buttons + 1] = {'I have it', function() app.memory.marks[claim.id] = true app.changed() end} end
+            add(rows, {text = claim.name, color = 'claim', buttons = buttons, tight = true}, note(claim.how))
+        end
+    end
+end
+
 -- The quest under the map: the step, the picker, the steps and their ticks (#todo and #quest).
 function pages.quest(app)
     local rows, memory, view, progress = {}, app.memory, app.view, app.progress
@@ -106,13 +191,12 @@ function pages.quest(app)
         add(rows, {text = ('Reading step %d of %d. Your progress stays as it is.'):format(peek + 1, #details.steps), color = 'me',
                    back = 'panel', buttons = buttons})
     end
-    if step then
+    travel_rows(app, rows)
+    if view.destination then        -- a route of your own takes the step's place
+    elseif step then
         if current == 0 and (quest.mission or not story.active(quest, progress)) then
             local needs = story.needs(quest, memory, progress)
             if #needs > 0 then add(rows, {text = 'First: ' .. table.concat(needs, ', ') .. '.', color = 'claim', back = 'panel'}) end
-        end
-        if step.zone and step.zone ~= app.zone then
-            add(rows, {text = 'Go to ' .. zone_name(app, step.zone) .. '. Routes are not in the add-on yet.', color = 'me'})
         end
         if step.wait then add(rows, {text = 'Needs a new ' .. (step.wait == 'game' and 'game day' or 'real day') .. '.', color = 'claim', back = 'panel'}) end
         local text = story.words_of(step, progress).text
@@ -194,8 +278,12 @@ end
 
 function pages.find(app)
     local words = (app.view.find or ''):lower()
-    local rows = {note('Type //qcm find <part of a name>. It searches quests and missions; zones, monsters and NPCs are not in yet.')}
+    local rows = {note('Type //qcm find <part of a name>. It searches quests, missions and zones; monsters and NPCs are not in yet.')}
     if words == '' then return rows, 'Search' end
+    for index, zone in ipairs(pages.zones_like(app, words)) do
+        if index > 10 then break end
+        add(rows, {text = zone.name, buttons = {{'Route', function() app.go_to({zone = zone.id}) end}}})
+    end
     for _, quest in ipairs(story.list()) do
         if (quest.label .. ' ' .. quest.name):lower():find(words, 1, true) then
             add(rows, {text = quest.name .. ' (' .. quest.label .. ')', call = function() app.open(quest.id) end})
@@ -211,6 +299,7 @@ function pages.expansions(app)
     local on, progress = app.quest.exp, app.progress
     local function choose(id)
         memory.expansion, memory.quest, memory.running, app.view.peek = id, nil, nil, nil
+        app.view.destination = nil
         app.changed()
         app.go('quest')
     end
@@ -233,41 +322,32 @@ function pages.expansions(app)
 end
 
 function pages.ports(app)
-    local memory, data, rows = app.memory, story.ports(), {}
-    local marks = memory.marks
-    add(rows, note('Your own marks. The add-on does not read your teleporters from the game yet.'))
+    local memory, rows = app.memory, {}
+    local data = travel.listing(app.progress, memory.marks)
+    add(rows, note(app.progress.teleports and 'Most are read from the game, some only after you open the teleporter\'s menu once. Your own marks count first.'
+        or 'The game has not sent your teleporters yet. Change zones once, or mark them yourself.'))
     add(rows, {text = 'Fastest missing teleports route', buttons = {{'Open', function() app.go('tour') end}}})
     local warp = 'Not set'
     for _, home in ipairs(data.homes) do
-        if home.id == memory.warp then warp = named(app, home.name) end
+        if home.id == memory.warp then warp = home.name end
     end
     add(rows, {text = 'Warp takes me to: ' .. warp, buttons = {{'Change', function() app.go('warp') end}}})
     for _, group in ipairs(data.groups) do
         local have, open = 0, 0
         for _, row in ipairs(group.rows) do
-            if marks[row.id] then have = have + 1 elseif marks[row.id] == nil then open = open + 1 end
+            if row.have then have = have + 1 elseif row.have == nil then open = open + 1 end
         end
-        fold(app, 'ports ' .. group.kind, group.name, ('%d of %d%s'):format(have, #group.rows, open > 0 and ', ' .. open .. ' not marked' or ''), rows, function()
+        fold(app, 'ports ' .. group.kind, group.name, ('%d of %d%s'):format(have, #group.rows, open > 0 and ', ' .. open .. ' unknown' or ''), rows, function()
             add(rows, note(group.about))
             local function all(value)
                 return function()
-                    for _, row in ipairs(group.rows) do marks[row.id] = value end
+                    for _, row in ipairs(group.rows) do memory.marks[row.id] = value end
                     app.changed()
                 end
             end
             if #group.rows > 1 then add(rows, {buttons = {{'Have all', all(true)}, {'Have none', all(false)}, {'Clear marks', all(nil)}}}) end
-            local sorted = {}
-            for _, row in ipairs(group.rows) do sorted[#sorted + 1] = {named(app, row.name), row.id} end
-            table.sort(sorted, function(a, b) return a[1] < b[1] end)
-            for _, row in ipairs(sorted) do
-                local name, id = row[1], row[2]
-                local function mark(value)
-                    return function()
-                        if marks[id] == value then marks[id] = nil else marks[id] = value end
-                        app.changed()
-                    end
-                end
-                add(rows, {text = name, indent = 10, buttons = {{'Have', mark(true), marks[id] == true}, {"Don't have", mark(false), marks[id] == false}}})
+            for _, row in ipairs(group.rows) do
+                add(rows, {text = row.name, indent = 10, buttons = have_buttons(app, row.id, row.have, row.game)})
             end
         end)
     end
@@ -283,17 +363,16 @@ function pages.warp(app)
         end
     end
     local rows = {{text = 'Not set', call = choose(nil)}}
-    local homes = {}
-    for _, home in ipairs(story.ports().homes) do homes[#homes + 1] = {named(app, home.name), home.id} end
-    table.sort(homes, function(a, b) return a[1] < b[1] end)
-    for _, home in ipairs(homes) do add(rows, {text = home[1], color = app.memory.warp == home[2] and 'go' or 'ink', call = choose(home[2])}) end
+    for _, home in ipairs(travel.listing(app.progress, app.memory.marks).homes) do
+        add(rows, {text = home.name, color = app.memory.warp == home.id and 'go' or 'ink', call = choose(home.id)})
+    end
     return rows, 'Warp takes me to'
 end
 
 function pages.tour()
     return {
         {text = 'The quickest order to claim the teleporters you do not have yet.', color = 'mute'},
-        {text = 'Not ported yet: it needs the travel times of Quest Compass (questcompass/travel.py).', color = 'claim'},
+        {text = 'Not ported yet (questcompass/collect.py).', color = 'claim'},
     }, 'Missing teleports route'
 end
 

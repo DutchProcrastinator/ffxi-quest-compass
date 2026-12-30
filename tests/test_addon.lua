@@ -16,9 +16,9 @@ local function put(path, data)
     file:close()
 end
 
--- Zones 87 and 88 with one map each, scales 0.8 and 0.2, no offset. Zone 87's image is file 5312.
-local function entry(zone, index) return le16(zone) .. '\0\1\1\1' .. le16(0) .. le16(index) .. le16(0) .. le16(0) end
-local anchor = '\87\0\0\1\1\4' .. ('\0'):rep(2) .. le16(0) .. le16(0) .. le16(0)
+-- Zones 87 and 88 with one map each, scales 0.8 and 0.2, the middle of the zone in the middle of the map. Zone 87's image is file 5312.
+local function entry(zone, index) return le16(zone) .. '\0\1\1\1' .. le16(0) .. le16(index) .. le16(65280) .. le16(65280) end
+local anchor = '\87\0\0\1\1\4' .. ('\0'):rep(2) .. le16(0) .. le16(65280) .. le16(65280)
 put('FFXiMain.dll', ('\0'):rep(32) .. anchor .. entry(88, 1) .. ('\0'):rep(32))
 put('VTABLE.DAT', ('\0'):rep(5312) .. '\1')
 put('FTABLE.DAT', ('\0'):rep(5312 * 2) .. le16(3))
@@ -51,6 +51,7 @@ windower = {
         get_player = function() return logged_in end,
         get_bag_info = function() return {count = 1, max = 80} end,
         get_key_items = function() return key_items end,
+        get_spells = function() return {} end,
         get_items = function(which, index)
             if index then return bag[index] end
             if which then return bag end
@@ -72,6 +73,9 @@ dofile(addon .. 'questcompanion.lua')
 
 local function command(...) events['addon command'](...) end
 local function mouse(kind, x, y, delta) return events.mouse(kind, x, y, delta or 0, false) end
+local function frames(count)     -- a route is planned over a number of frames
+    for _ = 1, count or 2000 do events.prerender() end
+end
 local function click(x, y)
     assert(mouse(1, x, y) == true)
     assert(mouse(2, x, y) == true)
@@ -119,7 +123,7 @@ local data = file:read('*a')
 file:close()
 assert(data:sub(1, 2) == 'BM' and #data == 1078 + 16 and data:sub(55, 58) == '\10\20\30\0' and data:sub(-16) == pixels)
 local arrow, scale = assert(image('me4.png'), 'arrow facing east'), shown_map.set_size[1] / 512
-assert(math.abs(arrow.set_position[1] + 10 - shown_map.set_position[1] - 80 * scale) < 0.01)
+assert(math.abs(arrow.set_position[1] + 10 - shown_map.set_position[1] - 336 * scale) < 0.01)
 command('h-7')
 local square
 for _, object in pairs(prims) do
@@ -141,6 +145,7 @@ end
 local story = quest_title()
 command('find', 'crystalline', 'prophecy')
 press('A Crystalline Prophecy (Crystalline Prophecy 1)')
+frames()
 need('Go to ')
 wheel(20)
 press('Tick this step')
@@ -162,9 +167,10 @@ end
 local pages = require('lib/pages')
 local nothing = {quests = {}, events = {}, key_items = {}, items = {}}
 local app = {memory = {ticks = {}, marks = {}, logs = {}, events = {}}, view = {open = {}, scroll = {}}, res = require('resources'),
-             zone = 87, progress = nothing, quest = story.list()[1]}
+             zone = 87, progress = nothing, quest = story.list()[1],
+             current_plan = function() end}
 for name, page in pairs(pages) do
-    if name ~= 'zone_name' then assert(#page(app) > 0, name) end
+    if name ~= 'zone_name' and name ~= 'zones_like' then assert(#page(app) > 0, name) end
 end
 
 -- Expansions: a completed one's line is green, name and count.
@@ -211,6 +217,76 @@ click(exact[1] + 2, exact[2] + 5)
 local marked = 0
 for _, value in pairs(select(2, quest_title()).marks) do marked = marked + (value and 1 or 0) end
 assert(marked == 1)
+
+-- Routes: the way to the step's zone, with dots on the map, and a destination of your own.
+local function dots()
+    local out = {}
+    for _, object in pairs(prims) do
+        if object.set_color[2] == 20 and object.set_color[3] == 90 and visible(object) then out[#out + 1] = object end
+    end
+    return out
+end
+local function read_on(wanted)      -- scroll the quest page until a text shows
+    for _ = 1, 40 do
+        if text(wanted) then return text(wanted) end
+        wheel(1)
+    end
+    error('no text: ' .. wanted)
+end
+command('go', 'nowhere at all')
+assert(said:find('no zone', 1, true), said)
+local travel = require('lib/travel')
+travel.zone_name = function(id) return id == 230 and "Southern San d'Oria" or id == 87 and 'Test Zone' or 'zone ' .. id end
+local resources = require('resources')
+resources.zones[230] = {en = "Southern San d'Oria"}
+command('go', 'southern', 'san')
+frames()
+need('Your own route')
+need("Go to Southern San d'Oria")
+read_on('Way to ')
+read_on('About ')
+assert(#dots() > 0, 'no way on the map')
+for _, dot in ipairs(dots()) do
+    local of = image('87-1.bmp')
+    assert(dot.set_position[1] >= of.set_position[1] - 3 and dot.set_position[1] <= of.set_position[1] + of.set_size[1], 'a dot off the map')
+end
+press('Back to the quest')
+frames()
+assert(not text('Your own route'))
+command('go', 'southern', 'san')
+frames()
+command('go')
+assert(not text('Your own route'))
+
+-- What the game sends about your teleporters shows on their page and shortens the way.
+local function options_to(progress, marks)
+    return travel.options({234, 0, 0}, {230, nil, nil}, progress, marks or {})[1]
+end
+local none = {quests = {}, events = {}, key_items = {}, items = {}, jobs = {}, spells = {}, warps = {}, teleports = ('00'):rep(64)}
+local all = {quests = {}, events = {}, key_items = {}, items = {}, jobs = {}, spells = {}, warps = {}, teleports = ('ff'):rep(64)}
+assert(options_to(all).seconds < options_to(none).seconds)
+events['incoming chunk'](0x063, '\0\0\0\0\6\0\0\0' .. ('\255'):rep(64))
+frames(3)
+assert(require('lib/store').load(root .. '/addon/data/memory-7.lua').teleports == ('ff'):rep(64))
+local listing = travel.listing({teleports = ('ff'):rep(64)}, {})
+assert(listing.groups[1].rows[1].have == true and listing.groups[1].rows[1].game)
+
+-- Teleporters you surely don't have are named where you are, and a route leads to one.
+local route = require('lib/route')
+local bare = {quests = {}, events = {}, key_items = {}, items = {}, jobs = {}, spells = {}, warps = {}, teleports = ('00'):rep(64)}
+local planned = route.plan({zone = 230, progress = bare, marks = {}})
+assert(planned.claims[1] and planned.claims[1].how)
+
+-- Planning gives up the frame only inside its own job, not in another coroutine such as an event of Windower's.
+do
+    local budget = require('lib/budget')
+    local other = coroutine.create(function()
+        budget.since = -1
+        budget.pause()
+        return 'through'
+    end)
+    assert(select(2, coroutine.resume(other)) == 'through')
+end
 
 -- The pages the game has of its own are gone.
 assert(not image('profile.png') and not pages.profile and not pages.currencies and not pages.equipment)

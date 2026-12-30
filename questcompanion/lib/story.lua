@@ -36,7 +36,7 @@ function story.details(quest) return chunked('db', 'steps', quest) end
 -- BG Wiki's words, nil when there are none: they are in a folder of their own, which may be left out.
 function story.words(quest) return chunked('bg-wiki', 'words', quest) end
 function story.places() return load('db/places.lua') or {} end
-function story.ports() return load('db/ports.lua') or {expansions = {}, groups = {}, homes = {}} end
+function story.ports() return load('db/ports.lua') or {expansions = {}} end
 
 -- A step's words as they are now: some change once a cutscene on the way has been seen.
 function story.words_of(step, progress)

@@ -1,0 +1,158 @@
+-- Which map of a zone belongs to a position, from the ground in the game's own zone files (questcompass/floors.py).
+-- Read-only. The ground is stored as pieces: a mesh, where it stands, and the number of the map the game shows there.
+local budget = require('lib/budget')
+local map = require('lib/map')
+
+local floors = {}
+local GROUND, CELL, FLAGS, STEP = 0x1C, 4, 164, 1.5
+local KEY = '\226\229\6\169\237\38\244\66\21\244\129\127'      -- start of the 256 bytes in FFXiMain.dll that unscramble it
+local kept, order = {}, {}      -- zone -> ground, of the last few zones
+local keys, flip
+
+local function u16(data, at)
+    local low, high = data:byte(at + 1, at + 2)
+    return low + high * 256
+end
+local function u32(data, at) return u16(data, at) + u16(data, at + 2) * 65536 end
+
+local function f32(data, at)
+    local b1, b2, b3, b4 = data:byte(at + 1, at + 4)
+    local sign, power = b4 >= 128 and -1 or 1, (b4 % 128) * 2 + math.floor(b3 / 128)
+    local rest = (b3 % 128) * 65536 + b2 * 256 + b1
+    if power == 0 then return sign * rest * 2 ^ -149 end
+    return sign * (rest + 8388608) * 2 ^ (power - 150)
+end
+
+local function unscramble(data)
+    if data:byte(4) < 0x1B then return data end
+    local finish = u32(data, 0) % 16777216
+    local key = keys:byte(255 - data:byte(8) + 1)
+    local parts, done, at, count = {}, 0, 8, 0
+    while at < finish do
+        local size = math.floor(key / 16) % 8 + 16
+        if key % 2 == 1 and at + size < finish then
+            parts[#parts + 1] = data:sub(done + 1, at)
+            parts[#parts + 1] = data:sub(at + 1, at + size):gsub('.', flip)
+            done = at + size
+        end
+        count = count + 1
+        key = key + count
+        at = at + size
+        if count % 100 == 0 then budget.pause() end
+    end
+    parts[#parts + 1] = data:sub(done + 1)
+    return table.concat(parts)
+end
+
+local function read(path)
+    local file = io.open(path, 'rb')
+    if not file then return nil end
+    local data = file:read('*a')
+    file:close()
+    return data
+end
+
+local function open(zone)
+    if keys == nil then
+        local dll = read(windower.ffxi_path .. 'FFXiMain.dll')
+        local at = dll and dll:find(KEY, 1, true)
+        keys = at and dll:sub(at, at + 255) or false
+        flip = {}
+        for byte = 0, 255 do flip[string.char(byte)] = string.char(255 - byte) end
+    end
+    if not keys then return false end
+    local relative = map.file(zone < 256 and zone + 100 or zone + 83635)
+    local data = relative and read(windower.ffxi_path .. relative)
+    if not data then return false end
+    budget.pause()
+    local at = 0
+    while at + 16 <= #data do
+        local word = u32(data, at + 4)
+        local size = math.floor(word / 128) % 524288 * 16
+        if size == 0 then break end
+        if word % 128 == GROUND then
+            local ground = unscramble(data:sub(at + 17, at + size))
+            local head = u32(ground, 8)
+            return {data = ground, grid = u32(ground, head + 16), cells = {},
+                    width = math.floor(ground:byte(13) * ground:byte(15) / CELL), height = math.floor(ground:byte(14) * ground:byte(16) / CELL)}
+        end
+        at = at + size
+    end
+    return false
+end
+
+-- The triangles in a square of the ground: {map number, {x, north, height down} three times}.
+local function triangles(ground, column, row)
+    if column < 0 or column >= ground.width or row < 0 or row >= ground.height then return {} end
+    local index = row * ground.width + column
+    if ground.cells[index] then return ground.cells[index] end
+    local data, found = ground.data, {}
+    local at = u32(data, ground.grid + 4 * index)
+    if at > 0 then
+        for piece = 0, u32(data, at) % 16384 - 1 do
+            local place, mesh = u32(data, at + 4 + 8 * piece), u32(data, at + 8 + 8 * piece)
+            local m = {}
+            for i = 0, 15 do m[i] = f32(data, place + 4 * i) end
+            local points, corners, count = u32(data, mesh), u32(data, mesh + 8), u32(data, mesh + 12) % 65536
+            local flags = u32(data, place + FLAGS)
+            local number = math.floor(flags / 8) % 8 + math.floor(flags / 67108864) % 4 * 8
+            for i = 0, count - 1 do
+                local triangle = {number}
+                for corner = 0, 2 do
+                    local vertex = points + 12 * (u16(data, corners + 8 * i + 2 * corner) % 16384)
+                    local x, y, z = f32(data, vertex), f32(data, vertex + 4), f32(data, vertex + 8)
+                    triangle[corner + 2] = {x * m[0] + y * m[4] + z * m[8] + m[12], x * m[2] + y * m[6] + z * m[10] + m[14],
+                                            x * m[1] + y * m[5] + z * m[9] + m[13]}
+                end
+                found[#found + 1] = triangle
+            end
+            budget.pause()
+        end
+    end
+    ground.cells[index] = found
+    return found
+end
+
+local function number_at(ground, x, north, height)
+    local column = math.floor(x / CELL) + math.floor(ground.width / 2)
+    local row = math.floor(north / CELL) + math.floor(ground.height / 2)
+    local below_best, found
+    for _, t in ipairs(triangles(ground, column, row)) do
+        local a, b, c = t[2], t[3], t[4]
+        local area = (b[2] - c[2]) * (a[1] - c[1]) + (c[1] - b[1]) * (a[2] - c[2])
+        if math.abs(area) >= 1e-6 then      -- else a wall
+            local u = ((b[2] - c[2]) * (x - c[1]) + (c[1] - b[1]) * (north - c[2])) / area
+            local v = ((c[2] - a[2]) * (x - c[1]) + (a[1] - c[1]) * (north - c[2])) / area
+            if math.min(u, v, 1 - u - v) >= -1e-4 then
+                local below = u * a[3] + v * b[3] + (1 - u - v) * c[3] - height
+                if below >= -STEP and (not below_best or below < below_best) then below_best, found = below, t[1] end
+            end
+        end
+    end
+    return found
+end
+
+-- Which of the zone's maps (1 for the first) belongs to a position; nil when the game's files don't say.
+function floors.at(zone, x, north, height)
+    local maps = map.zone(zone)
+    if not maps or #maps < 2 then return nil end
+    -- No pcall around these: Lua 5.1 can't yield through one. A zone file that fails is not tried again.
+    if kept[zone] == nil then
+        kept[zone] = false
+        order[#order + 1] = zone
+        if #order > 3 then kept[table.remove(order, 1)] = nil end
+        kept[zone] = open(zone)
+    elseif order[#order] ~= zone then       -- the one used longest ago goes first: yours stays
+        for index, other in ipairs(order) do
+            if other == zone then table.remove(order, index) order[#order + 1] = zone break end
+        end
+    end
+    local ground = kept[zone]
+    if not ground then return nil end
+    local number = number_at(ground, x, north, height)
+    for index, entry in ipairs(maps) do
+        if entry[1] == number then return index end
+    end
+end
+
+return floors

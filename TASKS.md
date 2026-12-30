@@ -4,23 +4,23 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
-1. Try version 0.7 in the game: green for completed expansions, progress after changing zones, Choose, resizing, spacing of the text, drawing order, text widths, the wheel, flicker while scrolling.
+1. Try version 0.9 in the game: routes and dots, floors in zones with more maps, teleporters read after zoning, any stutter while it plans; green for completed expansions, progress after changing zones, Choose, resizing, spacing of the text, drawing order, text widths, the wheel, flicker while scrolling.
 2. Time the waits for a new game or real day (`time_waits` in `questcompass/guide.py`).
-3. Pick the map of the floor you are on (`questcompass/floors.py`).
-4. Fastest way there: teleporters read from the game, cooldowns, claim warnings (`questcompass/travel.py`).
+3. Fastest missing teleports route (`questcompass/collect.py`); `lib/travel.lua` has the travel times it needs.
 
 ## Later
 - Remove the back button: the sidebar already lets the user go back.
 - Set scaling / font size.
-- Routes and markers on the map (dotted, as far as known: no line drawing).
-- Upgrades and the missing teleports route.
-- Links inside texts, spawn maps, search for zones, monsters and NPCs, dangerous monsters.
+- The entire bottom bar is redundant now.
+- Upgrades.
+- Links inside texts, spawn maps, search for monsters and NPCs, dangerous monsters.
 - Item icons, expansion banners, the rest of the character page, new-day notifications.
 
 ## Active Bugs / Blockers
 - None.
 
 ## Recently Completed
+- [2026-12-30] Version 0.9: routes and teleporting, ported from `travel.py` and `floors.py`. Matches the app on random trips, on floors and on walking lines; drawn with the real maps. Not tried in the game.
 - [2026-12-30] Version 0.8: an expansion whose story is over is green, also with side quests left. Run with a stand-in and on the saved game logs; not seen in the game.
 - [2026-12-30] Version 0.7: fixed two errors after a reload with a remembered quest (quest list not read yet). Reproduced with a stand-in; works in the game.
 - [2026-12-30] Version 0.6: a completed expansion is green on the Expansions page. Run with a stand-in only.

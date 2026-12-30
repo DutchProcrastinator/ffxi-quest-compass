@@ -72,6 +72,13 @@ function ui.text(x, y, text, color, size)
     return items[#items]
 end
 
+-- A dark backing behind a text, so it reads on a light map.
+function ui.back(item)
+    windower.text.set_bg_color(item.name, 190, 20, 24, 29)
+    windower.text.set_bg_visibility(item.name, true)
+    return item
+end
+
 -- Changes what is drawn, without drawing the window again.
 function ui.set_text(item, text) windower.text.set_text(item.name, text) end
 function ui.set_image(item, path) windower.prim.set_texture(item.name, path) end

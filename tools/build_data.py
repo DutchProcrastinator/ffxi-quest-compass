@@ -10,8 +10,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT.parent / "quest-compass"
 sys.path.insert(0, str(SOURCE))
 
-from questcompass import wiki                                                         # noqa: E402
-from questcompass.guide import CAMPAIGNS, DEFAULT_CAMPAIGN, EXPANSIONS, NATIONS, Guide, series_of    # noqa: E402
+from questcompass import travel, wiki                                                 # noqa: E402
+from questcompass.guide import (CAMPAIGNS, DEFAULT_CAMPAIGN, EXPANSIONS, NATIONS, Guide, Roads, joined,     # noqa: E402
+                                series_of)
 
 CHUNK = 50      # quests per file, so only a small part is loaded at a time
 
@@ -34,10 +35,67 @@ def write(path, value, header):
     path.write_text(f"-- {header}\n-- Made by tools/build_data.py; don't edit.\nreturn {lua(value)}\n", encoding="utf8")
 
 
+def mine(text):
+    """quest-compass's words about itself, said of the add-on."""
+    return text.replace("The app ", "The add-on ").replace("the app ", "the add-on ")
+
+
+def numbers(rows):
+    """Rows of numbers as one string: thousands of tables would be more than one Lua chunk may hold."""
+    return ";".join(",".join(f"{v:g}" if isinstance(v, int) else repr(round(v, 2)) for v in row) for row in rows)
+
+
+def write_roads(folder, roads):
+    """Each zone's walkable lines, already cut where they cross, so that the game doesn't have to."""
+    for zone, lines in roads.items():
+        points, at = [], {}
+
+        def number(point):
+            point = tuple(point)
+            if point not in at:
+                points.append(point)
+                at[point] = len(points)
+            return at[point]
+        segments = [(number(a), number(b)) for a, b in joined([(tuple(a), tuple(b)) for road in lines.get("roads", [])
+                                                               for a, b in zip(road, road[1:])])]
+        drops = [(number(a), number(b)) for a, b in lines.get("drops", [])]
+        walls = [(*a[:2], *b[:2]) for wall in lines.get("walls", []) for a, b in zip(wall, wall[1:])]
+        write(folder / f"{zone}.lua", {"points": numbers(points), "segments": numbers(segments), "drops": numbers(drops),
+                                       "walls": numbers(walls)},
+              "Walkable lines, from quest-compass; computed from LandSandBoat's navigation meshes (xiNavmeshes, GPL-2.0).")
+
+
+def write_travel(db, ways):
+    places = json.loads((SOURCE / "quests" / "places.json").read_text(encoding="utf8"))
+    data = json.loads((SOURCE / "quests" / "travel.json").read_text(encoding="utf8"))
+    roads = json.loads((SOURCE / "quests" / "roads.json").read_text(encoding="utf8"))["zones"]
+    write(db / "travel.lua", {
+        "points": data["points"], "desks": data["desks"], "ships": data["ships"], "lines": data["lines"],
+        "regions": {int(z): n for z, n in data["regions"].items()}, "avoid": places["avoid"], "entrances": places["entrances"],
+        "hints": places["hints"], "walled": {int(z): True for z, lines in roads.items() if lines.get("walls")},
+        "kinds": [{"kind": k, "name": n, "one": one, "about": mine(travel.ABOUT[k])} for k, (n, one) in travel.KINDS.items()],
+        "claim": travel.CLAIM, "check": {k: [mine(a), mine(b)] for k, (a, b) in travel.CHECK.items()},
+        "menus": {k: {"keys": sorted(keys), "start": start} for k, (keys, start) in travel.MENUS.items()},
+        "warp_items": [{"name": n, "cost": c, "item": int(i)} for n, c, i in travel.WARP_ITEMS],
+        "warp_spell": travel.WARP_SPELL, "warp_job": int(travel.WARP_JOB), "warp_level": travel.WARP_LEVEL,
+        "warp_scroll": int(travel.WARP_SCROLL), "rhapsody": travel.RHAPSODY, "geomagnetron": travel.GEOMAGNETRON,
+        "escha": {z: True for z in travel.ESCHA}, "adoulin": {z: True for z in travel.ADOULIN},
+        "superwarp": {k: [s, n, number] if number is not None else [s, n] for k, (s, n, number) in travel.SUPERWARP.items()},
+        "short": travel.SHORT,
+    }, "Teleporters and zone lines, from quest-compass (GPL-3.0-or-later; positions from LandSandBoat).")
+
+    walks = json.loads((SOURCE / "quests" / "walks.json").read_text(encoding="utf8"))["zones"]
+    write(db / "walks.lua", {int(z): {"from": numbers(w["from"]), "to": numbers(w["to"]),
+                                      "yalms": numbers([[-1 if y is None else y for y in row] for row in w["yalms"]])}
+                             for z, w in walks.items()},
+          "Yalms on foot, from quest-compass; computed from LandSandBoat's navigation meshes (xiNavmeshes, GPL-2.0).")
+    (db / "roads").mkdir()
+    write_roads(db / "roads", roads)
+
+
 def main():
     guide = Guide(SOURCE / "quests", {}, {})
     ways = guide.ways
-    ways.zone_name = lambda zone: "{%d}" % zone     # the add-on puts in the game's own name
     db, words = ROOT / "questcompanion" / "db", ROOT / "questcompanion" / "bg-wiki"
     for folder in (db, words):
         shutil.rmtree(folder, ignore_errors=True)
@@ -71,6 +129,7 @@ def main():
                       "bring": [{"name": b["name"], "item": b["item"], "until": b["until"]} for b in quest.get("bring", [])],
                       "steps": [{"title": s["title"], "note": s["note"], "head": s["head"], "text": s["text"], "zone": s.get("zone"),
                                  "spot": s.get("spot"), "wait": s.get("wait", {}).get("day"),
+                                 "places": s.get("places"), "from": {int(z): n for z, n in s.get("from", {}).items()} or None,
                                  "done": s["done"], "any_order": s.get("any_order"), "after": s.get("after")} for s in quest["steps"]]})
         page = pages.get(quest["id"])
         texts.append(page and {"page": page["page"], "url": wiki.url(page["page"]), "changed": page["changed"] or None,
@@ -83,18 +142,15 @@ def main():
         write(words / f"words{number}.lua", {i + 1: t for i, t in enumerate(texts[first:first + CHUNK]) if t},
               f"Text from BG Wiki (https://www.bg-wiki.com), {licence['name']}, {licence.get('url', '')}. Not GPL.")
 
-    spots = {int(zone): {name: {"world": s["world"][:2], "map": s.get("map", 0) + 1, "label": s["label"]}
+    spots = {int(zone): {name: {"world": s["world"], "map": s.get("map", 0) + 1, "label": s["label"]}
                          for name, s in place["spots"].items()}
              for zone, place in json.loads((SOURCE / "quests" / "places.json").read_text(encoding="utf8"))["zones"].items()}
     write(db / "places.lua", spots, "Places the steps point at, from quest-compass (GPL-3.0-or-later; positions from LandSandBoat).")
 
-    listing = ways.listing({}, {})
+    write_travel(db, ways)
     write(db / "ports.lua", {
         "expansions": [{"id": i, "name": name, "short": short} for i, name, short, _ in EXPANSIONS],
-        "groups": [{"kind": g["kind"], "name": g["name"], "about": g["about"],
-                    "rows": [{"id": r["id"], "name": r["name"]} for r in g["rows"]]} for g in listing["groups"]],
-        "homes": [{"name": name, "id": i} for name, i in listing["homes"]],
-    }, "Teleporters and expansions, from quest-compass (GPL-3.0-or-later; positions from LandSandBoat).")
+    }, "The expansions, from quest-compass (GPL-3.0-or-later).")
 
     (words / "README.md").write_text(
         "# Text from BG Wiki\n\nThe `words*.lua` files hold text from [BG Wiki](https://www.bg-wiki.com), copied by "

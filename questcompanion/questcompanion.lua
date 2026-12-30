@@ -2,7 +2,7 @@
 -- Read-only towards the game: it sends nothing, and writes only in its own data folder.
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.8'
+_addon.version = '0.9'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -11,6 +11,10 @@ local clock = require('lib/clock')
 local story = require('lib/story')
 local store = require('lib/store')
 local pages = require('lib/pages')
+local budget = require('lib/budget')
+local travel = require('lib/travel')
+local route = require('lib/route')
+local character = require('lib/character')
 
 local TITLE, BAR, SIDE = 22, 22, 40      -- heights of the title bar and the bottom bar, width of the sidebar
 local GRIP = 14
@@ -35,6 +39,12 @@ local QUEST_LOG, DIALOG_CHOICE = 0x056, 0x05B
 local logs = {}                  -- the quest logs the game sent since you logged in: log -> hex flags
 local stale = true               -- the quest to show has to be worked out again
 local signature                  -- what the quest page showed of your progress
+local job, job_for               -- the route being planned (a coroutine), and for what
+local next_plan = 0
+local failed                     -- the last error of planning, said once
+local DOTS = 100                 -- at most so many dots show the way on the map
+
+travel.zone_name = function(id) return pages.zone_name(app, id) end
 
 local draw
 
@@ -52,6 +62,7 @@ local function load_memory()
     memory.currencies = nil
     for log, flags in pairs(logs) do memory.logs[log] = flags end
     if id and next(logs) then store.save(folder .. 'memory-' .. id .. '.lua', memory) end
+    character.keep(memory)
     app.memory, stale = memory, true
     local window = memory.window
     if window then left, top, width, height = window[1], window[2], window[3], window[4] end
@@ -69,6 +80,7 @@ local function read_progress()
         if type(item) == 'table' and item.id and item.id > 0 then items[item.id] = (items[item.id] or 0) + item.count end
     end
     app.progress = {quests = memory.logs, events = memory.events, key_items = key_items, items = items}
+    character.add(app.progress, memory)
 end
 
 local function choose_quest()
@@ -92,8 +104,35 @@ local function keep_window()
     keep()
 end
 
+-- The step in view: the one you read ahead to, else the one you are on.
+local function step_in_view()
+    local quest = app.quest
+    local number = app.view.peek or story.step(quest, memory, app.progress)
+    return story.details(quest).steps[number + 1], number
+end
+
+local function plan_key()
+    local to = app.view.destination
+    return table.concat({app.quest.id, select(2, step_in_view()), app.zone, to and to.zone or '', to and to.spot or ''}, ' ')
+end
+
+-- The last route planned, when it is still about what is in view.
+function app.current_plan()
+    if app.plan and app.quest and app.plan.key == plan_key() then return app.plan end
+end
+
 function app.redraw() draw() end
-function app.changed() stale = true keep() draw() end
+function app.changed() stale, next_plan = true, 0 keep() draw() end
+-- A route of your own, instead of the step's: {zone, spot}, or nil to follow the quest again.
+function app.go_to(destination)
+    app.view.destination, app.view.option, app.view.routes, app.view.peek, app.view.floor = destination, nil, nil, nil, nil
+    app.view.scroll.quest, next_plan = 0, 0
+    app.go('quest')
+end
+function app.choose_way(id)
+    app.view.option, app.view.routes, app.view.scroll.quest, next_plan = id, nil, 0, 0
+    draw()
+end
 function app.go(page)
     app.view.page = page
     if page == 'choose' then app.view.scroll.choose = nil      -- the list opens at the quest shown
@@ -102,6 +141,7 @@ function app.go(page)
 end
 function app.open(id)
     memory.quest, memory.running, app.view.peek, app.view.scroll.quest, stale = id, nil, nil, 0, true
+    app.view.destination, app.view.option, next_plan = nil, nil, 0
     keep()
     app.go('quest')
 end
@@ -132,6 +172,43 @@ local function press(button)
         left, top = math.floor((screen_width - width) / 2), 0
     end
     draw()
+end
+
+-- Dots along the way on the map drawn now: to the target on this map, or up to where it leaves your floor.
+local function place_route()
+    if not live.dots then return end
+    local plan, points = app.current_plan(), nil
+    if plan and plan.target and plan.walk then
+        if plan.target.map == live.floor then points = plan.walk
+        elseif plan.floor == live.floor then points = plan.part end
+    end
+    local on = {}       -- the way in pixels of the map as drawn
+    for index, point in ipairs(points or {}) do
+        local x, y = map.to_map(live.entry, point[1], point[2])
+        on[index] = {x * live.map_size / 512, y * live.map_size / 512}
+    end
+    local total = 0
+    for index = 2, #on do
+        on[index].length = math.sqrt((on[index][1] - on[index - 1][1]) ^ 2 + (on[index][2] - on[index - 1][2]) ^ 2)
+        total = total + on[index].length
+    end
+    local every = math.max(9, total / DOTS)
+    local used, along, at = 0, every, 0
+    for index = 2, #on do
+        local a, b = on[index - 1], on[index]
+        while along <= at + b.length and used < DOTS do
+            local t = b.length > 0 and (along - at) / b.length or 0
+            local x, y = a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t
+            if x >= 0 and y >= 0 and x <= live.map_size and y <= live.map_size then
+                used = used + 1
+                ui.place(live.dots[used], live.map_x + x - 2, live.map_y + y - 2)
+                ui.show(live.dots[used], true)
+            end
+            along = along + every
+        end
+        at = at + b.length
+    end
+    for index = used + 1, DOTS do ui.show(live.dots[index], false) end
 end
 
 local function place_me()
@@ -208,10 +285,12 @@ local function draw_map(x, y, room, size)
     if not maps then return none('No map table: is the game folder right?') end
     if #maps == 0 then return none('No map of this zone.') end
 
-    local details = story.details(app.quest)
-    local step = details.steps[(view.peek or story.step(app.quest, memory, app.progress)) + 1]
-    local spot = step and step.zone == zone and step.spot and (story.places()[zone] or {})[step.spot]
-    local floor = view.floor or spot and spot.map or 1
+    local plan = app.current_plan()
+    local step = step_in_view()
+    local spot
+    if plan then spot = plan.target
+    elseif not view.destination and step and step.zone == zone then spot = route.spot(zone, step.spot) end
+    local floor = view.floor or plan and plan.floor or spot and spot.map or 1
     if not maps[floor] then floor = 1 end
     local entry = maps[floor]
     local path, why = map.image(zone, floor, folder)
@@ -228,12 +307,24 @@ local function draw_map(x, y, room, size)
     if square then
         ui.rect(x + (16 + 32 * square[1]) * scale, y + (16 + 32 * square[2]) * scale, 32 * scale, 32 * scale, {255, 40, 40}, 90)
     end
+    live.dots = {}
+    for index = 1, DOTS do
+        live.dots[index] = ui.rect(x, y, 5, 5, {20, 90, 210})
+        ui.show(live.dots[index], false)
+    end
+    for _, claim in ipairs(plan and plan.claims or {}) do
+        if claim.spot and claim.spot.map == floor then
+            local at_x, at_y = map.to_map(entry, claim.spot.world[1], claim.spot.world[2])
+            ui.rect(x + at_x * scale - 4, y + at_y * scale - 4, 8, 8, 'claim')
+        end
+    end
+    live.entry, live.map_x, live.map_y, live.map_size, live.floor = entry, x, y, size, floor
+    place_route()
     if goal_x then
         ui.image(x + goal_x * scale - 7, y + goal_y * scale - 7, 14, 14, icons .. 'goal.png')
-        ui.text(x + math.max(0, math.min(goal_x * scale + 9, size - ui.width(spot.label, 9) - 6)), y + goal_y * scale - 8, spot.label, {255, 255, 255}, 9)
+        ui.back(ui.text(x + math.max(0, math.min(goal_x * scale + 9, size - ui.width(spot.label, 9) - 6)), y + goal_y * scale - 8, spot.label, {255, 255, 255}, 9))
     end
     live.me = ui.image(x, y, 20, 20, icons .. 'me0.png')
-    live.entry, live.map_x, live.map_y, live.map_size = entry, x, y, size
     place_me()
     if #maps > 1 then
         local label = ('Map %d/%d'):format(floor, #maps)
@@ -251,9 +342,8 @@ local function draw_content()
     local bottom = height - BAR - 4
     local rows, title = pages[view.page](app)
     if view.page == 'quest' then
-        local quest = app.quest
-        local step = story.details(quest).steps[(view.peek or story.step(quest, memory, app.progress)) + 1]
-        local lines = ui.wrap(step and story.words_of(step, app.progress).head or quest.name, room, 12)
+        local plan, step = app.current_plan(), step_in_view()
+        local lines = ui.wrap(plan and plan.head or step and story.words_of(step, app.progress).head or app.quest.name, room, 12)
         for index = 1, math.min(#lines, 2) do
             ui.text(x, y, lines[index], 'ink', 12)
             y = y + 24
@@ -307,12 +397,69 @@ draw = function()
     if sizing then live.frame = {back = back, title = title, grip = grip} end
 end
 
+local function superwarp_here()
+    local file = io.open(windower.windower_path .. 'addons/superwarp/superwarp.lua', 'r')
+    if file then file:close() end
+    return file ~= nil
+end
+
+-- What shows of a plan in the window: when this changes it is drawn again. The dots are moved without that.
+local function looks(plan)
+    if not plan then return '' end
+    local parts = {plan.key, plan.head or '', plan.note or '', plan.floor or '', plan.target and plan.target.label or ''}
+    local t = plan.travel
+    if t then
+        for _, part in ipairs({t.chosen, t.to, t.warp or '', t.wait or '', t.locked or ''}) do parts[#parts + 1] = part end
+        for _, option in ipairs(t.options) do
+            parts[#parts + 1] = option.id .. option.note .. option.cost .. (option.ask and option.ask.id or '')
+            for _, leg in ipairs(option.legs) do parts[#parts + 1] = leg.text end
+        end
+    end
+    for _, claim in ipairs(plan.claims) do parts[#parts + 1] = claim.name end
+    return table.concat(parts, '|')
+end
+
+local function start_plan()
+    local view, progress = app.view, app.progress
+    local marks = {warp = memory.warp}
+    for id, have in pairs(memory.marks) do marks[id] = have end
+    if view.destination and not route.to_claim(view.destination, progress, marks) then view.destination, view.option = nil, nil end
+    local me = windower.ffxi.get_mob_by_target('me')
+    local env = {zone = app.zone, x = me and me.x, north = me and me.y, height = me and me.z, progress = progress, marks = marks,
+                 step = (step_in_view()), destination = view.destination, option = view.option, superwarp = superwarp_here()}
+    job_for = plan_key()
+    job = coroutine.create(function() return route.plan(env) end)
+end
+
+-- A slice of the work each frame: planning a route takes too long for one.
+local function plan_route(now)
+    if not job then
+        if now < next_plan or minimized or drag or app.view.page ~= 'quest' or not (app.quest and app.progress) then return end
+        start_plan()
+    end
+    budget.job, budget.since = job, os.clock()
+    local ok, result = coroutine.resume(job)
+    if coroutine.status(job) ~= 'dead' then return end
+    job = nil
+    if not ok then
+        next_plan = now + 10
+        if failed ~= result then failed = result say('could not work out the route: ' .. tostring(result)) end
+        return
+    end
+    result.key = job_for
+    if job_for ~= plan_key() then next_plan = 0 return end     -- something else is in view by now
+    next_plan = now + 1
+    local changed = looks(result) ~= looks(app.plan)
+    app.plan = result
+    if changed then dirty = true else place_route() end
+end
+
 local function show()
     load_memory()
     app.zone = windower.ffxi.get_info().zone
     local ok, res = pcall(require, 'resources')
     app.res = ok and res or nil
-    shown, minimized = true, false
+    shown, minimized, next_plan = true, false, 0
     draw()
 end
 
@@ -371,6 +518,10 @@ windower.register_event('load', function()
     if not windower.dir_exists(folder) then windower.create_dir(folder) end
     local data = windower.packets and windower.packets.last_incoming(QUEST_LOG)
     if data then read_quest_log(data) end
+    for _, id in ipairs(character.incoming) do
+        data = windower.packets and windower.packets.last_incoming(id)
+        if data then character.read(id, data) end
+    end
     say('//qcm shows the window, //qcm find <name> searches quests, //qcm H-7 marks a square, //qcm off closes it.')
 end)
 
@@ -384,6 +535,15 @@ windower.register_event('addon command', function(command, ...)
     if column and tonumber(row) >= 1 and tonumber(row) <= 15 then view.square, view.page = {column:byte() - 97, tonumber(row) - 1}, 'quest'
     elseif command == 'next' then view.floor, view.page = (view.floor or 1) + 1, 'quest'
     elseif command == 'find' then view.find, view.page, view.scroll.find = table.concat({...}, ' '), 'find', 0
+    elseif command == 'go' then
+        local words = table.concat({...}, ' ')
+        if words == '' then view.destination, view.option, view.page, next_plan = nil, nil, 'quest', 0
+        else
+            show()
+            local zones = pages.zones_like(app, words)
+            if not zones[1] then return say('no zone with a way into it is called that.') end
+            return app.go_to({zone = zones[1].id})
+        end
     elseif command == 'size' and tonumber(a) then width, height, restore = tonumber(a), tonumber(b) or height, nil
     elseif command == 'pos' and tonumber(a) and tonumber(b) then left, top, restore = tonumber(a), tonumber(b), nil
     elseif command ~= '' then return say('unknown command.')
@@ -395,6 +555,7 @@ windower.register_event('prerender', function()
     if not shown then return end
     if dirty then draw() end
     local now = os.clock()
+    plan_route(now)
     if now >= next_dot then
         next_dot = now + 0.1
         place_me()
@@ -441,12 +602,17 @@ windower.register_event('mouse', function(kind, x, y, delta, blocked)
 end)
 
 windower.register_event('incoming chunk', function(id, data)
-    if id == QUEST_LOG then read_quest_log(data) end
+    if id == QUEST_LOG then read_quest_log(data)
+    elseif character.read(id, data) and memory_of and character.keep(memory) then
+        next_plan, dirty = 0, shown
+        keep()
+    end
 end)
 
 -- A cutscene or menu is answered when it ends, which tells that a step was done. Automated answers come halfway.
 -- Only reads: returning nothing leaves the answer as it is.
 windower.register_event('outgoing chunk', function(id, data)
+    character.sent(id, data)
     if id ~= DIALOG_CHOICE or #data < 20 or data:byte(15) ~= 0 or not windower.ffxi.get_player() then return end
     load_memory()
     local key = (data:byte(17) + data:byte(18) * 256) .. ':' .. (data:byte(19) + data:byte(20) * 256)
@@ -457,8 +623,8 @@ windower.register_event('outgoing chunk', function(id, data)
 end)
 
 windower.register_event('zone change', function(zone)
-    app.view.floor, app.view.square = nil, nil
-    app.zone = zone
+    app.view.floor, app.view.square, app.view.option, app.view.routes = nil, nil, nil, nil
+    app.zone, next_plan = zone, 0
     dirty = shown
 end)
 
@@ -466,6 +632,8 @@ windower.register_event('logout', function()
     hide()
     memory, memory_of, app.memory, left, top = nil, nil, nil, nil, nil
     logs, app.progress, app.quest, stale = {}, nil, nil, true
+    job, app.plan = nil, nil
+    character.forget()
     app.view = {page = 'quest', scroll = {}, open = {}}
 end)
 windower.register_event('unload', hide)

@@ -11,3 +11,7 @@
 - [2026-12-30] While resizing only an empty frame follows the mouse; contents are drawn on release — redrawing at every step lagged the game.
 - [2026-12-30] No pages for what the game shows itself (character, bags, equipment, currencies) — asked by the owner.
 - [2026-12-30] Progress logic is a line-for-line port of `guide.py` in `lib/story.lua`; unlike the app, fully hand-ticked quests are passed over — ticks are what is left when the game tells nothing.
+- [2026-12-30] `travel.py`, `floors.py` and the walking lines are ported line for line, so they can be compared with the app on the same input.
+- [2026-12-30] Planning runs as a coroutine, a few milliseconds a frame, and pauses only inside that job — searching takes longer than a frame.
+- [2026-12-30] Walking lines are cut at their crossings by `tools/build_data.py`, not in the game, and kept per zone.
+- [2026-12-30] Superwarp's commands are shown, never sent — the add-on only reads.

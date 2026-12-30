@@ -155,6 +155,12 @@ function map.image(zone, floor, folder)
     return path
 end
 
+-- The path below the game's folder of a file by its number.
+function map.file(index)
+    files = files or file_table()
+    return files[index]
+end
+
 -- Where a position in the game is on a map of 512 pixels.
 function map.to_map(entry, x, north)
     return x * entry[2] - entry[3], -north * entry[2] - entry[4]
