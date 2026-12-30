@@ -2,7 +2,7 @@
 -- Read-only towards the game: it sends nothing, and writes only in its own data folder.
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.28'
+_addon.version = '0.29'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -30,7 +30,7 @@ local SIDE, TABS, FOOT = 46, 30, 44      -- the sidebar (Mythril), the tabs belo
 local GRIP = 14
 local SMALLEST_WIDTH, SMALLEST_HEIGHT, MINIMIZED_WIDTH = 340, 420, 256
 local BUTTONS = {{'close', 'X'}, {'max', 'O'}, {'min', '_'}}       -- from the right
-local ICONS = {'find', 'log', 'tour', 'ports', 'upgrades', 'guides', 'settings'}
+local ICONS = {'find', 'log', 'tour', 'ports', 'upgrades', 'settings'}
 
 local folder = windower.addon_path .. 'data/'
 local icons = windower.addon_path .. 'icons/'
@@ -384,7 +384,7 @@ local function place_me()
     ui.show(live.me, x >= 0 and x <= 512 and y >= 0 and y <= 512)
 end
 
-local LABELS = {find = 'Search', log = 'Log', tour = 'Route', ports = 'Teleports', upgrades = 'Upgrades', guides = 'Guides', settings = 'Settings'}
+local LABELS = {find = 'Search', log = 'Log', tour = 'Route', ports = 'Teleports', upgrades = 'Upgrades', settings = 'Settings'}
 
 -- The buttons to the pages: {page, the icon's name or a label, whether it is shown}.
 local function pages_shown()

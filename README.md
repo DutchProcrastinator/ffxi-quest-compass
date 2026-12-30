@@ -34,7 +34,7 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 | Ring warning, expansion banners | yes, switch the warning off under Settings |
 | Warp Ring still equipped after you arrive somewhere | the add-on's own, switch off under Settings |
 | Dangerous monsters on the map | yes, switch off under Settings |
-| Guides | yes, opened in your browser |
+| Guides | left out: a page of links adds nothing |
 | Quests and missions under way, Records of Eminence | the add-on's own, see Log |
 | Settings | size, style, step text, dangers on the map, warnings |
 | Routes, fastest way, teleporters to claim, ring cooldowns, Superwarp commands | yes, see Routes |

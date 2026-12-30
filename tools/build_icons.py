@@ -50,7 +50,7 @@ TINTS = {"mythril": ("#737f8d", "#ff7a5c"), "cartographer": ("#8b939c", "#ffc24d
 LOG = '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'
 drawings = re.findall(r'<button id="go(\w+)"[^>]*><svg viewBox="0 0 24 24"[^>]*>(.*?)</svg>', PAGE.read_text(encoding="utf8"))
 for name, drawing in drawings + [("log", LOG)]:
-    if name == "profile":       # the game shows your character itself
+    if name in ("profile", "guides"):   # the game shows your character itself; a page of links adds nothing
         continue
     for style, tints in TINTS.items():
         for tint, ending in zip(tints, ("", "-on")):

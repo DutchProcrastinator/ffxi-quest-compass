@@ -235,8 +235,6 @@ local function icon(name)
 end
 icon('tour') need('Teleports route')
 icon('upgrades') need('Missing') need('Storage')
-icon('guides') press('New Player Leveling Guide')
-assert(opened:find('New_Player_Leveling_Guide', 1, true))
 icon('settings') press("BG Wiki's words")
 assert(select(2, quest_title()).wording == 'wiki')
 icon('find') need('Search')
@@ -881,7 +879,7 @@ do
     press('Crystal')
     local ui = require('lib/ui')
     local x, _, w = window()
-    for _, label in ipairs({'Search', 'Log', 'Route', 'Teleports', 'Upgrades', 'Guides', 'Settings'}) do
+    for _, label in ipairs({'Search', 'Log', 'Route', 'Teleports', 'Upgrades', 'Settings'}) do
         local tab = assert(labelled(label), label)
         assert(tab.set_location[1] + ui.width(label, tab.set_font_size[1]) <= x + w - 14, label .. ' is cut off')
     end

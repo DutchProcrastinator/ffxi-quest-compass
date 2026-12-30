@@ -732,37 +732,6 @@ function pages.upgrades(app)
     return rows, 'Upgrades'
 end
 
-local GUIDES = {
-    {'Levelling', {
-        {'New Player Leveling Guide', 'New_Player_Leveling_Guide', 'From installing the game to level 99.'},
-        {"Returning to Vana'diel", "Returning_to_Vana'diel", 'What changed, for players who come back after a long break.'},
-        {'Fantastic EXPs and Where to Find Them', 'Fantastic_EXPs_and_Where_to_Find_Them', 'Where to get experience, capacity and exemplar points.'},
-        {'Level Cap Playguide', 'Level_Cap_Playguide', 'Play the story in order, with old content near its old level cap.'}}},
-    {'At level 99', {
-        {'Fresh 99: 119 gear', 'Fresh_99/RoE_Intermediate_Quest/119_Gear_Guide', 'A fast way to item level 119 through Records of Eminence.'},
-        {'Endgame Progression Guide', 'Endgame_Progression_Guide', 'What to do from your first minute at 99, mostly solo.'}}},
-    {'Good to know', {
-        {'Story-focused beginner guide', 'Beginner_story-focused_hermit_guide', 'For players who are here for the stories.'},
-        {'Daily, weekly and monthly content', 'Daily,_Weekly,_and_Monthly_Content_Guide', 'What resets when.'},
-        {'Inventory 101', 'Inventory_101', 'All the places you can keep your things.'},
-        {'What to buy with login points', 'Monthly_Stop_Asking_What_to_Buy_with_Login_Points_Guide', "This month's rewards, and which are worth it."}}},
-    {'More', {
-        {'Job guides', 'Category:Job_Guides', 'Guides for each job.'},
-        {'Craft guides', 'Category:Craft_Guides', 'Guides for crafting.'},
-        {'All guides', 'Category:Guides', "BG Wiki's own list."}}},
-}
-
-function pages.guides(app)
-    local rows = {note("Players' guides on BG Wiki. They open in your browser.")}
-    for _, group in ipairs(GUIDES) do
-        add(rows, gap(), head(group[1]))
-        for _, guide in ipairs(group[2]) do
-            add(rows, {text = guide[1], color = 'me', tight = true, call = function() app.open_url('https://www.bg-wiki.com/ffxi/' .. guide[2]) end}, note(guide[3]))
-        end
-    end
-    return rows, 'Guides'
-end
-
 function pages.settings(app)
     local memory = app.memory
     local function choose(key, value)
