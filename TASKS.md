@@ -31,7 +31,7 @@ Port as much of Quest Compass as possible into the add-on.
 - Windower's add-on collection (Final Task there): BSD 3-clause for the add-on file, a readme and an `addons.xml` entry, and ask before opening the pull request.
 
 ## Active Bugs / Blockers
-- None.
+- 0.18's way round by H-9 in Sauromugue Champaign (98, 120) is wrong: it crosses a barrier through I-9/I-10 (user saw it in the game; confirmed on the game's ground). The maw side is only reached from the Garlaige Citadel exit at J-10. Fix: in `MENDS` drop `ROUND`, add the barrier as a wall.
 
 ## Recently Completed
 - [2026-12-30] Version 0.18: a Go back button after a click on a name, and the way to the Cavernous Maw of Sauromugue Champaign ([S] and present) goes round by H-9. Checked on the game's ground and with a stand-in; not tried in the game.
