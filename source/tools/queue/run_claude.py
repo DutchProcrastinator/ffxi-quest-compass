@@ -17,6 +17,8 @@ MODEL = "sonnet"
 TOOLS = "Bash,Read,Edit,Write,Glob,Grep"
 # The whole suite takes minutes there and is run after the merge anyway.
 NO_TESTS = "\nDon't run the unit tests (unittest): they are run after the merge. The quest checker is enough."
+TICKS = ("\nLet the game tick every step it can: a \"done\" test for starting the quest, and for each key item or item the "
+         "wiki names, as the instructions allow.")
 queue.PHASE, queue.JOBS = "claude", JOBS  # for its log(), done() and prompt()
 
 stop = threading.Event()
@@ -51,12 +53,12 @@ def usage():
 def run(item):
     global failed, finished
     ident, group, q = item
-    if stop.is_set():
+    if stop.is_set() or (AGY_JOBS / ident).exists():  # agy got there since the start
         return
     job = JOBS / ident
     shutil.rmtree(job, ignore_errors=True)
     shutil.copytree(queue.REPO, job, ignore=shutil.ignore_patterns(".git"))
-    command = sandbox(job) + [str(CLAUDE), "-p", queue.prompt(ident, group, q) + NO_TESTS, "--model", MODEL,
+    command = sandbox(job) + [str(CLAUDE), "-p", queue.prompt(ident, group, q) + NO_TESTS + TICKS, "--model", MODEL,
                               "--output-format", "json", "--tools", TOOLS, "--allowedTools", TOOLS,
                               "--add-dir", str(SERVER), str(WIKI), "--strict-mcp-config"]
     out, err = JOBS / f"{ident}.json", JOBS / f"{ident}.err"

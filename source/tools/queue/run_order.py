@@ -77,7 +77,7 @@ def done(ident):
 def run(item):
     global failed
     ident, group, q = item
-    if stop.is_set():
+    if stop.is_set() or (ROOT / "jobs-claude" / ident).exists():  # run_claude.py has it
         return
     job = JOBS / ident
     shutil.rmtree(job, ignore_errors=True)
