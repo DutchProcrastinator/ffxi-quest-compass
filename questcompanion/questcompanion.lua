@@ -2,7 +2,7 @@
 -- Read-only towards the game: it sends nothing, and writes only in its own data folder.
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.12'
+_addon.version = '0.13'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -18,7 +18,7 @@ local route = require('lib/route')
 local character = require('lib/character')
 
 local TITLE, CONTROL = 30, 22            -- height of the title bar, width of its buttons
-local SIDE, TABS, FOOT = 46, 30, 44      -- the sidebar (Mythril), the tabs (Crystal), the icons below (Cartographer)
+local SIDE, TABS, FOOT = 46, 30, 44      -- the sidebar (Mythril), the tabs below (Crystal), the icons below (Cartographer)
 local GRIP = 14
 local SMALLEST_WIDTH, SMALLEST_HEIGHT, MINIMIZED_WIDTH = 340, 420, 256
 local BUTTONS = {{'close', 'X'}, {'max', 'O'}, {'min', '_'}}       -- from the right
@@ -284,12 +284,13 @@ local function draw_side()
     end
 end
 
--- Crystal's row of tabs.
-local function draw_tabs(y)
+-- Crystal's row of tabs at the bottom, left of the corner that resizes.
+local function draw_tabs()
+    local y = height - TABS
     skin.box(0, y, width, TABS)
     local all, total = pages_shown(), 0
     for _, button in ipairs(all) do total = total + ui.width(button.label, 9) end
-    local pad = math.max(2, math.floor((width - 12 - total) / #all))
+    local pad = math.max(2, math.floor((width - 6 - GRIP - total) / #all))
     local x = 6
     for _, button in ipairs(all) do
         local wide = math.floor(ui.width(button.label, 9)) + pad
@@ -455,7 +456,7 @@ local function draw_quest(x, y, room, bottom)
         skin.box(0, y, width, size + 10)
         draw_map(math.floor((width - size) / 2), y + 5, width - 10, size)
         y = y + size + 16
-        skin.box(0, y, width, height - y)
+        skin.box(0, y, width, bottom + 6 - y)
         return y + 8, room
     end
 
@@ -471,8 +472,8 @@ local function draw_content()
     local view = app.view
     local x, y, room, bottom
     if skin.name == 'crystal' then
-        x, y, room, bottom = 10, TITLE + TABS + 12, width - 20, height - GRIP - 2
-        draw_tabs(TITLE + 6)
+        x, y, room, bottom = 10, TITLE + 6, width - 20, height - TABS - 12
+        draw_tabs()
     elseif skin.name == 'cartographer' then
         x, y, room, bottom = 16, TITLE + 6, width - 28, height - FOOT - 4
     else
@@ -483,7 +484,7 @@ local function draw_content()
         y = draw_quest(x, y, room, bottom)
     else
         if skin.name == 'crystal' then
-            skin.box(0, y, width, height - y)
+            skin.box(0, y, width, bottom + 6 - y)
             y = y + 8
         end
         local wide = ui.button(x, y, 'Back', function() app.go('quest') end)

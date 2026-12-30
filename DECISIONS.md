@@ -20,3 +20,4 @@
 - [2026-12-30] The way on the map is many small squares, not a drawn image — Windower's primitives can't slant, and the stand-in can't tell whether the game reloads a rewritten image.
 - [2026-12-30] Three styles, Mythril (default), Crystal and Cartographer, picked under Settings and kept per character — asked by the owner.
 - [2026-12-30] Rounded corners and gradients are small images, coloured when built (`tools/build_icons.py`) — Windower only draws plain rectangles and textures.
+- [2026-12-30] Crystal's tabs sit at the bottom of the window, as Cartographer's icons do — asked by the owner.

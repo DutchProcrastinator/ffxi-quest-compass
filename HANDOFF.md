@@ -3,9 +3,9 @@
 ## Resume here
 **Goal:** port as much of `../quest-compass` as possible.
 
-**Done:** version 0.12 (copied to Windower's folder): three styles, `lib/skin.lua`, images in `icons/skin/`. 0.11: the way on the map is a striped line of small squares. 0.10 (copied to Windower's folder, loaded by `scripts/init.txt` there, backup `init.txt.bak-questcompanion`): the window opens by itself, teleporters and quest logs are kept and used until the game sends them again, no bottom bar. From 0.9: routing and teleporting (`lib/route.lua`, `travel.lua`, `roads.lua`, `floors.lua`, `character.lua`; data in `db/travel.lua`, `walks.lua`, `roads/`). Way to the step or to a zone (`//qcm go`), a line on the map, your floor's map, teleporters read from the game, claim warnings, Superwarp commands.
+**Done:** version 0.13 (copied to Windower's folder): Crystal's tabs are at the bottom, left of the resize corner; checked with a stand-in only. 0.12: three styles, `lib/skin.lua`, images in `icons/skin/`. 0.11: the way on the map is a striped line of small squares. 0.10 (copied to Windower's folder, loaded by `scripts/init.txt` there, backup `init.txt.bak-questcompanion`): the window opens by itself, teleporters and quest logs are kept and used until the game sends them again, no bottom bar. From 0.9: routing and teleporting (`lib/route.lua`, `travel.lua`, `roads.lua`, `floors.lua`, `character.lua`; data in `db/travel.lua`, `walks.lua`, `roads/`). Way to the step or to a zone (`//qcm go`), a line on the map, your floor's map, teleporters read from the game, claim warnings, Superwarp commands.
 
-**Waiting for the user:** 0.12 in the game (restart the game, or `//lua reload questcompanion`): does the window open by itself, is the way right, does the striped line look right and follow you, does My teleporters match what you have, does it stutter; still open from 0.8: quest and step, Choose, ticking, resizing.
+**Waiting for the user:** 0.13 in the game (restart the game, or `//lua reload questcompanion`): does the window open by itself, is the way right, does the striped line look right and follow you, does My teleporters match what you have, does it stutter; still open from 0.8: quest and step, Choose, ticking, resizing.
 
 **Next step:** fix what the user reports; then the missing teleports route (`collect.py`).
 

@@ -7,7 +7,7 @@ The window shows what Quest Compass's does: the current step, the zone's map, an
 | Style | Looks like |
 |---|---|
 | **Mythril** (default) | dark and clean, with a sidebar |
-| **Crystal** | the game's own blue windows, with tabs |
+| **Crystal** | the game's own blue windows, with tabs at the bottom |
 | **Cartographer** | the map across the whole window, with the icons at the bottom |
 
 What the game already shows you, such as your character, bags, equipment and currencies, is left out.
