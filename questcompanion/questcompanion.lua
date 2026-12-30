@@ -1,8 +1,9 @@
 -- Quest Companion: Quest Compass's window inside the game.
--- Read-only towards the game: it sends nothing, and writes only in its own data folder.
+-- Read-only towards the game: it sends nothing, and writes only in its own data folder. The one command it gives
+-- Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.34'
+_addon.version = '0.35'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -24,6 +25,7 @@ local records = require('lib/records')
 local waits = require('lib/waits')
 local search = require('lib/search')
 local ring = require('lib/ring')
+local field = require('lib/field')
 
 local TITLE, CONTROL = 30, 22            -- height of the title bar, width of its buttons
 local SIDE, TABS, FOOT = 46, 30, 44      -- the sidebar (Mythril), the tabs below (Crystal), the icons below (Cartographer)
@@ -262,6 +264,13 @@ function app.show_found(row, zone)
     end
 end
 
+-- A click in the search field: what you type from now on is searched for.
+function app.type_search()
+    field.focus(app.view.find, function(text)
+        app.view.find, app.view.found, app.view.scroll.find, dirty = text, nil, 0, shown
+    end)
+end
+
 -- From the map window: the guide comes back if it was closed or folded away.
 function app.route_to(destination)
     if not shown then show() end
@@ -293,6 +302,7 @@ local function screen()
 end
 
 local function hide()
+    field.blur()
     if shown then keep_window() end
     ui.clear()
     shown, drag, dirty, live, list, waiting = false, nil, false, {}, nil, {}
@@ -783,6 +793,7 @@ end
 draw = function()
     dirty = false
     if not shown then return end
+    if minimized or app.view.page ~= 'find' then field.blur() end
     read_progress()
     choose_quest()
     signature = progress_signature()
@@ -1075,6 +1086,7 @@ windower.register_event('prerender', function()
         end
     end
     local now = os.clock()
+    field.sync(now)
     if now >= next_dot then
         next_dot = now + 0.1
         place_me()
@@ -1123,6 +1135,8 @@ windower.register_event('mouse', function(kind, x, y, delta, blocked)
         return true
     end
     x, y = x / ui.scale, y / ui.scale
+    -- A click anywhere ends the typing; one in the field takes the keyboard again.
+    if kind == 1 then field.blur() end
     -- The map window comes first, unless the guide is being dragged.
     if not (drag or held) and side.mouse(kind, x, y, delta, blocked) then return true end
     if blocked or not shown then return end
@@ -1132,6 +1146,7 @@ windower.register_event('mouse', function(kind, x, y, delta, blocked)
         return true
     elseif kind == 1 then
         held = grab(x, y)
+        field.sync(os.clock())
         return held
     elseif kind == 10 and not minimized then
         if x < left or y < top or x >= left + width or y >= top + height then return false end
@@ -1140,6 +1155,14 @@ windower.register_event('mouse', function(kind, x, y, delta, blocked)
         return true
     end
 end)
+
+windower.register_event('keyboard', function(dik, pressed)
+    local mine = field.key(dik, pressed)
+    field.sync(os.clock())
+    if mine then return true end
+end)
+
+windower.register_event('lose focus', function() field.release() end)
 
 windower.register_event('incoming chunk', function(id, data)
     if id == 0x00A then ring.arrived(os.time()) end     -- in a zone, also the one you were in
@@ -1168,6 +1191,7 @@ windower.register_event('outgoing chunk', function(id, data)
 end)
 
 windower.register_event('zone change', function(zone)
+    field.blur()
     app.view.floor, app.view.square, app.view.option, app.view.routes = nil, nil, nil, nil
     app.zone, next_plan = zone, 0
     dirty = shown
@@ -1176,6 +1200,7 @@ end)
 windower.register_event('logout', function()
     side.close()
     hide()
+    field.release()
     memory, memory_of, app.memory, left, top, ui.scale = nil, nil, nil, nil, nil, 1
     logs, app.progress, app.quest, stale = {}, nil, nil, true
     job, touring, app.plan = nil, nil, nil
@@ -1191,6 +1216,7 @@ end)
 windower.register_event('unload', function()
     side.close()
     hide()
+    field.release()
 end)
 
 search.init(windower.addon_path)

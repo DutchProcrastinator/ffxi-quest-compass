@@ -4,12 +4,12 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
+- Version 0.35 in the game: on the Search page, click the field and type a name. Nothing should happen in the game (no menus, no chat, you don't walk); after Enter, Esc or a click elsewhere the keys work again. Also try it with the chat line open, and Alt+Tab away while typing.
 - Version 0.34 in the game: in Garlaige Citadel [S], at H-8 on map 1, the window stays on map 1.
 - Version 0.20 in the game: still to see are the ♦ behind a quest you are on, and clicks on names late in a marked line (the √ works).
 
 ## Later
 - Records: say which are locked for you, and search all of them.
-- A field to type a search in the window, instead of the command.
 
 ## From Quest Compass (relevant here, not yet done)
 - Regenerate the add-on's data (`tools/build_data.py`) if quest steps change in `quest-compass`. Current on 2026-12-30: a rebuild changes nothing.
@@ -19,6 +19,7 @@ Port as much of Quest Compass as possible into the add-on.
 - None known.
 
 ## Recently Completed
+- [2026-12-30] Version 0.35: a field on the Search page to type in. The game gets no keys while it has the keyboard. Run with a stand-in only.
 - [2026-12-30] Version 0.34: your map no longer changes where only another floor's ground is under you, or when the game briefly gives no position. Checked on the real zone file and with a stand-in; not tried in the game.
 - [2026-12-30] Owner tested in the game, and it works: the Garlaige Citadel [S] route, no way back in Ghoyu's Reverie, the warnings, new-day wait, search, danger marks, Upgrades page and teleporter menus. The old Windower pull request is closed.
 - [2026-12-30] Version 0.33: in a step's battlefield zone (Ghoyu's Reverie and six other quests' battles) no way back is shown. Run with a stand-in only.

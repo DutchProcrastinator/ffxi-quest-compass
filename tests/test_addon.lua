@@ -35,6 +35,7 @@ put('ROM/0/3.DAT', 'm_087_00' .. le32(40) .. le32(4) .. le32(4) .. ('\0'):rep(28
 put('ROM/0/6.DAT', 'm_082_00' .. le32(40) .. le32(4) .. le32(4) .. ('\0'):rep(28) .. ('\0'):rep(4) .. palette .. pixels)
 
 local events, prims, texts, said, opened = {}, {}, {}, nil, nil
+local sent = {}       -- commands given to Windower
 local logged_in = {id = 7, name = 'Tester', main_job = 'WAR', main_job_id = 1, main_job_level = 75, jobs = {WAR = 75},
                    skills = {sword = 200}, merits = {max_hp = 3}}
 local bag = {max = 80, {id = 500, count = 12}}
@@ -49,6 +50,7 @@ windower = {
     register_event = function(name, call) events[name] = call end,
     add_to_chat = function(_, text) said = text end,
     open_url = function(url) opened = url end,
+    send_command = function(line) sent[#sent + 1] = line end,
     packets = {last_incoming = function(id)
         if id == 0x056 then return ('\0'):rep(36) .. '\80\0' end                  -- the log of one kind of quest
         if id == 0x063 then return '\0\0\0\0\6\0\0\0' .. ('\1'):rep(64) end          -- your teleporters
@@ -238,6 +240,58 @@ icon('upgrades') need('Missing') need('Storage')
 icon('settings') press("BG Wiki's words")
 assert(select(2, quest_title()).wording == 'wiki')
 icon('find') need('Search')
+
+-- The search field: a click blocks the keyboard for the game, typing searches, Enter gives it back.
+do
+    local function key(dik, down) return events.keyboard(dik, down, 0, false) end
+    local function tap(dik)
+        local taken = key(dik, true)
+        key(dik, false)
+        events.prerender()
+        return taken
+    end
+    assert(not tap(0x22) and #sent == 0)                    -- not typing: the key is the game's
+    command('find')
+    press('Click here and type a name')
+    events.prerender()
+    assert(sent[1] == 'keyboard_blockinput 1' and #sent == 1)
+    for _, dik in ipairs({0x22, 0x31, 0x18, 0x26, 0x12, 0x2D}) do assert(tap(dik)) end     -- gnolex
+    assert(tap(0x0E))                                       -- Backspace
+    need('gnole_') need('Gnole')
+    press('gnole_')                                         -- a click in the field keeps the block
+    events.prerender()
+    assert(#sent == 1)
+    assert(key(0x1C, true))                                 -- Enter: given back once it is up
+    events.prerender()
+    assert(#sent == 1 and key(0x1C, false) == true)
+    events.prerender()
+    assert(sent[2] == 'keyboard_blockinput 0' and #sent == 2)
+    need('gnole')
+    assert(not tap(0x22) and not text('gnole_'))
+    -- A held key keeps the block waiting, a click elsewhere ends the typing, and losing focus lifts it at once.
+    key(0x11, true)
+    press('gnole')
+    assert(#sent == 2)
+    key(0x11, false)
+    events.prerender()
+    assert(sent[3] == 'keyboard_blockinput 1')
+    events['lose focus']()
+    assert(sent[4] == 'keyboard_blockinput 0')
+    press('gnole')
+    icon('upgrades')
+    events.prerender()
+    assert(sent[6] == 'keyboard_blockinput 0' and #sent == 6)
+    press('Missing')
+    events.prerender()
+    assert(#sent == 6)
+    icon('find')
+    press('Clear')
+    events.prerender()
+    need('The game gets no keys')
+    events['zone change'](87)
+    events.prerender()
+    assert(sent[#sent] == 'keyboard_blockinput 0')
+end
 
 -- A redraw takes over what is there: nothing is made again, so nothing flashes. What it ends up with looks
 -- the same as a window drawn from nothing, also in what lies on what.

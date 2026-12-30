@@ -16,7 +16,7 @@ The window shows what Quest Compass's does: the current step, the zone's map, an
 
 What the game already shows you, such as your character, bags, equipment and currencies, is left out.
 
-The map is the one your own game shows, XIPivot overlays included. The add-on only reads: it sends nothing to the game or the server.
+The map is the one your own game shows, XIPivot overlays included. The add-on only reads: it sends nothing to the game or the server. While you type in the search field it tells Windower to keep the keyboard from the game.
 
 ## What is carried over
 | Part of Quest Compass | In the add-on |
@@ -26,7 +26,7 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 | BG Wiki's words for a step | yes |
 | How long a cutscene's dialog takes to read | yes, read from your game's files |
 | Map with you on it, the step's place and the walking way as a striped line | yes, with the map of your floor |
-| Search for quests, missions, zones, monsters and NPCs | yes, by command, see Search |
+| Search for quests, missions, zones, monsters and NPCs | yes, see Search |
 | My teleporters | yes, read from the game where it tells; your own marks count first |
 | Character, inventories, equipment, currencies | left out: the game shows them |
 | Time, day, moon and resets | yes, by command |
@@ -88,7 +88,7 @@ Maps open in a second window, which stays open beside the guide: you are on it w
 After a click on a name, Go back at the top of the list takes you to where you were, also after opening a quest or a route from there.
 
 ## Search
-`//qcm find` and part of a name. A quest or mission opens; a zone, monster or NPC shows on a map in the second window, with a route there. With Notorious Monsters (purple) and monsters above your level (orange) marked on the guide's map, point at one for its name. Their positions come from a server emulator and were not checked in the game.
+Click the field on the Search page and type part of a name, or use `//qcm find` and part of a name. While the field has the keyboard the game gets no keys; Enter, Esc or a click anywhere gives it back, as does a minute without typing, leaving the game's window or zoning. The field reads the keys as a US keyboard has them. A quest or mission opens; a zone, monster or NPC shows on a map in the second window, with a route there. With Notorious Monsters (purple) and monsters above your level (orange) marked on the guide's map, point at one for its name. Their positions come from a server emulator and were not checked in the game.
 
 ## Upgrades
 What your character can still get: storage, jobs and level cap, quested weapon skills, skills below their cap, spells, Trusts, mounts, maps and craft levels, with the next quest to do. Master levels arrive when you change zones.

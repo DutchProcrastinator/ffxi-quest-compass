@@ -13,6 +13,7 @@ local tour = require('lib/tour')
 local cutscenes = require('lib/cutscenes')
 local links = require('lib/links')
 local records = require('lib/records')
+local field = require('lib/field')
 
 local pages = {}
 
@@ -371,7 +372,18 @@ end
 
 function pages.find(app)
     local words = app.view.find or ''
-    local rows = {note('Type //qcm find <part of a name>. It searches quests, missions, zones, monsters and NPCs.')}
+    local typing = field.focused()
+    local box = {text = typing and words .. '_' or words ~= '' and words or 'Click here and type a name',
+                 color = (typing or words ~= '') and 'ink' or 'mute', back = typing and 'raise' or 'panel',
+                 wrap = true, call = app.type_search}
+    if words ~= '' then
+        box.buttons = {{'Clear', function()
+            app.view.find = ''
+            app.type_search()
+        end}}
+    end
+    local rows = {box, note(typing and 'The game gets no keys until you press Enter or Esc, or click.'
+                            or 'Quests, missions, zones, monsters and NPCs. Or type //qcm find <name>.')}
     if words == '' then return rows, 'Search' end
     local KEY = {monster = true, person = true}
     for _, row in ipairs(search.find(words, app.zone)) do
@@ -397,7 +409,7 @@ function pages.find(app)
             end
         end
     end
-    if #rows == 1 then add(rows, note('Nothing found.')) end
+    if #rows == 2 then add(rows, note('Nothing found.')) end
     return rows, 'Search'
 end
 
