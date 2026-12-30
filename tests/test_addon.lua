@@ -1425,7 +1425,7 @@ do
         end
     end
     -- Dangers only where you can't ride: off until switched on.
-    local label = need("Only where you can't ride").set_location
+    local label = need("Only show monsters").set_location
     local function kept() return require('lib/store').load(root .. '/addon/data/memory-7.lua').dangers_on_foot end
     assert(not kept())
     for _, value in ipairs({'On', 'Off'}) do
@@ -1459,7 +1459,7 @@ do
     assert(marked(), 'the setting is off: the marks stay')
     local at = assert(image('settings-mythril.png') or image('settings-mythril-on.png'), 'settings').set_position
     click(at[1] + 5, at[2] + 5)
-    label = need("Only where you can't ride").set_location
+    label = need("Only show monsters").set_location
     for _, object in pairs(texts) do
         if words(object) == 'On' and visible(object) and math.abs(object.set_location[2] - label[2]) < 8 then
             click(object.set_location[1] + 2, object.set_location[2] + 5)
