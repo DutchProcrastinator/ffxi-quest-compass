@@ -45,3 +45,4 @@
 - [2026-12-30] A monster in more zones than one lists its zones under its name, and the map window shows one zone — working out all their floors at once would freeze the game.
 - [2026-12-30] Banners are cut out of the game's compressed textures into DDS files in `data/` — the game's images can't be shipped.
 - [2026-12-30] The three Banishing Gates of Garlaige Citadel [S] count as shut: `tools/build_data.py` cuts the lines through them, on their floor only, and adds two missing links — the owner could not open Gate #1. The present-day Citadel is left as it was.
+- [2026-12-30] The arrow on the H hallway of Garlaige Citadel [S] map 1 means south only — it is on the game's map, and the owner asked why the way was not by I-8.

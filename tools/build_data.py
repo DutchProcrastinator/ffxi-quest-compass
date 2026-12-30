@@ -30,8 +30,13 @@ MENDS = {zone: (CLIFF, BARRIER) for zone in (98, 120)}
 # Garlaige Citadel [S]: its Banishing Gates stay shut, so the way to the Wooden Crates is down at A. A gate is
 # (its height, the line across it): only lines on its floor are cut, the floors above and below cross the same spot.
 GATES = {164: [(-2, (-121, -8), (-121, -32)), (-2, (-34, -159), (-6, -159)), (-2, (-34, 119), (-6, 119))]}
-# Open ways that are missing from the lines: below Gate #3, and in the cave at H-9.
-LINKS = {164: [[(-25.6, 103.1, -0.1), (-12.5, 101.5, -0.1)], [(47.9, -98.8, 6.0), (61.7, -88.5, 5.3)]]}
+# Open ways that are missing from the lines: below Gate #3, in the cave at H-9, and beside Gate #1, where the
+# lines of the I-8 hallway only met the others past the gate.
+LINKS = {164: [[(-25.6, 103.1, -0.1), (-12.5, 101.5, -0.1)], [(47.9, -98.8, 6.0), (61.7, -88.5, 5.3)],
+               [(-134.0, -17.4, -0.1), (-134.0, -22.6, -0.1)]]}
+# Passed one way only, as the arrow on the game's map says: the H hallway lets you south, so north is by I-8.
+# (height, the line across it), crossed from north to south.
+ONE_WAY = {164: [(-3, (-188, 88), (-170, 88))]}
 
 
 def lua(value):
@@ -74,13 +79,16 @@ def mend(lines, walls):
             "walls": [*lines.get("walls", []), *walls]}
 
 
-def shut(lines, gates, links):
-    """A zone's lines without those that go through a shut gate, with the missing ones added."""
-    def kept(a, b):
-        return not any(abs(a[2] - height) < 8 and crossing(a, b, left, right) for height, left, right in gates)
-    pieces = [(tuple(a), tuple(b)) for road in lines["roads"] for a, b in zip(road, road[1:])]
-    return {**lines, "roads": [[a, b] for a, b in joined(pieces) if kept(a, b)] + links,
-            "drops": [[a, b] for a, b in lines.get("drops", []) if kept(a, b)]}
+def shut(lines, gates, links, one_way):
+    """A zone's lines without those that go through a shut gate, with the missing ones added. A line that is
+    passed one way only becomes a drop."""
+    def through(a, b, doors):
+        return any(abs(a[2] - height) < 8 and crossing(a, b, left, right) for height, left, right in doors)
+    pieces = list(joined([(tuple(a), tuple(b)) for road in lines["roads"] for a, b in zip(road, road[1:])]))
+    drops = [[a, b] for a, b in lines.get("drops", []) if not through(a, b, gates)]
+    down = [sorted([a, b], key=lambda point: -point[1]) for a, b in pieces if through(a, b, one_way)]
+    return {**lines, "roads": [[a, b] for a, b in pieces if not through(a, b, gates + one_way)] + links,
+            "drops": drops + down}
 
 
 def write_roads(folder, roads):
@@ -110,7 +118,7 @@ def write_travel(db, ways):
     for zone, walls in MENDS.items():
         roads[str(zone)] = mend(roads[str(zone)], walls)
     for zone, gates in GATES.items():
-        roads[str(zone)] = shut(roads[str(zone)], gates, LINKS.get(zone, []))
+        roads[str(zone)] = shut(roads[str(zone)], gates, LINKS.get(zone, []), ONE_WAY.get(zone, []))
     write(db / "travel.lua", {
         "points": data["points"], "desks": data["desks"], "ships": data["ships"], "lines": data["lines"],
         "regions": {int(z): n for z, n in data["regions"].items()}, "avoid": places["avoid"], "entrances": places["entrances"],
