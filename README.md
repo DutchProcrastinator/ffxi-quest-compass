@@ -111,6 +111,8 @@ The add-on reads your quest and mission logs, so it shows the first thing you st
 
 To show another quest or mission, open the expansions with the expansion's button and click one: its list marks what is done (`x`) and under way (`>`). For Wings of the Goddess and the original story, the Nation buttons above that list choose whose line you follow. Your pick stays until you finish it, log out or press "Back to the story". A picked expansion ends at logout too, so each character opens where its story is. The whole story starts with Wings of the Goddess once you have finished its first mission; until then, as with a new character, it starts with your nation's missions. You can still tick steps yourself, for what the game does not tell: the step you are on has a box beside it in the step list. To go back, click an earlier step and press "Continue from here"; a ticked optional step is taken back by clicking it.
 
+Reading ahead ends when you reach the step you were previewing. A later step can tick early if you already have its item. In Breaking the Ice the Rabbit Hide step ticks once you have three in your inventory.
+
 Below a step's text is how long its cutscene's dialog takes to read, at 200 words a minute, from your game's own event scripts. It is all the scene can say, so one viewing may show less.
 
 Every cutscene you watch is timed, from its start to your last answer. After 5, the reading times use your own speed instead: the median words a minute of the last 50 cutscenes, so one you left standing while away hardly counts. Events with less than 50 words (menus) are left out. The times are kept in the add-on's `data/reading.lua`; switch it off under Settings, where "Reset read speed" also throws away what was timed, to start over.

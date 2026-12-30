@@ -35,7 +35,7 @@
       "title": "Have 3 Rabbit Hides",
       "note": "Cletae in Southern San d'Oria (D-8) for 80 gil, Auction House, or Serac Rabbits in Woh Gates.",
       "done": [
-        {"item": 856},
+        {"item": 856, "count": 3},
         {"event": "267:26"}
       ],
       "head": "Get 3 Rabbit Hides",

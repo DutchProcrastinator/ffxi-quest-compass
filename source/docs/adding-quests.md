@@ -61,6 +61,7 @@ A step has:
   - `{"event": "zone:number"}`: a cutscene or talk has ended. The most used.
   - `{"active": true}`: the quest is in the log. For the step that starts it.
   - `{"key_item": id}`, `{"not_key_item": id}`, `{"item": id}`, `{"not_item": id}`: what the player holds.
+    For a minimum quantity, use `{"item": id, "count": 3}`. The default is one.
     Never use a `not_` test alone: it is also true before the player ever had the thing, and then the guide skips to that step. Put the event before it in the same `{}`: `{"event": "zone:number", "not_item": id}`.
   - `{"completed": true}`: only for the last step, and then as the only test.
 

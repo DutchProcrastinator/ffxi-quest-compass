@@ -1916,6 +1916,99 @@ do
     story.step_at, ffxi.get_mob_array, own_story.details = step_at, array, details
 end
 
+-- Progress can change while the window stays open. Advance the clock past the next inventory check.
+do
+    local clock, info = os.clock, windower.ffxi.get_info
+    local elapsed = 0
+    os.clock = function() return clock() + elapsed end
+    local function refresh()
+        elapsed = elapsed + 1.1
+        frames(2)
+    end
+    local function login(id)
+        events.logout()
+        logged_in.id, logged_in.status = id, 0
+        events.login()
+        events.prerender()
+    end
+    local function choose(name)
+        command('find', name:lower())
+        press(name .. ' (')
+        frames()
+        wheel(40)
+    end
+
+    login(10)
+    local function main_map()
+        for _, object in pairs(prims) do
+            if visible(object) and object.set_texture and object.set_texture[1]:find('87-1', 1, true) then return object end
+        end
+    end
+    local main = assert(main_map())
+    local at, size = main.set_position, main.set_size
+    assert(mouse(10, at[1] + size[1] / 2, at[2] + size[2] / 2, 1))
+    frames()
+    assert(main_map().set_texture[1]:find('87-1-2x-', 1, true))
+    login(11)
+    assert(main_map().set_texture[1]:find('87-1.bmp', 1, true), 'main map kept the previous zoom')
+
+    choose('Breaking the Ice')
+    tick()
+    frames()
+    for count = 1, 2 do
+        bag[2] = {id = 856, count = count}
+        refresh()
+        need('Get 3 Rabbit Hides')
+    end
+    wheel(40)
+    press('Have a Raaz Tusk')
+    frames()
+    need('Reading step 3')
+    bag[3] = {id = 856, count = 1}
+    refresh()
+    need('Get a Raaz Tusk')
+    assert(not text('Reading step 3'))
+    bag[2], bag[3] = nil, nil
+    refresh()
+    assert(not text('Reading step 3'), 'the old preview came back')
+    need('Get 3 Rabbit Hides')
+
+    choose('Chocobo Panic')
+    local function marker()
+        local y = need('Get Grauberg Greens').set_location[2]
+        for _, object in pairs(prims) do
+            if visible(object) and object.set_texture and math.abs(object.set_position[2] - y) < 3 then
+                local state = object.set_texture[1]:match('mythril%-(%w+)%.png$')
+                if state then return state end
+            end
+        end
+    end
+    assert(marker() == 'todo')
+    bag[2] = {id = 5444, count = 1}
+    refresh()
+    assert(marker() == 'done', 'the later step did not tick')
+    need('Talk to Kuoh Rhel')
+    bag[2] = nil
+    refresh()
+    assert(marker() == 'todo', 'the later step stayed ticked')
+
+    choose('Better Part of Valor')
+    press('Talk to Leadavox')
+    frames()
+    press('Continue from here')
+    windower.ffxi.get_info = function() return {zone = 83, time = 720} end
+    events['zone change'](83)
+    frames()
+    need('Talk first: Leadavox')
+    events['outgoing chunk'](0x05B, ('\0'):rep(16) .. le16(83) .. le16(101))
+    refresh()
+    need('Trade the Gnole Claw to Leadavox')
+    need('You have talked to Leadavox')
+    assert(not text('Talk first: Leadavox'))
+    events.logout()
+    os.clock, windower.ffxi.get_info = clock, info
+end
+
 os.execute('rm -r "' .. root .. '"')
 -- Every spot where a gathering point was seen is kept, also over a reload; one is bright only while loaded.
 do

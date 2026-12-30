@@ -739,7 +739,8 @@ class Guide:
             "completed": lambda v: self.completed(quest, progress),
             "key_item": lambda v: v in held,
             "not_key_item": lambda v: v not in held,
-            "item": lambda v: progress.get("items", {}).get(str(v), 0) > 0,
+            "item": lambda v: progress.get("items", {}).get(str(v), 0) >= test.get("count", 1),
+            "count": lambda v: "item" in test,
             "not_item": lambda v: "items" in progress and str(v) not in progress["items"],
             "event": lambda v: v in events,
         }

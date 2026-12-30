@@ -447,7 +447,8 @@ local function met(quest, test, progress)
         elseif key == 'completed' then holds = story.completed(quest, progress)
         elseif key == 'key_item' then holds = progress.key_items[value] == true
         elseif key == 'not_key_item' then holds = not progress.key_items[value]
-        elseif key == 'item' then holds = (progress.items[value] or 0) > 0
+        elseif key == 'item' then holds = (progress.items[value] or 0) >= (test.count or 1)
+        elseif key == 'count' then holds = test.item ~= nil
         elseif key == 'not_item' then holds = next(progress.items) ~= nil and not progress.items[value]
         elseif key == 'event' then holds = progress.events[value] == true
         end

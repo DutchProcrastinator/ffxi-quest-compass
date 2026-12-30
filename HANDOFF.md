@@ -28,6 +28,8 @@
 **Known leftovers:** checker errors in `journey-abroad` and `magicite` are events in other parts of split server scripts (checked). The checker reports five names that differ from the server's and two `magicite-bastok` events that are in script 4_1.
 
 ## History
+**Version 0.86:** Breaking the Ice now needs three Rabbit Hides to tick the item step. Both maps reset their zoom at logout. A preview ends when its step becomes current, and the guide refreshes when a conversation changes the instructions or a later step ticks. Lua and Python tests pass, not tried in the game.
+
 **Version 0.83:** extra step icons also show swords (`fight`, by step title, `tools/build_data.py`), a bag and an hourglass. Tests pass, not tried in the game.
 
 **Version 0.82:** three map fixes included in the 0.81 commit now have regression tests. The whole map redraws when framing ends, gathering spots on different floors stay separate, and the second window forgets its zoom at logout. Tested with the Windower stand-in only.

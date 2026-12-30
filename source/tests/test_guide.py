@@ -143,6 +143,13 @@ class GuideTest(unittest.TestCase):
         self.assertFalse(named["Better Part of Valor"]["strict"])
         self.assertEqual(self.guide.progressed({}), {})
 
+    def test_rabbit_hides(self):
+        quest = self.guide.by_id["breaking-the-ice"]
+        for count, expected in [(0, 1), (1, 1), (2, 1), (3, 2), (4, 2)]:
+            state = {"items": {"856": count}}
+            self.assertEqual(self.guide.step(quest, state, [], manual=1)[0], expected)
+        self.assertEqual(self.guide.step(quest, {}, ["267:26"], manual=1)[0], 3)
+
     def test_manual(self):
         self.assertEqual(self.step(manual=3), 3)
         self.assertEqual(self.step(claw=1, manual=3), 4)

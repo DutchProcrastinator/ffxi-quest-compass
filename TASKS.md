@@ -4,6 +4,7 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
+- Version 0.86 in the game: check the three hides in Breaking the Ice, the switch to trade instructions after speaking to Leadavox, and a later step ticking when you get its item early. Check that a preview ends on reaching its step and that the main map opens whole after switching characters.
 - Version 0.82 in the game: zoom the second map, log out and open that map on another character. It should show the whole map. Check that the main map redraws when the route disappears.
 - Version 0.83 in the game: swords on battle steps, a bag that turns green, an hourglass on In a Haze of Glory.
 - Version 0.81 in the game: switch Settings, Extra step icons, on: the steps of The Price of Valor show clocks and arrows that don't overlap the titles, in all three styles.
@@ -37,6 +38,7 @@ Port as much of Quest Compass as possible into the add-on.
 - None known.
 
 ## Recently Completed
+- Version 0.86: fixed five progress and map bugs with regression tests in `tests/test_addon.lua` and `source/tests/test_guide.py`.
 - [2026-12-31] Version 0.82: regression tests for ending route framing, gathering spots at the same coordinates on different floors and clearing the second map's zoom on logout.
 - [2026-12-30] Version 0.74: real steps for 129 more quests and missions (Claude 115, `agy` 14); 418 stubs left. Tests and checker; not read through or checked in the game.
 - [2026-12-30] Version 0.69: real steps for 21 more main missions (`agy`); 547 stubs left. Tests; not read through or checked in the game.

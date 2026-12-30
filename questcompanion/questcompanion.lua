@@ -3,7 +3,7 @@
 -- you click its Superwarp button. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.85'
+_addon.version = '0.86'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -161,17 +161,26 @@ local function find_items(bring)
     return found
 end
 
--- The current step and what you carry for it: when this changes the page is drawn again.
+-- Redraw also when a later step ticks or a conversation changes the words of the step in view.
 local function progress_signature()
     local quest = app.quest
-    local parts = {quest.id, (story.step(quest, memory, app.progress)), story.extras_ticked(quest, memory)}
-    local bring = story.details(quest).bring
+    local current, done = story.step(quest, memory, app.progress)
+    if app.view.peek == current then app.view.peek = nil end
+    local shown = app.view.peek or current
+    local details = story.details(quest)
+    local parts = {quest.id, current, story.extras_ticked(quest, memory)}
+    for index = current + 2, #details.steps do
+        if done[index] then parts[#parts + 1] = 'done' .. index end
+    end
+    local step = details.steps[shown + 1]
+    if step and step.after and app.progress.events[step.after.event] then parts[#parts + 1] = step.after.event end
+    local bring = details.bring
     app.stored = find_items(bring)
     for _, entry in ipairs(bring) do
         for _, place in ipairs(app.stored[entry.item]) do parts[#parts + 1] = entry.item .. ':' .. place[1] .. ':' .. place[2] end
     end
     -- A wait counts down and ends on its own.
-    local head, more = waits.warning(quest, app.view.peek or parts[2], memory, os.time())
+    local head, more = waits.warning(quest, shown, memory, os.time())
     parts[#parts + 1] = head
     parts[#parts + 1] = more
     return table.concat(parts, ' ')
@@ -1411,6 +1420,7 @@ end)
 windower.register_event('logout', function()
     side.close()
     side.forget()
+    map_zoom = zoom.new()
     hide()
     field.release()
     memory, memory_of, app.memory, left, top, ui.scale = nil, nil, nil, nil, nil, 1
