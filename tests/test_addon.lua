@@ -124,12 +124,12 @@ local function press(wanted)
     local at = need(wanted).set_location
     click(at[1] + 2, at[2] + 5)
 end
-local function tick(which)    -- a step's checkbox: 'off' or 'on'
+local function tick()    -- the step's checkbox
     local box
     for _, object in pairs(prims) do
-        if object.set_texture and object.set_texture[1]:find('icons/check-' .. which .. '.png', 1, true) and visible(object) then box = object end
+        if object.set_texture and object.set_texture[1]:find('icons/check.png', 1, true) and visible(object) then box = object end
     end
-    local at = assert(box, 'no box: ' .. which).set_position
+    local at = assert(box, 'no box').set_position
     click(at[1] + 2, at[2] + 2)
 end
 local function image(ending)
@@ -322,12 +322,14 @@ press('A Crystalline Prophecy (Crystalline Prophecy 1)')
 frames()
 need('Go to ')
 wheel(20)
-tick('off')
+tick()
 local _, saved = quest_title()
 assert(saved.ticks['a-crystalline-prophecy'] == 1 and saved.quest == 'a-crystalline-prophecy')
 need('Quest complete')
 wheel(20)
-tick('on')
+press(require('lib/story').details(story.by_id['a-crystalline-prophecy']).steps[1].title:sub(1, 12))
+frames()
+press('Continue from here')
 assert(select(2, quest_title()).ticks['a-crystalline-prophecy'] == 0)
 wheel(20)
 press('Open BG Wiki')

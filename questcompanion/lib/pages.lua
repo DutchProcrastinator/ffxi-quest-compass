@@ -388,12 +388,7 @@ function pages.quest(app)
                          app.redraw()
                      end}
         skin.step(row, done[index] and 'done' or now and 'now' or 'todo', index)
-        -- An empty box on the step you are on, a ticked one on the step before: it takes that tick back.
-        if now and can_tick then
-            row.buttons, row.wrap = {{tick, check = false}}, true
-        elseif index == current and not completed then
-            row.buttons, row.wrap = {{function() story.undo(quest, memory, progress) app.changed() end, check = true}}, true
-        end
+        if now and can_tick then row.buttons, row.wrap = {{tick, check = true}}, true end
         add(rows, row)
     end
     for index, item in ipairs(extras) do
@@ -401,9 +396,9 @@ function pages.quest(app)
         local row = {text = 'Optional: ' .. item.title}
         skin.step(row, state, #details.steps + index)
         if state == 'now' and not peek then
-            row.buttons, row.wrap = {{function() tick_extra(ticked + 1) end, check = false}}, true
-        elseif index == ticked then
-            row.buttons, row.wrap = {{function() tick_extra(ticked - 1) end, check = true}}, true
+            row.buttons, row.wrap = {{function() tick_extra(ticked + 1) end, check = true}}, true
+        elseif state == 'done' then     -- a click on a ticked one goes back to it
+            row.call = function() tick_extra(index - 1) end
         end
         add(rows, row)
         if not finished then add(rows, {text = item.text, color = 'mute', size = 9, indent = 10}) end

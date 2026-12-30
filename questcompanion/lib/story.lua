@@ -504,16 +504,6 @@ local function set_marks(memory, quest, ticks, undone)
     memory.undone[quest.id] = next(undone) and undone or nil
 end
 
--- Take back the last tick, by hand or by the game.
-function story.undo(quest, memory, progress)
-    local last = story.step(quest, memory, progress) - 1
-    if last < 0 or story.completed(quest, progress) then return end
-    local undone = memory.undone and memory.undone[quest.id] or {}
-    -- The steps before it may only be proven by this one, so they stay ticked by hand.
-    if ticked_by_game(quest, story.details(quest).steps[last + 1], progress) then undone[last] = true end
-    set_marks(memory, quest, last, undone)
-end
-
 -- Go on from another step (from 0), back or ahead.
 function story.rewind(quest, memory, progress, target)
     local steps = story.details(quest).steps

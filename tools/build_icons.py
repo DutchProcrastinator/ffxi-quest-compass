@@ -84,11 +84,9 @@ fade("cartographer-shade", "#0b0d10f0", "#0b0d1000")
 
 grip = '<path d="M13 4 4 13M13 9 9 13" stroke="#aeb4c8" stroke-width="1.5" stroke-linecap="round"/>'
 png(OUT / "grip.png", ("0 0 14 14", grip), 14)
-# A step's checkbox, empty and ticked.
+# A step's empty checkbox.
 box = '<rect x="-6" y="-6" width="12" height="12" rx="2.5" fill="#0b0d10" stroke="#aeb4c8" stroke-width="1.4"/>'
-tick = '<path d="M-3.5 0-1 2.8 3.8-3" fill="none" stroke="#8ccf9b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
-png(OUT / "check-off.png", ("-7 -7 14 14", box), 14)
-png(OUT / "check-on.png", ("-7 -7 14 14", box + tick), 14)
+png(OUT / "check.png", ("-7 -7 14 14", box), 14)
 # Your arrow in 16 directions, clockwise from north: a game image can't be turned.
 for step in range(16):
     arrow = f'<path d="M0-9 6 7 0 3.3-6 7Z" transform="rotate({step * 22.5})" fill="#1668c7" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>'
