@@ -459,6 +459,17 @@ local bare = {quests = {}, events = {}, key_items = {}, items = {}, jobs = {}, s
 local planned = route.plan({zone = 230, progress = bare, marks = {}})
 assert(planned.claims[1] and planned.claims[1].how)
 
+-- Inside a step's battlefield no way leads back to where it is entered; a place you ask for still gets one.
+do
+    local story = require('lib/story')
+    story.list()
+    local fight = story.details(story.by_id['in-a-haze-of-glory']).steps[2]
+    local inside = route.plan({zone = 129, progress = bare, marks = {}, step = fight})
+    assert(not inside.head and not inside.travel and not inside.target)
+    assert(route.plan({zone = 230, progress = bare, marks = {}, step = fight}).travel)
+    assert(route.plan({zone = 129, progress = bare, marks = {}, step = fight, destination = {zone = 164}}).travel)
+end
+
 -- Planning gives up the frame only inside its own job, not in another coroutine such as an event of Windower's.
 do
     local budget = require('lib/budget')

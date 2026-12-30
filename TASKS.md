@@ -4,6 +4,7 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
+- Version 0.33 in the game: inside Ghoyu's Reverie (In a Haze of Glory) the window keeps the fight step, with no "Go to Garlaige Citadel [S]".
 - Version 0.31 in the game: in Garlaige Citadel [S], the way to the Wooden Crates goes up the I-8 hallway on map 1, then by A, not through Banishing Gate #1.
 0. Version 0.28 in the game: the Settings page; each On/Off; put on the Warp Ring and warp (also to a home point in the zone you are in): after about 5 seconds a warning and a chat line, gone when you take it off.
 1. Version 0.27 in the game: a step that needs a new day (time left, chat line, New day setting); the warning when an XP or CP ring runs out; "?" beside "Do you have"; `//qcm find` a monster, its map and Route; danger marks, their names on hover, any stutter; the Upgrades page against the game's menus; banners on the Expansions page.
@@ -24,6 +25,7 @@ Port as much of Quest Compass as possible into the add-on.
 - Standing at H-8 on map 1 of Garlaige Citadel [S] sometimes quickly switches to map 4 and back again.
 
 ## Recently Completed
+- [2026-12-30] Version 0.33: in a step's battlefield zone (Ghoyu's Reverie and six other quests' battles) no way back is shown. Run with a stand-in only.
 - [2026-12-30] Version 0.31: the way north in Garlaige Citadel [S] goes up the I-8 hallway, as the H hallway only lets you south. Planned with the add-on's own code; not tried in the game.
 - [2026-12-30] Version 0.30: the way in Garlaige Citadel [S] no longer goes through the Banishing Gates. Planned with the add-on's own code and drawn on the maps; not tried in the game.
 - [2026-12-30] Version 0.29: the Guides page removed. Run with a stand-in only.

@@ -38,6 +38,16 @@ LINKS = {164: [[(-25.6, 103.1, -0.1), (-12.5, 101.5, -0.1)], [(47.9, -98.8, 6.0)
 # (height, the line across it), crossed from north to south.
 ONE_WAY = {164: [(-3, (-188, 88), (-170, 88))]}
 
+# Battles fought in a zone of their own, by quest and step (from 0): in it you are where the step wants you, so no
+# way is shown back to where it is entered.
+BATTLES = {"in-a-haze-of-glory": {1: 129},              # Ghoyu's Reverie
+           "a-nation-on-the-brink": {1: 86},            # Everbloom Hollow
+           "bonds-that-never-die": {6: 86},
+           "distorter-of-time": {0: 93},                # Ruhotz Silvermines
+           "yggdrasil-beckons": {1: 271, 3: 264},       # Cirdas Caverns [U], Yorcia Weald [U]
+           "maiden-of-the-dusk": {2: 182},              # Walk of Echoes
+           "when-wills-collide": {1: 182}}
+
 
 def lua(value):
     if value is None:
@@ -224,9 +234,9 @@ def main():
                       "finished": quest["finished"],
                       "bring": [{"name": b["name"], "item": b["item"], "until": b["until"]} for b in quest.get("bring", [])],
                       "steps": [{"title": s["title"], "note": s["note"], "head": s["head"], "text": s["text"], "zone": s.get("zone"),
-                                 "spot": s.get("spot"),
+                                 "spot": s.get("spot"), "battle": BATTLES.get(quest["id"], {}).get(i),
                                  "places": s.get("places"), "from": {int(z): n for z, n in s.get("from", {}).items()} or None,
-                                 "done": s["done"], "cutscene": s.get("cutscene"), "any_order": s.get("any_order"), "after": s.get("after")} for s in quest["steps"]]})
+                                 "done": s["done"], "cutscene": s.get("cutscene"), "any_order": s.get("any_order"), "after": s.get("after")} for i, s in enumerate(quest["steps"])]})
         page = pages.get(quest["id"])
         texts.append(page and {"page": page["page"], "url": wiki.url(page["page"]), "changed": page["changed"] or None,
                                "steps": page["steps"]})

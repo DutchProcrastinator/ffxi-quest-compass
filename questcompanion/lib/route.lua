@@ -278,7 +278,7 @@ function route.plan(env)
         out.head = arrived and 'You are in ' .. out.label or 'Go to ' .. out.label
         if arrived then return out end
     end
-    if not step or zone == 0 then return out end
+    if not step or zone == 0 or not destination and step.battle == zone then return out end
     local goal, name = goal_of(env, step, zone)
     if not goal then return out end
     out.goal = goal
