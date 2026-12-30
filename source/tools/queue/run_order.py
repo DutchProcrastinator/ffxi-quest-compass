@@ -123,4 +123,5 @@ def main():
     log(f"end: {sum(done(s[0]) for s in all_stubs)} of {len(all_stubs)} written")
 
 
-main()
+if __name__ == "__main__":
+    main()
