@@ -140,6 +140,20 @@ function links.quests(name, shown)
     return out
 end
 
+-- 'done' when a quest the link opens is completed, else 'now' when you are on one, as the game says.
+function links.state(name, shown, progress)
+    local state
+    story.list()
+    for _, to in ipairs(links.quests(name, shown)) do
+        local quest = story.by_id[to.id]
+        if quest then
+            if story.completed(quest, progress) then return 'done' end
+            if story.active(quest, progress) then state = 'now' end
+        end
+    end
+    return state
+end
+
 function links.address(name)
     local quest = load().quests[name]
     return quest and quest.url or links.url(name)

@@ -167,13 +167,19 @@ end
 -- In a text, a name between OPEN and CLOSE is a link; JOIN stands for a space in it, so it is not wrapped apart.
 local OPEN, CLOSE, JOIN = '\2', '\3', '\31'
 local LINK = OPEN .. '([^' .. CLOSE .. ']*)' .. CLOSE .. '?'
+-- Behind a quest you finished or are on, inside its link (markQuests in quest-compass's ui/app.js). Arial has no
+-- U+2713 or U+25C6, so a root sign and the card diamond. DONE starts the check mark's own colour.
+local DONE = '\4'
+local MARKS = {done = JOIN .. DONE .. '\226\136\154', now = JOIN .. '\226\153\166'}
 
--- The text with the names at these places ({from, to}, in order) marked as links.
+-- The text with the names at these places ({from, to}, in order) marked as links. state: 'done' or 'now', for a
+-- mark behind the name.
 function ui.linked(text, spans)
     local parts, at = {}, 1
     for _, span in ipairs(spans) do
         parts[#parts + 1] = text:sub(at, span[1] - 1)
-        parts[#parts + 1] = OPEN .. text:sub(span[1], span[2]):gsub(' ', JOIN) .. CLOSE
+        parts[#parts + 1] = OPEN .. text:sub(span[1], span[2]):gsub(' ', JOIN)
+                            .. (MARKS[span.state] or '') .. CLOSE
         at = span[2] + 1
     end
     parts[#parts + 1] = text:sub(at)
@@ -194,7 +200,7 @@ function ui.share(lines, calls)
     return shared
 end
 
-local function plain(text) return (text:gsub('[' .. OPEN .. CLOSE .. ']', ''):gsub(JOIN, ' ')) end
+local function plain(text) return (text:gsub('[' .. OPEN .. CLOSE .. DONE .. ']', ''):gsub(JOIN, ' ')) end
 
 -- backed: on a dark backing, so it reads on a light map. calls: what the links in the text do, in order.
 function ui.text(x, y, text, color, size, bold, backed, calls)
@@ -215,8 +221,11 @@ function ui.text(x, y, text, color, size, bold, backed, calls)
     set(item, 'color', ('%d %d %d'):format(color[1], color[2], color[3]), windower.text.set_color, 255, color[1], color[2], color[3])
     local shown = text
     if text:find(OPEN, 1, true) then
-        local c = ui.colors.me
-        shown = plain(text:gsub(LINK, function(name) return ('\\cs(%d,%d,%d)%s\\cr'):format(c[1], c[2], c[3], name) end))
+        local c, ok = ui.colors.me, ui.colors.ok
+        local check = ('\\cr\\cs(%d,%d,%d)'):format(ok[1], ok[2], ok[3])
+        shown = plain(text:gsub(LINK, function(name)
+            return ('\\cs(%d,%d,%d)%s\\cr'):format(c[1], c[2], c[3], (name:gsub(DONE, check)))
+        end))
         local whole, number, from = ui.width(plain(text), size, bold), 0, 1
         while true do
             local at, to, name = text:find(LINK, from)
@@ -256,7 +265,7 @@ end
 local NARROW, WIDE = "[ijlI%.,:;'!|]", '[mwMW@%%]'
 local function measure(char, size)
     local em = size * 4 / 3
-    if char == OPEN or char == CLOSE then return 0 end
+    if char == OPEN or char == CLOSE or char == DONE then return 0 end
     if char == JOIN then char = ' ' end
     if char:match(NARROW) then return em * 0.26 end
     if char:match(WIDE) then return em * 0.86 end

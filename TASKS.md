@@ -4,6 +4,7 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
+-3. Try version 0.20 in the game: a √ behind finished quests and missions named in a text, a ♦ behind those you are on; both show (no empty box), and a click still lands on the right name.
 -2. Try version 0.19 in the game: from the west side of Sauromugue Champaign, then and now, the way to the Cavernous Maw goes through Garlaige Citadel and out at J-10; from that exit the line reaches the maw. Also Go back after a click on a name (0.18).
 -1. Try version 0.17 in the game: names coloured in the texts, a click lands on the right name (also late in a line), the menu, the map window (move, resize, `<` `>`, Route, BG Wiki, your arrow), any stutter when the window is redrawn.
 0. Try version 0.16 in the game: how long a route to Garlaige Citadel takes and whether it freezes; scrolling; whether the window flashes or the map turns white on a redraw; anything drawn over what it shouldn't be.
@@ -34,6 +35,7 @@ Port as much of Quest Compass as possible into the add-on.
 - Standing at H-8 on map 1 of Garlaige Citadel [S] sometimes quickly switches to map 4 and back again.
 
 ## Recently Completed
+- [2026-12-30] Version 0.20: a check mark behind finished quests and missions named in a text, a diamond behind those under way, as in Quest Compass. Run with a stand-in only.
 - [2026-12-30] Version 0.19: the way to Sauromugue's Cavernous Maw ([S] and present) goes through Garlaige Citadel, as the barrier at I-9/I-10 can't be passed. Planned with the add-on's own code from both sides; not tried in the game.
 - [2026-12-30] Version 0.18: a Go back button after a click on a name, and the way to the Cavernous Maw of Sauromugue Champaign ([S] and present) goes round by H-9. Checked on the game's ground and with a stand-in; not tried in the game.
 - [2026-12-30] Version 0.17: names in texts are links, as in Quest Compass, and maps open in a second window. The same names are found as by the app on all 8244 step texts; drawn with the real maps; not tried in the game.

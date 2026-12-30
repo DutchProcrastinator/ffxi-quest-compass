@@ -709,6 +709,32 @@ do
     assert(links.url("Count Borel's letter") == "https://www.bg-wiki.com/ffxi/Count_Borel's_letter")
     assert(#links.routes(res, 'Jugner Forest') == 1 and #links.routes(res, 'Iron Eater') <= 1)
 
+    -- A check mark behind a finished quest, a diamond behind one under way; not behind the one in view.
+    do
+        package.loaded['lib/links'] = nil        -- the story was loaded anew above
+        local story, links = require('lib/story'), require('lib/links')
+        story.list()
+        local id = links.quests('A Crystalline Prophecy')[1].id
+        local completed, active = story.completed, story.active
+        local done, now = false, false
+        story.completed = function(quest) return done and quest.id == id end
+        story.active = function(quest) return now and quest.id == id end
+        local function state(shown) return links.state('A Crystalline Prophecy', shown, {}) end
+        assert(state() == nil)
+        now = true
+        assert(state() == 'now')
+        done = true
+        assert(state() == 'done' and state(id) ~= 'done')
+        story.completed, story.active = completed, active
+
+        local item = ui.text(0, 0, ui.linked('See Prophecy.', {{5, 12, state = 'done'}}), 'ink', 10, false, false, {})
+        local c, ok = ui.colors.me, ui.colors.ok
+        assert(texts[item.name].text == ('See \\cs(%d,%d,%d)Prophecy \\cr\\cs(%d,%d,%d)\226\136\154\\cr.'):format(
+                   c[1], c[2], c[3], ok[1], ok[2], ok[3]), texts[item.name].text)
+        item = ui.text(0, 0, ui.linked('See Prophecy.', {{5, 12, state = 'now'}}), 'ink', 10, false, false, {})
+        assert(texts[item.name].text:find('Prophecy \226\153\166\\cr.', 1, true))
+    end
+
     -- A name is not wrapped apart, and its calls stay with its line.
     local marked = ui.linked('Go and see the Decrepit Gnole', {{16, 29}})
     local lines = ui.wrap(marked, 110, 10)

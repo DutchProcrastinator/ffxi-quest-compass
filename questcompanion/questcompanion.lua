@@ -2,7 +2,7 @@
 -- Read-only towards the game: it sends nothing, and writes only in its own data folder.
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.19'
+_addon.version = '0.20'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -213,18 +213,26 @@ function app.follow(name, as_quest)
     app.go('link')
 end
 
+-- The mark behind a name that means a quest or mission.
+local function state_of(name, as_quest)
+    return as_quest and links.state(name, app.quest.id, app.progress) or nil
+end
+
 -- The text with its names as links, and what they do, for a row of a list.
 function app.linked(text)
     local found = links.find(app.res, text)
     local calls = {}
-    for index, at in ipairs(found) do calls[index] = function() app.follow(at.name, at.as_quest) end end
+    for index, at in ipairs(found) do
+        at.state = state_of(at.name, at.as_quest)
+        calls[index] = function() app.follow(at.name, at.as_quest) end
+    end
     return ui.linked(text, found), calls
 end
 
 -- The same for a text that is a name and nothing else.
 function app.named(name, as_quest)
     links.routes(app.res, name)
-    return ui.linked(name, {{1, #name}}), {function() app.follow(name, as_quest) end}
+    return ui.linked(name, {{1, #name, state = state_of(name, as_quest)}}), {function() app.follow(name, as_quest) end}
 end
 
 function app.show_map(name, places)

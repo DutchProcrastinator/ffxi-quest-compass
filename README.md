@@ -62,7 +62,7 @@ From any other page, the sidebar's (or tab's) button with the expansion's name t
 Ticks, marks, settings and the window's place are kept per character in the add-on's `data` folder.
 
 ## Links
-Names of zones, monsters, people, items, quests and missions in the texts are coloured: click one. As in Quest Compass, you get what it offers: open that quest, a route there, View map, or its BG Wiki page. A name with only a wiki page opens your browser right away, and a monster whose spawns are known shows them on a map.
+Names of zones, monsters, people, items, quests and missions in the texts are coloured: click one. As in Quest Compass, you get what it offers: open that quest, a route there, View map, or its BG Wiki page. A name with only a wiki page opens your browser right away, and a monster whose spawns are known shows them on a map. A quest or mission named in a text has a √ behind it when you finished it, and a ♦ while you are on it.
 
 Maps open in a second window, which stays open beside the guide: you are on it while it shows your map, `<` and `>` go through the zones or floors, and you can route from it. Drag its title bar to move it, its corner to resize it. `//qcm off` closes both windows.
 
