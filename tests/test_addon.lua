@@ -871,6 +871,8 @@ do
     local quest = fresh.by_id['dancers-in-distress']
     assert(fresh.details(fresh.by_id['wrath-of-the-griffon']).extras[1].text:find('20,147', 1, true))
     assert(quest.extras == 1 and fresh.details(quest).extras[1].title == 'Get a Cernunnos Bulb')
+    local hunt = fresh.details(quest).extras[1]
+    assert(hunt.zone == 82 and #hunt.places == 3 and hunt.places[1][2] == hunt.spot and hunt.spot:find('^monster:Wandering Sapling:%d+$'))
     local kept = {running = quest.id, ticks = {[quest.id] = quest.steps}, logs = {}, events = {}}
     local seen = {quests = {[200] = ('0'):rep(256)}, events = {}, key_items = {}, items = {}}
     assert(fresh.follow(kept, seen) and kept.after == quest.id and fresh.current(kept, seen) == quest)

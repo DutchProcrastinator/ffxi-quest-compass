@@ -127,8 +127,20 @@ BRING = {
 }
 
 
-def after(title, text, zone=None, spot=None):
-    return {"title": title, "text": text, "zone": zone, "spot": spot}
+def after(title, text, zone=None, spot=None, places=None):
+    return {"title": title, "text": text, "zone": zone, "spot": spot, "places": places}
+
+
+def spawns(zone, name, *near):
+    """Places to route to: for each (east, north), the monster's spawn point closest to it, as [zone, spot]."""
+    found = json.loads((SOURCE / "quests" / "search.json").read_text(encoding="utf8"))["monsters"][name][str(zone)][2:]
+    return [[zone, f"monster:{name}:{min(range(len(found)), key=lambda i: math.dist(found[i][:2], at)) + 1}"]
+            for at in near]
+
+
+def hunt(title, text, places):
+    """An optional step with a route: to the first of the places you can walk to, else the quickest to get to."""
+    return after(title, text, places[0][0], places[0][1], places)
 
 
 # What can still be done once a quest is finished, or before you leave the spot where it ended. Ticked by hand only,
@@ -142,9 +154,11 @@ AFTER = {
         "Westerly Breeze in Western Adoulin (I-5) pays 19,716 gil for Vegetable Gruel, or 39,432 gil for Medicinal Gruel.")],
     "can-cardians-cry": [after("Trade Apururu a Bruised Starfruit",
         "Apururu pays 1,000 gil for a Bruised Starfruit.")],
-    "dancers-in-distress": [after("Get a Cernunnos Bulb",
+    "dancers-in-distress": [hunt("Get a Cernunnos Bulb",
         "Before you leave Jugner Forest [S], kill Wandering Saplings for a Cernunnos Bulb; some are at J-6 and F-10. "
-        "The next mission needs one for each player doing it.")],
+        "The next mission needs one for each player doing it.",
+        # F-10, F-8 and J-6: the forest's parts don't connect.
+        spawns(82, "Wandering Sapling", (-403, -362), (-326, 52), (252, 291)))],
     "destinys-device": [after("See Zurko-Bazurko's cutscene",
         "Talk to Zurko-Bazurko by the proto-waypoint in Mhaura.")],
     "eternal-mercenary": [after("Get Trust: Nashmeira",

@@ -1,5 +1,6 @@
 # DECISIONS.md — Architecture Decision Log
 
+- [2026-12-30] An optional step can have places to route to (`hunt` in `tools/build_data.py`): spawn points picked by position, one for each part of the zone — asked by the owner for the saplings. Only Dancers in Distress has them so far.
 - [2026-12-30] Each kind of travel, and Warp (ring, spell, scroll), can be switched off for routes under My teleporters, kept per character in `memory.unused` — asked by the owner. It doesn't change which teleporters you have or are told to claim.
 - [2026-12-30] Items a step asks for are looked for in every bag but the recycle bin, and named per bag — asked by the owner. Steps still tick on the inventory only, as in `quest-compass`, and only it shows green: trades need the item there.
 - [2026-12-30] Items `quest-compass` lists none of are picked by hand from the step texts (`BRING` in `tools/build_data.py`), with Windower's item ids — matching names by script also finds rewards and spells.
