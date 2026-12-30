@@ -4,6 +4,7 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
+- Version 0.43 in the game: read a later step, then let the quest move on to another (finish it): no step of the new quest shows as read ahead.
 - Version 0.41 in the game: in a zone with more than one map, `//qcm next` several times goes round them (the search scroll works).
 - Version 0.42 in the game: with a second character, the map window opens at that character's own place.
 - Version 0.40 in the game: Log, Records: type a name in the field. Done, active and locked records say so, and a locked one says what opens it. Compare a few with the game's own menu.
@@ -14,7 +15,8 @@ Port as much of Quest Compass as possible into the add-on.
 - Version 0.20 in the game: still to see are the ♦ behind a quest you are on, and clicks on names late in a marked line (the √ works).
 
 ## Later
-- Bug hunt not yet done in: `lib/` pages, ui, links, travel, route, floors, roads, collect, tour, story, upgrades, cutscenes, banners, skin; `tools/`.
+- Bug hunt not yet done in: `lib/` links, travel, route, floors, roads, collect, tour, upgrades, search, side, cutscenes, banners, skin; `tools/`. Read once, one find: `questcompanion.lua`, `lib/` pages, ui, story, waits, ring, field, clock, records, map.
+- Unproven, from the bug hunt: a `//qcm` command while zoning (no player for a moment) may swap the loaded memory for an empty one (`load_memory`); `store.save` writes over the file in place, so a crash while writing would lose the ticks.
 
 ## From Quest Compass (relevant here, not yet done)
 - Regenerate the add-on's data (`tools/build_data.py`) if quest steps change in `quest-compass`. Current on 2026-12-30: a rebuild changes nothing.
@@ -24,6 +26,7 @@ Port as much of Quest Compass as possible into the add-on.
 - None known.
 
 ## Recently Completed
+- [2026-12-30] Version 0.43: a step read ahead stayed open on the next quest, so the route could lead to that quest's step. Covered by a test; not tried in the game.
 - [2026-12-30] Version 0.42: after switching characters the map window opened where the last one had it. Run with a stand-in only.
 - [2026-12-30] Version 0.41: `//qcm next` got stuck on map 1 after one round; a click after typing threw search results back to the top. Both covered by tests; not tried in the game.
 - [2026-12-30] Version 0.40: records are searchable and say which are locked. Run with a stand-in only.
