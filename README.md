@@ -36,7 +36,7 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 | Dangerous monsters on the map | yes, switch off under Settings |
 | Guides | left out: a page of links adds nothing |
 | Quests and missions under way, Records of Eminence | the add-on's own, see Log |
-| Settings | size, style, step text, dangers on the map, warnings |
+| Settings | size, style, step text, dangers on the map, warnings, timing of cutscenes |
 | Routes, fastest way, teleporters to claim, ring cooldowns, Superwarp commands | yes, see Routes |
 | Fastest missing teleports route | yes, see Teleports route |
 | Names in texts as links, with view map, route and BG Wiki | yes, see Links |
@@ -100,6 +100,8 @@ The add-on reads your quest and mission logs, so it shows the first thing you st
 Choose shows another quest or mission of the expansion (`x` done, `>` under way) until you finish it, or until you pick "Next in the story". You can still tick steps yourself, for what the game does not tell.
 
 Below a step's text is how long its cutscene's dialog takes to read, at 200 words a minute, from your game's own event scripts. It is all the scene can say, so one viewing may show less.
+
+Every cutscene you watch is timed, from its start to your last answer. After 5, the reading times use your own speed instead: the median words a minute of the last 50 cutscenes, so one you left standing while away hardly counts. Events with less than 50 words (menus) are left out. The times are kept in the add-on's `data/reading.lua`; switch it off under Settings.
 
 ## Routes
 When the step is in another zone, the quickest way is listed below the map: zone lines, home points, survival guides, waypoints, spells, maws, ships and the other teleporters you have. The first walk is drawn on the map as Quest Compass's line with stripes, with longer stripes where it is only a straight guess. "More routes" shows the alternatives, and "Route" at a teleporter you can claim here leads you to it. If you have the Superwarp add-on, its command is shown with each teleport, with a Superwarp button that types it in chat and sends it. Stand by the teleporter before you click.

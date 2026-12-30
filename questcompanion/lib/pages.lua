@@ -11,6 +11,7 @@ local clock = require('lib/clock')
 local travel = require('lib/travel')
 local tour = require('lib/tour')
 local cutscenes = require('lib/cutscenes')
+local pace = require('lib/pace')
 local links = require('lib/links')
 local records = require('lib/records')
 local field = require('lib/field')
@@ -850,6 +851,11 @@ function pages.settings(app)
         table.insert(sizes[index <= 3 and 1 or 2], {('%d%%'):format(scale * 100 + 0.5), function() app.set_scale(scale) end,
                                                     ui.scale == scale, 48})
     end
+    local speed, timed, least = pace.measured()
+    local timing
+    if memory.timing == false then timing = 'Off: reading times count 200 words a minute.'
+    elseif speed then timing = ('Your speed: %d words a minute, from your last %d cutscenes.'):format(speed + 0.5, timed)
+    else timing = ('%d of %d cutscenes timed. Until then reading times count 200 words a minute.'):format(timed, least) end
     return {
         head('Window'),
         {text = 'Style', buttons = styles},
@@ -859,6 +865,8 @@ function pages.settings(app)
         head('Quests'),
         {text = 'Step text', buttons = {{'Own', choose('wording', nil), memory.wording ~= 'wiki'},
                                         {"BG Wiki's words", choose('wording', 'wiki'), memory.wording == 'wiki'}}},
+        toggle('Time cutscenes for reading times', 'timing', function() pace.set(memory.timing ~= false) end),
+        note(timing),
         gap(),
         head('Map'),
         toggle('Show dangers on map', 'dangers'),

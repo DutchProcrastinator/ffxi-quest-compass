@@ -4,6 +4,7 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
+- Version 0.46 in the game: watch five cutscenes; Settings counts them and then shows your speed, and a step's reading time says "at your speed". Opening a teleporter or shop menu does not add one. Also try one that starts as you zone in.
 - Version 0.45 in the game: walk the new ways and see they are where the map says: the door to Chateau d'Oraguille from Northern San d'Oria and back, Heavens Tower from Windurst Walls, the Celennia Memorial Library and Silver Knife from Eastern Adoulin, and a Cavernous Maw into Abyssea and back.
 - Version 0.44 in the game: with San d'Oria or Windurst chosen, In the Name of the Father names that nation's quest.
 - Version 0.43 in the game: read a later step, then let the quest move on to another (finish it): no step of the new quest shows as read ahead.
@@ -26,6 +27,7 @@ Port as much of Quest Compass as possible into the add-on.
 - None known.
 
 ## Recently Completed
+- [2026-12-30] Version 0.46: cutscenes are timed, and reading times use the median speed of your last 50 (off under Settings). Run with a stand-in only.
 - [2026-12-30] Version 0.45: routes checked between all quest steps. Added the ways in that had none or a long detour: Chateau d'Oraguille (was by Bostaunieux Oubliette), Heavens Tower, Celennia Memorial Library, Silver Knife and the nine Abyssea zones. Planned with the add-on's own code; not tried in the game.
 - [2026-12-30] Version 0.36: step 3 of In a Haze of Glory says to wait before 18:00, and a chat line comes at 18:00. Tested in the game by the owner: works.
 - [2026-12-30] Version 0.35: the Search field takes typing without the game getting the keys. Tested in the game by the owner, including with the chat line open and Alt+Tab while typing: works.

@@ -269,10 +269,21 @@ function cutscenes.work(slice)
     return true
 end
 
--- How long a step's dialog takes to read, at 200 words a minute. A stub's one step has the whole quest.
+-- How long a step's dialog takes to read: at your own speed once lib/pace.lua knows it, else at 200 words a
+-- minute. A stub's one step has the whole quest.
 local function reading(count, stub)
-    local length = count < 150 and 'Under a minute' or ('About %d min'):format(math.max(1, math.floor(count / 200 + 0.5)))
+    local minutes = count / (cutscenes.speed or 200)
+    local length = minutes < 0.75 and 'Under a minute' or ('About %d min'):format(math.max(1, math.floor(minutes + 0.5)))
+    if cutscenes.speed then
+        return length .. (stub and ' in one of the cutscenes of this quest,' or ' of cutscene') .. ' at your speed.'
+    end
     return length .. ' of dialog ' .. (stub and 'in one of the cutscenes of this quest' or 'to read') .. '.'
+end
+
+-- Words of dialog of an event: false when there is none to tell, nil while it is being counted.
+function cutscenes.count(key)
+    if known[key] == nil then wanted = key end
+    return known[key]
 end
 
 -- The line about a step's dialog: nil while it is being counted, or when the game's files don't say.

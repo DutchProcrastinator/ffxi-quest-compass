@@ -3,7 +3,7 @@
 -- you click its Superwarp button. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.45'
+_addon.version = '0.46'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -26,6 +26,7 @@ local waits = require('lib/waits')
 local search = require('lib/search')
 local ring = require('lib/ring')
 local field = require('lib/field')
+local pace = require('lib/pace')
 
 local TITLE, CONTROL = 30, 22            -- height of the title bar, width of its buttons
 local SIDE, TABS, FOOT = 46, 30, 44      -- the sidebar (Mythril), the tabs below (Crystal), the icons below (Cartographer)
@@ -86,6 +87,7 @@ local function load_memory()
         if id then store.save(folder .. 'memory-' .. id .. '.lua', memory) end
     end
     app.memory, stale = memory, true
+    pace.set(memory.timing ~= false)
     ui.scale = memory.scale or 1
     local window = memory.window
     if window then left, top, width, height = window[1], window[2], window[3], window[4] end
@@ -1119,6 +1121,8 @@ windower.register_event('prerender', function()
         next_dot = now + 0.1
         place_me()
         side.place_me()
+        local player = windower.ffxi.get_player()
+        pace.watch(player and player.status, now)
     end
     -- Also while the window is closed: a new day is worth telling then too.
     if now >= next_watch then
@@ -1130,7 +1134,11 @@ windower.register_event('prerender', function()
         watch_waits()
         watch_ring()
     end
-    if not shown then return end
+    if pace.work() then dirty = shown end
+    if not shown then
+        cutscenes.work(0.004)       -- a timed cutscene's words are counted also then
+        return
+    end
     done_this_frame = {}
     if waiting.move then waiting.move = nil ui.move(left, top) end
     if dirty then draw()
@@ -1206,7 +1214,7 @@ end)
 
 -- A cutscene or menu is answered when it ends, which tells that a step was done. Automated answers come halfway.
 -- Only reads: returning nothing leaves the answer as it is.
-windower.register_event('outgoing chunk', function(id, data)
+windower.register_event('outgoing chunk', function(id, data, _, injected)
     character.sent(id, data)
     if id ~= DIALOG_CHOICE or #data < 20 or data:byte(15) ~= 0 or not windower.ffxi.get_player() then return end
     load_memory()
@@ -1215,12 +1223,15 @@ windower.register_event('outgoing chunk', function(id, data)
         memory.events[key] = true
         keep()
     end
+    -- An add-on's answer says nothing about how fast you read.
+    if not injected then pace.answered(key, os.clock()) end
 end)
 
 windower.register_event('zone change', function(zone)
     field.blur()
     app.view.floor, app.view.square, app.view.option, app.view.routes = nil, nil, nil, nil
     app.zone, next_plan = zone, 0
+    pace.forget()
     dirty = shown
 end)
 
@@ -1235,6 +1246,8 @@ windower.register_event('logout', function()
     tour.forget()
     character.forget()
     records.forget()
+    pace.forget()
+    pace.set(false)
     ring.forget()
     ring.leave()
     search.forget()
@@ -1248,4 +1261,5 @@ windower.register_event('unload', function()
 end)
 
 search.init(windower.addon_path)
+pace.init(folder .. 'reading.lua')
 side.init(app, folder, icons)

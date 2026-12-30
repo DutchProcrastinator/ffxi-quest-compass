@@ -1338,6 +1338,76 @@ do
     events.logout()
 end
 
+-- Cutscenes are timed, and the median of the last 50 says how fast you read.
+do
+    local pace, store = require('lib/pace'), require('lib/store')
+    local file = root .. '/pace.lua'
+    local function scene_of(seconds, key)       -- event 87:1 has 400 words
+        pace.watch(0, 0)
+        pace.watch(4, 100)
+        pace.answered(key or '87:1', 100 + seconds)
+        for _ = 1, 3 do
+            pace.work()
+            cutscenes.work(1)
+        end
+    end
+    local step = {done = {{event = '87:1'}}}
+    cutscenes.length(step)
+    cutscenes.work(1)
+    pace.init(file)
+    pace.set(true)
+    for _ = 1, 4 do scene_of(60) end
+    assert(pace.measured() == nil and cutscenes.length(step) == 'About 2 min of dialog to read.')
+    scene_of(60)
+    assert(pace.measured() == 400)
+    assert(cutscenes.length(step) == 'About 1 min of cutscene at your speed.', cutscenes.length(step))
+    scene_of(36000)             -- away from the keyboard: the median does not move
+    scene_of(5, '99:1')         -- an event the game's files don't say
+    assert(pace.measured() == 400 and select(2, pace.measured()) == 6)
+    for _ = 1, 50 do scene_of(240) end
+    assert(pace.measured() == 100 and select(2, pace.measured()) == 50 and #store.load(file) == 50)
+    assert(cutscenes.length(step) == 'About 4 min of cutscene at your speed.', cutscenes.length(step))
+    pace.watch(0, 0)
+    pace.watch(4, 0)            -- two events in a row: the second is timed from the first's answer
+    pace.answered('87:1', 30)
+    pace.answered('87:1', 50)
+    for _ = 1, 4 do pace.work() end
+    local kept = store.load(file)
+    assert(kept[49][2] == 30 and kept[50][2] == 20)
+    pace.set(false)             -- switched off: nothing timed, 200 words a minute again
+    scene_of(60)
+    assert(cutscenes.length(step) == 'About 2 min of dialog to read.' and store.load(file)[50][2] == 20)
+end
+
+-- Through the game's own events: status 4 to the answer that ends it.
+do
+    local pace = require('lib/pace')
+    logged_in.id = 7
+    events.login() events.prerender()
+    pace.init(root .. '/pace-2.lua')
+    local function timed(injected)
+        local function pass(status)
+            logged_in.status = status
+            local from = os.clock()
+            while os.clock() - from < 0.11 do end
+            events.prerender()
+        end
+        pass(0)
+        pass(4)
+        events['outgoing chunk'](0x05B, ('\0'):rep(16) .. '\87\0\1\0', nil, injected)
+        frames(5)
+        return select(2, pace.measured())
+    end
+    assert(timed(true) == 0)
+    assert(timed() == 1)
+    command('off')
+    assert(timed() == 2)        -- also with the window closed
+    command('')
+    icon('settings')
+    need('2 of 5 cutscenes timed')
+    events.logout()
+end
+
 os.execute('rm -r "' .. root .. '"')
 -- Your floor stays when no ground is right under you, as at a ledge (H-8 in Garlaige Citadel [S]).
 do
