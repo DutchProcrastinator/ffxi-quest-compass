@@ -3,9 +3,8 @@
   "label": "San d'Oria 9-1",
   "page": "San d'Oria Mission 9-1",
   "order": 9018,
-  "about": "San d'Oria mission.",
+  "about": "Gather three ancient figures across Vana'diel to help San d'Oria.",
   "checked": false,
-  "stub": true,
   "mission": 22,
   "current": {
     "log": 65535,
@@ -15,23 +14,101 @@
     "lightbringer"
   ],
   "finished": "Next is The Heir to the Light.",
+  "completed": {
+    "log": 208,
+    "bit": 22
+  },
   "steps": [
     {
-      "title": "Go to Chateau d'Oraguille",
-      "note": "BG Wiki says what to do.",
+      "title": "Accept the mission from a San d'Oria Gate Guard",
+      "note": "Ambrotien (K-10), Endracion (F-9), or Grilau (D-8).",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "places": [
+        [230, "ambrotien"],
+        [230, "endracion"],
+        [231, "grilau"]
+      ],
+      "head": "Accept Breaking Barriers from a San d'Oria Gate Guard",
+      "text": "If the mission is not offered yet, trade crystals to a Conquest NPC to raise your Rank bar. Then accept the mission from any San d'Oria Gate Guard: Ambrotien (K-10) or Endracion (F-9) in Southern San d'Oria, or Grilau (D-8) in Northern San d'Oria. If you will be alone, buy a Magicked astrolabe from Churano-Shurano (Windurst Waters, F-8): it opens the doors in The Eldieme Necropolis later."
+    },
+    {
+      "title": "Check the Great Hall door",
+      "note": "Chateau d'Oraguille, I-9. Cutscene.",
+      "done": [
+        {
+          "event": "233:32"
+        }
+      ],
+      "zone": 233,
+      "spot": "great-hall-door",
+      "head": "Check Door:Great Hall in Chateau d'Oraguille",
+      "text": "Go to Chateau d'Oraguille and examine Door:Great Hall at I-9 for a cutscene. You must then collect three key items in order: Valley of Sorrows, Xarcabard, and Batallia Downs."
+    },
+    {
+      "title": "Get the Figure of Titan",
+      "note": "Valley of Sorrows, I-8. Gives Figure of Titan.",
+      "done": [
+        {
+          "event": "128:0"
+        },
+        {
+          "key_item": 483
+        }
+      ],
+      "zone": 128,
+      "spot": "breaking-barriers-qm",
+      "head": "Check the ??? in Valley of Sorrows",
+      "text": "Travel to Valley of Sorrows via the Survival Guide, the Level 135 Unity Warp, or Cape Teriggan (J-8). Use a mount or Sneak and Invisible to cross to I-8, then examine the ??? for a cutscene and the Figure of Titan. This must be done before Xarcabard."
+    },
+    {
+      "title": "Get the Figure of Garuda",
+      "note": "Xarcabard, H-7. Gives Figure of Garuda.",
+      "done": [
+        {
+          "event": "112:12"
+        },
+        {
+          "key_item": 482
+        }
+      ],
+      "zone": 112,
+      "spot": "breaking-barriers-qm",
+      "head": "Check the ??? in Xarcabard",
+      "text": "Head to the upper level of Xarcabard at H-7 (from the Survival Guide at H-9, go north up the ramp). Examine the ??? in a cluster of three trees just west of the ramp for a cutscene and the Figure of Garuda. This must be done after Valley of Sorrows and before Batallia Downs."
+    },
+    {
+      "title": "Defeat Suparna and Suparna Fledgling",
+      "note": "Batallia Downs, J-11 (via Eldieme Necropolis). Gives Figure of Leviathan.",
+      "done": [
+        {
+          "event": "105:904"
+        },
+        {
+          "key_item": 481
+        }
+      ],
+      "zone": 105,
+      "spot": "breaking-barriers-qm",
+      "head": "Defeat the NMs and check the ??? in Batallia Downs",
+      "text": "Enter The Eldieme Necropolis from southern Batallia Downs (I-10/J-10) or the Survival Guide, then drop through the center hole at G-9 (use Sneak before dropping; a Magicked astrolabe lets you open the doors solo). Head east to map 3 and exit at J-9 onto the Batallia Downs island. Check the ??? near the Stone Monument at J-11 to spawn Suparna (WAR/BRD) and Suparna Fledgling (WHM), which can use Horde Lullaby, Massacre Elegy, Mighty Strikes, and Benediction. After defeating both and waiting for their bodies to despawn, check the ??? again for a cutscene and the Figure of Leviathan."
+    },
+    {
+      "title": "Return to the Great Hall",
+      "note": "Chateau d'Oraguille, I-9. Completes the mission.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "233:76",
-      "head": "Go to Chateau d'Oraguille",
-      "text": "",
-      "zone": 233
+      "zone": 233,
+      "spot": "great-hall-door",
+      "head": "Check Door:Great Hall in Chateau d'Oraguille",
+      "text": "Return to Chateau d'Oraguille and examine Door:Great Hall at I-9 for the final cutscene to complete the mission."
     }
-  ],
-  "completed": {
-    "log": 208,
-    "bit": 22
-  }
+  ]
 }

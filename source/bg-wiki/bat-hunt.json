@@ -1,8 +1,11 @@
 {
  "page": "San d'Oria Mission 1-2",
- "taken": "2026-12-28",
- "changed": "left out: pictures",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to any San d'Orian Gate Guard, and select \"Bat Hunt\" to begin this Mission.\n• Go to (H-11) in East Ronfaure to zone into King Ranperre's Tomb.\n • If you do not have a map for King Ranperre's Tomb, one may be purchased from Violitte – Southern San d'Oria (G-10) or Elesca – Northern San d'Oria (I-8).\n• Kill Ding Bats in King Ranperre's Tomb (which spawn at night from 18:00 to 6:00) until you receive Orcish Mail Scales.\n • This can be done before or after clicking the Tombstone.\n • There are 2 Bats at the entrance and more around the Tombstone.\n• Touch the Tombstone at (H/I-10) for a cutscene.\n • There is a ghost that aggros by it at night if low level. Can just click the Tombstone to lose aggro or use sneak.\n• Return to a Gate Guard and trade them the Orcish Mail Scales to complete the Mission.\nRepeating\nTo complete this Mission multiple times for more Ranking Points:\n• The Gate Guard will ask for a Bat Fang which can be bought from the Auction House ( ➞ Materials ➞ Bonecraft) or farmed from Mouse Bats in the underground section of King Ranperre's Tomb.\n• Trade the Bat Fang to the Gate Guard to complete the Mission.\n • It is not necessary to zone between multiple trades."
+  "• Speak to any San d'Orian Gate Guard, and select \"Bat Hunt\" to begin this Mission.",
+  "• Go to (H-11) in East Ronfaure to zone into King Ranperre's Tomb.\n • If you do not have a map for King Ranperre's Tomb, one may be purchased from Violitte – Southern San d'Oria (G-10) or Elesca – Northern San d'Oria (I-8).\n• Kill Ding Bats in King Ranperre's Tomb (which spawn at night from 18:00 to 6:00) until you receive Orcish Mail Scales.\n • This can be done before or after clicking the Tombstone.\n • There are 2 Bats at the entrance and more around the Tombstone.",
+  "• Touch the Tombstone at (H/I-10) for a cutscene.\n • There is a ghost that aggros by it at night if low level. Can just click the Tombstone to lose aggro or use sneak.",
+  "• Return to a Gate Guard and trade them the Orcish Mail Scales to complete the Mission."
  ]
 }

@@ -3,9 +3,8 @@
   "label": "San d'Oria 1-3",
   "page": "San d'Oria Mission 1-3",
   "order": 9002,
-  "about": "San d'Oria mission.",
+  "about": "Rescue the children held captive by the Orcs in Ghelsba Outpost.",
   "checked": false,
-  "stub": true,
   "mission": 2,
   "current": {
     "log": 65535,
@@ -17,15 +16,78 @@
   "finished": "Next is The Rescue Drill.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Accept the mission from a Gate Guard",
+      "note": "Southern or Northern San d'Oria. Start the mission.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "places": [
+        [230, "ambrotien"],
+        [230, "endracion"],
+        [231, "grilau"]
+      ],
+      "head": "Talk to a San d'Oria Gate Guard",
+      "text": "You must be aligned with San d'Oria and have no other San d'Oria mission active. Talk to Ambrotien or Endracion in Southern San d'Oria, or Grilau in Northern San d'Oria, and accept Save the Children."
+    },
+    {
+      "title": "Talk to Arnau",
+      "note": "Northern San d'Oria, M-6. Cutscene in the Cathedral.",
+      "done": [
+        {
+          "event": "231:693"
+        }
+      ],
+      "zone": 231,
+      "spot": "arnau",
+      "head": "Talk to Arnau in the Cathedral",
+      "text": "Go to the Cathedral in Northern San d'Oria and speak to Arnau at the altar in the chapel for a cutscene."
+    },
+    {
+      "title": "Win the Save the Children battlefield",
+      "note": "Ghelsba Outpost, F-10. Defeat 3 Orcs for the Orcish hut key.",
+      "done": [
+        {
+          "key_item": 157
+        }
+      ],
+      "zone": 140,
+      "spot": "hut-door",
+      "head": "Examine the Hut Door and clear the battlefield",
+      "text": "Enter Ghelsba Outpost from West Ronfaure at E-4 and make your way to the Hut Door at F-10. Examine it to enter the Save the Children battlefield (up to 6 players, no level cap, no EXP loss on defeat). Entering resets TP and desummons Trusts, so summon Trusts after you are inside. Defeat Fodderchief Vokdek (WAR, level 8), Strongarm Zodvad (RNG, level 6) and Sureshot Snatgat (RNG, level 6) to receive the Orcish hut key."
+    },
+    {
+      "title": "Examine the Hut Door",
+      "note": "Ghelsba Outpost, F-10. Cutscene.",
+      "done": [
+        {
+          "event": "140:55"
+        },
+        {
+          "event": "140:3"
+        }
+      ],
+      "zone": 140,
+      "spot": "hut-door",
+      "head": "Examine the Hut Door again",
+      "text": "After winning the battlefield, examine the Hut Door at F-10 again for a cutscene. This uses the Orcish hut key."
+    },
+    {
+      "title": "Return to a Gate Guard",
+      "note": "Southern or Northern San d'Oria. Rank 2 and 1,000 gil.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "places": [
+        [230, "ambrotien"],
+        [230, "endracion"],
+        [231, "grilau"]
+      ],
+      "head": "Report to a San d'Oria Gate Guard",
+      "text": "Return to Ambrotien or Endracion in Southern San d'Oria, or Grilau in Northern San d'Oria, to complete the mission and receive Rank 2 and 1,000 gil (or 250 rank points on a repeat). Afterward, you can optionally talk to Arnau in Northern San d'Oria for an extra cutscene."
     }
   ],
   "completed": {

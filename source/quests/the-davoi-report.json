@@ -3,9 +3,8 @@
   "label": "San d'Oria 2-2",
   "page": "San d'Oria Mission 2-2",
   "order": 9004,
-  "about": "San d'Oria mission.",
+  "about": "Fetch the Temple Knights' scouting report from Davoi.",
   "checked": false,
-  "stub": true,
   "mission": 4,
   "current": {
     "log": 65535,
@@ -17,15 +16,98 @@
   "finished": "Next is Journey Abroad.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Accept the mission from a Gate Guard",
+      "note": "Ambrotien (K-6) or Endracion (F-9) in Southern San d'Oria, or Grilau (D-8) in Northern San d'Oria.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "places": [
+        [230, "ambrotien"],
+        [230, "endracion"],
+        [231, "grilau"]
+      ],
+      "head": "Accept the mission from a San d'Oria Gate Guard",
+      "text": "You must belong to San d'Oria to take this mission. Talk to Ambrotien or Endracion in Southern San d'Oria, or Grilau in Northern San d'Oria. No mission on offer? Fill your Rank bar first by trading Crystals to a Conquest Overseer. This mission is optional and can be skipped by trading enough Crystals or repeating other missions."
+    },
+    {
+      "title": "Talk to Zantaviat in Davoi",
+      "note": "Davoi, H-7. Just inside the entrance.",
+      "done": [
+        {
+          "event": "149:100"
+        }
+      ],
+      "zone": 149,
+      "spot": "zantaviat",
+      "head": "Talk to Zantaviat in Davoi",
+      "text": "Davoi is reached through Jugner Forest: come in from La Theine Plateau (M-8) and keep the wall on your right until G-12. Talk to Zantaviat at H-7 just inside Davoi."
+    },
+    {
+      "title": "Examine the ! at the pond",
+      "note": "Davoi, J-8. Receive Lost document.",
+      "done": [
+        {
+          "key_item": 103
+        }
+      ],
+      "zone": 149,
+      "spot": "lost-document",
+      "head": "Examine the ! on the south bank of the pond",
+      "text": "Walk south to the pond at J-8 in Davoi. Examine the ! on the south bank to receive the Lost document key item."
+    },
+    {
+      "title": "Return to Zantaviat",
+      "note": "Davoi, H-7. Receive Temple Knights' Davoi report.",
+      "done": [
+        {
+          "event": "149:104"
+        },
+        {
+          "key_item": 44
+        }
+      ],
+      "zone": 149,
+      "spot": "zantaviat",
+      "head": "Return to Zantaviat in Davoi",
+      "text": "Talk to Zantaviat at H-7 again. He takes the Lost document and gives you the Temple Knights' Davoi report key item."
+    },
+    {
+      "title": "Return to a Gate Guard",
+      "note": "Ambrotien (K-6), Endracion (F-9), or Grilau (D-8).",
+      "done": [
+        {
+          "event": "230:2028"
+        },
+        {
+          "event": "230:1028"
+        },
+        {
+          "event": "231:1028"
+        }
+      ],
+      "places": [
+        [230, "ambrotien"],
+        [230, "endracion"],
+        [231, "grilau"]
+      ],
+      "head": "Report back to a San d'Oria Gate Guard",
+      "text": "Talk to Ambrotien or Endracion in Southern San d'Oria, or Grilau in Northern San d'Oria. On your first run they send you to the Papal Chambers. On a repeat run the mission completes right away."
+    },
+    {
+      "title": "Examine Door: Papal Chambers",
+      "note": "Northern San d'Oria, M-6. Final cutscene.",
+      "cutscene": "231:695",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "zone": 231,
+      "spot": "papal-chambers",
+      "head": "Examine Door:Papal Chambers in the Cathedral",
+      "text": "In Northern San d'Oria, climb to the top floor of the Cathedral (M-6). Examine Door:Papal Chambers for the final cutscene and mission completion."
     }
   ],
   "completed": {

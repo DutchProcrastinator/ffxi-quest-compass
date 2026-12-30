@@ -3,27 +3,66 @@
   "label": "San d'Oria 1-1",
   "page": "San d'Oria Mission 1-1",
   "order": 9000,
-  "about": "San d'Oria mission.",
+  "about": "Hunt Orcish scouts outside San d'Oria and bring back one of their axes.",
   "checked": false,
-  "stub": true,
   "mission": 0,
   "current": {
     "log": 65535,
     "series": "sandoria"
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 16656,
+      "name": "Orcish Axe",
+      "until": 2
+    }
+  ],
   "finished": "Next is Bat Hunt.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Accept the mission from a Gate Guard",
+      "note": "Southern San d'Oria, K-10 or F-9, or Northern San d'Oria, D-8.",
+      "places": [
+        [230, "ambrotien"],
+        [230, "endracion"],
+        [231, "grilau"]
+      ],
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to a San d'Orian Gate Guard",
+      "text": "You must belong to San d'Oria to accept this mission; change your allegiance from Bastok first. Talk to Ambrotien at K-10 or Endracion at F-9 in Southern San d'Oria, or Grilau at D-8 in Northern San d'Oria. Accept Smash the Orcish Scouts."
+    },
+    {
+      "title": "Get an Orcish Axe",
+      "note": "East Ronfaure or West Ronfaure; dropped by Orcish Fodder.",
+      "zone": 101,
+      "done": [
+        {
+          "item": 16656
+        }
+      ],
+      "head": "Hunt Orcish Fodder for an Orcish Axe",
+      "text": "Head out into East Ronfaure or West Ronfaure and defeat Orcish Fodder until one drops an Orcish Axe. They are level 3 to 8 and aggro and link by sight. The axe is Rare and Exclusive, so it cannot be bought on the Auction House."
+    },
+    {
+      "title": "Trade the Orcish Axe to a Gate Guard",
+      "note": "Southern San d'Oria, K-10 or F-9, or Northern San d'Oria, D-8; 150 Rank Points.",
+      "places": [
+        [230, "ambrotien"],
+        [230, "endracion"],
+        [231, "grilau"]
+      ],
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Trade the Orcish Axe to a Gate Guard",
+      "text": "Return to Ambrotien at K-10 or Endracion at F-9 in Southern San d'Oria, or Grilau at D-8 in Northern San d'Oria. Trade them the Orcish Axe to complete the mission and earn 150 Rank Points."
     }
   ],
   "completed": {

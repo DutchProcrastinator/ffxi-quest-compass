@@ -40,6 +40,10 @@ ISLANDS |= {("291", "incantrix")}
 ISLANDS |= {("148", "raptorlegs-gedwad"), ("150", "loo-kohor"), ("152", "hooknox"), ("273", "qm-f8")}
 # On an upper ledge that is reached from another zone or by a warp.
 ISLANDS |= {("110", "chuglix-qm")}
+# On a ledge in West Ronfaure that is reached from Bostaunieux Oubliette.
+ISLANDS |= {("100", "qm4")}
+# The mesh ends far from the Fountain of Kings; the position is the server script's.
+ISLANDS |= {("208", "fountain-of-kings")}
 # A part of Outer Horutoto Ruins that no walking line leads into.
 ISLANDS |= {("194", "qm1")}
 # Spots of the add-on missions that no walking line leads to in the mesh; why was not looked into.

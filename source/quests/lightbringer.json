@@ -3,9 +3,8 @@
   "label": "San d'Oria 8-2",
   "page": "San d'Oria Mission 8-2",
   "order": 9017,
-  "about": "San d'Oria mission.",
+  "about": "Search the Temple of Uggalepih for the legendary sword Lightbringer.",
   "checked": false,
-  "stub": true,
   "mission": 21,
   "current": {
     "log": 65535,
@@ -17,17 +16,122 @@
   "finished": "Next is Breaking Barriers.",
   "steps": [
     {
-      "title": "Go to Chateau d'Oraguille",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
+      "title": "Accept the mission",
+      "note": "Any San d'Oria Gate Guard.",
+      "places": [
+        [230, "ambrotien"],
+        [230, "endracion"],
+        [231, "grilau"]
       ],
+      "done": [
+        {"active": true}
+      ],
+      "head": "Talk to a San d'Oria Gate Guard",
+      "text": "You must belong to San d'Oria and have finished Coming of Age and its follow-up cutscene. If Lightbringer is not listed, trade crystals to a Conquest NPC to raise your Rank bar. Talk to Ambrotien (K-10) or Endracion (F-9) in Southern San d'Oria, or Grilau (D-8) in Northern San d'Oria, and accept Lightbringer."
+    },
+    {
+      "title": "Check the Great Hall door",
+      "note": "Chateau d'Oraguille, I-8.",
+      "zone": 233,
+      "spot": "great-hall-door",
+      "done": [
+        {"event": "233:100"}
+      ],
+      "head": "Check the Great Hall door in Chateau d'Oraguille",
+      "text": "Go to Chateau d'Oraguille and examine the Door:Great Hall at (I-8) for a cutscene."
+    },
+    {
+      "title": "Talk to Rahal",
+      "note": "Chateau d'Oraguille, H-9. Crystal dowser.",
+      "zone": 233,
+      "spot": "rahal",
+      "done": [
+        {"event": "233:106"},
+        {"key_item": 284}
+      ],
+      "head": "Talk to Rahal in Chateau d'Oraguille",
+      "text": "Go through the western door across from the entrance and talk to Rahal at (H-9). He gives you the Crystal dowser key item and tells you where to search."
+    },
+    {
+      "title": "Get a Prelate Key",
+      "note": "Temple of Uggalepih, Tonberries. Prelate Key.",
+      "zone": 159,
+      "done": [
+        {"key_item": 285},
+        {"key_item": 286},
+        {"key_item": 287},
+        {"event": "159:65"}
+      ],
+      "head": "Farm a Prelate Key",
+      "text": "Defeat Tonberry Stabbers (Lv. 61-67) on Maps 3 and 4 of the Temple of Uggalepih, Tonberry Choppers (Lv. 61-63) in Yhoator Jungle or Temple of Uggalepih, or Tonberry Slashers (Lv. 67-69) in Den of Rancor until a Prelate Key drops. Only one key is needed for a party, and someone already behind the (J-10) door can open it from the inside."
+    },
+    {
+      "title": "Examine ??? in the first room",
+      "note": "Temple of Uggalepih, G-10. Piece of a broken key.",
+      "zone": 159,
+      "spot": "qm-key3",
+      "any_order": true,
+      "done": [
+        {"key_item": 287}
+      ],
+      "head": "Examine the ??? at (G-10) in Temple of Uggalepih",
+      "text": "Reach Map 2 of the Temple of Uggalepih (via the Geomagnetic Fount, or enter from Yhoator Jungle entrance #3). At (I-10), defeat the Temple Guardian (Lv. 65 Doll, ~3,800 HP) to open the door if it was not opened in the last 15 minutes, then go upstairs and use the Prelate Key on the (J-10) door. In the south hallway, check the ??? in the first (westmost) room at (G-10) for a Piece of a broken key."
+    },
+    {
+      "title": "Examine ??? in the third room",
+      "note": "Temple of Uggalepih, H-10. Piece of a broken key.",
+      "zone": 159,
+      "spot": "qm-key2",
+      "any_order": true,
+      "done": [
+        {"key_item": 286}
+      ],
+      "head": "Examine the ??? at (H-10) in Temple of Uggalepih",
+      "text": "In the south hallway on Map 2, check the ??? in the third room at (H-10) for a Piece of a broken key."
+    },
+    {
+      "title": "Examine ??? in the fourth room",
+      "note": "Temple of Uggalepih, I-10. Piece of a broken key.",
+      "zone": 159,
+      "spot": "qm-key1",
+      "any_order": true,
+      "done": [
+        {"key_item": 285}
+      ],
+      "head": "Examine the ??? at (I-10) in Temple of Uggalepih",
+      "text": "In the south hallway on Map 2, check the ??? in the fourth (eastmost) room at (I-10) for a Piece of a broken key. This room has more than one ???, so make sure you receive the key item."
+    },
+    {
+      "title": "Defeat Nio-Hum and Nio-A",
+      "note": "Temple of Uggalepih, H-10. Battle.",
+      "zone": 159,
+      "spot": "granite-door-h10",
+      "done": [],
+      "head": "Examine the Granite Door at (H-10) and defeat the Dolls",
+      "text": "With all three Pieces of a broken key, examine the Granite Door in the second room at (H-10) to spawn two Lv. 70 Doll NMs, Nio-Hum and Nio-A (~6,500 HP each). They cannot be slept and aggro magic, so do not pull with magic; you can pull one at a time if Sneak is up before spawning."
+    },
+    {
+      "title": "Check the Granite Door again",
+      "note": "Temple of Uggalepih, H-10. Cutscene.",
+      "zone": 159,
+      "spot": "granite-door-h10",
+      "done": [
+        {"event": "159:65"}
+      ],
+      "head": "Examine the Granite Door at (H-10) for a cutscene",
+      "text": "After defeating Nio-Hum and Nio-A, examine the Granite Door at (H-10) again for a cutscene. This uses your three Pieces of a broken key and lets you warp back to San d'Oria."
+    },
+    {
+      "title": "Return to the Great Hall",
+      "note": "Chateau d'Oraguille, I-8. Rank 9, 80,000 gil.",
+      "zone": 233,
+      "spot": "great-hall-door",
       "cutscene": "233:104",
-      "head": "Go to Chateau d'Oraguille",
-      "text": "",
-      "zone": 233
+      "done": [
+        {"completed": true}
+      ],
+      "head": "Check the Great Hall door in Chateau d'Oraguille",
+      "text": "Return to Chateau d'Oraguille and examine the Door:Great Hall at (I-8) for the final cutscene. You receive Rank 9 and 80,000 gil."
     }
   ],
   "completed": {

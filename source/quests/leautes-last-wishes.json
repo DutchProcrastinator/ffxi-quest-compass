@@ -3,9 +3,8 @@
   "label": "San d'Oria 6-1",
   "page": "San d'Oria Mission 6-1",
   "order": 9012,
-  "about": "San d'Oria mission.",
+  "about": "A request involving the late Queen Leaute.",
   "checked": false,
-  "stub": true,
   "mission": 16,
   "current": {
     "log": 65535,
@@ -15,24 +14,101 @@
     "the-shadow-lord"
   ],
   "finished": "Next is Ranperre's Final Rest.",
+  "completed": {
+    "log": 208,
+    "bit": 16
+  },
   "steps": [
     {
-      "title": "Go to Halver",
-      "note": "Halver, I-9.",
+      "title": "Accept the mission from a Gate Guard",
+      "note": "Ambrotien, K-10; Endracion, F-9; or Grilau, D-8.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "places": [
+        [230, "ambrotien"],
+        [230, "endracion"],
+        [231, "grilau"]
+      ],
+      "head": "Accept the mission from a San d'Oria Gate Guard",
+      "text": "You must belong to San d'Oria to take this mission. Make sure you watched the final cutscene for The Shadow Lord at Door:Great Hall in Chateau d'Oraguille and zoned afterwards. If the mission is not listed, trade crystals to a Conquest guard to raise your rank bar, then talk to Ambrotien, Endracion or Grilau."
+    },
+    {
+      "title": "Talk to Halver",
+      "note": "Halver, I-9 in Chateau d'Oraguille.",
+      "done": [
+        {
+          "event": "233:25"
+        }
+      ],
+      "zone": 233,
+      "spot": "halver",
+      "head": "Talk to Halver in Chateau d'Oraguille",
+      "text": "Head into Chateau d'Oraguille and speak with Halver at I-9."
+    },
+    {
+      "title": "Check Door:Great Hall",
+      "note": "Door:Great Hall, I-9 in Chateau d'Oraguille. Cutscene.",
+      "done": [
+        {
+          "event": "233:87"
+        }
+      ],
+      "zone": 233,
+      "spot": "great-hall-door",
+      "head": "Check Door:Great Hall",
+      "text": "Examine Door:Great Hall behind Halver for a cutscene where you are asked to retrieve a Dreamrose."
+    },
+    {
+      "title": "Defeat Sabotender Enamorado",
+      "note": "Dreamrose, G-7 in Western Altepa Desert. Battle.",
+      "done": [],
+      "zone": 125,
+      "spot": "dreamrose",
+      "head": "Spawn and defeat Sabotender Enamorado",
+      "text": "Go to the Dreamrose at G-7 in Western Altepa Desert, against Revelation Rock in the southern part of the oasis. The level 125 Unity Warp or the Survival Guide gets you close. Examine the Dreamrose to spawn Sabotender Enamorado (level 63, 15,000 HP, uses 1000 Needles). Bring Trusts or a party at lower levels to split the 1000 Needles damage."
+    },
+    {
+      "title": "Examine the Dreamrose",
+      "note": "Dreamrose, G-7 in Western Altepa Desert. Key item: Dreamrose.",
+      "done": [
+        {
+          "key_item": 268
+        }
+      ],
+      "zone": 125,
+      "spot": "dreamrose",
+      "head": "Examine the Dreamrose again",
+      "text": "After defeating Sabotender Enamorado, check the Dreamrose again to receive the Dreamrose key item."
+    },
+    {
+      "title": "Return to Halver",
+      "note": "Halver, I-9 in Chateau d'Oraguille.",
+      "done": [
+        {
+          "event": "233:22"
+        }
+      ],
+      "zone": 233,
+      "spot": "halver",
+      "head": "Talk to Halver",
+      "text": "Return to Chateau d'Oraguille and speak with Halver at I-9."
+    },
+    {
+      "title": "Walk toward the Garden",
+      "note": "Garden stairs, F-8 in Chateau d'Oraguille. Cutscene, Piece of paper.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "233:111",
-      "head": "Go to Halver",
-      "text": "",
       "zone": 233,
-      "spot": "halver"
+      "spot": "garden-stairs",
+      "head": "Go toward the Garden at F-8",
+      "text": "Walk toward the Garden at F-8 in Chateau d'Oraguille to trigger the final cutscene. You receive the Piece of paper key item and rank points."
     }
-  ],
-  "completed": {
-    "log": 208,
-    "bit": 16
-  }
+  ]
 }

@@ -3,9 +3,8 @@
   "label": "San d'Oria 2-3",
   "page": "San d'Oria Mission 2-3",
   "order": 9005,
-  "about": "San d'Oria mission.",
+  "about": "Visit the San d'Orian consulates in Bastok and Windurst to earn recognition as an adventurer.",
   "checked": false,
-  "stub": true,
   "mission": 5,
   "current": {
     "log": 65535,
@@ -17,18 +16,176 @@
   "finished": "Next is Infiltrate Davoi.",
   "steps": [
     {
-      "title": "Go to Halver",
-      "note": "Halver, I-9.",
+      "title": "Accept the mission from a Gate Guard",
+      "note": "Ambrotien, K-10 in Southern San d'Oria (or any San d'Oria Gate Guard).",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 230,
+      "spot": "ambrotien",
+      "head": "Accept Journey Abroad from a San d'Oria Gate Guard",
+      "text": "If the mission is not offered yet, trade three or more crystals to a Conquest Overseer to raise your rank bar. Then talk to Ambrotien in Southern San d'Oria, or any other San d'Oria Gate Guard, and accept Journey Abroad."
+    },
+    {
+      "title": "Talk to Halver",
+      "note": "Chateau d'Oraguille, I-9. Gives Letter to the consuls.",
+      "done": [
+        {
+          "event": "233:505"
+        },
+        {
+          "key_item": 5
+        }
+      ],
+      "zone": 233,
+      "spot": "halver",
+      "head": "Talk to Halver in Chateau d'Oraguille",
+      "text": "Enter Chateau d'Oraguille from Northern San d'Oria and talk to Halver at I-9. You receive the Letter to the consuls key item and can visit Bastok or Windurst in either order; this guide takes Bastok first. If you have reached Rhapsodies of Vana'diel 1-7 and do not have Halver's trust yet, leave a free inventory slot for Cipher: Halver."
+    },
+    {
+      "title": "Talk to Savae E Paleade in Metalworks",
+      "note": "Metalworks, I-9 (top floor, San d'Orian Consulate).",
+      "done": [
+        {
+          "event": "237:204"
+        }
+      ],
+      "zone": 237,
+      "spot": "savae-e-paleade",
+      "head": "Talk to Savae E Paleade at the San d'Orian Consulate",
+      "text": "Travel to Bastok, go to the top floor of the Metalworks, and enter the San d'Orian Consulate at I-9. Talk to Savae E Paleade to begin the Bastok leg of the mission."
+    },
+    {
+      "title": "Talk to Pius",
+      "note": "Metalworks, J-8 (top floor, Dept. of Industry).",
+      "done": [
+        {
+          "event": "237:355"
+        }
+      ],
+      "zone": 237,
+      "spot": "pius",
+      "head": "Talk to Pius in the Dept. of Industry",
+      "text": "Talk to Pius inside the Department of Industry at J-8 on the same floor of the Metalworks. He sends you to Grohm."
+    },
+    {
+      "title": "Talk to Grohm",
+      "note": "Metalworks, G-9 (top floor, Craftsmen's Eatery). Gives 3 Pickaxes.",
+      "done": [
+        {
+          "event": "237:423"
+        },
+        {
+          "event": "237:425"
+        }
+      ],
+      "zone": 237,
+      "spot": "grohm",
+      "head": "Talk to Grohm in the Craftsmen's Eatery",
+      "text": "Talk to Grohm inside the Craftsmen's Eatery at G-9 on the top floor of the Metalworks. Leave a free inventory slot to receive 3 Pickaxes. If you already have an Onz of Mythril Sand, you can trade it straight to Savae E Paleade."
+    },
+    {
+      "title": "Get Mythril Sand in Palborough Mines",
+      "note": "Palborough Mines, Map 3 I-6 (Refiner Lid).",
+      "done": [
+        {
+          "item": 599
+        },
+        {
+          "event": "237:205"
+        }
+      ],
+      "zone": 143,
+      "spot": "refiner-lid",
+      "head": "Refine Mine Gravel into Mythril Sand in Palborough Mines",
+      "text": "Buy a Chunk of Mine Gravel from the Auction House, or enter Palborough Mines from North Gustaberg (K-3) and trade a Pickaxe to a Mythril Seam at F-7 or I-8 until you mine one. Take the elevator at I-8 to the third floor, trade the Mine Gravel to the Refiner Lid at I-6, and pull the Refiner Lever there. Drop down to the floor below and pull the lower Refiner Lever to receive an Onz of Mythril Sand."
+    },
+    {
+      "title": "Trade Mythril Sand to Savae E Paleade",
+      "note": "Metalworks, I-9.",
+      "done": [
+        {
+          "event": "237:205"
+        }
+      ],
+      "zone": 237,
+      "spot": "savae-e-paleade",
+      "head": "Trade the Mythril Sand to Savae E Paleade",
+      "text": "Return to the San d'Orian Consulate in the Metalworks (I-9) and trade the Onz of Mythril Sand to Savae E Paleade. This finishes the Bastok leg and sends you to Windurst."
+    },
+    {
+      "title": "Talk to Mourices in Windurst Woods",
+      "note": "Windurst Woods, F/G-10 (San d'Orian Consulate).",
+      "done": [
+        {
+          "event": "241:462"
+        }
+      ],
+      "zone": 241,
+      "spot": "mourices",
+      "head": "Talk to Mourices at the San d'Orian Consulate",
+      "text": "Travel to Windurst Woods and enter the San d'Orian Consulate at F/G-10. Talk to Mourices to begin the Windurst leg of the mission."
+    },
+    {
+      "title": "Talk to Kupipi in Heavens Tower",
+      "note": "Heavens Tower, H-7. Gives Dark key.",
+      "done": [
+        {
+          "event": "242:242"
+        },
+        {
+          "key_item": 34
+        }
+      ],
+      "zone": 242,
+      "spot": "kupipi",
+      "head": "Talk to Kupipi in Heavens Tower",
+      "text": "Enter Heavens Tower from Windurst Walls (H-7) and talk to Kupipi at the desk. You receive the Dark key key item."
+    },
+    {
+      "title": "Defeat the Black Dragon in Balga's Dais",
+      "note": "Enter Balga's Dais from Giddeus, F-12. Gives Kindred crest.",
+      "done": [
+        {
+          "key_item": 13
+        }
+      ],
+      "zone": 145,
+      "spot": "balgas-dais",
+      "head": "Enter Balga's Dais and win the battlefield",
+      "text": "Go through Giddeus (entered from West Sarutabaruta at F-8) to F-12 and enter Balga's Dais. This is an uncapped battlefield against Searcher and Black Dragon where Trusts can be used; all buffs except food are erased on entry. Black Dragon uses a Poison AoE (bring Antidotes) and Searcher casts Black Magic including Silence. Winning gives a cutscene and the Kindred crest key item."
+    },
+    {
+      "title": "Return to Mourices",
+      "note": "Windurst Woods, F/G-10. Gives Kindred report.",
+      "done": [
+        {
+          "event": "241:467"
+        },
+        {
+          "key_item": 29
+        }
+      ],
+      "zone": 241,
+      "spot": "mourices",
+      "head": "Report back to Mourices",
+      "text": "Return to the San d'Orian Consulate in Windurst Woods (F/G-10) and talk to Mourices. You receive the Kindred report key item and are sent back to San d'Oria."
+    },
+    {
+      "title": "Return to Halver",
+      "note": "Chateau d'Oraguille, I-9. Completes the mission.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "233:507",
-      "head": "Go to Halver",
-      "text": "",
       "zone": 233,
-      "spot": "halver"
+      "spot": "halver",
+      "head": "Talk to Halver to complete the mission",
+      "text": "Return to Chateau d'Oraguille and talk to Halver at I-9. You advance to Rank 3 and receive 3,000 gil and the Adventurer's Certificate."
     }
   ],
   "completed": {
