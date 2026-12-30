@@ -3,7 +3,7 @@
 -- you click its Superwarp button. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.69'
+_addon.version = '0.70'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -102,14 +102,31 @@ local function keep()
     if memory_of then store.save(folder .. 'memory-' .. memory_of .. '.lua', memory) end
 end
 
+local EVENT = 4                  -- the player's status in a cutscene or menu
+local waiting_for_scene          -- progress was left as it was, for a cutscene to end
+
+local function copy(source)
+    local out = {}
+    for key, value in pairs(source) do out[key] = value end
+    return out
+end
+
 -- What the game says about your progress, as far as it has sent it.
+-- The game can send what finishes a step when its cutscene starts, and the step may say what to pick in it. So
+-- during a cutscene, and while zoning, progress stays as it was before.
 local function read_progress()
+    local player = windower.ffxi.get_player()
+    if app.progress and (not player or player.status == EVENT) then
+        waiting_for_scene = true
+        return
+    end
+    if waiting_for_scene then waiting_for_scene, stale, dirty = false, true, shown end
     local key_items, items = {}, {}
     for _, id in ipairs(windower.ffxi.get_key_items() or {}) do key_items[id] = true end
     for _, item in pairs(windower.ffxi.get_items(0) or {}) do
         if type(item) == 'table' and item.id and item.id > 0 then items[item.id] = (items[item.id] or 0) + item.count end
     end
-    app.progress = {quests = memory.logs, events = memory.events, key_items = key_items, items = items}
+    app.progress = {quests = copy(memory.logs), events = copy(memory.events), key_items = key_items, items = items}
     character.add(app.progress, memory)
 end
 

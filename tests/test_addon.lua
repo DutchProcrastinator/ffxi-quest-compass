@@ -845,6 +845,16 @@ do      -- a step read ahead is let go when the story moves on to another quest
     story.current = current
     log(200, set_bits())
 end
+do      -- in a cutscene nothing moves on: what the step says stays until it is over
+    local before = logged_in.status
+    logged_in.status = 4
+    log(200, set_bits(12))
+    wait()
+    need('Speak to Engelhart to finish')
+    logged_in.status = before
+    wait()
+    assert(not text('Speak to Engelhart to finish'), 'still on the finished quest after the cutscene')
+end
 log(200, set_bits(12))          -- completed: the choice is let go and the story goes on
 log(136, set_bits())
 assert(not select(2, quest_title()).quest)
