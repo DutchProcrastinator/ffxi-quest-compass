@@ -4,7 +4,6 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
-- Version 0.60 in the game: an expansion's quest list shows a green √ before finished quests, in all three styles.
 - Version 0.59 in the game: Settings, Reset read speed: the line goes back to 0 of 5 and the button goes away.
 - Version 0.58 in the game: the expansion's button, an expansion, then a quest in its list; Back to the story; the quest page without the Choose bar, in all three styles.
 - Version 0.57 in the game: on Daughter of a Knight's "Get a Cernunnos Bulb" step without a bulb, the route leads to a Wandering Sapling.
