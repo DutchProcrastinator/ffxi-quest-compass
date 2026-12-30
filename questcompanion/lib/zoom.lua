@@ -34,9 +34,10 @@ function zoom.turn(view, closer, across, down)
 end
 
 -- The smallest part that holds all the points, in steps of an eighth of the map, a quarter of it at the smallest.
+-- close: keeps zooming in as the points near each other, down to an eighth of the map, in steps of half the size.
 -- goal: what is being framed. The part stays while the points are well inside it and it is not much too large, so the
 -- picture doesn't change at every step. True when what is shown changes.
-function zoom.frame(view, goal, points)
+function zoom.frame(view, goal, points, close)
     local fresh = view.fit ~= goal     -- another goal: framed as closely as can be
     if fresh then view.fit, view.held = goal, nil end
     if view.held then return false end
@@ -46,14 +47,16 @@ function zoom.frame(view, goal, points)
         left, top, right, bottom = math.min(left, x), math.min(top, y), math.max(right, x), math.max(bottom, y)
     end
     if right < left then return false end
-    local side = math.max(128, math.min(512, math.ceil((math.max(right - left, bottom - top) + 2 * MARGIN) / 64) * 64))
+    local least, step, margin = 128, 64, MARGIN
+    if close then least, step, margin = 64, 32, MARGIN / 2 end
+    local side = math.max(least, math.min(512, math.ceil((math.max(right - left, bottom - top) + 2 * margin) / step) * step))
     local now = 512 / view.times
     local function inside(from, to, corner)
         return (corner == 0 or from >= corner + EDGE) and (corner + now >= 512 or to <= corner + now - EDGE)
     end
-    if not fresh and now <= side + 64 and inside(left, right, view.x) and inside(top, bottom, view.y) then return false end
+    if not fresh and now >= least and now <= side + step and inside(left, right, view.x) and inside(top, bottom, view.y) then return false end
     local function corner(from, to)
-        return math.max(0, math.min(512 - side, math.floor(((from + to - side) / 2) / 32 + 0.5) * 32))
+        return math.max(0, math.min(512 - side, math.floor(((from + to - side) / 2) / (step / 2) + 0.5) * (step / 2)))
     end
     local x, y = corner(left, right), corner(top, bottom)
     if side == now and x == view.x and y == view.y then return false end

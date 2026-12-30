@@ -941,7 +941,15 @@ function pages.settings(app)
         {text = 'Zoom map to your route', wrap = true,
          buttons = {{'On', choose('zoom_route', true), memory.zoom_route == true, 40},
                     {'Off', choose('zoom_route', nil), not memory.zoom_route, 40}}},
-        note('Shows only the part with you, the goal and the way between. The mouse wheel still zooms, until the goal changes.'),
+        note('Shows only the part with you, the goal and the way between. The mouse wheel still zooms, until the goal changes.'))
+    if memory.zoom_route then
+        add(rows,
+            {text = 'Keep zooming in as you get closer', wrap = true,
+             buttons = {{'On', choose('zoom_close', true), memory.zoom_close == true, 40},
+                        {'Off', choose('zoom_close', nil), not memory.zoom_close, 40}}},
+            note('Zooms in further, in smaller steps, the nearer you are to the goal: up to eight times.'))
+    end
+    add(rows,
         toggle('Show dangers on map', 'dangers'),
         {text = "Only show monsters on map where you can't ride", wrap = true,
          buttons = {{'On', choose('dangers_on_foot', true), memory.dangers_on_foot == true, 40},

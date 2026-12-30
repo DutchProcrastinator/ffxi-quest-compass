@@ -242,6 +242,20 @@ do
     shows(128, 0, 0)
     zoom.unframe(view)
     shows(512, 0, 0)
+    -- Keeping on zooming: smaller steps as you get closer, down to an eighth of the map; off goes back to a quarter.
+    local goal = {260, 140}
+    for _, at in ipairs({{100, 128}, {180, 128}, {200, 128}, {230, 64}, {260, 64}}) do
+        zoom.frame(view, 'near', {{at[1], 140}, goal}, true)
+        if at[1] > 100 then assert(512 / view.times == at[2], ('%d: %g'):format(at[1], 512 / view.times)) end
+        local x, y, seen = zoom.point(view, goal[1], goal[2], 512)
+        assert(seen, 'goal out of view')
+    end
+    assert(zoom.turn(view, false, 0.5, 0.5) and view.times == 4, 'the wheel from eight times')
+    zoom.unframe(view)
+    zoom.frame(view, 'near', {goal, goal}, true)
+    shows(64, 224, 112)
+    zoom.frame(view, 'near', {goal, goal})
+    shows(128, 192, 64)
 end
 
 -- //qcm next goes round the zone's maps, here with a second one made up.
@@ -1471,6 +1485,10 @@ do
         end
         switch('On')
         assert(cut(), 'not zoomed')
+        local gear = (image('settings-mythril.png') or image('settings-mythril-on.png')).set_position
+        click(gear[1] + 5, gear[2] + 5)
+        need('Keep zooming in as you get closer')
+        click(gear[1] + 5, gear[2] + 5)
         switch('Off')
         assert(not cut(), 'still zoomed')
         local at = (image('settings-mythril.png') or image('settings-mythril-on.png')).set_position

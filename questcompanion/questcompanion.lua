@@ -3,7 +3,7 @@
 -- you click its Superwarp button. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.64'
+_addon.version = '0.65'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -646,7 +646,7 @@ local function frame_way(entry, floor, goal, square)
     local plan = app.current_plan()
     if me and (not app.view.floor or plan and plan.floor == floor) then points[#points + 1] = {map.to_map(entry, me.x, me.y)} end
     local key = goal and ('%d %d'):format(goal[1], goal[2]) or square and ('%d,%d'):format(square[1], square[2]) or 'way'
-    return zoom.frame(map_zoom, key, points)
+    return zoom.frame(map_zoom, key, points, memory.zoom_close)
 end
 
 local function draw_map(x, y, room, size)
