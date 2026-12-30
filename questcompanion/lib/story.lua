@@ -156,6 +156,20 @@ function story.nation(memory, progress)
     return memory.home or NATION_NAMES[nation(progress.quests) or -1] or 'bastok'
 end
 
+local POSSESSIVE = {sandoria = "San d'Oria's", windurst = "Windurst's"}
+-- A Wings of the Goddess mission's text names Bastok's quests: the chosen line's stand in their place.
+function story.told(text, quest, memory, progress)
+    if not (quest.mission and quest.series == 'wotg') then return text end
+    local campaign = story.campaign(memory, progress)
+    if campaign == 'bastok' then return text end
+    story.list()
+    for place, id in ipairs(CAMPAIGNS.bastok) do
+        local theirs, ours = story.by_id[id], story.by_id[CAMPAIGNS[campaign][place]]
+        if theirs and ours then text = text:gsub((theirs.name:gsub('%p', '%%%0')), (ours.name:gsub('%%', '%%%%'))) end
+    end
+    return (text:gsub("Bastok's", POSSESSIVE[campaign]))
+end
+
 -- What the story needs of each quest, with the chosen line in the place of Bastok's.
 local arranged = {}
 local function arrange(campaign)

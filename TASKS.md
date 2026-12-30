@@ -4,6 +4,7 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
+- Version 0.44 in the game: with San d'Oria or Windurst chosen, In the Name of the Father names that nation's quest.
 - Version 0.43 in the game: read a later step, then let the quest move on to another (finish it): no step of the new quest shows as read ahead.
 - Version 0.41 in the game: in a zone with more than one map, `//qcm next` several times goes round them (the search scroll works).
 - Version 0.42 in the game: with a second character, the map window opens at that character's own place.
@@ -26,6 +27,7 @@ Port as much of Quest Compass as possible into the add-on.
 - None known.
 
 ## Recently Completed
+- [2026-12-30] Version 0.44: mission texts said Bastok's quest was needed, also on the San d'Oria or Windurst line. The BG Wiki wording is left as it is. Covered by a test; not tried in the game.
 - [2026-12-30] Version 0.43: a step read ahead stayed open on the next quest, so the route could lead to that quest's step. Covered by a test; not tried in the game.
 - [2026-12-30] Version 0.42: after switching characters the map window opened where the last one had it. Run with a stand-in only.
 - [2026-12-30] Version 0.41: `//qcm next` got stuck on map 1 after one round; a click after typing threw search results back to the top. Both covered by tests; not tried in the game.

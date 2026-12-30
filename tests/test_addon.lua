@@ -221,6 +221,16 @@ for _, quest in ipairs(story.list()) do
     local details = assert(story.details(quest), quest.id)
     assert(#details.steps == quest.steps, quest.id)
 end
+do      -- a mission's text names the quests of the chosen line
+    local mission = story.by_id['in-the-name-of-the-father']
+    local text = story.details(mission).steps[1].text
+    local function told(campaign, words) return story.told(words, mission, {campaign = campaign}, {quests = {}}) end
+    assert(told('bastok', text) == text)
+    assert(told('sandoria', text):find('In a Haze of Glory must be finished first', 1, true))
+    assert(told('windurst', text):find('A Feast for Gnats must be finished first', 1, true))
+    assert(told('sandoria', "Bastok's quests come next") == "San d'Oria's quests come next")
+    assert(story.told(text, story.by_id['fire-in-the-hole'], {campaign = 'sandoria'}, {quests = {}}) == text)
+end
 local pages = require('lib/pages')
 local nothing = {quests = {}, events = {}, key_items = {}, items = {}}
 local app = {memory = {ticks = {}, marks = {}, logs = {}, events = {}}, view = {open = {}, scroll = {}}, res = require('resources'),

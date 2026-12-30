@@ -254,7 +254,7 @@ function pages.quest(app)
             -- How long is left says nothing about a step read ahead.
             if more ~= '' and (dawned or not peek) then add(rows, {text = more, color = 'mute', size = 9, back = 'panel'}) end
         end
-        local text = story.words_of(step, progress).text
+        local text = story.told(story.words_of(step, progress).text, quest, memory, progress)
         local words = story.words(quest)
         local quoted = words and words.steps[shown + 1] or ''
         if text ~= '' and not (memory.wording == 'wiki' and quoted ~= '') then
@@ -281,7 +281,7 @@ function pages.quest(app)
             end
         end
     else
-        add(rows, head('Quest complete'), linked(app, {text = details.finished, color = 'mute'}))
+        add(rows, head('Quest complete'), linked(app, {text = story.told(details.finished, quest, memory, progress), color = 'mute'}))
     end
 
     add(rows, gap(), {text = 'Show: ' .. (memory.quest and 'your choice' or 'next in the story'), color = 'mute',
@@ -320,7 +320,7 @@ function pages.quest(app)
     if #buttons > 0 then add(rows, {buttons = buttons}) end
     local ahead = waits.ahead(quest, current, memory, progress)
     if ahead then add(rows, {text = ahead, color = 'claim', size = 9}) end
-    add(rows, note(details.about), {text = 'Open BG Wiki', color = 'me', call = function() app.open_url(quest.url) end})
+    add(rows, note(story.told(details.about, quest, memory, progress)), {text = 'Open BG Wiki', color = 'me', call = function() app.open_url(quest.url) end})
     local nations = nation_buttons(app, quest)
     if nations then add(rows, nations) end
     if story.active(quest, progress) == nil and not completed then
