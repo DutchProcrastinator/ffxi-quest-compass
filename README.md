@@ -2,8 +2,6 @@
 
 A Windower 4 add-on for Final Fantasy XI that brings [Quest Compass](https://github.com/DutchProcrastinator/quest-compass) into the game: as much of it as can be ported.
 
-![The add-on's window in the Mythril style, on the right of the game](screenshots/mythril.webp)
-
 The window shows what Quest Compass's does: the current step, the zone's map, and the quest and its steps below it. Pick one of three styles under Settings:
 
 | Style | Looks like |
@@ -12,13 +10,9 @@ The window shows what Quest Compass's does: the current step, the zone's map, an
 | **Crystal** | the game's own blue windows, with tabs at the bottom |
 | **Cartographer** | the map across the whole window, with the icons at the bottom |
 
-Crystal:
-
-![The window in the Crystal style](screenshots/crystal.webp)
-
-Cartographer:
-
-![The window in the Cartographer style](screenshots/cartographer.webp)
+| Mythril | Crystal | Cartographer |
+|---|---|---|
+| ![The window in the Mythril style](screenshots/mythril.webp) | ![The window in the Crystal style](screenshots/crystal.webp) | ![The window in the Cartographer style](screenshots/cartographer.webp) |
 
 What the game already shows you, such as your character, bags, equipment and currencies, is left out.
 
