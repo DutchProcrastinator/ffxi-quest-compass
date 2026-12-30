@@ -4,6 +4,7 @@ local ui = require('lib/ui')
 local skin = require('lib/skin')
 local story = require('lib/story')
 local waits = require('lib/waits')
+local search = require('lib/search')
 local clock = require('lib/clock')
 local travel = require('lib/travel')
 local tour = require('lib/tour')
@@ -367,17 +368,31 @@ function pages.choose(app)
 end
 
 function pages.find(app)
-    local words = (app.view.find or ''):lower()
-    local rows = {note('Type //qcm find <part of a name>. It searches quests, missions and zones; monsters and NPCs are not in yet.')}
+    local words = app.view.find or ''
+    local rows = {note('Type //qcm find <part of a name>. It searches quests, missions, zones, monsters and NPCs.')}
     if words == '' then return rows, 'Search' end
-    for index, zone in ipairs(pages.zones_like(app, words)) do
-        if index > 10 then break end
-        add(rows, {text = zone.name, buttons = {{'Route', function() app.go_to({zone = zone.id}) end}}})
-    end
-    for _, quest in ipairs(story.list()) do
-        if (quest.label .. ' ' .. quest.name):lower():find(words, 1, true) then
-            add(rows, {text = quest.name .. ' (' .. quest.label .. ')', call = function() app.open(quest.id) end})
-            if #rows > 100 then break end
+    local KEY = {monster = true, person = true}
+    for _, row in ipairs(search.find(words, app.zone)) do
+        local key = row.kind .. ' ' .. row.name
+        if row.kind == 'quest' then
+            add(rows, {text = row.name .. ' (' .. row.quest.label .. ')', call = function() app.open(row.quest.id) end})
+        elseif row.kind == 'zone' then
+            local zone = search.zones(row, app.zone)[1].zone
+            add(rows, {text = row.name, buttons = {{'Map', function() app.show_found(row, zone) end},
+                                                   {'Route', function() app.go_to({zone = zone}) end}}})
+        elseif KEY[row.kind] then
+            local zones = search.zones(row, app.zone)
+            add(rows, {text = row.name, tight = true, call = function()
+                if #zones == 1 then return app.show_found(row, zones[1].zone) end
+                app.view.found = app.view.found ~= key and key or nil
+                app.redraw()
+            end}, note(row.note))
+            if app.view.found == key then
+                for _, at in ipairs(zones) do
+                    add(rows, {text = at.name, right = at.count > 0 and tostring(at.count) or 'place not known', indent = 10,
+                               call = function() app.show_found(row, at.zone) end})
+                end
+            end
         end
     end
     if #rows == 1 then add(rows, note('Nothing found.')) end
@@ -699,6 +714,12 @@ function pages.settings(app)
             app.changed()
         end
     end
+    local function dangers(value)
+        return function()
+            memory.dangers = value
+            app.changed()
+        end
+    end
     local styles = {}
     for _, choice in ipairs(skin.list) do
         styles[#styles + 1] = {choice[2], function()
@@ -717,9 +738,10 @@ function pages.settings(app)
         {text = '', buttons = sizes[2]},
         {text = 'Step text', buttons = {{'Own', wording(nil), memory.wording ~= 'wiki'}, {"BG Wiki's words", wording('wiki'), memory.wording == 'wiki'}}},
         {text = 'New day', buttons = {{'Tell me', notify(true), memory.notify ~= false}, {"Don't", notify(false), memory.notify == false}}},
+        {text = 'Dangers', buttons = {{'On the map', dangers(true), memory.dangers ~= false}, {'Off', dangers(false), memory.dangers == false}}},
         gap(),
+        note('Dangers: Notorious Monsters (purple) and monsters above your level (orange). Point at one for its name. Positions come from a server emulator.'),
         note('Tell me: a chat line when the new day your step waits for starts.'),
-        note('Not ported yet: dangerous monsters on the map.'),
         note("Quest Compass's offline maps and game folder have no use here: the add-on runs inside the game."),
     }, 'Settings'
 end

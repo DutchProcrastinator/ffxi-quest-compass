@@ -970,5 +970,33 @@ do
     assert(ring.watch(memory, {249}, 120) and ring.warning(memory):find('Your capacity point bonus has', 1, true))
 end
 
+-- The search finds monsters and people, and says which zones hold them.
+do
+    local search = require('lib/search')
+    local found = search.find('decrepit gnole')
+    assert(found[1].kind == 'monster' and found[1].name == 'Decrepit Gnole', found[1] and found[1].name)
+    assert(found[1].note:find('Monster, level ', 1, true))
+    local zone = search.zones(found[1])[1].zone
+    assert(#search.in_zone(zone).m['Decrepit Gnole'].at > 0)
+    assert(search.url('Decrepit Gnole'):find('bg-wiki', 1, true))
+    assert(#search.find('a') == 40 and #search.find('') == 0)
+    -- Zone 87 of the made-up game has a map: the Notorious Monsters and those above the level are on it.
+    local all, few = search.dangers(87, 1, 1), search.dangers(87, nil, 1)
+    assert(#all >= #few)
+    for _, danger in ipairs(few) do assert(danger.nm) end
+    if all[1] then
+        local name = all[1].label:match('^[^,]+')
+        assert(search.maps('monster', name, 87)[1].dots[1])
+        assert(search.spot(87, 'monster:' .. name .. ':1'))
+    end
+end
+-- The search page and the map with dangers draw.
+events.login()
+command('find', 'gnole')
+frames()
+need('Gnole')
+command('h-7')
+frames()
+
 os.execute('rm -r "' .. root .. '"')
 print('ok')

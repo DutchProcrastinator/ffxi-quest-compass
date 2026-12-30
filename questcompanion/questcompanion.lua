@@ -2,7 +2,7 @@
 -- Read-only towards the game: it sends nothing, and writes only in its own data folder.
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.24'
+_addon.version = '0.25'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -22,6 +22,7 @@ local links = require('lib/links')
 local side = require('lib/side')
 local records = require('lib/records')
 local waits = require('lib/waits')
+local search = require('lib/search')
 local ring = require('lib/ring')
 
 local TITLE, CONTROL = 30, 22            -- height of the title bar, width of its buttons
@@ -251,6 +252,16 @@ function app.view_map(name, step)
     if places[1] then app.show_map(name, places) else say('no map of that.') end
 end
 
+-- A name picked in the search: its places in one zone, in the map window.
+function app.show_found(row, zone)
+    local places = search.maps(row.kind, row.name, zone)
+    if places[1] then
+        side.open(row.name, search.url(row.name), places, {left, minimized and MINIMIZED_WIDTH or width, top})
+    else
+        say('no map of that.')
+    end
+end
+
 -- From the map window: the guide comes back if it was closed or folded away.
 function app.route_to(destination)
     if not shown then show() end
@@ -360,6 +371,8 @@ local function arrow(me)
     return ('%sme%d.png'):format(icons, math.floor(((math.deg(me and me.facing or 0) + 90) % 360) / 22.5 + 0.5) % 16)
 end
 
+local dangers, dangers_of        -- the marks of the map drawn last
+
 local function place_me()
     if not live.me then return end
     local me = windower.ffxi.get_mob_by_target('me')
@@ -450,6 +463,61 @@ local function draw_foot()
 end
 
 -- The map of the zone you are in, with the step's place and you on it. Returns how tall it came out.
+local MARKS = 200        -- so many dangers on the map at most
+
+-- Notorious Monsters and the monsters that can be above your level, as quest-compass marks them.
+local function draw_dangers(zone, floor)
+    if not memory or memory.dangers == false then return end
+    local player = windower.ffxi.get_player()
+    local level = player and player.main_job_level
+    local key = ('%d %d %s'):format(zone, floor, tostring(level))
+    if dangers_of ~= key then dangers_of, dangers = key, search.dangers(zone, level, floor) end
+    local scale, drawn, nm, high = live.map_size / 512, {}, false, false
+    for _, danger in ipairs(dangers) do
+        local x, y = map.to_map(live.entry, danger.at[1], danger.at[2])
+        local seen = x < 0 or y < 0 or x > 512 or y > 512
+        x, y = x * scale, y * scale
+        -- Where marks would cover each other one is enough.
+        for _, other in ipairs(drawn) do
+            seen = seen or not danger.nm and math.abs(other.x - x) < 4 and math.abs(other.y - y) < 4
+        end
+        if not seen and #drawn < MARKS then
+            drawn[#drawn + 1] = {x = x, y = y, label = danger.nm and 'Notorious Monster: ' .. danger.label or danger.label}
+            local side_of = danger.nm and 8 or 4
+            ui.rect(live.map_x + x - side_of / 2 - 1, live.map_y + y - side_of / 2 - 1, side_of + 2, side_of + 2, {20, 24, 29})
+            ui.rect(live.map_x + x - side_of / 2, live.map_y + y - side_of / 2, side_of, side_of, danger.nm and {190, 90, 255} or {255, 150, 30})
+            nm, high = nm or danger.nm, high or not danger.nm
+        end
+    end
+    if drawn[1] then
+        live.dangers = drawn
+        local at = live.map_y + live.map_size - 18
+        local from = live.map_x + 4
+        if nm then
+            ui.text(from, at, 'Notorious', {210, 140, 255}, 9, false, true)
+            from = from + ui.width('Notorious', 9) + 10
+        end
+        if high then ui.text(from, at, 'Above your level', {255, 170, 70}, 9, false, true) end
+    end
+end
+
+-- The mouse at x, y: the name of the mark under it.
+local function point_at(x, y)
+    if not (live.dangers and live.tip) then return end
+    local px, py = x - left - live.map_x, y - top - live.map_y
+    local best, near = nil, 36
+    for _, mark in ipairs(live.dangers) do
+        local away = (mark.x - px) ^ 2 + (mark.y - py) ^ 2
+        if away <= near then best, near = mark, away end
+    end
+    if best then
+        ui.set_text(live.tip, best.label)
+        ui.place(live.tip, live.map_x + math.max(0, math.min(best.x + 8, live.map_size - ui.width(best.label, 9) - 6)),
+                 live.map_y + math.max(0, best.y - 20))
+    end
+    ui.show(live.tip, best ~= nil)
+end
+
 local function draw_map(x, y, room, size)
     local view, zone = app.view, app.zone
     local maps = map.zone(zone)
@@ -500,6 +568,7 @@ local function draw_map(x, y, room, size)
         end
     end
     live.entry, live.map_x, live.map_y, live.map_size, live.floor = entry, x, y, size, floor
+    draw_dangers(zone, floor)
     place_route()
     if goal_x then
         ui.image(x + goal_x * scale - 7, y + goal_y * scale - 7, 14, 14, icons .. 'goal.png')
@@ -517,6 +586,10 @@ local function draw_map(x, y, room, size)
         end)
     end
     skin.mask(x, y, size, size)
+    if live.dangers then        -- the name of the mark the mouse is on
+        live.tip = ui.text(x + 4, y + 4, ' ', {255, 255, 255}, 9, false, true)
+        ui.show(live.tip, false)
+    end
     return size
 end
 
@@ -925,7 +998,7 @@ windower.register_event('addon command', function(command, ...)
     elseif command == 'next' then view.floor, view.page = (view.floor or 1) + 1, 'quest'
     elseif command == 'times' then view.page = 'times'
     elseif command == 'quests' or command == 'records' then view.log, view.page, view.scroll.log = command, 'log', 0
-    elseif command == 'find' then view.find, view.page, view.scroll.find = table.concat({...}, ' '), 'find', 0
+    elseif command == 'find' then view.find, view.found, view.page, view.scroll.find = table.concat({...}, ' '), nil, 'find', 0
     elseif command == 'go' then
         local words = table.concat({...}, ' ')
         if words == '' then view.destination, view.option, view.page, next_plan = nil, nil, 'quest', 0
@@ -1007,6 +1080,7 @@ windower.register_event('mouse', function(kind, x, y, delta, blocked)
     -- The map window comes first, unless the guide is being dragged.
     if not (drag or held) and side.mouse(kind, x, y, delta, blocked) then return true end
     if blocked or not shown then return end
+    if kind == 0 and not drag and not minimized then point_at(x, y) end
     if kind == 0 and drag then
         drag_to(x, y)
         return true
@@ -1062,6 +1136,8 @@ windower.register_event('logout', function()
     character.forget()
     records.forget()
     ring.forget()
+    search.forget()
+    dangers, dangers_of = nil, nil
     app.view = {page = 'quest', scroll = {}, open = {}}
 end)
 windower.register_event('unload', function()
@@ -1069,4 +1145,5 @@ windower.register_event('unload', function()
     hide()
 end)
 
+search.init(windower.addon_path)
 side.init(app, folder, icons)

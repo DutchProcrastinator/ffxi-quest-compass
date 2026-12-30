@@ -133,6 +133,36 @@ def write_links(db, guide):
     }, "Names that are links, from quest-compass (GPL-3.0-or-later; positions from LandSandBoat).")
 
 
+def write_search(db, guide):
+    """What the search field finds, and where monsters and people are (questcompass/search.py). A file per zone,
+    and one of names, which is all that is read while you search."""
+    data = json.loads((SOURCE / "quests" / "search.json").read_text(encoding="utf8"))
+    notorious = set(data["notorious"])
+    zones, index = {}, {}
+    for kind, names in (("m", data["monsters"]), ("p", data["people"])):
+        rows = index[kind] = []
+        for name, found in sorted(names.items()):
+            assert not set("\t\n;") & set(name), name
+            where = []
+            for zone, places in sorted(found.items()):
+                zone = int(zone)
+                entry = zones.setdefault(zone, {"m": {}, "p": {}})[kind]
+                if kind == "m":
+                    low, high, *at = places
+                    entry[name] = {"low": low, "high": high, "nm": name in notorious or None, "at": numbers(at)}
+                    where.append(f"{zone}:{low}:{high}:{len(at)}")
+                else:
+                    entry[name] = numbers(places)
+                    where.append(f"{zone}:0:0:{len(places)}")
+            rows.append(f"{name}\t{','.join(where)}")
+    header = "Monsters and people, from quest-compass (GPL-3.0-or-later; positions from LandSandBoat)."
+    (db / "zones").mkdir()
+    for zone, found in zones.items():
+        write(db / "zones" / f"{zone}.lua", found, header)
+    write(db / "found.lua", {"monsters": "\n".join(index["m"]), "people": "\n".join(index["p"]),
+                             "pageless": {name: True for name in data["pageless"]}}, header)
+
+
 def main():
     guide = Guide(SOURCE / "quests", {}, {})
     ways = guide.ways
@@ -191,6 +221,7 @@ def main():
 
     write_travel(db, ways)
     write_links(db, guide)
+    write_search(db, guide)
     write(db / "ports.lua", {
         "expansions": [{"id": i, "name": name, "short": short} for i, name, short, _ in EXPANSIONS],
     }, "The expansions, from quest-compass (GPL-3.0-or-later).")

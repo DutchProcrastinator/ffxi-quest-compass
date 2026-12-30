@@ -77,8 +77,12 @@ end
 route.claim_spot = claim_spot
 
 -- A spot by name: one the steps point at, or a teleporter to claim.
+-- A place from the search ("monster:Name:3") as a spot.
+route.place, route.map_of = place, map_of
+
 function route.spot(zone, name)
     if not (zone and name) then return nil end
+    if name:find(':', 1, true) then return require('lib/search').spot(zone, name) end
     local spot = (story.places()[zone] or {})[name]
     if spot and maps_of(zone)[spot.map] then return spot end
     return claim_spot(zone, name)

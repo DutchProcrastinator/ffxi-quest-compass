@@ -125,7 +125,7 @@ function side.draw()
             from = from + math.floor(ui.width(number)) + 8
             from = from + ui.button(from, at, '>', turn(1)) + 12
         end
-        ui.button(from, at, 'Open BG Wiki', function() app.open_url(shown.url) end)
+        if shown.url then ui.button(from, at, 'Open BG Wiki', function() app.open_url(shown.url) end) end
     end
     local grip = ui.image(wide - GRIP - 2, tall - GRIP - 2, GRIP, GRIP, icons .. 'grip.png')
     if sizing then live.back, live.grip = back, grip end
