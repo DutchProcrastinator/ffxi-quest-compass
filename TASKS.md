@@ -4,6 +4,7 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
+- Version 0.57 in the game: on Daughter of a Knight's "Get a Cernunnos Bulb" step without a bulb, the route leads to a Wandering Sapling.
 - Version 0.56 in the game: `//qcm find dancers in distress` on a character that finished it, Optional not ticked: the map and the route lead to a Wandering Sapling (from a part of Jugner Forest [S] without them, by going round).
 - Version 0.55 in the game: `//qcm find knight stalker`, open it: the Optional line names Ceraulian and can be ticked.
 - Version 0.54 in the game: `//qcm find wrath of the griffon`, open it: the Optional line names Wyatt and 20,147 gil, and can be ticked.

@@ -143,6 +143,12 @@ def hunt(title, text, places):
     return after(title, text, places[0][0], places[0][1], places)
 
 
+SAPLINGS = spawns(82, "Wandering Sapling", (-403, -362), (-326, 52), (252, 291))     # F-10, F-8 and J-6: they don't connect
+
+# Places to route to for steps quest-compass gives none, by quest and step (from 0).
+HUNTS = {"daughter-of-a-knight": {1: SAPLINGS}}         # a Cernunnos Bulb
+
+
 # What can still be done once a quest is finished, or before you leave the spot where it ended. Ticked by hand only,
 # and the add-on stays on the quest until they are. quest-compass has no such steps; these are in our own words.
 AFTER = {
@@ -156,9 +162,7 @@ AFTER = {
         "Apururu pays 1,000 gil for a Bruised Starfruit.")],
     "dancers-in-distress": [hunt("Get a Cernunnos Bulb",
         "Before you leave Jugner Forest [S], kill Wandering Saplings for a Cernunnos Bulb; some are at J-6 and F-10. "
-        "The next mission needs one for each player doing it.",
-        # F-10, F-8 and J-6: the forest's parts don't connect.
-        spawns(82, "Wandering Sapling", (-403, -362), (-326, 52), (252, 291)))],
+        "The next mission needs one for each player doing it.", SAPLINGS)],
     "destinys-device": [after("See Zurko-Bazurko's cutscene",
         "Talk to Zurko-Bazurko by the proto-waypoint in Mhaura.")],
     "eternal-mercenary": [after("Get Trust: Nashmeira",
@@ -455,6 +459,8 @@ def main():
     assert set(HOURS) <= {q["id"] for q in quests}, "HOURS names a quest that is not there"
     assert set(AFTER) <= {q["id"] for q in quests}, "AFTER names a quest that is not there"
 
+    assert set(HUNTS) <= {q["id"] for q in quests}, "HUNTS names a quest that is not there"
+
     index, steps, texts = [], [], []
     licence, pages = wiki.texts(SOURCE / "bg-wiki")
     for number, quest in enumerate(quests):
@@ -478,9 +484,10 @@ def main():
                       "finished": quest["finished"],
                       "bring": bring(quest),
                       "extras": AFTER.get(quest["id"]),
-                      "steps": [{"title": s["title"], "note": s["note"], "head": s["head"], "text": s["text"], "zone": s.get("zone"),
-                                 "spot": s.get("spot"), "battle": BATTLES.get(quest["id"], {}).get(i),
-                                 "places": s.get("places"), "from": {int(z): n for z, n in s.get("from", {}).items()} or None,
+                      "steps": [{"title": s["title"], "note": s["note"], "head": s["head"], "text": s["text"],
+                                 **dict(zip(("zone", "spot"), HUNTS.get(quest["id"], {}).get(i, [[s.get("zone"), s.get("spot")]])[0])),
+                                 "battle": BATTLES.get(quest["id"], {}).get(i),
+                                 "places": HUNTS.get(quest["id"], {}).get(i) or s.get("places"), "from": {int(z): n for z, n in s.get("from", {}).items()} or None,
                                  "done": s["done"], "cutscene": s.get("cutscene"), "any_order": s.get("any_order"), "after": s.get("after")} for i, s in enumerate(quest["steps"])]})
         page = pages.get(quest["id"])
         texts.append(page and {"page": page["page"], "url": wiki.url(page["page"]), "changed": page["changed"] or None,
