@@ -563,6 +563,15 @@ assert(require('lib/store').load(root .. '/addon/data/memory-7.lua').teleports =
 local listing = travel.listing({teleports = ('ff'):rep(64)}, {})
 assert(listing.groups[1].rows[1].have == true and listing.groups[1].rows[1].game)
 
+-- Doors the server has no zone line for, both ways; you open them yourself.
+for _, pair in ipairs({{231, 233}, {239, 242}, {257, 284}, {257, 283}, {108, 15}, {106, 254}}) do
+    for _, ends in ipairs({pair, {pair[2], pair[1]}}) do
+        local way = travel.options({ends[1]}, {ends[2]}, none, {})[1]
+        assert(way and #way.legs == 1 and way.legs[1].kind == 'line', ends[1] .. ' to ' .. ends[2])
+        assert(not travel.superwarp('line', way.legs[1].point, ends[2]))
+    end
+end
+
 -- Teleporters you surely don't have are named where you are, and a route leads to one.
 local route = require('lib/route')
 local bare = {quests = {}, events = {}, key_items = {}, items = {}, jobs = {}, spells = {}, warps = {}, teleports = ('00'):rep(64)}

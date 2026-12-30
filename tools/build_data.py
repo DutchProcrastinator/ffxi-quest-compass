@@ -38,6 +38,27 @@ LINKS = {164: [[(-25.6, 103.1, -0.1), (-12.5, 101.5, -0.1)], [(47.9, -98.8, 6.0)
 # (height, the line across it), crossed from north to south.
 ONE_WAY = {164: [(-3, (-188, 88), (-170, 88))]}
 
+# Ways in that are no zone line on the server, so quest-compass has none: doors, and the Cavernous Maws into Abyssea.
+# (name, zone, at, zone, at), each way; a place is (x, north, height down). Doors from LandSandBoat's zone scripts
+# (scripts/zones, GPL-3.0) and the steps' places, maws from the steps' places and spawns.
+DOORS = [("Entrance", 231, (0, 115, -2), 233, (0, -13, 0)),       # Chateau d'Oraguille
+         ("Entrance", 239, (0, 141, -16), 242, (0, -22.4, 0)),    # Heavens Tower
+         ("Entrance", 257, (-91, -81, -3), 284, (-96, -87, -2)),  # Celennia Memorial Library, next to Eppel-Treppel
+         ("Glowing Hearth", 257, (-46, 53.5, 0), 283, (0, 0, 0))]   # Silver Knife
+MAWS = [(108, (96.3, -580, -69.1), 15, (159.9, -840, -72.1)), (102, (-557.9, 637.8, 0), 132, (-480, 799.9, 0)),
+        (117, (-28.6, -685.8, 46.1), 45, (-31, -681, 47)), (118, (-344.4, 52.6, -24.9), 215, (-133.2, -181.7, 20.2)),
+        (103, (369, -119.9, -0.4), 216, (676.1, 319, -16.1)), (104, (246.3, 5.7, -0.7), 217, (-360, 700, -46.8)),
+        (107, (340, -680, -0.5), 218, (444, 320, 0)), (112, (270, -70, -9), 253, (-246, -520, -41)),
+        (106, (-78, 600, -0.5), 254, (-564, -760, 30))]
+
+
+def doors():
+    """DOORS and MAWS as entrances of lib/travel.lua: one for each way."""
+    every = DOORS + [("Cavernous Maw", *maw) for maw in MAWS]
+    return [{"name": name, "from": a, "at": p, "to": b, "arrive": q, "door": True}
+            for name, z, at, y, arrive in every for a, p, b, q in ((z, at, y, arrive), (y, arrive, z, at))]
+
+
 # Battles fought in a zone of their own, by quest and step (from 0): in it you are where the step wants you, so no
 # way is shown back to where it is entered.
 BATTLES = {"in-a-haze-of-glory": {1: 129},              # Ghoyu's Reverie
@@ -149,7 +170,7 @@ def write_travel(db, ways):
         roads[str(zone)] = shut(roads[str(zone)], gates, LINKS.get(zone, []), ONE_WAY.get(zone, []))
     write(db / "travel.lua", {
         "points": data["points"], "desks": data["desks"], "ships": data["ships"], "lines": data["lines"],
-        "regions": {int(z): n for z, n in data["regions"].items()}, "avoid": places["avoid"], "entrances": places["entrances"],
+        "regions": {int(z): n for z, n in data["regions"].items()}, "avoid": places["avoid"], "entrances": places["entrances"] + doors(),
         "hints": places["hints"], "walled": {int(z): True for z, lines in roads.items() if lines.get("walls")},
         "kinds": [{"kind": k, "name": n, "one": one, "about": mine(travel.ABOUT[k])} for k, (n, one) in travel.KINDS.items()],
         "claim": travel.CLAIM, "check": {k: [mine(a), mine(b)] for k, (a, b) in travel.CHECK.items()},

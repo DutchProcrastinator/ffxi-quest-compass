@@ -4,6 +4,7 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
+- Version 0.45 in the game: walk the new ways and see they are where the map says: the door to Chateau d'Oraguille from Northern San d'Oria and back, Heavens Tower from Windurst Walls, the Celennia Memorial Library and Silver Knife from Eastern Adoulin, and a Cavernous Maw into Abyssea and back.
 - Version 0.44 in the game: with San d'Oria or Windurst chosen, In the Name of the Father names that nation's quest.
 - Version 0.43 in the game: read a later step, then let the quest move on to another (finish it): no step of the new quest shows as read ahead.
 - Version 0.41 in the game: in a zone with more than one map, `//qcm next` several times goes round them (the search scroll works).
@@ -12,6 +13,8 @@ Port as much of Quest Compass as possible into the add-on.
 - Version 0.34 in the game: in Garlaige Citadel [S], at H-8 on map 1, the window stays on map 1.
 
 ## Later
+- No way known yet (route check, 0.45): Middle Delkfutt's Tower, Stellar Fulcrum and Empyreal Paradox (on the way of some missions), and battle or instance zones such as Dynamis, Nyzul Isle, Walk of Echoes, Provenance.
+- Long walk estimates that may be gaps in the walking lines, not real detours: inside Abyssea - La Theine and Altepa, Reisenjima, Castle Oztroja [S], Castle Zvahl Keep [S], Woh Gates, Rala Waterways.
 - Bug hunt not yet done in: `lib/` links, travel, route, floors, roads, collect, tour, upgrades, search, side, cutscenes, banners, skin; `tools/`. Read once, one find: `questcompanion.lua`, `lib/` pages, ui, story, waits, ring, field, clock, records, map.
 - Unproven, from the bug hunt: a `//qcm` command while zoning (no player for a moment) may swap the loaded memory for an empty one (`load_memory`); `store.save` writes over the file in place, so a crash while writing would lose the ticks.
 
@@ -23,6 +26,7 @@ Port as much of Quest Compass as possible into the add-on.
 - None known.
 
 ## Recently Completed
+- [2026-12-30] Version 0.45: routes checked between all quest steps. Added the ways in that had none or a long detour: Chateau d'Oraguille (was by Bostaunieux Oubliette), Heavens Tower, Celennia Memorial Library, Silver Knife and the nine Abyssea zones. Planned with the add-on's own code; not tried in the game.
 - [2026-12-30] Version 0.36: step 3 of In a Haze of Glory says to wait before 18:00, and a chat line comes at 18:00. Tested in the game by the owner: works.
 - [2026-12-30] Version 0.35: the Search field takes typing without the game getting the keys. Tested in the game by the owner, including with the chat line open and Alt+Tab while typing: works.
 - [2026-12-30] Version 0.20: the ♦ behind a quest you are on, and clicks on names late in a marked line. Tested in the game by the owner: works.

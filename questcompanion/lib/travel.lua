@@ -615,7 +615,7 @@ end
 
 -- The command of the Superwarp add-on for one leg of a trip, or nil. there: the zone arrived in.
 function travel.superwarp(kind, p, there)
-    if p and p.quest then return nil end        -- a door you examine yourself
+    if p and (p.quest or p.door) then return nil end    -- a door you examine yourself
     local special = p and p.id and data.superwarp[p.id]
     local name, system, short, number = travel.zone_name(there)
     if special then system, name, number = special[1], special[2], special[3]
