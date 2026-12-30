@@ -106,7 +106,7 @@ To show another quest or mission, open the expansions with the expansion's butto
 
 Below a step's text is how long its cutscene's dialog takes to read, at 200 words a minute, from your game's own event scripts. It is all the scene can say, so one viewing may show less.
 
-Every cutscene you watch is timed, from its start to your last answer. After 5, the reading times use your own speed instead: the median words a minute of the last 50 cutscenes, so one you left standing while away hardly counts. Events with less than 50 words (menus) are left out. The times are kept in the add-on's `data/reading.lua`; switch it off under Settings.
+Every cutscene you watch is timed, from its start to your last answer. After 5, the reading times use your own speed instead: the median words a minute of the last 50 cutscenes, so one you left standing while away hardly counts. Events with less than 50 words (menus) are left out. The times are kept in the add-on's `data/reading.lua`; switch it off under Settings, where "Reset read speed" also throws away what was timed, to start over.
 
 Where a step asks for items, a line below each says which of your bags holds it and how many, or that none does. It is green when it is in your inventory, where trades take it from. Where one of several items will do, the lines say so. Porter Moogle slips, the delivery box and the Auction House are not looked at.
 

@@ -39,6 +39,13 @@ end
 -- Words a minute (nil until enough are timed), how many are timed, and how many are needed.
 function pace.measured() return speed(), #samples, LEAST end
 
+-- Throws away what was timed, also what still waits for its words.
+function pace.reset()
+    samples, pending = {}, {}
+    store.save(path, samples)
+    apply()
+end
+
 -- The player's status, several times a second. nil while zoning.
 function pace.watch(now_status, now)
     if not now_status or now_status == status then return end

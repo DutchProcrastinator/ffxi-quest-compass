@@ -1527,6 +1527,10 @@ do
     command('')
     icon('settings')
     need('2 of 5 cutscenes timed')
+    press('Reset read speed')
+    need('0 of 5 cutscenes timed')
+    assert(not text('Reset read speed') and pace.measured() == nil)
+    assert(#require('lib/store').load(root .. '/pace-2.lua') == 0)
     events.logout()
 end
 

@@ -917,7 +917,7 @@ function pages.settings(app)
     if memory.timing == false then timing = 'Off: reading times count 200 words a minute.'
     elseif speed then timing = ('Your speed: %d words a minute, from your last %d cutscenes.'):format(speed + 0.5, timed)
     else timing = ('%d of %d cutscenes timed. Until then reading times count 200 words a minute.'):format(timed, least) end
-    return {
+    local rows = {
         head('Window'),
         {text = 'Style', buttons = styles},
         {text = 'Size', buttons = sizes[1], tight = true},
@@ -928,6 +928,14 @@ function pages.settings(app)
                                         {"BG Wiki's words", choose('wording', 'wiki'), memory.wording == 'wiki'}}},
         toggle('Time cutscenes for reading times', 'timing', function() pace.set(memory.timing ~= false) end),
         note(timing),
+    }
+    if timed > 0 then
+        add(rows, {text = '', buttons = {{'Reset read speed', function()
+            pace.reset()
+            app.changed()
+        end}}})
+    end
+    add(rows,
         gap(),
         head('Map'),
         toggle('Show dangers on map', 'dangers'),
@@ -936,8 +944,8 @@ function pages.settings(app)
         head('Warnings'),
         toggle('Warn on new day when waiting', 'notify'),
         toggle('Warn when rings run out', 'rings', function() memory.lost = {} end),
-        toggle('Warn when Warp Ring is still equipped', 'warp_ring'),
-    }, 'Settings'
+        toggle('Warn when Warp Ring is still equipped', 'warp_ring'))
+    return rows, 'Settings'
 end
 
 function pages.times()
