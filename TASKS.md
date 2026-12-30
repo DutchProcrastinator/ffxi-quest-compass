@@ -4,6 +4,7 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
+- Version 0.75 in the game: on The Price of Valor's logging step, run around East Ronfaure [S]: green squares where logging points are, faint after you walk off, gone once you return to a used-up spot.
 - Version 0.73 in the game: on The Price of Valor, click Hatchet on the Bring line: a route to the quickest seller with its price; Go back returns.
 - Version 0.70 in the game: finish a quest or mission whose last step starts a cutscene: the step stays until the cutscene ends, then the next one shows.
 - Version 0.72 in the game: A Nation on the Brink step 2 says about 5 min (four scenes added up).

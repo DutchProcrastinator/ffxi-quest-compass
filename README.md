@@ -34,6 +34,7 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 | Ring warning, expansion banners | yes, switch the warning off under Settings |
 | Warp Ring still equipped after you arrive somewhere | the add-on's own, switch off under Settings |
 | Dangerous monsters on the map | yes, switch off under Settings, or show them only where you can't ride |
+| Scanning for gathering points | the add-on's own: on the logging step of The Price of Valor, logging points near you are marked on the map |
 | Guides | left out: a page of links adds nothing |
 | Quests and missions under way, Records of Eminence | the add-on's own, see Log |
 | Settings | size, style, step text, dangers on the map, warnings, timing of cutscenes |
@@ -112,6 +113,8 @@ Below a step's text is how long its cutscene's dialog takes to read, at 200 word
 Every cutscene you watch is timed, from its start to your last answer. After 5, the reading times use your own speed instead: the median words a minute of the last 50 cutscenes, so one you left standing while away hardly counts. Events with less than 50 words (menus) are left out. The times are kept in the add-on's `data/reading.lua`; switch it off under Settings, where "Reset read speed" also throws away what was timed, to start over.
 
 Where a step asks for items, a line below each says which of your bags holds it and how many, or that none does. It is green when it is in your inventory, where trades take it from. Where one of several items will do, the lines say so. Porter Moogle slips, the delivery box and the Auction House are not looked at. Click the name of an item that an NPC sells and the guide leads you to the seller that is quickest to reach, with the price; Go back returns you. The sellers come from the server emulator, so check them in the game; other items open their BG Wiki page.
+
+On the logging step of The Price of Valor, run around East Ronfaure [S] with the map open. The add-on marks each logging point your game has loaded, about 50 yalms around you, with a green square. It turns faint when you walk off, and goes when you come back and the point has moved. It only reads what the game has sent; you log the point yourself.
 
 ## Routes
 When the step is in another zone, the quickest way is listed below the map: zone lines, home points, survival guides, waypoints, spells, maws, ships and the other teleporters you have. The first walk is drawn on the map as Quest Compass's line with stripes, with longer stripes where it is only a straight guess. "More routes" shows the alternatives, and "Route" at a teleporter you can claim here leads you to it. If you have the Superwarp add-on, its command is shown with each teleport, with a Superwarp button that types it in chat and sends it. Stand by the teleporter before you click.

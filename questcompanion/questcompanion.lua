@@ -3,7 +3,7 @@
 -- you click its Superwarp button. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.74'
+_addon.version = '0.75'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -29,6 +29,7 @@ local ring = require('lib/ring')
 local field = require('lib/field')
 local model = require('lib/model')
 local pace = require('lib/pace')
+local scan = require('lib/scan')
 
 local TITLE, CONTROL = 30, 22            -- height of the title bar, width of its buttons
 local SIDE, TABS, FOOT = 46, 30, 44      -- the sidebar (Mythril), the tabs below (Crystal), the icons below (Cartographer)
@@ -635,6 +636,29 @@ local function draw_dangers(zone, floor)
     end
 end
 
+-- What the step in view has you scan for, when you are in its zone.
+local function scanning()
+    local step = app.quest and step_in_view()
+    if step and step.scan and step.zone == app.zone then return step.scan end
+end
+
+-- The gathering points found: bright when loaded now, faint when only remembered.
+local function draw_scan()
+    local name = scanning()
+    if not name then return end
+    scan.look(app.zone, name)
+    for _, point in pairs(scan.points()) do
+        local x, y = map.to_map(live.entry, point.x, point.y)
+        local seen
+        x, y, seen = zoom.point(live.zoom, x, y, live.map_size)
+        if seen then
+            local alpha = point.live and 255 or 110
+            ui.rect(live.map_x + x - 6, live.map_y + y - 6, 12, 12, {20, 24, 29}, alpha)
+            ui.rect(live.map_x + x - 5, live.map_y + y - 5, 10, 10, {60, 235, 90}, alpha)
+        end
+    end
+end
+
 -- The mouse at x, y: the name of the mark under it.
 local function point_at(x, y)
     if not (live.dangers and live.tip) then return end
@@ -734,6 +758,7 @@ local function draw_map(x, y, room, size)
     live.entry, live.map_x, live.map_y, live.map_size, live.floor = entry, x, y, size, floor
     draw_dangers(zone, floor)
     place_route()
+    draw_scan()
     local seen
     if goal_x then goal_x, goal_y, seen = zoom.point(view_of, goal_x, goal_y, size) end
     if seen then
@@ -1262,6 +1287,10 @@ windower.register_event('prerender', function()
         if progress_signature() ~= signature and app.view.page == 'quest' and not minimized and not drag then
             dirty = true
         end
+        local name = scanning()
+        if name and app.view.page == 'quest' and not minimized and not drag and scan.look(app.zone, name) then
+            dirty = true
+        end
         local info = windower.ffxi.get_info()
         clock.set(info.time and math.floor(info.time), os.time())
     end
@@ -1339,6 +1368,7 @@ windower.register_event('zone change', function(zone)
     app.view.floor, app.view.square, app.view.option, app.view.routes = nil, nil, nil, nil
     app.zone, next_plan = zone, 0
     pace.forget()
+    scan.forget()
     dirty = shown
 end)
 
@@ -1355,6 +1385,7 @@ windower.register_event('logout', function()
     records.forget()
     pace.forget()
     pace.set(false)
+    scan.forget()
     ring.forget()
     ring.leave()
     search.forget()

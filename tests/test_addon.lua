@@ -89,6 +89,7 @@ local function objects(made)
 end
 windower.prim, windower.text = objects(prims), objects(texts)
 dofile(addon .. 'questcompanion.lua')
+local own_story = package.loaded['lib/story']       -- the add-on's own: a later test loads it anew
 
 local function command(...) events['addon command'](...) end
 local function mouse(kind, x, y, delta) return events.mouse(kind, x, y, delta or 0, false) end
@@ -1812,7 +1813,59 @@ do      -- a monster's picture: drawn from a made-up model, and shown in the map
     events.logout()
 end
 
+-- A step that scans puts a mark on the map for a point the game has loaded.
+do
+    local story, ffxi = own_story, windower.ffxi
+    local step_at, array = story.step_at, ffxi.get_mob_array
+    story.step_at = function(...)
+        local step = {}
+        for key, value in pairs(step_at(...) or {}) do step[key] = value end
+        step.zone, step.scan, step.spot, step.places = 87, 'Logging Point', nil, nil
+        return step
+    end
+    ffxi.get_mob_array = function() return {{id = 1, name = 'Logging Point', x = 100, y = -100, valid_target = true}} end
+    local function marks()
+        local count = 0
+        for _, prim in pairs(prims) do
+            local color = prim.set_color
+            if color and color[2] == 60 and color[3] == 235 and color[4] == 90 and visible(prim) then count = count + 1 end
+        end
+        return count
+    end
+    events.login()
+    events.prerender()
+    command('')
+    frames(50)
+    assert(marks() == 1, 'no mark for the logging point: ' .. marks())
+    command('off')
+    events.logout()
+    story.step_at, ffxi.get_mob_array = step_at, array
+end
+
 os.execute('rm -r "' .. root .. '"')
+-- Gathering points are marked while loaded, kept when you walk off, and dropped once you are back and they are gone.
+do
+    local scan = require('lib/scan')
+    local ffxi, mobs, at = windower.ffxi, {}, {x = 0, y = 0}
+    local array, target = ffxi.get_mob_array, ffxi.get_mob_by_target
+    ffxi.get_mob_array, ffxi.get_mob_by_target = function() return mobs end, function() return at end
+    local point = {id = 1, name = 'Logging Point', x = 40, y = 0, valid_target = true}
+    mobs = {point, {id = 2, name = 'Logging Point', x = 0, y = 0, valid_target = true},
+            {id = 3, name = 'Rabbit', x = 5, y = 5, valid_target = true}}
+    assert(scan.look(81, 'Logging Point') and scan.points()[1].live)
+    assert(not scan.points()[2] and not scan.points()[3])
+    assert(not scan.look(81, 'Logging Point'))
+    mobs, at = {}, {x = 200, y = 0}
+    assert(scan.look(81, 'Logging Point') and not scan.points()[1].live)
+    at = {x = 35, y = 0}
+    assert(scan.look(81, 'Logging Point') and not scan.points()[1])
+    mobs = {point}
+    scan.look(81, 'Logging Point')
+    mobs = {}
+    scan.look(82, 'Logging Point')
+    assert(not scan.points()[1], 'another zone')
+    ffxi.get_mob_array, ffxi.get_mob_by_target = array, target
+end
 -- Your floor stays when no ground is right under you, as at a ledge (H-8 in Garlaige Citadel [S]).
 do
     local floors = require('lib/floors')
