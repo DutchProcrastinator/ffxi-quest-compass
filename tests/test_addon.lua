@@ -658,6 +658,23 @@ assert(select(2, quest_title()).events['83:101'])
 key_items = {919}
 wait()
 need('Speak to Engelhart to finish')
+do      -- a step read ahead is let go when the story moves on to another quest
+    local title = story.details(story.by_id['better-part-of-valor']).steps[3].title
+    for _ = 1, 30 do
+        if text(title) then break end
+        wheel(1)
+    end
+    press(title)
+    need('Reading step 3 of ')
+    local current = story.current
+    story.current = function() return story.by_id['in-a-haze-of-glory'] end
+    log(200, set_bits(1))
+    frames(2)
+    need('In a Haze of Glory')
+    assert(not text('Reading step'), 'still reading a step of the next quest')
+    story.current = current
+    log(200, set_bits())
+end
 log(200, set_bits(12))          -- completed: the choice is let go and the story goes on
 log(136, set_bits())
 assert(not select(2, quest_title()).quest)

@@ -3,7 +3,7 @@
 -- you click its Superwarp button. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.42'
+_addon.version = '0.43'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -111,6 +111,8 @@ local function choose_quest()
     stale = false
     if story.follow(memory, app.progress) then keep() end
     app.quest = story.current(memory, app.progress)
+    -- A step read ahead belongs to its quest.
+    if app.view.peek_of ~= app.quest.id then app.view.peek = nil end
 end
 
 -- The current step and what you carry for it: when this changes the page is drawn again.
@@ -160,7 +162,7 @@ function app.changed() stale, next_plan, next_tour = true, 0, 0 keep() draw() si
 local function remember()
     local view = app.view
     view.back = view.back or {}
-    table.insert(view.back, {page = view.page, quest = memory.quest, running = memory.running, peek = view.peek,
+    table.insert(view.back, {page = view.page, quest = memory.quest, running = memory.running, peek = view.peek, peek_of = view.peek_of,
                              destination = view.destination, option = view.option, scroll = view.scroll[view.page],
                              link = view.link, tour = memory.tour and memory.tour.on})
 end
@@ -201,6 +203,7 @@ function app.back()
     memory.quest, memory.running, stale = was.quest, was.running, true
     if memory.tour then memory.tour.on = was.tour end
     view.page, view.peek, view.destination, view.option, view.link = was.page, was.peek, was.destination, was.option, was.link
+    view.peek_of = was.peek_of
     view.scroll[was.page], view.routes, view.floor, next_plan = was.scroll, nil, nil, 0
     keep()
     draw()

@@ -303,7 +303,7 @@ function pages.quest(app)
         end
         local row = {text = item.title .. mark, back = peek == index - 1 and 'line' or nil,
                      call = function()
-                         view.peek = view.peek ~= index - 1 and index - 1 or nil
+                         view.peek, view.peek_of = view.peek ~= index - 1 and index - 1 or nil, quest.id
                          view.scroll.quest = 0
                          app.redraw()
                      end}
