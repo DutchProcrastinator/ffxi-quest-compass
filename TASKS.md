@@ -15,7 +15,7 @@ Port as much of Quest Compass as possible into the add-on.
 - A field to type a search in the window, instead of the command.
 
 ## From Quest Compass (relevant here, not yet done)
-- Regenerate the add-on's data after new quest steps or stubs land in `quest-compass` (`tools/build_data.py`); the new Rhapsodies, Adoulin, Abyssea and Crystal War steps are not in the add-on yet.
+- Regenerate the add-on's data (`tools/build_data.py`) if quest steps change in `quest-compass`. Current on 2026-12-30: a rebuild changes nothing.
 - Check the teleporter menus in the game (step 2 there): which page each region is on, and whether the add-on's menu reading matches.
 - Check the danger marks against the real spawns (step 32 there).
 - Upgrades page: check storage, jobs, weapon skills, Trusts, mounts and maps against the game's menus (step 43 there).
