@@ -29,5 +29,5 @@
 
 ## Test server
 - A private LandSandBoat server for trying the add-on: `~/Documents/Projects/ffxi/lsb-test-server/server.sh start|stop|status|logs <name>|gm <character>` (Podman, this PC only, not a repository; `db.env` holds the database password).
-- In Windower: profile "Test server" (`xiloader.exe` in `Windower4/`; backup `settings.xml.bak-testserver`). Set up on 2026-12-30; no login tried yet.
+- In Windower: profile "Test server" (`xiloader.exe` in `Windower4/`; backup `settings.xml.bak-testserver`). Set up on 2026-12-30; login works, the character `Test` is GM. `!setgil 1000000` for warp fees.
 - Its NPCs, battles and gates are the emulator's own: what works there is not proven on retail.
