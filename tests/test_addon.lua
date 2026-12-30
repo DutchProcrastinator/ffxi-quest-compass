@@ -754,6 +754,37 @@ do
     click(row.set_location[1] + 200, row.set_location[2] + 6)
     assert(opened and opened:find('Crystalline_Mission_1', 1, true), opened)
     command('off')
+
+    -- Go back leads to where the name was clicked, also after a route from there.
+    command('go', 'southern')
+    frames()
+    local head = need("Go to Southern San d'Oria").set_location
+    assert(not labelled('Go back'))
+    click(head[1] + 80, head[2] + 6)
+    need('Open BG Wiki')
+    press('Go back')
+    frames()
+    assert(not labelled('Go back') and not text('Open BG Wiki'))
+    need("Go to Southern San d'Oria")
+    head = need("Go to Southern San d'Oria").set_location
+    click(head[1] + 80, head[2] + 6)
+    press('Route to ')
+    frames()
+    press('Go back')
+    frames()
+    assert(not labelled('Go back'))
+    command('go')
+    command('off')
+
+    -- The Cavernous Maw of Sauromugue Champaign is on raised ground: the way goes round by H-9, not up the cliff.
+    local roads = require('lib/roads')
+    for _, zone in ipairs({98, 120}) do
+        local lines = roads.new(dofile(windower.addon_path .. 'db/roads/' .. zone .. '.lua'))
+        local west = math.huge
+        for _, point in ipairs(lines:route({310, -165, 15}, {366.9, -228.9})) do west = math.min(west, point[1]) end
+        assert(west < 0, west)
+        assert(lines:length({310, -165, 15}, {366.9, -228.9}) > 600)
+    end
 end
 
 os.execute('rm -r "' .. root .. '"')

@@ -321,13 +321,13 @@ function pages.link(app)
     end
     if routes[1] then
         row('View map', function()
-            app.go('quest')
+            app.back()
             app.view_map(name, found.step)
         end)
     end
     row('Open BG Wiki', function()
         app.open_url(links.address(name))
-        app.go('quest')
+        app.back()
     end)
     return rows, name
 end

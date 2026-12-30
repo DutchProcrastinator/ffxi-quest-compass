@@ -2,7 +2,7 @@
 -- Read-only towards the game: it sends nothing, and writes only in its own data folder.
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.17'
+_addon.version = '0.18'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -144,10 +144,20 @@ end
 
 function app.redraw() draw() end
 function app.changed() stale, next_plan, next_tour = true, 0, 0 keep() draw() side.draw() end
+-- Where you were when you clicked a name, for the Go back button. It lasts until you go elsewhere yourself.
+local function remember()
+    local view = app.view
+    view.back = view.back or {}
+    table.insert(view.back, {page = view.page, quest = memory.quest, running = memory.running, peek = view.peek,
+                             destination = view.destination, option = view.option, scroll = view.scroll[view.page],
+                             link = view.link, tour = memory.tour and memory.tour.on})
+end
+
 -- A route of your own, instead of the step's: {zone, spot}, or nil to follow the quest again.
 function app.go_to(destination)
     app.view.destination, app.view.option, app.view.routes, app.view.peek, app.view.floor = destination, nil, nil, nil, nil
     app.view.scroll.quest, next_plan = 0, 0
+    if not destination then app.view.back = nil end
     app.go('quest')
 end
 function app.choose_way(id)
@@ -165,11 +175,23 @@ function app.go(page)
     draw()
 end
 function app.open(id)
+    if app.view.page ~= 'link' then app.view.back = nil end
     memory.quest, memory.running, app.view.peek, app.view.scroll.quest, stale = id, nil, nil, 0, true
     app.view.destination, app.view.option, next_plan = nil, nil, 0
     tour.stop_route(memory)
     keep()
     app.go('quest')
+end
+function app.back()
+    local view = app.view
+    local was = view.back and table.remove(view.back)
+    if not was then return app.go('quest') end
+    memory.quest, memory.running, stale = was.quest, was.running, true
+    if memory.tour then memory.tour.on = was.tour end
+    view.page, view.peek, view.destination, view.option, view.link = was.page, was.peek, was.destination, was.option, was.link
+    view.scroll[was.page], view.routes, view.floor, next_plan = was.scroll, nil, nil, 0
+    keep()
+    draw()
 end
 function app.open_url(url)
     windower.open_url(url)
@@ -179,12 +201,14 @@ end
 -- name means the quest here, so it can be opened; nil to leave it to the words.
 function app.follow(name, as_quest)
     if as_quest and #links.quests(name, app.quest.id) > 0 then
+        remember()
         app.view.link = {name = name, as_quest = true, step = (step_in_view())}
         return app.go('link')
     end
     local places = links.spawns(app.res, name)
     if places[1] then return app.show_map(name, places) end
     if not links.routes(app.res, name)[1] then return app.open_url(links.address(name)) end
+    remember()
     app.view.link = {name = name, step = (step_in_view())}
     app.go('link')
 end
@@ -218,6 +242,7 @@ end
 function app.route_to(destination)
     if not shown then show() end
     minimized = false
+    remember()
     app.go_to(destination)
 end
 
@@ -343,7 +368,12 @@ local function icon(x, y, button)
     ui.image(x, y, 22, 22, ('%s%s-%s%s.png'):format(icons, button.icon, skin.name, button.on and '-on' or ''))
 end
 
-local function go(button) return function() app.go(button.page) end end
+local function go(button)
+    return function()
+        app.view.back = nil
+        app.go(button.page)
+    end
+end
 
 -- Mythril's sidebar.
 local function draw_side()
@@ -559,6 +589,7 @@ local function draw_content()
         x, y, room, bottom = SIDE + 12, TITLE + 8, width - SIDE - 20, height - GRIP - 2
     end
     local rows, title = pages[view.page](app)
+    if view.back and view.back[1] then table.insert(rows, 1, {buttons = {{'Go back', app.back}}}) end
     if view.page == 'quest' then
         y = draw_quest(x, y, room, bottom)
     else
@@ -826,6 +857,7 @@ windower.register_event('addon command', function(command, ...)
     if command == 'off' then side.close() return hide() end
     load_memory()
     local view = app.view
+    view.back = nil
     if column and tonumber(row) >= 1 and tonumber(row) <= 15 then view.square, view.page = {column:byte() - 97, tonumber(row) - 1}, 'quest'
     elseif command == 'next' then view.floor, view.page = (view.floor or 1) + 1, 'quest'
     elseif command == 'times' then view.page = 'times'

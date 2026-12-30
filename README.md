@@ -66,6 +66,8 @@ Names of zones, monsters, people, items, quests and missions in the texts are co
 
 Maps open in a second window, which stays open beside the guide: you are on it while it shows your map, `<` and `>` go through the zones or floors, and you can route from it. Drag its title bar to move it, its corner to resize it. `//qcm off` closes both windows.
 
+After a click on a name, Go back at the top of the list takes you to where you were, also after opening a quest or a route from there.
+
 ## Progress
 The add-on reads your quest and mission logs, so it shows the first thing you still have to do, and steps tick as you play. Change zones once after loading it the first time: that is when the game sends the logs. They and your teleporters are then kept per character and used until the game sends them again. Cutscenes are only noticed while the add-on runs.
 
