@@ -316,10 +316,13 @@ function pages.quest(app)
         add(rows, {buttons = {{'Tick: ' .. extras[ticked + 1].title, function() tick_extra(ticked + 1) end, true}}})
     end
 
-    add(rows, gap(), {text = 'Show: ' .. (memory.quest and 'your choice' or 'next in the story'), color = 'mute',
-                      buttons = {{'Choose', function() app.go('choose') end}}})
-    local name, calls = app.named(quest.name)
-    add(rows, {text = quest.label .. ': ' .. name, links = calls, size = 12})
+    add(rows, gap())
+    if memory.quest then
+        add(rows, {text = 'Your choice', color = 'mute', buttons = {{'Back to the story', function()
+            memory.expansion = nil
+            app.open(nil)
+        end}}})
+    end
     local function tick()
         memory.ticks[quest.id] = current + 1
         view.scroll.quest = 0
@@ -402,20 +405,30 @@ function pages.link(app)
     return rows, name
 end
 
+-- The quests and missions of the expansion clicked on the Expansions page.
 function pages.choose(app)
     local memory, progress, quest = app.memory, app.progress, app.quest
-    local rows = {{text = 'Next in the story', back = 'panel', call = function() app.open(nil) end}}
+    local exp, title = app.view.exp or quest.exp, nil
+    for _, expansion in ipairs(story.ports().expansions) do
+        if expansion.id == exp then title = expansion.name end
+    end
+    -- Picking in another expansion than the one shown keeps the story there.
+    local function open(id)
+        if exp ~= quest.exp then memory.expansion = exp end
+        app.open(id)
+    end
+    local rows = {{text = 'Next in the story', back = 'panel', call = function() open(nil) end}}
     for _, other in ipairs(story.list()) do
-        if other.exp == quest.exp and story.mine(other, memory, progress) then
+        if other.exp == exp and story.mine(other, memory, progress) then
             local done = story.done(other, memory, progress)
             local mark = done and 'x ' or story.active(other, progress) and '> ' or ''
             local wait = not done and waits.waits_for(other, memory, os.time()) and ' (wait)' or ''
             add(rows, {text = mark .. other.label .. ': ' .. other.name .. wait, focus = other.id == quest.id,
                        color = other.id == quest.id and 'go' or done and 'mute' or 'ink',
-                       call = function() app.open(other.id) end})
+                       call = function() open(other.id) end})
         end
     end
-    return rows, 'Show'
+    return rows, title
 end
 
 function pages.find(app)
@@ -472,6 +485,10 @@ function pages.expansions(app)
         app.go('quest')
     end
     add(rows, {text = 'The whole story', color = memory.expansion and 'ink' or 'go', call = function() choose(nil) end})
+    local function list(id)
+        app.view.exp = id
+        app.go('choose')
+    end
     for _, expansion in ipairs(story.ports().expansions) do
         local done, total = 0, 0
         for _, quest in ipairs(story.list()) do
@@ -485,8 +502,8 @@ function pages.expansions(app)
         local banner = banners.get(expansion.id, windower.addon_path .. 'data/')
         add(rows, {text = expansion.name, tight = banner ~= nil, right = done .. '/' .. total, right_color = full and 'ok' or nil,
                    color = full and 'ok' or expansion.id == on and 'go' or 'ink', back = expansion.id == on and 'raise' or 'panel',
-                   call = function() choose(expansion.id) end})
-        if banner then add(rows, {image = banner, back = 'panel', call = function() choose(expansion.id) end}) end
+                   call = function() list(expansion.id) end})
+        if banner then add(rows, {image = banner, back = 'panel', call = function() list(expansion.id) end}) end
         add(rows, gap())
     end
     return rows, 'Expansions'

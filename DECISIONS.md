@@ -1,5 +1,6 @@
 # DECISIONS.md — Architecture Decision Log
 
+- [2026-12-30] A quest or mission is picked only from the expansion's button: Expansions, then that expansion's list. The quest page has no Choose bar and no quest name row (the title says it), only Back to the story after a pick — asked by the owner; unlike `quest-compass`. Looking at a list picks nothing.
 - [2026-12-30] The quest data, its code and tools moved from `quest-compass` to `source/`, and new steps are written here — asked by the owner: the app is no longer maintained. Older entries naming `quest-compass` now mean `source/`.
 - [2026-12-30] An optional step can have places to route to (`hunt` in `tools/build_data.py`): spawn points picked by position, one for each part of the zone — asked by the owner for the saplings. Dancers in Distress has them, and Daughter of a Knight's bulb step (`HUNTS`), where `quest-compass` shows no route.
 - [2026-12-30] Each kind of travel, and Warp (ring, spell, scroll), can be switched off for routes under My teleporters, kept per character in `memory.unused` — asked by the owner. It doesn't change which teleporters you have or are told to claim.

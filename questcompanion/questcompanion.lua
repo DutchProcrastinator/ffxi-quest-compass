@@ -3,7 +3,7 @@
 -- you click its Superwarp button. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.57'
+_addon.version = '0.58'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -492,8 +492,8 @@ local function pages_shown()
     for _, expansion in ipairs(story.ports().expansions) do
         if expansion.id == app.quest.exp then short = expansion.short end
     end
-    -- From any other page it goes back to the quest; on the quest it opens the expansions.
-    local quest = {page = page == 'quest' and 'expansions' or 'quest', label = short,
+    -- On the quest and on an expansion's list it opens the expansions; from any other page it goes back to the quest.
+    local quest = {page = (page == 'quest' or page == 'choose') and 'expansions' or 'quest', label = short,
                    on = page == 'expansions' or page == 'quest' or page == 'choose' or page == 'link'}
     local out = {}
     for _, name in ipairs(ICONS) do

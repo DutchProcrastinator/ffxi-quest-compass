@@ -197,7 +197,7 @@ assert(not text('WAR75') and not text('Bag '))
 -- With nothing done the whole story starts where it came out, not at Wings of the Goddess.
 need('Smash the Orcish Scouts')
 wheel(20) need('change zones once')
-need('Show: next in the story')
+assert(not text('Your choice') and not text('Back to the story'))
 local function quest_title()
     local story = require('lib/story')
     local saved = require('lib/store').load(root .. '/addon/data/memory-7.lua')
@@ -746,23 +746,37 @@ log(200, set_bits(12))          -- completed: the choice is let go and the story
 log(136, set_bits())
 assert(not select(2, quest_title()).quest)
 assert(require('lib/store').load(root .. '/addon/data/memory-7.lua').running ~= 'better-part-of-valor')
-for _ = 1, 20 do
-    if text('Show: next in the story') then break end
-    wheel(1)
+-- Choosing: the expansion's button, an expansion, then its list, which opens at the quest shown.
+do
+    local story = require('lib/story')
+    local function expansion_button()
+        for _, expansion in ipairs(story.ports().expansions) do
+            local found = labelled(expansion.short)
+            if found then return click(found.set_location[1] + 2, found.set_location[2] + 5) end
+        end
+        error('no expansion button')
+    end
+    wheel(-99)
+    assert(not text('Your choice'))
+    expansion_button()
+    need('The whole story')
+    local name = story.ports().expansions[1].name
+    press(name)
+    need(name) need('Next in the story')
+    assert(not select(2, quest_title()).expansion, 'looking at a list picks nothing')
+    expansion_button()          -- from the list it goes back to the expansions
+    need('The whole story')
+    press(name)
+    press('Next in the story')
+    frames()
+    assert(not text('The whole story') and not text('Next in the story'))
 end
-need('Show: next in the story')
--- Choosing: the list opens at the quest shown.
-press('Choose')
-need('Next in the story')
-assert(not labelled('Back'))
-quest_button()
-need('Show: ')
 
 -- The coming days.
 command('times')
 need('Coming days') need('Next moons')
 quest_button()
-need('Show: next in the story')
+assert(not text('Coming days'))
 
 -- Drag the title bar: everything moves along.
 x, y = window()
@@ -1029,9 +1043,7 @@ do
     frames()
     wheel(20)
     opened = nil
-    local row = need('Crystalline Prophecy 1: A Crystalline Prophecy')
-    assert(row.set_text[1]:find('\\cs(', 1, true), row.set_text[1])
-    click(row.set_location[1] + 200, row.set_location[2] + 6)
+    press('Open BG Wiki')
     assert(opened and opened:find('Crystalline_Mission_1', 1, true), opened)
     command('off')
 
@@ -1167,7 +1179,10 @@ do
     read_more(running.name)
     press(running.name)
     frames()
-    read_more('Show: your choice')
+    read_more('Back to the story')
+    press('Back to the story')
+    frames()
+    assert(not text('Your choice') and not select(2, quest_title()).quest)
     -- With one button more, the tabs below still fit in the narrowest window.
     command('size', '340', '420')
     local at = assert(image('settings-mythril.png'), 'settings').set_position
