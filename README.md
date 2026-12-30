@@ -4,22 +4,23 @@ A Windower 4 add-on for Final Fantasy XI that brings [Quest Compass](https://git
 
 The window follows Quest Compass's: a sidebar, the current step above the zone's map, the quest and its steps below it, and a bar with Vana'diel's time, day and moon, your jobs and your inventory.
 
+What the game already shows you, such as your character, bags, equipment and currencies, is left out.
+
 The map is the one your own game shows, XIPivot overlays included. The add-on only reads: it sends nothing to the game or the server.
 
 ## What is carried over
 | Part of Quest Compass | In the add-on |
 |---|---|
-| Step text, step list, ticking, reading ahead, choosing a quest or expansion | yes, progress is what you tick |
+| Step text, step list, ticking, reading ahead, choosing a quest or expansion | yes |
+| Progress from your quest logs, key items, inventory and cutscenes | yes, see Progress |
 | BG Wiki's words for a step | yes |
 | Map with you on it and the step's place | yes; the map of your floor is not picked yet |
 | Search | quests and missions, by command |
 | My teleporters | your own marks only |
-| Character, inventories, equipment | the basics, without item icons |
-| Currencies | yes, after you open the game's menus |
+| Character, inventories, equipment, currencies | left out: the game shows them |
 | Time, day, moon and resets | yes |
 | Guides | yes, opened in your browser |
 | Settings | step text |
-| Progress from your quest logs | not yet |
 | Routes, fastest way, teleporters to claim | not yet |
 | Missing teleports route, upgrades | a page that says so |
 | Links inside texts, spawn maps, dangerous monsters, notifications | not yet |
@@ -44,8 +45,13 @@ With the mouse: click the sidebar, rows and buttons, scroll lists with the wheel
 
 Ticks, marks, settings and the window's place are kept per character in the add-on's `data` folder.
 
+## Progress
+The add-on reads your quest and mission logs, so it shows the first thing you still have to do, and steps tick as you play. Change zones once after loading it the first time: that is when the game sends the logs. They are then kept per character. Cutscenes are only noticed while the add-on runs.
+
+Choose shows another quest or mission of the expansion (`x` done, `>` under way) until you finish it, or until you pick "Next in the story". You can still tick steps yourself, for what the game does not tell.
+
 ## Limits
-- The add-on does not read your quest logs, so it starts at the first quest: tick steps, or pick a quest with Choose or `find`.
+- Waiting for a new game or real day is mentioned, not timed.
 - Other add-ons' text can be drawn over the window.
 
 ## Development

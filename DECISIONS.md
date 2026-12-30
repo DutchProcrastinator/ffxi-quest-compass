@@ -9,3 +9,5 @@
 - [2026-12-30] Quest data, BG Wiki text and icons are generated from `quest-compass` by `tools/` and committed — the add-on folder must work by itself.
 - [2026-12-30] BG Wiki text ships in `questcompanion/bg-wiki/` under CC BY-NC-SA 3.0 — follows `quest-compass`, and many quests have no other text.
 - [2026-12-30] While resizing only an empty frame follows the mouse; contents are drawn on release — redrawing at every step lagged the game.
+- [2026-12-30] No pages for what the game shows itself (character, bags, equipment, currencies) — asked by the owner.
+- [2026-12-30] Progress logic is a line-for-line port of `guide.py` in `lib/story.lua`; unlike the app, fully hand-ticked quests are passed over — ticks are what is left when the game tells nothing.

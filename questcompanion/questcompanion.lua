@@ -2,7 +2,7 @@
 -- Read-only towards the game: it sends nothing, and writes only in its own data folder.
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.4'
+_addon.version = '0.5'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -16,9 +16,7 @@ local TITLE, BAR, SIDE = 22, 22, 40      -- heights of the title bar and the bot
 local GRIP = 14
 local SMALLEST_WIDTH, SMALLEST_HEIGHT, MINIMIZED_WIDTH = 340, 420, 256
 local BUTTONS = {{'close', 'X'}, {'max', 'O'}, {'min', '_'}}       -- from the right
-local ICONS = {'tour', 'ports', 'profile', 'upgrades', 'guides', 'settings'}
-local TABS = {{'profile', 'Character'}, {'inventory', 'Inventories'}, {'equipment', 'Equipment'}, {'currencies', 'Currencies'}}
-local CURRENCY_PACKETS = {[0x113] = 1, [0x118] = 2}
+local ICONS = {'tour', 'ports', 'upgrades', 'guides', 'settings'}
 
 local folder = windower.addon_path .. 'data/'
 local icons = windower.addon_path .. 'icons/'
@@ -33,6 +31,11 @@ local dirty = false              -- draw again at the next frame
 local live = {}                  -- what changes while the window stands: the arrow and the bar, or the frame
 local next_dot, next_second = 0, 0
 
+local QUEST_LOG, DIALOG_CHOICE = 0x056, 0x05B
+local logs = {}                  -- the quest logs the game sent since you logged in: log -> hex flags
+local stale = true               -- the quest to show has to be worked out again
+local signature                  -- what the quest page showed of your progress
+
 local draw
 
 local function say(text)
@@ -45,14 +48,42 @@ local function load_memory()
     local id = player and player.id or nil
     if memory and memory_of == id then return end
     memory, memory_of = id and store.load(folder .. 'memory-' .. id .. '.lua') or {}, id
-    memory.ticks, memory.marks, memory.currencies = memory.ticks or {}, memory.marks or {}, memory.currencies or {}
-    app.memory = memory
+    memory.ticks, memory.marks, memory.logs, memory.events = memory.ticks or {}, memory.marks or {}, memory.logs or {}, memory.events or {}
+    memory.currencies = nil
+    for log, flags in pairs(logs) do memory.logs[log] = flags end
+    if id and next(logs) then store.save(folder .. 'memory-' .. id .. '.lua', memory) end
+    app.memory, stale = memory, true
     local window = memory.window
     if window then left, top, width, height = window[1], window[2], window[3], window[4] end
 end
 
 local function keep()
     if memory_of then store.save(folder .. 'memory-' .. memory_of .. '.lua', memory) end
+end
+
+-- What the game says about your progress, as far as it has sent it.
+local function read_progress()
+    local key_items, items = {}, {}
+    for _, id in ipairs(windower.ffxi.get_key_items() or {}) do key_items[id] = true end
+    for _, item in pairs(windower.ffxi.get_items(0) or {}) do
+        if type(item) == 'table' and item.id and item.id > 0 then items[item.id] = (items[item.id] or 0) + item.count end
+    end
+    app.progress = {quests = memory.logs, events = memory.events, key_items = key_items, items = items}
+end
+
+local function choose_quest()
+    if not stale then return end
+    stale = false
+    if story.follow(memory, app.progress) then keep() end
+    app.quest = story.current(memory, app.progress)
+end
+
+-- The current step and what you carry for it: when this changes the page is drawn again.
+local function progress_signature()
+    local quest = app.quest
+    local parts = {quest.id, (story.step(quest, memory, app.progress))}
+    for _, bring in ipairs(story.details(quest).bring) do parts[#parts + 1] = app.progress.items[bring.item] or 0 end
+    return table.concat(parts, ' ')
 end
 
 local function keep_window()
@@ -62,13 +93,15 @@ local function keep_window()
 end
 
 function app.redraw() draw() end
-function app.changed() keep() draw() end
+function app.changed() stale = true keep() draw() end
 function app.go(page)
-    app.view.page, app.view.scroll[page] = page, page ~= 'quest' and 0 or app.view.scroll.quest
+    app.view.page = page
+    if page == 'choose' then app.view.scroll.choose = nil      -- the list opens at the quest shown
+    elseif page ~= 'quest' then app.view.scroll[page] = 0 end
     draw()
 end
 function app.open(id)
-    memory.quest, app.view.peek, app.view.scroll.quest = id, nil, 0
+    memory.quest, memory.running, app.view.peek, app.view.scroll.quest, stale = id, nil, nil, 0, true
     keep()
     app.go('quest')
 end
@@ -76,14 +109,6 @@ function app.open_url(url)
     windower.open_url(url)
     say('opened in your browser.')
 end
-function app.count_item(id)
-    local count = 0
-    for _, item in pairs(windower.ffxi.get_items(0) or {}) do
-        if type(item) == 'table' and item.id == id then count = count + item.count end
-    end
-    return count
-end
-
 local function screen()
     local settings = windower.get_windower_settings()
     return settings.ui_x_res, settings.ui_y_res
@@ -158,7 +183,7 @@ local function draw_side()
     end
     local page = app.view.page
     button('find', page == 'find', function() ui.image(8, y + 4, 24, 24, icons .. 'find.png') end)
-    local on = story.current(memory).exp
+    local on = app.quest.exp
     local short = 'All'
     for _, expansion in ipairs(story.ports().expansions) do
         if expansion.id == on then short = expansion.short end
@@ -166,8 +191,7 @@ local function draw_side()
     button(page == 'expansions' and 'quest' or 'expansions', page == 'expansions' or page == 'quest' or page == 'choose',
            function() ui.text((SIDE - ui.width(short, 9)) / 2, y + 8, short, 'ink', 9) end)
     for _, name in ipairs(ICONS) do
-        local on = page == name or name == 'profile' and (page == 'inventory' or page == 'equipment' or page == 'currencies')
-            or name == 'ports' and page == 'warp'
+        local on = page == name or name == 'ports' and page == 'warp'
         button(name, on, function() ui.image(8, y + 4, 24, 24, icons .. name .. '.png') end)
     end
 end
@@ -184,9 +208,8 @@ local function draw_map(x, y, room, size)
     if not maps then return none('No map table: is the game folder right?') end
     if #maps == 0 then return none('No map of this zone.') end
 
-    local quest = story.current(memory)
-    local details = story.details(quest)
-    local step = details and details.steps[(view.peek or story.steps_done(quest, memory)) + 1]
+    local details = story.details(app.quest)
+    local step = details.steps[(view.peek or story.step(app.quest, memory, app.progress)) + 1]
     local spot = step and step.zone == zone and step.spot and (story.places()[zone] or {})[step.spot]
     local floor = view.floor or spot and spot.map or 1
     if not maps[floor] then floor = 1 end
@@ -228,10 +251,9 @@ local function draw_content()
     local bottom = height - BAR - 4
     local rows, title = pages[view.page](app)
     if view.page == 'quest' then
-        local quest = story.current(memory)
-        local details = story.details(quest)
-        local step = details and details.steps[(view.peek or story.steps_done(quest, memory)) + 1]
-        local lines = ui.wrap(step and step.head or quest.name, room, 12)
+        local quest = app.quest
+        local step = story.details(quest).steps[(view.peek or story.step(quest, memory, app.progress)) + 1]
+        local lines = ui.wrap(step and story.words_of(step, app.progress).head or quest.name, room, 12)
         for index = 1, math.min(#lines, 2) do
             ui.text(x, y, lines[index], 'ink', 12)
             y = y + 24
@@ -242,17 +264,10 @@ local function draw_content()
         local wide = ui.button(x, y, 'Back', function() app.go('quest') end)
         ui.text(x + wide + 10, y + 1, ui.fit(title, room - wide - 10, 12), 'ink', 12)
         y = y + 32
-        for _, tab in ipairs(TABS) do
-            if tab[1] == view.page then
-                local at = x
-                for _, other in ipairs(TABS) do
-                    at = at + ui.button(at, y, other[2], function() app.go(other[1]) end, other[1] == view.page) + 2
-                end
-                y = y + 32
-            end
-        end
     end
-    view.scroll[view.page] = ui.list(x, y, room, bottom - y, rows, view.scroll[view.page] or 0, function(to)
+    local scroll = view.scroll[view.page]
+    if not scroll and view.page ~= 'choose' then scroll = 0 end
+    view.scroll[view.page] = ui.list(x, y, room, bottom - y, rows, scroll, function(to)
         view.scroll[view.page] = to
         draw()
     end)
@@ -261,6 +276,9 @@ end
 draw = function()
     dirty = false
     if not shown then return end
+    read_progress()
+    choose_quest()
+    signature = progress_signature()
     ui.clear()
     live = {}
     local screen_width, screen_height = screen()
@@ -296,25 +314,6 @@ local function show()
     app.res = ok and res or nil
     shown, minimized = true, false
     draw()
-end
-
-local function read_currencies(menu, data)
-    local known = story.currencies()
-    if not known then return end
-    load_memory()
-    local amounts = {}
-    for _, row in ipairs(known.menus[tostring(menu)]) do
-        local at, bytes = row[1], row[2]
-        if at + bytes <= #data then
-            local value = 0
-            for index = bytes, 1, -1 do value = value * 256 + data:byte(at + index) end
-            if bytes == 4 and value >= 2147483648 then value = value - 4294967296 end
-            amounts[row[3]] = value
-        end
-    end
-    memory.currencies[menu] = {at = os.time(), amounts = amounts}
-    keep()
-    if shown and app.view.page == 'currencies' then dirty = true end
 end
 
 -- A left press at x, y: true if it was on the window.
@@ -353,8 +352,25 @@ local function drag_to(x, y)
     end
 end
 
+-- The game sends the quest logs when you change zones: kept per character, so that a reload does not lose them.
+local function read_quest_log(data)
+    if #data < 38 then return end
+    local log = tostring(data:byte(37) + data:byte(38) * 256)
+    local flags = data:sub(5, 36):gsub('.', function(c) return ('%02x'):format(c:byte()) end)
+    logs[log] = flags
+    -- While zoning there may be no player for a moment: what is loaded stays the one to write to.
+    if not memory_of then
+        if windower.ffxi.get_player() then load_memory() end
+    elseif memory.logs[log] ~= flags then
+        memory.logs[log], stale, dirty = flags, true, shown
+        keep()
+    end
+end
+
 windower.register_event('load', function()
     if not windower.dir_exists(folder) then windower.create_dir(folder) end
+    local data = windower.packets and windower.packets.last_incoming(QUEST_LOG)
+    if data then read_quest_log(data) end
     say('//qcm shows the window, //qcm find <name> searches quests, //qcm H-7 marks a square, //qcm off closes it.')
 end)
 
@@ -385,6 +401,10 @@ windower.register_event('prerender', function()
     end
     if now >= next_second and live.clock then
         next_second = now + 1
+        read_progress()
+        if progress_signature() ~= signature and app.view.page == 'quest' and not minimized and not drag then
+            dirty = true
+        end
         local info = windower.ffxi.get_info()
         clock.set(info.time and math.floor(info.time), os.time())
         local time, today, moon, job, bag = bar_words()
@@ -421,7 +441,19 @@ windower.register_event('mouse', function(kind, x, y, delta, blocked)
 end)
 
 windower.register_event('incoming chunk', function(id, data)
-    if CURRENCY_PACKETS[id] then read_currencies(CURRENCY_PACKETS[id], data) end
+    if id == QUEST_LOG then read_quest_log(data) end
+end)
+
+-- A cutscene or menu is answered when it ends, which tells that a step was done. Automated answers come halfway.
+-- Only reads: returning nothing leaves the answer as it is.
+windower.register_event('outgoing chunk', function(id, data)
+    if id ~= DIALOG_CHOICE or #data < 20 or data:byte(15) ~= 0 or not windower.ffxi.get_player() then return end
+    load_memory()
+    local key = (data:byte(17) + data:byte(18) * 256) .. ':' .. (data:byte(19) + data:byte(20) * 256)
+    if not memory.events[key] then
+        memory.events[key] = true
+        keep()
+    end
 end)
 
 windower.register_event('zone change', function(zone)
@@ -433,6 +465,7 @@ end)
 windower.register_event('logout', function()
     hide()
     memory, memory_of, app.memory, left, top = nil, nil, nil, nil, nil
+    logs, app.progress, app.quest, stale = {}, nil, nil, true
     app.view = {page = 'quest', scroll = {}, open = {}}
 end)
 windower.register_event('unload', hide)

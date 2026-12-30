@@ -4,8 +4,8 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
-1. Try version 0.4 in the game: resizing, spacing of the text, drawing order, text widths, the wheel, flicker while scrolling.
-2. Follow progress from the quest logs (`questcompass/guide.py`; `addon/questcompass/` there reads them).
+1. Try version 0.5 in the game: progress after changing zones, Choose, resizing, spacing of the text, drawing order, text widths, the wheel, flicker while scrolling.
+2. Time the waits for a new game or real day (`time_waits` in `questcompass/guide.py`).
 3. Pick the map of the floor you are on (`questcompass/floors.py`).
 4. Fastest way there: teleporters read from the game, cooldowns, claim warnings (`questcompass/travel.py`).
 
@@ -19,6 +19,7 @@ Port as much of Quest Compass as possible into the add-on.
 - None.
 
 ## Recently Completed
+- [2026-12-30] Version 0.5: progress from the quest logs, key items, inventory and cutscenes; character, inventory, equipment and currency pages dropped. Run with a stand-in only; the logic was compared with `guide.py` on random progress.
 - [2026-12-30] Version 0.4: resizing drags an empty frame (it lagged in the game); more space between rows and buttons. Run with a stand-in only.
 - [2026-12-30] Version 0.3: Quest Compass's window carried over (sidebar, quest view, pages, bottom bar). Run with a stand-in only.
 - [2026-12-30] The map sits in a window: drag to move, resize at the corner, minimize, maximize, close. Worked in the game.

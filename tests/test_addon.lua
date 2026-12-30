@@ -30,6 +30,7 @@ local events, prims, texts, said, opened = {}, {}, {}, nil, nil
 local logged_in = {id = 7, name = 'Tester', main_job = 'WAR', main_job_id = 1, main_job_level = 75, jobs = {WAR = 75},
                    skills = {sword = 200}, merits = {max_hp = 3}}
 local bag = {max = 80, {id = 500, count = 12}}
+local key_items = {}
 package.preload.resources = function()
     return {zones = {[87] = {en = 'Test Zone'}}, items = {[500] = {en = 'Test Item'}}, item_descriptions = {[500] = {en = 'Made up.'}},
             jobs = {{en = 'Warrior', ens = 'WAR'}}, skills = {{en = 'Sword', category = 'Combat'}}}
@@ -40,6 +41,7 @@ windower = {
     register_event = function(name, call) events[name] = call end,
     add_to_chat = function(_, text) said = text end,
     open_url = function(url) opened = url end,
+    packets = {last_incoming = function() return ('\0'):rep(36) .. '\80\0' end},    -- the log of one kind of quest
     dir_exists = function() return false end,
     create_dir = function(path) os.execute('mkdir -p "' .. path .. '"') end,
     get_windower_settings = function() return {ui_x_res = 1920, ui_y_res = 1080} end,
@@ -48,6 +50,7 @@ windower = {
         get_mob_by_target = function() return {x = 100, y = -100, facing = 0} end,
         get_player = function() return logged_in end,
         get_bag_info = function() return {count = 1, max = 80} end,
+        get_key_items = function() return key_items end,
         get_items = function(which, index)
             if index then return bag[index] end
             if which then return bag end
@@ -129,6 +132,7 @@ need('WAR75') need('Bag 1/80') need('Moon')
 
 -- A quest: tick a step, read it back, undo, and keep it in the file.
 need('Show: next in the story')
+wheel(20) need('change zones once')
 local function quest_title()
     local story = require('lib/story')
     local saved = require('lib/store').load(root .. '/addon/data/memory-7.lua')
@@ -156,8 +160,9 @@ for _, quest in ipairs(story.list()) do
     assert(#details.steps == quest.steps, quest.id)
 end
 local pages = require('lib/pages')
-local app = {memory = {ticks = {}, marks = {}, currencies = {}}, view = {open = {}, scroll = {}}, res = require('resources'),
-             zone = 87, count_item = function() return 0 end}
+local nothing = {quests = {}, events = {}, key_items = {}, items = {}}
+local app = {memory = {ticks = {}, marks = {}, logs = {}, events = {}}, view = {open = {}, scroll = {}}, res = require('resources'),
+             zone = 87, progress = nothing, quest = story.list()[1]}
 for name, page in pairs(pages) do
     if name ~= 'zone_name' then assert(#page(app) > 0, name) end
 end
@@ -188,25 +193,66 @@ local marked = 0
 for _, value in pairs(select(2, quest_title()).marks) do marked = marked + (value and 1 or 0) end
 assert(marked == 1)
 
--- The character's tabs.
-icon('profile') need('Tester') need('1,234,567') need('Warrior (main)')
-press('Inventories') press('+ Inventory') press('Test Item') need('Made up.')
-press('Equipment') need('Test Item')
+-- The pages the game has of its own are gone.
+assert(not image('profile.png') and not pages.profile and not pages.currencies and not pages.equipment)
 
--- Currencies come from the game's packet.
-press('Currencies')
-need('not seen yet')
-local packet = ('\0'):rep(16) .. le16(42) .. ('\0'):rep(300)
-events['incoming chunk'](0x113, packet)
-events.prerender()
-need('Beastman Seals')
-need('42')
+-- Progress from the game: the quest logs, key items and cutscenes.
+local function le(n, bytes)
+    local out = ''
+    for _ = 1, bytes do out, n = out .. string.char(n % 256), math.floor(n / 256) end
+    return out
+end
+local function set_bits(...)
+    local bytes = {}
+    for index = 1, 32 do bytes[index] = 0 end
+    for _, bit in ipairs({...}) do bytes[math.floor(bit / 8) + 1] = bytes[math.floor(bit / 8) + 1] + 2 ^ (bit % 8) end
+    return string.char(unpack(bytes))
+end
+local function log(kind, flags) events['incoming chunk'](0x056, '\0\0\0\0' .. flags .. le(kind, 2)) events.prerender() end
+local function scene(zone, id)
+    events['outgoing chunk'](0x05B, ('\0'):rep(16) .. le(zone, 2) .. le(id, 2))
+end
+local function wait()           -- a second passes
+    local from = os.clock()
+    while os.clock() - from < 1.05 do end
+    events.prerender()
+    events.prerender()
+end
+command('find', 'better', 'part', 'of', 'valor')
+press('Better Part of Valor (Bastok quest 2)')
+key_items = {918}
+log(200, set_bits())
+log(136, set_bits(12))
+need('Bring the hair to Engelhart')     -- on the quest, and past the step that gives the key item
+scene(87, 116)
+wait()
+need('Examine the ??? by the waterfall')
+scene(88, 3)
+scene(83, 101)
+wait()
+assert(select(2, quest_title()).events['83:101'])
+key_items = {919}
+wait()
+need('Speak to Engelhart to finish')
+log(200, set_bits(12))          -- completed: the choice is let go and the story goes on
+log(136, set_bits())
+assert(not select(2, quest_title()).quest)
+assert(require('lib/store').load(root .. '/addon/data/memory-7.lua').running ~= 'better-part-of-valor')
+for _ = 1, 20 do
+    if text('Show: next in the story') then break end
+    wheel(1)
+end
+need('Show: next in the story')
+-- Choosing: the list opens at the quest shown.
+press('Choose')
+need('Next in the story')
+press('Back')
 
 -- The clock opens the coming days.
 press('Moon')
 need('Coming days') need('Next moons')
 press('Back')
-need('Show: your choice')
+need('Show: next in the story')
 
 -- Drag the title bar: everything moves along.
 x, y = window()

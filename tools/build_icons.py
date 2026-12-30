@@ -17,6 +17,8 @@ def png(path, body, size=SIZE):
 
 OUT.mkdir(exist_ok=True)
 for name, drawing in re.findall(r'<button id="go(\w+)"[^>]*><svg viewBox="0 0 24 24"[^>]*>(.*?)</svg>', PAGE.read_text(encoding="utf8")):
+    if name == "profile":       # the game shows your character itself
+        continue
     lines = f'<g fill="none" stroke="#eee9dc" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{drawing}</g>'
     png(OUT / f"{name}.png", ("0 0 24 24", lines))
 # Your arrow in 16 directions, clockwise from north: a game image can't be turned.

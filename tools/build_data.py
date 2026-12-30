@@ -55,15 +55,23 @@ def main():
     licence, pages = wiki.texts(SOURCE / "bg-wiki")
     for number, quest in enumerate(quests):
         series = series_of(quest)
+        now, over = quest["current"], quest.get("completed", {})
+        mission = "mission" in quest
         index.append({"id": quest["id"], "name": quest["name"], "label": quest["label"], "exp": guide.expansion(quest),
                       "nation": series if series in NATIONS else None, "campaign": campaign_of.get(quest["id"]),
                       "steps": len(quest["steps"]), "stub": quest.get("stub") or None,
+                      # Where the game's quest logs say how far you are, see lib/story.lua.
+                      "series": series if mission else None, "mission": quest.get("mission"), "next": quest.get("next"),
+                      "open": quest.get("open") or None, "log": None if mission else now["log"], "bit": now.get("bit"),
+                      "done_log": over.get("log"), "done_bit": over.get("bit"),
+                      "requires": guide.plain[quest["id"]][1] or None,        # as written: for Bastok's campaign
                       "url": wiki.url(quest.get("page", quest["name"]))})
         steps.append({"about": quest["about"] + ("" if quest.get("checked", True) else " Not checked in the game yet."),
                       "finished": quest["finished"],
                       "bring": [{"name": b["name"], "item": b["item"], "until": b["until"]} for b in quest.get("bring", [])],
                       "steps": [{"title": s["title"], "note": s["note"], "head": s["head"], "text": s["text"], "zone": s.get("zone"),
-                                 "spot": s.get("spot"), "wait": s.get("wait", {}).get("day")} for s in quest["steps"]]})
+                                 "spot": s.get("spot"), "wait": s.get("wait", {}).get("day"),
+                                 "done": s["done"], "any_order": s.get("any_order"), "after": s.get("after")} for s in quest["steps"]]})
         page = pages.get(quest["id"])
         texts.append(page and {"page": page["page"], "url": wiki.url(page["page"]), "changed": page["changed"] or None,
                                "steps": page["steps"]})
@@ -87,9 +95,6 @@ def main():
                     "rows": [{"id": r["id"], "name": r["name"]} for r in g["rows"]]} for g in listing["groups"]],
         "homes": [{"name": name, "id": i} for name, i in listing["homes"]],
     }, "Teleporters and expansions, from quest-compass (GPL-3.0-or-later; positions from LandSandBoat).")
-
-    currencies = json.loads((SOURCE / "questcompass" / "currencies.json").read_text(encoding="utf8"))
-    write(db / "currencies.lua", currencies, "Where each currency stands in the game's two packets, from quest-compass.")
 
     (words / "README.md").write_text(
         "# Text from BG Wiki\n\nThe `words*.lua` files hold text from [BG Wiki](https://www.bg-wiki.com), copied by "

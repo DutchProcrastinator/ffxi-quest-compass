@@ -162,7 +162,7 @@ end
 
 -- A list that scrolls a row at a time, so nothing needs to be cut off at its edges.
 -- rows: {text, color, size, right, right_color, indent, call, back, tight, buttons = {{label, call, on}}}; a long text wraps.
--- A tight row has no space below it.
+-- A tight row has no space below it. With scroll nil the list opens a little above the row that has focus.
 function ui.list(x, y, width, height, rows, scroll, scrolled)
     local lines = {}
     for _, row in ipairs(rows) do
@@ -189,6 +189,12 @@ function ui.list(x, y, width, height, rows, scroll, scrolled)
     -- The furthest it scrolls is where the last line is at the bottom.
     local last, used = #lines, 0
     while last > 0 and used + lines[last].height - (used == 0 and lines[last].gap or 0) <= height do used, last = used + lines[last].height - (used == 0 and lines[last].gap or 0), last - 1 end
+    if not scroll then
+        scroll = 0
+        for index, line in ipairs(lines) do
+            if line.row.focus then scroll = index - 3 break end
+        end
+    end
     scroll = math.max(0, math.min(scroll, last))
 
     local top = y
