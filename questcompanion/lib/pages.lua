@@ -337,6 +337,18 @@ function pages.quest(app)
         app.changed()
     end
     local can_tick = current < #details.steps and not peek
+    -- With extra step icons on: how long a step's cutscene takes, and whether it takes you to another zone than
+    -- the step before (the step you are on: than the one you are in).
+    local before
+    local function signs(item, now)
+        if memory.step_icons ~= true then return end
+        local from = before
+        if now and app.zone ~= 0 then from = app.zone end
+        if item.zone or item.places then before = item.zone end
+        local travel = item.zone and from and item.zone ~= from or false
+        local time = cutscenes.short(item)
+        if travel or time then return {travel = travel, time = time} end
+    end
     for index, item in ipairs(details.steps) do
         local now = index == current + 1
         local wait = quest.waits and quest.waits[index - 1]
@@ -344,7 +356,7 @@ function pages.quest(app)
         if wait and not done[index] and not waits.dawned(quest, index - 1, memory, os.time()) then
             mark = wait.from and (' (from %d:00)'):format(wait.from) or wait.day == 'game' and ' (new game day)' or ' (new real day)'
         end
-        local row = {text = item.title .. mark, back = peek == index - 1 and 'line' or nil,
+        local row = {text = item.title .. mark, signs = signs(item, now), back = peek == index - 1 and 'line' or nil,
                      call = function()
                          view.peek, view.peek_of = view.peek ~= index - 1 and index - 1 or nil, quest.id
                          view.scroll.quest = 0
@@ -932,6 +944,10 @@ function pages.settings(app)
         head('Quests'),
         {text = 'Step text', buttons = {{'Own', choose('wording', nil), memory.wording ~= 'wiki'},
                                         {"BG Wiki's words", choose('wording', 'wiki'), memory.wording == 'wiki'}}},
+        {text = 'Extra step icons', wrap = true,
+         buttons = {{'On', choose('step_icons', true), memory.step_icons == true, 40},
+                    {'Off', choose('step_icons', nil), not memory.step_icons, 40}}},
+        note("In the list of steps: a clock with how long a step's cutscene takes, and two arrows where a step is in another zone."),
         toggle('Time cutscenes for reading times', 'timing', function() pace.set(memory.timing ~= false) end),
         note(timing),
     }

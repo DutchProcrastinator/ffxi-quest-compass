@@ -28,15 +28,22 @@ function scan.look(zone, name)
     for _, mob in pairs(windower.ffxi.get_mob_array()) do
         if mob.name == name and mob.valid_target and (mob.x ~= 0 or mob.y ~= 0) then
             local key = ('%.0f %.0f'):format(mob.x, mob.y)
+            local floor = floors.at(zone, mob.x, mob.y, mob.z or 0)
+            -- Keep the original key for the first floor, including spots saved by older versions.
+            if here[key] and floor and here[key].floor and here[key].floor ~= floor then
+                key = key .. ' ' .. floor
+            end
             live[key] = true
             if not here[key] then
-                here[key], added = {x = mob.x, y = mob.y, floor = floors.at(zone, mob.x, mob.y, mob.z or 0)}, true
+                here[key], added = {x = mob.x, y = mob.y, floor = floor}, true
+            elseif floor and not here[key].floor then
+                here[key].floor, added = floor, true
             end
         end
     end
     if added then store.save(path, spots) end
     local parts = {zone, name}
-    for key in pairs(here) do parts[#parts + 1] = key .. tostring(live[key]) end
+    for key, spot in pairs(here) do parts[#parts + 1] = key .. ':' .. tostring(spot.floor) .. tostring(live[key]) end
     table.sort(parts, function(a, b) return tostring(a) < tostring(b) end)
     local now = table.concat(parts, ',')
     local changed = now ~= shown

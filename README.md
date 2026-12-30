@@ -37,7 +37,7 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 | Scanning for gathering points | the add-on's own: on steps that gather, the points near you and those seen before are marked on the map |
 | Guides | left out: a page of links adds nothing |
 | Quests and missions under way, Records of Eminence | the add-on's own, see Log |
-| Settings | size, style, step text, dangers on the map, warnings, timing of cutscenes |
+| Settings | size, style, step text, dangers on the map, warnings, timing of cutscenes, extra step icons |
 | Routes, fastest way, teleporters to claim, ring cooldowns, Superwarp commands | yes, see Routes |
 | Fastest missing teleports route | yes, see Teleports route |
 | Names in texts as links, with view map, route and BG Wiki | yes, see Links |
@@ -79,6 +79,8 @@ With the mouse: click the sidebar, tabs or icons, rows and buttons, scroll lists
 From any other page, the sidebar's (or tab's) button with the expansion's name takes you back to the quest.
 
 Some quests leave something to do once they are finished, such as picking up an item for the next mission or a Trust's cutscene. These stand below the steps as **Optional**. Finish a quest you are on and the add-on stays on it until you tick them yourself; the game is never asked whether you did them. The Cernunnos Bulb step after Dancers in Distress also shows the way to the Wandering Saplings.
+
+With Settings, **Extra step icons** on (off by default), the list of steps shows a clock with the estimated length of each step's cutscene, and two arrows where a step takes you to another zone than the one before it (for the step you are on: than the one you are in).
 
 Ticks, marks, settings and the window's place are kept per character in the add-on's `data` folder.
 

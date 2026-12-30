@@ -1768,6 +1768,39 @@ do
     events.logout()
 end
 
+-- Extra step icons: off until switched on; then a clock by steps with a cutscene, and arrows.
+do
+    logged_in.id = 7
+    events.login() events.prerender()
+    command('')
+    local ui = require('lib/ui')
+    assert(cutscenes.short(step) == '2 min', cutscenes.short(step))
+    assert(cutscenes.short({done = {}}) == nil)
+    assert(not image('clock.png'))
+    icon('settings')
+    local function switch(label)
+        local row = need('Extra step icons').set_location[2]
+        for _, object in pairs(texts) do
+            if words(object) == label and visible(object) and math.abs(object.set_location[2] - row) < 8 then
+                return click(object.set_location[1] + 2, object.set_location[2] + 5)
+            end
+        end
+        error('no ' .. label)
+    end
+    switch('On')
+    local rows = ui.layout(300, {{text = 'A step', signs = {time = '2 min', travel = true}}})
+    local surface = ui.surface('signs_test_')
+    local was = ui.use(surface)
+    ui.begin()
+    ui.list(0, 0, 300, 100, rows, 0, function() end)
+    ui.finish()
+    assert(image('clock.png') and image('travel.png') and need('2 min'))
+    ui.clear()
+    ui.use(was)
+    switch('Off')
+    events.logout()
+end
+
 do      -- a monster's picture: drawn from a made-up model, and shown in the map window
     local model, map = require('lib/model'), require('lib/map')
     local function block(kind, contents)

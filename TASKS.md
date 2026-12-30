@@ -4,6 +4,7 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
+- Version 0.81 in the game: switch Settings, Extra step icons, on: the steps of The Price of Valor show clocks and arrows that don't overlap the titles, in all three styles.
 - Version 0.79 in the game: zoom the map with the wheel on you where there is nowhere to go, and walk: the map moves along.
 - Version 0.78 in the game: log in East Ronfaure [S], go to town and come back: the faint squares are still there. A step in a mine with several maps shows your floor. Olduum: the point's name (`Excavation Site`) is from BG Wiki, check that it is marked.
 - Version 0.77 in the game: The Price of Valor says Bring several: Hatchet; with one the count line is not green, with two it is.

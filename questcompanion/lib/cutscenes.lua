@@ -286,10 +286,10 @@ function cutscenes.count(key)
     return known[key]
 end
 
--- The line about a step's dialog: nil while it is being counted, or when the game's files don't say.
+-- Words of a step's dialog: nil while it is being counted, or when the game's files don't say.
 -- Any of the step's cutscenes may be the one that plays, so the longest. A list in `cutscene` is scenes that
 -- play one after the other: those count together.
-function cutscenes.length(step, stub)
+local function longest(step)
     local runs, most = {}, 0
     for _, test in ipairs(step.done or {}) do
         if test.event then runs[#runs + 1] = {test.event} end
@@ -308,7 +308,21 @@ function cutscenes.length(step, stub)
         end
         most = math.max(most, total)
     end
-    if most > 0 then return reading(most, stub) end
+    if most > 0 then return most end
+end
+
+-- The line about a step's dialog.
+function cutscenes.length(step, stub)
+    local count = longest(step)
+    if count then return reading(count, stub) end
+end
+
+-- The same as a few characters, beside a clock: '2 min', or '<1 min'.
+function cutscenes.short(step)
+    local count = longest(step)
+    if not count then return end
+    local minutes = count / (cutscenes.speed or 200)
+    return minutes < 0.75 and '<1 min' or ('%d min'):format(math.max(1, math.floor(minutes + 0.5)))
 end
 
 return cutscenes

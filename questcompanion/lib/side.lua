@@ -202,7 +202,10 @@ function side.close()
 end
 
 -- At logout: the next character has a place of their own for the window.
-function side.forget() x, y, size = nil, nil, nil end
+function side.forget()
+    x, y, size = nil, nil, nil
+    map_zoom = zoom.new()
+end
 
 -- places: the maps to look through, each {zone, map, dots, boxes, text, go, to}. beside: the guide's left and width.
 -- monster: the name is a monster's.

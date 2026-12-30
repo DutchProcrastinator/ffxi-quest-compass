@@ -90,3 +90,10 @@ for step in range(16):
     png(OUT / f"me{step}.png", ("-11 -11 22 22", arrow), 20)
 pin = '<path d="M0-6 6 0 0 6-6 0Z" fill="#ffc24d" stroke="#2b1c00" stroke-width="1.4" stroke-linejoin="round"/>'
 png(OUT / "goal.png", ("-7 -7 14 14", pin), 14)
+# The extra step icons: a clock, and two arrows chasing each other.
+clock = ('<circle cx="0" cy="0" r="6" fill="none" stroke="#a9b0b3" stroke-width="1.6"/>'
+         '<path d="M0-3.5V0L2.5 1.8" fill="none" stroke="#eee9dc" stroke-width="1.6" stroke-linecap="round"/>')
+png(OUT / "clock.png", ("-7 -7 14 14", clock), 14)
+half = ('<path d="M-5 0A5 5 0 0 1 3.5-3.5" fill="none" stroke="#6db6ff" stroke-width="1.8"/>'
+        '<path d="M5.8-1.2 1.4-2 5-5.8Z" fill="#6db6ff"/>')
+png(OUT / "travel.png", ("-7 -7 14 14", f'{half}<g transform="rotate(180)">{half}</g>'), 14)

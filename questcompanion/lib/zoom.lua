@@ -68,7 +68,10 @@ end
 
 -- No more framing: a framed map is shown whole again.
 function zoom.unframe(view)
-    if view.fit then view.times, view.x, view.y, view.fit, view.held = 1, 0, 0, nil, nil end
+    if not view.fit then return false end
+    local changed = view.times ~= 1
+    view.times, view.x, view.y, view.fit, view.held, view.mine = 1, 0, 0, nil, nil, nil
+    return changed
 end
 
 -- Keeps you, at x, y on the map, in the middle half of a zoomed part. A part the wheel was zoomed to elsewhere stays
