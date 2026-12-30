@@ -7,7 +7,7 @@
 ## Current State
 - `luajit tests/test_addon.lua` passes. The layout was checked by rendering the stand-in's drawing calls to a picture.
 - 0.3 was not tried in the game. The window of 0.2 worked there (2026-12-30).
-- The copy in Windower's `addons` folder is still 0.2.
+- The copy in Windower's `addons` folder is 0.3.
 - Windower's `addons` folder is below the `drive_c` named in `~/.config/quest-compass/config.json`.
 
 ## Next Step
