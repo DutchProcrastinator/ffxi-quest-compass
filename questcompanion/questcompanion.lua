@@ -3,10 +3,11 @@
 -- you click its Superwarp button. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.61'
+_addon.version = '0.62'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
+local zoom = require('lib/zoom')
 local skin = require('lib/skin')
 local map = require('lib/map')
 local clock = require('lib/clock')
@@ -385,7 +386,8 @@ local function place_name(on)
     local me = windower.ffxi.get_mob_by_target('me')
     if me then
         local x, y = map.to_map(live.entry, me.x, me.y)
-        keep[2] = {x * size / 512, y * size / 512, 9, 100}
+        x, y = zoom.point(live.zoom, x, y, size)
+        keep[2] = {x, y, 9, 100}
     end
     for index = 2, #on do
         local a, b = on[index - 1], on[index]
@@ -422,7 +424,7 @@ local function place_route()
     local on = {}       -- the way in pixels of the map as drawn
     for index, point in ipairs(points or {}) do
         local x, y = map.to_map(live.entry, point[1], point[2])
-        on[index] = {x * live.map_size / 512, y * live.map_size / 512}
+        on[index] = {zoom.point(live.zoom, x, y, live.map_size)}
     end
     local total = 0
     for index = 2, #on do
@@ -477,10 +479,10 @@ local function place_me()
     local me = windower.ffxi.get_mob_by_target('me')
     if not me then return ui.show(live.me, false) end
     local x, y = map.to_map(live.entry, me.x, me.y)
-    local scale = live.map_size / 512
+    local at_x, at_y, seen = zoom.point(live.zoom, x, y, live.map_size)
     ui.set_image(live.me, arrow(me))
-    ui.place(live.me, live.map_x + x * scale - 10, live.map_y + y * scale - 10)
-    ui.show(live.me, x >= 0 and x <= 512 and y >= 0 and y <= 512)
+    ui.place(live.me, live.map_x + at_x - 10, live.map_y + at_y - 10)
+    ui.show(live.me, seen)
 end
 
 local LABELS = {find = 'Search', log = 'Log', tour = 'Route', ports = 'Teleports', upgrades = 'Upgrades', settings = 'Settings'}
@@ -564,6 +566,7 @@ end
 -- The map of the zone you are in, with the step's place and you on it. Returns how tall it came out.
 local MARKS = 200        -- so many dangers on the map at most
 local rideable           -- the zones where a mount can be called, from db/mounts.lua
+local map_zoom = zoom.new()
 
 -- Notorious Monsters and the monsters that can be above your level, as quest-compass marks them.
 local function draw_dangers(zone, floor)
@@ -576,11 +579,12 @@ local function draw_dangers(zone, floor)
     local level = player and player.main_job_level
     local key = ('%d %d %s'):format(zone, floor, tostring(level))
     if dangers_of ~= key then dangers_of, dangers = key, search.dangers(zone, level, floor) end
-    local scale, drawn, nm, high = live.map_size / 512, {}, false, false
+    local drawn, nm, high = {}, false, false
     for _, danger in ipairs(dangers) do
         local x, y = map.to_map(live.entry, danger.at[1], danger.at[2])
-        local seen = x < 0 or y < 0 or x > 512 or y > 512
-        x, y = x * scale, y * scale
+        local seen
+        x, y, seen = zoom.point(live.zoom, x, y, live.map_size)
+        seen = not seen
         -- Where marks would cover each other one is enough.
         for _, other in ipairs(drawn) do
             seen = seen or not danger.nm and math.abs(other.x - x) < 4 and math.abs(other.y - y) < 4
@@ -644,8 +648,13 @@ local function draw_map(x, y, room, size)
     local path, why = map.image(zone, floor, folder)
     if not path then return none(why) end
 
-    local scale = size / 512
-    ui.image(x, y, size, size, path)
+    local view_of = map_zoom
+    zoom.on(view_of, zone .. ' ' .. floor)
+    live.zoom = view_of
+    ui.image(x, y, size, size, zoom.image(view_of, path))
+    ui.wheel(x, y, size, size, function(by, at_x, at_y)
+        if zoom.turn(view_of, by < 0, (at_x - left - x) / size, (at_y - top - y) / size) then dirty = true end
+    end)
     if skin.name == 'cartographer' then skin.shade(x, y, size, 70) end
     local goal_x, goal_y, square
     if spot and spot.map == floor then
@@ -654,7 +663,8 @@ local function draw_map(x, y, room, size)
     end
     square = view.square or square
     if square then
-        ui.rect(x + (16 + 32 * square[1]) * scale, y + (16 + 32 * square[2]) * scale, 32 * scale, 32 * scale, {255, 40, 40}, 90)
+        local at_x, at_y, wide, high = zoom.square(view_of, 16 + 32 * square[1], 16 + 32 * square[2], 32, size)
+        if at_x then ui.rect(x + at_x, y + at_y, wide, high, {255, 40, 40}, 90) end
     end
     -- All of the line comes before the stripes, so these are drawn on top.
     local area = {x = x, y = y, width = size, height = size}       -- where the squares and your arrow can be
@@ -668,15 +678,19 @@ local function draw_map(x, y, room, size)
     for _, claim in ipairs(plan and plan.claims or {}) do
         if claim.spot and claim.spot.map == floor then
             local at_x, at_y = map.to_map(entry, claim.spot.world[1], claim.spot.world[2])
-            ui.rect(x + at_x * scale - 4, y + at_y * scale - 4, 8, 8, 'claim')
+            local seen
+            at_x, at_y, seen = zoom.point(view_of, at_x, at_y, size)
+            if seen then ui.rect(x + at_x - 4, y + at_y - 4, 8, 8, 'claim') end
         end
     end
     live.entry, live.map_x, live.map_y, live.map_size, live.floor = entry, x, y, size, floor
     draw_dangers(zone, floor)
     place_route()
-    if goal_x then
-        ui.image(x + goal_x * scale - 7, y + goal_y * scale - 7, 14, 14, icons .. 'goal.png')
-        live.goal = {x = goal_x * scale, y = goal_y * scale, label = spot.label,
+    local seen
+    if goal_x then goal_x, goal_y, seen = zoom.point(view_of, goal_x, goal_y, size) end
+    if seen then
+        ui.image(x + goal_x - 7, y + goal_y - 7, 14, 14, icons .. 'goal.png')
+        live.goal = {x = goal_x, y = goal_y, label = spot.label,
                      item = ui.text(x, y, spot.label, {255, 255, 255}, 9, false, true)}
         place_route()       -- again, for the name's place
     end
@@ -1170,6 +1184,7 @@ windower.register_event('prerender', function()
     if pace.work() then dirty = shown end
     local drawn, why = model.work(0.006)
     if drawn then side.draw() end
+    side.work()
     if why then failure('the picture', why) end
     if not shown then
         cutscenes.work(0.004)       -- a timed cutscene's words are counted also then
@@ -1223,7 +1238,7 @@ windower.register_event('mouse', function(kind, x, y, delta, blocked)
     elseif kind == 10 and not minimized then
         if x < left or y < top or x >= left + width or y >= top + height then return false end
         local turn = ui.find(x, y, 'wheel')
-        if turn then turn(delta > 0 and -3 or 3) end
+        if turn then turn(delta > 0 and -3 or 3, x, y) end
         return true
     end
 end)

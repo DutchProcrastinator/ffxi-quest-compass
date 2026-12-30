@@ -163,6 +163,62 @@ for _, object in pairs(prims) do
 end
 assert(square and math.abs(square.set_position[1] - image('87-1.bmp').set_position[1] - 240 * scale) < 0.01)
 
+-- The wheel over the map shows a part of it, around the point under the mouse; you and the square stay on their places.
+do
+    local function centre() local at = image('me4.png').set_position return at[1] + 10, at[2] + 10 end
+    local function turn(x, y, delta)
+        assert(mouse(10, x, y, delta) == true)
+        events.prerender()
+    end
+    local function shown(name)
+        local of
+        for _, object in pairs(prims) do
+            if object.set_texture and object.set_texture[1]:find(name, 1, true) then of = object end
+        end
+        assert(of, 'no ' .. name)
+        local file = assert(io.open(of.set_texture[1], 'rb'))
+        local data = file:read('*a')
+        file:close()
+        return data, of
+    end
+    local me_x, me_y = centre()
+    turn(me_x, me_y, 1)
+    local part = shown('87-1-2x-')
+    assert(part:sub(1, 2) == 'BM' and #part == 1078 + 4)
+    local x2, y2 = centre()
+    assert(math.abs(x2 - me_x) < 17 * scale and math.abs(y2 - me_y) < 17 * scale, 'the point under the mouse moved')
+    turn(me_x, me_y, 1) turn(me_x, me_y, 1)         -- four times is the closest
+    assert(#shown('87-1-4x-') == 1078 + 1)
+    for _ = 1, 3 do turn(me_x, me_y, -1) end
+    assert(image('87-1.bmp'), 'not whole again')
+    local back_x, back_y = centre()
+    assert(math.abs(back_x - me_x) < 0.01 and math.abs(back_y - me_y) < 0.01)
+
+    -- The top left quarter: the top rows, which a BMP has last. You are east of it.
+    local at = shown_map.set_position
+    turn(at[1] + 1, at[2] + 1, 1)
+    part = shown('87-1-2x-0-0')
+    assert(part:sub(1079) == pixels:sub(9, 10) .. pixels:sub(13, 14))
+    assert(image('me4.png').set_visibility[1] == false, 'you are outside the part in view')
+    turn(at[1] + 1, at[2] + 1, -1)
+    assert(image('me4.png').set_visibility[1] == true)
+
+    -- A DDS is cut in blocks of 4 by 4 pixels, top row first.
+    local map = require('lib/map')
+    local function le32(value) return string.char(value % 256, math.floor(value / 256) % 256, 0, 0) end
+    local blocks = {}
+    for index = 1, 16 do blocks[index] = string.char(index):rep(16) end
+    local dds = root .. '/addon/data/big.dds'
+    local file = assert(io.open(dds, 'wb'))
+    file:write('DDS ', le32(124), le32(0), le32(16), le32(16), le32(256), ('\0'):rep(104), table.concat(blocks))
+    file:close()
+    file = assert(io.open(map.crop(dds, 256, 256, 2), 'rb'))
+    local cut = file:read('*a')
+    file:close()
+    assert(cut:sub(13, 24) == le32(8) .. le32(8) .. le32(64))
+    assert(cut:sub(129) == blocks[11] .. blocks[12] .. blocks[15] .. blocks[16])
+end
+
 -- //qcm next goes round the zone's maps, here with a second one made up.
 do
     local maps = require('lib/map').zone(87)

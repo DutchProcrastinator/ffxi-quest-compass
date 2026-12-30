@@ -155,6 +155,45 @@ function map.image(zone, floor, folder)
     return path
 end
 
+-- The part of a map's image from x, y (of its 512 pixels) that is 1 / times as wide and high, as a file of its own.
+function map.crop(path, x, y, times)
+    local name, kind = path:match('^(.*)%.(%a+)$')
+    local part = ('%s-%dx-%d-%d.%s'):format(name, times, x, y, kind)
+    if written[part] then return part end
+    local data = read(path)
+    if not data then return nil end
+    local dds = kind == 'dds'
+    local width, height = u32(data, dds and 17 or 19), u32(data, dds and 13 or 23)
+    local wide, high = width / times, height / times
+    local left, top = math.floor(x * width / 512), math.floor(y * height / 512)
+    local rows = {}
+    if dds then     -- blocks of 4 by 4 pixels in 16 bytes, top row first
+        for row = 0, high / 4 - 1 do
+            local at = 128 + ((top / 4 + row) * width / 4 + left / 4) * 16
+            rows[#rows + 1] = data:sub(at + 1, at + wide * 4)
+        end
+    else            -- a byte per pixel, bottom row first
+        for row = height - top - high, height - top - 1 do
+            local at = 1078 + row * width + left
+            rows[#rows + 1] = data:sub(at + 1, at + wide)
+        end
+    end
+    local pixels = table.concat(rows)
+    local head
+    if dds then
+        head = data:sub(1, 12) .. le32(high) .. le32(wide) .. le32(#pixels) .. data:sub(25, 128)
+    else
+        head = 'BM' .. le32(1078 + #pixels) .. data:sub(7, 18) .. le32(wide) .. le32(high) .. data:sub(27, 34)
+            .. le32(#pixels) .. data:sub(39, 1078)
+    end
+    local file = io.open(part, 'wb')
+    if not file then return nil end
+    file:write(head, pixels)
+    file:close()
+    written[part] = true
+    return part
+end
+
 -- The path below the game's folder of a file by its number.
 function map.file(index)
     files = files or file_table()

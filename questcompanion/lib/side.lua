@@ -5,6 +5,7 @@ local skin = require('lib/skin')
 local map = require('lib/map')
 local floors = require('lib/floors')
 local model = require('lib/model')
+local zoom = require('lib/zoom')
 
 local side = {}
 local TITLE, EDGE, GRIP, BELOW = 30, 8, 14, 116     -- BELOW: the room for the words and buttons under the map
@@ -16,6 +17,8 @@ local shown                     -- {name, url, places, index, monster, big}
 local x, y, size                -- the window's corner and the map's size; nil until first shown
 local drag, held = nil, false
 local live = {}
+local map_zoom = zoom.new()
+local zoomed = false              -- draw again at the next frame
 
 function side.init(shared, data_folder, icon_folder)
     app, folder, icons = shared, data_folder, icon_folder
@@ -43,10 +46,11 @@ function side.place_me()
     local at_x, at_y
     if on then at_x, at_y = map.to_map(live.entry, me.x, me.y) end
     local was = ui.use(surface)
-    if on and at_x >= 0 and at_x <= 512 and at_y >= 0 and at_y <= 512 then
-        local scale = size / 512
+    if on then on = at_x >= 0 and at_x <= 512 and at_y >= 0 and at_y <= 512 end
+    if on then at_x, at_y, on = zoom.point(map_zoom, at_x, at_y, size) end
+    if on then
         ui.set_image(live.me, arrow(me))
-        ui.place(live.me, live.x + at_x * scale - 10, live.y + at_y * scale - 10)
+        ui.place(live.me, live.x + at_x - 10, live.y + at_y - 10)
         ui.show(live.me, true)
     else
         ui.show(live.me, false)
@@ -64,16 +68,26 @@ local function draw_map(at_x, at_y, place)
         ui.text(at_x + 10, at_y + 11, why or 'No map of this zone.', 'mute')
         return
     end
-    local scale = size / 512
-    ui.image(at_x, at_y, size, size, path)
+    zoom.on(map_zoom, place.zone .. ' ' .. place.map)
+    ui.image(at_x, at_y, size, size, zoom.image(map_zoom, path))
+    if not shown.big then
+        ui.wheel(at_x, at_y, size, size, function(by, mouse_x, mouse_y)
+            local across, down = (mouse_x - x - at_x) / size, (mouse_y - y - at_y) / size
+            if zoom.turn(map_zoom, by < 0, across, down) then zoomed = true end
+        end)
+    end
     for _, box in ipairs(place.boxes) do
-        ui.rect(at_x + box[1] * scale, at_y + box[2] * scale, 32 * scale, 32 * scale, {255, 40, 40}, 90)
+        local box_x, box_y, wide, high = zoom.square(map_zoom, box[1], box[2], 32, size)
+        if box_x then ui.rect(at_x + box_x, at_y + box_y, wide, high, {255, 40, 40}, 90) end
     end
     -- A dark rim, so a dot shows on any map.
     for _, dot in ipairs(place.dots) do
-        local dot_x, dot_y = at_x + dot[1] * scale, at_y + dot[2] * scale
-        ui.rect(dot_x - DOT / 2 - 1, dot_y - DOT / 2 - 1, DOT + 2, DOT + 2, {20, 24, 29})
-        ui.rect(dot_x - DOT / 2, dot_y - DOT / 2, DOT, DOT, 'claim')
+        local dot_x, dot_y, seen = zoom.point(map_zoom, dot[1], dot[2], size)
+        if seen then
+            dot_x, dot_y = at_x + dot_x, at_y + dot_y
+            ui.rect(dot_x - DOT / 2 - 1, dot_y - DOT / 2 - 1, DOT + 2, DOT + 2, {20, 24, 29})
+            ui.rect(dot_x - DOT / 2, dot_y - DOT / 2, DOT, DOT, 'claim')
+        end
     end
     live.entry, live.x, live.y = entry, at_x, at_y
     live.me = ui.image(at_x, at_y, 20, 20, arrow(nil), 255, {x = at_x - 10, y = at_y - 10, width = size + 20, height = size + 20})
@@ -157,6 +171,13 @@ function side.draw()
     side.place_me()
 end
 
+-- Each frame: the wheel turned over the map.
+function side.work()
+    if not zoomed then return end
+    zoomed = false
+    side.draw()
+end
+
 -- Before the scale changes by 1 / ratio: the window stays at its corner.
 function side.rescale(ratio)
     if x then x, y = x * ratio, y * ratio end
@@ -237,7 +258,13 @@ function side.mouse(kind, at_x, at_y, delta, blocked)
     end
     local dx, dy = at_x - x, at_y - y
     if dx < 0 or dy < 0 or dx >= width() or dy >= height() then return false end
-    if kind == 10 then return true end
+    if kind == 10 then
+        local was = ui.use(surface)
+        local turn = ui.find(at_x, at_y, 'wheel')
+        ui.use(was)
+        if turn then turn(delta > 0 and -3 or 3, at_x, at_y) end
+        return true
+    end
     if kind ~= 1 then return false end
     held = true
     if dy < TITLE then

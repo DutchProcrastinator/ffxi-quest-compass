@@ -5,6 +5,7 @@ Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
 - Version 0.61 in the game: switch Settings, Only where you can't ride, on: no danger marks in West Ronfaure, still there in a dungeon such as King Ranperre's Tomb.
+- Version 0.62 in the game: the wheel over the guide's map and the map window: zooms around the mouse, the marks and your arrow stay right, no flashing to speak of, with and without an XIPivot map overlay.
 - Version 0.59 in the game: Settings, Reset read speed: the line goes back to 0 of 5 and the button goes away.
 - Version 0.58 in the game: the expansion's button, an expansion, then a quest in its list; Back to the story; the quest page without the Choose bar, in all three styles.
 - Version 0.57 in the game: on Daughter of a Knight's "Get a Cernunnos Bulb" step without a bulb, the route leads to a Wandering Sapling.
