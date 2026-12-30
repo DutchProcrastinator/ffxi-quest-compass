@@ -1142,6 +1142,14 @@ do
     events.login()
     events.prerender()
     assert(ui.scale == 1.3 and select(3, window()) == 572, 'the size is kept')
+    -- While zoning there is no player for a moment: a command then leaves what is loaded as it is.
+    local file = root .. '/addon/data/memory-7.lua'
+    local before, player = io.open(file):read('*a'), logged_in
+    logged_in = nil
+    command()
+    assert(ui.scale == 1.3, 'loaded memory swapped for an empty one')
+    logged_in = player
+    assert(io.open(file):read('*a') == before)
     command('scale', '100')
     events.logout()
 end

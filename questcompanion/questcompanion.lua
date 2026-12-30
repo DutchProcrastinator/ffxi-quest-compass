@@ -3,7 +3,7 @@
 -- you click its Superwarp button. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.47'
+_addon.version = '0.48'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -77,7 +77,8 @@ end
 local function load_memory()
     local player = windower.ffxi.get_player()
     local id = player and player.id or nil
-    if memory and memory_of == id then return end
+    -- While zoning there may be no player for a moment: what is loaded stays. A logout clears it.
+    if memory and (not id or memory_of == id) then return end
     memory, memory_of = id and store.load(folder .. 'memory-' .. id .. '.lua') or {}, id
     memory.ticks, memory.marks, memory.logs, memory.events = memory.ticks or {}, memory.marks or {}, memory.logs or {}, memory.events or {}
     memory.currencies = nil
