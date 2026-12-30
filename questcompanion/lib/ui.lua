@@ -278,23 +278,32 @@ function ui.place(item, x, y)
     position(item)
 end
 
--- How wide a text is in Arial, near enough to wrap and cut it. Windower only knows after it has drawn it.
-local NARROW, WIDE = "[ijlI%.,:;'!|]", '[mwMW@%%]'
-local function measure(char, size)
-    local em = size * 4 / 3
-    if char == OPEN or char == CLOSE or char == DONE then return 0 end
-    if char == JOIN then char = ' ' end
-    if char:match(NARROW) then return em * 0.26 end
-    if char:match(WIDE) then return em * 0.86 end
-    if char:match('[%u%d]') then return em * 0.64 end
-    if char == ' ' or char:match('[frt%-%(%)%[%]/"]') then return em * 0.32 end
-    return em * 0.53
-end
+-- How wide a text is, to wrap and cut it: Windower only knows after it has drawn it. These are Arial's advance
+-- widths of the characters from space to ~, in 2048ths of an em. In the game text comes out a few percent wider
+-- than they add up to (measured on a screenshot), so HINTED is added, with a little to spare.
+local HINTED, OTHER = 1.04, 1139
+local REGULAR = {
+    569, 569, 727, 1139, 1139, 1821, 1366, 391, 682, 682, 797, 1196, 569, 682, 569, 569, 1139, 1139, 1139,
+    1139, 1139, 1139, 1139, 1139, 1139, 1139, 569, 569, 1196, 1196, 1196, 1139, 2079, 1366, 1366, 1479, 1479, 1366,
+    1251, 1593, 1479, 569, 1024, 1366, 1139, 1706, 1479, 1593, 1366, 1593, 1479, 1366, 1251, 1479, 1366, 1933, 1366,
+    1366, 1251, 569, 569, 569, 961, 1139, 682, 1139, 1139, 1024, 1139, 1139, 569, 1139, 1139, 455, 455, 1024,
+    455, 1706, 1139, 1139, 1139, 1139, 682, 1024, 569, 1139, 1024, 1479, 1024, 1024, 1024, 684, 532, 684, 1196,
+}
+local BOLD = {
+    569, 682, 971, 1139, 1139, 1821, 1479, 487, 682, 682, 797, 1196, 569, 682, 569, 569, 1139, 1139, 1139,
+    1139, 1139, 1139, 1139, 1139, 1139, 1139, 682, 682, 1196, 1196, 1196, 1251, 1997, 1479, 1479, 1479, 1479, 1366,
+    1251, 1593, 1479, 569, 1139, 1479, 1251, 1706, 1479, 1593, 1366, 1593, 1479, 1366, 1251, 1479, 1366, 1933, 1366,
+    1366, 1251, 682, 569, 682, 1196, 1139, 682, 1139, 1251, 1139, 1251, 1139, 682, 1251, 1251, 569, 569, 1139,
+    569, 1821, 1251, 1251, 1251, 1251, 797, 1139, 682, 1251, 1139, 1593, 1139, 1139, 1024, 797, 573, 797, 1196,
+}
 
 function ui.width(text, size, bold)
-    local total = 0
-    for char in text:gmatch('[%z\1-\127\194-\244][\128-\191]*') do total = total + measure(char, size or 10) end
-    return bold and total * 1.08 or total
+    local widths, total = bold and BOLD or REGULAR, 0
+    for char in text:gmatch('[%z\1-\127\194-\244][\128-\191]*') do
+        if char == JOIN then char = ' ' end
+        if char ~= OPEN and char ~= CLOSE and char ~= DONE then total = total + (widths[char:byte() - 31] or OTHER) end
+    end
+    return total / 2048 * (size or 10) * 4 / 3 * HINTED
 end
 
 -- The text in lines no wider than width. A line that starts with spaces keeps them on the lines after it.

@@ -883,7 +883,7 @@ do
     local x, _, w = window()
     for _, label in ipairs({'Search', 'Log', 'Route', 'Teleports', 'Upgrades', 'Guides', 'Settings'}) do
         local tab = assert(labelled(label), label)
-        assert(tab.set_location[1] + ui.width(label, 9) <= x + w - 14, label .. ' is cut off')
+        assert(tab.set_location[1] + ui.width(label, tab.set_font_size[1]) <= x + w - 14, label .. ' is cut off')
     end
     press('Mythril')
     command('off')
@@ -918,6 +918,14 @@ do
     assert(ui.scale == 1.3 and select(3, window()) == 572, 'the size is kept')
     command('scale', '100')
     events.logout()
+end
+
+-- Lines wrap at the width the game draws them: this one was drawn 738 wide, past the room of 717.
+do
+    local ui = require('lib/ui')
+    local line = 'Sauromugue Champaign [S]: Survival Guide at K-11 > The Aragoneu Front > Garlaige Citadel [S]. You arrive at G-7 (map'
+    assert(ui.width(line, 10) >= 738 and ui.width(line, 10) < 760)
+    assert(#ui.wrap(line, 717, 10) == 2)
 end
 
 os.execute('rm -r "' .. root .. '"')

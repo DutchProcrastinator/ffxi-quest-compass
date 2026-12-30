@@ -2,7 +2,7 @@
 -- Read-only towards the game: it sends nothing, and writes only in its own data folder.
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.22'
+_addon.version = '0.23'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -418,14 +418,17 @@ end
 local function draw_tabs()
     local y = height - TABS
     skin.box(0, y, width, TABS)
-    local all, total = pages_shown(), 0
-    for _, button in ipairs(all) do total = total + ui.width(button.label, 9) end
+    local all, total, size = pages_shown(), 0, 10
+    repeat          -- smaller letters when the window is too narrow for them
+        size, total = size - 1, 0
+        for _, button in ipairs(all) do total = total + ui.width(button.label, size) end
+    until total + 2 * #all <= width - 6 - GRIP or size <= 7
     local pad = math.max(2, math.floor((width - 6 - GRIP - total) / #all))
     local x = 6
     for _, button in ipairs(all) do
-        local wide = math.floor(ui.width(button.label, 9)) + pad
+        local wide = math.floor(ui.width(button.label, size)) + pad
         if button.on then skin.button(x, y + 4, wide, TABS - 8, true) end
-        ui.text(x + pad / 2, y + 7, button.label, button.on and 'ink' or 'mute', 9)
+        ui.text(x + pad / 2, y + 7, button.label, button.on and 'ink' or 'mute', size)
         ui.hit(x, y + 4, wide, TABS - 8, go(button))
         x = x + wide
     end
