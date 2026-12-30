@@ -36,6 +36,14 @@
 
 40. Check the Windows version beside the game (someone with Windows; the owner can't): does it find the game and Windower, does the add-on load and does the window follow, do the maps show (also with XIPivot), does a new-day notification arrive with the app closed, and is the window's size and place kept?
 41. Check Treasures of Aht Urhgan mission 48 in-game (the owner): is it really not completed, as the app shows it? The stub was added from the game's data; see `TASKS.md` "Recently Completed" (ToAU). Test with the owner's own progress, not a guess.
+44. Learn the player's own cutscene time (asked by the owner; planned only, build when asked).
+    - Add-on (0.14, still read-only): start timing when the status becomes "in event", stop at the end-of-event answer (0x05B, not the automated ones), restart for chained events, drop on logout. Write the last 50 (end time, zone, event, seconds) to `progress.json`.
+    - App: keep timings of quest steps' events with at least 100 words (leaves out menus and short chats); save the latest 50 seconds-per-word values with its progress, shared by all characters.
+    - Pace: the median of those and 5 starting values of 0.3 s per word (200 words a minute), so breaks and mashing through barely count.
+    - Page: "About 3 min of dialog to read" until 5 timings, then "About 4 min of cutscene, at your pace."
+    - Later, with plenty of timings: does a fixed time per scene plus a time per word fit better?
+    - Check in the game first (the owner): does a cutscene that starts on entering a zone set the status too? If not, time it from zone-in.
+    - Tests: the timing in `tests/test_addon.lua`, the median and filtering in Python.
 
 ## Active Bugs / Blockers
 - None known.
