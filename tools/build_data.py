@@ -250,12 +250,23 @@ AFTER = {
 }
 
 
+# Quests that gather with a tool that can break, so one is not enough: what their Bring line says besides.
+TOOLS = {605, 1020, 1021}        # Pickaxe, Sickle, Hatchet
+BREAKS = "It can break on any try."
+GATHER = dict.fromkeys(("a-barrel-of-laughs", "a-stones-throw-away", "altennia-burns-bright", "bonds-that-never-die",
+                        "catering-capers", "claidies-concern", "picture-perfect", "raptor-rapture",
+                        "the-long-march-north", "vanishing-act", "welcome-to-my-decrepit-domicile"), BREAKS)
+GATHER["the-price-of-valor"] = BREAKS + " Bonds That Never Die, the next quest, needs Hatchets too."
+
+
 def bring(quest):
     """What a step asks you to carry: quest-compass's list, then BRING's."""
     rows = [{"name": b["name"], "item": b["item"], "until": b["until"]} for b in quest.get("bring", [])]
     for step, either, items in BRING.get(quest["id"], []):
         assert step < len(quest["steps"]), "BRING: no such step in " + quest["id"]
         rows += [{"name": name, "item": item, "until": step, "either": either or None} for item, name in items]
+    for row in rows:
+        row["several"] = GATHER.get(quest["id"]) if row["item"] in TOOLS else None
     return rows
 
 

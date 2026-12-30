@@ -1836,15 +1836,25 @@ do
         end
         return count
     end
+    local details = own_story.details
+    assert(details(own_story.by_id['the-price-of-valor']).bring[1].several)
+    own_story.details = function(quest)
+        local made = {}
+        for key, value in pairs(details(quest)) do made[key] = value end
+        made.bring = {{item = 500, name = 'Test Item', ['until'] = 99, several = 'It can break on any try.'}}
+        return made
+    end
     events.login()
     events.prerender()
     command('')
     frames(50)
+    need('Bring several: Test Item')
+    need('It can break on any try.')
     assert(marks() == 1, 'no mark for the logging point: ' .. marks())
     assert(ringed > 0, 'no circle for the range')
     command('off')
     events.logout()
-    story.step_at, ffxi.get_mob_array = step_at, array
+    story.step_at, ffxi.get_mob_array, own_story.details = step_at, array, details
 end
 
 os.execute('rm -r "' .. root .. '"')

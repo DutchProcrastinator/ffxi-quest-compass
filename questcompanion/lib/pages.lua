@@ -293,12 +293,16 @@ function pages.quest(app)
             if current <= bring['until'] then
                 local places = app.stored and app.stored[bring.item] or {}
                 local name, calls = app.named(bring.name)
-                add(rows, {text = (bring.either and 'Bring one of: ' or 'Bring: ') .. name, links = calls})
+                local many = bring.several and 'Bring several: '
+                add(rows, {text = (many or bring.either and 'Bring one of: ' or 'Bring: ') .. name, links = calls})
                 -- A line of its own: bag names are long. Only what is in the inventory can be traded.
                 local where = {}
                 for _, place in ipairs(places) do where[#where + 1] = place[2] .. ' in ' .. (place[1] == 'inventory' and 'your inventory' or place[1]) end
+                -- A single tool that can break is not enough yet.
+                local ready = places[1] and places[1][1] == 'inventory' and (not many or places[1][2] > 1)
                 add(rows, {text = #where > 0 and table.concat(where, ', ') or 'not in any of your bags',
-                           color = #where == 0 and 'mute' or places[1][1] == 'inventory' and 'ok' or 'claim', size = 9})
+                           color = #where == 0 and 'mute' or ready and 'ok' or 'claim', size = 9})
+                if many then add(rows, note(bring.several)) end
             end
         end
     else

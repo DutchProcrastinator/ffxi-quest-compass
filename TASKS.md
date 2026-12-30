@@ -4,6 +4,7 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
+- Version 0.77 in the game: The Price of Valor says Bring several: Hatchet; with one the count line is not green, with two it is.
 - Version 0.76 in the game: the dotted circle follows you, and points appear about as they enter it.
 - Version 0.75 in the game: on The Price of Valor's logging step, run around East Ronfaure [S]: green squares where logging points are, faint after you walk off, gone once you return to a used-up spot.
 - Version 0.73 in the game: on The Price of Valor, click Hatchet on the Bring line: a route to the quickest seller with its price; Go back returns.
