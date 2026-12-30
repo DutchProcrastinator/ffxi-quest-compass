@@ -2,7 +2,7 @@
 -- Read-only towards the game: it sends nothing, and writes only in its own data folder.
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.23'
+_addon.version = '0.24'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -21,6 +21,7 @@ local cutscenes = require('lib/cutscenes')
 local links = require('lib/links')
 local side = require('lib/side')
 local records = require('lib/records')
+local waits = require('lib/waits')
 
 local TITLE, CONTROL = 30, 22            -- height of the title bar, width of its buttons
 local SIDE, TABS, FOOT = 46, 30, 44      -- the sidebar (Mythril), the tabs below (Crystal), the icons below (Cartographer)
@@ -41,7 +42,7 @@ local held = false               -- a press on the window: its release is not fo
 local dirty = false              -- draw again at the next frame
 local live = {}                  -- what changes while the window stands: the arrow and the way, or the frame
 local opening = false            -- the window opens by itself, as soon as a character is in a zone
-local next_dot, next_second = 0, 0
+local next_dot, next_second, next_watch = 0, 0, 0
 local list                       -- the list under the rest, as last drawn: what scrolling draws again
 local done_this_frame = {}       -- scroll, move: whether that was drawn in this frame already
 local waiting = {}               -- and what is to be drawn at the next
@@ -709,6 +710,19 @@ draw = function()
     ui.finish()
 end
 
+-- Notes when a wait for a new day began, and says when the day your step waits for has started.
+local function watch_waits()
+    if not (memory_of and app.progress and app.quest) then return end
+    local now = os.time()
+    local changed = waits.watch(memory, app.progress, now)
+    local told, set = waits.notice(app.quest, memory, app.progress, now)
+    if told then say(told) end
+    if changed or set then
+        keep()
+        dirty = shown
+    end
+end
+
 local function superwarp_here()
     local file = io.open(windower.windower_path .. 'addons/superwarp/superwarp.lua', 'r')
     if file then file:close() end
@@ -928,6 +942,15 @@ windower.register_event('prerender', function()
         next_dot = now + 0.1
         place_me()
         side.place_me()
+    end
+    -- Also while the window is closed: a new day is worth telling then too.
+    if now >= next_watch then
+        next_watch = now + 1
+        if not shown and memory_of and windower.ffxi.get_info().zone > 0 then
+            read_progress()
+            choose_quest()
+        end
+        watch_waits()
     end
     if not shown then return end
     done_this_frame = {}

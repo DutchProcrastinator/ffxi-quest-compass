@@ -27,6 +27,30 @@ local function into_day(now)
     return (now + ahead_of - DAY_ZERO) % GAME_DAY
 end
 
+-- What a step can wait for: a game day, or a real one from midnight in Japan. now on the clock the day runs on.
+local function on_clock(day, now)
+    if day == 'game' then return now + ahead_of - DAY_ZERO, GAME_DAY end
+    return now - DAY_ZERO, EARTH_DAY
+end
+
+function clock.day_passed(day, since, now)
+    local at, length = on_clock(day, now)
+    return math.floor(at / length) > math.floor((on_clock(day, since)) / length)
+end
+
+-- When the first game day or real day after since starts.
+function clock.next_day(day, since)
+    local at, length = on_clock(day, since)
+    return since + length - at % length
+end
+
+function clock.until_day(day, now)
+    local at, length = on_clock(day, now)
+    local minutes = math.ceil((length - at % length) / 60)
+    if minutes >= 60 then return ('%d h %d min'):format(math.floor(minutes / 60), minutes % 60) end
+    return minutes .. ' min'
+end
+
 function clock.time(now)
     local minute = math.floor(into_day(now) * 1440 / GAME_DAY)
     return ('%02d:%02d'):format(math.floor(minute / 60), minute % 60)

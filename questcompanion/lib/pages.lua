@@ -3,6 +3,7 @@
 local ui = require('lib/ui')
 local skin = require('lib/skin')
 local story = require('lib/story')
+local waits = require('lib/waits')
 local clock = require('lib/clock')
 local travel = require('lib/travel')
 local tour = require('lib/tour')
@@ -233,7 +234,12 @@ function pages.quest(app)
                 add(rows, {text = 'First: ' .. table.concat(names, ', ') .. '.', links = calls, color = 'claim', back = 'panel'})
             end
         end
-        if step.wait then add(rows, {text = 'Needs a new ' .. (step.wait == 'game' and 'game day' or 'real day') .. '.', color = 'claim', back = 'panel'}) end
+        local warning, more, dawned = waits.warning(quest, shown, memory, os.time())
+        if warning then
+            add(rows, {text = warning, color = dawned and 'ok' or 'claim', back = 'panel', tight = true})
+            -- How long is left says nothing about a step read ahead.
+            if more ~= '' and (dawned or not peek) then add(rows, {text = more, color = 'mute', size = 9, back = 'panel'}) end
+        end
         local text = story.words_of(step, progress).text
         local words = story.words(quest)
         local quoted = words and words.steps[shown + 1] or ''
@@ -276,7 +282,9 @@ function pages.quest(app)
     local can_tick = current < #details.steps and not peek
     for index, item in ipairs(details.steps) do
         local now = index == current + 1
-        local row = {text = item.title, back = peek == index - 1 and 'line' or nil,
+        local day = quest.waits and quest.waits[index - 1] and not done[index]
+                    and not waits.dawned(quest, index - 1, memory, os.time()) and quest.waits[index - 1].day
+        local row = {text = item.title .. (day and (day == 'game' and ' (new game day)' or ' (new real day)') or ''), back = peek == index - 1 and 'line' or nil,
                      call = function()
                          view.peek = view.peek ~= index - 1 and index - 1 or nil
                          view.scroll.quest = 0
@@ -293,6 +301,8 @@ function pages.quest(app)
     end
     if can_tick and skin.name ~= 'cartographer' then buttons[#buttons + 1] = {'Tick this step', tick, true} end
     if #buttons > 0 then add(rows, {buttons = buttons}) end
+    local ahead = waits.ahead(quest, current, memory, progress)
+    if ahead then add(rows, {text = ahead, color = 'claim', size = 9}) end
     add(rows, note(details.about), {text = 'Open BG Wiki', color = 'me', call = function() app.open_url(quest.url) end})
     local nations = nation_buttons(app, quest)
     if nations then add(rows, nations) end
@@ -340,7 +350,8 @@ function pages.choose(app)
         if other.exp == quest.exp and story.mine(other, memory, progress) then
             local done = story.done(other, memory, progress)
             local mark = done and 'x ' or story.active(other, progress) and '> ' or ''
-            add(rows, {text = mark .. other.label .. ': ' .. other.name, focus = other.id == quest.id,
+            local wait = not done and waits.waits_for(other, memory, os.time()) and ' (wait)' or ''
+            add(rows, {text = mark .. other.label .. ': ' .. other.name .. wait, focus = other.id == quest.id,
                        color = other.id == quest.id and 'go' or done and 'mute' or 'ink',
                        call = function() app.open(other.id) end})
         end
@@ -675,6 +686,12 @@ function pages.settings(app)
             app.changed()
         end
     end
+    local function notify(value)
+        return function()
+            memory.notify = value
+            app.changed()
+        end
+    end
     local styles = {}
     for _, choice in ipairs(skin.list) do
         styles[#styles + 1] = {choice[2], function()
@@ -692,8 +709,10 @@ function pages.settings(app)
         {text = 'Size', buttons = sizes[1], tight = true},
         {text = '', buttons = sizes[2]},
         {text = 'Step text', buttons = {{'Own', wording(nil), memory.wording ~= 'wiki'}, {"BG Wiki's words", wording('wiki'), memory.wording == 'wiki'}}},
+        {text = 'New day', buttons = {{'Tell me', notify(true), memory.notify ~= false}, {"Don't", notify(false), memory.notify == false}}},
         gap(),
-        note('Not ported yet: a notification when a new day starts, and dangerous monsters on the map.'),
+        note('Tell me: a chat line when the new day your step waits for starts.'),
+        note('Not ported yet: dangerous monsters on the map.'),
         note("Quest Compass's offline maps and game folder have no use here: the add-on runs inside the game."),
     }, 'Settings'
 end

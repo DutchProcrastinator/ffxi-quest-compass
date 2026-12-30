@@ -928,5 +928,36 @@ do
     assert(#ui.wrap(line, 717, 10) == 2)
 end
 
+-- A step that needs a new day: counted from the step before it, told once when it starts.
+do
+    local waits, story, clock = require('lib/waits'), require('lib/story'), require('lib/clock')
+    local quest, number
+    for _, other in ipairs(story.list()) do
+        for at, wait in pairs(other.waits or {}) do
+            if not quest and at > 0 and not wait.after and wait.day == 'earth' or not quest and at > 0 and not wait.after then
+                quest, number = other, at
+            end
+        end
+    end
+    local progress = {quests = {['0'] = ('\0'):rep(32)}, events = {}, key_items = {}, items = {}}
+    local memory = {ticks = {[quest.id] = number}, marks = {}, logs = {}, events = {}}
+    local now = 1800000000
+    clock.set(nil)
+    assert(waits.watch(memory, progress, now) and not waits.dawned(quest, number, memory, now))
+    assert(waits.waits_for(quest, memory, now))
+    local head, more, dawned = waits.warning(quest, number, memory, now)
+    assert(head:find('Needs a new ', 1, true) == 1 and more:find('the step before this one', 1, true) and not dawned)
+    local said, changed = waits.notice(quest, memory, progress, now)
+    assert(not said and changed and memory.due.when > now)
+    local later = memory.due.when + 1
+    assert(waits.dawned(quest, number, memory, later))
+    said = waits.notice(quest, memory, progress, later)
+    assert(said:find(quest.name, 1, true) and not memory.due)
+    assert(not waits.notice(quest, memory, progress, later))
+    assert(select(3, waits.warning(quest, number, memory, later)))
+    memory.ticks[quest.id] = 0          -- taken back
+    assert(waits.watch(memory, progress, later) and not next(memory.waits))
+end
+
 os.execute('rm -r "' .. root .. '"')
 print('ok')

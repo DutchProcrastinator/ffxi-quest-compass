@@ -276,6 +276,14 @@ local function context_of(memory, progress)
     return {progress = progress, campaign = campaign, plan = plan, known = {}, settled = settled(memory, progress, plan)}
 end
 
+-- The next quest still to do after this one, in story order.
+function story.after(quest, memory, progress)
+    local context, list = context_of(memory, progress), story.list()
+    for index = quest.index + 1, #list do
+        if not passed(list[index], context) then return list[index] end
+    end
+end
+
 -- Names of the quests that have to be done before this one.
 function story.needs(quest, memory, progress)
     local context, names = context_of(memory, progress), {}

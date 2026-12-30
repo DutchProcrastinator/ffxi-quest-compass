@@ -163,12 +163,14 @@ def main():
                       "open": quest.get("open") or None, "finale": quest.get("finale") or None, "log": None if mission else now["log"], "bit": now.get("bit"),
                       "done_log": over.get("log"), "done_bit": over.get("bit"),
                       "requires": guide.plain[quest["id"]][1] or None,        # as written: for Bastok's campaign
-                      "url": wiki.url(quest.get("page", quest["name"]))})
+                      "url": wiki.url(quest.get("page", quest["name"])),
+                      "waits": {i: {"day": s["wait"]["day"], "zone": s["wait"].get("zone") or None, "after": s["wait"].get("after")}
+                                for i, s in enumerate(quest["steps"]) if "wait" in s} or None})
         steps.append({"about": quest["about"] + ("" if quest.get("checked", True) else " Not checked in the game yet."),
                       "finished": quest["finished"],
                       "bring": [{"name": b["name"], "item": b["item"], "until": b["until"]} for b in quest.get("bring", [])],
                       "steps": [{"title": s["title"], "note": s["note"], "head": s["head"], "text": s["text"], "zone": s.get("zone"),
-                                 "spot": s.get("spot"), "wait": s.get("wait", {}).get("day"),
+                                 "spot": s.get("spot"),
                                  "places": s.get("places"), "from": {int(z): n for z, n in s.get("from", {}).items()} or None,
                                  "done": s["done"], "cutscene": s.get("cutscene"), "any_order": s.get("any_order"), "after": s.get("after")} for s in quest["steps"]]})
         page = pages.get(quest["id"])
