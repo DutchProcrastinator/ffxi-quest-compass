@@ -4,6 +4,7 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
+- Version 0.50 in the game: pick The original story under the expansion's button, log out and in: the window shows Wings of the Goddess again (for a character past Cavernous Maws).
 - Version 0.49 in the game: `//qcm find forest hare`, open it in a zone: after "Drawing..." its picture stands in the map's corner, see-through around the monster; a click makes it large and small again. The game should not stutter.
 
 ## Later

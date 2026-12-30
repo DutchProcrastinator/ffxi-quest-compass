@@ -1358,6 +1358,25 @@ do
     events.logout()
 end
 
+-- A pick of expansion or quest does not outlast the login: the window opens where the story is.
+do
+    local store = require('lib/store')
+    local path = root .. '/addon/data/memory-9.lua'
+    store.save(path, {expansion = 'original', quest = 'moon-reading', running = 'moon-reading', campaign = 'sandoria'})
+    logged_in.id = 9
+    events.login() events.prerender()
+    command('times')            -- anything that shows the window again
+    frames()
+    command('off')
+    events.logout()
+    local file = assert(io.open(path))
+    local text = file:read('*a')
+    file:close()
+    local kept = store.load(path)
+    assert(kept.expansion ~= 'original' and kept.quest == nil and kept.campaign == 'sandoria', text)
+    logged_in.id = 7
+end
+
 -- Cutscenes are timed, and the median of the last 50 says how fast you read.
 do
     local pace, store = require('lib/pace'), require('lib/store')

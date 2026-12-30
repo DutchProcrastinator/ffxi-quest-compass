@@ -3,7 +3,7 @@
 -- you click its Superwarp button. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.49'
+_addon.version = '0.50'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -83,6 +83,8 @@ local function load_memory()
     memory, memory_of = id and store.load(folder .. 'memory-' .. id .. '.lua') or {}, id
     memory.ticks, memory.marks, memory.logs, memory.events = memory.ticks or {}, memory.marks or {}, memory.logs or {}, memory.events or {}
     memory.currencies = nil
+    -- An expansion or quest looked at lasts until logout: the window opens where the story is in the game.
+    memory.expansion, memory.quest, memory.running = nil, nil, nil
     for log, flags in pairs(logs) do memory.logs[log] = flags end
     local told = records.keep(memory)
     if character.keep(memory) or told or next(logs) then
