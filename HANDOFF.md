@@ -1,0 +1,13 @@
+# HANDOFF.md
+
+## Completed
+- Scaffolded project continuity docs and initialized the Git repository.
+- `questcompanion/` is the map test from `quest-compass` (`prototypes/qcmap/`), renamed.
+
+## Current State
+- Clean working tree on `main`, pushed to GitHub.
+- The test version worked in the game (2026-12-30, upscaled 2048-pixel maps). This renamed copy and the game's own 512-pixel maps were not tried there.
+- Windower's `addons` folder is below the `drive_c` named in `~/.config/quest-compass/config.json`.
+
+## Next Step
+Pick the map of the floor you are on: `questcompanion/questcompanion.lua`, `tests/test_addon.lua`, after `../quest-compass/questcompass/floors.py`.
