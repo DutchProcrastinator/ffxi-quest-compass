@@ -8,9 +8,10 @@ def lit(text, pattern): return ast.literal_eval(re.search(pattern, text, re.S)[1
 pages_of = lambda t: lit(t, r"\nPAGES = (\{.*?\})[ \t]*\n\n")
 terms_of = lambda t: [x.strip() for x in re.search(r'TERMS = """(.*?)"""', t, re.S)[1].replace("\n", " ").split(",")]
 local_of = lambda t: lit(t, r"\nLOCAL = (\{.*?\n\})")
-base_wiki = (B / "questcompass/wiki.py").read_text(); have = terms_of(base_wiki); old_pages = pages_of(base_wiki)
-base_local = local_of((B / "tools/build_wiki.py").read_text())
-base = load(B / "quests/places.json"); places = json.loads(json.dumps(base))
+# What gets written builds on the project, which may have moved on since the queue took its copy of the repo.
+base_wiki = (P / "questcompass/wiki.py").read_text(); have = terms_of(base_wiki); old_pages = pages_of(base_wiki)
+base_local = local_of((P / "tools/build_wiki.py").read_text())
+base = load(B / "quests/places.json"); places = load(P / "quests/places.json")
 new, terms, pages, local, files, nolocal = [], [], {}, {}, {}, []
 for job in sorted((R / "jobs").iterdir()):
     if not job.is_dir(): continue

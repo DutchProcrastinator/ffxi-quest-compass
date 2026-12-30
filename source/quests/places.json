@@ -425,8 +425,7 @@
       "west-sarutabaruta": {"world": [-40.2, 248.8, -7.9], "label": "To West Sarutabaruta, F-4"},
       "rhinostery-door": {"world": [3.2, -197.0, -5.8], "label": "Door:Rhinostery, J-9", "map": 1},
       "chomo-jinjahl": {"world": [-105.1, 73.8, -2.2], "label": "Chomo Jinjahl, E-8"},
-      "mokyokyo": {"world": [-56.0, 230.4, -5.4], "label": "Mokyokyo, F-4"},
-      "mokyokyo": {"world": [-56.0, 230.4, -5.4], "label": "Mokyokyo, F-5"}}},
+      "mokyokyo": {"world": [-56.0, 230.4, -5.4], "label": "Mokyokyo, F-4"}}},
     "25": {"spots": {
       "qm-rov2-20": {"world": [-44.7, 568.5, -23.8], "label": "???, G-5"},
       "undulating-confluence": {"world": [-49.0, 572.5, -23.3], "label": "Undulating Confluence, G-5"},
@@ -502,7 +501,6 @@
       "yafaaf": {"world": [76.9, -140.4, -6.0], "label": "Yafaaf, J-12"},
       "fayeewah": {"world": [81.3, -140.2, -6.0], "label": "Fayeewah, K-12"},
       "sorrowful-sage": {"world": [133.5, -30.4, 1.2], "label": "Sorrowful Sage, L-9"},
-      "walahra-temple": {"world": [79.5, 41.5, 0.0], "label": "Walahra Temple, K-7"},
       "walahra-temple-2": {"world": [80.0, 22.0, -0.3], "label": "Walahra Temple, K-8"}}},
     "102": {"spots": {
       "shattered-telepoint": {"world": [340.0, -60.0, 19.1], "label": "Shattered Telepoint, J-8"},
@@ -668,8 +666,7 @@
       "ojha-rhawash": {"world": [-209.9, -134.9, 0.0], "label": "Ojha Rhawash, C-13"},
       "carbuncle": {"world": [0.1, 0.1, 0.1], "label": "Carbuncle, H-10"},
       "zokima-rokima": {"world": [0.0, 127.0, -16.7], "label": "Zokima-Rokima, H-7"},
-      "house-of-the-hero": {"world": [-26.0, 263.0, -14.5], "label": "Door:House of the Hero, G-3"},
-      "zokima-rokima": {"world": [0.0, 127.0, -16.7], "label": "Zokima-Rokima, H-7"}}},
+      "house-of-the-hero": {"world": [-26.0, 263.0, -14.5], "label": "Door:House of the Hero, G-3"}}},
     "240": {"spots": {
       "tales-beginning": {"world": [-211.2, 194.8, -8.2], "label": "Tales' Beginning, B-5"},
       "yujuju": {"world": [201.5, 139.0, -4.8], "label": "Yujuju, M-6"},
@@ -688,7 +685,6 @@
       "melek": {"world": [-78.2, 156.1, -5.5], "label": "Melek, F-6"},
       "fennella": {"world": [-177.8, 65.6, -2.8], "label": "Fennella, C-8"},
       "babubu": {"world": [-175.2, 70.4, -3.3], "label": "Babubu, C-8"},
-      "janshura-rashura": {"world": [-230.6, 184.1, -8.4], "label": "Janshura-Rashura, B-5"},
       "janshura-rashura": {"world": [-230.6, 184.1, -8.4], "label": "Janshura-Rashura, B-5"}}},
     "241": {"spots": {
       "tales-beginning": {"world": [90.3, -32.0, -4.5], "label": "Tales' Beginning, J-10"},
@@ -710,7 +706,6 @@
       "ponono": {"world": [-38.2, -121.0, -1.3], "label": "Ponono, G-12"},
       "peshi-yohnts": {"world": [-6.2, -144.7, -5.2], "label": "Peshi Yohnts, H-13"},
       "fhelm-jobeizat": {"world": [89.0, -46.2, -4.1], "label": "Fhelm Jobeizat, J-10"},
-      "rakoh-buuma": {"world": [110.5, -24.1, -5.4], "label": "Rakoh Buuma, K-10"},
       "rakoh-buuma": {"world": [110.5, -24.1, -5.4], "label": "Rakoh Buuma, K-10"}}},
     "243": {"spots": {
       "mystic-retriever": {"world": [2.8, 31.0, 2.0], "label": "Mystic Retriever, H-7"},
@@ -1330,9 +1325,7 @@
       "qm5": {"world": [326.0, 244.9, -0.7], "label": "???, G-8"},
       "qm10": {"world": [457.1, 60.8, -8.2], "label": "???, H-10"},
       "iron-gate": {"world": [580.0, 119.9, -17.4], "label": "Iron Gate, J-10"},
-      "qm9": {"world": [311.1, 170.1, -3.9], "label": "???, K-10", "map": 9},
-      "meyaada": {"world": [22.4, 573.4, -7.9], "label": "Meyaada, G-5"},
-      "cutter": {"world": [-464.5, -394.5, -2.0], "label": "Cutter, H-8"}}},
+      "qm9": {"world": [311.1, 170.1, -3.9], "label": "???, K-10", "map": 9}}},
     "96": {"spots": {
       "rotih-moalghett": {"world": [-64.8, 3.6, -75.6], "label": "Rotih Moalghett, I-8", "map": 1},
       "colorful-door": {"world": [-134.2, 102.0, -69.5], "label": "Colorful Door, H-5", "map": 1},
@@ -1859,8 +1852,7 @@
       "jade-sepulcher": {"world": [-100.0, -477.0, -14.8], "label": "To Jade Sepulcher, I-8", "map": 1},
       "daswil": {"world": [-208.7, -779.7, -11.9], "label": "Daswil, H-10", "map": 1},
       "mythralline-wellspring-5": {"world": [180.8, 373.6, -15.2], "label": "Mythralline Wellspring, G-7"},
-      "qm3": {"world": [460.2, 256.2, -14.9], "label": "???, I-8"},
-      "daswil": {"world": [-208.7, -779.7, -11.9], "label": "Daswil, H-10"}}},
+      "qm3": {"world": [460.2, 256.2, -14.9], "label": "???, I-8"}}},
     "61": {"spots": {
       "acid-eaten-door": {"world": [269.2, -88.0, -33.0], "label": "Acid-eaten Door, I-9"},
       "waudeen": {"world": [673.9, 367.6, -24.0], "label": "Waudeen, K-6"},
@@ -1870,8 +1862,7 @@
       "qm11": {"world": [-608.6, -183.5, -10.5], "label": "???, C-9"},
       "navukgo-execution-chamber": {"world": [-518.0, 60.0, -7.4], "label": "To Navukgo Execution Chamber, D-8"},
       "qm8": {"world": [760.8, 1.7, -15.0], "label": "???, L-8"},
-      "zurtermor": {"world": [838.2, 231.9, -14.5], "label": "Zurtermor, L-7"},
-      "waudeen": {"world": [673.9, 367.6, -24.0], "label": "Waudeen, K-6"}}},
+      "zurtermor": {"world": [838.2, 231.9, -14.5], "label": "Zurtermor, L-7"}}},
     "68": {"spots": {
       "survey-point-1": {"world": [237.0, 87.7, 39.9], "label": "Survey Point, K-7", "map": 1},
       "survey-point-2": {"world": [119.9, -29.3, 36.8], "label": "Survey Point, I-9", "map": 1},
@@ -1903,8 +1894,6 @@
       "qm11": {"world": [195.4, -616.6, 1.3], "label": "???, I-10"},
       "qm9": {"world": [128.9, -631.4, 1.4], "label": "???, I-10"},
       "nasheefa": {"world": [-441.0, -740.0, 1.1], "label": "Nasheefa, E-11"},
-      "nahshib": {"world": [-274.3, -64.3, -8.3], "label": "Nahshib, I-9"},
-      "nareema": {"world": [518.4, -467.3, -23.7], "label": "Nareema, K-9"},
       "jazaraats-headstone": {"world": [-389.7, -570.0, 6.7], "label": "Jazaraat's Headstone, E-10"},
       "runic-seal": {"world": [-353.9, -20.0, -2.8], "label": "Runic Seal, I-9", "map": 1}}},
     "115": {"spots": {
@@ -1931,8 +1920,7 @@
       "kupipi": {"world": [2.1, 32.4, 0.0], "label": "Kupipi"},
       "vestal-chamber": {"world": [0.0, 40.3, -51.5], "label": "Door:Vestal Chamber"},
       "rhy-epocan": {"world": [2.3, 14.0, -47.0], "label": "Rhy Epocan"},
-      "zubaba": {"world": [15.6, 18.2, -26.3], "label": "Zubaba"},
-      "vestal-chamber": {"world": [0.0, 40.2, -51.5], "label": "Door:Vestal Chamber"}}},
+      "zubaba": {"world": [15.6, 18.2, -26.3], "label": "Zubaba"}}},
     "140": {"spots": {
       "warchief-vatgit": {"world": [-86.0, 255.0, -34.0], "label": "Warchief Vatgit, G-7"},
       "hut-door": {"world": [-165.4, 77.8, -11.7], "label": "Hut Door, F-10"}}},
@@ -1972,7 +1960,6 @@
       "stone-monument": {"world": [-733.1, -300.7, -45.9], "label": "Stone Monument, C-7", "map": 1}}},
     "57": {"spots": {
       "qm1": {"world": [-61.5, -138.7, -9.9], "label": "???, ?"},
-      "rock-slab": {"world": [-100.0, -87.0, -9.4], "label": "Rock Slab, ?"},
       "rock-slab": {"world": [-100.0, -87.0, -9.4], "label": "Rock Slab, F-6"}}},
     "62": {"spots": {
       "qm5": {"world": [103.0, 20.9, 14.0], "label": "???, I-8"},
@@ -1991,9 +1978,6 @@
       "blank-lamp-2": {"world": [206.6, 20.1, -1.5], "label": "blank_lamp, J-8", "map": 4},
       "runic-seal": {"world": [123.5, 20.0, -2.5], "label": "Runic Seal, I-8"},
       "gilded-doors": {"world": [180.0, 80.0, -2.0], "label": "Gilded Doors, J-8", "map": 4},
-      "blank-lamp": {"world": [206.6, 20.1, -1.5], "label": "blank_lamp, J-9"},
-      "runic-seal": {"world": [123.5, 20.0, -2.5], "label": "Runic Seal, I-9"},
-      "blank-lamp-2": {"world": [206.6, 20.1, -1.5], "label": "Blank Target, J-9"},
       "undersea-ruins": {"world": [440.5, -579.5, 0.0], "label": "Alzadaal Undersea Ruins, H-8", "map": 7}}},
     "124": {"spots": {
       "qm-bloodlet-spring": {"world": [203.3, 82.0, 0.0], "label": "???, I-7"}}},

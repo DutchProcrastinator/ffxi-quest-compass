@@ -381,6 +381,8 @@ PAGES = {"Cait Sith": "Cait Sith (Character)", "Wandering Saplings": "Wandering 
          "Broken Willow Fishing Rod": "Bkn. Willow Rod", "Willow Fishing Rod": "Willow Fish. Rod",
          "Chapi Galepilai": "Chapi Galepilai (A)", "Morlepiche": "Morlepiche (A)", "Ken": "Ken (A)",
          "Blank Gauger Plate": "B. Gauger Plate", "Alisa": "Alisa (A)", "Titus": "Titus (A)", "Chumimi": "Chumimi (A)",
+         "Jack of Batons": "Jack of Batons (Monster)", "Jack of Coins": "Jack of Coins (Monster)",
+         "Jack of Cups": "Jack of Cups (Monster)", "Jack of Swords": "Jack of Swords (Monster)",
          "Imperial Bronze Piece": "Imp. Brz. Piece"}
 
 
