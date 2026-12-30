@@ -167,6 +167,25 @@ for name, page in pairs(pages) do
     if name ~= 'zone_name' then assert(#page(app) > 0, name) end
 end
 
+-- Expansions: a completed one's line is green, name and count.
+do
+    local story = require('lib/story')
+    local ticks = {}
+    for _, quest in ipairs(story.list()) do
+        if quest.exp == 'acp' then ticks[quest.id] = quest.steps end
+    end
+    app.memory.ticks = ticks
+    local green = 0
+    for _, row in ipairs(pages.expansions(app)) do
+        if row.color == 'ok' then
+            green = green + 1
+            assert(row.text == 'A Crystalline Prophecy' and row.right_color == 'ok', row.text)
+        end
+    end
+    assert(green == 1, green)
+    app.memory.ticks = {}
+end
+
 -- The sidebar: each icon opens its page.
 local function icon(name)
     local at = assert(image(name .. '.png'), name).set_position
