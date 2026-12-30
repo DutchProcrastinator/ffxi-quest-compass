@@ -20,6 +20,7 @@ Port as much of Quest Compass as possible into the add-on.
 - None known.
 
 ## Recently Completed
+- [2026-12-30] Version 0.37: 17 more steps with set hours show the wait (Hall of the Gods, night monsters and others). Run with a stand-in only.
 - [2026-12-30] Version 0.36: Rholont's step in In a Haze of Glory shows a wait until 18:00 game time. Run with a stand-in only.
 - [2026-12-30] Version 0.35: a field on the Search page to type in. The game gets no keys while it has the keyboard. Run with a stand-in only.
 - [2026-12-30] Version 0.34: your map no longer changes where only another floor's ground is under you, or when the game briefly gives no position. Checked on the real zone file and with a stand-in; not tried in the game.

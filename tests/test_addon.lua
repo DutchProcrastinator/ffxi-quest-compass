@@ -1010,6 +1010,16 @@ end
 -- A step that works only at some hours of the game's day: told once when they come.
 do
     local waits, story, clock = require('lib/waits'), require('lib/story'), require('lib/clock')
+    local timed = 0
+    for _, other in ipairs(story.list()) do
+        for at, wait in pairs(other.waits or {}) do
+            if wait.from then
+                assert(at < other.steps and waits.warning(other, at, {}, 1800000000) and waits.ahead(other, -1, {ticks = {}, marks = {}, logs = {}, events = {}}, {quests = {}, events = {}, key_items = {}, items = {}}))
+                timed = timed + 1
+            end
+        end
+    end
+    assert(timed == 18)
     local quest = story.by_id['in-a-haze-of-glory']
     local progress = {quests = {['0'] = ('\0'):rep(32)}, events = {}, key_items = {}, items = {}}
     local memory = {ticks = {[quest.id] = 2}, marks = {}, logs = {}, events = {}}

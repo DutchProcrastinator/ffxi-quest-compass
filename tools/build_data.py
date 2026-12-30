@@ -49,7 +49,22 @@ BATTLES = {"in-a-haze-of-glory": {1: 129},              # Ghoyu's Reverie
            "when-wills-collide": {1: 182}}
 
 # Steps that only work at some hours of the game's day, by quest and step (from 0): from and to what hour.
-HOURS = {"in-a-haze-of-glory": {2: (18, 24)}}          # Rholont, in the evening
+HOURS = {"in-a-haze-of-glory": {2: (18, 24)},          # Rholont
+         "a-sea-dogs-summons": {0: (18, 5)},           # Hall of the Gods, also the next three
+         "death-and-rebirth": {1: (18, 5)},
+         "emissaries-of-god": {2: (18, 5)},
+         "meanwhile-back-on-abyssea": {1: (18, 5)},
+         "dont-ever-leaf-me": {2: (20, 4)},
+         "first-contact": {0: (18, 5)},
+         "tenuous-existence": {0: (18, 5)},
+         "for-love-of-a-daughter": {1: (20, 4)},
+         "gift-of-light": {1: (6, 18)},
+         "maat-on-the-rampage": {3: (18, 6)},
+         "meeting-of-the-minds": {0: (15, 22)},
+         "the-forbidden-path": {3: (18, 6)},           # the trade
+         "the-brewing-storm": {0: (20, 4)},            # monsters that are only there then, also the next two
+         "koru-morus-hypothesis": {1: (20, 4)},
+         "shantotto-in-chains": {4: (17, 7), 5: (17, 7), 6: (17, 7)}}
 
 
 def lua(value):
@@ -215,6 +230,7 @@ def main():
             if ours in order and theirs in order:
                 order[theirs] = guide.by_id[ours]["order"]
     quests = sorted(guide.quests, key=lambda q: (order[q["id"]], q["id"]))
+    assert set(HOURS) <= {q["id"] for q in quests}, "HOURS names a quest that is not there"
 
     index, steps, texts = [], [], []
     licence, pages = wiki.texts(SOURCE / "bg-wiki")
