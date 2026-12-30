@@ -321,7 +321,6 @@ function pages.quest(app)
     end
     if finished and not peek and extras[ticked + 1] then
         add(rows, head('Optional, now it is finished'), linked(app, {text = extras[ticked + 1].text, color = 'mute'}))
-        add(rows, {buttons = {{'Tick: ' .. extras[ticked + 1].title, function() tick_extra(ticked + 1) end, true}}})
     end
 
     add(rows, gap())
@@ -389,26 +388,27 @@ function pages.quest(app)
                          app.redraw()
                      end}
         skin.step(row, done[index] and 'done' or now and 'now' or 'todo', index)
-        if now and can_tick and skin.name == 'cartographer' then row.buttons = {{'Tick', tick}} end
+        -- An empty box on the step you are on, a ticked one on the step before: it takes that tick back.
+        if now and can_tick then
+            row.buttons, row.wrap = {{tick, check = false}}, true
+        elseif index == current and not completed then
+            row.buttons, row.wrap = {{function() story.undo(quest, memory, progress) app.changed() end, check = true}}, true
+        end
         add(rows, row)
     end
     for index, item in ipairs(extras) do
         local state = index <= ticked and 'done' or finished and index == ticked + 1 and 'now' or 'todo'
         local row = {text = 'Optional: ' .. item.title}
         skin.step(row, state, #details.steps + index)
+        if state == 'now' and not peek then
+            row.buttons, row.wrap = {{function() tick_extra(ticked + 1) end, check = false}}, true
+        elseif index == ticked then
+            row.buttons, row.wrap = {{function() tick_extra(ticked - 1) end, check = true}}, true
+        end
         add(rows, row)
         if not finished then add(rows, {text = item.text, color = 'mute', size = 9, indent = 10}) end
     end
     add(rows, gap())
-    local buttons = {}
-    if ticked > 0 then
-        buttons[#buttons + 1] = {'Undo optional tick', function() tick_extra(ticked - 1) end}
-    end
-    if current > 0 and not completed then
-        buttons[#buttons + 1] = {'Undo tick', function() story.undo(quest, memory, progress) app.changed() end}
-    end
-    if can_tick and skin.name ~= 'cartographer' then buttons[#buttons + 1] = {'Tick this step', tick, true} end
-    if #buttons > 0 then add(rows, {buttons = buttons}) end
     local ahead = waits.ahead(quest, current, memory, progress)
     if ahead then add(rows, {text = ahead, color = 'claim', size = 9}) end
     add(rows, note(story.told(details.about, quest, memory, progress)), {text = 'Open BG Wiki', color = 'me', call = function() app.open_url(quest.url) end})

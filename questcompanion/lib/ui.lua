@@ -362,6 +362,15 @@ function ui.button(x, y, label, call, on, width)
     return width
 end
 
+-- A checkbox in a row's buttons: {check = ticked or not, call}. It takes clicks a little around its box.
+local CHECK_WIDTH, BOX = BUTTON, 14
+local function checkbox(x, y, ticked, call)
+    ui.image(x + (CHECK_WIDTH - BOX) / 2, y + (BUTTON - BOX) / 2, BOX, BOX,
+             windower.addon_path .. 'icons/check-' .. (ticked and 'on' or 'off') .. '.png')
+    ui.hit(x, y, CHECK_WIDTH, BUTTON, call)
+    return CHECK_WIDTH
+end
+
 -- The topmost thing at a point of the screen that takes clicks or the wheel.
 function ui.find(x, y, what)
     -- A link lies over the row it is in. Where it is comes from the estimated widths, set right by the width
@@ -409,7 +418,7 @@ local function draw_signs(x, y, signed)
 end
 
 -- A list that scrolls a row at a time, so nothing needs to be cut off at its edges.
--- rows: {text, color, size, right, right_color, indent, call, back, tight, wrap, buttons = {{label, call, on, width}}};
+-- rows: {text, color, size, right, right_color, indent, call, back, tight, wrap, buttons = {{label, call, on, width} or {call, check = false}}};
 -- a long text wraps. wrap: it does so beside the buttons, instead of moving them to a line of their own.
 -- ui.layout cuts them into lines once, so that scrolling only has to draw.
 -- A tight row has no space below it. With scroll nil the list opens a little above the row that has focus.
@@ -425,7 +434,7 @@ function ui.layout(width, rows)
         local size, indent = row.size or 10, row.indent or 0
         local taken = (row.right and ui.width(row.right, size) + 12 or 0) + draw_signs(0, nil, row.signs)
         local buttons = 0
-        for _, button in ipairs(row.buttons or {}) do buttons = buttons + (button[4] or button_width(button[1])) + 6 end
+        for _, button in ipairs(row.buttons or {}) do buttons = buttons + (button.check ~= nil and CHECK_WIDTH or button[4] or button_width(button[1])) + 6 end
         local room = width - 14 - indent - taken
         -- Buttons sit beside a short text, else on a line of their own below it.
         local below = buttons > 0 and ui.width(row.text or '', size) > room - buttons
@@ -482,7 +491,10 @@ function ui.list(x, y, width, height, lines, scroll, scrolled)
         if row.call then ui.hit(x, top, width - 8, tall, row.call) end
         if line.buttons then
             local at = line.left and left + 4 or x + width - 8 - line.beside
-            for _, button in ipairs(line.buttons) do at = at + ui.button(at, top + 2, button[1], button[2], button[3], button[4]) + 6 end
+            for _, button in ipairs(line.buttons) do
+                if button.check ~= nil then at = at + checkbox(at, top + 2, button.check, button[1]) + 6
+                else at = at + ui.button(at, top + 2, button[1], button[2], button[3], button[4]) + 6 end
+            end
         end
         top = top + line.height
     end
