@@ -56,6 +56,15 @@ function clock.time(now)
     return ('%02d:%02d'):format(math.floor(minute / 60), minute % 60)
 end
 
+-- Whether the game's clock is between the hours from and to, and the seconds until that changes.
+function clock.hours(from, to, now)
+    local hour = GAME_DAY / 24
+    local since = (into_day(now) - from * hour) % GAME_DAY       -- since from:00 last came
+    local length = (to - from) % 24 * hour
+    if since < length then return true, length - since end
+    return false, GAME_DAY - since
+end
+
 local function moon(day)
     local at = (day + 26) % 84        -- 0 is full, 42 is new
     local percent = math.floor(100 * math.abs(at - 42) / 42 + 0.5)

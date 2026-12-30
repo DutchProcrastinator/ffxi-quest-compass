@@ -48,6 +48,9 @@ BATTLES = {"in-a-haze-of-glory": {1: 129},              # Ghoyu's Reverie
            "maiden-of-the-dusk": {2: 182},              # Walk of Echoes
            "when-wills-collide": {1: 182}}
 
+# Steps that only work at some hours of the game's day, by quest and step (from 0): from and to what hour.
+HOURS = {"in-a-haze-of-glory": {2: (18, 24)}}          # Rholont, in the evening
+
 
 def lua(value):
     if value is None:
@@ -228,8 +231,9 @@ def main():
                       "done_log": over.get("log"), "done_bit": over.get("bit"),
                       "requires": guide.plain[quest["id"]][1] or None,        # as written: for Bastok's campaign
                       "url": wiki.url(quest.get("page", quest["name"])),
-                      "waits": {i: {"day": s["wait"]["day"], "zone": s["wait"].get("zone") or None, "after": s["wait"].get("after")}
-                                for i, s in enumerate(quest["steps"]) if "wait" in s} or None})
+                      "waits": {**{i: {"from": f, "to": t} for i, (f, t) in HOURS.get(quest["id"], {}).items()},
+                                **{i: {"day": s["wait"]["day"], "zone": s["wait"].get("zone") or None, "after": s["wait"].get("after")}
+                                   for i, s in enumerate(quest["steps"]) if "wait" in s}} or None})
         steps.append({"about": quest["about"] + ("" if quest.get("checked", True) else " Not checked in the game yet."),
                       "finished": quest["finished"],
                       "bring": [{"name": b["name"], "item": b["item"], "until": b["until"]} for b in quest.get("bring", [])],

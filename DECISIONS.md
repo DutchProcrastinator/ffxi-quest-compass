@@ -50,3 +50,4 @@
 - [2026-12-30] Unlike `floors.py`, your own floor only counts ground within 2.5 yalms below you; else the last known map stays — ground of a lower floor showed through at ledges.
 - [2026-12-30] While the search field has the keyboard, Windower's `keyboard_blockinput` blocks all of it — Chronicle's author found in the game that returning true from the keyboard event keeps no key from the game. It is a command to Windower, not to the game.
 - [2026-12-30] The field takes the keyboard only on a click in it, not when the Search page opens, and gives it back after a minute without a key — a keyboard blocked by surprise is worse than one click more.
+- [2026-12-30] A step that works at some hours is a wait with `from` and `to`, listed in `HOURS` in `tools/build_data.py`, told in chat the first time only — asked by the owner for one step; a game night comes back every hour.

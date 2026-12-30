@@ -293,9 +293,12 @@ function pages.quest(app)
     local can_tick = current < #details.steps and not peek
     for index, item in ipairs(details.steps) do
         local now = index == current + 1
-        local day = quest.waits and quest.waits[index - 1] and not done[index]
-                    and not waits.dawned(quest, index - 1, memory, os.time()) and quest.waits[index - 1].day
-        local row = {text = item.title .. (day and (day == 'game' and ' (new game day)' or ' (new real day)') or ''), back = peek == index - 1 and 'line' or nil,
+        local wait = quest.waits and quest.waits[index - 1]
+        local mark = ''
+        if wait and not done[index] and not waits.dawned(quest, index - 1, memory, os.time()) then
+            mark = wait.from and (' (from %d:00)'):format(wait.from) or wait.day == 'game' and ' (new game day)' or ' (new real day)'
+        end
+        local row = {text = item.title .. mark, back = peek == index - 1 and 'line' or nil,
                      call = function()
                          view.peek = view.peek ~= index - 1 and index - 1 or nil
                          view.scroll.quest = 0

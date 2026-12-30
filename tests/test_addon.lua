@@ -1007,13 +1007,33 @@ do
     assert(#ui.wrap(line, 717, 10) == 2)
 end
 
+-- A step that works only at some hours of the game's day: told once when they come.
+do
+    local waits, story, clock = require('lib/waits'), require('lib/story'), require('lib/clock')
+    local quest = story.by_id['in-a-haze-of-glory']
+    local progress = {quests = {['0'] = ('\0'):rep(32)}, events = {}, key_items = {}, items = {}}
+    local memory = {ticks = {[quest.id] = 2}, marks = {}, logs = {}, events = {}}
+    local midnight = 1009810800 + 3456 * 100000
+    local noon, evening = midnight + 1728, midnight + 18 * 144
+    clock.set(720, noon)        -- an earlier test left the game's clock ahead
+    local head, more, open = waits.warning(quest, 2, memory, noon)
+    assert(head == 'Wait until 18:00' and more:find('12:00', 1, true) and not open)
+    assert(not waits.waits_for(quest, memory, noon))
+    local said, changed = waits.notice(quest, memory, progress, noon)
+    assert(not said and changed and memory.due.when == evening)
+    assert(waits.notice(quest, memory, progress, evening):find('18:00', 1, true) and not memory.due)
+    assert(select(3, waits.warning(quest, 2, memory, evening)))
+    assert(not select(3, waits.warning(quest, 2, memory, midnight + 3456)))
+    assert(not waits.notice(quest, memory, progress, evening + 3456) and not memory.due)
+end
+
 -- A step that needs a new day: counted from the step before it, told once when it starts.
 do
     local waits, story, clock = require('lib/waits'), require('lib/story'), require('lib/clock')
     local quest, number
     for _, other in ipairs(story.list()) do
         for at, wait in pairs(other.waits or {}) do
-            if not quest and at > 0 and not wait.after and wait.day == 'earth' or not quest and at > 0 and not wait.after then
+            if not quest and at > 0 and not wait.after and wait.day then
                 quest, number = other, at
             end
         end

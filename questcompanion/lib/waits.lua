@@ -1,4 +1,5 @@
--- Waiting for a new game day or real day (time_waits and on in quest-compass's questcompass/guide.py).
+-- Waiting for a new game day or real day (time_waits and on in quest-compass's questcompass/guide.py), or for
+-- the hours of the game's day at which a step works: a wait with from and to instead of day.
 -- times (memory.waits): wait key -> when its start was first seen, in seconds since 1970.
 local clock = require('lib/clock')
 local story = require('lib/story')
@@ -13,7 +14,12 @@ local function key(quest, number)
     return quest.waits[number].after or quest.id .. ':' .. (number - 1)
 end
 
+local function hour(number)
+    return number % 24 .. ':00'
+end
+
 local function need(wait)
+    if wait.from then return ('the hours %s to %s'):format(hour(wait.from), hour(wait.to)) end
     return 'a new ' .. NAMES[wait.day] .. (wait.zone and ' and a zone change' or '')
 end
 
@@ -24,8 +30,9 @@ function waits.watch(memory, progress, now)
     local times, changed = memory.waits, false
     for _, quest in ipairs(story.list()) do
         for number, wait in pairs(quest.waits or {}) do
-            local id = key(quest, number)
-            if wait.after then
+            local id = not wait.from and key(quest, number)     -- hours have no start to keep
+            if wait.from then
+            elseif wait.after then
                 if not times[id] and story.completed(story.by_id[id], progress) then times[id], changed = now, true end
             elseif story.step(quest, memory, progress) >= number then
                 if not times[id] then times[id], changed = now, true end
@@ -37,16 +44,19 @@ function waits.watch(memory, progress, now)
     return changed
 end
 
+-- Whether the step's wait is over; for hours, whether it is within them now.
 function waits.dawned(quest, number, memory, now)
+    local wait = quest.waits[number]
+    if wait.from then return (clock.hours(wait.from, wait.to, now)) end
     local since = (memory.waits or {})[key(quest, number)]
-    return since ~= nil and clock.day_passed(quest.waits[number].day, since, now)
+    return since ~= nil and clock.day_passed(wait.day, since, now)
 end
 
 -- The kind of day the quest still waits for, nil when none.
 function waits.waits_for(quest, memory, now)
     local first
     for number, wait in pairs(quest.waits or {}) do
-        if (not first or number < first) and not waits.dawned(quest, number, memory, now) then first = number end
+        if wait.day and (not first or number < first) and not waits.dawned(quest, number, memory, now) then first = number end
     end
     return first and quest.waits[first].day
 end
@@ -55,6 +65,16 @@ end
 function waits.warning(quest, number, memory, now)
     local wait = quest.waits and quest.waits[number]
     if not wait then return nil end
+    if wait.from then
+        local open, left = clock.hours(wait.from, wait.to, now)
+        local time = ('It is %s in the game.'):format(clock.time(now))
+        if open then
+            return ('You can do this now, until %s.'):format(hour(wait.to)),
+                   ('%s %s comes in %d min.'):format(time, hour(wait.to), math.ceil(left / 60)), true
+        end
+        return ('Wait until %s'):format(hour(wait.from)),
+               ('%s %s comes in %d min.'):format(time, hour(wait.from), math.ceil(left / 60)), false
+    end
     if waits.dawned(quest, number, memory, now) then
         return 'A new day has dawned, you can continue your hard work.',
                wait.zone and "Change zones first, if you haven't since the wait began." or '', true
@@ -83,21 +103,38 @@ end
 -- (when, text) of the notice for a step still waiting for a new day, else nil.
 function waits.due(quest, number, memory, now)
     local wait = quest.waits and quest.waits[number]
+    if wait and wait.from then
+        local open, left = clock.hours(wait.from, wait.to, now)
+        if open or memory.told_hours == quest.id .. ':' .. number then return nil end
+        return math.ceil(now + left - 0.01),
+               ('It is %s in the game. You can continue %s.'):format(hour(wait.from), quest.name)
+    end
     local since = wait and (memory.waits or {})[key(quest, number)]
     if not since or waits.dawned(quest, number, memory, now) then return nil end
     return clock.next_day(wait.day, since),
            ('A new day has dawned. You can continue %s.%s'):format(quest.name, wait.zone and ' Change zones first.' or '')
 end
 
--- One notice, for the wait of the step you are on; it stays while you look at another quest. Returns what to say now.
+local within         -- whether the hours of your step were on at the last look
+
+-- One notice, for the wait of the step you are on; it stays while you look at another quest. Returns what to say now,
+-- and whether there is something new to keep or draw. Hours are told only the first time they come.
 function waits.notice(quest, memory, progress, now)
     local number = story.step(quest, memory, progress)
     local set = memory.due
     local when, text = waits.due(quest, number, memory, now)
     local changed = false
     local say
+    local wait = quest.waits and quest.waits[number]
+    local open
+    if wait and wait.from then open = waits.dawned(quest, number, memory, now) end
+    if open ~= within then within, changed = open, true end
     if set and now >= set.when then
         if memory.notify ~= false then say = set.text end
+        local told = story.by_id[set.quest]
+        if told and told.waits and told.waits[set.step] and told.waits[set.step].from then
+            memory.told_hours = set.quest .. ':' .. set.step
+        end
         memory.due, set, changed = nil, nil, true
     end
     if when then

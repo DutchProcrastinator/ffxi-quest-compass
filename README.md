@@ -109,6 +109,7 @@ The add-on reads your teleporters when the game sends them, on changing zones, a
 The Route page puts the teleporters you do not have yet in the quickest order to claim them. Pick which kinds count, then Start: the window leads you to the next one, and moves on when you have it. You can skip stops and put them back. Planning takes some seconds when much is missing.
 
 ## Limits
+- Only Rholont's step in In a Haze of Glory warns that it works at some hours of the game's day; other such steps say it in their text alone.
 - A wait for a new day is counted from when the add-on first saw it begin, so it can say so later than needed, never sooner.
 - Other add-ons' text can be drawn over the window.
 - Keep the map window and the guide apart: where they overlap, texts of one show through the other.
