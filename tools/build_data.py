@@ -27,6 +27,11 @@ CLIFF = [(-23, -215), (-23, -178), (17, -175), (60, -177), (99, -179), (101, -21
 BARRIER = [(45, -98), (47, -106), (54, -128), (65, -163), (73, -184), (86, -221), (95, -236), (106, -256), (113, -275),
            (119, -294), (123, -313), (125, -342)]
 MENDS = {zone: (CLIFF, BARRIER) for zone in (98, 120)}
+# Garlaige Citadel [S]: its Banishing Gates stay shut, so the way to the Wooden Crates is down at A. A gate is
+# (its height, the line across it): only lines on its floor are cut, the floors above and below cross the same spot.
+GATES = {164: [(-2, (-121, -8), (-121, -32)), (-2, (-34, -159), (-6, -159)), (-2, (-34, 119), (-6, 119))]}
+# Open ways that are missing from the lines: below Gate #3, and in the cave at H-9.
+LINKS = {164: [[(-25.6, 103.1, -0.1), (-12.5, 101.5, -0.1)], [(47.9, -98.8, 6.0), (61.7, -88.5, 5.3)]]}
 
 
 def lua(value):
@@ -69,6 +74,15 @@ def mend(lines, walls):
             "walls": [*lines.get("walls", []), *walls]}
 
 
+def shut(lines, gates, links):
+    """A zone's lines without those that go through a shut gate, with the missing ones added."""
+    def kept(a, b):
+        return not any(abs(a[2] - height) < 8 and crossing(a, b, left, right) for height, left, right in gates)
+    pieces = [(tuple(a), tuple(b)) for road in lines["roads"] for a, b in zip(road, road[1:])]
+    return {**lines, "roads": [[a, b] for a, b in joined(pieces) if kept(a, b)] + links,
+            "drops": [[a, b] for a, b in lines.get("drops", []) if kept(a, b)]}
+
+
 def write_roads(folder, roads):
     """Each zone's walkable lines, already cut where they cross, so that the game doesn't have to."""
     for zone, lines in roads.items():
@@ -95,6 +109,8 @@ def write_travel(db, ways):
     roads = json.loads((SOURCE / "quests" / "roads.json").read_text(encoding="utf8"))["zones"]
     for zone, walls in MENDS.items():
         roads[str(zone)] = mend(roads[str(zone)], walls)
+    for zone, gates in GATES.items():
+        roads[str(zone)] = shut(roads[str(zone)], gates, LINKS.get(zone, []))
     write(db / "travel.lua", {
         "points": data["points"], "desks": data["desks"], "ships": data["ships"], "lines": data["lines"],
         "regions": {int(z): n for z, n in data["regions"].items()}, "avoid": places["avoid"], "entrances": places["entrances"],
@@ -111,7 +127,7 @@ def write_travel(db, ways):
     }, "Teleporters and zone lines, from quest-compass (GPL-3.0-or-later; positions from LandSandBoat).")
 
     walks = json.loads((SOURCE / "quests" / "walks.json").read_text(encoding="utf8"))["zones"]
-    for zone in MENDS:
+    for zone in [*MENDS, *GATES]:
         walks.pop(str(zone), None)      # measured through the walls: the add-on measures along the mended lines
     write(db / "walks.lua", {int(z): {"from": numbers(w["from"]), "to": numbers(w["to"]),
                                       "yalms": numbers([[-1 if y is None else y for y in row] for row in w["yalms"]])}

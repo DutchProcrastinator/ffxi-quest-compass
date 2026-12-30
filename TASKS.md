@@ -4,6 +4,7 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
+- Version 0.30 in the game: in Garlaige Citadel [S], the way to the Wooden Crates goes north to A and down, not through Banishing Gate #1.
 0. Version 0.28 in the game: the Settings page; each On/Off; put on the Warp Ring and warp (also to a home point in the zone you are in): after about 5 seconds a warning and a chat line, gone when you take it off.
 1. Version 0.27 in the game: a step that needs a new day (time left, chat line, New day setting); the warning when an XP or CP ring runs out; "?" beside "Do you have"; `//qcm find` a monster, its map and Route; danger marks, their names on hover, any stutter; the Upgrades page against the game's menus; banners on the Expansions page.
 2. Version 0.20 in the game: still to see are the ♦ behind a quest you are on, and clicks on names late in a marked line (the √ works).
@@ -23,6 +24,7 @@ Port as much of Quest Compass as possible into the add-on.
 - Standing at H-8 on map 1 of Garlaige Citadel [S] sometimes quickly switches to map 4 and back again.
 
 ## Recently Completed
+- [2026-12-30] Version 0.30: the way in Garlaige Citadel [S] no longer goes through the Banishing Gates. Planned with the add-on's own code and drawn on the maps; not tried in the game.
 - [2026-12-30] Version 0.29: the Guides page removed. Run with a stand-in only.
 - [2026-12-30] Version 0.28: Settings grouped under headings with On/Off switches, among them for the ring warning and a new one for a Warp Ring left equipped. Run with a stand-in only.
 - [2026-12-30] Versions 0.24 to 0.27: the rest of Quest Compass — day waits and their notice, ring warning, "?" help, monster and NPC search, danger marks (same as the app on 4 zones with the real maps), Upgrades page, expansion banners (rendered from the real files). Item icons left out with the bag pages. Not tried in the game.
