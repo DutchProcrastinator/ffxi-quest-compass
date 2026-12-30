@@ -187,9 +187,11 @@ do
     assert(part:sub(1, 2) == 'BM' and #part == 1078 + 4)
     local x2, y2 = centre()
     assert(math.abs(x2 - me_x) < 17 * scale and math.abs(y2 - me_y) < 17 * scale, 'the point under the mouse moved')
-    turn(me_x, me_y, 1) turn(me_x, me_y, 1)         -- four times is the closest
+    turn(me_x, me_y, 1)
     assert(#shown('87-1-4x-') == 1078 + 1)
-    for _ = 1, 3 do turn(me_x, me_y, -1) end
+    turn(me_x, me_y, 1) turn(me_x, me_y, 1)         -- eight times is the closest
+    shown('87-1-8x-')
+    for _ = 1, 4 do turn(me_x, me_y, -1) end
     assert(image('87-1.bmp'), 'not whole again')
     local back_x, back_y = centre()
     assert(math.abs(back_x - me_x) < 0.01 and math.abs(back_y - me_y) < 0.01)
@@ -244,16 +246,22 @@ do
     shows(512, 0, 0)
     -- Keeping on zooming: smaller steps as you get closer, down to an eighth of the map; off goes back to a quarter.
     local goal = {260, 140}
-    for _, at in ipairs({{100, 128}, {180, 128}, {200, 128}, {230, 64}, {260, 64}}) do
+    for _, at in ipairs({{100, 128}, {180, 96}, {200, 96}, {230, 64}, {260, 64}}) do
         zoom.frame(view, 'near', {{at[1], 140}, goal}, true)
         if at[1] > 100 then assert(512 / view.times == at[2], ('%d: %g'):format(at[1], 512 / view.times)) end
         local x, y, seen = zoom.point(view, goal[1], goal[2], 512)
         assert(seen, 'goal out of view')
     end
     assert(zoom.turn(view, false, 0.5, 0.5) and view.times == 4, 'the wheel from eight times')
+    assert(zoom.turn(view, true, 0.5, 0.5) and view.times == 8, 'and back')
+    -- A way of 44 of the map's pixels, coming from a quarter of the map: an eighth holds it.
+    zoom.unframe(view)
+    zoom.frame(view, 'way', {{260, 140}, {340, 140}}, true)
+    zoom.frame(view, 'way', {{296, 154}, {340, 140}}, true)
+    assert(view.times == 8, view.times)
     zoom.unframe(view)
     zoom.frame(view, 'near', {goal, goal}, true)
-    shows(64, 224, 112)
+    shows(64, 232, 112)
     zoom.frame(view, 'near', {goal, goal})
     shows(128, 192, 64)
 end

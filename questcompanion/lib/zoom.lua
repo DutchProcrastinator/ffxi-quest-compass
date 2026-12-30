@@ -1,10 +1,10 @@
--- The mouse wheel over a map: it shows a half or a quarter of the map, around the point under the mouse.
+-- The mouse wheel over a map: it shows a half, a quarter or an eighth of the map, around the point under the mouse.
 -- Places on a map are in its own 512 pixels; x, y here is the top left of the part that is shown.
 -- It can also frame a way by itself (zoom.frame), with parts of more sizes than the wheel's.
 local map = require('lib/map')
 
 local zoom = {}
-local LEVELS = {1, 2, 4}        -- the wheel's
+local LEVELS = {1, 2, 4, 8}     -- the wheel's
 local MARGIN, EDGE = 32, 8       -- room around a way when framed, and how near the edge it may get before moving
 
 function zoom.new() return {times = 1, x = 0, y = 0} end
@@ -47,16 +47,17 @@ function zoom.frame(view, goal, points, close)
         left, top, right, bottom = math.min(left, x), math.min(top, y), math.max(right, x), math.max(bottom, y)
     end
     if right < left then return false end
-    local least, step, margin = 128, 64, MARGIN
-    if close then least, step, margin = 64, 32, MARGIN / 2 end
+    -- slack: how much too large the part may stay; corners: how many places per step its corner can be.
+    local least, step, margin, edge, slack, corners = 128, 64, MARGIN, EDGE, 64, 2
+    if close then least, step, margin, edge, slack, corners = 64, 32, MARGIN / 4, EDGE / 2, 0, 4 end
     local side = math.max(least, math.min(512, math.ceil((math.max(right - left, bottom - top) + 2 * margin) / step) * step))
     local now = 512 / view.times
     local function inside(from, to, corner)
-        return (corner == 0 or from >= corner + EDGE) and (corner + now >= 512 or to <= corner + now - EDGE)
+        return (corner == 0 or from >= corner + edge) and (corner + now >= 512 or to <= corner + now - edge)
     end
-    if not fresh and now >= least and now <= side + step and inside(left, right, view.x) and inside(top, bottom, view.y) then return false end
+    if not fresh and now >= least and now <= side + slack and inside(left, right, view.x) and inside(top, bottom, view.y) then return false end
     local function corner(from, to)
-        return math.max(0, math.min(512 - side, math.floor(((from + to - side) / 2) / (step / 2) + 0.5) * (step / 2)))
+        return math.max(0, math.min(512 - side, math.floor(((from + to - side) / 2) / (step / corners) + 0.5) * (step / corners)))
     end
     local x, y = corner(left, right), corner(top, bottom)
     if side == now and x == view.x and y == view.y then return false end
