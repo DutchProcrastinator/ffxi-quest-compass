@@ -1,6 +1,8 @@
 # Quest Companion
 
-A Windower 4 add-on for Final Fantasy XI that shows the zone's map in the game, with a square highlighted and a dot where you are.
+A Windower 4 add-on for Final Fantasy XI that brings [Quest Compass](https://github.com/DutchProcrastinator/quest-compass) into the game: as much of it as can be ported.
+
+So far it shows the zone's map, with a square highlighted and a dot where you are.
 
 The map is the one your own game shows, XIPivot overlays included. The add-on only reads: it sends nothing to the game or the server.
 
@@ -21,7 +23,7 @@ Copy the folder `questcompanion` into Windower's `addons` folder, then type in t
 
 ## Limits
 - It doesn't pick the map of your floor yet.
-- It has no route lines or quest steps. [Quest Compass](https://github.com/DutchProcrastinator/quest-compass) does those, beside the game.
+- No quest steps, travel advice or routes yet; they are planned. Until then Quest Compass does those, beside the game.
 - Other add-ons' text can be drawn over the map.
 
 ## Development

@@ -10,4 +10,4 @@
 - Windower's `addons` folder is below the `drive_c` named in `~/.config/quest-compass/config.json`.
 
 ## Next Step
-Pick the map of the floor you are on: `questcompanion/questcompanion.lua`, `tests/test_addon.lua`, after `../quest-compass/questcompass/floors.py`.
+The goal is to port as much of `../quest-compass` as possible; the order is in `TASKS.md`. First: pick the map of the floor you are on, in `questcompanion/questcompanion.lua` and `tests/test_addon.lua`, after `../quest-compass/questcompass/floors.py`.

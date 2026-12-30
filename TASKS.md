@@ -1,12 +1,18 @@
 # TASKS.md — Project State & Continuity Tracker
 
 ## Current Focus
-A map in the game that is pleasant to leave on screen.
+Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
-1. Pick the map of the floor you are on (see `../quest-compass/questcompass/floors.py`); `//qcm next` stays as override.
-2. Remember size and position between sessions.
-3. Move the map by dragging it.
+1. Pick the map of the floor you are on (`questcompass/floors.py`); `//qcm next` stays as override.
+2. Turn the quest data into Lua tables with a script, loading only what is needed.
+3. Follow progress and show the current step in a small panel, with its square marked on the map (`questcompass/guide.py`; `addon/questcompass/` there already reads the quest logs).
+4. Fastest way there: teleporters you own, cooldowns (`questcompass/travel.py`).
+
+## Later
+- Routes and markers on the map (dotted, as far as known: no line drawing).
+- Choosing quests, search, upgrades, settings: menus built by hand.
+- Remember size and position; drag to move.
 
 ## Active Bugs / Blockers
 - None.
