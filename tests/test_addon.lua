@@ -94,6 +94,11 @@ local function text(wanted)     -- the highest on the screen, so a run is always
     end
     return found
 end
+local function labelled(wanted)      -- a text that is exactly this
+    for _, object in pairs(texts) do
+        if object.set_text[1] == wanted and visible(object) then return object end
+    end
+end
 local function need(wanted) return assert(text(wanted), 'no text: ' .. wanted) end
 local function press(wanted)
     local at = need(wanted).set_location
@@ -175,7 +180,7 @@ local pages = require('lib/pages')
 local nothing = {quests = {}, events = {}, key_items = {}, items = {}}
 local app = {memory = {ticks = {}, marks = {}, logs = {}, events = {}}, view = {open = {}, scroll = {}}, res = require('resources'),
              zone = 87, progress = nothing, quest = story.list()[1],
-             current_plan = function() end}
+             current_plan = function() end, destination = function() end}
 for name, page in pairs(pages) do
     if name ~= 'zone_name' and name ~= 'zones_like' then assert(#page(app) > 0, name) end
 end
@@ -200,11 +205,17 @@ do
 end
 
 -- The sidebar: each icon opens its page.
+local function quest_button()
+    local back = require('lib/skin')
+    assert(back.name == 'mythril')
+    local x, y = window()
+    click(x + 20, y + 30 + 8 + 48 + 10)       -- second in the sidebar, under the search
+end
 local function icon(name)
     local at = assert(image(name .. '-mythril.png') or image(name .. '-mythril-on.png'), name).set_position
     click(at[1] + 5, at[2] + 5)
 end
-icon('tour') need('Missing teleports route')
+icon('tour') need('Teleports route')
 icon('upgrades') need('What your character can still get.')
 icon('guides') press('New Player Leveling Guide')
 assert(opened:find('New_Player_Leveling_Guide', 1, true))
@@ -224,6 +235,58 @@ click(exact[1] + 2, exact[2] + 5)
 local marked = 0
 for _, value in pairs(select(2, quest_title()).marks) do marked = marked + (value and 1 or 0) end
 assert(marked == 1)
+
+-- Warp Ring: set at a home point, and taken back.
+local function press_warp()
+    local first
+    for _, object in pairs(texts) do
+        local at = object.set_location
+        if object.set_text[1] == 'Warp' and (not first or at[2] < first[2]) then first = at end
+    end
+    click(first[1] + 2, first[2] + 5)
+end
+press_warp()
+local at_home = select(2, quest_title()).warp
+assert(at_home and at_home:find('home', 1, true), tostring(at_home))
+press_warp()
+assert(not select(2, quest_title()).warp)
+
+-- The teleports route: planned over some frames, followed from the quest page, skipped and stopped.
+icon('tour')
+need('Planning the route...')
+for _ = 1, 100000 do
+    events.prerender()
+    if not text('Planning the route...') then break end
+end
+read_more = function(wanted)
+    for _ = 1, 400 do
+        if text(wanted) then return end
+        wheel(1)
+    end
+    error('no text: ' .. wanted)
+end
+read_more(' of travel.')
+press('Start')
+frames()
+need('Fastest missing teleports route')
+need(' left, about ')
+need('Next: ')
+local before = need(' left, about ').set_text[1]
+press('Skip')
+assert(next(select(2, quest_title()).tour.skip))
+frames()
+assert(need(' left, about ').set_text[1] ~= before)
+press('List')
+read_more('Skipped (1)')
+read_more('Put back')
+press('Put back')
+assert(not next(select(2, quest_title()).tour.skip))
+quest_button()
+frames()
+press('Back to the quest')
+assert(not select(2, quest_title()).tour.on)
+assert(not text('Fastest missing teleports route'))
+icon('ports')
 
 -- Routes: the way to the step's zone, with dots on the map, and a destination of your own.
 local function dots()
@@ -307,6 +370,29 @@ do
     assert(select(2, coroutine.resume(other)) == 'through')
 end
 
+-- The order of the teleports route: stops along a line are visited in turn, one out of reach is left out.
+do
+    local collect = require('lib/collect')
+    local at = {40, 10, 30, 20}
+    local times = {}
+    for a = 1, 6 do
+        times[a] = {}
+        for b = 1, 5 do times[a][b] = b == 5 and collect.NEVER or math.abs((at[a] or 0) - at[b]) end
+    end
+    at[5], times[5] = 0, times[6]
+    times = {times[1], times[2], times[3], times[4], times[5], times[6]}
+    local gates = {{}, {}, {}, {}, {}, {}}
+    local rows, lost = collect.order(times, gates, {}, 5, 0):best()
+    local order = {}
+    for _, row in ipairs(rows) do order[#order + 1] = row[1] end
+    assert(table.concat(order, ' ') == '2 4 3 1' and lost[1] == 5, table.concat(order, ' '))
+    for _, make in ipairs(collect.moves({1, 2, 3, 4, 5}, 4, 1)) do
+        local new = make()
+        table.sort(new)
+        assert(table.concat(new) == '12345')
+    end
+end
+
 -- The pages the game has of its own are gone.
 assert(not image('profile.png') and not pages.profile and not pages.currencies and not pages.equipment)
 
@@ -360,12 +446,14 @@ need('Show: next in the story')
 -- Choosing: the list opens at the quest shown.
 press('Choose')
 need('Next in the story')
-press('Back')
+assert(not labelled('Back'))
+quest_button()
+need('Show: ')
 
 -- The coming days.
 command('times')
 need('Coming days') need('Next moons')
-press('Back')
+quest_button()
 need('Show: next in the story')
 
 -- Drag the title bar: everything moves along.
@@ -447,7 +535,13 @@ do
         need('Step text')
         open('find')
         need('Search')
-        press('Back')
+        assert(not labelled('Back'))
+        do      -- the button of the expansion leads to the quest
+            local found
+            for _, expansion in ipairs(require('lib/story').ports().expansions) do found = found or labelled(expansion.short) end
+            found = found or assert(labelled('All'))
+            click(found.set_location[1] + 2, found.set_location[2] + 5)
+        end
         frames(5)
         assert(image('87-1.bmp'), style[1])
         for _, size in ipairs({{'340', '420'}, {'720', '1080'}, {'440', '720'}}) do command('size', size[1], size[2]) end

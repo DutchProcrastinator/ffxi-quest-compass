@@ -2,7 +2,7 @@
 -- Read-only towards the game: it sends nothing, and writes only in its own data folder.
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.13'
+_addon.version = '0.14'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -15,6 +15,7 @@ local pages = require('lib/pages')
 local budget = require('lib/budget')
 local travel = require('lib/travel')
 local route = require('lib/route')
+local tour = require('lib/tour')
 local character = require('lib/character')
 
 local TITLE, CONTROL = 30, 22            -- height of the title bar, width of its buttons
@@ -44,6 +45,8 @@ local stale = true               -- the quest to show has to be worked out again
 local signature                  -- what the quest page showed of your progress
 local job, job_for               -- the route being planned (a coroutine), and for what
 local next_plan = 0
+local touring                    -- the teleports route being planned (a coroutine)
+local next_tour = 0
 local failed                     -- the last error of planning, said once
 -- The way on the map is a cream line with red stripes, as in quest-compass. Windower draws no slanted lines,
 -- so it is made of small squares: at most so many for the line and for its stripes.
@@ -117,8 +120,14 @@ local function step_in_view()
     return story.details(quest).steps[number + 1], number
 end
 
+-- Where a route leads instead of the step's: the one you asked for, else the next stop of the teleports route.
+function app.destination()
+    if app.view.destination then return app.view.destination end
+    if memory and memory.tour and memory.tour.on and not app.view.peek then return tour.stop().to end
+end
+
 local function plan_key()
-    local to = app.view.destination
+    local to = app.destination()
     return table.concat({app.quest.id, select(2, step_in_view()), app.zone, to and to.zone or '', to and to.spot or ''}, ' ')
 end
 
@@ -128,7 +137,7 @@ function app.current_plan()
 end
 
 function app.redraw() draw() end
-function app.changed() stale, next_plan = true, 0 keep() draw() end
+function app.changed() stale, next_plan, next_tour = true, 0, 0 keep() draw() end
 -- A route of your own, instead of the step's: {zone, spot}, or nil to follow the quest again.
 function app.go_to(destination)
     app.view.destination, app.view.option, app.view.routes, app.view.peek, app.view.floor = destination, nil, nil, nil, nil
@@ -141,6 +150,10 @@ function app.choose_way(id)
 end
 function app.go(page)
     app.view.page = page
+    if page == 'tour' then
+        next_tour = 0
+        if not (memory.tour and memory.tour.on) then tour.again() end     -- from where you are now
+    end
     if page == 'choose' then app.view.scroll.choose = nil      -- the list opens at the quest shown
     elseif page ~= 'quest' then app.view.scroll[page] = 0 end
     draw()
@@ -148,6 +161,7 @@ end
 function app.open(id)
     memory.quest, memory.running, app.view.peek, app.view.scroll.quest, stale = id, nil, nil, 0, true
     app.view.destination, app.view.option, next_plan = nil, nil, 0
+    tour.stop_route(memory)
     keep()
     app.go('quest')
 end
@@ -254,7 +268,8 @@ local function pages_shown()
     for _, expansion in ipairs(story.ports().expansions) do
         if expansion.id == app.quest.exp then short = expansion.short end
     end
-    local quest = {page = page == 'expansions' and 'quest' or 'expansions', label = short,
+    -- From any other page it goes back to the quest; on the quest it opens the expansions.
+    local quest = {page = page == 'quest' and 'expansions' or 'quest', label = short,
                    on = page == 'expansions' or page == 'quest' or page == 'choose'}
     local out = {}
     for _, name in ipairs(ICONS) do
@@ -330,7 +345,7 @@ local function draw_map(x, y, room, size)
     local step = step_in_view()
     local spot
     if plan then spot = plan.target
-    elseif not view.destination and step and step.zone == zone then spot = route.spot(zone, step.spot) end
+    elseif not app.destination() and step and step.zone == zone then spot = route.spot(zone, step.spot) end
     local floor = view.floor or plan and plan.floor or spot and spot.map or 1
     if not maps[floor] then floor = 1 end
     local entry = maps[floor]
@@ -487,8 +502,7 @@ local function draw_content()
             skin.box(0, y, width, bottom + 6 - y)
             y = y + 8
         end
-        local wide = ui.button(x, y, 'Back', function() app.go('quest') end)
-        ui.text(x + wide + 10, y + 1, ui.fit(title, room - wide - 10, 12, true), 'ink', 12, true)
+        ui.text(x + 4, y + 1, ui.fit(title, room - 4, 12, true), 'ink', 12, true)
         y = y + 32
     end
     if skin.name == 'cartographer' then draw_foot() elseif skin.name == 'mythril' then draw_side() end
@@ -574,29 +588,60 @@ end
 
 local function start_plan()
     local view, progress = app.view, app.progress
-    local marks = {warp = memory.warp}
-    for id, have in pairs(memory.marks) do marks[id] = have end
+    local marks = tour.marks(memory)
     if view.destination and not route.to_claim(view.destination, progress, marks) then view.destination, view.option = nil, nil end
     local me = windower.ffxi.get_mob_by_target('me')
     local env = {zone = app.zone, x = me and me.x, north = me and me.y, height = me and me.z, progress = progress, marks = marks,
-                 step = (step_in_view()), destination = view.destination, option = view.option, superwarp = superwarp_here()}
+                 step = (step_in_view()), destination = app.destination(), option = view.option, superwarp = superwarp_here()}
     job_for = plan_key()
     job = coroutine.create(function() return route.plan(env) end)
+end
+
+local function resume(work, slice)
+    budget.job, budget.since, budget.slice = work, os.clock(), slice
+    return coroutine.resume(work)
+end
+
+local function failure(what, result)
+    if failed ~= result then failed = result say('could not work out ' .. what .. ': ' .. tostring(result)) end
+end
+
+-- The order of the teleports route, planned while its page is open or the route is on. It takes seconds, in the
+-- frames the route to the step leaves free.
+local function plan_tour(now)
+    if not touring then
+        if now < next_tour or minimized or drag or not app.progress then return end
+        next_tour = now + 1
+        if not (memory.tour and memory.tour.on or app.view.page == 'tour') then return end
+        local me = windower.ffxi.get_mob_by_target('me')
+        touring = tour.job(memory, app.progress, app.zone ~= 0 and {app.zone, me and me.x, me and me.y} or nil)
+        if not touring then return end
+    end
+    local ok, result = resume(touring, 0.008)
+    if coroutine.status(touring) ~= 'dead' then return end
+    touring = nil
+    if not ok then
+        next_tour = now + 10
+        failure('the teleports route', result)
+    else
+        next_plan, dirty = 0, true
+    end
 end
 
 -- A slice of the work each frame: planning a route takes too long for one.
 local function plan_route(now)
     if not job then
-        if now < next_plan or minimized or drag or app.view.page ~= 'quest' or not (app.quest and app.progress) then return end
+        if now < next_plan or minimized or drag or app.view.page ~= 'quest' or not (app.quest and app.progress) then
+            return plan_tour(now)
+        end
         start_plan()
     end
-    budget.job, budget.since = job, os.clock()
-    local ok, result = coroutine.resume(job)
+    local ok, result = resume(job, 0.004)
     if coroutine.status(job) ~= 'dead' then return end
     job = nil
     if not ok then
         next_plan = now + 10
-        if failed ~= result then failed = result say('could not work out the route: ' .. tostring(result)) end
+        failure('the route', result)
         return
     end
     result.key = job_for
@@ -792,7 +837,8 @@ windower.register_event('logout', function()
     hide()
     memory, memory_of, app.memory, left, top = nil, nil, nil, nil, nil
     logs, app.progress, app.quest, stale = {}, nil, nil, true
-    job, app.plan = nil, nil
+    job, touring, app.plan = nil, nil, nil
+    tour.forget()
     character.forget()
     app.view = {page = 'quest', scroll = {}, open = {}}
 end)

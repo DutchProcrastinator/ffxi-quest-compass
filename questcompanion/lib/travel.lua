@@ -127,6 +127,12 @@ function travel.sign(index) return signs[index] end
 function travel.point(id) travel.load() return points[id] end
 function travel.arrives(id) travel.load() return arrive[id] ~= nil end
 
+-- What lib/collect.lua walks over.
+function travel.graph()
+    travel.load()
+    return {nodes = nodes, by_zone = by_zone, edges = edges, desks = desks, desk_of = desk_of, arrive = arrive, by_kind = by_kind}
+end
+
 -- Walking -----------------------------------------------------------------------------------------------------------
 
 function travel.roads(zone)
@@ -367,6 +373,9 @@ end
 
 -- Whether a zone line can be taken: the doors that the story opens only once it has.
 local function passable(line) return not line or not line.quest or open[line.name] end
+
+travel.passable = passable
+function travel.open_doors(progress) open = travel.opened(progress) end
 
 -- What home points and survival guides are divided by.
 local function cheapness(progress) return (progress.key_items or {})[data.rhapsody] and 5 or 1 end

@@ -28,7 +28,8 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 | Guides | yes, opened in your browser |
 | Settings | style, step text |
 | Routes, fastest way, teleporters to claim, ring cooldowns, Superwarp commands | yes, see Routes |
-| Missing teleports route, upgrades | a page that says so |
+| Fastest missing teleports route | yes, see Teleports route |
+| Upgrades | a page that says so |
 | Links inside texts, spawn maps, dangerous monsters, notifications | not yet |
 
 ## Install
@@ -53,6 +54,8 @@ To load it every time, add `lua load questcompanion` to Windower's `scripts/init
 
 With the mouse: click the sidebar, tabs or icons, rows and buttons, scroll lists with the wheel, drag the title bar to move the window and the lower right corner to resize it (an empty frame while you drag; the contents are drawn when you let go). The buttons in the title bar minimize (`_`), maximize or restore (`O`) and close (`X`).
 
+From any other page, the sidebar's (or tab's) button with the expansion's name takes you back to the quest.
+
 Ticks, marks, settings and the window's place are kept per character in the add-on's `data` folder.
 
 ## Progress
@@ -63,7 +66,10 @@ Choose shows another quest or mission of the expansion (`x` done, `>` under way)
 ## Routes
 When the step is in another zone, the quickest way is listed below the map: zone lines, home points, survival guides, waypoints, spells, maws, ships and the other teleporters you have. The first walk is drawn on the map as Quest Compass's line with stripes, with longer stripes where it is only a straight guess. "More routes" shows the alternatives, and "Route" at a teleporter you can claim here leads you to it. If you have the Superwarp add-on, its command is shown with each teleport; you type it yourself.
 
-The add-on reads your teleporters when the game sends them, on changing zones, and keeps them. Some lists only come when you open that teleporter's menu, and Warp needs you to say where your home point is, under My teleporters. Times are estimates, and positions come from a server emulator, so details can differ from the game.
+The add-on reads your teleporters when the game sends them, on changing zones, and keeps them. Some lists only come when you open that teleporter's menu, and the add-on needs to know where your Warp Ring, spell or scroll takes you: under My teleporters, press Change, or Warp at a home point. Times are estimates, and positions come from a server emulator, so details can differ from the game.
+
+## Teleports route
+The Route page puts the teleporters you do not have yet in the quickest order to claim them. Pick which kinds count, then Start: the window leads you to the next one, and moves on when you have it. You can skip stops and put them back. Planning takes some seconds when much is missing.
 
 ## Limits
 - Waiting for a new game or real day is mentioned, not timed.

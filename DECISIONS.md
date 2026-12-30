@@ -21,3 +21,5 @@
 - [2026-12-30] Three styles, Mythril (default), Crystal and Cartographer, picked under Settings and kept per character — asked by the owner.
 - [2026-12-30] Rounded corners and gradients are small images, coloured when built (`tools/build_icons.py`) — Windower only draws plain rectangles and textures.
 - [2026-12-30] Crystal's tabs sit at the bottom of the window, as Cartographer's icons do — asked by the owner.
+- [2026-12-30] No Back button, asked by the owner: the expansion's button leads to the quest from any other page, as in `quest-compass`.
+- [2026-12-30] The teleports route is planned one job at a time with the route to the step, which goes first — both run on the game's thread.

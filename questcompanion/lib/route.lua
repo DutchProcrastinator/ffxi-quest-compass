@@ -66,11 +66,15 @@ local function claim_name(p)
     return where ~= '' and name .. ', ' .. where or name
 end
 
+route.claim_name = claim_name
+
 local function claim_spot(zone, name)
     local p = travel.point(name)
     if not p or p.zone ~= zone or not travel.load().claim[p.kind] then return nil end
     return place(zone, p.at, p.z, claim_name(p))
 end
+
+route.claim_spot = claim_spot
 
 -- A spot by name: one the steps point at, or a teleporter to claim.
 function route.spot(zone, name)
@@ -113,6 +117,14 @@ local function entered(entrance, progress)
     return story.completed(quest, progress) or not entrance.after and story.active(quest, progress) == true
 end
 
+travel.opened = function(progress)
+    local open = {}
+    for _, e in ipairs(travel.load().entrances) do
+        if entered(e, progress) then open[e.name] = true end
+    end
+    return open
+end
+
 -- What the story still has to open before there is a way into this zone, nil when nothing.
 local function locked(zone, progress)
     for _, e in ipairs(travel.load().entrances) do
@@ -122,6 +134,8 @@ local function locked(zone, progress)
         end
     end
 end
+
+route.locked = locked
 
 local function hint(here, there, came)
     for _, h in ipairs(travel.load().hints) do
@@ -247,13 +261,6 @@ end
 -- the step's or the way's first), walk (the way there on foot, points in the world), guess (a straight line).
 function route.plan(env)
     travel.load()
-    travel.opened = function(progress)
-        local open = {}
-        for _, e in ipairs(travel.load().entrances) do
-            if entered(e, progress) then open[e.name] = true end
-        end
-        return open
-    end
     local zone, destination = env.zone, env.destination
     local out = {claims = zone ~= 0 and route.claims(zone, env.progress, env.marks) or {}}
     out.floor = env.x and floors.at(zone, env.x, env.north, env.height or 0) or nil
