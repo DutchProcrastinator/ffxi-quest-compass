@@ -2,9 +2,8 @@
   "name": "Dominion Op 04 (Uleguerand)",
   "label": "Abyssea quest",
   "order": 5144,
-  "about": "Abyssea quest.",
+  "about": "Defeat five Snowflakes in Abyssea - Uleguerand for the Dominion.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 104
@@ -17,16 +16,41 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Uleguerand",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Dominion Sergeant",
+      "note": "Abyssea - Uleguerand, J-5. Accept Dominion Op 04.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Dominion Sergeant at J-5",
+      "text": "Talk to the Dominion Sergeant near Veridical Conflux #06 at J-5 in Abyssea - Uleguerand. Select Dominion Op 04 to start the quest. You can only have one Dominion Op active at a time.",
+      "zone": 253,
+      "spot": "dominion-sergeant-maat"
+    },
+    {
+      "title": "Defeat 5 Snowflakes",
+      "note": "Abyssea - Uleguerand, F-5 / G-5. Level 85-100 snolls.",
+      "done": [],
+      "head": "Defeat 5 Snowflakes",
+      "text": "Find and defeat 5 Snowflakes in Abyssea - Uleguerand around F-5 and G-5. They are level 85-100 snolls that detect by sight and magic and are weak to fire. Watch out for Hypothermal Combustion, Cold Wave, and Freeze Rush.",
+      "zone": 253
+    },
+    {
+      "title": "Report to Dominion Sergeant",
+      "note": "Abyssea - Uleguerand, any Dominion Sergeant. Rewards XP, Cruor, and Dominion Notes.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Uleguerand",
-      "text": "",
-      "zone": 253
+      "head": "Report to any Dominion Sergeant",
+      "text": "Return to any Dominion Sergeant in Abyssea - Uleguerand (J-5, G-7, or K-9) to complete the quest. You receive Experience Points, Cruor, Dominion Notes, and a chance at a random Empyrean Armor +1 Body or Hands seal. This quest is repeatable.",
+      "places": [
+        [253, "dominion-sergeant-maat"],
+        [253, "dominion-sergeant-zazarg"],
+        [253, "dominion-sergeant-romaa"]
+      ]
     }
   ]
 }

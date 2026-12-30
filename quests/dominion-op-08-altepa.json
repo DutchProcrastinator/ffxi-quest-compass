@@ -2,9 +2,8 @@
   "name": "Dominion Op 08 (Altepa)",
   "label": "Abyssea quest",
   "order": 5122,
-  "about": "Abyssea quest.",
+  "about": "Defeat five Ergdrakes in Abyssea - Altepa for the Resistance.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 94
@@ -17,16 +16,41 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Altepa",
-      "note": "BG Wiki says what to do.",
+      "title": "Accept the op from Dominion Sergeant",
+      "note": "Abyssea - Altepa, G-11, near Veridical Conflux #5.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 218,
+      "spot": "dsgt-excenmille",
+      "head": "Talk to the Dominion Sergeant at G-11",
+      "text": "Go to Excenmille's Camp at G-11, near Veridical Conflux #5, and speak to the Dominion Sergeant. Accept Dominion Op #08 to start the quest. This op is repeatable."
+    },
+    {
+      "title": "Defeat 5 Ergdrakes",
+      "note": "Abyssea - Altepa, around G-9 and H-10.",
+      "done": [],
+      "zone": 218,
+      "head": "Defeat 5 Ergdrakes",
+      "text": "Hunt five Ergdrakes in Abyssea - Altepa. The quest walkthrough places them around G-9, while their monster page places them around H-10. They are wyverns that detect by sight, around level 86 to 87 (the wiki lists 85 to 100)."
+    },
+    {
+      "title": "Report to any Dominion Sergeant",
+      "note": "Abyssea - Altepa, G-11, G-8 or C-11.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Altepa",
-      "text": "",
-      "zone": 218
+      "places": [
+        [218, "dsgt-excenmille"],
+        [218, "dsgt-volker"],
+        [218, "dsgt-nanaa"]
+      ],
+      "head": "Report to any Dominion Sergeant",
+      "text": "Once you have defeated five Ergdrakes, report back to any Dominion Sergeant in Abyssea - Altepa (at G-11, G-8, or C-11) to finish. You receive Experience Points, Cruor, Dominion Notes, and a chance at a random Empyrean Armor +1 Body or Hands seal."
     }
   ]
 }

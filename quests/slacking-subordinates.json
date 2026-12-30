@@ -2,9 +2,8 @@
   "name": "Slacking Subordinates",
   "label": "Abyssea quest",
   "order": 5133,
-  "about": "Abyssea quest.",
+  "about": "Track down Chumimi's three assistants in Abyssea - Altepa and report their findings.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 81
@@ -19,16 +18,60 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Altepa",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Chumimi",
+      "note": "Abyssea - Altepa, G-7. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Chumimi in Abyssea - Altepa",
+      "text": "Zone after finishing The Titus Touch, and have at least fame level 1 in Abyssea - Altepa. Chumimi stands by the Revelation Rock oasis at G-7, on the east side of Veridical Conflux 7. Talk to them to begin.",
+      "zone": 218,
+      "spot": "chumimi"
+    },
+    {
+      "title": "Talk to Biggorf",
+      "note": "Abyssea - Altepa, G-7. Gives two clues about the fiend.",
+      "done": [],
+      "any_order": true,
+      "head": "Talk to Biggorf",
+      "text": "Speak with Biggorf at G-7, behind Chumimi on the left. Note the symptom and the fiend description he gives you.",
+      "zone": 218,
+      "spot": "biggorf"
+    },
+    {
+      "title": "Talk to Chemioue",
+      "note": "Abyssea - Altepa, G-7. Gives two clues about the fiend.",
+      "done": [],
+      "any_order": true,
+      "head": "Talk to Chemioue",
+      "text": "Speak with Chemioue at G-7, just south of Chumimi after taking the first left. Note the symptom and the fiend description she gives you.",
+      "zone": 218,
+      "spot": "chemioue"
+    },
+    {
+      "title": "Talk to Tapoh Lihzeh",
+      "note": "Abyssea - Altepa, G-6/G-7. Gives two clues about the fiend.",
+      "done": [],
+      "any_order": true,
+      "head": "Talk to Tapoh Lihzeh",
+      "text": "Find Tapoh Lihzeh up on the rock, where G-6 meets G-7, and talk to them. Note the symptom and the fiend description she gives you.",
+      "zone": 218,
+      "spot": "tapoh-lihzeh"
+    },
+    {
+      "title": "Report to Chumimi",
+      "note": "Abyssea - Altepa, G-7. Finishes the quest.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Altepa",
-      "text": "",
-      "zone": 218
+      "head": "Report the matching details to Chumimi",
+      "text": "Return to Chumimi at G-7 and report the symptom and the shape, color, or habitat that two of the three assistants agreed on. Answering both correctly gives 500 Cruor the first time (250 on repeats) and a chance at a Body seal; answering wrong gives 200 Cruor and no seal.",
+      "zone": 218,
+      "spot": "chumimi"
     }
   ]
 }

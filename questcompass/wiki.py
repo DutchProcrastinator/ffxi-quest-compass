@@ -208,7 +208,13 @@ Pixie, Yagudo High Priest, Adrasteia, Scholar's Testimony, Hauberliond, Darkfire
 Gelid sulfur, Beastbane bullets, Count Furfur, Count Murmur, Tartalo, Stellar Earring, Ronfaure maple syrup, Long-life biscuits,
 Flask of Kingdom water, Biscuit a la Rholont, Peiste Skin, Recall-Jugner, Small starfruit, Starfall Hillock, Inky black Yagudo
 feather, War Lynx, Star Globe, Blackened Siredon, Forest Carp, Greedie, Pipira, Red Rose, Babubu, Cobraclaw Buchzvotch, Military
-scrip, Wyatt""".replace("\n", " ").split(", ")
+scrip, Wyatt, Oruga (A), Frostbloom, Stearc Subligar, Mechanical Menace, Spectator, Abyssea - Uleguerand, Sub-zero Gear,
+Snowflake, Verglas Golem, Camelopardalis, Olyphant, Svelldrake, Ergdrake, Adasaurus, Dune Cockatrice, Ectozoon, Gastornis,
+Hoarmite, Nannakola, Ermit Imp, Akrab, Benumbed Vodoriga, Fear Dearg, Dominion Notes, Bluffalo, Barrens Treant, Ken, Blank
+Gauger Plate, Alisa, Moon pendant, Emerald abyssite of expertise, Alisa (A), Malene (A), Sabulous Clay, Bugul Noz, Puppet's
+Blood, Waugyl, Chumimi, Chemioue, Tapoh Lihzeh, Badlands Salt, Badlands Crab, Composite Fishing Rod, Halcyon Rod, Sand Pugil,
+Titus, Military ink package, Somn-Paemn, Windurstian Tea Leaves, Oiheaurese (A), Yachemidot (A), Wyvern egg, Wyvern egg shell,
+Emerald abyssite of lenity""".replace("\n", " ").split(", ")
 
 
 # Where the page has another name.
@@ -225,7 +231,8 @@ PAGES = {"Cait Sith": "Cait Sith (Character)", "Wandering Saplings": "Wandering 
          "Hungry Wolf": "Hungry Wolf (A)", "Giant Sheep Meat": "G. Sheep Meat", "Sieglinde": "Sieglinde (A)", "Exoroche": "Exoroche (A)",
          "Ponono": "Ponono (A)", "Red Ghost": "Red Ghost (A)", "Amoeban Pseudopod": "Amb. Pseudopod",
          "Broken Willow Fishing Rod": "Bkn. Willow Rod", "Willow Fishing Rod": "Willow Fish. Rod",
-         "Chapi Galepilai": "Chapi Galepilai (A)", "Morlepiche": "Morlepiche (A)"}
+         "Chapi Galepilai": "Chapi Galepilai (A)", "Morlepiche": "Morlepiche (A)", "Ken": "Ken (A)",
+         "Blank Gauger Plate": "B. Gauger Plate", "Alisa": "Alisa (A)", "Titus": "Titus (A)", "Chumimi": "Chumimi (A)"}
 
 
 def url(name):

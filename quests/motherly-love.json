@@ -2,31 +2,37 @@
   "name": "Motherly Love",
   "label": "Abyssea quest",
   "order": 5137,
-  "about": "Abyssea quest.",
+  "about": "Search for Alisa's missing family in Abyssea - Altepa.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 224,
-    "bit": 82
-  },
-  "completed": {
-    "log": 232,
-    "bit": 82
-  },
+  "current": {"log": 224, "bit": 82},
+  "completed": {"log": 232, "bit": 82},
   "requires": [],
+  "bring": [{"item": 3243, "name": "Sabulous Clay", "until": 3}],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Abyssea - Altepa",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Abyssea - Altepa",
-      "text": "",
-      "zone": 218
-    }
+    {"title": "Talk to Alisa", "note": "Abyssea - Altepa, C-11, near Veridical Conflux #08",
+     "done": [{"active": true}],
+     "zone": 218, "spot": "alisa",
+     "head": "Speak to Alisa to start the quest", "text": "You need Abyssea - Altepa fame level 4 before this quest is available. Go to the outpost near Veridical Conflux #08 at C-11 and talk to Alisa (A) to begin."},
+    {"title": "Talk to Malene", "note": "Abyssea - Altepa, D-11, near Alisa",
+     "done": [],
+     "zone": 218, "spot": "malene",
+     "head": "Speak to Malene nearby", "text": "Talk to Malene (A) at C-11, right next to Alisa. She tells you about the notorious monster Bugul Noz."},
+    {"title": "Get a Sabulous Clay", "note": "Auction House, or from Fear Dearg near Veridical Conflux #06, E-9",
+     "done": [{"item": 3243}],
+     "zone": 218, "spot": "conflux-6",
+     "head": "Obtain a Sabulous Clay", "text": "You need a Sabulous Clay, which is rare. You can buy one from the Auction House under Misc 2, or farm it from Fear Dearg around Veridical Conflux #06 at E-9. Fear Dearg are level 85 to 100 mandragora that detect by sound."},
+    {"title": "Spawn and defeat Bugul Noz", "note": "Abyssea - Altepa, ??? at E-10. You get the Moon pendant.",
+     "done": [{"key_item": 1761}],
+     "zone": 218, "spot": "bugul-noz",
+     "head": "Trade Sabulous Clay to the ??? and defeat Bugul Noz", "text": "Trade the Sabulous Clay to the ??? in the northeast corner of E-10 to spawn Bugul Noz. Above 50% HP it uses Petal Pirouette, which gives it a 100 HP/tick Poison aura; below 50% HP it also uses Petalback Spin, which can inflict Paralyze and Plague. Defeat it with the quest active to receive the Moon pendant key item."},
+    {"title": "Return to Alisa", "note": "Abyssea - Altepa, C-11",
+     "done": [],
+     "zone": 218, "spot": "alisa",
+     "head": "Speak to Alisa again", "text": "Head back to the outpost near Veridical Conflux #08 at C-11 and talk to Alisa (A) with the Moon pendant."},
+    {"title": "Talk to Malene", "note": "Abyssea - Altepa, D-11. Reward: 700 Cruor.",
+     "done": [{"completed": true}],
+     "zone": 218, "spot": "malene",
+     "head": "Speak to Malene to finish", "text": "Talk to Malene (A) nearby at C-11 to complete the quest and receive 700 Cruor."}
   ]
 }

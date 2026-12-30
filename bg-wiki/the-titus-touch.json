@@ -1,8 +1,11 @@
 {
  "page": "The Titus Touch",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Titus (A) at (G-11), at Conflux #5, to begin the quest.\n• He will request a clump of Windurstian Tea Leaves.\n • Titus (A) synthesizes the Bottle of military ink, but this item is only used during the cutscene and is not given to you.\n• After trading him the leaves, he provides you with a Military ink package.\n• Deliver the package to Chumimi (A) at the Oasis near Revelation Rock, (G-7).\n • The closest conflux is #7.\n• After delivering the package, you will complete the quest."
+  "• Speak to Titus (A) at (G-11), at Conflux #5, to begin the quest.",
+  "• He will request a clump of Windurstian Tea Leaves.",
+  " • Titus (A) synthesizes the Bottle of military ink, but this item is only used during the cutscene and is not given to you.\n• After trading him the leaves, he provides you with a Military ink package.",
+  "• Deliver the package to Chumimi (A) at the Oasis near Revelation Rock, (G-7).\n • The closest conflux is #7.\n• After delivering the package, you will complete the quest."
  ]
 }

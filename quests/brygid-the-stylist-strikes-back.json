@@ -2,9 +2,8 @@
   "name": "Brygid the Stylist Strikes Back",
   "label": "Abyssea quest",
   "order": 5135,
-  "about": "Abyssea quest.",
+  "about": "Show Brygid the body and leg armor she requests in Abyssea - Altepa.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 86
@@ -17,16 +16,30 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Altepa",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Brygid",
+      "note": "Abyssea - Altepa, D-11. Wear original Empyrean Armor to start the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Brygid",
+      "text": "Requires Abyssea - Altepa fame level 2. Talk to Brygid at C-11 near Veridical Conflux #08 while wearing at least one piece of original Empyrean Armor (not upgraded item level 119 gear). Both normal and +1 versions work. Unequip your body and leg armor first if you do not own all the pieces she may ask for, because she will not pick gear you are already wearing.",
+      "zone": 218,
+      "spot": "brygid"
+    },
+    {
+      "title": "Show Brygid the requested gear",
+      "note": "Abyssea - Altepa, D-11. Gives Stearc Subligar and a chance at a body seal.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Altepa",
-      "text": "",
-      "zone": 218
+      "head": "Show Brygid the requested gear",
+      "text": "Equip both the body and leg pieces Brygid asks for (normal or +1 versions work) and talk to her again at C-11. Keep a free inventory slot for the Stearc Subligar with random augments and a possible Empyrean Armor +1 body seal. If you cannot get a piece, talk to her again to quit, then change zones and talk to her again for a new pair. You must change zones to repeat this quest.",
+      "zone": 218,
+      "spot": "brygid"
     }
   ]
 }

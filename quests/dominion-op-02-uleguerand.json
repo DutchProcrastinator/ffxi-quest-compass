@@ -2,31 +2,38 @@
   "name": "Dominion Op 02 (Uleguerand)",
   "label": "Abyssea quest",
   "order": 5142,
-  "about": "Abyssea quest.",
+  "about": "Defeat a quota of Spectators in Abyssea - Uleguerand for the Resistance.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 224,
-    "bit": 102
-  },
-  "completed": {
-    "log": 232,
-    "bit": 102
-  },
+  "current": {"log": 224, "bit": 102},
+  "completed": {"log": 232, "bit": 102},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Uleguerand",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Abyssea - Uleguerand",
-      "text": "",
-      "zone": 253
+      "title": "Accept the op from the Dominion Sergeant",
+      "note": "Abyssea - Uleguerand, G-7, near Conflux #7",
+      "done": [{"active": true}],
+      "zone": 253,
+      "spot": "dominion-sergeant-zazarg",
+      "head": "Talk to the Dominion Sergeant near Conflux #7",
+      "text": "Speak to the Dominion Sergeant near Veridical Conflux #7 at G-7 and choose Dominion Op #02. You can repeat this quest after finishing it."
+    },
+    {
+      "title": "Defeat 5 Spectators",
+      "note": "Abyssea - Uleguerand, around G-7 and G-8",
+      "done": [],
+      "zone": 253,
+      "head": "Defeat 5 Spectators",
+      "text": "Spectators roam around G-7 and G-8, near Conflux #7. They are level 85 to 100 Arcana that detect sound and magic, and are weak to fire. Defeat five of them."
+    },
+    {
+      "title": "Report to any Dominion Sergeant",
+      "note": "Abyssea - Uleguerand, G-7, near Conflux #7",
+      "done": [{"completed": true}],
+      "zone": 253,
+      "spot": "dominion-sergeant-zazarg",
+      "head": "Report back to a Dominion Sergeant",
+      "text": "Return to the Dominion Sergeant near Conflux #7 at G-7, or any other Dominion Sergeant in Abyssea - Uleguerand, to complete the op. You receive Experience Points, Cruor, and Dominion Notes, with a chance at a random Empyrean Armor +1 Body or Hands seal."
     }
   ]
 }

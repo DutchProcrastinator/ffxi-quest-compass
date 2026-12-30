@@ -2,9 +2,8 @@
   "name": "Dominion Op 12 (Uleguerand)",
   "label": "Abyssea quest",
   "order": 5152,
-  "about": "Abyssea quest.",
+  "about": "Defeat Benumbed Vodorigas in Abyssea - Uleguerand for the Resistance.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 112
@@ -17,16 +16,38 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Uleguerand",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to the Dominion Sergeant",
+      "note": "Abyssea - Uleguerand, G-7, near Veridical Conflux #7.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 253,
+      "spot": "dominion-sergeant-zazarg",
+      "head": "Accept the quest from the Dominion Sergeant",
+      "text": "Talk to the Dominion Sergeant near Veridical Conflux #7 at G-7 in Abyssea - Uleguerand. You need Abyssea - Uleguerand fame level 1 to start this repeatable op. Choose Dominion Op 12 to accept it."
+    },
+    {
+      "title": "Defeat 5 Benumbed Vodorigas",
+      "note": "Abyssea - Uleguerand, around D-8 and D-9.",
+      "done": [],
+      "zone": 253,
+      "head": "Defeat 5 Benumbed Vodorigas",
+      "text": "Head to D-8 and D-9 in Abyssea - Uleguerand and defeat 5 Benumbed Vodorigas. They are gargouilles that detect by sight and sound."
+    },
+    {
+      "title": "Report to a Dominion Sergeant",
+      "note": "Abyssea - Uleguerand, G-7, or any Dominion Sergeant.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Uleguerand",
-      "text": "",
-      "zone": 253
+      "zone": 253,
+      "spot": "dominion-sergeant-zazarg",
+      "head": "Report back to any Dominion Sergeant",
+      "text": "Return to any Dominion Sergeant in Abyssea - Uleguerand, such as the one near Veridical Conflux #7 at G-7, to finish the op. You receive experience points, Cruor, and Dominion Notes, with a chance at a random Empyrean Armor +1 body or hands seal."
     }
   ]
 }

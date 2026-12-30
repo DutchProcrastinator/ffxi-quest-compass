@@ -1,8 +1,13 @@
 {
  "page": "Motherly Love",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Alisa (A) (C-11), at the outpost near Conflux #8, to begin the quest.\n• Speak to Malene (A) nearby to learn about the monster Bugul Noz.\n• Travel to Conflux #6, and obtain a Sabulous Clay from the Fear Dearg.\n• Spawn Bugul Noz at the ??? in (E-10).\n• Defeat him and you will obtain the Moon pendant.\n• Return and speak to Alisa (A).\n• Speak to Malene (A) to complete the quest."
+  "• Speak to Alisa (A) (C-11), at the outpost near Conflux #8, to begin the quest.",
+  "• Speak to Malene (A) nearby to learn about the monster Bugul Noz.",
+  "• Travel to Conflux #6, and obtain a Sabulous Clay from the Fear Dearg.",
+  "• Spawn Bugul Noz at the ??? in (E-10).\n• Defeat him and you will obtain the Moon pendant.",
+  "• Return and speak to Alisa (A).",
+  "• Speak to Malene (A) to complete the quest."
  ]
 }

@@ -2,31 +2,24 @@
   "name": "Dominion Op 09 (Altepa)",
   "label": "Abyssea quest",
   "order": 5123,
-  "about": "Abyssea quest.",
+  "about": "Defeat five Dune Cockatrice in Abyssea - Altepa.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 224,
-    "bit": 95
-  },
-  "completed": {
-    "log": 232,
-    "bit": 95
-  },
+  "current": {"log": 224, "bit": 95},
+  "completed": {"log": 232, "bit": 95},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Abyssea - Altepa",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Abyssea - Altepa",
-      "text": "",
-      "zone": 218
-    }
+    {"title": "Accept the op from the Dominion Sergeant", "note": "Abyssea - Altepa, G-11, near Conflux #5",
+     "done": [{"active": true}],
+     "zone": 218, "spot": "dsgt-excenmille",
+     "head": "Talk to the Dominion Sergeant near Conflux #5", "text": "Talk to the Dominion Sergeant at G-11, near Veridical Conflux #5, and accept Dominion Op #09. This op asks you to defeat five Dune Cockatrice."},
+    {"title": "Defeat 5 Dune Cockatrice", "note": "Abyssea - Altepa, around H-8",
+     "done": [],
+     "zone": 218,
+     "head": "Defeat five Dune Cockatrice", "text": "Dune Cockatrice roam around H-8 in Abyssea - Altepa. They are level 85 to 100 birds and detect by sight. Progress is kept if you leave the zone or change jobs."},
+    {"title": "Report to a Dominion Sergeant", "note": "Abyssea - Altepa, G-11, G-8 or C-11",
+     "done": [{"completed": true}],
+     "places": [[218, "dsgt-excenmille"], [218, "dsgt-volker"], [218, "dsgt-nanaa"]],
+     "head": "Report to any Dominion Sergeant", "text": "After defeating five Dune Cockatrice, talk to any Dominion Sergeant in Abyssea - Altepa to finish the op. They stand at G-11 near Conflux #5, at G-8 east of Conflux #7, and at C-11 near Conflux #8. You receive Experience Points, Cruor, Dominion Notes, and a chance at a random Empyrean Armor +1 Body or Hands seal."}
   ]
 }

@@ -2,31 +2,30 @@
   "name": "Refuel and Replenish (Altepa)",
   "label": "Abyssea quest",
   "order": 5131,
-  "about": "Abyssea quest.",
+  "about": "Refuel a Martello in Abyssea - Altepa and return the empty vat.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 224,
-    "bit": 148
-  },
-  "completed": {
-    "log": 232,
-    "bit": 148
-  },
+  "current": {"log": 224, "bit": 148},
+  "completed": {"log": 232, "bit": 148},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Abyssea - Altepa",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Abyssea - Altepa",
-      "text": "",
-      "zone": 218
-    }
+    {"title": "Talk to the Machine Outfitter", "note": "Abyssea - Altepa, K-5. You get the Vat of martello fuel.",
+     "done": [{"active": true}, {"key_item": 1559}],
+     "zone": 218, "spot": "machine-outfitter",
+     "head": "Talk to the Machine Outfitter",
+     "text": "The Machine Outfitter is near the entrance at K-5. Choose \"Assist with replenishment\" to start the quest and get the Vat of martello fuel. You can only finish one Refuel and Replenish or A Mightier Martello quest per Vana'diel day across all Abyssea areas. Stay in the zone until you are done: leaving it takes the key item, and you must begin again."},
+    {"title": "Replenish a Martello", "note": "Abyssea - Altepa. You get the Empty fuel vat.",
+     "done": [{"key_item": 1561}],
+     "places": [
+       [218, "al-01-martello"], [218, "al-02-martello"], [218, "al-03-martello"], [218, "al-04-martello"],
+       [218, "al-05-martello"], [218, "al-06-martello"], [218, "al-07-martello"], [218, "al-08-martello"]
+     ],
+     "head": "Replenish any Martello",
+     "text": "Examine any Martello in the zone, usually near a Veridical Conflux. Choose \"Prepare to replenish martello\" and confirm; this works even if the Martello is at 100% energy. Follow the direction shown in the menu rather than the chat log for the best result. The full Vat of martello fuel turns into an Empty fuel vat."},
+    {"title": "Return to the Machine Outfitter", "note": "Abyssea - Altepa, K-5. Reward: Cruor.",
+     "done": [{"completed": true}],
+     "zone": 218, "spot": "machine-outfitter",
+     "head": "Report to the Machine Outfitter",
+     "text": "Talk to the Machine Outfitter at K-5 with the Empty fuel vat to finish the quest. You receive Cruor, with the amount depending on which Martello you refueled."}
   ]
 }

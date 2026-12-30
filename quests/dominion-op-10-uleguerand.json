@@ -2,9 +2,8 @@
   "name": "Dominion Op 10 (Uleguerand)",
   "label": "Abyssea quest",
   "order": 5150,
-  "about": "Abyssea quest.",
+  "about": "Defeat five Hoarmites in Abyssea - Uleguerand for the Resistance.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 110
@@ -17,16 +16,41 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Uleguerand",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Dominion Sergeant",
+      "note": "Abyssea - Uleguerand (K-9), near Conflux #5.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to the Dominion Sergeant near Conflux #5",
+      "text": "In Abyssea - Uleguerand, talk to the Dominion Sergeant at (K-9), near Veridical Conflux #05 and Romaa Mihgo's camp. Choose Dominion Op #10 to accept the objective. You can repeat this quest after finishing it.",
+      "zone": 253,
+      "spot": "dominion-sergeant-romaa"
+    },
+    {
+      "title": "Defeat 5 Hoarmites",
+      "note": "Abyssea - Uleguerand (K-6) to (K-7).",
+      "done": [],
+      "head": "Defeat 5 Hoarmites",
+      "text": "Head north to (K-6) and (K-7) in Abyssea - Uleguerand and defeat 5 Hoarmites. Hoarmites are level 85-100 diremites that detect by sound and are weak to water.",
+      "zone": 253
+    },
+    {
+      "title": "Report to a Dominion Sergeant",
+      "note": "Any Dominion Sergeant in Abyssea - Uleguerand.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Uleguerand",
-      "text": "",
-      "zone": 253
+      "head": "Report back to any Dominion Sergeant",
+      "text": "Return to any Dominion Sergeant in Abyssea - Uleguerand: at (K-9) near Conflux #5, (J-5) near Conflux #6, or (G-7) near Conflux #7. Report your progress to receive Experience Points, Cruor, Dominion Notes, and a chance at an Empyrean Armor +1 Body or Hands seal.",
+      "places": [
+        [253, "dominion-sergeant-romaa"],
+        [253, "dominion-sergeant-maat"],
+        [253, "dominion-sergeant-zazarg"]
+      ]
     }
   ]
 }

@@ -1,8 +1,10 @@
 {
  "page": "Look to the Sky",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "You must zone after completing Motherly Love in order to start this quest.\n• Speak to Alisa (A) (C-11), at the outpost near Conflux #8, to begin the quest.\n• She will return the Moon pendant to you to bury for her.\n• Walk south through the tunnel and up by the Surveyors.\n• Interact with the ??? at (D-11) on the concrete slab for a cutscene.\n• Afterwards, interact with it once more for a Emerald abyssite of expertise.\n• Return and speak with Alisa (A) to complete the quest."
+  "You must zone after completing Motherly Love in order to start this quest.\n• Speak to Alisa (A) (C-11), at the outpost near Conflux #8, to begin the quest.\n• She will return the Moon pendant to you to bury for her.",
+  "• Walk south through the tunnel and up by the Surveyors.\n• Interact with the ??? at (D-11) on the concrete slab for a cutscene.\n• Afterwards, interact with it once more for a Emerald abyssite of expertise.",
+  "• Return and speak with Alisa (A) to complete the quest."
  ]
 }
