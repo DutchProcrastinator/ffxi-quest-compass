@@ -5,8 +5,10 @@ local map = require('lib/map')
 
 local floors = {}
 local GROUND, CELL, FLAGS, STEP = 0x1C, 4, 164, 1.5
+local REACH = 2.5       -- ground further than this below your own feet isn't what you stand on
 local KEY = '\226\229\6\169\237\38\244\66\21\244\129\127'      -- start of the 256 bytes in FFXiMain.dll that unscramble it
 local kept, order = {}, {}      -- zone -> ground, of the last few zones
+local last = {}                 -- the zone and map you were last known to be on
 local keys, flip
 
 local function u16(data, at)
@@ -158,7 +160,7 @@ local function triangles(ground, column, row)
     return found
 end
 
-local function number_at(ground, x, north, height)
+local function number_at(ground, x, north, height, reach)
     local column = math.floor(x / CELL) + math.floor(ground.width / 2)
     local row = math.floor(north / CELL) + math.floor(ground.height / 2)
     local below_best, found
@@ -170,7 +172,7 @@ local function number_at(ground, x, north, height)
             local v = ((c[2] - a[2]) * (x - c[1]) + (a[1] - c[1]) * (north - c[2])) / area
             if math.min(u, v, 1 - u - v) >= -1e-4 then
                 local below = u * a[3] + v * b[3] + (1 - u - v) * c[3] - height
-                if below >= -STEP and (not below_best or below < below_best) then below_best, found = below, t[1] end
+                if below >= -STEP and (not reach or below <= reach) and (not below_best or below < below_best) then below_best, found = below, t[1] end
             end
         end
     end
@@ -178,7 +180,8 @@ local function number_at(ground, x, north, height)
 end
 
 -- Which of the zone's maps (1 for the first) belongs to a position; nil when the game's files don't say.
-function floors.at(zone, x, north, height)
+-- reach: how far below the position the ground may be; any distance when not given.
+function floors.at(zone, x, north, height, reach)
     local maps = map.zone(zone)
     if not maps or #maps < 2 then return nil end
     -- No pcall around these: Lua 5.1 can't yield through one. A zone file that fails is not tried again.
@@ -194,10 +197,22 @@ function floors.at(zone, x, north, height)
     end
     local ground = kept[zone]
     if not ground then return nil end
-    local number = number_at(ground, x, north, height)
+    local number = number_at(ground, x, north, height, reach)
     for index, entry in ipairs(maps) do
         if entry[1] == number then return index end
     end
+end
+
+-- The map you are on. At the edge of a ledge there can be no ground right under you, only that of another floor far
+-- down: then you are still on the map you were on. Without one to keep, what lies below has to do.
+function floors.mine(zone, x, north, height)
+    local number = x and floors.at(zone, x, north, height or 0, REACH)
+    if number then
+        last.zone, last.map = zone, number
+        return number
+    end
+    if last.zone == zone then return last.map end
+    return x and floors.at(zone, x, north, height or 0) or nil
 end
 
 return floors

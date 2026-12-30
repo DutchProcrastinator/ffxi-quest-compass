@@ -4,11 +4,8 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
-- Version 0.33 in the game: inside Ghoyu's Reverie (In a Haze of Glory) the window keeps the fight step, with no "Go to Garlaige Citadel [S]".
-- Version 0.31 in the game: in Garlaige Citadel [S], the way to the Wooden Crates goes up the I-8 hallway on map 1, then by A, not through Banishing Gate #1.
-0. Version 0.28 in the game: the Settings page; each On/Off; put on the Warp Ring and warp (also to a home point in the zone you are in): after about 5 seconds a warning and a chat line, gone when you take it off.
-1. Version 0.27 in the game: a step that needs a new day (time left, chat line, New day setting); the warning when an XP or CP ring runs out; "?" beside "Do you have"; `//qcm find` a monster, its map and Route; danger marks, their names on hover, any stutter; the Upgrades page against the game's menus; banners on the Expansions page.
-2. Version 0.20 in the game: still to see are the ♦ behind a quest you are on, and clicks on names late in a marked line (the √ works).
+- Version 0.34 in the game: in Garlaige Citadel [S], at H-8 on map 1, the window stays on map 1.
+- Version 0.20 in the game: still to see are the ♦ behind a quest you are on, and clicks on names late in a marked line (the √ works).
 
 ## Later
 - Records: say which are locked for you, and search all of them.
@@ -16,15 +13,14 @@ Port as much of Quest Compass as possible into the add-on.
 
 ## From Quest Compass (relevant here, not yet done)
 - Regenerate the add-on's data (`tools/build_data.py`) if quest steps change in `quest-compass`. Current on 2026-12-30: a rebuild changes nothing.
-- Check the teleporter menus in the game (step 2 there): which page each region is on, and whether the add-on's menu reading matches.
-- Check the danger marks against the real spawns (step 32 there).
-- Upgrades page: check storage, jobs, weapon skills, Trusts, mounts and maps against the game's menus (step 43 there).
 - Windower's add-on collection (Final Task there): BSD 3-clause for the add-on file, a readme and an `addons.xml` entry, and ask before opening the pull request.
 
 ## Active Bugs / Blockers
-- Standing at H-8 on map 1 of Garlaige Citadel [S] sometimes quickly switches to map 4 and back again.
+- None known.
 
 ## Recently Completed
+- [2026-12-30] Version 0.34: your map no longer changes where only another floor's ground is under you, or when the game briefly gives no position. Checked on the real zone file and with a stand-in; not tried in the game.
+- [2026-12-30] Owner tested in the game, and it works: the Garlaige Citadel [S] route, no way back in Ghoyu's Reverie, the warnings, new-day wait, search, danger marks, Upgrades page and teleporter menus. The old Windower pull request is closed.
 - [2026-12-30] Version 0.33: in a step's battlefield zone (Ghoyu's Reverie and six other quests' battles) no way back is shown. Run with a stand-in only.
 - [2026-12-30] Version 0.31: the way north in Garlaige Citadel [S] goes up the I-8 hallway, as the H hallway only lets you south. Planned with the add-on's own code; not tried in the game.
 - [2026-12-30] Version 0.30: the way in Garlaige Citadel [S] no longer goes through the Banishing Gates. Planned with the add-on's own code and drawn on the maps; not tried in the game.

@@ -267,7 +267,7 @@ function route.plan(env)
     travel.load()
     local zone, destination = env.zone, env.destination
     local out = {claims = zone ~= 0 and route.claims(zone, env.progress, env.marks) or {}}
-    out.floor = env.x and floors.at(zone, env.x, env.north, env.height or 0) or nil
+    out.floor = floors.mine(zone, env.x, env.north, env.height)
     local step = env.step
     local there
     if destination then

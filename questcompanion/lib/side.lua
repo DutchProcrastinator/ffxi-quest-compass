@@ -37,7 +37,7 @@ function side.place_me()
     local me = windower.ffxi.get_mob_by_target('me')
     local place = shown.places[shown.index]
     local on = me and app.zone == place.zone
-    if on and #(map.zone(app.zone) or {}) > 1 then on = floors.at(app.zone, me.x, me.y, me.z or 0) == place.map end
+    if on and #(map.zone(app.zone) or {}) > 1 then on = floors.mine(app.zone, me.x, me.y, me.z) == place.map end
     local at_x, at_y
     if on then at_x, at_y = map.to_map(live.entry, me.x, me.y) end
     local was = ui.use(surface)

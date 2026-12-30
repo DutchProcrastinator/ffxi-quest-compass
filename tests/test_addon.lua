@@ -1100,4 +1100,20 @@ press('+ Storage')
 need('Mog Safe 2')
 
 os.execute('rm -r "' .. root .. '"')
+-- Your floor stays when no ground is right under you, as at a ledge (H-8 in Garlaige Citadel [S]).
+do
+    local floors = require('lib/floors')
+    local at, near, far = floors.at
+    floors.at = function(_, _, _, _, reach) if reach then return near end return far end
+    near, far = 1, 1
+    assert(floors.mine(164, -200, 50, 0) == 1)
+    near, far = nil, 4
+    assert(floors.mine(164, -200, 57, 0) == 1)
+    assert(floors.mine(164) == 1)               -- the game briefly doesn't say where you are
+    assert(floors.mine(200, 0, 0, 0) == 4)      -- another zone: nothing to keep
+    near = 4
+    assert(floors.mine(164, -200, 57, 4) == 4)  -- down there
+    floors.at = at
+end
+
 print('ok')
