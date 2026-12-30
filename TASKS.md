@@ -8,12 +8,8 @@ Port as much of Quest Compass as possible into the add-on.
 - Version 0.43 in the game: read a later step, then let the quest move on to another (finish it): no step of the new quest shows as read ahead.
 - Version 0.41 in the game: in a zone with more than one map, `//qcm next` several times goes round them (the search scroll works).
 - Version 0.42 in the game: with a second character, the map window opens at that character's own place.
-- Version 0.40 in the game: Log, Records: type a name in the field. Done, active and locked records say so, and a locked one says what opens it. Compare a few with the game's own menu.
 - Version 0.38 in the game: stand by a teleporter and click Superwarp beside its command; the command shows in chat and Superwarp warps you.
-- Version 0.36 in the game: on step 3 of In a Haze of Glory, before 18:00 it says to wait, and a chat line comes at 18:00.
-- Version 0.35 in the game: on the Search page, click the field and type a name. Nothing should happen in the game (no menus, no chat, you don't walk); after Enter, Esc or a click elsewhere the keys work again. Also try it with the chat line open, and Alt+Tab away while typing.
 - Version 0.34 in the game: in Garlaige Citadel [S], at H-8 on map 1, the window stays on map 1.
-- Version 0.20 in the game: still to see are the ♦ behind a quest you are on, and clicks on names late in a marked line (the √ works).
 
 ## Later
 - Bug hunt not yet done in: `lib/` links, travel, route, floors, roads, collect, tour, upgrades, search, side, cutscenes, banners, skin; `tools/`. Read once, one find: `questcompanion.lua`, `lib/` pages, ui, story, waits, ring, field, clock, records, map.
@@ -27,11 +23,14 @@ Port as much of Quest Compass as possible into the add-on.
 - None known.
 
 ## Recently Completed
+- [2026-12-30] Version 0.36: step 3 of In a Haze of Glory says to wait before 18:00, and a chat line comes at 18:00. Tested in the game by the owner: works.
+- [2026-12-30] Version 0.35: the Search field takes typing without the game getting the keys. Tested in the game by the owner, including with the chat line open and Alt+Tab while typing: works.
+- [2026-12-30] Version 0.20: the ♦ behind a quest you are on, and clicks on names late in a marked line. Tested in the game by the owner: works.
 - [2026-12-30] Version 0.44: mission texts said Bastok's quest was needed, also on the San d'Oria or Windurst line. The BG Wiki wording is left as it is. Covered by a test; not tried in the game.
 - [2026-12-30] Version 0.43: a step read ahead stayed open on the next quest, so the route could lead to that quest's step. Covered by a test; not tried in the game.
 - [2026-12-30] Version 0.42: after switching characters the map window opened where the last one had it. Run with a stand-in only.
 - [2026-12-30] Version 0.41: `//qcm next` got stuck on map 1 after one round; a click after typing threw search results back to the top. Both covered by tests; not tried in the game.
-- [2026-12-30] Version 0.40: records are searchable and say which are locked. Run with a stand-in only.
+- [2026-12-30] Version 0.40: Log, Records: type a name in the field; done, active and locked records say so, and a locked one says what opens it. Tested in the game by the owner against the game's own menu: works.
 - [2026-12-30] Version 0.39: a wait's countdown updates by itself. Run with a stand-in only.
 - [2026-12-30] Version 0.38: a Superwarp button types a route's command in chat and sends it. Run with a stand-in only.
 - [2026-12-30] Version 0.37: 17 more steps with set hours show the wait (Hall of the Gods, night monsters and others). Run with a stand-in only.
