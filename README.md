@@ -73,6 +73,8 @@ With the mouse: click the sidebar, tabs or icons, rows and buttons, scroll lists
 
 From any other page, the sidebar's (or tab's) button with the expansion's name takes you back to the quest.
 
+Some quests leave something to do once they are finished, such as picking up an item for the next mission or a Trust's cutscene. These stand below the steps as **Optional**. Finish a quest you are on and the add-on stays on it until you tick them yourself; the game is never asked whether you did them.
+
 Ticks, marks, settings and the window's place are kept per character in the add-on's `data` folder.
 
 ## Log

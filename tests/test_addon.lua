@@ -865,6 +865,23 @@ local progress = {quests = {[200] = set_bits()}, events = {}, key_items = {}, it
 fresh.follow(memory, progress)
 assert(fresh.current(memory, progress).id == 'better-part-of-valor')
 
+-- Optional steps after a quest hold it until ticked by hand.
+do
+    fresh.list()
+    local quest = fresh.by_id['dancers-in-distress']
+    assert(quest.extras == 1 and fresh.details(quest).extras[1].title == 'Get a Cernunnos Bulb')
+    local kept = {running = quest.id, ticks = {[quest.id] = quest.steps}, logs = {}, events = {}}
+    local seen = {quests = {[200] = ('0'):rep(256)}, events = {}, key_items = {}, items = {}}
+    assert(fresh.follow(kept, seen) and kept.after == quest.id and fresh.current(kept, seen) == quest)
+    fresh.follow(kept, seen)
+    assert(fresh.current(kept, seen) == quest)
+    assert(fresh.step_at(quest, kept, seen, quest.steps) == fresh.details(quest).extras[1])
+    fresh.tick_extra(quest, kept, 1)
+    assert(not kept.after and fresh.current(kept, seen) ~= quest)
+    fresh.tick_extra(quest, kept, 0)          -- taken back
+    assert(fresh.current(kept, seen) == quest)
+end
+
 -- An expansion's story can be over with side quests left: its missions and what they wait for count.
 local function flags(bytes)
     local out = {}

@@ -354,10 +354,25 @@ function story.next(memory, progress)
     return last or story.list()[1]
 end
 
--- The quest to show: the player's choice, else the next one in the story.
+-- How many of a quest's optional steps after it are ticked, always by hand.
+function story.extras_ticked(quest, memory)
+    return math.min(memory.extras and memory.extras[quest.id] or 0, quest.extras or 0)
+end
+
+function story.tick_extra(quest, memory, count)
+    memory.extras = memory.extras or {}
+    memory.extras[quest.id] = math.max(0, math.min(count, quest.extras))
+    local left = memory.extras[quest.id] < quest.extras
+    if not left and memory.after == quest.id then memory.after = nil
+    elseif left then memory.after = quest.id end       -- a tick taken back
+end
+
+-- The quest to show: the player's choice, else the finished one with optional steps left, else the next one in the story.
 function story.current(memory, progress)
     story.list()
-    return memory.quest and story.by_id[memory.quest] or story.next(memory, progress)
+    local held = memory.after and story.by_id[memory.after]
+    if held and memory.expansion and memory.expansion ~= held.exp then held = nil end
+    return memory.quest and story.by_id[memory.quest] or held or story.next(memory, progress)
 end
 
 -- The player's choice holds until that quest gets finished in the game. One chosen when already finished stays, to read.
@@ -367,6 +382,12 @@ function story.follow(memory, progress)
     story.list()                                            -- fills by_id
     local running = memory.running and story.by_id[memory.running]
     local changed = false
+    -- A quest finished while you were on it stays until its optional steps are ticked.
+    if running and running.extras and memory.after ~= running.id and story.done(running, memory, progress)
+            and story.extras_ticked(running, memory) < running.extras then
+        memory.after, changed = running.id, true
+        if memory.quest == running.id then memory.quest = nil end
+    end
     if running and memory.quest == running.id and story.completed(running, progress) then
         local after
         if running.series == 65535 then     -- Rhapsodies: go on with its next mission
@@ -440,6 +461,15 @@ local function ticked_by_game(quest, step, progress)
         if met(quest, test, progress) then return true end
     end
     return false
+end
+
+-- The step at an index (from 0); past the last one, the next optional step of a finished quest.
+function story.step_at(quest, memory, progress, index)
+    local details = story.details(quest)
+    if details.steps[index + 1] then return details.steps[index + 1] end
+    if details.extras and story.done(quest, memory, progress) then
+        return details.extras[story.extras_ticked(quest, memory) + 1]
+    end
 end
 
 -- Index (from 0) of the current step, the number of steps when the quest is complete; and which steps are done (from 1).

@@ -3,7 +3,7 @@
 -- you click its Superwarp button. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.52'
+_addon.version = '0.53'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -144,7 +144,7 @@ end
 -- The current step and what you carry for it: when this changes the page is drawn again.
 local function progress_signature()
     local quest = app.quest
-    local parts = {quest.id, (story.step(quest, memory, app.progress))}
+    local parts = {quest.id, (story.step(quest, memory, app.progress)), story.extras_ticked(quest, memory)}
     local bring = story.details(quest).bring
     app.stored = find_items(bring)
     for _, entry in ipairs(bring) do
@@ -167,7 +167,7 @@ end
 local function step_in_view()
     local quest = app.quest
     local number = app.view.peek or story.step(quest, memory, app.progress)
-    return story.details(quest).steps[number + 1], number
+    return story.step_at(quest, memory, app.progress, number), number
 end
 
 -- Where a route leads instead of the step's: the one you asked for, else the next stop of the teleports route.

@@ -127,6 +127,50 @@ BRING = {
 }
 
 
+def after(title, text, zone=None, spot=None):
+    return {"title": title, "text": text, "zone": zone, "spot": spot}
+
+
+# What can still be done once a quest is finished, or before you leave the spot where it ended. Ticked by hand only,
+# and the add-on stays on the quest until they are. quest-compass has no such steps; these are in our own words.
+AFTER = {
+    "a-hard-days-knight": [after("Trade Quelveuiat two keys",
+        "Trade Quelveuiat a Sealion Crest Key and a Coral Crest Key for a Temple Knight key.")],
+    "a-thirst-before-time": [after("Turn in the Weathered Haverton hat",
+        "Speak to Wegellion at the Scouts' Coalition (F-9) with the hat for 10,000 experience points and 3 High-Purity Bayld.")],
+    "all-the-way-to-the-bank": [after("Trade gruel to Westerly Breeze",
+        "Westerly Breeze in Western Adoulin (I-5) pays 19,716 gil for Vegetable Gruel, or 39,432 gil for Medicinal Gruel.")],
+    "can-cardians-cry": [after("Trade Apururu a Bruised Starfruit",
+        "Apururu pays 1,000 gil for a Bruised Starfruit.")],
+    "dancers-in-distress": [after("Get a Cernunnos Bulb",
+        "Before you leave Jugner Forest [S], kill Wandering Saplings for a Cernunnos Bulb; some are at J-6 and F-10. "
+        "The next mission needs one for each player doing it.")],
+    "destinys-device": [after("See Zurko-Bazurko's cutscene",
+        "Talk to Zurko-Bazurko by the proto-waypoint in Mhaura.")],
+    "eternal-mercenary": [after("Get Trust: Nashmeira",
+        "Go back to the Imperial Whitegate.")],
+    "exploring-the-ruins": [after("Unlock the third Records of Eminence quests",
+        "Speak to Jamal in Ru'Lude Gardens (H-5).")],
+    "the-clockmaster": [after("See Collet's cutscene", "Speak to Collet again.")],
+    "the-curious-case-of-melvien": [after("Collect 5 High-Purity Bayld",
+        "Examine the ??? in Foret de Hennetiel (F-7), then the map on the ferry between Selbina and Mhaura.")],
+    "the-gobbiebag-part-i": [after("Enlarge your Mog Sack",
+        "If you have a Mog Sack, ask an Artisan Moogle for an upgrade: 5 more slots.")],
+    "the-light-within": [after("Get Trust: Arciela",
+        "Talk to Ploh Trishbahk again, then examine the Sandy Overlook in Ceizak Battlegrounds (J-10).")],
+    "the-merciless-one": [after("Get Trust: Ingrid's cutscene",
+        "Speak to Rigobertine twice in Eastern Adoulin (J-7).")],
+    "one-to-be-feared": [after("Get Trust: Cherukiki",
+        "Talk to Taillegeas in Ru'Lude Gardens (I-7), in the dining hall.")],
+    "the-shadow-lord": [after("Check the Prince Royal's door",
+        "Check Door: Prince Royal's Rm at the back of Chateau d'Oraguille for one more cutscene, and Trust: Trion "
+        "if you have the Trust permit.", 233, "prince-royal-door")],
+    "tuning-out": [after("Speak to Leepe-Hoppe", "Speak to Leepe-Hoppe for a Cache-nez.")],
+    "vegetable-vegetable-frustration": [after("Check Amchuchu's Laboratory",
+        "In Western Adoulin (J-10), for a cutscene and Midras's Helm +1.")],
+}
+
+
 def bring(quest):
     """What a step asks you to carry: quest-compass's list, then BRING's."""
     rows = [{"name": b["name"], "item": b["item"], "until": b["until"]} for b in quest.get("bring", [])]
@@ -334,6 +378,7 @@ def main():
     quests = sorted(guide.quests, key=lambda q: (order[q["id"]], q["id"]))
     assert set(BRING) <= {q["id"] for q in quests}, "BRING names a quest that is not there"
     assert set(HOURS) <= {q["id"] for q in quests}, "HOURS names a quest that is not there"
+    assert set(AFTER) <= {q["id"] for q in quests}, "AFTER names a quest that is not there"
 
     index, steps, texts = [], [], []
     licence, pages = wiki.texts(SOURCE / "bg-wiki")
@@ -343,7 +388,8 @@ def main():
         mission = "mission" in quest
         index.append({"id": quest["id"], "name": quest["name"], "label": quest["label"], "exp": guide.expansion(quest),
                       "nation": series if series in NATIONS else None, "campaign": campaign_of.get(quest["id"]),
-                      "steps": len(quest["steps"]), "stub": quest.get("stub") or None,
+                      "steps": len(quest["steps"]), "extras": len(AFTER.get(quest["id"], [])) or None,
+                      "stub": quest.get("stub") or None,
                       # Where the game's quest logs say how far you are, see lib/story.lua.
                       "series": series if mission else None, "mission": quest.get("mission"), "next": quest.get("next"),
                       "open": quest.get("open") or None, "finale": quest.get("finale") or None, "log": None if mission else now["log"], "bit": now.get("bit"),
@@ -356,6 +402,7 @@ def main():
         steps.append({"about": quest["about"] + ("" if quest.get("checked", True) else " Not checked in the game yet."),
                       "finished": quest["finished"],
                       "bring": bring(quest),
+                      "extras": AFTER.get(quest["id"]),
                       "steps": [{"title": s["title"], "note": s["note"], "head": s["head"], "text": s["text"], "zone": s.get("zone"),
                                  "spot": s.get("spot"), "battle": BATTLES.get(quest["id"], {}).get(i),
                                  "places": s.get("places"), "from": {int(z): n for z, n in s.get("from", {}).items()} or None,

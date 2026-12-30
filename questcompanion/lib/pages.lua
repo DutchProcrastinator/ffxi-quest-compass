@@ -164,7 +164,7 @@ local function travel_rows(app, rows)
         add(rows, {buttons = buttons, back = 'panel'})
     end
     if not plan then
-        local step = story.details(app.quest).steps[(view.peek or story.step(app.quest, app.memory, app.progress)) + 1]
+        local step = story.step_at(app.quest, app.memory, app.progress, view.peek or story.step(app.quest, app.memory, app.progress))
         if app.destination() or step and step.zone and step.zone ~= app.zone then add(rows, note('Finding the way...')) end
         return
     end
@@ -303,6 +303,18 @@ function pages.quest(app)
     else
         add(rows, head('Quest complete'), linked(app, {text = story.told(details.finished, quest, memory, progress), color = 'mute'}))
     end
+    -- What is left to do after the quest: shown from the start, ticked only once it is finished.
+    local extras, ticked = details.extras or {}, story.extras_ticked(quest, memory)
+    local finished = story.done(quest, memory, progress)
+    local function tick_extra(count)
+        story.tick_extra(quest, memory, count)
+        view.scroll.quest = 0
+        app.changed()
+    end
+    if finished and not peek and extras[ticked + 1] then
+        add(rows, head('Optional, now it is finished'), linked(app, {text = extras[ticked + 1].text, color = 'mute'}))
+        add(rows, {buttons = {{'Tick: ' .. extras[ticked + 1].title, function() tick_extra(ticked + 1) end, true}}})
+    end
 
     add(rows, gap(), {text = 'Show: ' .. (memory.quest and 'your choice' or 'next in the story'), color = 'mute',
                       buttons = {{'Choose', function() app.go('choose') end}}})
@@ -331,8 +343,18 @@ function pages.quest(app)
         if now and can_tick and skin.name == 'cartographer' then row.buttons = {{'Tick', tick}} end
         add(rows, row)
     end
+    for index, item in ipairs(extras) do
+        local state = index <= ticked and 'done' or finished and index == ticked + 1 and 'now' or 'todo'
+        local row = {text = 'Optional: ' .. item.title}
+        skin.step(row, state, #details.steps + index)
+        add(rows, row)
+        if not finished then add(rows, {text = item.text, color = 'mute', size = 9, indent = 10}) end
+    end
     add(rows, gap())
     local buttons = {}
+    if ticked > 0 then
+        buttons[#buttons + 1] = {'Undo optional tick', function() tick_extra(ticked - 1) end}
+    end
     if current > 0 and not completed then
         buttons[#buttons + 1] = {'Undo tick', function() story.undo(quest, memory, progress) app.changed() end}
     end

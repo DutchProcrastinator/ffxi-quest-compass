@@ -4,6 +4,7 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
+- Version 0.53 in the game: open Dancers in Distress and San d'Oria 5-2: the Optional line stands below the steps. Finish a quest that has one: the window stays on it until the tick; Undo optional tick brings it back.
 - Version 0.52 in the game: My teleporters, switch Use Warp in routes and one kind (say Home Points) off; the way to a far step no longer uses them. Reload the add-on: still off.
 - Version 0.51 in the game: `//qcm find dancers in distress`, open it: each of the three items says where it is (inventory, another bag, or none). Put one in the Mog Safe or Satchel and see the line change.
 - Version 0.50 in the game: pick The original story under the expansion's button, log out and in: the window shows Wings of the Goddess again (for a character past Cavernous Maws).
