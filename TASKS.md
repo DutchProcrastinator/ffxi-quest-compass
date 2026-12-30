@@ -4,7 +4,8 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
-- Version 0.41 in the game: in a zone with more than one map, `//qcm next` several times goes round them; search, scroll the results, then click elsewhere: the list stays put.
+- Version 0.41 in the game: in a zone with more than one map, `//qcm next` several times goes round them (the search scroll works).
+- Version 0.42 in the game: with a second character, the map window opens at that character's own place.
 - Version 0.40 in the game: Log, Records: type a name in the field. Done, active and locked records say so, and a locked one says what opens it. Compare a few with the game's own menu.
 - Version 0.38 in the game: stand by a teleporter and click Superwarp beside its command; the command shows in chat and Superwarp warps you.
 - Version 0.36 in the game: on step 3 of In a Haze of Glory, before 18:00 it says to wait, and a chat line comes at 18:00.
