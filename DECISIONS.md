@@ -52,3 +52,4 @@
 - [2026-12-30] The field takes the keyboard only on a click in it, not when the Search page opens, and gives it back after a minute without a key — a keyboard blocked by surprise is worse than one click more.
 - [2026-12-30] A step that works at some hours is a wait with `from` and `to`, listed in `HOURS` in `tools/build_data.py`, told in chat the first time only — asked by the owner; a game night comes back every hour. Hours that only open a path, a shop or one of several sources get no wait.
 - [2026-12-30] A Superwarp button by each command types it in chat (`input //...`), only on a click, one command a click — asked by the owner. No chaining of a whole route: each teleport needs you to stand by it.
+- [2026-12-30] What opens a record is taken from the Chronicle add-on (BSD 3-clause, notice kept in `db/locks.lua`) — the game sends no list of locked records, and `quest-compass` has none. Locked ones are left out of the suggestions.

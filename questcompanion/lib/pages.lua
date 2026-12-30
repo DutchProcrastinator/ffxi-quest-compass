@@ -607,14 +607,67 @@ local function reward(record)
     return 'Reward: ' .. table.concat(parts, ', ') .. (record.repeatable and '. Can be done again.' or '.')
 end
 
+-- What records wait for (db/locks.lua), read when first asked.
+local locks
+local function lock_data()
+    if not locks then
+        local chunk = loadfile(windower.addon_path .. 'db/locks.lua')
+        locks = chunk and chunk() or {gates = {}, hidden = {}}
+    end
+    return locks
+end
+
+local function locked(app, id) return records.locked(app.memory, lock_data().gates[id]) end
+
+-- Why the game doesn't offer a record.
+local function reason(all, lock)
+    if lock.kind == 7 then return 'Locked: it is for another Unity.' end
+    if lock.kind == 6 then return 'Locked: the game does not offer it to you now.' end
+    local hidden = lock_data().hidden[lock.value]
+    if hidden then return 'Locked. To open it: ' .. hidden end
+    local before = all[lock.value]
+    return 'Locked: first complete ' .. (before and before.en or 'record ' .. lock.value) .. '.'
+end
+
 -- A record as a part that folds open to say what to do and what it gives.
-local function record_row(app, rows, record, id, right)
+local function record_row(app, rows, record, id, right, lock, all)
     fold(app, 'record ' .. id, record and record.en or 'Record ' .. id, right, rows, function()
         if not record then return end
+        if lock then add(rows, {text = reason(all, lock), color = 'mute', size = 9, wrap = true, indent = 10}) end
         for line in (record.endesc or ''):gmatch('[^\n]+') do add(rows, {text = line, indent = 10, tight = true}) end
         local gives = reward(record)
         if gives then add(rows, note(gives)) end
     end)
+end
+
+local FOUND = 40         -- records a search shows
+
+local function plain(text) return (text:lower():gsub("[^%w ]", '')) end
+
+-- The records with all of the words in their name, with how each stands for you.
+local function found_records(app, rows, all, on, words)
+    local wanted, hidden = {}, lock_data().hidden
+    for word in plain(words):gmatch('%S+') do wanted[#wanted + 1] = word end
+    local found = {}
+    for id, record in pairs(all) do
+        if type(id) == 'number' and record.en and record.en ~= '' and not hidden[id] then
+            local name, match = plain(record.en), #wanted > 0
+            for _, word in ipairs(wanted) do match = match and name:find(word, 1, true) ~= nil end
+            if match then found[#found + 1] = id end
+        end
+    end
+    table.sort(found, function(a, b)
+        if all[a].en ~= all[b].en then return all[a].en < all[b].en end
+        return a < b
+    end)
+    if #found == 0 then add(rows, note('No record is called that.')) end
+    for index = 1, math.min(#found, FOUND) do
+        local id = found[index]
+        local done = records.done(app.memory, id)
+        local lock = not on[id] and not done and locked(app, id) or nil
+        record_row(app, rows, all[id], id, on[id] and 'active' or done and 'done' or lock and 'locked' or nil, lock, all)
+    end
+    if #found > FOUND then add(rows, note(('%d more: type more of the name.'):format(#found - FOUND))) end
 end
 
 local function log_records(app, rows)
@@ -632,6 +685,22 @@ local function log_records(app, rows)
         local list = goal and slot.count >= goal and claim or set
         list[#list + 1] = slot
     end
+
+    local words = app.view.record or ''
+    local typing = field.focused()
+    local box = {text = typing and words .. '_' or words ~= '' and words or 'Click here to search all records',
+                 color = (typing or words ~= '') and 'ink' or 'mute', back = typing and 'raise' or 'panel',
+                 wrap = true, call = app.type_record}
+    if words ~= '' then
+        box.buttons = {{'Clear', function()
+            app.view.record = ''
+            app.type_record()
+        end}}
+    end
+    add(rows, box)
+    if typing then add(rows, note('The game gets no keys until you press Enter or Esc, or click.')) end
+    if words ~= '' then return found_records(app, rows, all, on, words) end
+
     local function listed(title, list, about)
         if not list[1] then return end
         add(rows, gap(), head(('%s (%d)'):format(title, #list)))
@@ -652,7 +721,9 @@ local function log_records(app, rows)
         local found = {}
         local ids = categories and categories[category] and categories[category].objectives or {}
         for _, id in ipairs(ids) do
-            if all[id] and not on[id] and records.done(memory, id) ~= nil and wanted(all[id], id) then found[#found + 1] = id end
+            if all[id] and not on[id] and records.done(memory, id) ~= nil and wanted(all[id], id) and not locked(app, id) then
+                found[#found + 1] = id
+            end
         end
         if not found[1] then return end
         add(rows, gap(), head(('%s (%d)'):format(title, #found)), note(about))

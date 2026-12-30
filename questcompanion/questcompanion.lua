@@ -3,7 +3,7 @@
 -- you click its Superwarp button. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.39'
+_addon.version = '0.40'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -276,6 +276,13 @@ end
 function app.type_search()
     field.focus(app.view.find, function(text)
         app.view.find, app.view.found, app.view.scroll.find, dirty = text, nil, 0, shown
+    end)
+end
+
+-- The field of the records, on the log.
+function app.type_record()
+    field.focus(app.view.record, function(text)
+        app.view.record, app.view.scroll.log, dirty = text, 0, shown
     end)
 end
 
@@ -801,7 +808,8 @@ end
 draw = function()
     dirty = false
     if not shown then return end
-    if minimized or app.view.page ~= 'find' then field.blur() end
+    local typed = app.view.page == 'find' or (app.view.page == 'log' and app.view.log == 'records')
+    if minimized or not typed then field.blur() end
     read_progress()
     choose_quest()
     signature = progress_signature()
@@ -1062,7 +1070,9 @@ windower.register_event('addon command', function(command, ...)
     if column and tonumber(row) >= 1 and tonumber(row) <= 15 then view.square, view.page = {column:byte() - 97, tonumber(row) - 1}, 'quest'
     elseif command == 'next' then view.floor, view.page = (view.floor or 1) + 1, 'quest'
     elseif command == 'times' then view.page = 'times'
-    elseif command == 'quests' or command == 'records' then view.log, view.page, view.scroll.log = command, 'log', 0
+    elseif command == 'quests' or command == 'records' then
+        view.log, view.page, view.scroll.log = command, 'log', 0
+        if command == 'records' then view.record = table.concat({...}, ' ') end
     elseif command == 'find' then view.find, view.found, view.page, view.scroll.find = table.concat({...}, ' '), nil, 'find', 0
     elseif command == 'go' then
         local words = table.concat({...}, ' ')
@@ -1174,15 +1184,14 @@ windower.register_event('lose focus', function() field.release() end)
 
 windower.register_event('incoming chunk', function(id, data)
     if id == 0x00A then ring.arrived(os.time()) end     -- in a zone, also the one you were in
-    if id == QUEST_LOG then read_quest_log(data)
-    elseif character.read(id, data) and memory_of and character.keep(memory) then
-        next_plan, dirty = 0, shown
-        keep()
-    elseif records.read(id, data) and memory_of and records.keep(memory) then
-        -- Your counts go up as you fight: only the page that shows them is drawn again.
-        if app.view.page == 'log' then dirty = shown end
-        keep()
-    end
+    if id == QUEST_LOG then return read_quest_log(data) end
+    -- Both read the packet about your character.
+    local travels = character.read(id, data) and memory_of and character.keep(memory)
+    local recorded = records.read(id, data) and memory_of and records.keep(memory)
+    if travels then next_plan, dirty = 0, shown end
+    -- Your counts go up as you fight: only the page that shows them is drawn again.
+    if recorded and app.view.page == 'log' then dirty = shown end
+    if travels or recorded then keep() end
 end)
 
 -- A cutscene or menu is answered when it ends, which tells that a step was done. Automated answers come halfway.

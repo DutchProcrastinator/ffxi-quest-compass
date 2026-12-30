@@ -1,9 +1,9 @@
 -- Records of Eminence: what the game sends of them. Their names and rewards are in Windower's own resources.
 -- Read-only: it only looks at what the game sends. The game sends both packets when you change zones, and the
--- first one again as your counts go up.
+-- first one again as your counts go up. What a record waits for before the game offers it is in db/locks.lua.
 local records = {}
-local ACTIVE, DONE = 0x111, 0x112
-records.incoming = {ACTIVE, DONE}
+local ACTIVE, DONE, BYTES, CHARACTER = 0x111, 0x112, 0x110, 0x061
+records.incoming = {ACTIVE, DONE, BYTES, CHARACTER}
 
 -- Of the 64 slots of the active ones, those the game lists: your own 30, one special and the limited-time one.
 local OWN, SPECIAL, TIMED = 30, 42, 63
@@ -25,6 +25,10 @@ function records.read(id, data)
         seen.active = hex(data:sub(5, 260))
     elseif id == DONE and #data >= 136 and data:byte(133) < 4 then
         seen.done[data:byte(133)] = hex(data:sub(5, 132))
+    elseif id == BYTES and #data >= 20 then
+        seen.bytes = hex(data:sub(13, 20))
+    elseif id == CHARACTER and #data >= 92 then
+        seen.of_unity = data:byte(89) % 32
     else
         return false
     end
@@ -35,6 +39,9 @@ end
 function records.keep(memory)
     local kept, changed = memory.records or {done = {}}, false
     if seen.active and kept.active ~= seen.active then kept.active, changed = seen.active, true end
+    for _, key in ipairs({'bytes', 'of_unity'}) do
+        if seen[key] ~= nil and kept[key] ~= seen[key] then kept[key], changed = seen[key], true end
+    end
     for quarter, flags in pairs(seen.done) do
         if kept.done[quarter] ~= flags then kept.done[quarter], changed = flags, true end
     end
@@ -69,6 +76,25 @@ function records.done(memory, id)
     local at = id % QUARTER
     local value = byte(flags, math.floor(at / 8))
     return math.floor(value / 2 ^ (at % 8)) % 2 == 1
+end
+
+-- What a record waits for, of its gates in db/locks.lua: {kind, value}, or nil when the game offers it. A gate
+-- that can't be checked yet, as the game has not sent that part, locks nothing.
+function records.locked(memory, gates)
+    local kept = memory.records
+    if not (gates and kept) then return nil end
+    for _, gate in ipairs(gates) do
+        local kind, value = math.floor(gate / 65536), gate % 65536
+        local open = true
+        if kind == 1 then
+            open = records.done(memory, value) ~= false
+        elseif kind == 6 and kept.bytes then
+            open = byte(kept.bytes, math.floor(value / 256)) == value % 256
+        elseif kind == 7 and kept.of_unity then
+            open = kept.of_unity == value
+        end
+        if not open then return {kind = kind, value = value} end
+    end
 end
 
 return records

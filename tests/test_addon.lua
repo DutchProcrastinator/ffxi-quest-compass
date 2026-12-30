@@ -958,7 +958,37 @@ do
     need('Active (2)') need('57/200') need('limited time, 3/10')
     read_more('Easy ones not done yet (1)')
     read_more('First Step')
-    assert(not text('Old Step'))
+    assert(not text('Old Step') and not text('Fill up while you fight'))     -- its records wait for First Step
+
+    -- Searching all of them: done, locked and why, and the keyboard given back after Enter.
+    command('records', 'big', 'hits')
+    events.prerender()
+    need('Big Hits') need('locked') assert(not text('Easy ones'))
+    press('+ Big Hits')
+    events.prerender()
+    need('Locked: first complete First Step.')
+    press('- Big Hits')
+    command('records', 'step')
+    events.prerender()
+    need('Old Step') need('done') need('First Step')
+    local before = #sent
+    press('step')
+    events.prerender()
+    assert(sent[#sent] == 'keyboard_blockinput 1' and #sent == before + 1)
+    events.keyboard(0x0E, true, 0, false) events.keyboard(0x0E, false, 0, false)       -- Backspace: 'ste'
+    events.prerender()
+    need('ste_') need('Old Step')
+    events.keyboard(0x1C, true, 0, false) events.keyboard(0x1C, false, 0, false)
+    events.prerender()
+    assert(sent[#sent] == 'keyboard_blockinput 0')
+    command('records', 'nothing', 'like', 'it')
+    events.prerender()
+    need('No record is called that.')
+
+    command('records')
+    events['incoming chunk'](0x112, done(0, 10))      -- First Step and record 3
+    events.prerender()
+    assert(not text('Easy ones'))
     read_more('Big Hits')
     assert(not text('Fill up while you fight (2)'))       -- the one you have set is left out
     press('+ Big Hits')
@@ -968,6 +998,16 @@ do
     events.prerender()
     need('58/200')
     local kept = require('lib/store').load(root .. '/addon/data/memory-7.lua').records
+    -- The other requirements: a byte of packet 0x110 and your Unity, unknown until the game sends them.
+    local records = require('lib/records')
+    local memory = {records = {done = {}}}
+    local byte_gate, unity_gate = 6 * 65536 + 256 + 5, 7 * 65536 + 3
+    assert(not records.locked(memory, {byte_gate, unity_gate, 65536 + 1}))
+    events['incoming chunk'](0x110, ('\0'):rep(13) .. string.char(4) .. ('\0'):rep(6))
+    events['incoming chunk'](0x061, ('\0'):rep(88) .. string.char(2) .. ('\0'):rep(27))
+    memory.records = require('lib/store').load(root .. '/addon/data/memory-7.lua').records
+    assert(records.locked(memory, {byte_gate}).kind == 6 and records.locked(memory, {unity_gate}).kind == 7)
+    assert(not records.locked(memory, {6 * 65536 + 256 + 4, 7 * 65536 + 2}))
     assert(kept.active and kept.done[0] and kept.done[1])
 
     -- Under way: what the log says is on, and not completed.

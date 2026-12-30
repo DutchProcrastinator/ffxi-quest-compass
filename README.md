@@ -58,6 +58,7 @@ To load it every time, add `lua load questcompanion` to Windower's `scripts/init
 | `//qcm` | shows the window |
 | `//qcm times` | the coming days, moons and resets |
 | `//qcm quests`, `//qcm records` | the log: what is under way, or your records |
+| `//qcm records <name>` | search all records |
 | `//qcm find fire in the hole` | searches quests, missions, zones, monsters and NPCs |
 | `//qcm go batallia downs` | shows the way to a zone; `//qcm go` follows the quest again |
 | `//qcm h-7` | marks square H-7 on the map |
@@ -76,7 +77,7 @@ Ticks, marks, settings and the window's place are kept per character in the add-
 ## Log
 The Log button has two lists. Quests shows every quest and mission under way, by expansion; a click opens it.
 
-Records shows your Records of Eminence: those complete but not claimed (when a reward could not be given, claim it in the game's menu), those active with their counts, and two kinds of suggestion: records from Basics you never did, and repeatable combat records you have not set, which fill up while you fight. A click on a record says what to do and what it gives. The add-on does not know which records the game has unlocked for you.
+Records shows your Records of Eminence: those complete but not claimed (when a reward could not be given, claim it in the game's menu), those active with their counts, and two kinds of suggestion: records from Basics you never did, and repeatable combat records you have not set, which fill up while you fight. A click on a record says what to do and what it gives. A field searches all records by their name and shows which are done, active or locked; a locked one says what opens it. The suggestions leave locked records out. The add-on can't tell whether you visited a zone, so a record that waits for that is not marked locked.
 
 The names come from Windower's own resources, your progress from what the game sends when you change zones.
 
@@ -115,7 +116,7 @@ The Route page puts the teleporters you do not have yet in the quickest order to
 - Keep the map window and the guide apart: where they overlap, texts of one show through the other.
 
 ## Development
-Lua 5.1 as in Windower; test with `luajit tests/test_addon.lua`. The data and icons are made from a `quest-compass` checkout beside this one, with `python3 tools/build_data.py` and `python3 tools/build_icons.py` (ImageMagick). See `AGENTS.md`, `TASKS.md`, `DECISIONS.md` and `HANDOFF.md`.
+Lua 5.1 as in Windower; test with `luajit tests/test_addon.lua`. The data and icons are made from a `quest-compass` checkout beside this one, with `python3 tools/build_data.py` and `python3 tools/build_icons.py` (ImageMagick). What records wait for is made with `luajit tools/build_locks.lua <Windower>/addons/chronicle`. See `AGENTS.md`, `TASKS.md`, `DECISIONS.md` and `HANDOFF.md`.
 
 ## Licence
-GPL-3.0-or-later, see `LICENSE`, except `questcompanion/bg-wiki/`: text from [BG Wiki](https://www.bg-wiki.com) under CC BY-NC-SA 3.0, noncommercial use only (see the README there). Positions come from [LandSandBoat](https://github.com/LandSandBoat/server); the walking lines and distances are computed from its navigation meshes, [xiNavmeshes](https://github.com/LandSandBoat/xiNavmeshes) (GPL-2.0). How teleporter menus list what is open comes from [Superwarp](https://github.com/AkadenTK/superwarp). © 2026 DutchProcrastinator. Final Fantasy XI and its maps belong to Square Enix.
+GPL-3.0-or-later, see `LICENSE`, except `questcompanion/bg-wiki/`: text from [BG Wiki](https://www.bg-wiki.com) under CC BY-NC-SA 3.0, noncommercial use only (see the README there). Positions come from [LandSandBoat](https://github.com/LandSandBoat/server); the walking lines and distances are computed from its navigation meshes, [xiNavmeshes](https://github.com/LandSandBoat/xiNavmeshes) (GPL-2.0). How teleporter menus list what is open comes from [Superwarp](https://github.com/AkadenTK/superwarp). What opens a Record of Eminence (`questcompanion/db/locks.lua`) comes from [Chronicle](https://github.com/jintawk/ffxi-chronicle) by jintawk, BSD 3-clause (notice in the file). © 2026 DutchProcrastinator. Final Fantasy XI and its maps belong to Square Enix.

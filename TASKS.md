@@ -4,6 +4,7 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
+- Version 0.40 in the game: Log, Records: type a name in the field. Done, active and locked records say so, and a locked one says what opens it. Compare a few with the game's own menu.
 - Version 0.38 in the game: stand by a teleporter and click Superwarp beside its command; the command shows in chat and Superwarp warps you.
 - Version 0.36 in the game: on step 3 of In a Haze of Glory, before 18:00 it says to wait, and a chat line comes at 18:00.
 - Version 0.35 in the game: on the Search page, click the field and type a name. Nothing should happen in the game (no menus, no chat, you don't walk); after Enter, Esc or a click elsewhere the keys work again. Also try it with the chat line open, and Alt+Tab away while typing.
@@ -11,7 +12,6 @@ Port as much of Quest Compass as possible into the add-on.
 - Version 0.20 in the game: still to see are the ♦ behind a quest you are on, and clicks on names late in a marked line (the √ works).
 
 ## Later
-- Records: say which are locked for you, and search all of them.
 
 ## From Quest Compass (relevant here, not yet done)
 - Regenerate the add-on's data (`tools/build_data.py`) if quest steps change in `quest-compass`. Current on 2026-12-30: a rebuild changes nothing.
@@ -21,6 +21,7 @@ Port as much of Quest Compass as possible into the add-on.
 - None known.
 
 ## Recently Completed
+- [2026-12-30] Version 0.40: records are searchable and say which are locked. Run with a stand-in only.
 - [2026-12-30] Version 0.39: a wait's countdown updates by itself. Run with a stand-in only.
 - [2026-12-30] Version 0.38: a Superwarp button types a route's command in chat and sends it. Run with a stand-in only.
 - [2026-12-30] Version 0.37: 17 more steps with set hours show the wait (Hall of the Gods, night monsters and others). Run with a stand-in only.
