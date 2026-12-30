@@ -17,7 +17,7 @@ Read `HANDOFF.md` (if present), `TASKS.md` and `DECISIONS.md` before exploring o
 - Add-on code runs on the game's thread: spread slow work over frames.
 - Read-only towards the game: no injected packets, no commands to the game.
 - Write only in the add-on's own `data/` folder.
-- Never commit game images, DATs, add-on output, character names or ids, also not in screenshots.
+- Never commit game images, DATs, add-on output, character names or ids. Screenshots in `screenshots/` are fine once every name and id is cut off or covered.
 - No names, usernames or home folder paths in committed files.
 - Raise `_addon.version` with every change to the add-on.
 - Say what was not tried in the game.

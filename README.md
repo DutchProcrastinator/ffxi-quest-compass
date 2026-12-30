@@ -2,6 +2,8 @@
 
 A Windower 4 add-on for Final Fantasy XI that brings [Quest Compass](https://github.com/DutchProcrastinator/quest-compass) into the game: as much of it as can be ported.
 
+![The add-on's window on the right of the game, with a step's place on the map of Garlaige Citadel [S]](screenshots/quest-companion.webp)
+
 The window shows what Quest Compass's does: the current step, the zone's map, and the quest and its steps below it. Pick one of three styles under Settings:
 
 | Style | Looks like |
