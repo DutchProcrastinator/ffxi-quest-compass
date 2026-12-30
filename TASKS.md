@@ -4,7 +4,7 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
--3. Try version 0.20 in the game: a √ behind finished quests and missions named in a text, a ♦ behind those you are on; both show (no empty box), and a click still lands on the right name.
+-3. Version 0.20 in the game: still to see are the ♦ behind a quest you are on, and clicks on names late in a marked line (the √ works).
 -2. Try version 0.19 in the game: from the west side of Sauromugue Champaign, then and now, the way to the Cavernous Maw goes through Garlaige Citadel and out at J-10; from that exit the line reaches the maw. Also Go back after a click on a name (0.18).
 -1. Try version 0.17 in the game: names coloured in the texts, a click lands on the right name (also late in a line), the menu, the map window (move, resize, `<` `>`, Route, BG Wiki, your arrow), any stutter when the window is redrawn.
 0. Try version 0.16 in the game: how long a route to Garlaige Citadel takes and whether it freezes; scrolling; whether the window flashes or the map turns white on a redraw; anything drawn over what it shouldn't be.
