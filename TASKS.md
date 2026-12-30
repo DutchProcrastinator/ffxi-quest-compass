@@ -4,6 +4,7 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
+0. Version 0.28 in the game: the Settings page; each On/Off; put on the Warp Ring and warp (also to a home point in the zone you are in): after about 5 seconds a warning and a chat line, gone when you take it off.
 1. Version 0.27 in the game: a step that needs a new day (time left, chat line, New day setting); the warning when an XP or CP ring runs out; "?" beside "Do you have"; `//qcm find` a monster, its map and Route; danger marks, their names on hover, any stutter; the Upgrades page against the game's menus; banners on the Expansions page.
 2. Version 0.20 in the game: still to see are the ♦ behind a quest you are on, and clicks on names late in a marked line (the √ works).
 
@@ -15,7 +16,6 @@ Port as much of Quest Compass as possible into the add-on.
 - Regenerate the add-on's data after new quest steps or stubs land in `quest-compass` (`tools/build_data.py`); the new Rhapsodies, Adoulin, Abyssea and Crystal War steps are not in the add-on yet.
 - Check the teleporter menus in the game (step 2 there): which page each region is on, and whether the add-on's menu reading matches.
 - Check the danger marks against the real spawns (step 32 there).
-- Warn the player if the Warp Ring is still on after warping.
 - Upgrades page: check storage, jobs, weapon skills, Trusts, mounts and maps against the game's menus (step 43 there).
 - Windower's add-on collection (Final Task there): BSD 3-clause for the add-on file, a readme and an `addons.xml` entry, and ask before opening the pull request.
 
@@ -23,6 +23,7 @@ Port as much of Quest Compass as possible into the add-on.
 - Standing at H-8 on map 1 of Garlaige Citadel [S] sometimes quickly switches to map 4 and back again.
 
 ## Recently Completed
+- [2026-12-30] Version 0.28: Settings grouped under headings with On/Off switches, among them for the ring warning and a new one for a Warp Ring left equipped. Run with a stand-in only.
 - [2026-12-30] Versions 0.24 to 0.27: the rest of Quest Compass — day waits and their notice, ring warning, "?" help, monster and NPC search, danger marks (same as the app on 4 zones with the real maps), Upgrades page, expansion banners (rendered from the real files). Item icons left out with the bag pages. Not tried in the game.
 - [2026-12-30] Owner reported these in-game checks as done (versions 0.15 to 0.22: reading time, teleports route, Warp Ring, Crystal tabs, striped line, window at login, Choose, resizing, text, wheel, Go back, Garlaige route, Log page, Size setting). No results given beyond "done".
 - [2026-12-30] Version 0.23: text no longer runs past the window (Arial's real widths). Run with a stand-in only.

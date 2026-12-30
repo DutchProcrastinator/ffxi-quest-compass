@@ -2,7 +2,7 @@
 -- Read-only towards the game: it sends nothing, and writes only in its own data folder.
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.27'
+_addon.version = '0.28'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -694,13 +694,16 @@ local function draw_content()
     end
     local rows, title = pages[view.page](app)
     if view.back and view.back[1] then table.insert(rows, 1, {buttons = {{'Go back', app.back}}}) end
-    local ran_out = memory and ring.warning(memory)
-    if ran_out then
-        table.insert(rows, 1, {text = ran_out, color = 'claim', back = 'panel', buttons = {{'OK', function()
-            memory.lost = {}
+    local function warn(text, dismiss)
+        table.insert(rows, 1, {text = text, color = 'claim', back = 'panel', buttons = {{'OK', function()
+            dismiss()
             app.changed()
         end}}})
     end
+    local ran_out = memory and memory.rings ~= false and ring.warning(memory)
+    if ran_out then warn(ran_out, function() memory.lost = {} end) end
+    local worn = memory and memory.warp_ring ~= false and ring.warp_warning()
+    if worn then warn(worn, ring.dismiss) end
     if view.page == 'quest' then
         y = draw_quest(x, y, room, bottom)
     else
@@ -804,7 +807,7 @@ local function watch_waits()
     end
 end
 
--- Warns when the bonus of an experience or capacity ring has run out.
+-- Warns when the bonus of an experience or capacity ring has run out, and of a Warp Ring left on.
 local function watch_ring()
     local player = windower.ffxi.get_player()
     if not (memory_of and player and player.buffs) or windower.ffxi.get_info().zone == 0 then return ring.forget() end
@@ -812,6 +815,10 @@ local function watch_ring()
         keep()
         dirty = shown
     end
+    if memory.warp_ring == false then return end
+    local changed, told = ring.watch_warp(os.time())
+    if told then say(told) end
+    if changed then dirty = shown end
 end
 
 local function superwarp_here()
@@ -1096,6 +1103,7 @@ windower.register_event('mouse', function(kind, x, y, delta, blocked)
 end)
 
 windower.register_event('incoming chunk', function(id, data)
+    if id == 0x00A then ring.arrived(os.time()) end     -- in a zone, also the one you were in
     if id == QUEST_LOG then read_quest_log(data)
     elseif character.read(id, data) and memory_of and character.keep(memory) then
         next_plan, dirty = 0, shown
@@ -1136,6 +1144,7 @@ windower.register_event('logout', function()
     character.forget()
     records.forget()
     ring.forget()
+    ring.leave()
     search.forget()
     dangers, dangers_of = nil, nil
     app.view = {page = 'quest', scroll = {}, open = {}}

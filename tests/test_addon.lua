@@ -970,6 +970,51 @@ do
     assert(ring.watch(memory, {249}, 120) and ring.warning(memory):find('Your capacity point bonus has', 1, true))
 end
 
+-- A Warp Ring still on after arriving somewhere is told once, until you take it off.
+do
+    local ring = require('lib/ring')
+    local real, on = windower.ffxi.get_items, true
+    windower.ffxi.get_items = function(which, index)
+        if index then return {id = on and 28540 or 1} end
+        return {equipment = {left_ring = 1, left_ring_bag = 0, right_ring = 0, right_ring_bag = 0}}
+    end
+    assert(not ring.watch_warp(0))
+    ring.arrived(100)
+    assert(not ring.watch_warp(102) and not ring.warp_warning())
+    local changed, told = ring.watch_warp(105)
+    assert(changed and told == ring.warp_warning() and told:find('still equipped', 1, true))
+    assert(not ring.watch_warp(106))
+    on = false
+    assert(ring.watch_warp(107) and not ring.warp_warning())
+    on = true
+    assert(not ring.watch_warp(108) and not ring.warp_warning())     -- putting it on again says nothing
+    windower.ffxi.get_items = real
+    ring.leave()
+end
+
+-- Each setting that is on or off switches, and is kept.
+do
+    events.login()
+    events.prerender()
+    command('size', '440', '720')
+    local at = assert(image('settings-mythril.png') or image('settings-mythril-on.png'), 'settings').set_position
+    click(at[1] + 5, at[2] + 5)
+    for _, setting in ipairs({{'Show dangers on map', 'dangers'}, {'Warn on new day when waiting', 'notify'},
+                              {'Warn when rings run out', 'rings'}, {'Warn when Warp Ring is still equipped', 'warp_ring'}}) do
+        local label = need(setting[1]).set_location
+        for _, value in ipairs({'Off', 'On'}) do
+            local found
+            for _, object in pairs(texts) do
+                if words(object) == value and visible(object) and math.abs(object.set_location[2] - label[2]) < 8 then found = object end
+            end
+            assert(found, setting[1])
+            click(found.set_location[1] + 2, found.set_location[2] + 5)
+            assert(require('lib/store').load(root .. '/addon/data/memory-7.lua')[setting[2]] == (value == 'On'), setting[1])
+        end
+    end
+    events.logout()
+end
+
 -- The search finds monsters and people, and says which zones hold them.
 do
     local search = require('lib/search')

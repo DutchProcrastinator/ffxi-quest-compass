@@ -31,11 +31,12 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 | Character, inventories, equipment, currencies | left out: the game shows them |
 | Time, day, moon and resets | yes, by command |
 | Waits for a new game or real day | yes: how long is left, and a chat line when it starts |
-| Ring warning, expansion banners | yes |
+| Ring warning, expansion banners | yes, switch the warning off under Settings |
+| Warp Ring still equipped after you arrive somewhere | the add-on's own, switch off under Settings |
 | Dangerous monsters on the map | yes, switch off under Settings |
 | Guides | yes, opened in your browser |
 | Quests and missions under way, Records of Eminence | the add-on's own, see Log |
-| Settings | size, style, step text |
+| Settings | size, style, step text, dangers on the map, warnings |
 | Routes, fastest way, teleporters to claim, ring cooldowns, Superwarp commands | yes, see Routes |
 | Fastest missing teleports route | yes, see Teleports route |
 | Names in texts as links, with view map, route and BG Wiki | yes, see Links |

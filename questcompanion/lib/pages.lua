@@ -765,47 +765,51 @@ end
 
 function pages.settings(app)
     local memory = app.memory
-    local function wording(value)
+    local function choose(key, value)
         return function()
-            memory.wording = value
+            memory[key] = value
             app.changed()
         end
     end
-    local function notify(value)
-        return function()
-            memory.notify = value
-            app.changed()
+    -- A setting that is on unless switched off. after: what else switching it does.
+    local function toggle(text, key, after)
+        local function switch(value)
+            return function()
+                memory[key] = value
+                if after then after() end
+                app.changed()
+            end
         end
-    end
-    local function dangers(value)
-        return function()
-            memory.dangers = value
-            app.changed()
-        end
+        return {text = text, wrap = true, buttons = {{'On', switch(true), memory[key] ~= false, 40},
+                                                     {'Off', switch(false), memory[key] == false, 40}}}
     end
     local styles = {}
     for _, choice in ipairs(skin.list) do
-        styles[#styles + 1] = {choice[2], function()
-            memory.style = choice[1]
-            app.changed()
-        end, skin.name == choice[1]}
+        styles[#styles + 1] = {choice[2], choose('style', choice[1]), skin.name == choice[1]}
     end
     local sizes = {{}, {}}      -- two rows: all of them don't fit in the narrowest window
     for index, scale in ipairs(ui.sizes) do
         table.insert(sizes[index <= 3 and 1 or 2], {('%d%%'):format(scale * 100 + 0.5), function() app.set_scale(scale) end,
-                                                    ui.scale == scale})
+                                                    ui.scale == scale, 48})
     end
     return {
+        head('Window'),
         {text = 'Style', buttons = styles},
         {text = 'Size', buttons = sizes[1], tight = true},
         {text = '', buttons = sizes[2]},
-        {text = 'Step text', buttons = {{'Own', wording(nil), memory.wording ~= 'wiki'}, {"BG Wiki's words", wording('wiki'), memory.wording == 'wiki'}}},
-        {text = 'New day', buttons = {{'Tell me', notify(true), memory.notify ~= false}, {"Don't", notify(false), memory.notify == false}}},
-        {text = 'Dangers', buttons = {{'On the map', dangers(true), memory.dangers ~= false}, {'Off', dangers(false), memory.dangers == false}}},
         gap(),
-        note('Dangers: Notorious Monsters (purple) and monsters above your level (orange). Point at one for its name. Positions come from a server emulator.'),
-        note('Tell me: a chat line when the new day your step waits for starts.'),
-        note("Quest Compass's offline maps and game folder have no use here: the add-on runs inside the game."),
+        head('Quests'),
+        {text = 'Step text', buttons = {{'Own', choose('wording', nil), memory.wording ~= 'wiki'},
+                                        {"BG Wiki's words", choose('wording', 'wiki'), memory.wording == 'wiki'}}},
+        gap(),
+        head('Map'),
+        toggle('Show dangers on map', 'dangers'),
+        note('Notorious Monsters (purple) and monsters above your level (orange). Point at one for its name. Positions come from a server emulator.'),
+        gap(),
+        head('Warnings'),
+        toggle('Warn on new day when waiting', 'notify'),
+        toggle('Warn when rings run out', 'rings', function() memory.lost = {} end),
+        toggle('Warn when Warp Ring is still equipped', 'warp_ring'),
     }, 'Settings'
 end
 
