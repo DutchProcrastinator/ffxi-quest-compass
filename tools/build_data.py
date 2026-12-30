@@ -394,6 +394,11 @@ def write_travel(db, ways):
     write_roads(db / "roads", roads)
 
 
+def shops():
+    """{item: the NPCs that sell it}, from tools/build_shops.py."""
+    return json.loads((SOURCE / "questcompass" / "shops.json").read_text(encoding="utf8"))["items"]
+
+
 def write_links(db, guide):
     """The names that become links (questcompass/wiki.py and guide.py). Zone names are the game's, added in the add-on."""
     places = json.loads((SOURCE / "quests" / "places.json").read_text(encoding="utf8"))
@@ -402,7 +407,10 @@ def write_links(db, guide):
         "names": sorted(guide.links), "pages": wiki.PAGES, "quests": guide.quest_links,
         "spawns": {name: [{"zone": p["zone"], "level": p["level"], "at": numbers([at[:2] for at in p["at"]])} for p in found]
                    for name, found in spawns.items()},
-        "sources": places["sources"],
+        # A shop that is only open to you at times stays out when another one always sells the item.
+        "sources": places["sources"] | {item: [[s["zone"], s["spot"], s["note"]] for s in
+                                               [s for s in found if "only while" not in s["note"]] or found]
+                                        for item, found in shops().items()},
     }, "Names that are links, from quest-compass (GPL-3.0-or-later; positions from LandSandBoat).")
 
 
@@ -507,6 +515,9 @@ def main():
     spots = {int(zone): {name: {"world": s["world"], "map": s.get("map", 0) + 1, "label": s["label"]}
                          for name, s in place["spots"].items()}
              for zone, place in json.loads((SOURCE / "quests" / "places.json").read_text(encoding="utf8"))["zones"].items()}
+    for found in shops().values():
+        for s in found:
+            spots.setdefault(s["zone"], {})[s["spot"]] = {"world": s["world"], "map": s.get("map", 0) + 1, "label": s["label"]}
     write(db / "places.lua", spots, "Places the steps point at, from quest-compass (GPL-3.0-or-later; positions from LandSandBoat).")
 
     write_travel(db, ways)

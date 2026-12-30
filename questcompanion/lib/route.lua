@@ -270,9 +270,18 @@ function route.plan(env)
     out.floor = floors.mine(zone, env.x, env.north, env.height)
     local step = env.step
     local there
+    if destination and destination.places then       -- an item: the shop that is quickest to reach from here
+        local to_zone, name = goal_of(env, destination, zone)
+        local note
+        for _, p in ipairs(destination.places) do
+            if p[1] == to_zone and p[2] == name then note = p.note end
+        end
+        destination = {zone = to_zone, spot = name, item = destination.item, note = note}
+    end
     if destination then
         there = destination.spot and route.spot(destination.zone, destination.spot)
         out.label = there and there.label or travel.zone_name(destination.zone)
+        if destination.item then out.label = ('%s from %s, %s'):format(destination.item, out.label, destination.note) end
         step = {zone = destination.zone, spot = destination.spot}
         local arrived = zone == destination.zone and not there
         out.head = arrived and 'You are in ' .. out.label or 'Go to ' .. out.label

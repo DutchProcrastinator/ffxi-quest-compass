@@ -720,6 +720,25 @@ do
     assert(route.plan({zone = 129, progress = bare, marks = {}, step = fight, destination = {zone = 164}}).travel)
 end
 
+-- An item a shop sells leads to the seller that is quickest to reach: the one in your zone, when there is one.
+do
+    local links, map = require('lib/links'), require('lib/map')
+    local real = map.zone
+    map.zone = function() return {{0, 0.4, 0, 0, 0}} end       -- the made-up game has few maps; shops need theirs
+    local res = {zones = {}}
+    local sellers = assert(links.sellers(res, 'Hatchet'))
+    local function plan(zone) return route.plan({zone = zone, progress = bare, marks = {}, destination = {item = 'Hatchet', places = sellers}}) end
+    for _, to in ipairs(sellers) do
+        assert(to[1] ~= 48, 'a shop that is not always open, with others that are')
+        local planned = plan(to[1])
+        assert(planned.goal == to[1] and planned.target and planned.label:find('^Hatchet from '), planned.label)
+    end
+    assert(plan(230).label == 'Hatchet from Ostalie, 500 gil', plan(230).label)
+    assert(not links.sellers(res, 'Gnole Claw'))
+    map.zone = real
+    links.sellers({zones = {}}, 'Hatchet')       -- the names are built again for whoever comes next
+end
+
 -- Planning gives up the frame only inside its own job, not in another coroutine such as an event of Windower's.
 do
     local budget = require('lib/budget')

@@ -7,7 +7,7 @@ local ui = require('lib/ui')
 
 local links = {}
 local BASE = 'https://www.bg-wiki.com/ffxi/'
-local data, known, routes, zones, built_for
+local data, known, routes, sellers, zones, built_for
 
 local function load()
     if data == nil then
@@ -42,7 +42,7 @@ local function key(text, at) return text:match('^%w+', at) or text:sub(at or 1, 
 -- The names that are links, and where a route can lead for them: {zone, spot}. The zones' names are the game's.
 local function build(res)
     if known and built_for == res then return end
-    built_for, known, routes, zones = res, {}, {}, {}
+    built_for, known, routes, sellers, zones = res, {}, {}, {}, {}
     local names, all = {}, {}
     for _, name in ipairs(load().names) do names[name] = true end
     for name in pairs(data.quests) do all[name] = true end
@@ -65,10 +65,14 @@ local function build(res)
         end
     end
     for item, list in pairs(data.sources) do
-        local found = {}
+        local found, shops = {}, {}
         for _, to in ipairs(list) do
-            if spot_of(to[1], to[2]) then found[#found + 1] = {zone = to[1], spot = to[2]} end
+            if spot_of(to[1], to[2]) then
+                found[#found + 1] = {zone = to[1], spot = to[2]}
+                if to[3] then shops[#shops + 1] = {to[1], to[2], note = to[3]} end       -- a shop says what to expect
+            end
         end
+        sellers[item] = shops[1] and shops or nil
         routes[item] = found[1] and found or nil
     end
     for name in pairs(names) do all[name] = true end
@@ -84,6 +88,12 @@ end
 function links.routes(res, name)
     build(res)
     return routes[name] or {}
+end
+
+-- The NPCs that sell an item, as places a route can choose between: {zone, spot name, note = price and limits}.
+function links.sellers(res, name)
+    build(res)
+    return sellers[name]
 end
 
 local CALLED_WORDS = {'mission', 'missions', 'quest', 'quests'}

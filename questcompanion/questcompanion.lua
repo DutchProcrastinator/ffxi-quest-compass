@@ -3,7 +3,7 @@
 -- you click its Superwarp button. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.72'
+_addon.version = '0.73'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -196,7 +196,7 @@ end
 
 local function plan_key()
     local to = app.destination()
-    return table.concat({app.quest.id, select(2, step_in_view()), app.zone, to and to.zone or '', to and to.spot or ''}, ' ')
+    return table.concat({app.quest.id, select(2, step_in_view()), app.zone, to and (to.zone or to.item) or '', to and to.spot or ''}, ' ')
 end
 
 -- The last route planned, when it is still about what is in view.
@@ -271,6 +271,11 @@ function app.follow(name, as_quest)
         remember()
         app.view.link = {name = name, as_quest = true, step = (step_in_view())}
         return app.go('link')
+    end
+    local sellers = links.sellers(app.res, name)
+    if sellers then       -- an item a shop sells: straight to the one that is quickest to reach
+        remember()
+        return app.go_to({item = name, places = sellers})
     end
     local places = links.spawns(app.res, name)
     if places[1] then return app.show_map(name, places, true) end
