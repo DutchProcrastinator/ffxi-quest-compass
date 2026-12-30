@@ -5,6 +5,9 @@ Written 2026-12-30. How things work and what was found out: `docs/notes.md` (loo
 - 32 Abyssea side quests got real steps (`agy`): `quests/`, `quests/places.json`, `bg-wiki/`, `questcompass/wiki.py`, `tools/build_wiki.py`, and walking lines for zone 119 (`tools/build_roads.py`, `quests/roads.json`, `walks.json`). `tools/build_cutscenes.py` found no new numbers in them.
 - Before that: routes turn where walkable lines cross, the reading time of a step's cutscene (`questcompass/cutscenes.py`, `docs/notes.md` "Cutscene length"), Warp Ring and Cudgel cooldown under the ways. Older work: "Recently Completed" in `TASKS.md`.
 
+## Archived
+2026-12-30: no longer maintained and archived on GitHub; [quest-companion](https://github.com/DutchProcrastinator/quest-companion) is the successor. To work here again, unarchive it first. The notes below are from before. Windower pull request 2626 is closed.
+
 ## Current State
 - 177 tests pass. Everything is committed and pushed.
 - Installed copy was last updated to `21241ba`, so it lacks the 32 new quests; the owner still has to restart the app. Add-on 0.13 needs `//lua reload questcompass`.
