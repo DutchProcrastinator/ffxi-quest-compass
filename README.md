@@ -2,7 +2,7 @@
 
 A Windower 4 add-on for Final Fantasy XI that brings [Quest Compass](https://github.com/DutchProcrastinator/quest-compass) into the game: as much of it as can be ported.
 
-The window follows Quest Compass's: a sidebar, the current step above the zone's map, the quest and its steps below it, and a bar with Vana'diel's time, day and moon, your jobs and your inventory.
+The window follows Quest Compass's: a sidebar, the current step above the zone's map, and the quest and its steps below it.
 
 What the game already shows you, such as your character, bags, equipment and currencies, is left out.
 
@@ -18,7 +18,7 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 | Search | quests, missions and zones, by command |
 | My teleporters | yes, read from the game where it tells; your own marks count first |
 | Character, inventories, equipment, currencies | left out: the game shows them |
-| Time, day, moon and resets | yes |
+| Time, day, moon and resets | yes, by command |
 | Guides | yes, opened in your browser |
 | Settings | step text |
 | Routes, fastest way, teleporters to claim, ring cooldowns, Superwarp commands | yes, see Routes |
@@ -30,10 +30,13 @@ Copy the folder `questcompanion` into Windower's `addons` folder, then type in t
 
     //lua load questcompanion
 
+To load it every time, add `lua load questcompanion` to Windower's `scripts/init.txt`. The window opens by itself once your character is in a zone.
+
 ## Use
 | Command | Does |
 |---|---|
 | `//qcm` | shows the window |
+| `//qcm times` | the coming days, moons and resets |
 | `//qcm find fire in the hole` | searches quests and missions |
 | `//qcm go batallia downs` | shows the way to a zone; `//qcm go` follows the quest again |
 | `//qcm h-7` | marks square H-7 on the map |
@@ -47,14 +50,14 @@ With the mouse: click the sidebar, rows and buttons, scroll lists with the wheel
 Ticks, marks, settings and the window's place are kept per character in the add-on's `data` folder.
 
 ## Progress
-The add-on reads your quest and mission logs, so it shows the first thing you still have to do, and steps tick as you play. Change zones once after loading it the first time: that is when the game sends the logs. They are then kept per character. Cutscenes are only noticed while the add-on runs.
+The add-on reads your quest and mission logs, so it shows the first thing you still have to do, and steps tick as you play. Change zones once after loading it the first time: that is when the game sends the logs. They and your teleporters are then kept per character and used until the game sends them again. Cutscenes are only noticed while the add-on runs.
 
 Choose shows another quest or mission of the expansion (`x` done, `>` under way) until you finish it, or until you pick "Next in the story". You can still tick steps yourself, for what the game does not tell.
 
 ## Routes
 When the step is in another zone, the quickest way is listed below the map: zone lines, home points, survival guides, waypoints, spells, maws, ships and the other teleporters you have. The first walk is drawn as dots on the map. "More routes" shows the alternatives, and "Route" at a teleporter you can claim here leads you to it. If you have the Superwarp add-on, its command is shown with each teleport; you type it yourself.
 
-The add-on reads your teleporters when the game sends them: change zones once. Some lists only come when you open that teleporter's menu, and Warp needs you to say where your home point is, under My teleporters. Times are estimates, and positions come from a server emulator, so details can differ from the game.
+The add-on reads your teleporters when the game sends them, on changing zones, and keeps them. Some lists only come when you open that teleporter's menu, and Warp needs you to say where your home point is, under My teleporters. Times are estimates, and positions come from a server emulator, so details can differ from the game.
 
 ## Limits
 - Waiting for a new game or real day is mentioned, not timed.

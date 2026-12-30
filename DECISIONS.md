@@ -15,3 +15,5 @@
 - [2026-12-30] Planning runs as a coroutine, a few milliseconds a frame, and pauses only inside that job — searching takes longer than a frame.
 - [2026-12-30] Walking lines are cut at their crossings by `tools/build_data.py`, not in the game, and kept per zone.
 - [2026-12-30] Superwarp's commands are shown, never sent — the add-on only reads.
+- [2026-12-30] The window opens by itself once a character is in a zone; closing it lasts until the next login or reload — asked by the owner.
+- [2026-12-30] No bottom bar, asked by the owner; the coming days stay reachable with `//qcm times`.

@@ -2,7 +2,7 @@
 -- Read-only towards the game: it sends nothing, and writes only in its own data folder.
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.9'
+_addon.version = '0.10'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -16,7 +16,7 @@ local travel = require('lib/travel')
 local route = require('lib/route')
 local character = require('lib/character')
 
-local TITLE, BAR, SIDE = 22, 22, 40      -- heights of the title bar and the bottom bar, width of the sidebar
+local TITLE, SIDE = 22, 40               -- height of the title bar, width of the sidebar
 local GRIP = 14
 local SMALLEST_WIDTH, SMALLEST_HEIGHT, MINIMIZED_WIDTH = 340, 420, 256
 local BUTTONS = {{'close', 'X'}, {'max', 'O'}, {'min', '_'}}       -- from the right
@@ -32,7 +32,8 @@ local shown, minimized, restore = false, false, nil
 local drag                       -- {what = 'move' or 'size', x, y}: the mouse's offset
 local held = false               -- a press on the window: its release is not for the game
 local dirty = false              -- draw again at the next frame
-local live = {}                  -- what changes while the window stands: the arrow and the bar, or the frame
+local live = {}                  -- what changes while the window stands: the arrow and the dots, or the frame
+local opening = false            -- the window opens by itself, as soon as a character is in a zone
 local next_dot, next_second = 0, 0
 
 local QUEST_LOG, DIALOG_CHOICE = 0x056, 0x05B
@@ -61,8 +62,9 @@ local function load_memory()
     memory.ticks, memory.marks, memory.logs, memory.events = memory.ticks or {}, memory.marks or {}, memory.logs or {}, memory.events or {}
     memory.currencies = nil
     for log, flags in pairs(logs) do memory.logs[log] = flags end
-    if id and next(logs) then store.save(folder .. 'memory-' .. id .. '.lua', memory) end
-    character.keep(memory)
+    if character.keep(memory) or next(logs) then
+        if id then store.save(folder .. 'memory-' .. id .. '.lua', memory) end
+    end
     app.memory, stale = memory, true
     local window = memory.window
     if window then left, top, width, height = window[1], window[2], window[3], window[4] end
@@ -222,32 +224,8 @@ local function place_me()
     ui.show(live.me, x >= 0 and x <= 512 and y >= 0 and y <= 512)
 end
 
-local function bar_words()
-    local now = os.time()
-    local today = clock.today(now)
-    local player = windower.ffxi.get_player()
-    local job = player and player.main_job and player.main_job .. (player.main_job_level or '')
-        .. (player.sub_job and '/' .. player.sub_job .. (player.sub_job_level or '') or '') or ''
-    local bag = windower.ffxi.get_bag_info(0)
-    return clock.time(now), today, today.moon:match('^Full') and 'Full' or today.moon:match('^New') and 'New'
-        or (today.moon:match('^Wax') or today.moon:match('^First')) and 'Moon +' or 'Moon -',
-        job, bag and bag.count and ('Bag %d/%d'):format(bag.count, bag.max) or ''
-end
-
-local function draw_bar()
-    local y = height - BAR
-    ui.rect(0, y, width, BAR, 'panel')
-    local time, today, moon, job, bag = bar_words()
-    live.clock = ui.text(8, y + 3, time, 'ink')
-    live.day = ui.text(52, y + 3, today.day, today.color)
-    live.moon = ui.text(142, y + 3, moon .. ' ' .. today.percent .. '%', 'mute')
-    ui.hit(0, y, 220, BAR, function() app.go('times') end)
-    live.job = ui.text(226, y + 3, job, 'mute')
-    live.bag = ui.text(width - GRIP - 8 - ui.width(bag), y + 3, bag, 'mute')
-end
-
 local function draw_side()
-    ui.rect(0, TITLE, SIDE, height - TITLE - BAR, 'panel')
+    ui.rect(0, TITLE, SIDE, height - TITLE, 'panel')
     local y = TITLE + 6
     local function button(page, on, content)
         if on then
@@ -339,7 +317,7 @@ end
 local function draw_content()
     local view = app.view
     local x, y, room = SIDE + 8, TITLE + 6, width - SIDE - 12
-    local bottom = height - BAR - 4
+    local bottom = height - GRIP - 2
     local rows, title = pages[view.page](app)
     if view.page == 'quest' then
         local plan, step = app.current_plan(), step_in_view()
@@ -391,7 +369,6 @@ draw = function()
     if not sizing then
         draw_side()
         draw_content()
-        draw_bar()
     end
     local grip = ui.rect(width - GRIP, height - GRIP, GRIP, GRIP, {220, 220, 220}, 180)
     if sizing then live.frame = {back = back, title = title, grip = grip} end
@@ -516,16 +493,21 @@ end
 
 windower.register_event('load', function()
     if not windower.dir_exists(folder) then windower.create_dir(folder) end
-    local data = windower.packets and windower.packets.last_incoming(QUEST_LOG)
-    if data then read_quest_log(data) end
+    -- The quest log comes last: reading it loads what is kept, which then takes these along.
     for _, id in ipairs(character.incoming) do
-        data = windower.packets and windower.packets.last_incoming(id)
+        local data = windower.packets and windower.packets.last_incoming(id)
         if data then character.read(id, data) end
     end
+    local data = windower.packets and windower.packets.last_incoming(QUEST_LOG)
+    if data then read_quest_log(data) end
+    opening = true
     say('//qcm shows the window, //qcm find <name> searches quests, //qcm H-7 marks a square, //qcm off closes it.')
 end)
 
+windower.register_event('login', function() opening = true end)
+
 windower.register_event('addon command', function(command, ...)
+    opening = false
     local a, b = ...
     command = (command or ''):lower()
     local column, row = command:match('^([a-o])%-(%d+)$')
@@ -534,6 +516,7 @@ windower.register_event('addon command', function(command, ...)
     local view = app.view
     if column and tonumber(row) >= 1 and tonumber(row) <= 15 then view.square, view.page = {column:byte() - 97, tonumber(row) - 1}, 'quest'
     elseif command == 'next' then view.floor, view.page = (view.floor or 1) + 1, 'quest'
+    elseif command == 'times' then view.page = 'times'
     elseif command == 'find' then view.find, view.page, view.scroll.find = table.concat({...}, ' '), 'find', 0
     elseif command == 'go' then
         local words = table.concat({...}, ' ')
@@ -552,6 +535,13 @@ windower.register_event('addon command', function(command, ...)
 end)
 
 windower.register_event('prerender', function()
+    if opening then
+        local info = windower.ffxi.get_info()
+        if info.zone and info.zone > 0 and windower.ffxi.get_player() then
+            opening = false
+            show()
+        end
+    end
     if not shown then return end
     if dirty then draw() end
     local now = os.clock()
@@ -560,7 +550,7 @@ windower.register_event('prerender', function()
         next_dot = now + 0.1
         place_me()
     end
-    if now >= next_second and live.clock then
+    if now >= next_second then
         next_second = now + 1
         read_progress()
         if progress_signature() ~= signature and app.view.page == 'quest' and not minimized and not drag then
@@ -568,12 +558,6 @@ windower.register_event('prerender', function()
         end
         local info = windower.ffxi.get_info()
         clock.set(info.time and math.floor(info.time), os.time())
-        local time, today, moon, job, bag = bar_words()
-        ui.set_text(live.clock, time)
-        ui.set_text(live.day, today.day)
-        ui.set_text(live.moon, moon .. ' ' .. today.percent .. '%')
-        ui.set_text(live.job, job)
-        ui.set_text(live.bag, bag)
     end
 end)
 

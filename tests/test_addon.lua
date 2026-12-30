@@ -41,7 +41,10 @@ windower = {
     register_event = function(name, call) events[name] = call end,
     add_to_chat = function(_, text) said = text end,
     open_url = function(url) opened = url end,
-    packets = {last_incoming = function() return ('\0'):rep(36) .. '\80\0' end},    -- the log of one kind of quest
+    packets = {last_incoming = function(id)
+        if id == 0x056 then return ('\0'):rep(36) .. '\80\0' end                  -- the log of one kind of quest
+        if id == 0x063 then return '\0\0\0\0\6\0\0\0' .. ('\1'):rep(64) end          -- your teleporters
+    end},
     dir_exists = function() return false end,
     create_dir = function(path) os.execute('mkdir -p "' .. path .. '"') end,
     get_windower_settings = function() return {ui_x_res = 1920, ui_y_res = 1080} end,
@@ -112,7 +115,11 @@ local function wheel(times)
 end
 
 events.load()
-command()
+-- What the game sent before a reload is kept right away.
+assert(require('lib/store').load(root .. '/addon/data/memory-7.lua').teleports == ('01'):rep(64))
+-- The window opens by itself once you are in a zone.
+assert(not next(prims))
+events.prerender()
 local x, y, w, h = window()
 assert(w == 440 and h == 720 and x == 1920 - 440 - 20 and y == 40, said)
 
@@ -131,8 +138,8 @@ for _, object in pairs(prims) do
 end
 assert(square and math.abs(square.set_position[1] - image('87-1.bmp').set_position[1] - 240 * scale) < 0.01)
 
--- The bar.
-need('WAR75') need('Bag 1/80') need('Moon')
+-- No bar at the bottom.
+assert(not text('WAR75') and not text('Bag '))
 
 -- A quest: tick a step, read it back, undo, and keep it in the file.
 need('Show: next in the story')
@@ -343,8 +350,8 @@ press('Choose')
 need('Next in the story')
 press('Back')
 
--- The clock opens the coming days.
-press('Moon')
+-- The coming days.
+command('times')
 need('Coming days') need('Next moons')
 press('Back')
 need('Show: next in the story')
@@ -362,7 +369,7 @@ assert(mouse(10, 5, 5, -1) == false)
 -- Drag the corner, within the smallest and largest size.
 x, y, w, h = window()
 mouse(1, x + w - 5, y + h - 5)
-assert(not image('87-1.bmp') and not text('WAR75'), 'resizing moves a frame only')
+assert(not image('87-1.bmp') and not text('Show: '), 'resizing moves a frame only')
 mouse(0, x + w + 95, y + h + 45)
 events.prerender()
 assert(select(3, window()) == w + 100 and select(4, window()) == h + 50)
@@ -373,7 +380,7 @@ mouse(0, 5000, 5000)
 events.prerender()
 assert(x + select(3, window()) <= 1920 and y + select(4, window()) <= 1080)
 mouse(2, 5000, 5000)
-assert(image('87-1.bmp') and text('WAR75'), 'drawn again when let go')
+assert(image('87-1.bmp'), 'drawn again when let go')
 command('size', '440', '720')
 
 local function button(from_right)       -- 1 close, 2 maximize, 3 minimize
@@ -402,6 +409,12 @@ command()
 assert(window() == x)
 command('off')
 assert(not next(prims) and not next(texts))
+events.prerender()
+assert(not next(prims), 'closed stays closed')
+events.logout()
+events.login()
+events.prerender()
+assert(next(prims), 'open again at the next login')
 events.logout()
 
 -- After a reload the quest list isn't read yet, while the memory already names a quest.
