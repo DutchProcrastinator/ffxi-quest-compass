@@ -18,6 +18,16 @@ Port as much of Quest Compass as possible into the add-on.
 - Links inside texts, spawn maps, search for monsters and NPCs, dangerous monsters.
 - Item icons, expansion banners, the rest of the character page, new-day notifications.
 
+## From Quest Compass (relevant here, not yet done)
+- Regenerate the add-on's data after new quest steps or stubs land in `quest-compass` (`tools/build_data.py`); the new Rhapsodies, Adoulin, Abyssea and Crystal War steps are not in the add-on yet.
+- Check the teleporter menus in the game (step 2 there): which page each region is on, and whether the add-on's menu reading matches.
+- Map: mark Notorious Monsters and monsters above your level; check the danger marks against the real spawns (step 32 there).
+- Warp Ring and Cudgel cooldown shown with the way, with the wait it would take.
+- Warn the player if the Warp Ring is still on after warping.
+- Ring warning: an XP or CP ring's bonus is read from the game, and the warning stops while it lasts.
+- Upgrades page: check storage, jobs, weapon skills, Trusts, mounts and maps against the game's menus (step 43 there).
+- Windower's add-on collection (Final Task there): BSD 3-clause for the add-on file, a readme and an `addons.xml` entry, and ask before opening the pull request.
+
 ## Active Bugs / Blockers
 - None.
 
