@@ -416,6 +416,22 @@ for _, dot in ipairs(dots()) do
     local of = image('87-1.bmp')
     assert(dot.set_position[1] >= of.set_position[1] - 3 and dot.set_position[1] <= of.set_position[1] + of.set_size[1], 'a dot off the map')
 end
+do      -- the goal's name stands beside the way, not on it
+    local goal, names, ui = image('goal.png'), 0, require('lib/ui')
+    for _, object in pairs(texts) do
+        local at = object.set_location
+        if goal and visible(object) and object.set_bg_visibility[1] and math.abs(at[2] - goal.set_position[2]) < 45
+                and words(object) ~= 'Notorious' and words(object) ~= 'Above your level' then
+            names = names + 1
+            local wide = ui.width(words(object), 9) + 6
+            for _, dot in ipairs(dots()) do
+                local x, y = dot.set_position[1] + 2, dot.set_position[2] + 2
+                assert(not (x > at[1] and x < at[1] + wide and y > at[2] and y < at[2] + 16), 'the name covers the way')
+            end
+        end
+    end
+    print('goal names checked: ' .. names)
+end
 press('Back to the quest')
 frames()
 assert(not text('Your own route'))

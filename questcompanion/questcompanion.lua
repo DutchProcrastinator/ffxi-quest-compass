@@ -2,7 +2,7 @@
 -- Read-only towards the game: it sends nothing, and writes only in its own data folder.
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.31'
+_addon.version = '0.32'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -312,6 +312,43 @@ local function press(button)
     draw()
 end
 
+-- Where the goal's name goes, as quest-compass places its tag: of the places around the goal, the one that covers
+-- the least of the goal, you and the way. {right, down} of the goal to the text's baseline; 0 is centred on it.
+local NAME_AT = {{10, -12}, {-10, -12}, {10, 18}, {-10, 18}, {0, -15}, {0, 21}, {0, -34}, {0, 40}}
+
+local function place_name(on)
+    local goal = live.goal
+    if not goal then return end
+    local size, wide = live.map_size, ui.width(goal.label, 9) + 6
+    local keep = {{goal.x, goal.y, 6, 1000}}
+    local me = windower.ffxi.get_mob_by_target('me')
+    if me then
+        local x, y = map.to_map(live.entry, me.x, me.y)
+        keep[2] = {x * size / 512, y * size / 512, 9, 100}
+    end
+    for index = 2, #on do
+        local a, b = on[index - 1], on[index]
+        local steps = math.max(1, math.ceil(b.length / 4))
+        for step = 0, steps do
+            local t = step / steps
+            keep[#keep + 1] = {a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, 2, 1}
+        end
+    end
+    local best_x, best_y, least
+    for _, at in ipairs(NAME_AT) do
+        local beside = at[1] > 0 and goal.x + at[1] or at[1] < 0 and goal.x + at[1] - wide or goal.x - wide / 2
+        local x = math.max(0, math.min(size - wide - 4, beside))
+        local y = math.max(14, math.min(size - 7, goal.y + at[2]))
+        local cost = 0
+        for _, point in ipairs(keep) do
+            local px, py, r = point[1], point[2], point[3]
+            if px > x - r and px < x + wide + r and py > y - 11 - r and py < y + 5 + r then cost = cost + point[4] end
+        end
+        if not least or cost < least then best_x, best_y, least = x, y, cost end
+    end
+    ui.place(goal.item, live.map_x + best_x, live.map_y + best_y - 11)
+end
+
 -- The way along the map drawn now: to the target on this map, or up to where it leaves your floor.
 -- A straight guess, where the ground isn't known, gets longer stripes.
 local function place_route()
@@ -364,6 +401,7 @@ local function place_route()
         if into > long then start, into = start + period, 0 end
         return (start + into) * stretch
     end)
+    place_name(on)
 end
 
 -- The arrow that points the way you face.
@@ -572,8 +610,9 @@ local function draw_map(x, y, room, size)
     place_route()
     if goal_x then
         ui.image(x + goal_x * scale - 7, y + goal_y * scale - 7, 14, 14, icons .. 'goal.png')
-        ui.text(x + math.max(0, math.min(goal_x * scale + 9, size - ui.width(spot.label, 9) - 6)), y + goal_y * scale - 8, spot.label,
-                {255, 255, 255}, 9, false, true)
+        live.goal = {x = goal_x * scale, y = goal_y * scale, label = spot.label,
+                     item = ui.text(x, y, spot.label, {255, 255, 255}, 9, false, true)}
+        place_route()       -- again, for the name's place
     end
     live.me = ui.image(x, y, 20, 20, arrow(windower.ffxi.get_mob_by_target('me')), 255, area)
     place_me()
