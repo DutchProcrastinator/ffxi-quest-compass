@@ -1299,4 +1299,24 @@ do
     floors.at = at
 end
 
+-- After switching characters the map window stands where the new one had it.
+do
+    local side = require('lib/side')
+    local places = {{zone = 87, map = 1, dots = {}, boxes = {}, text = 't'}}
+    local file = assert(io.open(root .. '/addon/data/memory-8.lua', 'w'))
+    file:write('return {side = {100, 200, 300}}')
+    file:close()
+    events.logout()
+    logged_in.id = 7
+    events.login() events.prerender()
+    side.open('a', nil, places, {1000, 440, 40})
+    events.logout()
+    logged_in.id = 8
+    events.login() events.prerender()
+    side.open('a', nil, places, {1000, 440, 40})
+    local at = prims.questcompanion_map_1.set_position
+    assert(at[1] == 100 and at[2] == 200, at[1] .. ' ' .. at[2])
+    events.logout()
+end
+
 print('ok')

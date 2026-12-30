@@ -23,6 +23,7 @@ Port as much of Quest Compass as possible into the add-on.
 - None known.
 
 ## Recently Completed
+- [2026-12-30] Version 0.42: after switching characters the map window opened where the last one had it. Run with a stand-in only.
 - [2026-12-30] Version 0.41: `//qcm next` got stuck on map 1 after one round; a click after typing threw search results back to the top. Both covered by tests; not tried in the game.
 - [2026-12-30] Version 0.40: records are searchable and say which are locked. Run with a stand-in only.
 - [2026-12-30] Version 0.39: a wait's countdown updates by itself. Run with a stand-in only.
