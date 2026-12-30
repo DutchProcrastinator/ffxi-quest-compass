@@ -7,7 +7,7 @@
 
 **Monster pictures (0.49):** `lib/model.lua`, formats as in `teschnei/lotus-ffxi` (`ffxi/dat/os2`, `sk2`, `mo2`, `dxt3`); a bone's parent is the low byte of its field. `db/models.lua` from `tools/build_models.py <LandSandBoat checkout>` (`git sparse-checkout set data/zones`). Model file: 1300 + model below 1500, 51795 + model - 1500 below 3000, 99907 + model - 3000 from there; most from 3584 up have no model at that place, and equipped looks are left out. Copied to Windower's folder, not tried in the game.
 
-**Waiting for the user:** nothing; on 2026-12-30 the owner reported all open in-game checks up to 0.47 as working on the test server. Older "not tried in the game" notes above are out of date.
+**Waiting for the user:** nothing; on 2026-12-30 the owner reported all open in-game checks up to 0.47 as working on the test server, and later 0.49 and 0.51 to 0.56 as checked. Still open: 0.50 and 0.57 (`TASKS.md`). Older "not tried in the game" notes above are out of date.
 
 **Next step:** fix what the user reports; then the list in `TASKS.md`.
 

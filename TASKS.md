@@ -5,14 +5,7 @@ Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
 - Version 0.57 in the game: on Daughter of a Knight's "Get a Cernunnos Bulb" step without a bulb, the route leads to a Wandering Sapling.
-- Version 0.56 in the game: `//qcm find dancers in distress` on a character that finished it, Optional not ticked: the map and the route lead to a Wandering Sapling (from a part of Jugner Forest [S] without them, by going round).
-- Version 0.55 in the game: `//qcm find knight stalker`, open it: the Optional line names Ceraulian and can be ticked.
-- Version 0.54 in the game: `//qcm find wrath of the griffon`, open it: the Optional line names Wyatt and 20,147 gil, and can be ticked.
-- Version 0.53 in the game: open Dancers in Distress and San d'Oria 5-2: the Optional line stands below the steps. Finish a quest that has one: the window stays on it until the tick; Undo optional tick brings it back.
-- Version 0.52 in the game: My teleporters, switch Use Warp in routes and one kind (say Home Points) off; the way to a far step no longer uses them. Reload the add-on: still off.
-- Version 0.51 in the game: `//qcm find dancers in distress`, open it: each of the three items says where it is (inventory, another bag, or none). Put one in the Mog Safe or Satchel and see the line change.
 - Version 0.50 in the game: pick The original story under the expansion's button, log out and in: the window shows Wings of the Goddess again (for a character past Cavernous Maws).
-- Version 0.49 in the game: `//qcm find forest hare`, open it in a zone: after "Drawing..." its picture stands in the map's corner, see-through around the monster; a click makes it large and small again. The game should not stutter.
 
 ## Later
 - No way known yet (route check, 0.45): Middle Delkfutt's Tower, Stellar Fulcrum and Empyreal Paradox (on the way of some missions), and battle or instance zones such as Dynamis, Nyzul Isle, Walk of Echoes, Provenance.
@@ -28,6 +21,7 @@ Port as much of Quest Compass as possible into the add-on.
 - None known.
 
 ## Recently Completed
+- [2026-12-30] Versions 0.49 and 0.51 to 0.56: the owner reports them checked in the game. Older "not tried" notes below are out of date.
 - [2026-12-30] Version 0.51: the items a step asks for are looked for in every bag, and about 50 more quests have them listed (`BRING` in `tools/build_data.py`), Dancers in Distress among them. Run with a stand-in only.
 - [2026-12-30] Version 0.49: a picture of the monster in the map window. All 1002 models drawn once with LuaJIT without its compiler: 928 pictures, 74 none, no errors, 0.08 s at most. Not tried in the game.
 - [2026-12-30] Version 0.48: a `//qcm` command while there is no player (zoning) no longer swaps the loaded memory for an empty one. The saved file was never at risk. Covered by a test; not tried in the game.
