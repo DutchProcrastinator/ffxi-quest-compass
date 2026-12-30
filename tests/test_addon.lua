@@ -221,6 +221,7 @@ assert(mouse(10, 5, 5, -1) == false)
 -- Drag the corner, within the smallest and largest size.
 x, y, w, h = window()
 mouse(1, x + w - 5, y + h - 5)
+assert(not image('87-1.bmp') and not text('WAR75'), 'resizing moves a frame only')
 mouse(0, x + w + 95, y + h + 45)
 events.prerender()
 assert(select(3, window()) == w + 100 and select(4, window()) == h + 50)
@@ -231,6 +232,7 @@ mouse(0, 5000, 5000)
 events.prerender()
 assert(x + select(3, window()) <= 1920 and y + select(4, window()) <= 1080)
 mouse(2, 5000, 5000)
+assert(image('87-1.bmp') and text('WAR75'), 'drawn again when let go')
 command('size', '440', '720')
 
 local function button(from_right)       -- 1 close, 2 maximize, 3 minimize

@@ -8,3 +8,4 @@
 - [2026-12-30] Every page is a list that scrolls a row at a time — Windower can't cut drawings off at an edge, and draws all text above all primitives, so nothing pops up over text.
 - [2026-12-30] Quest data, BG Wiki text and icons are generated from `quest-compass` by `tools/` and committed — the add-on folder must work by itself.
 - [2026-12-30] BG Wiki text ships in `questcompanion/bg-wiki/` under CC BY-NC-SA 3.0 — follows `quest-compass`, and many quests have no other text.
+- [2026-12-30] While resizing only an empty frame follows the mouse; contents are drawn on release — redrawing at every step lagged the game.

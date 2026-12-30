@@ -82,8 +82,9 @@ function pages.quest(app)
         elseif quoted ~= '' then
             for line in quoted:gmatch('[^\n]+') do
                 -- The wiki's indents are em spaces, its bullets dots.
-                add(rows, {text = line:gsub('\226\128\131', '   '), back = 'panel'})
+                add(rows, {text = line:gsub('\226\128\131', '   '), back = 'panel', tight = true})
             end
+            rows[#rows].tight = nil
             add(rows, {text = ('From BG Wiki: %s, CC BY-NC-SA 3.0.%s'):format(words.page, words.changed and ' Changed: ' .. words.changed .. '.' or ' Not changed.'),
                        color = 'mute', size = 9, call = function() app.open_url(words.url) end})
         else
@@ -289,7 +290,7 @@ function pages.guides(app)
     for _, group in ipairs(GUIDES) do
         add(rows, gap(), head(group[1]))
         for _, guide in ipairs(group[2]) do
-            add(rows, {text = guide[1], color = 'me', call = function() app.open_url('https://www.bg-wiki.com/ffxi/' .. guide[2]) end}, note(guide[3]))
+            add(rows, {text = guide[1], color = 'me', tight = true, call = function() app.open_url('https://www.bg-wiki.com/ffxi/' .. guide[2]) end}, note(guide[3]))
         end
     end
     return rows, 'Guides'

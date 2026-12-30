@@ -3,6 +3,9 @@
 -- Windower draws all text above all primitives, so nothing here pops up over text: it takes a page instead.
 local ui = {x = 0, y = 0}
 
+local BUTTON, GAP = 22, 6    -- height of a button, space between the rows of a list
+ui.button_height = BUTTON
+
 local items = {}        -- {kind = 'prim' or 'text', name, x, y}
 local hits = {}         -- {x, y, width, height, call, wheel}
 local count = 0
@@ -72,6 +75,7 @@ end
 -- Changes what is drawn, without drawing the window again.
 function ui.set_text(item, text) windower.text.set_text(item.name, text) end
 function ui.set_image(item, path) windower.prim.set_texture(item.name, path) end
+function ui.size(item, width, height) windower.prim.set_size(item.name, width, height) end
 function ui.show(item, visible) windower[item.kind].set_visibility(item.name, visible) end
 function ui.place(item, x, y)
     item.x, item.y = x, y
@@ -135,15 +139,15 @@ function ui.wheel(x, y, width, height, turn)
 end
 
 local function button_width(label)
-    return math.ceil(ui.width(label)) + 14
+    return math.ceil(ui.width(label)) + 18
 end
 ui.button_width = button_width
 
 function ui.button(x, y, label, call, on, width)
     width = width or button_width(label)
-    ui.rect(x, y, width, 20, on and 'go' or 'raise')
-    ui.text(x + (width - ui.width(label)) / 2, y + 2, label, on and 'bg' or 'ink')
-    ui.hit(x, y, width, 20, call)
+    ui.rect(x, y, width, BUTTON, on and 'go' or 'raise')
+    ui.text(x + (width - ui.width(label)) / 2, y + 3, label, on and 'bg' or 'ink')
+    ui.hit(x, y, width, BUTTON, call)
     return width
 end
 
@@ -157,47 +161,52 @@ function ui.find(x, y, what)
 end
 
 -- A list that scrolls a row at a time, so nothing needs to be cut off at its edges.
--- rows: {text, color, size, right, right_color, indent, call, back, buttons = {{label, call, on}}}; a long text wraps.
+-- rows: {text, color, size, right, right_color, indent, call, back, tight, buttons = {{label, call, on}}}; a long text wraps.
+-- A tight row has no space below it.
 function ui.list(x, y, width, height, rows, scroll, scrolled)
     local lines = {}
     for _, row in ipairs(rows) do
         local size, indent = row.size or 10, row.indent or 0
         local taken = row.right and ui.width(row.right, size) + 12 or 0
         local buttons = 0
-        for _, button in ipairs(row.buttons or {}) do buttons = buttons + button_width(button[1]) + 4 end
+        for _, button in ipairs(row.buttons or {}) do buttons = buttons + button_width(button[1]) + 6 end
         local room = width - 14 - indent - taken
         -- Buttons sit beside a short text, else on a line of their own below it.
         local below = buttons > 0 and ui.width(row.text or '', size) > room - buttons
-        local tall = math.floor(size * 1.6 + 2)
+        local tall = math.floor(size * 1.8 + 2)
         local wrapped = (row.text or buttons == 0) and ui.wrap(row.text or '', room, size) or {}
         for number, text in ipairs(wrapped) do
             local beside = number == 1 and buttons > 0 and not below
-            lines[#lines + 1] = {row = row, text = text, first = number == 1, height = beside and math.max(tall, 24) or tall,
+            lines[#lines + 1] = {row = row, text = text, first = number == 1, height = beside and math.max(tall, BUTTON + 4) or tall,
                                  buttons = beside and row.buttons, beside = buttons}
         end
-        if below or #wrapped == 0 then lines[#lines + 1] = {row = row, height = 24, buttons = row.buttons, beside = buttons, left = true} end
+        if below or #wrapped == 0 then lines[#lines + 1] = {row = row, height = BUTTON + 4, buttons = row.buttons, beside = buttons, left = true} end
+        local ending = lines[#lines]
+        ending.gap = not row.tight and row.text ~= '' and GAP or 0
+        ending.height = ending.height + ending.gap
     end
 
     -- The furthest it scrolls is where the last line is at the bottom.
     local last, used = #lines, 0
-    while last > 0 and used + lines[last].height <= height do used, last = used + lines[last].height, last - 1 end
+    while last > 0 and used + lines[last].height - (used == 0 and lines[last].gap or 0) <= height do used, last = used + lines[last].height - (used == 0 and lines[last].gap or 0), last - 1 end
     scroll = math.max(0, math.min(scroll, last))
 
     local top = y
     for index = scroll + 1, #lines do
         local line = lines[index]
         local row, size = line.row, line.row.size or 10
-        if top + line.height > y + height then break end
+        local tall = line.height - (line.gap or 0)
+        if top + tall > y + height then break end
         local left = x + (row.indent or 0)
-        if row.back then ui.rect(x, top, width - 8, line.height, row.back) end
-        if line.text and line.text ~= '' then ui.text(left + 4, top + 1, line.text, row.color, size) end
+        if row.back then ui.rect(x, top, width - 8, tall, row.back) end
+        if line.text and line.text ~= '' then ui.text(left + 4, top + 2, line.text, row.color, size) end
         if line.first and row.right then
-            ui.text(x + width - 12 - ui.width(row.right, size) - (line.buttons and line.beside or 0), top + 1, row.right, row.right_color or 'mute', size)
+            ui.text(x + width - 12 - ui.width(row.right, size) - (line.buttons and line.beside or 0), top + 2, row.right, row.right_color or 'mute', size)
         end
-        if row.call then ui.hit(x, top, width - 8, line.height, row.call) end
+        if row.call then ui.hit(x, top, width - 8, tall, row.call) end
         if line.buttons then
             local at = line.left and left + 4 or x + width - 8 - line.beside
-            for _, button in ipairs(line.buttons) do at = at + ui.button(at, top + 2, button[1], button[2], button[3]) + 4 end
+            for _, button in ipairs(line.buttons) do at = at + ui.button(at, top + 2, button[1], button[2], button[3]) + 6 end
         end
         top = top + line.height
     end

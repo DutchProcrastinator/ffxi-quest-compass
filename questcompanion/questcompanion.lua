@@ -2,7 +2,7 @@
 -- Read-only towards the game: it sends nothing, and writes only in its own data folder.
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.3'
+_addon.version = '0.4'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -30,7 +30,7 @@ local shown, minimized, restore = false, false, nil
 local drag                       -- {what = 'move' or 'size', x, y}: the mouse's offset
 local held = false               -- a press on the window: its release is not for the game
 local dirty = false              -- draw again at the next frame
-local live = {}                  -- what changes while the window stands: the arrow and the bar
+local live = {}                  -- what changes while the window stands: the arrow and the bar, or the frame
 local next_dot, next_second = 0, 0
 
 local draw
@@ -234,21 +234,21 @@ local function draw_content()
         local lines = ui.wrap(step and step.head or quest.name, room, 12)
         for index = 1, math.min(#lines, 2) do
             ui.text(x, y, lines[index], 'ink', 12)
-            y = y + 20
+            y = y + 24
         end
         local size = math.floor(math.min(room - 4, (bottom - y) * 0.6))
-        y = y + draw_map(x + math.floor((room - 4 - size) / 2), y + 2, room, size) + 8
+        y = y + draw_map(x + math.floor((room - 4 - size) / 2), y + 2, room, size) + 12
     else
         local wide = ui.button(x, y, 'Back', function() app.go('quest') end)
         ui.text(x + wide + 10, y + 1, ui.fit(title, room - wide - 10, 12), 'ink', 12)
-        y = y + 26
+        y = y + 32
         for _, tab in ipairs(TABS) do
             if tab[1] == view.page then
                 local at = x
                 for _, other in ipairs(TABS) do
                     at = at + ui.button(at, y, other[2], function() app.go(other[1]) end, other[1] == view.page) + 2
                 end
-                y = y + 26
+                y = y + 32
             end
         end
     end
@@ -271,17 +271,22 @@ draw = function()
     top = math.max(0, math.min(top or 40, screen_height - (minimized and TITLE or height)))
     ui.x, ui.y = left, top
 
-    if not minimized then ui.rect(0, 0, width, height, 'bg', 240) end
-    ui.rect(0, 0, wide, TITLE, {20, 30, 60}, 230)
+    local back = not minimized and ui.rect(0, 0, width, height, 'bg', 240)
+    local title = ui.rect(0, 0, wide, TITLE, {20, 30, 60}, 230)
     ui.text(6, 3, 'Quest Companion')
     for index, button in ipairs(BUTTONS) do
         ui.text(wide - index * TITLE + 7, 3, button[2])
     end
     if minimized then return end
-    draw_side()
-    draw_content()
-    draw_bar()
-    ui.rect(width - GRIP, height - GRIP, GRIP, GRIP, {220, 220, 220}, 180)
+    -- While the corner is dragged the window is an empty frame: drawing it all again at every step stalls the game.
+    local sizing = drag and drag.what == 'size'
+    if not sizing then
+        draw_side()
+        draw_content()
+        draw_bar()
+    end
+    local grip = ui.rect(width - GRIP, height - GRIP, GRIP, GRIP, {220, 220, 220}, 180)
+    if sizing then live.frame = {back = back, title = title, grip = grip} end
 end
 
 local function show()
@@ -322,6 +327,7 @@ local function grab(x, y)
         if button then press(button[1]) else drag = {what = 'move', x = dx, y = dy} end
     elseif dx >= width - GRIP and dy >= height - GRIP then
         drag = {what = 'size', x = width - dx, y = height - dy}
+        draw()
     else
         local call = ui.find(x, y, 'call')
         if call then call() end
@@ -338,9 +344,12 @@ local function drag_to(x, y)
         top = math.max(0, math.min(y - drag.y, screen_height - (minimized and TITLE or height)))
         ui.move(left, top)
     else        -- the corner follows the mouse, the top left stays
-        width = math.min(x - left + drag.x, screen_width - left)
-        height = math.min(y - top + drag.y, screen_height - top)
-        dirty = true
+        width = math.floor(math.max(SMALLEST_WIDTH, math.min(x - left + drag.x, screen_width - left)))
+        height = math.floor(math.max(SMALLEST_HEIGHT, math.min(y - top + drag.y, screen_height - top)))
+        -- A window that reaches past the screen at its smallest is moved back when it is drawn.
+        ui.size(live.frame.back, width, height)
+        ui.size(live.frame.title, width, TITLE)
+        ui.place(live.frame.grip, width - GRIP, height - GRIP)
     end
 end
 
@@ -390,8 +399,10 @@ end)
 -- Mouse: 0 moved, 1 left pressed, 2 left released, 10 wheel. Returning true keeps it from the game.
 windower.register_event('mouse', function(kind, x, y, delta, blocked)
     if kind == 2 and held then
-        if drag then keep_window() end
+        local was = drag and drag.what
         held, drag = false, nil
+        if was == 'size' then draw() end
+        if was then keep_window() end
         return true
     end
     if blocked or not shown then return end

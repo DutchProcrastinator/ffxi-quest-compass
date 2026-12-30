@@ -40,7 +40,7 @@ Copy the folder `questcompanion` into Windower's `addons` folder, then type in t
 | `//qcm pos 100 100` | moves it |
 | `//qcm off` | closes it |
 
-With the mouse: click the sidebar, rows and buttons, scroll lists with the wheel, drag the title bar to move the window and the grey corner to resize it. The buttons in the title bar minimize (`_`), maximize or restore (`O`) and close (`X`).
+With the mouse: click the sidebar, rows and buttons, scroll lists with the wheel, drag the title bar to move the window and the grey corner to resize it (an empty frame while you drag; the contents are drawn when you let go). The buttons in the title bar minimize (`_`), maximize or restore (`O`) and close (`X`).
 
 Ticks, marks, settings and the window's place are kept per character in the add-on's `data` folder.
 
