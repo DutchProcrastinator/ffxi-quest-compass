@@ -270,11 +270,11 @@ function search.url(name)
 end
 
 -- Spawn points on one map of a zone of the Notorious Monsters, and of the monsters that can be above this level
--- (nil: not known, so only the former). The former come first.
+-- (nil: not known, so only the former). The former come first. Those of Campaign battles are left out.
 function search.dangers(zone, level, number)
     local out, rest = {}, {}
     for name, monster in pairs(in_zone(zone).m or {}) do
-        if monster.nm or level and monster.high > level then
+        if not monster.campaign and (monster.nm or level and monster.high > level) then
             local label = monster.high == 0 and name or name .. ', ' .. levels(monster.low, monster.high)
             for _, at in ipairs(places('monster', name, zone)) do
                 if route.map_of(zone, at, at[3]) == number then

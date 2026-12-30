@@ -406,11 +406,14 @@ def write_links(db, guide):
     }, "Names that are links, from quest-compass (GPL-3.0-or-later; positions from LandSandBoat).")
 
 
+PAST = {*range(80, 86), *range(87, 93), *range(94, 100), 136, 137, 138, 155, 156, 164, 171, 175}     # the [S] zones
+
+
 def write_search(db, guide):
     """What the search field finds, and where monsters and people are (questcompass/search.py). A file per zone,
     and one of names, which is all that is read while you search."""
     data = json.loads((SOURCE / "quests" / "search.json").read_text(encoding="utf8"))
-    notorious = set(data["notorious"])
+    notorious, campaign = set(data["notorious"]), set(data["campaign"])
     zones, index = {}, {}
     for kind, names in (("m", data["monsters"]), ("p", data["people"])):
         rows = index[kind] = []
@@ -422,7 +425,8 @@ def write_search(db, guide):
                 entry = zones.setdefault(zone, {"m": {}, "p": {}})[kind]
                 if kind == "m":
                     low, high, *at = places
-                    entry[name] = {"low": low, "high": high, "nm": name in notorious or None, "at": numbers(at)}
+                    entry[name] = {"low": low, "high": high, "nm": name in notorious or None,
+                                   "campaign": zone in PAST and name in campaign or None, "at": numbers(at)}
                     where.append(f"{zone}:{low}:{high}:{len(at)}")
                 else:
                     entry[name] = numbers(places)

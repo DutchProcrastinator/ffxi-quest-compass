@@ -1572,6 +1572,8 @@ do
         assert(search.maps('monster', name, 87)[1].dots[1])
         assert(search.spot(87, 'monster:' .. name .. ':1'))
     end
+    -- Campaign battle units are not there outside a battle: none in Windurst Waters [S], a town.
+    assert(next(search.in_zone(94).m) and #search.dangers(94, 1, 1) == 0 and #search.dangers(94, 1, 2) == 0)
 end
 -- The search page and the map with dangers draw.
 events.login()
