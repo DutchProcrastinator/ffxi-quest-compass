@@ -388,6 +388,12 @@ end
 function ui.layout(width, rows)
     local lines = {}
     for _, row in ipairs(rows) do
+        if row.image then       -- a picture: {path, width, height}, shrunk to the room there is
+            local shrink = math.min(1, (width - 16) / row.image.width, 30 / row.image.height)
+            local gap = not row.tight and GAP or 0
+            lines[#lines + 1] = {row = row, wide = math.floor(row.image.width * shrink), tall = math.floor(row.image.height * shrink),
+                                 height = math.floor(row.image.height * shrink) + gap, gap = gap}
+        else
         local size, indent = row.size or 10, row.indent or 0
         local taken = row.right and ui.width(row.right, size) + 12 or 0
         local buttons = 0
@@ -407,6 +413,7 @@ function ui.layout(width, rows)
         local ending = lines[#lines]
         ending.gap = not row.tight and row.text ~= '' and GAP or 0
         ending.height = ending.height + ending.gap
+        end
     end
 
     return lines
@@ -439,6 +446,7 @@ function ui.list(x, y, width, height, lines, scroll, scrolled)
         if line.first and row.right then
             ui.text(x + width - 12 - ui.width(row.right, size) - (line.buttons and line.beside or 0), top + 2, row.right, row.right_color or 'mute', size)
         end
+        if row.image then ui.image(left + 4, top, line.wide, line.tall, row.image.path) end
         if row.call then ui.hit(x, top, width - 8, tall, row.call) end
         if line.buttons then
             local at = line.left and left + 4 or x + width - 8 - line.beside

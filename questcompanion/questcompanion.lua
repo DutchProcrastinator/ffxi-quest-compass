@@ -2,7 +2,7 @@
 -- Read-only towards the game: it sends nothing, and writes only in its own data folder.
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.26'
+_addon.version = '0.27'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')

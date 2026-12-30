@@ -6,6 +6,7 @@ local story = require('lib/story')
 local waits = require('lib/waits')
 local search = require('lib/search')
 local upgrades = require('lib/upgrades')
+local banners = require('lib/banners')
 local clock = require('lib/clock')
 local travel = require('lib/travel')
 local tour = require('lib/tour')
@@ -421,9 +422,12 @@ function pages.expansions(app)
         end
         -- Green all over when everything is done or its story is over; the one you are on then stands out by its background.
         local full = total > 0 and done == total or story.finished(expansion.id, memory, progress)
-        add(rows, {text = expansion.name, right = done .. '/' .. total, right_color = full and 'ok' or nil,
+        local banner = banners.get(expansion.id, windower.addon_path .. 'data/')
+        add(rows, {text = expansion.name, tight = banner ~= nil, right = done .. '/' .. total, right_color = full and 'ok' or nil,
                    color = full and 'ok' or expansion.id == on and 'go' or 'ink', back = expansion.id == on and 'raise' or 'panel',
-                   call = function() choose(expansion.id) end}, gap())
+                   call = function() choose(expansion.id) end})
+        if banner then add(rows, {image = banner, back = 'panel', call = function() choose(expansion.id) end}) end
+        add(rows, gap())
     end
     return rows, 'Expansions'
 end
