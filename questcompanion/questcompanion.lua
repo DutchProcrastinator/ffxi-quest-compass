@@ -2,7 +2,7 @@
 -- Read-only towards the game: it sends nothing, and writes only in its own data folder.
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.10'
+_addon.version = '0.11'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -32,7 +32,7 @@ local shown, minimized, restore = false, false, nil
 local drag                       -- {what = 'move' or 'size', x, y}: the mouse's offset
 local held = false               -- a press on the window: its release is not for the game
 local dirty = false              -- draw again at the next frame
-local live = {}                  -- what changes while the window stands: the arrow and the dots, or the frame
+local live = {}                  -- what changes while the window stands: the arrow and the way, or the frame
 local opening = false            -- the window opens by itself, as soon as a character is in a zone
 local next_dot, next_second = 0, 0
 
@@ -43,7 +43,9 @@ local signature                  -- what the quest page showed of your progress
 local job, job_for               -- the route being planned (a coroutine), and for what
 local next_plan = 0
 local failed                     -- the last error of planning, said once
-local DOTS = 100                 -- at most so many dots show the way on the map
+-- The way on the map is a cream line with red stripes, as in quest-compass. Windower draws no slanted lines,
+-- so it is made of small squares: at most so many for the line and for its stripes.
+local LINE, STRIPES = 260, 220
 
 travel.zone_name = function(id) return pages.zone_name(app, id) end
 
@@ -176,9 +178,10 @@ local function press(button)
     draw()
 end
 
--- Dots along the way on the map drawn now: to the target on this map, or up to where it leaves your floor.
+-- The way along the map drawn now: to the target on this map, or up to where it leaves your floor.
+-- A straight guess, where the ground isn't known, gets longer stripes.
 local function place_route()
-    if not live.dots then return end
+    if not live.line then return end
     local plan, points = app.current_plan(), nil
     if plan and plan.target and plan.walk then
         if plan.target.map == live.floor then points = plan.walk
@@ -194,23 +197,39 @@ local function place_route()
         on[index].length = math.sqrt((on[index][1] - on[index - 1][1]) ^ 2 + (on[index][2] - on[index - 1][2]) ^ 2)
         total = total + on[index].length
     end
-    local every = math.max(9, total / DOTS)
-    local used, along, at = 0, every, 0
-    for index = 2, #on do
-        local a, b = on[index - 1], on[index]
-        while along <= at + b.length and used < DOTS do
-            local t = b.length > 0 and (along - at) / b.length or 0
-            local x, y = a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t
-            if x >= 0 and y >= 0 and x <= live.map_size and y <= live.map_size then
-                used = used + 1
-                ui.place(live.dots[used], live.map_x + x - 2, live.map_y + y - 2)
-                ui.show(live.dots[used], true)
+
+    -- Puts squares of a pool along the way, at the distances next_at gives.
+    local function stamp(pool, size, next_at)
+        local used, along, at = 0, next_at(), 0
+        for index = 2, #on do
+            local a, b = on[index - 1], on[index]
+            while along <= at + b.length and used < #pool do
+                local t = b.length > 0 and (along - at) / b.length or 0
+                local x, y = a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t
+                if x >= 0 and y >= 0 and x <= live.map_size and y <= live.map_size then
+                    used = used + 1
+                    ui.place(pool[used], live.map_x + x - size / 2, live.map_y + y - size / 2)
+                    ui.show(pool[used], true)
+                end
+                along = next_at()
             end
-            along = along + every
+            at = at + b.length
         end
-        at = at + b.length
+        for index = used + 1, #pool do ui.show(pool[index], false) end
     end
-    for index = used + 1, DOTS do ui.show(live.dots[index], false) end
+
+    local stretch = math.max(1, total / 750)        -- a very long way is drawn coarser, so the squares last
+    local along = -3 * stretch
+    stamp(live.line, 6, function() along = along + 3 * stretch return along end)
+    -- A stripe is a few squares close together.
+    local long, period = 3, 11
+    if plan and plan.guess then long, period = 10, 22 end
+    local start, into = 2, -2
+    stamp(live.stripes, 4, function()
+        into = into + 2
+        if into > long then start, into = start + period, 0 end
+        return (start + into) * stretch
+    end)
 end
 
 local function place_me()
@@ -285,11 +304,17 @@ local function draw_map(x, y, room, size)
     if square then
         ui.rect(x + (16 + 32 * square[1]) * scale, y + (16 + 32 * square[2]) * scale, 32 * scale, 32 * scale, {255, 40, 40}, 90)
     end
-    live.dots = {}
-    for index = 1, DOTS do
-        live.dots[index] = ui.rect(x, y, 5, 5, {20, 90, 210})
-        ui.show(live.dots[index], false)
+    -- All of the line comes before the stripes, so these are drawn on top.
+    local function squares(count, size, color)
+        local pool = {}
+        for index = 1, count do
+            pool[index] = ui.rect(x, y, size, size, color)
+            ui.show(pool[index], false)
+        end
+        return pool
     end
+    live.line = squares(LINE, 6, {255, 248, 230})
+    live.stripes = squares(STRIPES, 4, {194, 42, 20})
     for _, claim in ipairs(plan and plan.claims or {}) do
         if claim.spot and claim.spot.map == floor then
             local at_x, at_y = map.to_map(entry, claim.spot.world[1], claim.spot.world[2])

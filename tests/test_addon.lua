@@ -229,7 +229,7 @@ assert(marked == 1)
 local function dots()
     local out = {}
     for _, object in pairs(prims) do
-        if object.set_color[2] == 20 and object.set_color[3] == 90 and visible(object) then out[#out + 1] = object end
+        if object.set_color[2] == 194 and object.set_color[3] == 42 and visible(object) then out[#out + 1] = object end
     end
     return out
 end
@@ -253,6 +253,18 @@ need("Go to Southern San d'Oria")
 read_on('Way to ')
 read_on('About ')
 assert(#dots() > 0, 'no way on the map')
+if os.getenv('QC_DUMP') then
+    local of = image('87-1.bmp')
+    local out = assert(io.open(os.getenv('QC_DUMP'), 'w'))
+    for index = 1, 5000 do
+        local o = prims['questcompanion_' .. index]
+        if o and visible(o) and o.set_size[1] <= 6 then
+            out:write(('%d %d %d %d,%d,%d\n'):format(o.set_position[1] - of.set_position[1], o.set_position[2] - of.set_position[2],
+                                                    o.set_size[1], o.set_color[2], o.set_color[3], o.set_color[4]))
+        end
+    end
+    out:close()
+end
 for _, dot in ipairs(dots()) do
     local of = image('87-1.bmp')
     assert(dot.set_position[1] >= of.set_position[1] - 3 and dot.set_position[1] <= of.set_position[1] + of.set_size[1], 'a dot off the map')

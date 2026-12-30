@@ -17,3 +17,4 @@
 - [2026-12-30] Superwarp's commands are shown, never sent — the add-on only reads.
 - [2026-12-30] The window opens by itself once a character is in a zone; closing it lasts until the next login or reload — asked by the owner.
 - [2026-12-30] No bottom bar, asked by the owner; the coming days stay reachable with `//qcm times`.
+- [2026-12-30] The way on the map is many small squares, not a drawn image — Windower's primitives can't slant, and the stand-in can't tell whether the game reloads a rewritten image.

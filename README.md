@@ -14,7 +14,7 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 | Step text, step list, ticking, reading ahead, choosing a quest or expansion | yes |
 | Progress from your quest logs, key items, inventory and cutscenes | yes, see Progress |
 | BG Wiki's words for a step | yes |
-| Map with you on it, the step's place and the walking way as dots | yes, with the map of your floor |
+| Map with you on it, the step's place and the walking way as a striped line | yes, with the map of your floor |
 | Search | quests, missions and zones, by command |
 | My teleporters | yes, read from the game where it tells; your own marks count first |
 | Character, inventories, equipment, currencies | left out: the game shows them |
@@ -55,7 +55,7 @@ The add-on reads your quest and mission logs, so it shows the first thing you st
 Choose shows another quest or mission of the expansion (`x` done, `>` under way) until you finish it, or until you pick "Next in the story". You can still tick steps yourself, for what the game does not tell.
 
 ## Routes
-When the step is in another zone, the quickest way is listed below the map: zone lines, home points, survival guides, waypoints, spells, maws, ships and the other teleporters you have. The first walk is drawn as dots on the map. "More routes" shows the alternatives, and "Route" at a teleporter you can claim here leads you to it. If you have the Superwarp add-on, its command is shown with each teleport; you type it yourself.
+When the step is in another zone, the quickest way is listed below the map: zone lines, home points, survival guides, waypoints, spells, maws, ships and the other teleporters you have. The first walk is drawn on the map as Quest Compass's line with stripes, with longer stripes where it is only a straight guess. "More routes" shows the alternatives, and "Route" at a teleporter you can claim here leads you to it. If you have the Superwarp add-on, its command is shown with each teleport; you type it yourself.
 
 The add-on reads your teleporters when the game sends them, on changing zones, and keeps them. Some lists only come when you open that teleporter's menu, and Warp needs you to say where your home point is, under My teleporters. Times are estimates, and positions come from a server emulator, so details can differ from the game.
 
