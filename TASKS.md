@@ -19,7 +19,7 @@ Port as much of Quest Compass as possible into the add-on.
 - None.
 
 ## Recently Completed
-- [2026-12-30] Version 0.7: fixed two errors after a reload with a remembered quest (quest list not read yet). Reproduced and tested with a stand-in only.
+- [2026-12-30] Version 0.7: fixed two errors after a reload with a remembered quest (quest list not read yet). Reproduced with a stand-in; works in the game.
 - [2026-12-30] Version 0.6: a completed expansion is green on the Expansions page. Run with a stand-in only.
 - [2026-12-30] Version 0.5: progress from the quest logs, key items, inventory and cutscenes; character, inventory, equipment and currency pages dropped. Run with a stand-in only; the logic was compared with `guide.py` on random progress.
 - [2026-12-30] Version 0.4: resizing drags an empty frame (it lagged in the game); more space between rows and buttons. Run with a stand-in only.
