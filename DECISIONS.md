@@ -35,3 +35,4 @@
 - [2026-12-30] Quests under way and Records of Eminence share one Log button with two lists — one more button still fits Crystal's tabs at the narrowest width.
 - [2026-12-30] Record names, goals and rewards are read from Windower's resources in the game, not built into `db/` — they are there and stay current with Windower.
 - [2026-12-30] Suggested records are the ones from Basics never done and repeatable general combat ones — neither quest-compass nor the game says which records are easy or unlocked.
+- [2026-12-30] One Size setting scales the whole window, applied in `lib/ui.lua` to what goes to Windower and to the mouse — a font size alone would not fit the fixed layout. Font sizes are rounded down.

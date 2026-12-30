@@ -21,7 +21,7 @@ end
 
 local function screen()
     local settings = windower.get_windower_settings()
-    return settings.ui_x_res, settings.ui_y_res
+    return settings.ui_x_res / ui.scale, settings.ui_y_res / ui.scale
 end
 
 local function width() return size + 2 * EDGE end
@@ -132,6 +132,13 @@ function side.draw()
     ui.finish()
     ui.use(was)
     side.place_me()
+end
+
+-- Before the scale changes by 1 / ratio: the window stays at its corner.
+function side.rescale(ratio)
+    if x then x, y = x * ratio, y * ratio end
+    local kept = app.memory and app.memory.side
+    if kept then kept[1], kept[2] = kept[1] * ratio, kept[2] * ratio end
 end
 
 local function keep()

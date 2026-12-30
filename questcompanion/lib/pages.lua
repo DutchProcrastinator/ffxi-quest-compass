@@ -404,7 +404,6 @@ function pages.ports(app)
         if home.id == memory.warp then warp = home.name end
     end
     add(rows, {text = 'Warp Ring takes me to: ' .. warp, buttons = {{'Change', function() app.go('warp') end}}})
-    add(rows, {text = 'Fastest missing teleports route', buttons = {{'Open', function() app.go('tour') end}}})
     for _, group in ipairs(data.groups) do
         local have, open = 0, 0
         for _, row in ipairs(group.rows) do
@@ -683,8 +682,15 @@ function pages.settings(app)
             app.changed()
         end, skin.name == choice[1]}
     end
+    local sizes = {{}, {}}      -- two rows: all of them don't fit in the narrowest window
+    for index, scale in ipairs(ui.sizes) do
+        table.insert(sizes[index <= 3 and 1 or 2], {('%d%%'):format(scale * 100 + 0.5), function() app.set_scale(scale) end,
+                                                    ui.scale == scale})
+    end
     return {
         {text = 'Style', buttons = styles},
+        {text = 'Size', buttons = sizes[1], tight = true},
+        {text = '', buttons = sizes[2]},
         {text = 'Step text', buttons = {{'Own', wording(nil), memory.wording ~= 'wiki'}, {"BG Wiki's words", wording('wiki'), memory.wording == 'wiki'}}},
         gap(),
         note('Not ported yet: a notification when a new day starts, and dangerous monsters on the map.'),

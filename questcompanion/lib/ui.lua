@@ -1,7 +1,15 @@
 -- A small toolkit on Windower's primitives, texts and mouse: the add-on draws its whole window with it.
 -- Everything is placed relative to the window, so the window can be moved without drawing it again.
 -- Windower draws all text above all primitives, so nothing here pops up over text: it takes a page instead.
-local ui = {x = 0, y = 0}
+-- Sizes and places here are those at 100%: ui.scale is applied to what is sent to Windower.
+local ui = {x = 0, y = 0, scale = 1}
+ui.sizes = {0.8, 0.9, 1, 1.15, 1.3, 1.5}
+
+-- A length or place in pixels of the screen.
+local function px(value)
+    if ui.scale == 1 then return value end
+    return math.floor(value * ui.scale + 0.5)
+end
 
 local BUTTON, GAP = 22, 6    -- height of a button, space between the rows of a list
 ui.button_height = BUTTON
@@ -103,7 +111,7 @@ function ui.finish()
 end
 
 local function position(item)
-    local x, y = ui.x + item.x, ui.y + item.y
+    local x, y = px(ui.x) + px(item.x), px(ui.y) + px(item.y)
     if x == item.at_x and y == item.at_y then return end
     item.at_x, item.at_y = x, y
     local call = item.kind == 'prim' and windower.prim.set_position or windower.text.set_location
@@ -127,7 +135,14 @@ local function show(item, visible)
     set(item, 'shown', visible, windower[item.kind].set_visibility, visible)
 end
 
+-- From edge to edge, so what touches still touches when scaled, and a thin line stays.
+local function span(from, length)
+    local long = px(from + length) - px(from)
+    return length > 0 and math.max(1, long) or long
+end
+
 local function sized(item, width, height)
+    width, height = span(item.x, width), span(item.y, height)
     if item.sent_width ~= width or item.sent_height ~= height then
         item.sent_width, item.sent_height = width, height
         windower.prim.set_size(item.name, width, height)
@@ -143,9 +158,9 @@ end
 function ui.rect(x, y, width, height, color, alpha, pool)
     local item, fresh = add('prim', 'rect', x, y, width, height, pool)
     paint(item, ui.colors[color] or color, alpha or 255)
+    sized(item, width, height)      -- also one of a pool: the scale may have changed
     if fresh or not pool then
         position(item)
-        sized(item, width, height)
         show(item, not pool)
     end
     return item
@@ -206,12 +221,14 @@ local function plain(text) return (text:gsub('[' .. OPEN .. CLOSE .. DONE .. ']'
 function ui.text(x, y, text, color, size, bold, backed, calls)
     size, bold = size or 10, bold or false
     local stroke = ui.stroke and 1 or 0
-    local item, fresh = add('text', ('text %s %s %s %s'):format(size, tostring(bold), stroke, tostring(backed or false)), x, y, 0, 0)
+    -- The font size is rounded down, so a text is never wider than the room it was wrapped for.
+    local points = ui.scale == 1 and size or math.floor(size * ui.scale + 0.01)
+    local item, fresh = add('text', ('text %s %s %s %s'):format(points, tostring(bold), stroke, tostring(backed or false)), x, y, 0, 0)
     color = ui.colors[color or 'ink'] or color
     local name = item.name
     if fresh then
         windower.text.set_font(name, 'Arial')
-        windower.text.set_font_size(name, size)
+        windower.text.set_font_size(name, points)
         windower.text.set_bg_visibility(name, backed or false)
         if backed then windower.text.set_bg_color(name, 190, 20, 24, 29) end
         windower.text.set_bold(name, bold)
@@ -342,7 +359,7 @@ function ui.find(x, y, what)
             local hit = hits[index]
             if hit.link then
                 local drawn = windower.text.get_extents(hit.item.name)
-                local scale = drawn and drawn > 0 and hit.whole > 0 and drawn / hit.whole or 1
+                local scale = drawn and drawn > 0 and hit.whole > 0 and drawn / ui.scale / hit.whole or 1
                 local dx, dy = x - ui.x - hit.x - hit.before * scale, y - ui.y - hit.y
                 if dx >= -2 and dy >= 0 and dx < hit.width * scale + 2 and dy < hit.height then return hit.link end
             end

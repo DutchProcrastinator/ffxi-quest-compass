@@ -2,7 +2,7 @@
 -- Read-only towards the game: it sends nothing, and writes only in its own data folder.
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.21'
+_addon.version = '0.22'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -81,6 +81,7 @@ local function load_memory()
         if id then store.save(folder .. 'memory-' .. id .. '.lua', memory) end
     end
     app.memory, stale = memory, true
+    ui.scale = memory.scale or 1
     local window = memory.window
     if window then left, top, width, height = window[1], window[2], window[3], window[4] end
 end
@@ -258,9 +259,24 @@ end
 
 app.keep = keep
 
+-- The size of all of the window and its text. The top left corners stay where they are on the screen.
+function app.set_scale(scale)
+    scale = math.max(ui.sizes[1], math.min(scale, ui.sizes[#ui.sizes]))
+    local ratio = ui.scale / scale
+    local function moved(place)
+        if place then place[1], place[2] = place[1] * ratio, place[2] * ratio end
+    end
+    if left then left, top = left * ratio, top * ratio end
+    moved(restore)
+    moved(memory.window)
+    side.rescale(ratio)
+    ui.scale, memory.scale = scale, scale
+    app.changed()
+end
+
 local function screen()
     local settings = windower.get_windower_settings()
-    return settings.ui_x_res, settings.ui_y_res
+    return settings.ui_x_res / ui.scale, settings.ui_y_res / ui.scale
 end
 
 local function hide()
@@ -884,8 +900,13 @@ windower.register_event('addon command', function(command, ...)
             if not zones[1] then return say('no zone with a way into it is called that.') end
             return app.go_to({zone = zones[1].id})
         end
-    elseif command == 'size' and tonumber(a) then width, height, restore = tonumber(a), tonumber(b) or height, nil
-    elseif command == 'pos' and tonumber(a) and tonumber(b) then left, top, restore = tonumber(a), tonumber(b), nil
+    -- Given in pixels of the screen.
+    elseif command == 'size' and tonumber(a) then
+        width, height, restore = tonumber(a) / ui.scale, tonumber(b) and tonumber(b) / ui.scale or height, nil
+    elseif command == 'pos' and tonumber(a) and tonumber(b) then left, top, restore = tonumber(a) / ui.scale, tonumber(b) / ui.scale, nil
+    elseif command == 'scale' and tonumber(a) then
+        show()
+        return app.set_scale(tonumber(a) / 100)
     elseif command ~= '' then return say('unknown command.')
     end
     show()
@@ -937,6 +958,7 @@ windower.register_event('mouse', function(kind, x, y, delta, blocked)
         if was then keep_window() end
         return true
     end
+    x, y = x / ui.scale, y / ui.scale
     -- The map window comes first, unless the guide is being dragged.
     if not (drag or held) and side.mouse(kind, x, y, delta, blocked) then return true end
     if blocked or not shown then return end
@@ -988,7 +1010,7 @@ end)
 windower.register_event('logout', function()
     side.close()
     hide()
-    memory, memory_of, app.memory, left, top = nil, nil, nil, nil, nil
+    memory, memory_of, app.memory, left, top, ui.scale = nil, nil, nil, nil, nil, 1
     logs, app.progress, app.quest, stale = {}, nil, nil, true
     job, touring, app.plan = nil, nil, nil
     tour.forget()

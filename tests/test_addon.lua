@@ -889,5 +889,36 @@ do
     command('off')
 end
 
+-- The size setting scales what is sent to Windower and what the mouse gives; the corner stays.
+do
+    events.login()
+    events.prerender()
+    command('size', '440', '600')
+    command('pos', '100', '50')
+    local ui = require('lib/ui')
+    local at = assert(image('settings-mythril.png') or image('settings-mythril-on.png'), 'settings').set_position
+    click(at[1] + 5, at[2] + 5)
+    press('150%')
+    local x, y, w, h = window()
+    assert(ui.scale == 1.5 and x == 100 and y == 50 and w == 660 and h == 900, ('%s %s %s %s'):format(x, y, w, h))
+    assert(need('Step text').set_font_size[1] == 15)
+    for _, label in ipairs({'80%', '115%', '150%'}) do assert(labelled(label), label) end
+    press('80%')                                -- clicks land at the new scale
+    x, y, w, h = window()
+    assert(x == 100 and y == 50 and w == 352 and h == 480, ('%s %s %s %s'):format(x, y, w, h))
+    command('off')
+    command('scale', '100')
+    x, y, w, h = window()
+    assert(ui.scale == 1 and x == 100 and y == 50 and w == 440 and h == 600)
+    command('scale', '130')
+    events.logout()
+    assert(ui.scale == 1)
+    events.login()
+    events.prerender()
+    assert(ui.scale == 1.3 and select(3, window()) == 572, 'the size is kept')
+    command('scale', '100')
+    events.logout()
+end
+
 os.execute('rm -r "' .. root .. '"')
 print('ok')

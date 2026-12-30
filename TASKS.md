@@ -4,6 +4,7 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
+-5. Version 0.22 in the game: Settings, Size (and `//qcm scale`): text and layout at 80% and 150%, clicks on buttons and names, both windows, the striped line of the way; My teleporters without the Route button.
 -4. Version 0.21 in the game: change zones once, then Log: the quests under way against the game's quest log, the records active and their counts (also while fighting), a finished one with a full inventory under "not claimed", the new sidebar button.
 -3. Version 0.20 in the game: still to see are the ♦ behind a quest you are on, and clicks on names late in a marked line (the √ works).
 -2. Try version 0.19 in the game: from the west side of Sauromugue Champaign, then and now, the way to the Cavernous Maw goes through Garlaige Citadel and out at J-10; from that exit the line reaches the maw. Also Go back after a click on a name (0.18).
@@ -13,9 +14,7 @@ Port as much of Quest Compass as possible into the add-on.
 2. Time the waits for a new game or real day (`time_waits` in `questcompass/guide.py`).
 
 ## Later
-- Set scaling / font size.
 - Records: say which are locked for you, and search all of them.
-- Remove the button for the fastest teleport route under "My teleports": the button to its left in the sidebar already does it.
 - Upgrades.
 - Search for monsters and NPCs, dangerous monsters.
 - Add more monster spawns on the map.
@@ -35,6 +34,7 @@ Port as much of Quest Compass as possible into the add-on.
 - Standing at H-8 on map 1 of Garlaige Citadel [S] sometimes quickly switches to map 4 and back again.
 
 ## Recently Completed
+- [2026-12-30] Version 0.22: a Size setting (80% to 150%) for the windows and their text, and no teleports route row under My teleporters. Run with a stand-in only.
 - [2026-12-30] Version 0.21: a Log page with the quests and missions under way and the Records of Eminence (not claimed, active, suggestions). Run with a stand-in only.
 - [2026-12-30] Version 0.20: a check mark behind finished quests and missions named in a text, a diamond behind those under way, as in Quest Compass. Run with a stand-in only.
 - [2026-12-30] Version 0.19: the way to Sauromugue's Cavernous Maw ([S] and present) goes through Garlaige Citadel, as the barrier at I-9/I-10 can't be passed. Planned with the add-on's own code from both sides; not tried in the game.

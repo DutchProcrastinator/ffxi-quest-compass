@@ -2,7 +2,7 @@
 
 A Windower 4 add-on for Final Fantasy XI that brings [Quest Compass](https://github.com/DutchProcrastinator/quest-compass) into the game: as much of it as can be ported.
 
-The window shows what Quest Compass's does: the current step, the zone's map, and the quest and its steps below it. Pick one of three styles under Settings:
+The window shows what Quest Compass's does: the current step, the zone's map, and the quest and its steps below it. Under Settings you can set its size, text included (80% to 150%), and pick one of three styles:
 
 | Style | Looks like |
 |---|---|
@@ -32,7 +32,7 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 | Time, day, moon and resets | yes, by command |
 | Guides | yes, opened in your browser |
 | Quests and missions under way, Records of Eminence | the add-on's own, see Log |
-| Settings | style, step text |
+| Settings | size, style, step text |
 | Routes, fastest way, teleporters to claim, ring cooldowns, Superwarp commands | yes, see Routes |
 | Fastest missing teleports route | yes, see Teleports route |
 | Names in texts as links, with view map, route and BG Wiki | yes, see Links |
@@ -57,7 +57,8 @@ To load it every time, add `lua load questcompanion` to Windower's `scripts/init
 | `//qcm go batallia downs` | shows the way to a zone; `//qcm go` follows the quest again |
 | `//qcm h-7` | marks square H-7 on the map |
 | `//qcm next` | the zone's next map, in zones with more than one |
-| `//qcm size 440 720` | changes the window's size |
+| `//qcm size 440 720` | changes the window's size, in pixels |
+| `//qcm scale 130` | makes everything larger or smaller, text included (80 to 150) |
 | `//qcm pos 100 100` | moves it |
 | `//qcm off` | closes it |
 
