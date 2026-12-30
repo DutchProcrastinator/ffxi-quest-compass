@@ -4,7 +4,7 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
-1. Try version 0.14 in the game: the teleports route (stutter and how long it plans, the next stop, moving on after a claim), Warp Ring at a home point, getting back to the quest without Back; Crystal's tabs at the bottom; the striped line of the way (looks, stutter); the window opening by itself at login and on reload, kept teleporters without zoning; routes and dots, floors in zones with more maps, teleporters read after zoning, any stutter while it plans; green for completed expansions, progress after changing zones, Choose, resizing, spacing of the text, drawing order, text widths, the wheel, flicker while scrolling.
+1. Try version 0.15 in the game: the reading time under a step's text (any stutter when a step is opened); the teleports route (stutter and how long it plans, the next stop, moving on after a claim), Warp Ring at a home point, getting back to the quest without Back; Crystal's tabs at the bottom; the striped line of the way (looks, stutter); the window opening by itself at login and on reload, kept teleporters without zoning; routes and dots, floors in zones with more maps, teleporters read after zoning, any stutter while it plans; green for completed expansions, progress after changing zones, Choose, resizing, spacing of the text, drawing order, text widths, the wheel, flicker while scrolling.
 2. Time the waits for a new game or real day (`time_waits` in `questcompass/guide.py`).
 
 ## Later
@@ -22,6 +22,7 @@ Port as much of Quest Compass as possible into the add-on.
 - None.
 
 ## Recently Completed
+- [2026-12-30] Version 0.15: how long a step's cutscene dialog takes to read, as in Quest Compass. Matches the app on all 1070 events; not seen in the game.
 - [2026-12-30] Version 0.14: the fastest missing teleports route, a Warp button at each home point, and no Back button. The order matches the app on 30 random trips; the window was run with a stand-in only.
 - [2026-12-30] Version 0.13: Crystal's tabs are at the bottom of the window. Run with a stand-in only.
 - [2026-12-30] Version 0.12: three styles, Mythril (default), Crystal and Cartographer, picked under Settings. The three styles look right in the game (user's word).

@@ -20,6 +20,7 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 | Step text, step list, ticking, reading ahead, choosing a quest or expansion | yes |
 | Progress from your quest logs, key items, inventory and cutscenes | yes, see Progress |
 | BG Wiki's words for a step | yes |
+| How long a cutscene's dialog takes to read | yes, read from your game's files |
 | Map with you on it, the step's place and the walking way as a striped line | yes, with the map of your floor |
 | Search | quests, missions and zones, by command |
 | My teleporters | yes, read from the game where it tells; your own marks count first |
@@ -62,6 +63,8 @@ Ticks, marks, settings and the window's place are kept per character in the add-
 The add-on reads your quest and mission logs, so it shows the first thing you still have to do, and steps tick as you play. Change zones once after loading it the first time: that is when the game sends the logs. They and your teleporters are then kept per character and used until the game sends them again. Cutscenes are only noticed while the add-on runs.
 
 Choose shows another quest or mission of the expansion (`x` done, `>` under way) until you finish it, or until you pick "Next in the story". You can still tick steps yourself, for what the game does not tell.
+
+Below a step's text is how long its cutscene's dialog takes to read, at 200 words a minute, from your game's own event scripts. It is all the scene can say, so one viewing may show less.
 
 ## Routes
 When the step is in another zone, the quickest way is listed below the map: zone lines, home points, survival guides, waypoints, spells, maws, ships and the other teleporters you have. The first walk is drawn on the map as Quest Compass's line with stripes, with longer stripes where it is only a straight guess. "More routes" shows the alternatives, and "Route" at a teleporter you can claim here leads you to it. If you have the Superwarp add-on, its command is shown with each teleport; you type it yourself.

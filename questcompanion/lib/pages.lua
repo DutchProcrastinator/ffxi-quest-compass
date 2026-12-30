@@ -6,6 +6,7 @@ local story = require('lib/story')
 local clock = require('lib/clock')
 local travel = require('lib/travel')
 local tour = require('lib/tour')
+local cutscenes = require('lib/cutscenes')
 
 local pages = {}
 
@@ -233,6 +234,8 @@ function pages.quest(app)
         else
             add(rows, note('No text for this step.'))
         end
+        local length = cutscenes.length(step, quest.stub)
+        if length then add(rows, note(length)) end
         for _, bring in ipairs(details.bring) do
             if current <= bring['until'] then
                 local held = progress.items[bring.item] or 0

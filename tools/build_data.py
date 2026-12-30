@@ -130,7 +130,7 @@ def main():
                       "steps": [{"title": s["title"], "note": s["note"], "head": s["head"], "text": s["text"], "zone": s.get("zone"),
                                  "spot": s.get("spot"), "wait": s.get("wait", {}).get("day"),
                                  "places": s.get("places"), "from": {int(z): n for z, n in s.get("from", {}).items()} or None,
-                                 "done": s["done"], "any_order": s.get("any_order"), "after": s.get("after")} for s in quest["steps"]]})
+                                 "done": s["done"], "cutscene": s.get("cutscene"), "any_order": s.get("any_order"), "after": s.get("after")} for s in quest["steps"]]})
         page = pages.get(quest["id"])
         texts.append(page and {"page": page["page"], "url": wiki.url(page["page"]), "changed": page["changed"] or None,
                                "steps": page["steps"]})

@@ -20,8 +20,14 @@ end
 local function entry(zone, index) return le16(zone) .. '\0\1\1\1' .. le16(0) .. le16(index) .. le16(65280) .. le16(65280) end
 local anchor = '\87\0\0\1\1\4' .. ('\0'):rep(2) .. le16(0) .. le16(65280) .. le16(65280)
 put('FFXiMain.dll', ('\0'):rep(32) .. anchor .. entry(88, 1) .. ('\0'):rep(32))
-put('VTABLE.DAT', ('\0'):rep(5312) .. '\1')
-put('FTABLE.DAT', ('\0'):rep(5312 * 2) .. le16(3))
+-- Files 5907 and 6507 are zone 87's event scripts and dialog.
+put('VTABLE.DAT', ('\0'):rep(5312) .. '\1' .. ('\0'):rep(594) .. '\1' .. ('\0'):rep(599) .. '\1')
+put('FTABLE.DAT', ('\0'):rep(5312 * 2) .. le16(3) .. ('\0'):rep(594 * 2) .. le16(4) .. ('\0'):rep(599 * 2) .. le16(5))
+-- One actor with event 1, which says line 0 (0x1D with constant 0) and ends.
+local script = le32(5) .. le32(1) .. le16(0) .. le16(1) .. le32(1) .. le32(0) .. le32(4) .. '\29' .. le16(32768) .. '\0'
+put('ROM/0/4.DAT', le32(1) .. le32(#script) .. script)
+local dialog = le32(4) .. ('word '):rep(400)
+put('ROM/0/5.DAT', le32(#dialog) .. dialog:gsub('.', function(c) return string.char((c:byte() + 128) % 256) end))
 local palette = ('\10\20\30\128'):rep(256)
 local pixels = ('\5'):rep(16)
 put('ROM/0/3.DAT', 'm_087_00' .. le32(40) .. le32(4) .. le32(4) .. ('\0'):rep(28) .. ('\0'):rep(4) .. palette .. pixels)
@@ -594,6 +600,17 @@ assert(not fresh.finished('toau', none, progress_of()))
 local final = quests['moon-reading']            -- Windurst's last mission finishes the first story
 add_bit(bytes, tostring(final.done_log), final.done_bit)
 assert(fresh.finished('original', none, progress_of()))
+
+-- A cutscene's dialog is counted over some frames, from the game's event scripts.
+local cutscenes = require('lib/cutscenes')
+local step = {done = {{event = '87:1'}}}
+assert(cutscenes.length(step) == nil)
+assert(cutscenes.work(1))
+assert(cutscenes.length(step) == 'About 2 min of dialog to read.', cutscenes.length(step))
+assert(cutscenes.length(step, true) == 'About 2 min of dialog in one of the cutscenes of this quest.')
+-- A zone without files says nothing, and is not tried again.
+assert(cutscenes.length({done = {}, cutscene = '99:1'}) == nil and cutscenes.work(1))
+assert(cutscenes.length({done = {}, cutscene = '99:1'}) == nil and not cutscenes.work(1))
 
 os.execute('rm -r "' .. root .. '"')
 print('ok')

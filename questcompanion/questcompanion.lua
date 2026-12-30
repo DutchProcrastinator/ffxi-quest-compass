@@ -2,7 +2,7 @@
 -- Read-only towards the game: it sends nothing, and writes only in its own data folder.
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.14'
+_addon.version = '0.15'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -17,6 +17,7 @@ local travel = require('lib/travel')
 local route = require('lib/route')
 local tour = require('lib/tour')
 local character = require('lib/character')
+local cutscenes = require('lib/cutscenes')
 
 local TITLE, CONTROL = 30, 22            -- height of the title bar, width of its buttons
 local SIDE, TABS, FOOT = 46, 30, 44      -- the sidebar (Mythril), the tabs below (Crystal), the icons below (Cartographer)
@@ -767,6 +768,7 @@ windower.register_event('prerender', function()
     if dirty then draw() end
     local now = os.clock()
     plan_route(now)
+    if not (minimized or drag) and cutscenes.work(0.004) then dirty = true end
     if now >= next_dot then
         next_dot = now + 0.1
         place_me()

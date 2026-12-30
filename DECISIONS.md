@@ -23,3 +23,4 @@
 - [2026-12-30] Crystal's tabs sit at the bottom of the window, as Cartographer's icons do — asked by the owner.
 - [2026-12-30] No Back button, asked by the owner: the expansion's button leads to the quest from any other page, as in `quest-compass`.
 - [2026-12-30] The teleports route is planned one job at a time with the route to the step, which goes first — both run on the game's thread.
+- [2026-12-30] Cutscene reading times are worked out in the game by a port of `cutscenes.py`, over several frames, with no `pcall` around its pauses — no game text may be stored, and Lua 5.1 can't yield across one.
