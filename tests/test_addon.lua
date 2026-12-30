@@ -161,6 +161,33 @@ for _, object in pairs(prims) do
 end
 assert(square and math.abs(square.set_position[1] - image('87-1.bmp').set_position[1] - 240 * scale) < 0.01)
 
+-- //qcm next goes round the zone's maps, here with a second one made up.
+do
+    local maps = require('lib/map').zone(87)
+    maps[2] = maps[1]
+    for _, wanted in ipairs({'Map 2/2', 'Map 1/2', 'Map 2/2', 'Map 1/2'}) do
+        command('next')
+        need(wanted)
+    end
+    maps[2] = nil
+    command('')
+end
+
+-- A click that ends the typing leaves the results scrolled where they were.
+do
+    command('find', 'the')
+    press('the')
+    events.prerender()
+    wheel(5)
+    assert(not text('The Basics ('))
+    local x, y = window()
+    click(x + 100, y + 10)
+    events.prerender()
+    assert(not text('The Basics ('), 'the list jumped to the top')
+    command('go')
+    for index = #sent, 1, -1 do sent[index] = nil end
+end
+
 -- No bar at the bottom.
 assert(not text('WAR75') and not text('Bag '))
 

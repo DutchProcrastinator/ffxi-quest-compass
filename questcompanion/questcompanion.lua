@@ -3,7 +3,7 @@
 -- you click its Superwarp button. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.40'
+_addon.version = '0.41'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -275,14 +275,17 @@ end
 -- A click in the search field: what you type from now on is searched for.
 function app.type_search()
     field.focus(app.view.find, function(text)
-        app.view.find, app.view.found, app.view.scroll.find, dirty = text, nil, 0, shown
+        -- Also called when the typing ends: what you scrolled to stays.
+        if text ~= app.view.find then app.view.find, app.view.found, app.view.scroll.find = text, nil, 0 end
+        dirty = shown
     end)
 end
 
 -- The field of the records, on the log.
 function app.type_record()
     field.focus(app.view.record, function(text)
-        app.view.record, app.view.scroll.log, dirty = text, 0, shown
+        if text ~= app.view.record then app.view.record, app.view.scroll.log = text, 0 end
+        dirty = shown
     end)
 end
 
@@ -1068,7 +1071,11 @@ windower.register_event('addon command', function(command, ...)
     local view = app.view
     view.back = nil
     if column and tonumber(row) >= 1 and tonumber(row) <= 15 then view.square, view.page = {column:byte() - 97, tonumber(row) - 1}, 'quest'
-    elseif command == 'next' then view.floor, view.page = (view.floor or 1) + 1, 'quest'
+    elseif command == 'next' then
+        -- From the map drawn now, and round to the first again.
+        local count = #(map.zone(app.zone) or {})
+        if count > 1 then view.floor = (live.floor or view.floor or 1) % count + 1 end
+        view.page = 'quest'
     elseif command == 'times' then view.page = 'times'
     elseif command == 'quests' or command == 'records' then
         view.log, view.page, view.scroll.log = command, 'log', 0
