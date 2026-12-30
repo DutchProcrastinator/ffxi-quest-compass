@@ -192,8 +192,10 @@ end
 assert(not text('WAR75') and not text('Bag '))
 
 -- A quest: tick a step, read it back, undo, and keep it in the file.
-need('Show: next in the story')
+-- With nothing done the whole story starts where it came out, not at Wings of the Goddess.
+need('Smash the Orcish Scouts')
 wheel(20) need('change zones once')
+need('Show: next in the story')
 local function quest_title()
     local story = require('lib/story')
     local saved = require('lib/store').load(root .. '/addon/data/memory-7.lua')
@@ -854,6 +856,16 @@ assert(not fresh.finished('toau', none, progress_of()))
 local final = quests['moon-reading']            -- Windurst's last mission finishes the first story
 add_bit(bytes, tostring(final.done_log), final.done_bit)
 assert(fresh.finished('original', none, progress_of()))
+
+-- The whole story starts with Wings of the Goddess once its first mission is finished.
+assert(fresh.next(none, {quests = {}, events = {}, key_items = {}, items = {}}).exp == 'original')
+do
+    local held, maws = {}, quests['cavernous-maws']
+    add_bit(held, tostring(maws.done_log), maws.done_bit)
+    local logs = {}
+    for log, set in pairs(held) do logs[log] = flags(set) end
+    assert(fresh.next(none, {quests = logs, events = {}, key_items = {}, items = {}}).exp == 'wotg')
+end
 
 -- A cutscene's dialog is counted over some frames, from the game's event scripts.
 local cutscenes = require('lib/cutscenes')

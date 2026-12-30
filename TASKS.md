@@ -4,6 +4,7 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
+- Version 0.47 in the game: a new character with The whole story chosen shows its nation's first mission, not Cavernous Maws; your main still shows its Wings quest.
 - Version 0.46 in the game: watch five cutscenes; Settings counts them and then shows your speed, and a step's reading time says "at your speed". Opening a teleporter or shop menu does not add one. Also try one that starts as you zone in.
 - Version 0.45 in the game: walk the new ways and see they are where the map says: the door to Chateau d'Oraguille from Northern San d'Oria and back, Heavens Tower from Windurst Walls, the Celennia Memorial Library and Silver Knife from Eastern Adoulin, and a Cavernous Maw into Abyssea and back.
 - Version 0.44 in the game: with San d'Oria or Windurst chosen, In the Name of the Father names that nation's quest.

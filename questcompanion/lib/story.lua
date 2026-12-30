@@ -315,6 +315,27 @@ function story.mine(quest, memory, progress)
     return not quest.campaign or quest.campaign == story.campaign(memory, progress)
 end
 
+-- The order of the whole story starts with Wings of the Goddess, for a player who is in it. A player who has not finished
+-- its first mission, such as a new character, gets the expansions in the order they came out.
+local released
+local function whole_story(progress)
+    local list = story.list()
+    local first = story.by_id['cavernous-maws']
+    if not first or story.completed(first, progress) then return list end
+    if not released then
+        local rank = {}
+        for place, expansion in ipairs(story.ports().expansions) do rank[expansion.id] = place end
+        released = {}
+        for index, quest in ipairs(list) do released[index] = quest end
+        table.sort(released, function(a, b)
+            local one, other = rank[a.exp] or math.huge, rank[b.exp] or math.huge
+            if one ~= other then return one < other end
+            return a.index < b.index
+        end)
+    end
+    return released
+end
+
 -- The first quest or mission still to do, in the chosen expansion or in the whole story; the last one when all are done.
 -- The whole story passes over those whose end the game never shows ("open"): they would hold up everything after them.
 function story.next(memory, progress)
@@ -322,7 +343,7 @@ function story.next(memory, progress)
     -- While the nation is unknown every nation's missions count.
     local mine = memory.home or NATION_NAMES[nation(progress.quests) or -1]
     local last
-    for _, quest in ipairs(story.list()) do
+    for _, quest in ipairs(memory.expansion and story.list() or whole_story(progress)) do
         if (not memory.expansion or quest.exp == memory.expansion) and (not quest.nation or not mine or quest.nation == mine)
                 and (not quest.campaign or quest.campaign == context.campaign) then
             local ticked = (memory.ticks[quest.id] or 0) >= quest.steps

@@ -97,7 +97,7 @@ What your character can still get: storage, jobs and level cap, quested weapon s
 ## Progress
 The add-on reads your quest and mission logs, so it shows the first thing you still have to do, and steps tick as you play. Change zones once after loading it the first time: that is when the game sends the logs. They and your teleporters are then kept per character and used until the game sends them again. Cutscenes are only noticed while the add-on runs.
 
-Choose shows another quest or mission of the expansion (`x` done, `>` under way) until you finish it, or until you pick "Next in the story". You can still tick steps yourself, for what the game does not tell.
+Choose shows another quest or mission of the expansion (`x` done, `>` under way) until you finish it, or until you pick "Next in the story". The whole story starts with Wings of the Goddess once you have finished its first mission; until then, as with a new character, it starts with your nation's missions. You can still tick steps yourself, for what the game does not tell.
 
 Below a step's text is how long its cutscene's dialog takes to read, at 200 words a minute, from your game's own event scripts. It is all the scene can say, so one viewing may show less.
 
