@@ -163,7 +163,10 @@ local function travel_rows(app, rows)
             if chosen then
                 for _, leg in ipairs(way.legs) do
                     add(rows, {text = leg.from .. ': ' .. leg.text, back = 'panel', tight = true})
-                    if leg.command then add(rows, {text = leg.command, color = 'me', indent = 10, back = 'panel', tight = true}) end
+                    if leg.command then
+                        add(rows, {text = leg.command, color = 'me', indent = 10, back = 'panel', tight = true,
+                                   buttons = {{'Superwarp', function() app.superwarp(leg.command) end}}})
+                    end
                 end
                 if not way.legs[1] then add(rows, {text = way.name, back = 'panel', tight = true}) end
                 add(rows, note(way.note .. '. ' .. way.cost .. '.'))

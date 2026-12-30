@@ -15,7 +15,7 @@ Read `HANDOFF.md` (if present), `TASKS.md` and `DECISIONS.md` before exploring o
 - Port from `../quest-compass`, don't write anew: follow its behaviour, and make data from its files with a script instead of editing copies.
 - BG Wiki text (`bg-wiki/` there) is CC BY-NC-SA 3.0, not GPL: keep it in its own files, credited and marked.
 - Add-on code runs on the game's thread: spread slow work over frames.
-- Read-only towards the game: no injected packets, no commands to the game.
+- Read-only towards the game: no injected packets, no commands to the game. The one exception: a click on a Superwarp button types that command in chat.
 - Write only in the add-on's own `data/` folder.
 - Never commit game images, DATs, add-on output, character names or ids. Screenshots in `screenshots/` are fine once every name and id is cut off or covered.
 - No names, usernames or home folder paths in committed files.

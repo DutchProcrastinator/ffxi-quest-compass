@@ -494,6 +494,25 @@ frames()
 command('go')
 assert(not text('Your own route'))
 
+do      -- with the Superwarp add-on there, a button types a teleport's command in chat, and only a click does
+    local travel_command, path = travel.superwarp, windower.windower_path
+    travel.superwarp = function() return '//hp Test 1' end
+    windower.windower_path = root .. '/warp/'
+    os.execute('mkdir -p "' .. root .. '/warp/addons/superwarp"')
+    local put_at = assert(io.open(root .. '/warp/addons/superwarp/superwarp.lua', 'w'))
+    put_at:close()
+    local before = #sent
+    command('go', 'southern', 'san')
+    frames()
+    read_on('Superwarp')
+    assert(#sent == before, 'sent without a click')
+    press('Superwarp')
+    assert(#sent == before + 1 and sent[#sent] == 'input //hp Test 1', sent[#sent])
+    command('go')
+    travel.superwarp, windower.windower_path = travel_command, path
+    frames()
+end
+
 -- What the game sends about your teleporters shows on their page and shortens the way.
 local function options_to(progress, marks)
     return travel.options({234, 0, 0}, {230, nil, nil}, progress, marks or {})[1]

@@ -4,6 +4,7 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
+- Version 0.38 in the game: stand by a teleporter and click Superwarp beside its command; the command shows in chat and Superwarp warps you.
 - Version 0.36 in the game: on step 3 of In a Haze of Glory, before 18:00 it says to wait, and a chat line comes at 18:00.
 - Version 0.35 in the game: on the Search page, click the field and type a name. Nothing should happen in the game (no menus, no chat, you don't walk); after Enter, Esc or a click elsewhere the keys work again. Also try it with the chat line open, and Alt+Tab away while typing.
 - Version 0.34 in the game: in Garlaige Citadel [S], at H-8 on map 1, the window stays on map 1.
@@ -20,6 +21,7 @@ Port as much of Quest Compass as possible into the add-on.
 - None known.
 
 ## Recently Completed
+- [2026-12-30] Version 0.38: a Superwarp button types a route's command in chat and sends it. Run with a stand-in only.
 - [2026-12-30] Version 0.37: 17 more steps with set hours show the wait (Hall of the Gods, night monsters and others). Run with a stand-in only.
 - [2026-12-30] Version 0.36: Rholont's step in In a Haze of Glory shows a wait until 18:00 game time. Run with a stand-in only.
 - [2026-12-30] Version 0.35: a field on the Search page to type in. The game gets no keys while it has the keyboard. Run with a stand-in only.

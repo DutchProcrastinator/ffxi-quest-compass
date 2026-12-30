@@ -16,7 +16,7 @@
 - [2026-12-30] `travel.py`, `floors.py` and the walking lines are ported line for line, so they can be compared with the app on the same input.
 - [2026-12-30] Planning runs as a coroutine, a few milliseconds a frame, and pauses only inside that job — searching takes longer than a frame.
 - [2026-12-30] Walking lines are cut at their crossings by `tools/build_data.py`, not in the game, and kept per zone.
-- [2026-12-30] Superwarp's commands are shown, never sent — the add-on only reads.
+- [2026-12-30] Superwarp's commands are shown, never sent — the add-on only reads. (Replaced below.)
 - [2026-12-30] The window opens by itself once a character is in a zone; closing it lasts until the next login or reload — asked by the owner.
 - [2026-12-30] No bottom bar, asked by the owner; the coming days stay reachable with `//qcm times`.
 - [2026-12-30] The way on the map is many small squares, not a drawn image — Windower's primitives can't slant, and the stand-in can't tell whether the game reloads a rewritten image.
@@ -51,3 +51,4 @@
 - [2026-12-30] While the search field has the keyboard, Windower's `keyboard_blockinput` blocks all of it — Chronicle's author found in the game that returning true from the keyboard event keeps no key from the game. It is a command to Windower, not to the game.
 - [2026-12-30] The field takes the keyboard only on a click in it, not when the Search page opens, and gives it back after a minute without a key — a keyboard blocked by surprise is worse than one click more.
 - [2026-12-30] A step that works at some hours is a wait with `from` and `to`, listed in `HOURS` in `tools/build_data.py`, told in chat the first time only — asked by the owner; a game night comes back every hour. Hours that only open a path, a shop or one of several sources get no wait.
+- [2026-12-30] A Superwarp button by each command types it in chat (`input //...`), only on a click, one command a click — asked by the owner. No chaining of a whole route: each teleport needs you to stand by it.

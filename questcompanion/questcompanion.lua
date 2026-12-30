@@ -1,9 +1,9 @@
 -- Quest Companion: Quest Compass's window inside the game.
--- Read-only towards the game: it sends nothing, and writes only in its own data folder. The one command it gives
--- Windower blocks the keyboard while you type in the search field (lib/field.lua).
+-- Read-only towards the game, and writes only in its own data folder. It types a Superwarp command in chat only when
+-- you click its Superwarp button. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.37'
+_addon.version = '0.38'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -200,6 +200,10 @@ function app.back()
     view.scroll[was.page], view.routes, view.floor, next_plan = was.scroll, nil, nil, 0
     keep()
     draw()
+end
+-- Types the command in chat and sends it, as if you did: only ever on a click.
+function app.superwarp(command)
+    windower.send_command('input ' .. command)
 end
 function app.open_url(url)
     windower.open_url(url)
@@ -886,7 +890,7 @@ local function looks(plan)
         for _, part in ipairs({t.chosen, t.to, t.warp or '', t.wait or '', t.locked or ''}) do parts[#parts + 1] = part end
         for _, option in ipairs(t.options) do
             parts[#parts + 1] = option.id .. option.note .. option.cost .. (option.ask and option.ask.id or '')
-            for _, leg in ipairs(option.legs) do parts[#parts + 1] = leg.text end
+            for _, leg in ipairs(option.legs) do parts[#parts + 1] = leg.text .. (leg.command or '') end
         end
     end
     for _, claim in ipairs(plan.claims) do parts[#parts + 1] = claim.name end
