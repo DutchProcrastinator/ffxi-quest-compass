@@ -3,7 +3,7 @@
 -- you click its Superwarp button. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.62'
+_addon.version = '0.63'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -412,17 +412,21 @@ local function place_name(on)
     ui.place(goal.item, live.map_x + best_x, live.map_y + best_y - 11)
 end
 
+-- The way's points that are on this map: to the target on it, or up to where it leaves your floor.
+local function way_on(plan, floor)
+    if not (plan and plan.target and plan.walk) then return {} end
+    if plan.target.map == floor then return plan.walk end
+    return plan.floor == floor and plan.part or {}
+end
+
 -- The way along the map drawn now: to the target on this map, or up to where it leaves your floor.
 -- A straight guess, where the ground isn't known, gets longer stripes.
 local function place_route()
     if not live.line then return end
-    local plan, points = app.current_plan(), nil
-    if plan and plan.target and plan.walk then
-        if plan.target.map == live.floor then points = plan.walk
-        elseif plan.floor == live.floor then points = plan.part end
-    end
+    local plan = app.current_plan()
+    local points = way_on(plan, live.floor)
     local on = {}       -- the way in pixels of the map as drawn
-    for index, point in ipairs(points or {}) do
+    for index, point in ipairs(points) do
         local x, y = map.to_map(live.entry, point[1], point[2])
         on[index] = {zoom.point(live.zoom, x, y, live.map_size)}
     end
@@ -626,6 +630,25 @@ local function point_at(x, y)
     ui.show(live.tip, best ~= nil)
 end
 
+-- With the setting on, zooms to you, the goal and the way between. goal: {x, y} on the map, or nil; square: the one
+-- highlighted when there is no goal. The whole map when there is nowhere to go. True when what is shown changes.
+local function frame_way(entry, floor, goal, square)
+    if not memory or not memory.zoom_route then return zoom.unframe(map_zoom) end
+    local points = {}
+    for _, point in ipairs(way_on(app.current_plan(), floor)) do points[#points + 1] = {map.to_map(entry, point[1], point[2])} end
+    if goal then points[#points + 1] = goal
+    elseif square then
+        points[#points + 1] = {16 + 32 * square[1], 16 + 32 * square[2]}
+        points[#points + 1] = {48 + 32 * square[1], 48 + 32 * square[2]}
+    end
+    if #points == 0 then return zoom.unframe(map_zoom) end
+    local me = windower.ffxi.get_mob_by_target('me')
+    local plan = app.current_plan()
+    if me and (not app.view.floor or plan and plan.floor == floor) then points[#points + 1] = {map.to_map(entry, me.x, me.y)} end
+    local key = goal and ('%d %d'):format(goal[1], goal[2]) or square and ('%d,%d'):format(square[1], square[2]) or 'way'
+    return zoom.frame(map_zoom, key, points)
+end
+
 local function draw_map(x, y, room, size)
     local view, zone = app.view, app.zone
     local maps = map.zone(zone)
@@ -651,17 +674,20 @@ local function draw_map(x, y, room, size)
     local view_of = map_zoom
     zoom.on(view_of, zone .. ' ' .. floor)
     live.zoom = view_of
-    ui.image(x, y, size, size, zoom.image(view_of, path))
-    ui.wheel(x, y, size, size, function(by, at_x, at_y)
-        if zoom.turn(view_of, by < 0, (at_x - left - x) / size, (at_y - top - y) / size) then dirty = true end
-    end)
-    if skin.name == 'cartographer' then skin.shade(x, y, size, 70) end
     local goal_x, goal_y, square
     if spot and spot.map == floor then
         goal_x, goal_y = map.to_map(entry, spot.world[1], spot.world[2])
         square = {math.floor((goal_x - 16) / 32), math.floor((goal_y - 16) / 32)}
     end
     square = view.square or square
+    local goal = goal_x and {goal_x, goal_y}
+    live.frame_way = function() return frame_way(entry, floor, goal, square) end
+    live.frame_way()
+    ui.image(x, y, size, size, zoom.image(view_of, path))
+    ui.wheel(x, y, size, size, function(by, at_x, at_y)
+        if zoom.turn(view_of, by < 0, (at_x - left - x) / size, (at_y - top - y) / size) then dirty = true end
+    end)
+    if skin.name == 'cartographer' then skin.shade(x, y, size, 70) end
     if square then
         local at_x, at_y, wide, high = zoom.square(view_of, 16 + 32 * square[1], 16 + 32 * square[2], 32, size)
         if at_x then ui.rect(x + at_x, y + at_y, wide, high, {255, 40, 40}, 90) end
@@ -1166,7 +1192,9 @@ windower.register_event('prerender', function()
     field.sync(now)
     if now >= next_dot then
         next_dot = now + 0.1
-        place_me()
+        -- Walking out of the framed part, or getting much closer, draws the map again.
+        if shown and not (minimized or drag) and live.frame_way and live.frame_way() then dirty = true
+        else place_me() end
         side.place_me()
         local player = windower.ffxi.get_player()
         pace.watch(player and player.status, now)

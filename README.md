@@ -42,6 +42,7 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 | Names in texts as links, with view map, route and BG Wiki | yes, see Links |
 | Spawn maps of the monsters a step names | yes, in a window of their own |
 | Zooming a map with the mouse wheel | the add-on's own: twice and four times, around the point under the mouse |
+| Zoom map to your route | the add-on's own, switch on under Settings: only the part with you, the goal and the way between |
 | Pictures of monsters | the add-on's own, see Search |
 | Upgrades | yes, see Upgrades |
 | Item icons | left out: they belong to the bag and equipment pages |

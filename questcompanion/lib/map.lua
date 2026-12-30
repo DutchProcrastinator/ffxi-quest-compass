@@ -158,13 +158,13 @@ end
 -- The part of a map's image from x, y (of its 512 pixels) that is 1 / times as wide and high, as a file of its own.
 function map.crop(path, x, y, times)
     local name, kind = path:match('^(.*)%.(%a+)$')
-    local part = ('%s-%dx-%d-%d.%s'):format(name, times, x, y, kind)
+    local part = ('%s-%.3gx-%d-%d.%s'):format(name, times, x, y, kind)
     if written[part] then return part end
     local data = read(path)
     if not data then return nil end
     local dds = kind == 'dds'
     local width, height = u32(data, dds and 17 or 19), u32(data, dds and 13 or 23)
-    local wide, high = width / times, height / times
+    local wide, high = math.floor(width / times + 0.5), math.floor(height / times + 0.5)
     local left, top = math.floor(x * width / 512), math.floor(y * height / 512)
     local rows = {}
     if dds then     -- blocks of 4 by 4 pixels in 16 bytes, top row first

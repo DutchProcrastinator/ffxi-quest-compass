@@ -1,22 +1,29 @@
 -- The mouse wheel over a map: it shows a half or a quarter of the map, around the point under the mouse.
 -- Places on a map are in its own 512 pixels; x, y here is the top left of the part that is shown.
+-- It can also frame a way by itself (zoom.frame), with parts of more sizes than the wheel's.
 local map = require('lib/map')
 
 local zoom = {}
-local MOST = 4
+local LEVELS = {1, 2, 4}        -- the wheel's
+local MARGIN, EDGE = 32, 8       -- room around a way when framed, and how near the edge it may get before moving
 
 function zoom.new() return {times = 1, x = 0, y = 0} end
 
 -- Before drawing: another map is shown whole.
 function zoom.on(view, key)
-    if view.key ~= key then view.key, view.times, view.x, view.y = key, 1, 0, 0 end
+    if view.key ~= key then view.key, view.times, view.x, view.y, view.fit, view.held = key, 1, 0, 0, nil, nil end
 end
 
 -- A notch in (closer) or out, at across, down: where the mouse is on the drawn map, from 0 to 1.
 -- True when what is shown changes. The part moves in eighths of itself, so only so many pictures are made.
 function zoom.turn(view, closer, across, down)
-    local times = math.max(1, math.min(MOST, closer and view.times * 2 or view.times / 2))
-    if times == view.times then return false end
+    local times
+    for _, level in ipairs(LEVELS) do       -- the next one in that direction, also from a framed size
+        if closer and level > view.times then times = times or level end
+        if not closer and level < view.times then times = level end
+    end
+    if not times then return false end
+    view.held = true        -- the wheel goes before framing, until there is another goal
     local old, new = 512 / view.times, 512 / times
     local function from(corner, part)
         local at = corner + part * old - part * new
@@ -24,6 +31,39 @@ function zoom.turn(view, closer, across, down)
     end
     view.x, view.y, view.times = from(view.x, across), from(view.y, down), times
     return true
+end
+
+-- The smallest part that holds all the points, in steps of an eighth of the map, a quarter of it at the smallest.
+-- goal: what is being framed. The part stays while the points are well inside it and it is not much too large, so the
+-- picture doesn't change at every step. True when what is shown changes.
+function zoom.frame(view, goal, points)
+    local fresh = view.fit ~= goal     -- another goal: framed as closely as can be
+    if fresh then view.fit, view.held = goal, nil end
+    if view.held then return false end
+    local left, top, right, bottom = 512, 512, 0, 0
+    for _, point in ipairs(points) do
+        local x, y = math.max(0, math.min(512, point[1])), math.max(0, math.min(512, point[2]))
+        left, top, right, bottom = math.min(left, x), math.min(top, y), math.max(right, x), math.max(bottom, y)
+    end
+    if right < left then return false end
+    local side = math.max(128, math.min(512, math.ceil((math.max(right - left, bottom - top) + 2 * MARGIN) / 64) * 64))
+    local now = 512 / view.times
+    local function inside(from, to, corner)
+        return (corner == 0 or from >= corner + EDGE) and (corner + now >= 512 or to <= corner + now - EDGE)
+    end
+    if not fresh and now <= side + 64 and inside(left, right, view.x) and inside(top, bottom, view.y) then return false end
+    local function corner(from, to)
+        return math.max(0, math.min(512 - side, math.floor(((from + to - side) / 2) / 32 + 0.5) * 32))
+    end
+    local x, y = corner(left, right), corner(top, bottom)
+    if side == now and x == view.x and y == view.y then return false end
+    view.x, view.y, view.times = x, y, 512 / side
+    return true
+end
+
+-- No more framing: a framed map is shown whole again.
+function zoom.unframe(view)
+    if view.fit then view.times, view.x, view.y, view.fit, view.held = 1, 0, 0, nil, nil end
 end
 
 -- Where a place on the map is on the drawn one of size pixels, and whether that is in view.

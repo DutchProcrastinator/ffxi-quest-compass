@@ -219,6 +219,31 @@ do
     assert(cut:sub(129) == blocks[11] .. blocks[12] .. blocks[15] .. blocks[16])
 end
 
+-- Framing: the smallest part that holds the way, kept while it fits, and left alone after the wheel.
+do
+    local zoom = require('lib/zoom')
+    local view = zoom.new()
+    zoom.on(view, 'a')
+    local function shows(side, x, y)
+        assert(512 / view.times == side and view.x == x and view.y == y, ('%g %d %d'):format(512 / view.times, view.x, view.y))
+    end
+    assert(zoom.frame(view, 'goal', {{100, 100}, {260, 140}}))
+    shows(256, 64, 0)
+    assert(not zoom.frame(view, 'goal', {{130, 110}, {260, 140}}), 'moved at a step')
+    assert(zoom.frame(view, 'goal', {{240, 130}, {260, 140}}), 'not closer')
+    shows(128, 192, 64)
+    assert(zoom.frame(view, 'goal', {{-20, 0}, {600, 512}}))        -- off the map counts as its edge
+    shows(512, 0, 0)
+    assert(zoom.frame(view, 'goal', {{300, 300}, {500, 500}}))
+    shows(320, 192, 192)
+    assert(zoom.turn(view, true, 0.5, 0.5))         -- the wheel's next size up, and no framing after it
+    assert(view.times == 2 and not zoom.frame(view, 'goal', {{10, 10}, {20, 20}}))
+    assert(zoom.frame(view, 'other', {{10, 10}, {20, 20}}), 'a new goal frames again')
+    shows(128, 0, 0)
+    zoom.unframe(view)
+    shows(512, 0, 0)
+end
+
 -- //qcm next goes round the zone's maps, here with a second one made up.
 do
     local maps = require('lib/map').zone(87)
@@ -1408,7 +1433,7 @@ end
 do
     events.login()
     events.prerender()
-    command('size', '440', '720')
+    command('size', '440', '840')
     local at = assert(image('settings-mythril.png') or image('settings-mythril-on.png'), 'settings').set_position
     click(at[1] + 5, at[2] + 5)
     for _, setting in ipairs({{'Show dangers on map', 'dangers'}, {'Warn on new day when waiting', 'notify'},
@@ -1423,6 +1448,33 @@ do
             click(found.set_location[1] + 2, found.set_location[2] + 5)
             assert(require('lib/store').load(root .. '/addon/data/memory-7.lua')[setting[2]] == (value == 'On'), setting[1])
         end
+    end
+    -- Zoom to the route: off until switched on, then the map is cut at once; off shows it whole.
+    do
+        local function switch(value)
+            local at = (image('settings-mythril.png') or image('settings-mythril-on.png')).set_position
+            click(at[1] + 5, at[2] + 5)
+            local label = need('Zoom map to your route').set_location
+            for _, object in pairs(texts) do
+                if words(object) == value and visible(object) and math.abs(object.set_location[2] - label[2]) < 8 then
+                    click(object.set_location[1] + 2, object.set_location[2] + 5)
+                    break
+                end
+            end
+            command('next') frames() command('h-7') frames()
+        end
+        local function cut()
+            for _, object in pairs(prims) do
+                if object.set_texture and object.set_texture[1]:find('%d%-%d+%-[%d.]+x%-') then return true end
+            end
+            return false
+        end
+        switch('On')
+        assert(cut(), 'not zoomed')
+        switch('Off')
+        assert(not cut(), 'still zoomed')
+        local at = (image('settings-mythril.png') or image('settings-mythril-on.png')).set_position
+        click(at[1] + 5, at[2] + 5)
     end
     -- Dangers only where you can't ride: off until switched on.
     local label = need("Only show monsters").set_location
