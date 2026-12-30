@@ -17,16 +17,16 @@ from questcompass.guide import (CAMPAIGNS, DEFAULT_CAMPAIGN, EXPANSIONS, NATIONS
 
 CHUNK = 50      # quests per file, so only a small part is loaded at a time
 
-# What quest-compass's lines get wrong: cliffs they climb, as lines of (x, north) that can't be crossed, and the way
-# round as (x, north, height down), its ends on lines that are there. Traced on the game's ground.
-# Sauromugue Champaign, then and now: the Cavernous Maw is on raised ground, reached from H-9 in the west.
+# What quest-compass's lines get wrong: walls they go through or climb, as lines of (x, north) that can't be crossed.
+# Traced on the game's ground.
+# Sauromugue Champaign, then and now: the Cavernous Maw is on raised ground, east of a barrier that runs across the
+# zone at I-9 and I-10. It is only walked to from the Garlaige Citadel entrance at J-10.
 CLIFF = [(-23, -215), (-23, -178), (17, -175), (60, -177), (99, -179), (101, -216), (135, -218), (140, -179), (174, -176),
          (190, -176), (215, -184), (228, -184), (230, -179), (254, -180), (255, -175), (305, -175), (309, -180), (342, -181),
-         (342, -218), (379, -219), (379, -251), (378, -260), (380, -295), (383, -335)]
-ROUND = [(-12, -176, -2), (-24, -176, -2), (-27, -180, -2), (-28, -195, -8), (-23, -216, -8), (75, -268, -8), (84, -268, -8),
-         (85, -267, -8), (94, -265, -7), (95, -264, -8), (97, -257, -7), (96, -256, -5), (96, -255, -4), (97, -254, -3),
-         (102, -254, -3), (108, -248, 1), (205, -236, 0), (219, -222, 3), (220, -223, 5), (366, -229, 8)]
-MENDS = {zone: (CLIFF, ROUND) for zone in (98, 120)}
+         (342, -218), (377.5, -219), (377.5, -251), (378, -260), (380, -295), (383, -335)]
+BARRIER = [(45, -98), (47, -106), (54, -128), (65, -163), (73, -184), (86, -221), (95, -236), (106, -256), (113, -275),
+           (119, -294), (123, -313), (125, -342)]
+MENDS = {zone: (CLIFF, BARRIER) for zone in (98, 120)}
 
 
 def lua(value):
@@ -57,19 +57,16 @@ def numbers(rows):
     return ";".join(",".join(f"{v:g}" if isinstance(v, int) else repr(round(v, 2)) for v in row) for row in rows)
 
 
-def mend(lines, cliff, way):
-    """A zone's lines without those that cross the cliff, with the cliff as a wall and the way round it added."""
-    edges = list(zip(cliff, cliff[1:]))
+def mend(lines, walls):
+    """A zone's lines without those that cross one of the walls, which are added."""
+    edges = [edge for wall in walls for edge in zip(wall, wall[1:])]
 
     def kept(a, b):
         return not any(crossing(a, b, *edge) for edge in edges)
     pieces = [(tuple(a), tuple(b)) for road in lines["roads"] for a, b in zip(road, road[1:])]
-    roads = [[a, b] for a, b in joined(pieces) if kept(a, b)]
-    points = [point for road in roads for point in road]
-    ends = [min(points, key=lambda point: math.dist(point, end)) for end in (way[0], way[-1])]
-    roads.append([ends[0], *way[1:-1], ends[1]])
-    return {"roads": roads, "drops": [[a, b] for a, b in lines.get("drops", []) if kept(a, b)],
-            "walls": [*lines.get("walls", []), cliff]}
+    return {"roads": [[a, b] for a, b in joined(pieces) if kept(a, b)],
+            "drops": [[a, b] for a, b in lines.get("drops", []) if kept(a, b)],
+            "walls": [*lines.get("walls", []), *walls]}
 
 
 def write_roads(folder, roads):
@@ -96,8 +93,8 @@ def write_travel(db, ways):
     places = json.loads((SOURCE / "quests" / "places.json").read_text(encoding="utf8"))
     data = json.loads((SOURCE / "quests" / "travel.json").read_text(encoding="utf8"))
     roads = json.loads((SOURCE / "quests" / "roads.json").read_text(encoding="utf8"))["zones"]
-    for zone, how in MENDS.items():
-        roads[str(zone)] = mend(roads[str(zone)], *how)
+    for zone, walls in MENDS.items():
+        roads[str(zone)] = mend(roads[str(zone)], walls)
     write(db / "travel.lua", {
         "points": data["points"], "desks": data["desks"], "ships": data["ships"], "lines": data["lines"],
         "regions": {int(z): n for z, n in data["regions"].items()}, "avoid": places["avoid"], "entrances": places["entrances"],
@@ -115,7 +112,7 @@ def write_travel(db, ways):
 
     walks = json.loads((SOURCE / "quests" / "walks.json").read_text(encoding="utf8"))["zones"]
     for zone in MENDS:
-        walks.pop(str(zone), None)      # measured with the climbs: the add-on measures along the mended lines
+        walks.pop(str(zone), None)      # measured through the walls: the add-on measures along the mended lines
     write(db / "walks.lua", {int(z): {"from": numbers(w["from"]), "to": numbers(w["to"]),
                                       "yalms": numbers([[-1 if y is None else y for y in row] for row in w["yalms"]])}
                              for z, w in walks.items()},

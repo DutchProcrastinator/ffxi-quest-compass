@@ -30,3 +30,4 @@
 - [2026-12-30] What a name offers takes a page of the guide, as Windower can't pop a menu up over text; maps open in a second window on a drawing surface of its own — asked by the owner.
 - [2026-12-30] A Go back button after a click on a name, until you go elsewhere yourself — asked by the owner; there is still no general Back button.
 - [2026-12-30] Cliffs that quest-compass's lines climb are mended in `tools/build_data.py` (a wall, the climbing lines left out, the way round added, no measured distances for the zone) — quest-compass is no longer kept up, and its meshes are not here to rebuild from.
+- [2026-12-30] Sauromugue Champaign's barrier and cliffs are walls in `tools/build_data.py`, with no way round: the maw side is only reached from the Citadel. Replaces the way round by H-9, which crossed the barrier.

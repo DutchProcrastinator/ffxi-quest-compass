@@ -776,14 +776,13 @@ do
     command('go')
     command('off')
 
-    -- The Cavernous Maw of Sauromugue Champaign is on raised ground: the way goes round by H-9, not up the cliff.
+    -- The Cavernous Maw of Sauromugue Champaign is only walked to from the Garlaige Citadel entrance at J-10.
     local roads = require('lib/roads')
     for _, zone in ipairs({98, 120}) do
         local lines = roads.new(dofile(windower.addon_path .. 'db/roads/' .. zone .. '.lua'))
-        local west = math.huge
-        for _, point in ipairs(lines:route({310, -165, 15}, {366.9, -228.9})) do west = math.min(west, point[1]) end
-        assert(west < 0, west)
-        assert(lines:length({310, -165, 15}, {366.9, -228.9}) > 600)
+        local maw = {366.9, -228.9}
+        assert(lines:reaches({264, -388}, maw) and lines:length({264, -388}, maw) < 300)
+        for _, west in ipairs({{-104, -426}, {310, -165}}) do assert(not lines:reaches(west, maw)) end
     end
 end
 
