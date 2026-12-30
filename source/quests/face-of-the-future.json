@@ -57,7 +57,7 @@
       "title": "Examine the Cavernous Maw",
       "note": "Batallia Downs, H-5. Cutscene and Griffon Ring.",
       "done": [{"completed": true}],
-      "cutscene": "105:507",
+      "cutscene": ["105:504", "105:505", "137:40", "105:508", "105:507"],
       "zone": 105,
       "spot": "maw",
       "head": "Examine the Cavernous Maw in Batallia Downs",

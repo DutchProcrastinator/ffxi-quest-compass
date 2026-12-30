@@ -17,7 +17,8 @@
       "text": "You need to have finished Soothing Waters first. The wiki also says Gadalar must be in Al Zahbi. Talk to Fari-Wari in the Shararat Teahouse. Later you need a Hydrangea, so you can start looking for one.",
       "zone": 50,
       "spot": "fari-wari",
-      "done": [{"active": true}]
+      "done": [{"active": true}],
+      "cutscene": ["50:916", "51:16", "51:17"]
     },
     {
       "title": "Examine the Sprightly Footsteps",
@@ -52,7 +53,8 @@
       "text": "Trade one Hydrangea to Fari-Wari. A cutscene plays and the flower comes back to you. Keep it.",
       "zone": 50,
       "spot": "fari-wari",
-      "done": [{"event": "50:918"}]
+      "done": [{"event": "50:918"}],
+      "cutscene": ["50:918", "51:18", "51:19"]
     },
     {
       "title": "Trade the Hydrangea to the Withered Petals",
@@ -61,7 +63,8 @@
       "text": "Trade the Hydrangea to the Withered Petals. Wait for night: the trade only works between 18:00 and 06:00. The cutscene takes the Hydrangea.",
       "zone": 61,
       "spot": "withered-petals",
-      "done": [{"event": "61:18"}]
+      "done": [{"event": "61:18"}],
+      "cutscene": ["61:17", "61:18"]
     },
     {
       "title": "Talk to Fari-Wari",

@@ -5,6 +5,7 @@ Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
 - Version 0.70 in the game: finish a quest or mission whose last step starts a cutscene: the step stays until the cutscene ends, then the next one shows.
+- Version 0.72 in the game: A Nation on the Brink step 2 says about 5 min (four scenes added up).
 - Version 0.62 in the game: switch Settings, Only show monsters on map where you can't ride, on: no danger marks in West Ronfaure, still there in a dungeon such as King Ranperre's Tomb.
 - Version 0.59 in the game: Settings, Reset read speed: the line goes back to 0 of 5 and the button goes away.
 - Version 0.58 in the game: the expansion's button, an expansion, then a quest in its list; Back to the story; the quest page without the Choose bar, in all three styles.

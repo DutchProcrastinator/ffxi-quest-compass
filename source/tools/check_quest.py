@@ -179,7 +179,9 @@ class Check:
             for test in [*step["done"], {k: v for k, v in step.get("after", {}).items() if k in TESTS}]:
                 self.test(where, test, known, used, named, script + shared)
             if "cutscene" in step:      # only for the reading time, so it doesn't count as used
-                self.test(where, {"event": step["cutscene"]}, known, set(), set(), script + shared)
+                value = step["cutscene"]
+                for event in [value] if isinstance(value, str) else value:
+                    self.test(where, {"event": event}, known, set(), set(), script + shared)
             self.step_places(where, step)
         for item in quest.get("bring", []):
             self.item(f"bring {item['name']}", item["item"], script, item["name"])

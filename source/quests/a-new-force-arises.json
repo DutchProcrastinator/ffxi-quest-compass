@@ -28,6 +28,7 @@
      "head": "Examine the Demonic Architrave at C-8", "text": "Use the elevator at I-6 on Map 1 with the Silvery plate to reach the Basement (Map 2), then examine the Demonic Architrave at C-8 to receive the Sunkissed scale. Optional cutscenes are available at Alpine Trail (H-5) in Kamihr Drifts and in Celennia Memorial Library after collecting at least one scale, and can also be watched later."},
     {"title": "Examine Alpine Trail", "note": "Kamihr Drifts, H-5. Cutscene, World Tree sapling.",
      "done": [{"completed": true}],
+     "cutscene": ["267:56", "282:5"],
      "zone": 267, "spot": "alpine-trail",
      "head": "Return to Alpine Trail at H-5", "text": "With all three scales, return to Kamihr Drifts (for example via Bivouac #3 or the Home Point) and examine the Alpine Trail at H-5. Choose to proceed for a cutscene that completes the mission and gives you the World Tree sapling key item."}
   ]

@@ -1089,6 +1089,9 @@ assert(cutscenes.length(step) == nil)
 assert(cutscenes.work(1))
 assert(cutscenes.length(step) == 'About 2 min of dialog to read.', cutscenes.length(step))
 assert(cutscenes.length(step, true) == 'About 2 min of dialog in one of the cutscenes of this quest.')
+-- A list is scenes that play one after the other: their dialog adds up.
+local row = cutscenes.length({done = {}, cutscene = {'87:1', '87:1', '87:1'}})
+assert(row == 'About 6 min of dialog to read.', row)
 -- A zone without files says nothing, and is not tried again.
 assert(cutscenes.length({done = {}, cutscene = '99:1'}) == nil and cutscenes.work(1))
 assert(cutscenes.length({done = {}, cutscene = '99:1'}) == nil and not cutscenes.work(1))

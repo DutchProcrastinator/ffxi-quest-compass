@@ -31,6 +31,7 @@
      "head": "Examine the Throne Room door again and win the battle", "text": "Examine the door again to enter the battlefield. First you fight a humanoid alongside Zeid; if Zeid falls, the battle ends. Watch for the AoE weaponskills Temblor Blade (petrify) and Darkling Blade (knockback and curse). Next is Marquis Amon, a Black Mage Demon with tier 3 AoE spells and a draw-in weaponskill that wipes shadows and inflicts Doom, which you can stun or block with the Sanctus Rosary. After winning, go to Gentle Tiger in Bastok Markets [S]: the app can't see the victory, so this step stays until you talk there."},
     {"title": "Talk to Gentle Tiger", "note": "Bastok Markets [S], H-6",
      "done": [{"completed": true}],
+     "cutscene": ["87:213", "237:972", "88:13"],
      "zone": 87, "spot": "tiger",
      "head": "Speak to Gentle Tiger to finish", "text": "Talk to Gentle Tiger at H-6 in Bastok Markets [S] for a chain of cutscenes that finishes the quest. Keep one inventory slot free for the Excelsis Ring. Afterwards, talk to Gentle Tiger again to learn Trust: Klara if you have the Bundle of half-inscribed scrolls."}
   ]

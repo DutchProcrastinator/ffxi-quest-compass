@@ -21,7 +21,7 @@
           "completed": true
         }
       ],
-      "cutscene": "252:1",
+      "cutscene": ["252:293", "252:1"],
       "head": "Enter Norg",
       "text": "You need rank 6 in your nation. A cutscene plays when you enter Norg. If you put it off, use Tales' Beginning near Home Point #1 to see it.",
       "zone": 252

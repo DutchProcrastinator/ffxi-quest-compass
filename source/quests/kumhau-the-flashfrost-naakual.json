@@ -12,7 +12,7 @@
   "steps": [
     {"title": "Check Crawling Cave", "note": "Kamihr Drifts, F-11. Cutscene and Aureate ball of fur.",
      "done": [{"completed": true}],
-     "cutscene": "267:31",
+     "cutscene": ["267:30", "261:27", "267:31"],
      "zone": 267, "spot": "crawling-cave",
      "head": "Examine Crawling Cave", "text": "Reach the west side of Kamihr Drifts by starting from Bivouac #2. Leave the cave through the west tunnel, turn north to the inlet at the top of G-10, and follow the slope down through the cave. Head southwest to the Crawling Cave point at F-11 and examine it for a long cutscene that finishes the mission and gives you the Aureate ball of fur."}
   ]

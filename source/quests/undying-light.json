@@ -36,7 +36,7 @@
           "completed": true
         }
       ],
-      "cutscene": "257:1549",
+      "cutscene": ["257:1547", "257:1549"],
       "zone": 257,
       "spot": "ploh-trishbahk",
       "head": "Talk to Ploh Trishbahk at the Castle Gates",

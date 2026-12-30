@@ -91,7 +91,7 @@
           "completed": true
         }
       ],
-      "cutscene": "172:204",
+      "cutscene": ["172:204", "234:176"],
       "zone": 172,
       "spot": "drake-fang",
       "head": "Return to Drake Fang in Zeruhn Mines",

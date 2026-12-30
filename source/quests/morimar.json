@@ -12,7 +12,7 @@
   "steps": [
     {"title": "Examine the Alpine Trail", "note": "Kamihr Drifts, H-5, north of Bivouac #3. Cutscene and key item.",
      "done": [{"completed": true}],
-     "cutscene": "267:46",
+     "cutscene": ["267:46", "282:3"],
      "zone": 267, "spot": "alpine-trail",
      "head": "Examine the Alpine Trail", "text": "Go to Kamihr Drifts and examine the Alpine Trail at H-5, north of Bivouac #3. Choose to proceed to Mount Kamihr for the cutscene, which finishes the mission and gives you Sajj'aka's protective ward. Do not use FastCS here, as it disconnects you from the server."}
   ]

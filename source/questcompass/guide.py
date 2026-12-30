@@ -116,6 +116,12 @@ def reading(words, stub=False):
     return f"{length} of dialog {'in one of the cutscenes of this quest' if stub else 'to read'}."
 
 
+def scenes(step):
+    """The events in a step's "cutscene": one, or several that play one after the other."""
+    value = step.get("cutscene", [])
+    return [value] if isinstance(value, str) else value
+
+
 def span(seconds):
     """A countdown: "3 d 4 h", "2 h 5 min" or "12 min"."""
     minutes = math.ceil(seconds / 60)
@@ -1118,11 +1124,12 @@ class Guide:
             out["noQuote"] = not out["quote"]
             own = "" if out["quote"] else own
         out |= {"head": words["head"], "text": own}
-        # Any of the step's cutscenes may be the one that plays, so the longest.
-        events_of = [test["event"] for test in step.get("done", []) if "event" in test]
-        events_of += [step["cutscene"]] if "cutscene" in step else []
-        said = [self.dialog(*map(int, event.split(":"))) for event in events_of]
-        if count := max(filter(None, said), default=0):
+        # Any of the step's cutscenes may be the one that plays, so the longest. A list in "cutscene" is scenes that
+        # play one after the other: those count together.
+        runs = [[test["event"]] for test in step.get("done", []) if "event" in test]
+        runs += [scenes(step)] if "cutscene" in step else []
+        said = [sum(self.dialog(*map(int, event.split(":"))) or 0 for event in run) for run in runs]
+        if count := max(said, default=0):
             out["length"] = reading(count, quest.get("stub"))
         # A step can name only its zone: once there, there is nowhere to point.
         if not goal or not zone or destination and arrived or goal == zone and not spot:

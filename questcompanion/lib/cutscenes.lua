@@ -287,19 +287,26 @@ function cutscenes.count(key)
 end
 
 -- The line about a step's dialog: nil while it is being counted, or when the game's files don't say.
--- Any of the step's cutscenes may be the one that plays, so the longest.
+-- Any of the step's cutscenes may be the one that plays, so the longest. A list in `cutscene` is scenes that
+-- play one after the other: those count together.
 function cutscenes.length(step, stub)
-    local keys, most = {}, 0
+    local runs, most = {}, 0
     for _, test in ipairs(step.done or {}) do
-        if test.event then keys[#keys + 1] = test.event end
+        if test.event then runs[#runs + 1] = {test.event} end
     end
-    keys[#keys + 1] = step.cutscene
-    for _, key in ipairs(keys) do
-        if known[key] == nil then
-            wanted = key
-            return nil
+    if step.cutscene then
+        runs[#runs + 1] = type(step.cutscene) == 'table' and step.cutscene or {step.cutscene}
+    end
+    for _, run in ipairs(runs) do
+        local total = 0
+        for _, key in ipairs(run) do
+            if known[key] == nil then
+                wanted = key
+                return nil
+            end
+            total = total + (known[key] or 0)
         end
-        most = math.max(most, known[key] or 0)
+        most = math.max(most, total)
     end
     if most > 0 then return reading(most, stub) end
 end

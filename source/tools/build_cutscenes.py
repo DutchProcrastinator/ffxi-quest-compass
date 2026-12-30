@@ -69,7 +69,9 @@ def matches(quest, script, server):
     """{step index: ("zone:number", the rule that found it)}."""
     ends, people = read_script(script, server.zones)
     taken = {test["event"] for step in quest["steps"] for test in step["done"] if "event" in test}
-    taken |= {step["cutscene"] for step in quest["steps"] if "cutscene" in step}
+    for step in quest["steps"]:
+        value = step.get("cutscene", [])
+        taken |= {value} if isinstance(value, str) else set(value)
     out = {}
 
     def only(index, events, rule):

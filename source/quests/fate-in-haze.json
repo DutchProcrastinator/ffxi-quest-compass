@@ -12,7 +12,7 @@
   "steps": [
     {"title": "Check the Lion Springs door", "note": "Southern San d'Oria [S], K-6. Cutscene.",
      "done": [{"completed": true}],
-     "cutscene": "80:155",
+     "cutscene": ["80:151", "80:154", "80:155"],
      "zone": 80, "spot": "lion-springs",
      "head": "Check the Lion Springs Tavern door", "text": "Examine the door of the Lion Springs Tavern at K-6 in Southern San d'Oria [S] for a cutscene. This finishes the mission and starts The Scent of Battle."}
   ]

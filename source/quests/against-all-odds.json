@@ -17,7 +17,7 @@
      "text": "You need Navigating the Unfriendly Seas finished first. Go in as Corsair, level 50 or higher, to start the quest. A cutscene plays and you get the key item Life float. Only the first part needs Corsair. After that you can use any job. If you lose the battle later, talk to Ratihb for a new Life float after the next midnight in Japan."},
     {"title": "Approach the Cutter", "note": "Arrapago Reef, H-8. Cutscene.",
      "done": [{"event": "54:237"}, {"event": "54:240"}],
-     "cutscene": "54:237",
+     "cutscene": ["54:237", "54:240"],
      "zone": 54, "spot": "cutter",
      "head": "Walk up to the Cutter",
      "text": "You can get to Arrapago Reef from the Dvucca Isle Staging Point and Caedarva Mire (entrance 3, F-9), from the Survival Guide in Caedarva Mire, from Alzadaal Undersea Ruins, or with an Arrapago Ring (100 Imperial standing accolades). The Cutter is at H-8. Walking close to it starts a cutscene."},

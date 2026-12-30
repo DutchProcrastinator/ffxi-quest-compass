@@ -20,6 +20,7 @@
      "head": "Take the secret entrance to Wajaom Woodlands", "text": "Go to the secret entrance in Whitegate at G/H-10. You get a cutscene when you arrive in Wajaom Woodlands. It only plays if you come through this entrance, not by a teleporter. Nothing happens if you have not talked to Maudaal first."},
     {"title": "Examine the first Toad's Footprint", "note": "Mamook, J-7. Cutscene, then more cutscenes by themselves.",
      "done": [{"event": "65:222"}],
+     "cutscene": ["65:222", "51:20"],
      "zone": 65, "spot": "toads-footprint-east",
      "head": "Examine the Toad's Footprint at J-7", "text": "Enter Mamook through the cave at D-12 in Wajaom Woodlands, or use the Mamook Survival Guide. Examine the Toad's Footprint at J-7. The cutscene takes you to Wajaom Woodlands and back to Mamook by itself."},
     {"title": "Examine the second Toad's Footprint", "note": "Mamook, in the hallway in the south of G-7/H-7. Cutscene.",

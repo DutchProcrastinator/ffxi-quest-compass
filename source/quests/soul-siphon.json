@@ -12,7 +12,7 @@
   "steps": [
     {"title": "Check Hollowed Pathway", "note": "Kamihr Drifts, G-11. Cutscene.",
      "done": [{"completed": true}],
-     "cutscene": "267:32",
+     "cutscene": ["267:32", "270:29"],
      "zone": 267, "spot": "hollowed-pathway",
      "head": "Check the Hollowed Pathway", "text": "Go to the southwest corner of G-11 in Kamihr Drifts and check the Hollowed Pathway. Choose Proceed to watch the cutscene. This does not start a battle."}
   ]

@@ -21,6 +21,7 @@
           "completed": true
         }
       ],
+      "cutscene": ["239:510", "239:514"],
       "head": "Walk into Windurst Walls",
       "text": "Be level 10 or higher, then walk into Windurst Walls from Windurst Waters (L-9) or Windurst Woods (F-5) for the opening cutscene. Teleporting in or leaving your Mog House will not trigger it. Did you put it off? Then use the Tales' Beginning book in Windurst Walls (C-6/D-6).",
       "places": [
