@@ -3,7 +3,7 @@
 -- you click its Superwarp button. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.60'
+_addon.version = '0.61'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -563,10 +563,15 @@ end
 
 -- The map of the zone you are in, with the step's place and you on it. Returns how tall it came out.
 local MARKS = 200        -- so many dangers on the map at most
+local rideable           -- the zones where a mount can be called, from db/mounts.lua
 
 -- Notorious Monsters and the monsters that can be above your level, as quest-compass marks them.
 local function draw_dangers(zone, floor)
     if not memory or memory.dangers == false then return end
+    if memory.dangers_on_foot then
+        rideable = rideable or dofile(windower.addon_path .. 'db/mounts.lua')
+        if rideable[zone] then return end
+    end
     local player = windower.ffxi.get_player()
     local level = player and player.main_job_level
     local key = ('%d %d %s'):format(zone, floor, tostring(level))

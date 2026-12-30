@@ -33,7 +33,7 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 | Waits for a new game or real day | yes: how long is left, and a chat line when it starts |
 | Ring warning, expansion banners | yes, switch the warning off under Settings |
 | Warp Ring still equipped after you arrive somewhere | the add-on's own, switch off under Settings |
-| Dangerous monsters on the map | yes, switch off under Settings |
+| Dangerous monsters on the map | yes, switch off under Settings, or show them only where you can't ride |
 | Guides | left out: a page of links adds nothing |
 | Quests and missions under way, Records of Eminence | the add-on's own, see Log |
 | Settings | size, style, step text, dangers on the map, warnings, timing of cutscenes |

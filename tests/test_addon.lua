@@ -1368,6 +1368,51 @@ do
             assert(require('lib/store').load(root .. '/addon/data/memory-7.lua')[setting[2]] == (value == 'On'), setting[1])
         end
     end
+    -- Dangers only where you can't ride: off until switched on.
+    local label = need("Only where you can't ride").set_location
+    local function kept() return require('lib/store').load(root .. '/addon/data/memory-7.lua').dangers_on_foot end
+    assert(not kept())
+    for _, value in ipairs({'On', 'Off'}) do
+        for _, object in pairs(texts) do
+            if words(object) == value and visible(object) and math.abs(object.set_location[2] - label[2]) < 8 then
+                click(object.set_location[1] + 2, object.set_location[2] + 5)
+                break
+            end
+        end
+        assert((kept() == true) == (value == 'On'), value)
+    end
+    local rideable = dofile(addon .. 'db/mounts.lua')
+    assert(rideable[100] and not rideable[230] and not rideable[87])     -- West Ronfaure; not Southern San d'Oria
+    -- On the map: the marks of zone 87 go once you can ride there and the setting is on.
+    -- Zone 87 is a town: give it a made-up Notorious Monster, and another level to look it up again.
+    local search = require('lib/search')
+    local real = search.dangers
+    search.dangers = function() return {{at = {0, 0, 0}, nm = true, label = 'Made'}} end
+    logged_in.main_job_level = 74
+    local function marked()      -- by the map's legend on the quest page
+        command('next') frames()
+        for _, object in pairs(texts) do
+            if visible(object) and (words(object) == 'Above your level' or words(object) == 'Notorious') then return true end
+        end
+        return false
+    end
+    assert(marked(), 'no marks on the map')
+    local file = assert(io.open(root .. '/addon/db/mounts.lua', 'w'))
+    file:write('return {[87]=true}')
+    file:close()
+    assert(marked(), 'the setting is off: the marks stay')
+    local at = assert(image('settings-mythril.png') or image('settings-mythril-on.png'), 'settings').set_position
+    click(at[1] + 5, at[2] + 5)
+    label = need("Only where you can't ride").set_location
+    for _, object in pairs(texts) do
+        if words(object) == 'On' and visible(object) and math.abs(object.set_location[2] - label[2]) < 8 then
+            click(object.set_location[1] + 2, object.set_location[2] + 5)
+            break
+        end
+    end
+    assert(kept())
+    assert(not marked(), 'marks where you can ride')
+    search.dangers, logged_in.main_job_level = real, 75
     events.logout()
 end
 
