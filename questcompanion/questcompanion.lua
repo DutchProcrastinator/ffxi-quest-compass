@@ -3,7 +3,7 @@
 -- you click its Superwarp button. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.50'
+_addon.version = '0.51'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -121,11 +121,35 @@ local function choose_quest()
     if app.view.peek_of ~= app.quest.id then app.view.peek = nil end
 end
 
+-- The game's bags by number; the recycle bin (17) is left out.
+local STORES = {[0] = 'inventory', 'Mog Safe', 'Storage', 'Temporary', 'Mog Locker', 'Mog Satchel', 'Mog Sack', 'Mog Case',
+                'Wardrobe', 'Mog Safe 2', 'Wardrobe 2', 'Wardrobe 3', 'Wardrobe 4', 'Wardrobe 5', 'Wardrobe 6',
+                'Wardrobe 7', 'Wardrobe 8'}
+
+-- Where the items of a quest's Bring lines are, over all bags: {item = {{bag, count}, ...}}. The inventory comes first.
+local function find_items(bring)
+    local found = {}
+    if #bring == 0 then return found end
+    for _, entry in ipairs(bring) do found[entry.item] = {} end
+    for bag = 0, #STORES do
+        local count = {}
+        for _, item in pairs(windower.ffxi.get_items(bag) or {}) do
+            if type(item) == 'table' and found[item.id] then count[item.id] = (count[item.id] or 0) + item.count end
+        end
+        for id, number in pairs(count) do table.insert(found[id], {STORES[bag], number}) end
+    end
+    return found
+end
+
 -- The current step and what you carry for it: when this changes the page is drawn again.
 local function progress_signature()
     local quest = app.quest
     local parts = {quest.id, (story.step(quest, memory, app.progress))}
-    for _, bring in ipairs(story.details(quest).bring) do parts[#parts + 1] = app.progress.items[bring.item] or 0 end
+    local bring = story.details(quest).bring
+    app.stored = find_items(bring)
+    for _, entry in ipairs(bring) do
+        for _, place in ipairs(app.stored[entry.item]) do parts[#parts + 1] = entry.item .. ':' .. place[1] .. ':' .. place[2] end
+    end
     -- A wait counts down and ends on its own.
     local head, more = waits.warning(quest, app.view.peek or parts[2], memory, os.time())
     parts[#parts + 1] = head

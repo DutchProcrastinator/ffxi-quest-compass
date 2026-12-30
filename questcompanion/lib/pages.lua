@@ -275,10 +275,14 @@ function pages.quest(app)
         if length then add(rows, note(length)) end
         for _, bring in ipairs(details.bring) do
             if current <= bring['until'] then
-                local held = progress.items[bring.item] or 0
+                local places = app.stored and app.stored[bring.item] or {}
                 local name, calls = app.named(bring.name)
-                add(rows, {text = 'Bring: ' .. name, links = calls, right = held > 0 and held .. ' in your inventory' or 'not in your inventory',
-                           right_color = held > 0 and 'ok' or 'mute'})
+                add(rows, {text = (bring.either and 'Bring one of: ' or 'Bring: ') .. name, links = calls})
+                -- A line of its own: bag names are long. Only what is in the inventory can be traded.
+                local where = {}
+                for _, place in ipairs(places) do where[#where + 1] = place[2] .. ' in ' .. (place[1] == 'inventory' and 'your inventory' or place[1]) end
+                add(rows, {text = #where > 0 and table.concat(where, ', ') or 'not in any of your bags',
+                           color = #where == 0 and 'mute' or places[1][1] == 'inventory' and 'ok' or 'claim', size = 9})
             end
         end
     else

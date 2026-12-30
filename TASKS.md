@@ -4,6 +4,7 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
+- Version 0.51 in the game: `//qcm find dancers in distress`, open it: each of the three items says where it is (inventory, another bag, or none). Put one in the Mog Safe or Satchel and see the line change.
 - Version 0.50 in the game: pick The original story under the expansion's button, log out and in: the window shows Wings of the Goddess again (for a character past Cavernous Maws).
 - Version 0.49 in the game: `//qcm find forest hare`, open it in a zone: after "Drawing..." its picture stands in the map's corner, see-through around the monster; a click makes it large and small again. The game should not stutter.
 
@@ -21,6 +22,7 @@ Port as much of Quest Compass as possible into the add-on.
 - None known.
 
 ## Recently Completed
+- [2026-12-30] Version 0.51: the items a step asks for are looked for in every bag, and about 50 more quests have them listed (`BRING` in `tools/build_data.py`), Dancers in Distress among them. Run with a stand-in only.
 - [2026-12-30] Version 0.49: a picture of the monster in the map window. All 1002 models drawn once with LuaJIT without its compiler: 928 pictures, 74 none, no errors, 0.08 s at most. Not tried in the game.
 - [2026-12-30] Version 0.48: a `//qcm` command while there is no player (zoning) no longer swaps the loaded memory for an empty one. The saved file was never at risk. Covered by a test; not tried in the game.
 - [2026-12-30] Versions 0.34 to 0.47: the owner tested all open in-game checks on the private test server and reports they work. Not tried on retail there.

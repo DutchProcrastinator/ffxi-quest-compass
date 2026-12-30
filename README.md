@@ -106,6 +106,8 @@ Below a step's text is how long its cutscene's dialog takes to read, at 200 word
 
 Every cutscene you watch is timed, from its start to your last answer. After 5, the reading times use your own speed instead: the median words a minute of the last 50 cutscenes, so one you left standing while away hardly counts. Events with less than 50 words (menus) are left out. The times are kept in the add-on's `data/reading.lua`; switch it off under Settings.
 
+Where a step asks for items, a line below each says which of your bags holds it and how many, or that none does. It is green when it is in your inventory, where trades take it from. Where one of several items will do, the lines say so. Porter Moogle slips, the delivery box and the Auction House are not looked at.
+
 ## Routes
 When the step is in another zone, the quickest way is listed below the map: zone lines, home points, survival guides, waypoints, spells, maws, ships and the other teleporters you have. The first walk is drawn on the map as Quest Compass's line with stripes, with longer stripes where it is only a straight guess. "More routes" shows the alternatives, and "Route" at a teleporter you can claim here leads you to it. If you have the Superwarp add-on, its command is shown with each teleport, with a Superwarp button that types it in chat and sends it. Stand by the teleporter before you click.
 

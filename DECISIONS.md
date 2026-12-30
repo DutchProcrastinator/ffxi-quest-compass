@@ -1,5 +1,7 @@
 # DECISIONS.md — Architecture Decision Log
 
+- [2026-12-30] Items a step asks for are looked for in every bag but the recycle bin, and named per bag — asked by the owner. Steps still tick on the inventory only, as in `quest-compass`, and only it shows green: trades need the item there.
+- [2026-12-30] Items `quest-compass` lists none of are picked by hand from the step texts (`BRING` in `tools/build_data.py`), with Windower's item ids — matching names by script also finds rewards and spells.
 - [2026-12-30] Monster pictures are rendered on the player's machine from their own game files (`lib/model.lua`), a still three-quarter view facing you — asked by the owner; a Lua add-on can't draw 3D models, and game images can't be shipped. Model numbers are the emulator's (`db/models.lua`).
 - [2026-12-30] The Warp Ring warning comes 5 seconds after you arrive in a zone with the ring on, not while you stand there putting it on — the owner asked for the warning; this moment is my reading of "still equipped".
 - [2026-12-30] A Windower 4 add-on on its own, no desktop app — it follows from the in-game test of the map.

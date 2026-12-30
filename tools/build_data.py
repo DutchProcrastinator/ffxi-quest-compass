@@ -59,6 +59,83 @@ def doors():
             for name, z, at, y, arrive in every for a, p, b, q in ((z, at, y, arrive), (y, arrive, z, at))]
 
 
+# Items a step asks for that quest-compass lists none of, by quest: (last step (from 0) they are needed at, whether one of
+# them is enough, [(item id, name)]).
+def one(step, *items): return (step, True, list(items))
+def all_of(step, *items): return (step, False, list(items))
+
+
+VELKK = ((3929, "Velkk Mask"), (3928, "Velkk Necklace"))
+MATERIALS = ((1623, "Eft Skin"), (1163, "Manticore Hair"), (1615, "Buffalo Horn"), (1117, "Manticore Leather"), (1629, "Buffalo Leather"))
+BRING = {
+    "101-dazbogs": [all_of(2, (9936, "Fat Worm Meat"))],
+    "a-good-pair-of-crocs": [one(2, *VELKK)],
+    "a-stones-throw-away": [all_of(0, (605, "Pickaxe"))],
+    "a-thirst-for-the-ages": [all_of(2, (5944, "Frontier Soda"))],
+    "a-thirst-for-the-eons": [all_of(0, (5976, "Ulbuconut Milk"))],
+    "an-offer-you-cant-refuse": [all_of(2, (2951, "Malachite"))],
+    "anagnorisis": [one(0, (28376, "Adoulin's Refuge"), (28378, "Arciela's Grace"), (28377, "Ygnas's Resolve"))],
+    "catering-capers": [all_of(1, (1021, "Hatchet")), all_of(2, (2608, "Plateau Chestnut"))],
+    "classrooms-without-borders": [all_of(2, (2975, "Manigordo Tusk"))],
+    "courier-catastrophe": [one(1, *MATERIALS)],
+    "dancers-in-distress": [one(2, (5667, "Lynx Meat"), (748, "Gold Beastcoin"), (1706, "Nyumomo Doll"))],
+    "darkness-named": [one(2, (1692, "Carmine Chip"), (1693, "Cyan Chip"), (1694, "Gray Chip"))],
+    "enemy-of-the-empire-i": [all_of(2, (2477, "Soul Plate"))],
+    "flown-the-coop": [all_of(1, (4545, "Gysahl Greens"))],
+    "full-of-himself-alchemist": [all_of(2, (5682, "Purple Polypore"))],
+    "gifts-of-the-griffon": [all_of(9, (2528, "Plume d'Or"))],
+    "it-never-goes-out-of-style": [one(2, *VELKK)],
+    "keep-on-giving": [one(0, (5547, "Beef Stewpot"), (5727, "Zaru Soba"), (4466, "Spicy Cracker"))],
+    "keep-your-bloomers-on-erisa": [all_of(2, (3958, "Yahse Humus"))],
+    "koru-morus-hypothesis": [all_of(4, (1843, "Spectral Crimson"), (1844, "Spect. Goldenrod"), (529, "Luminicloth"))],
+    "kupipis-dilemma": [one(6, (6604, "White Rolanberry"), (6605, "Ripe White Rolanberry"))],
+    "lender-beware-read-the-fine-print": [all_of(1, (1197, "Sahagin Key"))],
+    "manifest-destiny": [all_of(4, (2567, "Dorter Key"))],
+    "melvien-de-malecroix-mission": [one(0, *MATERIALS)],
+    "no-love-lost": [all_of(2, (2755, "Ruszor Hide"))],
+    "of-knights-and-orcs": [all_of(2, (1268, "Doll Gizmo"))],
+    "playing-paparazzi": [all_of(2, (2480, "Gauger Plate"))],
+    "raptor-rapture": [all_of(3, (1020, "Sickle"))],
+    "rune-fencing-the-night-away": [all_of(2, (20749, "Trial Blade"))],
+    "geomancerrific": [all_of(2, (21066, "Trial Wand"))],
+    "saved-by-the-bell": [all_of(4, (8798, "H-P Bayld"))],
+    "quiescence": [all_of(4, (8798, "H-P Bayld"))],
+    "set-free": [one(1, (9082, "Bee Pollen"), (9083, "Mandragora Dewdrop"))],
+    "sky-moon-incantrix": [all_of(4, (6613, "Hoptoad"), (2645, "Eastern Ginger"))],
+    "smoke-over-the-coast": [all_of(2, (4395, "Galkan Sausage"))],
+    "talk-about-wrinkly-skin": [all_of(2, (5964, "Felicifruit"))],
+    "the-angling-armorer": [one(2, (19283, "Rusty Kunai"), (19308, "Rusty Spear"), (18962, "Rusty Zaghnal"), (16188, "Rusty Shield"))],
+    "the-bloodline-of-zacariah": [all_of(2, (4042, "Acuex Ore"))],
+    "the-crystal-line": [all_of(3, (613, "Faded Crystal"))],
+    "the-echo-awakens": [all_of(3, (2740, "Seedspall Lux"), (2741, "Seedspall Luna"), (2742, "Seedspall Astrum"))],
+    "the-forbidden-path": [all_of(3, (2525, "Bottled Pixie"))],
+    "the-price-of-valor": [all_of(3, (1021, "Hatchet"))],
+    "the-seagull-phratrie": [all_of(1, (2219, "Lamian Fang Key"))],
+    "the-secret-ingredient": [all_of(2, (2976, "Badlands Salt"))],
+    "the-secrets-of-worship": [all_of(2, (1659, "Coral Crest Key"), (1658, "Sealion Crest Key"))],
+    "the-soul-of-the-matter": [all_of(3, (2480, "Gauger Plate"))],
+    "the-titus-touch": [all_of(2, (635, "Windurstian Tea Leaves"))],
+    "the-walking-wounded": [all_of(1, (5716, "Soothing Potion"))],
+    "three-paths": [all_of(6, (1684, "Gold Key"))],
+    "unidentified-research-object": [all_of(2, (2640, "Murex Spicule"))],
+    "vegetable-vegetable-crisis": [all_of(1, (3919, "Midrium Ingot"), (3927, "Urunday Lumber"), (8708, "Raaz Leather"))],
+    "do-not-go-into-the-light": [all_of(4, (3927, "Urunday Lumber"))],
+    "exotic-delicacies": [all_of(2, (3916, "Saffron"), (5954, "Barnacle"), (5949, "Mussel"))],
+    "weapons-not-worries": [all_of(1, (605, "Pickaxe"))],
+    "welcome-to-my-decrepit-domicile": [all_of(0, (605, "Pickaxe")), all_of(1, (1021, "Hatchet")), all_of(2, (1020, "Sickle"))],
+    "when-one-man-is-not-enough": [one(4, (4289, "Forest Carp"), (4464, "Pipira"), (4500, "Greedie"), (5266, "Blackened Siredon"))],
+}
+
+
+def bring(quest):
+    """What a step asks you to carry: quest-compass's list, then BRING's."""
+    rows = [{"name": b["name"], "item": b["item"], "until": b["until"]} for b in quest.get("bring", [])]
+    for step, either, items in BRING.get(quest["id"], []):
+        assert step < len(quest["steps"]), "BRING: no such step in " + quest["id"]
+        rows += [{"name": name, "item": item, "until": step, "either": either or None} for item, name in items]
+    return rows
+
+
 # Battles fought in a zone of their own, by quest and step (from 0): in it you are where the step wants you, so no
 # way is shown back to where it is entered.
 BATTLES = {"in-a-haze-of-glory": {1: 129},              # Ghoyu's Reverie
@@ -255,6 +332,7 @@ def main():
             if ours in order and theirs in order:
                 order[theirs] = guide.by_id[ours]["order"]
     quests = sorted(guide.quests, key=lambda q: (order[q["id"]], q["id"]))
+    assert set(BRING) <= {q["id"] for q in quests}, "BRING names a quest that is not there"
     assert set(HOURS) <= {q["id"] for q in quests}, "HOURS names a quest that is not there"
 
     index, steps, texts = [], [], []
@@ -277,7 +355,7 @@ def main():
                                    for i, s in enumerate(quest["steps"]) if "wait" in s}} or None})
         steps.append({"about": quest["about"] + ("" if quest.get("checked", True) else " Not checked in the game yet."),
                       "finished": quest["finished"],
-                      "bring": [{"name": b["name"], "item": b["item"], "until": b["until"]} for b in quest.get("bring", [])],
+                      "bring": bring(quest),
                       "steps": [{"title": s["title"], "note": s["note"], "head": s["head"], "text": s["text"], "zone": s.get("zone"),
                                  "spot": s.get("spot"), "battle": BATTLES.get(quest["id"], {}).get(i),
                                  "places": s.get("places"), "from": {int(z): n for z, n in s.get("from", {}).items()} or None,

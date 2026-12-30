@@ -39,6 +39,7 @@ local sent = {}       -- commands given to Windower
 local logged_in = {id = 7, name = 'Tester', main_job = 'WAR', main_job_id = 1, main_job_level = 75, jobs = {WAR = 75},
                    skills = {sword = 200}, merits = {max_hp = 3}}
 local bag = {max = 80, {id = 500, count = 12}}
+local stores = {}       -- the other bags, by number
 local key_items = {}
 package.preload.resources = function()
     return {zones = {[87] = {en = 'Test Zone'}}, items = {[500] = {en = 'Test Item'}}, item_descriptions = {[500] = {en = 'Made up.'}},
@@ -67,7 +68,8 @@ windower = {
         get_spells = function() return {} end,
         get_items = function(which, index)
             if index then return bag[index] end
-            if which then return bag end
+            if which == 0 then return bag end
+            if which then return stores[which] or {} end
             return {gil = 1234567, inventory = bag, equipment = {main = 1, main_bag = 0}}
         end,
     },
@@ -649,6 +651,26 @@ local function wait()           -- a second passes
     while os.clock() - from < 1.05 do end
     events.prerender()
     events.prerender()
+end
+do      -- what a step asks for is looked for in every bag
+    command('find', 'dancers', 'in', 'distress')
+    press('Dancers in Distress (')
+    local function find(wanted)
+        for _ = 1, 30 do
+            if text(wanted) then return end
+            wheel(1)
+        end
+        need(wanted)
+    end
+    find('Bring one of: Lynx Meat')
+    find('not in any of your bags')
+    stores[1], stores[6] = {{id = 5667, count = 2}}, {{id = 5667, count = 1}}
+    wait()
+    find('2 in Mog Safe, 1 in Mog Sack')
+    bag[#bag + 1] = {id = 5667, count = 1}
+    wait()
+    find('1 in your inventory, 2 in Mog Safe, 1 in Mog Sack')
+    bag[#bag], stores[1], stores[6] = nil, nil, nil
 end
 command('find', 'better', 'part', 'of', 'valor')
 press('Better Part of Valor (Bastok quest 2)')
