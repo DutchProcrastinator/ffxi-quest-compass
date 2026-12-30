@@ -4,14 +4,7 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
-- Version 0.47 in the game: a new character with The whole story chosen shows its nation's first mission, not Cavernous Maws; your main still shows its Wings quest.
-- Version 0.46 in the game: watch five cutscenes; Settings counts them and then shows your speed, and a step's reading time says "at your speed". Opening a teleporter or shop menu does not add one. Also try one that starts as you zone in.
-- Version 0.44 in the game: with San d'Oria or Windurst chosen, In the Name of the Father names that nation's quest.
-- Version 0.43 in the game: read a later step, then let the quest move on to another (finish it): no step of the new quest shows as read ahead.
-- Version 0.41 in the game: in a zone with more than one map, `//qcm next` several times goes round them (the search scroll works).
-- Version 0.42 in the game: with a second character, the map window opens at that character's own place.
-- Version 0.38 in the game: stand by a teleporter and click Superwarp beside its command; the command shows in chat and Superwarp warps you.
-- Version 0.34 in the game: in Garlaige Citadel [S], at H-8 on map 1, the window stays on map 1.
+- Nothing waits for a check in the game. Fix what the owner reports, then the list under Later.
 
 ## Later
 - No way known yet (route check, 0.45): Middle Delkfutt's Tower, Stellar Fulcrum and Empyreal Paradox (on the way of some missions), and battle or instance zones such as Dynamis, Nyzul Isle, Walk of Echoes, Provenance.
@@ -27,6 +20,7 @@ Port as much of Quest Compass as possible into the add-on.
 - None known.
 
 ## Recently Completed
+- [2026-12-30] Versions 0.34 to 0.47: the owner tested all open in-game checks on the private test server and reports they work. Not tried on retail there.
 - [2026-12-30] Version 0.45: the new ways (the four doors and the Abyssea maws tried) were tested by the owner on the private test server: they seem to work. Not tried on retail.
 - [2026-12-30] Version 0.46: cutscenes are timed, and reading times use the median speed of your last 50 (off under Settings). Run with a stand-in only.
 - [2026-12-30] Version 0.45: routes checked between all quest steps. Added the ways in that had none or a long detour: Chateau d'Oraguille (was by Bostaunieux Oubliette), Heavens Tower, Celennia Memorial Library, Silver Knife and the nine Abyssea zones. Planned with the add-on's own code; not tried in the game.

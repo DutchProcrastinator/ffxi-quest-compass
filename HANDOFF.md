@@ -7,7 +7,7 @@
 
 **Monster pictures (feasibility only, nothing built):** on 2026-12-30 a throwaway Python script rendered 5 East Ronfaure monsters correctly from the game files. Format as in `teschnei/lotus-ffxi` (`ffxi/dat/os2`, `sk2`, `mo2`, `dxt3`); model numbers from LandSandBoat `data/zones/*/mobs.yaml` (`look`, type `standard`). For models below 1500 the file index is 1300 + model. A bone's parent is the low byte of its 16-bit field. `idl` animations give the idle pose. Not tried: equipped (humanoid) looks, models from 1500 up, doing it in Lua.
 
-**Waiting for the user:** 0.40, 0.39, 0.38, 0.37, 0.36, 0.35 and 0.34 in the game (`TASKS.md`); 0.20 (the ♦, clicks on names in a marked line).
+**Waiting for the user:** nothing; on 2026-12-30 the owner reported all open in-game checks up to 0.47 as working on the test server. Older "not tried in the game" notes above are out of date.
 
 **Next step:** fix what the user reports; then the list in `TASKS.md`.
 
