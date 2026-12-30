@@ -385,27 +385,27 @@ function ui.find(x, y, what)
     end
 end
 
--- The small signs of a row: {time = '2 min', travel = true}. A clock with the time, and two arrows in a circle.
+-- The small signs of a row, in this order: {travel = true, fight = true, bag = 'bag' or 'bag-ready',
+-- wait = 'game day', time = '2 min'}. An hourglass and a clock have their words beside them.
 local SIGN = 14
 local signs = windower.addon_path .. 'icons/'
+local SIGNS = {{'travel', 'travel'}, {'fight', 'swords'}, {'bag'}, {'wait', 'hourglass', true}, {'time', 'clock', true}}
 
-local function signs_width(row)
-    local signed, width = row.signs, 0
-    if not signed then return 0 end
-    if signed.travel then width = width + SIGN + 6 end
-    if signed.time then width = width + SIGN + 3 + ui.width(signed.time, 9) + 6 end
-    return width
-end
-
+-- Draws them from x, y (not without y) and returns how wide they are.
 local function draw_signs(x, y, signed)
-    if signed.travel then
-        ui.image(x, y, SIGN, SIGN, signs .. 'travel.png')
-        x = x + SIGN + 6
+    local from = x
+    for _, sign in ipairs(signed and SIGNS or {}) do
+        local value = signed[sign[1]]
+        if value then
+            if y then ui.image(x, y, SIGN, SIGN, signs .. (sign[2] or value) .. '.png') end
+            if sign[3] then
+                if y then ui.text(x + SIGN + 3, y - 1, value, 'mute', 9) end
+                x = x + 3 + ui.width(value, 9)
+            end
+            x = x + SIGN + 6
+        end
     end
-    if signed.time then
-        ui.image(x, y, SIGN, SIGN, signs .. 'clock.png')
-        ui.text(x + SIGN + 3, y - 1, signed.time, 'mute', 9)
-    end
+    return x - from
 end
 
 -- A list that scrolls a row at a time, so nothing needs to be cut off at its edges.
@@ -423,7 +423,7 @@ function ui.layout(width, rows)
                                  height = math.floor(row.image.height * shrink) + gap, gap = gap}
         else
         local size, indent = row.size or 10, row.indent or 0
-        local taken = (row.right and ui.width(row.right, size) + 12 or 0) + signs_width(row)
+        local taken = (row.right and ui.width(row.right, size) + 12 or 0) + draw_signs(0, nil, row.signs)
         local buttons = 0
         for _, button in ipairs(row.buttons or {}) do buttons = buttons + (button[4] or button_width(button[1])) + 6 end
         local room = width - 14 - indent - taken
@@ -476,7 +476,7 @@ function ui.list(x, y, width, height, lines, scroll, scrolled)
             ui.text(x + width - 12 - ui.width(row.right, size) - (line.buttons and line.beside or 0), top + 2, row.right, row.right_color or 'mute', size)
         end
         if line.first and row.signs then
-            draw_signs(x + width - 8 - signs_width(row) - (line.buttons and line.beside or 0), top + 2, row.signs)
+            draw_signs(x + width - 8 - draw_signs(0, nil, row.signs) - (line.buttons and line.beside or 0), top + 2, row.signs)
         end
         if row.image then ui.image(left + 4, top, line.wide, line.tall, row.image.path) end
         if row.call then ui.hit(x, top, width - 8, tall, row.call) end

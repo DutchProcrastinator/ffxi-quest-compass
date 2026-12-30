@@ -1794,13 +1794,15 @@ do
         error('no ' .. label)
     end
     switch('On')
-    local rows = ui.layout(300, {{text = 'A step', signs = {time = '2 min', travel = true}}})
+    local rows = ui.layout(300, {{text = 'A step', signs = {time = '2 min', travel = true, fight = true, bag = 'bag-ready',
+                                                    wait = 'game day'}}})
     local surface = ui.surface('signs_test_')
     local was = ui.use(surface)
     ui.begin()
     ui.list(0, 0, 300, 100, rows, 0, function() end)
     ui.finish()
-    assert(image('clock.png') and image('travel.png') and need('2 min'))
+    assert(image('clock.png') and image('travel.png') and need('2 min') and need('game day'))
+    assert(image('swords.png') and image('bag-ready.png') and image('hourglass.png'))
     ui.clear()
     ui.use(was)
     switch('Off')

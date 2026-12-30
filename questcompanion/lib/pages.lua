@@ -337,17 +337,41 @@ function pages.quest(app)
         app.changed()
     end
     local can_tick = current < #details.steps and not peek
-    -- With extra step icons on: how long a step's cutscene takes, and whether it takes you to another zone than
-    -- the step before (the step you are on: than the one you are in).
+    -- With extra step icons on, signs beside each step: another zone than the step before (the step you are on:
+    -- than the one you are in), a battle, something to bring, a wait, and how long the cutscene takes.
     local before
-    local function signs(item, now)
+    -- The bag for what step number asks you to carry: ready once it is all in your inventory.
+    local function bag(number)
+        local all, any, either = true, false, false
+        local asked = false
+        for _, entry in ipairs(details.bring) do
+            if entry['until'] == number then
+                local place = app.stored and app.stored[entry.item] and app.stored[entry.item][1]
+                -- As on the Bring line: a single tool that can break is not enough yet.
+                local ready = place and place[1] == 'inventory' and (not entry.several or place[2] > 1) or false
+                asked, either = true, either or entry.either
+                all, any = all and ready, any or ready
+            end
+        end
+        if not asked then return nil end
+        if either then all = any end
+        return all and 'bag-ready' or 'bag'
+    end
+    local function signs(item, index, now)
         if memory.step_icons ~= true then return end
         local from = before
         if now and app.zone ~= 0 then from = app.zone end
         if item.zone or item.places then before = item.zone end
-        local travel = item.zone and from and item.zone ~= from or false
-        local time = cutscenes.short(item)
-        if travel or time then return {travel = travel, time = time} end
+        local found = {travel = item.zone and from and item.zone ~= from or false, fight = item.fight,
+                       time = cutscenes.short(item)}
+        if not done[index] then     -- what is behind you needs nothing more
+            found.bag = bag(index - 1)
+            local wait = quest.waits and quest.waits[index - 1]
+            if wait and not waits.dawned(quest, index - 1, memory, os.time()) then
+                found.wait = wait.from and ('%d:00'):format(wait.from) or wait.day == 'game' and 'game day' or 'real day'
+            end
+        end
+        if found.travel or found.fight or found.bag or found.wait or found.time then return found end
     end
     for index, item in ipairs(details.steps) do
         local now = index == current + 1
@@ -356,7 +380,9 @@ function pages.quest(app)
         if wait and not done[index] and not waits.dawned(quest, index - 1, memory, os.time()) then
             mark = wait.from and (' (from %d:00)'):format(wait.from) or wait.day == 'game' and ' (new game day)' or ' (new real day)'
         end
-        local row = {text = item.title .. mark, signs = signs(item, now), back = peek == index - 1 and 'line' or nil,
+        local signed = signs(item, index, now)
+        if signed and signed.wait then mark = '' end     -- the hourglass says it
+        local row = {text = item.title .. mark, signs = signed, back = peek == index - 1 and 'line' or nil,
                      call = function()
                          view.peek, view.peek_of = view.peek ~= index - 1 and index - 1 or nil, quest.id
                          view.scroll.quest = 0
@@ -947,7 +973,7 @@ function pages.settings(app)
         {text = 'Extra step icons', wrap = true,
          buttons = {{'On', choose('step_icons', true), memory.step_icons == true, 40},
                     {'Off', choose('step_icons', nil), not memory.step_icons, 40}}},
-        note("In the list of steps: a clock with how long a step's cutscene takes, and two arrows where a step is in another zone."),
+        note("In the list of steps: two arrows for another zone, swords for a battle, a bag for something to bring (green once you have it), an hourglass for a wait and a clock with the cutscene's length."),
         toggle('Time cutscenes for reading times', 'timing', function() pace.set(memory.timing ~= false) end),
         note(timing),
     }

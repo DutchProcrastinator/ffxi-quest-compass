@@ -97,3 +97,15 @@ png(OUT / "clock.png", ("-7 -7 14 14", clock), 14)
 half = ('<path d="M-5 0A5 5 0 0 1 3.5-3.5" fill="none" stroke="#6db6ff" stroke-width="1.8"/>'
         '<path d="M5.8-1.2 1.4-2 5-5.8Z" fill="#6db6ff"/>')
 png(OUT / "travel.png", ("-7 -7 14 14", f'{half}<g transform="rotate(180)">{half}</g>'), 14)
+hourglass = ('<path d="M-4.5-6H4.5M-4.5 6H4.5" stroke="#eee9dc" stroke-width="1.6" stroke-linecap="round"/>'
+             '<path d="M-3.5-5.5C-3.5-2-1-1.5-.5 0-1 1.5-3.5 2-3.5 5.5H3.5C3.5 2 1 1.5 .5 0 1-1.5 3.5-2 3.5-5.5Z" fill="none" '
+             'stroke="#ffc24d" stroke-width="1.3" stroke-linejoin="round"/><path d="M-2.5 5.2 0 2.5 2.5 5.2Z" fill="#ffc24d"/>')
+png(OUT / "hourglass.png", ("-7 -7 14 14", hourglass), 14)
+sword = ('<path d="M-5.5-5.5 3 3" stroke="#eee9dc" stroke-width="1.8" stroke-linecap="round"/>'
+         '<path d="M1 5 5 1M3.5 3.5 5.8 5.8" stroke="#ff7a5c" stroke-width="1.6" stroke-linecap="round"/>')
+png(OUT / "swords.png", ("-7 -7 14 14", f'{sword}<g transform="scale(-1 1)">{sword}</g>'), 14)
+# Something to bring: grey until it is in your inventory, then green.
+for name, tint in (("bag", "#a9b0b3"), ("bag-ready", "#8ccf9b")):
+    bag = (f'<path d="M-2.5-2.5V-4A2.5 2.5 0 0 1 2.5-4V-2.5" fill="none" stroke="{tint}" stroke-width="1.5"/>'
+           f'<path d="M-5.5-2.5H5.5L4.5 6H-4.5Z" fill="{tint}" stroke="{tint}" stroke-width="1" stroke-linejoin="round"/>')
+    png(OUT / f"{name}.png", ("-7 -7 14 14", bag), 14)

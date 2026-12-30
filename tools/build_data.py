@@ -2,6 +2,7 @@
 
 The order of the story, the expansions and the teleporter list come from quest-compass's own code."""
 import json
+import re
 import math
 import shutil
 import sys
@@ -299,6 +300,16 @@ HOURS = {"in-a-haze-of-glory": {2: (18, 24)},          # Rholont
          "shantotto-in-chains": {4: (17, 7), 5: (17, 7), 6: (17, 7)}}
 
 
+# A step with a battle to win, going by its title; games that are "won" are not battles.
+FIGHT = re.compile(r"^(Defeat|Beat|Kill|Fight|Win|Destroy|Survive)\b|\b(battle|battlefield|fight|BCNM)\b", re.I)
+NO_FIGHT = re.compile(r"\b(game|trivia|race)\b", re.I)
+
+
+def fight(quest, step):
+    title = quest["steps"][step]["title"]
+    return step in BATTLES.get(quest["id"], {}) or bool(FIGHT.search(title)) and not NO_FIGHT.search(title) or None
+
+
 def lua(value):
     if value is None:
         return "nil"
@@ -509,7 +520,7 @@ def main():
                       "extras": AFTER.get(quest["id"]),
                       "steps": [{"title": s["title"], "note": s["note"], "head": s["head"], "text": s["text"],
                                  **dict(zip(("zone", "spot"), HUNTS.get(quest["id"], {}).get(i, [[s.get("zone"), s.get("spot")]])[0])),
-                                 "battle": BATTLES.get(quest["id"], {}).get(i),
+                                 "battle": BATTLES.get(quest["id"], {}).get(i), "fight": fight(quest, i),
                                  "places": HUNTS.get(quest["id"], {}).get(i) or s.get("places"), "from": {int(z): n for z, n in s.get("from", {}).items()} or None,
                                  "done": s["done"], "cutscene": s.get("cutscene"), "any_order": s.get("any_order"), "after": s.get("after"), "scan": {int(z): n for z, n in s.get("scan", {}).items()} or None} for i, s in enumerate(quest["steps"])]})
         page = pages.get(quest["id"])
