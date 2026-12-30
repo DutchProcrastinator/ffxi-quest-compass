@@ -1,0 +1,214 @@
+-- A small toolkit on Windower's primitives, texts and mouse: the add-on draws its whole window with it.
+-- Everything is placed relative to the window, so the window can be moved without drawing it again.
+-- Windower draws all text above all primitives, so nothing here pops up over text: it takes a page instead.
+local ui = {x = 0, y = 0}
+
+local items = {}        -- {kind = 'prim' or 'text', name, x, y}
+local hits = {}         -- {x, y, width, height, call, wheel}
+local count = 0
+
+ui.colors = {
+    bg = {20, 24, 29}, panel = {28, 34, 41}, raise = {38, 46, 55}, line = {53, 64, 75}, ink = {238, 233, 220},
+    mute = {169, 176, 179}, go = {255, 122, 92}, me = {109, 182, 255}, ok = {140, 207, 155}, claim = {255, 194, 77},
+}
+
+local function add(kind, x, y)
+    count = count + 1
+    local name = 'questcompanion_' .. count
+    items[#items + 1] = {kind = kind, name = name, x = x, y = y}
+    windower[kind].create(name)
+    return name
+end
+
+function ui.clear()
+    for _, item in ipairs(items) do windower[item.kind].delete(item.name) end
+    items, hits, count = {}, {}, 0
+end
+
+local function position(item)
+    local call = item.kind == 'prim' and windower.prim.set_position or windower.text.set_location
+    call(item.name, ui.x + item.x, ui.y + item.y)
+end
+
+function ui.move(x, y)
+    ui.x, ui.y = x, y
+    for _, item in ipairs(items) do position(item) end
+end
+
+function ui.rect(x, y, width, height, color, alpha)
+    local name = add('prim', x, y)
+    color = ui.colors[color] or color
+    windower.prim.set_color(name, alpha or 255, color[1], color[2], color[3])
+    position(items[#items])
+    windower.prim.set_size(name, width, height)
+    windower.prim.set_visibility(name, true)
+    return items[#items]
+end
+
+function ui.image(x, y, width, height, path)
+    local name = add('prim', x, y)
+    windower.prim.set_color(name, 255, 255, 255, 255)
+    windower.prim.set_fit_to_texture(name, false)
+    windower.prim.set_texture(name, path)
+    position(items[#items])
+    windower.prim.set_size(name, width, height)
+    windower.prim.set_visibility(name, true)
+    return items[#items]
+end
+
+function ui.text(x, y, text, color, size)
+    local name = add('text', x, y)
+    color = ui.colors[color or 'ink'] or color
+    windower.text.set_font(name, 'Arial')
+    windower.text.set_font_size(name, size or 10)
+    windower.text.set_color(name, 255, color[1], color[2], color[3])
+    windower.text.set_bg_visibility(name, false)
+    windower.text.set_text(name, text)
+    position(items[#items])
+    windower.text.set_visibility(name, true)
+    return items[#items]
+end
+
+-- Changes what is drawn, without drawing the window again.
+function ui.set_text(item, text) windower.text.set_text(item.name, text) end
+function ui.set_image(item, path) windower.prim.set_texture(item.name, path) end
+function ui.show(item, visible) windower[item.kind].set_visibility(item.name, visible) end
+function ui.place(item, x, y)
+    item.x, item.y = x, y
+    position(item)
+end
+
+-- How wide a text is in Arial, near enough to wrap and cut it. Windower only knows after it has drawn it.
+local NARROW, WIDE = "[ijlI%.,:;'!|]", '[mwMW@%%]'
+local function measure(char, size)
+    local em = size * 4 / 3
+    if char:match(NARROW) then return em * 0.26 end
+    if char:match(WIDE) then return em * 0.86 end
+    if char:match('[%u%d]') then return em * 0.64 end
+    if char == ' ' or char:match('[frt%-%(%)%[%]/"]') then return em * 0.32 end
+    return em * 0.53
+end
+
+function ui.width(text, size)
+    local total = 0
+    for char in text:gmatch('[%z\1-\127\194-\244][\128-\191]*') do total = total + measure(char, size or 10) end
+    return total
+end
+
+-- The text in lines no wider than width. A line that starts with spaces keeps them on the lines after it.
+function ui.wrap(text, width, size)
+    local lines = {}
+    for paragraph in (text .. '\n'):gmatch('([^\n]*)\n') do
+        local indent = paragraph:match('^ *')
+        local line = nil
+        for word in paragraph:gmatch('[^ ]+') do
+            local longer = line and line .. ' ' .. word or indent .. word
+            if line and ui.width(longer, size) > width then
+                lines[#lines + 1] = line
+                line = indent .. word
+            else
+                line = longer
+            end
+        end
+        lines[#lines + 1] = line or ''
+    end
+    return lines
+end
+
+-- The text, cut off with dots when it is wider than width.
+function ui.fit(text, width, size)
+    if ui.width(text, size) <= width then return text end
+    local cut = ''
+    for char in text:gmatch('[%z\1-\127\194-\244][\128-\191]*') do
+        if ui.width(cut .. char .. '...', size) > width then break end
+        cut = cut .. char
+    end
+    return cut .. '...'
+end
+
+function ui.hit(x, y, width, height, call)
+    hits[#hits + 1] = {x = x, y = y, width = width, height = height, call = call}
+end
+
+function ui.wheel(x, y, width, height, turn)
+    hits[#hits + 1] = {x = x, y = y, width = width, height = height, wheel = turn}
+end
+
+local function button_width(label)
+    return math.ceil(ui.width(label)) + 14
+end
+ui.button_width = button_width
+
+function ui.button(x, y, label, call, on, width)
+    width = width or button_width(label)
+    ui.rect(x, y, width, 20, on and 'go' or 'raise')
+    ui.text(x + (width - ui.width(label)) / 2, y + 2, label, on and 'bg' or 'ink')
+    ui.hit(x, y, width, 20, call)
+    return width
+end
+
+-- The topmost thing at a point of the screen that takes clicks or the wheel.
+function ui.find(x, y, what)
+    for index = #hits, 1, -1 do
+        local hit = hits[index]
+        local dx, dy = x - ui.x - hit.x, y - ui.y - hit.y
+        if hit[what] and dx >= 0 and dy >= 0 and dx < hit.width and dy < hit.height then return hit[what] end
+    end
+end
+
+-- A list that scrolls a row at a time, so nothing needs to be cut off at its edges.
+-- rows: {text, color, size, right, right_color, indent, call, back, buttons = {{label, call, on}}}; a long text wraps.
+function ui.list(x, y, width, height, rows, scroll, scrolled)
+    local lines = {}
+    for _, row in ipairs(rows) do
+        local size, indent = row.size or 10, row.indent or 0
+        local taken = row.right and ui.width(row.right, size) + 12 or 0
+        local buttons = 0
+        for _, button in ipairs(row.buttons or {}) do buttons = buttons + button_width(button[1]) + 4 end
+        local room = width - 14 - indent - taken
+        -- Buttons sit beside a short text, else on a line of their own below it.
+        local below = buttons > 0 and ui.width(row.text or '', size) > room - buttons
+        local tall = math.floor(size * 1.6 + 2)
+        local wrapped = (row.text or buttons == 0) and ui.wrap(row.text or '', room, size) or {}
+        for number, text in ipairs(wrapped) do
+            local beside = number == 1 and buttons > 0 and not below
+            lines[#lines + 1] = {row = row, text = text, first = number == 1, height = beside and math.max(tall, 24) or tall,
+                                 buttons = beside and row.buttons, beside = buttons}
+        end
+        if below or #wrapped == 0 then lines[#lines + 1] = {row = row, height = 24, buttons = row.buttons, beside = buttons, left = true} end
+    end
+
+    -- The furthest it scrolls is where the last line is at the bottom.
+    local last, used = #lines, 0
+    while last > 0 and used + lines[last].height <= height do used, last = used + lines[last].height, last - 1 end
+    scroll = math.max(0, math.min(scroll, last))
+
+    local top = y
+    for index = scroll + 1, #lines do
+        local line = lines[index]
+        local row, size = line.row, line.row.size or 10
+        if top + line.height > y + height then break end
+        local left = x + (row.indent or 0)
+        if row.back then ui.rect(x, top, width - 8, line.height, row.back) end
+        if line.text and line.text ~= '' then ui.text(left + 4, top + 1, line.text, row.color, size) end
+        if line.first and row.right then
+            ui.text(x + width - 12 - ui.width(row.right, size) - (line.buttons and line.beside or 0), top + 1, row.right, row.right_color or 'mute', size)
+        end
+        if row.call then ui.hit(x, top, width - 8, line.height, row.call) end
+        if line.buttons then
+            local at = line.left and left + 4 or x + width - 8 - line.beside
+            for _, button in ipairs(line.buttons) do at = at + ui.button(at, top + 2, button[1], button[2], button[3]) + 4 end
+        end
+        top = top + line.height
+    end
+
+    if last > 0 then
+        local thumb = math.max(16, height * (#lines - last) / #lines)
+        ui.rect(x + width - 5, y, 4, height, 'panel')
+        ui.rect(x + width - 5, y + (height - thumb) * scroll / last, 4, thumb, 'line')
+    end
+    ui.wheel(x, y, width, height, function(by) scrolled(math.max(0, math.min(scroll + by, last))) end)
+    return scroll
+end
+
+return ui

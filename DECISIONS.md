@@ -5,3 +5,6 @@
 - [2026-12-30] GPL-3.0-or-later — the owner's default. Windower's own add-on collection takes BSD only, so submitting there needs a new licence.
 - [2026-12-30] `quest-compass` is the source, and as much of it as possible moves into the add-on — asked by the owner.
 - [2026-12-30] The window is the add-on's own, from Windower primitives, texts and mouse events — asked by the owner. The map stays square.
+- [2026-12-30] Every page is a list that scrolls a row at a time — Windower can't cut drawings off at an edge, and draws all text above all primitives, so nothing pops up over text.
+- [2026-12-30] Quest data, BG Wiki text and icons are generated from `quest-compass` by `tools/` and committed — the add-on folder must work by itself.
+- [2026-12-30] BG Wiki text ships in `questcompanion/bg-wiki/` under CC BY-NC-SA 3.0 — follows `quest-compass`, and many quests have no other text.

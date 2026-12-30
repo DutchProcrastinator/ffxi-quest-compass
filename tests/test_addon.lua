@@ -1,7 +1,12 @@
 -- Runs the add-on against a stand-in for Windower and a made-up game folder (no game data): luajit tests/test_addon.lua
+local repo = arg[0]:match('^(.*)tests/') or './'
+local addon = repo .. 'questcompanion/'
+package.path = addon .. '?.lua;' .. package.path
+
 local root = os.tmpname()
 os.remove(root)
 assert(os.execute('mkdir -p "' .. root .. '/game/ROM/0" "' .. root .. '/addon"'))
+assert(os.execute('cp -r "' .. addon .. 'db" "' .. addon .. 'bg-wiki" "' .. root .. '/addon/"'))
 
 local function le16(n) return string.char(n % 256, math.floor(n / 256) % 256) end
 local function le32(n) return le16(n % 65536) .. le16(math.floor(n / 65536)) end
@@ -21,102 +26,240 @@ local palette = ('\10\20\30\128'):rep(256)
 local pixels = ('\5'):rep(16)
 put('ROM/0/3.DAT', 'm_087_00' .. le32(40) .. le32(4) .. le32(4) .. ('\0'):rep(28) .. ('\0'):rep(4) .. palette .. pixels)
 
-local events, prims, texts, said = {}, {}, {}, nil
+local events, prims, texts, said, opened = {}, {}, {}, nil, nil
+local logged_in = {id = 7, name = 'Tester', main_job = 'WAR', main_job_id = 1, main_job_level = 75, jobs = {WAR = 75},
+                   skills = {sword = 200}, merits = {max_hp = 3}}
+local bag = {max = 80, {id = 500, count = 12}}
+package.preload.resources = function()
+    return {zones = {[87] = {en = 'Test Zone'}}, items = {[500] = {en = 'Test Item'}}, item_descriptions = {[500] = {en = 'Made up.'}},
+            jobs = {{en = 'Warrior', ens = 'WAR'}}, skills = {{en = 'Sword', category = 'Combat'}}}
+end
 _addon = {}
 windower = {
     addon_path = root .. '/addon/', ffxi_path = root .. '/game/', windower_path = root .. '/none/',
     register_event = function(name, call) events[name] = call end,
     add_to_chat = function(_, text) said = text end,
+    open_url = function(url) opened = url end,
     dir_exists = function() return false end,
     create_dir = function(path) os.execute('mkdir -p "' .. path .. '"') end,
     get_windower_settings = function() return {ui_x_res = 1920, ui_y_res = 1080} end,
-    ffxi = {get_info = function() return {zone = 87} end, get_mob_by_target = function() return {x = 100, y = -100} end},
+    ffxi = {
+        get_info = function() return {zone = 87, time = 720} end,
+        get_mob_by_target = function() return {x = 100, y = -100, facing = 0} end,
+        get_player = function() return logged_in end,
+        get_bag_info = function() return {count = 1, max = 80} end,
+        get_items = function(which, index)
+            if index then return bag[index] end
+            if which then return bag end
+            return {gil = 1234567, inventory = bag, equipment = {main = 1, main_bag = 0}}
+        end,
+    },
 }
 local function objects(made)
     return setmetatable({}, {__index = function(_, call)
         return function(name, ...)
-            if call == 'create' then made[name] = {} elseif call == 'delete' then made[name] = nil
+            if call == 'create' then assert(not made[name], name) made[name] = {}
+            elseif call == 'delete' then made[name] = nil
             else made[name][call] = {...} end
         end
     end})
 end
 windower.prim, windower.text = objects(prims), objects(texts)
-dofile((arg[0]:match('^(.*)tests/') or '') .. 'questcompanion/questcompanion.lua')
+dofile(addon .. 'questcompanion.lua')
 
-events.load()
-events['addon command']('h-7')
-local map, box, dot = prims.questcompanion_map, prims.questcompanion_box, prims.questcompanion_dot
-assert(map and box and dot, said)
-local file = assert(io.open(map.set_texture[1], 'rb'))
-local image = file:read('*a')
-file:close()
-assert(image:sub(1, 2) == 'BM' and #image == 1078 + 16)
-assert(image:sub(55, 58) == '\10\20\30\0' and image:sub(-16) == pixels)
--- The square and the dot, in the place on the map that goes with its size.
-local function check(size)
-    assert(map.set_size[1] == size and map.set_size[2] == size)
-    local x, y = map.set_position[1], map.set_position[2]
-    assert(box.set_position[1] - x == 240 * size / 512 and box.set_position[2] - y == 208 * size / 512)
-    assert(dot.set_position[1] == x + 80 * size / 512 - 4 and dot.set_position[2] == y + 80 * size / 512 - 4)
-end
-check(512)
-
-local title = prims.questcompanion_title
-local function mouse(kind, x, y) return events.mouse(kind, x, y, 0, false) end
+local function command(...) events['addon command'](...) end
+local function mouse(kind, x, y, delta) return events.mouse(kind, x, y, delta or 0, false) end
 local function click(x, y)
     assert(mouse(1, x, y) == true)
     assert(mouse(2, x, y) == true)
 end
-local function button(from_right)       -- 1 close, 2 maximize, 3 minimize
-    click(title.set_position[1] + title.set_size[1] - (from_right - 1) * 22 - 11, title.set_position[2] + 11)
+local function visible(object) return not object.set_visibility or object.set_visibility[1] end
+local function text(wanted)     -- the highest on the screen, so a run is always the same
+    local found
+    for _, object in pairs(texts) do
+        if object.set_text[1]:find(wanted, 1, true) and visible(object) then
+            local at, best = object.set_location, found and found.set_location
+            if not best or at[2] < best[2] or at[2] == best[2] and at[1] < best[1] then found = object end
+        end
+    end
+    return found
 end
-local function at() return title.set_position[1], title.set_position[2] end
+local function need(wanted) return assert(text(wanted), 'no text: ' .. wanted) end
+local function press(wanted)
+    local at = need(wanted).set_location
+    click(at[1] + 2, at[2] + 5)
+end
+local function image(ending)
+    for _, object in pairs(prims) do
+        if object.set_texture and object.set_texture[1]:sub(-#ending) == ending then return object end
+    end
+end
+-- The window's own rectangles: the background and the title bar.
+local function window()
+    local back, title = prims.questcompanion_1, prims.questcompanion_2
+    return back.set_position[1], back.set_position[2], back.set_size[1], back.set_size[2], title
+end
+local function wheel(times)
+    local x, y, w, h = window()
+    for _ = 1, times do assert(mouse(10, x + w / 2, y + h - 60, -1) == true) end
+end
 
-assert(mouse(1, 5, 5) == false and not mouse(2, 5, 5) and not mouse(0, 6, 6))
+events.load()
+command()
+local x, y, w, h = window()
+assert(w == 440 and h == 720 and x == 1920 - 440 - 20 and y == 40, said)
 
--- Drag the title bar: the whole window moves.
-local x, y = at()
+-- The map: converted, with you on it.
+local shown_map = assert(image('87-1.bmp'), 'no map')
+local file = assert(io.open(shown_map.set_texture[1], 'rb'))
+local data = file:read('*a')
+file:close()
+assert(data:sub(1, 2) == 'BM' and #data == 1078 + 16 and data:sub(55, 58) == '\10\20\30\0' and data:sub(-16) == pixels)
+local arrow, scale = assert(image('me4.png'), 'arrow facing east'), shown_map.set_size[1] / 512
+assert(math.abs(arrow.set_position[1] + 10 - shown_map.set_position[1] - 80 * scale) < 0.01)
+command('h-7')
+local square
+for _, object in pairs(prims) do
+    if object.set_color[1] == 90 then square = object end
+end
+assert(square and math.abs(square.set_position[1] - image('87-1.bmp').set_position[1] - 240 * scale) < 0.01)
+
+-- The bar.
+need('WAR75') need('Bag 1/80') need('Moon')
+
+-- A quest: tick a step, read it back, undo, and keep it in the file.
+need('Show: next in the story')
+local function quest_title()
+    local story = require('lib/story')
+    local saved = require('lib/store').load(root .. '/addon/data/memory-7.lua')
+    return story, saved
+end
+local story = quest_title()
+command('find', 'crystalline', 'prophecy')
+press('A Crystalline Prophecy (Crystalline Prophecy 1)')
+need('Go to ')
+wheel(20)
+press('Tick this step')
+local _, saved = quest_title()
+assert(saved.ticks['a-crystalline-prophecy'] == 1 and saved.quest == 'a-crystalline-prophecy')
+need('Quest complete')
+wheel(20)
+press('Undo tick')
+assert(select(2, quest_title()).ticks['a-crystalline-prophecy'] == 0)
+wheel(20)
+press('Open BG Wiki')
+assert(opened:find('bg-wiki.com', 1, true))
+
+-- Every quest's data loads, and so does every page.
+for _, quest in ipairs(story.list()) do
+    local details = assert(story.details(quest), quest.id)
+    assert(#details.steps == quest.steps, quest.id)
+end
+local pages = require('lib/pages')
+local app = {memory = {ticks = {}, marks = {}, currencies = {}}, view = {open = {}, scroll = {}}, res = require('resources'),
+             zone = 87, count_item = function() return 0 end}
+for name, page in pairs(pages) do
+    if name ~= 'zone_name' then assert(#page(app) > 0, name) end
+end
+
+-- The sidebar: each icon opens its page.
+local function icon(name)
+    local at = assert(image(name .. '.png'), name).set_position
+    click(at[1] + 5, at[2] + 5)
+end
+icon('tour') need('Missing teleports route')
+icon('upgrades') need('What your character can still get.')
+icon('guides') press('New Player Leveling Guide')
+assert(opened:find('New_Player_Leveling_Guide', 1, true))
+icon('settings') press("BG Wiki's words")
+assert(select(2, quest_title()).wording == 'wiki')
+icon('find') need('Search')
+
+-- My teleporters: fold a kind open and mark one.
+icon('ports')
+press('+ Home Points')
+wheel(1)
+local exact
+for _, object in pairs(texts) do
+    if object.set_text[1] == 'Have' and (not exact or object.set_location[2] < exact[2]) then exact = object.set_location end
+end
+click(exact[1] + 2, exact[2] + 5)
+local marked = 0
+for _, value in pairs(select(2, quest_title()).marks) do marked = marked + (value and 1 or 0) end
+assert(marked == 1)
+
+-- The character's tabs.
+icon('profile') need('Tester') need('1,234,567') need('Warrior (main)')
+press('Inventories') press('+ Inventory') press('Test Item') need('Made up.')
+press('Equipment') need('Test Item')
+
+-- Currencies come from the game's packet.
+press('Currencies')
+need('not seen yet')
+local packet = ('\0'):rep(16) .. le16(42) .. ('\0'):rep(300)
+events['incoming chunk'](0x113, packet)
+events.prerender()
+need('Beastman Seals')
+need('42')
+
+-- The clock opens the coming days.
+press('Moon')
+need('Coming days') need('Next moons')
+press('Back')
+need('Show: your choice')
+
+-- Drag the title bar: everything moves along.
+x, y = window()
+local title_text = need('Quest Companion')
 mouse(1, x + 30, y + 10)
 assert(mouse(0, x - 470, y + 60) == true)
 mouse(2, x - 470, y + 60)
-assert(title.set_position[1] == x - 500 and title.set_position[2] == y + 50)
-check(512)
+assert(window() == x - 500 and title_text.set_location[1] == x - 500 + 6 and title_text.set_location[2] == y + 50 + 3)
+assert(mouse(1, 5, 5) == false and not mouse(2, 5, 5) and not mouse(0, 6, 6))
+assert(mouse(10, 5, 5, -1) == false)
 
--- Drag the corner: the map and what is on it grow, then stop at the smallest and largest size.
-x, y = at()
-mouse(1, x + 510, y + 22 + 510)
-mouse(0, x + 638, y + 22 + 600)
-check(640)
-assert(title.set_size[1] == 640 and title.set_position[1] == x)
+-- Drag the corner, within the smallest and largest size.
+x, y, w, h = window()
+mouse(1, x + w - 5, y + h - 5)
+mouse(0, x + w + 95, y + h + 45)
+events.prerender()
+assert(select(3, window()) == w + 100 and select(4, window()) == h + 50)
 mouse(0, 0, 0)
-check(256)
+events.prerender()
+assert(select(3, window()) == 340 and select(4, window()) == 420)
 mouse(0, 5000, 5000)
-assert(map.set_position[1] + map.set_size[1] <= 1920 and map.set_position[2] + map.set_size[2] <= 1080)
+events.prerender()
+assert(x + select(3, window()) <= 1920 and y + select(4, window()) <= 1080)
 mouse(2, 5000, 5000)
+command('size', '440', '720')
 
-x, y = at()
-local before = map.set_size[1]
+local function button(from_right)       -- 1 close, 2 maximize, 3 minimize
+    local back, _, wide = window()
+    local _, top, _, _, title = window()
+    click(title.set_position[1] + title.set_size[1] - (from_right - 1) * 22 - 11, title.set_position[2] + 11)
+end
+x, y = window()
 button(2)
-check(1058)
-assert(title.set_position[1] == 431 and title.set_position[2] == 0)
+assert(select(3, window()) == 720 and select(4, window()) == 1080)
 button(2)
-check(before)
-assert(title.set_position[1] == x and title.set_position[2] == y)
+assert(window() == x and select(2, window()) == y and select(3, window()) == 440)
 
 button(3)
-for _, part in ipairs({map, box, dot, prims.questcompanion_grip}) do assert(part.set_visibility[1] == false) end
-assert(title.set_size[1] == 256)
-button(3)
-assert(map.set_visibility[1] and box.set_visibility[1] and dot.set_visibility[1])
-check(before)
+local count = 0
+for _ in pairs(prims) do count = count + 1 end
+assert(count == 2 or count == 1)       -- only the title bar
+local title = select(2, next(prims))
+click(title.set_position[1] + title.set_size[1] - 44 - 11, title.set_position[2] + 11)
+assert(image('87-1.bmp'))
 
+-- Closed, then shown again where it was.
 button(1)
 assert(not next(prims) and not next(texts))
-events['addon command']('size', '384')
-map, box, dot = prims.questcompanion_map, prims.questcompanion_box, prims.questcompanion_dot
-check(384)
-events['addon command']('off')
+command()
+assert(window() == x)
+command('off')
 assert(not next(prims) and not next(texts))
+events.logout()
 
 os.execute('rm -r "' .. root .. '"')
 print('ok')
