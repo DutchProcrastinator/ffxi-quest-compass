@@ -415,6 +415,15 @@ local marked = 0
 for _, value in pairs(select(2, quest_title()).marks) do marked = marked + (value and 1 or 0) end
 assert(marked == 1)
 
+-- A kind of travel switched off stays off, and is switched on again.
+press('Off')
+assert(select(2, quest_title()).unused)
+local off = 0
+for _ in pairs(select(2, quest_title()).unused) do off = off + 1 end
+assert(off == 1)
+press('On')
+assert(not next(select(2, quest_title()).unused))
+
 -- Warp Ring: set at a home point, and taken back.
 local function press_warp()
     local first
@@ -566,6 +575,21 @@ frames(3)
 assert(require('lib/store').load(root .. '/addon/data/memory-7.lua').teleports == ('ff'):rep(64))
 local listing = travel.listing({teleports = ('ff'):rep(64)}, {})
 assert(listing.groups[1].rows[1].have == true and listing.groups[1].rows[1].game)
+
+do      -- routes and the teleports route keep off the kinds that are switched off
+    local plain = options_to(all)
+    local unused = {}
+    for _, leg in ipairs(plain.legs) do
+        if leg.kind ~= 'line' then unused[leg.kind] = true end
+    end
+    assert(next(unused))
+    for _, way in ipairs(travel.options({234, 0, 0}, {230, nil, nil}, all, {unused = unused})) do
+        for _, leg in ipairs(way.legs) do assert(not unused[leg.kind], leg.kind) end
+    end
+    assert(options_to(all).id == plain.id)
+    local marks = require('lib/tour').marks({warp = 'home-0', marks = {}, unused = {warp = true}})
+    assert(not marks.warp and marks.unused.warp)
+end
 
 -- Doors the server has no zone line for, both ways; you open them yourself.
 for _, pair in ipairs({{231, 233}, {239, 242}, {257, 284}, {257, 283}, {108, 15}, {106, 254}}) do

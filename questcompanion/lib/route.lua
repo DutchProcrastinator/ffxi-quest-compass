@@ -220,7 +220,7 @@ end
 -- What to say while the ring or cudgel is on cooldown: a hint about the home point, or what it would gain.
 local function warp_wait(env, zone, goal, options)
     local name, item, seconds = travel.cooldown(env.progress)
-    if not name then return nil end
+    if not name or (env.marks.unused or {}).warp then return nil end
     local again = ('%s: ready again in %s'):format(name, route.duration(math.ceil(seconds / 60) * 60))
     local home = env.marks[travel.WARP]
     if not (home and travel.arrives(home)) then return again .. ", but the add-on doesn't know your home point." end
@@ -306,7 +306,7 @@ function route.plan(env)
                       locked = not options[1] and locked(goal, env.progress) or nil}
         -- A warp that is ready but leads to an unknown place can't be in the list.
         local home = env.marks[travel.WARP]
-        if env.progress.warps and not (home and travel.arrives(home)) then
+        if env.progress.warps and not (env.marks.unused or {}).warp and not (home and travel.arrives(home)) then
             local ready = travel.warp(env.progress)
             if ready then out.travel.warp = ready .. ": ready, but the add-on doesn't know your home point." end
         end

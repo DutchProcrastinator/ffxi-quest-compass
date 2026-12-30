@@ -23,7 +23,8 @@ function tour.stop_route(memory)
 end
 
 local function marks_of(memory)
-    local marks = {warp = memory.warp}
+    local unused = memory.unused or {}      -- the ways of travel switched off, by kind
+    local marks = {warp = not unused.warp and memory.warp or nil, unused = unused}
     for id, have in pairs(memory.marks) do marks[id] = have end
     return marks
 end
@@ -52,6 +53,8 @@ function tour.job(memory, progress, start)
     for name, owned in pairs(travel.owned(progress, marks)) do
         if owned.have then have[#have + 1] = tostring(name) end
     end
+    table.sort(have)
+    for kind in pairs(marks.unused) do have[#have + 1] = '-' .. kind end
     table.sort(have)
     local found = table.concat({table.concat(parts, ','), table.concat(have, ','), tostring(start == nil), tostring(marks.warp)}, ' ')
     if found == key then return nil end

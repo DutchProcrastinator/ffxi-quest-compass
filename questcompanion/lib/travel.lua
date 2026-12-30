@@ -528,6 +528,10 @@ function travel.options(start, goal, progress, marks)
     end
     for _, p in ipairs(every()) do key[#key + 1] = tostring(owned[p.own].have) end
     for name in pairs(open) do key[#key + 1] = name end
+    local unused = {}
+    for kind in pairs(marks.unused or {}) do unused[#unused + 1] = kind end
+    table.sort(unused)
+    key[#key + 1] = '-' .. table.concat(unused, ',')
     key = table.concat(key, ' ')
     if cache[key] then return cache[key] end
     local cheap = cheapness(progress)
@@ -538,6 +542,7 @@ function travel.options(start, goal, progress, marks)
             return owned[p.own].have ~= false
         end
         local banned, bans = {}, 0
+        for kind in pairs(marks.unused or {}) do banned[kind] = true end
         while bans < 6 do
             local cost, path, hubs = search(start, goal, allowed, marks, banned, cheap)
             if not cost then break end

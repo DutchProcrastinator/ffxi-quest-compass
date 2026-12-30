@@ -127,6 +127,20 @@ local function have_buttons(app, id, have, game)
     return {{'Have', mark(true), have == true}, {"Don't have", mark(false), have == false}}
 end
 
+-- On/Off: whether routes may go by this kind of travel. Off stays off until you switch it on again.
+local function use_row(app, text, kind)
+    local memory = app.memory
+    local function switch(off)
+        return function()
+            memory.unused = memory.unused or {}
+            memory.unused[kind] = off or nil
+            app.changed()
+        end
+    end
+    local off = (memory.unused or {})[kind] == true
+    return {text = text, wrap = true, buttons = {{'On', switch(false), not off, 40}, {'Off', switch(true), off, 40}}}
+end
+
 -- The way there and what to claim here (drawTravel and drawClaims in ui/app.js).
 local function travel_rows(app, rows)
     local view, plan = app.view, app.current_plan()
@@ -158,7 +172,8 @@ local function travel_rows(app, rows)
     local t = plan.travel
     if t then
         add(rows, head((view.routes and 'Ways to ' or 'Way to ') .. t.to))
-        if not t.options[1] then add(rows, note(t.locked or 'No route known from here yet.')) end
+        if not t.options[1] then add(rows, note(t.locked or next(app.memory.unused or {}) and 'No route with what you have switched on.'
+            or 'No route known from here yet.')) end
         for index, way in ipairs(t.options) do
             local chosen = index == t.chosen
             if chosen then
@@ -465,13 +480,16 @@ function pages.ports(app)
         if home.id == memory.warp then warp = home.name end
     end
     add(rows, {text = 'Warp Ring takes me to: ' .. warp, buttons = {{'Change', function() app.go('warp') end}}})
+    add(rows, use_row(app, 'Use Warp in routes (ring, spell or scroll)', 'warp'))
     for _, group in ipairs(data.groups) do
         local have, open = 0, 0
         for _, row in ipairs(group.rows) do
             if row.have then have = have + 1 elseif row.have == nil then open = open + 1 end
         end
-        fold(app, 'ports ' .. group.kind, group.name, ('%d of %d%s'):format(have, #group.rows, open > 0 and ', ' .. open .. ' unknown' or ''), rows, function()
-            add(rows, note(group.about))
+        local count = ('%d of %d%s'):format(have, #group.rows, open > 0 and ', ' .. open .. ' unknown' or '')
+        if (memory.unused or {})[group.kind] then count = 'off, ' .. count end
+        fold(app, 'ports ' .. group.kind, group.name, count, rows, function()
+            add(rows, note(group.about), use_row(app, 'Use in routes', group.kind))
             if group.kind == 'home' then add(rows, note('"Warp" marks the home point your Warp Ring, spell or scroll takes you to.')) end
             local function all(value)
                 return function()

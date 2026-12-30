@@ -4,6 +4,7 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
+- Version 0.52 in the game: My teleporters, switch Use Warp in routes and one kind (say Home Points) off; the way to a far step no longer uses them. Reload the add-on: still off.
 - Version 0.51 in the game: `//qcm find dancers in distress`, open it: each of the three items says where it is (inventory, another bag, or none). Put one in the Mog Safe or Satchel and see the line change.
 - Version 0.50 in the game: pick The original story under the expansion's button, log out and in: the window shows Wings of the Goddess again (for a character past Cavernous Maws).
 - Version 0.49 in the game: `//qcm find forest hare`, open it in a zone: after "Drawing..." its picture stands in the map's corner, see-through around the monster; a click makes it large and small again. The game should not stutter.

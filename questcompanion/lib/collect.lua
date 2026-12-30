@@ -318,7 +318,8 @@ function collect.prepare(start, stops, progress, marks)
     travel.open_doors(progress)
     local anywhere = start == nil
     start = start or {}
-    local function have(p) return owned[p.own].have == true end
+    local unused = marks.unused or {}
+    local function have(p) return owned[p.own].have == true and not unused[p.kind] end
     local links, nodes, last, entries = {}, {}, {}, {}
 
     for i, p in ipairs(stops) do
