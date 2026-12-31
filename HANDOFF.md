@@ -3,17 +3,17 @@
 ## Resume here
 **Goal** (the owner): do as much as possible before 1.0; 1.0 is also what gets offered to Windower. In-game checks happen in another chat. Never publish the 1.0 release or open the Windower pull request unasked. Commit and push small verified changes (AGENTS.md).
 
-**Done** (0.99.7): a first bug hunt in `source/` (wiki markup in four quests, a `bring` step number, the checker). What it did not cover is in `TASKS.md`. Not copied to Windower.
+**Done** (0.99.7): a first bug hunt in `source/` (wiki markup in four quests, a `bring` step number, the checker). What it did not cover is in `TASKS.md`. Copied to Windower.
 
 **Open:** see "Found, not fixed" in `TASKS.md`.
 
-**Next:** the owner's in-game checks (`TESTING.local.md`; its first command copies the add-on into Windower) and asking on Windower's Discord about the GPL data and the size (`docs/windower-submission.md`).
+**Next:** the owner asks on Windower's Discord about the GPL data and the size (`docs/windower-submission.md`), then 1.0 (release and pull request only when asked). The owner tested part of the in-game checks on 2026-12-31; the rest and other open items wait until after 1.0. Windower had 0.97 during those checks, so M1 and M2 need repeating; 0.99.7 is copied there now.
 
 ## Completed (2026-12-31)
-0.98 to 0.99.1: preparation for 1.0 (crash-safe saving, two bugs, licence and readme in the add-on folder, `tools/build_release.py`, `docs/windower-submission.md`). Not tried in the game. Not copied to Windower: the in-game chat should copy `questcompanion/.` first.
+0.98 to 0.99.1: preparation for 1.0 (crash-safe saving, two bugs, licence and readme in the add-on folder, `tools/build_release.py`, `docs/windower-submission.md`). Not tried in the game.
 
 ## Current State
-- Add-on tests pass at 0.99.4, also with `NO_WIKI=1` (not copied to Windower yet). No known bugs.
+- Add-on tests pass at 0.99.4, also with `NO_WIKI=1`. No known bugs.
 - Not tried in the game: 0.50, 0.57 and newer (the owner's list in `TESTING.local.md`, not committed).
 - The unused-event, no-test and no-server-script `LOOK` lines were not read one by one. Spots no walking line reaches are in `ISLANDS` (`source/tests/test_guide.py`), why not looked into.
 - Server checkout for `check_quest.py`: the small-scripts container's `/root/quest-compass-stubs/server` (2026-12-26); copy its `data` and `scripts` here to check map squares too. It is older than `check_quest.py` expects: it has no `data/items.yaml` (for a run, one was made in the copy from `scripts/enum/item.lua`).
@@ -23,7 +23,7 @@
 - Windower (`Windower4/`) and the game are below the `drive_c` named in `~/.config/quest-compass/config.json`.
 
 ## Next Step
-The in-game checks (`TESTING.local.md`), which the owner does by hand; fix what is off in `source/quests/*.json` and `source/quests/places.json`.
+1.0 (see `TASKS.md`). In-game checks that turn something up: fix it in `source/quests/*.json` and `source/quests/places.json`.
 
 **Import** (`source/` unless said):
 1. Into a new empty folder FETCHED: the container's `repo/` (without `.git`) as `repo/`, and each written job of `jobs/` as `jobs/<id>/` (only `quests/<id>.json`, `quests/places.json`, `questcompass/wiki.py`, `tools/build_wiki.py` are needed).
