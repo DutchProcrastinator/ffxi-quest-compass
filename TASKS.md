@@ -4,27 +4,24 @@
 Get 1.0 out, which also goes to Windower. The owner tested A1-A4, L1-L3, L6-L9, M1, M2 and M4 of the in-game checks on 2026-12-31; the other checks there wait until after 1.0.
 
 ## Before 1.0
-- The owner: ask on Windower's Discord about the size (`docs/windower-submission.md`).
-- Then: version 1.0, `python3 tools/build_release.py`, GitHub release, Windower pull request (ask first).
+- Version 1.0, `python3 tools/build_release.py`, GitHub release, Windower pull request (ask first).
 
 ## After 1.0
-- Upgrades page, maps (owner's idea, at test M2): clicking a map gives the route to the closest vendor that sells it, or else to where it is obtained.
-- The in-game checks not done yet: B to K, L4, L5 and M3 (clean install) in `TESTING.local.md` (private, not committed).
+- The in-game checks not done yet: B to K, L4, L5, M3 (clean install) and N (0.99.9 to 0.99.11) in `TESTING.local.md` (private, not committed).
 
 ## Immediate Next Steps
-- Spots no walking line reaches (`ISLANDS`): their mesh is cut off there (ledges, doors, warps); rebuilding changes nothing (checked 2026-12-31). The route ends in a straight guess. Fixing one needs the way in, seen in the game (`JOINS` in `source/tools/build_roads.py`).
+- Spots no walking line reaches (`ISLANDS`): their mesh is cut off there (ledges, doors, warps). The route ends in a straight guess. Fixing one needs the way in, seen in the game (`JOINS` in `source/tools/build_roads.py`).
 
-## Found, not fixed (2026-12-31)
-- In Defiant Challenge: the three crumb steps' notes and texts follow BG Wiki's order, which differs from the server's; the marked spots follow the server. Which is right on retail needs the game.
-- A Fluttery Fiend step 3 says the Cavernous Maw is at E-3; the marked spot is at G-10.
-- About 285 step notes name another square than the game's map has for the marked spot, nearly all the wiki's. 20 are two or more squares apart; only the two above were judged.
-- `check_quest.py` still has 41 ERROR lines (server of 2026-12-26), not judged: mostly items and key items a script doesn't name; also A Candlelight Vigil's events 244:36 and 244:37 and three incense spots of Acting in Good Faith, far from any `???`.
-- Bug hunt of the Python in `source/`, not yet covered: `questcompass/` apart from `guide.py` (read, nothing proven) and parts of `wiki.py`; `tools/` apart from `build_wiki.py`, `check_quest.py` and `search_wiki.py` (`import_wiki.py`, `build_roads.py`, `build_cutscenes.py`, `build_travel.py`, `build_search.py`).
+## Judged, left as it is (2026-12-31)
+- Step notes that name another square than the marked spot: of the far ones, the rest mean another place (a zone entrance, an escort's goal) or have several possible positions on the server (markings, martellos, Memory Flux, Woh Gates and Kuftal Tunnel `???`, the four Quicksand Caves `???`). Only the game can settle those; one-square differences are borders.
+- `check_quest.py`'s 41 ERROR lines are false alarms: items and events another server script handles, and incense spots that are one `???` that moves.
+- Bug hunt: the generator scripts in `source/tools/` were read and the shipped texts scanned for wiki markup, nothing found. `questcompass/` apart from `guide.py` and parts of `wiki.py` were not proven (mostly the archived app's code).
+- Maps: In some vendor zones (Abyssea among them) there is no walking line. No source for the Nyzul Isle and Colosseum maps.
 
 ## Later
-- No way known yet (route check, 0.45): Middle Delkfutt's Tower, Stellar Fulcrum and Empyreal Paradox (on the way of some missions), and battle or instance zones such as Dynamis, Nyzul Isle, Walk of Echoes, Provenance.
+- No way known yet: Empyreal Paradox (behind a porter in The Garden of Ru'Hmet; no walking data for the zone), and battle or instance zones such as Dynamis, Nyzul Isle, Walk of Echoes, Provenance.
 - Long walk estimates that may be gaps in the walking lines, not real detours: in Reisenjima, Castle Oztroja [S], Castle Zvahl Keep [S], Woh Gates, Rala Waterways. (Abyssea has no walking lines at all: the map shows a straight line there.)
-- Bug hunt: every Lua file of the add-on and `tools/*.py` read once (2026-12-31); the Python in `source/` in part (see above).
+- Bug hunt: every Lua file of the add-on and `tools/*.py` read once (2026-12-31).
 
 ## From Quest Compass (relevant here, not yet done)
 - Windower's add-on collection: prepared, see `docs/windower-submission.md`.
@@ -33,6 +30,7 @@ Get 1.0 out, which also goes to Windower. The owner tested A1-A4, L1-L3, L6-L9, 
 - None known.
 
 ## Recently Completed
+- [2026-12-31] Versions 0.99.9 to 0.99.11: a map you miss on Upgrades leads to the quickest vendor or to where it is got; In Defiant Challenge's crumb spots and seven squares fixed; routes through Delkfutt's Tower porters. Tests; not tried in the game.
 - [2026-12-31] Version 0.99.8: cutscene estimates include the scenes' pauses (Betrayal at Beaucedine's end: 4 min before, 10 now); reading times timed earlier are dropped once. Tests; the owner checked it in the game.
 - [2026-12-31] Version 0.99.7: bug hunt in `source/`: table and battle template code no longer shows in four quests' BG Wiki texts; Wrath of the Opo-opos has its bag sign again; `check_quest.py` knows `scan`, keeps each nation's missions apart and knows six more server spellings. Tests; not tried in the game.
 - [2026-12-31] Versions 0.99.3 and 0.99.4: Windower's copy without BG Wiki's text; 137 step sentences reworded (four still match, on long mission and item names); `build_data.py` no longer deletes `db/locks.lua`; the release takes only files in git. Tests; not tried in the game.

@@ -50,7 +50,8 @@ WALLS = {
         [(75, 77), (119, 84), (165, 82), (175, 26), (175, -77), (144, -154), (144, -218), (206, -307), (239, -410), (280, -471), (295, -532), (308, -589)],   # the river
         [(27, 205), (27, 115)],                                                                         # the locked gate at H-7
         [(247, -90), (211, -143)], [(-188, 294), (-188, 192)], [(-27, -133), (16, -179), (96, -261), (126, -287)], [(-611, -384), (-611, -499)]]}
-NAMES = {               # file names of the zones; the add-on's zone names with _ for spaces and without ', but for a few
+NAMES = {
+    157: "Middle_Delkfutts_Tower", 158: "Upper_Delkfutts_Tower", 179: "Stellar_Fulcrum", 184: "Lower_Delkfutts_Tower",               # file names of the zones; the add-on's zone names with _ for spaces and without ', but for a few
     2: "Carpenters_Landing", 4: "Bibiki_Bay", 5: "Uleguerand_Range", 6: "Bearclaw_Pinnacle", 7: "Attohwa_Chasm", 8: "Boneyard_Gully", 9: "PsoXja",
     10: "The_Shrouded_Maw", 11: "Oldton_Movalpolos", 12: "Newton_Movalpolos", 13: "Mine_Shaft_2716", 16: "Promyvion-Holla", 17: "Spire_of_Holla",
     18: "Promyvion-Dem", 19: "Spire_of_Dem", 20: "Promyvion-Mea", 21: "Spire_of_Mea", 22: "Promyvion-Vahzl", 23: "Spire_of_Vahzl", 24: "Lufaise_Meadows",
@@ -87,7 +88,7 @@ NAMES = {               # file names of the zones; the add-on's zone names with 
     265: "Morimar_Basalt_Fields", 266: "Marjami_Ravine", 267: "Kamihr_Drifts", 268: "Sih_Gates", 269: "Moh_Gates", 270: "Cirdas_Caverns",
     272: "Dho_Gates", 273: "Woh_Gates", 274: "Outer_RaKaznar", 276: "RaKaznar_Inner_Court", 281: "Leafallia", 288: "Escha_ZiTah", 289: "Escha_RuAun", 291: "Reisenjima"}
 # The zones that get lines to draw too. The others only get distances: lines for all would be several MB.
-DRAWN = {9, 16, 18, 20, 154, 195, 201, 202, 203, 209, 64, 67, 24, 27, 28, 29, 151, 30, 57, 62, 65, 72, 124, 174, 178, 180, 207, 211, 213, 26, 33, 34, 247, 250, 25, 48, 50, 51, 53, 80, 81, 82, 83, 84, 85, 87, 88, 89, 90, 91, 94, 98, 101, 102, 103, 104, 105, 107, 108, 110, 112, 117, 118, 120, 123, 126, 136, 137,
+DRAWN = {157, 158, 179, 184, 9, 16, 18, 20, 154, 195, 201, 202, 203, 209, 64, 67, 24, 27, 28, 29, 151, 30, 57, 62, 65, 72, 124, 174, 178, 180, 207, 211, 213, 26, 33, 34, 247, 250, 25, 48, 50, 51, 53, 80, 81, 82, 83, 84, 85, 87, 88, 89, 90, 91, 94, 98, 101, 102, 103, 104, 105, 107, 108, 110, 112, 117, 118, 120, 123, 126, 136, 137,
          138, 155, 159, 175, 176, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 243, 244, 245, 246, 248, 249, 252,
          251, 256, 257, 258, 260, 261, 262, 263, 265, 266, 267, 270, 274, 281, 289, 291, 173, 273, 113, 121, 125, 127, 2, 4, 7, 32,
          5, 11, 54, 96, 97, 100, 109, 114, 122, 147, 148, 150, 152, 161, 164, 167, 171, 172, 212, 143,
@@ -404,7 +405,7 @@ def targets(zone, places, travel):
             if point["zone"] == zone and point["kind"] in ("home", "guide", "waypoint", "maw", "runic") or point.get("other") == zone}
     out |= {desk["name"]: [*desk["at"], desk["z"]] for desk in travel["desks"] if desk["zone"] == zone}
     out |= {ship["id"]: [*ship[at], ship[z]] for ship in travel["ships"] for end, at, z in SHIP_ENDS if ship[end] == zone}
-    out |= {door["name"]: door["at"] for door in places["entrances"] if door["from"] == zone}
+    out |= {f"{door['name']}, {door['at'][0]}, {door['at'][1]}": door["at"] for door in places["entrances"] if door["from"] == zone}
     maps = json.loads((ROOT / "questcompass" / "maps.json").read_text(encoding="utf8"))["maps"]
     out |= {s["spot"]: s["world"] for found in maps.values() for s in found if s["zone"] == zone and "spot" in s}
     return out

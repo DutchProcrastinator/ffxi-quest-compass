@@ -2492,7 +2492,23 @@
   "avoid": [[91, 83]],
   "entrances": [
     {"name": "Liseran Door: Entrance", "from": 267, "at": [-286.5, 59.9, 17.5], "to": 274, "arrive": [-46.9, -28.6, -179.3], "quest": "a-new-force-arises", "after": false},
-    {"name": "Blockaded Path", "from": 267, "at": [-222.8, -410.5, 40.6], "to": 281, "arrive": [19.4, -43.0, -5.0], "quest": "a-shrouded-canopy", "after": true}
+    {"name": "Blockaded Path", "from": 267, "at": [-222.8, -410.5, 40.6], "to": 281, "arrive": [19.4, -43.0, -5.0], "quest": "a-shrouded-canopy", "after": true},
+    {"name": "Porter", "from": 184, "at": [406.0, 86.0, -33.5], "to": 157, "arrive": [-28.0, 80.0, -48.0]},
+    {"name": "Porter", "from": 184, "at": [393.5, -46.0, -33.5], "to": 157, "arrive": [-51.0, -40.0, -48.0]},
+    {"name": "Porter", "from": 157, "at": [-33.0, 86.0, -49.5], "to": 184, "arrive": [412.0, 80.0, -32.0]},
+    {"name": "Porter", "from": 157, "at": [-46.0, -46.0, -49.5], "to": 184, "arrive": [388.0, -40.0, -32.0]},
+    {"name": "Porter", "from": 157, "at": [106.0, 13.0, -49.5], "to": 184, "arrive": [540.0, 20.0, -32.0]},
+    {"name": "Porter", "from": 157, "at": [-486.5, 86.0, -129.5], "to": 158, "arrive": [-355.0, 91.0, -144.0]},
+    {"name": "Porter", "from": 158, "at": [-367.0, 86.0, -145.5], "to": 157, "arrive": [-490.0, 81.0, -130.0]},
+    {"name": "Porter", "from": 158, "at": [-367.0, -46.0, -177.5], "to": 179, "arrive": [-520.0, -23.0, 1.0]},
+    {"name": "Porter", "from": 179, "at": [-519.5, -46.0, -1.5], "to": 158, "arrive": [-370.0, -40.0, -178.0]},
+    {"name": "Porter", "from": 179, "at": [320.0, 4.0, -2.0], "to": 158, "arrive": [-228.9, -43.1, -176.0]},
+    {"name": "Porter", "from": 157, "at": [-46.0, -45.5, -81.5], "to": 157, "arrive": [-486.0, -45.5, -97.5]},
+    {"name": "Porter", "from": 157, "at": [-486.0, -45.5, -97.5], "to": 157, "arrive": [-46.0, -45.5, -81.5]},
+    {"name": "Porter", "from": 157, "at": [86.0, -45.5, -81.5], "to": 157, "arrive": [-353.5, -45.5, -97.5]},
+    {"name": "Porter", "from": 157, "at": [-353.5, -45.5, -97.5], "to": 157, "arrive": [86.0, -45.5, -81.5]},
+    {"name": "Porter", "from": 157, "at": [86.5, 86.0, -81.5], "to": 157, "arrive": [-353.5, 86.0, -97.5]},
+    {"name": "Porter", "from": 157, "at": [-353.5, 86.0, -97.5], "to": 157, "arrive": [86.5, 86.0, -81.5]}
   ],
   "hints": [
     {"from": 91, "to": 84, "text": "The shorter entrance to Vunkerl Inlet [S] has a drop you can't climb back up."},

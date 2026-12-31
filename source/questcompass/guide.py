@@ -429,7 +429,7 @@ class Guide:
         places = json.loads((Path(folder) / "places.json").read_text(encoding="utf8"))
         self.places, self.hints = places["zones"], places["hints"]
         self.ways = Travel(folder, names, places["avoid"], places["entrances"])
-        self.ways.opened = lambda progress: frozenset(e["name"] for e in self.ways.entrances if self.entered(e, progress))
+        self.ways.opened = lambda progress: frozenset(e["name"] for e in self.ways.entrances if "quest" in e and self.entered(e, progress))
         for zone, place in self.places.items():
             for name, spot in list(place["spots"].items()):
                 if len(zones.get(int(zone), [])) > spot.get("map", 0):
@@ -643,7 +643,7 @@ class Guide:
     def locked(self, zone, progress):
         """What the story still has to open before there is a way into this zone, "" when nothing."""
         for e in self.ways.entrances:
-            if e["to"] == zone and not self.entered(e, progress):
+            if e["to"] == zone and "quest" in e and not self.entered(e, progress):
                 quest = self.by_id[e["quest"]]
                 return f"The {e['name']} opens {'after' if e['after'] else 'in'} {quest['label']}, {quest['name']}."
         return ""

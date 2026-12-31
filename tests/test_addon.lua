@@ -763,6 +763,11 @@ for _, pair in ipairs({{231, 233}, {239, 242}, {257, 284}, {257, 283}, {108, 15}
     end
 end
 
+-- Porters inside Delkfutt's Tower, which have no zone line.
+for _, goal in ipairs({157, 179}) do
+    assert(travel.options({230}, {goal}, all, {})[1], 'no way to ' .. goal)
+end
+
 -- Teleporters you surely don't have are named where you are, and a route leads to one.
 local route = require('lib/route')
 local bare = {quests = {}, events = {}, key_items = {}, items = {}, jobs = {}, spells = {}, warps = {}, teleports = ('00'):rep(64)}

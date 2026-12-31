@@ -1,5 +1,11 @@
 # DECISIONS.md — Architecture Decision Log
 
+- [2026-12-31] Maps come from `tools/build_maps.py`: who sells them and the price are facts from BG Wiki, positions from LandSandBoat; how to get the unsold ones is in words of our own, so none of it is wiki text and Windower's copy has it too.
+
+- [2026-12-31] Delkfutt's Tower porters are `entrances` in `source/quests/places.json` without a `quest`: always open. Positions are the server's trigger areas.
+
+- [2026-12-31] The size (about 12 MB) is not asked about on Windower's Discord: the owner's call, users choose whether to download.
+
 - [2026-12-31] Two versions, asked by the owner: the GitHub release has everything; Windower's copy has no `bg-wiki/` (the only noncommercial part) and its code is BSD 3-clause. The add-on hides what needs that folder.
 
 - [2026-12-31] 1.0 is also the version offered to Windower (asked by the owner). The repository stays GPL-3.0; `tools/build_release.py` puts the BSD 3-clause text Windower requires on the code in its copy only.

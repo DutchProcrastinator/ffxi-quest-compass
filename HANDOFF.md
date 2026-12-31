@@ -3,17 +3,15 @@
 ## Resume here
 **Goal** (the owner): do as much as possible before 1.0; 1.0 is also what gets offered to Windower. In-game checks happen in another chat. Never publish the 1.0 release or open the Windower pull request unasked. Commit and push small verified changes (AGENTS.md).
 
-**Done** (0.99.8): cutscene estimates include pauses (checked in the game by the owner). (0.99.7): a first bug hunt in `source/` (wiki markup in four quests, a `bring` step number, the checker). What it did not cover is in `TASKS.md`. Copied to Windower.
+**Done** (0.99.9 to 0.99.11): Upgrades maps are clickable; loose ends judged or fixed (see `TASKS.md`); Delkfutt porters. Tests pass; not tried in the game (N in `TESTING.local.md`). Copied to Windower.
 
-**Open:** see "Found, not fixed" in `TASKS.md`.
-
-**Next:** the owner asks on Windower's Discord about the size (`docs/windower-submission.md`), then 1.0 (release and pull request only when asked). The owner tested part of the in-game checks on 2026-12-31; the other checks there wait until after 1.0. M1 and M2 were repeated on 0.99.7.
+**Next:** 1.0 when the owner asks. No size question on Discord (the owner's call).
 
 ## Completed (2026-12-31)
 0.98 to 0.99.1: preparation for 1.0 (crash-safe saving, two bugs, licence and readme in the add-on folder, `tools/build_release.py`, `docs/windower-submission.md`). Not tried in the game.
 
 ## Current State
-- Add-on tests pass at 0.99.4, also with `NO_WIKI=1`. No known bugs.
+- Add-on and source tests pass at 0.99.11. No known bugs.
 - Not tried in the game: 0.50, 0.57 and newer (the owner's list in `TESTING.local.md`, not committed).
 - The unused-event, no-test and no-server-script `LOOK` lines were not read one by one. Spots no walking line reaches are in `ISLANDS` (`source/tests/test_guide.py`), why not looked into.
 - Server checkout for `check_quest.py`: the small-scripts container's `/root/quest-compass-stubs/server` (2026-12-26); copy its `data` and `scripts` here to check map squares too. It is older than `check_quest.py` expects: it has no `data/items.yaml` (for a run, one was made in the copy from `scripts/enum/item.lua`).

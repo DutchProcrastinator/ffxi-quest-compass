@@ -31,6 +31,7 @@ ISLANDS |= {("258", "antiquated-sluice-gate"), ("258", "inconspicuous-barrel"), 
 ISLANDS |= {("27", "wooden-ladder"), ("29", "spatial-displacement-gobmuffin"), ("29", "monarch-linn-entrance"), ("30", "stone-monument"),
             ("105", "stone-monument"), ("197", "drone-basket-2")}
 # On a rock.
+ISLANDS |= {("157", "qm1")}       # on a platform by itself, a few yalms from the porter that leads there
 ISLANDS |= {("89", "qm-package")}
 # Reached by dropping down to it.
 ISLANDS |= {("176", "qm2")}

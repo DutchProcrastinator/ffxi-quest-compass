@@ -11,9 +11,6 @@ The earlier request (https://github.com/Windower/Lua/pull/2626) was closed becau
 - The add-on's code is BSD 3-clause in Windower's copy. This repository stays GPL-3.0.
 - Windower's copy has no `bg-wiki/` (noncommercial). The GitHub release has it.
 
-## Open before sending
-- Size: about 11 MB in 642 files. Ask whether that is fine.
-
 ## Title
 [questcompanion] new addon
 
@@ -29,6 +26,6 @@ and the way there with the teleporters you have. This replaces #2626, which need
 - I left out the BG Wiki text, which the GitHub release has: its wording for the steps and the Don't sell lists.
   Its licence (CC BY-NC-SA 3.0) forbids commercial use and can't be changed to BSD, which allows it, and I did not
   want to bring other terms into your repository unasked. I can put it back, in its own marked folder, if you want it.
-- About 11 MB, nearly all of it data.
+- About 12 MB, nearly all of it data.
 - Only a small part of the quests have been tried in the game.
 - The code was written with AI (Claude).
