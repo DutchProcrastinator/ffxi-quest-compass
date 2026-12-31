@@ -72,6 +72,11 @@ Only when nothing is left above: no open steps, tests in the game included, and 
   - Pull request to the `dev` branch of `Windower/Lua`. They want add-ons small and clean, and maintain them after accepting. Rules: https://github.com/Windower/Lua/wiki/Writing-Addons
   - AI-written code (checked 2026-12-27): no written rule found for or against it in their wiki page, repository or recent pull requests; their Discord was not checked. Byrth, who can merge there, merged fixes found with Gemini (Windower/Lua#2600); reviewers do question unproven claims ("did you use AI?", #2526). So say in the pull request that AI wrote it, test in the game first, and keep it small. Ask on their Discord before preparing it.
 
+## Far Future
+Ideas asked for by the owner, not planned and not to be built until asked. They don't hold back other tasks.
+- A phone app that connects with Quest Compass.
+- Grow from a quest companion into a general companion that can do it all.
+
 ## Recently Completed
 - [2026-12-30] Real steps for 32 more Abyssea side quests, the Altepa and Uleguerand Dominion Ops among them (`agy`, on the owner's last weekly quota). Checked by the tools; not read through or checked in the game.
 - [2026-12-30] Reading time for 406 more steps (asked by the owner): stubs included, and the server's scripts of the other quest logs loaded. Tests, `check_quest.py` and the game's files; not checked in the game.
