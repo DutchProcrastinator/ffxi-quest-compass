@@ -19,9 +19,10 @@ function make(tag, text, className) {
 }
 
 // Names with a BG Wiki page become links. The app opens them in the browser, or shows the way when it knows the place, or a map of where a monster appears.
-let links = {}, routes = {}, spawns = {}, quests = {}, known = null;
-window.setLinks = (list, places, monsters, named = {}) => {
+let links = {}, routes = {}, spawns = {}, quests = {}, sellers = new Set(), known = null;
+window.setLinks = (list, places, monsters, named = {}, sold = []) => {
   links = list;
+  sellers = new Set(sold);
   quests = named;
   routes = places;
   spawns = monsters;
@@ -38,6 +39,11 @@ function anchor(text, address, name = text, asQuest = Object.hasOwn(quests, name
     a.title = "Open here or on BG Wiki";
     a.setAttribute("aria-haspopup", "true");
     a.onclick = event => { event.preventDefault(); openMenu(a, name, address, open); };
+    return a;
+  }
+  if (sellers.has(name)) {       // an item a shop sells: straight to the one that is quickest to reach
+    a.title = "Route to the nearest seller";
+    a.onclick = event => { event.preventDefault(); send({seller: name, ...page && {page: ""}}); document.querySelector("main").scrollTop = 0; };
     return a;
   }
   if (Object.hasOwn(spawns, name)) {
@@ -268,6 +274,33 @@ function write(id, text) {
 const WAITS = {game: ["⏳", "= you have to wait for a new game day"], earth: ["📅", "= you have to wait for a new real day (midnight in Japan)"],
   hours: ["🕐", "= this works only at some hours of the game's day"]};
 
+// The extra step icons (a setting): another zone, a battle, something to bring, a wait and the cutscene's length.
+const HALF = '<path d="M-5 0A5 5 0 0 1 3.5-3.5" fill="none" stroke="#6db6ff" stroke-width="1.8"/><path d="M5.8-1.2 1.4-2 5-5.8Z" fill="#6db6ff"/>';
+const SWORD = '<path d="M-5.5-5.5 3 3" stroke="#eee9dc" stroke-width="1.8" stroke-linecap="round"/><path d="M1 5 5 1M3.5 3.5 5.8 5.8" stroke="#ff7a5c" stroke-width="1.6" stroke-linecap="round"/>';
+const SACK = '<path d="M-2.5-2.5V-4A2.5 2.5 0 0 1 2.5-4V-2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M-5.5-2.5H5.5L4.5 6H-4.5Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/>';
+const SIGNS = {
+  travel: `${HALF}<g transform="rotate(180)">${HALF}</g>`,
+  fight: `${SWORD}<g transform="scale(-1 1)">${SWORD}</g>`,
+  bag: SACK,
+  wait: '<path d="M-4.5-6H4.5M-4.5 6H4.5" stroke="#eee9dc" stroke-width="1.6" stroke-linecap="round"/><path d="M-3.5-5.5C-3.5-2-1-1.5-.5 0-1 1.5-3.5 2-3.5 5.5H3.5C3.5 2 1 1.5 .5 0 1-1.5 3.5-2 3.5-5.5Z" fill="none" stroke="#ffc24d" stroke-width="1.3" stroke-linejoin="round"/><path d="M-2.5 5.2 0 2.5 2.5 5.2Z" fill="#ffc24d"/>',
+  time: '<circle r="5.6" fill="none" stroke="#a9b0b3" stroke-width="1.4"/><path d="M0-3.2V0L2.4 1.6" fill="none" stroke="#eee9dc" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
+};
+function signs(found) {
+  const box = make("span", undefined, "signs");
+  for (const [key, title] of [["travel", "Another zone"], ["fight", "A battle"], ["bag", found.bag === "ready" ? "In your inventory" : "Something to bring"],
+    ["wait", `Wait: ${found.wait}`], ["time", `Cutscene: ${found.time}`]]) {
+    if (!found[key]) continue;
+    const sign = make("span", undefined, found[key] === "ready" ? "ok" : "");
+    sign.innerHTML = `<svg viewBox="-7 -7 14 14" aria-hidden="true">${SIGNS[key]}</svg>`;
+    sign.title = title;
+    sign.setAttribute("role", "img");
+    sign.setAttribute("aria-label", title);
+    if (key === "wait" || key === "time") sign.append(found[key]);
+    box.append(sign);
+  }
+  return box;
+}
+
 function drawText(v) {
   part("clock", v.clock, () => { $("timesclock").textContent = v.clock; });
   drawTimes(v.timers);
@@ -318,9 +351,10 @@ function drawText(v) {
     $("pick").value = v.picked ? v.id : "";
   });
   part("bring", v.bring, () => $("bring").replaceChildren(...v.bring.map(b => {
-    const line = make("span"), ready = b.count > (b.several ? 1 : 0);      // a single tool that can break is not enough yet
-    line.append(b.several ? "Bring several: " : b.either ? "Bring one of: " : "Bring: ", anchor(b.name, b.url), " ",
-      b.count ? make("span", `${ready ? "✓ " : ""}${b.count} in your inventory`, ready ? "ok" : "") : make("span", "not in your inventory"));
+    const line = make("span");
+    // A line of its own: bag names are long. Only what is in the inventory can be traded.
+    line.append(b.several ? "Bring several: " : b.either ? "Bring one of: " : "Bring: ", anchor(b.name, b.url),
+      make("span", b.where, `where ${b.ready ? "ok" : b.missing ? "" : "elsewhere"}`));
     if (b.several) line.append(make("small", b.several));
     return line;
   })));
@@ -352,13 +386,14 @@ function drawText(v) {
     };
     if (s.state === "now") row.setAttribute("aria-current", "step");
     note.append(...linked(s.note));
-    if (s.wait && s.state !== "done") {
+    if (s.wait && s.state !== "done" && !s.signs?.wait) {      // else the hourglass says it
       const mark = make("span", `${WAITS[s.wait][0]} `);
       mark.title = WAITS[s.wait][1].slice(2);
       words.append(mark);
     }
     words.append(...linked(s.title), note);
     row.append(number, words);
+    if (s.signs) row.append(signs(s.signs));
     return row;
   }), ...v.extras.map((e, i) => {
     // Left to do once the quest is finished: only you can tick these.
@@ -476,12 +511,12 @@ function drawSide() {
 function drawTrip(v) {
   const t = v.tour && !v.tour.aside ? v.tour : null;
   $("trip").hidden = !v.destination && !t;
-  part("trip", [t, Boolean(v.tour)], () => {
+  part("trip", [t, Boolean(v.tour), v.back], () => {
     $("tripname").replaceChildren(...t ? [make("b", "Fastest missing teleports route"), make("span", ` ${t.text}`), make("p", t.next)] : ["Your own route"]);
     $("triphave").hidden = !t?.mark;
     $("tripskip").hidden = !t?.id;
     $("triplist").hidden = !t;
-    $("tripback").textContent = v.tour && !t ? "Back to the teleports route" : "Back to the quest";
+    $("tripback").textContent = v.back && !t ? "Go back" : v.tour && !t ? "Back to the teleports route" : "Back to the quest";
     $("triphave").onclick = () => send({marks: {[t.own]: true}});
     $("tripskip").onclick = () => send({tour: {skip: t.id}});
   });
@@ -635,6 +670,7 @@ window.showSettings = now => {
   $("notify").checked = now.notify;
   $("savemaps").checked = now.saveMaps;
   $("dangerous").checked = now.dangers;
+  $("stepicons").checked = now.stepIcons;
 };
 // What the character has, as of the last time the game's menus were opened.
 let currencies = null;
@@ -1012,7 +1048,7 @@ $("tick").onclick = () => send({manual: view.current + 1});
 $("undo").onclick = () => send({undo: true});
 $("resume").onclick = () => send({rewind: view.peek});
 $("readback").onclick = () => send({peek: null});
-$("tripback").onclick = () => send({destination: null});
+$("tripback").onclick = () => send(view.back && $("tripback").textContent === "Go back" ? {back: true} : {destination: null});
 $("menu").onkeydown = event => {
   const next = {ArrowDown: "nextElementSibling", ArrowUp: "previousElementSibling"}[event.key];
   if (next) { event.preventDefault(); document.activeElement[next]?.focus(); }
@@ -1033,6 +1069,7 @@ $("upgradesall").onchange = drawUpgrades;
 $("wording").onchange = event => send({settings: {wording: event.target.value}});
 $("nation").onchange = event => send({nation: event.target.value});
 $("notify").onchange = event => send({settings: {notify: event.target.checked}});
+$("stepicons").onchange = event => send({settings: {stepIcons: event.target.checked}});
 $("dangerous").onchange = event => send({settings: {dangers: event.target.checked}});
 $("savemaps").onchange = event => send({settings: {saveMaps: event.target.checked}});
 $("folder").onclick = () => send({folder: true});

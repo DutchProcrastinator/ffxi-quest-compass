@@ -1,5 +1,6 @@
 # DECISIONS.md — Architecture Decision Log
 
+- [2026-12-31] As in the add-on: a click on an item an NPC sells goes straight to the quickest seller, everywhere its name is a link; extra step icons are off by default. The bag lines and signs are made in `guide.py`, from the other bags the add-on already writes (every 10 seconds; the inventory every second), so the app's add-on did not change. The add-on has its own Lua for all three.
 - [2026-12-31] What the quest files, `roads.json` and `travel.json` lack is in `questcompass/patches.py`, shared with `quest-companion`; `Guide` applies it, and the add-on's `tools/build_data.py` reads the result — written once, and the add-on's data stayed the same. Why each patch is as it is: that project's `DECISIONS.md`.
 - [2026-12-31] As in the add-on: optional steps are ticked by hand and hold the quest you were on; game hours are a wait told once; a battle in a zone of its own shows no way back. Unlike it, a hand-ticked finished quest stays in view anyway, as before.
 - [2026-12-29] The add-on is BSD 3-clause, the app stays GPL-3.0 — Windower accepts only BSD add-ons; the owner asked to prepare a submission.

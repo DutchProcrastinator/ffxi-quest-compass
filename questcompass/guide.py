@@ -123,6 +123,25 @@ def moon(day):
     return next(name for least, name in names if percent >= least), percent
 
 
+# The game's bags in its own order, as the add-on writes them; the recycle bin is left out.
+BAGS = (("safe", "Mog Safe"), ("storage", "Storage"), ("temporary", "Temporary"), ("locker", "Mog Locker"), ("satchel", "Mog Satchel"),
+        ("sack", "Mog Sack"), ("case", "Mog Case"), ("wardrobe", "Wardrobe"), ("safe2", "Mog Safe 2"),
+        *((f"wardrobe{n}", f"Wardrobe {n}") for n in range(2, 9)))
+
+
+def brought(entry, progress, bags):
+    """Where an item a step asks for is. bags: the add-on's list of every bag, None or empty when not known.
+    "ready": it is in your inventory, where trades take it from; a single tool that can break is not enough yet."""
+    inventory = progress.get("items", {}).get(str(entry["item"]), 0)
+    held = [(inventory, "your inventory")] if inventory else []
+    for key, name in BAGS:
+        if count := sum(n for item, n in (bags or {}).get(key, {}).get("items", ()) if item == entry["item"]):
+            held.append((count, name))
+    return {"count": inventory, "ready": inventory > (1 if entry.get("several") else 0),
+            "where": ", ".join(f"{count} in {name}" for count, name in held) or ("not in any of your bags" if bags else "not in your inventory"),
+            "missing": not held}
+
+
 def reading(words, stub=False):
     """How long a cutscene's dialog takes to read, at 200 words a minute. A stub's one step has the whole quest."""
     length = "Under a minute" if words < 150 else f"About {max(1, round(words / 200))} min"
@@ -443,6 +462,10 @@ class Guide:
         self.places, self.hints = places["zones"], places["hints"]
         self.ways = Travel(folder, names, places["avoid"], places["entrances"] + patches.doors())
         self.ways.opened = lambda progress: frozenset(e["name"] for e in self.ways.entrances if "quest" in e and self.entered(e, progress))
+        shops = json.loads((Path(__file__).parent / "shops.json").read_text(encoding="utf8"))["items"]
+        for row in (row for found in shops.values() for row in found):
+            spots = self.places.setdefault(str(row["zone"]), {"spots": {}})["spots"]
+            spots[row["spot"]] = {key: row[key] for key in ("label", "world", "map") if key in row}
         for zone, place in self.places.items():
             for name, spot in list(place["spots"].items()):
                 if len(zones.get(int(zone), [])) > spot.get("map", 0):
@@ -490,7 +513,14 @@ class Guide:
         # Missions with a page of their own name are left out: "Sin" or "Banished" would link ordinary words.
         self.links = links([*names.values(), *(q["name"] for q in self.quests if "page" not in q)])
         self.quest_links = self.named_quests()
-        self.routes = self.destinations(places["sources"])
+        # {item: [(zone, spot name, price and limits)]}. A shop only open to you at times stays out when another always sells it.
+        self.sellers = {}
+        for item, found in shops.items():
+            found = [r for r in found if "only while" not in r["note"]] or found
+            if known := [(r["zone"], r["spot"], r["note"]) for r in found if self.spot(r["zone"], r["spot"])]:
+                self.sellers[item] = known
+        self.bought = None      # (what it was chosen for, the seller): finding the quickest takes a while
+        self.routes = self.destinations(places["sources"] | {item: [r[:2] for r in found] for item, found in self.sellers.items()})
         self.spawns = self.spawn_maps(json.loads((Path(folder) / "spawns.json").read_text(encoding="utf8")))
         self.search = Search(folder, self)
         self.licence, self.wiki = texts(Path(folder).parent / "bg-wiki")
@@ -1004,6 +1034,44 @@ class Guide:
             return place[0] == zone and (not spot or self.reaches(zone, start[1:], spot["world"][:2]))
         return next((p for p in places if near(p)), None) or min(places, key=seconds)
 
+    def seller(self, item, zone, position, progress, marks):
+        """(zone, spot name, note) of the NPC that sells an item and is quickest to reach from here."""
+        key = item, zone, sorted(marks.items()), progress.get("character"), progress.get("teleports")
+        if not self.bought or self.bought[0] != key:
+            found = self.sellers[item]
+            best = self.goal({"places": [r[:2] for r in found]}, zone, position, progress, marks)
+            self.bought = key, next(r for r in found if list(r[:2]) == list(best))
+        return self.bought[1]
+
+    def words_said(self, step):
+        """The words in a step's cutscene, 0 when not known. Any of them may be the one that plays, so the longest.
+        A list in "cutscene" is scenes that play one after the other: those count together."""
+        runs = [[test["event"]] for test in step.get("done", []) if "event" in test]
+        runs += [scenes(step)] if "cutscene" in step else []
+        return max((sum(self.dialog(*map(int, event.split(":"))) or 0 for event in run) for run in runs), default=0)
+
+    def signs(self, quest, current, done, zone, progress, bags, times, now):
+        """The signs beside each step: another zone than the step before (the step you are on: than the one you are in),
+        a battle, something to bring, a wait, and how long the cutscene takes."""
+        out, before = [], None
+        for i, step in enumerate(quest["steps"]):
+            came = zone if i == current and zone else before
+            if "zone" in step or "places" in step:
+                before = step.get("zone")
+            found = {"travel": bool(came and step.get("zone") and step["zone"] != came), "fight": bool(step.get("fight"))}
+            if count := self.words_said(step):
+                found["time"] = "<1 min" if count < 150 else f"{max(1, int(count / 200 + 0.5))} min"
+            if i not in done:       # what is behind you needs nothing more
+                asked = [b for b in quest.get("bring", []) if b["until"] == i]
+                if asked:
+                    ready = [brought(b, progress, bags)["ready"] for b in asked]
+                    found["bag"] = "ready" if (any if any(b.get("either") for b in asked) else all)(ready) else "bag"
+                if "wait" in step and not self.dawned(quest, i, times, now):
+                    wait = step["wait"]
+                    found["wait"] = f"{wait['from']}:00" if "from" in wait else "game day" if wait["day"] == "game" else "real day"
+            out.append({key: value for key, value in found.items() if value})
+        return out
+
     def quote(self, quest, number):
         """BG Wiki's words for a step, with what its licence asks to show. None when there are none."""
         page = self.wiki.get(quest["id"])
@@ -1100,7 +1168,7 @@ class Guide:
 
     # Everything the window needs
 
-    def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None, destination=None, wording=None, undone=(), floor=None, now=None, times=None, peek=None, dangers=True, ticked=0):
+    def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None, destination=None, wording=None, undone=(), floor=None, now=None, times=None, peek=None, dangers=True, ticked=0, bags=None, icons=False):
         """now: seconds since 1970, for the time until a new day; the clock when left out.
         floor: the map the player is on, None when not known. number: the map the player chose to look at.
         wording: "wiki" shows BG Wiki's words for the step where there are any; so does a step without text of its own.
@@ -1109,10 +1177,17 @@ class Guide:
         times: when the start of each wait was seen, see time_waits.
         peek: index of a step the player wants to read, instead of the current one. Progress stays as it is.
         ticked: how many of the quest's optional steps are ticked.
+        destination can also be the name of an item: the route then leads to the seller that is quickest to reach.
+        bags: the add-on's list of what is in every bag. icons: put signs beside each step.
         dangers: mark the Notorious Monsters and the monsters above your level on the map."""
         now, times = time.time() if now is None else now, times or {}
         picked, quest = quest, self.by_id.get(quest) or self.current(progress)
         zone = position.get("zone", 0)
+        bought = None
+        if isinstance(destination, str):
+            there_zone, there_spot, note = self.seller(destination, zone, position, progress, marks or {})
+            bought = f"{destination} from {self.destination_label(there_zone, there_spot)}, {note}"
+            destination = there_zone, there_spot
         maps = self.zones.get(zone, [])
         steps = quest["steps"]
         current, done = self.step(quest, progress, events, manual, undone)
@@ -1127,11 +1202,11 @@ class Guide:
         if extra:
             step = extra
         if destination:
-            label = self.destination_label(*destination)
+            label = bought or self.destination_label(*destination)
             there = self.spot(*destination) if destination[1] else None
             arrived = zone == destination[0] and not there
             step = {"zone": destination[0], "spot": destination[1], "text": "",
-                    "head": f"You are in {label}" if arrived else f"Go to {there['label']}" if there else f"Go to {label}"}
+                    "head": f"You are in {label}" if arrived else f"Go to {there['label']}" if there and not bought else f"Go to {label}"}
         goal, spot = self.goal(step, zone, position, progress, marks or {})
         # Here already, or in a zone where the step has its own target.
         here = spot if zone == goal else step.get("from", {}).get(str(zone))
@@ -1169,9 +1244,8 @@ class Guide:
             "steps": [{"title": s["title"], "note": s["note"], "spots": pointed(s),
                        "wait": "" if "wait" not in s or self.dawned(quest, i, times, now) else s["wait"].get("day", "hours"),
                        "state": "done" if i in done else "now" if i == current else "", "read": i == peek} for i, s in enumerate(steps)],
-            "bring": [{"name": b["name"], "count": progress.get("items", {}).get(str(b["item"]), 0), "either": bool(b.get("either")),
-                      "url": self.links.get(b["name"]) or url(b["name"]),
-                      "several": b.get("several") or ""} for b in quest.get("bring", []) if current <= b["until"]],
+            "bring": [{"name": b["name"], "either": bool(b.get("either")), "url": self.links.get(b["name"]) or url(b["name"]),
+                       "several": b.get("several") or ""} | brought(b, progress, bags) for b in quest.get("bring", []) if current <= b["until"]],
             # Shown from the start, ticked only once the quest is finished.
             "extras": [{"title": e["title"], "text": e["text"], "spots": pointed(e),
                         "state": "done" if i < ticked else "now" if i == ticked and current == len(steps) else ""} for i, e in enumerate(extras)],
@@ -1179,6 +1253,8 @@ class Guide:
             "claims": self.claims(zone, progress, marks or {}, destination, chosen),
             "logKnown": self.active(quest, progress.get("quests", {})) is not None, "quote": None, "noQuote": False,
         }
+        if icons:
+            out["steps"] = [s | {"signs": signs} for s, signs in zip(out["steps"], self.signs(quest, current, done, zone, progress, bags, times, now))]
         # Reading ahead: how long is left only counts once that step is reached.
         if peek is not None and out["wait"] and not out["wait"].get("dawned"):
             out["wait"]["text"] = ""
@@ -1204,12 +1280,7 @@ class Guide:
             out["noQuote"] = not out["quote"]
             own = "" if out["quote"] else own
         out |= {"head": words["head"], "text": own}
-        # Any of the step's cutscenes may be the one that plays, so the longest. A list in "cutscene" is scenes that
-        # play one after the other: those count together.
-        runs = [[test["event"]] for test in step.get("done", []) if "event" in test]
-        runs += [scenes(step)] if "cutscene" in step else []
-        said = [sum(self.dialog(*map(int, event.split(":"))) or 0 for event in run) for run in runs]
-        if count := max(said, default=0):
+        if count := self.words_said(step):
             out["length"] = reading(count, quest.get("stub"))
         # A step can name only its zone: once there, there is nowhere to point.
         # A battle in a zone of its own: there you are where the step wants you.
@@ -1221,13 +1292,15 @@ class Guide:
             option = next((i for i, o in enumerate(options) if o["id"] == option), 0)
             out["head"] = f"Go to {self.name(goal)}"
             round_trip = apart and goal == zone
+            if bought:
+                out["head"] = f"Go to {bought}"
             if finished:        # the words stay, the optional step below them says what the route is for
                 out["head"] = f"Go to {self.name(goal)}"
             elif round_trip:
                 out["head"] = words["head"]
                 out["text"] = f"You can't walk there from this part of {self.name(zone)}: go round, as below. {own}".strip()
             elif destination:
-                out["text"] = f"Then to {there['label']}." if there else ""
+                out["text"] = f"Then to {there['label']}." if there and not bought else ""
             else:
                 out["text"] = f"{words['head']} there. {own}".strip() if options else own
             out["travel"] = {"to": self.spot(goal, spot)["label"] if round_trip else self.name(goal), "chosen": option,

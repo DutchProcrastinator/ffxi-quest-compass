@@ -2,6 +2,7 @@
 Written 2026-12-31. How things work and what was found out: `docs/notes.md` (look up the part you need).
 
 ## Completed
+- Item lines per bag, the way to an item's seller with Go back, and Extra step icons, ported from `../quest-companion` (step 2 of 5). 284 tests pass. Not tried in the game or in the app's window; the demo's page seen in headless Firefox at 420 and 1280 pixels. `tools/build_shops.py` (moved to the shared tools) was not run again: no server checkout here; `shops.json` is unchanged.
 - Data patches ported from `../quest-companion` (step 1 of 5): `questcompass/patches.py`, optional steps, game hours, Bring lines. 191 tests pass. Not tried in the game or in the app's window; page seen in headless Firefox at 420 and 1280 pixels. Open: with the traced cliff the Stone Monument and the exit at (-104, -428) in Sauromugue Champaign [S] have no walking way, in the add-on too (`ISLANDS`).
 - 32 Abyssea side quests got real steps (`agy`): `quests/`, `quests/places.json`, `bg-wiki/`, `questcompass/wiki.py`, `tools/build_wiki.py`, and walking lines for zone 119 (`tools/build_roads.py`, `quests/roads.json`, `walks.json`). `tools/build_cutscenes.py` found no new numbers in them.
 - Before that: routes turn where walkable lines cross, the reading time of a step's cutscene (`questcompass/cutscenes.py`, `docs/notes.md` "Cutscene length"), Warp Ring and Cudgel cooldown under the ways. Older work: "Recently Completed" in `TASKS.md`.
@@ -10,7 +11,7 @@ Written 2026-12-31. How things work and what was found out: `docs/notes.md` (loo
 Unarchived; maintained beside `../quest-companion` (see `AGENTS.md`, "Keep both projects in step"). The add-on's quest data, shared code and tests since the split are copied in. Its features are still to port: `TASKS.md`, "To port from quest-companion". The notes below are from 2026-12-30. Windower pull request 2626 is closed.
 
 ## Current State
-- 191 tests pass. Everything is committed and pushed.
+- Everything is committed and pushed.
 - Installed copy was last updated to `21241ba`, so it lacks the 32 new quests; the owner still has to restart the app. Add-on 0.13 needs `//lua reload questcompass`.
 - The cooldown line was seen in a browser only, not in the app's window or against a real cooldown.
 - Not checked in the game: 110 Abyssea side quests (`agy`, not read through either; some texts name the square next to the one on the map), the San d'Oria and Windurst nation quests (the two Castle Oztroja [S] Iron Grilles show as H-7, the step text says E-7 and G-9), the travel times for a second teleport.

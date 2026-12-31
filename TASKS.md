@@ -7,8 +7,8 @@
 ## To port from quest-companion
 The quest data, shared code and tests are copied (2026-12-31). Each item below is in the add-on; its `README.md` and `DECISIONS.md` say how it behaves. Not ported: what the add-on leaves out on purpose.
 - [x] Data patches (2026-12-31, now shared in `questcompass/patches.py`): doors and Cavernous Maws, cliffs, barrier, shut gates and one-way spots, items to bring, optional steps after quests, items to keep, battles, game hours, gathering steps (data only, the scan is below), hunt spots. Not tried in the game.
-- [ ] Items a step asks for, per bag; click one to go to its seller (`shops.json`).
-- [ ] Extra step icons (setting).
+- [x] Items a step asks for, per bag; click one to go to its seller (2026-12-31, `shops.json`; `tools/build_shops.py` is shared now). Go back only after a click on an item; after other links it is in the Links item below. Not tried in the game.
+- [x] Extra step icons (setting, 2026-12-31). Not tried in the game.
 - [ ] Records of Eminence and the list of quests under way.
 - [ ] Links: check marks behind finished and current quests; Go back.
 - [ ] Upgrades: the "Don't sell" lists; maps you miss lead to their seller.
