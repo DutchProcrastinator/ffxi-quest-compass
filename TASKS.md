@@ -1,10 +1,10 @@
 # TASKS.md — Project State & Continuity Tracker
 
 ## Current Focus
-1.0 is released on GitHub; next it goes to Windower. The owner tested A1-A4, L1-L3, L6-L9, M1, M2 and M4 of the in-game checks on 2026-12-31; the other checks there wait until after 1.0.
+1.0 is released on GitHub and offered to Windower; waiting for their review. The owner tested A1-A4, L1-L3, L6-L9, M1, M2 and M4 of the in-game checks on 2026-12-31; the other checks there wait until after 1.0.
 
 ## Windower
-- The pull request (`docs/windower-submission.md`), only when the owner says so.
+- Waiting for review: https://github.com/Windower/Lua/pull/2629 (`docs/windower-submission.md`).
 
 ## After 1.0
 - The in-game checks not done yet: B to K, L4, L5, M3 (clean install) and N (0.99.9 to 0.99.11) in `TESTING.local.md` (private, not committed).

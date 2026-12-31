@@ -1,6 +1,6 @@
 # AGENTS.md
 
-`quest-companion`: a Windower 4 add-on (Lua 5.1) for Final Fantasy XI a quest and mission guide in the game, ported from Quest Compass. 1.0 is released on GitHub; next it is offered to Windower.
+`quest-companion`: a Windower 4 add-on (Lua 5.1) for Final Fantasy XI a quest and mission guide in the game, ported from Quest Compass. 1.0 is released on GitHub and offered to Windower.
 
 ## Cold start
 Read `HANDOFF.md` (if present), `TASKS.md` and `DECISIONS.md` before exploring or editing.
@@ -23,7 +23,7 @@ Read `HANDOFF.md` (if present), `TASKS.md` and `DECISIONS.md` before exploring o
 - Write only in the add-on's own `data/` folder.
 - Never commit game images, DATs, add-on output, character names or ids. Screenshots in `screenshots/` are fine once every name and id is cut off or covered.
 - No names, usernames or home folder paths in committed files.
-- Raise `_addon.version` with every change to the add-on. Don't publish a release or open the Windower pull request unasked.
+- Raise `_addon.version` with every change to the add-on. Don't publish a release or change the Windower pull request unasked.
 - Say what was not tried in the game.
 - Keep this file under 60 lines.
 

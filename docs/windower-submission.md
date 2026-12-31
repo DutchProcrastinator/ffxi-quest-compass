@@ -1,9 +1,9 @@
-# Submitting to Windower (with 1.0; not sent)
+# Submitting to Windower (sent 2026-12-31: https://github.com/Windower/Lua/pull/2629)
 
 Rules: https://github.com/Windower/Lua/wiki/Writing-Addons (read 2026-12-31): every code file starts with the BSD
 3-clause text, add-on in `addons/<lowercase name>/` with `<name>.lua` and a readme, no `data/` committed.
 `python3 tools/build_release.py` makes that in `dist/windower/`; put `addons.xml.entry` into `addons/addons.xml`.
-Pull request to the `dev` branch of `Windower/Lua`, only when the owner says so.
+Pull request to the `dev` branch of `Windower/Lua`, from the branch `questcompanion` of the owner's fork. An update goes there, only when the owner says so.
 
 The earlier request (https://github.com/Windower/Lua/pull/2626) was closed because it needed an app of its own.
 
