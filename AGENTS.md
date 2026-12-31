@@ -14,7 +14,12 @@ Read `HANDOFF.md` (if present), `TASKS.md` and `DECISIONS.md` before exploring o
 - `source/`: the quest data (`quests/*.json`), its Python logic (`questcompass/`), its tools and tests. Edit quests here.
   How to write one: `source/docs/adding-quests.md`; what was found out: `source/docs/notes.md`.
   `source/tools/queue/`: the `agy` queue that writes stubs, and the merge of its jobs.
-- `../quest-compass` (the desktop app this came from) is archived: don't read data from it or change it.
+
+## Keep both projects in step
+`../quest-compass` is the sibling project (the desktop app); both are maintained. **Every change made here is also made there, in the same session**: features, fixes, quest data, BG Wiki text, tools and tests. Read its `AGENTS.md` first, run its checks, commit and push it too.
+- Shared files are identical: `source/quests/`, `source/bg-wiki/`, `source/questcompass/`, `source/tools/`, `source/tests/` and `source/docs/adding-quests.md` here are `…` there. Check with `diff -rq`.
+- The rest is translated (Python and JavaScript in the app, Lua in the add-on). What can't exist in one of them: note why in both `DECISIONS.md`.
+- Can't do it now: list it in the sibling's `TASKS.md` under "To port from quest-companion".
 
 ## Rules
 - Make the add-on's data from `source/` with a script instead of editing copies.

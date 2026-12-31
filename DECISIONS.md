@@ -106,3 +106,4 @@
 
 **Checking the layout without the game:** dump the stand-in's `prims` and `texts` (positions, sizes, colours) from a copy of `tests/test_addon.lua` and draw them with ImageMagick.
 - [2026-12-31] No Windower copy: they closed the pull request and the owner had it removed (BSD 3-clause build, `docs/windower-submission.md`). This replaces the Windower decisions above; one version, GPL-3.0.
+- [2026-12-31] `quest-compass` and `quest-companion` are both maintained, and a change in one is made in the other — asked by the owner. Replaces the entries saying the app is archived or no longer kept up.

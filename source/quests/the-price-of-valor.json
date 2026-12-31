@@ -3,7 +3,7 @@
   "label": "Crystal War quest",
   "order": 7044,
   "about": "Crystal War quest of San d'Oria.",
-  "checked": false,
+  "checked": true,
   "requires": ["in-a-haze-of-glory"],
   "current": {"log": 136, "bit": 44},
   "completed": {"log": 200, "bit": 44},

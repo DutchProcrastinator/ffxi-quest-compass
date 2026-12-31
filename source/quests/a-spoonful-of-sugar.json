@@ -3,7 +3,7 @@
   "label": "Mission 11",
   "order": 18,
   "about": "Deliver the medicine at the Victory Gate in Southern San d'Oria [S].",
-  "checked": false,
+  "checked": true,
   "mission": 10,
   "current": {"log": 128},
   "completed": {"log": 216, "bit": 74},

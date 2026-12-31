@@ -3,7 +3,7 @@
   "label": "Mission 18",
   "order": 27,
   "about": "Plant a Shadow bug on five Cait Siths in Beaucedine Glacier [S].",
-  "checked": false,
+  "checked": true,
   "mission": 17,
   "current": {"log": 128},
   "completed": {"log": 216, "bit": 81},

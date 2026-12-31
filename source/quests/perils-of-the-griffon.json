@@ -3,7 +3,7 @@
   "label": "Crystal War quest",
   "order": 7037,
   "about": "Help the Young Griffons defend their base and their Orcish warmachine.",
-  "checked": false,
+  "checked": true,
   "current": {"log": 136, "bit": 37},
   "completed": {"log": 200, "bit": 37},
   "requires": ["wrath-of-the-griffon"],

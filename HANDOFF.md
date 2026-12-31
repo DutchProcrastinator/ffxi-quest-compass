@@ -8,6 +8,7 @@
 - The GitHub fork `Lua` stays: it carries the open now-playing pull request. The local `../windower-lua` clone was removed.
 
 ## Current State
+- `../quest-compass` is maintained again: every change goes into both (`AGENTS.md`). It still lacks features of this add-on (its `TASKS.md`).
 - Add-on tests pass at 1.0.2; source tests last run at 0.99.11 (`source/` unchanged since). No uncommitted changes.
 - 1.0.2 is not tried in the game, so neither is Windower's `sqlite3` with it (`tests/sqlite3.lua` stands in for it).
 - One test failure seen once, while another session was editing the settings switches ("no text: Warn on new day when waiting"); not seen in 12 more runs.
