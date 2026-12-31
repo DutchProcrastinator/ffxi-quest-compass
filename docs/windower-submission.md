@@ -24,6 +24,8 @@ and the way there with the teleporters you have. This replaces #2626, which need
 - It injects and sends no packets and opens no network connection. The one command it sends to the game is a Superwarp
   command, when you click its button. A button on some steps unloads or loads the FastCS add-on.
 - The code is BSD 3-clause.
+- The quest steps and descriptions are the add-on's own, written for it in its own words, with LandSandBoat and
+  BG Wiki as sources for the facts. They work without the wiki's text.
 - I left out the BG Wiki text, which the GitHub release has: its wording for the steps and the Don't sell lists.
   Its licence (CC BY-NC-SA 3.0) forbids commercial use and can't be changed to BSD, which allows it, and I did not
   want to bring other terms into your repository unasked. I can put it back, in its own marked folder, if you want it.
