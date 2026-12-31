@@ -1747,6 +1747,22 @@ do
 end
 
 -- Cutscenes are timed, and the median of the last 50 says how fast you read.
+do  -- saving never leaves half a file in the old one's place
+    local store = require('lib/store')
+    local path = root .. '/atomic.lua'
+    assert(store.save(path, {a = 1}) and store.save(path, {a = 2}))
+    assert(store.load(path).a == 2 and not io.open(path .. '.new'))
+    -- A save cut off while writing leaves the old file.
+    local file = assert(io.open(path .. '.new', 'w'))
+    file:write('return {["a"]=')
+    file:close()
+    assert(store.load(path).a == 2)
+    -- One cut off between removing and renaming leaves only the new one.
+    assert(store.save(path, {a = 3}) and os.rename(path, path .. '.new'))
+    assert(store.load(path).a == 3)
+    os.remove(path .. '.new')
+end
+
 do
     local pace, store = require('lib/pace'), require('lib/store')
     local file = root .. '/pace.lua'
