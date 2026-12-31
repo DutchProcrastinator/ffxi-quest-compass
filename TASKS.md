@@ -1,12 +1,17 @@
 # TASKS.md — Project State & Continuity Tracker
 
 ## Current Focus
-Port as much of Quest Compass as possible into the add-on.
+Get everything done for 1.0, which also goes to Windower. The in-game checks are done in a chat of their own.
+
+## Before 1.0
+- The in-game checks below, a clean install on a Windower that never had it, and a try on retail.
+- The owner: the open points in `docs/windower-submission.md` (BSD copy, data licences, size), and asking on Windower's Discord.
+- Then: version 1.0, `python3 tools/build_release.py`, GitHub release, Windower pull request (ask first).
 
 ## Immediate Next Steps
 - Version 0.94 in the game: open a few of the newly written quests (A Candlelight Vigil, Shattering Stars, one in The Eldieme Necropolis): steps, squares and routes are right.
 - Version 0.96 in the game: the Crematory Hatch (Rubbish Day) and the Horlais Peak entrance in Yughott Grotto are marked on the right map.
-- Look into the spots no walking line reaches (`ISLANDS`), mostly The Eldieme Necropolis and Pso'Xja.
+- Spots no walking line reaches (`ISLANDS`): their mesh is cut off there (ledges, doors, warps); rebuilding changes nothing (checked 2026-12-31). The route ends in a straight guess. Fixing one needs the way in, seen in the game (`JOINS` in `source/tools/build_roads.py`).
 - Version 0.93 in the game: Upgrades, both Don't sell lists and their two checkboxes: they match your bags, each item is in the right list, opens without a stutter, and Open quest works.
 - Version 0.90 in the game: finish Bonds That Never Die or another quest with a kept item (Boy and the Beast list in `KEEP`, `tools/build_data.py`): the add-on stays on it and shows the Keep line under Optional.
 - Version 0.86 in the game: check the three hides in Breaking the Ice, the switch to trade instructions after speaking to Leadavox, and a later step ticking when you get its item early. Check that a preview ends on reaching its step and that the main map opens whole after switching characters.
@@ -32,16 +37,16 @@ Port as much of Quest Compass as possible into the add-on.
 ## Later
 - No way known yet (route check, 0.45): Middle Delkfutt's Tower, Stellar Fulcrum and Empyreal Paradox (on the way of some missions), and battle or instance zones such as Dynamis, Nyzul Isle, Walk of Echoes, Provenance.
 - Long walk estimates that may be gaps in the walking lines, not real detours: in Reisenjima, Castle Oztroja [S], Castle Zvahl Keep [S], Woh Gates, Rala Waterways. (Abyssea has no walking lines at all: the map shows a straight line there.)
-- Bug hunt not yet done in: `lib/` links, travel, route, floors, roads, collect, tour, upgrades, search, side, cutscenes, banners, skin; `tools/`. Read once, one find: `questcompanion.lua`, `lib/` pages, ui, story, waits, ring, field, clock, records, map.
-- Unproven, from the bug hunt: `store.save` writes over the file in place, so a crash while writing would lose the ticks.
+- Bug hunt: every Lua file of the add-on read once (2026-12-31); `tools/*.py` not read (their output rebuilds with no changes).
 
 ## From Quest Compass (relevant here, not yet done)
-- Windower's add-on collection (Final Task there): BSD 3-clause for the add-on file, a readme and an `addons.xml` entry, and ask before opening the pull request.
+- Windower's add-on collection: prepared, see `docs/windower-submission.md`.
 
 ## Active Bugs / Blockers
 - None known.
 
 ## Recently Completed
+- [2026-12-31] Versions 0.98 to 0.99.1: saving is crash-safe; instance maps left off Upgrades; a zone's floors are no longer lost when two planning jobs read them. `LICENSE` and readme in the add-on folder, release build script, Windower files. Tests; not tried in the game.
 - [2026-12-31] Version 0.89: removed the 25 older repeated place names; Runic Seal (Aht Urhgan instance map), the Waughroon Shrine exit and Grilau have their right floor or square again. Tests; not checked in the game.
 - [2026-12-31] Version 0.88: review of 0.87: removed 16 repeated place names that overrode older spots (floor numbers were lost), restored the Jack of … wiki links, `merge.py` now builds on the project's current files. Tests; not checked in the game.
 - [2026-12-31] Version 0.87: real steps for 67 more quests and missions (`agy`), Aht Urhgan missions among them; 351 stubs left. Tests and checker; not read through or checked in the game.

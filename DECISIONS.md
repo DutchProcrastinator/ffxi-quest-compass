@@ -1,5 +1,7 @@
 # DECISIONS.md — Architecture Decision Log
 
+- [2026-12-31] 1.0 is also the version offered to Windower (asked by the owner). The repository stays GPL-3.0; `tools/build_release.py` puts the BSD 3-clause text Windower requires on the code in its copy only.
+
 - An inventory test can specify a minimum `count` alongside `item`. It defaults to one. Breaking the Ice uses three for Rabbit Hides, and the trade event still proves the step after the hides are gone.
 
 - [2026-12-31] Step texts no longer say how to get there (warps, Home Points, Survival Guides, "the fastest way"): the route does that — asked by the owner. Ways in that trigger a cutscene and ways through maps and instances stay.
