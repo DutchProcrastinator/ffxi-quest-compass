@@ -265,7 +265,8 @@ function write(id, text) {
 }
 
 // Marks for quests and steps that need a new day.
-const WAITS = {game: ["⏳", "= you have to wait for a new game day"], earth: ["📅", "= you have to wait for a new real day (midnight in Japan)"]};
+const WAITS = {game: ["⏳", "= you have to wait for a new game day"], earth: ["📅", "= you have to wait for a new real day (midnight in Japan)"],
+  hours: ["🕐", "= this works only at some hours of the game's day"]};
 
 function drawText(v) {
   part("clock", v.clock, () => { $("timesclock").textContent = v.clock; });
@@ -316,8 +317,15 @@ function drawText(v) {
     }));
     $("pick").value = v.picked ? v.id : "";
   });
-  part("bring", v.bring, () => $("bring").replaceChildren(...v.bring.flatMap(b => [
-    "Bring: ", anchor(b.name, links[b.name]), " ", b.count ? make("span", `✓ ${b.count} in your inventory`, "ok") : make("span", "not in your inventory")])));
+  part("bring", v.bring, () => $("bring").replaceChildren(...v.bring.map(b => {
+    const line = make("span"), ready = b.count > (b.several ? 1 : 0);      // a single tool that can break is not enough yet
+    line.append(b.several ? "Bring several: " : b.either ? "Bring one of: " : "Bring: ", anchor(b.name, b.url), " ",
+      b.count ? make("span", `${ready ? "✓ " : ""}${b.count} in your inventory`, ready ? "ok" : "") : make("span", "not in your inventory"));
+    if (b.several) line.append(make("small", b.several));
+    return line;
+  })));
+  $("optional").hidden = !v.optional;
+  part("optional", v.optional, () => $("optional").lastChild.replaceChildren(...linked(v.optional || "")));
   const reading = v.peek !== null;
   $("reading").hidden = !reading;
   if (reading) {
@@ -328,7 +336,7 @@ function drawText(v) {
   $("steps").hidden = !!v.bare;
   // The step's own words stand above the map, so the list doesn't say them again; a route of your own takes their place.
   $("steps").classList.toggle("elsewhere", !!(v.destination || v.tour && !v.tour.aside));
-  part("steps", v.steps, () => {
+  part("steps", [v.steps, v.extras], () => {
   const focused = document.activeElement?.dataset?.key;
   $("steps").replaceChildren(...v.steps.map((s, i) => {
     const row = make("li", undefined, `${s.state}${s.read ? " read" : ""}`), words = make("span"), note = make("small");
@@ -350,6 +358,19 @@ function drawText(v) {
       words.append(mark);
     }
     words.append(...linked(s.title), note);
+    row.append(number, words);
+    return row;
+  }), ...v.extras.map((e, i) => {
+    // Left to do once the quest is finished: only you can tick these.
+    const row = make("li", undefined, `${e.state || "todo"} extra`), words = make("span");
+    const number = make("button", e.state === "done" ? "✓" : v.steps.length + i + 1);
+    number.dataset.key = `extra ${i}`;
+    number.disabled = !e.state;
+    number.setAttribute("aria-label", `${e.state === "done" ? "Untick" : "Tick"} optional step: ${e.title}`);
+    number.onclick = () => send({extra: e.state === "done" ? i : i + 1});
+    words.append("Optional: ", ...linked(e.title));
+    if (v.current < v.steps.length) words.append(make("small", undefined));
+    words.querySelector("small")?.append(...linked(e.text));
     row.append(number, words);
     return row;
   }));

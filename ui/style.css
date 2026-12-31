@@ -35,6 +35,8 @@ main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;overflow
 #quote blockquote div{margin-top:3px}
 #quote figcaption,#noquote{margin-top:6px;color:var(--mute);font-size:13px}
 #bring a{color:var(--ink);font-weight:600}.ok{color:var(--ok)}
+#bring>span{display:block}#bring small{display:block;font-size:13px}
+#optional{margin-top:10px;max-width:68ch}#optional p{color:var(--mute);margin-top:4px}
 a.completed::after{content:" ✓";color:var(--ok)}a.underway::after{content:" ◆"}
 #wait{margin-top:8px;padding:8px 12px;border-left:3px solid var(--claim);background:var(--panel);color:var(--mute);max-width:72ch}#wait b{display:block;color:var(--claim);font-weight:600}
 #wait.dawned{border-color:var(--ok)}#wait.dawned b{color:var(--ok)}
@@ -113,6 +115,7 @@ a.completed::after{content:" ✓";color:var(--ok)}a.underway::after{content:" �
 #steps .done button{border-color:var(--ok);color:var(--ok)}
 #steps .now{color:var(--ink);background:var(--raise);padding:10px 8px}
 #steps .now button{background:var(--go);border-color:var(--go);color:#2a0d05;font-weight:700}
+#steps .extra{cursor:default}#steps .extra button:disabled{opacity:.6;cursor:default}
 #steps small{display:block;color:var(--mute);font-size:13px}
 #steps:not(.elsewhere) .read small,#steps:not(.elsewhere):not(:has(.read)) .now small{display:none}
 .ask{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;margin:-2px 0 12px;padding-left:12px;border-left:2px solid var(--go);font-size:13.5px}

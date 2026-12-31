@@ -6,7 +6,7 @@
 
 ## To port from quest-companion
 The quest data, shared code and tests are copied (2026-12-31). Each item below is in the add-on; its `README.md` and `DECISIONS.md` say how it behaves. Not ported: what the add-on leaves out on purpose.
-- [ ] Data patches made in its `tools/build_data.py`: doors and Cavernous Maws, cliffs, barrier, shut gates and one-way spots, items to bring, optional steps after quests, items to keep, battles, game hours, gathering steps, hunt spots.
+- [x] Data patches (2026-12-31, now shared in `questcompass/patches.py`): doors and Cavernous Maws, cliffs, barrier, shut gates and one-way spots, items to bring, optional steps after quests, items to keep, battles, game hours, gathering steps (data only, the scan is below), hunt spots. Not tried in the game.
 - [ ] Items a step asks for, per bag; click one to go to its seller (`shops.json`).
 - [ ] Extra step icons (setting).
 - [ ] Records of Eminence and the list of quests under way.

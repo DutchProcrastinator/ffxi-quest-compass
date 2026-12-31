@@ -1,5 +1,7 @@
 # DECISIONS.md — Architecture Decision Log
 
+- [2026-12-31] What the quest files, `roads.json` and `travel.json` lack is in `questcompass/patches.py`, shared with `quest-companion`; `Guide` applies it, and the add-on's `tools/build_data.py` reads the result — written once, and the add-on's data stayed the same. Why each patch is as it is: that project's `DECISIONS.md`.
+- [2026-12-31] As in the add-on: optional steps are ticked by hand and hold the quest you were on; game hours are a wait told once; a battle in a zone of its own shows no way back. Unlike it, a hand-ticked finished quest stays in view anyway, as before.
 - [2026-12-29] The add-on is BSD 3-clause, the app stays GPL-3.0 — Windower accepts only BSD add-ons; the owner asked to prepare a submission.
 - [2026-12-29] The app leaves an add-on of the same version alone — Windower's launcher may install it with other line ends.
 - [2026-12-29] Ways to travel stay under the map at every width, never in a column beside it — chosen by the owner.
