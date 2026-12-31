@@ -22,7 +22,7 @@
      "head": "Enter Castle Zvahl Baileys [S]", "text": "Enter Castle Zvahl Baileys [S] for a cutscene. Any way into the zone triggers it."},
     {"title": "Have an Elixir", "note": "Auction House, or Curio Vendor Moogle for 15,000 gil",
      "done": [{"item": 4145}, {"event": "155:12"}, {"event": "155:13"}, {"event": "155:14"}],
-     "head": "Get an Elixir", "text": "You need one Elixir in your main inventory. Buy it on the Auction House under Medicines, or from a Curio Vendor Moogle for 15,000 gil if you have the Rhapsody in Azure key item (Port Bastok K-13, Port San d'Oria J-9, or Port Windurst M-4). It can also be crafted with Alchemy level 90. The Elixir is not consumed when you trade it."},
+     "head": "Get an Elixir", "text": "You need one Elixir in your main inventory. Buy it on the Auction House under Medicines, or from a Curio Vendor Moogle for 15,000 gil if you have the Rhapsody in Azure key item (Port Bastok K-13, Port San d'Oria J-9, or Port Windurst M-4). It can also be crafted with Alchemy level 90. An Elixir from an earlier reward works too: Burden of Suspicion, Perils of the Griffon, or the Elixir Tank from Honor Under Fire. The Elixir is not consumed when you trade it."},
     {"title": "Trade the Elixir to the honest imp", "note": "Castle Zvahl Keep [S], map 1: Rikke (G-7), Rakke (G-10), Rokke (H-10)",
      "done": [{"event": "155:12"}, {"event": "155:13"}, {"event": "155:14"}],
      "places": [[155, "rikke"], [155, "rakke"], [155, "rokke"]],

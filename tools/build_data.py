@@ -250,6 +250,36 @@ AFTER = {
     "searching-for-the-right-words": [after("Speak to Kurou-Morou once more", "Ilumida has extra dialogue too. Kurou-Morou has one more cutscene.")],
 }
 
+# Items a finished quest leaves you with that a later quest asks for again. They are not key items, so nothing stops
+# you from using or selling them. Which quest needs what comes from BG Wiki's "used in quests" tables.
+def keep(item, text):
+    return after(f"Keep the {item}", text)
+
+
+ELIXIR = "The Truth Lies Hid needs an Elixir, and Forging New Bonds can take one. Don't use it up. If you no longer have it, buy one."
+KEEP = {
+    "burden-of-suspicion": keep("Elixir", ELIXIR),
+    "perils-of-the-griffon": keep("Elixir", ELIXIR),
+    "prelude-to-a-storm": keep("Elixir", "If your reward was a plain Elixir: " + ELIXIR),
+    "honor-under-fire": keep("Elixir Tank", "It gives an Elixir for The Truth Lies Hid, if you have none left by then."),
+    "boy-and-the-beast": keep("fishing rod", "Songbirds in a Snowstorm needs a fishing rod. Any rod will do."),
+    "light-in-the-darkness": keep("Adaman Ingot", "The Gobbiebag Part VII needs one, for more inventory."),
+    "gifts-of-the-griffon": keep("Deathstone", "The Gobbiebag Part VII needs one, for more inventory."),
+    "the-price-of-valor": keep("Peiste Skin", "The Gobbiebag Part IX needs Peiste Leather, which is made from it."),
+    "proof-of-valor": keep("reward", "An Oxblood Orb is for The Gobbiebag Part IX; a Foulard or Angel Skin Orb for Part X."),
+    "beast-from-the-east": keep("gems", "Some gems are asked for later: by the Gobbiebag quests (Goshenite, Peridot, Turquoise, "
+        "Painite), A Jeweler's Lament (Jadeite, Sunstone) and Wrath of the Opo-opos (Garnet)."),
+    "children-of-the-rune": keep("Sowilo Claymore", "Forging New Bonds takes it. Without it you need an Elixir."),
+    "a-taste-of-honey": keep("Irmik Helvasi", "You can use one in The Rider Cometh and the quests after it."),
+    "arts-and-crafts": keep("Sutlac", "If you got one: you can use it in The Rider Cometh and the quests after it."),
+    "father-and-son": keep("Willow Fishing Rod", "Sharpening the Sword and Unbreak His Heart ask for one."),
+    "full-of-himself-alchemist": keep("Soothing Potion", "The Walking Wounded asks for Soothing Potions."),
+    "frozen-flame-redux": keep("Snoll Gelato", "Ducal Hospitality asks for one."),
+    "the-big-one": keep("Rusty Bucket", "If you got one: Buckets of Gold asks for them."),
+}
+for name, step in KEEP.items():
+    AFTER.setdefault(name, []).append(step)
+
 
 # Quests that gather with a tool that can break, so one is not enough: what their Bring line says besides.
 TOOLS = {605, 1020, 1021}        # Pickaxe, Sickle, Hatchet
