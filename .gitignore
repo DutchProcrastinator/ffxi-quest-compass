@@ -10,3 +10,4 @@ data/
 .idea/
 .claude/settings.local.json
 dist/
+*.local.md
