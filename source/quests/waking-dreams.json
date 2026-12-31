@@ -12,7 +12,7 @@
     "log": 160,
     "bit": 93
   },
-  "requires": [],
+  "requires": ["darkness-named"],
   "finished": "Quest complete.",
   "steps": [
     {

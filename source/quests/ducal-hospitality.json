@@ -12,7 +12,7 @@
     "log": 168,
     "bit": 68
   },
-  "requires": [],
+  "requires": ["a-vessel-without-a-captain"],
   "finished": "Quest complete.",
   "steps": [
     {

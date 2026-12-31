@@ -12,7 +12,7 @@
     "log": 160,
     "bit": 17
   },
-  "requires": [],
+  "requires": ["water-way-to-go"],
   "finished": "Quest complete.",
   "steps": [
     {

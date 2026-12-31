@@ -5,7 +5,8 @@ Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
 - Version 0.94 in the game: open a few of the newly written quests (A Candlelight Vigil, Shattering Stars, one in The Eldieme Necropolis): steps, squares and routes are right.
-- Read the checker's `LOOK` and `ERROR` lines for the 0.94 quests, and look into the spots no walking line reaches (`ISLANDS`), mostly The Eldieme Necropolis and Pso'Xja.
+- Version 0.96 in the game: the Crematory Hatch (Rubbish Day) and the Horlais Peak entrance in Yughott Grotto are marked on the right map.
+- Look into the spots no walking line reaches (`ISLANDS`), mostly The Eldieme Necropolis and Pso'Xja.
 - Version 0.93 in the game: Upgrades, both Don't sell lists and their two checkboxes: they match your bags, each item is in the right list, opens without a stutter, and Open quest works.
 - Version 0.90 in the game: finish Bonds That Never Die or another quest with a kept item (Boy and the Beast list in `KEEP`, `tools/build_data.py`): the add-on stays on it and shows the Keep line under Optional.
 - Version 0.86 in the game: check the three hides in Breaking the Ice, the switch to trade instructions after speaking to Leadavox, and a later step ticking when you get its item early. Check that a preview ends on reaching its step and that the main map opens whole after switching characters.

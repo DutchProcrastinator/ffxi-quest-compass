@@ -12,9 +12,7 @@
     "log": 168,
     "bit": 3
   },
-  "requires": [
-    "deal-with-tenshodo"
-  ],
+  "requires": ["deal-with-tenshodo", "a-clock-most-delicate"],
   "finished": "Quest complete.",
   "steps": [
     {

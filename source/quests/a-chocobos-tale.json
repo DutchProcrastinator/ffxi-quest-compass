@@ -6,7 +6,7 @@
   "checked": false,
   "current": {"log": 104, "bit": 72},
   "completed": {"log": 168, "bit": 72},
-  "requires": [],
+  "requires": ["a-vessel-without-a-captain"],
   "bring": [{"item": 1685, "name": "Warding Oil", "until": 4}],
   "finished": "Quest complete.",
   "steps": [

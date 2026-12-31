@@ -12,9 +12,7 @@
     "log": 168,
     "bit": 66
   },
-  "requires": [
-    "a-candlelight-vigil"
-  ],
+  "requires": ["a-candlelight-vigil", "rubbish-day", "never-to-return"],
   "finished": "Quest complete.",
   "steps": [
     {

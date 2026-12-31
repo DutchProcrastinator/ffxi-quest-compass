@@ -12,7 +12,7 @@
     "log": 152,
     "bit": 85
   },
-  "requires": [],
+  "requires": ["puppetmaster-blues"],
   "bring": [
     {
       "item": 2333,

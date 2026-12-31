@@ -12,7 +12,7 @@
     "log": 144,
     "bit": 110
   },
-  "requires": [],
+  "requires": ["ancient-vows"],
   "finished": "Quest complete.",
   "steps": [
     {

@@ -18,7 +18,7 @@
   "steps": [
     {
       "title": "Talk to Baudin",
-      "note": "Baudin, G-7. Accept the quest.",
+      "note": "Baudin, G-8. Accept the quest.",
       "done": [
         {
           "active": true
@@ -46,7 +46,7 @@
     },
     {
       "title": "Trade the Coeurl Meat to Baudin",
-      "note": "Baudin, G-7. You get the Crest of Davoi.",
+      "note": "Baudin, G-8. You get the Crest of Davoi.",
       "done": [
         {
           "completed": true

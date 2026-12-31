@@ -4,8 +4,9 @@
 0.94: every stub is written and imported (351 quests; 97 by `agy`, 254 by Claude). No stubs are left. Python and add-on tests pass; not tried in the game.
 
 ## Current State
+- 0.96: the checker's `ERROR` lines for the 0.94 quests were read: the 31 left are its limits (other scripts give the event or item, job-offset items, a `???` that moves). Fixed from its `LOOK` lines: missing `requires` on 8 quests, 3 spots' square or map. The event, no-test and no-script `LOOK` lines were not read one by one. A full server checkout (2026-12-26) is on the container in `/root/quest-compass-stubs/server`.
 - 0.95: impossibly fast cutscene times are no longer counted in your reading speed (the saved file gives 137 words a minute, so step 7 of Bonds That Never Die is about 4 min). Copied to Windower's folder, not tried in the game.
-- 0.94: the last 351 quests. Checker: 35 `ERROR` lines, the ones looked at are the checker's limits (events and items in shared or other quests' scripts, the server's enum spelling, a `???` that moves); not every one was read. Its `LOOK` lines were not reviewed. New spots no walking line reaches are in `ISLANDS` (`tests/test_guide.py`), why not looked into.
+- 0.94: the last 351 quests. New spots no walking line reaches are in `ISLANDS` (`tests/test_guide.py`), why not looked into.
 - 0.93: "In inventory" / "In storage" checkboxes on the Upgrades page filter both Don't sell lists. Copied to Windower's folder, not tried in the game.
 - 0.92: "Don't sell" is two sections, quests/missions and upgrades, split by the wiki table's type (`build_uses.py`). Copied to Windower's folder, not tried in the game.
 - 0.91: Upgrades page, "Don't sell" (`tools/build_uses.py` writes `questcompanion/bg-wiki/uses.lua` from the wiki dump; `build_data.py` keeps it). Not tried in the game.
@@ -13,7 +14,7 @@
 - Add-on and Python tests pass at 0.89; not tried in the game, not copied to Windower's folder. `merge.py` change not tried on a real import.
 
 **Goal (owner, 2026-12-30):** real steps for all stubs, in `quest-companion` only (`quest-compass` is outdated; never write there). All runs on the small-scripts container. Abyssea first, then the main missions from the start of the game, then other quests. Let `agy` run until the weekly Gemini limit is spent (resets 2027-01-06 19:04 UTC). Since 2026-12-31 (owner): both writers run unattended overnight; collect when the owner is up, no 15-minute checks.
-The writers are done. The container's `/root/quest-compass-agy` was deleted on 2026-12-31 (owner), with its server checkout: `check_quest.py` needs a new server checkout.
+The writers are done. The container's `/root/quest-compass-agy` was deleted on 2026-12-31 (owner), with its server checkout: point `check_quest.py` at the one named above (copy its `data` and `scripts`).
 
 - Other sessions may be editing this checkout (`git status` first); only the collecting session edits `source/quests` and `questcompanion/db`.
 - Still unchecked in the game: 0.50, 0.57 and newer (`TASKS.md`).

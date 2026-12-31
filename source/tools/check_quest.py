@@ -31,6 +31,8 @@ LEAVE = (10000, 32001)          # events that end an instance or a battlefield
 # Missions the server names unlike the wiki and the game.
 SERVER_NAMES = {"MELVIEN_DE_MALECROIX": "Melvien de Malecroix (Mission)", "PREDATOR_AND_PREY": "Predators and Prey",
                 "THE_LIGHT_OF_DAWN_COMES": "The Light of Dawn Comes from the East",
+                "CURSES_FOILED_AGAIN_1": "Curses, Foiled Again!", "CURSES_FOILED_AGAIN_2": "Curses, Foiled...Again!?",
+                "SYNERGUSTIC_PURSUITS": "Synergistic Pursuits",
                 "DAZBOGS_101": "101 Dazbogs", "GEOLOGICAL_SURVEY": "A Geological Survey", "OSHASHAS_VIOLATION": "Oshasha Violation"}
 STEP_KEYS = {"title", "note", "done", "zone", "spot", "places", "from", "head", "text", "after", "wait", "any_order", "cutscene"}
 SERIES = ("WOTG", "TOAU", "ROV", "SOA", "ZILART", "COP", "ACP", "AMK", "ASA",
@@ -116,12 +118,12 @@ def events(text, zones):
     parts = re.split(r"\[xi\.zone\.(\w+)\]\s*=", text)
     known, matter = {}, {}
     # Functions before the first zone are shared by the zones the script names.
-    pattern = r"(?:[eE]vent|[cC]utscene)\w*\(\s*(\d+)|\breturn\s+(\d+)\s*$|^\s*\[(\d+)\]\s*="
+    pattern = r"(?:[eE]vent|[cC]utscene)\w*\(\s*(\d+)|\breturn\s+(\d+)\s*$|^\s*\[\s*(\d+)\]\s*="
     shared = {int(n) for found in re.findall(pattern, parts[0], re.M) for n in found if n}
     if shared:
         known = {numbers.get(name): set(shared) for name in re.findall(r"xi\.zone\.(\w+)", text)}
     for name, part in zip(parts[1::2], parts[2::2]):
-        ends = set(map(int, re.findall(r"^\s*\[(\d+)\]\s*=", part, re.M)))
+        ends = set(map(int, re.findall(r"^\s*\[\s*(\d+)\]\s*=", part, re.M)))
         starts = set(map(int, re.findall(r"(?:[eE]vent|[cC]utscene)\w*\(\s*(\d+)", part) + re.findall(r"\breturn\s+(\d+)\s*$", part, re.M)))
         known.setdefault(numbers.get(name), set()).update(ends | starts)
         matter.setdefault(numbers.get(name), set()).update(ends)

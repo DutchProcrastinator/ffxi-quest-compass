@@ -322,7 +322,7 @@
       "areebah": {"world": [-39.4, 138.0, -1.2], "label": "Areebah, H-6"},
       "monberaux": {"world": [-42.4, -1.9, -0.5], "label": "Monberaux, G-10"},
       "marble-bridge": {"world": [-97.8, 90.8, -1.7], "label": "Door:\"Marble Bridge\", F-7"},
-      "baudin": {"world": [-76.4, 80.0, -1.2], "label": "Baudin, G-7"},
+      "baudin": {"world": [-76.4, 80.0, -1.2], "label": "Baudin, G-8"},
       "collet": {"world": [-43.7, 107.0, 0.0], "label": "Collet, G-7"},
       "brutus": {"world": [-57.0, 97.5, 8.2], "label": "Brutus, G-7"},
       "ilumida": {"world": [-75.0, 57.3, -1.2], "label": "Ilumida, G-8"},
@@ -1768,7 +1768,7 @@
       "bomb-coal-qm-g6": {"world": [-137.0, 347.5, 0.0], "label": "???, G-6", "map": 1},
       "mashira": {"world": [143.0, 139.1, -6.0], "label": "Mashira, I-7", "map": 2},
       "oaken-box": {"world": [-161.9, 224.5, -1.0], "label": "Oaken Box, G-8", "map": 1},
-      "crematory-hatch": {"world": [140.0, 128.4, -8.1], "label": "Crematory Hatch, I-7"}}},
+      "crematory-hatch": {"world": [140.0, 128.4, -8.1], "label": "Crematory Hatch, I-7", "map": 2}}},
     "111": {"spots": {
       "lonely-evergreen": {"world": [-161.8, 177.9, -80.1], "label": "Lonely Evergreen, G-7"},
       "goblin-grenadier": {"world": [-26.3, -76.6, -59.5], "label": "Goblin Grenadier, H-8"},
@@ -2326,7 +2326,7 @@
     "142": {"spots": {
       "scrape-mark": {"world": [-7.8, -62.2, 0.1], "label": "Scrape Mark, G-9"},
       "horlais-peak": {"world": [440.9, 69.9, 0.0], "label": "To Horlais Peak, J-9", "map": 1},
-      "to-horlais-peak": {"world": [443.2, 169.7, -43.0], "label": "To Horlais Peak, K-6"},
+      "to-horlais-peak": {"world": [443.2, 169.7, -43.0], "label": "To Horlais Peak, J-6", "map": 1},
       "horlais-peak-2": {"world": [440.9, 69.9, -43.1], "label": "To Horlais Peak, J-9", "map": 1}}},
     "192": {"spots": {
       "gate-of-darkness": {"world": [-228.0, 95.5, -1.9], "label": "Gate of Darkness, I-7", "map": 3},
