@@ -21,6 +21,11 @@
 - Long walk estimates that may be gaps in the walking lines, not real detours: in Reisenjima, Castle Oztroja [S], Castle Zvahl Keep [S], Woh Gates, Rala Waterways. (Abyssea has no walking lines at all: the map shows a straight line there.)
 - Bug hunt: every Lua file of the add-on and `tools/*.py` read once (2026-12-31).
 
+## Far Future
+Ideas asked for by the owner, not planned and not to be built until asked. They don't hold back other tasks.
+- A phone app that connects with Quest Companion.
+- Grow from a quest companion into a general companion that can do it all.
+
 ## From Quest Compass (relevant here, not yet done)
 
 ## Active Bugs / Blockers
