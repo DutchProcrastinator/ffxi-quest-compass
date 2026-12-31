@@ -22,7 +22,8 @@ what the game client already knows, including some incoming and outgoing packets
 Everything is written to the add-on's `data` folder.
 
 - `position.json`: zone, position, facing and game time, up to 5 times a second while it changes.
-- `progress.json`: key items, inventory, quest and mission logs, finished cutscenes, teleporters, currencies.
+- `progress.json`: key items, inventory, quest and mission logs, finished cutscenes, teleporters, currencies,
+  Records of Eminence.
 - `profile.json` and `items.json`: your character's name, jobs, skills and what is in your bags.
 - `menus-*.txt`, `teleports-*.txt`, `logs-*.txt`, `currencies-*.txt`: per character, what the game only sends now and
   then, so that reloading the add-on does not lose it.

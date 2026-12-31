@@ -30,7 +30,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 -- Read-only: it sends nothing to the game or the server, only writes files in its data folder.
 _addon.name = 'QuestCompass'
 _addon.author = 'quest-compass'
-_addon.version = '0.13'
+_addon.version = '0.14'
 _addon.commands = {'questcompass', 'qc'}
 
 local POSITION_DELAY, HEARTBEAT, PROGRESS_DELAY = 0.2, 2, 1
@@ -39,6 +39,7 @@ local MENU, MENU_UPDATE, CHARACTER = 0x034, 0x05C, 0x061
 local BELONGINGS_DELAY = 10
 local CURRENCIES = {[0x113] = 1, [0x118] = 2}                                          -- the game's two Currencies menus
 local ZONE_IN, JOB_INFO, EMINENCE_LOG, MERITS = 0x00A, 0x01B, 0x112, 2
+local RECORDS_SET, RECORD_BYTES = 0x111, 0x110       -- the Records of Eminence you have set, and what some of them wait for
 local ZONE_OUT, BAGS_DONE = 0x00B, 0x01D
 local LOADING_LIMIT = 60                                                                -- seconds, in case the game never says the bags are in
 local BAGS = {'inventory', 'safe', 'safe2', 'storage', 'locker', 'satchel', 'sack', 'case', 'wardrobe', 'wardrobe2',
@@ -80,6 +81,7 @@ local loading                       -- while zoning: until when progress and bag
 local zoned                         -- a zone change since the add-on was loaded or you logged out: the game then sent everything
 local kept_of, kept_text, restored  -- whose quest logs are in the file, what it holds, and whether some still come from it
 local status, masters, merits, eminence, played = {}, nil, nil, nil, nil   -- what only packets tell, for the profile
+local records = {done = {}}         -- Records of Eminence: active and bytes as hex, of_unity, and which are done per 1024
 local last_profile, last_items
 local next_position, next_beat, next_progress, next_belongings = 0, 0, 0, 0
 
@@ -177,6 +179,12 @@ local function keep_logs(id)
                 if kind and not quests[kind] then quests[kind], restored = flags, not zoned end
                 if done then eminence = eminence or done end
                 if limit then merits = merits or {limit = tonumber(limit), points = tonumber(points), max = tonumber(max)} end
+                local set, bytes, unity_of = line:match('^a (%x+)'), line:match('^b (%x+)'), line:match('^u (%d+)')
+                local quarter, done_flags = line:match('^d (%d) (%x+)')
+                if set then records.active = records.active or set end
+                if bytes then records.bytes = records.bytes or bytes end
+                if unity_of then records.of_unity = records.of_unity or tonumber(unity_of) end
+                if quarter then records.done[quarter] = records.done[quarter] or done_flags end
             end
             file:close()
         end
@@ -185,6 +193,10 @@ local function keep_logs(id)
     for kind, flags in pairs(quests) do lines[#lines + 1] = ('q %d %s\n'):format(kind, flags) end
     if eminence then lines[#lines + 1] = 'e ' .. eminence .. '\n' end
     if merits then lines[#lines + 1] = ('m %d %d %d\n'):format(merits.limit, merits.points, merits.max) end
+    if records.active then lines[#lines + 1] = 'a ' .. records.active .. '\n' end
+    if records.bytes then lines[#lines + 1] = 'b ' .. records.bytes .. '\n' end
+    if records.of_unity then lines[#lines + 1] = ('u %d\n'):format(records.of_unity) end
+    for quarter, flags in pairs(records.done) do lines[#lines + 1] = ('d %s %s\n'):format(quarter, flags) end
     table.sort(lines)
     local text = table.concat(lines)
     if text ~= '' and text ~= kept_text and write(name, text) then kept_text = text end
@@ -323,6 +335,7 @@ local function progress()
     if #held > 0 then more = more .. (',"currencies":{%s}'):format(table.concat(held, ',')) end
     if restored and not zoned then more = more .. ',"kept":true' end
     if unity ~= nil then more = more .. ',"unity":' .. tostring(unity) end
+    if records.active or next(records.done) then more = more .. ',"records":' .. json(records) end
 
     return ('{"character":%d,"key_items":[%s],"items":{%s},"quests":{%s},"events":[%s],"teleports":"%s","menus":{%s},"jobs":{%s},"gear":[%s]%s}'):format(
         player.id, table.concat(key_items, ','), table.concat(items, ','),
@@ -409,7 +422,10 @@ end
 
 local function read_character(data)
     if #data >= 20 then experience = {data:byte(13), u16(data, 17), u16(data, 19)} end
-    if #data >= 92 then unity = data:byte(89) % 32 > 0 end
+    if #data >= 92 then
+        records.of_unity = data:byte(89) % 32
+        unity = records.of_unity > 0
+    end
     if #data >= 112 then
         local points = u32(data, 89)                                                    -- Unity: 5 bits which, 5 bits rank, 17 bits points
         status = {title = u16(data, 69), rank = u16(data, 71), rank_points = u16(data, 73), home = u16(data, 75),
@@ -431,7 +447,18 @@ end
 
 -- Which Records of Eminence are done: 1024 per packet. Only the part with Trust Ascension (1024 to 2047) is kept.
 local function read_eminence(data)
-    if #data >= 136 and u32(data, 133) == 1 then eminence = hex(data:sub(5, 132)) end
+    if #data < 136 then return end
+    local quarter = u32(data, 133)
+    if quarter == 1 then eminence = hex(data:sub(5, 132)) end
+    if quarter < 4 then records.done[tostring(quarter)] = hex(data:sub(5, 132)) end
+end
+
+local function read_records(data)
+    if #data >= 260 then records.active = hex(data:sub(5, 260)) end
+end
+
+local function read_record_bytes(data)
+    if #data >= 20 then records.bytes = hex(data:sub(13, 20)) end
 end
 
 -- The zone-in packet holds the play time in seconds.
@@ -453,6 +480,10 @@ windower.register_event('load', function()
     if data then read_eminence(data) end
     data = windower.packets.last_incoming(ZONE_IN)
     if data then read_zone_in(data) end
+    data = windower.packets.last_incoming(RECORDS_SET)
+    if data then read_records(data) end
+    data = windower.packets.last_incoming(RECORD_BYTES)
+    if data then read_record_bytes(data) end
 end)
 
 windower.register_event('incoming chunk', function(id, data)
@@ -463,6 +494,8 @@ windower.register_event('incoming chunk', function(id, data)
     elseif id == CHARACTER then read_character(data)
     elseif id == JOB_INFO then read_job_info(data)
     elseif id == EMINENCE_LOG then read_eminence(data)
+    elseif id == RECORDS_SET then read_records(data)
+    elseif id == RECORD_BYTES then read_record_bytes(data)
     elseif id == ZONE_IN then read_zone_in(data); zoned = true
     elseif id == ZONE_OUT then loading = os.clock() + LOADING_LIMIT
     elseif id == BAGS_DONE and #data >= 5 and data:byte(5) == 1 then loading, next_belongings = nil, 0
@@ -486,6 +519,7 @@ windower.register_event('logout', function()
     money, money_of = {}, nil
     status, masters, merits, eminence, played, last_profile, last_items = {}, nil, nil, nil, nil, nil, nil
     loading, zoned, kept_of, kept_text, restored = nil, nil, nil, nil, nil
+    records = {done = {}}
 end)
 
 windower.register_event('prerender', function()

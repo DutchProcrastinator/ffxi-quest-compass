@@ -136,6 +136,17 @@ input:focus-visible,summary:focus-visible{outline:2px solid var(--me);outline-of
 #folder{display:block;margin-top:12px}
 #guides h2{font-size:15px;margin-block:16px 4px}#guides ul{list-style:none;padding:0}#guides li{padding:6px 0;border-top:1px solid var(--line)}#guides li span{display:block;color:var(--mute)}
 #portstour{display:block;margin-bottom:12px}
+#goback{margin-bottom:10px;padding:3px 9px;font-size:13px}
+#keeping{margin-block:8px;padding:4px 12px;border:1px solid var(--line);border-radius:6px;display:flex;flex-wrap:wrap;gap:0 18px}#keeping legend{padding:0 6px;color:var(--mute)}
+#logtabs{margin-block:12px}#logtabs [aria-pressed=true]{border-color:var(--go);box-shadow:inset 0 -3px var(--go)}
+#log h2{font-size:15px;margin-block:16px 4px}#log ul{list-style:none;margin:0;padding:0}
+#log li{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line)}
+#log li button{flex:1;min-width:0;padding:7px 2px;text-align:left;border-color:transparent;background:none}#log li button:hover{background:var(--raise)}#log li small{color:var(--mute)}
+#records details{border-top:1px solid var(--line)}
+#records summary{display:flex;justify-content:space-between;gap:10px;padding:8px 2px;cursor:default}
+#records summary::before{content:"›";color:var(--mute);flex:none;width:10px;transition:transform .15s}#records details[open] summary::before{transform:rotate(90deg)}
+#records summary b{flex:1;font-weight:600}#records summary span{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+#records details p{margin:0 0 6px 20px}
 #upgrades details{border-top:1px solid var(--line)}
 #upgrades summary{display:flex;justify-content:space-between;gap:10px;padding:11px 2px;cursor:default}
 #upgrades summary::before{content:"›";color:var(--mute);flex:none;width:10px;transition:transform .15s}#upgrades details[open] summary::before{transform:rotate(90deg)}

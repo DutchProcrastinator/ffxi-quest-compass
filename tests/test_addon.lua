@@ -124,4 +124,19 @@ now = 200; handlers.prerender()
 assert(read('progress.json'):find('"136":"0020', 1, true))
 assert(not read('progress.json'):find('kept', 1, true))
 assert(read('logs-7.txt'):find('q 136 0020', 1, true))
+-- Records of Eminence: the set ones, which are done and what some wait for, kept over a reload.
+handlers['incoming chunk'](0x111, packet(260, {[0x04] = {0xF00C, 2}}))
+handlers['incoming chunk'](0x112, packet(136, {[0x04] = {0x0102, 2}, [0x84] = {0, 4}}))
+handlers['incoming chunk'](0x110, packet(24, {[0x0C] = {5, 1}}))
+handlers['incoming chunk'](0x061, packet(96, {[0x58] = {6, 1}}))
+now = 210; handlers.prerender()
+for _, want in ipairs({'"active":"0cf00000', '"0":"0201', '"bytes":"0500000000000000"', '"of_unity":6'}) do
+    assert(read('progress.json'):find(want, 1, true), want)
+end
+handlers = {}
+dofile('addon/questcompass/questcompass.lua')
+handlers.load(); now = 220; handlers.prerender()
+for _, want in ipairs({'"active":"0cf00000', '"0":"0201', '"bytes":"0500000000000000"', '"of_unity":6'}) do
+    assert(read('progress.json'):find(want, 1, true), 'after a reload: ' .. want)
+end
 print('add-on ok')

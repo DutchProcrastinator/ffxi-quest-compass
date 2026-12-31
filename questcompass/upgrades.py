@@ -6,11 +6,13 @@ import json
 from pathlib import Path
 from urllib.parse import quote
 
-from .guide import has_bit
+from .guide import BAGS, has_bit
 from .profile import plain
 from .wiki import BASE, url
 
 SKILL_TABLE = Path(__file__).resolve().parent / "skills.json"
+# What quests and upgrades ask for each item, from BG Wiki (its licence, not GPL); quest-companion's tools/build_uses.py.
+USES = Path(__file__).resolve().parent.parent / "bg-wiki" / "items" / "uses.json"
 
 # Storage (BG Wiki, Inventory 101 and Mog Locker).
 GOBBIEBAG = [("i", ["Dhalmel Leather", "Steel Ingot", "Linen Cloth", "Peridot"]),
@@ -327,9 +329,15 @@ def mounts(who):
 
 
 def maps(who):
-    rows = [row(name[0].upper() + name[1:], done, wiki=url(name[0].upper() + name[1:]))
-            for done, name in key_item_rows(who, "Magical Maps") if name.lower() not in TEMPORARY_MAPS]
-    return section("maps", "Maps", rows)
+    rows = []
+    for done, name in key_item_rows(who, "Magical Maps"):
+        if name.lower() in TEMPORARY_MAPS:
+            continue
+        name = name[0].upper() + name[1:]
+        rows.append(row(name, done, wiki=url(name)))
+        if not done and who.guide.sold(name):
+            rows[-1]["route"] = True        # its name leads to where it is got
+    return section("maps", "Maps", rows, "Click a map for the way to the quickest one to get it from.")
 
 
 def crafts(who):
@@ -341,14 +349,73 @@ def crafts(who):
     return section("crafts", "Craft levels", rows, counted=False)
 
 
-def upgrades(guide, res, progress, about, held):
-    """What the page shows. about: the add-on's profile.json, held: its items.json."""
+def stored(progress, held):
+    """{item id: [(bag, how many)]} over all bags, the inventory first."""
+    out = {}
+    for number, count in (progress.get("items") or {}).items():
+        out[int(number)] = [("inventory", count)]
+    for key, name in BAGS:
+        counts = {}
+        for number, count in (held.get("bags") or {}).get(key, {}).get("items", ()):
+            counts[number] = counts.get(number, 0) + count
+        for number, count in counts.items():
+            out.setdefault(number, []).append((name, count))
+    return out
+
+
+def uses(path=USES):
+    """{item name, plain: [[what asks for it, its quest id or True for an upgrade]]}."""
+    try:
+        return json.loads(path.read_text(encoding="utf8"))["items"]
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+def keeping(who, places, asked_for=None):
+    """What you have that an unfinished quest or mission, or an upgrade, asks for, so you don't sell it or throw it
+    away. Two sections; an item both ask for is in both. places leaves out the inventory or the storage (every other
+    bag) when False."""
+    asked_for = uses() if asked_for is None else asked_for
+    quests, others = [], []
+    for number, held in sorted(stored(who.progress, who.held).items()):
+        held = [(bag, count) for bag, count in held if places.get("inventory" if bag == "inventory" else "storage", True)]
+        entry = who.res("items").get(number) if held else None
+        if not entry:
+            continue
+        found = asked_for.get(plain(entry.get("en", ""))) or asked_for.get(plain(entry.get("enl", ""))) or []
+        asked, upgraded, quest = [], [], None
+        for use in found:
+            name, what = use[0], use[1] if len(use) > 1 else None
+            known = who.guide.by_id.get(what) if isinstance(what, str) else None
+            if what is True:
+                upgraded.append(name)
+            elif not (known and who.guide.completed(known, who.progress)):
+                asked.append(name)
+                quest = quest or (what if known else None)
+        for rows, wanted, opened in ((quests, asked, quest), (others, upgraded, None)):
+            if not wanted:
+                continue
+            wanted = sorted(wanted)
+            more = f" and {len(wanted) - 4} more" if len(wanted) > 4 else ""
+            need = f"For {', '.join(wanted[:4])}{more}. In {', '.join(bag for bag, _ in held)}."
+            rows.append(row(entry["en"], False, f"x{sum(count for _, count in held)}", need, quest=opened,
+                            wiki=url(entry.get("enl") or entry["en"])))
+    return [section("keep", "Don't sell: quests and missions", sorted(quests, key=lambda r: r["name"]),
+                    "What you have that an unfinished quest or mission asks for. A finished one no longer counts, also one you can repeat.", False),
+            section("keep-upgrades", "Don't sell: upgrades", sorted(others, key=lambda r: r["name"]),
+                    "What you have that an upgrade asks for, whether you still want that upgrade or not. Crafting is not looked at.", False)]
+
+
+def upgrades(guide, res, progress, about, held, places=None):
+    """What the page shows. about: the add-on's profile.json, held: its items.json. places: {"inventory", "storage"},
+    False to leave one out of the "Don't sell" lists."""
+    places = {"inventory": True, "storage": True} | (places or {})
     if not progress and not about:
-        return {"known": False, "sections": [], "missing": []}
+        return {"known": False, "sections": [], "missing": [], "places": places}
     who = Character(guide, res, progress, about, held)
     skills, magic = skill_caps(who), spells(who)
-    sections = [storage(who), jobs(who), weapon_skills(who), skills, *(magic or []), trusts(who), mounts(who), maps(who), crafts(who)]
+    sections = [*keeping(who, places), storage(who), jobs(who), weapon_skills(who), skills, *(magic or []), trusts(who), mounts(who), maps(who), crafts(who)]
     missing = [] if about else ["your character's details"]
     if about and magic is None:
         missing.append("your spells (add-on 0.13)")
-    return {"known": True, "sections": [s for s in sections if s and s["rows"]], "missing": missing}
+    return {"known": True, "sections": [s for s in sections if s and s["rows"]], "missing": missing, "places": places}

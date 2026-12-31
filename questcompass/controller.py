@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 from typing import NamedTuple
 
-from . import banners, currencies, demo, items, profile, setup, upgrades
+from . import banners, currencies, demo, items, profile, records, setup, upgrades
 from .gamemaps import ADDON_DATA, SUPERWARP, GameMaps, OfflineMaps, SavedMaps
 from .collect import DEFAULT
 from .guide import CAMPAIGNS, EXPANSIONS, Guide, last_seen, series_of, set_game_clock
@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TICK_MS, SILENT_AFTER, LOOK_AGAIN = 200, 8, 5      # seconds, the last two
 BONUSES = {249: "experience point", 579: "capacity point"}     # the game's status effects for them: Dedication, Commitment
 GONE_AFTER = 10                                                 # seconds: after a zone change the game may send the effects late
-PAGES = ("ports", "tour", "currencies", "guides", "settings", "profile", "inventory", "equipment", "upgrades")
+PAGES = ("log", "ports", "tour", "currencies", "guides", "settings", "profile", "inventory", "equipment", "upgrades")
 TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".webp": "image/webp"}
 
 
@@ -83,8 +83,10 @@ class Controller:
         self.page, self.page_shown = "", None       # "ports", "tour", "currencies", "guides", "settings" or "" for the main page, and what it showed last
         self.res, self.icons, self.banners = None, {}, {}    # Windower's lists, and the pictures read so far
         self.tour_key, self.tour_plan, self.tour_to = None, None, None      # what the plan was made for; (rows, lost); its next stop
+        self.seen = None            # (progress, events) the page was last filled with
         self.destination = None     # (zone, spot or teleporter) of a route the player asked for, or the name of an item to buy
-        self.back = []              # where the player was before each click on an item's name, for "Go back"
+        self.back = []              # where the player was before each click on a link, for "Go back"
+        self.words = ""             # what is typed in the search field of the records
         self.peek = None            # index of a step the player is reading, not the current one
         self.left = None            # which progress file was there at the title screen: the character before
         self.ready = False
@@ -235,7 +237,11 @@ class Controller:
             if found:
                 self.call("showMaps", name, found)
             return
-        if any(k in message for k in ("quest", "expansion", "destination", "go", "claim", "tour", "rewind", "peek", "nation")):
+        moved = any(k in message for k in ("quest", "expansion", "destination", "go", "claim", "tour", "rewind", "peek", "nation"))
+        sought = "seller" in message and self.maps and bool(self.guide.sold(str(message["seller"])))
+        if sought or moved and message.get("link") and message.get("destination", True) is not None:
+            self.remember()
+        elif moved:
             self.back = []      # gone elsewhere: nothing to go back to
         if any(k in message for k in ("quest", "expansion", "destination", "go", "claim", "tour", "rewind")):
             self.peek = None
@@ -249,12 +255,17 @@ class Controller:
             memory["manual"][quest], memory["undone"][quest] = self.guide.rewind(
                 self.guide.by_id[quest], *self.seen, int(message["rewind"]), memory["manual"].get(quest, 0), memory["undone"].get(quest, ()))
             self.keep()
-        if "seller" in message and self.maps and message["seller"] in self.guide.sellers:
-            self.back.append((self.destination, self.peek, self.option, self.number, self.page))
-            self.destination, self.peek, self.option, self.number = message["seller"], None, None, None
-        if message.get("back") and self.back:
-            self.destination, self.peek, self.option, self.number, page = self.back.pop()
-            self.show_page(page)
+        if sought:
+            self.destination, self.peek, self.option, self.number = str(message["seller"]), None, None, None
+        if message.get("back") and self.back and self.maps:
+            self.go_back()
+        if "records" in message:
+            self.words, self.page_shown = str(message["records"]), None
+        if "keep" in message and self.maps:
+            for place, on in message["keep"].items():
+                if place in ("inventory", "storage"):
+                    self.memory()[f"keep_{place}"] = bool(on)
+            self.keep()
         if "option" in message:
             self.option = str(message["option"])
         if "destination" in message and self.maps:
@@ -313,6 +324,23 @@ class Controller:
             if not self.is_demo:
                 save(self.dirs.state, self.state)
         self.tick()
+
+    def remember(self):
+        """Keeps where the player is, for "Go back" after a click on a link."""
+        if not self.maps:
+            return
+        memory = self.memory()
+        self.back.append({"destination": self.destination, "peek": self.peek, "option": self.option, "number": self.number,
+                          "page": self.page, "place": self.place, "quest": memory.get("quest"), "running": memory.get("running"),
+                          "tour": self.tour()["on"]})
+
+    def go_back(self):
+        was, memory = self.back.pop(), self.memory()
+        memory["quest"], memory["running"], self.tour()["on"] = was["quest"], was["running"], was["tour"]
+        self.running, self.finished, self.place = was["running"], None, was["place"]
+        self.destination, self.peek, self.option, self.number = was["destination"], was["peek"], was["option"], was["number"]
+        self.keep()
+        self.show_page(was["page"])
 
     def change_nation(self, name):
         """The dropdown under the steps: whose quests in Wings of the Goddess, or whose missions in the original story."""
@@ -579,7 +607,11 @@ class Controller:
             elif self.page in ("profile", "inventory", "equipment"):
                 listing = self.character_page()
             elif self.page == "upgrades":
-                listing = upgrades.upgrades(self.guide, self.res, progress, self.about("profile"), self.about("items"))
+                places = {place: memory.get(f"keep_{place}", True) for place in ("inventory", "storage")}
+                listing = upgrades.upgrades(self.guide, self.res, progress, self.about("profile"), self.about("items"), places)
+            elif self.page == "log":
+                listing = {"quests": records.quests_page(self.guide, EXPANSIONS, progress),
+                           "records": records.records_page(self.res, progress, self.words)}
             elif self.page == "guides":
                 listing = None      # the page is all in index.html
             else:

@@ -2,6 +2,7 @@
 Written 2026-12-31. How things work and what was found out: `docs/notes.md` (look up the part you need).
 
 ## Completed
+- The Log page (quests under way, Records of Eminence; add-on 0.14), Go back after any link, and the Upgrades page's "Don't sell" lists and map sellers, ported from `../quest-companion` (step 3 of 5). Not tried in the game or in the app's window; the demo was clicked through in a browser at 800 and 1280 pixels.
 - Item lines per bag, the way to an item's seller with Go back, and Extra step icons, ported from `../quest-companion` (step 2 of 5). 284 tests pass. Not tried in the game or in the app's window; the demo's page seen in headless Firefox at 420 and 1280 pixels. `tools/build_shops.py` (moved to the shared tools) was not run again: no server checkout here; `shops.json` is unchanged.
 - Data patches ported from `../quest-companion` (step 1 of 5): `questcompass/patches.py`, optional steps, game hours, Bring lines. 191 tests pass. Not tried in the game or in the app's window; page seen in headless Firefox at 420 and 1280 pixels. Open: with the traced cliff the Stone Monument and the exit at (-104, -428) in Sauromugue Champaign [S] have no walking way, in the add-on too (`ISLANDS`).
 - 32 Abyssea side quests got real steps (`agy`): `quests/`, `quests/places.json`, `bg-wiki/`, `questcompass/wiki.py`, `tools/build_wiki.py`, and walking lines for zone 119 (`tools/build_roads.py`, `quests/roads.json`, `walks.json`). `tools/build_cutscenes.py` found no new numbers in them.

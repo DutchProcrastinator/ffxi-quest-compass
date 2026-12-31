@@ -43,7 +43,7 @@ function anchor(text, address, name = text, asQuest = Object.hasOwn(quests, name
   }
   if (sellers.has(name)) {       // an item a shop sells: straight to the one that is quickest to reach
     a.title = "Route to the nearest seller";
-    a.onclick = event => { event.preventDefault(); send({seller: name, ...page && {page: ""}}); document.querySelector("main").scrollTop = 0; };
+    a.onclick = event => { event.preventDefault(); follow({seller: name}); };
     return a;
   }
   if (Object.hasOwn(spawns, name)) {
@@ -61,6 +61,15 @@ function anchor(text, address, name = text, asQuest = Object.hasOwn(quests, name
   a.onclick = event => { event.preventDefault(); openMenu(a, name, address); };
   return a;
 }
+// A click on a link: the app keeps where you were, for "Go back", and the page how far you had scrolled.
+const scrolls = () => [document.querySelector("main"), $("quest")];
+let scrolled = [], restore = null;
+function follow(message) {
+  scrolled.push(scrolls().map(box => box.scrollTop));
+  send({...message, link: true, ...page && {page: ""}});
+  document.querySelector("main").scrollTop = 0;
+}
+$("goback").onclick = () => { restore = scrolled.pop() ?? null; send({back: true}); };
 // The window with a map: every place where a monster appears, or what the player searched for.
 let hunt = null;
 function openSpawns(name, address) {
@@ -82,7 +91,7 @@ let wanted = null;
 window.showMaps = (name, maps) => {
   const draw = number => {
     const m = maps[number];
-    drawSpawns({...m, send: {destination: [name, m.number], ...page && {page: ""}}});
+    drawSpawns({...m, send: {destination: [name, m.number]}});
   };
   options("spawnzone", [], 0);
   options("spawnfloor", maps.map((m, i) => [m.title, i]), 0, draw);
@@ -94,7 +103,7 @@ window.showPlace = found => {
   const draw = number => {
     const m = found.maps[number];
     drawSpawns({...m, zone: found.zone, zoneName: found.zones.find(([id]) => id === found.zone)[1], to: m.route?.label,
-      send: m.route && {go: m.route.to, ...page && {page: ""}}});
+      send: m.route && {go: m.route.to}});
   };
   options("spawnzone", found.zones.map(([id, name]) => [name, id]), found.zone, zone => send({look: [found.kind, found.name, zone]}));
   // Start with the map you are on.
@@ -136,7 +145,7 @@ function drawSpawns(place) {
   }));
   $("spawnroute").hidden = !place.send;
   $("spawnroute").textContent = `Route to ${place.to}`;
-  $("spawnroute").onclick = () => { $("spawns").close(); send(place.send); document.querySelector("main").scrollTop = 0; };
+  $("spawnroute").onclick = () => { $("spawns").close(); follow(place.send); };
   markSpawns();
 }
 // Dots and your arrow keep their size on screen. The arrow follows you while the map is open.
@@ -200,11 +209,11 @@ function openMenu(link, name, address, open = []) {
   wiki.onclick = () => menu.hidePopover();
   menu.replaceChildren(...open.map(([id, label]) => {
     const state = view.progressed?.[id], button = make("button", `Open ${label}${state === "done" ? " (completed)" : state === "now" ? " (you are on it)" : ""}`);
-    button.onclick = () => { menu.hidePopover(); send({quest: id, ...page && {page: ""}}); document.querySelector("main").scrollTop = 0; };
+    button.onclick = () => { menu.hidePopover(); follow({quest: id}); };
     return button;
   }), ...(routes[name] || []).map((label, i) => {
     const button = make("button", `Route to ${label}`);
-    button.onclick = () => { menu.hidePopover(); send({destination: [name, i]}); document.querySelector("main").scrollTop = 0; };
+    button.onclick = () => { menu.hidePopover(); follow({destination: [name, i]}); };
     return button;
   }), ...(routes[name] ? [mapButton(link, name, address)] : []), wiki);
   menu.showPopover();
@@ -414,7 +423,6 @@ function drawText(v) {
   $("undo").hidden = !v.undo || reading;
   $("tick").hidden = reading;
   $("tick").disabled = v.current >= v.steps.length;
-  markQuests(v.progressed);
 }
 
 // The bar at the bottom: what matters while you play. What isn't known yet takes no room. The rest is on the Character page.
@@ -466,7 +474,7 @@ function drawTimes(t) {
 
 // The sidebar: which expansion or which of the tools is open. The expansions are a list beside their button.
 let page = "";
-const PAGES = ["ports", "tour", "currencies", "guides", "settings", "profile", "inventory", "equipment", "upgrades"];
+const PAGES = ["log", "ports", "tour", "currencies", "guides", "settings", "profile", "inventory", "equipment", "upgrades"];
 // One icon in the sidebar, with tabs between them.
 const CHARACTER = ["profile", "inventory", "equipment", "currencies"];
 function drawSide() {
@@ -501,7 +509,7 @@ function drawSide() {
     }));
     if (focused) $("games").querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus();
   });
-  for (const [id, pages] of [["goports", ["ports"]], ["gotour", ["tour"]], ["goupgrades", ["upgrades"]], ["goguides", ["guides"]], ["gosettings", ["settings"]], ["goprofile", CHARACTER]]) {
+  for (const [id, pages] of [["golog", ["log"]], ["goports", ["ports"]], ["gotour", ["tour"]], ["goupgrades", ["upgrades"]], ["goguides", ["guides"]], ["gosettings", ["settings"]], ["goprofile", CHARACTER]]) {
     if (pages.includes(page)) $(id).setAttribute("aria-current", "page");
     else $(id).removeAttribute("aria-current");
   }
@@ -511,12 +519,12 @@ function drawSide() {
 function drawTrip(v) {
   const t = v.tour && !v.tour.aside ? v.tour : null;
   $("trip").hidden = !v.destination && !t;
-  part("trip", [t, Boolean(v.tour), v.back], () => {
+  part("trip", [t, Boolean(v.tour)], () => {
     $("tripname").replaceChildren(...t ? [make("b", "Fastest missing teleports route"), make("span", ` ${t.text}`), make("p", t.next)] : ["Your own route"]);
     $("triphave").hidden = !t?.mark;
     $("tripskip").hidden = !t?.id;
     $("triplist").hidden = !t;
-    $("tripback").textContent = v.back && !t ? "Go back" : v.tour && !t ? "Back to the teleports route" : "Back to the quest";
+    $("tripback").textContent = v.tour && !t ? "Back to the teleports route" : "Back to the quest";
     $("triphave").onclick = () => send({marks: {[t.own]: true}});
     $("tripskip").onclick = () => send({tour: {skip: t.id}});
   });
@@ -788,8 +796,16 @@ let upgrades = null;
 const unfolded = new Set();
 window.showUpgrades = list => { upgrades = list; drawUpgrades(); };
 function upgrade(r) {
-  const item = make("li", undefined, r.done ? "done" : r.done === false ? "" : "unknown"), head = make("div");
-  head.append(make("b", r.name), make("span", r.note));
+  const item = make("li", undefined, r.done ? "done" : r.done === false ? "" : "unknown"), head = make("div"), name = make("b", r.name);
+  if (r.route) {       // a map you miss: its name leads to where it is got
+    const link = make("a", r.name);
+    link.href = r.wiki;
+    link.title = "Route to where you get it";
+    link.dataset.key = `get ${r.name}`;
+    link.onclick = event => { event.preventDefault(); follow({seller: r.name}); };
+    name.replaceChildren(link);
+  }
+  head.append(name, make("span", r.note));
   item.append(head);
   if (r.need) item.append(make("p", r.need));
   if (r.items.length) {
@@ -818,6 +834,8 @@ function drawUpgrades() {
   if (!upgrades) return;
   if (!upgrades.known) return $("upgradeslist").replaceChildren(make("p", UNSEEN, "note"));
   const all = $("upgradesall").checked, focused = document.activeElement?.dataset?.key;
+  $("keepinventory").checked = upgrades.places.inventory;
+  $("keepstorage").checked = upgrades.places.storage;
   const nodes = upgrades.sections.map(s => {
     const box = make("details"), head = make("summary"), have = s.rows.filter(r => r.done).length;
     const unknown = s.rows.filter(r => r.done === null).length;
@@ -838,6 +856,46 @@ function drawUpgrades() {
   $("upgradeslist").replaceChildren(...nodes);
   if (focused) $("upgradeslist").querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus();
 }
+
+// The quests and missions under way, and Records of Eminence. A record folds open and stays so while the list changes.
+const readRecords = new Set();
+window.showLog = log => {
+  const focused = document.activeElement?.dataset?.key;
+  const {quests, records} = log;
+  $("questlog").replaceChildren(...quests.note ? [make("p", quests.note, "note")] : [], ...quests.groups.flatMap(g => {
+    const list = make("ul");
+    list.append(...g.rows.map(q => {
+      const row = make("li"), button = make("button", q.name);
+      button.dataset.key = `log ${q.id}`;
+      button.onclick = () => { send({quest: q.id, page: ""}); document.querySelector("main").scrollTop = 0; };
+      row.append(button);
+      if (q.mission) row.append(make("small", "mission"));
+      return row;
+    }));
+    return [make("h2", g.name), list];
+  }));
+  $("records").replaceChildren(...records.notes.map(text => make("p", text, "note")), ...records.groups.flatMap(g => {
+    const rows = g.rows.map(r => {
+      const box = make("details"), head = make("summary");
+      head.dataset.key = `record ${r.id}`;
+      head.append(make("b", r.name), make("span", r.right));
+      box.open = readRecords.has(r.id);
+      head.onclick = () => readRecords[box.open ? "delete" : "add"](r.id);
+      box.append(head, ...r.locked ? [make("p", r.locked, "note")] : [], ...r.lines.map(line => make("p", line)), ...r.gives ? [make("p", r.gives, "note")] : []);
+      return box;
+    });
+    return [...g.name ? [make("h2", g.name)] : [], ...g.note ? [make("p", g.note, "note")] : [], ...rows];
+  }));
+  if (focused) $("log").querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus();
+};
+function logTab(name) {
+  for (const [tab, box] of [["quests", "questlog"], ["records", "recordlog"]]) {
+    $(`log${tab}`).setAttribute("aria-pressed", tab === name);
+    $(box).hidden = tab !== name;
+  }
+}
+for (const tab of ["quests", "records"]) $(`log${tab}`).onclick = () => logTab(tab);
+$("recordfilter").oninput = () => send({records: $("recordfilter").value});
 
 window.showPorts = list => { ports = list; drawPorts(); };
 function drawPorts() {
@@ -1039,6 +1097,11 @@ window.show = v => {
   drawTravel(v);
   drawMap(v);
   markSpawns();
+  markQuests(v.progressed);        // also in what was drawn after the text
+  $("goback").hidden = !v.back;
+  if (!v.back) scrolled = [];
+  if (restore) scrolls().forEach((box, i) => { box.scrollTop = restore[i]; });
+  restore = null;
 };
 $("bonus").lastElementChild.onclick = () => send({bonusSeen: true});
 $("fit").onclick = () => { fit = !fit; jump(); if (view) zoom(view); };
@@ -1048,7 +1111,7 @@ $("tick").onclick = () => send({manual: view.current + 1});
 $("undo").onclick = () => send({undo: true});
 $("resume").onclick = () => send({rewind: view.peek});
 $("readback").onclick = () => send({peek: null});
-$("tripback").onclick = () => send(view.back && $("tripback").textContent === "Go back" ? {back: true} : {destination: null});
+$("tripback").onclick = () => send({destination: null});
 $("menu").onkeydown = event => {
   const next = {ArrowDown: "nextElementSibling", ArrowUp: "previousElementSibling"}[event.key];
   if (next) { event.preventDefault(); document.activeElement[next]?.focus(); }
@@ -1061,11 +1124,12 @@ $("goexpansion").onclick = () => {
   (list.querySelector("[aria-current]") ?? list.firstChild)?.focus();
 };
 for (const name of PAGES) $(`${name}back`).onclick = () => send({page: ""});
-for (const name of ["ports", "upgrades", "guides", "settings", "profile"]) $(`go${name}`).onclick = () => send({page: name});
+for (const name of ["log", "ports", "upgrades", "guides", "settings", "profile"]) $(`go${name}`).onclick = () => send({page: name});
 for (const tab of $("tabs").children) tab.onclick = () => send({page: tab.dataset.page});
 $("itemfilter").oninput = drawBags;
 $("currenciesall").onchange = drawCurrencies;
 $("upgradesall").onchange = drawUpgrades;
+for (const place of ["inventory", "storage"]) $(`keep${place}`).onchange = event => send({keep: {[place]: event.target.checked}});
 $("wording").onchange = event => send({settings: {wording: event.target.value}});
 $("nation").onchange = event => send({nation: event.target.value});
 $("notify").onchange = event => send({settings: {notify: event.target.checked}});

@@ -32,6 +32,9 @@ class Quests:
     def active(self, quest, logs):
         return None
 
+    def sold(self, item):
+        return [(230, "", "from a chest")] if item == "Map of Somewhere" else []
+
 
 def flags(*quests):
     """Quest logs with these quests finished, the other nations' and Jeuno's logs sent."""
@@ -56,6 +59,33 @@ class UpgradesTest(unittest.TestCase):
     def page(self, progress, about=None, held=None):
         found = upgrades.upgrades(self.guide, self.res, progress, about or {}, held or {})
         return {s["name"]: {r["name"]: r for r in s["rows"]} for s in found["sections"]}
+
+    def test_keeping(self):
+        who = upgrades.Character(self.guide, self.res, {"items": {"1": 2}}, {}, {"bags": {"safe": {"items": [[1, 3], [2, 1]]}}})
+        asked = {"cermetchunk": [["Better Part of Valor", "better-part-of-valor"], ["Mog Locker", True]], "darksteelingot": [["A Quest"]]}
+        quests, others = upgrades.keeping(who, {}, asked)
+        self.assertEqual([(r["name"], r["note"], r["quest"]) for r in quests["rows"]],
+                         [("Cermet Chunk", "x5", "better-part-of-valor"), ("Darksteel Ingot", "x1", None)])
+        self.assertEqual(quests["rows"][0]["need"], "For Better Part of Valor. In inventory, Mog Safe.")
+        self.assertEqual([r["name"] for r in others["rows"]], ["Cermet Chunk"])
+        quests, _ = upgrades.keeping(who, {"storage": False}, asked)
+        self.assertEqual([(r["name"], r["note"]) for r in quests["rows"]], [("Cermet Chunk", "x2")])
+        self.guide.completed = lambda quest, progress: True       # finished: no longer counts
+        quests, _ = upgrades.keeping(who, {}, asked)
+        self.assertEqual([r["name"] for r in quests["rows"]], ["Darksteel Ingot"])
+
+    def test_uses_are_shipped(self):
+        found = upgrades.uses()
+        self.assertGreater(len(found), 1000)
+        for names in found.values():
+            for use in names:
+                if len(use) > 1 and use[1] is not True:
+                    self.assertIn(use[1], self.guide.by_id)
+
+    def test_a_missed_map_leads_to_its_source(self):
+        rows = self.page({"key_items": []})["Maps"]
+        self.assertTrue(rows["Map of Somewhere"]["route"])
+        self.assertNotIn("route", self.page({"key_items": [385]})["Maps"]["Map of Somewhere"])
 
     def test_every_quest_exists(self):
         wanted = [f"the-gobbiebag-part-{n}" for n, _ in upgrades.GOBBIEBAG] + [q for q, _ in upgrades.MOG_SAFE + upgrades.SECOND_FLOOR]

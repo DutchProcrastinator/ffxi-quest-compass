@@ -13,6 +13,7 @@
 <button id="gotour" title="Fastest missing teleports route" aria-label="Fastest missing teleports route"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><path d="M8.5 18.5H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5" transform="translate(0 .5)"/></svg></button>
 <button id="goports" title="My teleporters" aria-label="My teleporters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 17.5 9 12 21.5 6.5 9ZM6.5 9h11M12 2.5 10 9l2 12.5L14 9Z"/></svg></button>
 <button id="goprofile" title="Character" aria-label="Character"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21c0-4.4 3.4-7 7.5-7s7.5 2.6 7.5 7"/></svg></button>
+<button id="golog" title="Log: quests under way and Records of Eminence" aria-label="Log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></svg></button>
 <button id="goupgrades" title="Upgrades" aria-label="Upgrades"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 4.500 11H9v9.500h6V11h4.500Z"/></svg></button>
 <button id="goguides" title="Guides" aria-label="Guides"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.5 4.3 6.5 4 3 4.5v14c3.500-.5 6.500-.2 9 1.500 2.500-1.700 5.500-2 9-1.500v-14c-3.500-.5-6.500-.2-9 1.500Zm0 0v14"/></svg></button>
 <button id="gosettings" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2.5h3.4l.5 2.7 1.7.7 2.3-1.5 2.4 2.4-1.5 2.3.7 1.7 2.7.5v3.4l-2.7.5-.7 1.7 1.5 2.3-2.4 2.4-2.3-1.5-1.7.7-.5 2.7h-3.4l-.5-2.7-1.7-.7-2.3 1.5-2.4-2.4 1.5-2.3-.7-1.7-2.7-.5v-3.4l2.7-.5.7-1.7-1.5-2.3 2.4-2.4 2.3 1.5 1.7-.7Z"/><circle cx="12" cy="12" r="3.2"/></svg></button>
@@ -20,7 +21,7 @@
 </nav>
 <nav id="tabs" class="row" aria-label="Your character" hidden><button data-page="profile">Character</button><button data-page="inventory">Inventories</button><button data-page="equipment">Equipment</button><button data-page="currencies">Currencies</button></nav>
 <main>
-<section id="todo"><p id="finished" role="status" hidden></p><div id="reading" hidden><span></span><div class="row"><button id="resume">Continue from here</button><button id="readback">Back</button></div></div><div id="trip" hidden><div id="tripname"></div><div class="row"><button id="triphave">I have it</button><button id="tripskip">Skip</button><button id="triplist">All stops</button><button id="tripback"></button></div></div><h1 id="head"></h1><div id="wait" hidden><b></b><span></span></div><p id="text"></p><p id="length"></p><figure id="quote" hidden></figure><p id="noquote" hidden>No BG Wiki text for this step. This is Quest Compass's own.</p><div id="optional" hidden><b>Optional, now it is finished</b><p></p></div><p id="bring"></p><div id="claims" role="status" hidden></div></section>
+<section id="todo"><button id="goback" hidden>Go back</button><p id="finished" role="status" hidden></p><div id="reading" hidden><span></span><div class="row"><button id="resume">Continue from here</button><button id="readback">Back</button></div></div><div id="trip" hidden><div id="tripname"></div><div class="row"><button id="triphave">I have it</button><button id="tripskip">Skip</button><button id="triplist">All stops</button><button id="tripback"></button></div></div><h1 id="head"></h1><div id="wait" hidden><b></b><span></span></div><p id="text"></p><p id="length"></p><figure id="quote" hidden></figure><p id="noquote" hidden>No BG Wiki text for this step. This is Quest Compass's own.</p><div id="optional" hidden><b>Optional, now it is finished</b><p></p></div><p id="bring"></p><div id="claims" role="status" hidden></div></section>
 <section id="map">
 <svg id="svg" viewBox="0 0 512 512" role="img">
 <image id="img" width="512" height="512"/>
@@ -82,7 +83,17 @@
 <div class="bar"><button id="upgradesback">Back</button><h1 id="upgradeshead">Upgrades</h1></div>
 <p class="note">What your character can still get.</p>
 <label class="check"><input id="upgradesall" type="checkbox">Show what you already have</label>
+<fieldset id="keeping"><legend>Don't sell</legend><label class="check"><input id="keepinventory" type="checkbox">In inventory</label><label class="check"><input id="keepstorage" type="checkbox">In storage</label></fieldset>
 <div id="upgradeslist"></div>
+</section>
+<section id="log" class="page" hidden aria-labelledby="loghead">
+<div class="bar"><button id="logback">Back</button><h1 id="loghead">Log</h1></div>
+<div id="logtabs" class="row"><button id="logquests" aria-pressed="true">Quests</button><button id="logrecords" aria-pressed="false">Records</button></div>
+<div id="questlog"></div>
+<div id="recordlog" hidden>
+<label class="field">Search<input id="recordfilter" type="search" placeholder="Search all records"></label>
+<div id="records"></div>
+</div>
 </section>
 <section id="guides" class="page" hidden aria-labelledby="guideshead">
 <div class="bar"><button id="guidesback">Back</button><h1 id="guideshead">Guides</h1></div>
