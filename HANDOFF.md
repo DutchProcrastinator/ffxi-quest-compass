@@ -1,6 +1,18 @@
 # HANDOFF.md
 Written 2026-12-31. How things work and what was found out: `docs/notes.md` (look up the part you need).
 
+## Merged (2026-12-31)
+- `quest-companion` is now `companion/` here, the repository and folder are `ffxi-quest-compass`, paths below naming `../quest-companion` or `source/` mean `companion/` and the top level.
+- Porting steps 4 and 5 (`TASKS.md`, "To port to the app") are paused until the owner says.
+- Add-on 1.0.3 (only its link changed). The owner's next check for it: try it in the game.
+- The owner's standing yes: publish a GitHub release for each new version.
+- The GitHub fork `Lua` stays: it carries the open now-playing pull request. The local `../windower-lua` clone was removed.
+- 1.0.2 is not tried in the game, so neither is Windower's `sqlite3` with it (`tests/sqlite3.lua` stands in for it).
+- One test failure seen once, while another session was editing the settings switches ("no text: Warn on new day when waiting"); not seen in 12 more runs.
+- Not tried in the game either: 0.50, 0.57 and newer (the owner's list in `companion/TESTING.local.md`, not committed).
+- Test server: `~/Documents/Projects/ffxi/lsb-test-server/server.sh start|stop|status|logs <name>|gm <character>`; Windower profile "Test server".
+- Windower (`Windower4/`) and the game are below the `drive_c` named in `~/.config/quest-compass/config.json`.
+
 ## Completed
 - The Log page (quests under way, Records of Eminence; add-on 0.14), Go back after any link, and the Upgrades page's "Don't sell" lists and map sellers, ported from `../quest-companion` (step 3 of 5). Not tried in the game or in the app's window; the demo was clicked through in a browser at 800 and 1280 pixels.
 - Item lines per bag, the way to an item's seller with Go back, and Extra step icons, ported from `../quest-companion` (step 2 of 5). 284 tests pass. Not tried in the game or in the app's window; the demo's page seen in headless Firefox at 420 and 1280 pixels. `tools/build_shops.py` (moved to the shared tools) was not run again: no server checkout here; `shops.json` is unchanged.
@@ -9,7 +21,7 @@ Written 2026-12-31. How things work and what was found out: `docs/notes.md` (loo
 - Before that: routes turn where walkable lines cross, the reading time of a step's cutscene (`questcompass/cutscenes.py`, `docs/notes.md` "Cutscene length"), Warp Ring and Cudgel cooldown under the ways. Older work: "Recently Completed" in `TASKS.md`.
 
 ## Active again (2026-12-31)
-Unarchived; maintained beside `../quest-companion` (see `AGENTS.md`, "Keep both projects in step"). The add-on's quest data, shared code and tests since the split are copied in. Its features are still to port: `TASKS.md`, "To port from quest-companion". The notes below are from 2026-12-30. Windower pull request 2626 is closed.
+Maintained again, beside `companion/` (see `AGENTS.md`). The add-on's quest data, shared code and tests since the split are copied in. Its features are still to port: `TASKS.md`, "To port from quest-companion". The notes below are from 2026-12-30. Windower pull request 2626 is closed.
 
 ## Current State
 - Everything is committed and pushed.

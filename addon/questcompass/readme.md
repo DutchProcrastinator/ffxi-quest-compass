@@ -1,7 +1,7 @@
 # Quest Compass
 
 Writes where your character is and how far your quests are to files, for
-[Quest Compass](https://github.com/DutchProcrastinator/quest-compass): a quest guide in a window of its own, on Windows
+[Quest Compass](https://github.com/DutchProcrastinator/ffxi-quest-compass): a quest guide in a window of its own, on Windows
 and Linux. It shows the next step, the map and the way there.
 
 The add-on shows nothing in the game. You need the app to see anything; download it from the link above.

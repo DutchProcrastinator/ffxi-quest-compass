@@ -1,4 +1,4 @@
-"""Makes questcompanion/guide.db and questcompanion/bg-wiki/words.db from source/: python3 tools/build_data.py
+"""Makes questcompanion/guide.db and questcompanion/bg-wiki/words.db from the data at the top of the repository: python3 tools/build_data.py
 
 The order of the story, the expansions and the teleporter list come from quest-compass's own code."""
 import json
@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "source"
+SOURCE = ROOT.parent
 sys.path.insert(0, str(SOURCE))
 
 import database                                                                   # noqa: E402
@@ -100,7 +100,7 @@ def map_sources():
 
 
 def shops():
-    """{item: the NPCs that sell it}, from source/tools/build_shops.py."""
+    """{item: the NPCs that sell it}, from tools/build_shops.py."""
     return json.loads((SOURCE / "questcompass" / "shops.json").read_text(encoding="utf8"))["items"]
 
 

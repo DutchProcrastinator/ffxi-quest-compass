@@ -1,6 +1,6 @@
 # Quest Companion
 
-A Windower 4 add-on for Final Fantasy XI that brings [Quest Compass](https://github.com/DutchProcrastinator/quest-compass) into the game: as much of it as can be ported.
+A Windower 4 add-on for Final Fantasy XI that brings [Quest Compass](https://github.com/DutchProcrastinator/ffxi-quest-compass#readme) into the game: as much of it as can be ported.
 
 The window shows what Quest Compass's does: the current step, the zone's map, and the quest and its steps below it. Under Settings you can set its size, text included (80% to 150%), and pick one of three styles:
 
@@ -54,7 +54,7 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 ## Install
 Windower and add-ons are third-party tools, which Square Enix's terms do not allow: use them at your own risk.
 
-Download `questcompanion-VERSION.zip` from the [latest release](https://github.com/DutchProcrastinator/quest-companion/releases/latest)
+Download `questcompanion-VERSION.zip` from the newest **Quest Companion** release on the [releases page](https://github.com/DutchProcrastinator/ffxi-quest-compass/releases)
 and unpack it. Copy the folder `questcompanion` into Windower's `addons` folder, then type in the game:
 
     //lua load questcompanion
@@ -144,7 +144,7 @@ The Route page puts the teleporters you do not have yet in the quickest order to
 - Keep the map window and the guide apart: where they overlap, texts of one show through the other.
 
 ## Development
-Lua 5.1 as in Windower; test with `luajit tests/test_addon.lua`. The quest data and the code that reads it are in `source/`, which is shared with Quest Compass, the sister project: change both. The add-on's data and icons are made from it with `python3 tools/build_data.py` and `python3 tools/build_icons.py` (ImageMagick). The monsters' model numbers are made with `tools/build_models.py` from a LandSandBoat checkout. Who sells what a step asks for is made with `source/tools/build_shops.py`, also from a LandSandBoat checkout; where the maps come from, with `tools/build_maps.py`, from that and a local copy of BG Wiki. What records wait for is made with `luajit tools/build_locks.lua <Windower>/addons/chronicle`. The items not to sell are made with `python3 tools/build_uses.py`. Both also write the files Quest Compass reads in `source/`. `python3 tools/build_release.py` puts the release zip in `dist/`. Test the data with `cd source && python3 -B -m unittest discover tests`. See `AGENTS.md`, `TASKS.md`, `DECISIONS.md` and `HANDOFF.md`.
+Lua 5.1 as in Windower; test with `luajit companion/tests/test_addon.lua` (commands here are run from `companion/` unless they say otherwise). The quest data and the code that reads it are at the top of the repository, shared with the Quest Compass app. The add-on's data and icons are made from it with `python3 tools/build_data.py` and `python3 tools/build_icons.py` (ImageMagick). The monsters' model numbers are made with `tools/build_models.py` from a LandSandBoat checkout. Who sells what a step asks for is made with `../tools/build_shops.py`, also from a LandSandBoat checkout; where the maps come from, with `tools/build_maps.py`, from that and a local copy of BG Wiki. What records wait for is made with `luajit tools/build_locks.lua <Windower>/addons/chronicle`. The items not to sell are made with `python3 tools/build_uses.py`. Both also write the files Quest Compass reads, in `../questcompass/` and `../bg-wiki/`. `python3 tools/build_release.py` puts the release zip in `dist/`. Test the data with `python3 -B -m unittest discover tests` at the top. See `AGENTS.md`, `TASKS.md`, `DECISIONS.md` and `HANDOFF.md` at the top.
 
 ## Licence
-GPL-3.0-or-later, see `LICENSE`, except `questcompanion/bg-wiki/` and `source/bg-wiki/`: text from [BG Wiki](https://www.bg-wiki.com) under CC BY-NC-SA 3.0, noncommercial use only (see the README there). Positions come from [LandSandBoat](https://github.com/LandSandBoat/server); the walking lines and distances are computed from its navigation meshes, [xiNavmeshes](https://github.com/LandSandBoat/xiNavmeshes) (GPL-2.0). How teleporter menus list what is open comes from [Superwarp](https://github.com/AkadenTK/superwarp). What opens a Record of Eminence (the `locks` row of `questcompanion/guide.db`) comes from [Chronicle](https://github.com/jintawk/ffxi-chronicle) by jintawk, BSD 3-clause (notice in the file). © 2026 DutchProcrastinator. Final Fantasy XI and its maps belong to Square Enix.
+GPL-3.0-or-later, see `../LICENSE`, except `questcompanion/bg-wiki/` and `../bg-wiki/`: text from [BG Wiki](https://www.bg-wiki.com) under CC BY-NC-SA 3.0, noncommercial use only (see the README there). Positions come from [LandSandBoat](https://github.com/LandSandBoat/server); the walking lines and distances are computed from its navigation meshes, [xiNavmeshes](https://github.com/LandSandBoat/xiNavmeshes) (GPL-2.0). How teleporter menus list what is open comes from [Superwarp](https://github.com/AkadenTK/superwarp). What opens a Record of Eminence (the `locks` row of `questcompanion/guide.db`) comes from [Chronicle](https://github.com/jintawk/ffxi-chronicle) by jintawk, BSD 3-clause (notice in the file). © 2026 DutchProcrastinator. Final Fantasy XI and its maps belong to Square Enix.

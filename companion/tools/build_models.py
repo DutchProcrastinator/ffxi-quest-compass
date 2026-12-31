@@ -28,7 +28,7 @@ def look(entry):
 
 
 def main(folder):
-    search = json.loads((ROOT / "source" / "quests" / "search.json").read_text(encoding="utf8"))
+    search = json.loads((ROOT.parent / "quests" / "search.json").read_text(encoding="utf8"))
     names = {key(name): name for name in search["monsters"]}
     seen = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))     # name -> zone -> model -> spawns
     for path in sorted(Path(folder, "data/zones").glob("*/mobs.yaml")):

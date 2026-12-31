@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Make source/questcompass/maps.json, where each of the game's maps is bought or obtained, for the Upgrades page.
+"""Make questcompass/maps.json, where each of the game's maps is bought or obtained, for the Upgrades page.
 
   python3 -B tools/build_maps.py SERVER [WIKI], then tools/build_data.py
 
-SERVER is a LandSandBoat checkout (see source/tools/build_shops.py), for where the NPCs stand. WIKI is the folder of the local copy
-of BG Wiki (source/tools/search_wiki.py), for who sells which map and for what. Only those facts are taken, no text.
+SERVER is a LandSandBoat checkout (see tools/build_shops.py), for where the NPCs stand. WIKI is the folder of the local copy
+of BG Wiki (tools/search_wiki.py), for who sells which map and for what. Only those facts are taken, no text.
 The maps' names and the zones' come from Windower, found through ~/.config/quest-compass/config.json.
 """
 import json

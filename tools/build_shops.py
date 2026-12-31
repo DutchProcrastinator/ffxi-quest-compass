@@ -5,7 +5,7 @@ checkout (GPL-3.0).
   git clone --depth 1 --filter=blob:none --sparse https://github.com/LandSandBoat/server.git FOLDER
   git -C FOLDER sparse-checkout set data scripts
 
-  python3 -B tools/build_shops.py FOLDER (in the add-on's repository under source/, then tools/build_data.py there)
+  python3 -B tools/build_shops.py FOLDER (then companion/tools/build_data.py)
 
 In zones with more maps, the game's files say which one a shop is on: the game folder is found through
 ~/.config/quest-compass/config.json ({"drive_c": ...}).

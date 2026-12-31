@@ -1,5 +1,5 @@
 {
-"about": "Made by quest-companion's tools/build_locks.lua from the Chronicle add-on. gates: what a record waits for, as kind * 65536 + value. hidden: records no menu shows, and how to set them.",
+"about": "Made by companion/tools/build_locks.lua from the Chronicle add-on. gates: what a record waits for, as kind * 65536 + value. hidden: records no menu shows, and how to set them.",
 "notice": [
 "BSD 3-Clause License",
 "",

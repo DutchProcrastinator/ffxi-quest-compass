@@ -17,3 +17,4 @@ __pycache__/
 addon/questcompass/data/
 dist/
 build/
+*.local.md

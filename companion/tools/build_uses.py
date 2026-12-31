@@ -69,12 +69,12 @@ def wiki_uses(pages):
 
 
 def write_shared(out):
-    """The same as source/bg-wiki/items/uses.json, for quest-compass."""
+    """The same as bg-wiki/items/uses.json, for the app."""
     rows = ",\n".join(f"  {json.dumps(item, ensure_ascii=False)}: {json.dumps(found, ensure_ascii=False)}" for item, found in out.items())
     path = SOURCE / "bg-wiki" / "items" / "uses.json"
     path.parent.mkdir(exist_ok=True)
     path.write_text('{\n"about": "From BG Wiki (https://www.bg-wiki.com), CC BY-NC-SA 3.0, changed: only item and quest names. Not GPL. '
-                    'Made by quest-companion\'s tools/build_uses.py.",\n"items": {\n' + rows + "\n}\n}\n", encoding="utf8")
+                    'Made by companion/tools/build_uses.py.",\n"items": {\n' + rows + "\n}\n}\n", encoding="utf8")
 
 
 def main(folder):

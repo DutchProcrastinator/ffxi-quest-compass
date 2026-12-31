@@ -11,7 +11,7 @@ from .profile import plain
 from .wiki import BASE, url
 
 SKILL_TABLE = Path(__file__).resolve().parent / "skills.json"
-# What quests and upgrades ask for each item, from BG Wiki (its licence, not GPL); quest-companion's tools/build_uses.py.
+# What quests and upgrades ask for each item, from BG Wiki (its licence, not GPL); companion/tools/build_uses.py.
 USES = Path(__file__).resolve().parent.parent / "bg-wiki" / "items" / "uses.json"
 
 # Storage (BG Wiki, Inventory 101 and Mog Locker).

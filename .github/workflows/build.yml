@@ -27,6 +27,7 @@ jobs:
           /usr/bin/python3 -B -m unittest discover tests
           T=$(mktemp -d); mkdir "$T/data"; QC_TMP=$T luajit tests/test_addon.lua
           node --check ui/app.js
+          luajit companion/tests/test_addon.lua
       - name: Pack
         id: pack
         run: |
@@ -106,6 +107,8 @@ jobs:
 
           Linux: download \`quest-compass.zip\`, unpack it where it can stay, and start \`quest-compass\` in it.
           Windows: download \`quest-compass-windows.zip\`, unpack it where it can stay, and start \`quest-compass.exe\` in it. The Windows version was never run beside the game.
+
+          This is the separate app. For the guide inside the game, take the newest Quest Companion release instead: https://github.com/$GH_REPO/releases
 
           The app asks for the game folder and does the rest. What you need is in the [README](https://github.com/$GH_REPO#needs).
           NOTES

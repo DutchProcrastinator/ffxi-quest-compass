@@ -1,6 +1,6 @@
 # AGENTS.md
 
-`quest-compass`: a live quest guide window for Final Fantasy XI. A Windower 4 add-on (Lua) writes what the game knows to two files; a Linux and Windows app (Python; GTK 4 and WebKitGTK, or WebView2 through pywebview) shows the next step, the map and the route.
+`ffxi-quest-compass`: a live quest guide for Final Fantasy XI in two forms, both maintained. **Quest Compass**: a Windower 4 add-on (`questcompass`, Lua) writes what the game knows to two files; a Linux and Windows app (Python; GTK 4 and WebKitGTK, or WebView2 through pywebview) shows the next step, the map and the route. **Quest Companion** (`companion/`): the add-on `questcompanion`, which shows the guide inside the game. Released on GitHub.
 
 ## Cold start
 Read `HANDOFF.md`, `TASKS.md` and `DECISIONS.md` before exploring or editing.
@@ -15,21 +15,22 @@ Read `HANDOFF.md`, `TASKS.md` and `DECISIONS.md` before exploring or editing.
 - `ui/`: the page inside the window.
 - `.github/workflows/build.yml`: tests and packs every push; on `main` it replaces the `latest` release. `tools/build_release.sh` makes the Linux package, `tools/build_windows.py` the Windows one (tried by `tools/check_windows.py` on Windows only): a new top-level file or folder the app needs must be added to both.
 
-## Keep both projects in step
-`../quest-companion` is the sibling project (the Windower add-on); both are maintained. **Every change made here is also made there, in the same session**: features, fixes, quest data, BG Wiki text, tools and tests. Read its `AGENTS.md` first, run its checks, commit and push it too.
-- Shared files are identical: `quests/`, `bg-wiki/`, `questcompass/`, `tools/`, `tests/` and `docs/adding-quests.md` here are `source/…` there (files only the app has, such as `app.py`, stay here). Check with `diff -rq`.
-- The rest is translated (Python and JavaScript in the app, Lua in the add-on). What can't exist in one of them: note why in both `DECISIONS.md`.
-- Can't do it now: list it in the sibling's `TASKS.md` under "To port from quest-compass".
+## Companion (`companion/`)
+- `questcompanion/`: the add-on, as it goes into Windower's `addons` folder. `guide.db`, `bg-wiki/words.db` and `icons/` are made by `companion/tools/build_*`; don't edit. A Lua table per row (`tools/database.py`, read by `lib/db.lua`). The `locks` row comes from the Chronicle add-on.
+- It is made from the top-level `quests/`, `bg-wiki/`, `questcompass/` and `ui/`: after a change there run `python3 companion/tools/build_data.py`, and `build_uses.py` when what quests need changed.
+- Features go in both forms (Python and JavaScript in the app, Lua in the add-on), in the same session. What can't exist in one: note why in `DECISIONS.md`; can't do it now: list it in `TASKS.md` under "To port to the app" or "to the add-on".
+- Raise `_addon.version` with every change to it and publish a GitHub release for each new version on `main` (the owner's standing yes): `python3 companion/tools/build_release.py`, then `gh release create companion-vVERSION --title "Quest Companion VERSION" --latest=false companion/dist/*`. Always `--latest=false`: `latest` is the app's.
+- Code on the game's thread: spread slow work over frames. It sends nothing to the game, except a Superwarp command when its button is clicked. Write only in its own `data/`.
 
 ## Rules
 - Never commit game images, DATs, add-on output, character names or ids. Only exception: screenshots of the demo in `docs/screenshots/`, with the game's own maps, not an overlay's.
 - No names, usernames or home folder paths in committed files: use `~` or an argument.
 - Never write to the game's folders, except the add-on's own folder through `questcompass/setup.py`, after the player chose the game folder. Raise `_addon.version` with every change to the add-on: the app doesn't replace a higher version.
-- The add-on must stay read-only: no injected packets, no commands to the game.
+- The `questcompass` add-on must stay read-only: no injected packets, no commands to the game.
 - Mark quest data and routes that were not checked in-game as such.
 - Always add BG Wiki's words with a new quest or mission: run `tools/build_wiki.py <name>` (more than one step: fill in its lines in `LOCAL` first) and put `bg-wiki/<name>.json` in the same change. No wiki page or local copy: say so, don't skip it silently.
 - BG Wiki text may be used, under its licence (see below). Text from other wikis and guides: write it in own words.
-- Keep this file under 60 lines.
+- Keep this file under 70 lines.
 
 ## Local BG Wiki
 For information about the game, search the local copy of BG Wiki first; don't fetch the wiki itself.
@@ -48,6 +49,7 @@ The notice covers the wiki's work; it doesn't change the rule on game images. BG
 
 ## Verify
 - `python3 -B -m unittest discover tests`
+- `luajit companion/tests/test_addon.lua`
 - `T=$(mktemp -d); mkdir "$T/data"; QC_TMP=$T luajit tests/test_addon.lua`
 - `node --check ui/app.js`
 - By eye: `./quest-compass --demo`, at a narrow and a wide size.

@@ -1,6 +1,11 @@
-# quest-compass
+# FFXI Quest Compass
 
-[Quest Companion](https://github.com/DutchProcrastinator/quest-companion), a Windower add-on that shows the guide inside the game, is the sister project. Both are maintained; some of its newer features are not in the app yet.
+A live quest and mission guide for Final Fantasy XI. It comes in two forms; pick one:
+
+- **In the game:** [Quest Companion](https://github.com/DutchProcrastinator/ffxi-quest-compass/tree/main/companion#readme), a Windower add-on (`questcompanion`) that shows the whole guide in Final Fantasy XI. Nothing else is needed. Download the newest Quest Companion release from the [releases page](https://github.com/DutchProcrastinator/ffxi-quest-compass/releases).
+- **Separate app:** Quest Compass, a window outside the game on Linux or Windows. The small `questcompass` add-on only passes on what the game knows. Described below.
+
+## Quest Compass (the separate app)
 
 A live quest guide for Final Fantasy XI on Linux and Windows, in a window you can dock beside the game. It follows your character: it shows what to do next, where that is on the map, how to walk there, and which ways there are to travel to another zone.
 
@@ -60,7 +65,7 @@ The screenshots show the demo. The maps in them are Final Fantasy XI's, © Squar
 - Python 3, PyGObject, GTK 4, libadwaita, WebKitGTK 6.0 and Pillow. On Fedora: `sudo dnf install python3-gobject gtk4 libadwaita webkitgtk6.0 python3-pillow`
 
 ### Install
-Download [quest-compass.zip](https://github.com/DutchProcrastinator/quest-compass/releases/latest/download/quest-compass.zip) from the [latest release](https://github.com/DutchProcrastinator/quest-compass/releases/latest). It is built again after every push to `main`. Unpack it where it can stay, because the app runs from that folder:
+Download [quest-compass.zip](https://github.com/DutchProcrastinator/ffxi-quest-compass/releases/latest/download/quest-compass.zip) from the [latest release](https://github.com/DutchProcrastinator/ffxi-quest-compass/releases/latest). It is built again after every push to `main`. Unpack it where it can stay, because the app runs from that folder:
 
 ```bash
 mkdir -p ~/.local/opt
@@ -84,7 +89,7 @@ To update, delete the folder `~/.local/opt/quest-compass`, unpack the new downlo
 - FFXI with Windower 4
 
 ### Install
-Download [quest-compass-windows.zip](https://github.com/DutchProcrastinator/quest-compass/releases/latest/download/quest-compass-windows.zip), unpack it where it can stay (not inside `Program Files`), and start `quest-compass.exe` in the folder. It is not signed, so Windows SmartScreen may stop it the first time: choose More info, then Run anyway.
+Download [quest-compass-windows.zip](https://github.com/DutchProcrastinator/ffxi-quest-compass/releases/latest/download/quest-compass-windows.zip), unpack it where it can stay (not inside `Program Files`), and start `quest-compass.exe` in the folder. It is not signed, so Windows SmartScreen may stop it the first time: choose More info, then Run anyway.
 
 The app asks for Windower's folder, the one with `Windower.exe`, and finds the game itself; if it can't, it asks for the `FINAL FANTASY XI` folder too. It then copies its add-on to `addons\questcompass` in Windower and adds Quest Compass to the Start menu. If it can't copy the add-on, Windower is probably in a folder that needs administrator rights, such as `Program Files`: copy the folder `addon\questcompass` from the app's `_internal` folder to Windower's `addons` yourself. Then type `//lua load questcompass` in the game.
 

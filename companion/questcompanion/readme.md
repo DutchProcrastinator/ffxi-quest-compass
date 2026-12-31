@@ -6,7 +6,7 @@ way there with the teleporters you have. Progress is read from your quest logs, 
     //lua load questcompanion
 
 The window opens once your character is in a zone. `//qcm` shows it, `//qcm off` closes it.
-All commands and pages: <https://github.com/DutchProcrastinator/quest-companion>
+All commands and pages: <https://github.com/DutchProcrastinator/ffxi-quest-compass>
 
 - Read-only: it injects and sends no packets and opens no network connection. It sends nothing to the game, except a
   Superwarp command when you click its button. When you click its FastCS button, it has Windower unload or load

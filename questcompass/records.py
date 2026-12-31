@@ -2,7 +2,7 @@
 
 progress["records"] is what the add-on keeps of the game's packets, as hex: "active" (0x111, 64 slots), "done" (0x112,
 1024 records per quarter), "bytes" (0x110) and "of_unity" (0x061). Names and rewards come from Windower's resources;
-what a record waits for is in locks.json, made by quest-companion's tools/build_locks.lua from the Chronicle add-on."""
+what a record waits for is in locks.json, made by companion/tools/build_locks.lua from the Chronicle add-on."""
 import json
 import re
 from pathlib import Path

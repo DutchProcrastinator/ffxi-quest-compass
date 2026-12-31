@@ -12,7 +12,7 @@ and send every later add-on change to Windower too.
 [questcompass] new addon
 
 ## Text
-Adds QuestCompass, the game side of [Quest Compass](https://github.com/DutchProcrastinator/quest-compass), a quest
+Adds QuestCompass, the game side of [Quest Compass](https://github.com/DutchProcrastinator/ffxi-quest-compass), a quest
 guide that runs in its own window on Windows and Linux and shows the next step, the map and the way there.
 
 The add-on writes position and progress to JSON files in its `data` folder, and the app reads them.

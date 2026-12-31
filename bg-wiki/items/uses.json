@@ -1,5 +1,5 @@
 {
-"about": "From BG Wiki (https://www.bg-wiki.com), CC BY-NC-SA 3.0, changed: only item and quest names. Not GPL. Made by quest-companion's tools/build_uses.py.",
+"about": "From BG Wiki (https://www.bg-wiki.com), CC BY-NC-SA 3.0, changed: only item and quest names. Not GPL. Made by companion/tools/build_uses.py.",
 "items": {
   "10000bynebill": [["Spharai (Level 75)", true], ["Mandau (Level 75)", true], ["Bravura (Level 75)", true], ["Kikoku (Level 75)", true], ["Annihilator (Level 75)", true]],
   "100bynebill": [["Relic Weapons", true], ["Reforged Relic Armor", true]],
