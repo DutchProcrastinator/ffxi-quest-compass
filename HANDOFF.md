@@ -5,7 +5,7 @@
 
 ## Current State
 - Add-on tests pass at 0.99.1. No known bugs.
-- Not tried in the game: 0.50, 0.57 and newer (`TASKS.md`).
+- Not tried in the game: 0.50, 0.57 and newer (the owner's list in `TESTING.local.md`, not committed).
 - The unused-event, no-test and no-server-script `LOOK` lines were not read one by one. Spots no walking line reaches are in `ISLANDS` (`source/tests/test_guide.py`), why not looked into.
 - Server checkout for `check_quest.py`: the small-scripts container's `/root/quest-compass-stubs/server` (2026-12-26); copy its `data` and `scripts` here to check map squares too.
 - The `agy` writers are done. `quest-compass` is outdated: never write there. `merge.py`'s last change is not tried on a real import.
@@ -14,7 +14,7 @@
 - Windower (`Windower4/`) and the game are below the `drive_c` named in `~/.config/quest-compass/config.json`.
 
 ## Next Step
-The in-game checks (`TASKS.md`, "Before 1.0"), in their own chat; fix what is off in `source/quests/*.json` and `source/quests/places.json`.
+The in-game checks (`TESTING.local.md`), which the owner does by hand; fix what is off in `source/quests/*.json` and `source/quests/places.json`.
 
 **Import** (`source/` unless said):
 1. Into a new empty folder FETCHED: the container's `repo/` (without `.git`) as `repo/`, and each written job of `jobs/` as `jobs/<id>/` (only `quests/<id>.json`, `quests/places.json`, `questcompass/wiki.py`, `tools/build_wiki.py` are needed).

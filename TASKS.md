@@ -4,35 +4,12 @@
 Get everything done for 1.0, which also goes to Windower. The in-game checks are done in a chat of their own.
 
 ## Before 1.0
-- The in-game checks below, a clean install on a Windower that never had it, and a try on retail.
+- The in-game checks, kept in the owner's private `TESTING.local.md` (not committed).
 - The owner: the open points in `docs/windower-submission.md` (BSD copy, data licences, size), and asking on Windower's Discord.
 - Then: version 1.0, `python3 tools/build_release.py`, GitHub release, Windower pull request (ask first).
 
 ## Immediate Next Steps
-- Version 0.94 in the game: open a few of the newly written quests (A Candlelight Vigil, Shattering Stars, one in The Eldieme Necropolis): steps, squares and routes are right.
-- Version 0.96 in the game: the Crematory Hatch (Rubbish Day) and the Horlais Peak entrance in Yughott Grotto are marked on the right map.
 - Spots no walking line reaches (`ISLANDS`): their mesh is cut off there (ledges, doors, warps); rebuilding changes nothing (checked 2026-12-31). The route ends in a straight guess. Fixing one needs the way in, seen in the game (`JOINS` in `source/tools/build_roads.py`).
-- Version 0.93 in the game: Upgrades, both Don't sell lists and their two checkboxes: they match your bags, each item is in the right list, opens without a stutter, and Open quest works.
-- Version 0.90 in the game: finish Bonds That Never Die or another quest with a kept item (Boy and the Beast list in `KEEP`, `tools/build_data.py`): the add-on stays on it and shows the Keep line under Optional.
-- Version 0.86 in the game: check the three hides in Breaking the Ice, the switch to trade instructions after speaking to Leadavox, and a later step ticking when you get its item early. Check that a preview ends on reaching its step and that the main map opens whole after switching characters.
-- Version 0.82 in the game: zoom the second map, log out and open that map on another character. It should show the whole map. Check that the main map redraws when the route disappears.
-- Version 0.83 in the game: swords on battle steps, a bag that turns green, an hourglass on In a Haze of Glory.
-- Version 0.81 in the game: switch Settings, Extra step icons, on: the steps of The Price of Valor show clocks and arrows that don't overlap the titles, in all three styles.
-- Version 0.79 in the game: zoom the map with the wheel on you where there is nowhere to go, and walk: the map moves along.
-- Version 0.78 in the game: log in East Ronfaure [S], go to town and come back: the faint squares are still there. A step in a mine with several maps shows your floor. Olduum: the point's name (`Excavation Site`) is from BG Wiki, check that it is marked.
-- Version 0.77 in the game: The Price of Valor says Bring several: Hatchet; with one the count line is not green, with two it is.
-- Version 0.76 in the game: the dotted circle follows you, and points appear about as they enter it.
-- Version 0.75 in the game: on The Price of Valor's logging step, run around East Ronfaure [S]: green squares where logging points are, faint after you walk off, gone once you return to a used-up spot.
-- Version 0.73 in the game: on The Price of Valor, click Hatchet on the Bring line: a route to the quickest seller with its price; Go back returns.
-- Version 0.70 in the game: finish a quest or mission whose last step starts a cutscene: the step stays until the cutscene ends, then the next one shows.
-- Version 0.72 in the game: A Nation on the Brink step 2 says about 5 min (four scenes added up).
-- Version 0.62 in the game: switch Settings, Only show monsters on map where you can't ride, on: no danger marks in West Ronfaure, still there in a dungeon such as King Ranperre's Tomb.
-- Version 0.59 in the game: Settings, Reset read speed: the line goes back to 0 of 5 and the button goes away.
-- Version 0.58 in the game: the expansion's button, an expansion, then a quest in its list; Back to the story; the quest page without the Choose bar, in all three styles.
-- Version 0.57 in the game: on Daughter of a Knight's "Get a Cernunnos Bulb" step without a bulb, the route leads to a Wandering Sapling.
-- Version 0.50 in the game: pick The original story under the expansion's button, log out and in: the window shows Wings of the Goddess again (for a character past Cavernous Maws).
-
-- Version 0.80 in the game: The Price of Valor step 6 only says to examine the Felled Trees; steps elsewhere have no warp advice.
 
 ## Later
 - No way known yet (route check, 0.45): Middle Delkfutt's Tower, Stellar Fulcrum and Empyreal Paradox (on the way of some missions), and battle or instance zones such as Dynamis, Nyzul Isle, Walk of Echoes, Provenance.
