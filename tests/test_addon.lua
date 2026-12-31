@@ -1770,21 +1770,25 @@ do
     assert(pace.measured() == 400)
     assert(cutscenes.length(step) == 'About 1 min of cutscene at your speed.', cutscenes.length(step))
     scene_of(36000)             -- away from the keyboard: the median does not move
-    scene_of(5, '99:1')         -- an event the game's files don't say
+    scene_of(5)                 -- skipped: nobody reads that fast, so not counted
+    scene_of(60, '99:1')        -- an event the game's files don't say
     assert(pace.measured() == 400 and select(2, pace.measured()) == 6)
     for _ = 1, 50 do scene_of(240) end
     assert(pace.measured() == 100 and select(2, pace.measured()) == 50 and #store.load(file) == 50)
     assert(cutscenes.length(step) == 'About 4 min of cutscene at your speed.', cutscenes.length(step))
     pace.watch(0, 0)
     pace.watch(4, 0)            -- two events in a row: the second is timed from the first's answer
-    pace.answered('87:1', 30)
-    pace.answered('87:1', 50)
+    pace.answered('87:1', 90)
+    pace.answered('87:1', 165)
     for _ = 1, 4 do pace.work() end
     local kept = store.load(file)
-    assert(kept[49][2] == 30 and kept[50][2] == 20)
+    assert(kept[49][2] == 90 and kept[50][2] == 75)
     pace.set(false)             -- switched off: nothing timed, 200 words a minute again
     scene_of(60)
-    assert(cutscenes.length(step) == 'About 2 min of dialog to read.' and store.load(file)[50][2] == 20)
+    assert(cutscenes.length(step) == 'About 2 min of dialog to read.' and store.load(file)[50][2] == 75)
+    store.save(file, {{400, 1}, {400, 60}})      -- impossible times from an earlier version are dropped
+    pace.init(file)
+    assert(select(2, pace.measured()) == 1)
 end
 
 -- Through the game's own events: status 4 to the answer that ends it.
@@ -1802,7 +1806,10 @@ do
         end
         pass(0)
         pass(4)
+        local clock = os.clock
+        os.clock = function() return clock() + 120 end      -- two minutes of reading
         events['outgoing chunk'](0x05B, ('\0'):rep(16) .. '\87\0\1\0', nil, injected)
+        os.clock = clock
         frames(5)
         return select(2, pace.measured())
     end

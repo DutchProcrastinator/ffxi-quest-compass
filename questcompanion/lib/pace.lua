@@ -7,12 +7,16 @@ local pace = {}
 
 local KEPT, LEAST = 50, 5       -- cutscenes counted, and how many are needed before they say anything
 local SHORT = 50                -- words: an event with less is a menu or a few lines, not a cutscene
+-- Words a minute nobody reads: the scene was skipped, or it was a menu whose many lines are mostly never shown.
+local MOST = 400
 local EVENT = 4                 -- the player's status in a cutscene or menu
 
 local path, samples             -- {words, seconds} of the latest cutscenes, oldest first
 local on = false
 local status, start             -- as last seen, and when this cutscene began
 local pending = {}              -- timed, its words not counted yet
+
+local function readable(sample) return sample[2] > 0 and sample[1] / sample[2] * 60 <= MOST end
 
 local function speed()
     if #samples < LEAST then return nil end
@@ -27,7 +31,10 @@ local function apply() cutscenes.speed = on and speed() or nil end
 
 -- One file for every character: it is you who reads.
 function pace.init(file)
-    path, samples = file, store.load(file)
+    path, samples = file, {}
+    for _, sample in ipairs(store.load(file)) do      -- earlier versions kept the impossible ones too
+        if readable(sample) then samples[#samples + 1] = sample end
+    end
 end
 
 function pace.set(value)
@@ -67,7 +74,7 @@ function pace.work()
     local words = cutscenes.count(next_one.key)
     if words == nil then return end         -- still being counted
     table.remove(pending, 1)
-    if not words or words < SHORT or next_one.seconds <= 0 then return end
+    if not words or words < SHORT or not readable({words, next_one.seconds}) then return end
     samples[#samples + 1] = {words, next_one.seconds}
     while #samples > KEPT do table.remove(samples, 1) end
     store.save(path, samples)

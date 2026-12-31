@@ -4,6 +4,7 @@
 0.94: every stub is written and imported (351 quests; 97 by `agy`, 254 by Claude). No stubs are left. Python and add-on tests pass; not tried in the game.
 
 ## Current State
+- 0.95: impossibly fast cutscene times are no longer counted in your reading speed (the saved file gives 137 words a minute, so step 7 of Bonds That Never Die is about 4 min). Copied to Windower's folder, not tried in the game.
 - 0.94: the last 351 quests. Checker: 35 `ERROR` lines, the ones looked at are the checker's limits (events and items in shared or other quests' scripts, the server's enum spelling, a `???` that moves); not every one was read. Its `LOOK` lines were not reviewed. New spots no walking line reaches are in `ISLANDS` (`tests/test_guide.py`), why not looked into.
 - 0.93: "In inventory" / "In storage" checkboxes on the Upgrades page filter both Don't sell lists. Copied to Windower's folder, not tried in the game.
 - 0.92: "Don't sell" is two sections, quests/missions and upgrades, split by the wiki table's type (`build_uses.py`). Copied to Windower's folder, not tried in the game.
