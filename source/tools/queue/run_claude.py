@@ -57,7 +57,7 @@ def run(item):
         return
     job = JOBS / ident
     shutil.rmtree(job, ignore_errors=True)
-    shutil.copytree(queue.REPO, job, ignore=shutil.ignore_patterns(".git"))
+    queue.copy_repo(job, ident)
     command = sandbox(job) + [str(CLAUDE), "-p", queue.prompt(ident, group, q) + NO_TESTS + TICKS, "--model", MODEL,
                               "--output-format", "json", "--tools", TOOLS, "--allowedTools", TOOLS,
                               "--add-dir", str(SERVER), str(WIKI), "--strict-mcp-config"]

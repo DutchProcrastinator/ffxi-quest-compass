@@ -53,6 +53,7 @@ Different from the instructions, because others are written at the same time and
 - Zones with several maps are allowed: use the wiki's map square, leave "map" out on new spots, and report each one.
 - For an instance or battlefield zone, the spot is the entrance outside it.
 - A checker ERROR only about the stub's name against the server's spelling is expected; don't rename.
+bg-wiki/ holds only this quest's file, on purpose: don't remake the others, and ignore test failures that come from that.
 Don't update HANDOFF, TASKS or DECISIONS. No git. Finish with the report, short.'''
 
 
@@ -74,6 +75,16 @@ def done(ident):
         return False
 
 
+def copy_repo(job, ident):
+    """The repo without .git, and of bg-wiki/ only this quest's file and the licence: a full copy per job ran the disk
+    out of inodes. The writers read the wiki from ~/.local/share/bg-wiki (tools/search_wiki.py), not from bg-wiki/."""
+    def skip(folder, names):
+        if Path(folder) == REPO / "bg-wiki":
+            return [n for n in names if n not in (f"{ident}.json", "licence.json", "README.md")]
+        return [n for n in names if n == ".git"]
+    shutil.copytree(REPO, job, ignore=skip)
+
+
 def run(item):
     global failed
     ident, group, q = item
@@ -81,7 +92,7 @@ def run(item):
         return
     job = JOBS / ident
     shutil.rmtree(job, ignore_errors=True)
-    shutil.copytree(REPO, job, ignore=shutil.ignore_patterns(".git"))
+    copy_repo(job, ident)
     command = ["/root/.local/bin/agy", "--no-server", "--add-dir", "/root/.local/share/bg-wiki", "--add-dir", str(SERVER), "--mode", "auto",
                       "--model", MODEL, "--output-format", "json", "-p", prompt(ident, group, q)]
     out, err = JOBS / f"{ident}.json", JOBS / f"{ident}.err"
