@@ -11,6 +11,12 @@ Get everything done for 1.0, which also goes to Windower. The in-game checks are
 ## Immediate Next Steps
 - Spots no walking line reaches (`ISLANDS`): their mesh is cut off there (ledges, doors, warps); rebuilding changes nothing (checked 2026-12-31). The route ends in a straight guess. Fixing one needs the way in, seen in the game (`JOINS` in `source/tools/build_roads.py`).
 
+## Found, not fixed (2026-12-31)
+- In Defiant Challenge: the three crumb steps' notes and texts follow BG Wiki's order, which differs from the server's; the marked spots follow the server. Which is right on retail needs the game.
+- A Fluttery Fiend step 3 says the Cavernous Maw is at E-3; the marked spot is at G-10.
+- About 285 step notes name another square than the game's map has for the marked spot, nearly all the wiki's. 20 are two or more squares apart; only the two above were judged.
+- Bug hunt of the Python in `source/`: only skimmed. Start with `build_wiki.py`, `check_quest.py`, `guide.py`.
+
 ## Later
 - No way known yet (route check, 0.45): Middle Delkfutt's Tower, Stellar Fulcrum and Empyreal Paradox (on the way of some missions), and battle or instance zones such as Dynamis, Nyzul Isle, Walk of Echoes, Provenance.
 - Long walk estimates that may be gaps in the walking lines, not real detours: in Reisenjima, Castle Oztroja [S], Castle Zvahl Keep [S], Woh Gates, Rala Waterways. (Abyssea has no walking lines at all: the map shows a straight line there.)

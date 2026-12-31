@@ -1,11 +1,13 @@
 # HANDOFF.md
 
 ## Resume here
-**Goal** (the owner): do as much as possible before 1.0; 1.0 is also what gets offered to Windower. In-game checks happen in another chat. Never publish the 1.0 release or open the Windower pull request unasked.
+**Goal** (the owner): do as much as possible before 1.0; 1.0 is also what gets offered to Windower. In-game checks happen in another chat. Never publish the 1.0 release or open the Windower pull request unasked. Commit and push small verified changes (AGENTS.md).
 
-**Done** (pushed, 0.99.4): 1.0 preparation; Windower's copy without BG Wiki's text and with BSD code (owner agreed); copied sentences reworded; `tools/*.py` and the add-on's Lua bug-hunted. Python in `source/` not. Zones with no known way and long walk estimates not looked into. `ISLANDS` spots are mesh gaps.
+**Done** (0.99.6): auto-ticks for nine key item steps (pouch of weighted stones, tuning forks, loadstone, Voidwatch alarum). Quest data checked: no spot references missing. `source/` Python only skimmed (tests pass, `merge.py` read); no full hunt yet.
 
-**Next:** the owner's in-game checks and Discord question (`docs/windower-submission.md`).
+**Open:** see "Found, not fixed" in `TASKS.md`.
+
+**Next:** the owner's in-game checks (`TESTING.local.md`; its first command copies the add-on into Windower) and asking on Windower's Discord about the GPL data and the size (`docs/windower-submission.md`).
 
 ## Completed (2026-12-31)
 0.98 to 0.99.1: preparation for 1.0 (crash-safe saving, two bugs, licence and readme in the add-on folder, `tools/build_release.py`, `docs/windower-submission.md`). Not tried in the game. Not copied to Windower: the in-game chat should copy `questcompanion/.` first.

@@ -27,7 +27,7 @@
     {
      "title": "Get the Pouch of weighted stones",
      "note": "Garlaige Citadel, G-8 on the first map. You get a key item.",
-     "done": [
+     "done": [{"key_item": 1846}, 
       {
        "key_item": 2140
       },
@@ -51,7 +51,7 @@
       "120": "to-garlaige"
      },
      "head": "Examine the ??? for the Pouch of weighted stones",
-     "text": "The ??? is on the floor, south of where you come in from Sauromugue Champaign. With the pouch you can open the Banishing Gates alone: select the gate. Tick this step yourself once you have it. Undead attack on low HP, even through Sneak and Invisible."
+     "text": "The ??? is on the floor, south of where you come in from Sauromugue Champaign. With the pouch you can open the Banishing Gates alone: select the gate. Undead attack on low HP, even through Sneak and Invisible."
     },
     {
      "title": "Bomb Coal: fragment 1",

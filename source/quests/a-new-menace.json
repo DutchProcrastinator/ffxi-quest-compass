@@ -63,7 +63,7 @@
       "text": "Speak with any Voidwatch Officer to receive a Voidwatch alarum. Keep a free inventory slot.",
       "zone": 235,
       "spot": "voidwatch-officer",
-      "done": []
+      "done": [{"key_item": 2048}]
     },
     {
       "title": "Report to the Audience Chamber",

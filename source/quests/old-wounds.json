@@ -74,7 +74,7 @@
       "text": "Finish the quest Open Sesame to get the Loadstone. With it you can use the weighted doors in Quicksand Caves alone. If others open the doors for you, you can skip this. The guide does not tick this step by itself.",
       "zone": 114,
       "spot": "lokpix",
-      "done": []
+      "done": [{"key_item": 2051}]
     },
     {
       "title": "Open the Altepa Gate",
