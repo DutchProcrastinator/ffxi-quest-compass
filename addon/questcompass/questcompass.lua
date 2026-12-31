@@ -30,7 +30,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 -- Read-only: it sends nothing to the game or the server, only writes files in its data folder.
 _addon.name = 'QuestCompass'
 _addon.author = 'quest-compass'
-_addon.version = '0.14'
+_addon.version = '0.15'
 _addon.commands = {'questcompass', 'qc'}
 
 local POSITION_DELAY, HEARTBEAT, PROGRESS_DELAY = 0.2, 2, 1
@@ -265,8 +265,12 @@ local function position()
         return ('"logged_in":%s,"zone":%d'):format(tostring(info.logged_in == true), info.zone or 0)
     end
     local clock = info.time and (',"time":%d'):format(math.floor(info.time)) or ''       -- minutes into the game day
-    return ('"logged_in":true,"zone":%d,"x":%.2f,"y":%.2f,"z":%.2f,"facing":%.3f%s')
-        :format(info.zone, me.x, me.y, me.z, me.facing or 0, clock)
+    -- Who you are talking to (status 4: a conversation or cutscene), so the app can show what to say to them.
+    local player = windower.ffxi.get_player()
+    local other = player and player.status == 4 and windower.ffxi.get_mob_by_target('t')
+    local talking = other and other.name and (',"talking":"%s"'):format((other.name:gsub('[%c"\\]', ''))) or ''
+    return ('"logged_in":true,"zone":%d,"x":%.2f,"y":%.2f,"z":%.2f,"facing":%.3f%s%s')
+        :format(info.zone, me.x, me.y, me.z, me.facing or 0, clock, talking)
 end
 
 local function progress()

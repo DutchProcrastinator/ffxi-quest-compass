@@ -2324,4 +2324,34 @@ do
     for _, id in ipairs({'the-swarm', 'a-moonlight-requite', 'ad-infinitum'}) do assert(story.by_id[id].open, id) end
 end
 
+-- A step that lists who to talk to: what to say shows while you talk to one of them.
+do
+    local talk, story = require('lib/talk'), own_story
+    local mob, places = windower.ffxi.get_mob_by_target, story.places
+    local step = {zone = 87, talk = {{spot = 'quiz', gives = 'up to 6', say = {'Smilodons'}}, {spot = 'knight', gives = '1'}}}
+    story.places = function() return {[87] = {quiz = {label = 'Farouel, K-7'}, knight = {label = 'Andagge, H-9'}}} end
+    local name = 'Farouel'
+    windower.ffxi.get_mob_by_target = function() return name and {name = name} end
+    local function said() return text('Smilodons') ~= nil end
+    local function ask() return step end
+    talk.watch(0, 87, ask)
+    assert(not said())
+    talk.watch(4, 87, ask)
+    assert(said() and text('Farouel, up to 6'))
+    name = nil
+    talk.watch(4, 87, ask)      -- stays for the whole conversation
+    assert(said())
+    talk.watch(0, 87, ask)
+    assert(not said())
+    for _, other in ipairs({'Andagge', 'Somebody'}) do       -- nothing to say to them
+        name = other
+        talk.watch(4, 87, ask)
+        assert(not said())
+    end
+    name = 'Farouel'
+    talk.watch(4, 88, ask)
+    assert(not said())
+    windower.ffxi.get_mob_by_target, story.places = mob, places
+end
+
 print('ok')

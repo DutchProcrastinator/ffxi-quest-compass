@@ -528,7 +528,7 @@ crest, Quadav crest, Yagudo crest, Ruby Quadav, Joker card, Toraimarai Coffer Ke
 Stonemason, Gigas Spirekeeper, Gigas Torturer, Magic Urn, Barbaroi Axe, Zacc, Enu, Fallen Star, Cactus Stems, Goltata, Rose
 Wand, Oak Staff, Mythril Rod, New Moon Armlets, Jatan-Paratan, Yuli Yaam, Yung Yaam, Aramu-Paramu, Ruslan, Rosewood Lumber,
 Rosewood Log, Chaupire, Faerie Piccolo, Divination Sphere, Astragalos, Block of Yagudo Glue, Cathedral Tapestry,
-Pot of honey, Ten of Cups Card""".replace("\n", " ").split(", ")
+Pot of honey, Ten of Cups Card, Aissaville, Andagge, Coucheutand, Eumielle, Mailleronce, Remiotte""".replace("\n", " ").split(", ")
 
 
 # Where the page has another name.

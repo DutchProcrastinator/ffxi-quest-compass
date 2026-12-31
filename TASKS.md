@@ -78,6 +78,7 @@ Ideas asked for by the owner, not planned and not to be built until asked. They 
 - Grow from a quest companion into a general companion that can do it all.
 
 ## Recently Completed
+- [2026-12-31] Proof of Valor lists everyone to talk to, with routes and answers on screen while you talk to them (app, add-on 0.15 and 1.1.0). Tests; the app's page seen in headless Firefox; not tried in the game.
 - [2026-12-30] Real steps for 32 more Abyssea side quests, the Altepa and Uleguerand Dominion Ops among them (`agy`, on the owner's last weekly quota). Checked by the tools; not read through or checked in the game.
 - [2026-12-30] Reading time for 406 more steps (asked by the owner): stubs included, and the server's scripts of the other quest logs loaded. Tests, `check_quest.py` and the game's files; not checked in the game.
 - [2026-12-30] Reading time for 284 more steps (asked by the owner): `cutscene` field and `tools/build_cutscenes.py`. Tests, `check_quest.py` and the game's files; not checked in the game.

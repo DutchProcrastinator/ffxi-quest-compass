@@ -1178,6 +1178,23 @@ class Guide:
                 if s.get("wait", {}).get("after") == quest["id"]]
         return f"Wait ahead: {'; '.join(out)}." if out else ""
 
+    def talk(self, step, position):
+        """(who the step says to talk to, the one of them you are talking to now). route: [link name, number] of the way there."""
+        zone, out, talking = step.get("zone"), [], None
+        for entry in step.get("talk", ()):
+            spot = self.spot(zone, entry["spot"])
+            if not spot:        # no map of the zone
+                continue
+            label = spot["label"]
+            name = label.split(",")[0]
+            number = next((i for i, to in enumerate(self.routes.get(name, [])) if tuple(to) == (zone, entry["spot"])), None)
+            one = {"name": name, "label": label, "gives": entry["gives"], "say": entry.get("say", []),
+                   "route": None if number is None else [name, number]}
+            out.append(one)
+            if one["say"] and position.get("talking") == name and position.get("zone") == zone:
+                talking = one
+        return out, talking
+
     # Everything the window needs
 
     def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None, destination=None, wording=None, undone=(), floor=None, now=None, times=None, peek=None, dangers=True, ticked=0, bags=None, icons=False):
@@ -1209,6 +1226,9 @@ class Guide:
             peek = None
         shown = current if peek is None else peek      # the step in view
         step = steps[shown] if shown < len(steps) else {}
+        talk, talking = self.talk(step, position)      # before the step is swapped for a route of your own
+        if not talking and current < len(steps):
+            talking = self.talk(steps[current], position)[1]
         # Finished, and something optional left to do: its place is where the route goes.
         extra = extras[ticked] if current == len(steps) and peek is None and not destination and ticked < len(extras) else None
         if extra:
@@ -1240,6 +1260,7 @@ class Guide:
         level = next(iter(progress.get("jobs", {}).values()), None)     # the add-on writes the main job first
         out = {
             "spots": pointed(step), "note": step.get("note", ""),       # for maps opened from a link
+            "talk": talk, "talking": talking,
             "dangers": self.search.dangers(zone, level, chosen) if dangers and entry else [],
             "nation": {"original": self.home_of(progress), "wotg": self.campaign}.get(self.expansion(quest)),     # None: it plays no part
             "id": quest["id"], "picked": picked in self.by_id, "label": quest["label"], "wiki": url(quest.get("page", quest["name"])),

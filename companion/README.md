@@ -104,6 +104,9 @@ Maps open in a second window, which stays open beside the guide: you are on it w
 
 After a click on a name, Go back at the top of the list takes you to where you were, also after opening a quest or a route from there.
 
+## Who to talk to
+A step that sends you to several people lists them, with what to answer or hand over: click a name or its Route button for the way there. While you talk to one of them, that answer shows at the top of the screen and goes away when the conversation ends. So far: Proof of Valor. Not tried in the game.
+
 ## Search
 Click the field on the Search page and type part of a name, or use `//qcm find` and part of a name. While the field has the keyboard the game gets no keys; Enter, Esc or a click anywhere gives it back, as does a minute without typing, leaving the game's window or zoning. The field reads the keys as a US keyboard has them. A quest or mission opens; a zone, monster or NPC shows on a map in the second window, with a route there. With Notorious Monsters (purple) and monsters above your level (orange) marked on the guide's map, point at one for its name. Monsters that only appear in a Campaign battle are left off. Their positions come from a server emulator and were not checked in the game.
 

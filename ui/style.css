@@ -224,3 +224,10 @@ main{display:grid;grid-template:"quest todo" auto "quest map" minmax(0,1fr) "que
 .full .gauge i{background:var(--ok)}.full small,.far .over{color:var(--ok)}
 #tabs{margin-block:12px}#tabs [aria-current]{border-color:var(--go);box-shadow:inset 0 -3px var(--go)}
 @media(prefers-reduced-motion:reduce){.ping{animation:none;r:12px;opacity:.7}#me,#games img{transition:none}}
+
+/* Who to talk to, and what to say to the one you are talking to */
+#talk > div { display: flow-root; margin-top: 0.5em; }
+#talk button { float: right; margin-left: 0.5em; }
+#talk small { display: block; opacity: 0.75; }
+#talking { position: fixed; top: 0.5em; left: 50%; transform: translateX(-50%); z-index: 20; width: min(92vw, 28em);
+  padding: 0.6em 0.9em; border: 2px solid var(--claim); border-radius: 0.5em; background: var(--panel); color: var(--ink); }

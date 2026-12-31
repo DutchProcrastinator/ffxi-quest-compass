@@ -310,6 +310,27 @@ function signs(found) {
   return box;
 }
 
+// Who the step says to talk to, and what to say to the one you are talking to.
+function drawTalk(v) {
+  $("talk").hidden = !v.talk?.length;
+  part("talk", v.talk, () => $("talk").replaceChildren(make("b", "Who to talk to"), ...(v.talk || []).map(one => {
+    const row = make("div"), text = make("span", `${one.label}, ${one.gives}`);
+    if (one.route) {
+      const go = make("button", "Route");
+      go.setAttribute("aria-label", `Route to ${one.name}`);
+      go.onclick = () => follow({destination: one.route});
+      row.append(go);
+    }
+    row.append(text, ...one.say.map(line => make("small", line)));
+    return row;
+  })));
+  $("talking").hidden = !v.talking;
+  part("talking", v.talking, () => {
+    const one = v.talking;
+    if (one) $("talking").replaceChildren(make("b", `${one.name}, ${one.gives}`), ...one.say.map(line => make("div", line)));
+  });
+}
+
 function drawText(v) {
   part("clock", v.clock, () => { $("timesclock").textContent = v.clock; });
   drawTimes(v.timers);
@@ -340,6 +361,7 @@ function drawText(v) {
     credit.append("From BG Wiki: ", page, ", ", licence, q.changed ? `. Changed: ${q.changed}.` : ". Not changed.");
     $("quote").replaceChildren(words, credit);
   });
+  drawTalk(v);
   drawTrip(v);
   part("name", [v.label, v.quest], () => $("name").replaceChildren(`${v.label}: `, anchor(v.quest, v.wiki)));
   $("about").textContent = v.about;

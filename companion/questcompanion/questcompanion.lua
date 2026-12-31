@@ -3,7 +3,7 @@
 -- FastCS, only when you click the button for it. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '1.0.5'
+_addon.version = '1.1.0'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local db = require('lib/db')
@@ -31,6 +31,7 @@ local field = require('lib/field')
 local model = require('lib/model')
 local pace = require('lib/pace')
 local scan = require('lib/scan')
+local talk = require('lib/talk')
 local floors = require('lib/floors')
 
 local TITLE, CONTROL = 30, 22            -- height of the title bar, width of its buttons
@@ -231,6 +232,13 @@ end
 
 function app.redraw() draw() end
 function app.changed() stale, next_plan, next_tour = true, 0, 0 keep() draw() side.draw() end
+-- The step you are on, for what to say to someone.
+local function current_step()
+    if not (app.quest and app.progress) then return end
+    local details = story.details(app.quest)
+    return details and details.steps[story.step(app.quest, memory, app.progress) + 1]
+end
+
 -- Where you were when you clicked a name, for the Go back button. It lasts until you go elsewhere yourself.
 local function remember()
     local view = app.view
@@ -320,6 +328,12 @@ function app.follow(name, as_quest)
     remember()
     app.view.link = {name = name, step = (step_in_view())}
     app.go('link')
+end
+
+-- The way to someone the step lists, with a Go back button.
+function app.go_to_talk(zone, spot)
+    remember()
+    app.go_to({zone = zone, spot = spot})
 end
 
 -- The way to whichever of these places is quickest to reach for an item, with a Go back button.
@@ -1335,6 +1349,7 @@ windower.register_event('prerender', function()
         side.place_me()
         local player = windower.ffxi.get_player()
         pace.watch(player and player.status, now)
+        talk.watch(player and player.status, app.zone, current_step)
     end
     -- Also while the window is closed: a new day is worth telling then too.
     if now >= next_watch then
@@ -1458,6 +1473,7 @@ windower.register_event('zone change', function(zone)
 end)
 
 windower.register_event('logout', function()
+    talk.clear()
     side.close()
     side.forget()
     map_zoom = zoom.new()
@@ -1479,6 +1495,7 @@ windower.register_event('logout', function()
     app.view = {page = 'quest', scroll = {}, open = {}}
 end)
 windower.register_event('unload', function()
+    talk.clear()
     side.close()
     hide()
     field.release()

@@ -291,6 +291,20 @@ function pages.quest(app)
             add(rows, note('No text for this step.'))
         end
         advised = (text .. ' ' .. quoted):lower():find('fast ?cs') ~= nil
+        if step.talk then
+            add(rows, head('Who to talk to'))
+            for _, entry in ipairs(step.talk) do
+                local spot = (story.places()[step.zone] or {})[entry.spot]
+                if spot then
+                    local function go() app.go_to_talk(step.zone, entry.spot) end
+                    add(rows, {text = spot.label .. ', ' .. entry.gives, buttons = {{'Route', go}}, call = go, wrap = true,
+                               tight = entry.say ~= nil})
+                    for index, say in ipairs(entry.say or {}) do
+                        add(rows, {text = say, color = 'mute', size = 9, indent = 10, tight = index < #entry.say})
+                    end
+                end
+            end
+        end
         if step.scan then
             add(rows, note('Run around with the map open. Green squares are gathering points near you, faint ones spots where you saw one before. The circle is how far it sees.'))
         end

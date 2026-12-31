@@ -154,3 +154,7 @@ agy --model gemini-4-neon-low --mode auto --add-dir ~/.local/share/bg-wiki --add
   -p 'Read AGENTS.md and docs/adding-quests.md and follow them to add one quest: "Quest Name". SERVER is ..., the navigation meshes are in ...'
 ```
 `DRIVE_C` is the folder with the game, as chosen in the app; without it map squares are not checked. In a trial on 2026-12-27 Gemini Neon Low did this well in about two minutes per quest; Hydrogen Low made mistakes in the order of the steps, and Neon High was stopped after four minutes without a file.
+
+## Who to talk to
+
+A step that sends the player to several people may list them: `"talk": [{"spot": "farouel", "gives": "up to 6 signatures", "say": ["Smilodons"]}]`. `spot` is in the step's zone in `places.json`, its label starting with the person's name, which must be a link name (`TERMS` in `questcompass/wiki.py`). `say` shows on screen while you talk to them; leave it out when there is nothing to choose or hand over.
