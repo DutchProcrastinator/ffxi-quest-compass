@@ -365,12 +365,18 @@ local function mounts(who)
     return section('mounts', 'Mounts', rows)
 end
 
+local map_sources      -- db/maps.lua: {zone, spot, note = price or how} of each map, by its name
+
 local function maps(who)
+    map_sources = map_sources or require('db/maps')
     local rows = {}
     for _, found in ipairs(key_item_rows(who, 'Magical Maps')) do
-        if not TEMPORARY_MAPS[found[2]:lower()] then rows[#rows + 1] = row(found[2], found[1], '', '', nil, nil, links.url(found[2])) end
+        if not TEMPORARY_MAPS[found[2]:lower()] then
+            rows[#rows + 1] = row(found[2], found[1], '', '', nil, nil, links.url(found[2]))
+            if not found[1] then rows[#rows].places = map_sources[found[2]:lower()] end
+        end
     end
-    return section('maps', 'Maps', rows)
+    return section('maps', 'Maps', rows, 'Click a map for the way to the quickest one to get it from.')
 end
 
 local function crafts(who)

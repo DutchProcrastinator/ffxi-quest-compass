@@ -405,6 +405,8 @@ def targets(zone, places, travel):
     out |= {desk["name"]: [*desk["at"], desk["z"]] for desk in travel["desks"] if desk["zone"] == zone}
     out |= {ship["id"]: [*ship[at], ship[z]] for ship in travel["ships"] for end, at, z in SHIP_ENDS if ship[end] == zone}
     out |= {door["name"]: door["at"] for door in places["entrances"] if door["from"] == zone}
+    maps = json.loads((ROOT / "questcompass" / "maps.json").read_text(encoding="utf8"))["maps"]
+    out |= {s["spot"]: s["world"] for found in maps.values() for s in found if s["zone"] == zone and "spot" in s}
     return out
 
 

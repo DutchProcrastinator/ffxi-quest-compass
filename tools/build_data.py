@@ -446,6 +446,11 @@ def write_travel(db, ways):
     write_roads(db / "roads", roads)
 
 
+def map_sources():
+    """{map name: where it is bought or obtained}, from tools/build_maps.py."""
+    return json.loads((SOURCE / "questcompass" / "maps.json").read_text(encoding="utf8"))["maps"]
+
+
 def shops():
     """{item: the NPCs that sell it}, from tools/build_shops.py."""
     return json.loads((SOURCE / "questcompass" / "shops.json").read_text(encoding="utf8"))["items"]
@@ -572,6 +577,12 @@ def main():
     for found in shops().values():
         for s in found:
             spots.setdefault(s["zone"], {})[s["spot"]] = {"world": s["world"], "map": s.get("map", 0) + 1, "label": s["label"]}
+    for found in map_sources().values():
+        for s in found:
+            if "spot" in s:
+                spots.setdefault(s["zone"], {})[s["spot"]] = {"world": s["world"], "map": s.get("map", 0) + 1, "label": s["label"]}
+    write(db / "maps.lua", {name: [{1: s["zone"], 2: s.get("spot", ""), "note": s["note"]} for s in found] for name, found in map_sources().items()},
+          "Where each map is bought or obtained: zone, spot, price or how (BG Wiki's facts; positions from LandSandBoat).")
     write(db / "places.lua", spots, "Places the steps point at, from quest-compass (GPL-3.0-or-later; positions from LandSandBoat).")
 
     write_travel(db, ways)

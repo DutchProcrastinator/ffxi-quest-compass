@@ -883,8 +883,13 @@ local function character_now(app)
 end
 
 local function upgrade_rows(app, rows, found, all)
-    add(rows, {text = found.name, right = found.note, indent = 10, tight = true,
-               color = found.done and 'ok' or found.done == nil and 'mute' or 'ink'})
+    local head_row = {text = found.name, right = found.note, indent = 10, tight = true,
+                      color = found.done and 'ok' or found.done == nil and 'mute' or 'ink'}
+    if found.places then      -- a map you miss: its name leads to where it is got
+        head_row.text = ui.linked(found.name, {{1, #found.name}})
+        head_row.links = {function() app.find_item(found.name, found.places) end}
+    end
+    add(rows, head_row)
     if found.need ~= '' then add(rows, {text = found.need, color = 'mute', size = 9, indent = 20, tight = true}) end
     for _, item in ipairs(found.items) do
         add(rows, {text = item[1], right = item[2] and 'carried' or '', color = item[2] and 'ok' or 'mute', size = 9, indent = 20, tight = true})

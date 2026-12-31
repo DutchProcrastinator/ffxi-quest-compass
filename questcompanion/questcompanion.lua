@@ -3,7 +3,7 @@
 -- FastCS, only when you click the button for it. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.99.8'
+_addon.version = '0.99.9'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -319,6 +319,12 @@ function app.follow(name, as_quest)
     remember()
     app.view.link = {name = name, step = (step_in_view())}
     app.go('link')
+end
+
+-- The way to whichever of these places is quickest to reach for an item, with a Go back button.
+function app.find_item(name, places)
+    remember()
+    app.go_to({item = name, places = places})
 end
 
 -- The mark behind a name that means a quest or mission.

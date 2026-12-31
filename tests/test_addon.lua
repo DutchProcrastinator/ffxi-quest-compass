@@ -49,7 +49,8 @@ local stores = {}       -- the other bags, by number
 local key_items = {}
 package.preload.resources = function()
     return {zones = {[87] = {en = 'Test Zone'}}, items = {[500] = {en = 'Test Item'}}, item_descriptions = {[500] = {en = 'Made up.'}},
-            jobs = {{en = 'Warrior', ens = 'WAR'}}, skills = {{en = 'Sword', category = 'Combat'}}}
+            jobs = {{en = 'Warrior', ens = 'WAR'}}, skills = {{en = 'Sword', category = 'Combat'}},
+            key_items = {[385] = {en = 'map of Davoi', category = 'Magical Maps'}}}
 end
 _addon = {}
 windower = {
@@ -794,6 +795,14 @@ do
     end
     assert(plan(230).label == 'Hatchet from Ostalie, 500 gil', plan(230).label)
     assert(not links.sellers(res, 'Gnole Claw'))
+    -- Maps: every place one is got from is planned, the nearest vendor first; a zone alone does too.
+    local sources = require('db/maps')
+    local function get(name, zone)
+        return route.plan({zone = zone, progress = bare, marks = {}, destination = {item = name, places = sources[name]}})
+    end
+    assert(get('map of davoi', 230).label == 'map of davoi from Violitte, 600 gil', get('map of davoi', 230).label)
+    assert(get('map of promyvion - holla', 230).label:find('Teal Memosphere', 1, true))
+    for name in pairs(sources) do assert(get(name, 230).head, name) end
     map.zone = real
     links.sellers({zones = {}}, 'Hatchet')       -- the names are built again for whoever comes next
 end
@@ -1707,6 +1716,7 @@ do
     assert(by_id.trusts.rows[1].done and by_id.mounts.rows[1].name == 'Chocobo companion')
     assert(by_id.crafts.rows[1].note == 'level 3' and not by_id.crafts.counted)
     assert(#by_id.maps.rows == 1 and by_id.maps.rows[1].name == 'Map of Norg')      -- not an instance's map
+    assert(by_id.maps.rows[1].places[1].note:find('gil', 1, true))
 
     if not wiki then
         game.stored = {[503] = {{'inventory', 4}}}
@@ -1763,6 +1773,17 @@ end
 press('+ Storage')
 -- The made-up bags are full size, so only the flowers are left to do.
 need('Mog Safe 2')
+
+-- A missing map's name leads to the quickest one that has it, and Go back returns to the list.
+press('+ Maps')
+press('Map of Davoi')
+frames()
+need('Map of Davoi from ')
+need('600 gil')
+press('Go back')
+frames()
+need('Map of Davoi')
+assert(not text('Map of Davoi from '))
 
 -- After switching characters the map window stands where the new one had it.
 do
