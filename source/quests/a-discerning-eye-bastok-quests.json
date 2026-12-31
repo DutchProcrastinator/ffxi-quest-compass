@@ -3,9 +3,8 @@
   "label": "Bastok quest",
   "page": "A Discerning Eye (Bastok)",
   "order": 11071,
-  "about": "Bastok quest.",
+  "about": "Return a dropped item to the right passenger on the airship from Port Bastok.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 88,
     "bit": 71
@@ -18,17 +17,32 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Grin",
-      "note": "Grin, G-7.",
+      "title": "Talk to Grin",
+      "note": "Port Bastok, G-7: Dropped item.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 348
+        }
+      ],
+      "head": "Talk to Grin",
+      "text": "Talk to Grin and accept the quest. You need Bastok Fame level 1. He gives you the Dropped item and shows you a picture of the passenger who lost it, so memorize how they look.",
+      "zone": 236,
+      "spot": "grin"
+    },
+    {
+      "title": "Return the Dropped item",
+      "note": "Bastok-Jeuno Airship: 500 gil.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Grin",
-      "text": "",
-      "zone": 236,
-      "spot": "grin"
+      "head": "Board the next airship and return the Dropped item",
+      "text": "Board the next airship from Port Bastok. Several passengers on board look similar to the one Grin showed you. Talk to them to choose who gets the Dropped item. You only get one chance: choosing the right passenger rewards 500 gil, while choosing the wrong one fails the quest.",
+      "zone": 224
     }
   ]
 }

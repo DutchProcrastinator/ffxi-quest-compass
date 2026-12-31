@@ -2,34 +2,17 @@
   "name": "Legendary Plan B",
   "label": "Windurst quest",
   "order": 12024,
-  "about": "Windurst quest.",
+  "about": "Help the Manustery make some money.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 96,
-    "bit": 44
-  },
-  "completed": {
-    "log": 160,
-    "bit": 44
-  },
-  "requires": [
-    "a-greeting-cardian"
-  ],
+  "current": {"log": 96, "bit": 44},
+  "completed": {"log": 160, "bit": 44},
+  "requires": ["a-greeting-cardian"],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Kopuro-Popuro",
-      "note": "Kopuro-Popuro, H-10.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Kopuro-Popuro",
-      "text": "",
-      "zone": 241,
-      "spot": "kopuro-popuro"
-    }
+    {"title": "Talk to Kopuro-Popuro", "note": "Windurst Woods, H-10. The quest starts.", "done": [{"active": true}, {"event": "241:308"}], "head": "Talk to Kopuro-Popuro to start", "text": "You need Windurst fame level 3 and the quest A Greeting Cardian done. Change zones once after that quest, or Kopuro-Popuro won't offer this one yet. Talk to Kopuro-Popuro to start.", "zone": 241, "spot": "kopuro-popuro"},
+    {"title": "Get a Revival Tree Root", "note": "Auction House, or The Eldieme Necropolis. You need the Revival Tree Root.", "any_order": true, "done": [{"item": 940}, {"event": "241:314"}], "head": "Get a Revival Tree Root", "text": "Buy it on the Auction House. You can also get it from the undead in The Eldieme Necropolis, at any time of day. The ghosts and hounds you hunt for the other two items can drop it too.", "zone": 195},
+    {"title": "Get a Wolf Hide", "note": "Auction House, or The Eldieme Necropolis. You need the Wolf Hide.", "any_order": true, "done": [{"item": 858}, {"event": "241:314"}], "head": "Get a Wolf Hide", "text": "Buy it on the Auction House. You can also get it from hounds in The Eldieme Necropolis, such as Marchosias (level 40-43), Hell Hounds (level 46-49) and Tomb Wolves (level 53-55).", "zone": 195},
+    {"title": "Get a Luminicloth", "note": "Auction House, or The Eldieme Necropolis. You need the Luminicloth.", "any_order": true, "done": [{"event": "241:314"}], "head": "Get a Luminicloth", "text": "Buy it on the Auction House. You can also get it from ghosts in The Eldieme Necropolis, such as Revenants (level 44-47), Blood Souls (level 50-52) and Utukku (level 55-57). It is a rare drop.", "zone": 195},
+    {"title": "Trade Kopuro-Popuro", "note": "Windurst Woods, H-10. Reward: 700 gil and Scentless Armlets.", "done": [{"completed": true}], "head": "Trade the three items to Kopuro-Popuro", "text": "Trade the Luminicloth, Revival Tree Root and Wolf Hide to Kopuro-Popuro together. Keep a free inventory slot for the Scentless Armlets. You also get 700 gil.", "zone": 241, "spot": "kopuro-popuro"}
   ]
 }

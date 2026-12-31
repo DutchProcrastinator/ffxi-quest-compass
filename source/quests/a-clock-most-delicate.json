@@ -2,33 +2,54 @@
   "name": "A Clock Most Delicate",
   "label": "Jeuno quest",
   "order": 13002,
-  "about": "Jeuno quest.",
+  "about": "Help with the upkeep of Jeuno's clock tower.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 104,
-    "bit": 2
-  },
-  "completed": {
-    "log": 168,
-    "bit": 2
-  },
+  "current": {"log": 104, "bit": 2},
+  "completed": {"log": 168, "bit": 2},
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received 1,200 gil and Engineer's Gloves. Save the Clock Tower comes next.",
   "steps": [
-    {
-      "title": "Go to Collet",
-      "note": "Collet, G-7.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "244:202",
-      "head": "Go to Collet",
-      "text": "",
-      "zone": 244,
-      "spot": "collet"
-    }
+    {"title": "Talk to Collet",
+     "note": "Upper Jeuno, G-7. A cutscene.",
+     "done": [{"event": "244:112"}],
+     "zone": 244,
+     "spot": "collet",
+     "head": "Talk to Collet in Upper Jeuno",
+     "text": "You need Jeuno fame level 2 (BG Wiki says 5). The quest also needs a second one, Deal with Tenshodo, partway: it asks for Tenshodo reputation level 2 and a Gold Orcmask. Talking to Collet plays a cutscene, but the quest does not start yet."},
+    {"title": "Check the Door:House",
+     "note": "Upper Jeuno, F-7. Accept to start the quest.",
+     "done": [{"active": true}],
+     "zone": 244,
+     "spot": "clock-door-house",
+     "head": "Check the Door:House west of Collet",
+     "text": "It is the door to the right of Marble Bridge. A cutscene plays; accept to start the quest. If you decline, check the door again."},
+    {"title": "Talk to Garnev",
+     "note": "Lower Jeuno, J-7. Starts Deal with Tenshodo.",
+     "done": [],
+     "zone": 245,
+     "spot": "garnev",
+     "head": "Talk to Garnev in Lower Jeuno",
+     "text": "Garnev starts the quest Deal with Tenshodo and asks for a Gold Orcmask. You need Tenshodo reputation (Norg fame) level 2. If Garnev does not offer it, your reputation is too low."},
+    {"title": "Get a Gold Orcmask",
+     "note": "Orcish Troopers in Davoi or Monastic Cavern.",
+     "done": [],
+     "zone": 149,
+     "head": "Get a Gold Orcmask",
+     "text": "Orcish Troopers drop it, though not every time: in Davoi (level 46 to 49) and Monastic Cavern (level 45 to 49). The Orcish Overlord (level 75) in Monastic Cavern at J-7 drops it too, but BG Wiki says it only appears every 21 to 24 hours. Keep a free inventory slot."},
+    {"title": "Trade the Gold Orcmask to Garnev",
+     "note": "Lower Jeuno, J-7. You get the clock tower oil.",
+     "done": [{"key_item": 19}],
+     "zone": 245,
+     "spot": "garnev",
+     "head": "Trade the Gold Orcmask to Garnev",
+     "text": "Trade Garnev the Gold Orcmask and nothing else. This finishes Deal with Tenshodo and gives you the key item Clock tower oil."},
+    {"title": "Check the Door:House again",
+     "note": "Upper Jeuno, F-7. Finishes the quest.",
+     "done": [{"completed": true}],
+     "cutscene": "244:202",
+     "zone": 244,
+     "spot": "clock-door-house",
+     "head": "Check the Door:House with the oil",
+     "text": "Check the same door west of Collet while you have the Clock tower oil. Keep a free inventory slot: you get Engineer's Gloves and 1,200 gil."}
   ]
 }

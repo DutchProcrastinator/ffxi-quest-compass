@@ -3,9 +3,8 @@
   "label": "Bastok quest",
   "page": "Groceries",
   "order": 11037,
-  "about": "Bastok quest.",
+  "about": "Deliver a note from Tami to her husband Zelman in the Zeruhn Mines.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 88,
     "bit": 37
@@ -15,21 +14,74 @@
     "bit": 37
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 4376,
+      "name": "Meat Jerky",
+      "until": 3
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Tami",
-      "note": "Tami, J-8.",
+      "title": "Talk to Tami",
+      "note": "Bastok Mines, J-8. You get Tami's note.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 152
+        }
+      ],
+      "cutscene": "234:110",
+      "zone": 234,
+      "spot": "tami",
+      "head": "Talk to Tami",
+      "text": "Talk to Tami to start the quest and receive Tami's note, a key item. To finish the quest for good, open and read Tami's note in your Key Items menu before you talk to Zelman. If you do not read it, you only get 10 gil and can repeat the quest."
+    },
+    {
+      "title": "Talk to Zelman",
+      "note": "Zeruhn Mines, I-8. Read Tami's note first.",
+      "done": [
+        {
+          "event": "172:162"
+        }
+      ],
+      "zone": 172,
+      "spot": "zelman",
+      "head": "Talk to Zelman",
+      "text": "Open and read Tami's note in your Key Items menu, then talk to Zelman. If you talk to him without reading the note, he tells you he is busy and Tami gives you 10 gil and resets the quest."
+    },
+    {
+      "title": "Buy Meat Jerky from Griselda",
+      "note": "Bastok Mines, H-5 (Bat's Lair Inn). Costs 110 gil.",
+      "done": [
+        {
+          "item": 4376
+        },
+        {
+          "event": "234:113"
+        }
+      ],
+      "zone": 234,
+      "spot": "griselda",
+      "head": "Buy a Meat Jerky from Griselda",
+      "text": "Buy one strip of Meat Jerky from Griselda in the Bat's Lair Inn for 110 gil. You can also buy one from the Auction House under Food, Meats & Eggs. Keep it in your main inventory so you can trade it."
+    },
+    {
+      "title": "Trade Meat Jerky to Tami",
+      "note": "Bastok Mines, J-8. You get a Rabbit Mantle.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "234:113",
-      "head": "Go to Tami",
-      "text": "",
       "zone": 234,
-      "spot": "tami"
+      "spot": "tami",
+      "head": "Trade Meat Jerky to Tami",
+      "text": "Trade one strip of Meat Jerky to Tami to complete the quest. Make sure you have a free inventory slot for the Rabbit Mantle."
     }
   ]
 }

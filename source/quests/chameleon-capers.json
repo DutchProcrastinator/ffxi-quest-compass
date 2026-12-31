@@ -2,9 +2,8 @@
   "name": "Chameleon Capers",
   "label": "Jeuno quest",
   "order": 13081,
-  "about": "Jeuno quest.",
+  "about": "Luto Mewrilah asks you to help a friend who is stuck in a disguise.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 84
@@ -17,17 +16,106 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Luto Mewrilah",
-      "note": "Luto Mewrilah, G-8.",
+      "title": "Talk to Luto Mewrilah",
+      "note": "Upper Jeuno, G-8. A cutscene starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Luto Mewrilah",
+      "text": "You need an Adventuring Fellow with familiarity 65 or higher. Talk to Luto Mewrilah and watch the cutscene to start the quest.",
+      "zone": 244,
+      "spot": "luto-mewrilah"
+    },
+    {
+      "title": "Talk to Muhoho",
+      "note": "Ru'Lude Gardens, H-7.",
+      "done": [],
+      "head": "Talk to Muhoho",
+      "text": "Muhoho is on the balcony of the Grand Ducal Palace.",
+      "zone": 243,
+      "spot": "muhoho"
+    },
+    {
+      "title": "Talk to Gelzerio",
+      "note": "Bastok Mines, H-7.",
+      "done": [],
+      "head": "Talk to Gelzerio",
+      "text": "Gelzerio is in the shop Boytz's Knickknacks.",
+      "zone": 234,
+      "spot": "gelzerio"
+    },
+    {
+      "title": "Talk to Chamama",
+      "note": "Windurst Waters (north), F-10. You get the jar of reversion dust.",
+      "done": [
+        {
+          "key_item": 728
+        }
+      ],
+      "head": "Talk to Chamama",
+      "text": "Chamama is in the Rarab Tail Hostelry. You receive the key item Jar of reversion dust.",
+      "zone": 238,
+      "spot": "chamama"
+    },
+    {
+      "title": "Return to Luto Mewrilah",
+      "note": "Upper Jeuno, G-8.",
+      "done": [],
+      "head": "Talk to Luto Mewrilah again",
+      "text": "Talk to Luto with the jar of reversion dust. Lower Delkfutt's Tower comes next.",
+      "zone": 244,
+      "spot": "luto-mewrilah"
+    },
+    {
+      "title": "Examine the first ???",
+      "note": "Lower Delkfutt's Tower, J-9.",
+      "done": [],
+      "head": "Examine the ??? at J-9",
+      "text": "Keep your Signal pearl in your inventory, wardrobe, satchel or sack. If you lost it, your Fellow can give you a new one.",
+      "zone": 184,
+      "spot": "qm-pool"
+    },
+    {
+      "title": "Examine the second ???",
+      "note": "Lower Delkfutt's Tower, I-5.",
+      "done": [],
+      "head": "Examine the ??? at I-5",
+      "text": "Examine the other ??? spot here.",
+      "zone": 184,
+      "spot": "qm-north"
+    },
+    {
+      "title": "Defeat the Illusory Pot",
+      "note": "Lower Delkfutt's Tower, J-9. The ??? in the pool.",
+      "done": [],
+      "head": "Examine the ??? in the pool and fight",
+      "text": "Keep your Signal pearl with you. Examining the ??? in the pool makes the Illusory Pot and your Adventuring Fellow appear. Defeat the pot, a monster of the magic pot family.",
+      "zone": 184,
+      "spot": "qm-pool"
+    },
+    {
+      "title": "Talk to your Fellow",
+      "note": "Lower Delkfutt's Tower, after the fight.",
+      "done": [],
+      "head": "Talk to your Adventuring Fellow",
+      "text": "Talk to your Adventuring Fellow after you defeat the Illusory Pot.",
+      "zone": 184,
+      "spot": "qm-pool"
+    },
+    {
+      "title": "Examine the ??? again",
+      "note": "Lower Delkfutt's Tower, J-9. The last cutscene and your reward.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Luto Mewrilah",
-      "text": "",
-      "zone": 244,
-      "spot": "luto-mewrilah"
+      "head": "Examine the ??? for the last cutscene",
+      "text": "Keep a free inventory slot. You choose one tactics manual: Fortitude (Stalwart Shield), Might (Fierce Attacker) or Endurance (Soothing Healer).",
+      "zone": 184,
+      "spot": "qm-pool"
     }
   ]
 }

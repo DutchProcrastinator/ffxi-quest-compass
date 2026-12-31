@@ -1,8 +1,11 @@
 {
  "page": "Brygid the Stylist Returns",
- "taken": "2026-12-28",
- "changed": "left out: tables",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Brygid on any job while wearing any 1 to 5 pieces of Artifact Armor to begin the quest.\n • Note: Artifact Armor +1 and Reforged Artifact Armor will not work. You must use non-enhanced/original Artifact Armor.\n• She will request one Body and one Legs armor items from the Armor requests table below.\n• When you return to her wearing both the requested pieces of armor, she will offer 13 different kinds of level 50 body armor from the Rewards table below.\n• When you select the body armor you desire, she will require you to trade her a corresponding rare/ex Subligar which drops from Fomors in Phomiuna Aqueducts and Sacrarium.\n • You will receive your body armor reward after trading her the respective Subligar piece.\n• You can repeat this quest as many times as you want (to get any piece of armor you desire).\nArmor requests\nRewards"
+  "• Speak to Brygid on any job while wearing any 1 to 5 pieces of Artifact Armor to begin the quest.\n • Note: Artifact Armor +1 and Reforged Artifact Armor will not work. You must use non-enhanced/original Artifact Armor.\n• She will request one Body and one Legs armor items from the Armor requests table below.",
+  "• When you return to her wearing both the requested pieces of armor, she will offer 13 different kinds of level 50 body armor from the Rewards table below.\nArmor requests\nRewards",
+  "• When you select the body armor you desire, she will require you to trade her a corresponding rare/ex Subligar which drops from Fomors in Phomiuna Aqueducts and Sacrarium.\nRewards",
+  " • You will receive your body armor reward after trading her the respective Subligar piece.\n• You can repeat this quest as many times as you want (to get any piece of armor you desire)."
  ]
 }

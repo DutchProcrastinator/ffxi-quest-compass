@@ -2,33 +2,29 @@
   "name": "Tiger's Teeth",
   "label": "San d'Oria quest",
   "order": 10020,
-  "about": "San d'Oria quest.",
+  "about": "Help Taumila in Southern San d'Oria with a collection of fangs.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 80,
-    "bit": 23
-  },
-  "completed": {
-    "log": 144,
-    "bit": 23
-  },
+  "current": {"log": 80, "bit": 23},
+  "completed": {"log": 144, "bit": 23},
   "requires": [],
+  "bring": [{"item": 884, "name": "Black Tiger Fang", "until": 2}],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Taumila",
-      "note": "Taumila, F-9.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "230:572",
-      "head": "Go to Taumila",
-      "text": "",
-      "zone": 230,
-      "spot": "taumila"
-    }
+    {"title": "Talk to Taumila", "note": "Southern San d'Oria, F-9",
+     "done": [{"active": true}],
+     "cutscene": "230:574",
+     "zone": 230, "spot": "taumila",
+     "head": "Talk to Taumila in Southern San d'Oria",
+     "text": "You need San d'Oria fame level 3, also as a Bastok citizen. Talk to Taumila and accept the request to start the quest. You will need three black tiger fangs."},
+    {"title": "Get three black tiger fangs", "note": "Auction House, or from tigers",
+     "done": [{"item": 884}, {"event": "230:572"}],
+     "head": "Get three black tiger fangs",
+     "text": "You need three Black Tiger Fangs, and this step is ticked at the first one, so check your count. You can buy them at the Auction House, where they are listed under Bonecraft. Without the Auction House, tigers drop them, for example Forest Tigers (level 22 to 25) in Jugner Forest or Sabertooth Tigers (level 28 to 32) in Batallia Downs. Sabertooth Tigers are aggressive and detect you by sight."},
+    {"title": "Trade the fangs to Taumila", "note": "Southern San d'Oria, F-9",
+     "done": [{"completed": true}],
+     "cutscene": "230:572",
+     "zone": 230, "spot": "taumila",
+     "head": "Trade three black tiger fangs to Taumila",
+     "text": "Trade exactly three Black Tiger Fangs to Taumila, all in one trade. You receive 2,100 gil, the title Fang Finder and San d'Oria fame. The quest can be repeated."}
   ]
 }

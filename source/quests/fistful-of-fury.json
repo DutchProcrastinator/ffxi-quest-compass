@@ -2,9 +2,8 @@
   "name": "Fistful of Fury",
   "label": "Jeuno quest",
   "order": 13033,
-  "about": "Jeuno quest.",
+  "about": "Pass Vola's test for a new belt.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 41
@@ -17,17 +16,81 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Vola",
-      "note": "Vola, J-8.",
+      "title": "Talk to Vola",
+      "note": "Vola, J-8. Starts the quest.",
+      "head": "Talk to Vola",
+      "text": "First finish the Bastok quest Silence of the Rams. You also need Norg fame level 3. Talk to Vola and accept the test. Vola wants a Nue fang, a morbolger vine and a dodo skin.",
+      "zone": 245,
+      "spot": "vola",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Get the Nue fang",
+      "note": "Beaucedine Glacier, F-7. Nue drops it.",
+      "head": "Get a Nue fang from Nue",
+      "text": "Nue is a notorious tiger, level 41-42. It can appear after you defeat its Tundra Tiger placeholder at F-7, at least an hour apart. Goblins there attack characters up to level 60. You can also try for the fang in the level 50 BCNM Eye of the Tiger in Horlais Peak, but it does not always drop.",
+      "zone": 111,
+      "spot": "nue",
+      "done": [
+        {
+          "item": 1012
+        },
+        {
+          "event": "245:213"
+        }
+      ],
+      "any_order": true
+    },
+    {
+      "title": "Get the dodo skin",
+      "note": "Sauromugue Champaign, I-6 to K-6. Deadly Dodo drops it.",
+      "head": "Get a dodo skin from Deadly Dodo",
+      "text": "Deadly Dodo is a notorious cockatrice, level 39-40, and it is aggressive. Defeat Tabar Beaks from I-6 to K-6 to make it appear. The KSNM30 Moa Constrictors in Balga's Dais can also give the skin.",
+      "zone": 120,
+      "spot": "deadly-dodo",
+      "done": [
+        {
+          "item": 1014
+        },
+        {
+          "event": "245:213"
+        }
+      ],
+      "any_order": true
+    },
+    {
+      "title": "Get the morbolger vine",
+      "note": "Ordelle's Caves, H-10. Morbolger drops it.",
+      "head": "Get a morbolger vine from Morbolger",
+      "text": "Morbolger is a notorious morbol, level 42-44. It appears every 1 to 2 hours at H-10. It attacks anyone of any level and detects by sound. The KSNM30 Contaminated Colosseum in Horlais Peak can also give the vine.",
+      "zone": 193,
+      "spot": "morbolger",
+      "done": [
+        {
+          "item": 1013
+        },
+        {
+          "event": "245:213"
+        }
+      ],
+      "any_order": true
+    },
+    {
+      "title": "Trade the items to Vola",
+      "note": "Vola, J-8. You get the Brown Belt.",
+      "head": "Trade all three items to Vola",
+      "text": "Trade the Nue fang, the morbolger vine and the dodo skin to Vola in one trade. Keep a free inventory slot for the Brown Belt.",
+      "zone": 245,
+      "spot": "vola",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Vola",
-      "text": "",
-      "zone": 245,
-      "spot": "vola"
+      ]
     }
   ]
 }

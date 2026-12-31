@@ -1,8 +1,10 @@
 {
  "page": "Beadeaux Smog",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to High Bear to begin quest.\n• Travel to Beadeaux.\n• Upon entry, Proceed straight in, then turn left (go north) when you reach the wall at F-7. Go north to the wall in F-6, then due east to H-6.\n• From here head south and you'll find yourself going into a cave that leads down. Take that down until it exits at H-7 on the lower map.\n• From here, go west and south as you can until you come to the tunnel at F-8 that leads back to the surface; you will pass one Afflictor that will Curse you as you proceed.\n• Follow the surface path along, south past the Mute at F-9. Continue south, under the bridge and past the second Afflictor, then head east around the giant smokestacks at G-9/H-9.\n• When the weather is raining, a ??? will appear near the base of the smokestacks. Select that to receive Corrupted dirt.\n• Return to High Bear and speak with him to complete the quest."
+  "• Speak to High Bear to begin quest.",
+  "• Travel to Beadeaux.\n• Upon entry, Proceed straight in, then turn left (go north) when you reach the wall at F-7. Go north to the wall in F-6, then due east to H-6.\n• From here head south and you'll find yourself going into a cave that leads down. Take that down until it exits at H-7 on the lower map.\n• From here, go west and south as you can until you come to the tunnel at F-8 that leads back to the surface; you will pass one Afflictor that will Curse you as you proceed.\n• Follow the surface path along, south past the Mute at F-9. Continue south, under the bridge and past the second Afflictor, then head east around the giant smokestacks at G-9/H-9.\n• When the weather is raining, a ??? will appear near the base of the smokestacks. Select that to receive Corrupted dirt.",
+  "• Return to High Bear and speak with him to complete the quest."
  ]
 }

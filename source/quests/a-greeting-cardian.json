@@ -2,9 +2,8 @@
   "name": "A Greeting Cardian",
   "label": "Windurst quest",
   "order": 12023,
-  "about": "Windurst quest.",
+  "about": "A greeting taught as a joke needs to be put right.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 43
@@ -19,18 +18,75 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Kororo",
-      "note": "Kororo, H-9.",
+      "title": "Talk to Kororo",
+      "note": "Kororo, Windurst Woods, H-9. Kororo sends you to Spare One.",
+      "head": "Talk to Kororo",
+      "text": "Finish The All-New C-2000 first and have Windurst fame 3. Change zones once after finishing it. The quest can't be flagged while Windurst Mission 9-2 or the quest The Kind Cardian is open. Kororo is in the Manustery.",
+      "zone": 241,
+      "spot": "kororo",
+      "done": [
+        {
+          "event": "241:296"
+        },
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Greet Spare One",
+      "note": "Spare One, Windurst Woods, H-9. You teach Spare One a greeting.",
+      "head": "Talk to Spare One",
+      "text": "Choose any of the three greetings; it doesn't matter which. If you leave the cutscene without choosing, nothing is taught, so talk to Spare One again.",
+      "zone": 241,
+      "spot": "spare-one",
+      "done": [
+        {
+          "event": "241:295"
+        },
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Return to Kororo",
+      "note": "Kororo, Windurst Woods, H-9. The quest starts.",
+      "head": "Leave the zone, then talk to Kororo",
+      "text": "After the greeting, leave Windurst Woods and wait at least one real minute. Then come back and talk to Kororo, and accept the offer. If Kororo only says the usual line, you haven't changed zones or waited long enough.",
+      "zone": 241,
+      "spot": "kororo",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Find Five of Spades",
+      "note": "Five of Spades, Buburimu Peninsula, E-7.",
+      "head": "Talk to Five of Spades",
+      "text": "Five of Spades is at the outpost. The Cardian keeps using the greeting you taught until Kororo corrects it.",
+      "zone": 118,
+      "spot": "five-of-spades",
+      "done": [
+        {
+          "event": "118:1"
+        }
+      ]
+    },
+    {
+      "title": "Report to Kororo",
+      "note": "Kororo, Windurst Woods, H-9. You get a Tourmaline Earring.",
+      "head": "Talk to Kororo",
+      "text": "Have a free inventory slot for the Tourmaline Earring.",
+      "zone": 241,
+      "spot": "kororo",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "241:303",
-      "head": "Go to Kororo",
-      "text": "",
-      "zone": 241,
-      "spot": "kororo"
+      ]
     }
   ]
 }

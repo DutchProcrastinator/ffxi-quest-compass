@@ -1,8 +1,13 @@
 {
  "page": "Wish Upon a Star",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Zacc (G-9) who is standing next to Enu (G-9).\n• Speak with Malene (I-5), more popularly known as the Steam Clock/Bubbly Bernie quest giver.\n• Return to the fountain and speak with Enu.\n • The quest will now appear in your log.\n• Acquire a Hatchet from the Auction House, NPC stores, or crafting.\n• Travel to Yuhtunga Jungle and locate a Logging Point. Start logging and you will receive a Fallen Star.\n • Yuhtunga Jungle is on Elshimo Island, accessed via airship with Kazham Airship Pass or transport to Norg via NPCs in Mhaura or Selbina (requires RoV 1-5 or later).\n• Return to Enu and trade her the star on a clear starry night (Clear weather, with stars visible in the sky) to complete the quest.\n • Attempts during other weather conditions, including Clear weather but with overcast (clouds), will cause Enu to say \"It has to be a starry night for the fallen star to work. We have to wait a little bit longer.\""
+  "• Speak to Zacc (G-9) who is standing next to Enu (G-9).",
+  "• Speak with Malene (I-5), more popularly known as the Steam Clock/Bubbly Bernie quest giver.",
+  "• Return to the fountain and speak with Enu.\n • The quest will now appear in your log.",
+  "• Acquire a Hatchet from the Auction House, NPC stores, or crafting.",
+  "• Travel to Yuhtunga Jungle and locate a Logging Point. Start logging and you will receive a Fallen Star.\n • Yuhtunga Jungle is on Elshimo Island, accessed via airship with Kazham Airship Pass or transport to Norg via NPCs in Mhaura or Selbina (requires RoV 1-5 or later).",
+  "• Return to Enu and trade her the star on a clear starry night (Clear weather, with stars visible in the sky) to complete the quest.\n • Attempts during other weather conditions, including Clear weather but with overcast (clouds), will cause Enu to say \"It has to be a starry night for the fallen star to work. We have to wait a little bit longer.\""
  ]
 }

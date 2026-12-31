@@ -2,9 +2,8 @@
   "name": "Scattered Into Shadow",
   "label": "Jeuno quest",
   "order": 13045,
-  "about": "Jeuno quest.",
+  "about": "Brutus asks for help for the animals that never came home from the war.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 61
@@ -16,21 +15,133 @@
   "requires": [
     "wings-of-gold"
   ],
-  "finished": "Quest complete.",
+  "finished": "Quest complete. You received the Beast Gaiters. A New Dawn and Borghertz's Wild Hands can follow.",
   "steps": [
     {
-      "title": "Go to Brutus",
+      "title": "Talk to Brutus",
+      "note": "Brutus, G-7. You get three Aquaflora.",
+      "head": "Talk to Brutus",
+      "text": "You need Wings of Gold finished, and Beastmaster as main job at level 50 or higher. Accept the request and Brutus gives you three Aquaflora key items. After this you can be on any job. If you say no, talk to Brutus again.",
+      "zone": 244,
+      "spot": "brutus",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 229
+        }
+      ]
+    },
+    {
+      "title": "Examine the pool at H-8",
+      "note": "Underground Pool, H-8. It takes one Aquaflora.",
+      "head": "Examine the pool at H-8",
+      "text": "The pools are the small green marks on map 2 of Fei'Yin. Examine this one while you hold the Aquaflora. You can do it before or after the pool at H-5.",
+      "zone": 204,
+      "spot": "pool-h8",
+      "any_order": true,
+      "done": [
+        {
+          "event": "204:21"
+        }
+      ]
+    },
+    {
+      "title": "Examine the pool at H-5",
+      "note": "Underground Pool, H-5. It takes one Aquaflora.",
+      "head": "Examine the pool at H-5",
+      "text": "Examine the pool while you hold the Aquaflora. It is on map 2 of Fei'Yin.",
+      "zone": 204,
+      "spot": "pool-h5",
+      "any_order": true,
+      "done": [
+        {
+          "event": "204:20"
+        }
+      ]
+    },
+    {
+      "title": "Defeat Dabotz's Ghost",
+      "note": "Underground Pool, F-5. A level 53 ghost appears.",
+      "head": "Examine the pool at F-5 and defeat the ghost",
+      "text": "Dabotz's Ghost is a level 53 Black Mage. It casts spells such as Tornado and often uses curse. It appears in the water, where you can't reach it unless it attacks you, so remove Sneak first. If you lose, examine the pool again.",
+      "zone": 204,
+      "spot": "pool-f5",
+      "done": []
+    },
+    {
+      "title": "Examine the F-5 pool again",
+      "note": "Underground Pool, F-5. It takes the last Aquaflora.",
+      "head": "Examine the pool at F-5 again",
+      "text": "Do this after you have defeated Dabotz's Ghost.",
+      "zone": 204,
+      "spot": "pool-f5",
+      "done": [
+        {
+          "event": "204:18"
+        }
+      ]
+    },
+    {
+      "title": "Return to Brutus",
       "note": "Brutus, G-7.",
+      "head": "Talk to Brutus",
+      "text": "Talk to Brutus after all three pools for a cutscene. You need it before the chest and Tebhi in Castle Oztroja work.",
+      "zone": 244,
+      "spot": "brutus",
+      "done": [
+        {
+          "event": "244:144"
+        }
+      ]
+    },
+    {
+      "title": "Get an Oztroja Chest Key",
+      "note": "Dropped by monsters in Castle Oztroja.",
+      "head": "Get an Oztroja Chest Key",
+      "text": "Yagudo Zealots (level 42-46) and Yagudo Conquistadors (level 43-47) drop it rarely. Ooze, Yagudo Lutenist, Yagudo Parasite and Yagudo Prior can drop it too. A Curio Vendor Moogle sells it for 2,500 gil if you have the key item \"Rhapsody in White\".",
+      "zone": 151,
+      "done": [
+        {
+          "item": 13121
+        }
+      ]
+    },
+    {
+      "title": "Open a chest for the collar",
+      "note": "A Treasure Chest in Castle Oztroja gives the Beast Collar.",
+      "head": "Trade the key to a Treasure Chest",
+      "text": "Keep one inventory slot free. Trade the Oztroja Chest Key to a Treasure Chest to get the Beast Collar. On Thief, thieves' tools also work, but they can fail or spring a trap.",
+      "zone": 151,
+      "done": [
+        {
+          "item": 13121
+        }
+      ]
+    },
+    {
+      "title": "Give the collar to Tebhi",
+      "note": "Tebhi, by the indoor pond. The guide can't see this: tick it yourself.",
+      "head": "Trade the Beast Collar to Tebhi",
+      "text": "Tebhi is an Opo-opo who roams the indoor pond near the brass door to the magicite. Trade only the Beast Collar. Tebhi only appears if you entered Castle Oztroja after the last talk with Brutus, so leave and come back if it isn't there. After taking a collar, Tebhi is gone for 3 minutes.",
+      "zone": 151,
+      "spot": "tebhi",
+      "done": []
+    },
+    {
+      "title": "Return to Brutus",
+      "note": "Brutus, G-7. You get the Beast Gaiters.",
+      "head": "Talk to Brutus for your reward",
+      "text": "Keep one inventory slot free for the Beast Gaiters.",
+      "zone": 244,
+      "spot": "brutus",
+      "cutscene": "244:135",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "244:135",
-      "head": "Go to Brutus",
-      "text": "",
-      "zone": 244,
-      "spot": "brutus"
+      ]
     }
   ]
 }

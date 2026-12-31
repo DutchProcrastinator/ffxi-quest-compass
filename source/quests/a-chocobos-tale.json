@@ -2,33 +2,22 @@
   "name": "A Chocobo's Tale",
   "label": "Jeuno quest",
   "order": 13064,
-  "about": "Jeuno quest.",
+  "about": "A tale about the birth of a chocobo.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 104,
-    "bit": 72
-  },
-  "completed": {
-    "log": 168,
-    "bit": 72
-  },
+  "current": {"log": 104, "bit": 72},
+  "completed": {"log": 168, "bit": 72},
   "requires": [],
+  "bring": [{"item": 1685, "name": "Warding Oil", "until": 4}],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Nevela",
-      "note": "Nevela, G-7.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "244:10017",
-      "head": "Go to Nevela",
-      "text": "",
-      "zone": 244,
-      "spot": "nevela"
-    }
+    {"title": "Talk to Nevela", "note": "Upper Jeuno, G-7. Starts the quest.", "done": [{"active": true}, {"event": "244:10015"}], "zone": 244, "spot": "nevela", "head": "Talk to Nevela", "text": "Talk to Nevela to start the quest. You need to have finished the Chains of Promathia mission 3-2, A Vessel Without a Captain, or Nevela does not offer it."},
+    {"title": "Talk to Wobke", "note": "Bastok Mines, I-9", "done": [{"event": "234:245"}], "zone": 234, "spot": "wobke", "head": "Talk to Wobke", "text": "Talk to Wobke about the chocobo. The cutscene sends you on to Pashhow Marshlands."},
+    {"title": "Examine the Outpost Gate", "note": "Pashhow Marshlands, K-6, at the outpost. Cutscene.", "done": [{"event": "109:21"}], "zone": 109, "spot": "outpost-gate", "head": "Examine the Outpost Gate", "text": "Examine the gate at the outpost for a cutscene. It asks for three bottles of Warding Oil. The talk suggests you have only two days, but there is no time limit."},
+    {"title": "Get 3 bottles of Warding Oil", "note": "Emerald Quadav in Beadeaux, level 45-49", "done": [{"item": 1685}, {"event": "109:22"}], "zone": 147, "head": "Get three bottles of Warding Oil", "text": "Emerald Quadav in Beadeaux drop it. They are level 45 to 49, are aggressive, detect you by sound, and link with each other. You need three bottles. The guide ticks this step at the first bottle, so check your count."},
+    {"title": "Trade the oil to the Outpost Gate", "note": "Pashhow Marshlands, K-6. Cutscene.", "done": [{"event": "109:22"}], "zone": 109, "spot": "outpost-gate", "head": "Trade three Warding Oils to the Outpost Gate", "text": "Trade exactly three bottles of Warding Oil and nothing else. If nothing happens, examine the gate once first."},
+    {"title": "Return to Wobke", "note": "Bastok Mines, I-9", "done": [{"event": "234:247"}], "zone": 234, "spot": "wobke", "head": "Talk to Wobke again", "text": "Talk to Wobke after the gate cutscene. You are then sent to Batallia Downs."},
+    {"title": "Beat the five Badshah", "note": "Batallia Downs, H-6. Examine the ??? at the headstone.", "done": [], "zone": 105, "spot": "comet-headstone", "head": "Examine the ??? and defeat Badshah", "text": "Examining the ??? on the headstone spawns five tigers called Badshah. They are notorious monsters, level 43 to 44, and they come at you at once. They are weak to fire and thunder and resist ice. Defeat all five."},
+    {"title": "Examine the ??? again", "note": "Batallia Downs, H-6. You get Silver Comet's collar.", "done": [{"key_item": 611}], "zone": 105, "spot": "comet-headstone", "head": "Examine the ??? again", "text": "With all five tigers gone, examine the ??? again to get Silver Comet's collar, a key item. Do this before you leave the zone. If the tigers appear again instead, defeat them once more."},
+    {"title": "Return to Nevela", "note": "Upper Jeuno, G-7. You get 5,200 gil.", "done": [{"completed": true}], "cutscene": "244:10017", "zone": 244, "spot": "nevela", "head": "Talk to Nevela to finish", "text": "Talk to Nevela with the collar. You get 5,200 gil and the title Chocobo Love Guru."}
   ]
 }

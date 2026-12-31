@@ -1,8 +1,12 @@
 {
  "page": "Trouble at the Sluice",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Belgidiveau to begin the quest.\n• Speak to Novalmauge, Bostaunieux Oubliette (G-8).\n• Trade Novalmauge a Dahlia to receive Neutralizer.\n• Return to Belgidiveau to complete this quest."
+  "• Speak to Belgidiveau to begin the quest.",
+  "• Speak to Novalmauge, Bostaunieux Oubliette (G-8).",
+  "",
+  "• Trade Novalmauge a Dahlia to receive Neutralizer.",
+  "• Return to Belgidiveau to complete this quest."
  ]
 }

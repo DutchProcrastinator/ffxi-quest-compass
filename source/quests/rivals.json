@@ -3,9 +3,8 @@
   "label": "Bastok quest",
   "page": "Rivals",
   "order": 11020,
-  "about": "Bastok quest.",
+  "about": "Lend Detzo a Mythril Sallet for a contest.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 88,
     "bit": 20
@@ -15,21 +14,56 @@
     "bit": 20
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 12417,
+      "name": "Mythril Sallet",
+      "until": 2
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Detzo",
-      "note": "Detzo, I-6.",
+      "title": "Talk to Detzo",
+      "note": "Bastok Mines, I-6. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "234:93",
+      "zone": 234,
+      "spot": "detzo",
+      "head": "Talk to Detzo",
+      "text": "You need Bastok fame level 3 to start this quest. Talk to Detzo in Bastok Mines, and he will ask to borrow a Mythril Sallet."
+    },
+    {
+      "title": "Have a Mythril Sallet",
+      "note": "Auction House, 437 Sparks, or monster drops.",
+      "done": [
+        {
+          "item": 12417
+        },
+        {
+          "event": "234:94"
+        }
+      ],
+      "head": "Get a Mythril Sallet",
+      "text": "Keep one Mythril Sallet in your main inventory so you can trade it. You can buy it from the Auction House under Armor and Head, or for 437 Sparks from a Records of Eminence NPC. Without those, you can buy one from Brunhilde in Bastok Markets for 52,289 gil when Bastok is first in Conquest, craft it with Goldsmithing, or get it as a drop from level 50 to 58 Orcish Veterans, Orcish Zerkers, Goblin Bouncers, or Mythril Quadavs."
+    },
+    {
+      "title": "Trade the Mythril Sallet to Detzo",
+      "note": "Bastok Mines, I-6. You receive a Wolf Gorget.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "234:94",
-      "head": "Go to Detzo",
-      "text": "",
       "zone": 234,
-      "spot": "detzo"
+      "spot": "detzo",
+      "head": "Trade the Mythril Sallet to Detzo",
+      "text": "Trade one Mythril Sallet to Detzo to finish the quest. You receive a Wolf Gorget and the title Contest Rigger, and Detzo returns your Mythril Sallet, so make sure you have a free inventory slot."
     }
   ]
 }

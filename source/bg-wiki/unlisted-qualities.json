@@ -1,8 +1,13 @@
 {
  "page": "Unlisted Qualities",
- "taken": "2026-12-28",
- "changed": "left out: tables",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Luto Mewrilah to begin the quest. You will be given a list of the 8 races/sexes to chose from, then 8 names for each. Select one to continue.\nNames\nHume\nElvaan\nMale\nFemale\nMale\nFemale\n• Feliz\n• Ferdinand\n• Gunnar\n• Massimo\n• Oldrich\n• Siegward\n• Theobald\n• Zenji\n• Amerita\n• Beatrice\n• Henrietta\n• Jesimae\n• Karyn\n• Nanako\n• Sharlene\n• Sieghilde\n• Chanandit\n• Deulmaeux\n• Demresinaux\n• Ephealgaux\n• Gauldeval\n• Grauffemart\n• Migaifongut\n• Romidiant\n• Armittie\n• Cadepure\n• Clearite\n• Epilleve\n• Liabelle\n• Nauthima\n• Radille\n• Vimechue\nTaruTaru\nMithra\nGalka\nMale\nFemale\nFemale\nMale\n• Balu-Falu\n• Burg-Ladarg\n• Ehgo-Ryuhgo\n• Kolui-Pelui\n• Nokum-Akkum\n• Savul-Kivul\n• Vinja-Kanja\n• Yarga-Umiga\n• Cupapa\n• Jajuju\n• Kalokoko\n• Mahoyaya\n• Pakurara\n• Ripokeke\n• Yawawa\n• Yufafa\n• Fhig Lahrv\n• Khuma Tagyawhan\n• Pimy Kettihl\n• Raka Maimhov\n• Sahyu Banjyao\n• Sufhi Uchnouma\n• Tsuim Nhomango\n• Yoli Kohlpaka\n• Durib\n• Dzapiwa\n• Jugowa\n• Mugido\n• Voldai\n• Wagwei\n• Zayag\n• Zoldof\n• Once you have selected a race and name, Luto Mewrilah will ask you to find out information about your fellow.\n• Speak to Akta - Ru'Lude Gardens (H-10) to choose your fellow's height: short, medium, or tall.\n• Speak to Kuah Dakonsa - Lower Jeuno (H-8) who will ask you to choose your fellow's face and hair.\n • When you choose the number, you'll be shown a preview before confirming your choice.\n• Speak to Red Ghost - Port Jeuno (G-8) who will ask you about your fellow's personality.\n • Personality determines their dialog and which Homemade Food item they make.\n  • Each of these is an AoE Food with the same amount of Attack and Accuracy, with 1 additional stat. 30 min duration.\n• Go to Upper Jeuno and speak to Bheem (F-5) for a cutscene.\n• Return to Luto Mewrilah to complete the quest."
+  "• Speak to Luto Mewrilah to begin the quest. You will be given a list of the 8 races/sexes to chose from, then 8 names for each. Select one to continue.\n• Once you have selected a race and name, Luto Mewrilah will ask you to find out information about your fellow.",
+  "• Speak to Akta - Ru'Lude Gardens (H-10) to choose your fellow's height: short, medium, or tall.",
+  "• Speak to Kuah Dakonsa - Lower Jeuno (H-8) who will ask you to choose your fellow's face and hair.\n • When you choose the number, you'll be shown a preview before confirming your choice.",
+  "• Speak to Red Ghost - Port Jeuno (G-8) who will ask you about your fellow's personality.\n • Personality determines their dialog and which Homemade Food item they make.\n  • Each of these is an AoE Food with the same amount of Attack and Accuracy, with 1 additional stat. 30 min duration.",
+  "• Go to Upper Jeuno and speak to Bheem (F-5) for a cutscene.",
+  "• Return to Luto Mewrilah to complete the quest."
  ]
 }

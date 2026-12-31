@@ -1,8 +1,12 @@
 {
  "page": "Chocobilious",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Kuoh Rhel inside the corral at the Chocobo Stables to begin the quest.\n• Speak to Tapoh Lihzeh at (I-8) past the Dhalmel farm at the medicine shop. Trade her one Papaka Grass.\n• Speak to Kuoh Rhel again to complete the quest."
+  "• Speak to Kuoh Rhel inside the corral at the Chocobo Stables to begin the quest.",
+  "• Speak to Tapoh Lihzeh at (I-8) past the Dhalmel farm at the medicine shop. Trade her one Papaka Grass.",
+  "• Speak to Tapoh Lihzeh at (I-8) past the Dhalmel farm at the medicine shop. Trade her one Papaka Grass.",
+  "• Speak to Tapoh Lihzeh at (I-8) past the Dhalmel farm at the medicine shop. Trade her one Papaka Grass.",
+  "• Speak to Kuoh Rhel again to complete the quest."
  ]
 }

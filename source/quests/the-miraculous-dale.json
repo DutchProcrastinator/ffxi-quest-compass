@@ -2,32 +2,30 @@
   "name": "The Miraculous Dale",
   "label": "Jeuno quest",
   "order": 13097,
-  "about": "Jeuno quest.",
+  "about": "Gather battle data for the Orastery.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 104,
-    "bit": 100
-  },
-  "completed": {
-    "log": 168,
-    "bit": 100
-  },
+  "current": {"log": 104, "bit": 100},
+  "completed": {"log": 168, "bit": 100},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Rakuru-Rakoru",
-      "note": "Rakuru-Rakoru, I-6.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Rakuru-Rakoru",
-      "text": "",
-      "zone": 245,
-      "spot": "rakuru-rakoru"
-    }
+    {"title": "Talk to Rakuru-Rakoru", "note": "Lower Jeuno, I-6, next to the fountain. You get the Data Analyzer and Logger EX.", "done": [{"active": true}, {"key_item": 1021}], "zone": 245, "spot": "rakuru-rakoru", "head": "Talk to Rakuru-Rakoru", "text": "Rakuru-Rakoru stands next to the fountain. The wiki gives level 75 or higher for this quest. You are asked to defeat 16 notorious monsters while you hold the Data Analyzer and Logger EX. You can do them in any order."},
+    {"title": "Defeat Tumbling Truffle", "note": "La Theine Plateau, K-6. Level 19-20.", "done": [], "any_order": true, "zone": 102, "head": "Defeat Tumbling Truffle", "text": "Tumbling Truffle appears in place of a Poison Funguar at K-6. It can be anywhere along its valley. From the Crag of Holla side, go down the ravine at H-7, then through two valleys and caves. A message says when its battle data is recorded. The Nyzul Isle version does not count."},
+    {"title": "Defeat Tottering Toby", "note": "Batallia Downs, G-6/7. Level 27-28.", "done": [], "any_order": true, "zone": 105, "head": "Defeat Tottering Toby", "text": "Tottering Toby appears in place of a Stalking Sapling at G-6/7. It rarely appears as far west as G-5. A message says when its battle data is recorded. The Nyzul Isle version does not count."},
+    {"title": "Defeat Blubbery Bulge", "note": "Davoi, E-10. Level 45-47.", "done": [], "any_order": true, "zone": 149, "head": "Defeat Blubbery Bulge", "text": "Blubbery Bulge appears in place of a Davoi Mush at E-10. There is only one Davoi Mush there, and it comes back after 12 to 15 minutes. A message says when its battle data is recorded. The Nyzul Isle version does not count."},
+    {"title": "Defeat Black Triple Stars", "note": "Rolanberry Fields, I-9/10. Level 26-27.", "done": [], "any_order": true, "zone": 110, "head": "Defeat Black Triple Stars", "text": "Black Triple Stars appears in place of a Midnight Wings at I-9/10. It and its placeholders only appear from 18:00 to 6:00, on the second terrace. A message says when its battle data is recorded. The Nyzul Isle version does not count."},
+    {"title": "Defeat Drooling Daisy", "note": "Rolanberry Fields, D-11. Level 40.", "done": [], "any_order": true, "zone": 110, "head": "Defeat Drooling Daisy", "text": "Drooling Daisy appears in place of an Ochu at D-11. There is only one Ochu in the area. After a kill, allow about 20 minutes. A message says when its battle data is recorded. The Nyzul Isle version does not count."},
+    {"title": "Defeat Jolly Green", "note": "Pashhow Marshlands, I-7/8 and J-8. Level 27-28.", "done": [], "any_order": true, "zone": 109, "head": "Defeat Jolly Green", "text": "Jolly Green appears in place of a Goobbue at I-7/8 and J-8. The Goobbue comes back after 5 to 6 minutes, or about 15 after the monster was killed. A message says when its battle data is recorded. The Nyzul Isle version does not count."},
+    {"title": "Defeat Sharp-Eared Ropipi", "note": "East Sarutabaruta, J-10/11. Level 10.", "done": [], "any_order": true, "zone": 116, "head": "Defeat Sharp-Eared Ropipi", "text": "Sharp-Eared Ropipi appears in place of a Savanna Rarab at J-10/11. The Savanna Rarab comes back after 3 to 5 minutes. A message says when its battle data is recorded. The Nyzul Isle version does not count."},
+    {"title": "Defeat Buburimboo", "note": "Buburimu Peninsula, K-7. Level 30-31.", "done": [], "any_order": true, "zone": 118, "head": "Defeat Buburimboo", "text": "Buburimboo appears in place of a Shoal Pugil at K-7. The Shoal Pugils come back after about 5 minutes, but the monster can stay away for many hours. A message says when its battle data is recorded. The Nyzul Isle version does not count."},
+    {"title": "Defeat Daggerclaw Dracos", "note": "Meriphataud Mountains, K-10/11. Level 27-28.", "done": [], "any_order": true, "zone": 119, "head": "Defeat Daggerclaw Dracos", "text": "Daggerclaw Dracos appears in place of a Raptor at K-10/11. The Raptor comes back after 5 minutes, or 15 after the monster was killed. A message says when its battle data is recorded. The Nyzul Isle version does not count."},
+    {"title": "Defeat Trickster Kinetix", "note": "Qufim Island, G-7. Level 35-36.", "done": [], "any_order": true, "zone": 126, "head": "Defeat Trickster Kinetix", "text": "Trickster Kinetix appears in place of a Dancing Weapon at G-7. It is aggressive and notices magic and sound. A message says when its battle data is recorded. The Nyzul Isle version does not count."},
+    {"title": "Defeat Ixtab", "note": "Upper Delkfutt's Tower, F-6 on floors 11 and 12. Level 71.", "done": [], "any_order": true, "zone": 158, "head": "Defeat Ixtab", "text": "Ixtab appears in place of a Phasma at F-6 on floors 11 and 12. It is a ghost that notices sound and low HP. A message says when its battle data is recorded. The Nyzul Isle version does not count."},
+    {"title": "Defeat Gargantua", "note": "Beaucedine Glacier, J-8/9. Level 47-48.", "done": [], "any_order": true, "zone": 111, "head": "Defeat Gargantua", "text": "Gargantua appears in place of a Stone Golem at J-8/9. The Stone Golem comes back after about 5 minutes. The monster notices sight and magic. A message says when its battle data is recorded. The Nyzul Isle version does not count."},
+    {"title": "Defeat Shadow Eye", "note": "Xarcabard, E-7/8. Level 48-49.", "done": [], "any_order": true, "zone": 112, "head": "Defeat Shadow Eye", "text": "Shadow Eye appears in place of an Evil Eye at E-7/8. The Evil Eye comes back after about 5 minutes. A message says when its battle data is recorded. The Nyzul Isle version does not count."},
+    {"title": "Defeat Boreal Coeurl", "note": "Xarcabard, J-6. Level 58.", "done": [], "any_order": true, "zone": 112, "spot": "boreal-coeurl-qm", "head": "Defeat Boreal Coeurl", "text": "It waits in a cave. It can use Draw In and Perfect Dodge, and casts Thundaga II, Burst and Shock Spikes. A message says when its battle data is recorded. The Nyzul Isle version does not count."},
+    {"title": "Defeat Boreal Hound", "note": "Xarcabard, G-10. Level 58.", "done": [], "any_order": true, "zone": 112, "spot": "boreal-hound-qm", "head": "Defeat Boreal Hound", "text": "It waits in a cave. It can use Draw In and Blood Weapon, and casts Blizzaga II, Freeze and Ice Spikes. It has true hearing and also notices low HP. A message says when its battle data is recorded. The Nyzul Isle version does not count."},
+    {"title": "Defeat Boreal Tiger", "note": "Xarcabard, I-5. Level 58.", "done": [], "any_order": true, "zone": 112, "spot": "boreal-tiger-qm", "head": "Defeat Boreal Tiger", "text": "It waits in a cave. It can use Draw In, Counter and Mighty Strikes, and casts Firaga II, Flare and Blaze Spikes. A message says when its battle data is recorded. The Nyzul Isle version does not count."},
+    {"title": "Return to Rakuru-Rakoru", "note": "Lower Jeuno, I-6. You receive 59,630 gil.", "done": [{"completed": true}], "zone": 245, "spot": "rakuru-rakoru", "head": "Report to Rakuru-Rakoru", "text": "Talk to Rakuru-Rakoru when all 16 monsters are recorded. You receive 59,630 gil. You can also talk to Rakuru-Rakoru at any time to check your progress."}
   ]
 }

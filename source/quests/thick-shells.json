@@ -2,9 +2,8 @@
   "name": "Thick Shells",
   "label": "San d'Oria quest",
   "order": 10079,
-  "about": "San d'Oria quest.",
+  "about": "Bring Vounebariont shells to make medicine with.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 117
@@ -17,17 +16,52 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Vounebariont",
-      "note": "Vounebariont, H-10.",
+      "title": "Talk to Vounebariont",
+      "note": "Port San d'Oria, H-10",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 232,
+      "spot": "vounebariont",
+      "cutscene": "232:516",
+      "head": "Talk to Vounebariont",
+      "text": "You need San d'Oria fame level 2 to get this quest. Talk to Vounebariont to start it. They want five Beetle Shells that can be made into medicine."
+    },
+    {
+      "title": "Get five Beetle Shells",
+      "note": "Auction House, or from beetles such as Stag Beetles in Jugner Forest",
+      "done": [
+        {
+          "item": 889
+        },
+        {
+          "event": "232:514"
+        }
+      ],
+      "head": "Get five Beetle Shells",
+      "text": "You need five Beetle Shells. With the Auction House, look under Bonecraft materials. Without it, Stag Beetles in Jugner Forest (level 22 to 23) and Dung Beetles in Ordelle's Caves (level 23 to 26) can drop them."
+    },
+    {
+      "title": "Trade the shells to Vounebariont",
+      "note": "Port San d'Oria, H-10. You get 750 gil.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Vounebariont",
-      "text": "",
       "zone": 232,
-      "spot": "vounebariont"
+      "spot": "vounebariont",
+      "head": "Trade five Beetle Shells to Vounebariont",
+      "text": "Trade Vounebariont exactly five Beetle Shells and nothing else. You get 750 gil, San d'Oria fame and the title Bug Catcher. The quest can be repeated."
+    }
+  ],
+  "bring": [
+    {
+      "item": 889,
+      "name": "Beetle Shell",
+      "until": 2
     }
   ]
 }

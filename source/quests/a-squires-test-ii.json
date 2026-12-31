@@ -2,9 +2,8 @@
   "name": "A Squire's Test II",
   "label": "San d'Oria quest",
   "order": 10017,
-  "about": "San d'Oria quest.",
+  "about": "Balasiel has a second test for you.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 19
@@ -19,18 +18,51 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Balasiel",
-      "note": "Balasiel, F-7.",
+      "title": "Talk to Balasiel",
+      "note": "Balasiel, F-7. Starts the quest.",
+      "head": "Talk to Balasiel to start the test",
+      "text": "You need A Squire's Test finished and a main job of level 10 or higher. Talk to Balasiel to take the second test: you must bring back proof that you visited a waterfall in Ordelle's Caves.",
+      "zone": 230,
+      "spot": "balasiel",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "230:625"
+        },
+        {
+          "key_item": 141
+        }
+      ],
+      "cutscene": "230:625"
+    },
+    {
+      "title": "Get the stalactite dew",
+      "note": "Ordelle's Caves, map 2, G-7. Two ??? to examine; you get the stalactite dew.",
+      "head": "Examine the ??? in the pool, then the one in the middle",
+      "text": "The room is on map 2. From La Theine Plateau, enter at H-7 (map 1, K-3), go to the room with Fly Agarics at I-5 and take the southwest passage at G/H-6. The Fly Agarics are level 21 to 24; they don't attack first, but they link. If you are already inside, go from map 1 at G-4 to I-5 and take the same way. Examine the ??? in the pool to put your hands in the water, then quickly examine the ??? in the middle of the room. You have about 30 seconds; if the dew slips through your fingers, start again at the pool.",
+      "zone": 193,
+      "spot": "pool",
+      "done": [
+        {
+          "key_item": 141
+        }
+      ]
+    },
+    {
+      "title": "Return to Balasiel",
+      "note": "Balasiel, F-7. You get the Squire certificate.",
+      "head": "Talk to Balasiel to finish",
+      "text": "Talk to Balasiel with the stalactite dew. You receive the Squire certificate, a key item.",
+      "zone": 230,
+      "spot": "balasiel",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "230:626",
-      "head": "Go to Balasiel",
-      "text": "",
-      "zone": 230,
-      "spot": "balasiel"
+      "cutscene": "230:626"
     }
   ]
 }

@@ -2,9 +2,8 @@
   "name": "Peace for the Spirit",
   "label": "San d'Oria quest",
   "order": 10052,
-  "about": "San d'Oria quest.",
+  "about": "A father's spirit seems to be trying to say something.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 86
@@ -19,17 +18,126 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Curilla",
-      "note": "Curilla, I-9.",
+      "title": "Talk to Curilla",
+      "note": "Curilla, I-9. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Curilla",
+      "text": "Be a Red Mage of level 50 or higher to start; you can use any job afterwards. As a Bastok citizen you need access to Chateau d'Oraguille: rank 3 is enough, and so is having reached the mission The Emissary. Curilla asks you to take on the quest, so accept it.",
+      "zone": 233,
+      "spot": "curilla"
+    },
+    {
+      "title": "Talk to Sharzalion",
+      "note": "Sharzalion, K-6, Lion Springs Tavern. A cutscene.",
+      "done": [
+        {
+          "event": "230:64"
+        }
+      ],
+      "head": "Talk to Sharzalion",
+      "text": "Speak to Sharzalion in the Lion Springs Tavern. Do this before you go to Fei'Yin: the monster there only appears after this talk.",
+      "zone": 230,
+      "spot": "sharzalion"
+    },
+    {
+      "title": "Get the Antique Coin",
+      "note": "Miser Murphy, Fei'Yin H-8, first map.",
+      "done": [
+        {
+          "item": 1093
+        },
+        {
+          "event": "204:17"
+        }
+      ],
+      "head": "Defeat Miser Murphy",
+      "text": "Miser Murphy drops the Antique Coin. It is a level 62 undead black mage that notices sound and low HP, and casts strong elemental magic. It appears when you enter Fei'Yin while you don't have the coin. If it isn't there, leave the zone and come back; BG Wiki also gives a respawn time of 10 minutes.",
+      "zone": 204,
+      "spot": "miser-murphy"
+    },
+    {
+      "title": "Trade the coin",
+      "note": "Dry Fountain, H-8. A cutscene.",
+      "done": [
+        {
+          "event": "204:17"
+        }
+      ],
+      "head": "Trade the coin to the Dry Fountain",
+      "text": "Trade the Antique Coin, and nothing else, to the Dry Fountain.",
+      "zone": 204,
+      "spot": "dry-fountain"
+    },
+    {
+      "title": "Return to Sharzalion",
+      "note": "Sharzalion, K-6. A cutscene.",
+      "done": [
+        {
+          "event": "230:66"
+        }
+      ],
+      "head": "Talk to Sharzalion again",
+      "text": "Speak to Sharzalion in the Lion Springs Tavern. After that, Daggao has something to say.",
+      "zone": 230,
+      "spot": "sharzalion"
+    },
+    {
+      "title": "Talk to Daggao",
+      "note": "Daggao, K-6, Lion Springs Tavern. A cutscene.",
+      "done": [
+        {
+          "event": "230:72"
+        }
+      ],
+      "head": "Talk to Daggao",
+      "text": "Daggao is in the same tavern. Without this talk the box in Garlaige Citadel stays quiet. Curilla has some extra words for you too, if you like.",
+      "zone": 230,
+      "spot": "daggao"
+    },
+    {
+      "title": "Get the Nail Puller",
+      "note": "Oaken Box, Garlaige Citadel G-8, second map. A fight.",
+      "done": [
+        {
+          "item": 1094
+        },
+        {
+          "event": "200:14"
+        }
+      ],
+      "head": "Check the Oaken Box",
+      "text": "The box is in the first room on the left behind the first Banishing Gate. To open the gate alone you need the Pouch of weighted stones, from the ??? at G-8 on the first map; without it, four players must stand on the switches. Check the box to make the Guardian Statue appear, then defeat it for the Nail Puller. It is level 61, takes much less damage from weapons and magic, and resists most enfeebles. If it says something feels wrong but nothing happens, remove Sneak.",
+      "zone": 200,
+      "spot": "oaken-box"
+    },
+    {
+      "title": "Trade the Nail Puller",
+      "note": "Oaken Box, G-8. A cutscene.",
+      "done": [
+        {
+          "event": "200:14"
+        }
+      ],
+      "head": "Trade the Nail Puller to the Oaken Box",
+      "text": "Trade the Nail Puller to the same Oaken Box.",
+      "zone": 200,
+      "spot": "oaken-box"
+    },
+    {
+      "title": "Enter Northern San d'Oria",
+      "note": "A cutscene and Warlock's Chapeau.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Curilla",
-      "text": "",
-      "zone": 233,
-      "spot": "curilla"
+      "head": "Enter Northern San d'Oria",
+      "text": "A cutscene starts when you enter Northern San d'Oria, and you get the Warlock's Chapeau. Keep one inventory slot free; without it nothing happens, so make room and enter the zone again.",
+      "zone": 231
     }
   ]
 }

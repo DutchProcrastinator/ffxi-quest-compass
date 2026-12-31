@@ -3,32 +3,28 @@
   "label": "San d'Oria quest",
   "page": "Escort for Hire (San d'Oria)",
   "order": 10068,
-  "about": "San d'Oria quest.",
+  "about": "A paid job to keep a client safe on a dangerous trip.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 80,
-    "bit": 103
-  },
-  "completed": {
-    "log": 144,
-    "bit": 103
-  },
+  "current": {"log": 80, "bit": 103},
+  "completed": {"log": 144, "bit": 103},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Rondipur",
-      "note": "Rondipur, F-6.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Rondipur",
-      "text": "",
-      "zone": 231,
-      "spot": "rondipur"
-    }
+    {"title": "Talk to Rondipur", "note": "Northern San d'Oria, F-6. Starts the quest.",
+     "done": [{"active": true}],
+     "zone": 231, "spot": "rondipur",
+     "head": "Speak to Rondipur", "text": "Talk to Rondipur to take the job. To pass a door on the way you need the Magicked astrolabe, a key item, or someone with you to flip the switch. Churano-Shurano in Windurst Waters gives the astrolabe for 10,000 gil. You can have only one Escort for Hire quest at a time, and complete only one per Conquest tally. Going back to Rondipur cancels it."},
+    {"title": "Enter the Eldieme Necropolis", "note": "From Batallia Downs, I-10. Cutscene, then Cannau appears.",
+     "done": [],
+     "zone": 105, "spot": "eldieme-2",
+     "head": "Enter the Eldieme Necropolis", "text": "Walk in from Batallia Downs through the entrance at I-10. A cutscene plays as soon as you zone in, and then Cannau appears. You then have 30 minutes, so be ready before you enter. You can summon Trusts. An Adventuring Fellow makes Cannau disappear if you zone in with one."},
+    {"title": "Escort Cannau and talk to her", "note": "The Eldieme Necropolis, to F-8. You get the Completion certificate.",
+     "done": [{"key_item": 346}],
+     "zone": 195, "spot": "cannau",
+     "head": "Bring Cannau to F-8, then talk to her", "text": "Cannau runs west to the door at H-8, then takes a north or south path to F-8. Almost everything attacks her, so talk to her to stop her, clear the way, and talk again to move on. Keep her HP up, because at low HP nearby undead attack her too. When she stops by herself at F-8, talk to her at once: if she disappears first, the escort does not count."},
+    {"title": "Return to Rondipur", "note": "Northern San d'Oria, F-6. Reward.",
+     "done": [{"completed": true}],
+     "zone": 231, "spot": "rondipur",
+     "head": "Speak to Rondipur to finish", "text": "Talk to Rondipur with the Completion certificate. The first time you get 10,000 gil. The wiki also lists a page from Miratete's Memoirs as a reward, so keep an inventory slot free."}
   ]
 }

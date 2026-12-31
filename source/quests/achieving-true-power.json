@@ -2,9 +2,8 @@
   "name": "Achieving True Power",
   "label": "Bastok quest",
   "order": 11085,
-  "about": "Bastok quest.",
+  "about": "Test your strength as a Puppetmaster to raise your level limit.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 88,
     "bit": 85
@@ -14,20 +13,68 @@
     "bit": 85
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 2333,
+      "name": "Puppetmaster's Testimony",
+      "until": 3
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Shamarhaan",
-      "note": "Shamarhaan, F-9.",
+      "title": "Talk to Shamarhaan",
+      "note": "Bastok Markets, F-9. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "235:441",
+      "zone": 235,
+      "spot": "shamarhaan",
+      "head": "Talk to Shamarhaan",
+      "text": "You must be on Puppetmaster at level 66 or higher and have completed Puppetmaster Blues. Talk to Shamarhaan near the fountain to begin the quest."
+    },
+    {
+      "title": "Get a Puppetmaster's Testimony",
+      "note": "Drops from Troll Surveillant (Bhaflau Thickets) or Troll Engraver (Halvung).",
+      "done": [
+        {
+          "item": 2333
+        },
+        {
+          "event": "235:443"
+        }
+      ],
+      "head": "Get a Puppetmaster's Testimony",
+      "text": "Defeat Troll Surveillant (level 71 to 73) on the northern map of Bhaflau Thickets at F-8, or Troll Engraver (level 71 to 75) on the large map of Halvung connecting to Wajaom Woodlands and Bhaflau Thickets. The testimony is Rare and Exclusive, so it cannot be bought on the Auction House. One testimony lasts up to three battle attempts."
+    },
+    {
+      "title": "Trade the testimony to Shamarhaan",
+      "note": "Bastok Markets, F-9. Warps you to Navukgo Execution Chamber.",
+      "done": [
+        {
+          "event": "235:443"
+        }
+      ],
+      "zone": 235,
+      "spot": "shamarhaan",
+      "head": "Trade the Puppetmaster's Testimony to Shamarhaan",
+      "text": "As a level 66 or higher Puppetmaster, trade the Puppetmaster's Testimony to Shamarhaan. After the cutscene, he warps you directly to Navukgo Execution Chamber."
+    },
+    {
+      "title": "Defeat Shamarhaan",
+      "note": "Navukgo Execution Chamber, via Mount Zhayolm, D-8. Raises level cap to 75.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Shamarhaan",
-      "text": "",
-      "zone": 235,
-      "spot": "shamarhaan"
+      "zone": 61,
+      "spot": "navukgo-execution-chamber",
+      "head": "Defeat Shamarhaan in Navukgo Execution Chamber",
+      "text": "Inside Navukgo Execution Chamber, trade the Puppetmaster's Testimony to the Decorative Bronze Gate to begin the solo battle (10-minute time limit, level 75 cap). Shamarhaan fights alongside his automaton Valkeng; bring Shamarhaan down to about 20% HP to win. If you have Rhapsody in Umber, you can summon Trust Magic. If you lose, return through the entrance in Mount Zhayolm or trade the testimony to Shamarhaan again. Have a free inventory slot for a scroll of Instant Warp; winning raises your level cap from 70 to 75 and awards the title Master of Manipulation."
     }
   ]
 }

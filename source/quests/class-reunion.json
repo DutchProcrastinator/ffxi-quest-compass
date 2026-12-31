@@ -2,9 +2,8 @@
   "name": "Class Reunion",
   "label": "Windurst quest",
   "order": 12075,
-  "about": "Windurst quest.",
+  "about": "Help Professor Koru-Moru bring an old class back together.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 82
@@ -16,20 +15,154 @@
   "requires": [
     "the-puppet-master"
   ],
+  "bring": [
+    {
+      "item": 17299,
+      "name": "Astragalos",
+      "until": 3
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Carbuncle",
-      "note": "Carbuncle, H-10.",
+      "title": "Visit the House of the Hero",
+      "note": "House of the Hero, G-3. You get Carbuncle's Tear.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 450
+        }
+      ],
+      "head": "Examine the door of the House of the Hero",
+      "text": "You must have finished The Puppet Master and zoned since then. Summoner must be your main job, at level 50 or higher. Carbuncle speaks to you and gives you Carbuncle's Tear.",
+      "zone": 239,
+      "spot": "house-of-the-hero"
+    },
+    {
+      "title": "Talk to Koru-Moru",
+      "note": "Koru-Moru, E-7. He asks for four Astragaloi.",
+      "done": [
+        {
+          "event": "239:412"
+        }
+      ],
+      "head": "Talk to Koru-Moru",
+      "text": "He takes Carbuncle's Tear and asks you for four Astragaloi.",
+      "zone": 239,
+      "spot": "koru-moru"
+    },
+    {
+      "title": "Get four Astragaloi",
+      "note": "Auction House (Ammunition), bonecraft, or Shih Tayuun.",
+      "done": [
+        {
+          "item": 17299
+        },
+        {
+          "event": "239:407"
+        }
+      ],
+      "head": "Get four Astragaloi",
+      "text": "You need four. They are on the Auction House under Ammunition. Without it: bonecrafters can make them, they can come from a Goblin Box, or buy them from Shih Tayuun in Windurst Woods, who only has them when players have sold some to the guild."
+    },
+    {
+      "title": "Trade the Astragaloi",
+      "note": "Koru-Moru, E-7. He sends you to his old students.",
+      "done": [
+        {
+          "event": "239:407"
+        }
+      ],
+      "head": "Trade four Astragaloi to Koru-Moru",
+      "text": "Trade all four at once, with nothing else. He then sends you to talk to Fuepepe, Furakku-Norakku and Shantotto, in any order.",
+      "zone": 239,
+      "spot": "koru-moru"
+    },
+    {
+      "title": "Talk to Fuepepe",
+      "note": "Fuepepe, L-6, east Aurastery (north map).",
+      "done": [
+        {
+          "event": "238:817"
+        }
+      ],
+      "head": "Talk to Fuepepe",
+      "text": "Fuepepe is in the east Aurastery building. You may have to talk several times before Fuepepe says something about the quest.",
+      "any_order": true,
+      "zone": 238,
+      "spot": "fuepepe"
+    },
+    {
+      "title": "Talk to Furakku-Norakku",
+      "note": "Furakku-Norakku, G-8, east Opistery (north map).",
+      "done": [
+        {
+          "event": "238:816"
+        }
+      ],
+      "head": "Talk to Furakku-Norakku",
+      "text": "Furakku-Norakku is in the east Opistery building.",
+      "any_order": true,
+      "zone": 238,
+      "spot": "furakku-norakku"
+    },
+    {
+      "title": "Talk to Shantotto",
+      "note": "Shantotto, K-7, in the manor.",
+      "done": [
+        {
+          "event": "239:409"
+        }
+      ],
+      "head": "Talk to Shantotto",
+      "text": "Shantotto may start other quests first. Keep talking until you hear about Sunny-Pabonny. You need this before Gulmama will help you.",
+      "any_order": true,
+      "zone": 239,
+      "spot": "shantotto"
+    },
+    {
+      "title": "Talk to Gulmama",
+      "note": "Gulmama, E-7. You get an Ice Pendulum.",
+      "done": [
+        {
+          "event": "231:713"
+        },
+        {
+          "event": "231:712"
+        },
+        {
+          "item": 1171
+        }
+      ],
+      "head": "Talk to Gulmama",
+      "text": "Gulmama gives you an Ice Pendulum, so keep an inventory slot free. If you lose it, talk to Gulmama again for another.",
+      "zone": 231,
+      "spot": "gulmama"
+    },
+    {
+      "title": "Defeat the Dryads",
+      "note": "Cloister of Frost, from Fei'Yin (I-5, map 2).",
+      "done": [],
+      "head": "Trade the Ice Pendulum to the Ice Protocrystal",
+      "text": "Inside Fei'Yin, go down the G-9 stairs of map 1 and on to the Cloister of Frost, at I-5 of map 2. Trade the Ice Pendulum to the Protocrystal there to fight six Dryads, who share hate. Trusts are allowed, but a low level Summoner may find it hard to win alone.",
+      "zone": 204,
+      "spot": "cloister-of-frost"
+    },
+    {
+      "title": "Return to Koru-Moru",
+      "note": "Koru-Moru, E-7. You get Evoker's Spats.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Carbuncle",
-      "text": "",
+      "head": "Talk to Koru-Moru",
+      "text": "Keep an inventory slot free for Evoker's Spats. If you only get a reminder, check that you have talked to Fuepepe and Furakku-Norakku and have won the fight. You can throw away the Ice Pendulum afterwards.",
+      "cutscene": "239:410",
       "zone": 239,
-      "spot": "carbuncle"
+      "spot": "koru-moru"
     }
   ]
 }

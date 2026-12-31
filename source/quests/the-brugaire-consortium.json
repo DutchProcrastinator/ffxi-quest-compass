@@ -2,9 +2,8 @@
   "name": "The Brugaire Consortium",
   "label": "San d'Oria quest",
   "order": 10013,
-  "about": "San d'Oria quest.",
+  "about": "Deliver three parcels around Port San d'Oria for Fontoumant.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 12
@@ -17,16 +16,110 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Fontoumant",
-      "note": "Fontoumant, H-10.",
+      "title": "Talk to Fontoumant",
+      "note": "Fontoumant, H-10. Starts the quest and gives the Magic Shop Parcel.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "232:509",
+      "head": "Talk to Fontoumant",
+      "text": "Fontoumant is in Cargo Room B. Have at least one free inventory slot before talking to him. Accept his request to start the quest and receive the Magic Shop Parcel.",
+      "zone": 232,
+      "spot": "fontoumant"
+    },
+    {
+      "title": "Deliver the Magic Shop Parcel to Regine",
+      "note": "Regine, J-8. Trade the Magic Shop Parcel.",
+      "done": [
+        {
+          "event": "232:535"
+        },
+        {
+          "event": "232:608"
+        }
+      ],
+      "head": "Trade the Magic Shop Parcel to Regine",
+      "text": "Trade the Magic Shop Parcel to Regine. If you lose a parcel, trade 100 gil to Fontoumant to move on to the next delivery.",
+      "zone": 232,
+      "spot": "regine"
+    },
+    {
+      "title": "Return to Fontoumant for the Auction Parcel",
+      "note": "Fontoumant, H-10. Gives the Auction Parcel.",
+      "done": [
+        {
+          "event": "232:511"
+        },
+        {
+          "item": 594
+        }
+      ],
+      "head": "Talk to Fontoumant for the next parcel",
+      "text": "Have at least one free inventory slot. Talk to Fontoumant to receive the Auction Parcel.",
+      "zone": 232,
+      "spot": "fontoumant"
+    },
+    {
+      "title": "Deliver the Auction Parcel to Apstaule",
+      "note": "Apstaule, H-10, upstairs. Trade the Auction Parcel.",
+      "done": [
+        {
+          "event": "232:540"
+        },
+        {
+          "event": "232:609"
+        }
+      ],
+      "head": "Trade the Auction Parcel to Apstaule",
+      "text": "Apstaule is upstairs at H-10. Trade the Auction Parcel to him. If you lose the parcel, trade 100 gil to Fontoumant to move on to the next delivery.",
+      "zone": 232,
+      "spot": "apstaule"
+    },
+    {
+      "title": "Return to Fontoumant for the Pub Parcel",
+      "note": "Fontoumant, H-10. Gives the Pub Parcel.",
+      "done": [
+        {
+          "event": "232:512"
+        },
+        {
+          "item": 595
+        }
+      ],
+      "head": "Talk to Fontoumant for the last parcel",
+      "text": "Have at least one free inventory slot. Talk to Fontoumant to receive the Pub Parcel.",
+      "zone": 232,
+      "spot": "fontoumant"
+    },
+    {
+      "title": "Deliver the Pub Parcel to Thierride",
+      "note": "Thierride, G-7. Trade the Pub Parcel.",
+      "done": [
+        {
+          "event": "232:539"
+        },
+        {
+          "event": "232:610"
+        }
+      ],
+      "head": "Trade the Pub Parcel to Thierride",
+      "text": "Trade the Pub Parcel to Thierride. If you lose the parcel, trade 100 gil to Fontoumant.",
+      "zone": 232,
+      "spot": "thierride"
+    },
+    {
+      "title": "Return to Fontoumant",
+      "note": "Fontoumant, H-10. Gives the Lauan Shield.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "232:515",
-      "head": "Go to Fontoumant",
-      "text": "",
+      "head": "Talk to Fontoumant to finish",
+      "text": "Have at least one free inventory slot for the Lauan Shield. Talk to Fontoumant to complete the quest.",
       "zone": 232,
       "spot": "fontoumant"
     }

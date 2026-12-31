@@ -1,8 +1,12 @@
 {
  "page": "The Pickpocket",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Talk to Miene by the water, which will start a cut-scene revealing a burglary in process.\n• Talk to Altiret, who asks you to retreive the stolen item.\n• Talk to Miene to obtain a clue, an Eagle Button.\n • (Optional) You can attempt to trade the button to Altiret.\n• (Optional) Several guard and bystander NPCs will have comments about the thief:\n • Port San d'Oria:\n  • Eaugouint, Artinien, Brifalien in the immediate area.\n  • Meuxtajean, Coribalgeant, Noquerelle, Answald near the mog house entrance.\n  • Comittie, Meinemelle, Maunadolace, Sheridan, Parcarin, Solgierte near the auction house.\n  • Laucimercen, Marquie in the corridors to the west.\n • Northern San d'Oria:\n  • Aurege, Guilberdrier near the carpenters' guild.\n • For just the ones that give hints:\n  • Port San d'Oria: Crilde, Rielle, Avandale\n  • Northern San d'Oria: Pepigort, Maurinne, Gilipese, Rodaillece\n• Head out to West Ronfaure and look for Esca inside a tower at (F-6). She will demand evidence.\n• Trade the button to her, prompting her to admit she was the thief.\n• After receiving the Gilt Glasses, return them to Altiret for your reward."
+  "• Talk to Miene by the water, which will start a cut-scene revealing a burglary in process.",
+  "• Talk to Altiret, who asks you to retreive the stolen item.",
+  "• Talk to Miene to obtain a clue, an Eagle Button.\n • (Optional) You can attempt to trade the button to Altiret.\n• (Optional) Several guard and bystander NPCs will have comments about the thief:\n • Port San d'Oria:\n  • Eaugouint, Artinien, Brifalien in the immediate area.\n  • Meuxtajean, Coribalgeant, Noquerelle, Answald near the mog house entrance.\n  • Comittie, Meinemelle, Maunadolace, Sheridan, Parcarin, Solgierte near the auction house.\n  • Laucimercen, Marquie in the corridors to the west.\n • Northern San d'Oria:\n  • Aurege, Guilberdrier near the carpenters' guild.\n • For just the ones that give hints:\n  • Port San d'Oria: Crilde, Rielle, Avandale\n  • Northern San d'Oria: Pepigort, Maurinne, Gilipese, Rodaillece",
+  "• Head out to West Ronfaure and look for Esca inside a tower at (F-6). She will demand evidence.\n• Trade the button to her, prompting her to admit she was the thief.",
+  "• After receiving the Gilt Glasses, return them to Altiret for your reward."
  ]
 }

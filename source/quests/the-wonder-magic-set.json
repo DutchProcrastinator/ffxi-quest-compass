@@ -2,9 +2,8 @@
   "name": "The Wonder Magic Set",
   "label": "Jeuno quest",
   "order": 13008,
-  "about": "Jeuno quest.",
+  "about": "Help someone in Lower Jeuno get a popular magic set.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 7
@@ -14,20 +13,104 @@
     "bit": 7
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 776,
+      "name": "White Rock",
+      "until": 4
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Panta-Putta",
-      "note": "Panta-Putta, G-10.",
+      "title": "Visit the merchant's house",
+      "note": "Lower Jeuno, G-10. A cutscene plays.",
+      "head": "Talk to Naruru, Teigero-Bangero or Panta-Putta",
+      "text": "Any one of the three in the merchant's house shows you a cutscene. It needs no fame. To accept the quest after it, you need Jeuno fame 4.",
+      "places": [
+        [
+          245,
+          "panta-putta"
+        ],
+        [
+          245,
+          "naruru"
+        ],
+        [
+          245,
+          "teigero-bangero"
+        ]
+      ],
+      "done": []
+    },
+    {
+      "title": "Talk to Panta-Putta",
+      "note": "Panta-Putta, G-10. Accept the quest.",
+      "head": "Talk to Panta-Putta",
+      "text": "Panta-Putta asks you for a Wonder Magic Set. Accept to start the quest. You need Jeuno fame 4. If Panta-Putta does not ask, your fame may be too low.",
+      "zone": 245,
+      "spot": "panta-putta",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Talk to Karl",
+      "note": "Karl, H-8. This starts Child's Play.",
+      "head": "Talk to Karl",
+      "text": "Karl offers a Wonder Magic Set for a White Rock. This starts the quest Child's Play, which you need for the set. Talk to Karl before you trade.",
+      "zone": 246,
+      "spot": "karl",
+      "done": [
+        {
+          "event": "246:0"
+        }
+      ]
+    },
+    {
+      "title": "Get a White Rock",
+      "note": "Auction House, or Visala in Bastok Markets, H-8.",
+      "head": "Get a White Rock",
+      "text": "Buy it on the Auction House, under Goldsmithing materials. Or buy it from Visala, the Goldsmithing Guild merchant in Bastok Markets, open from 8:00 to 23:00. Meat Maggots in Castle Oztroja, level 29-31, can also drop it.",
+      "done": [
+        {
+          "item": 776
+        },
+        {
+          "event": "246:1"
+        }
+      ]
+    },
+    {
+      "title": "Trade the White Rock to Karl",
+      "note": "Karl, H-8. You get the Wonder Magic Set.",
+      "head": "Trade the White Rock to Karl",
+      "text": "Trade one White Rock and nothing else. You get the Wonder Magic Set, a key item. This completes Child's Play.",
+      "zone": 246,
+      "spot": "karl",
+      "done": [
+        {
+          "event": "246:1"
+        },
+        {
+          "key_item": 113
+        }
+      ]
+    },
+    {
+      "title": "Return to Panta-Putta",
+      "note": "Panta-Putta, G-10. You get a Mythril Earring.",
+      "head": "Talk to Panta-Putta",
+      "text": "Talk to Panta-Putta with the Wonder Magic Set. Keep one inventory slot free for the Mythril Earring.",
+      "zone": 245,
+      "spot": "panta-putta",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Panta-Putta",
-      "text": "",
-      "zone": 245,
-      "spot": "panta-putta"
+      ]
     }
   ]
 }

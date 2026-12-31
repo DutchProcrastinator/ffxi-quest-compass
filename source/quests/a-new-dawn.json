@@ -2,34 +2,36 @@
   "name": "A New Dawn",
   "label": "Jeuno quest",
   "order": 13056,
-  "about": "Jeuno quest.",
+  "about": "The last of the Beastmaster artifact quests.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 104,
-    "bit": 62
-  },
-  "completed": {
-    "log": 168,
-    "bit": 62
-  },
-  "requires": [
-    "scattered-into-shadow"
-  ],
+  "current": {"log": 104, "bit": 62},
+  "completed": {"log": 168, "bit": 62},
+  "requires": ["scattered-into-shadow"],
+  "bring": [{"item": 717, "name": "Mahogany Lumber", "until": 3}],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Dietmund",
-      "note": "Dietmund, G-11.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Dietmund",
-      "text": "",
-      "zone": 245,
-      "spot": "dietmund"
-    }
+    {"title": "Examine the merchant's house door", "note": "Lower Jeuno, G-11, upper level behind Greyson. Cutscene; accept to start the quest.",
+     "done": [{"active": true}], "cutscene": "245:5",
+     "zone": 245, "spot": "door-merchants-house",
+     "head": "Examine the Door:\"Merchant's House\"", "text": "First finish Scattered Into Shadow, and be a Beastmaster of level 50 or higher as your main job. The door is on the upper level, behind Greyson. Accept the quest at the end of the cutscene; if you decline, examine the door again. After this you can do the rest on any job."},
+    {"title": "Talk to Osker", "note": "Upper Jeuno, G-7, near Brutus and the chocobos.",
+     "done": [{"event": "244:146"}],
+     "zone": 244, "spot": "osker",
+     "head": "Talk to Osker", "text": "Osker is near Brutus and the chocobos. Talk before you trade: Osker only takes the lumber after this conversation."},
+    {"title": "Have Mahogany Lumber", "note": "Auction House, or made with Woodworking.",
+     "done": [{"item": 717}, {"event": "244:148"}, {"key_item": 217}],
+     "head": "Get a piece of Mahogany Lumber", "text": "You need one piece. The Auction House lists it under Woodworking. Without the Auction House, it can be made with Woodworking 51 from a Mahogany Log and a Wind Crystal."},
+    {"title": "Trade the lumber to Osker", "note": "Upper Jeuno, G-7. You get the Tamer's whistle.",
+     "done": [{"event": "244:148"}, {"key_item": 217}],
+     "zone": 244, "spot": "osker",
+     "head": "Trade the Mahogany Lumber to Osker", "text": "Trade one piece of Mahogany Lumber and nothing else. You get the Tamer's whistle, a key item, and are sent to The Eldieme Necropolis. If the trade is refused, talk to Osker first."},
+    {"title": "Defeat Sturm", "note": "The Eldieme Necropolis, D-4, north-east sarcophagus.",
+     "done": [],
+     "zone": 195, "spot": "sarcophagus", "from": {"105": "eldieme-3"},
+     "head": "Examine the sarcophagus and defeat Sturm", "text": "Use the entrance at F-5 in Batallia Downs. Examine the north-east sarcophagus to call Sturm, a hound of level 62, and two tigers of level 58, Taifun and Trombe. Only Sturm has to die, and you can charm the tigers to help you. At a low level, clear the room first. If you lose, examine the sarcophagus again."},
+    {"title": "Examine the sarcophagus again", "note": "The same sarcophagus. Cutscene and your reward.",
+     "done": [{"completed": true}], "cutscene": "195:45",
+     "zone": 195, "spot": "sarcophagus", "from": {"105": "eldieme-3"},
+     "head": "Examine the sarcophagus", "text": "After Sturm is defeated, examine the same sarcophagus for the last cutscene. You receive the Beast Trousers, so keep a free inventory slot."}
   ]
 }

@@ -2,35 +2,51 @@
   "name": "The Talekeeper's Truth",
   "label": "Bastok quest",
   "order": 11055,
-  "about": "Bastok quest.",
+  "about": "Warrior artifact quest in Bastok.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 88,
-    "bit": 55
-  },
-  "completed": {
-    "log": 152,
-    "bit": 55
-  },
-  "requires": [
-    "the-doorman"
-  ],
+  "requires": ["the-doorman"],
+  "current": {"log": 88, "bit": 55},
+  "completed": {"log": 152, "bit": 55},
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Phara",
-      "note": "Phara, J-9.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "234:165",
-      "head": "Go to Phara",
-      "text": "",
-      "zone": 234,
-      "spot": "phara"
-    }
+    {"title": "Talk to Phara", "note": "Bastok Mines, J-9. Requires Warrior level 50+.",
+     "done": [{"event": "234:154"}],
+     "zone": 234, "spot": "phara",
+     "head": "Talk to Phara",
+     "text": "You must be on Warrior at level 50 or higher and have completed The Doorman. Talk to Phara to start the quest chain."},
+    {"title": "Talk to Deidogg twice", "note": "Bastok Mines, H-6. Bottom of the guild ramp.",
+     "done": [{"active": true}],
+     "cutscene": "234:161",
+     "zone": 234, "spot": "deidogg",
+     "head": "Talk to Deidogg twice",
+     "text": "Deidogg stands at the bottom of the ramp leading to the guild. Talk to him twice to accept the quest. After that, you can complete the rest of the quest on any job.",
+     "after": {"event": "234:160", "head": "Talk to Deidogg again", "text": "Talk to Deidogg a second time to accept the quest. After this, you can switch to any job for the rest of the quest."}},
+    {"title": "Defeat Ni'Ghu Nestfender", "note": "Palborough Mines, Map 3, G-10. Drops Mottled Quadav Egg.",
+     "done": [{"item": 1101}, {"event": "234:162"}],
+     "zone": 143, "spot": "qm-talekeeper",
+     "head": "Examine the ??? and defeat Ni'Ghu Nestfender",
+     "text": "Make your way to the top floor (Map 3) and find the ??? in a dead-end room. Examine it to spawn Ni'Ghu Nestfender, a level 58 Quadav Paladin NM that uses Invincible, Protect III, Shell II, Banish II, and Cure III. Defeat it for the Mottled Quadav Egg. It has a 3-minute respawn if someone else just fought it."},
+    {"title": "Trade Mottled Quadav Egg to Deidogg", "note": "Bastok Mines, H-6.",
+     "done": [{"event": "234:162"}],
+     "zone": 234, "spot": "deidogg",
+     "head": "Trade the Mottled Quadav Egg to Deidogg",
+     "text": "Trade the Mottled Quadav Egg to Deidogg. You can speak to him again afterward for an optional cutscene."},
+    {"title": "Get a Parasite Skin", "note": "Castle Oztroja, Map 3, H-9. From Yagudo Parasite.",
+     "done": [{"item": 1099}, {"event": "234:164"}],
+     "zone": 151,
+     "head": "Kill Yagudo Parasite for a Parasite Skin",
+     "text": "In Castle Oztroja, head to the pond on the 3rd floor (Map 3) at H-9. Defeat Yagudo Parasite (level 45 to 48 leeches) until you get a Parasite Skin."},
+    {"title": "Trade Parasite Skin to Deidogg", "note": "Bastok Mines, H-6.",
+     "done": [{"event": "234:164"}],
+     "zone": 234, "spot": "deidogg",
+     "head": "Trade the Parasite Skin to Deidogg",
+     "text": "Return to Bastok Mines and trade the Parasite Skin to Deidogg."},
+    {"title": "Wait a game day and talk to Deidogg", "note": "Bastok Mines, H-6. Reward: Fighter's Calligae.",
+     "wait": {"day": "game"},
+     "done": [{"completed": true}],
+     "cutscene": "234:165",
+     "zone": 234, "spot": "deidogg",
+     "head": "Talk to Deidogg after a new game day",
+     "text": "Wait until after Vana'diel midnight (a new game day), then talk to Deidogg. Make sure you have a free inventory slot to receive Fighter's Calligae."}
   ]
 }

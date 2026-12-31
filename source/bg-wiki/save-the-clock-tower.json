@@ -1,8 +1,19 @@
 {
  "page": "Save the Clock Tower",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• (Optional): Speak to Collet near the clock tower (G-7) for gossip.\n• Speak to Derrick in Lower Jeuno's Chamber of Commerce and Industry (H-7) and ask to start a petition.\n• To complete the quest, you will need to trade the Tower Petition to 10 NPCs. Their locations are:\n • Pitantimand - Port Jeuno (H-7)\n • Teigero-Bangero - Lower Jeuno (H-10)\n • Zauko - Lower Jeuno (I-6)\n • Baudin - Upper Jeuno (G-8)\n • Collet - Upper Jeuno (G-7)\n • Constance - Upper Jeuno (G-9) (inside the Infirmary)\n • Monberaux - Upper Jeuno (G-10) (inside the Infirmary)\n • Souren - Upper Jeuno (G-9) (inside the Infirmary)\n • Zuber - Upper Jeuno (F-7) (inside the Marble Bridge Tavern)\n • Radeivepart - Ru'Lude Gardens (H-9)\n• Once you have all 10 signatures trade the Tower Petition to Derrick to complete the quest."
+  "• (Optional): Speak to Collet near the clock tower (G-7) for gossip.\n• Speak to Derrick in Lower Jeuno's Chamber of Commerce and Industry (H-7) and ask to start a petition.",
+  "• To complete the quest, you will need to trade the Tower Petition to 10 NPCs. Their locations are:\n • Pitantimand - Port Jeuno (H-7)",
+  "• Teigero-Bangero - Lower Jeuno (H-10)",
+  "• Zauko - Lower Jeuno (I-6)",
+  "• Baudin - Upper Jeuno (G-8)",
+  "• Collet - Upper Jeuno (G-7)",
+  "• Constance - Upper Jeuno (G-9) (inside the Infirmary)",
+  "• Monberaux - Upper Jeuno (G-10) (inside the Infirmary)",
+  "• Souren - Upper Jeuno (G-9) (inside the Infirmary)",
+  "• Zuber - Upper Jeuno (F-7) (inside the Marble Bridge Tavern)",
+  "• Radeivepart - Ru'Lude Gardens (H-9)",
+  "• Once you have all 10 signatures trade the Tower Petition to Derrick to complete the quest."
  ]
 }

@@ -3,9 +3,8 @@
   "label": "Windurst quest",
   "page": "Lure of the Wildcat (Windurst)",
   "order": 12087,
-  "about": "Windurst quest.",
+  "about": "Help a mercenary company by talking to people all over Windurst.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 94
@@ -18,16 +17,313 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Ibwam",
-      "note": "Ibwam, G-11.",
+      "title": "Talk to Ibwam",
+      "note": "Windurst Woods (G-11). You get the Green Sentinel badge and the quest starts.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 745
+        }
+      ],
+      "cutscene": "241:736",
+      "head": "Talk to Ibwam to start the quest",
+      "text": "Talk to Ibwam. You get the key item Green Sentinel badge. Then you have to talk to twenty people in the four areas of Windurst, in any order.",
+      "zone": 241,
+      "spot": "ibwam"
+    },
+    {
+      "title": "Talk to Soni-Muni",
+      "note": "Windurst Woods (H-10). 1 of 20, any order.",
+      "any_order": true,
+      "done": [
+        {
+          "event": "241:735"
+        }
+      ],
+      "head": "Talk to Soni-Muni",
+      "text": "Talk to Soni-Muni while you have the Green Sentinel badge. This is one of the twenty people you need, in any order. Let the talk end so that it counts.",
+      "zone": 241,
+      "spot": "soni-muni"
+    },
+    {
+      "title": "Talk to Cayu Pensharhumi",
+      "note": "Windurst Woods (I-10). 2 of 20, any order.",
+      "any_order": true,
+      "done": [
+        {
+          "event": "241:733"
+        }
+      ],
+      "head": "Talk to Cayu Pensharhumi",
+      "text": "Talk to Cayu Pensharhumi while you have the Green Sentinel badge. This is one of the twenty people you need, in any order. Let the talk end so that it counts.",
+      "zone": 241,
+      "spot": "cayu-pensharhumi"
+    },
+    {
+      "title": "Talk to Etsa Rhuyuli",
+      "note": "Windurst Woods (J-13). 3 of 20, any order.",
+      "any_order": true,
+      "done": [
+        {
+          "event": "241:734"
+        }
+      ],
+      "head": "Talk to Etsa Rhuyuli",
+      "text": "Talk to Etsa Rhuyuli while you have the Green Sentinel badge. This is one of the twenty people you need, in any order. Let the talk end so that it counts.",
+      "zone": 241,
+      "spot": "etsa-rhuyuli"
+    },
+    {
+      "title": "Talk to Umumu",
+      "note": "Windurst Woods (I-5). 4 of 20, any order.",
+      "any_order": true,
+      "done": [
+        {
+          "event": "241:731"
+        }
+      ],
+      "head": "Talk to Umumu",
+      "text": "Talk to Umumu while you have the Green Sentinel badge. This is one of the twenty people you need, in any order. Let the talk end so that it counts.",
+      "zone": 241,
+      "spot": "umumu"
+    },
+    {
+      "title": "Talk to Nanaa Mihgo",
+      "note": "Windurst Woods (J-3). 5 of 20, any order.",
+      "any_order": true,
+      "done": [
+        {
+          "event": "241:732"
+        }
+      ],
+      "head": "Talk to Nanaa Mihgo",
+      "text": "Talk to Nanaa Mihgo while you have the Green Sentinel badge. This is one of the twenty people you need, in any order. Let the talk end so that it counts.",
+      "zone": 241,
+      "spot": "nanaa-mihgo"
+    },
+    {
+      "title": "Talk to Yoriri",
+      "note": "Windurst Walls (J-11). 6 of 20, any order.",
+      "any_order": true,
+      "done": [
+        {
+          "event": "239:496"
+        }
+      ],
+      "head": "Talk to Yoriri",
+      "text": "Talk to Yoriri while you have the Green Sentinel badge. This is one of the twenty people you need, in any order. Let the talk end so that it counts.",
+      "zone": 239,
+      "spot": "yoriri"
+    },
+    {
+      "title": "Talk to Shantotto",
+      "note": "Windurst Walls (K-7). 7 of 20, any order.",
+      "any_order": true,
+      "done": [
+        {
+          "event": "239:498"
+        }
+      ],
+      "head": "Talk to Shantotto",
+      "text": "Talk to Shantotto while you have the Green Sentinel badge. This is one of the twenty people you need, in any order. Let the talk end so that it counts.",
+      "zone": 239,
+      "spot": "shantotto"
+    },
+    {
+      "title": "Talk to Moan-Maon",
+      "note": "Windurst Walls (J-6). 8 of 20, any order.",
+      "any_order": true,
+      "done": [
+        {
+          "event": "239:497"
+        }
+      ],
+      "head": "Talk to Moan-Maon",
+      "text": "Talk to Moan-Maon while you have the Green Sentinel badge. This is one of the twenty people you need, in any order. Let the talk end so that it counts.",
+      "zone": 239,
+      "spot": "moan-maon"
+    },
+    {
+      "title": "Talk to Chomomo",
+      "note": "Windurst Walls (H-3). 9 of 20, any order.",
+      "any_order": true,
+      "done": [
+        {
+          "event": "239:499"
+        }
+      ],
+      "head": "Talk to Chomomo",
+      "text": "Talk to Chomomo while you have the Green Sentinel badge. This is one of the twenty people you need, in any order. Let the talk end so that it counts.",
+      "zone": 239,
+      "spot": "chomomo"
+    },
+    {
+      "title": "Talk to Naih Arihmepp",
+      "note": "Windurst Walls (F-5). 10 of 20, any order.",
+      "any_order": true,
+      "done": [
+        {
+          "event": "239:500"
+        }
+      ],
+      "head": "Talk to Naih Arihmepp",
+      "text": "Talk to Naih Arihmepp while you have the Green Sentinel badge. This is one of the twenty people you need, in any order. Let the talk end so that it counts.",
+      "zone": 239,
+      "spot": "naih-arihmepp"
+    },
+    {
+      "title": "Talk to Npopo",
+      "note": "Windurst Waters (G-4). 11 of 20, any order.",
+      "any_order": true,
+      "done": [
+        {
+          "event": "238:936"
+        }
+      ],
+      "head": "Talk to Npopo",
+      "text": "Talk to Npopo while you have the Green Sentinel badge. This is one of the twenty people you need, in any order. Let the talk end so that it counts.",
+      "zone": 238,
+      "spot": "npopo"
+    },
+    {
+      "title": "Talk to Lago-Charago",
+      "note": "Windurst Waters (F-8). 12 of 20, any order.",
+      "any_order": true,
+      "done": [
+        {
+          "event": "238:940"
+        }
+      ],
+      "head": "Talk to Lago-Charago",
+      "text": "Talk to Lago-Charago while you have the Green Sentinel badge. This is one of the twenty people you need, in any order. Let the talk end so that it counts.",
+      "zone": 238,
+      "spot": "lago-charago"
+    },
+    {
+      "title": "Talk to Amagusa-Chigurusa",
+      "note": "Windurst Waters (G-9). 13 of 20, any order.",
+      "any_order": true,
+      "done": [
+        {
+          "event": "238:937"
+        }
+      ],
+      "head": "Talk to Amagusa-Chigurusa",
+      "text": "Talk to Amagusa-Chigurusa while you have the Green Sentinel badge. This is one of the twenty people you need, in any order. Let the talk end so that it counts.",
+      "zone": 238,
+      "spot": "amagusa-chigurusa"
+    },
+    {
+      "title": "Talk to Funpo-Shipo",
+      "note": "Windurst Waters (F-9). 14 of 20, any order.",
+      "any_order": true,
+      "done": [
+        {
+          "event": "238:938"
+        }
+      ],
+      "head": "Talk to Funpo-Shipo",
+      "text": "Talk to Funpo-Shipo while you have the Green Sentinel badge. This is one of the twenty people you need, in any order. Let the talk end so that it counts.",
+      "zone": 238,
+      "spot": "funpo-shipo"
+    },
+    {
+      "title": "Talk to Kyume-Romeh",
+      "note": "Windurst Waters (F-10). 15 of 20, any order.",
+      "any_order": true,
+      "done": [
+        {
+          "event": "238:939"
+        }
+      ],
+      "head": "Talk to Kyume-Romeh",
+      "text": "Talk to Kyume-Romeh while you have the Green Sentinel badge. This is one of the twenty people you need, in any order. Let the talk end so that it counts.",
+      "zone": 238,
+      "spot": "kyume-romeh"
+    },
+    {
+      "title": "Talk to Yujuju",
+      "note": "Port Windurst (M-6). 16 of 20, any order.",
+      "any_order": true,
+      "done": [
+        {
+          "event": "240:621"
+        }
+      ],
+      "head": "Talk to Yujuju",
+      "text": "Talk to Yujuju while you have the Green Sentinel badge. This is one of the twenty people you need, in any order. Let the talk end so that it counts.",
+      "zone": 240,
+      "spot": "yujuju"
+    },
+    {
+      "title": "Talk to Choyi Totlihpa",
+      "note": "Port Windurst (F-6). 17 of 20, any order.",
+      "any_order": true,
+      "done": [
+        {
+          "event": "240:622"
+        }
+      ],
+      "head": "Talk to Choyi Totlihpa",
+      "text": "Talk to Choyi Totlihpa while you have the Green Sentinel badge. This is one of the twenty people you need, in any order. Let the talk end so that it counts.",
+      "zone": 240,
+      "spot": "choyi-totlihpa"
+    },
+    {
+      "title": "Talk to Kunchichi",
+      "note": "Port Windurst (E-7). 18 of 20, any order.",
+      "any_order": true,
+      "done": [
+        {
+          "event": "240:623"
+        }
+      ],
+      "head": "Talk to Kunchichi",
+      "text": "Talk to Kunchichi while you have the Green Sentinel badge. This is one of the twenty people you need, in any order. Let the talk end so that it counts.",
+      "zone": 240,
+      "spot": "kunchichi"
+    },
+    {
+      "title": "Talk to Yaman-Hachuman",
+      "note": "Port Windurst (E-7). 19 of 20, any order.",
+      "any_order": true,
+      "done": [
+        {
+          "event": "240:624"
+        }
+      ],
+      "head": "Talk to Yaman-Hachuman",
+      "text": "Talk to Yaman-Hachuman while you have the Green Sentinel badge. This is one of the twenty people you need, in any order. Let the talk end so that it counts.",
+      "zone": 240,
+      "spot": "yaman-hachuman"
+    },
+    {
+      "title": "Talk to Three of Clubs",
+      "note": "Port Windurst (G-7). 20 of 20, any order.",
+      "any_order": true,
+      "done": [
+        {
+          "event": "240:625"
+        }
+      ],
+      "head": "Talk to Three of Clubs",
+      "text": "Talk to Three of Clubs while you have the Green Sentinel badge. This is one of the twenty people you need, in any order. Let the talk end so that it counts.",
+      "zone": 240,
+      "spot": "three-of-clubs"
+    },
+    {
+      "title": "Return to Ibwam",
+      "note": "Windurst Woods (G-11). You get the Green invitation card.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "241:739",
-      "head": "Go to Ibwam",
-      "text": "",
+      "head": "Return to Ibwam",
+      "text": "Talk to Ibwam after you have talked to all twenty people. Ibwam takes your badge and gives you the key item Green invitation card. If the quest does not end, one of the twenty is still missing. Once you have joined Salaheem's Sentinels, Naja Salaheem gives you Imperial currency for the card.",
       "zone": 241,
       "spot": "ibwam"
     }

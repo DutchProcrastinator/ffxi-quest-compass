@@ -2,9 +2,8 @@
   "name": "Community Service",
   "label": "Jeuno quest",
   "order": 13018,
-  "about": "Jeuno quest.",
+  "about": "Help Zauko with the streetlamps of Lower Jeuno.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 15
@@ -17,18 +16,200 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Zauko",
-      "note": "Zauko, I-6.",
+      "title": "Talk to Zauko",
+      "note": "Lower Jeuno (I-6), from 18:00 to 23:00. Starts the quest.",
+      "head": "Talk to Zauko in the evening",
+      "text": "Talk to Zauko between 18:00 and 23:00 and accept. You need nothing first. Only one player per world gets the job each game day, so try another evening if it is not offered. You then have until 01:00 to light all 12 streetlamps.",
+      "zone": 245,
+      "spot": "zauko",
+      "cutscene": "245:116",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Light streetlamp 1",
+      "note": "Lower Jeuno, before 01:00. Any order.",
+      "any_order": true,
+      "head": "Light streetlamp 1 of 12",
+      "text": "Examine the Streetlamp and choose to light it. All 12 must be lit before 01:00, in any order. The game tells you how many are left.",
+      "zone": 245,
+      "spot": "streetlamp-1",
+      "done": [
+        {
+          "event": "245:131"
+        }
+      ]
+    },
+    {
+      "title": "Light streetlamp 2",
+      "note": "Lower Jeuno, before 01:00. Any order.",
+      "any_order": true,
+      "head": "Light streetlamp 2 of 12",
+      "text": "Examine the Streetlamp and choose to light it. All 12 must be lit before 01:00, in any order. The game tells you how many are left.",
+      "zone": 245,
+      "spot": "streetlamp-2",
+      "done": [
+        {
+          "event": "245:130"
+        }
+      ]
+    },
+    {
+      "title": "Light streetlamp 3",
+      "note": "Lower Jeuno, before 01:00. Any order.",
+      "any_order": true,
+      "head": "Light streetlamp 3 of 12",
+      "text": "Examine the Streetlamp and choose to light it. All 12 must be lit before 01:00, in any order. The game tells you how many are left.",
+      "zone": 245,
+      "spot": "streetlamp-3",
+      "done": [
+        {
+          "event": "245:129"
+        }
+      ]
+    },
+    {
+      "title": "Light streetlamp 4",
+      "note": "Lower Jeuno, before 01:00. Any order.",
+      "any_order": true,
+      "head": "Light streetlamp 4 of 12",
+      "text": "Examine the Streetlamp and choose to light it. All 12 must be lit before 01:00, in any order. The game tells you how many are left.",
+      "zone": 245,
+      "spot": "streetlamp-4",
+      "done": [
+        {
+          "event": "245:128"
+        }
+      ]
+    },
+    {
+      "title": "Light streetlamp 5",
+      "note": "Lower Jeuno, before 01:00. Any order.",
+      "any_order": true,
+      "head": "Light streetlamp 5 of 12",
+      "text": "Examine the Streetlamp and choose to light it. All 12 must be lit before 01:00, in any order. The game tells you how many are left.",
+      "zone": 245,
+      "spot": "streetlamp-5",
+      "done": [
+        {
+          "event": "245:127"
+        }
+      ]
+    },
+    {
+      "title": "Light streetlamp 6",
+      "note": "Lower Jeuno, before 01:00. Any order.",
+      "any_order": true,
+      "head": "Light streetlamp 6 of 12",
+      "text": "Examine the Streetlamp and choose to light it. All 12 must be lit before 01:00, in any order. The game tells you how many are left.",
+      "zone": 245,
+      "spot": "streetlamp-6",
+      "done": [
+        {
+          "event": "245:126"
+        }
+      ]
+    },
+    {
+      "title": "Light streetlamp 7",
+      "note": "Lower Jeuno, before 01:00. Any order.",
+      "any_order": true,
+      "head": "Light streetlamp 7 of 12",
+      "text": "Examine the Streetlamp and choose to light it. All 12 must be lit before 01:00, in any order. The game tells you how many are left.",
+      "zone": 245,
+      "spot": "streetlamp-7",
+      "done": [
+        {
+          "event": "245:125"
+        }
+      ]
+    },
+    {
+      "title": "Light streetlamp 8",
+      "note": "Lower Jeuno, before 01:00. Any order.",
+      "any_order": true,
+      "head": "Light streetlamp 8 of 12",
+      "text": "Examine the Streetlamp and choose to light it. All 12 must be lit before 01:00, in any order. The game tells you how many are left.",
+      "zone": 245,
+      "spot": "streetlamp-8",
+      "done": [
+        {
+          "event": "245:124"
+        }
+      ]
+    },
+    {
+      "title": "Light streetlamp 9",
+      "note": "Lower Jeuno, before 01:00. Any order.",
+      "any_order": true,
+      "head": "Light streetlamp 9 of 12",
+      "text": "Examine the Streetlamp and choose to light it. All 12 must be lit before 01:00, in any order. The game tells you how many are left.",
+      "zone": 245,
+      "spot": "streetlamp-9",
+      "done": [
+        {
+          "event": "245:123"
+        }
+      ]
+    },
+    {
+      "title": "Light streetlamp 10",
+      "note": "Lower Jeuno, before 01:00. Any order.",
+      "any_order": true,
+      "head": "Light streetlamp 10 of 12",
+      "text": "Examine the Streetlamp and choose to light it. All 12 must be lit before 01:00, in any order. The game tells you how many are left.",
+      "zone": 245,
+      "spot": "streetlamp-10",
+      "done": [
+        {
+          "event": "245:122"
+        }
+      ]
+    },
+    {
+      "title": "Light streetlamp 11",
+      "note": "Lower Jeuno, before 01:00. Any order.",
+      "any_order": true,
+      "head": "Light streetlamp 11 of 12",
+      "text": "Examine the Streetlamp and choose to light it. All 12 must be lit before 01:00, in any order. The game tells you how many are left.",
+      "zone": 245,
+      "spot": "streetlamp-11",
+      "done": [
+        {
+          "event": "245:121"
+        }
+      ]
+    },
+    {
+      "title": "Light streetlamp 12",
+      "note": "Lower Jeuno, before 01:00. Any order.",
+      "any_order": true,
+      "head": "Light streetlamp 12 of 12",
+      "text": "Examine the Streetlamp and choose to light it. All 12 must be lit before 01:00, in any order. The game tells you how many are left.",
+      "zone": 245,
+      "spot": "streetlamp-12",
+      "done": [
+        {
+          "event": "245:120"
+        }
+      ]
+    },
+    {
+      "title": "Report to Zauko",
+      "note": "Lower Jeuno (I-6). Completes the quest.",
+      "head": "Go back to Zauko",
+      "text": "Talk to Zauko once all 12 lamps are lit. This can be after 01:00. If you did not light them all in time, talk to Zauko and take the job again another evening. When you complete the quest a second time, you can get the Lamp lighter's membership card.",
+      "zone": 245,
+      "spot": "zauko",
+      "cutscene": "245:117",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "245:117",
-      "head": "Go to Zauko",
-      "text": "",
-      "zone": 245,
-      "spot": "zauko"
+      ]
     }
   ]
 }

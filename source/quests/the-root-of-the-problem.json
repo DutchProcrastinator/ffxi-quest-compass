@@ -2,9 +2,8 @@
   "name": "The Root of the Problem",
   "label": "Windurst quest",
   "order": 12061,
-  "about": "Windurst quest.",
+  "about": "Help find out why the star trees are growing poorly.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 68
@@ -19,16 +18,113 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Heavens Tower",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Chumimi",
+      "note": "Heavens Tower, basement. The quest starts.",
+      "head": "Talk to Chumimi",
+      "text": "You must have finished Recollections and left Heavens Tower since then. Be a Black Mage of level 50 or higher when you talk to Chumimi.",
+      "zone": 242,
+      "spot": "chumimi",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "242:276"
+        }
+      ]
+    },
+    {
+      "title": "Trade Silk Cloth to Koru-Moru",
+      "note": "Windurst Walls, E-7. Koru-Moru takes the cloth.",
+      "head": "Trade a Silk Cloth to Koru-Moru",
+      "text": "Trade one Silk Cloth to Koru-Moru. You can buy it on the Auction House. Without that, Amalasanda in Lower Jeuno (J-8) sells it for 21,000 gil, or make it with Clothcraft (skill 53).",
+      "zone": 239,
+      "spot": "koru-moru",
+      "done": [
+        {
+          "event": "239:349"
+        }
+      ]
+    },
+    {
+      "title": "Return to Chumimi",
+      "note": "Heavens Tower. You get the Sluice Surveyor Mk. I.",
+      "head": "Talk to Chumimi again",
+      "text": "Chumimi gives you the Sluice Surveyor Mk. I, a key item. You need it for the check in Toraimarai Canal.",
+      "zone": 242,
+      "spot": "chumimi",
+      "done": [
+        {
+          "event": "242:279"
+        },
+        {
+          "key_item": 180
+        }
+      ]
+    },
+    {
+      "title": "Examine the north ???",
+      "note": "Toraimarai Canal, H-7 on map 1.",
+      "head": "Examine the ??? at H-7",
+      "text": "Face the ??? when you examine it. From too far away, or from the other side of the grate, it does not work. Stay Black Mage: one of the two ??? asks for Manafont. If this one does, use Manafont and examine it again.",
+      "zone": 169,
+      "spot": "qm-root-north",
+      "done": [
+        {
+          "event": "169:42"
+        }
+      ],
+      "any_order": true
+    },
+    {
+      "title": "Examine the south ???",
+      "note": "Toraimarai Canal, I-9 on map 1. Use Manafont when asked.",
+      "head": "Examine the ??? at I-9",
+      "text": "Face the ??? when you examine it. If it asks for the Mage's black power, use Manafont as a Black Mage and examine it again. After that you do not need to be Black Mage.",
+      "zone": 169,
+      "spot": "qm-root-south",
+      "done": [
+        {
+          "event": "169:47"
+        }
+      ],
+      "any_order": true
+    },
+    {
+      "title": "Beat Magic Sludge",
+      "note": "Toraimarai Canal, J-8. A ??? calls the monster.",
+      "head": "Examine the ??? at J-8 and beat Magic Sludge",
+      "text": "Two ??? are side by side: take the one that does not glow. It calls Magic Sludge, a notorious Dark Elemental of about level 64. It resists physical damage very much, and magic to a lesser degree. If you lose, you can call it again; after a kill, another can only be called after 3 minutes.",
+      "zone": 169,
+      "spot": "qm-root-sludge",
+      "done": [],
+      "cutscene": "169:48"
+    },
+    {
+      "title": "Examine the ??? again",
+      "note": "Toraimarai Canal, J-8. A cutscene plays.",
+      "head": "Examine the same ??? again",
+      "text": "After Magic Sludge is dead, examine the ??? for a cutscene.",
+      "zone": 169,
+      "spot": "qm-root-sludge",
+      "done": [
+        {
+          "event": "169:55"
+        }
+      ]
+    },
+    {
+      "title": "Report to Chumimi",
+      "note": "Heavens Tower. You get the Wizard's Petasos.",
+      "head": "Talk to Chumimi",
+      "text": "Keep one inventory slot free for the Wizard's Petasos. This ends the quest.",
+      "zone": 242,
+      "spot": "chumimi",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Heavens Tower",
-      "text": "",
-      "zone": 242
+      ]
     }
   ]
 }

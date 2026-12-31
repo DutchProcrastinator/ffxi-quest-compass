@@ -1,8 +1,11 @@
 {
  "page": "A Craftsman's Work",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "Note: Make sure your current job is set to Dragoon when you speak to Miaux.\nAfter speaking to Miaux, you may change to another job to perform the rest of the quest if you wish.\n• Speak to Miaux in Northern San d'Oria (E-6). You will be requested to obtain an Altepa polishing stone\n• Examine the ??? in Eastern Altepa Desert in the lower part of (H-8) to spawn Decurio I-III.\n • The Survival Guide warp puts you very near. Alternatively Teleport-Altep is also another good option.\n• Examine the ??? after defeating Decurio I-III to receive the Altepa polishing stone.\n• Speak to Miaux again to receive your reward."
+  "Note: Make sure your current job is set to Dragoon when you speak to Miaux.\nAfter speaking to Miaux, you may change to another job to perform the rest of the quest if you wish.\n• Speak to Miaux in Northern San d'Oria (E-6). You will be requested to obtain an Altepa polishing stone",
+  "• Examine the ??? in Eastern Altepa Desert in the lower part of (H-8) to spawn Decurio I-III.\n • The Survival Guide warp puts you very near. Alternatively Teleport-Altep is also another good option.",
+  "• Examine the ??? after defeating Decurio I-III to receive the Altepa polishing stone.",
+  "• Speak to Miaux again to receive your reward."
  ]
 }

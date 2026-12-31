@@ -1,8 +1,11 @@
 {
  "page": "Silence of the Rams",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Paujean to begin the quest.\n• Obtain a Rampaging Horn and a Lumbering Horn:\n• Lumbering Horn is obtainable via the following means:\n • Slay Lumbering Lambert or Bloodtear Baldurf in La Theine Plateau.\n  • Subjugation: Bloodtear Baldurf is also an RoE objective under Combat: Region (Original Areas 1).\n • Various BCNMs, check the item page of the horn for details.\n• Rampaging Horn is obtainable via the following means:\n • Slay Rampaging Ram or Steelfleece Baldarich in Konschtat Highlands.\n • Various BCNMs, check the item page of the horn for details.\n• Trade both items to Paujean to complete quest."
+  "• Speak to Paujean to begin the quest.",
+  "• Obtain a Rampaging Horn and a Lumbering Horn:\n• Lumbering Horn is obtainable via the following means:\n • Slay Lumbering Lambert or Bloodtear Baldurf in La Theine Plateau.\n  • Subjugation: Bloodtear Baldurf is also an RoE objective under Combat: Region (Original Areas 1).\n • Various BCNMs, check the item page of the horn for details.",
+  "• Obtain a Rampaging Horn and a Lumbering Horn:\n• Rampaging Horn is obtainable via the following means:\n • Slay Rampaging Ram or Steelfleece Baldarich in Konschtat Highlands.\n • Various BCNMs, check the item page of the horn for details.",
+  "• Trade both items to Paujean to complete quest."
  ]
 }

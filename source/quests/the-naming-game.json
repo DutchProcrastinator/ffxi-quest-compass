@@ -2,9 +2,8 @@
   "name": "The Naming Game",
   "label": "Bastok quest",
   "order": 11081,
-  "about": "Bastok quest.",
+  "about": "Bastok quest in Metalworks for Cid's new engine.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 88,
     "bit": 81
@@ -19,17 +18,24 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Raibaht",
-      "note": "Raibaht, G-8.",
+      "title": "Obtain an Ordrynite",
+      "note": "Pso'Xja (from Beaucedine Glacier, G-9), or Chocobo Digging in Beaucedine Glacier.",
+      "done": [],
+      "head": "Get an Ordrynite",
+      "text": "Requires Bastok Fame level 5 and Hyper Active. Enter Pso'Xja from Beaucedine Glacier at G-9 and defeat Cryptonberry Plaguer (level 53 to 59) or Cryptonberry Stalker (level 53 to 60); both are aggressive by sight and link. You can also dig one up with Chocobo Digging in Beaucedine Glacier. Ordrynite is Rare and Exclusive, so you can only hold one at a time."
+    },
+    {
+      "title": "Trade the Ordrynite to Raibaht",
+      "note": "Raibaht, G-8. Name the new airship; 3,600 gil first time.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Raibaht",
-      "text": "",
       "zone": 237,
-      "spot": "raibaht"
+      "spot": "raibaht",
+      "head": "Trade the Ordrynite to Raibaht",
+      "text": "Keep the Ordrynite in your main inventory and trade it to Raibaht in Metalworks to finish the quest. You choose the name of Cid's new airship and receive 3,600 gil the first time, along with the title Hyper Ultra Sonic Adventurer. This quest is repeatable; completing it ten times unlocks the fourth name segment."
     }
   ]
 }

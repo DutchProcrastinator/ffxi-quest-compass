@@ -2,9 +2,8 @@
   "name": "Save the Clock Tower",
   "label": "Jeuno quest",
   "order": 13004,
-  "about": "Jeuno quest.",
+  "about": "Help save a famous Jeuno landmark.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 3
@@ -19,18 +18,175 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Derrick",
-      "note": "Derrick, H-7.",
+      "title": "Start the petition",
+      "note": "Derrick, Lower Jeuno H-7. You get the Tower Petition.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "item": 555
+        }
+      ],
+      "zone": 245,
+      "spot": "derrick",
+      "head": "Talk to Derrick",
+      "text": "You need Jeuno fame 5. First finish A Clock Most Delicate. The guide also waits for Deal with Tenshodo, which BG Wiki lists before this quest. Ask Derrick, in the Chamber of Commerce and Industry, to start a petition. Keep a free inventory slot for the Tower Petition.",
+      "cutscene": "245:230"
+    },
+    {
+      "title": "Get Pitantimand's signature",
+      "note": "Pitantimand, Port Jeuno H-7. Signs the petition.",
+      "done": [
+        {
+          "event": "246:64"
+        }
+      ],
+      "zone": 246,
+      "spot": "pitantimand",
+      "head": "Trade the petition to Pitantimand",
+      "text": "Trade the Tower Petition to Pitantimand to get a signature. You need all 10 signatures, in any order. If you lose the petition, Derrick can give you a new one, but you start the signatures again.",
+      "any_order": true
+    },
+    {
+      "title": "Get Teigero-Bangero's signature",
+      "note": "Teigero-Bangero, Lower Jeuno H-10. Signs the petition.",
+      "done": [
+        {
+          "event": "245:74"
+        }
+      ],
+      "zone": 245,
+      "spot": "teigero-bangero",
+      "head": "Trade the petition to Teigero-Bangero",
+      "text": "Trade the Tower Petition to Teigero-Bangero to get a signature. You need all 10 signatures, in any order.",
+      "any_order": true
+    },
+    {
+      "title": "Get Zauko's signature",
+      "note": "Zauko, Lower Jeuno I-6. Signs the petition.",
+      "done": [
+        {
+          "event": "245:50"
+        }
+      ],
+      "zone": 245,
+      "spot": "zauko",
+      "head": "Trade the petition to Zauko",
+      "text": "Trade the Tower Petition to Zauko to get a signature. You need all 10 signatures, in any order.",
+      "any_order": true
+    },
+    {
+      "title": "Get Baudin's signature",
+      "note": "Baudin, Upper Jeuno G-8. Signs the petition.",
+      "done": [
+        {
+          "event": "244:177"
+        }
+      ],
+      "zone": 244,
+      "spot": "baudin",
+      "head": "Trade the petition to Baudin",
+      "text": "Trade the Tower Petition to Baudin to get a signature. You need all 10 signatures, in any order.",
+      "any_order": true
+    },
+    {
+      "title": "Get Collet's signature",
+      "note": "Collet, Upper Jeuno G-7. Signs the petition.",
+      "done": [
+        {
+          "event": "244:115"
+        }
+      ],
+      "zone": 244,
+      "spot": "collet",
+      "head": "Trade the petition to Collet",
+      "text": "Trade the Tower Petition to Collet to get a signature. You need all 10 signatures, in any order.",
+      "any_order": true
+    },
+    {
+      "title": "Get Constance's signature",
+      "note": "Constance, Upper Jeuno G-9. Signs the petition.",
+      "done": [
+        {
+          "event": "244:180"
+        }
+      ],
+      "zone": 244,
+      "spot": "constance",
+      "head": "Trade the petition to Constance",
+      "text": "Trade the Tower Petition to Constance to get a signature. Constance is inside the Infirmary. You need all 10 signatures, in any order.",
+      "any_order": true
+    },
+    {
+      "title": "Get Monberaux's signature",
+      "note": "Monberaux, Upper Jeuno G-10. Signs the petition.",
+      "done": [
+        {
+          "event": "244:91"
+        }
+      ],
+      "zone": 244,
+      "spot": "monberaux",
+      "head": "Trade the petition to Monberaux",
+      "text": "Trade the Tower Petition to Monberaux to get a signature. Monberaux is inside the Infirmary. You need all 10 signatures, in any order.",
+      "any_order": true
+    },
+    {
+      "title": "Get Souren's signature",
+      "note": "Souren, Upper Jeuno G-9. Signs the petition.",
+      "done": [
+        {
+          "event": "244:182"
+        }
+      ],
+      "zone": 244,
+      "spot": "souren",
+      "head": "Trade the petition to Souren",
+      "text": "Trade the Tower Petition to Souren to get a signature. Souren is inside the Infirmary. You need all 10 signatures, in any order.",
+      "any_order": true
+    },
+    {
+      "title": "Get Zuber's signature",
+      "note": "Zuber, Upper Jeuno F-7. Signs the petition.",
+      "done": [
+        {
+          "event": "244:126"
+        }
+      ],
+      "zone": 244,
+      "spot": "zuber",
+      "head": "Trade the petition to Zuber",
+      "text": "Trade the Tower Petition to Zuber to get a signature. Zuber is inside the Marble Bridge Tavern. You need all 10 signatures, in any order.",
+      "any_order": true
+    },
+    {
+      "title": "Get Radeivepart's signature",
+      "note": "Radeivepart, Ru'Lude Gardens H-9. Signs the petition.",
+      "done": [
+        {
+          "event": "243:160"
+        }
+      ],
+      "zone": 243,
+      "spot": "radeivepart",
+      "head": "Trade the petition to Radeivepart",
+      "text": "Trade the Tower Petition to Radeivepart to get a signature. You need all 10 signatures, in any order.",
+      "any_order": true
+    },
+    {
+      "title": "Hand in the petition",
+      "note": "Derrick, Lower Jeuno H-7. The quest is complete.",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "245:231",
-      "head": "Go to Derrick",
-      "text": "",
       "zone": 245,
-      "spot": "derrick"
+      "spot": "derrick",
+      "head": "Trade the petition to Derrick",
+      "text": "When all 10 people have signed, trade the Tower Petition to Derrick. You get the title Clock Tower Preservationist.",
+      "cutscene": "245:231"
     }
   ]
 }

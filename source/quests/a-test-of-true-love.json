@@ -2,35 +2,67 @@
   "name": "A Test of True Love",
   "label": "Bastok quest",
   "order": 11062,
-  "about": "Bastok quest.",
+  "about": "Help Carmelo gather the three missing pages of a song for Dariah.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 88,
-    "bit": 62
-  },
-  "completed": {
-    "log": 152,
-    "bit": 62
-  },
-  "requires": [
-    "love-and-ice"
-  ],
+  "current": {"log": 88, "bit": 62},
+  "completed": {"log": 152, "bit": 62},
+  "requires": ["love-and-ice"],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Carmelo",
-      "note": "Carmelo, E-6.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "236:274",
-      "head": "Go to Carmelo",
-      "text": "",
+      "title": "Talk to Carmelo",
+      "note": "Port Bastok, E-6",
+      "done": [{"active": true}],
+      "cutscene": "236:270",
       "zone": 236,
-      "spot": "carmelo"
+      "spot": "carmelo",
+      "head": "Talk to Carmelo to begin",
+      "text": "You need Bastok fame level 6 and must change zones after completing Love and Ice. Talk to Carmelo to start the quest."
+    },
+    {
+      "title": "Get \"Un Moment\" in Castle Zvahl",
+      "note": "Castle Zvahl Baileys or Castle Zvahl Keep, Treasure Chest",
+      "any_order": true,
+      "done": [{"key_item": 339}],
+      "head": "Open a Treasure Chest in Castle Zvahl",
+      "text": "Trade a Zvahl Chest Key to a Treasure Chest in either Castle Zvahl Baileys or Castle Zvahl Keep to get \"Un Moment\". You can buy the key from a Curio Vendor Moogle for 2,500 gil with Rhapsody in White, or get it as a drop from monsters in Castle Zvahl."
+    },
+    {
+      "title": "Get \"L'Ancienne\" in Labyrinth of Onzozo",
+      "note": "Labyrinth of Onzozo, Treasure Chest",
+      "any_order": true,
+      "done": [{"key_item": 341}],
+      "zone": 213,
+      "head": "Open a Treasure Chest in Labyrinth of Onzozo",
+      "text": "Trade an Onzozo Chest Key to a Treasure Chest in Labyrinth of Onzozo to get \"L'Ancienne\". You can buy the key from a Curio Vendor Moogle for 2,500 gil with Rhapsody in White, or get it as a drop from monsters in the zone."
+    },
+    {
+      "title": "Get \"L'Ephemere\" in Sea Serpent Grotto",
+      "note": "Sea Serpent Grotto, Treasure Chest",
+      "any_order": true,
+      "done": [{"key_item": 340}],
+      "zone": 176,
+      "head": "Open a Treasure Chest in Sea Serpent Grotto",
+      "text": "Trade a Grotto Chest Key to a Treasure Chest in Sea Serpent Grotto to get \"L'Ephemere\". You can buy the key from a Curio Vendor Moogle for 2,500 gil with Rhapsody in White, or get it as a drop from monsters in the zone."
+    },
+    {
+      "title": "Return to Carmelo",
+      "note": "Port Bastok, E-6",
+      "done": [{"event": "236:272"}],
+      "zone": 236,
+      "spot": "carmelo",
+      "head": "Talk to Carmelo with all three pages",
+      "text": "Talk to Carmelo once you have \"Un Moment\", \"L'Ancienne\", and \"L'Ephemere\"."
+    },
+    {
+      "title": "Zone out and talk to Carmelo again",
+      "note": "Port Bastok, E-6. Reward: 10,000 gil.",
+      "done": [{"completed": true}],
+      "cutscene": "236:274",
+      "zone": 236,
+      "spot": "carmelo",
+      "head": "Change zones, then talk to Carmelo",
+      "text": "Leave Port Bastok and come back, then talk to Carmelo one more time to finish the quest and receive 10,000 gil. Change zones afterwards if you plan to start Lovers in the Dusk."
     }
   ]
 }

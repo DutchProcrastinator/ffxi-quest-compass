@@ -2,35 +2,21 @@
   "name": "Save My Sister",
   "label": "Jeuno quest",
   "order": 13001,
-  "about": "Jeuno quest.",
+  "about": "Help Baudin with a family trouble.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 104,
-    "bit": 1
-  },
-  "completed": {
-    "log": 168,
-    "bit": 1
-  },
-  "requires": [
-    "crest-of-davoi"
-  ],
+  "current": {"log": 104, "bit": 1},
+  "completed": {"log": 168, "bit": 1},
+  "requires": ["crest-of-davoi"],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Baudin",
-      "note": "Baudin, G-7.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "244:107",
-      "head": "Go to Baudin",
-      "text": "",
-      "zone": 244,
-      "spot": "baudin"
-    }
+    {"title": "Talk to Baudin", "note": "Upper Jeuno, G-7. Cutscene.", "done": [{"event": "244:172"}], "cutscene": "244:172", "zone": 244, "spot": "baudin", "head": "Talk to Baudin", "text": "You need Bastok Mission 4-1, Jeuno fame 4 and the quest Crest of Davoi. If you go solo, you also need the magicked astrolabe to open doors in the Eldieme Necropolis: Churano-Shurano in Windurst Waters sells it for 10,000 gil. The quest does not show in your current quest log."},
+    {"title": "Talk to Mailloquetat", "note": "Upper Jeuno, H-9, in the temple. Cutscene.", "done": [{"event": "244:159"}, {"event": "244:158"}], "cutscene": "244:159", "zone": 244, "spot": "mailloquetat", "head": "Talk to Mailloquetat", "text": "Mailloquetat is inside the Temple of the Goddess."},
+    {"title": "Return to Baudin", "note": "Upper Jeuno, G-7. Cutscene.", "done": [{"event": "244:105"}], "cutscene": "244:105", "zone": 244, "spot": "baudin", "head": "Talk to Baudin again", "text": "Talk to Baudin after you have seen Mailloquetat. Another cutscene plays."},
+    {"title": "Get the lantern from Neraf-Najiruf", "note": "Ru'Lude Gardens, G-7, in the guard post. You get Ducal Guard's lantern (unlit).", "done": [{"key_item": 48}, {"key_item": 49}], "cutscene": "243:98", "zone": 243, "spot": "neraf-najiruf", "head": "Talk to Neraf-Najiruf", "text": "Neraf-Najiruf is in the guard post. You get the Ducal Guard's lantern (unlit), a key item. If you don't get it, talk to them again."},
+    {"title": "Examine the first brazier", "note": "The Eldieme Necropolis, F-9, southwest.", "done": [], "zone": 195, "spot": "brazier-f9", "head": "Examine the southwest brazier", "text": "The entrance from Batallia Downs is at I-10. Examine the four braziers in order: F-9, H-7, F-7, then H-9. In the wrong order the lantern will not light. This is the first one."},
+    {"title": "Examine the second brazier", "note": "The Eldieme Necropolis, H-7, northeast.", "done": [], "zone": 195, "spot": "brazier-h7", "head": "Examine the northeast brazier", "text": "This is the second brazier. If the flame goes out, start again at the first one, at F-9."},
+    {"title": "Examine the third brazier", "note": "The Eldieme Necropolis, F-7, northwest.", "done": [], "zone": 195, "spot": "brazier-f7", "head": "Examine the northwest brazier", "text": "This is the third brazier. If the flame goes out, start again at the first one, at F-9."},
+    {"title": "Examine the fourth brazier", "note": "The Eldieme Necropolis, H-9, southeast. The lantern is lit.", "done": [{"key_item": 49}], "zone": 195, "spot": "brazier-h9", "head": "Examine the southeast brazier", "text": "This is the last brazier. Your key item becomes the Ducal Guard's lantern (lit). If the flame goes out, start again at the first one, at F-9."},
+    {"title": "Return to Baudin", "note": "Upper Jeuno, G-7. Cutscene and reward.", "done": [{"completed": true}], "cutscene": "244:107", "zone": 244, "spot": "baudin", "head": "Bring the lit lantern to Baudin", "text": "A cutscene finishes the quest. You get a Holy Mace, 3,000 gil and the title Exorcist in Training, so keep a free inventory slot. Afterwards you can talk to Neraf-Najiruf in Ru'Lude Gardens to return the lantern; this is optional."}
   ]
 }

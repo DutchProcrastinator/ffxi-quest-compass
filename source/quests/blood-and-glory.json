@@ -2,9 +2,8 @@
   "name": "Blood and Glory",
   "label": "Windurst quest",
   "order": 12080,
-  "about": "Windurst quest.",
+  "about": "Prove your skill with a staff for Shantotto.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 87
@@ -17,18 +16,79 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Shantotto",
-      "note": "Shantotto, K-7.",
+      "title": "Talk to Shantotto",
+      "note": "Shantotto, K-7. You get the Pole of Trials.",
+      "head": "Talk to Shantotto",
+      "text": "You need Staff skill 230 or more and a job and level that can equip the Pole of Trials (level 71). You can have only one weapon skill quest active, so finish or quit another one first with the person who gave it. Keep an inventory slot free for the Pole of Trials; you also get the Weapon training guide.",
+      "zone": 239,
+      "spot": "shantotto",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 343
+        }
+      ]
+    },
+    {
+      "title": "Break the latent effect",
+      "note": "Earn 300 points with the Pole of Trials.",
+      "head": "Break the latent effect of the Pole of Trials",
+      "text": "Equip the Pole of Trials in your main hand and use weapon skills or close skillchains on enemies that give experience (Incredibly Easy Prey or higher). You need 300 points: 5 without a skillchain, and 7, 9 or 11 for a level 1, 2 or 3 skillchain. The latent is broken when the weapon's elemental resistances are gone from your active resistances; its description never changes.",
+      "done": []
+    },
+    {
+      "title": "Trade the pole to Shantotto",
+      "note": "Shantotto, K-7. You get the Map to the Annals of Truth.",
+      "head": "Trade the Pole of Trials to Shantotto",
+      "text": "Trade only the Pole of Trials, after its latent is broken. You get the Map to the Annals of Truth. If you no longer have the pole, talk to Shantotto to get a new one.",
+      "zone": 239,
+      "spot": "shantotto",
+      "done": [
+        {
+          "event": "239:448"
+        },
+        {
+          "key_item": 344
+        }
+      ]
+    },
+    {
+      "title": "Defeat Cailleach Bheur",
+      "note": "??? on the bridge in Ifrit's Cauldron. A level 82 skeleton.",
+      "head": "Examine the ??? and defeat Cailleach Bheur",
+      "text": "Cailleach Bheur is a level 82 Black Mage skeleton, weak to fire and light; it detects by sound and low HP. The ??? is in the middle of the bridge on map 6, and you may want to clear the bats and the bomb there first. If you walk in from Yhoator Jungle (I-5), trade an Ice Cluster to the Flame Spout at H-6/I-6 on map 1, go through to map 2, take drop P at I-7/8 and use transition M to the southeast. Silent Oil and Prism Powder help on the way.",
+      "zone": 205,
+      "spot": "qm-cailleach",
+      "done": []
+    },
+    {
+      "title": "Examine the ??? again",
+      "note": "??? on the bridge. You get the Annals of Truth.",
+      "head": "Examine the ??? again",
+      "text": "Examine the ??? after the fight to get the Annals of Truth. Do this before you leave the zone, or the win does not count.",
+      "zone": 205,
+      "spot": "qm-cailleach",
+      "done": [
+        {
+          "key_item": 345
+        }
+      ]
+    },
+    {
+      "title": "Return to Shantotto",
+      "note": "Shantotto, K-7. You learn Retribution.",
+      "head": "Talk to Shantotto",
+      "text": "Talk to Shantotto with the Annals of Truth. You learn the weapon skill Retribution.",
+      "zone": 239,
+      "spot": "shantotto",
+      "cutscene": "239:450",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "239:450",
-      "head": "Go to Shantotto",
-      "text": "",
-      "zone": 239,
-      "spot": "shantotto"
+      ]
     }
   ]
 }

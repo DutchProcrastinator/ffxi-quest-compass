@@ -2,9 +2,8 @@
   "name": "Riding on the Clouds",
   "label": "Jeuno quest",
   "order": 13071,
-  "about": "Jeuno quest.",
+  "about": "Maat puts your limits to a new test.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 131
@@ -16,21 +15,113 @@
   "requires": [
     "whence-blows-the-wind"
   ],
+  "bring": [
+    {
+      "item": 1127,
+      "name": "Kindred's Seal",
+      "until": 5
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Maat",
-      "note": "Maat, H-5.",
+      "title": "Talk to Maat",
+      "note": "Maat, Ru'Lude Gardens, H-5. He gives you four clues.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "243:88",
+      "zone": 243,
+      "spot": "maat",
+      "head": "Talk to Maat",
+      "text": "You need Whence Blows the Wind finished and a job at level 61 or higher to get the quest. Accept it: Maat gives you four clues, one for a person in San d'Oria, one in Bastok, one in Windurst and one in Selbina or Mhaura. You will need four Kindred's Seals. Talk to Maat again if you want to hear the clues again."
+    },
+    {
+      "title": "Have four Kindred's Seals",
+      "note": "From monsters at level 50 to 69, or your stored seals.",
+      "done": [
+        {
+          "item": 1127
+        },
+        {
+          "key_item": 466
+        },
+        {
+          "key_item": 467
+        },
+        {
+          "key_item": 468
+        },
+        {
+          "key_item": 469
+        }
+      ],
+      "head": "Get four Kindred's Seals",
+      "text": "You need one seal for each of the four people, and Maat does not give them to you. Normal monsters at level 50 to 69 that check as Easy Prey or higher can drop them. You may already have some in your Satchel, Sack or Case, or stored with Shemo or Shami in Port Jeuno; Shemo also exchanges other seals for them, 3 for 1. This step is ticked at your first seal, so check that you have four."
+    },
+    {
+      "title": "Get the Scowling stone (San d'Oria)",
+      "note": "Trade a Kindred's Seal to the person in San d'Oria that Maat described.",
+      "any_order": true,
+      "done": [
+        {
+          "key_item": 467
+        }
+      ],
+      "head": "Trade a Kindred's Seal in San d'Oria",
+      "text": "Match the clue. Southern San d'Oria: sick mother, Raminel (runs between F-8 and I-9); sharp knives, Sobane (D-6). Northern San d'Oria: wants to be a knight like her brother, Taurette (F-7); bad breath, Maloquedil (J-8). Port San d'Oria: wants a gentler job, Sheridan (H-10); Consortium warehouses, Fontoumant (H-10); second knight, Brifalien (H-8); tired of selling Stone scrolls, Rugiette (J-8). Trade one Kindred's Seal for the Scowling stone; if nothing happens, it is the wrong person."
+    },
+    {
+      "title": "Get the Smiling stone (Bastok)",
+      "note": "Trade a Kindred's Seal to the person in Bastok that Maat described.",
+      "any_order": true,
+      "done": [
+        {
+          "key_item": 466
+        }
+      ],
+      "head": "Trade a Kindred's Seal in Bastok",
+      "text": "Match the clue: Palborough Mines pioneer, Babenn (Bastok Mines, J-6); watches Dalzakk's home, Gwill (Bastok Markets, E-11); robes and bronze subligaria, Brygid (Bastok Markets, K-9). Port Bastok: not as good as her sister, Kaede (J-5); lost her husband, Hilda (E-6). Metalworks: number five doorman, Naji (J-8); very quiet man, Raibaht (G-8); age of magic, Lucius (J-9). Trade one Kindred's Seal for the Smiling stone; if nothing happens, it is the wrong person."
+    },
+    {
+      "title": "Get the Spirited stone (Windurst)",
+      "note": "Trade a Kindred's Seal to the person in Windurst that Maat described.",
+      "any_order": true,
+      "done": [
+        {
+          "key_item": 469
+        }
+      ],
+      "head": "Trade a Kindred's Seal in Windurst",
+      "text": "Match the clue. Windurst Waters: smart Mithra child, Koko Lihzeh (K-6, north); hooking customers, Naiko-Paneiko (C-11, south); strange little poppet, Kerutoto (J-8, south). Elsewhere: doll upgrades, Koru-Moru (Windurst Walls, E-7); left out, Shanruru (Port Windurst, H-5); hats, Boizo-Naizo (Windurst Woods, H-10); tasty frog, Sola Jaab (Windurst Woods, K-10); rolanberry souvenirs, Kupipi (Heavens Tower). Trade one Kindred's Seal for the Spirited stone; if nothing happens, it is the wrong person."
+    },
+    {
+      "title": "Get the Somber stone (Selbina or Mhaura)",
+      "note": "Trade a Kindred's Seal to the person in Selbina or Mhaura that Maat described.",
+      "any_order": true,
+      "done": [
+        {
+          "key_item": 468
+        }
+      ],
+      "head": "Trade a Kindred's Seal in Selbina or Mhaura",
+      "text": "Match the clue. Selbina: weaver who lost her memory, Mathilde (H-9); hiding Galkan child, Vobo (I-7); raises sheep, Melyon (I-9); pupil of Zaldon, Gabwaleid (H-9). Mhaura: fiancé in Selbina, Celestina (G-8); small mayor, Ekokoko (F-9); pirates, Bihoro-Guhoro (G-9); wants to work with monsters, Jikka-Abukka (H-9). Trade one Kindred's Seal for the Somber stone; if nothing happens, it is the wrong person."
+    },
+    {
+      "title": "Return to Maat",
+      "note": "Maat, H-5. Your level limit rises to 70.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "243:90",
-      "head": "Go to Maat",
-      "text": "",
       "zone": 243,
-      "spot": "maat"
+      "spot": "maat",
+      "head": "Return to Maat with the four stones",
+      "text": "Talk to Maat once you hold the Smiling, Scowling, Somber and Spirited stones. He takes them, your level limit rises to 70 and you get the title Cloud Breaker."
     }
   ]
 }

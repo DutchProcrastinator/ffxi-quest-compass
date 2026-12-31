@@ -1,8 +1,10 @@
 {
  "page": "The Dismayed Customer",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak with Gulemont to begin quest.\n• Travel to West Ronfaure to locate a ???. It will appear in one of the following 3 locations:\n • Border of G-10 and G-11\n • G-9 (At the outpost)\n • F-11 (south part of the square, close to a wall)\n• When you locate the ???, touch it to obtain Gulemont's document\n• Return to Gulemont and speak with him to end quest."
+  "• Speak with Gulemont to begin quest.",
+  "• Travel to West Ronfaure to locate a ???. It will appear in one of the following 3 locations:\n • Border of G-10 and G-11\n • G-9 (At the outpost)\n • F-11 (south part of the square, close to a wall)\n• When you locate the ???, touch it to obtain Gulemont's document",
+  "• Return to Gulemont and speak with him to end quest."
  ]
 }

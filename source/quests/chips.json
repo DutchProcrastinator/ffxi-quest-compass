@@ -3,9 +3,8 @@
   "label": "Bastok quest",
   "page": "Chips",
   "order": 11082,
-  "about": "Bastok quest.",
+  "about": "Collect three colored chips from Pso'Xja for Cid.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 88,
     "bit": 82
@@ -15,21 +14,56 @@
     "bit": 82
   },
   "requires": [],
+  "bring": [
+    {"item": 1692, "name": "Carmine Chip", "until": 4},
+    {"item": 1694, "name": "Gray Chip", "until": 4},
+    {"item": 1693, "name": "Cyan Chip", "until": 4}
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Ghebi Damomohe",
-      "note": "Ghebi Damomohe, I-7.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
+      "title": "Talk to Ghebi Damomohe",
+      "note": "Lower Jeuno, I-7. Starts the quest.",
+      "done": [{"active": true}],
       "cutscene": "245:169",
-      "head": "Go to Ghebi Damomohe",
-      "text": "",
       "zone": 245,
-      "spot": "ghebi-damomohe"
+      "spot": "ghebi-damomohe",
+      "head": "Talk to Ghebi Damomohe",
+      "text": "You need to be on or past Promathia Mission 6-3, More Questions than Answers (or 6-4, One to be Feared). Talk to Ghebi Damomohe and accept the quest. If you decline, change zones before asking again."
+    },
+    {
+      "title": "Get a Carmine Chip",
+      "note": "Pso'Xja, from Snow Lizard or Frost Lizard.",
+      "any_order": true,
+      "done": [{"item": 1692}, {"event": "237:883"}],
+      "head": "Get a Carmine Chip in Pso'Xja",
+      "text": "Dropped in Pso'Xja by Snow Lizard (level 65 to 68, second floor down from the I-7 or F-7 tower in Beaucedine Glacier, dropping at I-8 from F-7) and Frost Lizard (level 73 to 77, third floor down from the F-7 tower, dropping at I-8 then I-7)."
+    },
+    {
+      "title": "Get a Gray Chip",
+      "note": "Pso'Xja, from diremites.",
+      "any_order": true,
+      "done": [{"item": 1694}, {"event": "237:883"}],
+      "head": "Get a Gray Chip in Pso'Xja",
+      "text": "Dropped in Pso'Xja by Diremite (level 42 to 48, across multiple maps), Diremite Assaulter (level 57 to 59, first map of the H-8 tower or second floor down from F-7 after dropping at I-8), Diremite Stalker (level 63 to 68, second floor down from G-9 after dropping in the lower right of H-9), and Diremite Dominator (level 74 to 77, third floor down from F-7 after dropping at I-8 then I-7)."
+    },
+    {
+      "title": "Get a Cyan Chip",
+      "note": "Pso'Xja, from Treasure Chest (Monster) or Archaic Chest.",
+      "any_order": true,
+      "done": [{"item": 1693}, {"event": "237:883"}],
+      "head": "Get a Cyan Chip in Pso'Xja",
+      "text": "Dropped in Pso'Xja by Treasure Chest (Monster) (level 55 to 60, multiple floors from the G-9 tower in Beaucedine Glacier) and Archaic Chest (level 80, third floor down from the F-7 tower at I-6 and G-6)."
+    },
+    {
+      "title": "Trade the three chips to Cid",
+      "note": "Metalworks, H-8. You get a CCB Polymer.",
+      "done": [{"completed": true}],
+      "cutscene": "237:883",
+      "zone": 237,
+      "spot": "cid",
+      "head": "Trade the three chips to Cid",
+      "text": "Trade one Carmine Chip, one Gray Chip, and one Cyan Chip to Cid to receive a CCB Polymer. Make sure you have a free inventory slot and are not already carrying a CCB Polymer, since it is Rare. The quest is repeatable by trading another set of three chips to Cid."
     }
   ]
 }

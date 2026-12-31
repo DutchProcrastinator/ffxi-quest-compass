@@ -3,9 +3,8 @@
   "label": "Jeuno quest",
   "page": "Northward",
   "order": 13025,
-  "about": "Jeuno quest.",
+  "about": "Prove yourself to a man in Ru'Lude Gardens.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 24
@@ -15,21 +14,56 @@
     "bit": 24
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 16522,
+      "name": "Flame Degen",
+      "until": 2
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Radeivepart",
-      "note": "Radeivepart, H-9.",
+      "title": "Talk to Radeivepart",
+      "note": "Radeivepart, H-9. The quest starts.",
+      "head": "Talk to Radeivepart",
+      "text": "You need Jeuno fame 4. Talk to Radeivepart and accept the request. They ask you to bring a Flame Degen.",
+      "zone": 243,
+      "spot": "radeivepart",
+      "cutscene": "243:159",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Get a Flame Degen",
+      "note": "Auction House, Sparks of Eminence, crafting or a drop.",
+      "head": "Get a Flame Degen",
+      "text": "Buy it on the Auction House, or for 480 Sparks of Eminence, for example from Isakoth in Bastok Markets (E-11). It can be crafted with Alchemy 47: Degen, Firesand and Slime Oil with an Earth crystal. Napalm in Ordelle's Caves (level 31-33) also drops it, but rarely.",
+      "done": [
+        {
+          "item": 16522
+        },
+        {
+          "event": "243:61"
+        }
+      ]
+    },
+    {
+      "title": "Trade the Flame Degen",
+      "note": "Radeivepart, H-9. You get the map of Castle Zvahl, 2,000 gil and 2,000 experience points.",
+      "head": "Trade the Flame Degen to Radeivepart",
+      "text": "Trade the Flame Degen to Radeivepart, with nothing else in the trade. This completes the quest. You get the map only if you don't have it yet.",
+      "zone": 243,
+      "spot": "radeivepart",
+      "cutscene": "243:61",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "243:61",
-      "head": "Go to Radeivepart",
-      "text": "",
-      "zone": 243,
-      "spot": "radeivepart"
+      ]
     }
   ]
 }

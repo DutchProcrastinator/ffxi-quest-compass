@@ -2,9 +2,8 @@
   "name": "A Lady's Heart",
   "label": "Bastok quest",
   "order": 11050,
-  "about": "Bastok quest.",
+  "about": "Bring Valah Molkot in Port Bastok the flower she wants to unlock Bastok Mog House exits.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 88,
     "bit": 50
@@ -14,19 +13,39 @@
     "bit": 50
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 957,
+      "name": "Amaryllis",
+      "until": 1
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Valah Molkot",
-      "note": "Valah Molkot, J-12.",
+      "title": "Get an Amaryllis",
+      "note": "Areebah, H-6, 120 gil (or Auction House).",
+      "done": [
+        {
+          "item": 957
+        }
+      ],
+      "head": "Buy an Amaryllis",
+      "text": "Buy an Amaryllis from Areebah in Upper Jeuno for 120 gil, or get one from the Auction House. Dabih Jajalioh in Ru'Lude Gardens also sells it for 120 gil.",
+      "zone": 244,
+      "spot": "areebah"
+    },
+    {
+      "title": "Trade Amaryllis to Valah Molkot",
+      "note": "Valah Molkot, J-12. Unlocks Bastok Mog House exits.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "236:160",
-      "head": "Go to Valah Molkot",
-      "text": "",
+      "head": "Trade the Amaryllis to Valah Molkot",
+      "text": "Trade the Amaryllis to Valah Molkot in Port Bastok to complete the quest. Talking to her beforehand is optional. If you trade the wrong flower, she keeps it and you will need to get another. Completing this lets you exit your Mog House to any Bastok zone.",
       "zone": 236,
       "spot": "valah-molkot"
     }

@@ -2,9 +2,8 @@
   "name": "Fear of Flying",
   "label": "Bastok quest",
   "order": 11035,
-  "about": "Bastok quest.",
+  "about": "Kurando wants proof that airships bring out a monster over Rolanberry Fields.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 88,
     "bit": 35
@@ -14,21 +13,57 @@
     "bit": 35
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 4526,
+      "name": "Silkworm Egg",
+      "until": 2
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Kurando",
-      "note": "Kurando, H-6.",
+      "title": "Talk to Kurando",
+      "note": "Port Bastok, H-6. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "236:170",
+      "zone": 236,
+      "spot": "kurando",
+      "head": "Talk to Kurando",
+      "text": "You need Bastok fame level 3 before Kurando will offer this quest. Talk to him to start it."
+    },
+    {
+      "title": "Get a Silkworm Egg",
+      "note": "Rolanberry Fields, K-7. Defeat Silk Caterpillar.",
+      "done": [
+        {
+          "item": 4526
+        },
+        {
+          "event": "236:171"
+        }
+      ],
+      "zone": 110,
+      "head": "Defeat Silk Caterpillar for a Silkworm Egg",
+      "text": "Wait at K-7 in Rolanberry Fields for the NM Silk Caterpillar. It spawns when the airship flies overhead toward Jeuno, about every 14 minutes, and despawns if left unclaimed when the airship flies toward Bastok. It is a level 28 to 30 crawler that detects by sound and always drops a Silkworm Egg. Keep a free inventory slot: the egg is Exclusive and cannot be bought on the Auction House."
+    },
+    {
+      "title": "Trade the Silkworm Egg to Kurando",
+      "note": "Port Bastok, H-6. You receive a Black Neckerchief.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "236:171",
-      "head": "Go to Kurando",
-      "text": "",
       "zone": 236,
-      "spot": "kurando"
+      "spot": "kurando",
+      "head": "Trade the Silkworm Egg to Kurando",
+      "text": "Trade the Silkworm Egg to Kurando with a free inventory slot. You receive a Black Neckerchief and the title Airship Denouncer."
     }
   ]
 }

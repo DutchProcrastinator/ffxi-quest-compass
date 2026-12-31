@@ -1,8 +1,11 @@
 {
  "page": "A Pose by Any Other Name",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Angelica (F-10)\n• The items she asks you to bring (based upon your job) are:\n • Warrior / Paladin / Dark Knight / Dragoon / Corsair — Bronze Harness\n • Monk / Bard / Blue Mage — Robe\n • Thief / Beastmaster / Ranger / Dancer — Leather Vest\n • White Mage / Red Mage / Black Mage / Summoner / Puppetmaster — Tunic\n • Ninja / Samurai — Kenpogi\n• Talk to Angelica and stand still for 10 seconds.\n• Talk to Angelica again. Now she tells you to wear your item.\n• Talk to her the last time, and you've completed the quest.\n • You will receive Ancient Blood and Angelica's autograph.\n• If you refuse to model and/or you take too long to get the right body armor, you get the title \"Lower than the Lowest Tunnel Worm\" instead of \"Supermodel\"\n • You can initially decline to model, get the \"Lower than the Lowest Tunnel Worm\" line and then model for \"Super Model\" without zoning.\nNotes\n• If you're not wearing a body piece you will be unable to start this quest.\n• This quest is timed. If you take too long to come back dressed in the requested item, she will tell you that you are \"so yesterday's style\" and the quest will end without success.\n • You can re-attempt the quest by zoning out/in.\n• +1 versions of items do not work."
+  "• Speak to Angelica (F-10)\n• If you refuse to model and/or you take too long to get the right body armor, you get the title \"Lower than the Lowest Tunnel Worm\" instead of \"Supermodel\"\n • You can initially decline to model, get the \"Lower than the Lowest Tunnel Worm\" line and then model for \"Super Model\" without zoning.\n• If you're not wearing a body piece you will be unable to start this quest.",
+  "• The items she asks you to bring (based upon your job) are:\n • Warrior / Paladin / Dark Knight / Dragoon / Corsair — Bronze Harness\n • Monk / Bard / Blue Mage — Robe\n • Thief / Beastmaster / Ranger / Dancer — Leather Vest\n • White Mage / Red Mage / Black Mage / Summoner / Puppetmaster — Tunic\n • Ninja / Samurai — Kenpogi\n• +1 versions of items do not work.",
+  "• Talk to Angelica and stand still for 10 seconds.\n• Talk to Angelica again. Now she tells you to wear your item.",
+  "• Talk to her the last time, and you've completed the quest.\n • You will receive Ancient Blood and Angelica's autograph.\n• This quest is timed. If you take too long to come back dressed in the requested item, she will tell you that you are \"so yesterday's style\" and the quest will end without success.\n • You can re-attempt the quest by zoning out/in."
  ]
 }

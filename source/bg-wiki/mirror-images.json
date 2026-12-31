@@ -1,8 +1,11 @@
 {
  "page": "Mirror Images",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Luto for a cutscene.\n• Head to Fei'Yin and enter Qu'Bia Arena at (K-8). (Home Point #1 is the closest.)\nThis is a Lv.50 capped fight against a single Dark Knight demon, Vassago. He has a very long melee delay, about 3,500 HP, and uses a unique move Blighted Gloom.\n• Recommend setting your fellow to Stalwart Shield, as it can tank and cure itself.\n• Blighted Gloom will always be preceded by a dialogue from your fellow: \"Here it comes! Get back!.\" Turn and allow your fellow to get hate back.\n • Alternately, you can outrun it if you have hate.\n • If your fellow is the target of Blighted Gloom, they will take 0 damage, and counter Vassago with Blessed Radiance for ~200 damage. Players will take moderate damage from Blighted Gloom.\n• Fight is fairly straightforward as long as your fellow is holding hate. You can keep them alive and let them do all the damage.\nOnce you defeat the demon, you will receive a cutscene.\n• Return to Luto for a cutscene.\n• Examine the first \"Door: Neptune's Spire\" on the left inside Neptune's Spire for a long cutscene to complete the quest."
+  "• Speak to Luto for a cutscene.",
+  "• Head to Fei'Yin and enter Qu'Bia Arena at (K-8). (Home Point #1 is the closest.)\nThis is a Lv.50 capped fight against a single Dark Knight demon, Vassago. He has a very long melee delay, about 3,500 HP, and uses a unique move Blighted Gloom.\n• Recommend setting your fellow to Stalwart Shield, as it can tank and cure itself.\n• Blighted Gloom will always be preceded by a dialogue from your fellow: \"Here it comes! Get back!.\" Turn and allow your fellow to get hate back.\n • Alternately, you can outrun it if you have hate.\n • If your fellow is the target of Blighted Gloom, they will take 0 damage, and counter Vassago with Blessed Radiance for ~200 damage. Players will take moderate damage from Blighted Gloom.\n• Fight is fairly straightforward as long as your fellow is holding hate. You can keep them alive and let them do all the damage.\nOnce you defeat the demon, you will receive a cutscene.",
+  "• Return to Luto for a cutscene.",
+  "• Examine the first \"Door: Neptune's Spire\" on the left inside Neptune's Spire for a long cutscene to complete the quest."
  ]
 }

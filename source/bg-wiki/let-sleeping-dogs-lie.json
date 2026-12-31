@@ -1,8 +1,14 @@
 {
  "page": "Let Sleeping Dogs Lie",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "Note: Completion of Reap What You Sow is not required to activate this quest, and it cannot be initiated while this quest is active or if Making the Grade is active.\n• Speak to Mashuu-Ajuu (K-6) and then Paku-Nakku to begin this quest.\n• Next, speak to Maabu-Sonbu, Port Windurst (E-7) (Home Point #1).\n• Grab some Sickles and head to Pashhow Marshlands (via Derfland).\n• Harvest at the ??? at (E-5) to obtain the Blazing Peppers.\n • These can also be purchased on the Auction House.\n• Trade the peppers to Paku-Nakku.\n• Talk to Pechiru-Mashiru.\n• Talk to Paku-Nakku again.\n • Choose the prompt \"The automaton butler did it!\"\n• Finally, speak to Pechiru-Mashiru for your reward.\nAlternate Option\nThis quest may have been modified because there is a way to complete this without getting Blazing Peppers.\nAfter speaking to Paku-Nakku for the first time, go to Maabu-Sonbu and he will mention the remedy not working (Huh!?) and the Blazing Pepper. You can go back and trade Paku-Nakku a remedy for some additional dialogue, but you will have to go back to Maabu-Sonbu which will point you to Pechiru-Mashiru for advice. Go back to Paku-Nakku and give the prompt \"The automaton butler did it!\" and then get the reward from Pechiru-Mashiru.\n• After trading the remedy it will lock you out of being able to trade the Blazing Pepper."
+  "Note: Completion of Reap What You Sow is not required to activate this quest, and it cannot be initiated while this quest is active or if Making the Grade is active.\n• Speak to Mashuu-Ajuu (K-6) and then Paku-Nakku to begin this quest.",
+  "• Next, speak to Maabu-Sonbu, Port Windurst (E-7) (Home Point #1).",
+  "• Grab some Sickles and head to Pashhow Marshlands (via Derfland).\n• Harvest at the ??? at (E-5) to obtain the Blazing Peppers.\n • These can also be purchased on the Auction House.",
+  "• Trade the peppers to Paku-Nakku.\nAlternate Option\nThis quest may have been modified because there is a way to complete this without getting Blazing Peppers.\nAfter speaking to Paku-Nakku for the first time, go to Maabu-Sonbu and he will mention the remedy not working (Huh!?) and the Blazing Pepper. You can go back and trade Paku-Nakku a remedy for some additional dialogue, but you will have to go back to Maabu-Sonbu which will point you to Pechiru-Mashiru for advice. Go back to Paku-Nakku and give the prompt \"The automaton butler did it!\" and then get the reward from Pechiru-Mashiru.\n• After trading the remedy it will lock you out of being able to trade the Blazing Pepper.",
+  "• Talk to Pechiru-Mashiru.",
+  "• Talk to Paku-Nakku again.\n • Choose the prompt \"The automaton butler did it!\"",
+  "• Finally, speak to Pechiru-Mashiru for your reward."
  ]
 }

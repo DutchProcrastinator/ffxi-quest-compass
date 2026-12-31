@@ -2,9 +2,8 @@
   "name": "The Clockmaster",
   "label": "Jeuno quest",
   "order": 13022,
-  "about": "Jeuno quest.",
+  "about": "Call on Galmut again after saving the clock tower.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 21
@@ -19,18 +18,18 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Galmut",
-      "note": "Galmut, H-7.",
+      "title": "Talk to Galmut at the house door",
+      "note": "Door:House, Upper Jeuno G-7. Cutscene, Time Hammer and 1,200 gil.",
+      "head": "Check the door of the house to talk to Galmut",
+      "text": "You need Save the Clock Tower finished and Jeuno fame 5. Examine the Door: House to talk to Galmut, which completes the quest. Keep a free inventory slot for the Time Hammer. Afterwards you can talk to Collet for a short optional cutscene.",
+      "zone": 244,
+      "spot": "clock-door-house",
+      "cutscene": "244:152",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "244:152",
-      "head": "Go to Galmut",
-      "text": "",
-      "zone": 244,
-      "spot": "galmut"
+      ]
     }
   ]
 }

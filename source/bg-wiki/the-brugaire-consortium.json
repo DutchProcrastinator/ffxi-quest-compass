@@ -1,8 +1,14 @@
 {
  "page": "The Brugaire Consortium",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Talk to Fontoumant (in Cargo Room B), who asks you to deliver parcels to various NPCs in Port San d'Oria. You can only hold 1 parcel at a time, so deliver it then return to him for another.\n • Magic Shop Parcel » Regine (J-8)\n • Auction Parcel » Apstaule (located upstairs) (H-10)\n • Pub Parcel » Thierride (G-7)\n• Once all parcels are delivered, talk to him again for your reward."
+  "• Talk to Fontoumant (in Cargo Room B), who asks you to deliver parcels to various NPCs in Port San d'Oria. You can only hold 1 parcel at a time, so deliver it then return to him for another.",
+  "• Magic Shop Parcel » Regine (J-8)",
+  "• Talk to Fontoumant (in Cargo Room B), who asks you to deliver parcels to various NPCs in Port San d'Oria. You can only hold 1 parcel at a time, so deliver it then return to him for another.",
+  "• Auction Parcel » Apstaule (located upstairs) (H-10)",
+  "• Talk to Fontoumant (in Cargo Room B), who asks you to deliver parcels to various NPCs in Port San d'Oria. You can only hold 1 parcel at a time, so deliver it then return to him for another.",
+  "• Pub Parcel » Thierride (G-7)",
+  "• Once all parcels are delivered, talk to him again for your reward."
  ]
 }

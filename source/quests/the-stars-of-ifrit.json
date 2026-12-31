@@ -2,33 +2,26 @@
   "name": "The Stars of Ifrit",
   "label": "Bastok quest",
   "order": 11042,
-  "about": "Bastok quest.",
+  "about": "Investigate a riddle about a letter delivered to an airship under a full moon.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 88,
-    "bit": 42
-  },
-  "completed": {
-    "log": 152,
-    "bit": 42
-  },
+  "current": {"log": 88, "bit": 42},
+  "completed": {"log": 152, "bit": 42},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Agapito",
-      "note": "Agapito, G-6.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "236:181",
-      "head": "Go to Agapito",
-      "text": "",
-      "zone": 236,
-      "spot": "agapito"
-    }
+    {"title": "Talk to Agapito", "note": "Agapito, G-6",
+     "done": [{"active": true}],
+     "cutscene": "236:180",
+     "zone": 236, "spot": "agapito",
+     "head": "Talk to Agapito", "text": "You need Bastok fame level 3 and an Airship pass to start this quest. Talk to Agapito to hear a riddle about a letter delivered to an airship under a full moon."},
+    {"title": "Examine the ??? on the airship", "note": "San d'Oria-Jeuno Airship. Full Moon at night (18:00-06:00), you get the Carrier pigeon letter.",
+     "done": [{"key_item": 162}],
+     "zone": 223, "spot": "qm1",
+     "head": "Examine the ??? on the airship", "text": "Board the San d'Oria-Jeuno airship during a Full Moon at night, between 18:00 and 06:00 Vana'diel time. You can use /clock to check the moon phase. Examine the ??? on the ship to receive the Carrier pigeon letter, a key item."},
+    {"title": "Return to Agapito", "note": "Agapito, G-6",
+     "done": [{"completed": true}],
+     "cutscene": "236:181",
+     "zone": 236, "spot": "agapito",
+     "head": "Return to Agapito", "text": "Talk to Agapito with the Carrier pigeon letter to finish the quest. You receive 2,100 gil and the title Star of Ifrit."}
   ]
 }

@@ -1,8 +1,14 @@
 {
  "page": "Dark Puppet",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak with Cid as a Dark Knight to begin quest.\nYou can be on any job from here on.\n• Obtain a Darksteel Ingot from the Auction House or Crafting.\n • One is enough for multiple people doing the quest.\n• Zone into Ordelle's Caves for a cutscene.\n • Survival guide and voidwatch warp bring you to the same entrance.\n• Trade the Darksteel Ingot to the ??? at (I-8) on map 1 to spawn Gerwitz's Axe (NM).\n • If you zoned in from La Theine Plateau or used Survival Guide, you should take the east path (B on the wiki maps).\n• Defeat Gerwitz's Axe and it will drop Gerwitz's Axe.\n • If you are defeated you will need another Darksteel Ingot to respawn the NM.\n• Head South up the ramp (D on the wiki maps). At (H-11/12) drop down the hole (the southeast hole). Go east to reach map 3 (E on the wiki maps).\n• Trade Gerwitz's Axe to the ??? at (H-8) on map 3 to spawn Gerwitz's Sword (NM).\n• Defeat Gerwitz's Sword and it will drop Gerwitz's Sword.\n• Head South to enter a large square room.\n• Trade Gerwitz's Sword to the ??? at (H-10) and it will spawn Gerwitz's Soul.\n• Defeat Gerwitz's Soul then head for La Theine Plateau at (G-10) on the same map. You will receive your reward after the cutscene.\n • All party members in zone receive credit for Gerwitz's Soul's defeat for quest progression even if they are too far to gain exp."
+  "• Speak with Cid as a Dark Knight to begin quest.\nYou can be on any job from here on.",
+  "• Obtain a Darksteel Ingot from the Auction House or Crafting.\n • One is enough for multiple people doing the quest.",
+  "• Zone into Ordelle's Caves for a cutscene.\n • Survival guide and voidwatch warp bring you to the same entrance.",
+  "• Trade the Darksteel Ingot to the ??? at (I-8) on map 1 to spawn Gerwitz's Axe (NM).\n • If you zoned in from La Theine Plateau or used Survival Guide, you should take the east path (B on the wiki maps).\n• Defeat Gerwitz's Axe and it will drop Gerwitz's Axe.\n • If you are defeated you will need another Darksteel Ingot to respawn the NM.",
+  "• Head South up the ramp (D on the wiki maps). At (H-11/12) drop down the hole (the southeast hole). Go east to reach map 3 (E on the wiki maps).\n• Trade Gerwitz's Axe to the ??? at (H-8) on map 3 to spawn Gerwitz's Sword (NM).\n• Defeat Gerwitz's Sword and it will drop Gerwitz's Sword.",
+  "• Head South to enter a large square room.\n• Trade Gerwitz's Sword to the ??? at (H-10) and it will spawn Gerwitz's Soul.\n• Defeat Gerwitz's Soul then head for La Theine Plateau at (G-10) on the same map. You will receive your reward after the cutscene.\n • All party members in zone receive credit for Gerwitz's Soul's defeat for quest progression even if they are too far to gain exp.",
+  "• Defeat Gerwitz's Soul then head for La Theine Plateau at (G-10) on the same map. You will receive your reward after the cutscene."
  ]
 }

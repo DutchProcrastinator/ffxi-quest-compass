@@ -2,33 +2,57 @@
   "name": "Shoot First, Ask Questions Later",
   "label": "Bastok quest",
   "order": 11067,
-  "about": "Bastok quest.",
+  "about": "Cid asks you to test a new firearm and unlock the Detonator weapon skill.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 88,
-    "bit": 67
-  },
-  "completed": {
-    "log": 152,
-    "bit": 67
-  },
+  "current": {"log": 88, "bit": 67},
+  "completed": {"log": 152, "bit": 67},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Cid",
-      "note": "Cid, H-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "237:799",
-      "head": "Go to Cid",
-      "text": "",
+      "title": "Talk to Cid",
+      "note": "Metalworks, H-8. You get the Gun of Trials and Weapon training guide.",
+      "done": [{"active": true}],
+      "cutscene": "237:795",
       "zone": 237,
-      "spot": "cid"
+      "spot": "cid",
+      "head": "Talk to Cid",
+      "text": "You need Marksmanship skill 250 or higher, and Ranger or Corsair at level 71 or higher to equip the Gun of Trials. You cannot start this quest if you already have another Weapon Skill quest active or are on Cid's Secret. Keep one free inventory slot: Cid gives you the Gun of Trials along with the Weapon training guide key item."
+    },
+    {
+      "title": "Break the latent on the Gun of Trials",
+      "note": "Earn 300 weapon skill points with the Gun of Trials equipped.",
+      "done": [],
+      "head": "Break the latent on the Gun of Trials",
+      "text": "Equip the Gun of Trials and accumulate 300 weapon skill points using weapon skills and skillchains. When you have enough points, the latent effect on the Gun of Trials disappears and it is ready to return to Cid."
+    },
+    {
+      "title": "Trade the Gun of Trials to Cid",
+      "note": "Metalworks, H-8. You get the Map to the Annals of Truth.",
+      "done": [{"event": "237:798"}, {"key_item": 344}],
+      "zone": 237,
+      "spot": "cid",
+      "head": "Trade the Gun of Trials to Cid",
+      "text": "Trade the Gun of Trials to Cid once its latent is broken to receive the Map to the Annals of Truth key item. If you lost the Gun of Trials, talk to Cid to get a new one or to cancel the quest."
+    },
+    {
+      "title": "Defeat Beet Leafhopper at the ???",
+      "note": "The Boyahda Tree Map 3, J-8. You get the Annals of Truth.",
+      "done": [{"key_item": 345}],
+      "zone": 153,
+      "spot": "qm1",
+      "head": "Defeat Beet Leafhopper and examine the ???",
+      "text": "Reach Map 3 through the south tunnel at G-10 on Map 2; from the Map 1 entrance, go to I-8, drop off the ledge at G-7, take the tunnel at C-4, then the tunnel at A-6 to Map 2. Bring Silent Oil for the way there. Examine the ??? at J-8 to spawn Beet Leafhopper, a level 75 Fly NM with about 11,000 HP, Auto-regen, and weakness to Ice and piercing damage. After defeating it, examine the ??? again to receive the Annals of Truth."
+    },
+    {
+      "title": "Return to Cid",
+      "note": "Metalworks, H-8. You learn Detonator.",
+      "done": [{"completed": true}],
+      "cutscene": "237:799",
+      "zone": 237,
+      "spot": "cid",
+      "head": "Speak with Cid to finish",
+      "text": "Talk to Cid with the Annals of Truth to finish the quest and learn the Detonator weapon skill."
     }
   ]
 }

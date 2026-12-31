@@ -2,9 +2,8 @@
   "name": "Shadows of the Departed",
   "label": "Jeuno quest",
   "order": 13085,
-  "about": "Jeuno quest.",
+  "about": "Esha'ntarl asks you to look into strange readings at the crags.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 88
@@ -19,18 +18,92 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Esha'ntarl",
-      "note": "Esha'ntarl, H-6.",
+      "title": "Enter the Ru'Lude Gardens palace",
+      "note": "Palace, H-6. You get a note.",
+      "done": [
+        {
+          "event": "243:161"
+        },
+        {
+          "active": true
+        },
+        {
+          "key_item": 362
+        }
+      ],
+      "wait": {
+        "day": "game",
+        "after": "storms-of-fate"
+      },
+      "zone": 243,
+      "spot": "eshantarl",
+      "head": "Walk into the palace in Ru'Lude Gardens",
+      "text": "First finish Rise of the Zilart and Storms of Fate, then wait for the next game day. Walk into the palace for a cutscene. You get the Note written by Esha'ntarl, and the quest starts. The scene right after Storms of Fate gives no key item and is not this one."
+    },
+    {
+      "title": "Get the Holla sliver",
+      "note": "Memory Flux, J-8, floor 4.",
+      "done": [
+        {
+          "key_item": 358
+        }
+      ],
+      "any_order": true,
+      "zone": 16,
+      "spot": "memory-flux",
+      "from": {
+        "102": "shattered-telepoint"
+      },
+      "head": "Check the Memory Flux in Promyvion - Holla",
+      "text": "Enter at the Shattered Telepoint in La Theine Plateau and take the middle Cermet Gate. The Memory Flux is on floor 4, at J-8. Defeat Memory Receptacles and take the portals they leave to go up. Apex monsters mean you are going the wrong way. Checking it gives you the Promyvion - Holla sliver."
+    },
+    {
+      "title": "Get the Dem sliver",
+      "note": "Memory Flux, K-4, floor 4.",
+      "done": [
+        {
+          "key_item": 359
+        }
+      ],
+      "any_order": true,
+      "zone": 18,
+      "spot": "memory-flux",
+      "from": {
+        "108": "shattered-telepoint"
+      },
+      "head": "Check the Memory Flux in Promyvion - Dem",
+      "text": "Enter at the Shattered Telepoint in Konschtat Highlands and take the middle Cermet Gate. The Memory Flux is on floor 4, at K-4. As in Holla, Memory Receptacles open the way up. Checking it gives you the Promyvion - Dem sliver."
+    },
+    {
+      "title": "Get the Mea sliver",
+      "note": "Memory Flux, K-6, floor 4.",
+      "done": [
+        {
+          "key_item": 360
+        }
+      ],
+      "any_order": true,
+      "zone": 20,
+      "spot": "memory-flux",
+      "from": {
+        "117": "shattered-telepoint"
+      },
+      "head": "Check the Memory Flux in Promyvion - Mea",
+      "text": "Enter at the Shattered Telepoint in Tahrongi Canyon and take the middle Cermet Gate. The Memory Flux is on floor 4, at K-6. As in Holla, Memory Receptacles open the way up. Checking it gives you the Promyvion - Mea sliver."
+    },
+    {
+      "title": "Return to the palace",
+      "note": "Palace, H-6. Finishes the quest.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "243:162",
-      "head": "Go to Esha'ntarl",
-      "text": "",
       "zone": 243,
-      "spot": "eshantarl"
+      "spot": "eshantarl",
+      "head": "Walk into the palace in Ru'Lude Gardens",
+      "text": "With all three slivers, walk into the palace for the last cutscene with Esha'ntarl. You hand over the slivers, and the quest is complete."
     }
   ]
 }

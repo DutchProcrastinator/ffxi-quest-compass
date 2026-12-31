@@ -2,34 +2,48 @@
   "name": "Cook's Pride",
   "label": "Jeuno quest",
   "order": 13009,
-  "about": "Jeuno quest.",
+  "about": "Naruru has lost a favorite cooking pot.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 104,
-    "bit": 16
-  },
-  "completed": {
-    "log": 168,
-    "bit": 16
-  },
-  "requires": [
-    "the-wonder-magic-set"
-  ],
+  "current": {"log": 104, "bit": 16},
+  "completed": {"log": 168, "bit": 16},
+  "requires": ["the-wonder-magic-set"],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Naruru",
-      "note": "Naruru, H-10.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Naruru",
-      "text": "",
-      "zone": 245,
-      "spot": "naruru"
-    }
+    {"title": "Talk to Naruru",
+     "note": "Naruru, H-10. Starts the quest.",
+     "done": [{"active": true}],
+     "cutscene": "245:189",
+     "zone": 245,
+     "spot": "naruru",
+     "head": "Talk to Naruru",
+     "text": "You must have finished The Wonder Magic Set first. Naruru has lost a cooking pot and asks you for a new one from the Culinarians' Guild in Windurst. Accept the request to start the quest."},
+    {"title": "Talk to Maysoon",
+     "note": "Maysoon, E-9. Starts Hoist the Jelly, Roger.",
+     "done": [{"event": "238:10000"}, {"key_item": 57}],
+     "zone": 238,
+     "spot": "maysoon",
+     "head": "Talk to Maysoon",
+     "text": "Maysoon offers a super soup pot in return for royal jelly. This starts the Windurst quest Hoist the Jelly, Roger. Maysoon only offers this while Cook's Pride is active."},
+    {"title": "Get a Royal Jelly",
+     "note": "Death Jackets in Crawlers' Nest, level 40 to 42.",
+     "done": [{"item": 4508}, {"event": "238:10001"}, {"key_item": 57}],
+     "zone": 197,
+     "head": "Get a Royal Jelly",
+     "text": "Death Jackets in Crawlers' Nest drop it, but only rarely. They are level 40 to 42. They do not attack first, but they help each other when one is attacked. You need only one."},
+    {"title": "Trade the jelly to Maysoon",
+     "note": "Maysoon, E-9. You get the Super soup pot.",
+     "done": [{"event": "238:10001"}, {"key_item": 57}],
+     "zone": 238,
+     "spot": "maysoon",
+     "head": "Trade the Royal Jelly to Maysoon",
+     "text": "Trade one Royal Jelly and nothing else, with no gil. You get the Super soup pot, a key item."},
+    {"title": "Return to Naruru",
+     "note": "Naruru, H-10. Mythril Ring and 3,000 gil.",
+     "done": [{"completed": true}],
+     "cutscene": "245:187",
+     "zone": 245,
+     "spot": "naruru",
+     "head": "Bring the pot to Naruru",
+     "text": "Talk to Naruru with the Super soup pot to finish the quest. You get a Mythril Ring and 3,000 gil. Keep a free inventory slot for the ring."}
   ]
 }

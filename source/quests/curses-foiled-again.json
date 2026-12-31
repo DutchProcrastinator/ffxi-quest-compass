@@ -2,9 +2,8 @@
   "name": "Curses, Foiled Again!",
   "label": "Windurst quest",
   "order": 12034,
-  "about": "Windurst quest.",
+  "about": "Shantotto needs ingredients to get her revenge.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 32
@@ -17,18 +16,64 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Shantotto",
-      "note": "Shantotto, K-7.",
+      "title": "Talk to Shantotto",
+      "note": "Windurst Walls, K-7. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "239:171",
+      "zone": 239,
+      "spot": "shantotto",
+      "head": "Talk to Shantotto",
+      "text": "Accept what Shantotto asks to start the quest. The wiki warns that the quest Blood and Glory may stop you from getting it. If so, come back with a job that does not meet that quest's requirements."
+    },
+    {
+      "title": "Have two Bone Chips",
+      "note": "Auction House, or Retto-Marutto, Windurst Woods, H-13",
+      "done": [
+        {
+          "item": 880
+        },
+        {
+          "event": "239:173"
+        }
+      ],
+      "zone": 241,
+      "spot": "retto-marutto",
+      "head": "Get two Bone Chips",
+      "text": "You need two. The guide ticks this step when you have one, so count them. Retto-Marutto, the Bonecraft Guild's merchant, sells them without a guild rank. With the Auction House: Materials, Bonecraft."
+    },
+    {
+      "title": "Have Bomb Ash",
+      "note": "Auction House, or Olaf, Metalworks, G-7",
+      "done": [
+        {
+          "item": 928
+        },
+        {
+          "event": "239:173"
+        }
+      ],
+      "zone": 237,
+      "spot": "olaf",
+      "head": "Get a pinch of Bomb Ash",
+      "text": "You need one. Olaf in the Metalworks sells it, on the top floor. You can also buy it on the Auction House."
+    },
+    {
+      "title": "Trade the items to Shantotto",
+      "note": "Windurst Walls, K-7. You get a Brass Rod.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "239:173",
-      "head": "Go to Shantotto",
-      "text": "",
       "zone": 239,
-      "spot": "shantotto"
+      "spot": "shantotto",
+      "head": "Trade the items to Shantotto",
+      "text": "Trade both Bone Chips and the Bomb Ash together, and nothing else. Keep a free inventory slot for the Brass Rod."
     }
   ]
 }

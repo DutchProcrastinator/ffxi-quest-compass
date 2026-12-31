@@ -2,9 +2,8 @@
   "name": "Hitting the Marquisate",
   "label": "Windurst quest",
   "order": 12064,
-  "about": "Windurst quest.",
+  "about": "Nanaa Mihgo has one more job for a Thief.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 71
@@ -16,20 +15,240 @@
   "requires": [
     "as-thick-as-thieves"
   ],
+  "bring": [
+    {
+      "item": 17314,
+      "name": "Quake Grenade",
+      "until": 3
+    },
+    {
+      "item": 605,
+      "name": "Pickaxe",
+      "until": 15
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Nanaa Mihgo",
+      "title": "Talk to Nanaa Mihgo",
+      "note": "Nanaa Mihgo, J-3. You get the Cat Burglar's note.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 202
+        }
+      ],
+      "head": "Talk to Nanaa Mihgo",
+      "text": "You need As Thick as Thieves finished, and you must have changed zone since. Be a Thief of level 50 or higher as your main job. You get the key item Cat Burglar's note.",
+      "zone": 241,
+      "spot": "nanaa-mihgo",
+      "cutscene": "241:512"
+    },
+    {
+      "title": "Talk to Yatniel",
+      "note": "Yatniel, G-10, top floor. They ask for 4 Quake Grenades.",
+      "done": [
+        {
+          "event": "245:10029"
+        }
+      ],
+      "head": "Talk to Yatniel",
+      "text": "Yatniel is on the top floor. They ask for 4 Quake Grenades in return for a clue.",
+      "zone": 245,
+      "spot": "yatniel"
+    },
+    {
+      "title": "Get 4 Quake Grenades",
+      "note": "Auction House, under Ammunition.",
+      "done": [
+        {
+          "item": 17314
+        },
+        {
+          "event": "245:10031"
+        }
+      ],
+      "head": "Get 4 Quake Grenades",
+      "text": "Buy them on the Auction House, under Ammunition. Without it, make them with Alchemy (level 58) or get them from a Goblin Box. You need all 4 for the trade."
+    },
+    {
+      "title": "Trade the grenades to Yatniel",
+      "note": "Yatniel, G-10. You get a clue.",
+      "done": [
+        {
+          "event": "245:10031"
+        }
+      ],
+      "head": "Trade 4 Quake Grenades to Yatniel",
+      "text": "Trade exactly 4 Quake Grenades. Yatniel gives you a clue. Do not skip this: Nanaa Mihgo will not let you finish the quest without it.",
+      "zone": 245,
+      "spot": "yatniel"
+    },
+    {
+      "title": "Talk to Hagain",
+      "note": "Hagain, H-8, Sailor's Stay. You get the Bomb incense.",
+      "done": [
+        {
+          "event": "249:10003"
+        },
+        {
+          "key_item": 193
+        }
+      ],
+      "head": "Talk to Hagain",
+      "text": "Look for Hagain upstairs in the Sailor's Stay, in one of its rooms. You get the key item Bomb incense.",
+      "zone": 249,
+      "spot": "hagain"
+    },
+    {
+      "title": "First ???: I-9",
+      "note": "???, I-9, just south of Banishing Gate #1. The presence in the ceiling moves on.",
+      "done": [
+        {
+          "event": "200:50"
+        }
+      ],
+      "head": "Check the ??? in the ceiling (1 of 6)",
+      "text": "Examine the ??? and choose Yes to use the Bomb incense. The ??? is in the ceiling; first person view and locking on make it easier to target. Go in by the main entrance of the citadel. The six points must be checked in order.",
+      "zone": 200,
+      "spot": "ceiling-i-9"
+    },
+    {
+      "title": "Second ???: H-9",
+      "note": "???, H-9. The presence in the ceiling moves on.",
+      "done": [
+        {
+          "event": "200:51"
+        }
+      ],
+      "head": "Check the ??? in the ceiling (2 of 6)",
+      "text": "Examine the ??? and choose Yes to use the Bomb incense. From the first one, head west and take the first left.",
+      "zone": 200,
+      "spot": "ceiling-h-9"
+    },
+    {
+      "title": "Third ???: F-9",
+      "note": "???, F-9 on map 2. The presence in the ceiling moves on.",
+      "done": [
+        {
+          "event": "200:52"
+        }
+      ],
+      "head": "Check the ??? in the ceiling (3 of 6)",
+      "text": "Examine the ??? and choose Yes to use the Bomb incense. Go through Banishing Gate #1 to the second map. The right ??? is west of the intersection.",
+      "zone": 200,
+      "spot": "ceiling-f-9"
+    },
+    {
+      "title": "Fourth ???: F/G-9",
+      "note": "???, F/G-9. The presence in the ceiling moves on.",
+      "done": [
+        {
+          "event": "200:53"
+        }
+      ],
+      "head": "Check the ??? in the ceiling (4 of 6)",
+      "text": "Examine the ??? and choose Yes to use the Bomb incense. It is straight across the hall, to the east of the third one.",
+      "zone": 200,
+      "spot": "ceiling-fg-9"
+    },
+    {
+      "title": "Fifth ???: G-8",
+      "note": "???, G-8/9. The presence in the ceiling moves on.",
+      "done": [
+        {
+          "event": "200:54"
+        }
+      ],
+      "head": "Check the ??? in the ceiling (5 of 6)",
+      "text": "Examine the ??? and choose Yes to use the Bomb incense. Go back towards Banishing Gate #1 to find it.",
+      "zone": 200,
+      "spot": "ceiling-g-8"
+    },
+    {
+      "title": "Sixth ???: G-7",
+      "note": "???, G-7. The presence in the ceiling moves on.",
+      "done": [
+        {
+          "event": "200:55"
+        }
+      ],
+      "head": "Check the ??? in the ceiling (6 of 6)",
+      "text": "Examine the ??? and choose Yes to use the Bomb incense. It is north of the large room. Go around the edge, not through the middle: there are holes.",
+      "zone": 200,
+      "spot": "ceiling-g-7"
+    },
+    {
+      "title": "Defeat Chandelier",
+      "note": "???, I-6. Get the lump of chandelier coal.",
+      "done": [
+        {
+          "item": 1091
+        },
+        {
+          "event": "249:10005"
+        }
+      ],
+      "head": "Call out Chandelier and defeat it",
+      "text": "Examine the last ??? and choose Yes: a level 63 Bomb named Chandelier appears. If it sees you or senses magic before you claim it, it uses Self-Destruct and drops nothing, so use Hide or Spectral Jig right after the cutscene and don't claim with magic. After a Self-Destruct, wait 10 minutes and examine the ??? again. BG Wiki says that if you leave the zone, you must check all the other ??? again.",
+      "zone": 200,
+      "spot": "ceiling-i-6",
+      "cutscene": "200:56"
+    },
+    {
+      "title": "Trade the coal to Hagain",
+      "note": "Hagain, H-8, Sailor's Stay.",
+      "done": [
+        {
+          "event": "249:10005"
+        }
+      ],
+      "head": "Trade the chandelier coal to Hagain",
+      "text": "Trade the lump of chandelier coal to Hagain, upstairs in the Sailor's Stay.",
+      "zone": 249,
+      "spot": "hagain"
+    },
+    {
+      "title": "Report to Nanaa Mihgo",
       "note": "Nanaa Mihgo, J-3.",
+      "done": [
+        {
+          "event": "241:516"
+        }
+      ],
+      "head": "Talk to Nanaa Mihgo",
+      "text": "Nanaa Mihgo asks what letter was on your papers. The right answer is \"Blank\", but any answer moves the quest on. If nothing happens, check that you traded both Yatniel the grenades and Hagain the coal.",
+      "zone": 241,
+      "spot": "nanaa-mihgo"
+    },
+    {
+      "title": "Get a Pickaxe",
+      "note": "Boytz, Bastok Mines H-7, or the Auction House.",
+      "done": [
+        {
+          "item": 605
+        },
+        {
+          "event": "102:119"
+        }
+      ],
+      "head": "Get a Pickaxe",
+      "text": "You need a plain Pickaxe; other kinds do not work. Boytz in Bastok Mines (H-7) sells it, and so does the Auction House."
+    },
+    {
+      "title": "Trade the Pickaxe to the ???",
+      "note": "???, H-10, in the valley. You get the Rogue's Poulaines.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Nanaa Mihgo",
-      "text": "",
-      "zone": 241,
-      "spot": "nanaa-mihgo"
+      "head": "Trade the Pickaxe to the ??? in the valley",
+      "text": "The ??? is at the southwest corner of H-10, in a valley of La Theine Plateau that you reach through Ordelle's Caves. Inside, take the east path at H-3, then the path at H-9, drop down the hole at H-11/12 and take the tunnel east. Follow the stairs to I-6, turn south and take the west tunnel at H-9. If you used the Proto-Waypoint to reach the valley, enter Ordelle's Caves and come out again first. Keep a free inventory slot for the reward.",
+      "zone": 102,
+      "spot": "marquisate-qm"
     }
   ]
 }

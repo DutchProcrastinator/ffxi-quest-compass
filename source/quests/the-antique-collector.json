@@ -2,33 +2,26 @@
   "name": "The Antique Collector",
   "label": "Jeuno quest",
   "order": 13026,
-  "about": "Jeuno quest.",
+  "about": "A collector in Port Jeuno is looking for an old weapon.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 104,
-    "bit": 25
-  },
-  "completed": {
-    "log": 168,
-    "bit": 25
-  },
+  "current": {"log": 104, "bit": 25},
+  "completed": {"log": 168, "bit": 25},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Imasuke",
-      "note": "Imasuke, E-6.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "246:15",
-      "head": "Go to Imasuke",
-      "text": "",
-      "zone": 246,
-      "spot": "imasuke"
-    }
+    {"title": "Talk to Imasuke", "note": "Port Jeuno, E-6. Accept the quest.",
+     "done": [{"active": true}],
+     "cutscene": "246:13",
+     "zone": 246, "spot": "imasuke",
+     "head": "Talk to Imasuke", "text": "You need Jeuno fame level 2 to get this quest. Talk to Imasuke and accept it. If Imasuke does not offer it, your fame is too low."},
+    {"title": "Get a Kaiser Sword", "note": "Dancing Weapons on Qufim Island, or the Auction House.",
+     "done": [{"item": 16631}],
+     "zone": 126,
+     "head": "Get a Kaiser Sword", "text": "Dancing Weapons on Qufim Island drop it, but rarely. They are level 28 to 29, attack on sight, and notice sound and magic. You can also sometimes buy the sword at the Auction House. Keep it in your main inventory, because you can't trade from a satchel or a sack."},
+    {"title": "Trade the sword to Imasuke", "note": "Port Jeuno, E-6. You get the Map of Delkfutt's Tower, 2,000 gil and 2,000 EXP.",
+     "done": [{"completed": true}],
+     "cutscene": "246:15",
+     "zone": 246, "spot": "imasuke",
+     "head": "Trade the Kaiser Sword to Imasuke", "text": "Trade exactly one Kaiser Sword and nothing else. You get 2,000 gil, 2,000 experience points and the Map of Delkfutt's Tower, if you don't have the map yet."}
   ]
 }

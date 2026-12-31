@@ -1,8 +1,13 @@
 {
  "page": "Chasing Tales",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "NOTE: You must zone after completing the previous quest before you can start this quest.\n• Talk to Tosuka-Porika.\n• Talk to Furakku-Norakku behind the counter in the same room.\n • Furakku-Norakku tells you that Hae Jakkya at the Windurst Woods Auction House has an overdue romance novel called \"A Song of Love\". He provides you with an Overdue book notification\n• Talk to Hae Jakkya at I-12 in Windurst Woods to deliver the notification.\n• Return to Furakku-Norakku.\n• Travel to Southern San d'Oria and talk to Hae Jakhya (G-9) and receive the overdue library book, \"A Song of Love\".\n • She is on top of the wall, so you will need to take the passage at F-8 to get up there.\n• Return the book to Furakku-Norakku for your reward."
+  "NOTE: You must zone after completing the previous quest before you can start this quest.\n• Talk to Tosuka-Porika.",
+  "• Talk to Furakku-Norakku behind the counter in the same room.\n • Furakku-Norakku tells you that Hae Jakkya at the Windurst Woods Auction House has an overdue romance novel called \"A Song of Love\". He provides you with an Overdue book notification",
+  "• Talk to Hae Jakkya at I-12 in Windurst Woods to deliver the notification.",
+  "• Return to Furakku-Norakku.",
+  "• Travel to Southern San d'Oria and talk to Hae Jakhya (G-9) and receive the overdue library book, \"A Song of Love\".\n • She is on top of the wall, so you will need to take the passage at F-8 to get up there.",
+  "• Return the book to Furakku-Norakku for your reward."
  ]
 }

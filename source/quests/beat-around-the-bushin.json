@@ -2,34 +2,25 @@
   "name": "Beat Around the Bushin",
   "label": "Jeuno quest",
   "order": 13059,
-  "about": "Jeuno quest.",
+  "about": "A Jeuno quest for seasoned monks.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 104,
-    "bit": 67
-  },
-  "completed": {
-    "log": 168,
-    "bit": 67
-  },
-  "requires": [
-    "fistful-of-fury"
-  ],
+  "requires": ["fistful-of-fury"],
+  "current": {"log": 104, "bit": 67},
+  "completed": {"log": 168, "bit": 67},
+  "bring": [{"item": 13202, "name": "Brown Belt", "until": 11}],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Vola",
-      "note": "Vola, J-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Vola",
-      "text": "",
-      "zone": 245,
-      "spot": "vola"
-    }
+    {"title": "Talk to Vola", "note": "Vola, Lower Jeuno, J-8", "done": [{"event": "245:160"}, {"active": true}], "zone": 245, "spot": "vola", "head": "Talk to Vola", "text": "You need Monk as your main job, level 71 or higher, Tenshodo fame level 6, and Fistful of Fury completed. Talk to Vola to start the story. The quest is not in your log yet after this talk."},
+    {"title": "See Atori-Tutori", "note": "Door:\"Neptune's Spire\", J-7. A cutscene starts the quest.", "done": [{"active": true}, {"event": "245:155"}], "zone": 245, "spot": "door-neptunes-spire-inner", "head": "Use the Door: \"Neptune's Spire\"", "text": "Use the interior door next to Domenic, not the outer door with the same name. Leave the Tenshodo through it. A cutscene with Atori-Tutori plays and the quest goes into your log."},
+    {"title": "Have a Wyrm Beard", "note": "Nidhogg in Dragon's Aery (J-7), or Balga's Dais", "done": [{"item": 1526}, {"event": "245:156"}], "places": [[154, "qm-nidhogg"], [145, "balgas-dais"]], "head": "Get a Wyrm Beard", "text": "Nidhogg, level 90, drops it in Dragon's Aery; trade Sweet Tea to the ??? at J-7 to force it out. You can also win it in Early Bird Catches the Wyrm, a battle in Balga's Dais for up to 18 players with a 30 minute limit. That battle needs a Themis Orb, which Shami in Port Jeuno gives for 99 Kindred's Seals. The beard can't be bought at the Auction House."},
+    {"title": "Trade the Wyrm Beard", "note": "Door:\"Neptune's Spire\", J-7", "done": [{"event": "245:156"}], "zone": 245, "spot": "door-neptunes-spire-inner", "head": "Trade the Wyrm Beard to the door", "text": "Trade only the Wyrm Beard to the interior door next to Domenic. A cutscene plays."},
+    {"title": "Talk to Degenhard", "note": "Degenhard, Bastok Markets, I-10", "done": [{"event": "235:342"}], "zone": 235, "spot": "degenhard", "head": "Talk to Degenhard", "text": "Talk to Degenhard after the Wyrm Beard cutscene. This leads to the next item."},
+    {"title": "Have a Behemoth Tongue", "note": "King Behemoth in Behemoth's Dominion (E-7), or Horlais Peak", "done": [{"item": 1527}, {"event": "245:157"}], "places": [[127, "qm-behemoth"], [142, "to-horlais-peak"]], "head": "Get a Behemoth Tongue", "text": "King Behemoth, level 85, drops it in Behemoth's Dominion; it is spawned by trading a Savory Shank to the ??? at E-7. It casts Meteor and its hits can stun. You can also win it in Horns of War, a battle in Horlais Peak for up to 18 players with a 30 minute limit, entered with a Themis Orb. The boss there casts a last Meteor just before it dies."},
+    {"title": "Trade the Behemoth Tongue", "note": "Door:\"Neptune's Spire\", J-7", "done": [{"event": "245:157"}], "zone": 245, "spot": "door-neptunes-spire-inner", "head": "Trade the Behemoth Tongue to the door", "text": "Trade only the Behemoth Tongue to the interior door next to Domenic. Another cutscene plays."},
+    {"title": "Talk to Maat", "note": "Maat, Ru'Lude Gardens, H-5", "done": [{"event": "243:117"}], "zone": 243, "spot": "maat", "head": "Talk to Maat", "text": "Talk to Maat after the Behemoth Tongue cutscene. This leads to the last of the three items."},
+    {"title": "Have an Adamantoise Egg", "note": "Aspidochelone in Valley of Sorrows (H-8), or Waughroon Shrine", "done": [{"item": 1525}, {"event": "245:158"}], "places": [[128, "qm-adamantoise"], [143, "waughroon-shrine-2"]], "head": "Get an Adamantoise Egg", "text": "Aspidochelone, level 85 to 88, drops it in Valley of Sorrows; trade Red Pondweed to the ??? at H-8 to force it out. It can pull you to it, rages after 60 minutes, and the monsters around it are aggressive. You can also win it in The Hills Are Alive, a battle in Waughroon Shrine for up to 18 players with a 30 minute limit, entered with a Themis Orb. BG Wiki says a single player with item level 119 gear can solo that battle."},
+    {"title": "Trade the Adamantoise Egg", "note": "Door:\"Neptune's Spire\", J-7", "done": [{"event": "245:158"}], "zone": 245, "spot": "door-neptunes-spire-inner", "head": "Trade the Adamantoise Egg to the door", "text": "Trade only the Adamantoise Egg to the interior door next to Domenic. A cutscene plays."},
+    {"title": "Have a Brown Belt", "note": "Your reward from Fistful of Fury", "done": [{"item": 13202}, {"event": "245:159"}], "head": "Bring your Brown Belt", "text": "You got the Brown Belt from Fistful of Fury. It is used up in the last step. BG Wiki says it can also come from a Goblin Box. Keep it in your main inventory to trade it."},
+    {"title": "Trade the Brown Belt", "note": "Door:\"Neptune's Spire\", J-7. You get the Black Belt.", "done": [{"completed": true}], "cutscene": "245:159", "zone": 245, "spot": "door-neptunes-spire-inner", "head": "Trade the Brown Belt to the door", "text": "Trade only the Brown Belt to the interior door next to Domenic. You lose it and get the Black Belt after the last cutscene. Have a free inventory slot."}
   ]
 }

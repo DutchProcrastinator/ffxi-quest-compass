@@ -2,32 +2,25 @@
   "name": "Catch It If You Can!",
   "label": "Windurst quest",
   "order": 12027,
-  "about": "Windurst quest.",
+  "about": "Someone in Port Windurst takes an interest in unusual ailments.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 96,
-    "bit": 21
-  },
-  "completed": {
-    "log": 160,
-    "bit": 21
-  },
+  "current": {"log": 96, "bit": 21},
+  "completed": {"log": 160, "bit": 21},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Ohruru",
-      "note": "Ohruru, E-7.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Ohruru",
-      "text": "",
-      "zone": 240,
-      "spot": "ohruru"
-    }
+    {"title": "Talk to Ohruru", "note": "Port Windurst, E-7. The quest starts on the third talk.",
+     "done": [{"active": true}, {"event": "240:231"}],
+     "zone": 240, "spot": "ohruru",
+     "head": "Talk to Ohruru until the quest starts", "text": "Nothing is needed to start, but to finish you must come to Ohruru with Bane, Mute or Plague on you. Talk to Ohruru three times: the quest is only in your log after the third talk. While you are on the quest Wonder Wands, Ohruru talks about that instead."},
+    {"title": "Get Bane, Mute or Plague", "note": "Mute: Eight of Cups, Outer Horutoto Ruins, from the F-11 entrance in West Sarutabaruta.",
+     "done": [],
+     "zone": 115, "spot": "to-outer-horutoto-ruins-f11",
+     "head": "Let a monster give you Bane, Mute or Plague", "text": "You need only one. Eight of Cups (level 30 to 34, aggressive, they link) can give Mute for an hour with their weapon hits; use the F-11 entrance to Outer Horutoto Ruins. Lost Souls (level 42 to 46) in The Eldieme Necropolis give Bane, and Bloodsuckers (level 54 to 57) in Toraimarai Canal give Plague for an hour. Deathmaw Orobons in Ceizak Battlegrounds and Devouring Mosquitoes in Reisenjima also give Plague, but only briefly. At level 99 against Bloodsuckers, take off your item level gear and leave healer trusts behind, as they try to cure Plague."},
+    {"title": "Return to Ohruru", "note": "Port Windurst, E-7. Come with the ailment still on you.",
+     "done": [{"completed": true}],
+     "cutscene": "240:246",
+     "zone": 240, "spot": "ohruru",
+     "head": "Talk to Ohruru while you have the ailment", "text": "The ailment must still be on you, and many wear off soon. Ohruru removes it and pays you: 1,000 gil for Mute, 1,200 for Bane, 1,500 for Plague. If Ohruru only chats, it has worn off: get it again."}
   ]
 }

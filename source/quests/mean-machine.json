@@ -2,9 +2,8 @@
   "name": "Mean Machine",
   "label": "Bastok quest",
   "order": 11025,
-  "about": "Bastok quest.",
+  "about": "Help Unlucky Rat in Metalworks with a machine that needs oiling.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 88,
     "bit": 25
@@ -14,21 +13,56 @@
     "bit": 25
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 637,
+      "name": "Slime Oil",
+      "until": 2
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Unlucky Rat",
-      "note": "Unlucky Rat, G-7.",
+      "title": "Talk to Unlucky Rat",
+      "note": "Metalworks, G-7, first floor in the Cermet Refinery. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "237:556",
+      "zone": 237,
+      "spot": "unlucky-rat",
+      "head": "Talk to Unlucky Rat",
+      "text": "You need Bastok fame level 2 to start this quest. Unlucky Rat is on the first floor in the Cermet Refinery. Talk to him about his machine trouble to begin the quest."
+    },
+    {
+      "title": "Get a Slime Oil",
+      "note": "Auction House, Odoba in Bastok Mines, or slime drops.",
+      "done": [
+        {
+          "item": 637
+        },
+        {
+          "event": "237:557"
+        }
+      ],
+      "head": "Get a Slime Oil",
+      "text": "You need one Slime Oil in your main inventory. You can buy it on the Auction House under Alchemy, or from Odoba in Bastok Mines if you have Alchemy Guild Initiate rank or higher. Without buying, slimes drop it, such as Oil Slick (level 7 to 9) in Ranguemont Pass or Jelly (level 23 to 27) in Korroloka Tunnel."
+    },
+    {
+      "title": "Trade Slime Oil to Unlucky Rat",
+      "note": "Metalworks, G-7. You receive a Scroll of Warp.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "237:557",
-      "head": "Go to Unlucky Rat",
-      "text": "",
       "zone": 237,
-      "spot": "unlucky-rat"
+      "spot": "unlucky-rat",
+      "head": "Trade a Slime Oil to Unlucky Rat",
+      "text": "Trade one Slime Oil to Unlucky Rat in the Cermet Refinery. Make sure you have a free inventory slot for the Scroll of Warp."
     }
   ]
 }

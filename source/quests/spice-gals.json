@@ -2,9 +2,8 @@
   "name": "Spice Gals",
   "label": "San d'Oria quest",
   "order": 10075,
-  "about": "San d'Oria quest.",
+  "about": "A cook in San d'Oria wants a rare spice.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 110
@@ -17,17 +16,51 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Rouva",
-      "note": "Rouva, I-8.",
+      "title": "Talk to Rouva",
+      "note": "Rouva, I-8. Starts the quest.",
+      "head": "Talk to Rouva",
+      "text": "You need to have finished Chains of Promathia mission 2-5, Ancient Vows. Rouva asks you for a sprig of Rivernewort, which grows in Riverne. Pick up a Giant Scale or two for the next step if you can.",
+      "zone": 230,
+      "spot": "rouva",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Get the Rivernewort",
+      "note": "??? in Riverne - Site #B01 (E-7) or Site #A01 (E-8). Gives the Rivernewort key item.",
+      "head": "Examine the ??? for the Rivernewort",
+      "text": "Either site will do. Unstable Displacements take Giant Scales: one on Site #B01, and two on Site #A01. Giant Scales drop from Firedrakes (level 41-43) and Flamedrakes (48-50) on #A01, and Pyrodrakes (52-55) and Ignidrakes (58-60) on #B01. On #A01 the ??? is on the island with the way to Monarch Linn; on #B01 it is just before the last Stable Displacement to that island.",
+      "places": [
+        [
+          29,
+          "rivernewort"
+        ],
+        [
+          30,
+          "rivernewort"
+        ]
+      ],
+      "done": [
+        {
+          "key_item": 621
+        }
+      ]
+    },
+    {
+      "title": "Return to Rouva",
+      "note": "Rouva, I-8. Reward: Page from Miratete's Memoirs.",
+      "head": "Bring the Rivernewort to Rouva",
+      "text": "Talk to Rouva with the Rivernewort to finish the quest. Have a free inventory slot for the Page from Miratete's Memoirs. You can do the quest again once per Conquest tally.",
+      "zone": 230,
+      "spot": "rouva",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Rouva",
-      "text": "",
-      "zone": 230,
-      "spot": "rouva"
+      ]
     }
   ]
 }

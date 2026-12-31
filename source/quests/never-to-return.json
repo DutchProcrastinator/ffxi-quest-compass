@@ -2,35 +2,26 @@
   "name": "Never to Return",
   "label": "Jeuno quest",
   "order": 13017,
-  "about": "Jeuno quest.",
+  "about": "A fortune teller in Lower Jeuno needs something replaced.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 104,
-    "bit": 14
-  },
-  "completed": {
-    "log": 168,
-    "bit": 14
-  },
-  "requires": [
-    "your-crystal-ball"
-  ],
+  "current": {"log": 104, "bit": 14},
+  "completed": {"log": 168, "bit": 14},
+  "requires": ["your-crystal-ball"],
+  "bring": [{"item": 12507, "name": "Horn Hairpin", "until": 2}],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Kurou-Morou",
-      "note": "Kurou-Morou, I-7.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "245:201",
-      "head": "Go to Kurou-Morou",
-      "text": "",
-      "zone": 245,
-      "spot": "kurou-morou"
-    }
+    {"title": "Have your fortune read on different days", "note": "Kurou-Morou, I-7. Three readings, then the fourth starts the quest.",
+     "done": [{"active": true}],
+     "cutscene": "245:202",
+     "zone": 245, "spot": "kurou-morou",
+     "head": "Ask Kurou-Morou for your fortune", "text": "You need Your Crystal Ball finished and Jeuno fame 5. Get your fortune read by Kurou-Morou on three or more game days, as only the first reading of a day counts. Ask again on a later day: that fourth time he offers the quest, so accept it."},
+    {"title": "Have a Horn Hairpin", "note": "Auction House, or made with Bonecraft",
+     "done": [{"item": 12507}, {"event": "245:201"}],
+     "head": "Get a Horn Hairpin", "text": "You need one Horn Hairpin. You can buy it at the Auction House. It can also be crafted: Bonecraft 29, a Ram Horn and a Wind Crystal."},
+    {"title": "Trade the hairpin to Kurou-Morou", "note": "Kurou-Morou, I-7. You get 1,200 gil and a Garnet Ring.",
+     "done": [{"completed": true}],
+     "cutscene": "245:201",
+     "zone": 245, "spot": "kurou-morou",
+     "head": "Trade the Horn Hairpin to Kurou-Morou", "text": "Trade exactly one Horn Hairpin to finish. Keep an inventory slot free for the Garnet Ring. You also get 1,200 gil."}
   ]
 }

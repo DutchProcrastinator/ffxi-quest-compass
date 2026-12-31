@@ -2,9 +2,8 @@
   "name": "Grimy Signposts",
   "label": "San d'Oria quest",
   "order": 10033,
-  "about": "San d'Oria quest.",
+  "about": "Help Maugie by scrubbing the signposts in Jugner Forest.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 66
@@ -17,16 +16,86 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Maugie",
-      "note": "Maugie, L-9.",
+      "title": "Talk to Maugie",
+      "note": "Southern San d'Oria (L-9). Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "230:45",
+      "head": "Talk to Maugie in Southern San d'Oria",
+      "text": "You need San d'Oria fame level 2 first, also as a citizen of Bastok. Talk to Maugie and accept the request to clean the four signposts in Jugner Forest.",
+      "zone": 230,
+      "spot": "maugie"
+    },
+    {
+      "title": "Clean the signpost (E-11)",
+      "note": "Jugner Forest (E-11), by the dirt path. Any order.",
+      "any_order": true,
+      "done": [
+        {
+          "event": "104:7"
+        }
+      ],
+      "head": "Clean the Signpost at (E-11)",
+      "text": "Examine the Signpost and choose to clean it. You can do the four signposts in any order. A signpost you have already cleaned does not react again.",
+      "zone": 104,
+      "spot": "signpost-e11"
+    },
+    {
+      "title": "Clean the signpost (G-8)",
+      "note": "Jugner Forest (G-8), by the dirt path. Any order.",
+      "any_order": true,
+      "done": [
+        {
+          "event": "104:8"
+        }
+      ],
+      "head": "Clean the Signpost at (G-8)",
+      "text": "Examine the Signpost and choose to clean it. You can do the four signposts in any order. A signpost you have already cleaned does not react again.",
+      "zone": 104,
+      "spot": "signpost-g8"
+    },
+    {
+      "title": "Clean the signpost (H-7)",
+      "note": "Jugner Forest (H-7), by the dirt path. Any order.",
+      "any_order": true,
+      "done": [
+        {
+          "event": "104:9"
+        }
+      ],
+      "head": "Clean the Signpost at (H-7)",
+      "text": "Examine the Signpost and choose to clean it. You can do the four signposts in any order. A signpost you have already cleaned does not react again.",
+      "zone": 104,
+      "spot": "signpost-h7"
+    },
+    {
+      "title": "Clean the signpost (J-5)",
+      "note": "Jugner Forest (J-5), by the dirt path. Any order.",
+      "any_order": true,
+      "done": [
+        {
+          "event": "104:6"
+        }
+      ],
+      "head": "Clean the Signpost at (J-5)",
+      "text": "Examine the Signpost and choose to clean it. You can do the four signposts in any order. A signpost you have already cleaned does not react again.",
+      "zone": 104,
+      "spot": "signpost-j5"
+    },
+    {
+      "title": "Return to Maugie",
+      "note": "Southern San d'Oria (L-9). Reward: 1,500 gil.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "230:44",
-      "head": "Go to Maugie",
-      "text": "",
+      "head": "Return to Maugie in Southern San d'Oria",
+      "text": "Talk to Maugie after all four signposts are clean. You receive 1,500 gil. If there is no reward, one of the signposts still needs cleaning.",
       "zone": 230,
       "spot": "maugie"
     }

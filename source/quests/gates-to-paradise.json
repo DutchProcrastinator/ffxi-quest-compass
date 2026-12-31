@@ -2,32 +2,26 @@
   "name": "Gates to Paradise",
   "label": "San d'Oria quest",
   "order": 10016,
-  "about": "San d'Oria quest.",
+  "about": "Carry a scripture to a friar on retreat.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 80,
-    "bit": 18
-  },
-  "completed": {
-    "log": 144,
-    "bit": 18
-  },
+  "current": {"log": 80, "bit": 18},
+  "completed": {"log": 144, "bit": 18},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Olbergieut",
-      "note": "Olbergieut, L-7.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Olbergieut",
-      "text": "",
-      "zone": 231,
-      "spot": "olbergieut"
-    }
+    {"title": "Talk to Olbergieut", "note": "Northern San d'Oria, L-7. You get the Scripture of Wind.",
+     "done": [{"active": true}, {"key_item": 151}],
+     "cutscene": "231:619",
+     "zone": 231, "spot": "olbergieut",
+     "head": "Talk to Olbergieut", "text": "You need San d'Oria fame level 2 first. Talk to Olbergieut and accept the request. You get the Scripture of Wind, a key item."},
+    {"title": "Talk to Faurbellant", "note": "La Theine Plateau, K-8. You get the Scripture of Water.",
+     "done": [{"key_item": 150}],
+     "zone": 102, "spot": "faurbellant",
+     "head": "Bring the scripture to Faurbellant", "text": "Faurbellant is at the tail end wall of the Crag of Holla. Talk to him. He takes the Scripture of Wind and gives you the Scripture of Water, a key item."},
+    {"title": "Return to Olbergieut", "note": "Northern San d'Oria, L-7. You get a Cotton Cape.",
+     "done": [{"completed": true}],
+     "cutscene": "231:620",
+     "zone": 231, "spot": "olbergieut",
+     "head": "Return to Olbergieut", "text": "Talk to Olbergieut with the Scripture of Water to finish. Keep one inventory slot free for the Cotton Cape. If your inventory is full, make room and talk to him again."}
   ]
 }

@@ -2,9 +2,8 @@
   "name": "Axe the Competition",
   "label": "Jeuno quest",
   "order": 13055,
-  "about": "Jeuno quest.",
+  "about": "Brutus wants you to put an axe to the test.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 59
@@ -17,16 +16,78 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Brutus",
-      "note": "Brutus, G-7.",
+      "title": "Talk to Brutus",
+      "note": "Brutus, G-7. You get the Pick of Trials and the Weapon training guide.",
+      "head": "Talk to Brutus and accept",
+      "text": "You need level 71, axe skill 240 and a job that can use the Pick of Trials: WAR, DRK, BST, RNG or RUN. You can't start while another Weapon Skill quest is active: quit that one with its quest giver first. Keep an inventory slot free for the pick. If you say no, change zones before you talk to Brutus again.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 343
+        }
+      ],
+      "cutscene": "244:12",
+      "zone": 244,
+      "spot": "brutus"
+    },
+    {
+      "title": "Break the pick's latent effect",
+      "note": "Earn 300 Trial Points with the Pick of Trials.",
+      "head": "Break the latent effect of the Pick of Trials",
+      "text": "Equip the pick in your main hand and fight monsters that give experience. Use weapon skills or close skillchains until you have 300 points: 5 without a skillchain, 7, 9 or 11 for a level 1, 2 or 3 skillchain. You are done when the pick's elemental resistances are gone; its description never changes. If you lose the pick, Brutus can give you a new one.",
+      "done": []
+    },
+    {
+      "title": "Trade the pick to Brutus",
+      "note": "Brutus, G-7. You get the Map to the Annals of Truth.",
+      "head": "Trade the Pick of Trials to Brutus",
+      "text": "Trade only the pick, after its latent effect is broken. If it is not broken yet, Brutus does not take it: keep fighting with it.",
+      "done": [
+        {
+          "event": "244:13"
+        },
+        {
+          "key_item": 344
+        }
+      ],
+      "zone": 244,
+      "spot": "brutus"
+    },
+    {
+      "title": "Defeat Yallery Brown",
+      "note": "???, Temple of Uggalepih, G-9. A level 80 sapling appears.",
+      "head": "Examine the ??? and defeat Yallery Brown",
+      "text": "Bring Sneak and Invisible. Inside the temple, go through the granite door at J-7, leave the temple at K-3, then follow the right wall north and at once east to enter it again, and head south to the ???. Yallery Brown has about 7,200 HP, attacks fast, hits hard and can put you to sleep; a poison potion helps against that. It is weak to fire and dark.",
+      "done": [],
+      "zone": 159,
+      "spot": "qm9"
+    },
+    {
+      "title": "Examine the ??? again",
+      "note": "???, G-9. You get the Annals of Truth.",
+      "head": "Examine the ??? again",
+      "text": "After the fight, examine the same ??? to get the Annals of Truth. Do this before you leave the zone, or you have to fight Yallery Brown again.",
+      "done": [
+        {
+          "key_item": 345
+        }
+      ],
+      "zone": 159,
+      "spot": "qm9"
+    },
+    {
+      "title": "Return to Brutus",
+      "note": "Brutus, G-7. You learn Decimation.",
+      "head": "Talk to Brutus",
+      "text": "Talk to Brutus with the Annals of Truth to finish the quest and learn the weapon skill Decimation.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "244:17",
-      "head": "Go to Brutus",
-      "text": "",
       "zone": 244,
       "spot": "brutus"
     }

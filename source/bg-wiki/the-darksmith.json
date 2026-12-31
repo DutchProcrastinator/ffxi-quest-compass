@@ -1,8 +1,10 @@
 {
  "page": "The Darksmith",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Obtain 2 Darksteel Ores via the Auction House, Mog Garden, Mining, etc.\n• Speak to Mighty Fist on the first floor of the Metalworks (HP #2) to begin the quest.\n• Trade him the two ores to end the quest.\n• You may immediately repeat this quest."
+  "• Speak to Mighty Fist on the first floor of the Metalworks (HP #2) to begin the quest.",
+  "• Obtain 2 Darksteel Ores via the Auction House, Mog Garden, Mining, etc.",
+  "• Trade him the two ores to end the quest.\n• You may immediately repeat this quest."
  ]
 }

@@ -2,9 +2,8 @@
   "name": "Path of the Bard",
   "label": "Jeuno quest",
   "order": 13021,
-  "about": "Jeuno quest.",
+  "about": "Find out where the path of the bard leads.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 20
@@ -19,17 +18,31 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Bki Tbujhja",
-      "note": "Bki Tbujhja, H-8.",
+      "title": "Talk to Bki Tbujhja",
+      "note": "Lower Jeuno, H-8. A hint on where to go.",
+      "head": "Talk to Bki Tbujhja",
+      "text": "You need level 30 and A Minstrel in Despair completed. Talk to Bki Tbujhja inside the Merry Minstrel for a hint on where to go next. This talk is optional: you can go straight to the Song Runes. The quest does not show in your quest list until you complete it.",
+      "zone": 245,
+      "spot": "bki-tbujhja",
+      "done": [
+        {
+          "event": "245:182"
+        }
+      ]
+    },
+    {
+      "title": "Examine the Song Runes",
+      "note": "Valkurm Dunes, B-7. Last cutscene, reward and Bard job.",
+      "head": "Examine the Song Runes on the Secret Beach",
+      "text": "Go through the tunnel at C-6 in Valkurm Dunes to reach the Secret Beach. The exit from Gustav Tunnel to Valkurm Dunes also leads there. Examine the Song Runes for the last cutscene. You get 3,000 gil and can now become a Bard.",
+      "zone": 103,
+      "spot": "song-runes",
+      "cutscene": "103:2",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Bki Tbujhja",
-      "text": "",
-      "zone": 245,
-      "spot": "bki-tbujhja"
+      ]
     }
   ]
 }

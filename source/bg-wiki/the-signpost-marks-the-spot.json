@@ -1,8 +1,10 @@
 {
  "page": "The Signpost Marks the Spot",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Nbu Latteh at (J-9) to begin quest.\n• (Optional) speak to Nbu Latteh again, as well as the guard Parnika to the south, for hints at Nbu's occupation.\n• Travel to Konschtat Highlands and inspect the Signpost at the south edge of G-4 / north edge of G-5.\n• You will receive a Painting of a windmill\n• Return to Bastok Mines and speak to Roh Latteh at (H-7) to complete the quest."
+  "• Speak to Nbu Latteh at (J-9) to begin quest.\n• (Optional) speak to Nbu Latteh again, as well as the guard Parnika to the south, for hints at Nbu's occupation.",
+  "• Travel to Konschtat Highlands and inspect the Signpost at the south edge of G-4 / north edge of G-5.\n• You will receive a Painting of a windmill",
+  "• Return to Bastok Mines and speak to Roh Latteh at (H-7) to complete the quest."
  ]
 }

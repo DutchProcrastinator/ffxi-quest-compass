@@ -2,33 +2,39 @@
   "name": "Pretty Little Things",
   "label": "Jeuno quest",
   "order": 13035,
-  "about": "Jeuno quest.",
+  "about": "Find a small present for someone in Port Jeuno.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 104,
-    "bit": 43
-  },
-  "completed": {
-    "log": 168,
-    "bit": 43
-  },
+  "current": {"log": 104, "bit": 43},
+  "completed": {"log": 168, "bit": 43},
   "requires": [],
+  "bring": [{"item": 771, "name": "Yellow Rock", "until": 2}],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Zona Shodhun",
-      "note": "Zona Shodhun, E-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "246:10023",
-      "head": "Go to Zona Shodhun",
-      "text": "",
+      "title": "Talk to Zona Shodhun",
+      "note": "Port Jeuno, E-8. Starts the quest.",
+      "head": "Talk to Zona Shodhun",
+      "text": "Talking to Zona Shodhun starts the quest. You need nothing else first. What she would like is a Yellow Rock, though she does not say so at first. Until the quest is done, she also keeps other colored rocks and flowers that you trade to her.",
       "zone": 246,
-      "spot": "zona-shodhun"
+      "spot": "zona-shodhun",
+      "done": [{"active": true}]
+    },
+    {
+      "title": "Get a Yellow Rock",
+      "note": "Auction House, mining or a guild shop.",
+      "head": "Get a Yellow Rock",
+      "text": "Buy a Yellow Rock at the Auction House, under Materials, Goldsmithing. Without the Auction House, mine one in Gusgen Mines or Yughott Grotto on Earthsday. Visala, the Goldsmiths' Guild merchant in Bastok Markets (H-8), can also sell it, but the shop may be out of stock.",
+      "done": [{"item": 771}]
+    },
+    {
+      "title": "Trade the Yellow Rock",
+      "note": "Port Jeuno, E-8. Completes the quest.",
+      "head": "Trade the Yellow Rock to Zona Shodhun",
+      "text": "Trade the Yellow Rock to Zona Shodhun. You can then leave your Mog House into any zone of Jeuno. This also lets you go to your second floor and Mog Garden, if you have unlocked them.",
+      "zone": 246,
+      "spot": "zona-shodhun",
+      "cutscene": "246:10023",
+      "done": [{"completed": true}]
     }
   ]
 }

@@ -2,9 +2,8 @@
   "name": "Sin Hunting",
   "label": "Windurst quest",
   "order": 12065,
-  "about": "Windurst quest.",
+  "about": "A Ranger artifact quest of Windurst.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 72
@@ -19,18 +18,106 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Perih Vashai",
-      "note": "Perih Vashai, K-7.",
+      "title": "Talk to Perih Vashai",
+      "note": "Windurst Woods, K-7. You get the Chieftainness's twinstone earring.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 203
+        }
+      ],
+      "cutscene": "241:523",
+      "zone": 241,
+      "spot": "perih-vashai",
+      "head": "Start the quest with Perih Vashai",
+      "text": "Finish The Fanged One first. Your main job must be Ranger, level 40 or higher. Perih Vashai asks you to look for Semih Lafihna in Ranguemont Pass and gives you a key item, the Chieftainness's twinstone earring."
+    },
+    {
+      "title": "Talk to Perchond",
+      "note": "Ranguemont Pass, F-10.",
+      "done": [
+        {
+          "event": "166:3"
+        }
+      ],
+      "zone": 166,
+      "spot": "perchond",
+      "head": "Ask Perchond about Semih Lafihna",
+      "text": "You will not find Semih Lafihna here. Perchond tells you that she asked about a creature and then looked for Glittersand by the pond at E-5."
+    },
+    {
+      "title": "Get a pinch of Glittersand",
+      "note": "Evil Weapons at the pond, E-5.",
+      "done": [
+        {
+          "item": 1107
+        },
+        {
+          "event": "166:5"
+        }
+      ],
+      "zone": 166,
+      "spot": "evil-weapons",
+      "head": "Get Glittersand from the Evil Weapons",
+      "text": "Defeat Evil Weapons, level 35 to 37, around the pond until one drops a pinch of Glittersand. On the way there are Goblins of level 88 and higher. Avoid them, or use Invisible or Prism Powder."
+    },
+    {
+      "title": "Trade the Glittersand to Perchond",
+      "note": "Ranguemont Pass, F-10. You get Perchond's envelope.",
+      "done": [
+        {
+          "event": "166:5"
+        },
+        {
+          "key_item": 194
+        }
+      ],
+      "zone": 166,
+      "spot": "perchond",
+      "head": "Trade the Glittersand to Perchond",
+      "text": "Trade one pinch of Glittersand to Perchond. You get a key item, Perchond's envelope. Perchond says that a merchant in Jugner Forest has seen the creature too."
+    },
+    {
+      "title": "Talk to Alexius",
+      "note": "Jugner Forest, I-6, near the lake.",
+      "done": [
+        {
+          "event": "104:10"
+        }
+      ],
+      "zone": 104,
+      "spot": "alexius",
+      "head": "Talk to Alexius",
+      "text": "You find Alexius near the lake, at the top end of I-6. He tells you that Semih Lafihna will look for the creature at the south end of the lake."
+    },
+    {
+      "title": "Examine the ???",
+      "note": "Jugner Forest, H-6, on a tree. Cutscene.",
+      "done": [
+        {
+          "event": "104:13"
+        }
+      ],
+      "zone": 104,
+      "spot": "sin-hunting-tree",
+      "head": "Examine the ??? on the tree",
+      "text": "Examine the ??? on a tree for a cutscene. Alexius speaks of a full moon, but you don't need one. If nothing happens, talk to Alexius first."
+    },
+    {
+      "title": "Return to Perih Vashai",
+      "note": "Windurst Woods, K-7. You get the Sniping Bow.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "241:527",
-      "head": "Go to Perih Vashai",
-      "text": "",
       "zone": 241,
-      "spot": "perih-vashai"
+      "spot": "perih-vashai",
+      "head": "Go back to Perih Vashai",
+      "text": "Talk to Perih Vashai to finish the quest. You receive the Sniping Bow, so keep one inventory slot free."
     }
   ]
 }

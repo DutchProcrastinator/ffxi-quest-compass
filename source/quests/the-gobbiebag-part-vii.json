@@ -2,9 +2,8 @@
   "name": "The Gobbiebag Part VII",
   "label": "Jeuno quest",
   "order": 13090,
-  "about": "Jeuno quest.",
+  "about": "Bring a Goblin the materials to make your bag bigger.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 93
@@ -19,17 +18,102 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Bluffnix",
-      "note": "Bluffnix, H-9.",
+      "title": "Talk to Bluffnix",
+      "note": "Lower Jeuno, H-9. Accept the quest.",
+      "head": "Talk to Bluffnix",
+      "text": "You need The Gobbiebag Part VI finished and Jeuno fame 4. Talk to Bluffnix in Muckvix's Junk Shop and accept the quest.",
+      "zone": 245,
+      "spot": "bluffnix",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Get Lynx Leather",
+      "note": "Auction House, Materials, Leathercraft.",
+      "head": "Get a square of Lynx Leather",
+      "text": "Buy it at the Auction House, or make it with Leathercraft (level 71) from a Lynx Hide. Lynx Hides can only be farmed in areas of Wings of the Goddess. A bowl of Goblin stew 880 replaces all four items.",
+      "any_order": true,
+      "done": [
+        {
+          "item": 2530
+        },
+        {
+          "item": 4094
+        },
+        {
+          "event": "245:73"
+        }
+      ]
+    },
+    {
+      "title": "Get an Adaman Ingot",
+      "note": "Auction House, Materials, Smithing.",
+      "head": "Get an Adaman Ingot",
+      "text": "Buy it at the Auction House, or make it with Smithing (level 90) from Adaman Ore and Iron Ore. A bowl of Goblin stew 880 replaces all four items.",
+      "any_order": true,
+      "done": [
+        {
+          "item": 655
+        },
+        {
+          "item": 4094
+        },
+        {
+          "event": "245:73"
+        }
+      ]
+    },
+    {
+      "title": "Get Rainbow Cloth",
+      "note": "Auction House, Materials, Clothcraft.",
+      "head": "Get a square of Rainbow Cloth",
+      "text": "Buy it at the Auction House, or make it with Clothcraft (level 80) from three Rainbow Threads. A bowl of Goblin stew 880 replaces all four items.",
+      "any_order": true,
+      "done": [
+        {
+          "item": 830
+        },
+        {
+          "item": 4094
+        },
+        {
+          "event": "245:73"
+        }
+      ]
+    },
+    {
+      "title": "Get a Deathstone",
+      "note": "Auction House, Materials, Goldsmithing.",
+      "head": "Get a Deathstone",
+      "text": "Buy it at the Auction House, or make it with Goldsmithing: it is a high-quality result from Fenrite (level 81). Visala in Bastok Markets (H-8) sometimes has it in stock. A bowl of Goblin stew 880 replaces all four items.",
+      "any_order": true,
+      "done": [
+        {
+          "item": 812
+        },
+        {
+          "item": 4094
+        },
+        {
+          "event": "245:73"
+        }
+      ]
+    },
+    {
+      "title": "Trade Bluffnix",
+      "note": "Lower Jeuno, H-9. Your inventory grows to 65.",
+      "head": "Trade the materials to Bluffnix",
+      "text": "Trade Bluffnix the Lynx Leather, Adaman Ingot, Rainbow Cloth and Deathstone together, and nothing else. A bowl of Goblin stew 880 alone works too; Pawkrix in Lower Jeuno (H-10) sells it for 150,000 gil.",
+      "zone": 245,
+      "spot": "bluffnix",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Bluffnix",
-      "text": "",
-      "zone": 245,
-      "spot": "bluffnix"
+      ]
     }
   ]
 }

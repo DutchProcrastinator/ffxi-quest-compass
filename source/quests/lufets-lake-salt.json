@@ -2,9 +2,8 @@
   "name": "Lufet's Lake Salt",
   "label": "San d'Oria quest",
   "order": 10047,
-  "about": "San d'Oria quest.",
+  "about": "Nogelle in Port San d'Oria is looking for a special kind of salt.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 81
@@ -14,21 +13,56 @@
     "bit": 81
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 1019,
+      "name": "Chunk of Lufet Salt",
+      "until": 2
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Nogelle",
-      "note": "Nogelle, G-7.",
+      "title": "Talk to Nogelle",
+      "note": "Port San d'Oria, G-7. Accept to start the quest.",
+      "head": "Talk to Nogelle",
+      "text": "Talk to Nogelle and accept the request for three chunks of Lufet salt. The wiki lists San d'Oria fame level 1 for this quest.",
+      "zone": 232,
+      "spot": "nogelle",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Get 3 Lufet Salts",
+      "note": "West Ronfaure, G-11. River Crabs around the Knightwell drop them.",
+      "head": "Get three Lufet Salts from River Crabs",
+      "text": "Defeat River Crabs around the Knightwell until you hold three chunks of Lufet salt. The crabs are around level 5 to 6 and do not attack first. The drop is uncommon, and the salt can't be bought or sent. The next quest, Beans Ahoy!, asks for two more, so you may want five.",
+      "zone": 100,
+      "spot": "knightwell",
+      "done": [
+        {
+          "item": 1019
+        },
+        {
+          "event": "232:11"
+        }
+      ]
+    },
+    {
+      "title": "Trade Nogelle the salt",
+      "note": "Port San d'Oria, G-7. You receive 600 gil.",
+      "head": "Trade Nogelle three Lufet Salts",
+      "text": "Trade all three chunks of Lufet salt to Nogelle in one trade. This completes the quest and you receive 600 gil and the title Bean Cuisine Salter.",
+      "zone": 232,
+      "spot": "nogelle",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "232:11",
-      "head": "Go to Nogelle",
-      "text": "",
-      "zone": 232,
-      "spot": "nogelle"
+      ]
     }
   ]
 }

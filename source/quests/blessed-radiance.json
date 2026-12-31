@@ -2,9 +2,8 @@
   "name": "Blessed Radiance",
   "label": "Jeuno quest",
   "order": 13079,
-  "about": "Jeuno quest.",
+  "about": "Help your Adventuring Fellow find a way to save Palometa.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 82
@@ -19,15 +18,166 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Luto Mewrilah",
-      "note": "Luto Mewrilah, G-8.",
+      "title": "Talk to Luto Mewrilah",
+      "note": "Upper Jeuno, G-8. Cutscene.",
+      "done": [
+        {
+          "event": "244:10071"
+        }
+      ],
+      "head": "Talk to Luto Mewrilah",
+      "text": "Finish Blighted Gloom first. The wiki says your Adventuring Fellow needs a Familiarity level of 70. Talk to Luto Mewrilah for a cutscene.",
+      "zone": 244,
+      "spot": "luto-mewrilah"
+    },
+    {
+      "title": "Examine the Neptune's Spire door",
+      "note": "Lower Jeuno, J-7. Cutscene, the quest starts.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "245:10049"
+        }
+      ],
+      "head": "Examine the door in Neptune's Spire",
+      "text": "Inside Neptune's Spire, check the first door to your left. A cutscene plays and the quest is added to your log.",
+      "zone": 245,
+      "spot": "door-neptunes-spire-left"
+    },
+    {
+      "title": "Get a Pickaxe",
+      "note": "Auction House, or Numa in Port Bastok, E-7.",
+      "done": [
+        {
+          "item": 605
+        },
+        {
+          "key_item": 736
+        }
+      ],
+      "head": "Get a Pickaxe",
+      "text": "You need it for the Excavation Point in the Maze of Shakhrami. Buy one on the Auction House under Misc 1, or from Numa in Port Bastok (E-7) for 184 gil. Tools can break, so bring several."
+    },
+    {
+      "title": "Get a Sickle",
+      "note": "Auction House, or Upih Khachla in Windurst Waters, H-9.",
+      "done": [
+        {
+          "item": 1020
+        },
+        {
+          "key_item": 737
+        }
+      ],
+      "head": "Get a Sickle",
+      "text": "You need it for the Harvesting Point in Giddeus. Buy one on the Auction House under Misc 1, or from Upih Khachla in Windurst Waters North (H-9) for 276 gil. Tools can break, so bring several."
+    },
+    {
+      "title": "Get a Hatchet",
+      "note": "Auction House, or Ostalie in Southern San d'Oria, E-9.",
+      "done": [
+        {
+          "item": 1021
+        },
+        {
+          "key_item": 738
+        }
+      ],
+      "head": "Get a Hatchet",
+      "text": "You need it for the Logging Point in Jugner Forest. Buy one on the Auction House under Misc 1, or from Ostalie in Southern San d'Oria (E-9) for 460 gil. Tools can break, so bring several."
+    },
+    {
+      "title": "Excavate the Glimmering mica",
+      "note": "Maze of Shakhrami, Excavation Point. Key item: Glimmering mica.",
+      "done": [
+        {
+          "key_item": 736
+        }
+      ],
+      "head": "Excavate with your Fellow out",
+      "text": "Call your Adventuring Fellow, then trade a Pickaxe to an Excavation Point until you get the Glimmering mica. Your Fellow must be with you. Warping to town makes your Fellow leave, and the Signal Pearl then needs 6 hours before you can use it again (a Tactics Pearl is the other way). Survival Guides and mounts do not send your Fellow away.",
+      "zone": 198,
+      "spot": "excavation-point",
+      "any_order": true
+    },
+    {
+      "title": "Log the Lunascent log",
+      "note": "Jugner Forest, Logging Point. Key item: Lunascent log.",
+      "done": [
+        {
+          "key_item": 738
+        }
+      ],
+      "head": "Log with your Fellow out",
+      "text": "With your Adventuring Fellow out, trade a Hatchet to a Logging Point until you get the Lunascent log. If nothing comes of it, check that your Fellow is with you.",
+      "zone": 104,
+      "spot": "logging-point",
+      "any_order": true
+    },
+    {
+      "title": "Harvest the Mistroot",
+      "note": "Giddeus, Harvesting Point. Key item: Mistroot.",
+      "done": [
+        {
+          "key_item": 737
+        }
+      ],
+      "head": "Harvest with your Fellow out",
+      "text": "With your Adventuring Fellow out, trade a Sickle to a Harvesting Point until you get the Mistroot. If nothing comes of it, check that your Fellow is with you.",
+      "zone": 145,
+      "spot": "harvesting-point",
+      "any_order": true
+    },
+    {
+      "title": "Enter Beaucedine Glacier",
+      "note": "Beaucedine Glacier. Cutscene.",
+      "done": [
+        {
+          "event": "111:151"
+        }
+      ],
+      "head": "Enter Beaucedine Glacier",
+      "text": "Enter the zone with all three key items. A cutscene plays. If none plays, check that you have the Glimmering mica, Mistroot and Lunascent log.",
+      "zone": 111
+    },
+    {
+      "title": "Examine the Mirror Pond",
+      "note": "Beaucedine Glacier, J-7. Cutscene.",
+      "done": [
+        {
+          "event": "111:152"
+        }
+      ],
+      "head": "Examine the northern Mirror Pond",
+      "text": "Examine the northernmost Mirror Pond for a cutscene. It takes the three key items.",
+      "zone": 111,
+      "spot": "mirror-pond"
+    },
+    {
+      "title": "Examine the Neptune's Spire door again",
+      "note": "Lower Jeuno, J-7. Cutscene.",
+      "done": [
+        {
+          "event": "245:10050"
+        }
+      ],
+      "head": "Examine the door in Neptune's Spire",
+      "text": "Examine the same door, the first on the left, for a cutscene.",
+      "zone": 245,
+      "spot": "door-neptunes-spire-left"
+    },
+    {
+      "title": "Talk to Luto Mewrilah",
+      "note": "Upper Jeuno, G-8. Your Familiarity limit rises to 90.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Luto Mewrilah",
-      "text": "",
+      "head": "Talk to Luto Mewrilah",
+      "text": "Talk to Luto Mewrilah to finish the quest.",
       "zone": 244,
       "spot": "luto-mewrilah"
     }

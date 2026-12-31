@@ -2,35 +2,56 @@
   "name": "Sharpening the Sword",
   "label": "San d'Oria quest",
   "order": 10056,
-  "about": "San d'Oria quest.",
+  "about": "A San d'Orian boy needs help sharpening an old blade.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 80,
-    "bit": 90
-  },
-  "completed": {
-    "log": 144,
-    "bit": 90
-  },
-  "requires": [
-    "a-knights-test"
-  ],
+  "current": {"log": 80, "bit": 90},
+  "completed": {"log": 144, "bit": 90},
+  "requires": ["a-knights-test"],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Ailbeche",
-      "note": "Ailbeche, J-9.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "231:44",
-      "head": "Go to Ailbeche",
-      "text": "",
-      "zone": 231,
-      "spot": "ailbeche"
-    }
+    {"title": "Return the fishing rod to Ailbeche",
+     "note": "Northern San d'Oria, J-9.",
+     "done": [],
+     "zone": 231,
+     "spot": "ailbeche",
+     "head": "Trade the Willow Fishing Rod to Ailbeche",
+     "text": "First finish the quests A Knight's Test and Father and Son. Then trade the Willow Fishing Rod, the reward of Father and Son, back to Ailbeche. Do this before you can start the quest."},
+    {"title": "Talk to Ailbeche",
+     "note": "Ailbeche, J-9. The quest starts.",
+     "done": [{"active": true}],
+     "cutscene": "231:45",
+     "zone": 231,
+     "spot": "ailbeche",
+     "head": "Talk to Ailbeche",
+     "text": "Your main job must be Paladin, level 40 or higher. Ailbeche asks you for an Ordelle whetstone. Accept to start the quest."},
+    {"title": "Talk to Sobane",
+     "note": "Southern San d'Oria, D-6.",
+     "done": [{"event": "230:52"}, {"key_item": 233}],
+     "zone": 230,
+     "spot": "sobane",
+     "head": "Talk to Sobane",
+     "text": "Talk to Sobane about the whetstone. If you get a cutscene the first time, talk to Sobane once more."},
+    {"title": "Defeat Polevik",
+     "note": "Ordelle's Caves, H-10 on map 2. Examine the Stalagmite.",
+     "done": [{"key_item": 233}],
+     "zone": 193,
+     "spot": "stalagmite",
+     "head": "Examine the Stalagmite and defeat Polevik",
+     "text": "Enter from La Theine Plateau at F-7, which puts you on map 2. Take the first left, use exit B at I-6 to map 1, then exit D at H-9 back to map 2. The Stalagmite is in a round room with a hole, so don't fall down it. Examining it calls Polevik, a level 45 Earth Elemental that detects magic and casts Stoneskin at once."},
+    {"title": "Examine the Stalagmite again",
+     "note": "You get the Ordelle whetstone.",
+     "done": [{"key_item": 233}],
+     "zone": 193,
+     "spot": "stalagmite",
+     "head": "Examine the Stalagmite again",
+     "text": "After Polevik is defeated, examine the Stalagmite again to get the Ordelle whetstone, a key item. If Polevik appears again, defeat it and examine the Stalagmite once more."},
+    {"title": "Return to Ailbeche",
+     "note": "Ailbeche, J-9. You get the Honor Sword.",
+     "done": [{"completed": true}],
+     "cutscene": "231:44",
+     "zone": 231,
+     "spot": "ailbeche",
+     "head": "Return to Ailbeche",
+     "text": "Talk to Ailbeche with the Ordelle whetstone to finish. You receive the Honor Sword, so keep a free inventory slot."}
   ]
 }

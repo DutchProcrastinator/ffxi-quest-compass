@@ -2,9 +2,8 @@
   "name": "Borghertz's Loyal Hands",
   "label": "Jeuno quest",
   "order": 13051,
-  "about": "Jeuno quest.",
+  "about": "Help Guslam with a pair of gauntlets made by a legendary craftsman.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 55
@@ -17,17 +16,135 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Guslam",
+      "title": "Talk to Guslam",
+      "note": "Guslam, H-8. The quest starts.",
+      "head": "Talk to Guslam",
+      "text": "Be on Samurai, level 50 or higher, and have started Yomi Okuri first. If you have another Borghertz's Hands quest active, finish that one first. Guslam is in the Durable Shields shop.",
+      "zone": 244,
+      "spot": "guslam",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Get a coffer key",
+      "note": "Kuftal Tunnel. A Kuftal Coffer Key, or Thief's Tools.",
+      "head": "Get a Kuftal Coffer Key",
+      "text": "Monsters in Kuftal Tunnel, about level 60 to 68, can drop the key. It can't be sent or sold to you. With Thief as your main job you can pick the lock with Thief's Tools instead, sold on the Auction House and by some shops.",
+      "zone": 174,
+      "done": [
+        {
+          "item": 1051
+        },
+        {
+          "item": 1022
+        },
+        {
+          "key_item": 210
+        }
+      ]
+    },
+    {
+      "title": "Open a Treasure Coffer",
+      "note": "Kuftal Tunnel. You get the Old gauntlets.",
+      "head": "Open a Treasure Coffer",
+      "text": "Trade the key or tools to a Treasure Coffer. Map 1: H-6 or H-7. Map 2: D-9, F-6, G-9, H-9, I-4, J-7, J-8 or K-11. You don't have to be on Samurai for this.",
+      "zone": 174,
+      "done": [
+        {
+          "key_item": 210
+        }
+      ]
+    },
+    {
+      "title": "Bring the gauntlets to Guslam",
       "note": "Guslam, H-8.",
+      "head": "Show Guslam the gauntlets",
+      "text": "Talk to Guslam. Guslam can't repair the gauntlets. If this is your first Borghertz's Hands quest, you have two more people to see next.",
+      "zone": 244,
+      "spot": "guslam",
+      "done": [
+        {
+          "event": "244:26"
+        }
+      ]
+    },
+    {
+      "title": "Talk to Deadly Minnow",
+      "note": "Deadly Minnow, H-9. First Hands quest only.",
+      "head": "Talk to Deadly Minnow",
+      "text": "Deadly Minnow is inside the Durable Shields shop. Only your first Borghertz's Hands quest needs this.",
+      "zone": 244,
+      "spot": "deadly-minnow",
+      "done": [
+        {
+          "event": "244:24"
+        }
+      ]
+    },
+    {
+      "title": "Talk to Yin Pocanakhu",
+      "note": "Yin Pocanakhu, J-8. It costs 1,000 gil.",
+      "head": "Pay Yin Pocanakhu",
+      "text": "Bring 1,000 gil. Talk to Yin Pocanakhu in the Tenshodo area and pay. Only your first Borghertz's Hands quest needs this.",
+      "zone": 245,
+      "spot": "yin-pocanakhu",
+      "done": [
+        {
+          "event": "245:220"
+        }
+      ]
+    },
+    {
+      "title": "Examine the ???",
+      "note": "Port Jeuno, H-8. A cutscene.",
+      "head": "Examine the ???",
+      "text": "The ??? is at the crates near the Auction House and the duty-free shop. Borghertz asks you for Shadow flames.",
+      "zone": 246,
+      "spot": "qm-borghertz",
+      "done": [
+        {
+          "event": "246:20"
+        }
+      ]
+    },
+    {
+      "title": "Defeat Dark Spark",
+      "note": "Castle Zvahl Baileys, F-8.",
+      "head": "Defeat Dark Spark",
+      "text": "Examine one of the torches to make Dark Spark appear. It is a level 55 bomb with about 8,500 HP. It attacks on sight and on magic, casts Bio III, Drain and Aspir, and can use Self-Destruct.",
+      "zone": 161,
+      "spot": "torch-2",
+      "done": []
+    },
+    {
+      "title": "Take the Shadow flames",
+      "note": "Castle Zvahl Baileys, F-8. You get the Shadow flames.",
+      "head": "Examine a torch again",
+      "text": "After Dark Spark is defeated, examine one of the torches to get the Shadow flames.",
+      "zone": 161,
+      "spot": "torch-2",
+      "done": [
+        {
+          "key_item": 211
+        }
+      ]
+    },
+    {
+      "title": "Return to the ???",
+      "note": "Port Jeuno, H-8. You get Myochin Kote.",
+      "head": "Examine the ??? again",
+      "text": "Keep a free inventory slot for the Myochin Kote. The quest ends after the cutscene. More Samurai armor is in coffers in Quicksand Caves and the Temple of Uggalepih; open those on Samurai.",
+      "zone": 246,
+      "spot": "qm-borghertz",
+      "cutscene": "246:48",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Guslam",
-      "text": "",
-      "zone": 244,
-      "spot": "guslam"
+      ]
     }
   ]
 }

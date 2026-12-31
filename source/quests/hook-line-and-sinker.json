@@ -2,9 +2,8 @@
   "name": "Hook, Line, and Sinker",
   "label": "Jeuno quest",
   "order": 13063,
-  "about": "Jeuno quest.",
+  "about": "An angler in Lower Jeuno wants a lost fishing rod back.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 71
@@ -17,18 +16,47 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Omer",
-      "note": "Omer, G-9.",
+      "title": "Talk to Omer",
+      "note": "Omer, G-9. Starts the quest.",
+      "head": "Talk to Omer",
+      "text": "First finish Promathia 3-2, A Vessel Without a Captain. Talk to Omer to start the quest. The game can freeze in this cutscene at 60 FPS: set 30 FPS first, in Windower with //config FrameRateDivisor 2.",
+      "zone": 245,
+      "spot": "omer",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "245:10040"
+    },
+    {
+      "title": "Fish up a Kraken for the rod",
+      "note": "Qufim Island. Kill Krakens until one drops the Egret Fishing Rod.",
+      "head": "Get the Egret Fishing Rod",
+      "text": "Fish on Qufim Island until you hook a Kraken, and kill it. No fishing skill is needed to pull one up. The fished Krakens are level 39-40 and the rod is a rare drop, so you may need several. Only the fished ones drop it, not the Krakens that roam the island.",
+      "zone": 126,
+      "done": [
+        {
+          "item": 1726
+        },
+        {
+          "event": "245:10042"
+        }
+      ]
+    },
+    {
+      "title": "Trade the rod to Omer",
+      "note": "Omer, G-9. You get 3,000 gil.",
+      "head": "Trade the rod to Omer",
+      "text": "Trade the Egret Fishing Rod to Omer. You get 3,000 gil and the title Rod Retriever.",
+      "zone": 245,
+      "spot": "omer",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "245:10042",
-      "head": "Go to Omer",
-      "text": "",
-      "zone": 245,
-      "spot": "omer"
+      "cutscene": "245:10042"
     }
   ]
 }

@@ -2,9 +2,8 @@
   "name": "To Catch a Falling Star",
   "label": "Windurst quest",
   "order": 12052,
-  "about": "Windurst quest.",
+  "about": "A man in Port Windurst wants a souvenir to take home.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 53
@@ -17,17 +16,77 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Sigismund",
-      "note": "Sigismund, E-7.",
+      "title": "Talk to Sigismund",
+      "note": "Sigismund, Port Windurst, E-7. Starts the quest.",
+      "head": "Talk to Sigismund",
+      "text": "Sigismund stands on top of the Orastery. Talk to them to get the quest. They want a Starfall Tear.",
+      "zone": 240,
+      "spot": "sigismund",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "240:196"
+        }
+      ]
+    },
+    {
+      "title": "Talk to Tohopka",
+      "note": "Tohopka, Port Windurst, E-7. How to collect a tear.",
+      "head": "Talk to Tohopka",
+      "text": "Tohopka stands right next to Sigismund. They tell you how to collect a Starfall Tear. You will need Pugil Scales for it.",
+      "zone": 240,
+      "spot": "tohopka",
+      "done": [
+        {
+          "event": "240:198"
+        }
+      ]
+    },
+    {
+      "title": "Get Pugil Scales",
+      "note": "Auction House, or Pugils in East Sarutabaruta.",
+      "head": "Get a handful of Pugil Scales",
+      "text": "Buy them on the Auction House under Bonecraft. Or defeat Pug Pugils in East Sarutabaruta, level 5 to 8, until one drops the scales. They are aggressive. You can also buy a Starfall Tear on the Auction House and skip the tree.",
+      "zone": 116,
+      "done": [
+        {
+          "item": 868
+        },
+        {
+          "item": 546
+        }
+      ]
+    },
+    {
+      "title": "Get the Starfall Tear",
+      "note": "Twinkle Tree, West Sarutabaruta, I-6. Trade the Pugil Scales at night.",
+      "head": "Trade the Pugil Scales to the Twinkle Tree",
+      "text": "Trade the scales between 0:00 and 3:00 game time, with a free inventory slot. The tree is at the top of Starfall Hillock and has a blue glow at night. At other times it says there is nothing out of the ordinary. The tree gives only one tear; you can also buy one on the Auction House under Others.",
+      "zone": 115,
+      "spot": "twinkle-tree",
+      "done": [
+        {
+          "item": 546
+        },
+        {
+          "event": "240:199"
+        }
+      ]
+    },
+    {
+      "title": "Give the tear to Sigismund",
+      "note": "Sigismund, Port Windurst, E-7. You get a Fish Scale Shield.",
+      "head": "Trade the Starfall Tear to Sigismund",
+      "text": "Trade only the Starfall Tear to Sigismund, on top of the Orastery. You need a free inventory slot for the Fish Scale Shield.",
+      "zone": 240,
+      "spot": "sigismund",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Sigismund",
-      "text": "",
-      "zone": 240,
-      "spot": "sigismund"
+      ]
     }
   ]
 }

@@ -2,9 +2,8 @@
   "name": "A Crisis in the Making",
   "label": "Windurst quest",
   "order": 12002,
-  "about": "Windurst quest.",
+  "about": "Help a Windurst cook fix a mistake.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 2
@@ -17,17 +16,45 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Ranpi-Monpi",
-      "note": "Ranpi-Monpi, D-9.",
+      "title": "Talk to Ranpi-Monpi",
+      "note": "Windurst Waters North, D-9. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 238,
+      "spot": "ranpi-monpi",
+      "cutscene": "238:258",
+      "head": "Talk to Ranpi-Monpi",
+      "text": "You need Windurst fame level 2. Talk to Ranpi-Monpi at the Culinarians' Guild and accept the quest. It can't be started while The Dawn of Delectability is active. If you refused or have just finished this quest, change zones before you ask again."
+    },
+    {
+      "title": "Get the Off offering",
+      "note": "Altar of Offerings in Giddeus, G-6. Key item Off offering.",
+      "done": [
+        {
+          "key_item": 39
+        }
+      ],
+      "zone": 145,
+      "spot": "altar-of-offerings",
+      "cutscene": "145:53",
+      "head": "Examine the Altar of Offerings",
+      "text": "Enter the caves at F-8 or I-8 and go to the lower level. The altar is in a storage room at G-6. Examine it to get the key item Off offering. A Map of Giddeus helps you find the way in the caves."
+    },
+    {
+      "title": "Return to Ranpi-Monpi",
+      "note": "Windurst Waters North, D-9. 400 gil.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Ranpi-Monpi",
-      "text": "",
       "zone": 238,
-      "spot": "ranpi-monpi"
+      "spot": "ranpi-monpi",
+      "head": "Bring the offering to Ranpi-Monpi",
+      "text": "Talk to Ranpi-Monpi with the Off offering to finish the quest. You get 400 gil. The quest can be repeated."
     }
   ]
 }

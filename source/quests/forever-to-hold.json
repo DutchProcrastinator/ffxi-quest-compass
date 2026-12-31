@@ -2,9 +2,8 @@
   "name": "Forever to Hold",
   "label": "Bastok quest",
   "order": 11017,
-  "about": "Bastok quest.",
+  "about": "Qiji wants to give his wife a present.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 88,
     "bit": 17
@@ -14,21 +13,69 @@
     "bit": 17
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 12497,
+      "name": "Brass Hairpin",
+      "until": 2
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Qiji",
-      "note": "Qiji, I-7.",
+      "title": "Talk to Qiji",
+      "note": "Port Bastok, I-7.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "236:123",
+      "zone": 236,
+      "spot": "qiji",
+      "head": "Talk to Qiji",
+      "text": "You need Bastok fame level 2 to start this quest. Talk to Qiji in Port Bastok. He asks you to get a Brass Hairpin for his wife, Romilda."
+    },
+    {
+      "title": "Have a Brass Hairpin",
+      "note": "Auction House, or craft with Goldsmithing.",
+      "done": [
+        {
+          "item": 12497
+        },
+        {
+          "event": "236:125"
+        }
+      ],
+      "head": "Get a Brass Hairpin",
+      "text": "You need one Brass Hairpin in your main inventory. You can buy one from the Auction House, or craft it with Goldsmithing level 17 using a Wind Crystal and a Brass Ingot."
+    },
+    {
+      "title": "Trade the hairpin to Romilda",
+      "note": "Port Bastok, I-7, next to Qiji.",
+      "done": [
+        {
+          "event": "236:125"
+        }
+      ],
+      "zone": 236,
+      "spot": "romilda",
+      "head": "Trade the Brass Hairpin to Romilda",
+      "text": "Romilda stands right next to Qiji. Trade the Brass Hairpin to her, not to Qiji."
+    },
+    {
+      "title": "Return to Qiji",
+      "note": "Port Bastok, I-7. Reward: 300 gil.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "236:126",
-      "head": "Go to Qiji",
-      "text": "",
       "zone": 236,
-      "spot": "qiji"
+      "spot": "qiji",
+      "head": "Talk to Qiji to finish",
+      "text": "Talk to Qiji again to finish the quest. You receive 300 gil and the title Qiji's Friend."
     }
   ]
 }

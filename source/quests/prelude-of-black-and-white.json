@@ -2,9 +2,8 @@
   "name": "Prelude of Black and White",
   "label": "San d'Oria quest",
   "order": 10054,
-  "about": "San d'Oria quest.",
+  "about": "Help a white mage earn a blessed item for the fight against the undead.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 88
@@ -16,20 +15,77 @@
   "requires": [
     "messenger-from-beyond"
   ],
+  "bring": [
+    {
+      "item": 1097,
+      "name": "Yagudo Holy Water",
+      "until": 3
+    },
+    {
+      "item": 12995,
+      "name": "Moccasins",
+      "until": 3
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Pieuje",
-      "note": "Pieuje, H-9.",
+      "title": "Examine the Prince Regent's door",
+      "note": "Chateau d'Oraguille, H-8. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "233:551"
+        }
+      ],
+      "head": "Examine Door:Prince Regent's Rm",
+      "text": "You need Messenger from Beyond done, and White Mage as your main job at level 50 or higher. As a Bastok player, you also need Bastok Mission 2-3 or later to get into Chateau d'Oraguille. Examine the door to start the quest.",
+      "zone": 233,
+      "spot": "prince-regent-door"
+    },
+    {
+      "title": "Get Yagudo Holy Water",
+      "note": "Castle Oztroja or Castle Zvahl Keep. Drops from Yagudo Abbots.",
+      "done": [
+        {
+          "item": 1097
+        },
+        {
+          "event": "231:691"
+        }
+      ],
+      "head": "Get a Yagudo Holy Water",
+      "text": "Defeat Yagudo Abbots until one drops it. In Castle Oztroja (level 55-59), the brass door at G-8 of map 3 hides them. Map 3's secret door at I-10 has the lever combination behind it. In Castle Zvahl Keep (level 50-52) there are fewer of them, at G-9 and G-10 on map 2. The item is Rare and Exclusive, so you cannot buy it.",
+      "zone": 151
+    },
+    {
+      "title": "Get Moccasins",
+      "note": "Auction House, monster drop or Leathercraft.",
+      "done": [
+        {
+          "item": 12995
+        },
+        {
+          "event": "231:691"
+        }
+      ],
+      "head": "Get a pair of Moccasins",
+      "text": "Buy them on the Auction House. Without it, get them as a monster drop or make them with Leathercraft (level 59, Clothcraft 8)."
+    },
+    {
+      "title": "Trade the items to Narcheral",
+      "note": "Northern San d'Oria, M-6. You get the Healer's Duckbills.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Pieuje",
-      "text": "",
-      "zone": 233,
-      "spot": "pieuje"
+      "head": "Trade both items to Narcheral",
+      "text": "Trade the Yagudo Holy Water and the Moccasins to Narcheral together, with nothing else. You receive the Healer's Duckbills, so keep a free inventory slot.",
+      "zone": 231,
+      "spot": "narcheral"
     }
   ]
 }

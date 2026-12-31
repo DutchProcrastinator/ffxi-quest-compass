@@ -2,9 +2,8 @@
   "name": "The Curse Collector",
   "label": "Bastok quest",
   "order": 11034,
-  "about": "Bastok quest.",
+  "about": "Collect two curses from the magical statues in Beadeaux for Zon-Fobun.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 88,
     "bit": 34
@@ -17,18 +16,53 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Zon-Fobun",
-      "note": "Zon-Fobun, G-5.",
+      "title": "Talk to Zon-Fobun",
+      "note": "Bastok Markets, G-5. You receive the Cursepaper.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 139
+        }
+      ],
+      "cutscene": "235:251",
+      "zone": 235,
+      "spot": "zon-fobun",
+      "head": "Talk to Zon-Fobun",
+      "text": "You need Bastok fame level 4 to start this quest. Talk to Zon-Fobun to begin and receive the Cursepaper, a key item."
+    },
+    {
+      "title": "Get cursed by The Afflictor",
+      "note": "Beadeaux, G-8 (lower map). Walk near it to get cursed.",
+      "done": [],
+      "zone": 147,
+      "spot": "the-afflictor",
+      "head": "Walk near The Afflictor in Beadeaux",
+      "text": "Visit The Afflictor before The Mute, because The Afflictor will not curse you if you are already silenced. From the entrance, go straight to the wall at F-7, turn north to F-6, then east to H-6 and south into a cave leading down to H-7 on the lower map. Go west, south, and west again to approach the glowing red Afflictor at G-8, which curses you and lowers your maximum HP and MP."
+    },
+    {
+      "title": "Touch The Mute",
+      "note": "Beadeaux, G-7 (lower map). Touch it while cursed to get silenced.",
+      "done": [],
+      "zone": 147,
+      "spot": "the-mute",
+      "head": "Touch The Mute in Beadeaux",
+      "text": "From The Afflictor, head back east and take the first turn north to G-7. Examine The Mute to become silenced and capture the second curse on the Cursepaper."
+    },
+    {
+      "title": "Return to Zon-Fobun",
+      "note": "Bastok Markets, G-5. You receive the Poison Cesti.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "235:252",
-      "head": "Go to Zon-Fobun",
-      "text": "",
       "zone": 235,
-      "spot": "zon-fobun"
+      "spot": "zon-fobun",
+      "head": "Return to Zon-Fobun",
+      "text": "Keep a free inventory slot for the reward. Talk to Zon-Fobun to turn in the Cursepaper and receive the Poison Cesti."
     }
   ]
 }

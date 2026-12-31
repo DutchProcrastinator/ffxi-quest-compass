@@ -2,9 +2,8 @@
   "name": "A Minstrel in Despair",
   "label": "Jeuno quest",
   "order": 13015,
-  "about": "Jeuno quest.",
+  "about": "Help a troubled bard in Lower Jeuno.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 12
@@ -19,18 +18,35 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Mertaire",
-      "note": "Mertaire, I-8.",
+      "title": "Have the Poetic Parchment",
+      "note": "You got it from The Old Monument. Lost it? Song Runes, G-9.",
+      "head": "Have the Poetic Parchment",
+      "text": "You need the Poetic Parchment, the reward of The Old Monument, which must be completed first. If you lost it, trade one Sheet of Parchment to the Song Runes with a free inventory slot. Parchment is sold on the Auction House (Leathercraft) and by Pikini-Mikini in Mhaura, or can be crafted. The Song Runes are on the next beach over from the one west of Mhaura, through a tunnel in the water at its southwest corner.",
+      "zone": 118,
+      "spot": "song-runes",
+      "cutscene": "118:2",
+      "done": [
+        {
+          "item": 634
+        },
+        {
+          "event": "245:101"
+        }
+      ]
+    },
+    {
+      "title": "Trade the parchment to Mertaire",
+      "note": "Mertaire, I-8. A cutscene, then 2,100 gil.",
+      "head": "Trade the Poetic Parchment to Mertaire",
+      "text": "Trade the Poetic Parchment to Mertaire. A cutscene plays, the quest is complete and you get 2,100 gil. The quest does not show in your quest list before that.",
+      "zone": 245,
+      "spot": "mertaire",
+      "cutscene": "245:101",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "245:101",
-      "head": "Go to Mertaire",
-      "text": "",
-      "zone": 245,
-      "spot": "mertaire"
+      ]
     }
   ]
 }

@@ -2,35 +2,19 @@
   "name": "Let Sleeping Dogs Lie",
   "label": "Windurst quest",
   "order": 12046,
-  "about": "Windurst quest.",
+  "about": "Find out why a student keeps falling asleep in class.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 96,
-    "bit": 46
-  },
-  "completed": {
-    "log": 160,
-    "bit": 46
-  },
-  "requires": [
-    "reap-what-you-sow"
-  ],
+  "current": {"log": 96, "bit": 46},
+  "completed": {"log": 160, "bit": 46},
+  "requires": ["reap-what-you-sow"],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Paku-Nakku",
-      "note": "Paku-Nakku, K-6.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "238:497",
-      "head": "Go to Paku-Nakku",
-      "text": "",
-      "zone": 238,
-      "spot": "paku-nakku"
-    }
+    {"title": "Talk to Paku-Nakku", "note": "Windurst Waters, K-6. Starts the quest.", "done": [{"active": true}, {"event": "238:481"}], "cutscene": "238:481", "zone": 238, "spot": "paku-nakku", "head": "Talk to Paku-Nakku", "text": "You need Windurst fame 4. BG Wiki says the quest can't be started while Making the Grade is active, and has you talk to Mashuu-Ajuu, next to Paku-Nakku, first."},
+    {"title": "Talk to Maabu-Sonbu", "note": "Port Windurst, E-7. You hear about Blazing Peppers.", "done": [{"event": "240:319"}], "cutscene": "240:319", "zone": 240, "spot": "maabu-sonbu", "head": "Talk to Maabu-Sonbu", "text": "Do this before you trade anything to Paku-Nakku: the trade only works after this talk."},
+    {"title": "Have Blazing Peppers", "note": "Auction House, or harvest at the ???: Pashhow Marshlands, E-5", "done": [{"item": 1102}, {"event": "238:494"}], "zone": 109, "spot": "pepper-point", "head": "Get Blazing Peppers", "text": "You can buy them on the Auction House, under Ingredients. Without it: trade a Sickle to the ??? in Pashhow Marshlands. Bring several Sickles and have a free inventory slot. About 3 tries in 10 give peppers, and about 1 in 4 breaks the Sickle. A Remedy also works instead of the peppers; then skip this step."},
+    {"title": "Trade the peppers to Paku-Nakku", "note": "Windurst Waters, K-6", "done": [{"event": "238:494"}], "cutscene": "238:494", "zone": 238, "spot": "paku-nakku", "head": "Trade the Blazing Peppers to Paku-Nakku", "text": "You can trade a Remedy instead. After a Remedy you can no longer trade the peppers."},
+    {"title": "Talk to Pechiru-Mashiru", "note": "Windurst Waters, L-6", "done": [{"event": "238:495"}], "cutscene": "238:495", "zone": 238, "spot": "pechiru-mashiru", "head": "Talk to Pechiru-Mashiru", "text": "Pechiru-Mashiru gives you advice about Paku-Nakku."},
+    {"title": "Talk to Paku-Nakku again", "note": "Windurst Waters, K-6. Choose the automaton butler answer.", "done": [{"event": "238:499"}], "cutscene": "238:499", "zone": 238, "spot": "paku-nakku", "head": "Talk to Paku-Nakku again", "text": "When you are asked, choose \"The automaton butler did it!\". You get the title Spoilsport."},
+    {"title": "Return to Pechiru-Mashiru", "note": "Windurst Waters, L-6. You get the Hypno Staff.", "done": [{"completed": true}], "cutscene": "238:497", "zone": 238, "spot": "pechiru-mashiru", "head": "Talk to Pechiru-Mashiru to finish", "text": "Have a free inventory slot for the Hypno Staff. If you get no reward, talk to Paku-Nakku again and choose the automaton butler answer."}
   ]
 }

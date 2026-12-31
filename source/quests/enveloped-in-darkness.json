@@ -2,34 +2,22 @@
   "name": "Enveloped in Darkness",
   "label": "San d'Oria quest",
   "order": 10051,
-  "about": "San d'Oria quest.",
+  "about": "Red Mage artifact quest that starts with Curilla.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 80,
-    "bit": 85
-  },
-  "completed": {
-    "log": 144,
-    "bit": 85
-  },
-  "requires": [
-    "the-crimson-trial"
-  ],
+  "current": {"log": 80, "bit": 85},
+  "completed": {"log": 144, "bit": 85},
+  "requires": ["the-crimson-trial"],
+  "bring": [{"item": 828, "name": "Velvet Cloth", "until": 3}],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Curilla",
-      "note": "Curilla, I-9.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Curilla",
-      "text": "",
-      "zone": 233,
-      "spot": "curilla"
-    }
+    {"title": "Talk to Curilla", "note": "Curilla, Chateau d'Oraguille, I-9. You get the Old pocket watch.", "done": [{"active": true}, {"key_item": 197}], "zone": 233, "spot": "curilla", "head": "Talk to Curilla", "text": "You need The Crimson Trial done and Red Mage as your main job at level 50 or higher. As a Bastok citizen you also need to be on at least Bastok Mission 2-3 and be able to enter Chateau d'Oraguille. Talk to Curilla and accept to get the Old pocket watch. Depending on your progress, you may get the Savage Blade and The General's Secret quests first."},
+    {"title": "Talk to Pagisalis", "note": "Cathedral basement in Northern San d'Oria, M-6. Pagisalis asks for Velvet Cloth.", "done": [{"event": "231:48"}, {"event": "231:37"}, {"key_item": 198}], "zone": 231, "spot": "pagisalis", "head": "Talk to Pagisalis", "text": "Pagisalis is in the basement of the Cathedral. The stairs down are to the left after you enter. He asks for a Velvet Cloth."},
+    {"title": "Have a Velvet Cloth", "note": "Auction House, or Clothcraft.", "done": [{"item": 828}, {"event": "231:37"}, {"key_item": 198}], "head": "Get a Velvet Cloth", "text": "You need one Velvet Cloth. It is sold on the Auction House under Clothcraft. Without that, it is made with Clothcraft 45: one Silk Thread and two Wool Thread with an Earth Crystal."},
+    {"title": "Trade the cloth to Pagisalis", "note": "Cathedral basement, M-6. You get the Old boots.", "done": [{"event": "231:37"}, {"key_item": 198}], "zone": 231, "spot": "pagisalis", "head": "Trade the cloth to Pagisalis", "text": "Trade one Velvet Cloth to Pagisalis. You get the Old boots, and the Old pocket watch is taken from you."},
+    {"title": "Talk to Curilla again", "note": "Curilla, Chateau d'Oraguille, I-9.", "done": [{"event": "233:101"}], "zone": 233, "spot": "curilla", "head": "Talk to Curilla again", "text": "Talk to Curilla about what you saw. Do this before you go to Crawlers' Nest: the wiki says the ??? there answers \"Someone has been digging here\" if you skip it."},
+    {"title": "Have a Nest Chest Key", "note": "From monsters in Crawlers' Nest, or a Curio Vendor Moogle.", "done": [{"key_item": 201}, {"event": "197:4"}], "head": "Get a Nest Chest Key", "text": "Monsters in Crawlers' Nest drop it, not often; they are around level 48 to 58. If you finished Rhapsodies of Vana'diel Mission 1-6, a Curio Vendor Moogle sells it for 2,500 gil, in Port Bastok at K-13. You can't get it from the Auction House."},
+    {"title": "Open a Treasure Chest", "note": "Crawlers' Nest. You get the Crawler blood.", "done": [{"key_item": 201}, {"event": "197:4"}], "zone": 197, "head": "Open a Treasure Chest", "text": "Trade the Nest Chest Key to a Treasure Chest to get the Crawler blood, a key item. A chest comes back 3 minutes after it was opened."},
+    {"title": "Bury the boots and blood", "note": "??? in Crawlers' Nest, Map 2, I-10.", "done": [{"event": "197:4", "not_key_item": 201}], "zone": 197, "spot": "qm8", "head": "Examine the ??? and bury them", "text": "Examine the ??? on Map 2 and choose to bury the Old boots and the Crawler blood. If it says \"Someone has been digging here\", check that you have both key items and have talked to Curilla after the trade."},
+    {"title": "Check the ??? again", "note": "Crawlers' Nest, I-10. You get Warlock's Boots.", "done": [{"completed": true}], "cutscene": "197:5", "zone": 197, "spot": "qm8", "head": "Examine the ??? again", "text": "Wait about a minute, then examine the same ??? again. You don't need to change zones. Keep one inventory slot free for the Warlock's Boots."}
   ]
 }

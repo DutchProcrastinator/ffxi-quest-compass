@@ -2,9 +2,8 @@
   "name": "Hyper Active",
   "label": "Bastok quest",
   "order": 11080,
-  "about": "Bastok quest.",
+  "about": "Help Raibaht track down a hyper altimeter for Cid.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 88,
     "bit": 80
@@ -19,15 +18,61 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Raibaht",
-      "note": "Raibaht, G-8.",
+      "title": "Talk to Raibaht",
+      "note": "Raibaht, G-8. Molybdenum box.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 608
+        }
+      ],
+      "head": "Talk to Raibaht in Metalworks",
+      "text": "Needs Bastok fame 4 and Teak Me to the Stars completed. If you just finished Teak Me to the Stars, zone first. Talk to Raibaht to start the quest and receive the Molybdenum box. You will need a Delkfutt Key (item or key item) to reach the basement of Lower Delkfutt's Tower.",
+      "zone": 237,
+      "spot": "raibaht"
+    },
+    {
+      "title": "Defeat Orna",
+      "note": "Cermet Door, I-6 (basement). Orna (lv 40) and two Fomorian Spears.",
+      "done": [],
+      "head": "Spawn and defeat Orna in Lower Delkfutt's Tower",
+      "text": "Go down to the basement of Lower Delkfutt's Tower using a Delkfutt Key. Check the Cermet Door at I-6 to spawn Orna, a level 40 Evil Weapon, and two Fomorian Spears. Defeat Orna and the two spears will despawn.",
+      "zone": 184,
+      "spot": "cermet-door-b1"
+    },
+    {
+      "title": "Check the Cermet Door",
+      "note": "Cermet Door, I-6 (basement).",
+      "done": [],
+      "head": "Check the Cermet Door again",
+      "text": "After defeating Orna, check the Cermet Door at I-6 again.",
+      "zone": 184,
+      "spot": "cermet-door-b1"
+    },
+    {
+      "title": "Find the Hyper altimeter",
+      "note": "Lower Jeuno, Streetlamps. Hyper altimeter.",
+      "done": [
+        {
+          "key_item": 607
+        }
+      ],
+      "head": "Inspect the Streetlamps in Lower Jeuno",
+      "text": "Check the Streetlamp targets along the street in Lower Jeuno until you find the Hyper altimeter.",
+      "zone": 245
+    },
+    {
+      "title": "Return to Raibaht",
+      "note": "Raibaht, G-8. 3,000 gil.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Raibaht",
-      "text": "",
+      "head": "Return to Raibaht in Metalworks",
+      "text": "Talk to Raibaht to finish the quest and receive 3,000 gil.",
       "zone": 237,
       "spot": "raibaht"
     }

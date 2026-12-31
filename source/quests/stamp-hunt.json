@@ -2,33 +2,57 @@
   "name": "Stamp Hunt",
   "label": "Bastok quest",
   "order": 11016,
-  "about": "Bastok quest.",
+  "about": "Collect stamps from seven guards across Bastok for Arawn.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 88,
-    "bit": 16
-  },
-  "completed": {
-    "log": 152,
-    "bit": 16
-  },
+  "current": {"log": 88, "bit": 16},
+  "completed": {"log": 152, "bit": 16},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Arawn",
-      "note": "Arawn, J-10.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "235:226",
-      "head": "Go to Arawn",
-      "text": "",
-      "zone": 235,
-      "spot": "arawn"
-    }
+    {"title": "Talk to Arawn", "note": "Bastok Markets, J-10. You get the Stamp sheet.",
+     "done": [{"active": true}, {"key_item": 102}],
+     "cutscene": "235:225",
+     "zone": 235, "spot": "arawn",
+     "head": "Talk to Arawn", "text": "Talk to Arawn in Bastok Markets to start the quest. He gives you the Stamp sheet, a key item, and asks you to collect stamps from seven guards around Bastok."},
+    {"title": "Get Pavel's stamp", "note": "Bastok Markets, D-11, at the gate to South Gustaberg",
+     "done": [{"event": "235:227"}],
+     "any_order": true,
+     "zone": 235, "spot": "pavel",
+     "head": "Talk to Pavel", "text": "Talk to Pavel near the gate to South Gustaberg to get his stamp on your Stamp sheet. You can visit the seven guards in any order."},
+    {"title": "Get Deadly Spider's stamp", "note": "Bastok Mines, G-8, 2nd floor of the Depot",
+     "done": [{"event": "234:86"}],
+     "any_order": true,
+     "zone": 234, "spot": "deadly-spider",
+     "head": "Talk to Deadly Spider", "text": "Talk to Deadly Spider on the second floor of the Depot to get his stamp. You can visit the seven guards in any order."},
+    {"title": "Get Tall Mountain's stamp", "note": "Bastok Mines, J-7, near the Alchemists' Guild",
+     "done": [{"event": "234:85"}],
+     "any_order": true,
+     "zone": 234, "spot": "tall-mountain",
+     "head": "Talk to Tall Mountain", "text": "Go down the ramp toward the Alchemists' Guild and turn right at the restricted area to find Tall Mountain. Talk to him to get his stamp. You can visit the seven guards in any order."},
+    {"title": "Get Romualdo's stamp", "note": "Metalworks, K-9, southeastern Cannonry",
+     "done": [{"event": "237:726"}],
+     "any_order": true,
+     "zone": 237, "spot": "romualdo",
+     "head": "Talk to Romualdo", "text": "Talk to Romualdo in the southeastern Cannonry to get his stamp. You can visit the seven guards in any order."},
+    {"title": "Get Elayne's stamp", "note": "Metalworks, G-8, entrance to the Temple of the Goddess",
+     "done": [{"event": "237:725"}],
+     "any_order": true,
+     "zone": 237, "spot": "elayne",
+     "head": "Talk to Elayne", "text": "Talk to Elayne at the entrance to the Temple of the Goddess to get her stamp. You can visit the seven guards in any order."},
+    {"title": "Get Ehrhard's stamp", "note": "Port Bastok, G-5, outside Warehouse #1",
+     "done": [{"event": "236:121"}],
+     "any_order": true,
+     "zone": 236, "spot": "ehrhard",
+     "head": "Talk to Ehrhard", "text": "Talk to Ehrhard at the northeast corner outside Warehouse #1 to get his stamp. You can visit the seven guards in any order."},
+    {"title": "Get Latifah's stamp", "note": "Port Bastok, J-8, north of the drawbridge",
+     "done": [{"event": "236:120"}],
+     "any_order": true,
+     "zone": 236, "spot": "latifah",
+     "head": "Talk to Latifah", "text": "Talk to Latifah north of the drawbridge to get her stamp. You can visit the seven guards in any order."},
+    {"title": "Return to Arawn", "note": "Bastok Markets, J-10. You get a Leather Gorget.",
+     "done": [{"completed": true}],
+     "cutscene": "235:226",
+     "zone": 235, "spot": "arawn",
+     "head": "Return to Arawn", "text": "Once you have all seven stamps, talk to Arawn again to finish the quest. Make sure you have a free inventory slot for the Leather Gorget."}
   ]
 }

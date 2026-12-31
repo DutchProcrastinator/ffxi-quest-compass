@@ -362,7 +362,173 @@ ring, Sedal-Godjal, Aurastery ring, Optistery ring, Orastery ring, Queen of Coin
 Three Mage Gate, Corann, Quadav Backplate, Amethyst Quadav, Bronze Subligar, Wahid, Siren's Tear, Otto, Carmelo, Blank Book of
 the Gods, Rhinostery certificate, Hinge Oil, Astral compass, Bhaflau Remnants, Kamih Mapokhalam, Pherimociel, Moreno-Toeno,
 Dirtyhanded Gochakzuk, Curse Wand, "Star Seeker", Magic-drained "Star Seeker", Bartolomeo, Shell Shield, Young Quadav, Spatha,
-Isakoth, Raillefal's note, Imp Wing""".replace("\n", " ").split(", ")
+Isakoth, Raillefal's note, Imp Wing, Ailbeche, Dreadbug, Giant Shell Bug, Odontotyrannus, Knight's boots, Clothespole, Gallant
+Leggings, Ilumida, Rouliette, Battering Ram, Lanolin, Holy candle, Flower Necklace, Nevela, Wobke, Warding Oil, Emerald Quadav,
+Badshah, Silver Comet's collar, Collet, Gold Orcmask, Clock tower oil, Orcish Trooper, Engineer's Gloves, Miaux, Decurio I-III,
+Altepa polishing stone, Peregrine, Off offering, Eddy, Dropped item, Airship pass, Derrick, Grin, Pygmalion, Honorio,
+Baren-Moren, Axe Beak, Hat in Hand, Aquillina, Laila, Dancer's Testimony, Five of Spades, Spare One, Portaure, Haubijoux, Yin
+Pocanakhu, Brugaire goods, Balasiel, Cahaurme, Baunise, Coderiant, Deraquien, Book of Tasks, Book of the East, Book of the West,
+Knight's soul, Orcish Farkiller, Kite Shield, Paladin, Davoi, Valah Molkot, Amaryllis, Mertaire, Song Runes, Poetic Parchment,
+Pikini-Mikini, Greyson, Osker, Mahogany Lumber, Mahogany Log, Tamer's whistle, Sturm, Taifun, Trombe, Beast Trousers, Leather
+Vest, Robe, Tunic, Kenpogi, Ancient Blood, Ryan, Guruna-Maguruna, Offa, Offa [S], Withered Berry, Helbort, Alexius, Elm Staff,
+Virnage, Rakorok, Bugallug, Dawn talisman, Migliorozz, Phoenix pearl, Phoenix armlet, Gargoyle Iota, Gargoyle Kappa, Gargoyle
+Lambda, Gargoyle Mu, Blue bracelet, Green bracelet, Diremite Assaulter, Pso'Xja, Glenne, Aaveleon, Ointment, Ointment Case,
+Hariga-Origa, Zoreen, Palguevion, Jelly, Revival Tree Root, Jnun, Doom Warlock, Fly Agaric, Stalactite dew, Squire certificate,
+Antreneau, Grilled Hare, Wild Rabbit, Forest Hare, Zvahl Chest Key, Onzozo Chest Key, Grotto Chest Key, Narvecaint, Phillone,
+Giollemitte B Feroun, Skeleton Esquire, Medieval Collar, Shamarhaan, Puppetmaster's Testimony, Troll Surveillant, Troll
+Engraver, Valkeng, Gantineux, Eperdur, Spirit incense, Gantineux's letter, Teleport-Mea, Vilatroire, Horn Ring, Paytah, Ripped
+Cap, Sailor's Cap, Dhalmel Hide, Dhalmel Mantle, Leather Ring, Wild Dhalmel, Marin, Ken's escort award, Sueleen, Kam'lanaut,
+Eald'narche, Ethereal Earring, Hollow Earring, Magnetic Earring, Static Earring, Sniggnix, Climbpix Highrise, Gambilox
+Wanderling, Grapnel, Gausebit Grass, Regal Die, Rogue's Bonnet, Lebondur, Wadi Hare, Atelloune, Trainee Gloves, Boreal Tiger,
+Boreal Coeurl, Boreal Hound, Round frigicite, Square frigicite, Triangular frigicite, Yallery Brown, Pick of Trials, Weapon
+training guide, Map to the Annals of Truth, Kaede, Kagetora, Ensetsu, Ryoma, Korroloka Leech, Thread Leech, Strangely shaped
+coral, Sealed dagger, Ninja, Khoto Rokkorah, Tree Saplings, Salim, Folzen, Darha, Helmut, Ferghus, Dark Clouds, Militant Gale,
+Pensive Beast, Hi-Potion, Hi-Ether, Key Ring Belt, Hermes Quencher, Costume kit, Corrupted dirt, Chakram, Vola, Nidhogg, King
+Behemoth, Aspidochelone, Wyrm Beard, Behemoth Tongue, Adamantoise Egg, Brown Belt, Black Belt, Sweet Tea, Savory Shank, Red
+Pondweed, Themis Orb, Early Bird Catches the Wyrm, Horns of War, The Hills Are Alive, Maat's Cap, Teyrnon, Yazan, Sand Bat Fang,
+Sand Bats, Black Tiger Hide, Forest Tiger, Sabertooth Tiger, Tiger Stole, Dauperiat, Suspicious envelope, Castle Floor Plans,
+Orcish Serjeant, Chaosbringer, Dark Knight, Deathbringer, Letter from Zeid, Topaz Quadav, Quadav Mage Blood, Gerwitz's Scythe,
+Scythe Victim, Chaos Burgeonet, Burnite Shell, Ichorous Ire, Tokaka, Glimmering mica, Mistroot, Lunascent log, Metallic Slime,
+Vitrallum, Pole of Trials, Cailleach Bheur, Retribution, Ifrit's Cauldron, Roberta, Lich C Magnus, Lilith's Rod, Purple Ribbon,
+Blue Ribbon, Guslam, Deadly Minnow, Grotto Coffer Key, Bog Sahagin, Marsh Sahagin, Swamp Sahagin, Rock Crab, Blubber Eyes,
+Razorjaw Pugil, Old gauntlets, Shadow flames, Evoker's Bracers, Class Reunion, Borghertz, Garlaige Coffer Key, Hunter's Bracers,
+Hunter's Braccae, Hunter's Jerkin, Perih Vashai, Fire and Brimstone, Hellmine, Fallen Mage, Fallen Major, Mimic, Boyahda Coffer
+Key, Robber Crab, Moss Eater, Drachen Finger Gauntlets, Drachen Mail, Drachen Greaves, Zvahl Coffer Key, Choral Cuffs, Ahriman,
+The Requiem, Beadeaux Coffer Key, Myochin Kote, Dire Bat, Volcano Wasp, Ninja Tekko, Eldieme Coffer Key, Spriggan, Tomb Mage,
+Tomb Warrior, Chaos Gauntlets, Chaos Cuirass, Chaos Flanchard, Davoi Coffer Key, As Thick as Thieves, Orcish Champion, Boytz,
+Gallant Gauntlets, A Boy's Dream, Nest Coffer Key, The First Meeting, Helm Beetle, Crawler Hunter, Temple Gloves, Enveloped in
+Darkness, The Crimson Trial, Warlock's Gloves, Eld. Coffer Key, Digaga, Fighter's Mufflers, Fighter's Cuisses, Fighter's Mask,
+Beast Gloves, Beast Helm, Beast Jackcoat, Scattered Into Shadow, Gloves, Foss, Rusty Bucket, Kahah Hobichai, Cursed Weapon,
+Bruised Starfruit, Lanolin Cube, Wind Pendulum, Lightning Gremlin, Thunder Gremlin, Ogmios, Daze-breaker charm, Evoker's Horn,
+Cloister of Storms, Cloister of Gales, Lost Soul, Eight of Cups, Deathmaw Orobon, Devouring Mosquito, Wonder Wands, Muhoho,
+Chamama, Illusory Pot, Signal pearl, Jar of reversion dust, Ceraulian, Ardea, Esca, Sturmtiger, Gold Hairpin, Gold Ingot, Shiny
+earring, Ranchuriome's legacy, Drachen Brais, Rock Racketeer, The Eldieme Necropolis, Furakku-Norakku, Hae Jakkya, Hae Jakhya,
+Karl, White Rock, Visala, Wonder Magic Set, The Wonder Magic Set, Panta-Putta, Meat Maggot, Carmine Chip, Gray Chip, Cyan Chip,
+CCB Polymer, Snow Lizard, Frost Lizard, Diremite, Diremite Stalker, Diremite Dominator, Treasure Chest (Monster), Archaic Chest,
+Papaka Grass, Desert Dhalmel, Serpopard Ishtar, Chocobo Egg, Hantileon, Crane Fly, Unfinished letter, Ram Mantle, Astragalos,
+Fuepepe, Gulmama, Ice Pendulum, Dryad, Evoker's Spats, Carbuncle's Tear, Harmodios, Rhea Myuliah, Wyatt's proposal, Dancer's
+Casaque, Maysoon, Super soup pot, Royal Jelly, Death Jacket, Illu Bohjaa, Crawler Calculus, Crawler, Kuzah Hpirohpon, Meriri,
+Coeurl, Honoi-Gomoi, Bouncer Club, Star Spinel, Star Necklace, Torino-Samarino, Shantotto's new spell, Shantotto's ex-spell,
+Blood and Glory, Olaf, Bone Chip, Bomb Ash, Brass Rod, Hiwon-Biwon, Bomb Arm, Shrapnel, Nogga, Hiwon's Hair, Making Headlines,
+Misery Staff, Mighty Fist, Letter from the Darksteel Forge, Cochal-Monchal, Yagudo Cherry, Ahyeekih, Fiva, Vaa Huja the Erudite,
+"Darksteel Formula", Raven Scythe, Darksteel Ingot, Gerwitz's Axe, Gerwitz's Sword, Gerwitz's Soul, Chaos Sollerets, Femitte,
+Michea, Mythril Ingot, Mythril Ore, White Cape, Black Mud, Brass Canteen, Drachenfall Water, Taillegeas, Albinie, Denvihr, Uli
+Pehkowa, Akamafula, Rhimonne, Pyropox, Goblin Pathfinder, Yagudo Herald, Yagudo Interrogator, Sauromugue Skink, Ochu,
+Counterfeit Gil, Goblin Doll, Chocobo Bedding, Kaiserin Cosme., My First Magic Kit, Eastern Paper, Shuriken, Tonosama R.Ball,
+Dart, Kongou Inaho, Snoll Gelato, Fernan's Diaries, Naphille Pochette, Sphene Earring, Turquoise Ring, Orn, Norejaie,
+Rojaireaut, Necroplasm, Indigested stalagmite, Hognosed Bat, Raifa, Degga, Pudding, Indigested ore, Lumomo, Ahko Mhalijikhari,
+Wyrmfly, Indigested meat, Harith, Promyvion, Deviator, Provoker, Wailer, Cerebrator, Satiator, Coveter, Satiator Remnant,
+Coveter Remnant, Hysteroanima, Psychoanima, Terroanima, Hamayumi, Stone Gorget, Dia Wand, Pagisalis, Nest Chest Key, Treasure
+Chest, Completion certificate, Trilok, Dehn Harzhapan, Garlaige Citadel, Pouch of weighted stones, Aurege, Varchet, Romualdo,
+Plb. Chest Key, Diary of Mukunda, Fukuro, Scimitar Scorpion, Pavvke, Silver Name Tag, Silver Ingot, Kurando, Silk Caterpillar,
+Silkworm Egg, Black Neckerchief, Secodiand, Bat Wing, Koh Lenbalalako, Old Earring, Hunter's Beret, Scavenge, Nue, Nue Fang,
+Deadly Dodo, Dodo Skin, Morbolger, Morbolger Vine, Tundra Tiger, Tabar Beak, Eye of the Tiger, Moa Constrictors, Contaminated
+Colosseum, Castor's Ring, Pollux's Ring, Ojha Rhawash, Magicmart Flyer, Answald, Miene, Prietta, Auvare, Guilberdrier, Villion,
+Capiria, Boncort, Coullene, Leuveret, Blendare, Maugie, Adaunel, Rosel, Taajiji, Hard-boiled Egg, Pamtam Kelp, Tortilla,
+Windurstian Tea, Dried Marjoram, Waking Dreams, Say It with Flowers, Diabolos, Ramua, Logging Point, Arrowwood Log, Ash Log, Yew
+Log, Willow Log, Walnut Log, Timber survey checklist, Qiji, Romilda, Brass Hairpin, Brass Ingot, Stolas, Bow of Trials,
+Prospector's pan, Corked ampoule, Riverbed, Ampoule of gold dust, Trainee Sword, Olbergieut, Faurbellant, Scripture of Wind,
+Scripture of Water, Cotton Cape, Wandering Ghost, Miner's Pendant, Beat Cesti, Asuran Fists, Bheem, Namorodo, Ipupu, Salimah,
+Sleepshroom, Treant Bulb, Wild Onion, Andecia, Well Water, Tomb Waterskin, Tami, Tami's note, Zelman, Griselda, Rabbit Mantle,
+Kuu Mohzolhi, Marguerite, Bondada, Clais, Kyume-Romeh, Pechiru-Mashiru, Machitata, Windshear Hat, New model hat, Seal of
+banishing, Teleport-Holla (Scroll), Ropunono, Wight, Rusty Key, Ahriman Lens, Shelling Piece, Bat Eye, Evil Eye, Doom Scorpion,
+Derfland Humus, Yatniel, Hagain, Chandelier, Chandelier Coal, Quake Grenade, Cat Burglar's note, Bomb incense, Goblin Box,
+Rogue's Poulaines, Omer, Kraken, Egret Fishing Rod, Molybdenum box, Orna, Fomorian Spear, Hyper altimeter, Carbuncle's Ruby,
+Poison Leech, Acrophies, Smooth Stone, Matata, Marsh Funguar, Jugner Funguar, Explosure, Exoray, Lich, Bomb Coal, Exoray Mold,
+Ancient Papyrus, Odasel, Matoaka, Chameleon Diamond, Gigas Fighter, Sword of Trials, Maharaja, Ground Strike, Pichichi, Saruta
+Cotton, Fake moustache, Heko Obi, Shell Ring, Rompaulion S Citalle, Cleuvarion M Resoaix, Drachen Armet, Goblin Thug, Old ring,
+Stardust pebble, Wolf Hide, Scentless Armlets, Blood Soul, Marchosias, Hell Hound, Tomb Wolf, Paku-Nakku, Mashuu-Ajuu,
+Maabu-Sonbu, Blazing Peppers, Remedy, Hypno Staff, Hanaa Punaa, Lizard Skin, Lizard Gloves, Carrier pigeon letter, Carmelo's
+song sheet, Lamia Harp, The Stars of Ifrit, The Siren's Tear, A Test of True Love, "Chanson de Liberte", Siren Flute, Nogelle,
+River Crab, Lufet Salt, Knightwell, Amutiyaal, Daggao, Authere, Giaunne, Maloquedil, Anilla, Phairupegiont, Perfaumand,
+Perdiouvilet, Pomilla, Cherlodeau, Parcarin, Red Sentinel badge, Red invitation card, Alib-Mufalib, Blue Sentinel badge, Blue
+invitation card, Patient Wheel, Paujean, Tilian, Invincible Shield, Manilam, Kaela, Arawn, Pavel, Goraow, Echo Hawk, Deidogg,
+Vaghron, Ajithaam, Albiona, Crooked Arrow, Adolie, Yavoraile, Sibila-Mobla, Shiroro, Renik, Hinda, Sutarara, Saprut, Gurdern,
+Sagheera, Rinzei, White Sentinel badge, White invitation card, Ibwam, Soni-Muni, Cayu Pensharhumi, Etsa Rhuyuli, Umumu, Yoriri,
+Moan-Maon, Chomomo, Naih Arihmepp, Npopo, Lago-Charago, Amagusa-Chigurusa, Funpo-Shipo, Yujuju, Choyi Totlihpa, Kunchichi,
+Yaman-Hachuman, Three of Clubs, Green Sentinel badge, Green invitation card, Animal Glue, Garlaige Key, Fallen Evacuee, Mashira,
+Broken wand, Naiko-Paneiko, Inner Horutoto Ruins, Windurst Waters scoop, Windurst Walls scoop, Windurst Woods scoop, Port
+Windurst scoop, Test Answers, Wendigo, Yoran-Oran, Tattered test sheet, Scroll of Aspir, Cornette, Four-Leaf Mandragora Bud,
+Three-Leaf Mandragora Bud, Yuhtunga Sulfur, Snobby Letter, Mandragora, Sylvestre, Mourioche, Yuhtunga Mandragora, Unlucky Rat,
+Oil Slick, Narcheral, Marchelute, Tavnazia Pass, Blessed Hammer, Spear of Trials, Water Leaper, Ornamented Door, Norg Shell,
+Impulse Drive, Yagudo Necklace, Gerbaum, Zeruhn Soot, Mouse Bat, Vassago, Blessed Radiance, Carrion Dragon, Ratoto, Raimbroy,
+Qulun Dome, Beadeaux, Regaining Trust, Clash of the Comrades, Copper Ring, Carmelide, Copper Ingot, Roh Latteh, Letter from Roh
+Latteh, Horn Hairpin, Ram Horn, Garnet Ring, Radeivepart, Flame Degen, Napalm, Degen, Cold Bone, Warm Egg, Doom Soldier,
+Anemone, Thesis on alchemy, Lokpix, Girtablulu, Sapara of Trials, Chipmy-Popmy, Peerifool, Deed to Purgonorgo Isle, Blank
+Target, Eldhrimnir, Club of Trials, Black Halo, Ravorara, Brakobrik, Ancient Bomb, Hoary Bomb Ash, Dusty tome, Pointed jug,
+Cracked club, Peeling hairpin, Old nametag, Fallen Comrades, The Medicine Woman, To Cure a Cough, Moblin Hotrok, Moblin Ashman,
+Moblin Gurneyman, Moblin Groundman, Jormungand, A Taste for Meat, Tros, Mertaire's bracelet, Waters of Oblivion, Paper Knife,
+Evi, Rafaela, Tattered mission orders, Scale Mail, Khumo Daramasteh, Bison Steak, San d'Orian Tea, Icecap Rolanberry, White
+Bread, Whitefish Stew, Windurst Salad, Yoskolo, Shilah, Optistery, Bki Tbujhja, Remi Shell, Chocobilious, Sharzalion, Miser
+Murphy, Antique Coin, Guardian Statue, Nail Puller, Warlock's Chapeau, Dark Stalker, Altedour I Tavnazia, Tavnazia Bell,
+Tavnazian Mask, Healer's Bliaut, Yagudo Abbot, Yagudo Holy Water, Moccasins, Zona Shodhun, Yellow Rock, Herb Seeds, Deathball,
+Sobbing Fungus, Soupox, Stationery Set, Laityn, Bag of Seeds, Whine Cellar Key, Fire Elemental, Water Elemental, Demon
+Commander, Appollonia, Wizard's Sabots, Ingaevon, Picture Perfect, Twilotak, Misareaux Garlic, Ahriman Tears, Bowyer Ring,
+Moblin Wisewoman, Moblin Clergyman, Raminel, Sobane, Taurette, Sheridan, Fontoumant, Brifalien, Koko Lihzeh, Shanruru,
+Boizo-Naizo, Sola Jaab, Mathilde, Vobo, Bihoro-Guhoro, Jikka-Abukka, Dalzakk, Smiling stone, Scowling stone, Somber stone,
+Spirited stone, Mythril Sallet, Wolf Gorget, Varun, Sharp Stone, Sharp gray stone, Receipt for the prince, Magic trash, Chain
+Choker, Mailloquetat, Neraf-Najiruf, Ducal Guard's lantern (unlit), Holy Mace, Beast Whistle, Shalott, Pitantimand,
+Teigero-Bangero, Constance, Souren, Zuber, Tower Petition, A Clock Most Delicate, Deal with Tenshodo, Moari-Kaaori,
+Ohbiru-Dohbiru, Tahrongi Cactus, Iron Sword, Tebhi, Dabotz's Ghost, Oztroja Chest Key, Beast Collar, Beast Gaiters, Aquaflora,
+Yagudo Zealot, Yagudo Conquistador, Yagudo Lutenist, Yagudo Parasite, Yagudo Prior, Ooze, Ocean Crab, Bronze Box, Agas,
+Moondrop, Memory Receptacle, Note written by Esha'ntarl, Promyvion - Holla sliver, Promyvion - Dem sliver, Promyvion - Mea
+sliver, Polevik, Ordelle whetstone, Honor Sword, Gun of Trials, Beet Leafhopper, Detonator, Ordelle Chest Key, Orcish Fighter,
+Torn-out pages, Goliath Beetle, Stroper, Buds Bunny, Swagger Spruce, Targe Beetle, Cunning Earring, Lumbering Horn, Rampaging
+Horn, Lumbering Lambert, Bloodtear Baldurf, Rampaging Ram, Steelfleece Baldarich, Tremor Ram, Purple Belt, Operation Desert
+Swarm, Today's Horoscope, Seasons Greetings, Perchond, Semih Lafihna, Glittersand, Evil Weapon, Sniping Bow, Paouala, Stray
+Mary, Mary's Milk, Ornery Sheep, Fei'Yin Chest Key, Fei'Yin magic tome, Ore Golem, Underworld Bats, Healing the Land,
+Novalmauge, Scythe of Trials, Mokumokuren, Spiral Hell, Rivernewort, Pyrodrake, Stamp sheet, Deadly Spider, Elayne, Ehrhard,
+Leather Gorget, Savanna Rarab, Torn Epistle, Compound Eye Circlet, Legata, Blueblade Fell, Whisper of the Wyrmking, Hildolf,
+Synergy Engineer, Fewell, Rotten Jam, Attohwa Ginseng, Gallinipper, Monarch Ogrefly, Ogrefly, Cofisephe, Tonberry blackboard,
+Riche, Treasury Gold, Hematic Cyst, Willpower Torque, Bird Feather, Carrion Crow, Tiny Mandragora, Garhada Teak Lumber, Giant
+Pugil, Fishtrap, Protozoan, Silver Owl, Tenshodo application form, Tenshodo Member's Card, Bumblebee, Huge Hornet, Insect Wing,
+Beetle Shell, Stag Beetle, Dung Beetle, Hecteyes, Taisai, Scorpion Stinger, Maze Scorpion, Labyrinth Scorpion, Diplopod,
+Imasuke, Dancing Weapon, Kaiser Sword, Map of the Dangruf Wadi, Apstaule, Magic Shop Parcel, Auction Parcel, Pub Parcel, Lauan
+Shield, Bugaboo, Orcish Warlord, Star ring (tarnished), Star ring (indecipherable), Choral Justaucorps, Galmut, Time Hammer,
+Joulet, Gallijaux, Ufanne, Moat Carp, Lu Shang's Fishing Rod, Testimonial, Purpleflash Brukdok, Orcish dried food, Fencing
+Degen, Zon-Fobun, Cursepaper, Poison Cesti, Darksteel Ore, Gulemont, Gulemont's document, Phara, Barakbok, Gavotvut, Sword grip
+material, Yasin's sword, Razor Axe, Copper Ore, Yabby Tanmikey, Old Sabertooth, Ranger's Necklace, Old tiger's fang, Letter from
+Dalzakk, Deloknok, Bilopdop, San d'Orian martial arts scroll, Temple Gaiters, Lynx Baghnakhs, Artisan Moogle, Goblin Furrier,
+Steel Ingot, Peridot, Wool Cloth, Turquoise, Painite, Cermet Chunk, Silk Cloth, Goshenite, Paktong Ingot, Moblinweave,
+Rhodonite, Kopparnickel Ore, Scarlet Stone, Balloon Cloth, Shakudo Ingot, H.Q. Eft Skin, Iolite, Fomor Ranger, Fomor Thief,
+Fomor Ninja, Fomor Samurai, Eft, Tartarus Eft, Corse, Arch Corse, Lynx Leather, Adaman Ingot, Lynx Hide, Fenrite, Rainbow
+Thread, Smilodon Hide, Electrum Ingot, Cilice, Smilodon, Guttrix, Magical pattern, Gusgen Chest Key, Shk. Chest Key, Izabele,
+Hunting Bear, Arminibit, Morjean, Dragon curse remedy, Cyranuce M Cutauleon, Drogaroga's Spine, The Rumor, Ten of Cups, Two of
+Swords, Green Cape, Bozz, Abeaule, Malboro Vine, Maymunah, Parvipon, Rakuru-Rakoru, Data Analyzer and Logger EX, Tumbling
+Truffle, Tottering Toby, Blubbery Bulge, Black Triple Stars, Drooling Daisy, Jolly Green, Sharp-Eared Ropipi, Buburimboo,
+Daggerclaw Dracos, Trickster Kinetix, Gargantua, Shadow Eye, Poison Funguar, Stalking Sapling, Davoi Mush, Midnight Wings, Shoal
+Pugil, Raptor, Phasma, Stone Golem, Ronta-Onta, Juroro, Edal-Tahdal, Ifrit Prime, Titan Prime, Leviathan Prime, Shiva Prime,
+Fenrir Prime, Moon bauble, Whisper of the moon, Ordrynite, Cryptonberry Plaguer, Cryptonberry Stalker, Altiret, Eagle Button,
+Gilt Glasses, Light Axe, Ambrosius, Canyon Rarab, Muddy Bar Tab, Odd Postcard, Damp Envelope, Shoalweed, Recluse Spider,
+Invisible man sticker, Promise Badge, Galgalim, Earth Pendulum, Ildy-Goldy, Kukulcan's Staff, Mataligeat, Yum Kimil, Cotton
+Headband, Jade Cryptex, Silver Engraving, Map of Wajaom Woodlands, Yagudo Glue, Yagudo Piper, Yagudo Drummer, Yagudo Chanter,
+Dancer's Tights, Magic Sludge, Wizard's Petasos, Beastman Blood, Sheepskin, Leather Gloves, Vamorcote, Ahtu, Engraved Key,
+Painting of a windmill, Linen Robe, Agapito, Honey, Maneating Hornet, Ginger Cookie, Doglix Muttsnout, Moxnix Nightgoggle,
+Picklix Longindex, Fighter's Lorica, Valeriano, Ni'Ghu Nestfender, Mottled Quadav Egg, Parasite Skin, Fighter's Calligae,
+Harnek, Elfriede, Quadav Stew, Bronze Quadav, Silver Quadav, Zircon Quadav, Chaos Elemental, Glowstone, Telepoint, Casting Wand,
+Phairet, Supplies Order, Batagreens, Migratory Hippogryph, War Hoop, Witchfire Glen, King Truffle, Steaming Sheep invitation,
+Speed Bow, Olid Funguar, Ellyllon, Andelain, Blue Peas, Brass Ring, Knuckles of Trials, Bodach, Axe of Trials, Greenman, Steel
+Cyclone, Benita, Tete, Traveler's Hat, Mythril Earring, Selliste, Flamestone, Froststone, Galestone, Stormstone, Tidestone,
+Astral Matter, Synergy Furnace, Portafurnace, Vounebariont, Taumila, Black Tiger Fang, Cotton Gloves, Zayhi-Bauhi, Raamimi,
+Kalupa-Tawalupa, Rutango-Botango, Mulsum, Sigismund, Tohopka, Pugil Scales, Starfall Tear, Twinkle Tree, Fish Scale Shield, Pug
+Pugil, Orastery, Nenne, Thyme moss, Cough medicine, Scroll of treasure, Leonhardt, Raginmund, Red Oven Mitt, Aileen's Delight,
+Seven of Diamonds, Starmite, Starmite Shell, Toraimarai Canal, Tuning fork of earth, Earth Protocrystal, Whisper of tremors, Ice
+Protocrystal, Tuning fork of ice, Whisper of frost, Shiva's Claws, Ice Belt, Ice Ring, Ferrol, Castilchat, Mini Fork of Ice,
+Belgidiveau, Dahlia, Neutralizer, Goobbue Farmer, Heavy Axe, Huu Xalmo the Savage, Xalmo Feather, Temple Hose, Clarion Star,
+Blue institute card, Bastok Trust permit, Gondebaud, Red institute card, San d'Oria Trust permit, Wetata, Green institute card,
+West Sarutabaruta, East Sarutabaruta, Justice Badge, Extra-Fine File, Spruce Lumber, Magicked Steel, Goblin Oilman, Goblin
+Hammerman, Goblin Leadman, Goblin Tollman, Nasus, Comitiolus, Comitolus, Mantrap, Habaneros, Black Curry, Mutton Tortilla,
+Cache-nez, Gemini Falls, Gioh Ajihri, Twinstone Earring, Hill Lizard, Wrapped Bow, Koenigstiger, Gold Earring, Ice Arrow,
+Hunter's Socks, Koh's letter, Vemalpeau, Najjar, Ullasa, Abyssal Demon, Arch Demon, Doom Demon, Living Key, Mique's paintbrush,
+Strange sheet of paper, Three-eyed Prozpuz, Well Weight, Knight's confession, Gallant Surcoat, Maiden's Spring, Friar's Rope,
+Justi, Morunaude, Calovour, Cupboard, Mistletoe, Small teacup, Walking Tree, Akta, Kuah Dakonsa, Girl in the Looking Glass,
+Quadav Helm, Diabolos Prime, The Shrouded Maw, Pso'Xja pass, Shaman Garlic, Orcish Cursemaker, Miageau, Nouveil, Blessed
+Waterskin, Cheval Water, Wing Pendant, Cheval River, Crimson orb, White orb, Pink orb, Red orb, Blood orb, Cursed orb, Orcish
+crest, Quadav crest, Yagudo crest, Ruby Quadav, Joker card, Toraimarai Coffer Key, Guiding bell, Gigas Bonecutter, Gigas
+Stonemason, Gigas Spirekeeper, Gigas Torturer, Magic Urn, Barbaroi Axe, Zacc, Enu, Fallen Star, Cactus Stems, Goltata, Rose
+Wand, Oak Staff, Mythril Rod, New Moon Armlets, Jatan-Paratan, Yuli Yaam, Yung Yaam, Aramu-Paramu, Ruslan, Rosewood Lumber,
+Rosewood Log, Chaupire, Faerie Piccolo, Divination Sphere, Astragalos, Block of Yagudo Glue, Cathedral Tapestry,
+Pot of honey, Ten of Cups Card""".replace("\n", " ").split(", ")
 
 
 # Where the page has another name.
@@ -383,7 +549,15 @@ PAGES = {"Cait Sith": "Cait Sith (Character)", "Wandering Saplings": "Wandering 
          "Blank Gauger Plate": "B. Gauger Plate", "Alisa": "Alisa (A)", "Titus": "Titus (A)", "Chumimi": "Chumimi (A)",
          "Jack of Batons": "Jack of Batons (Monster)", "Jack of Coins": "Jack of Coins (Monster)",
          "Jack of Cups": "Jack of Cups (Monster)", "Jack of Swords": "Jack of Swords (Monster)",
-         "Imperial Bronze Piece": "Imp. Brz. Piece"}
+         "Imperial Bronze Piece": "Imp. Brz. Piece", "Dancer's Testimony": "Dnc. Testimony", "Mahogany Lumber": "Mahogany Lbr.",
+         "Revival Tree Root": "Revival Root", "Puppetmaster's Testimony": "Pup. Testimony", "Black Tiger Hide": "Tiger Hide",
+         "Garlaige Coffer Key": "Grl. Coffer Key", "Eldieme Coffer Key": "Eld. Coffer Key", "Lanolin Cube": "Lanolin",
+         "Eight of Cups": "Eight of Cups (Monster)", "Chameleon Diamond": "Chameleon Dia.",
+         "Four-Leaf Mandragora Bud": "4Leaf Mandra Bud", "Three-Leaf Mandragora Bud": "3Leaf Mandra Bud",
+         "Quadav Augury Shell": "Qdv. Augury Shell", "Yagudo Holy Water": "Yag. Holy Water", "Compound Eye Circlet": "Cmp. Eye Circlet",
+         "Two-Leaf Mandragora Bud": "2Leaf Mandra Bud", "Garhada Teak Lumber": "Gar. Teak Lumber",
+         "Lu Shang's Fishing Rod": "Lu Shang's F. Rod", "Mottled Quadav Egg": "Mottled Qdv. Egg", "Comitiolus": "Comitolus",
+         "Toraimarai Coffer Key": "Tor. Coffer Key", "Rosewood Lumber": "Rosewood Lbr."}
 
 
 def url(name):

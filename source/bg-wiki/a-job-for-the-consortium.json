@@ -1,8 +1,11 @@
 {
  "page": "A Job for the Consortium",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Portaure in the Cargo Room B near Port San d'Oria Home Point #1 to accept this quest and obtain Brugaire goods.\n• Note: To guarantee going through customs undetected, perform the next step in Jeuno during nighttime hours (18:00-6:00).\n • An airship arriving in San d'Oria will reach Jeuno 3 hours later (1h to depart, 2h in the air).\n• Travel to Port Jeuno.\n • Fastest method is to Home Point warp to Port Jeuno.\n  • You must still go through Jeuno's Air Travel Agency before delivering to the Tenshodo or the package will be damaged, failing the quest.\n  • You do not need to buy an airship ticket in San d'Oria.\n • Airship, Jeuno - San d'Oria is the original route.\n• Speak to Haubijoux at the Air Travel Agency - Arrivals Entrance in Port Jeuno.\n • If you are caught, your airship pass is revoked until midnight Japan time and the quest is failed.\n• If you cleared customs, go to the Tenshodo HQ in Lower Jeuno and speak to Yin Pocanakhu (J-8).\n• Return to Portaure for your reward.\nNotes\n• Completing this quest raises your fame in Norg.\n• Portuare's hint about waiting until nightfall and an updated quest description were added in the June 2016 update. https://forum.square-enix.com/ffxi/threads/50760-Jun.-7-2016-%28JST%29-Version-Update\n • This quest update also removed completion of The Brugaire Consortium as a requirement.\nReferences"
+  "• Speak to Portaure in the Cargo Room B near Port San d'Oria Home Point #1 to accept this quest and obtain Brugaire goods.",
+  "• Note: To guarantee going through customs undetected, perform the next step in Jeuno during nighttime hours (18:00-6:00).\n • An airship arriving in San d'Oria will reach Jeuno 3 hours later (1h to depart, 2h in the air).\n• Travel to Port Jeuno.\n • Fastest method is to Home Point warp to Port Jeuno.\n  • You must still go through Jeuno's Air Travel Agency before delivering to the Tenshodo or the package will be damaged, failing the quest.\n  • You do not need to buy an airship ticket in San d'Oria.\n • Airship, Jeuno - San d'Oria is the original route.\n• Speak to Haubijoux at the Air Travel Agency - Arrivals Entrance in Port Jeuno.\n • If you are caught, your airship pass is revoked until midnight Japan time and the quest is failed.",
+  "• If you cleared customs, go to the Tenshodo HQ in Lower Jeuno and speak to Yin Pocanakhu (J-8).",
+  "• Return to Portaure for your reward.\n• Completing this quest raises your fame in Norg."
  ]
 }

@@ -2,32 +2,20 @@
   "name": "Making Headlines",
   "label": "Windurst quest",
   "order": 12039,
-  "about": "Windurst quest.",
+  "about": "Gather the news for a Windurst newspaper.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 96,
-    "bit": 37
-  },
-  "completed": {
-    "log": 160,
-    "bit": 37
-  },
+  "current": {"log": 96, "bit": 37},
+  "completed": {"log": 160, "bit": 37},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Naiko-Paneiko",
-      "note": "Naiko-Paneiko, C-11.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Naiko-Paneiko",
-      "text": "",
-      "zone": 238,
-      "spot": "naiko-paneiko"
-    }
+    {"title": "Talk to Naiko-Paneiko", "note": "Southern Windurst Waters, C-11. Starts the quest.", "done": [{"active": true}, {"event": "238:665"}], "head": "Talk to Naiko-Paneiko", "text": "Naiko-Paneiko is at The Tarutaru Times Company. The editor asks you to collect news from four reporters, one in each district of Windurst.", "zone": 238, "spot": "naiko-paneiko"},
+    {"title": "Get the Windurst Waters scoop", "note": "Kyume-Romeh, Northern Windurst Waters, F-10. You get the Windurst Waters scoop.", "done": [{"key_item": 40}, {"event": "238:668"}], "head": "Talk to Kyume-Romeh", "text": "Talk to Kyume-Romeh in the Timbre Timbers Tavern to get the Windurst Waters scoop, a key item. You can visit the four reporters in any order.", "zone": 238, "spot": "kyume-romeh", "any_order": true},
+    {"title": "Get the Windurst Walls scoop", "note": "Hiwon-Biwon, Windurst Walls, K-8. You get the Windurst Walls scoop.", "done": [{"key_item": 41}, {"event": "239:281"}, {"event": "239:283"}, {"event": "239:284"}], "head": "Talk to Hiwon-Biwon", "text": "Talk to Hiwon-Biwon by Shantotto's house to get the Windurst Walls scoop, a key item. You can visit the four reporters in any order.", "zone": 239, "spot": "hiwon-biwon", "any_order": true},
+    {"title": "Get the Windurst Woods scoop", "note": "Umumu, Windurst Woods, I-6. You get the Windurst Woods scoop.", "done": [{"key_item": 43}, {"event": "241:381"}], "head": "Talk to Umumu", "text": "Talk to Umumu near the Dhalmel farm to get the Windurst Woods scoop, a key item. You can visit the four reporters in any order.", "zone": 241, "spot": "umumu", "any_order": true},
+    {"title": "Get the Port Windurst scoop", "note": "Yujuju, Port Windurst, M-6. You get the Port Windurst scoop.", "done": [{"key_item": 42}, {"event": "240:314"}], "head": "Talk to Yujuju", "text": "Talk to Yujuju by the Air Travel Agency to get the Port Windurst scoop, a key item. You can visit the four reporters in any order.", "zone": 240, "spot": "yujuju", "any_order": true},
+    {"title": "Return to Naiko-Paneiko", "note": "Southern Windurst Waters, C-11. You are sent to check a story.", "done": [{"event": "238:673"}], "head": "Report to Naiko-Paneiko", "text": "Talk to Naiko-Paneiko once you have all four scoops. The editor wants you to confirm the Windurst Woods story in the Inner Horutoto Ruins.", "zone": 238, "spot": "naiko-paneiko"},
+    {"title": "Examine the Mahogany Door", "note": "Inner Horutoto Ruins, G-8 on the second map. A message confirms the story.", "done": [], "head": "Examine the Mahogany Door", "text": "Enter from East Sarutabaruta at J-7. On the first map, examine the Cracked Wall at G-8 to reach the second map; the one at G-9 also works if you cannot become Invisible past the door to avoid goblins. Only evil monsters attack, but they are far stronger than you might expect here: goblins attack on sight, and skeletons attack if they hear you or your HP is below 80%, so stay more than 10 yalms away, most of all around H-8. The southern tunnel, marked B on the wiki's maps, has no goblins or skeletons; stay to the left on the way to the door.", "zone": 192, "spot": "mahogany-door-2"},
+    {"title": "Finish with Naiko-Paneiko", "note": "Southern Windurst Waters, C-11. You get 560 gil.", "done": [{"completed": true}], "head": "Talk to Naiko-Paneiko", "text": "Talk to Naiko-Paneiko to tell the editor what you found and finish the quest. You receive 560 gil and the title Editor's Hatchet Man.", "zone": 238, "spot": "naiko-paneiko"}
   ]
 }

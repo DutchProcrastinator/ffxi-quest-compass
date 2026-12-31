@@ -2,9 +2,8 @@
   "name": "Storms of Fate",
   "label": "Jeuno quest",
   "order": 13083,
-  "about": "Jeuno quest.",
+  "about": "Find out why Bahamut has been seen again.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 86
@@ -17,18 +16,71 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Esha'ntarl",
-      "note": "Esha'ntarl, H-6.",
+      "title": "Walk up to the Palace",
+      "note": "Ru'Lude Gardens, H-7. A cutscene offers the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "243:142",
+      "zone": 243,
+      "spot": "palace",
+      "head": "Walk up to the Palace",
+      "text": "First finish Chains of Promathia 8-4 (Dawn) and all the cutscenes after it, the last one at Blueblade Fell in Lufaise Meadows. Then walk towards the Palace: the cutscene starts by itself. Accept the quest. If you turn it down, change zones before you try again."
+    },
+    {
+      "title": "Examine the Dilapidated Gate",
+      "note": "Misareaux Coast, F-7. A cutscene plays.",
+      "done": [
+        {
+          "event": "25:559"
+        }
+      ],
+      "zone": 25,
+      "spot": "dilapidated-gate-2",
+      "head": "Examine the Dilapidated Gate",
+      "text": "Use the gate at F-7. The coast has other gates with the same name, and they do nothing for this quest."
+    },
+    {
+      "title": "Examine the Unstable Displacement",
+      "note": "Riverne - Site #B01, E-7. A cutscene plays.",
+      "done": [
+        {
+          "event": "29:1"
+        }
+      ],
+      "zone": 29,
+      "spot": "unstable-displacement-storms",
+      "head": "Examine the Unstable Displacement",
+      "text": "It is in the northwest of the site and only turns green when you stand almost on top of it. Go northeast through the ordinary Spatial Displacement to reach its island. On the long way through the site, other Unstable Displacements need a Giant Scale, which wyverns and drakes drop."
+    },
+    {
+      "title": "Defeat Bahamut",
+      "note": "Riverne - Site #B01, E-7. Battlefield; you get the Whisper of the Wyrmking.",
+      "done": [
+        {
+          "key_item": 361
+        }
+      ],
+      "zone": 29,
+      "spot": "unstable-displacement-storms",
+      "head": "Defeat Bahamut",
+      "text": "Examine the green Unstable Displacement again to enter the battlefield Storms of Fate. It is capped at level 75, lasts 30 minutes and takes up to 18 players. Winning gives a cutscene and the Whisper of the Wyrmking, a key item. If you lose, enter again from the same place."
+    },
+    {
+      "title": "Return to the Palace",
+      "note": "Ru'Lude Gardens, H-7. A cutscene completes the quest.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "243:143",
-      "head": "Go to Esha'ntarl",
-      "text": "",
       "zone": 243,
-      "spot": "eshantarl"
+      "spot": "palace",
+      "head": "Walk up to the Palace again",
+      "text": "Walk towards the Palace. The cutscene starts by itself and completes the quest."
     }
   ]
 }

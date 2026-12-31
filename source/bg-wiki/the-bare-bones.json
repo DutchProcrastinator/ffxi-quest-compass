@@ -1,8 +1,10 @@
 {
  "page": "The Bare Bones",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Obtain a Bone Chip from the Auction House or by farming Skeleton type mobs.\n• Speak to Degenhard to begin quest.\n• Trade him the chip to complete quest."
+  "• Speak to Degenhard to begin quest.",
+  "• Obtain a Bone Chip from the Auction House or by farming Skeleton type mobs.",
+  "• Trade him the chip to complete quest."
  ]
 }

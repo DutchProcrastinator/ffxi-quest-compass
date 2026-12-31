@@ -2,34 +2,42 @@
   "name": "Dark Puppet",
   "label": "Bastok quest",
   "order": 11058,
-  "about": "Bastok quest.",
+  "about": "Help Zeid destroy the cursed weapons forged by Gerwitz in Ordelle's Caves.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 88,
-    "bit": 58
-  },
-  "completed": {
-    "log": 152,
-    "bit": 58
-  },
-  "requires": [
-    "dark-legacy"
-  ],
+  "requires": ["dark-legacy"],
+  "current": {"log": 88, "bit": 58},
+  "completed": {"log": 152, "bit": 58},
+  "bring": [{"item": 654, "name": "Darksteel Ingot", "until": 3}],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Cid",
-      "note": "Cid, H-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Cid",
-      "text": "",
-      "zone": 237,
-      "spot": "cid"
-    }
+    {"title": "Talk to Cid", "note": "Metalworks, H-8. Must be a level 50+ Dark Knight.",
+     "done": [{"active": true}],
+     "cutscene": "237:760",
+     "zone": 237, "spot": "cid",
+     "head": "Talk to Cid as a Dark Knight", "text": "You must have finished Dark Legacy and be a level 50 or higher Dark Knight to start this quest. Talk to Cid in the Metalworks for a cutscene. After accepting, you can switch to any job for the rest of the quest."},
+    {"title": "Get a Darksteel Ingot", "note": "Auction House (Smithing) or craft with Smithing",
+     "done": [{"item": 654}],
+     "head": "Obtain a Darksteel Ingot", "text": "You need one Darksteel Ingot in your main inventory. Buy one from the Auction House under Smithing, or craft it with Smithing 52 (Fire crystal, 1 Darksteel Ore, 3 Iron Ore) or Smithing 53 (Fire crystal, 1 Darksteel Ore, 6 Darksteel Nuggets). One ingot is enough for a party doing the quest together."},
+    {"title": "Enter Ordelle's Caves", "note": "Ordelle's Caves. Cutscene on entry.",
+     "done": [{"event": "193:10"}],
+     "zone": 193,
+     "head": "Zone into Ordelle's Caves", "text": "Enter Ordelle's Caves for a cutscene. Any entrance works, including arriving from La Theine Plateau or warping in."},
+    {"title": "Defeat Gerwitz's Axe", "note": "Ordelle's Caves, map 1, I-8. Trade Darksteel Ingot to ???.",
+     "done": [{"item": 16681}],
+     "zone": 193, "spot": "gerwitzs-axe",
+     "head": "Trade the Darksteel Ingot to ??? and defeat Gerwitz's Axe", "text": "From the La Theine Plateau entrance on map 1, take the east path to the ??? at I-8. Trade the Darksteel Ingot to spawn Gerwitz's Axe, a level 50 Evil Weapon (WAR). Defeat it to receive Gerwitz's Axe, so keep a free inventory slot. After a defeat, spawning it again takes another Darksteel Ingot."},
+    {"title": "Defeat Gerwitz's Sword", "note": "Ordelle's Caves, map 3, H-8. Trade Gerwitz's Axe to ???.",
+     "done": [{"item": 16940}],
+     "zone": 193, "spot": "gerwitzs-sword",
+     "head": "Trade Gerwitz's Axe to ??? and defeat Gerwitz's Sword", "text": "Head south up the ramp, drop down the southeast hole at H-11/H-12, and go east to reach map 3. Trade Gerwitz's Axe to the ??? at H-8 to spawn Gerwitz's Sword, a level 52 Evil Weapon (DRK). Defeat it to receive Gerwitz's Sword, so keep a free inventory slot."},
+    {"title": "Defeat Gerwitz's Soul", "note": "Ordelle's Caves, map 3, H-10. Trade Gerwitz's Sword to ???.",
+     "done": [],
+     "zone": 193, "spot": "gerwitzs-soul",
+     "head": "Trade Gerwitz's Sword to ??? and defeat Gerwitz's Soul", "text": "Head south into the large square room and trade Gerwitz's Sword to the ??? at H-10. This spawns Gerwitz's Soul, a level 54 Ghost (WAR) that resists Ice and is immune to Drain and Aspir. All party members in the zone get credit for its defeat."},
+    {"title": "Exit to La Theine Plateau", "note": "Ordelle's Caves, map 3, G-10. Cutscene and Chaos Sollerets.",
+     "done": [{"completed": true}],
+     "cutscene": "102:122",
+     "zone": 193, "spot": "to-la-theine",
+     "head": "Exit to La Theine Plateau", "text": "Leave Ordelle's Caves to La Theine Plateau through the exit at G-10 on map 3. Keep a free inventory slot: a cutscene plays on zoning out and awards Chaos Sollerets."}
   ]
 }

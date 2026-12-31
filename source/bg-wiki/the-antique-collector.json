@@ -1,8 +1,10 @@
 {
  "page": "The Antique Collector",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Imasuke to begin this quest.\n• Head to Qufim Island and kill Dancing Weapons until you obtain a Kaiser Sword.\n • Kaiser Swords can also sometimes be found at the Auction House.\n• Trade the Kaiser Sword to Imasuke to complete this quest."
+  "• Speak to Imasuke to begin this quest.",
+  "• Head to Qufim Island and kill Dancing Weapons until you obtain a Kaiser Sword.\n • Kaiser Swords can also sometimes be found at the Auction House.",
+  "• Trade the Kaiser Sword to Imasuke to complete this quest."
  ]
 }

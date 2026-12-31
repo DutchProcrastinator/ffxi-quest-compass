@@ -2,9 +2,8 @@
   "name": "The Pickpocket",
   "label": "San d'Oria quest",
   "order": 10003,
-  "about": "San d'Oria quest.",
+  "about": "San d'Oria quest to recover a stolen item in Port San d'Oria.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 3
@@ -17,18 +16,80 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Miene",
-      "note": "Miene, I-9.",
+      "title": "Talk to Miene",
+      "note": "Port San d'Oria, I-9. Cutscene.",
+      "done": [
+        {
+          "event": "232:502"
+        }
+      ],
+      "zone": 232,
+      "spot": "miene",
+      "head": "Talk to Miene",
+      "text": "Talk to Miene by the water to see a cutscene of a theft from a nearby guard."
+    },
+    {
+      "title": "Talk to Altiret",
+      "note": "Port San d'Oria, I-8. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "232:547",
+      "zone": 232,
+      "spot": "altiret",
+      "head": "Talk to Altiret",
+      "text": "Talk to Altiret to start the quest. He asks you to recover the stolen item since he cannot leave his post."
+    },
+    {
+      "title": "Get the Eagle Button from Miene",
+      "note": "Port San d'Oria, I-9. Gives Eagle Button.",
+      "done": [
+        {
+          "event": "232:549"
+        },
+        {
+          "item": 578
+        },
+        {
+          "item": 579
+        }
+      ],
+      "zone": 232,
+      "spot": "miene",
+      "head": "Talk to Miene for the Eagle Button",
+      "text": "Talk to Miene again to receive an Eagle Button. Make sure you have at least one free inventory slot. If you lose the button before finishing, talk to Miene again to get another."
+    },
+    {
+      "title": "Trade the Eagle Button to Esca",
+      "note": "West Ronfaure, F-6, inside the tower. Gives Gilt Glasses.",
+      "done": [
+        {
+          "event": "100:121"
+        },
+        {
+          "item": 579
+        }
+      ],
+      "zone": 100,
+      "spot": "esca",
+      "head": "Trade the Eagle Button to Esca",
+      "text": "Esca is inside the tower. Talk to her if you want, then trade her the Eagle Button. She admits to the theft and hands over the Gilt Glasses."
+    },
+    {
+      "title": "Return the Gilt Glasses to Altiret",
+      "note": "Port San d'Oria, I-8. Reward: Light Axe.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "232:550",
-      "head": "Go to Miene",
-      "text": "",
       "zone": 232,
-      "spot": "miene"
+      "spot": "altiret",
+      "head": "Trade the Gilt Glasses to Altiret",
+      "text": "Trade the Gilt Glasses to Altiret to finish the quest. You receive a Light Axe and the title Pickpocket Pincher."
     }
   ]
 }

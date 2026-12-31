@@ -2,9 +2,8 @@
   "name": "Food for Thought",
   "label": "Windurst quest",
   "order": 12018,
-  "about": "Windurst quest.",
+  "about": "Three people at the Rhinostery are hungry.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 14
@@ -19,18 +18,209 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Kerutoto",
-      "note": "Kerutoto, J-8.",
+      "title": "Talk to Ohbiru-Dohbiru",
+      "note": "Ohbiru-Dohbiru, J-9. He says he is hungry.",
+      "head": "Talk to Ohbiru-Dohbiru",
+      "text": "You need Say It with Flowers finished first. If Kerutoto keeps asking you about challenging Diabolos, accept that quest, Waking Dreams, before this one. Talk to Ohbiru-Dohbiru in the southern Rhinostery building before you talk to Kerutoto.",
+      "done": [
+        {
+          "event": "238:308"
+        }
+      ],
+      "zone": 238,
+      "spot": "ohbiru-dohbiru"
+    },
+    {
+      "title": "Accept from Kerutoto",
+      "note": "Kerutoto, J-8. The quest starts.",
+      "head": "Talk to Kerutoto",
+      "text": "Kerutoto is in the northern Rhinostery building. Accept the request to add the quest to your log. If you refuse, you can talk again and accept.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 238,
+      "spot": "kerutoto",
+      "cutscene": "238:313"
+    },
+    {
+      "title": "Get Ohbiru's order",
+      "note": "Ohbiru-Dohbiru, J-9. He names three things.",
+      "head": "Ask Ohbiru-Dohbiru for his order",
+      "text": "Talk to Ohbiru-Dohbiru again. He wants Pamtam Kelp, a Tortilla and Windurstian Tea.",
+      "done": [
+        {
+          "event": "238:316"
+        }
+      ],
+      "zone": 238,
+      "spot": "ohbiru-dohbiru",
+      "any_order": true
+    },
+    {
+      "title": "Get Kenapa's order",
+      "note": "Kenapa-Keppa, J-9. Talk three times.",
+      "head": "Talk to Kenapa-Keppa three times",
+      "text": "Talk to Kenapa-Keppa three times to get the order. It is a Hard-boiled Egg.",
+      "done": [
+        {
+          "event": "238:320"
+        }
+      ],
+      "zone": 238,
+      "spot": "kenapa-keppa",
+      "any_order": true
+    },
+    {
+      "title": "Get a Grilled Hare",
+      "note": "For Kerutoto.",
+      "head": "Get a Grilled Hare",
+      "text": "Buy it on the Auction House, under Meats & Eggs. Without it, cook one (Cooking 6, Fire Crystal, Hare Meat and Dried Marjoram). With Rhapsody in White, a Curio Vendor Moogle sells it too.",
+      "done": [
+        {
+          "item": 4371
+        },
+        {
+          "event": "238:332"
+        }
+      ]
+    },
+    {
+      "title": "Feed Kerutoto",
+      "note": "Kerutoto, J-8. You get 440 gil.",
+      "head": "Trade the Grilled Hare to Kerutoto",
+      "text": "Trade the Grilled Hare to Kerutoto. She pays you 440 gil.",
+      "done": [
+        {
+          "event": "238:332"
+        }
+      ],
+      "zone": 238,
+      "spot": "kerutoto",
+      "any_order": true
+    },
+    {
+      "title": "Get a Hard-boiled Egg",
+      "note": "For Kenapa-Keppa.",
+      "head": "Get a Hard-boiled Egg",
+      "text": "Buy it on the Auction House, under Meats & Eggs. Without it, Kopopo of the Culinarians' Guild sells it (open 5:00 to 20:00, not restocked by itself). You can also cook one.",
+      "done": [
+        {
+          "item": 4409
+        },
+        {
+          "event": "238:327"
+        },
+        {
+          "event": "238:330"
+        },
+        {
+          "event": "238:331"
+        }
+      ],
+      "zone": 238,
+      "spot": "kopopo"
+    },
+    {
+      "title": "Feed Kenapa-Keppa",
+      "note": "Kenapa-Keppa, J-9. You get 120 gil.",
+      "head": "Trade the egg to Kenapa-Keppa",
+      "text": "Trade the Hard-boiled Egg to Kenapa-Keppa. You get 120 gil.",
+      "done": [
+        {
+          "event": "238:327"
+        },
+        {
+          "event": "238:330"
+        },
+        {
+          "event": "238:331"
+        }
+      ],
+      "zone": 238,
+      "spot": "kenapa-keppa",
+      "any_order": true
+    },
+    {
+      "title": "Get Pamtam Kelp",
+      "note": "For Ohbiru-Dohbiru.",
+      "head": "Get Pamtam Kelp",
+      "text": "Buy it on the Auction House, under Fish. Without it, Babubu of the Fishing Guild sells it (open 3:00 to 18:00, not restocked by itself).",
+      "done": [
+        {
+          "item": 624
+        },
+        {
+          "event": "238:322"
+        },
+        {
+          "event": "238:325"
+        },
+        {
+          "event": "238:326"
+        }
+      ],
+      "zone": 240,
+      "spot": "babubu"
+    },
+    {
+      "title": "Get a Tortilla",
+      "note": "For Ohbiru-Dohbiru.",
+      "head": "Get a Tortilla",
+      "text": "Buy it on the Auction House, under Breads & Rice. Without it, Taajiji sells it.",
+      "done": [
+        {
+          "item": 4408
+        },
+        {
+          "event": "238:322"
+        },
+        {
+          "event": "238:325"
+        },
+        {
+          "event": "238:326"
+        }
+      ],
+      "zone": 238,
+      "spot": "taajiji"
+    },
+    {
+      "title": "Get Windurstian Tea",
+      "note": "For Ohbiru-Dohbiru.",
+      "head": "Get Windurstian Tea",
+      "text": "Buy it on the Auction House, under Drinks. Without it, Taajiji sells it.",
+      "done": [
+        {
+          "item": 4493
+        },
+        {
+          "event": "238:322"
+        },
+        {
+          "event": "238:325"
+        },
+        {
+          "event": "238:326"
+        }
+      ],
+      "zone": 238,
+      "spot": "taajiji"
+    },
+    {
+      "title": "Feed Ohbiru-Dohbiru",
+      "note": "Ohbiru-Dohbiru, J-9. You get 440 gil.",
+      "head": "Trade all three to Ohbiru-Dohbiru",
+      "text": "Trade the Pamtam Kelp, Tortilla and Windurstian Tea together in one trade. He pays you 440 gil. The quest is complete once all three people have their food, with no need to report back.",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "238:332",
-      "head": "Go to Kerutoto",
-      "text": "",
       "zone": 238,
-      "spot": "kerutoto"
+      "spot": "ohbiru-dohbiru",
+      "cutscene": "238:322"
     }
   ]
 }

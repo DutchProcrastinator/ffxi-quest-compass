@@ -2,9 +2,8 @@
   "name": "Borghertz's Stalwart Hands",
   "label": "Jeuno quest",
   "order": 13042,
-  "about": "Jeuno quest.",
+  "about": "A search for the gauntlets of a legendary craftsman.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 50
@@ -17,17 +16,134 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Guslam",
-      "note": "Guslam, H-8.",
+      "title": "Talk to Guslam",
+      "note": "Guslam, Upper Jeuno, H-8. The quest starts.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Guslam",
+      "text": "You need Paladin as your main job at level 50 or higher, and you must have started the San d'Oria quest A Boy's Dream. No other Borghertz's Hands quest may be active. Guslam is in the Durable Shields shop.",
+      "zone": 244,
+      "spot": "guslam"
+    },
+    {
+      "title": "Get an Eldieme Coffer Key",
+      "note": "The Eldieme Necropolis. A key, or Thief's Tools for a Thief.",
+      "done": [
+        {
+          "item": 1046
+        },
+        {
+          "item": 1022
+        },
+        {
+          "key_item": 210
+        }
+      ],
+      "head": "Get an Eldieme Coffer Key",
+      "text": "Haunts, Spriggans, Tomb Mages and Tomb Warriors can drop the Eldieme Coffer Key: J-10 on map 3, reached by walking over the burial pads at C on map 2. The Curio Vendor Moogle sells it for 5,000 gil if you have Rhapsody in Umber. On Thief you can use Thief's Tools on the coffer instead. To open the doors here by yourself, you can buy the Magicked astrolabe from Churano-Shurano in Windurst Waters (F-8) for 10,000 gil.",
+      "zone": 195
+    },
+    {
+      "title": "Open a Treasure Coffer",
+      "note": "The Eldieme Necropolis. You get the Old gauntlets.",
+      "done": [
+        {
+          "key_item": 210
+        }
+      ],
+      "head": "Open a Treasure Coffer",
+      "text": "Trade the Eldieme Coffer Key to a Treasure Coffer. On Thief you can trade Thief's Tools instead. You do not have to be on Paladin for this.",
+      "zone": 195
+    },
+    {
+      "title": "Show Guslam the gauntlets",
+      "note": "Guslam, Upper Jeuno, H-8. Guslam cannot repair them.",
+      "done": [
+        {
+          "event": "244:26"
+        }
+      ],
+      "head": "Show Guslam the gauntlets",
+      "text": "Talk to Guslam again with the Old gauntlets.",
+      "zone": 244,
+      "spot": "guslam"
+    },
+    {
+      "title": "Talk to Deadly Minnow",
+      "note": "Deadly Minnow, Upper Jeuno, H-8.",
+      "done": [
+        {
+          "event": "244:24"
+        }
+      ],
+      "head": "Talk to Deadly Minnow",
+      "text": "Deadly Minnow is in the Durable Shields shop. This is only for your first Borghertz's Hands quest. If you have finished one before, skip to the ??? in Port Jeuno.",
+      "zone": 244,
+      "spot": "deadly-minnow"
+    },
+    {
+      "title": "Pay Yin Pocanakhu",
+      "note": "Yin Pocanakhu, Lower Jeuno, J-8. Costs 1,000 gil.",
+      "done": [
+        {
+          "event": "245:220"
+        }
+      ],
+      "head": "Pay Yin Pocanakhu",
+      "text": "Yin Pocanakhu is in the Tenshodo area. Bring 1,000 gil and pay it. If you did not pay, talk to Yin Pocanakhu again. This is only for your first Borghertz's Hands quest.",
+      "zone": 245,
+      "spot": "yin-pocanakhu"
+    },
+    {
+      "title": "Examine the ???",
+      "note": "???, Port Jeuno, H-8. A cutscene.",
+      "done": [
+        {
+          "event": "246:20"
+        }
+      ],
+      "head": "Examine the ???",
+      "text": "The ??? is by the crates near the Auction House and the Jeuno Duty-Free Shop.",
+      "zone": 246,
+      "spot": "qm-borghertz"
+    },
+    {
+      "title": "Defeat Dark Spark",
+      "note": "Torch, Castle Zvahl Baileys, F-8 on the first map.",
+      "done": [],
+      "head": "Defeat Dark Spark",
+      "text": "Examine a torch to make Dark Spark appear. It is a level 55 Bomb with about 8,500 HP. It casts Bio III, Drain and Aspir and uses Berserk and Self-Destruct. If you lose, examine a torch again.",
+      "zone": 161,
+      "spot": "torch-2"
+    },
+    {
+      "title": "Examine the torch",
+      "note": "Torch, Castle Zvahl Baileys, F-8. You get the Shadow flames.",
+      "done": [
+        {
+          "key_item": 211
+        }
+      ],
+      "head": "Examine the torch",
+      "text": "After Dark Spark is defeated, examine the same torch again.",
+      "zone": 161,
+      "spot": "torch-2"
+    },
+    {
+      "title": "Return to the ???",
+      "note": "???, Port Jeuno, H-8. You get the Gallant Gauntlets.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Guslam",
-      "text": "",
-      "zone": 244,
-      "spot": "guslam"
+      "head": "Return to the ???",
+      "text": "Examine the ??? again with the Shadow flames. Have a free inventory slot for the Gallant Gauntlets.",
+      "zone": 246,
+      "spot": "qm-borghertz"
     }
   ]
 }

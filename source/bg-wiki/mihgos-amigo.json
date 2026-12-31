@@ -1,8 +1,10 @@
 {
  "page": "Mihgo's Amigo",
- "taken": "2026-12-28",
- "changed": "left out: pictures",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Nanaa Mihgo multiple times till the Quest is flagged.\n • If done as a level 40+ Thief, it will potentially begin the Quests The Tenshodo Showdown (THF AF 1), As Thick as Thieves (THF AF 2) and/or Hitting the Marquisate (THF AF 3). You will need to finish these first to flag this Quest.\n • (Optional): Speak to Cha Lebagta.\n• You will have to obtain 4 Yagudo Necklaces.\n • They can be purchased from the Auction House. ( ➞ Others ➞ Beast-made)\n • Alternatively, they can be obtained by killing Yagudos () in Tahrongi Canyon or Giddeus.\n • Optional: Activate the Records of Eminence objective \"Combat (Wide Area) -> Combat (Spoils) 2 -> Spoils (Yagudo Bead Necklace)\" for sparks and experience, if you're farming the drops yourself.\n• Trade Nanaa Mihgo the Necklaces to complete the Quest.\nNotes\n• Completing this Quest raises your fame in Norg.\n • It takes 53 completions of this Quest to raise your Norg fame to level 4, which is enough to start The Sahagin's Stash (Utsusemi: Ichi) and Trial by Water.\n• The completion of this Quest is one of the requirements to obtain Nanaa Mihgo's Trust."
+  "• Speak to Nanaa Mihgo multiple times till the Quest is flagged.\n • If done as a level 40+ Thief, it will potentially begin the Quests The Tenshodo Showdown (THF AF 1), As Thick as Thieves (THF AF 2) and/or Hitting the Marquisate (THF AF 3). You will need to finish these first to flag this Quest.\n • (Optional): Speak to Cha Lebagta.",
+  "• You will have to obtain 4 Yagudo Necklaces.\n • They can be purchased from the Auction House. ( ➞ Others ➞ Beast-made)\n • Alternatively, they can be obtained by killing Yagudos () in Tahrongi Canyon or Giddeus.\n • Optional: Activate the Records of Eminence objective \"Combat (Wide Area) -> Combat (Spoils) 2 -> Spoils (Yagudo Bead Necklace)\" for sparks and experience, if you're farming the drops yourself.",
+  "• Trade Nanaa Mihgo the Necklaces to complete the Quest."
  ]
 }

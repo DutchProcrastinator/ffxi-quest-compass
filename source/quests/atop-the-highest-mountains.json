@@ -2,9 +2,8 @@
   "name": "Atop the Highest Mountains",
   "label": "Jeuno quest",
   "order": 13069,
-  "about": "Jeuno quest.",
+  "about": "Maat sends you into the frozen north to push your limits further.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 129
@@ -16,21 +15,77 @@
   "requires": [
     "in-defiant-challenge"
   ],
-  "finished": "Quest complete.",
+  "finished": "Quest complete. Your level cap is now 60 and you have the title Summit Breaker. Next for Maat is Whence Blows the Wind.",
   "steps": [
     {
-      "title": "Go to Maat",
-      "note": "Maat, H-5.",
+      "title": "Accept Maat's test",
+      "note": "Maat, H-5. Accept the quest.",
+      "head": "Talk to Maat and accept",
+      "text": "You need to have finished In Defiant Challenge and be on a job of level 51 or higher. Talk to Maat and accept the quest. They ask for three frigicite from caves in Xarcabard, which you can get in any order.",
+      "zone": 243,
+      "spot": "maat",
+      "cutscene": "243:82",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Get the round frigicite",
+      "note": "??? at the end of the Boreal Tiger's cave, I-5. You get a key item.",
+      "head": "Examine the ??? in the cave at I-5",
+      "text": "Touch the ??? at the far end of the cave for the round frigicite. You don't have to defeat the Boreal Tiger that guards it: you can ride in on a mount, or hold it while you examine the spot. It sees you even through Invisible, casts fire magic and can use Mighty Strikes. If you defeat it, it returns after about 5 minutes.",
+      "zone": 112,
+      "spot": "boreal-tiger-qm",
+      "any_order": true,
+      "done": [
+        {
+          "key_item": 222
+        }
+      ]
+    },
+    {
+      "title": "Get the square frigicite",
+      "note": "??? at the end of the Boreal Coeurl's cave, J-6. You get a key item.",
+      "head": "Examine the ??? in the cave at J-6",
+      "text": "Touch the ??? at the far end of the cave for the square frigicite. You don't have to defeat the Boreal Coeurl that guards it: you can ride in on a mount, or hold it while you examine the spot. It sees you even through Invisible, casts lightning magic and can use Perfect Dodge. It may draw you in if you engage it. If you defeat it, it returns after about 5 minutes.",
+      "zone": 112,
+      "spot": "boreal-coeurl-qm",
+      "any_order": true,
+      "done": [
+        {
+          "key_item": 223
+        }
+      ]
+    },
+    {
+      "title": "Get the triangular frigicite",
+      "note": "??? at the end of the Boreal Hound's cave, G-10. You get a key item.",
+      "head": "Examine the ??? in the cave at G-10",
+      "text": "Touch the ??? at the far end of the cave for the triangular frigicite. You don't have to defeat the Boreal Hound that guards it: you can ride in on a mount, or hold it while you examine the spot. It detects sound and low HP, casts ice magic and can use Blood Weapon. If you defeat it, it returns after about 5 minutes.",
+      "zone": 112,
+      "spot": "boreal-hound-qm",
+      "any_order": true,
+      "done": [
+        {
+          "key_item": 224
+        }
+      ]
+    },
+    {
+      "title": "Bring the frigicite to Maat",
+      "note": "Maat, H-5. Level cap 60.",
+      "head": "Talk to Maat",
+      "text": "Talk to Maat with all three frigicite to finish the quest. This raises your level cap to 60.",
+      "zone": 243,
+      "spot": "maat",
+      "cutscene": "243:84",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "243:84",
-      "head": "Go to Maat",
-      "text": "",
-      "zone": 243,
-      "spot": "maat"
+      ]
     }
   ]
 }

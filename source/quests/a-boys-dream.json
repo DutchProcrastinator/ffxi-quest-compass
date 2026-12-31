@@ -2,34 +2,23 @@
   "name": "A Boy's Dream",
   "label": "San d'Oria quest",
   "order": 10057,
-  "about": "San d'Oria quest.",
+  "about": "A fishing tale for a paladin of San d'Oria.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 80,
-    "bit": 91
-  },
-  "completed": {
-    "log": 144,
-    "bit": 91
-  },
-  "requires": [
-    "sharpening-the-sword"
-  ],
+  "current": {"log": 80, "bit": 91},
+  "completed": {"log": 144, "bit": 91},
+  "requires": ["sharpening-the-sword"],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Ailbeche",
-      "note": "Ailbeche, J-9.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Ailbeche",
-      "text": "",
-      "zone": 231,
-      "spot": "ailbeche"
-    }
+    {"title": "Talk to Ailbeche", "note": "Northern San d'Oria, J-8. The quest starts.", "done": [{"active": true}], "zone": 231, "spot": "ailbeche", "head": "Talk to Ailbeche", "text": "First finish Sharpening the Sword. You need Paladin as your main job, level 50 or higher. Talk to Ailbeche and accept the quest."},
+    {"title": "Talk to Exoroche", "note": "Helbort's Blades, Southern San d'Oria, K-7", "done": [{"event": "230:50"}], "zone": 230, "spot": "exoroche", "head": "Talk to Exoroche", "text": "Exoroche is at Helbort's Blades. Do this before you trade a Giant Shell Bug to Ailbeche."},
+    {"title": "Return to Ailbeche", "note": "Northern San d'Oria, J-8", "done": [{"event": "231:39"}, {"event": "231:15"}], "zone": 231, "spot": "ailbeche", "head": "Talk to Ailbeche again", "text": "Tell Ailbeche about your visit. Do not skip this: the wiki warns that you then use up a Giant Shell Bug you meant to fish with."},
+    {"title": "Have Giant Shell Bugs", "note": "Auction House, or Dreadbug in Crawlers' Nest, H-9", "done": [{"item": 17001}, {"event": "231:15"}, {"key_item": 218}], "zone": 197, "spot": "dreadbug-qm", "head": "Get Giant Shell Bugs", "text": "Get more than one: one goes to Ailbeche, and you need bait for fishing. Buy them at the Auction House, under Fishing Gear. Or examine the ??? southwest of H-9 on map 2 of Crawlers' Nest to spawn Dreadbug, a level 52 notorious monster that drops up to four. You can spawn it once per game day, only while this quest is active."},
+    {"title": "Trade a bug to Ailbeche", "note": "Northern San d'Oria, J-8", "done": [{"event": "231:15"}], "zone": 231, "spot": "ailbeche", "head": "Trade a Giant Shell Bug to Ailbeche", "text": "Trade one Giant Shell Bug and nothing else."},
+    {"title": "Fish up Odontotyrannus", "note": "Castle Oztroja, pond on map 7, H-8 and H-9", "done": [{"item": 4562}, {"event": "231:47"}, {"event": "248:85"}, {"key_item": 218}], "zone": 151, "head": "Fish in Castle Oztroja", "text": "Bring a fishing rod and Giant Shell Bugs as bait; no fishing skill is needed. A Clothespole or Composite Fishing Rod is a good choice. On map 1, take the Brass Door at I-8; if you pull the wrong lever, move away quickly to avoid the trapdoor. On map 2, take exit F at G-7, then go to I on the next map to reach map 7. Fish in the pond in the big square room and defeat the Odontotyrannus, a level 52 pugil that is aggressive to sound, to get the fish of the same name."},
+    {"title": "Trade the fish to Ailbeche", "note": "Northern San d'Oria, J-8", "done": [{"event": "231:47"}, {"event": "248:85"}, {"key_item": 218}], "zone": 231, "spot": "ailbeche", "head": "Trade the Odontotyrannus to Ailbeche", "text": "Trade the Odontotyrannus to Ailbeche."},
+    {"title": "Trade the fish to Zaldon", "note": "Selbina, H-9. You get the Knight's boots.", "done": [{"event": "248:85"}, {"key_item": 218}], "zone": 248, "spot": "zaldon", "head": "Trade the Odontotyrannus to Zaldon", "text": "Zaldon is inside the Fishermen's Guild. Trade the Odontotyrannus and nothing else. You get the Knight's boots, a key item."},
+    {"title": "Return to Ailbeche", "note": "Northern San d'Oria, J-8", "done": [{"event": "231:25"}], "zone": 231, "spot": "ailbeche", "head": "Talk to Ailbeche", "text": "Talk to Ailbeche now that you have the Knight's boots."},
+    {"title": "Talk to Exoroche", "note": "Helbort's Blades, Southern San d'Oria, K-7", "done": [{"event": "230:32"}], "zone": 230, "spot": "exoroche", "head": "Talk to Exoroche again", "text": "Exoroche is at Helbort's Blades. Do this after talking to Ailbeche."},
+    {"title": "Examine the Prince Royal's door", "note": "Chateau d'Oraguille, H-7. You get the Gallant Leggings.", "done": [{"completed": true}], "zone": 233, "spot": "prince-royal-door", "head": "Examine the door of the Prince Royal's room", "text": "Keep one inventory slot free for the Gallant Leggings. If your inventory is full, make room and examine the door again."}
   ]
 }

@@ -3,9 +3,8 @@
   "label": "San d'Oria quest",
   "page": "The Rivalry/The Competition",
   "order": 10041,
-  "about": "San d'Oria quest.",
+  "about": "Help a fisherman in a contest against his brother.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 75
@@ -15,21 +14,52 @@
     "bit": 75
   },
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "Quest complete. You received Lu Shang's Fishing Rod and the Testimonial key item.",
   "steps": [
     {
-      "title": "Go to Joulet",
-      "note": "Joulet, H-8.",
+      "title": "Talk to Gallijaux",
+      "note": "Gallijaux, H-8. Accept to start the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "232:300",
+      "head": "Talk to Gallijaux",
+      "text": "You can't take this quest if you have started The Competition, the same quest for his brother Joulet. The wiki asks for San d'Oria fame level 1. Gallijaux wants 10,000 Moat Carp and/or Forest Carp, which you can hand in a few at a time. Accept to start the quest.",
+      "zone": 232,
+      "spot": "gallijaux"
+    },
+    {
+      "title": "Get carp",
+      "note": "Moat Carp or Forest Carp: fish them or buy them.",
+      "done": [
+        {
+          "item": 4401
+        },
+        {
+          "item": 4289
+        },
+        {
+          "event": "232:303"
+        }
+      ],
+      "head": "Get Moat Carp or Forest Carp",
+      "text": "Buy them at the Auction House, or fish them yourself. Moat Carp bite in many fresh waters, such as Port San d'Oria and the Knight Well in West Ronfaure (G-10). Forest Carp bite in places such as Yhoator Jungle. You need 10,000 in total, but not all at once."
+    },
+    {
+      "title": "Trade 10,000 carp",
+      "note": "Gallijaux, H-8. Trade in batches until you reach 10,000.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "232:303",
-      "head": "Go to Joulet",
-      "text": "",
+      "head": "Trade the carp to Gallijaux",
+      "text": "Trade only Moat Carp and Forest Carp, as often as you like, until you have given 10,000. Each Moat Carp pays 10 gil and each Forest Carp 15 gil. Ufanne, next to him, tells how many you have handed in; you may need to talk to her twice. Keep a free inventory slot for the last trade, when you get Lu Shang's Fishing Rod and the Testimonial key item.",
       "zone": 232,
-      "spot": "joulet"
+      "spot": "gallijaux"
     }
   ]
 }

@@ -1,8 +1,10 @@
 {
  "page": "Gates to Paradise",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak with Olbergieut to begin quest. You will receive Scripture of Wind\n• Travel to K-8 in La Theine Plateau (its at the tail end wall of the Holla Crag) and look for an NPC named Faurbellant\n• Speak to Faubellant and he will give you Scripture of Water\n• Return to Olbergieut and speak with him to end quest."
+  "• Speak with Olbergieut to begin quest. You will receive Scripture of Wind",
+  "• Travel to K-8 in La Theine Plateau (its at the tail end wall of the Holla Crag) and look for an NPC named Faurbellant\n• Speak to Faubellant and he will give you Scripture of Water",
+  "• Return to Olbergieut and speak with him to end quest."
  ]
 }

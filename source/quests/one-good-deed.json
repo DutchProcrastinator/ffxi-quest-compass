@@ -2,9 +2,8 @@
   "name": "One Good Deed?",
   "label": "Windurst quest",
   "order": 12085,
-  "about": "Windurst quest.",
+  "about": "Help settle who owns an island.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 92
@@ -17,18 +16,91 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Chipmy-Popmy",
-      "note": "Chipmy-Popmy, C-8.",
+      "title": "Talk to Chipmy-Popmy",
+      "note": "Port Windurst, C-8. The quest starts.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "240:594",
+      "zone": 240,
+      "spot": "chipmy-popmy",
+      "head": "Talk to Chipmy-Popmy",
+      "text": "You need Windurst fame level 5 first, also as a citizen of Bastok. Accept when Chipmy-Popmy asks. You may have to talk more than once before the cutscene plays."
+    },
+    {
+      "title": "Defeat the six Peerifools",
+      "note": "Purgonorgo Isle in Bibiki Bay, H-9. Examine the ??? to make them appear.",
+      "done": [],
+      "zone": 4,
+      "spot": "qm-deed",
+      "head": "Examine the ??? and defeat six Peerifools",
+      "text": "The Manaclipper takes you to the island from the Sunset Docks. Tswe Panipahr in Bibiki Bay sells the ticket for 80 gil. The six Peerifools are level 48 mandragoras. They use Dream Flower often, their attacks can put you to sleep, and other mandragoras nearby join in. Defeat all six without leaving the zone, or you have to fight them again."
+    },
+    {
+      "title": "Examine the ??? again",
+      "note": "Same place, H-9. You get the Deed to Purgonorgo Isle.",
+      "done": [
+        {
+          "event": "4:34"
+        },
+        {
+          "key_item": 614
+        }
+      ],
+      "zone": 4,
+      "spot": "qm-deed",
+      "head": "Examine the ??? again",
+      "text": "Do this after all six Peerifools are dead, before you leave the zone. You get the Deed to Purgonorgo Isle, a key item."
+    },
+    {
+      "title": "Return to Chipmy-Popmy",
+      "note": "Port Windurst, C-8",
+      "done": [
+        {
+          "event": "240:595"
+        }
+      ],
+      "zone": 240,
+      "spot": "chipmy-popmy",
+      "head": "Tell Chipmy-Popmy about the deed",
+      "text": "Talk to Chipmy-Popmy with the deed. You may have to talk more than once. Make sure a cutscene plays, or nothing will happen in Boneyard Gully."
+    },
+    {
+      "title": "Enter Boneyard Gully",
+      "note": "From Attohwa Chasm, F-6 or H-6. A cutscene plays.",
+      "done": [
+        {
+          "event": "8:8"
+        }
+      ],
+      "places": [
+        [
+          7,
+          "boneyard-gully"
+        ],
+        [
+          7,
+          "boneyard-gully-h6"
+        ]
+      ],
+      "head": "Enter Boneyard Gully",
+      "text": "You see the cutscene on entering, and receive the Map of the Attohwa Chasm unless you already own it. Coming from the Maze of Shakhrami, cross the bridge to the eastern side of Attohwa Chasm. Then go into the caves at I-8, come out at F-7 and take the next tunnel at F-6."
+    },
+    {
+      "title": "Report to Chipmy-Popmy",
+      "note": "Port Windurst, C-8. You get 3,200 gil and 2,000 experience points.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "240:597",
-      "head": "Go to Chipmy-Popmy",
-      "text": "",
       "zone": 240,
-      "spot": "chipmy-popmy"
+      "spot": "chipmy-popmy",
+      "head": "Talk to Chipmy-Popmy to finish",
+      "text": "Talk to Chipmy-Popmy after the cutscene in Boneyard Gully. You get 3,200 gil and 2,000 experience points."
     }
   ]
 }

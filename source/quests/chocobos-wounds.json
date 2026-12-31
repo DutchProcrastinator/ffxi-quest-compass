@@ -2,9 +2,8 @@
   "name": "Chocobo's Wounds",
   "label": "Jeuno quest",
   "order": 13005,
-  "about": "Jeuno quest.",
+  "about": "Help nurse a chocobo back to health.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 4
@@ -17,18 +16,53 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Brutus",
-      "note": "Brutus, G-7.",
+      "title": "Talk to Brutus",
+      "note": "Brutus, Upper Jeuno G-7. Starts the quest.",
+      "head": "Talk to Brutus",
+      "text": "You need level 20 on your main job, and later four Gausebit Grass. The first talk with Brutus starts another quest, Chocobo on the Loose!. Talk to Brutus two more times to get this one, and choose \"Nope, never!\".",
+      "zone": 244,
+      "spot": "brutus",
+      "cutscene": "244:71",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Get Gausebit Grass",
+      "note": "Four are needed. Auction House, or from monsters.",
+      "head": "Get four Gausebit Grass",
+      "text": "Buy them on the Auction House under Weapons > Ammo & Misc. > Pet Items. Or get them from Wadi Hares (level 11-14) in Dangruf Wadi, or Crane Flies (level 18-21) in Meriphataud Mountains. Gysahl Greens do not work.",
+      "done": [
+        {
+          "item": 534
+        },
+        {
+          "event": "244:57"
+        }
+      ]
+    },
+    {
+      "title": "Feed the chocobo",
+      "note": "Chocobo next to Osker, G-7. You get the Chocobo license.",
+      "head": "Trade Gausebit Grass to the chocobo",
+      "text": "Trade one Gausebit Grass to the chocobo next to Osker, not to Osker. It takes six tries, about a minute apart. The first two fail and do not use up the grass; each of the other four takes one, so trade exactly one. If the chocobo will not eat yet, wait until the next minute starts and trade again.",
+      "zone": 244,
+      "spot": "wounded-chocobo",
+      "cutscene": "244:64",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "244:64",
-      "head": "Go to Brutus",
-      "text": "",
-      "zone": 244,
-      "spot": "brutus"
+      ]
+    }
+  ],
+  "bring": [
+    {
+      "item": 534,
+      "name": "Gausebit Grass",
+      "until": 2
     }
   ]
 }

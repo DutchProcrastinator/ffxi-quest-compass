@@ -2,9 +2,8 @@
   "name": "A Candlelight Vigil",
   "label": "Jeuno quest",
   "order": 13007,
-  "about": "Jeuno quest.",
+  "about": "Help a woman in Upper Jeuno light a candle in someone's memory.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 6
@@ -14,21 +13,96 @@
     "bit": 6
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 531,
+      "name": "Lanolin Cube",
+      "until": 3
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Ilumida",
-      "note": "Ilumida, G-8.",
+      "title": "Talk to Ilumida",
+      "note": "Upper Jeuno, G-8. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 50
+        }
+      ],
+      "cutscene": "244:192",
+      "zone": 244,
+      "spot": "ilumida",
+      "head": "Talk to Ilumida",
+      "text": "You need Jeuno fame level 4 first. Talk to Ilumida and accept to start the quest. If you turn Ilumida down, talk again to accept."
+    },
+    {
+      "title": "Talk to Rouliette",
+      "note": "Temple of the Goddess, Upper Jeuno, H-9. Starts Candle-making.",
+      "done": [
+        {
+          "event": "244:36"
+        },
+        {
+          "key_item": 50
+        }
+      ],
+      "zone": 244,
+      "spot": "rouliette",
+      "head": "Ask Rouliette for a candle",
+      "text": "Rouliette is in the Temple of the Goddess. Talking to Rouliette starts the quest Candle-making, which gets you the candle. You are asked to bring a Lanolin Cube."
+    },
+    {
+      "title": "Get a Lanolin Cube",
+      "note": "Battering Rams in La Theine Plateau, level 21-23.",
+      "done": [
+        {
+          "item": 531
+        },
+        {
+          "event": "244:37"
+        },
+        {
+          "key_item": 50
+        }
+      ],
+      "zone": 102,
+      "head": "Get a Lanolin Cube",
+      "text": "Battering Rams in La Theine Plateau drop it, not every time. They are level 21 to 23 and attack on sight. There are only two, and each comes back after 10 minutes. Rams in Lufaise Meadows, Abyssea - La Theine and Caedarva Mire drop it too."
+    },
+    {
+      "title": "Trade the cube to Rouliette",
+      "note": "Upper Jeuno, H-9. You get the Holy candle.",
+      "done": [
+        {
+          "key_item": 50
+        },
+        {
+          "event": "244:37"
+        }
+      ],
+      "cutscene": "244:37",
+      "zone": 244,
+      "spot": "rouliette",
+      "head": "Trade the Lanolin Cube to Rouliette",
+      "text": "Trade one Lanolin Cube to Rouliette in the Temple of the Goddess. This finishes Candle-making and gives you the Holy candle, a key item."
+    },
+    {
+      "title": "Take the candle to Ilumida",
+      "note": "Upper Jeuno, G-8. You get a Flower Necklace.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "244:194",
-      "head": "Go to Ilumida",
-      "text": "",
       "zone": 244,
-      "spot": "ilumida"
+      "spot": "ilumida",
+      "head": "Bring the candle to Ilumida",
+      "text": "Talk to Ilumida with the Holy candle. Keep one inventory slot free for the Flower Necklace. Change zones afterwards if you want to start the next quest, Searching for the Right Words."
     }
   ]
 }

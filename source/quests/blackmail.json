@@ -3,9 +3,8 @@
   "label": "San d'Oria quest",
   "page": "Blackmail",
   "order": 10038,
-  "about": "San d'Oria quest.",
+  "about": "Deliver an envelope for Dauperiat in Northern San d'Oria.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 71
@@ -15,21 +14,90 @@
     "bit": 71
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 530,
+      "name": "Castle Floor Plans",
+      "until": 4
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Dauperiat",
-      "note": "Dauperiat, I-10.",
+      "title": "Talk to Dauperiat",
+      "note": "Northern San d'Oria, I-10. You get the Suspicious envelope.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 161
+        }
+      ],
+      "cutscene": "231:643",
+      "zone": 231,
+      "spot": "dauperiat",
+      "head": "Talk to Dauperiat",
+      "text": "You need San d'Oria fame 3 and rank 3 or higher in your own nation. Dauperiat gives you the Suspicious envelope, a key item."
+    },
+    {
+      "title": "Deliver the envelope to Halver",
+      "note": "Chateau d'Oraguille, I-9. Cutscene.",
+      "done": [
+        {
+          "event": "233:549"
+        },
+        {
+          "active": true,
+          "not_key_item": 161
+        }
+      ],
+      "zone": 233,
+      "spot": "halver",
+      "head": "Deliver the envelope to Halver",
+      "text": "Talk to Halver for a cutscene. He takes the Suspicious envelope."
+    },
+    {
+      "title": "Return to Dauperiat",
+      "note": "Northern San d'Oria, I-10. He asks for a second job.",
+      "done": [
+        {
+          "event": "231:646"
+        }
+      ],
+      "zone": 231,
+      "spot": "dauperiat",
+      "head": "Return to Dauperiat",
+      "text": "Dauperiat asks you to get the castle floor plans back from the Orcs. Agree to the job. If you say no, talk to Dauperiat again."
+    },
+    {
+      "title": "Get the Castle Floor Plans",
+      "note": "Dropped by Orcish Serjeants in Davoi, Fort Ghelsba or Yughott Grotto.",
+      "done": [
+        {
+          "item": 530
+        },
+        {
+          "event": "231:648"
+        }
+      ],
+      "zone": 149,
+      "head": "Get the Castle Floor Plans",
+      "text": "Orcish Serjeants can drop them. In Davoi they are level 24 to 28, in Fort Ghelsba level 21 and in Yughott Grotto level 21 to 23. They are aggressive and link with each other."
+    },
+    {
+      "title": "Trade the plans to Dauperiat",
+      "note": "Northern San d'Oria, I-10. You get 900 gil.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "231:648",
-      "head": "Go to Dauperiat",
-      "text": "",
       "zone": 231,
-      "spot": "dauperiat"
+      "spot": "dauperiat",
+      "head": "Trade the Castle Floor Plans to Dauperiat",
+      "text": "Trade the Castle Floor Plans to Dauperiat to finish the quest. You receive 900 gil."
     }
   ]
 }

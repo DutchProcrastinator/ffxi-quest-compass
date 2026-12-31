@@ -1,8 +1,11 @@
 {
  "page": "Onion Rings",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Zone after completing the previous quest.\n• Speak to Kohlo-Lakolo for a storytelling sequence to begin this quest.\n • If you already have the Old ring, you'll skip ahead to the final cut scene.\n• Head to Castle Oztroja and head to the door at (I-8) on the first map.\n• Using the handles in front of the door, intentionally activate the trap door and fall down it.\n• Check the Blank Target in this room to receive an Old ring.\n• Return to Kohlo-Lakolo who will send you to the \"House of the Hero\" Windurst Walls (G-3) for your reward.\n • If you take too long to return the ring the quest will end when you return to Kohlo-Lakolo and you will not have to go to the \"House of the Hero\" afterwards. The quest is still considered complete.\n• Zone and return to Kohlo-Lakolo to receive your reward."
+  "• Zone after completing the previous quest.\n• Speak to Kohlo-Lakolo for a storytelling sequence to begin this quest.\n • If you already have the Old ring, you'll skip ahead to the final cut scene.",
+  "• Head to Castle Oztroja and head to the door at (I-8) on the first map.\n• Using the handles in front of the door, intentionally activate the trap door and fall down it.\n• Check the Blank Target in this room to receive an Old ring.",
+  "• Return to Kohlo-Lakolo who will send you to the \"House of the Hero\" Windurst Walls (G-3) for your reward.\n • If you take too long to return the ring the quest will end when you return to Kohlo-Lakolo and you will not have to go to the \"House of the Hero\" afterwards. The quest is still considered complete.",
+  "• Zone and return to Kohlo-Lakolo to receive your reward."
  ]
 }

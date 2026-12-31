@@ -2,9 +2,8 @@
   "name": "The Kind Cardian",
   "label": "Jeuno quest",
   "order": 13011,
-  "about": "Jeuno quest.",
+  "about": "Help a Cardian that has shut itself down.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 8
@@ -19,17 +18,69 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Panta-Putta",
-      "note": "Panta-Putta, G-9.",
+      "title": "Talk to Apururu",
+      "note": "Apururu, Windurst Woods, H-9: a cutscene.",
+      "head": "Talk to Apururu",
+      "text": "You need the Two of Swords key item, which you got at the end of The Lost Cardian, and later a Ten of Cups Card. The quest is already in your log. Talk to Apururu for a cutscene.",
+      "zone": 241,
+      "spot": "apururu",
+      "done": [
+        {
+          "event": "241:392"
+        }
+      ]
+    },
+    {
+      "title": "Get a Ten of Cups Card",
+      "note": "Ten of Cups, Outer Horutoto Ruins, J-8, or the Auction House.",
+      "head": "Get a Ten of Cups Card",
+      "text": "Buy the card at the Auction House, or defeat Ten of Cups (level 40-44) until it drops one. It is in the small room with the large locked door, under Dahlia Tower (F-11 in West Sarutabaruta). It is aggressive, detects sound and magic, and links. It comes back 15 minutes after it is killed, and Treasure Hunter helps the drop.",
+      "zone": 194,
+      "spot": "ten-of-cups",
+      "from": {
+        "115": "dahlia-tower"
+      },
+      "done": [
+        {
+          "item": 969
+        },
+        {
+          "event": "241:397"
+        }
+      ]
+    },
+    {
+      "title": "Trade the card to Apururu",
+      "note": "Apururu, Windurst Woods, H-9.",
+      "head": "Trade the Ten of Cups Card to Apururu",
+      "text": "Trade the Ten of Cups Card to Apururu for a cutscene. The Two of Swords key item is taken from you.",
+      "zone": 241,
+      "spot": "apururu",
+      "done": [
+        {
+          "event": "241:397"
+        }
+      ]
+    },
+    {
+      "title": "Return to Panta-Putta",
+      "note": "Panta-Putta, Lower Jeuno, G-10: the quest ends.",
+      "head": "Talk to Panta-Putta",
+      "text": "Talk to Panta-Putta to finish the quest. You receive a Green Cape, so keep one inventory slot free. If your inventory is full, make room and talk again.",
+      "zone": 245,
+      "spot": "panta-putta",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Panta-Putta",
-      "text": "",
-      "zone": 244,
-      "spot": "panta-putta"
+      ]
+    }
+  ],
+  "bring": [
+    {
+      "item": 969,
+      "name": "Ten of Cups Card",
+      "until": 2
     }
   ]
 }

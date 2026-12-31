@@ -2,9 +2,8 @@
   "name": "Borghertz's Chasing Hands",
   "label": "Jeuno quest",
   "order": 13050,
-  "about": "Jeuno quest.",
+  "about": "Recover a pair of old gauntlets made by the craftsman Borghertz.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 54
@@ -17,17 +16,131 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Guslam",
-      "note": "Guslam, H-8.",
+      "title": "Talk to Guslam",
+      "note": "Upper Jeuno, H-8. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Guslam in the Durable Shields shop",
+      "text": "First start the Windurst quest Fire and Brimstone, from Perih Vashai in Windurst Woods. Then talk to Guslam with Ranger as your main job, at level 50 or higher. No other Borghertz's Hands quest may be active. If Guslam doesn't offer the quest, check these.",
+      "zone": 244,
+      "spot": "guslam"
+    },
+    {
+      "title": "Get a Garlaige Coffer Key",
+      "note": "Garlaige Citadel. Skip it if you pick the lock as a Thief.",
+      "done": [
+        {
+          "item": 1047
+        },
+        {
+          "key_item": 210
+        }
+      ],
+      "head": "Get a Garlaige Coffer Key",
+      "text": "Monsters in Garlaige Citadel drop it, such as Hellmines, Fallen Mages and Fallen Majors (levels 59 to 62). It can't be bought at the Auction House. With Rhapsody in Umber, a Curio Vendor Moogle sells it for 5,000 gil. A Thief can use Thief's Tools on the coffer instead.",
+      "zone": 200
+    },
+    {
+      "title": "Open a Treasure Coffer",
+      "note": "Garlaige Citadel. You get the Old gauntlets.",
+      "done": [
+        {
+          "key_item": 210
+        }
+      ],
+      "head": "Open a Treasure Coffer in Garlaige Citadel",
+      "text": "Trade the Garlaige Coffer Key to a Treasure Coffer. The coffer is not always in the same place. You don't need to be on Ranger. With Thief's Tools, on main job Thief, opening can fail, set off a trap or bring a Mimic.",
+      "zone": 200
+    },
+    {
+      "title": "Show Guslam the gauntlets",
+      "note": "Upper Jeuno, H-8.",
+      "done": [
+        {
+          "event": "244:26"
+        }
+      ],
+      "head": "Talk to Guslam again",
+      "text": "Guslam looks at the Old gauntlets but can't repair them.",
+      "zone": 244,
+      "spot": "guslam"
+    },
+    {
+      "title": "Talk to Deadly Minnow",
+      "note": "Upper Jeuno, H-9. First Borghertz quest only.",
+      "done": [
+        {
+          "event": "244:24"
+        }
+      ],
+      "head": "Talk to Deadly Minnow in the Durable Shields shop",
+      "text": "This is only for your first Borghertz's Hands quest. If you have finished another one, skip this step and the next, and examine the ??? in Port Jeuno.",
+      "zone": 244,
+      "spot": "deadly-minnow"
+    },
+    {
+      "title": "Pay Yin Pocanakhu",
+      "note": "Lower Jeuno, J-8. Costs 1,000 gil.",
+      "done": [
+        {
+          "event": "245:220"
+        }
+      ],
+      "head": "Talk to Yin Pocanakhu and pay 1,000 gil",
+      "text": "She is in the Tenshodo area. Bring 1,000 gil: with less, she sends you away. Skip this if you have finished another Borghertz's Hands quest.",
+      "zone": 245,
+      "spot": "yin-pocanakhu"
+    },
+    {
+      "title": "Examine the ???",
+      "note": "Port Jeuno, H-8. A cutscene.",
+      "done": [
+        {
+          "event": "246:20"
+        }
+      ],
+      "head": "Examine the ??? by the crates",
+      "text": "It is at the crates near the Auction House and the Jeuno Duty-Free Shop. Borghertz asks you to bring Shadow flames.",
+      "zone": 246,
+      "spot": "qm-borghertz"
+    },
+    {
+      "title": "Defeat Dark Spark",
+      "note": "Castle Zvahl Baileys, F-8.",
+      "done": [],
+      "head": "Examine a torch and defeat Dark Spark",
+      "text": "Examine one of the torches to make Dark Spark appear. It is a level 55 bomb with about 8,500 HP that casts Bio III, Drain and Aspir. It can use Berserk, and Self-Destruct when it is nearly dead. It is weak to fire.",
+      "zone": 161,
+      "spot": "torch-2"
+    },
+    {
+      "title": "Take the Shadow flames",
+      "note": "Castle Zvahl Baileys, F-8.",
+      "done": [
+        {
+          "key_item": 211
+        }
+      ],
+      "head": "Examine a torch again",
+      "text": "After Dark Spark is defeated, examine one of the torches to get the Shadow flames. If Dark Spark appears again instead, defeat it first.",
+      "zone": 161,
+      "spot": "torch-2"
+    },
+    {
+      "title": "Return to the ???",
+      "note": "Port Jeuno, H-8. You get the Hunter's Bracers.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Guslam",
-      "text": "",
-      "zone": 244,
-      "spot": "guslam"
+      "head": "Examine the ??? again",
+      "text": "Keep one inventory slot free for the Hunter's Bracers. Later, on main job Ranger, you can get the Hunter's Braccae from a coffer in Crawlers' Nest and the Hunter's Jerkin from one in Monastic Cavern. They are not needed to finish this quest.",
+      "zone": 246,
+      "spot": "qm-borghertz"
     }
   ]
 }

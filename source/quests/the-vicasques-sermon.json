@@ -2,9 +2,8 @@
   "name": "The Vicasque's Sermon",
   "label": "San d'Oria quest",
   "order": 10010,
-  "about": "San d'Oria quest.",
+  "about": "Deliver Blue Peas to a friar on retreat in East Ronfaure.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 9
@@ -19,18 +18,64 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abioleget",
-      "note": "Abioleget, M-7.",
+      "title": "Talk to Abioleget",
+      "note": "Northern San d'Oria, M-7. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "231:589",
+      "zone": 231,
+      "spot": "abioleget",
+      "head": "Talk to Abioleget",
+      "text": "You need San d'Oria Fame 2 and Waters of the Cheval completed. Talk to Abioleget to start the quest; he asks you to deliver Blue Peas to Andelain."
+    },
+    {
+      "title": "Trade 70 gil to Abioleget",
+      "note": "Northern San d'Oria, M-7. You get Blue Peas.",
+      "done": [
+        {
+          "event": "231:591"
+        },
+        {
+          "item": 618
+        },
+        {
+          "event": "101:19"
+        }
+      ],
+      "zone": 231,
+      "spot": "abioleget",
+      "head": "Trade 70 gil to Abioleget",
+      "text": "Trade 70 gil to Abioleget to receive a pod of Blue Peas. Leave a free inventory slot for the item."
+    },
+    {
+      "title": "Give Blue Peas to Andelain",
+      "note": "East Ronfaure, J-11. Trade the Blue Peas.",
+      "done": [
+        {
+          "event": "101:19"
+        }
+      ],
+      "zone": 101,
+      "spot": "andelain",
+      "head": "Trade Blue Peas to Andelain",
+      "text": "Andelain is in a tower in the southeast of East Ronfaure. Trade him the Blue Peas."
+    },
+    {
+      "title": "Return to Abioleget",
+      "note": "Northern San d'Oria, M-7. You get a Brass Ring.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "231:600",
-      "head": "Go to Abioleget",
-      "text": "",
       "zone": 231,
-      "spot": "abioleget"
+      "spot": "abioleget",
+      "head": "Return to Abioleget",
+      "text": "Talk to Abioleget to finish the quest. Leave a free inventory slot for the Brass Ring."
     }
   ]
 }

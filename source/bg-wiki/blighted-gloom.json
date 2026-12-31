@@ -1,8 +1,13 @@
 {
  "page": "Blighted Gloom",
- "taken": "2026-12-28",
- "changed": "left out: tables",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Luto for a cutscene that begins the quest. She will ask you to retrieve a rare metal that drops from a NM named Metallic Slime from a certain location. She will ask you to go to one of the following three locations.\n• Touch the ??? spot for a brief cutscene; once it is finished the slime and your Adventuring Fellow will pop. Defeat the slime, then talk to your fellow to trigger a comment about Vitrallum. Touch the ??? to receive Vitrallum.\n • The slime can be spawned again 3 minutes after it's killed.\n• Return to Luto Mewrilah in Upper Jeuno.\n• You will then need to go to the northern part of the lake in Jugner Forest. From East Ronfaure, enter King Ranperre's Tomb. Exit King Ranperre's Tomb from (K-5), and examine the ??? spot next to the lake around (G-5) for a cutscene that completes the quest.\n • The Geomagnetic Fount to Jugner Forest is the fastest way there if you have already attuned to it beforehand.\n • Using Nexus Cape on someone who has access is another fast method."
+  "• Speak to Luto for a cutscene that begins the quest. She will ask you to retrieve a rare metal that drops from a NM named Metallic Slime from a certain location. She will ask you to go to one of the following three locations.",
+  "• Touch the ??? spot for a brief cutscene; once it is finished the slime and your Adventuring Fellow will pop. Defeat the slime, then talk to your fellow to trigger a comment about Vitrallum. Touch the ??? to receive Vitrallum.\n • The slime can be spawned again 3 minutes after it's killed.",
+  "• Touch the ??? spot for a brief cutscene; once it is finished the slime and your Adventuring Fellow will pop. Defeat the slime, then talk to your fellow to trigger a comment about Vitrallum. Touch the ??? to receive Vitrallum.",
+  "• Touch the ??? spot for a brief cutscene; once it is finished the slime and your Adventuring Fellow will pop. Defeat the slime, then talk to your fellow to trigger a comment about Vitrallum. Touch the ??? to receive Vitrallum.",
+  "• Return to Luto Mewrilah in Upper Jeuno.",
+  "• You will then need to go to the northern part of the lake in Jugner Forest. From East Ronfaure, enter King Ranperre's Tomb. Exit King Ranperre's Tomb from (K-5), and examine the ??? spot next to the lake around (G-5) for a cutscene that completes the quest.\n • The Geomagnetic Fount to Jugner Forest is the fastest way there if you have already attuned to it beforehand.\n • Using Nexus Cape on someone who has access is another fast method."
  ]
 }

@@ -2,9 +2,8 @@
   "name": "To Bee or Not to Bee?",
   "label": "Windurst quest",
   "order": 12037,
-  "about": "Windurst quest.",
+  "about": "Help an old speaker in Windurst with his sore throat.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 35
@@ -17,17 +16,114 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Raamimi",
-      "note": "Raamimi, F-7.",
+      "title": "Talk to Zayhi-Bauhi",
+      "note": "Zayhi-Bauhi, F-7. You hear him cough through a speech.",
+      "head": "Talk to Zayhi-Bauhi",
+      "text": "First you need Windurst fame level 2 and the quest The Postman Always K.O.s Twice completed. Talk to Zayhi-Bauhi until he coughs. With normal speech from him, talk to Kalupa-Tawalupa and Rutango-Botango while standing in front of him.",
+      "done": [
+        {
+          "event": "239:64"
+        }
+      ],
+      "zone": 239,
+      "spot": "zayhi-bauhi"
+    },
+    {
+      "title": "Talk to Raamimi",
+      "note": "Raamimi, F-7. You get a pot of honey and the quest.",
+      "head": "Talk to Raamimi",
+      "text": "Keep a free inventory slot for the pot of honey. Without it, you get neither the honey nor the quest.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "239:67"
+        }
+      ],
+      "zone": 239,
+      "spot": "raamimi"
+    },
+    {
+      "title": "Give Zayhi-Bauhi honey",
+      "note": "Zayhi-Bauhi, F-7. He clears his throat.",
+      "head": "Trade a pot of honey to Zayhi-Bauhi",
+      "text": "Trade him one pot of honey, with nothing else in the trade.",
+      "done": [
+        {
+          "event": "239:69"
+        }
+      ],
+      "zone": 239,
+      "spot": "zayhi-bauhi"
+    },
+    {
+      "title": "Talk to Kalupa-Tawalupa",
+      "note": "Kalupa-Tawalupa, F-7, by Zayhi-Bauhi.",
+      "head": "Talk to Kalupa-Tawalupa",
+      "text": "Talk to Kalupa-Tawalupa about how the honey worked.",
+      "done": [
+        {
+          "event": "239:72"
+        },
+        {
+          "event": "239:70"
+        }
+      ],
+      "zone": 239,
+      "spot": "kalupa-tawalupa",
+      "any_order": true
+    },
+    {
+      "title": "Talk to Rutango-Botango",
+      "note": "Rutango-Botango, F-7, by Zayhi-Bauhi.",
+      "head": "Talk to Rutango-Botango",
+      "text": "Talk to Rutango-Botango as well.",
+      "done": [
+        {
+          "event": "239:71"
+        },
+        {
+          "event": "239:70"
+        }
+      ],
+      "zone": 239,
+      "spot": "rutango-botango",
+      "any_order": true
+    },
+    {
+      "title": "Get 4 pots of honey",
+      "note": "From the Auction House, cooking or hornets.",
+      "head": "Get 4 more pots of honey",
+      "text": "You need four more pots. The Auction House lists honey under Ingredients. Without it, cook it from 4 Beehive Chips with a Wind Crystal (Cooking 12), or hunt Maneating Hornets in North or South Gustaberg (level 2-6), which can drop it.",
+      "done": [
+        {
+          "item": 4370
+        },
+        {
+          "event": "239:70"
+        }
+      ]
+    },
+    {
+      "title": "Give Zayhi-Bauhi 4 more honey",
+      "note": "Zayhi-Bauhi, F-7. Then Raamimi gives you 3 mulsum.",
+      "head": "Trade 4 pots of honey to Zayhi-Bauhi, one at a time",
+      "text": "Trade one pot, watch what happens, and repeat until you have given four. The fourth completes the quest. Then talk to Raamimi with a free inventory slot to get 3 bottles of Mulsum.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Raamimi",
-      "text": "",
       "zone": 239,
-      "spot": "raamimi"
+      "spot": "zayhi-bauhi"
+    }
+  ],
+  "bring": [
+    {
+      "item": 4370,
+      "name": "Pot of honey",
+      "until": 6
     }
   ]
 }

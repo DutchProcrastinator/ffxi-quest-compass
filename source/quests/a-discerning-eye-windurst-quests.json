@@ -3,9 +3,8 @@
   "label": "Windurst quest",
   "page": "A Discerning Eye (Windurst)",
   "order": 12082,
-  "about": "Windurst quest.",
+  "about": "Help return a lost item to an airship passenger.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 89
@@ -18,17 +17,46 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Pygmalion",
-      "note": "Pygmalion, M-7.",
+      "title": "Start the quest",
+      "note": "Pygmalion, Port Windurst M-7. Remember the person in the picture.",
+      "head": "Talk to Pygmalion and accept",
+      "text": "You need an airship pass for this quest, and 200 gil for the flight. Accept the quest. Pygmalion shows you a picture of the passenger who dropped the item. Remember well what that person looks like.",
+      "zone": 240,
+      "spot": "pygmalion",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 348
+        }
+      ]
+    },
+    {
+      "title": "Board the airship",
+      "note": "Airship to Jeuno, entrance by Honorio, M-7.",
+      "head": "Board the next airship",
+      "text": "Take the next airship from Port Windurst. You need your airship pass and 200 gil.",
+      "zone": 240,
+      "spot": "honorio",
+      "done": [
+        {
+          "event": "240:10002",
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Return the Dropped item",
+      "note": "On the airship. Pick the right passenger to get 500 gil.",
+      "head": "Give the item to the right passenger",
+      "text": "Several passengers on board look almost like the one in the picture. Talking to one lets you hand over the Dropped item. You get only one chance. The right person gets you 500 gil, a wrong one fails the quest.",
+      "zone": 225,
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Pygmalion",
-      "text": "",
-      "zone": 240,
-      "spot": "pygmalion"
+      ]
     }
   ]
 }

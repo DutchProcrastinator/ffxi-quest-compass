@@ -2,9 +2,8 @@
   "name": "Ghosts of the Past",
   "label": "Bastok quest",
   "order": 11051,
-  "about": "Bastok quest.",
+  "about": "Pass the trial Oggbi once set for his former student in Gusgen Mines.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 88,
     "bit": 51
@@ -14,21 +13,69 @@
     "bit": 51
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 605,
+      "name": "Pickaxe",
+      "until": 2
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Oggbi",
-      "note": "Oggbi, D-6.",
+      "title": "Talk to Oggbi",
+      "note": "Port Bastok, D-6. Requires Monk level 40 or higher.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "236:231",
+      "zone": 236,
+      "spot": "oggbi",
+      "head": "Talk to Oggbi",
+      "text": "Oggbi is inside the Steaming Sheep Restaurant. You must be a level 40 or higher Monk to start this quest, though you can finish it on any job. If your Hand-to-Hand skill is over 250, he offers the Asuran Fists trial first."
+    },
+    {
+      "title": "Get a Pickaxe",
+      "note": "Auction House, or buy one from Numa in Port Bastok (E-7).",
+      "done": [
+        {
+          "item": 605
+        },
+        {
+          "item": 13122
+        }
+      ],
+      "head": "Get a Pickaxe",
+      "text": "Buy a Pickaxe from the Auction House or a merchant. Numa sells them in the shop down the stairs in front of the Steaming Sheep Restaurant in Port Bastok. Keep the Pickaxe in your main inventory so you can trade it."
+    },
+    {
+      "title": "Defeat Wandering Ghost",
+      "note": "Gusgen Mines, ??? at G-7 (map 3). Drops Miner's Pendant.",
+      "done": [
+        {
+          "item": 13122
+        }
+      ],
+      "zone": 196,
+      "spot": "qm4",
+      "head": "Trade a Pickaxe to the ??? and defeat Wandering Ghost",
+      "text": "In Gusgen Mines, head straight ahead down the stairs and use the west switch to open the door to the second map. Go down the F-5 ramp to map 3. There, a Pickaxe traded to the ??? at G-7 calls Wandering Ghost. It is a level 45 undead ghost that detects sound and low HP, is weak to Fire, and resists Ice. Defeat it for the Miner's Pendant; your Pickaxe is not consumed, and respawn is about 3 minutes."
+    },
+    {
+      "title": "Trade the Miner's Pendant to Oggbi",
+      "note": "Port Bastok, D-6. Receive Beat Cesti.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "236:232",
-      "head": "Go to Oggbi",
-      "text": "",
       "zone": 236,
-      "spot": "oggbi"
+      "spot": "oggbi",
+      "head": "Trade the Miner's Pendant to Oggbi",
+      "text": "Return to Oggbi inside the Steaming Sheep Restaurant and trade him the Miner's Pendant. Make sure you have a free inventory slot for the Beat Cesti."
     }
   ]
 }

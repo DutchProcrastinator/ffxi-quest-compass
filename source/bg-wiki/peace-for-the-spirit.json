@@ -1,8 +1,16 @@
 {
  "page": "Peace for the Spirit",
- "taken": "2026-12-28",
- "changed": "left out: pictures",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• As a Red Mage, Talk to Curilla in Chateau d'Oraguille at (I-9) to start this quest.\n • Note: You don't have to be RDM for the remainder of this quest.\n• Head to Southern San d'Oria, find Sharzalion at (K-6) in the Lion Springs Tavern and speak to him.\n• Kill Miser Murphy in Fei'Yin for an Antique Coin.\n • He will pop at (H-8) on map1 if the quest is active.\n • 10 minute respawn time\n• Trade the coin to the Dry Fountain at (H-8) for a cutscene.\n• Head to Southern San d'Oria and speak to Sharzalion and then speak with Daggao who is in the bar as well.\n • Curilla has additional optional dialogue.\n• Go to Garlaige Citadel (G-8) behind the first banishing gate (map 2) click the Oaken Box in the first room to the left. This will spawn the Guardian Statue.\n • If you get the message \"Something feels wrong, but nothing happens.\", click off Sneak.\n• Kill him for a Nail Puller.\n• Trade the Nail Puller to the same Oaken box for a Cutscene.\n• Zone into Northern San d'Oria for a Cutscene and Warlock's Chapeau."
+  "• As a Red Mage, Talk to Curilla in Chateau d'Oraguille at (I-9) to start this quest.\n • Note: You don't have to be RDM for the remainder of this quest.",
+  "• Head to Southern San d'Oria, find Sharzalion at (K-6) in the Lion Springs Tavern and speak to him.",
+  "• Kill Miser Murphy in Fei'Yin for an Antique Coin.\n • He will pop at (H-8) on map1 if the quest is active.\n • 10 minute respawn time",
+  "• Trade the coin to the Dry Fountain at (H-8) for a cutscene.",
+  "• Head to Southern San d'Oria and speak to Sharzalion and then speak with Daggao who is in the bar as well.",
+  "• Head to Southern San d'Oria and speak to Sharzalion and then speak with Daggao who is in the bar as well.\n • Curilla has additional optional dialogue.",
+  "• Go to Garlaige Citadel (G-8) behind the first banishing gate (map 2) click the Oaken Box in the first room to the left. This will spawn the Guardian Statue.\n • If you get the message \"Something feels wrong, but nothing happens.\", click off Sneak.\n• Kill him for a Nail Puller.",
+  "• Trade the Nail Puller to the same Oaken box for a Cutscene.",
+  "• Zone into Northern San d'Oria for a Cutscene and Warlock's Chapeau."
  ]
 }

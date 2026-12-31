@@ -1,8 +1,10 @@
 {
  "page": "Mandragora-Mad",
- "taken": "2026-12-28",
- "changed": "left out: tables",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Yoran-Oran, who will request an item. See the below chart for details:\nNotes\n• Maxing fame (level 9) from the minimal level requires approximately 60x Cornettes. Other items may be weighted differently.\n• Reaching level 8 fame requires ~50x Cornettes.\n• There are Records of Eminence objectives under \"Combat (Wide Area) -> Combat (Spoils) 2\" for all of the possible turn-in items, if you're farming the drops yourself."
+  "• Speak to Yoran-Oran, who will request an item. See the below chart for details:",
+  "• There are Records of Eminence objectives under \"Combat (Wide Area) -> Combat (Spoils) 2\" for all of the possible turn-in items, if you're farming the drops yourself.",
+  "• Maxing fame (level 9) from the minimal level requires approximately 60x Cornettes. Other items may be weighted differently.\n• Reaching level 8 fame requires ~50x Cornettes."
  ]
 }

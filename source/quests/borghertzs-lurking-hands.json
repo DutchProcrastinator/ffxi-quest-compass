@@ -2,9 +2,8 @@
   "name": "Borghertz's Lurking Hands",
   "label": "Jeuno quest",
   "order": 13052,
-  "about": "Jeuno quest.",
+  "about": "Recover the Ninja's lost artifact gauntlets.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 56
@@ -17,17 +16,130 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Guslam",
-      "note": "Guslam, H-8.",
+      "title": "Talk to Guslam",
+      "note": "Upper Jeuno, H-8. The quest starts.",
+      "head": "Talk to Guslam",
+      "text": "You need I'll Take the Big Box at least started, with Ninja as your main job at level 50 or higher. No other Borghertz's Hands quest may be active: finish that one first. Guslam is in the Durable Shields shop.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 244,
+      "spot": "guslam"
+    },
+    {
+      "title": "Get a Cauldron Coffer Key",
+      "note": "From a Curio Vendor Moogle or monsters in Ifrit's Cauldron.",
+      "head": "Get a Cauldron Coffer Key",
+      "text": "Monsters in Ifrit's Cauldron drop it, such as Dire Bats (level 60-64) and Volcano Wasps (level 61-64). A nation's Curio Vendor Moogle sells it for 5,000 gil if you have Rhapsody in Umber. A Thief can skip the key and use Thief's Tools, sold on the Auction House or made with Goldsmithing.",
+      "done": [
+        {
+          "item": 1053
+        },
+        {
+          "key_item": 210
+        }
+      ]
+    },
+    {
+      "title": "Open a Treasure Coffer",
+      "note": "Ifrit's Cauldron. You get the Old gauntlets.",
+      "head": "Open a Treasure Coffer",
+      "text": "Trade the Cauldron Coffer Key to a Treasure Coffer. As a Thief you can trade Thief's Tools instead. You don't need to be on Ninja for this. You receive the Old gauntlets key item.",
+      "done": [
+        {
+          "key_item": 210
+        }
+      ],
+      "zone": 205
+    },
+    {
+      "title": "Show Guslam the gauntlets",
+      "note": "Upper Jeuno, H-8.",
+      "head": "Talk to Guslam",
+      "text": "Talk to Guslam with the Old gauntlets. Guslam can't repair them. If you have finished another Borghertz's Hands quest before, you can skip the next two people and go straight to the ??? in Port Jeuno.",
+      "done": [
+        {
+          "event": "244:26"
+        }
+      ],
+      "zone": 244,
+      "spot": "guslam"
+    },
+    {
+      "title": "Talk to Deadly Minnow",
+      "note": "Upper Jeuno, H-8.",
+      "head": "Talk to Deadly Minnow",
+      "text": "Deadly Minnow is in the Durable Shields shop. Skip this if you have finished another Borghertz's Hands quest.",
+      "done": [
+        {
+          "event": "244:24"
+        }
+      ],
+      "zone": 244,
+      "spot": "deadly-minnow"
+    },
+    {
+      "title": "Pay Yin Pocanakhu",
+      "note": "Lower Jeuno, J-8. It costs 1,000 gil.",
+      "head": "Talk to Yin Pocanakhu",
+      "text": "Yin Pocanakhu is in the Tenshodo H.Q. Bring 1,000 gil and pay it to go on. Without enough gil you are sent away: come back with the money. Skip this if you have finished another Borghertz's Hands quest.",
+      "done": [
+        {
+          "event": "245:220"
+        }
+      ],
+      "zone": 245,
+      "spot": "yin-pocanakhu"
+    },
+    {
+      "title": "Examine the ??? in Port Jeuno",
+      "note": "Port Jeuno, H-8. A cutscene.",
+      "head": "Examine the ???",
+      "text": "The ??? is by the crates near the Auction House and the duty-free shop. After the cutscene you are asked to bring Shadow flames. If the torches do nothing later, examine the ??? again and watch to the end.",
+      "done": [
+        {
+          "event": "246:20"
+        }
+      ],
+      "zone": 246,
+      "spot": "qm-borghertz"
+    },
+    {
+      "title": "Defeat Dark Spark",
+      "note": "Castle Zvahl Baileys, F-8. A battle.",
+      "head": "Defeat Dark Spark",
+      "text": "Examine one of the torches on the first map to make Dark Spark appear. It is a level 55 bomb that casts Bio III, Drain and Aspir. At low HP it can use Self-Destruct.",
+      "done": [],
+      "zone": 161,
+      "spot": "torch"
+    },
+    {
+      "title": "Examine the torch again",
+      "note": "Castle Zvahl Baileys, F-8. You get the Shadow flames.",
+      "head": "Examine the torch",
+      "text": "After the battle, examine the torch you used before. You receive the Shadow flames key item. If you left without doing this, you can come back and examine it later.",
+      "done": [
+        {
+          "key_item": 211
+        }
+      ],
+      "zone": 161,
+      "spot": "torch"
+    },
+    {
+      "title": "Return to the ???",
+      "note": "Port Jeuno, H-8. You get the Ninja Tekko.",
+      "head": "Examine the ??? again",
+      "text": "Keep one inventory slot free for the Ninja Tekko. The quest ends after the cutscene. Two more pieces of armor can then be found in coffers in Sea Serpent Grotto and The Boyahda Tree, opened with Ninja as your main job.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Guslam",
-      "text": "",
-      "zone": 244,
-      "spot": "guslam"
+      "zone": 246,
+      "spot": "qm-borghertz"
     }
   ]
 }

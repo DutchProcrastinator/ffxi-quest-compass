@@ -2,9 +2,8 @@
   "name": "Old Wounds",
   "label": "San d'Oria quest",
   "order": 10067,
-  "about": "San d'Oria quest.",
+  "about": "Curilla helps you sharpen your sword skills.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 102
@@ -14,21 +13,111 @@
     "bit": 102
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 4151,
+      "name": "Echo Drops",
+      "until": 5
+    },
+    {
+      "item": 4165,
+      "name": "Silent Oil",
+      "until": 5
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Curilla",
-      "note": "Curilla, I-9.",
+      "title": "Talk to Curilla",
+      "note": "Curilla, I-9. You get the Sapara of Trials.",
+      "head": "Talk to Curilla",
+      "text": "You need Sword skill 240, level 71 and WAR, RDM, PLD, DRK, BLU, COR or RUN as main job. Quit any other weapon skill quest first. Keep a free inventory slot for the Sapara of Trials. You also get the Weapon training guide. To do this quest alone, you also need the Loadstone from the quest Open Sesame.",
+      "zone": 233,
+      "spot": "curilla",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 343
+        }
+      ]
+    },
+    {
+      "title": "Break the latent",
+      "note": "Fight with the Sapara of Trials until it has 300 points.",
+      "head": "Break the latent on the Sapara of Trials",
+      "text": "Fight with the sword until its latent effect is gone. It needs 300 weapon skill points. At level 99 or higher, Bight Uragnite in Ceizak Battlegrounds (K-8) are a great choice. The guide can't see the points, so tick this step yourself.",
+      "done": []
+    },
+    {
+      "title": "Trade the sword to Curilla",
+      "note": "Curilla, I-9. You get the Map to the Annals of Truth.",
+      "head": "Trade the Sapara of Trials to Curilla",
+      "text": "Trade only the sword. If it does not have enough points yet, you get no map: fight with it more. If you lost the sword, talk to Curilla to get it again.",
+      "zone": 233,
+      "spot": "curilla",
+      "done": [
+        {
+          "event": "233:44"
+        },
+        {
+          "key_item": 344
+        }
+      ]
+    },
+    {
+      "title": "Get the Loadstone",
+      "note": "Lokpix, G-7. Do the quest Open Sesame.",
+      "head": "Get the Loadstone from Lokpix",
+      "text": "Finish the quest Open Sesame to get the Loadstone. With it you can use the weighted doors in Quicksand Caves alone. If others open the doors for you, you can skip this. The guide does not tick this step by itself.",
+      "zone": 114,
+      "spot": "lokpix",
+      "done": []
+    },
+    {
+      "title": "Open the Altepa Gate",
+      "note": "Western Altepa Desert, I-6. Four columns open it.",
+      "head": "Open the Altepa Gate",
+      "text": "Activate the Emerald (D-10), Sapphire (F-6), Topaz (G-9) and Ruby (I-8) columns. Do the Ruby Column last, as it is on the way to the gate. The gate stays open for 15 to 30 minutes. Get help with the columns, or have a second character behind the gate.",
+      "zone": 125,
+      "spot": "altepa-gate",
+      "done": []
+    },
+    {
+      "title": "Defeat Girtablulu",
+      "note": "???, I-6 in Quicksand Caves. A scorpion appears.",
+      "head": "Examine the ??? and defeat Girtablulu",
+      "text": "Go through the open Altepa Gate. Follow the path to the crossing and go north into the large room. You may need to clear the Antica there; the ??? is at its north end. Girtablulu is weak to ice and light. Take Echo Drops and Silent Oil.",
+      "zone": 208,
+      "spot": "qm-girtablulu",
+      "done": []
+    },
+    {
+      "title": "Get the Annals of Truth",
+      "note": "The same ???, I-6.",
+      "head": "Examine the ??? again",
+      "text": "Examine the ??? after the fight to get the Annals of Truth. Do this before you leave the zone, or you have to fight again.",
+      "zone": 208,
+      "spot": "qm-girtablulu",
+      "done": [
+        {
+          "key_item": 345
+        }
+      ]
+    },
+    {
+      "title": "Return to Curilla",
+      "note": "Curilla, I-9. You learn Savage Blade.",
+      "head": "Talk to Curilla",
+      "text": "Talk to Curilla with the Annals of Truth to finish the quest.",
+      "zone": 233,
+      "spot": "curilla",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "233:48",
-      "head": "Go to Curilla",
-      "text": "",
-      "zone": 233,
-      "spot": "curilla"
+      ]
     }
   ]
 }

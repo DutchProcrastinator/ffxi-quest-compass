@@ -2,33 +2,57 @@
   "name": "The Walls of Your Mind",
   "label": "Bastok quest",
   "order": 11069,
-  "about": "Bastok quest.",
+  "about": "Unlock the Asuran Fists Hand-to-Hand weapon skill for Oggbi.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 88,
-    "bit": 69
-  },
-  "completed": {
-    "log": 152,
-    "bit": 69
-  },
+  "current": {"log": 88, "bit": 69},
+  "completed": {"log": 152, "bit": 69},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Oggbi",
-      "note": "Oggbi, D-6.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "236:290",
-      "head": "Go to Oggbi",
-      "text": "",
+      "title": "Talk to Oggbi",
+      "note": "Port Bastok, D-6. You get the Knuckles of Trials and Weapon training guide.",
+      "done": [{"active": true}],
+      "cutscene": "236:286",
       "zone": 236,
-      "spot": "oggbi"
+      "spot": "oggbi",
+      "head": "Talk to Oggbi",
+      "text": "You need Hand-to-Hand skill 250 or higher, Monk or Puppetmaster at level 71, and no other weapon skill quest active. Keep one free inventory slot for the Knuckles of Trials. Oggbi gives you the Knuckles of Trials and the Weapon training guide key item."
+    },
+    {
+      "title": "Break the latent on Knuckles of Trials",
+      "note": "Earn 300 trial points with Weapon Skills and Skillchains.",
+      "done": [],
+      "head": "Break the latent on the Knuckles of Trials",
+      "text": "Equip the Knuckles of Trials and use Weapon Skills or close Skillchains against enemies that grant experience, Incredibly Easy Prey or higher, until you reach 300 points. A solo Weapon Skill gives 5 points, while closing a Level 1, 2, or 3 Skillchain gives 7, 9, or 11 points. The latent is broken when the weapon's earth and water resistances disappear from your active resistances display; the item description itself does not change."
+    },
+    {
+      "title": "Trade Knuckles of Trials to Oggbi",
+      "note": "Port Bastok, D-6. You get the Map to the Annals of Truth.",
+      "done": [{"event": "236:289"}, {"active": true, "key_item": 344}],
+      "zone": 236,
+      "spot": "oggbi",
+      "head": "Trade the Knuckles of Trials to Oggbi",
+      "text": "Trade the Knuckles of Trials to Oggbi once the latent is broken. He takes the weapon and gives you the Map to the Annals of Truth key item. If you have fewer than 300 points, he returns it; if you lose the weapon, talk to him to get another."
+    },
+    {
+      "title": "Defeat Bodach and examine the ???",
+      "note": "Bostaunieux Oubliette, I-8 (Map 3). You get the Annals of Truth.",
+      "done": [{"active": true, "key_item": 345}],
+      "zone": 167,
+      "spot": "bodach-qm",
+      "head": "Defeat Bodach and examine the ???",
+      "text": "Bring Silent Oil if you walk in through Chateau d'Oraguille: take the eastern door in the entry hall and follow the path north, then drop down at E-7/8 and head south and east to I-8 on Map 3. Examine the ??? to spawn Bodach, a skeleton weak to Fire and Light that resists Dark and is immune to Drain, Aspir, and Dark Sleep. After defeating it, examine the ??? again to receive the Annals of Truth key item."
+    },
+    {
+      "title": "Return to Oggbi",
+      "note": "Port Bastok, D-6. Unlocks Asuran Fists.",
+      "done": [{"completed": true}],
+      "cutscene": "236:290",
+      "zone": 236,
+      "spot": "oggbi",
+      "head": "Talk to Oggbi to finish",
+      "text": "Talk to Oggbi with the Annals of Truth to finish the quest and learn the Asuran Fists weapon skill."
     }
   ]
 }

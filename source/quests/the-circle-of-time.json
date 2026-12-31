@@ -2,9 +2,8 @@
   "name": "The Circle of Time",
   "label": "Jeuno quest",
   "order": 13057,
-  "about": "Jeuno quest.",
+  "about": "An old ring holds a riddle for a bard to solve.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 65
@@ -19,17 +18,123 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Imasuke",
-      "note": "Imasuke, E-6.",
+      "title": "Talk to Mertaire",
+      "note": "Mertaire in Lower Jeuno, I-8. They send you to an antique collector.",
+      "head": "Talk to Mertaire",
+      "text": "You need The Requiem finished first, which gave you the Star ring (tarnished). Talk to Mertaire. The quest is not in your log yet after this. The next step needs Bard as your main job, level 50 or higher.",
+      "zone": 245,
+      "spot": "mertaire",
+      "done": [
+        {
+          "event": "245:139"
+        },
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Talk to Imasuke",
+      "note": "Imasuke in Port Jeuno, E-6. The quest starts.",
+      "head": "Talk to Imasuke",
+      "text": "Set Bard as your main job, level 50 or higher, and accept the quest. You may change jobs afterwards. If nothing happens, check your job and level, and that you talked to Mertaire first.",
+      "zone": 246,
+      "spot": "imasuke",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Bury the ring",
+      "note": "Perennial Snow in Xarcabard, I-10, at the end of a short tunnel.",
+      "head": "Examine the Perennial Snow",
+      "text": "Examine the Perennial Snow to bury the ring. You must wait about one minute before you can take it back.",
+      "zone": 112,
+      "spot": "perennial-snow",
+      "done": [
+        {
+          "event": "112:3"
+        }
+      ]
+    },
+    {
+      "title": "Take the ring back",
+      "note": "Perennial Snow, I-10. You get the Star ring (indecipherable).",
+      "head": "Examine the Perennial Snow again",
+      "text": "Wait about one minute after burying the ring, then examine the Perennial Snow again. If you only get a message, wait a little longer.",
+      "zone": 112,
+      "spot": "perennial-snow",
+      "done": [
+        {
+          "event": "112:2"
+        }
+      ]
+    },
+    {
+      "title": "Show Imasuke the ring",
+      "note": "Imasuke in Port Jeuno, E-6.",
+      "head": "Talk to Imasuke",
+      "text": "Talk to Imasuke about the ring. They tell you to find someone who can read it.",
+      "zone": 246,
+      "spot": "imasuke",
+      "done": [
+        {
+          "event": "246:33"
+        }
+      ]
+    },
+    {
+      "title": "Talk to Chalvatot",
+      "note": "Chalvatot in Chateau d'Oraguille, F-7. You get the Moon ring.",
+      "head": "Talk to Chalvatot",
+      "text": "Talk to Chalvatot, listen to the instructions and accept. You receive the Moon ring, a key item. If you decline, talk to Chalvatot again.",
+      "zone": 233,
+      "spot": "chalvatot",
+      "done": [
+        {
+          "key_item": 227
+        }
+      ]
+    },
+    {
+      "title": "Defeat Bugaboo",
+      "note": "Altar in Monastic Cavern, I-8. Bugaboo appears and attacks.",
+      "head": "Examine the altar and fight Bugaboo",
+      "text": "Enter from Davoi at H-11 and go to the small round room with the altar. Clear the Orcs there, then examine the altar. Bugaboo is a level 63 ghost that attacks at once. An Orcish Warlord with True Sight roams the area. If you lose, examine the altar again.",
+      "zone": 150,
+      "spot": "altar",
+      "done": [],
+      "from": {
+        "149": "monastic-cavern-h11"
+      }
+    },
+    {
+      "title": "Examine the altar again",
+      "note": "Altar, I-8. A cutscene plays.",
+      "head": "Examine the altar",
+      "text": "After Bugaboo is defeated, examine the altar once more for the cutscene.",
+      "zone": 150,
+      "spot": "altar",
+      "done": [
+        {
+          "event": "150:3"
+        }
+      ]
+    },
+    {
+      "title": "Return to Chalvatot",
+      "note": "Chalvatot, F-7. You get the Choral Justaucorps.",
+      "head": "Talk to Chalvatot",
+      "text": "Keep one inventory slot free. Talk to Chalvatot to finish the quest. You get the Choral Justaucorps and the title Paragon of Bard Excellence.",
+      "zone": 233,
+      "spot": "chalvatot",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Imasuke",
-      "text": "",
-      "zone": 246,
-      "spot": "imasuke"
+      ]
     }
   ]
 }

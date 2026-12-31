@@ -2,9 +2,8 @@
   "name": "The All-New C-3000",
   "label": "Windurst quest",
   "order": 12025,
-  "about": "Windurst quest.",
+  "about": "Help Kopuro-Popuro teach a new Cardian what to bring back.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 18
@@ -16,20 +15,75 @@
   "requires": [
     "legendary-plan-b"
   ],
+  "bring": [
+    {
+      "item": 889,
+      "name": "Beetle Shell",
+      "until": 3
+    },
+    {
+      "item": 939,
+      "name": "Hecteyes Eye",
+      "until": 3
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Kopuro-Popuro",
-      "note": "Kopuro-Popuro, H-10.",
+      "title": "Talk to Kopuro-Popuro",
+      "note": "Windurst Woods, H-10. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "241:655",
+      "zone": 241,
+      "spot": "kopuro-popuro",
+      "head": "Talk to Kopuro-Popuro",
+      "text": "You need to have finished Legendary Plan B and to have Windurst fame 4. Talk to Kopuro-Popuro to start the quest. If it is not offered right after Legendary Plan B, change zones and talk again."
+    },
+    {
+      "title": "Have a Beetle Shell",
+      "note": "Auction House, or from beetles",
+      "done": [
+        {
+          "item": 889
+        },
+        {
+          "event": "241:657"
+        }
+      ],
+      "head": "Get a Beetle Shell",
+      "text": "Buy it at the Auction House, under Bonecraft materials. Without it: Stag Beetles, level 20 to 23, drop it in Jugner Forest and Meriphataud Mountains. Dung Beetles, level 23 to 26, drop it in Ordelle's Caves. Retto-Marutto in Windurst Woods, H-13, sells it for 500 gil, but only from Bonecraft rank Initiate."
+    },
+    {
+      "title": "Have a Hecteyes Eye",
+      "note": "Auction House, or from hecteyes: Ranguemont Pass",
+      "done": [
+        {
+          "item": 939
+        },
+        {
+          "event": "241:657"
+        }
+      ],
+      "head": "Get a Hecteyes Eye",
+      "text": "Buy it at the Auction House, under Alchemy materials. Without it: in Ranguemont Pass it drops from Hecteyes, level 31 to 34, and Taisai, level 35 to 38. Both are aggressive, and Hecteyes detect by sound. Odoba in Bastok Mines, K-6, sells it for 2,100 gil, but only from Alchemy rank Journeyman."
+    },
+    {
+      "title": "Trade both to Kopuro-Popuro",
+      "note": "Windurst Woods, H-10. You get 600 gil.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Kopuro-Popuro",
-      "text": "",
+      "cutscene": "241:657",
       "zone": 241,
-      "spot": "kopuro-popuro"
+      "spot": "kopuro-popuro",
+      "head": "Trade the two items to Kopuro-Popuro",
+      "text": "Trade the Beetle Shell and the Hecteyes Eye together in one trade. This finishes the quest and you get 600 gil."
     }
   ]
 }
