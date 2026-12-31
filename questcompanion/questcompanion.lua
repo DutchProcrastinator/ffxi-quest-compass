@@ -3,7 +3,7 @@
 -- FastCS, only when you click the button for it. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.99.11'
+_addon.version = '1.0'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')

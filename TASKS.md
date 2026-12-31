@@ -4,7 +4,7 @@
 Get 1.0 out, which also goes to Windower. The owner tested A1-A4, L1-L3, L6-L9, M1, M2 and M4 of the in-game checks on 2026-12-31; the other checks there wait until after 1.0.
 
 ## Before 1.0
-- Version 1.0, `python3 tools/build_release.py`, GitHub release, Windower pull request (ask first).
+- Version 1.0 is prepared (committed, not pushed). Left, each only when the owner says so: push, GitHub release (`docs/release-1.0.md`; then point the README's Install at it), Windower pull request (`docs/windower-submission.md`).
 
 ## After 1.0
 - The in-game checks not done yet: B to K, L4, L5, M3 (clean install) and N (0.99.9 to 0.99.11) in `TESTING.local.md` (private, not committed).

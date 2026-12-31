@@ -5,13 +5,15 @@
 
 **Done** (0.99.9 to 0.99.11): Upgrades maps are clickable; loose ends judged or fixed (see `TASKS.md`); Delkfutt porters. Tests pass; not tried in the game (N in `TESTING.local.md`). Copied to Windower.
 
-**Next:** 1.0 when the owner asks. No size question on Discord (the owner's call).
+**1.0:** prepared, committed locally, not pushed or published (see `TASKS.md`).
+
+**Next:** push and publish when the owner asks. No size question on Discord (the owner's call).
 
 ## Completed (2026-12-31)
 0.98 to 0.99.1: preparation for 1.0 (crash-safe saving, two bugs, licence and readme in the add-on folder, `tools/build_release.py`, `docs/windower-submission.md`). Not tried in the game.
 
 ## Current State
-- Add-on and source tests pass at 0.99.11. No known bugs.
+- Add-on tests pass at 1.0; source tests last run at 0.99.11 (`source/` unchanged since). No known bugs.
 - Not tried in the game: 0.50, 0.57 and newer (the owner's list in `TESTING.local.md`, not committed).
 - The unused-event, no-test and no-server-script `LOOK` lines were not read one by one. Spots no walking line reaches are in `ISLANDS` (`source/tests/test_guide.py`), why not looked into.
 - Server checkout for `check_quest.py`: the small-scripts container's `/root/quest-compass-stubs/server` (2026-12-26); copy its `data` and `scripts` here to check map squares too. It is older than `check_quest.py` expects: it has no `data/items.yaml` (for a run, one was made in the copy from `scripts/enum/item.lua`).
