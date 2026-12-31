@@ -78,3 +78,17 @@
 - [2026-12-30] A click on an item an NPC sells goes straight to the seller that is quickest to reach (asked by the owner; not in `quest-compass`). Sellers come from LandSandBoat (`tools/build_shops.py`); one only open at times (nation ranking, Astral Candescence) is left out when another always sells it; guild shops say their hours.
 - [2026-12-30] A step with `scan` marks the gathering points the game has loaded (`lib/scan.lua`), and keeps a faint mark for one you walked away from until you are within 30 yalms and it is gone — asked by the owner for The Price of Valor; the points move, so no fixed positions are stored.
 - [2026-12-30] Every gathering step scans, and every spot seen is kept in `data/points.lua` and drawn faint, also where the point has gone — asked by the owner; replaces forgetting a spot once you are close and it is empty.
+
+## Formats and ways of checking (moved from HANDOFF.md, 2026-12-31)
+
+**Monster pictures (0.49):** `lib/model.lua`, formats as in `teschnei/lotus-ffxi` (`ffxi/dat/os2`, `sk2`, `mo2`, `dxt3`); a bone's parent is the low byte of its field. `db/models.lua` from `tools/build_models.py <LandSandBoat checkout>` (`git sparse-checkout set data/zones`). Model file: 1300 + model below 1500, 51795 + model - 1500 below 3000, 99907 + model - 3000 from there; most from 3584 up have no model at that place, and equipped looks are left out. Copied to Windower's folder, not tried in the game.
+
+**Checking that routes make sense:** plan from each step's place to the next with `travel.options`, everything owned and the game's real files; flag no way, walks over 7 minutes and ways over 10 minutes.
+
+**Checking the logic without the game:** feed the same random progress to `guide.py` and `lib/story.lua` and compare `current`, `step`, `completed`, `active`. Last run: only differences were in Wings of the Goddess with everything done (which line's last quest is shown).
+
+**Checking the teleports route:** give `Collector.plan` and `collect.plan` the same random progress and start; take the app's `ways` from `guide.Guide(...)`, a bare `Travel` measures no paths. Last run: 30 of 30 the same; 150 stops plan in 2.6 s of CPU without the JIT.
+
+**Checking routes without the game:** give `Travel.options` in `travel.py` and `travel.options` in `lib/travel.lua` the same random trips (Lua node numbers are one higher); the same for `Floors.at` and `Roads.route` with the game folder. Last run: all the same but ties. Scripts were temporary.
+
+**Checking the layout without the game:** dump the stand-in's `prims` and `texts` (positions, sizes, colours) from a copy of `tests/test_addon.lua` and draw them with ImageMagick.
