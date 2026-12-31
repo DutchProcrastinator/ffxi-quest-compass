@@ -12,7 +12,7 @@
 - Add-on and Python tests pass at 0.89; not tried in the game, not copied to Windower's folder. `merge.py` change not tried on a real import.
 
 **Goal (owner, 2026-12-30):** real steps for all stubs, in `quest-companion` only (`quest-compass` is outdated; never write there). All runs on the small-scripts container. Abyssea first, then the main missions from the start of the game, then other quests. Let `agy` run until the weekly Gemini limit is spent (resets 2027-01-06 19:04 UTC). Since 2026-12-31 (owner): both writers run unattended overnight; collect when the owner is up, no 15-minute checks.
-The writers are done: timers stopped. The container's `/root/quest-compass-agy` is still there (step 9: the owner decides, since the checker did not pass cleanly).
+The writers are done. The container's `/root/quest-compass-agy` was deleted on 2026-12-31 (owner), with its server checkout: `check_quest.py` needs a new server checkout.
 
 - Other sessions may be editing this checkout (`git status` first); only the collecting session edits `source/quests` and `questcompanion/db`.
 - Still unchecked in the game: 0.50, 0.57 and newer (`TASKS.md`).
@@ -20,7 +20,7 @@ The writers are done: timers stopped. The container's `/root/quest-compass-agy` 
 - Windower (`Windower4/`) and the game are below the `drive_c` named in `~/.config/quest-compass/config.json`.
 
 ## Next Step
-Ask the owner about the cleanup (step 9 below); try the new quests in the game (`TASKS.md`).
+Try the new quests in the game (`TASKS.md`).
 
 **Import** (`source/` unless said):
 1. Into a new empty folder FETCHED: the container's `repo/` (without `.git`) as `repo/`, and each written job of `jobs/` as `jobs/<id>/` (only `quests/<id>.json`, `quests/places.json`, `questcompass/wiki.py`, `tools/build_wiki.py` are needed).
@@ -32,4 +32,3 @@ Ask the owner about the cleanup (step 9 below); try the new quests in the game (
 6. Reword what `python3 -B tools/queue/copied.py <new quests>` lists.
 7. `python3 -B -m unittest discover tests` (needs about 2 min): missing item names go in `TERMS` (`questcompass/wiki.py`); spots no line reaches go in `ISLANDS` (`tests/test_guide.py`) after checking their position.
 8. At the root: `python3 -B tools/build_data.py`, `git checkout questcompanion/db/locks.lua`, raise `_addon.version`, `luajit tests/test_addon.lua`, update docs, commit, push, copy `questcompanion/.` to Windower's `addons/questcompanion/`.
-9. **Cleanup (owner, 2026-12-31):** once all quests are written, imported, pushed **and verified to be good** (import steps 5-8 pass on all of them; the owner approved the deletion on those terms), free the container's inodes: stop `qc-agy-order.timer` and `qc-claude-order.timer`, then delete `/root/quest-compass-agy` (about 15 GB, 1.9 million inodes; `jobs/` and `jobs-claude/` are nearly all of it). Deleting can't be undone: check no stubs are left first, and keep the other services' files.
