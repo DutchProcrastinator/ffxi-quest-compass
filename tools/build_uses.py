@@ -11,8 +11,10 @@ from pathlib import Path
 
 from build_data import ROOT, SOURCE, bring, lua
 
-# The usage tables' types that are a quest or an upgrade. Left out: monsters, battlefields, events, gardening and such.
-TYPES = {"", "q", "quest", "m", "mission", "u", "upgrade", "magian", "trials", "aug", "c"}
+# The usage tables' types that are a quest or mission, and those that are an upgrade. Left out: monsters,
+# battlefields, events, gardening and such. A table without a type mostly lists quests.
+QUESTS = {"", "q", "quest", "m", "mission"}
+UPGRADES = {"u", "upgrade", "magian", "trials", "aug", "c"}
 # What the wiki has no table or link for.
 EXTRA = {"Imperial Bronze Piece": "Mog Locker lease", "Imperial Mythril Piece": "Mog Locker",
          "Imperial Gold Piece": "Mog Locker", "Carbon Fishing Rod": "Songbirds in a Snowstorm",
@@ -43,16 +45,17 @@ def title(value):
 
 
 def wiki_uses(pages):
-    """(item, what asks for it) pairs."""
+    """(item, what asks for it, whether that is an upgrade) triples."""
     for page, text in pages:
         for table in templates(text, "Item Quest Usage Table"):
             kind = re.search(r"\|\s*Type\s*=[ \t]*(\w*)", table)
-            if (kind.group(1).lower() if kind else "") not in TYPES:
+            kind = kind.group(1).lower() if kind else ""
+            if kind not in QUESTS | UPGRADES:
                 continue
             for entry in templates(table, "Item Quest Usage"):
                 name = re.search(r"\|\s*Name\s*=[ \t]*([^\n]*)", entry)
                 if name and title(name.group(1)):
-                    yield page, title(name.group(1))
+                    yield page, title(name.group(1)), kind in UPGRADES
         for header in templates(text, "Quest Header"):
             needs = re.search(r"\|\s*Item Reqs\s*=(.*?)(?=\n\s*\||\n?\}\}\s*$)", header, re.S)
             if not needs:
@@ -60,7 +63,7 @@ def wiki_uses(pages):
             # A link straight after {{KI}} is a key item: you can't sell those.
             for found in re.finditer(r"(\{\{KI\}\}\s*)?\[\[([^\]|#:]+)[\]|]", needs.group(1)):
                 if not found.group(1):
-                    yield found.group(2).strip(), page
+                    yield found.group(2).strip(), page, False
 
 
 def main(folder):
@@ -76,22 +79,25 @@ def main(folder):
 
     uses = {}
 
-    def add(item, what):
+    def add(item, what, upgrade=False):
         id = by_name.get(plain(what))
         found = uses.setdefault(plain(item), {})
-        found.setdefault(id or plain(what), [quests[id]["name"] if id else what, id])
+        # What the guide has as a quest is one. So is what any source calls a quest.
+        one = found.setdefault(id or plain(what), [quests[id]["name"] if id else what, id or upgrade])
+        if not id and not upgrade:
+            one[1] = False
 
     for id, quest in quests.items():
         for entry in bring(quest):
             add(entry["name"], quest.get("page") or quest["name"])
     with gzip.open(folder / "bg-wiki.jsonl.gz", "rt", encoding="utf8") as dump:
         pages = ((page["title"], page["wikitext"]) for page in map(json.loads, dump))
-        for item, what in wiki_uses(pages):
-            add(item, what)
+        for item, what, upgrade in wiki_uses(pages):
+            add(item, what, upgrade)
     for item, what in EXTRA.items():
-        add(item, what)
+        add(item, what, what.startswith("Mog Locker"))
 
-    # An entry is {name} or {name, quest id}.
+    # An entry is {name} or {name, quest id} for a quest or mission, {name, true} for an upgrade.
     out = {item: [[v for v in one if v] for one in found.values()] for item, found in sorted(uses.items()) if item}
     path = ROOT / "questcompanion" / "bg-wiki" / "uses.lua"
     path.write_text("-- From BG Wiki (https://www.bg-wiki.com), CC BY-NC-SA 3.0, changed: only item and quest names. Not GPL.\n"

@@ -1670,6 +1670,12 @@ do
     game.progress.quests[tostring(truth.done_log)] = table.concat(flags)
     kept = upgrades.sections(game)[1].rows[1]
     assert(kept.need:find('Forging New Bonds', 1, true) and not kept.need:find('The Truth Lies Hid', 1, true))
+    -- What upgrades ask for has a section of its own.
+    res.items[503] = {en = '100 Byne Bill', enl = '100 byne bill'}
+    game.stored = {[503] = {{'inventory', 4}}}
+    local found = upgrades.sections(game)
+    assert(found[1].id == 'keep-upgrades' and found[1].rows[1].need:find('Relic Weapons', 1, true))
+    assert(found[2].id ~= 'keep')
 end
 command('records')
 frames()

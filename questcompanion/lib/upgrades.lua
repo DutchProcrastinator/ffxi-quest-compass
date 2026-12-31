@@ -393,26 +393,30 @@ end
 
 local uses, uses_of       -- bg-wiki/uses.lua: what asks for each item, by its name
 
--- What you have that an unfinished quest or an upgrade asks for, so you don't sell it or throw it away.
+-- What you have that an unfinished quest or mission, or an upgrade, asks for, so you don't sell it or throw it
+-- away. Two sections; an item both ask for is in both.
 local function keeping(who)
     if uses_of ~= who.folder then
         local chunk = loadfile(who.folder .. 'bg-wiki/uses.lua')
         uses_of, uses = who.folder, chunk and chunk()
     end
-    if not uses then return nil end
-    local rows = {}
+    if not uses then return {} end
+    local quests, others = {}, {}
     for _, id in ipairs(sorted_ids(who.stored)) do
         local item = who.res.items[id]
         local found = item and (uses[plain(item.en or '')] or uses[plain(item.enl or '')])
-        local wanted, quest = {}, nil
+        local asked, upgraded, quest = {}, {}, nil
         for _, use in ipairs(found or {}) do
-            local asks = use[2] and story.by_id[use[2]]
-            if not (asks and story.completed(asks, who.progress)) then
-                wanted[#wanted + 1] = use[1]
+            local asks = type(use[2]) == 'string' and story.by_id[use[2]]
+            if use[2] == true then
+                upgraded[#upgraded + 1] = use[1]
+            elseif not (asks and story.completed(asks, who.progress)) then
+                asked[#asked + 1] = use[1]
                 quest = quest or asks and use[2]
             end
         end
-        if wanted[1] then
+        local function add(rows, wanted, open)
+            if not wanted[1] then return end
             local total, places = 0, {}
             for _, place in ipairs(who.stored[id]) do
                 total, places[#places + 1] = total + place[2], place[1]
@@ -421,12 +425,18 @@ local function keeping(who)
             local more = #wanted > 4 and (' and %d more'):format(#wanted - 4) or ''
             local need = ('For %s%s. In %s.'):format(table.concat(wanted, ', ', 1, math.min(#wanted, 4)), more,
                                                     table.concat(places, ', '))
-            rows[#rows + 1] = row(item.en, false, 'x' .. total, need, nil, quest, links.url(item.enl or item.en))
+            rows[#rows + 1] = row(item.en, false, 'x' .. total, need, nil, open, links.url(item.enl or item.en))
         end
+        add(quests, asked, quest)
+        add(others, upgraded)
     end
-    table.sort(rows, function(a, b) return a.name < b.name end)
-    return section('keep', "Don't sell", rows, 'What you have that an unfinished quest or an upgrade asks for. A finished '
-                   .. 'quest no longer counts, also one you can repeat. Crafting is not looked at.', false)
+    local function by_name(a, b) return a.name < b.name end
+    table.sort(quests, by_name)
+    table.sort(others, by_name)
+    return {section('keep', "Don't sell: quests and missions", quests, 'What you have that an unfinished quest or '
+                    .. 'mission asks for. A finished one no longer counts, also one you can repeat.', false),
+            section('keep-upgrades', "Don't sell: upgrades", others, 'What you have that an upgrade asks for, whether '
+                    .. 'you still want that upgrade or not. Crafting is not looked at.', false)}
 end
 
 -- The sections of the page. game: {res, folder, progress, player, spells, bags, masters, master, stored}: bags are the
@@ -444,7 +454,7 @@ function upgrades.sections(game)
     local function add(found)
         if found and found.rows[1] then out[#out + 1] = found end
     end
-    add(keeping(who))
+    for _, found in ipairs(keeping(who)) do add(found) end
     add(storage(who))
     add(jobs(who))
     add(weapon_skills(who))
