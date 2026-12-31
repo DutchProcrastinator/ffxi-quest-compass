@@ -2,6 +2,7 @@
   "name": "The Swarm",
   "label": "Crystal War quest",
   "order": 7031,
+  "open": true,
   "about": "Fight an endless swarm of monsters inside the Silvermines.",
   "checked": false,
   "current": {

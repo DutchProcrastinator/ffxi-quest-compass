@@ -2,6 +2,7 @@
   "name": "A Moonlight Requite",
   "label": "Abyssea quest",
   "order": 5026,
+  "open": true,
   "finale": true,
   "about": "Epilogue quest of the Abyssea storyline.",
   "checked": false,

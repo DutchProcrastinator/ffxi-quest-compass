@@ -716,7 +716,8 @@ class Guide:
         return any(self.completed(q, progress) for q in self.endings)
 
     def passed(self, quest, progress, known=None):
-        """Completed, or not needed any more: another nation's quest did the job, a later one is under way,
+        """Completed, or not needed any more: another nation's quest did the job, a later one is under way, the
+        player took the quest that rules this one out,
         or the nations' story is finished and this is a mission it was finished without.
         known: answers so far for this progress, by quest id. Without it the long chain of quests is walked over and over."""
         known = {} if known is None else known
@@ -728,7 +729,10 @@ class Guide:
             def proves(q):
                 return "mission" not in q and self.active(q, logs) or self.passed(q, progress, known)
             known[quest["id"]] = (self.completed(quest, progress) or "mission" in quest and series_of(quest) in NATIONS and self.settled(progress)
-                                  or any(proves(q) for q in self.needed_by.get(quest["id"], ())))
+                                  or any(proves(q) for q in self.needed_by.get(quest["id"], ()))
+                                  # Only one of the two can be done: taking the other one rules this one out.
+                                  or any(self.completed(q, progress) or self.active(q, logs)
+                                         for q in (self.by_id[i] for i in quest.get("instead", ()) if i in self.by_id)))
         return known[quest["id"]]
 
     def expansion(self, quest):
@@ -739,11 +743,12 @@ class Guide:
 
     def current(self, progress, expansion=None):
         """The first quest or mission that is still to do, in the whole story or one expansion; the last one when all are done.
-        The whole story passes over those whose end the game never shows ("open"): they would hold up everything after them."""
+        Those whose end the game never shows ("open") are passed over, as they would hold up everything after them.
+        Such a mission is still shown where one expansion is picked."""
         known = {}
         logs = progress.get("quests", {})
         story = [q for q in self.quests if expansion in (None, self.expansion(q)) and not self.other_nation(q, logs)] or self.quests
-        return next((q for q in story if not (expansion is None and q.get("open")) and not self.passed(q, progress, known)), story[-1])
+        return next((q for q in story if not ((expansion is None or "mission" not in q) and q.get("open")) and not self.passed(q, progress, known)), story[-1])
 
     def expansions(self, quest, progress):
         """For the sidebar: how far the player is in each expansion, and which one this quest is from."""

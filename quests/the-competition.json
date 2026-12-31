@@ -3,6 +3,7 @@
   "label": "San d'Oria quest",
   "page": "The Rivalry/The Competition",
   "order": 10042,
+  "instead": ["the-rivalry"],
   "about": "Help one of two brothers win a fishing contest.",
   "checked": false,
   "current": {

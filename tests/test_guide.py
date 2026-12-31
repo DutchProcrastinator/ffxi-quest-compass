@@ -844,12 +844,16 @@ class GuideTest(unittest.TestCase):
             if quest["id"] in ("steamed-rams", "snake-on-the-plains") and self.guide.completed(quest, state):     # one nation's quest 1 is enough
                 seen.append(quest["id"])
                 continue
-            if quest.get("open"):       # its end is never seen: only its own expansion stops there
+            if any(self.guide.completed(self.guide.by_id[i], state) for i in quest.get("instead", ())):       # only one of the two
+                self.assertNotEqual(self.guide.current(state)["id"], quest["id"])
+                seen.append(quest["id"])
+                continue
+            if quest.get("open"):       # its end is never seen: only a mission's own expansion stops there
                 if quest is not self.guide.quests[-1]:      # else it is the last resort
                     self.assertNotEqual(self.guide.current(state)["id"], quest["id"])
                 if expansion == "tvr":     # not even the current one is known
                     self.assertIsNone(self.guide.active(quest, state["quests"]))
-                else:
+                elif "mission" in quest:
                     self.assertEqual(self.guide.current(state, expansion)["id"], quest["id"])
                 seen.append(quest["id"])
                 continue
@@ -883,7 +887,7 @@ class GuideTest(unittest.TestCase):
                 towns[quest["completed"]["log"]].append(quest["completed"]["bit"])
             else:
                 {"wotg": completed, "soa": quests, "toau": errands, "abyssea": abyssea}[expansion].append(quest["completed"]["bit"])
-        self.assertEqual((mission, len(completed)), (54, 93))
+        self.assertEqual((mission, len(completed)), (54, 91))
         counts = {e: sum(self.guide.expansion(q) == e for q in self.guide.quests) for e in ("original", "zilart", "cop", "toau", "wotg", "acp", "amk", "asa", "rov", "soa", "abyssea", "tvr")}
         self.assertEqual(counts, {"original": 582, "zilart": 17, "cop": 33, "toau": 118, "wotg": 149, "acp": 12, "amk": 15, "asa": 15, "rov": 94, "soa": 202, "abyssea": 192, "tvr": 46})
         self.assertEqual(len(set(seen)), len(self.guide.quests))
@@ -922,6 +926,20 @@ class GuideTest(unittest.TestCase):
         state = {"quests": logs(nation=2, errand=65535, nations=(end - 1,))}
         self.assertFalse(self.guide.finished(state))
         self.assertFalse(self.guide.expansions(current, state)[0]["finished"])
+
+    def test_one_of_two_quests(self):
+        """After one of an exclusive pair the other is not asked for any more."""
+        for one, other in (("the-rivalry", "the-competition"), ("elder-memories", "the-old-lady")):
+            for taken, left in ((one, other), (other, one)):
+                for part in ("current", "completed"):
+                    bit = self.guide.by_id[taken][part]
+                    state = {"quests": {str(bit["log"]): (1 << bit["bit"]).to_bytes(32, "little").hex()}}
+                    self.assertTrue(self.guide.passed(self.guide.by_id[left], state), f"{left} after {taken}")
+            self.assertFalse(self.guide.passed(self.guide.by_id[one], {"quests": logs()}))
+
+    def test_quests_the_game_never_completes(self):
+        for name in ("the-swarm", "a-moonlight-requite", "ad-infinitum"):
+            self.assertTrue(self.guide.by_id[name].get("open"), name)
 
     def test_rhapsodies(self):
         """Its log has only the current mission, with numbers that skip some."""
@@ -969,7 +987,7 @@ class GuideTest(unittest.TestCase):
         self.assertEqual(guide_.required([guide_.by_id["c"], guide_.by_id["side"]]), set())
         abyssea = [q for q in self.guide.quests if self.guide.expansion(q) == "abyssea"]
         needed = self.guide.required(abyssea)
-        self.assertEqual(len(needed), 27)           # 15 main quests, 9 zone quests and the 3 that open them
+        self.assertEqual(len(needed), 26)           # 14 main quests (the last never completes), 9 zone quests and the 3 that open them
         order = [q["id"] for q in abyssea if q["id"] in needed]
         for quest in order:                         # each one after what it waits for
             self.assertTrue(all(order.index(need) < order.index(quest) for need in self.guide.by_id[quest].get("requires", [])), quest)

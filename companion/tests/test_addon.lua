@@ -2310,4 +2310,18 @@ do
     floors.at = at
 end
 
+-- Of an exclusive pair, the story does not ask for the other one after you take one.
+do
+    story.list()
+    local completed, active = story.completed, story.active
+    story.completed = function(quest) return quest.id == 'the-rivalry' end
+    story.active = function() return false end
+    local memory = {ticks = {}, logs = {}, events = {}}
+    local progress = {quests = {}, events = {}, key_items = {}, items = {}}
+    local before = story.by_id['the-rivalry']
+    assert(story.after(before, memory, progress).id ~= 'the-competition')
+    story.completed, story.active = completed, active
+    for _, id in ipairs({'the-swarm', 'a-moonlight-requite', 'ad-infinitum'}) do assert(story.by_id[id].open, id) end
+end
+
 print('ok')

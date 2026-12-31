@@ -5,7 +5,7 @@ Written 2026-12-31. How things work and what was found out: `docs/notes.md` (loo
 - `quest-companion` is now `companion/` here, the repository and folder are `ffxi-quest-compass`, paths below naming `../quest-companion` or `source/` mean `companion/` and the top level.
 - Porting steps 4 and 5 (`TASKS.md`, "To port to the app") are paused until the owner says.
 - A zoomed map shows your square and the squares in view, app and add-on 1.0.4. Not tried in the game or in the app's window.
-- Add-on 1.0.3 (only its link changed). The owner's next check for it: try it in the game.
+- The owner's next check for the add-on: try it in the game.
 - The owner's standing yes: publish a GitHub release for each new version.
 - The GitHub fork `Lua` stays: it carries the open now-playing pull request. The local `../windower-lua` clone was removed.
 - 1.0.2 is not tried in the game, so neither is Windower's `sqlite3` with it (`tests/sqlite3.lua` stands in for it).
@@ -15,6 +15,7 @@ Written 2026-12-31. How things work and what was found out: `docs/notes.md` (loo
 - Windower (`Windower4/`) and the game are below the `drive_c` named in `~/.config/quest-compass/config.json`.
 
 ## Completed
+- Add-on 1.0.5 and the app: only one of an exclusive quest pair is asked for, and quests the game never completes no longer hold up the story (`instead`, `open` in `quests/`). From Chronicle's forum and issues. Not tried in the game.
 - The Log page (quests under way, Records of Eminence; add-on 0.14), Go back after any link, and the Upgrades page's "Don't sell" lists and map sellers, ported from `../quest-companion` (step 3 of 5). Not tried in the game or in the app's window; the demo was clicked through in a browser at 800 and 1280 pixels.
 - Item lines per bag, the way to an item's seller with Go back, and Extra step icons, ported from `../quest-companion` (step 2 of 5). 284 tests pass. Not tried in the game or in the app's window; the demo's page seen in headless Firefox at 420 and 1280 pixels. `tools/build_shops.py` (moved to the shared tools) was not run again: no server checkout here; `shops.json` is unchanged.
 - Data patches ported from `../quest-companion` (step 1 of 5): `questcompass/patches.py`, optional steps, game hours, Bring lines. 191 tests pass. Not tried in the game or in the app's window; page seen in headless Firefox at 420 and 1280 pixels. Open: with the traced cliff the Stone Monument and the exit at (-104, -428) in Sauromugue Champaign [S] have no walking way, in the add-on too (`ISLANDS`).

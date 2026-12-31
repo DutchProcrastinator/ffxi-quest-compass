@@ -2,6 +2,7 @@
   "name": "Elder Memories",
   "label": "Other areas quest",
   "order": 14020,
+  "instead": ["the-old-lady"],
   "about": "Prove yourself to Isacio in Selbina.",
   "checked": false,
   "current": {

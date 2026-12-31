@@ -281,6 +281,11 @@ local function passed(quest, context)
             if answer then break end
             answer = not other.mission and story.active(other, progress) or passed(other, context)
         end
+        -- Only one of the two can be done: taking the other one rules this one out.
+        for _, id in ipairs(quest.instead or {}) do
+            local other = story.by_id[id]
+            answer = answer or other ~= nil and (story.completed(other, progress) or story.active(other, progress))
+        end
     end
     known[quest.id] = answer and true or false
     return known[quest.id]
@@ -337,7 +342,8 @@ local function whole_story(progress)
 end
 
 -- The first quest or mission still to do, in the chosen expansion or in the whole story; the last one when all are done.
--- The whole story passes over those whose end the game never shows ("open"): they would hold up everything after them.
+-- Those whose end the game never shows ("open") are passed over, as they would hold up everything after them. Such a
+-- mission is still shown where one expansion is picked.
 function story.next(memory, progress)
     local context = context_of(memory, progress)
     -- While the nation is unknown every nation's missions count.
@@ -347,7 +353,7 @@ function story.next(memory, progress)
         if (not memory.expansion or quest.exp == memory.expansion) and (not quest.nation or not mine or quest.nation == mine)
                 and (not quest.campaign or quest.campaign == context.campaign) then
             local ticked = (memory.ticks[quest.id] or 0) >= quest.steps
-            if not (not memory.expansion and quest.open) and not ticked and not passed(quest, context) then return quest end
+            if not ((not memory.expansion or not quest.mission) and quest.open) and not ticked and not passed(quest, context) then return quest end
             last = quest
         end
     end

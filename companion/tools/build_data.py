@@ -179,6 +179,7 @@ def main():
                       "open": quest.get("open") or None, "finale": quest.get("finale") or None, "log": None if mission else now["log"], "bit": now.get("bit"),
                       "done_log": over.get("log"), "done_bit": over.get("bit"),
                       "requires": guide.plain[quest["id"]][1] or None,        # as written: for Bastok's campaign
+                      "instead": quest.get("instead"),
                       "url": wiki.url(quest.get("page", quest["name"])),
                       "waits": {i: s["wait"] if "from" in s["wait"] else
                                 {"day": s["wait"]["day"], "zone": s["wait"].get("zone") or None, "after": s["wait"].get("after")}

@@ -2,6 +2,7 @@
   "name": "The Old Lady",
   "label": "Other areas quest",
   "order": 14010,
+  "instead": ["elder-memories"],
   "about": "An old woman in Mhaura has a favour to ask.",
   "checked": false,
   "current": {

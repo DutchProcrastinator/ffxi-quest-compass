@@ -37,6 +37,8 @@ A file with `"stub": true` has one step and only BG Wiki's words. Replace it wit
 | `mission` | Missions only: the number in `scripts/globals/missions.lua` (counted from 0). |
 | `current`, `completed` | Quest: `{"log": 136, "bit": N}` and `{"log": 200, "bit": N}`, N from `scripts/globals/quests.lua`. Mission: `{"log": 128}` and `{"log": 216, "bit": 64 + mission}`. Rhapsodies: see below. |
 | `requires` | The quest files that must be finished first: see `check` in the script's first section. `getCurrentMission(...) >= X` means the mission before X. |
+| `instead` | Optional: the quest files that rule this one out, for quests of which only one can be done. Set it in both. |
+| `open` | Optional: `true` where the game never marks the quest completed, so the story does not wait for it. |
 | `bring` | Optional: `[{"item": id, "name": "...", "until": step}]`. `until` is the last step, counted from 0, at which the player still needs it. |
 | `finished` | What the player received and what comes next. |
 | `steps` | One for each thing the player does. |

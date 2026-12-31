@@ -2,6 +2,7 @@
   "name": "Ad Infinitum",
   "label": "Crystal War quest",
   "order": 7094,
+  "open": true,
   "about": "The last quest of the Voidwatch story.",
   "checked": false,
   "current": {"log": 136, "bit": 98},
