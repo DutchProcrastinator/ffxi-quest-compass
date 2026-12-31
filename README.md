@@ -132,6 +132,7 @@ The add-on reads your teleporters when the game sends them, on changing zones, a
 The Route page puts the teleporters you do not have yet in the quickest order to claim them. Pick which kinds count, then Start: the window leads you to the next one, and moves on when you have it. You can skip stops and put them back. Planning takes some seconds when much is missing.
 
 ## Limits
+- Only a small part of the quests and missions have been tried in the game: one person can't check them all by hand. A step can be wrong or incomplete.
 - Steps that work at some hours of the game's day say when to wait. Hours that only open a path, a shop or one choice of where to get something are in the step's text alone.
 - A wait for a new day is counted from when the add-on first saw it begin, so it can say so later than needed, never sooner.
 - Other add-ons' text can be drawn over the window.

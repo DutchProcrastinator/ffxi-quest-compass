@@ -3,8 +3,10 @@
 ## Completed (2026-12-31)
 0.96, pushed and copied to Windower: read the checker's `ERROR` lines for the 0.94 quests (the 31 left are its limits) and fixed what its `LOOK` lines turned up: missing `requires` on 8 quests, 3 spots' square or map (`source/quests/`), two checker bugs (`source/tools/check_quest.py`). Before that: 0.94 wrote the last stubs, so none are left.
 
+0.97: removed "Not checked in the game yet." from the quests' text; the README's Limits says only a small part was tried.
+
 ## Current State
-- Add-on and Python tests pass at 0.96; nothing uncommitted. No known bugs.
+- Add-on and Python tests pass at 0.97; nothing uncommitted. No known bugs.
 - Not tried in the game: 0.50, 0.57 and newer (`TASKS.md`).
 - The unused-event, no-test and no-server-script `LOOK` lines were not read one by one. Spots no walking line reaches are in `ISLANDS` (`source/tests/test_guide.py`), why not looked into.
 - Server checkout for `check_quest.py`: the small-scripts container's `/root/quest-compass-stubs/server` (2026-12-26); copy its `data` and `scripts` here to check map squares too.

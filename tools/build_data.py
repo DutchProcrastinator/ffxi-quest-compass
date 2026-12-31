@@ -546,7 +546,7 @@ def main():
                       "waits": {**{i: {"from": f, "to": t} for i, (f, t) in HOURS.get(quest["id"], {}).items()},
                                 **{i: {"day": s["wait"]["day"], "zone": s["wait"].get("zone") or None, "after": s["wait"].get("after")}
                                    for i, s in enumerate(quest["steps"]) if "wait" in s}} or None})
-        steps.append({"about": quest["about"] + ("" if quest.get("checked", True) else " Not checked in the game yet."),
+        steps.append({"about": quest["about"],
                       "finished": quest["finished"],
                       "bring": bring(quest),
                       "extras": AFTER.get(quest["id"]),
