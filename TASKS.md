@@ -5,7 +5,7 @@ Get everything done for 1.0, which also goes to Windower. The in-game checks are
 
 ## Before 1.0
 - The in-game checks, kept in the owner's private `TESTING.local.md` (not committed).
-- The owner: the open points in `docs/windower-submission.md` (BSD copy, data licences, size), and asking on Windower's Discord.
+- The owner: ask on Windower's Discord about the open points in `docs/windower-submission.md` (GPL data, size).
 - Then: version 1.0, `python3 tools/build_release.py`, GitHub release, Windower pull request (ask first).
 
 ## Immediate Next Steps
@@ -14,7 +14,7 @@ Get everything done for 1.0, which also goes to Windower. The in-game checks are
 ## Later
 - No way known yet (route check, 0.45): Middle Delkfutt's Tower, Stellar Fulcrum and Empyreal Paradox (on the way of some missions), and battle or instance zones such as Dynamis, Nyzul Isle, Walk of Echoes, Provenance.
 - Long walk estimates that may be gaps in the walking lines, not real detours: in Reisenjima, Castle Oztroja [S], Castle Zvahl Keep [S], Woh Gates, Rala Waterways. (Abyssea has no walking lines at all: the map shows a straight line there.)
-- Bug hunt: every Lua file of the add-on read once (2026-12-31); `tools/*.py` not read (their output rebuilds with no changes).
+- Bug hunt: every Lua file of the add-on and `tools/*.py` read once (2026-12-31); the Python in `source/` not.
 
 ## From Quest Compass (relevant here, not yet done)
 - Windower's add-on collection: prepared, see `docs/windower-submission.md`.
@@ -23,6 +23,7 @@ Get everything done for 1.0, which also goes to Windower. The in-game checks are
 - None known.
 
 ## Recently Completed
+- [2026-12-31] Versions 0.99.3 and 0.99.4: Windower's copy without BG Wiki's text; 137 step sentences reworded (four still match, on long mission and item names); `build_data.py` no longer deletes `db/locks.lua`; the release takes only files in git. Tests; not tried in the game.
 - [2026-12-31] Versions 0.98 to 0.99.1: saving is crash-safe; instance maps left off Upgrades; a zone's floors are no longer lost when two planning jobs read them. `LICENSE` and readme in the add-on folder, release build script, Windower files. Tests; not tried in the game.
 - [2026-12-31] Version 0.89: removed the 25 older repeated place names; Runic Seal (Aht Urhgan instance map), the Waughroon Shrine exit and Grilau have their right floor or square again. Tests; not checked in the game.
 - [2026-12-31] Version 0.88: review of 0.87: removed 16 repeated place names that overrode older spots (floor numbers were lost), restored the Jack of … wiki links, `merge.py` now builds on the project's current files. Tests; not checked in the game.

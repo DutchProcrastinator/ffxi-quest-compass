@@ -504,10 +504,10 @@ def main():
     guide = Guide(SOURCE / "quests", {}, {})
     ways = guide.ways
     db, words = ROOT / "questcompanion" / "db", ROOT / "questcompanion" / "bg-wiki"
-    # Made by tools/build_models.py and build_mounts.py, which need a LandSandBoat checkout, and by build_uses.py,
-    # which needs the wiki dump.
-    kept = {path: path.read_bytes() for path in (db / "models.lua", db / "mounts.lua", words / "uses.lua")
-            if path.exists()}
+    # Made by tools/build_models.py and build_mounts.py, which need a LandSandBoat checkout, by build_locks.lua, which
+    # needs the Chronicle add-on, and by build_uses.py, which needs the wiki dump.
+    made_elsewhere = (db / "models.lua", db / "mounts.lua", db / "locks.lua", words / "uses.lua")
+    kept = {path: path.read_bytes() for path in made_elsewhere if path.exists()}
     for folder in (db, words):
         shutil.rmtree(folder, ignore_errors=True)
         folder.mkdir(parents=True)

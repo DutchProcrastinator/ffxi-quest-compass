@@ -1,5 +1,7 @@
 # DECISIONS.md — Architecture Decision Log
 
+- [2026-12-31] Two versions, asked by the owner: the GitHub release has everything; Windower's copy has no `bg-wiki/` (the only noncommercial part) and its code is BSD 3-clause. The add-on hides what needs that folder.
+
 - [2026-12-31] 1.0 is also the version offered to Windower (asked by the owner). The repository stays GPL-3.0; `tools/build_release.py` puts the BSD 3-clause text Windower requires on the code in its copy only.
 
 - An inventory test can specify a minimum `count` alongside `item`. It defaults to one. Breaking the Ice uses three for Rabbit Hides, and the trade event still proves the step after the hides are gone.

@@ -10,6 +10,7 @@ dist/windower/addons/             for a pull request to Windower/Lua (branch dev
 """
 import re
 import shutil
+import subprocess
 import zipfile
 from pathlib import Path
 
@@ -54,8 +55,9 @@ ENTRY = """  <addon>
 
 
 def files():
-    """The add-on's committed files: never its data/ folder."""
-    return sorted(p for p in ADDON.rglob("*") if p.is_file() and p.relative_to(ADDON).parts[0] != "data")
+    """The add-on's files in git: nothing else that lies in the folder, and never its data/ folder."""
+    listed = subprocess.run(["git", "-C", str(ADDON), "ls-files", "-z"], capture_output=True, text=True, check=True).stdout
+    return sorted(ADDON / name for name in listed.split("\0") if name and not name.startswith("data/"))
 
 
 # Windower's copy says in its readme what it has instead of BG Wiki's credit.

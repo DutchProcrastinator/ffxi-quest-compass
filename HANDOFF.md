@@ -1,10 +1,17 @@
 # HANDOFF.md
 
+## Resume here
+**Goal** (the owner): do as much as possible before 1.0; 1.0 is also what gets offered to Windower. In-game checks happen in another chat. Never publish the 1.0 release or open the Windower pull request unasked.
+
+**Done** (pushed, 0.99.4): 1.0 preparation; Windower's copy without BG Wiki's text and with BSD code (owner agreed); copied sentences reworded; `tools/*.py` and the add-on's Lua bug-hunted. Python in `source/` not. Zones with no known way and long walk estimates not looked into. `ISLANDS` spots are mesh gaps.
+
+**Next:** the owner's in-game checks and Discord question (`docs/windower-submission.md`).
+
 ## Completed (2026-12-31)
 0.98 to 0.99.1: preparation for 1.0 (crash-safe saving, two bugs, licence and readme in the add-on folder, `tools/build_release.py`, `docs/windower-submission.md`). Not tried in the game. Not copied to Windower: the in-game chat should copy `questcompanion/.` first.
 
 ## Current State
-- Add-on tests pass at 0.99.2 (not copied to Windower yet). No known bugs.
+- Add-on tests pass at 0.99.4, also with `NO_WIKI=1` (not copied to Windower yet). No known bugs.
 - Not tried in the game: 0.50, 0.57 and newer (the owner's list in `TESTING.local.md`, not committed).
 - The unused-event, no-test and no-server-script `LOOK` lines were not read one by one. Spots no walking line reaches are in `ISLANDS` (`source/tests/test_guide.py`), why not looked into.
 - Server checkout for `check_quest.py`: the small-scripts container's `/root/quest-compass-stubs/server` (2026-12-26); copy its `data` and `scripts` here to check map squares too.
@@ -25,4 +32,4 @@ The in-game checks (`TESTING.local.md`), which the owner does by hand; fix what 
 5. Checker (`<server>` = the checkout named above): tar `quests tools questcompass bg-wiki` to a temp folder on the container, `python3 -B tools/check_quest.py <server> <new quests>`.
 6. Reword what `python3 -B tools/queue/copied.py <new quests>` lists.
 7. `python3 -B -m unittest discover tests` (needs about 2 min): missing item names go in `TERMS` (`questcompass/wiki.py`); spots no line reaches go in `ISLANDS` (`tests/test_guide.py`) after checking their position.
-8. At the root: `python3 -B tools/build_data.py`, `git checkout questcompanion/db/locks.lua`, raise `_addon.version`, `luajit tests/test_addon.lua`, update docs, commit, push, copy `questcompanion/.` to Windower's `addons/questcompanion/`.
+8. At the root: `python3 -B tools/build_data.py`, raise `_addon.version`, `luajit tests/test_addon.lua`, update docs, commit, push, copy `questcompanion/.` to Windower's `addons/questcompanion/`.
