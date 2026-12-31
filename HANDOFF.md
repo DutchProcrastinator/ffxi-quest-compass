@@ -4,6 +4,7 @@ Written 2026-12-31. How things work and what was found out: `docs/notes.md` (loo
 ## Merged (2026-12-31)
 - `quest-companion` is now `companion/` here, the repository and folder are `ffxi-quest-compass`, paths below naming `../quest-companion` or `source/` mean `companion/` and the top level.
 - Porting steps 4 and 5 (`TASKS.md`, "To port to the app") are paused until the owner says.
+- A zoomed map shows your square and the squares in view, app and add-on 1.0.4. Not tried in the game or in the app's window.
 - Add-on 1.0.3 (only its link changed). The owner's next check for it: try it in the game.
 - The owner's standing yes: publish a GitHub release for each new version.
 - The GitHub fork `Lua` stays: it carries the open now-playing pull request. The local `../windower-lua` clone was removed.

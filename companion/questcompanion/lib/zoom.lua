@@ -106,6 +106,26 @@ function zoom.square(view, x, y, side, size)
     if right > left and bottom > top then return left, top, right - left, bottom - top end
 end
 
+-- What a zoomed map says in its corner: your square and the squares in view, as "(G-7) \194\183 F-H 4-6". x, y: where
+-- you are on the map, or nil when it isn't the one you are on. A square is in view when its middle is. Nil for the
+-- whole map, whose own letters and numbers show.
+function zoom.coords(view, x, y)
+    if view.times == 1 then return nil end
+    local part = 512 / view.times
+    local function letter(index) return string.char(65 + index) end
+    local function number(index) return tostring(index + 1) end
+    local function span(from, name)
+        local first = math.max(0, math.ceil((from - 32) / 32))
+        local last = math.min(14, math.floor((from + part - 32) / 32))
+        return first == last and name(first) or name(first) .. '-' .. name(last)
+    end
+    local seen = span(view.x, letter) .. ' ' .. span(view.y, number)
+    if not x then return seen end
+    local across, down = math.floor((x - 16) / 32), math.floor((y - 16) / 32)
+    if across < 0 or across > 14 or down < 0 or down > 14 then return seen end
+    return ('(%s-%s) \194\183 %s'):format(letter(across), number(down), seen)
+end
+
 -- The picture of the part in view, or the whole map's when it can't be cut.
 function zoom.image(view, path)
     if view.times == 1 then return path end

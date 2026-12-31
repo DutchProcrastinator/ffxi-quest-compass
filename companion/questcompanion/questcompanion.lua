@@ -3,7 +3,7 @@
 -- FastCS, only when you click the button for it. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '1.0.3'
+_addon.version = '1.0.4'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local db = require('lib/db')
@@ -560,10 +560,21 @@ local function place_ring(me)
     end
 end
 
+-- Your square and the ones in view, on a zoomed map. Your square only on the map of the floor you are on.
+local function place_coords(me)
+    if not live.coords then return end
+    local x, y
+    if me and (not live.floors or floors.mine(app.zone, me.x, me.y, me.z) == live.floor) then
+        x, y = map.to_map(live.entry, me.x, me.y)
+    end
+    ui.set_text(live.coords, zoom.coords(live.zoom, x, y))
+end
+
 local function place_me()
     if not live.me then return end
     local me = windower.ffxi.get_mob_by_target('me')
     place_ring(me)
+    place_coords(me)
     if not me then return ui.show(live.me, false) end
     local x, y = map.to_map(live.entry, me.x, me.y)
     local at_x, at_y, seen = zoom.point(live.zoom, x, y, live.map_size)
@@ -686,7 +697,7 @@ local function draw_dangers(zone, floor)
     end
     if drawn[1] then
         live.dangers = drawn
-        local at = live.map_y + live.map_size - 18
+        local at = live.map_y + live.map_size - (live.zoom.times > 1 and 36 or 18)    -- above the coordinates
         local from = live.map_x + 4
         if nm then
             ui.text(from, at, 'Notorious', {210, 140, 255}, 9, false, true)
@@ -844,6 +855,9 @@ local function draw_map(x, y, room, size)
         place_route()       -- again, for the name's place
     end
     live.me = ui.image(x, y, 20, 20, arrow(windower.ffxi.get_mob_by_target('me')), 255, area)
+    live.floors = #maps > 1
+    local coords = zoom.coords(view_of)
+    if coords then live.coords = ui.text(x + 4, y + size - 18, coords, {255, 255, 255}, 9, false, true) end
     place_me()
     if #maps > 1 then
         local label = ('Map %d/%d'):format(floor, #maps)

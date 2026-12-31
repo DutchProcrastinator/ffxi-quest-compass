@@ -235,3 +235,4 @@
 **Checking the layout without the game:** dump the stand-in's `prims` and `texts` (positions, sizes, colours) from a copy of `tests/test_addon.lua` and draw them with ImageMagick.
 - [2026-12-31] No Windower copy: they closed the pull request and the owner had it removed (BSD 3-clause build, `docs/windower-submission.md`). This replaces the Windower decisions above; one version, GPL-3.0.
 - [2026-12-31] `quest-compass` and `quest-companion` are both maintained, and a change in one is made in the other — asked by the owner. Replaces the entries saying the app is archived or no longer kept up.
+- [2026-12-31] A zoomed map says `(G-7) · F-H 4-6` bottom left (your square, then the squares whose middle is in view), in both forms; the whole map says nothing, its own edges show. No square when you are on another zone or floor. Spawn maps: only the add-on's zooms, so only it has the label. Asked by the owner.

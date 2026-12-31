@@ -46,6 +46,7 @@ function side.place_me()
     local at_x, at_y
     if on then at_x, at_y = map.to_map(live.entry, me.x, me.y) end
     local was = ui.use(surface)
+    if live.coords then ui.set_text(live.coords, zoom.coords(map_zoom, at_x, at_y)) end
     if on then on = at_x >= 0 and at_x <= 512 and at_y >= 0 and at_y <= 512 end
     if on then at_x, at_y, on = zoom.point(map_zoom, at_x, at_y, size) end
     if on then
@@ -92,6 +93,8 @@ local function draw_map(at_x, at_y, place)
     live.entry, live.x, live.y = entry, at_x, at_y
     live.me = ui.image(at_x, at_y, 20, 20, arrow(nil), 255, {x = at_x - 10, y = at_y - 10, width = size + 20, height = size + 20})
     ui.show(live.me, false)
+    local coords = zoom.coords(map_zoom)
+    if coords then live.coords = ui.text(at_x + 4, at_y + size - 18, coords, {255, 255, 255}, 9, false, true) end
     skin.mask(at_x, at_y, size, size)
 end
 

@@ -281,6 +281,11 @@ do
     zoom.unframe(view)
     zoom.frame(view, 'near', {goal, goal}, true)
     shows(64, 232, 112)
+    -- The corner of a zoomed map: your square and the squares whose middle is in view.
+    assert(zoom.coords(view, 260, 140) == '(H-4) \194\183 H-I 4-5', zoom.coords(view, 260, 140))
+    assert(zoom.coords(view) == 'H-I 4-5', zoom.coords(view))
+    assert(zoom.coords({times = 4, x = 64, y = 64}, 4, 140) == 'B-F 2-6')     -- off the map: no square
+    assert(zoom.coords({times = 1, x = 0, y = 0}, 260, 140) == nil, 'on the whole map')
     zoom.frame(view, 'near', {goal, goal})
     shows(128, 192, 64)
 end
@@ -1639,14 +1644,21 @@ do
             end
             return false
         end
+        local function corner()
+            for _, object in pairs(texts) do
+                if visible(object) and words(object):find('%u%-?%u? %d+%-?%d*$') then return words(object) end
+            end
+        end
         switch('On')
         assert(cut(), 'not zoomed')
+        assert(corner(), 'no coordinates on the zoomed map')
         local gear = (image('settings-mythril.png') or image('settings-mythril-on.png')).set_position
         click(gear[1] + 5, gear[2] + 5)
         need('Keep zooming in as you get closer')
         click(gear[1] + 5, gear[2] + 5)
         switch('Off')
         assert(not cut(), 'still zoomed')
+        assert(not corner(), 'coordinates on the whole map')
         local at = (image('settings-mythril.png') or image('settings-mythril-on.png')).set_position
         click(at[1] + 5, at[2] + 5)
     end

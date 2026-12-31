@@ -46,6 +46,7 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 | A zoomed map follows you | the add-on's own: with nowhere to go on the map, it moves along so you stay on it |
 | Zoom map to your route | the add-on's own, switch on under Settings: only the part with you, the goal and the way between |
 | Keep zooming in as you get closer | the add-on's own, under that setting: up to eight times, in smaller steps |
+| Coordinates on a zoomed map | yes: your square and the squares in view, bottom left, as `(G-7) · F-H 4-6` |
 | Pictures of monsters | the add-on's own, see Search |
 | Upgrades | yes, see Upgrades |
 | Item icons | left out: they belong to the bag and equipment pages |

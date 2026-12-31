@@ -1047,6 +1047,26 @@ function zoom(v) {
   $("svg").setAttribute("viewBox", box.join(" "));
   $("fit").textContent = fit ? "Whole map" : "Zoom to route";
   markers(v, box);
+  const text = coords(v, box);
+  $("coords").hidden = !v.image || !text;
+  $("coords").textContent = text;
+}
+
+// What a zoomed map says in its corner: your square and the squares in view, as "(G-7) · F-H 4-6". A square is in view
+// when its middle is. Nothing for the whole map, whose own letters and numbers show.
+function coords(v, [left, top, size]) {
+  if (size >= 512) return "";
+  const letter = i => String.fromCharCode(65 + i), number = i => String(i + 1);
+  // The frame isn't always square: it shows more of the map along its longer side.
+  const width = $("svg").clientWidth || 1, height = $("svg").clientHeight || 1, scale = size / Math.min(width, height);
+  const span = (from, side, name) => {
+    const extra = (side * scale - size) / 2;
+    const first = Math.max(0, Math.ceil((from - extra - 32) / 32)), last = Math.min(14, Math.floor((from + size + extra - 32) / 32));
+    return first === last ? name(first) : `${name(first)}-${name(last)}`;
+  };
+  const seen = `${span(left, width, letter)} ${span(top, height, number)}`;
+  const [across, down] = v.me ? v.me.at.map(at => Math.floor((at - 16) / 32)) : [-1, -1];
+  return across >= 0 && across <= 14 && down >= 0 && down <= 14 ? `(${letter(across)}-${number(down)}) · ${seen}` : seen;
 }
 
 // Markers and lines keep their size on screen when the map is zoomed.
