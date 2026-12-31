@@ -105,3 +105,4 @@
 **Checking routes without the game:** give `Travel.options` in `travel.py` and `travel.options` in `lib/travel.lua` the same random trips (Lua node numbers are one higher); the same for `Floors.at` and `Roads.route` with the game folder. Last run: all the same but ties. Scripts were temporary.
 
 **Checking the layout without the game:** dump the stand-in's `prims` and `texts` (positions, sizes, colours) from a copy of `tests/test_addon.lua` and draw them with ImageMagick.
+- [2026-12-31] No Windower copy: they closed the pull request and the owner had it removed (BSD 3-clause build, `docs/windower-submission.md`). This replaces the Windower decisions above; one version, GPL-3.0.

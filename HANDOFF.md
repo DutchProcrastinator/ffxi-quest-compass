@@ -1,14 +1,14 @@
 # HANDOFF.md
 
 ## Resume here
-**Goal** (the owner): learn from Windower's rejection of https://github.com/Windower/Lua/pull/2629 and improve the add-on. Publish a GitHub release for each new version (the owner's standing yes). Never open or change a Windower pull request unasked. Commit and push small verified changes (AGENTS.md).
+**Goal** (the owner): keep improving the add-on. Publish a GitHub release for each new version (the owner's standing yes). Not offered to Windower any more; don't prepare anything for it. Commit and push small verified changes (AGENTS.md).
 
 **Done:** 1.0.1, the Superwarp and FastCS buttons can be switched off. 1.0.2, data in `questcompanion/guide.db` and `bg-wiki/words.db` (`lib/db.lua`, `tools/database.py`; the test stands in for Windower's `sqlite3` with `tests/sqlite3.lua`). Not tried in the game.
 
 **Next:** the owner tries 1.0.2 in the game: the window, a quest's steps, the map and route, search, Upgrades.
 
 ## Completed (2026-12-31)
-0.98 to 0.99.1: preparation for 1.0 (crash-safe saving, two bugs, licence and readme in the add-on folder, `tools/build_release.py`, `docs/windower-submission.md`). Not tried in the game.
+0.98 to 0.99.1: preparation for 1.0 (crash-safe saving, two bugs, licence and readme in the add-on folder, `tools/build_release.py`). Not tried in the game.
 
 ## Current State
 - Add-on tests pass at 1.0; source tests last run at 0.99.11 (`source/` unchanged since). No known bugs.
