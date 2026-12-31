@@ -1750,6 +1750,35 @@ do
 end
 
 -- Cutscenes are timed, and the median of the last 50 says how fast you read.
+do  -- a zone another job is still reading, or was dropped in, is read again and not given up
+    local map, budget = require('lib/map'), require('lib/budget')
+    local zone_of, file_of, loaded = map.zone, map.file, package.loaded['lib/floors']
+    package.loaded['lib/floors'] = nil
+    local floors, reads = require('lib/floors'), 0
+    local game = windower.ffxi_path
+    windower.ffxi_path = root .. '/'
+    local dll = assert(io.open(windower.ffxi_path .. 'FFXiMain.dll', 'wb'))
+    dll:write('\226\229\6\169\237\38\244\66\21\244\129\127' .. ('\0'):rep(256))
+    dll:close()
+    local dat = assert(io.open(windower.ffxi_path .. 'ground.dat', 'wb'))
+    dat:write(('\0'):rep(32))
+    dat:close()
+    map.zone = function() return {{0}, {1}} end
+    map.file = function() reads = reads + 1 return 'ground.dat' end
+    local job = coroutine.create(function() floors.at(1, 0, 0, 0) end)
+    budget.job, budget.since, budget.slice = job, -1, 0
+    assert(coroutine.resume(job))
+    assert(coroutine.status(job) == 'suspended' and reads == 1)
+    floors.at(1, 0, 0, 0)
+    assert(reads == 2)
+    floors.at(1, 0, 0, 0)
+    assert(reads == 2 and coroutine.resume(job))
+    budget.job = nil
+    map.zone, map.file, package.loaded['lib/floors'] = zone_of, file_of, loaded
+    os.remove(windower.ffxi_path .. 'FFXiMain.dll')
+    windower.ffxi_path = game
+end
+
 do  -- saving never leaves half a file in the old one's place
     local store = require('lib/store')
     local path = root .. '/atomic.lua'

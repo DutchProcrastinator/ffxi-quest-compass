@@ -9,6 +9,7 @@ local REACH = 2.5       -- ground further than this below your own feet isn't wh
 local KEY = '\226\229\6\169\237\38\244\66\21\244\129\127'      -- start of the 256 bytes in FFXiMain.dll that unscramble it
 local kept, order = {}, {}      -- zone -> ground, of the last few zones
 local last = {}                 -- the zone and map you were last known to be on
+local loading = {}              -- zone -> the job reading its ground, or true outside a job
 local keys, flip
 
 local function u16(data, at)
@@ -185,11 +186,17 @@ function floors.at(zone, x, north, height, reach)
     local maps = map.zone(zone)
     if not maps or #maps < 2 then return nil end
     -- No pcall around these: Lua 5.1 can't yield through one. A zone file that fails is not tried again.
-    if kept[zone] == nil then
-        kept[zone] = false
-        order[#order + 1] = zone
-        if #order > 3 then kept[table.remove(order, 1)] = nil end
+    local reader = loading[zone]
+    -- Another job can be half way through this zone, or was dropped there: then it is read again, not given up.
+    local unread = type(reader) == 'thread' and reader ~= coroutine.running() and coroutine.status(reader) ~= 'dead'
+    if kept[zone] == nil or unread then
+        if kept[zone] == nil then
+            order[#order + 1] = zone
+            if #order > 3 then kept[table.remove(order, 1)] = nil end
+        end
+        kept[zone], loading[zone] = false, coroutine.running() or true
         kept[zone] = open(zone)
+        loading[zone] = nil
     elseif order[#order] ~= zone then       -- the one used longest ago goes first: yours stays
         for index, other in ipairs(order) do
             if other == zone then table.remove(order, index) order[#order + 1] = zone break end
