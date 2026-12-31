@@ -2,9 +2,8 @@
   "name": "A Sentry's Peril",
   "label": "San d'Oria quest",
   "order": 10000,
-  "about": "San d'Oria quest.",
+  "about": "Deliver healing ointment to a sentry on patrol in West Ronfaure.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 0
@@ -17,18 +16,48 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Glenne",
-      "note": "Glenne, F-8.",
+      "title": "Talk to Glenne",
+      "note": "Southern San d'Oria, F-8. You get an Ointment.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "230:510",
+      "zone": 230,
+      "spot": "glenne",
+      "head": "Talk to Glenne",
+      "text": "Speak to Glenne to start the quest and receive an Ointment. Make sure you have a free inventory slot."
+    },
+    {
+      "title": "Trade the Ointment to Aaveleon",
+      "note": "West Ronfaure, G-6. You get an Ointment Case.",
+      "done": [
+        {
+          "event": "100:100"
+        },
+        {
+          "item": 601
+        }
+      ],
+      "zone": 100,
+      "spot": "aaveleon",
+      "head": "Trade the Ointment to Aaveleon",
+      "text": "Aaveleon is at the northern edge of G-6 in West Ronfaure. Trade the Ointment to him to receive an Ointment Case. Make sure you have a free inventory slot. If you lose the Ointment, talk to Glenne again to get another one."
+    },
+    {
+      "title": "Trade the Ointment Case to Glenne",
+      "note": "Southern San d'Oria, F-8. Reward: Bronze Subligar.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "230:513",
-      "head": "Go to Glenne",
-      "text": "",
       "zone": 230,
-      "spot": "glenne"
+      "spot": "glenne",
+      "head": "Trade the Ointment Case to Glenne",
+      "text": "Bring the Ointment Case back to Glenne and trade it to end the quest. Your reward is a Bronze Subligar. If you lose the Ointment Case, talk to Aaveleon again to get another one."
     }
   ]
 }

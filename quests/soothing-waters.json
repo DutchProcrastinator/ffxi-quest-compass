@@ -1,35 +1,127 @@
 {
-  "name": "Soothing Waters",
-  "label": "Aht Urhgan quest",
-  "order": 4023,
-  "about": "Aht Urhgan quest.",
-  "checked": false,
-  "stub": true,
-  "current": {
-    "log": 128,
-    "bit": 47
-  },
-  "completed": {
-    "log": 192,
-    "bit": 47
-  },
-  "requires": [
-    "ode-to-the-serpents"
-  ],
-  "finished": "Quest complete.",
-  "steps": [
+ "name": "Soothing Waters",
+ "label": "Aht Urhgan quest",
+ "order": 4023,
+ "about": "Help a writer in Aht Urhgan Whitegate find a new theme.",
+ "checked": false,
+ "current": {
+  "log": 128,
+  "bit": 47
+ },
+ "completed": {
+  "log": 192,
+  "bit": 47
+ },
+ "requires": [
+  "ode-to-the-serpents"
+ ],
+ "bring": [
+  {
+   "item": 2463,
+   "name": "Tuft of Colorful Hair",
+   "until": 4
+  }
+ ],
+ "finished": "Quest complete.",
+ "steps": [
+  {
+   "title": "Talk to Fari-Wari",
+   "note": "Aht Urhgan Whitegate, K-12. A cutscene starts the quest.",
+   "done": [
     {
-      "title": "Go to Aht Urhgan Whitegate",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "50:897",
-      "head": "Go to Aht Urhgan Whitegate",
-      "text": "",
-      "zone": 50
+     "active": true
     }
-  ]
+   ],
+   "cutscene": "50:894",
+   "zone": 50,
+   "spot": "fari-wari",
+   "head": "Talk to Fari-Wari",
+   "text": "You need to have finished Ode to the Serpents first. BG Wiki also names Aht Urhgan Mission 11, and says Mihli Aliapoh must be in Al Zahbi. Fari-Wari is at K-12. A cutscene starts the quest."
+  },
+  {
+   "title": "Talk to Eunheem",
+   "note": "Aht Urhgan Whitegate, G-9",
+   "done": [
+    {
+     "event": "50:895"
+    }
+   ],
+   "cutscene": "50:895",
+   "zone": 50,
+   "spot": "eunheem",
+   "head": "Talk to Eunheem",
+   "text": "Eunheem is at G-9. Talk to this person for a cutscene."
+  },
+  {
+   "title": "Talk to Nadeey",
+   "note": "Walahra Temple, Aht Urhgan Whitegate, K-7",
+   "done": [
+    {
+     "event": "50:896"
+    }
+   ],
+   "cutscene": "50:896",
+   "zone": 50,
+   "spot": "nadeey",
+   "head": "Talk to Nadeey",
+   "text": "Nadeey is inside the Walahra Temple at K-7. You may get another cutscene on the way in, for The Rider Cometh. Talk to Nadeey after it."
+  },
+  {
+   "title": "Talk to Mihli Aliapoh",
+   "note": "Al Zahbi, H-7. She tells you to get a Tuft of Colorful Hair.",
+   "done": [
+    {
+     "event": "48:289"
+    }
+   ],
+   "cutscene": "48:289",
+   "zone": 48,
+   "spot": "mihli-aliapoh",
+   "head": "Talk to Mihli Aliapoh",
+   "text": "She is in Al Zahbi at H-7. She tells you to get a Tuft of Colorful Hair. The cutscene only plays when she is in Al Zahbi."
+  },
+  {
+   "title": "Get a Tuft of Colorful Hair",
+   "note": "Aydeewa Subterrane, around I-9. Dropped by Aydeewa Diremites.",
+   "done": [
+    {
+     "item": 2463
+    },
+    {
+     "event": "68:34"
+    }
+   ],
+   "zone": 68,
+   "head": "Get a Tuft of Colorful Hair",
+   "text": "Aydeewa Diremites drop it. They are level 70 to 75 and aggressive. You find them around I-9. Use the I-7 entrance from Bhaflau Thickets, not the Survival Guide entrance, then slide down the ramp at H-8."
+  },
+  {
+   "title": "Trade the hair to the ???",
+   "note": "Aydeewa Subterrane, H-8, below the ramp. A cutscene plays.",
+   "done": [
+    {
+     "event": "68:34"
+    }
+   ],
+   "cutscene": "68:34",
+   "zone": 68,
+   "spot": "qm10",
+   "head": "Trade the Tuft of Colorful Hair to the ???",
+   "text": "Trade exactly one Tuft of Colorful Hair and nothing else to the ??? at H-8. A cutscene plays and the hair is taken."
+  },
+  {
+   "title": "Return to Fari-Wari",
+   "note": "Aht Urhgan Whitegate, K-12. You get 500 Imperial Standing and an Imperial Gold Piece.",
+   "done": [
+    {
+     "completed": true
+    }
+   ],
+   "cutscene": "50:897",
+   "zone": 50,
+   "spot": "fari-wari",
+   "head": "Talk to Fari-Wari to finish",
+   "text": "Talk to Fari-Wari at K-12 for the last cutscene. You get an Imperial Gold Piece, so keep one inventory slot free. Imperial Standing is also given."
+  }
+ ]
 }

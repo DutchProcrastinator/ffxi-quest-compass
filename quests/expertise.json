@@ -3,9 +3,8 @@
   "label": "Other areas quest",
   "page": "Expertise",
   "order": 14004,
-  "about": "Other areas quest.",
+  "about": "A cook in Mhaura wants to taste a dish from Selbina.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 112,
     "bit": 4
@@ -20,16 +19,116 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Take",
+      "note": "Take, Mhaura, I-8, inside the Sailor's Stay. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "249:61"
+        }
+      ],
+      "zone": 249,
+      "spot": "take",
+      "head": "Talk to Take in Mhaura",
+      "text": "You need His Name Is Valgeir done first, then wait 8 game days. Take also wants some Windurst fame (level 3 or 4). Take is inside the Sailor's Stay at I-8. If no quest is offered, check the wait and your fame."
+    },
+    {
+      "title": "Talk to Valgeir",
+      "note": "Valgeir, Selbina, I-9, inside the Shepherd's Muster. Valgeir asks for two ingredients.",
+      "done": [
+        {
+          "event": "248:102"
+        }
+      ],
+      "zone": 248,
+      "spot": "valgeir",
+      "head": "Talk to Valgeir in Selbina",
+      "text": "Valgeir is inside the Shepherd's Muster at I-9. Valgeir asks you for a Scream Fungus and a slice of land crab meat."
+    },
+    {
+      "title": "Get a Scream Fungus",
+      "note": "Auction House, under Ingredients, or gathered.",
+      "done": [
+        {
+          "item": 4447
+        },
+        {
+          "event": "248:103"
+        }
+      ],
+      "head": "Get a Scream Fungus",
+      "text": "Buy it at the Auction House, under Ingredients. You can also harvest it in Yuhtunga or Yhoator Jungle, or dig it up with a chocobo in Jugner Forest or Carpenters' Landing. Treasure Caskets in Ordelle's Caves and The Boyahda Tree can hold it too."
+    },
+    {
+      "title": "Get land crab meat",
+      "note": "Auction House, under Ingredients, or dropped by crabs.",
+      "done": [
+        {
+          "item": 4400
+        },
+        {
+          "event": "248:103"
+        }
+      ],
+      "head": "Get a slice of land crab meat",
+      "text": "Buy it at the Auction House, under Ingredients. Some crabs also drop it, though not often, for example Land Crabs in South Gustaberg."
+    },
+    {
+      "title": "Trade both to Valgeir",
+      "note": "Valgeir, Selbina, I-9.",
+      "done": [
+        {
+          "event": "248:103"
+        }
+      ],
+      "zone": 248,
+      "spot": "valgeir",
+      "head": "Trade the ingredients to Valgeir",
+      "text": "Trade the Scream Fungus and the land crab meat to Valgeir together, in one trade. Then Valgeir starts cooking."
+    },
+    {
+      "title": "Collect the dish",
+      "note": "Valgeir, Selbina, I-9, after a wait. You get the Land crab bisque.",
+      "done": [
+        {
+          "event": "248:105"
+        },
+        {
+          "key_item": 91
+        }
+      ],
+      "zone": 248,
+      "spot": "valgeir",
+      "head": "Get the bisque from Valgeir",
+      "text": "Wait 2 game days (just under 2 hours), then talk to Valgeir again. You get the Land crab bisque, a key item. If Valgeir says it is not done yet, come back later."
+    },
+    {
+      "title": "Return to Take",
+      "note": "Take, Mhaura, I-8. You get a Tableware Set.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "249:62",
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "zone": 249,
+      "spot": "take",
+      "head": "Bring the bisque to Take",
+      "text": "Talk to Take in the Sailor's Stay with the Land crab bisque. You get a Tableware Set, so keep one inventory slot free. You also get the title Three-Star Purveyor."
+    }
+  ],
+  "bring": [
+    {
+      "item": 4447,
+      "name": "Scream Fungus",
+      "until": 4
+    },
+    {
+      "item": 4400,
+      "name": "Slice of Land Crab Meat",
+      "until": 4
     }
   ]
 }

@@ -2,9 +2,8 @@
   "name": "A Pose by Any Other Name",
   "label": "Windurst quest",
   "order": 12008,
-  "about": "Windurst quest.",
+  "about": "An artist in Windurst Waters wants you to model for a painting.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 7
@@ -17,16 +16,68 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Angelica",
-      "note": "Angelica, F-10.",
+      "title": "Agree to model for Angelica",
+      "note": "Angelica, Windurst Waters, F-10. The quest starts.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Angelica and agree",
+      "text": "Wear a body armor when you talk to Angelica, but not the one for your job from the next step: she does not offer the quest then. Accept to start it. If you say no, you can talk to her again and accept without zoning. After a failed try, change zones first.",
+      "zone": 238,
+      "spot": "angelica"
+    },
+    {
+      "title": "Get the body armor for your job",
+      "note": "Bronze Harness, Robe, Leather Vest, Tunic or Kenpogi",
+      "done": [
+        {
+          "item": 12576
+        },
+        {
+          "item": 12600
+        },
+        {
+          "item": 12568
+        },
+        {
+          "item": 12608
+        },
+        {
+          "item": 12584
+        },
+        {
+          "event": "238:96"
+        }
+      ],
+      "head": "Get the body armor for your main job",
+      "text": "WAR, PLD, DRK, DRG, COR, RUN: Bronze Harness. MNK, BRD, BLU: Robe. THF, BST, RNG, DNC: Leather Vest. WHM, BLM, RDM, SMN, PUP, SCH, GEO: Tunic. NIN, SAM: Kenpogi. A +1 version does not work. Without the Auction House, NPCs sell them: Ryan in Port Windurst has the harness and kenpogi, Guruna-Maguruna there has the vest, robe and tunic."
+    },
+    {
+      "title": "Hear what Angelica wants",
+      "note": "Windurst Waters, F-10. The time limit starts.",
+      "done": [
+        {
+          "event": "238:92"
+        }
+      ],
+      "head": "Talk to Angelica again",
+      "text": "Stand still for 10 seconds while you talk to her the first time, then talk to her again. She asks for the body armor of your main job. From then on there is a time limit, so have the armor ready.",
+      "zone": 238,
+      "spot": "angelica"
+    },
+    {
+      "title": "Model in the armor",
+      "note": "Windurst Waters, F-10. You get Ancient Blood and Angelica's autograph.",
       "done": [
         {
           "completed": true
         }
       ],
+      "head": "Wear the armor and talk to Angelica",
+      "text": "Equip the body armor she asked for, then talk to her. Keep one inventory slot free for Ancient Blood, a painting for your Mog House. If you take too long, the quest ends without success; change zones and you can try again.",
       "cutscene": "238:96",
-      "head": "Go to Angelica",
-      "text": "",
       "zone": 238,
       "spot": "angelica"
     }

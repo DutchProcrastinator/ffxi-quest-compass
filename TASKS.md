@@ -4,6 +4,22 @@
 - The owner's check of the Upgrades page in the game (step 43).
 - The checks in the game that are still open; old expansions wait for a server emulator.
 
+## To port from quest-companion
+The quest data, shared code and tests are copied (2026-12-31). Each item below is in the add-on; its `README.md` and `DECISIONS.md` say how it behaves. Not ported: what the add-on leaves out on purpose.
+- [ ] Data patches made in its `tools/build_data.py`: doors and Cavernous Maws, cliffs, barrier, shut gates and one-way spots, items to bring, optional steps after quests, items to keep, battles, game hours, gathering steps, hunt spots.
+- [ ] Items a step asks for, per bag; click one to go to its seller (`shops.json`).
+- [ ] Extra step icons (setting).
+- [ ] Records of Eminence and the list of quests under way.
+- [ ] Links: check marks behind finished and current quests; Go back.
+- [ ] Upgrades: the "Don't sell" lists; maps you miss lead to their seller.
+- [ ] Routes: switch a kind of travel or Warp off; Superwarp and FastCS settings.
+- [ ] Map: wheel zoom, follow you, zoom to the route, floor choice within 2.5 yalms, mounts setting for dangers.
+- [ ] Search: monster pictures.
+- [ ] Gathering scan (needs the app's add-on to report the points).
+- [ ] Cutscene times at your own reading speed.
+- [ ] Progress: held during cutscenes and zoning; story order until Wings of the Goddess; a picked expansion ends at logout; optional steps.
+- [ ] Warp Ring still equipped warning.
+
 ## Immediate Next Steps
 43. Check the Upgrades page in the game (the owner), after restarting the app and `//lua reload questcompass` (add-on 0.13): are storage, jobs, weapon skills, Trusts, mounts and maps right for your character, are the skill caps the same as in the game's menu, and do the listed spells make sense?
 - Windower pull request open (https://github.com/Windower/Lua/pull/2626): answer what they ask, see `docs/windower-submission.md`. The owner has tested the app in the game with Wings of the Goddess only.

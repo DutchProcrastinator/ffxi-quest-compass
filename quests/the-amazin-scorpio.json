@@ -2,9 +2,8 @@
   "name": "The Amazin' Scorpio",
   "label": "Windurst quest",
   "order": 12054,
-  "about": "Windurst quest.",
+  "about": "Help Soni-Muni find something to stir their mate's love of adventure.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 61
@@ -17,15 +16,46 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Soni-Muni",
-      "note": "Soni-Muni, H-10.",
+      "title": "Talk to Soni-Muni",
+      "note": "Soni-Muni, H-10. The quest starts.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "241:481"
+        }
+      ],
+      "head": "Talk to Soni-Muni",
+      "text": "You need Windurst fame level 2 first. Talk to Soni-Muni to start the quest. They want a Scorpion Stinger. If the quest doesn't start, your Windurst fame is still too low.",
+      "zone": 241,
+      "spot": "soni-muni"
+    },
+    {
+      "title": "Get a Scorpion Stinger",
+      "note": "Maze of Shakhrami. Dropped by scorpions.",
+      "done": [
+        {
+          "item": 1017
+        },
+        {
+          "event": "241:484"
+        }
+      ],
+      "head": "Get a Scorpion Stinger",
+      "text": "Defeat Maze Scorpions (level 25-28) or Labyrinth Scorpions (level 30-33) until a Scorpion Stinger drops. Labyrinth Scorpions are aggressive. BG Wiki also names Diplopods (level 68-71) in Kuftal Tunnel. The item is Rare and Ex, so another player can't give or sell it to you.",
+      "zone": 198
+    },
+    {
+      "title": "Trade the stinger to Soni-Muni",
+      "note": "Soni-Muni, H-10. You get 1500 gil.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Soni-Muni",
-      "text": "",
+      "head": "Trade the stinger to Soni-Muni",
+      "text": "Trade the Scorpion Stinger to Soni-Muni. You get 1500 gil and the title Great Grappler Scorpio.",
       "zone": 241,
       "spot": "soni-muni"
     }

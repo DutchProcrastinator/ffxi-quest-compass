@@ -1,8 +1,15 @@
 {
  "page": "Divine Interference",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Approach Naja Salaheem in Aht Urhgan Whitegate (I-10) for a cutscene that begins the quest.\n • If you are repeating this quest, skip this step and go straight to the Imperial Whitegate in the next step.\n• Examine Imperial Whitegate at Aht Urhgan Whitegate (L-8/9).\n• Examine the Acid-eaten Door in Mount Zhayolm at (I-9) to receive a short cutscene.\n• Trade 3 Slabs of Plumbago to the Acid-eaten Door to receive the lightning cell.\n• Examine the Blank Target in Nyzul Isle Staging Point at (J-8/9) for a cutscene.\n• Examine the Runic Seal in Alzadaal Undersea Ruins (I-8/9) to start the BCNM fight.\n • In this fight, you will be against Alexander.\n • Alexander can spawn up to three Alexander Images.\n • Trust magic may not be used in this battlefield.\n • At low HP, Alexander will use Divine Judgment dealing high damage to everyone in range.\n• Speak to Naja Salaheem to choose your reward."
+  "• Approach Naja Salaheem in Aht Urhgan Whitegate (I-10) for a cutscene that begins the quest.",
+  " • If you are repeating this quest, skip this step and go straight to the Imperial Whitegate in the next step.\n• Examine Imperial Whitegate at Aht Urhgan Whitegate (L-8/9).",
+  "• Examine the Acid-eaten Door in Mount Zhayolm at (I-9) to receive a short cutscene.",
+  "• Trade 3 Slabs of Plumbago to the Acid-eaten Door to receive the lightning cell.",
+  "• Trade 3 Slabs of Plumbago to the Acid-eaten Door to receive the lightning cell.",
+  "• Examine the Blank Target in Nyzul Isle Staging Point at (J-8/9) for a cutscene.",
+  "• Examine the Runic Seal in Alzadaal Undersea Ruins (I-8/9) to start the BCNM fight.\n • In this fight, you will be against Alexander.\n • Alexander can spawn up to three Alexander Images.\n • Trust magic may not be used in this battlefield.\n • At low HP, Alexander will use Divine Judgment dealing high damage to everyone in range.",
+  "• Speak to Naja Salaheem to choose your reward."
  ]
 }

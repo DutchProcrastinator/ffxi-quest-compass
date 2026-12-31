@@ -1,8 +1,13 @@
 {
  "page": "Message on the Wind",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Romualdo, (K-9) Metalworks in the present.\n • The quest doesn't appear in your log until the next step.\n• Go to the past, and speak to Romualdo in Batallia Downs (S), (I-7). (On top of a hill just past the Rampart Gate.)\n • (Optional) Speak to Romualdo again for additional text.\n• Talk to Childerich at (E-12) by the Old Cabin in Grauberg (S).\n • (Optional) Speak to Childerich again for addition text.\n• Examine the ??? at (J-9) to the east of the Grauberg Guntower.\n• Speak to Childerich.\n • (Optional) Speak to Childerich again for addition text.\n• Speak to Romualdo in Batallia Downs (S) to complete the quest and receive your reward.\n • (Optional) Speak to Romualdo again for additional text.\nSome post-quest cutscenes are available that award the proper title.\n• Speak to Romualdo in present.\n• Speak to Childerich and chose the option \"Message on the Wind\" to get the title.\n • You can select the other options for optional text without affecting the quest outcome."
+  "• Speak to Romualdo, (K-9) Metalworks in the present.\n • The quest doesn't appear in your log until the next step.",
+  "• Go to the past, and speak to Romualdo in Batallia Downs (S), (I-7). (On top of a hill just past the Rampart Gate.)\n • (Optional) Speak to Romualdo again for additional text.",
+  "• Talk to Childerich at (E-12) by the Old Cabin in Grauberg (S).\n • (Optional) Speak to Childerich again for addition text.",
+  "• Examine the ??? at (J-9) to the east of the Grauberg Guntower.",
+  "• Speak to Childerich.\n • (Optional) Speak to Childerich again for addition text.",
+  "• Speak to Romualdo in Batallia Downs (S) to complete the quest and receive your reward.\n • (Optional) Speak to Romualdo again for additional text.\nSome post-quest cutscenes are available that award the proper title.\n• Speak to Romualdo in present.\n• Speak to Childerich and chose the option \"Message on the Wind\" to get the title.\n • You can select the other options for optional text without affecting the quest outcome."
  ]
 }

@@ -2,9 +2,8 @@
   "name": "On Sabbatical",
   "label": "Crystal War quest",
   "order": 7032,
-  "about": "Crystal War quest.",
+  "about": "Find a missing professor for Erlene and Ulbrecht.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 136,
     "bit": 32
@@ -16,19 +15,65 @@
   "requires": [
     "a-little-knowledge"
   ],
-  "finished": "Quest complete.",
+  "finished": "You get the Klimaform scroll. The quest is complete.",
   "steps": [
     {
-      "title": "Go to Erlene",
-      "note": "Erlene, J-8.",
+      "title": "Talk to Erlene",
+      "note": "Erlene, The Eldieme Necropolis [S], J-8. She starts the quest and gives you Ulbrecht's sealed letter.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 975
+        }
+      ],
+      "cutscene": "175:18",
+      "head": "Talk to Erlene to start the quest",
+      "text": "You need Scholar as your main job, at level 40 or higher. You also need to have finished A Little Knowledge. Talk to Erlene in The Eldieme Necropolis [S]. She gives you Ulbrecht's sealed letter.",
+      "zone": 175,
+      "spot": "erlene"
+    },
+    {
+      "title": "Talk to Gentle Tiger",
+      "note": "Gentle Tiger, Bastok Markets [S], H-6. A cutscene plays.",
+      "done": [
+        {
+          "event": "87:46"
+        }
+      ],
+      "head": "Talk to Gentle Tiger in Bastok Markets [S]",
+      "text": "Talk to Gentle Tiger for a cutscene. If you have not finished the Bastok [S] quests, he may say he has not heard of the scrolls. Then talk to him again until the cutscene plays.",
+      "zone": 87,
+      "spot": "tiger"
+    },
+    {
+      "title": "Touch the Indescript Markings",
+      "note": "Indescript Markings, Pashhow Marshlands [S], on the line between E-10 and E-11. A cutscene plays and you get Schultz's sealed letter.",
+      "done": [
+        {
+          "event": "90:2"
+        },
+        {
+          "key_item": 976
+        }
+      ],
+      "head": "Touch the Indescript Markings in Pashhow Marshlands [S]",
+      "text": "Go to the south-west corner of Pashhow Marshlands [S] and touch the Indescript Markings. Level 80 Virulent Peistes stand around it and attack on sight. Bring Invisible and wait until they turn away, or defeat them with a strong job. You get Schultz's sealed letter.",
+      "zone": 90,
+      "spot": "indescript-markings"
+    },
+    {
+      "title": "Return to Erlene",
+      "note": "Erlene, The Eldieme Necropolis [S], J-8. You get the Klimaform scroll.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "175:20",
-      "head": "Go to Erlene",
-      "text": "",
+      "head": "Take the letter back to Erlene",
+      "text": "Talk to Erlene again in The Eldieme Necropolis [S]. She gives you the Klimaform scroll. Keep one inventory slot free.",
       "zone": 175,
       "spot": "erlene"
     }

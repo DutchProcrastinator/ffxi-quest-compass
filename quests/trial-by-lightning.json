@@ -2,9 +2,8 @@
   "name": "Trial by Lightning",
   "label": "Other areas quest",
   "order": 14023,
-  "about": "Other areas quest.",
+  "about": "Face the trial of the lightning avatar.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 112,
     "bit": 27
@@ -17,17 +16,46 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Ripapa",
-      "note": "Ripapa, I-9.",
+      "title": "Talk to Ripapa",
+      "note": "Mhaura, I-9. Get the Tuning fork of lightning.",
+      "head": "Talk to Ripapa",
+      "text": "You need Windurst fame 6, also as a Bastok player, and the Rise of the Zilart expansion for the battle area. Talk to Ripapa in Mhaura and accept to get the key item Tuning fork of lightning. If Ripapa does not offer the quest but you are sure of your fame, keep talking until the words change.",
+      "zone": 249,
+      "spot": "ripapa",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 333
+        }
+      ]
+    },
+    {
+      "title": "Defeat Ramuh Prime",
+      "note": "Cloister of Storms, from The Boyahda Tree. Get the Whisper of storms.",
+      "head": "Defeat Ramuh Prime in the Cloister of Storms",
+      "text": "In The Boyahda Tree, climb to the second map at A-7 on the first, then find the hidden entrance behind the waterfall and use the Lightning Protocrystal inside. Ramuh Prime is level 60, absorbs lightning and uses Judgment Bolt after 10 minutes; you have 30 minutes. Up to 6 players can enter, each with their own tuning fork, but Trusts cannot be used. Winning gives the Whisper of storms; if you lose, talk to Ripapa for a new fork.",
+      "zone": 153,
+      "spot": "cloister-of-storms",
+      "done": [
+        {
+          "key_item": 325
+        }
+      ]
+    },
+    {
+      "title": "Return to Ripapa",
+      "note": "Mhaura, I-9. Choose a reward.",
+      "head": "Return to Ripapa",
+      "text": "Talk to Ripapa and choose one reward: the pact with Ramuh, Ramuh's Staff, Lightning Belt, Lightning Ring, Elder Branch or 10,000 gil. Keep a free inventory slot if you pick an item. To do The Moonlit Path you may keep the Whisper of storms instead for now. This quest can be repeated once per real day, after midnight in Japan.",
+      "zone": 249,
+      "spot": "ripapa",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Ripapa",
-      "text": "",
-      "zone": 249,
-      "spot": "ripapa"
+      ]
     }
   ]
 }

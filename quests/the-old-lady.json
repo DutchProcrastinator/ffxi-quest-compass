@@ -2,9 +2,8 @@
   "name": "The Old Lady",
   "label": "Other areas quest",
   "order": 14010,
-  "about": "Other areas quest.",
+  "about": "An old woman in Mhaura has a favour to ask.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 112,
     "bit": 10
@@ -17,16 +16,109 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Vera",
-      "note": "Vera, G-10.",
+      "title": "Talk to Vera",
+      "note": "Vera, Mhaura (G-10). She gives you the quest.",
+      "head": "Talk to Vera in Mhaura",
+      "text": "Talk to Vera at G-10 and accept the quest. Your main job must be level 18 or higher. You can't take this quest if you have started or finished Elder Memories in Selbina. If you have Gilgamesh's introductory letter from the Rhapsodies mission Set Free, you don't need any of the three items.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "249:131",
+      "zone": 249,
+      "spot": "vera"
+    },
+    {
+      "title": "Get a Wild Rabbit Tail",
+      "note": "Mighty Rarabs, Buburimu Peninsula.",
+      "head": "Get a Wild Rabbit Tail",
+      "text": "Defeat Mighty Rarabs in Buburimu Peninsula until one drops the tail. They are around level 15 to 18, don't attack first, but help each other. You can hold only one tail.",
+      "zone": 118,
+      "done": [
+        {
+          "item": 542
+        },
+        {
+          "event": "249:135"
+        }
+      ]
+    },
+    {
+      "title": "Trade Vera the tail",
+      "note": "Vera, Mhaura (G-10).",
+      "head": "Trade Vera the Wild Rabbit Tail",
+      "text": "Trade the Wild Rabbit Tail to Vera. The items must be traded one at a time, in order. Talk to her if you forget which one she wants next.",
+      "done": [
+        {
+          "event": "249:135"
+        }
+      ],
+      "zone": 249,
+      "spot": "vera"
+    },
+    {
+      "title": "Get Dhalmel Saliva",
+      "note": "Bull Dhalmels, Buburimu Peninsula.",
+      "head": "Get a cup of Dhalmel Saliva",
+      "text": "Defeat Bull Dhalmels in Buburimu Peninsula until one drops the saliva. They are around level 20 to 24 and don't attack first, but they help each other. You can hold only one cup.",
+      "zone": 118,
+      "done": [
+        {
+          "item": 541
+        },
+        {
+          "event": "249:136"
+        }
+      ]
+    },
+    {
+      "title": "Trade Vera the saliva",
+      "note": "Vera, Mhaura (G-10).",
+      "head": "Trade Vera the Dhalmel Saliva",
+      "text": "Trade the Dhalmel Saliva to Vera.",
+      "done": [
+        {
+          "event": "249:136"
+        },
+        {
+          "active": true,
+          "key_item": 2825
+        }
+      ],
+      "zone": 249,
+      "spot": "vera"
+    },
+    {
+      "title": "Get a Bloody Robe",
+      "note": "Bogy, Buburimu Peninsula, at night.",
+      "head": "Get a Bloody Robe",
+      "text": "Defeat Bogies until one drops the robe. In Buburimu Peninsula they appear only at night, are around level 23 to 25 and attack you when they hear you or when your HP is low. Gusgen Mines and Lower Delkfutt's Tower have Bogies at any time.",
+      "zone": 118,
+      "done": [
+        {
+          "item": 540
+        },
+        {
+          "event": "249:137"
+        },
+        {
+          "active": true,
+          "key_item": 2825
+        }
+      ]
+    },
+    {
+      "title": "Give Vera the robe",
+      "note": "Vera, Mhaura (G-10). You unlock support jobs.",
+      "head": "Trade Vera the Bloody Robe",
+      "text": "Trade the Bloody Robe to Vera to finish the quest and unlock support jobs. If you have Gilgamesh's introductory letter, just talk to her instead.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "249:137",
-      "head": "Go to Vera",
-      "text": "",
       "zone": 249,
       "spot": "vera"
     }

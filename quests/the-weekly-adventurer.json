@@ -2,33 +2,27 @@
   "name": "The Weekly Adventurer",
   "label": "Crystal War quest",
   "order": 7002,
-  "about": "Crystal War quest.",
+  "about": "A journalist wants you to check a tip in Rolanberry Fields [S].",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 136,
-    "bit": 2
-  },
-  "completed": {
-    "log": 200,
-    "bit": 2
-  },
+  "current": {"log": 136, "bit": 2},
+  "completed": {"log": 200, "bit": 2},
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received 2,000 exp, 2,000 gil and the Map of Fort Karugo-Narugo (if you did not own it). The linkpearl is taken back.",
   "steps": [
-    {
-      "title": "Go to Naiko-Paneiko",
-      "note": "Naiko-Paneiko, L-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "171:19",
-      "head": "Go to Naiko-Paneiko",
-      "text": "",
-      "zone": 171,
-      "spot": "naiko-paneiko"
-    }
+    {"title": "Talk to Naiko-Paneiko", "note": "Crawlers' Nest [S], L-8, just inside the entrance from Rolanberry Fields [S]. You get the Scoop-Dedicated Linkpearl.",
+     "done": [{"event": "171:16"}, {"active": true}, {"key_item": 948}],
+     "cutscene": "171:16",
+     "zone": 171, "spot": "naiko-paneiko",
+     "head": "Talk to Naiko-Paneiko", "text": "He stands just inside Crawlers' Nest [S], where you come in from Rolanberry Fields [S], at L-8. Talking to him starts the quest and gives you a key item, the Scoop-Dedicated Linkpearl. You need no other quest first."},
+    {"title": "Answer Rakula-Motakula's questions", "note": "Rolanberry Fields [S], G-9, on a ballista up the hill behind the long fence.",
+     "done": [],
+     "cutscene": "91:3",
+     "zone": 91, "spot": "rakula-motakula",
+     "head": "Talk to Rakula-Motakula and pass his quiz", "text": "He is on a ballista up the hill, behind the long fence. Choose to talk about the Mandragoras. He asks how many leafed, black and flowered mandragoras there are. The answers are 4, 4 and 5. If you pick the wrong subject or answer wrong, talk to Naiko-Paneiko, then come back and try again."},
+    {"title": "Report to Naiko-Paneiko", "note": "Crawlers' Nest [S], L-8",
+     "done": [{"completed": true}],
+     "cutscene": "171:19",
+     "zone": 171, "spot": "naiko-paneiko",
+     "head": "Go back to Naiko-Paneiko", "text": "Talk to him to get your reward. He takes the linkpearl back."}
   ]
 }

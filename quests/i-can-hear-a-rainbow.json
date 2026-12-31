@@ -2,9 +2,8 @@
   "name": "I Can Hear a Rainbow",
   "label": "Windurst quest",
   "order": 12068,
-  "about": "Windurst quest.",
+  "about": "A voice from a gem asks you to gather the colors of light.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 75
@@ -17,16 +16,66 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Windurst Walls",
-      "note": "BG Wiki says what to do.",
+      "title": "Get a Carbuncle's Ruby",
+      "note": "Dropped by leeches, for example Poison Leeches in Buburimu Peninsula.",
+      "done": [
+        {
+          "item": 1125
+        },
+        {
+          "event": "239:384"
+        },
+        {
+          "active": true
+        }
+      ],
+      "zone": 118,
+      "head": "Get a Carbuncle's Ruby",
+      "text": "You need main job level 30 to start the quest, and the ruby in your main inventory. Poison Leeches (level 21 to 25) in Buburimu Peninsula drop it, but very rarely. Acrophies in Qufim Island drop it too. Treasure Hunter helps."
+    },
+    {
+      "title": "Examine the House of the Hero",
+      "note": "Windurst Walls, G-3. Cutscene, and the quest starts.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "239:384"
+        }
+      ],
+      "zone": 239,
+      "spot": "house-of-the-hero",
+      "head": "Examine the door of the House of the Hero",
+      "text": "Keep Carbuncle's Ruby in your main inventory and be at least level 30. The cutscene asks you to experience seven kinds of weather."
+    },
+    {
+      "title": "Experience the seven weathers",
+      "note": "Outdoor areas. A short cutscene confirms each color.",
+      "done": [],
+      "head": "Enter areas during seven kinds of weather",
+      "text": "Carry the ruby and zone in while the weather is active; waiting in the area does nothing. Red (hot): Altepa Deserts, Cape Teriggan; orange (clear): anywhere not cloudy; yellow (dust): Konschtat, Tahrongi; green (wind): La Theine, Tahrongi, Buburimu. Blue (rain): Pashhow, Jugner; indigo (snow): Beaucedine, Xarcabard; violet (thunder): Pashhow, Zi'Tah. Only outdoor areas from the original game and Rise of the Zilart count, and Scholar storms don't; after the seventh, Carbuncle sends you to La Theine Plateau."
+    },
+    {
+      "title": "Trade the ruby at the ???",
+      "note": "La Theine Plateau, G-6. Completes the quest.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Windurst Walls",
-      "text": "",
-      "zone": 239
+      "cutscene": "102:124",
+      "zone": 102,
+      "spot": "stone-circle",
+      "head": "Trade Carbuncle's Ruby to the ???",
+      "text": "Trade only the ruby. This works after all seven colors. You become able to be a Summoner and get Carbuncle."
+    }
+  ],
+  "bring": [
+    {
+      "item": 1125,
+      "name": "Carbuncle's Ruby",
+      "until": 3
     }
   ]
 }

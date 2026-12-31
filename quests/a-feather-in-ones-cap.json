@@ -2,9 +2,8 @@
   "name": "A Feather in One's Cap",
   "label": "Windurst quest",
   "order": 12001,
-  "about": "Windurst quest.",
+  "about": "Help a Windurst hatter with his next creation.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 1
@@ -19,17 +18,45 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Baren-Moren",
-      "note": "Baren-Moren, H-7.",
+      "title": "Talk to Baren-Moren",
+      "note": "Windurst Waters South, H-7. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Baren-Moren to start the quest",
+      "text": "You need Hat in Hand done and Windurst fame level 3. After Hat in Hand, change zones before Baren-Moren offers this quest. Accept when he asks for three Giant Bird Feathers.",
+      "zone": 238,
+      "spot": "baren-moren"
+    },
+    {
+      "title": "Get three Giant Bird Feathers",
+      "note": "Auction House, or Axe Beaks in Meriphataud Mountains.",
+      "done": [
+        {
+          "item": 842
+        },
+        {
+          "event": "238:79"
+        }
+      ],
+      "head": "Get three Giant Bird Feathers",
+      "text": "Buy them at the Auction House, or get them from Axe Beaks in Meriphataud Mountains. Axe Beaks are level 25-28 and aggressive. The guide ticks this step at your first feather, but you need three."
+    },
+    {
+      "title": "Trade the feathers to Baren-Moren",
+      "note": "Windurst Waters South, H-7. You get 1,500 gil.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Baren-Moren",
-      "text": "",
+      "head": "Trade three Giant Bird Feathers to Baren-Moren",
+      "text": "Trade all three feathers at once. You get 1,500 gil.",
       "zone": 238,
-      "spot": "baren-moren"
+      "spot": "baren-moren",
+      "cutscene": "238:79"
     }
   ]
 }

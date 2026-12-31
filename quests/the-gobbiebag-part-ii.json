@@ -2,9 +2,8 @@
   "name": "The Gobbiebag Part II",
   "label": "Jeuno quest",
   "order": 13028,
-  "about": "Jeuno quest.",
+  "about": "Help Bluffnix make your bag bigger again.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 28
@@ -19,17 +18,100 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Bluffnix",
-      "note": "Bluffnix, H-9.",
+      "title": "Talk to Bluffnix",
+      "note": "Bluffnix, H-9. The quest starts.",
+      "head": "Talk to Bluffnix",
+      "text": "First finish The Gobbiebag Part I. You also need Jeuno fame 1. Talk to Bluffnix in Muckvix's Junk Shop and accept the quest.",
+      "zone": 245,
+      "spot": "bluffnix",
+      "cutscene": "245:43",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Get ram leather",
+      "note": "A square of ram leather.",
+      "head": "Get ram leather",
+      "text": "Buy a square of ram leather at the Auction House, under Materials, Leathercraft. You can also make it with Leathercraft. A Goblin Stew 880 replaces all four items.",
+      "done": [
+        {
+          "item": 851
+        },
+        {
+          "item": 4094
+        },
+        {
+          "event": "245:73"
+        }
+      ]
+    },
+    {
+      "title": "Get a mythril ingot",
+      "note": "A mythril ingot.",
+      "head": "Get a mythril ingot",
+      "text": "Buy a mythril ingot at the Auction House, under Materials, Goldsmithing. You can also make it with Goldsmithing. With a Goblin Stew 880 you don't need it.",
+      "done": [
+        {
+          "item": 653
+        },
+        {
+          "item": 4094
+        },
+        {
+          "event": "245:73"
+        }
+      ]
+    },
+    {
+      "title": "Get wool cloth",
+      "note": "A square of wool cloth.",
+      "head": "Get wool cloth",
+      "text": "Buy a square of wool cloth at the Auction House, under Materials, Clothcraft. You can also make it from wool thread with Clothcraft. With a Goblin Stew 880 you don't need it.",
+      "done": [
+        {
+          "item": 827
+        },
+        {
+          "item": 4094
+        },
+        {
+          "event": "245:73"
+        }
+      ]
+    },
+    {
+      "title": "Get a turquoise",
+      "note": "A turquoise.",
+      "head": "Get a turquoise",
+      "text": "Buy a turquoise at the Auction House, under Materials, Goldsmithing. Teerth in Bastok Markets (H-8) also sells it if your Goldsmithing guild rank is Apprentice or higher. With a Goblin Stew 880 you don't need it.",
+      "done": [
+        {
+          "item": 798
+        },
+        {
+          "item": 4094
+        },
+        {
+          "event": "245:73"
+        }
+      ]
+    },
+    {
+      "title": "Trade Bluffnix",
+      "note": "Bluffnix, H-9. Your inventory grows to 40.",
+      "head": "Trade Bluffnix the items",
+      "text": "Trade Bluffnix the ram leather, mythril ingot, wool cloth and turquoise together. A Goblin Stew 880 alone works too; Pawkrix in Lower Jeuno (H-10) sells it for 150,000 gil. Your inventory grows from 35 to 40 slots, and so does your Mog Satchel if you have one.",
+      "zone": 245,
+      "spot": "bluffnix",
+      "cutscene": "245:73",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Bluffnix",
-      "text": "",
-      "zone": 245,
-      "spot": "bluffnix"
+      ]
     }
   ]
 }

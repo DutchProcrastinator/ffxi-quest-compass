@@ -2,9 +2,8 @@
   "name": "The Holy Crest",
   "label": "San d'Oria quest",
   "order": 10059,
-  "about": "San d'Oria quest.",
+  "about": "A request in San d'Oria leads to the old ways of the dragoons.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 93
@@ -17,17 +16,163 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Ceraulian",
-      "note": "Ceraulian, H-10.",
+      "title": "Talk to Ceraulian",
+      "note": "Port San d'Oria, I-9, Cargo Room A. Cutscene.",
+      "done": [
+        {
+          "event": "232:24"
+        },
+        {
+          "active": true
+        }
+      ],
+      "zone": 232,
+      "spot": "ceraulian",
+      "head": "Talk to Ceraulian in Cargo Room A",
+      "text": "You need level 30 and San d'Oria fame 1. You also need access to Chateau d'Oraguille: as a Bastok citizen, you must have started Bastok Mission 2-3. Ceraulian and Arminibit are together in Cargo Room A; the wiki says to speak to both."
+    },
+    {
+      "title": "Talk to Novalmauge",
+      "note": "Bostaunieux Oubliette, F-8 to G-8. Cutscene.",
+      "done": [
+        {
+          "event": "167:6"
+        },
+        {
+          "active": true
+        }
+      ],
+      "zone": 167,
+      "spot": "novalmauge",
+      "head": "Talk to Novalmauge",
+      "text": "Novalmauge walks between F-8 and G-8 on the first map. The way into the Oubliette leads through Chateau d'Oraguille. A second talk may offer the quest The Rumor; you don't need it for this one."
+    },
+    {
+      "title": "Talk to Morjean",
+      "note": "Northern San d'Oria, L-7. Cutscene, the quest enters your log.",
+      "done": [
+        {
+          "event": "231:65"
+        },
+        {
+          "active": true
+        }
+      ],
+      "zone": 231,
+      "spot": "morjean",
+      "head": "Talk to Morjean",
+      "text": "Morjean is in the Manuscript room of the Cathedral. After the cutscene the quest is in your log."
+    },
+    {
+      "title": "Have a Pickaxe",
+      "note": "Ostalie, Southern San d'Oria, F-8, or the Auction House.",
+      "done": [
+        {
+          "item": 605
+        },
+        {
+          "item": 1159
+        },
+        {
+          "event": "231:62"
+        }
+      ],
+      "head": "Get a Pickaxe",
+      "text": "You need a regular Pickaxe; a Trailblazing Pickaxe does not work. You can buy one from Ostalie in Southern San d'Oria, F-8."
+    },
+    {
+      "title": "Dig up the Wyvern Egg",
+      "note": "Maze of Shakhrami, any Excavation Point.",
+      "done": [
+        {
+          "item": 1159
+        },
+        {
+          "event": "231:62"
+        }
+      ],
+      "places": [
+        [
+          198,
+          "excavation-point-1"
+        ],
+        [
+          198,
+          "excavation-point-2"
+        ],
+        [
+          198,
+          "excavation-point"
+        ],
+        [
+          198,
+          "excavation-point-4"
+        ],
+        [
+          198,
+          "excavation-point-5"
+        ]
+      ],
+      "head": "Trade the Pickaxe to an Excavation Point",
+      "text": "Trade your Pickaxe to an Excavation Point to get the Wyvern Egg. Keep a free inventory slot for it. Fossil Rocks have nothing to do with this quest."
+    },
+    {
+      "title": "Show the egg to Morjean",
+      "note": "Northern San d'Oria, L-7. Cutscene.",
+      "done": [
+        {
+          "event": "231:62"
+        }
+      ],
+      "zone": 231,
+      "spot": "morjean",
+      "head": "Talk to Morjean with the Wyvern Egg",
+      "text": "Have the Wyvern Egg in your inventory and talk to Morjean. Do not trade it here."
+    },
+    {
+      "title": "Trade the egg at the ???",
+      "note": "Meriphataud Mountains, K-8. Cutscene.",
+      "done": [
+        {
+          "event": "119:56"
+        },
+        {
+          "event": "119:33"
+        }
+      ],
+      "zone": 119,
+      "spot": "qm1",
+      "head": "Trade the Wyvern Egg to the ???",
+      "text": "The ??? is near the base of Drogaroga's Spine. Trade the Wyvern Egg to it for a cutscene. If nothing happens, talk to Morjean with the egg again."
+    },
+    {
+      "title": "Talk to Rahal",
+      "note": "Chateau d'Oraguille, H-9. You get the Dragon curse remedy.",
+      "done": [
+        {
+          "event": "233:60"
+        },
+        {
+          "key_item": 294
+        }
+      ],
+      "zone": 233,
+      "spot": "rahal",
+      "head": "Talk to Rahal",
+      "text": "Rahal gives you the Dragon curse remedy, a key item."
+    },
+    {
+      "title": "Win the battle at the Hut Door",
+      "note": "Ghelsba Outpost, F-10. Battlefield against a wyvern.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Ceraulian",
-      "text": "",
-      "zone": 232,
-      "spot": "ceraulian"
+      "zone": 140,
+      "spot": "hut-door",
+      "head": "Enter the battlefield at the Hut Door",
+      "text": "Examine the Hut Door to fight Cyranuce M Cutauleon, a wyvern Notorious Monster of about level 40. You can't call Trusts. Players can only join if they are at this step or have finished the quest. Winning completes the quest and lets you become a Dragoon."
     }
   ]
 }

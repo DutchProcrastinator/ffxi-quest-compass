@@ -1,8 +1,10 @@
 {
  "page": "Like Shining Leggings",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Heizo in Norg at (H-7) to begin the quest.\n• Trade him 10 pairs of Rusty Leggings to receive your reward.\n • You do not have to trade all 10 at the same time, he will remember how many you have traded."
+  "• Speak to Heizo in Norg at (H-7) to begin the quest.",
+  "",
+  "• Trade him 10 pairs of Rusty Leggings to receive your reward.\n • You do not have to trade all 10 at the same time, he will remember how many you have traded."
  ]
 }

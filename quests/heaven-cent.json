@@ -2,9 +2,8 @@
   "name": "Heaven Cent",
   "label": "Windurst quest",
   "order": 12049,
-  "about": "Windurst quest.",
+  "about": "Help the Optistery get its telescopes repaired.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 49
@@ -17,17 +16,94 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Ropunono",
+      "title": "Talk to Ropunono",
+      "note": "Ropunono, F-7. The quest starts.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Ropunono",
+      "text": "This starts the quest. You will need an Ahriman Lens to trade to Ropunono next. It can't be bought at the Auction House.",
+      "zone": 238,
+      "spot": "ropunono"
+    },
+    {
+      "title": "Get an Ahriman Lens",
+      "note": "A drop from Ahriman-type monsters.",
+      "done": [
+        {
+          "item": 557
+        }
+      ],
+      "head": "Get an Ahriman Lens",
+      "text": "Bat Eyes drop it in Beaucedine Glacier (levels 40-42) and Ranguemont Pass (42-44). Evil Eyes drop it in Xarcabard (45-48). The lens is Exclusive, so you can't buy it at the Auction House. BG Wiki says a Goblin Box can also give it."
+    },
+    {
+      "title": "Trade the lens to Ropunono",
       "note": "Ropunono, F-7.",
+      "done": [],
+      "head": "Trade the Ahriman Lens to Ropunono",
+      "text": "Trade the Ahriman Lens to Ropunono. After this you need a Rusty Key from the Maze of Shakhrami.",
+      "zone": 238,
+      "spot": "ropunono"
+    },
+    {
+      "title": "Get a Rusty Key",
+      "note": "Maze of Shakhrami. A drop from Wights.",
+      "done": [
+        {
+          "item": 543
+        },
+        {
+          "event": "198:41"
+        }
+      ],
+      "head": "Get a Rusty Key",
+      "text": "Kill Wights until one drops the Rusty Key. They are level 32-35 and are aggressive. They notice sound and low HP.",
+      "zone": 198
+    },
+    {
+      "title": "Open the Iron Door",
+      "note": "Iron Door, K-9, second map.",
+      "done": [
+        {
+          "event": "198:41"
+        }
+      ],
+      "head": "Trade the Rusty Key to the Iron Door",
+      "text": "Trade the Rusty Key to the Iron Door. The key crumbles into dust and a cutscene plays. The chests with the coins are behind the door.",
+      "zone": 198,
+      "spot": "iron-door-2"
+    },
+    {
+      "title": "Take a coin from a chest",
+      "note": "Chest behind the Iron Door, K-9. You get a Shelling Piece.",
+      "done": [],
+      "head": "Take a coin from one of the chests",
+      "text": "Three of the chests hold coins with constellations on them. The right coin shows Odin to the north, Alexander northeast, Shiva east, Garuda southeast, Titan south, Ramuh southwest, Leviathan west or Ifrit northwest. You get a Shelling Piece whether your coin is right or not.",
+      "zone": 198,
+      "spot": "coin-chest"
+    },
+    {
+      "title": "Trade the Shelling Piece",
+      "note": "Ropunono, F-7. You get 4,800 gil.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Ropunono",
-      "text": "",
+      "head": "Trade the Shelling Piece to Ropunono",
+      "text": "Trade the Shelling Piece to Ropunono. This completes the quest and you get your reward.",
       "zone": 238,
       "spot": "ropunono"
+    }
+  ],
+  "bring": [
+    {
+      "item": 557,
+      "name": "Ahriman Lens",
+      "until": 2
     }
   ]
 }

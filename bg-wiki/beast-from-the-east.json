@@ -1,8 +1,13 @@
 {
  "page": "Beast from the East",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Nichais at Southern San d'Oria (S) (L-7) for a cutscene.\n • Choose \"Immensely, yes\" to continue. Choosing \"Not in the least, no\" simply requires you to exit and begin the scene again.\n• Travel to Grauberg (S), find the Timeworn Altar at (F-11). Check it for a long cutscene.\n• Return to Nichais for a cutscene.\n• Obtain a Shell Bug from a Brass Quadav in present-era Vana'diel and trade it to Nichais for the fourth scene.\n• Return to the altar at Grauberg (S) (F-11) for the final cutscene and your award. Two random jewels of several kinds listed above."
+  "• Speak to Nichais at Southern San d'Oria (S) (L-7) for a cutscene.\n • Choose \"Immensely, yes\" to continue. Choosing \"Not in the least, no\" simply requires you to exit and begin the scene again.",
+  "• Travel to Grauberg (S), find the Timeworn Altar at (F-11). Check it for a long cutscene.",
+  "• Return to Nichais for a cutscene.",
+  "• Obtain a Shell Bug from a Brass Quadav in present-era Vana'diel and trade it to Nichais for the fourth scene.",
+  "• Obtain a Shell Bug from a Brass Quadav in present-era Vana'diel and trade it to Nichais for the fourth scene.",
+  "• Return to the altar at Grauberg (S) (F-11) for the final cutscene and your award. Two random jewels of several kinds listed above."
  ]
 }

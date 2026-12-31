@@ -1,8 +1,12 @@
 {
  "page": "Chips",
- "taken": "2026-12-28",
- "changed": "left out: tables",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Ghebi Damomohe in Lower Jeuno (I-7) when you are on (or finished with) the mission More Questions than Answers to begin the quest.\n• In Pso'Xja fight the following monsters until you acquire the three chips.\n• Trade all three chips to Cid in Bastok Metalworks. The chips are no longer Rare, so you may gather several sets before trading to Cid, but since the CCB Polymer Pumps are Rare, you will have to trade them to another character or place them in a delivery box before you are able to get another."
+  "• Speak to Ghebi Damomohe in Lower Jeuno (I-7) when you are on (or finished with) the mission More Questions than Answers to begin the quest.",
+  "• In Pso'Xja fight the following monsters until you acquire the three chips.",
+  "• In Pso'Xja fight the following monsters until you acquire the three chips.",
+  "• In Pso'Xja fight the following monsters until you acquire the three chips.",
+  "• Trade all three chips to Cid in Bastok Metalworks. The chips are no longer Rare, so you may gather several sets before trading to Cid, but since the CCB Polymer Pumps are Rare, you will have to trade them to another character or place them in a delivery box before you are able to get another."
  ]
 }

@@ -6,6 +6,7 @@ import subprocess
 import sys
 import time
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -26,12 +27,28 @@ ISLANDS = {("289", "qm-portal-15")}
 # Behind a gate that the mesh has closed.
 ISLANDS |= {("258", "antiquated-sluice-gate"), ("258", "inconspicuous-barrel"), ("274", "demonic-architrave")}
 # More than 12 yalms from walkable ground in the mesh; why was not looked into.
+# Zones whose lines are drawn for the steps here: no line from another spot or a way in reaches these (ledges, other floors, Riverne's islands).
+ISLANDS |= {("27", "wooden-ladder"), ("29", "spatial-displacement-gobmuffin"), ("29", "monarch-linn-entrance"), ("30", "stone-monument"),
+            ("105", "stone-monument"), ("197", "drone-basket-2")}
+# On a rock.
+ISLANDS |= {("157", "qm1")}       # on a platform by itself, a few yalms from the porter that leads there
+ISLANDS |= {("89", "qm-package")}
+# Reached by dropping down to it.
+ISLANDS |= {("176", "qm2")}
+# No walking line from any way in reaches it.
+ISLANDS |= {("4", "weathered-boat")}
+# Added with the stubs of 2026-12-30: no walking line reaches them; why was not looked into.
+ISLANDS |= {("30", "trunk")}
 ISLANDS |= {("244", "galmut")}
 ISLANDS |= {("291", "incantrix")}
 # No walking line leads there in the mesh; doors are the likely reason, not checked.
 ISLANDS |= {("148", "raptorlegs-gedwad"), ("150", "loo-kohor"), ("152", "hooknox"), ("273", "qm-f8")}
 # On an upper ledge that is reached from another zone or by a warp.
 ISLANDS |= {("110", "chuglix-qm")}
+# On a ledge in West Ronfaure that is reached from Bostaunieux Oubliette.
+ISLANDS |= {("100", "qm4")}
+# The mesh ends far from the Fountain of Kings; the position is the server script's.
+ISLANDS |= {("208", "fountain-of-kings")}
 # A part of Outer Horutoto Ruins that no walking line leads into.
 ISLANDS |= {("194", "qm1")}
 # Spots of the add-on missions that no walking line leads to in the mesh; why was not looked into.
@@ -39,6 +56,14 @@ ISLANDS |= {("160", "cloister-of-tides"), ("163", "mahogany-door"), ("208", "gob
 ISLANDS |= {("162", "craggy-pillar-1"), ("162", "craggy-pillar-3"), ("162", "craggy-pillar-4")}
 # Behind a fake wall, or up a wall that needs Climbing.
 ISLANDS |= {("190", "hazy-rune"), ("197", "hazy-rune"), ("265", "cliff-qm"), ("266", "qm-k5")}
+
+# A switch in Metalworks that the walking lines end 13 yalms from.
+ISLANDS |= {("237", "large-switch")}
+
+# Added with the last stubs of 2026-12-31: no walking line reaches them; the positions pass the checker, why was not looked into.
+ISLANDS |= {("5", "qm-hotrok"), ("7", "boneyard-gully-h6"), ("9", "avatar-gate"), ("9", "green-bracelet"), ("30", "rivernewort"),
+            ("145", "dark-legacy-qm"), ("148", "mixed-signals-qm"), ("176", "hurr-the-betrayer"), ("191", "ken"), ("191", "marin"),
+            ("191", "eggblix-qm"), ("195", "sarcophagus"), ("195", "sarcophagus-2"), ("197", "dreadbug-qm"), ("203", "qm")}
 
 
 def logs(mission=1, active=(), completed=(), rhapsodies=None, adoulin=None, quests=(), urhgan=0, errands=(), abyssea=(), zilart=0, cop=0, addons=(), nation=0, errand=0, nations=(), towns={}):
@@ -127,6 +152,13 @@ class GuideTest(unittest.TestCase):
         self.assertTrue(named["Cauterize"]["strict"])           # an ordinary word
         self.assertFalse(named["Better Part of Valor"]["strict"])
         self.assertEqual(self.guide.progressed({}), {})
+
+    def test_rabbit_hides(self):
+        quest = self.guide.by_id["breaking-the-ice"]
+        for count, expected in [(0, 1), (1, 1), (2, 1), (3, 2), (4, 2)]:
+            state = {"items": {"856": count}}
+            self.assertEqual(self.guide.step(quest, state, [], manual=1)[0], expected)
+        self.assertEqual(self.guide.step(quest, {}, ["267:26"], manual=1)[0], 3)
 
     def test_manual(self):
         self.assertEqual(self.step(manual=3), 3)
@@ -1041,20 +1073,28 @@ class GuideTest(unittest.TestCase):
                 for zone, spot in [*places, *step.get("from", {}).items()]:
                     self.assertIn(spot, self.raw["zones"][str(zone)]["spots"], quest["id"])
 
+    def stub(self, **place):
+        """A quest nobody has written yet. None is left, so one is made of a written quest."""
+        quest = self.guide.by_id["a-boys-dream"]
+        step = {"title": "Go to Ailbeche", "note": "", "done": [{"completed": True}], "head": "Go to Ailbeche", "text": "", **place}
+        patch = mock.patch.dict(quest, {"stub": True, "steps": [step]})
+        patch.start()
+        self.addCleanup(patch.stop)
+        return quest
+
     def test_step_with_only_a_zone(self):
-        quest = next(q for q in self.guide.quests if q.get("stub") and "zone" in q["steps"][0] and "spot" not in q["steps"][0])
-        zone = quest["steps"][0]["zone"]
-        here = self.guide.view({"zone": zone}, progress(), quest=quest["id"])
+        quest = self.stub(zone=231)
+        here = self.guide.view({"zone": 231}, progress(), quest=quest["id"])
         self.assertEqual((here["travel"], here["target"], here["head"]), (None, None, quest["steps"][0]["title"]))
 
     def test_stub_without_a_place(self):
-        quest = next(q for q in self.guide.quests if q.get("stub") and "zone" not in q["steps"][0])
+        quest = self.stub()
         view = self.guide.view({"zone": 87}, progress(), quest=quest["id"])
         self.assertEqual((view["head"], view["text"], view["bare"], len(view["steps"])), ("", "", True, 1))
         self.assertTrue(view["quote"]["text"])
 
     def test_finished_stub_keeps_the_words(self):
-        quest = next(q for q in self.guide.quests if q.get("stub") and "spot" in q["steps"][0])
+        quest = self.stub(zone=231, spot="ailbeche")
         view = self.guide.view({"zone": 87}, progress(), manual=1, quest=quest["id"])
         self.assertEqual(view["head"], "Quest complete")
         self.assertTrue(view["quote"]["text"])

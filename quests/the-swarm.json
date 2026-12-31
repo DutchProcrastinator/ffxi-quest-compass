@@ -2,9 +2,8 @@
   "name": "The Swarm",
   "label": "Crystal War quest",
   "order": 7031,
-  "about": "Crystal War quest.",
+  "about": "Fight an endless swarm of monsters inside the Silvermines.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 136,
     "bit": 31
@@ -14,19 +13,38 @@
     "bit": 31
   },
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "Quest complete. You get the title Swarminator.",
   "steps": [
     {
-      "title": "Go to Rolanberry Fields (S)",
-      "note": "BG Wiki says what to do.",
+      "title": "Get a Pest Repellent",
+      "note": "A Pest Repellent comes from the yearly FFXI events. You need a party of at least 3.",
+      "done": [],
+      "head": "Get a Pest Repellent",
+      "text": "You need a Pest Repellent first. BG Wiki says it is handed out at the events held during the year. The quest only shows in your log after the leader uses it. At least 3 players must be in the leader's party."
+    },
+    {
+      "title": "Use the repellent and check Fortilace",
+      "note": "Fortilace, Rolanberry Fields [S], D-9. The leader uses the Pest Repellent, then checks Fortilace to start the battle.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Use the Pest Repellent, then check Fortilace",
+      "text": "The party leader uses the Pest Repellent and then checks Fortilace. Only the leader's party can enter, not an alliance. Everyone in the zone is moved into the battle.",
+      "zone": 91,
+      "spot": "fortilace"
+    },
+    {
+      "title": "Defeat the swarm",
+      "note": "Silvermines battle. You get one minute to prepare, then 5 minutes of endless monsters.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Rolanberry Fields (S)",
-      "text": "",
-      "zone": 91
+      "head": "Defeat the swarm in 5 minutes",
+      "text": "You have one minute to cast your buffs before the log says contact is made. Then monsters fall from the ceiling for 5 minutes. They walk away and do not react to you, so spells that hit an area around you work well. Each player is scored on their own kills, which does not change the result."
     }
   ]
 }

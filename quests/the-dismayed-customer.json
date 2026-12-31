@@ -2,35 +2,26 @@
   "name": "The Dismayed Customer",
   "label": "San d'Oria quest",
   "order": 10007,
-  "about": "San d'Oria quest.",
+  "about": "Help a tavern patron find a lost document in West Ronfaure.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 80,
-    "bit": 6
-  },
-  "completed": {
-    "log": 144,
-    "bit": 6
-  },
-  "requires": [
-    "a-taste-for-meat"
-  ],
+  "current": {"log": 80, "bit": 6},
+  "completed": {"log": 144, "bit": 6},
+  "requires": ["a-taste-for-meat"],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Gulemont",
-      "note": "Gulemont, G-7.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "232:607",
-      "head": "Go to Gulemont",
-      "text": "",
-      "zone": 232,
-      "spot": "gulemont"
-    }
+    {"title": "Talk to Gulemont", "note": "Port San d'Oria, G-7. Starts the quest.",
+     "done": [{"active": true}],
+     "cutscene": "232:605",
+     "zone": 232, "spot": "gulemont",
+     "head": "Talk to Gulemont", "text": "Talk to Gulemont in the tavern and accept his request to start the quest. You need San d'Oria fame level 1 and must have completed A Taste for Meat first."},
+    {"title": "Examine the ??? in West Ronfaure", "note": "West Ronfaure, G-9, G-10/G-11, or F-11. You get Gulemont's document.",
+     "done": [{"key_item": 129}],
+     "places": [[100, "qm1"], [100, "qm2"], [100, "qm3"]],
+     "head": "Find the ??? in West Ronfaure", "text": "Check the ??? spots in West Ronfaure: at the outpost at G-9, on the border of G-10 and G-11, and near the southern wall at F-11. Only one of the three holds Gulemont's document, chosen at random when you start the quest. Examine the right one to receive Gulemont's document."},
+    {"title": "Return to Gulemont", "note": "Port San d'Oria, G-7. Reward: 560 gil.",
+     "done": [{"completed": true}],
+     "cutscene": "232:607",
+     "zone": 232, "spot": "gulemont",
+     "head": "Return to Gulemont", "text": "Talk to Gulemont with Gulemont's document to finish the quest. You receive 560 gil and the title Lost and Found Officer."}
   ]
 }

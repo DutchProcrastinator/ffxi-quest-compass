@@ -1,8 +1,10 @@
 {
  "page": "Grave Concerns",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Andecia (located in the middle house on the first floor of Squire's Alley) once to trigger story text. Speak to Andecia again after the first set of text to receive the Well Water item (will be deposited into your inventory).\n• Travel to King Ranperre's Tomb (I-10) on the first map.\n• Trade the Well Water to the 'tombstone' to receive a Tomb Waterskin.\n• Return to Andecia and trade her Tomb Waterskin to complete quest.\nNotes\n• If for some reason you lose the Well Water before completing this quest, complete the following steps:\n• Travel to King Ranperre's Tomb (I-10) on the first map to find the 'tombstone'.\n• Touch the tombstone and you will receive a Tomb Waterskin.\n• Travel to Southern San d'Oria (F-6) and trade the Tomb Waterskin to the water well to receive a new Well Water. You may now complete the quest as noted in the walkthrough."
+  "• Speak to Andecia (located in the middle house on the first floor of Squire's Alley) once to trigger story text. Speak to Andecia again after the first set of text to receive the Well Water item (will be deposited into your inventory).",
+  "• Travel to King Ranperre's Tomb (I-10) on the first map.\n• Trade the Well Water to the 'tombstone' to receive a Tomb Waterskin.\nNotes\n• If for some reason you lose the Well Water before completing this quest, complete the following steps:\n• Travel to King Ranperre's Tomb (I-10) on the first map to find the 'tombstone'.\n• Touch the tombstone and you will receive a Tomb Waterskin.\n• Travel to Southern San d'Oria (F-6) and trade the Tomb Waterskin to the water well to receive a new Well Water. You may now complete the quest as noted in the walkthrough.",
+  "• Return to Andecia and trade her Tomb Waterskin to complete quest."
  ]
 }

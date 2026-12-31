@@ -2,9 +2,8 @@
   "name": "Refuel and Replenish (Uleguerand)",
   "label": "Abyssea quest",
   "order": 5158,
-  "about": "Abyssea quest.",
+  "about": "Refuel a Martello in Abyssea - Uleguerand for the Machine Outfitter.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 149
@@ -17,16 +16,54 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Uleguerand",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Machine Outfitter",
+      "note": "Abyssea - Uleguerand, G-11. Get the Vat of martello fuel.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1559
+        }
+      ],
+      "head": "Talk to Machine Outfitter",
+      "text": "Speak to the Machine Outfitter near the entrance of Abyssea - Uleguerand at G-11 and choose \"Assist with replenishment\" to receive the Vat of martello fuel. You can only complete one Refuel and Replenish or A Mightier Martello quest per Vana'diel day across all Abyssea areas. Do not leave the zone during the quest, or you will lose the key item and have to start over.",
+      "zone": 253,
+      "spot": "machine-outfitter"
+    },
+    {
+      "title": "Refuel a Martello",
+      "note": "Abyssea - Uleguerand. Any Martello; get the Empty fuel vat.",
+      "done": [
+        {
+          "key_item": 1561
+        }
+      ],
+      "head": "Refuel a Martello",
+      "text": "Find any Martello in Abyssea - Uleguerand, check it, and choose \"Prepare to replenish martello\", then confirm. You can refuel a Martello even if it is already at 100% energy. Follow the direction shown in the menu rather than the chat log for the best result. No message tells you, but the Vat of martello fuel turns into an Empty fuel vat.",
+      "places": [
+        [253, "ul-01-martello"],
+        [253, "ul-02-martello"],
+        [253, "ul-03-martello"],
+        [253, "ul-04-martello"],
+        [253, "ul-05-martello"],
+        [253, "ul-06-martello"],
+        [253, "ul-07-martello"],
+        [253, "ul-08-martello"]
+      ]
+    },
+    {
+      "title": "Return to Machine Outfitter",
+      "note": "Abyssea - Uleguerand, G-11. Reward: Cruor.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Uleguerand",
-      "text": "",
-      "zone": 253
+      "head": "Return to Machine Outfitter",
+      "text": "Report back to the Machine Outfitter at G-11 with the Empty fuel vat to finish the quest. You receive an amount of Cruor depending on which Martello you refueled.",
+      "zone": 253,
+      "spot": "machine-outfitter"
     }
   ]
 }

@@ -2,9 +2,8 @@
   "name": "Dominion Op 06 (Grauberg)",
   "label": "Abyssea quest",
   "order": 5172,
-  "about": "Abyssea quest.",
+  "about": "Slay five Glade Wivres in Abyssea - Grauberg.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 120
@@ -17,16 +16,41 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Grauberg",
-      "note": "BG Wiki says what to do.",
+      "title": "Accept the quest from the Dominion Sergeant",
+      "note": "Abyssea - Grauberg, L-6, near Conflux #8",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 254,
+      "spot": "dsgt-wolfgang",
+      "head": "Talk to the Dominion Sergeant near Conflux #8",
+      "text": "Speak to the Dominion Sergeant at L-6, near Conflux #8 in Abyssea - Grauberg, to accept Dominion Op #06. This quest is repeatable."
+    },
+    {
+      "title": "Defeat 5 Glade Wivres",
+      "note": "Abyssea - Grauberg, around J-7",
+      "done": [],
+      "zone": 254,
+      "head": "Defeat 5 Glade Wivres",
+      "text": "Hunt 5 Glade Wivres in Abyssea - Grauberg, around J-7 and I-8. They are level 85 to 100 and detect by sight and sound."
+    },
+    {
+      "title": "Report to any Dominion Sergeant",
+      "note": "Abyssea - Grauberg, L-6, G-12, or F-10",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Grauberg",
-      "text": "",
-      "zone": 254
+      "places": [
+        [254, "dsgt-wolfgang"],
+        [254, "dsgt-cornelia"],
+        [254, "dsgt-tosuka"]
+      ],
+      "head": "Report to any Dominion Sergeant",
+      "text": "Return to any Dominion Sergeant in Abyssea - Grauberg (at L-6, G-12, or F-10) to complete the quest. You receive experience points, Cruor, and Dominion Notes, with a chance at a random Empyrean Armor +1 Body or Hands seal."
     }
   ]
 }

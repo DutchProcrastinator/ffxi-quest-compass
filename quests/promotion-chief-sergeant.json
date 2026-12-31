@@ -2,35 +2,60 @@
   "name": "Promotion: Chief Sergeant",
   "label": "Aht Urhgan quest",
   "order": 4047,
-  "about": "Aht Urhgan quest.",
+  "about": "A mushroom errand for Abquhbah in Aht Urhgan Whitegate.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 128,
-    "bit": 96
-  },
-  "completed": {
-    "log": 192,
-    "bit": 96
-  },
-  "requires": [
-    "promotion-sergeant-major"
-  ],
+  "current": {"log": 128, "bit": 96},
+  "completed": {"log": 192, "bit": 96},
+  "requires": ["promotion-sergeant-major"],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Abquhbah",
-      "note": "Abquhbah, I-10.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "50:5061",
-      "head": "Go to Abquhbah",
-      "text": "",
-      "zone": 50,
-      "spot": "abquhbah"
-    }
+    {"title": "Talk to Abquhbah", "note": "Aht Urhgan Whitegate, I-10. This starts the quest.",
+     "done": [{"active": true}, {"event": "50:5060"}],
+     "cutscene": "50:5060",
+     "zone": 50, "spot": "abquhbah",
+     "head": "Talk to Abquhbah", "text": "You must have finished Promotion: Sergeant Major and have 25 points from Assaults as a Sergeant Major. Abquhbah is at I-10 in Aht Urhgan Whitegate. Talk to him to start the quest."},
+    {"title": "Talk to Hagakoff", "note": "Aht Urhgan Whitegate, K-10.",
+     "done": [{"event": "50:5067"}],
+     "cutscene": "50:5067",
+     "zone": 50, "spot": "hagakoff",
+     "head": "Talk to Hagakoff", "text": "Abquhbah points you to Hagakoff, found in Aht Urhgan Whitegate at K-10."},
+    {"title": "Talk to Abquhbah again", "note": "Aht Urhgan Whitegate, I-10.",
+     "done": [{"event": "50:5068"}],
+     "cutscene": "50:5068",
+     "zone": 50, "spot": "abquhbah",
+     "head": "Go back to Abquhbah", "text": "Hagakoff has told you what to do. Go back to Abquhbah and talk to him."},
+    {"title": "Talk to Hagakoff again", "note": "Aht Urhgan Whitegate, K-10.",
+     "done": [{"event": "50:5063"}],
+     "cutscene": "50:5063",
+     "zone": 50, "spot": "hagakoff",
+     "head": "Talk to Hagakoff once more", "text": "Abquhbah sends you to Hagakoff a second time. After this talk you can go to Aydeewa Subterrane. The wiki also says to talk to Abquhbah again; the server script does not need that."},
+    {"title": "Enter Aydeewa Subterrane", "note": "From Wajaom Woodlands. It is the same entrance as the Survival Guide.",
+     "done": [],
+     "zone": 51, "spot": "aydeewa-subterrane",
+     "head": "Enter Aydeewa Subterrane", "text": "Take the entrance in Wajaom Woodlands, next to the Aydeewa Subterrane Survival Guide. You will use two rooms with mushroom patches."},
+    {"title": "Pick the mature scourshroom", "note": "Aydeewa Subterrane, the room at I-9, patch at the corner of I-9 and J-8. You get the scourshroom key item.",
+     "done": [{"key_item": 876}, {"event": "68:14"}],
+     "cutscene": "68:14",
+     "zone": 68, "spot": "mushroom-patch-harvest",
+     "head": "Check the mushroom patch for a scourshroom", "text": "Check the patch at the corner of I-9 and J-8. You receive a mature scourshroom. A patch you picked from stays used."},
+    {"title": "Plant it in the other patch", "note": "Aydeewa Subterrane, the same room, patch along the edge of I-9 and J-9.",
+     "done": [{"event": "68:19", "not_key_item": 876}],
+     "cutscene": "68:19",
+     "zone": 68, "spot": "mushroom-patch-plant",
+     "head": "Plant the scourshroom", "text": "Check the patch along the edge of I-9 and J-9 while you hold the scourshroom, and choose to plant it. You can't plant it in the patch you picked from."},
+    {"title": "Do the same in the room at E-7", "note": "Aydeewa Subterrane, E-7. Pick from one patch, plant in the other.",
+     "done": [],
+     "zone": 68,
+     "head": "Pick and plant in the E-7 room", "text": "Do the same here: pick a scourshroom from one patch and plant it in the other. Make sure both rooms have a planted scourshroom. The map square is from the wiki. The exact patches in this room are not marked here."},
+    {"title": "Harvest the young scourshrooms", "note": "Aydeewa Subterrane, both rooms. Best between 04:00 and 06:00 game time, on a later game day.",
+     "done": [],
+     "wait": {"day": "game", "zone": true},
+     "zone": 68, "spot": "mushroom-patch-plant",
+     "head": "Harvest both planted patches", "text": "Zone out and wait for the next Vana'diel day first. Then check both planted patches. Between 04:00 and 06:00 you can get more. You need at least 2 young scourshrooms in total. A patch that is not ready says so: try again later."},
+    {"title": "Help Abquhbah clean the weapon", "note": "Aht Urhgan Whitegate, I-10. Clean twice, then you may finish.",
+     "done": [{"completed": true}],
+     "cutscene": "50:5061",
+     "zone": 50, "spot": "abquhbah",
+     "head": "Talk to Abquhbah to clean the weapon", "text": "Each talk uses your young scourshrooms. After two cleanings you can finish the quest or go on. Five cleanings add an Imperial Gold Piece to the reward. Keep two free inventory slots for that. You also get an Imperial Mythril Piece and the CS Wildcat badge."}
   ]
 }

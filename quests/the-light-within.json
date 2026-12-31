@@ -33,6 +33,7 @@
           "key_item": 2630
         }
       ],
+      "cutscene": ["261:30", "281:13"],
       "head": "Wait a game day, then enter Ceizak Battlegrounds",
       "text": "Wait until the next Vana'diel day after finishing Undying Light, then enter Ceizak Battlegrounds for a cutscene that continues in Leafallia. You lose the Pristine Hair Ribbon and receive Arciela's skirt. Choosing \"No?\" about a dozen times gives extra dialogue and Arciela's spare bonnet, though it lowers your bond with Arciela. If the cutscene freezes at 60 fps, set FrameRateDivisor to 2."
     },

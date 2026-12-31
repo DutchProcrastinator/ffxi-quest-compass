@@ -2,9 +2,8 @@
   "name": "Beadeaux Smog",
   "label": "Bastok quest",
   "order": 11033,
-  "about": "Bastok quest.",
+  "about": "Collect a sample of polluted dirt from Beadeaux for High Bear.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 88,
     "bit": 33
@@ -17,18 +16,45 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to High Bear",
-      "note": "High Bear, I-8.",
+      "title": "Talk to High Bear",
+      "note": "Metalworks, I-8. Requires Bastok fame level 4.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "237:731",
+      "zone": 237,
+      "spot": "high-bear",
+      "head": "Talk to High Bear",
+      "text": "You need Bastok fame level 4 to start this quest. High Bear asks you to collect a sample of polluted dirt from Beadeaux."
+    },
+    {
+      "title": "Examine the ??? in Beadeaux",
+      "note": "Beadeaux, G-9, by the smokestacks during rain or squall. You get Corrupted dirt.",
+      "done": [
+        {
+          "key_item": 140
+        }
+      ],
+      "zone": 147,
+      "spot": "smokestacks",
+      "head": "Examine the ??? by the smokestacks",
+      "text": "From the entrance, go straight, turn north at F-7 to F-6, then east to H-6 and south into the cave to the lower map at H-7. Head southwest to the tunnel at F-8 back to the surface, passing an Afflictor that inflicts Curse. Continue south past the Mute at F-9 and a second Afflictor, then east around the smokestacks at G-9 and H-9. The ??? only appears during rain or squall weather; examine it for the Corrupted dirt key item."
+    },
+    {
+      "title": "Return to High Bear",
+      "note": "Metalworks, I-8. You receive a Chakram.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "237:732",
-      "head": "Go to High Bear",
-      "text": "",
       "zone": 237,
-      "spot": "high-bear"
+      "spot": "high-bear",
+      "head": "Speak to High Bear to finish",
+      "text": "Make sure you have a free inventory slot before talking to High Bear. Handing in the Corrupted dirt completes the quest and rewards a Chakram and the title Beadeaux Surveyor."
     }
   ]
 }

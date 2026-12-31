@@ -2,32 +2,31 @@
   "name": "The Immortal Lu Shang",
   "label": "Outlands quest",
   "order": 15049,
-  "about": "Outlands quest.",
+  "about": "Have a broken fishing rod mended in Rabao.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 120,
-    "bit": 196
-  },
-  "completed": {
-    "log": 184,
-    "bit": 196
-  },
+  "current": {"log": 120, "bit": 196},
+  "completed": {"log": 184, "bit": 196},
   "requires": [],
+  "bring": [
+    {"item": 489, "name": "Broken Lu Shang's Rod", "until": 3},
+    {"item": 720, "name": "Piece of Ancient Lumber", "until": 3},
+    {"item": 4102, "name": "Light Crystal", "until": 3}
+  ],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Irmilant",
-      "note": "Irmilant, G-7.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Irmilant",
-      "text": "",
-      "zone": 247,
-      "spot": "irmilant"
-    }
+    {"title": "Talk to Irmilant with the broken rod", "note": "Irmilant, Rabao, G-7. He offers to mend the rod.",
+     "done": [{"active": true}, {"event": "247:77"}],
+     "zone": 247, "spot": "irmilant",
+     "head": "Talk to Irmilant", "text": "You need a Broken Lu Shang's Rod in your inventory first. Irmilant only offers the quest when you carry it. You don't need to have done The Competition or The Rivalry."},
+    {"title": "Have a Piece of Ancient Lumber", "note": "Needed for the trade.",
+     "done": [{"item": 720}],
+     "head": "Get a Piece of Ancient Lumber", "text": "You need one piece. Keep it in your main inventory, because you can't trade from a satchel or a sack."},
+    {"title": "Have two Light Crystals", "note": "Needed for the trade.",
+     "done": [{"item": 4102}],
+     "head": "Get two Light Crystals", "text": "You need two. Keep them in your main inventory, because you can't trade from a satchel or a sack."},
+    {"title": "Trade the items to Irmilant", "note": "Irmilant, Rabao, G-7. You get Lu Shang's Fishing Rod.",
+     "done": [{"completed": true}],
+     "zone": 247, "spot": "irmilant",
+     "head": "Trade Irmilant the rod, the lumber and the crystals", "text": "Trade the Broken Lu Shang's Rod, the Piece of Ancient Lumber and two Light Crystals together. Keep a free inventory slot: you get the mended Lu Shang's Fishing Rod and the title The Immortal Fisher, Lu Shang. Your fame in San d'Oria and Bastok goes up."}
   ]
 }

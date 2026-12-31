@@ -3,32 +3,16 @@
   "label": "Jeuno quest",
   "page": "Unlocking a Myth",
   "order": 13102,
-  "about": "Jeuno quest.",
+  "about": "Jeuno quest for Black Mages about a weapon from Nyzul Isle.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 104,
-    "bit": 105
-  },
-  "completed": {
-    "log": 168,
-    "bit": 105
-  },
+  "current": {"log": 104, "bit": 105},
+  "completed": {"log": 168, "bit": 105},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Zalsuhm",
-      "note": "Zalsuhm, H-9.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Zalsuhm",
-      "text": "",
-      "zone": 245,
-      "spot": "zalsuhm"
-    }
+    {"title": "Get Mage's Staff", "note": "A Vigil Weapon from Nyzul Isle Investigation.", "done": [{"item": 18589}, {"event": "245:10086"}], "head": "Get Mage's Staff", "text": "You need Mage's Staff, a level 75 staff, and Black Mage as your main job. It comes from Nyzul Isle Investigation, an assault that needs the rank Private Second Class. The enemy leader on floor 100 always drops it if a Black Mage started the run. Leaders on floors 20, 40, 60 and 80 and normal notorious monsters can drop it too. It can't be bought at the Auction House."},
+    {"title": "Talk to Zalsuhm", "note": "Lower Jeuno, H-9. Cutscene that starts the quest.", "done": [{"active": true}], "cutscene": "245:10086", "zone": 245, "spot": "zalsuhm", "head": "Talk to Zalsuhm with the staff equipped", "text": "Zalsuhm is inside Muckvix's Junk Shop, at H-9. Be Black Mage and have Mage's Staff equipped in your main hand, then talk to Zalsuhm. If you turn the offer down, change zones before you ask again."},
+    {"title": "Earn weapon skill points", "note": "Fight with Mage's Staff until the new weapon skill appears.", "done": [], "head": "Use weapon skills with Mage's Staff", "text": "Keep Mage's Staff in your main hand and use weapon skills on enemies that give experience (Incredibly Easy Prey or better). You need 250 points: 5 for a weapon skill without a skillchain, and 7, 9 or 11 with a level 1, 2 or 3 skillchain. Only weapon skills used after the quest started count. When you are done, Vidohunir shows in your weapon skill list while the staff is equipped. Don't store the staff with Ghanraam, as that resets the points."},
+    {"title": "Trade the staff to Zalsuhm", "note": "Lower Jeuno, H-9. You keep the staff.", "done": [{"completed": true}], "cutscene": "245:10088", "zone": 245, "spot": "zalsuhm", "head": "Trade Mage's Staff to Zalsuhm", "text": "Trade only Mage's Staff to Zalsuhm. You get the staff back and can then use Vidohunir with any staff. If you trade too early, Zalsuhm only tells you roughly how far you are."}
   ]
 }

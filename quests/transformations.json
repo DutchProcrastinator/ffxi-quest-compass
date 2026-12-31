@@ -2,34 +2,53 @@
   "name": "Transformations",
   "label": "Aht Urhgan quest",
   "order": 4060,
-  "about": "Aht Urhgan quest.",
+  "about": "A young soulflayer has been found in the Alzadaal Undersea Ruins.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 128,
-    "bit": 23
-  },
-  "completed": {
-    "log": 192,
-    "bit": 23
-  },
-  "requires": [
-    "omens"
-  ],
-  "finished": "Quest complete.",
+  "current": {"log": 128, "bit": 23},
+  "completed": {"log": 192, "bit": 23},
+  "requires": ["omens"],
+  "finished": "You received the Magus Keffiyeh and the title Paragon of Blue Mage Excellence. The Beast Within opens one minute later.",
   "steps": [
-    {
-      "title": "Go to Waoud",
-      "note": "Waoud, J-10.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Waoud",
-      "text": "",
-      "zone": 50,
-      "spot": "waoud"
-    }
+    {"title": "Ask Waoud for a divination", "note": "Waoud, Aht Urhgan Whitegate, J-10. Costs 1,000 gil.",
+     "done": [{"event": "50:720"}],
+     "zone": 50, "spot": "waoud",
+     "head": "Get a divination from Waoud",
+     "text": "You need Omens finished, 1,000 gil, and Blue Mage as your main job at level 50 or higher. Zone once after finishing Omens, or Waoud says nothing until the next game day. Talk to Waoud at J-10 and pick \"Gaze away.\" He takes 1,000 gil and says your fate lies beyond the gate of nobility."},
+    {"title": "Check the Imperial Whitegate", "note": "Imperial Whitegate, Aht Urhgan Whitegate, L-8. The quest starts.",
+     "done": [{"active": true}, {"event": "50:722"}],
+     "zone": 50, "spot": "imperial-whitegate",
+     "head": "Examine the Imperial Whitegate",
+     "text": "Check the door at L-8. The right cutscene starts the quest; the door can show other cutscenes first, so keep checking until the quest is in your log. After this you no longer need to be a Blue Mage."},
+    {"title": "First cutscene in Alzadaal Undersea Ruins", "note": "Alzadaal Undersea Ruins, entered by the Silver Sea Remnants route: H-9 exit.",
+     "done": [{"event": "72:2"}],
+     "zone": 50, "spot": "runic-portal",
+     "head": "Get the first cutscene in the ruins",
+     "text": "The wiki's route: take the Runic Portal at L-7 in Whitegate to the Nyzul Isle Staging Point. Leave by the north exit and step on the north-east teleporter (H-8). Then take the east teleporter, then the west teleporter. At H-9 walk towards the exit for the cutscene."},
+    {"title": "Second cutscene in Alzadaal Undersea Ruins", "note": "Same room: take the west teleporter, then walk south to the exit.",
+     "done": [{"event": "72:3"}],
+     "zone": 50, "spot": "runic-portal",
+     "head": "Get the second cutscene in the ruins",
+     "text": "Turn around and take the west teleporter in the same room. Walk south towards the exit for the second cutscene. Keep away from the Apex Archaic Cogs: they notice you by sight, by sound and by magic."},
+    {"title": "Enter Alzadaal Undersea Ruins from Caedarva Mire", "note": "Nasheefa, Caedarva Mire, E-11.",
+     "done": [],
+     "zone": 79, "spot": "nasheefa",
+     "head": "Speak to Nasheefa",
+     "text": "The battle area can only be reached through this entrance. Get there by Home Point to Caedarva Mire, or through Nashmau's west exit. Speak to Nasheefa at E-11. You need one of: an Imperial Silver Piece, a Remnants Permit, a Captain Wildcat badge or a Runic Portal Use Permit."},
+    {"title": "Examine the blank spot", "note": "Alzadaal Undersea Ruins, G-7, north-west corner. Cutscene, then examine again to spawn the Nepionic Soulflayer.",
+     "done": [{"event": "72:4"}],
+     "zone": 72, "spot": "blank",
+     "head": "Examine the blank spot",
+     "text": "Use the teleporter at I-9, the one on your right when you enter the room. At the northwest of G-7, check the empty spot to get a cutscene. Examine it again to make the Nepionic Soulflayer appear. If it does not appear, log out and back in."},
+    {"title": "Defeat the Nepionic Soulflayer", "note": "Alzadaal Undersea Ruins, G-7.",
+     "done": [],
+     "zone": 72, "spot": "blank",
+     "head": "Defeat the Nepionic Soulflayer",
+     "text": "Fight it at the blank spot. Do not leave the zone after you win, or you have to fight it again."},
+    {"title": "Examine the blank spot again", "note": "Alzadaal Undersea Ruins, G-7. Final cutscene and reward.",
+     "done": [{"completed": true}],
+     "cutscene": "72:5",
+     "zone": 72, "spot": "blank",
+     "head": "Examine the blank spot for the reward",
+     "text": "Examine the spot again for the last cutscene. You get the Magus Keffiyeh, so keep a slot free. If you zone first without this cutscene, you must fight the soulflayer again."}
   ]
 }

@@ -2,9 +2,8 @@
   "name": "Souls in Shadow",
   "label": "San d'Oria quest",
   "order": 10065,
-  "about": "San d'Oria quest.",
+  "about": "Novalmauge teaches a new scythe technique to those who can prove their skill.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 99
@@ -14,21 +13,95 @@
     "bit": 99
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 4165,
+      "name": "Silent Oil",
+      "until": 3
+    },
+    {
+      "item": 4164,
+      "name": "Prism Powder",
+      "until": 3
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Novalmauge",
-      "note": "Novalmauge, F-8.",
+      "title": "Talk to Novalmauge",
+      "note": "Novalmauge, F-8. You get the Scythe of Trials.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 343
+        }
+      ],
+      "cutscene": "167:0",
+      "zone": 167,
+      "spot": "novalmauge",
+      "head": "Talk to Novalmauge",
+      "text": "You need level 71, a Scythe skill of 240 and a job that can use the Scythe of Trials (WAR, DRK or BST). Quit any other weapon skill quest first, and keep one inventory slot free. Accept to get the scythe and the Weapon Training Guide. Later you need a Paintbrush of Souls, yours or a party member's."
+    },
+    {
+      "title": "Break the latent effect",
+      "note": "Earn 300 Trial Points with the Scythe of Trials.",
+      "done": [],
+      "head": "Break the latent on the Scythe of Trials",
+      "text": "Equip the scythe in your main hand and fight monsters that give experience. Use weapon skills or close skillchains until you have 300 Trial Points. The latent is broken when the scythe's elemental resistances leave your active resistances; its description does not change. If you lost the scythe, Novalmauge can give you a new one."
+    },
+    {
+      "title": "Trade the scythe to Novalmauge",
+      "note": "Novalmauge, F-8. You get the Map to the Annals of Truth.",
+      "done": [
+        {
+          "event": "167:1"
+        },
+        {
+          "key_item": 344
+        }
+      ],
+      "zone": 167,
+      "spot": "novalmauge",
+      "head": "Trade the Scythe of Trials to Novalmauge",
+      "text": "Trade only the scythe, after its latent is broken. If it isn't finished, Novalmauge does not take it. You get the Map to the Annals of Truth."
+    },
+    {
+      "title": "Defeat Mokumokuren",
+      "note": "???, I-13. A level 80-82 Hecteyes appears.",
+      "done": [],
+      "zone": 160,
+      "spot": "qm-mokumokuren",
+      "head": "Examine the ??? and defeat Mokumokuren",
+      "text": "Bring Silent Oil and Prism Powder for the way. Through the Temple of Uggalepih, a Paintbrush of Souls opens the Granite Door at I-7 into the Den; a Temple Guardian guards a Granite Door on the way. Mokumokuren casts -ga, tier IV and ancient magic, and uses gaze attacks and Death Ray. It attacks on sound."
+    },
+    {
+      "title": "Examine the ??? again",
+      "note": "???, I-13. You get the Annals of Truth.",
+      "done": [
+        {
+          "key_item": 345
+        }
+      ],
+      "zone": 160,
+      "spot": "qm-mokumokuren",
+      "head": "Examine the ??? again",
+      "text": "After the fight, examine the ??? once more to get the Annals of Truth. If nothing is given, examine it to call Mokumokuren again."
+    },
+    {
+      "title": "Return to Novalmauge",
+      "note": "Novalmauge, F-8. You learn Spiral Hell.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "167:5",
-      "head": "Go to Novalmauge",
-      "text": "",
       "zone": 167,
-      "spot": "novalmauge"
+      "spot": "novalmauge",
+      "head": "Return to Novalmauge",
+      "text": "Talk to Novalmauge with the Annals of Truth. You learn the weapon skill Spiral Hell."
     }
   ]
 }

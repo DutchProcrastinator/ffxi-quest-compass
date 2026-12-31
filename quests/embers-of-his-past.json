@@ -2,34 +2,79 @@
   "name": "Embers of His Past",
   "label": "Aht Urhgan quest",
   "order": 4024,
-  "about": "Aht Urhgan quest.",
+  "about": "Help Fari-Wari find inspiration for his newest work.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 128,
-    "bit": 48
-  },
-  "completed": {
-    "log": 192,
-    "bit": 48
-  },
-  "requires": [
-    "soothing-waters"
-  ],
+  "current": {"log": 128, "bit": 48},
+  "completed": {"log": 192, "bit": 48},
+  "requires": ["soothing-waters"],
+  "bring": [{"item": 2729, "name": "Hydrangea", "until": 5}],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Aht Urhgan Whitegate",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "50:920",
-      "head": "Go to Aht Urhgan Whitegate",
-      "text": "",
-      "zone": 50
+      "title": "Talk to Fari-Wari",
+      "note": "Shararat Teahouse, K-12. A cutscene starts the quest.",
+      "head": "Talk to Fari-Wari in Aht Urhgan Whitegate",
+      "text": "You need to have finished Soothing Waters first. The wiki also says Gadalar must be in Al Zahbi. Talk to Fari-Wari in the Shararat Teahouse. Later you need a Hydrangea, so you can start looking for one.",
+      "zone": 50,
+      "spot": "fari-wari",
+      "done": [{"active": true}],
+      "cutscene": ["50:916", "51:16", "51:17"]
+    },
+    {
+      "title": "Examine the Sprightly Footsteps",
+      "note": "Mount Zhayolm, L-7. Only between 18:00 and 06:00.",
+      "head": "Examine the Sprightly Footsteps in Mount Zhayolm",
+      "text": "This only works between 18:00 and 06:00 Vana'diel time. Do it well before 05:00: the dialog is long, and you must start the next cutscene before the hour changes. The place is outside the cave that leads out of Halvung.",
+      "zone": 61,
+      "spot": "sprightly-footsteps",
+      "done": [{"event": "61:15"}]
+    },
+    {
+      "title": "Examine the Withered Petals",
+      "note": "Mount Zhayolm, L-6, in the southeast near the coastal cliffs. Only between 18:00 and 06:00.",
+      "head": "Examine the Withered Petals in Mount Zhayolm",
+      "text": "This also only works between 18:00 and 06:00. After the cutscene you end up in Aht Urhgan Whitegate.",
+      "zone": 61,
+      "spot": "withered-petals",
+      "done": [{"event": "61:16"}]
+    },
+    {
+      "title": "Get a Hydrangea",
+      "note": "Hilltroll Red Mage, Warrior and Puppetmaster drop it around G-8 to I-8 in Mount Zhayolm.",
+      "head": "Get a Hydrangea",
+      "text": "The Hilltrolls that drop it stand behind the Gates of Halvung. To open the gates you need the key item cast metal plate. You can also buy a Hydrangea at the Auction House.",
+      "zone": 61,
+      "done": [{"item": 2729}, {"event": "50:918"}]
+    },
+    {
+      "title": "Trade the Hydrangea to Fari-Wari",
+      "note": "Shararat Teahouse, K-12. He gives it back.",
+      "head": "Trade the Hydrangea to Fari-Wari",
+      "text": "Trade one Hydrangea to Fari-Wari. A cutscene plays and the flower comes back to you. Keep it.",
+      "zone": 50,
+      "spot": "fari-wari",
+      "done": [{"event": "50:918"}],
+      "cutscene": ["50:918", "51:18", "51:19"]
+    },
+    {
+      "title": "Trade the Hydrangea to the Withered Petals",
+      "note": "Mount Zhayolm, L-6. Only between 18:00 and 06:00.",
+      "head": "Trade the Hydrangea to the Withered Petals in Mount Zhayolm",
+      "text": "Trade the Hydrangea to the Withered Petals. Wait for night: the trade only works between 18:00 and 06:00. The cutscene takes the Hydrangea.",
+      "zone": 61,
+      "spot": "withered-petals",
+      "done": [{"event": "61:18"}],
+      "cutscene": ["61:17", "61:18"]
+    },
+    {
+      "title": "Talk to Fari-Wari",
+      "note": "Shararat Teahouse, K-12. Quest ends: 500 Imperial Standing and an Imperial Gold Piece.",
+      "head": "Return to Fari-Wari in Aht Urhgan Whitegate",
+      "text": "Talk to Fari-Wari for the last cutscene. You get 500 Imperial Standing and an Imperial Gold Piece, so keep one inventory slot free. Talk to him again to learn Trust: Gadalar, and once more after the game day changes for a Mercenary Camp Entry Slip.",
+      "zone": 50,
+      "spot": "fari-wari",
+      "done": [{"completed": true}],
+      "cutscene": "50:920"
     }
   ]
 }

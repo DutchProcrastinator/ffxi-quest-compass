@@ -2,9 +2,8 @@
   "name": "Beginnings",
   "label": "Aht Urhgan quest",
   "order": 4013,
-  "about": "Aht Urhgan quest.",
+  "about": "Blue Mage artifact quest of Aht Urhgan.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 128,
     "bit": 21
@@ -16,19 +15,120 @@
   "requires": [
     "an-empty-vessel"
   ],
-  "finished": "Quest complete.",
+  "finished": "You received Immortal's Scimitar and the title Branded by the Five Serpents. Omens comes next.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Waoud",
+      "note": "Aht Urhgan Whitegate, J-10. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "50:705",
+      "zone": 50,
+      "spot": "waoud",
+      "head": "Talk to Waoud to start the quest",
+      "text": "You need Aht Urhgan Mission 2 done, An Empty Vessel finished, and Blue Mage as your main job at level 40 or higher. If you did not see the last cutscene of An Empty Vessel, zone and talk to Waoud again. Choose \"Gaze away\", then \"I have\" in the cutscene. If you pick \"...\", the quest does not start and you must wait a day to try again. The quest log names Raubahn as the giver."
+    },
+    {
+      "title": "Get the Brand of the Stoneserpent",
+      "note": "Azouph Isle Staging Point, Caedarva Mire, K-9",
+      "done": [
+        {
+          "key_item": 833
+        },
+        {
+          "event": "79:12"
+        }
+      ],
+      "any_order": true,
+      "zone": 79,
+      "spot": "nareema",
+      "head": "Talk to Nareema",
+      "text": "Keep Blue Mage as your main job. Nareema is the Immortal at the Azouph Isle Staging Point. The cutscene gives you the key item Brand of the Stoneserpent. The Runic Portal in Whitegate (L-7) can take you there for 200 Imperial Standing if you have it attuned."
+    },
+    {
+      "title": "Get the Brand of the Galeserpent",
+      "note": "Dvucca Isle Staging Point, Caedarva Mire, I-9",
+      "done": [
+        {
+          "key_item": 830
+        },
+        {
+          "event": "79:10"
+        }
+      ],
+      "any_order": true,
+      "zone": 79,
+      "spot": "nahshib",
+      "head": "Talk to Nahshib",
+      "text": "Nahshib is the Immortal at the Dvucca Isle Staging Point. The cutscene gives you the key item Brand of the Galeserpent. The Runic Portal in Whitegate (L-7) can take you there for 200 Imperial Standing if you have it attuned."
+    },
+    {
+      "title": "Get the Brand of the Skyserpent",
+      "note": "Mamool Ja Staging Point, Bhaflau Thickets, H-10 (map 2)",
+      "done": [
+        {
+          "key_item": 832
+        },
+        {
+          "event": "52:8"
+        }
+      ],
+      "any_order": true,
+      "zone": 52,
+      "spot": "daswil",
+      "head": "Talk to Daswil",
+      "text": "Daswil is the Immortal at the Mamool Ja Staging Point. The cutscene gives you the key item Brand of the Skyserpent. The Runic Portal in Whitegate (L-7) can take you there for 200 Imperial Standing if you have it attuned."
+    },
+    {
+      "title": "Get the Brand of the Flameserpent",
+      "note": "Halvung Staging Point, Mount Zhayolm, K-6",
+      "done": [
+        {
+          "key_item": 831
+        },
+        {
+          "event": "61:10"
+        }
+      ],
+      "any_order": true,
+      "zone": 61,
+      "spot": "waudeen",
+      "head": "Talk to Waudeen",
+      "text": "Waudeen is the Immortal at the Halvung Staging Point. The cutscene gives you the key item Brand of the Flameserpent. The Runic Portal in Whitegate (L-7) can take you there for 200 Imperial Standing if you have it attuned."
+    },
+    {
+      "title": "Get the Brand of the Springserpent",
+      "note": "Ilrusi Atoll Staging Point, Arrapago Reef, G-5 (map 2)",
+      "done": [
+        {
+          "key_item": 829
+        },
+        {
+          "event": "54:10"
+        }
+      ],
+      "any_order": true,
+      "zone": 54,
+      "spot": "meyaada",
+      "head": "Talk to Meyaada",
+      "text": "Meyaada is the Immortal at the Ilrusi Atoll Staging Point. The cutscene gives you the key item Brand of the Springserpent. The Runic Portal in Whitegate (L-7) can take you there for 200 Imperial Standing if you have it attuned."
+    },
+    {
+      "title": "Return to Waoud",
+      "note": "Aht Urhgan Whitegate, J-10",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "50:707",
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "zone": 50,
+      "spot": "waoud",
+      "head": "Talk to Waoud to finish",
+      "text": "Bring all five Brand key items. Talk to Waoud: this finishes the quest and gives you Immortal's Scimitar, so keep a slot free. Omens opens a minute later.",
+      "cutscene": "50:707"
     }
   ]
 }

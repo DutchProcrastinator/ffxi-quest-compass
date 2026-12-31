@@ -27,7 +27,7 @@
       "zone": 102,
       "spot": "stone-circle",
       "head": "Examine the ??? at the Stone Circle in La Theine Plateau",
-      "text": "Head to the Stone Circle at G-6 in La Theine Plateau and examine the ??? for a cutscene. The quickest way is Unity Warp (99) to La Theine Plateau, or use a Survival Guide or Teleport-Holla."
+      "text": "Head to the Stone Circle at G-6 in La Theine Plateau and examine the ??? for a cutscene."
     },
     {
       "title": "Examine Moogle Meeting",
@@ -36,7 +36,7 @@
       "zone": 102,
       "spot": "moogle-meeting",
       "head": "Examine the Moogle Meeting in La Theine Plateau",
-      "text": "Go to H-10 in La Theine Plateau and examine the Moogle Meeting for a cutscene. The Proto-Waypoint to La Theine Plateau is quickest. Without it, warp by Survival Guide to Ordelle's Caves and go to B. Take path D from map 1 to map 2, drop down the hole at H-11 (south-east) to map 3, and use the third exit to La Theine Plateau."
+      "text": "Go to H-10 in La Theine Plateau and examine the Moogle Meeting for a cutscene. Take path D from map 1 to map 2, drop down the hole at H-11 (south-east) to map 3, and use the third exit to La Theine Plateau."
     },
     {
       "title": "Win the Moglesse Oblige battlefield",
@@ -49,7 +49,7 @@
       "zone": 102,
       "spot": "moogle-meeting",
       "head": "Examine the Moogle Meeting again for the battle",
-      "text": "Go to the Moogle Meeting (H-10) once more for the Moglesse Oblige battlefield: Spikehelm Argok (Orc DRK), Tethys (Gigas MNK), Garmatur the Merciless (Troll RDM) and Antican Curule Aedillis (BLM). Trusts may be used, and all four foes can be slept and silenced. Winning starts a cutscene automatically and awards Plat. Mog. Belt, so keep a free inventory slot."
+      "text": "Return to the Moogle Meeting (H-10) for the battlefield Moglesse Oblige. You face Tethys (Gigas MNK), Spikehelm Argok (Orc DRK), Antican Curule Aedillis (BLM) and Garmatur the Merciless (Troll RDM). Trusts may be used, and all four foes can be slept and silenced. Winning starts a cutscene automatically and awards Plat. Mog. Belt, so keep a free inventory slot."
     }
   ]
 }

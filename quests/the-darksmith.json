@@ -2,9 +2,8 @@
   "name": "The Darksmith",
   "label": "Bastok quest",
   "order": 11040,
-  "about": "Bastok quest.",
+  "about": "Mighty Fist needs darksteel ore for his forge.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 88,
     "bit": 40
@@ -14,21 +13,56 @@
     "bit": 40
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 645,
+      "name": "Darksteel Ore",
+      "until": 2
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Mighty Fist",
-      "note": "Mighty Fist, G-9.",
+      "title": "Talk to Mighty Fist",
+      "note": "Metalworks, G-9. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "237:565",
+      "zone": 237,
+      "spot": "mighty-fist",
+      "head": "Talk to Mighty Fist",
+      "text": "You need Bastok fame level 3 to start this quest. Begin with Mighty Fist, on the Metalworks' ground level."
+    },
+    {
+      "title": "Get two Darksteel Ores",
+      "note": "Auction House, Mining, Mog Garden, or Smithing Guild.",
+      "done": [
+        {
+          "item": 645
+        },
+        {
+          "event": "237:566"
+        }
+      ],
+      "head": "Get two Darksteel Ores",
+      "text": "You need two chunks of Darksteel Ore in your main inventory. Buy them on the Auction House under Smithing, or get them without it from Mining in Gusgen Mines or Zeruhn Mines, a Mog Garden, or the Smithing Guild shop (Journeyman rank or higher, 7,000 gil each)."
+    },
+    {
+      "title": "Trade the ores to Mighty Fist",
+      "note": "Metalworks, G-9. Reward: 8,000 gil.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "237:566",
-      "head": "Go to Mighty Fist",
-      "text": "",
       "zone": 237,
-      "spot": "mighty-fist"
+      "spot": "mighty-fist",
+      "head": "Trade two Darksteel Ores to Mighty Fist",
+      "text": "Trade two chunks of Darksteel Ore to Mighty Fist to receive 8,000 gil and Bastok fame. You can repeat the quest right away by trading two more ores."
     }
   ]
 }

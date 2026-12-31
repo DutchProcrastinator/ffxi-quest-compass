@@ -2,9 +2,8 @@
   "name": "Chocobo on the Loose!",
   "label": "Jeuno quest",
   "order": 13089,
-  "about": "Jeuno quest.",
+  "about": "Help Brutus with trouble at the chocobo stables.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 92
@@ -17,18 +16,90 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Brutus",
-      "note": "Brutus, G-7.",
+      "title": "Talk to Brutus",
+      "note": "Brutus, G-7. Cutscene, then the quest starts.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "244:10093"
+        }
+      ],
+      "zone": 244,
+      "spot": "brutus",
+      "head": "Talk to Brutus",
+      "text": "You need to be level 20. Brutus is at the chocobo stables. A chocobo tries to leave: help it when you are asked. If this is your first talk with Brutus, Chocobo's Wounds, the chocobo license quest, also starts."
+    },
+    {
+      "title": "Check the Chocobo Tracks",
+      "note": "La Theine Plateau, E-5. Cutscene.",
+      "done": [
+        {
+          "event": "102:209"
+        }
+      ],
+      "zone": 102,
+      "spot": "chocobo-tracks",
+      "head": "Check the Chocobo Tracks",
+      "text": "Look for the tracks at the far north-west of E-5, right below the little bit of map in E-4."
+    },
+    {
+      "title": "Report to Brutus",
+      "note": "Upper Jeuno, G-7. Cutscene.",
+      "done": [
+        {
+          "event": "244:10095"
+        }
+      ],
+      "zone": 244,
+      "spot": "brutus",
+      "head": "Talk to Brutus again",
+      "text": "Tell Brutus about it. A cutscene sends you on to Hantileon in Southern San d'Oria."
+    },
+    {
+      "title": "Ask Hantileon",
+      "note": "Southern San d'Oria, I-11. Choose an answer.",
+      "done": [
+        {
+          "event": "230:821"
+        }
+      ],
+      "zone": 230,
+      "spot": "hantileon",
+      "head": "Talk to Hantileon",
+      "text": "You get three answers to choose from. All of them are wrong, but you have to choose one. The wiki picks \"Bring the chocobos together\"."
+    },
+    {
+      "title": "Return to Brutus",
+      "note": "Upper Jeuno, G-7. Cutscene.",
+      "done": [
+        {
+          "event": "244:10100"
+        }
+      ],
+      "zone": 244,
+      "spot": "brutus",
+      "head": "Return to Brutus",
+      "text": "A cutscene plays. Brutus has a meeting and tells you to come back later."
+    },
+    {
+      "title": "Come back after a game day",
+      "note": "Upper Jeuno, G-7. You get a chocobo egg.",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "244:10109",
-      "head": "Go to Brutus",
-      "text": "",
       "zone": 244,
-      "spot": "brutus"
+      "spot": "brutus",
+      "head": "Talk to Brutus for your reward",
+      "text": "Wait for the next game day, then change zones and come back to Upper Jeuno. Logging out and in again is not enough. Keep one inventory slot free for the chocobo egg. You can later trade the egg to a VCS trainer to start raising a chocobo.",
+      "wait": {
+        "day": "game",
+        "zone": true
+      },
+      "cutscene": "244:10109"
     }
   ]
 }

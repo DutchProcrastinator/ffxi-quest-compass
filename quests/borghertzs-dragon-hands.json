@@ -2,9 +2,8 @@
   "name": "Borghertz's Dragon Hands",
   "label": "Jeuno quest",
   "order": 13053,
-  "about": "Jeuno quest.",
+  "about": "Recover a pair of legendary gauntlets for a Dragoon.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 57
@@ -17,17 +16,134 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Guslam",
+      "title": "Talk to Guslam",
+      "note": "Guslam, H-8. The quest starts.",
+      "head": "Talk to Guslam",
+      "text": "First you must have started Chasing Quotas, a San d'Oria quest. Talk to Guslam on Dragoon, level 50 or higher, to start. You can't start while another Borghertz's Hands quest is active.",
+      "zone": 244,
+      "spot": "guslam",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Get a Boyahda Coffer Key",
+      "note": "The Boyahda Tree.",
+      "head": "Get a Boyahda Coffer Key",
+      "text": "Monsters in The Boyahda Tree drop it, for example Robber Crabs, Moss Eaters and Old Goobbues. A Thief can try to pick the lock with Thief's Tools instead.",
+      "zone": 153,
+      "done": [
+        {
+          "item": 1052
+        },
+        {
+          "item": 1022
+        },
+        {
+          "key_item": 210
+        }
+      ]
+    },
+    {
+      "title": "Open a Treasure Coffer",
+      "note": "The Boyahda Tree. You get the old gauntlets.",
+      "head": "Open a Treasure Coffer",
+      "text": "Trade the Boyahda Coffer Key to a Treasure Coffer to get the Old gauntlets, a key item. A Thief can use Thief's Tools. You don't need to be on Dragoon for this. The coffer is not always in the same place.",
+      "zone": 153,
+      "done": [
+        {
+          "key_item": 210
+        }
+      ]
+    },
+    {
+      "title": "Show Guslam the gauntlets",
       "note": "Guslam, H-8.",
+      "head": "Talk to Guslam",
+      "text": "Talk to Guslam with the Old gauntlets. Guslam can't repair them.",
+      "zone": 244,
+      "spot": "guslam",
+      "done": [
+        {
+          "event": "244:26"
+        }
+      ]
+    },
+    {
+      "title": "Talk to Deadly Minnow",
+      "note": "Deadly Minnow, H-8. Only for your first Borghertz's Hands quest.",
+      "head": "Talk to Deadly Minnow",
+      "text": "Talk to Deadly Minnow inside the Durable Shields shop. If you have finished a Borghertz's Hands quest before, skip this and the next step.",
+      "zone": 244,
+      "spot": "deadly-minnow",
+      "done": [
+        {
+          "event": "244:24"
+        }
+      ]
+    },
+    {
+      "title": "Pay Yin Pocanakhu",
+      "note": "Yin Pocanakhu, J-8. 1,000 gil.",
+      "head": "Talk to Yin Pocanakhu",
+      "text": "Bring 1,000 gil. Talk to Yin Pocanakhu in the Tenshodo area and pay the gil. Without enough gil you are sent away, so come back with the full amount.",
+      "zone": 245,
+      "spot": "yin-pocanakhu",
+      "done": [
+        {
+          "event": "245:220"
+        }
+      ]
+    },
+    {
+      "title": "Examine the ??? in Port Jeuno",
+      "note": "??? by the crates, H-8. A cutscene.",
+      "head": "Examine the ???",
+      "text": "Examine the ??? at the crates near the Auction House and the Duty-Free Shop. In the cutscene you are asked to bring Shadow flames.",
+      "zone": 246,
+      "spot": "qm-borghertz",
+      "done": [
+        {
+          "event": "246:20"
+        }
+      ]
+    },
+    {
+      "title": "Defeat Dark Spark",
+      "note": "Castle Zvahl Baileys, F-8, first map.",
+      "head": "Examine a torch and win the fight",
+      "text": "Examine one of the torches to make Dark Spark appear. It is a level 55 Bomb with about 8,500 HP. It detects by sight and magic, casts Bio III, Drain and Aspir, and can use Berserk and Self-Destruct.",
+      "zone": 161,
+      "spot": "torch-2",
+      "done": []
+    },
+    {
+      "title": "Take the Shadow flames",
+      "note": "Torch, F-8. You get a key item.",
+      "head": "Examine a torch again",
+      "text": "After Dark Spark is defeated, examine one of the torches to get the Shadow flames, a key item.",
+      "zone": 161,
+      "spot": "torch-2",
+      "done": [
+        {
+          "key_item": 211
+        }
+      ]
+    },
+    {
+      "title": "Return to the ???",
+      "note": "??? by the crates, H-8. Your reward.",
+      "head": "Examine the ???",
+      "text": "Examine the ??? with the Shadow flames. Have a free inventory slot for the Drachen Finger Gauntlets. After this, a Dragoon can also get Drachen Mail from a coffer in Ifrit's Cauldron and Drachen Greaves from one in Quicksand Caves.",
+      "zone": 246,
+      "spot": "qm-borghertz",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Guslam",
-      "text": "",
-      "zone": 244,
-      "spot": "guslam"
+      ]
     }
   ]
 }

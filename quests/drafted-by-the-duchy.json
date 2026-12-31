@@ -2,9 +2,8 @@
   "name": "Drafted by the Duchy",
   "label": "Crystal War quest",
   "order": 7077,
-  "about": "Crystal War quest.",
+  "about": "Answer a call from the Voidwatch headquarters in Jeuno.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 136,
     "bit": 81
@@ -19,16 +18,25 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Ru'Lude Gardens",
-      "note": "BG Wiki says what to do.",
+      "title": "Go to the Audience Chamber or the Bulwark Gate",
+      "note": "Audience Chamber, Ru'Lude Gardens H-6, or Bulwark Gate, Sauromugue Champaign [S] E-6. A cutscene gives Voidwatcher's emblem: Jeuno and White stratum abyssite.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Ru'Lude Gardens",
-      "text": "",
-      "zone": 243
+      "head": "Go to the Audience Chamber in Ru'Lude Gardens, or the Bulwark Gate in Sauromugue Champaign [S]",
+      "text": "Finish Guardian of the Void first. Get a cutscene at either the Audience Chamber in Ru'Lude Gardens (H-6) or the Jeuno Bulwark Gate in Sauromugue Champaign [S] (E-6). The quest then completes, giving the key items White stratum abyssite and Voidwatcher's emblem: Jeuno. The next quest, Battle on a New Front, starts by itself.",
+      "places": [
+        [
+          243,
+          "door-audience-chamber"
+        ],
+        [
+          98,
+          "bulwark-gate"
+        ]
+      ]
     }
   ]
 }

@@ -2,9 +2,8 @@
   "name": "Five Seconds of Fame",
   "label": "Aht Urhgan quest",
   "order": 4029,
-  "about": "Aht Urhgan quest.",
+  "about": "Record five events around Aht Urhgan Whitegate with a photopticator.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 128,
     "bit": 32
@@ -16,20 +15,83 @@
   "requires": [
     "get-the-picture"
   ],
-  "finished": "Quest complete.",
+  "finished": "You receive the title Photopticator Operator, 3 Imperial Bronze Pieces, 2 Imperial Silver Pieces and 1 Imperial Mythril Piece.",
   "steps": [
     {
-      "title": "Go to Balakaf",
-      "note": "Balakaf, I-5.",
+      "title": "Get the Photopticator",
+      "note": "Balakaf, I-5. You receive the Photopticator.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Balakaf",
+      "zone": 50,
+      "spot": "balakaf",
+      "text": "You must have finished Get the Picture first. Talk to Balakaf in Aht Urhgan Whitegate to get the Photopticator. You must then record five cases around the city, in any order. Each case can be recorded once per Vana'diel day. After one recording you can't make another until you talk to Balakaf. If a recording fails, zone before you try that case again."
+    },
+    {
+      "title": "Record Special of the Day",
+      "note": "Ulamaal, K-12; Qutiba, J-12; Ratihb, J-12; Zubyahn, K-12. From 5:00.",
+      "done": [],
+      "any_order": true,
+      "head": "Record Special of the Day",
+      "text": "Talk to Ulamaal (K-12), then to Qutiba nearby: he gives a clue. After 5:00 talk to Ratihb (J-12) and pick the answer that fits the clue. Then talk to Zubyahn (K-12) and record the Galka with the pumpkin head leaving the counter and joining the back of the line. Talk to Balakaf, then to Ulamaal.",
+      "zone": 50,
+      "spot": "ulamaal"
+    },
+    {
+      "title": "Record An Early Exit",
+      "note": "Hishahma, K-8. From 12:00.",
+      "done": [],
+      "any_order": true,
+      "head": "Record An Early Exit",
+      "text": "After 12:00 talk to Hishahma (K-8). Four soldiers run past to the right and back. Wait for the third time they pass, and record once their lead soldier gets to the screen's right side. You should catch four soldiers on that pass and three on the fourth. Talk to Balakaf, then to Hishahma.",
+      "zone": 50,
+      "spot": "hishahma"
+    },
+    {
+      "title": "Record Smells Like a Rat",
+      "note": "Mushayra and Hadahda, F-10; Tehf Kimasnahya, F-8. From 14:00.",
+      "done": [],
+      "any_order": true,
+      "head": "Record Smells Like a Rat",
+      "text": "Talk to Mushayra and Hadahda (F-10). After 14:00 talk to Tehf Kimasnahya (F-8). Start recording as the housewife walks toward the pillar after she stopped. You should record the Qiqirn running around the pillar. If it fails, you started too early: try again about five steps after she stops. Talk to Balakaf, then to Mushayra and Hadahda.",
+      "zone": 50,
+      "spot": "hadahda"
+    },
+    {
+      "title": "Record A Pickpocket's Paradise",
+      "note": "Zyfhil and Talwahn, F-8. From 15:00.",
+      "done": [],
+      "any_order": true,
+      "head": "Record A Pickpocket's Paradise",
+      "text": "Talk to Zyfhil (F-8). After 15:00 talk to Talwahn (F-8). Start recording once the thief, a Hume male, stands behind the visitor. He is the fourth person to arrive. You should record him picking the visitor's pocket. Talk to Balakaf, then to Zyfhil.",
+      "zone": 50,
+      "spot": "zyfhil"
+    },
+    {
+      "title": "Record Strangers in the Night",
+      "note": "Ahaadah, G-6; Mathlouq, F-5; Nijaom, F-7. From 20:00.",
+      "done": [],
+      "any_order": true,
+      "head": "Record Strangers in the Night",
+      "text": "Talk to Ahaadah (G-6) and then Mathlouq (F-5). After 20:00 talk to Nijaom (F-7). Start recording after the second person appears. What to capture: the medicine changing hands, then the two going their ways. Talk to Balakaf, then to Ahaadah.",
+      "zone": 50,
+      "spot": "ahaadah"
+    },
+    {
+      "title": "Return to Balakaf",
+      "note": "Balakaf, I-5. Reward: 3 Imperial Bronze Pieces, 2 Imperial Silver Pieces, 1 Imperial Mythril Piece.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Balakaf",
-      "text": "",
+      "head": "Talk to Balakaf",
       "zone": 50,
-      "spot": "balakaf"
+      "spot": "balakaf",
+      "text": "When all five cases are recorded and you have talked to Balakaf and to each starting person, go back to Balakaf for your reward. Keep free inventory slots for the coins."
     }
   ]
 }

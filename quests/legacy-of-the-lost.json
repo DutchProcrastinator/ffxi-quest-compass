@@ -3,9 +3,8 @@
   "label": "Aht Urhgan 35",
   "page": "Aht Urhgan Mission 35",
   "order": 3034,
-  "about": "Treasures of Aht Urhgan mission.",
+  "about": "Search Talacca Cove for the hidden treasury.",
   "checked": false,
-  "stub": true,
   "mission": 34,
   "current": {
     "log": 128,
@@ -17,16 +16,17 @@
   "finished": "Next is Gaze of the Saboteur.",
   "steps": [
     {
-      "title": "Go to Talacca Cove",
-      "note": "BG Wiki says what to do.",
+      "title": "Defeat Gessho",
+      "note": "Talacca Cove, F-6. Battlefield against Gessho.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Talacca Cove",
-      "text": "",
-      "zone": 57
+      "head": "Examine the Rock Slab in Talacca Cove",
+      "text": "After the previous mission you start in Talacca Cove; if you left or others are joining you, the closest teleport is Caedarva Mire Home Point #1. Examine the Rock Slab (F-6) to enter a 30-minute battlefield against Gessho. He is a Ninja who uses Ninjutsu, Mijin Gakure, ranged attacks, AoE stun and knockback, and warps around before TP moves. He periodically summons 3 to 6 weak clones (immune to Sleep) that can also use Mijin Gakure together with him. He gives up at about 15% HP, and a cutscene finishes the mission with the title Gessho's Mercy.",
+      "zone": 57,
+      "spot": "rock-slab"
     }
   ]
 }

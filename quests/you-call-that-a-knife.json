@@ -2,9 +2,8 @@
   "name": "You Call That a Knife?",
   "label": "Outlands quest",
   "order": 15004,
-  "about": "Outlands quest.",
+  "about": "A Tonberry in Kazham has a rusty knife.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 120,
     "bit": 6
@@ -14,21 +13,133 @@
     "bit": 6
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 4291,
+      "name": "Sandfish",
+      "until": 1
+    },
+    {
+      "item": 1145,
+      "name": "Tonberry Board",
+      "until": 5
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Mhebi Juhbily",
-      "note": "Mhebi Juhbily, I-11.",
+      "title": "Have a Sandfish",
+      "note": "Auction House, or by fishing: Rabao and the Altepa Desert",
+      "done": [
+        {
+          "item": 4291
+        },
+        {
+          "event": "250:127"
+        },
+        {
+          "active": true
+        }
+      ],
+      "head": "Get a Sandfish",
+      "text": "You need Windurst fame 6 for this quest, also as a Bastok player. Get one Sandfish from the Auction House. Without it, you can fish one up in fresh water, for example in Rabao, Eastern or Western Altepa Desert, Kuftal Tunnel or the pond in Korroloka Tunnel."
+    },
+    {
+      "title": "Trade the Sandfish to Mhebi Juhbily",
+      "note": "Kazham, I-10. Say that you give it.",
+      "done": [
+        {
+          "event": "250:127",
+          "not_item": 4291
+        },
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "250:127",
+      "zone": 250,
+      "spot": "mhebi-juhbily",
+      "head": "Trade a Sandfish to Mhebi Juhbily",
+      "text": "Trade exactly one Sandfish. When you are asked, say that you give it to Mhebi. You need Windurst fame 6: check that if nothing happens."
+    },
+    {
+      "title": "Check the shed",
+      "note": "Kazham, behind Mhebi Juhbily. This starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "250:128",
+      "zone": 250,
+      "spot": "shed",
+      "head": "Check the shed behind Mhebi",
+      "text": "The shed is just behind Mhebi. Examine it for a cutscene. The quest only starts if you accept in it, so check the shed again if it is not in your log."
+    },
+    {
+      "title": "Talk to Vah Keshura",
+      "note": "Kazham, H-9",
+      "done": [
+        {
+          "event": "250:130"
+        },
+        {
+          "key_item": 253
+        }
+      ],
+      "cutscene": "250:130",
+      "zone": 250,
+      "spot": "vah-keshura",
+      "head": "Speak to Vah Keshura",
+      "text": "Vah Keshura is at H-9 in Kazham. Talk to them for the next part of the story."
+    },
+    {
+      "title": "Have a Tonberry Board",
+      "note": "From Tonberries: Temple of Uggalepih, Yhoator Jungle or Den of Rancor",
+      "done": [
+        {
+          "item": 1145
+        },
+        {
+          "event": "159:27"
+        },
+        {
+          "key_item": 253
+        }
+      ],
+      "head": "Get a Tonberry Board",
+      "text": "Tonberry Pursuers in the Temple of Uggalepih drop it (level 61 to 67). So do Tonberry Shadowers in Yhoator Jungle (level 61 to 63) and Tonberry Trailers in the Den of Rancor (level 62 to 65). They attack on sight and help each other."
+    },
+    {
+      "title": "Trade the board to Chef Nonberry",
+      "note": "Temple of Uggalepih, Tonberry Kitchen. You get Nonberry's knife.",
+      "done": [
+        {
+          "key_item": 253
+        },
+        {
+          "event": "159:27"
+        }
+      ],
+      "cutscene": "159:27",
+      "zone": 159,
+      "spot": "chef-nonberry",
+      "head": "Trade the Tonberry Board to Chef Nonberry",
+      "text": "The kitchen is behind a Granite Door, and the way goes out to Yhoator Jungle and back in. Enter the Temple from J-12 in the jungle, go south at J-7, north at H-9 and north at G-7 to get outside. Turn left and enter again at H-11, minding the ledge, then go west and south to H-10 and west through the door. Trade only the board: a wrong trade is lost and can make level 75 cooks attack you."
+    },
+    {
+      "title": "Return to Mhebi Juhbily",
+      "note": "Kazham, I-10. 7,200 gil.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "250:133",
-      "head": "Go to Mhebi Juhbily",
-      "text": "",
       "zone": 250,
-      "spot": "mhebi-juhbily"
+      "spot": "mhebi-juhbily",
+      "head": "Return to Mhebi Juhbily",
+      "text": "Talk to Mhebi with Nonberry's knife to finish. You receive 7,200 gil and the title Ya Done Good."
     }
   ]
 }

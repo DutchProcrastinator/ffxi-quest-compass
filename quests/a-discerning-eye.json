@@ -3,9 +3,8 @@
   "label": "San d'Oria quest",
   "page": "A Discerning Eye (San d'Oria)",
   "order": 10069,
-  "about": "San d'Oria quest.",
+  "about": "Return something a traveller dropped to its rightful owner.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 104
@@ -18,17 +17,41 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Eddy",
-      "note": "Eddy, H-6.",
+      "title": "Talk to Eddy",
+      "note": "Eddy, H-6. Accept the quest and look at the picture.",
+      "head": "Talk to Eddy and accept the quest",
+      "text": "To board you need an Airship pass (from nation mission 4-1, or Derrick in Lower Jeuno sells it for 500,000 gil) and 200 gil. Eddy shows you a picture of a person. Memorize how they look: you have to pick them out on the airship.",
+      "zone": 232,
+      "spot": "eddy",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 348
+        }
+      ]
+    },
+    {
+      "title": "Board the airship",
+      "note": "Port San d'Oria, Departures Exit. The next flight.",
+      "head": "Board the next airship",
+      "text": "Take the next flight from Port San d'Oria. It needs the Airship pass, and the fare is 200 gil.",
+      "zone": 232,
+      "spot": "departures-exit",
+      "done": []
+    },
+    {
+      "title": "Return the Dropped item",
+      "note": "On the airship. A right choice gives 500 gil.",
+      "head": "Give the Dropped item to the right passenger",
+      "text": "Several passengers on board look very like the one in the picture. Talk to one to get the option to return the Dropped item. You have only one chance: a wrong choice fails the quest. The quest can be repeated.",
+      "zone": 223,
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Eddy",
-      "text": "",
-      "zone": 232,
-      "spot": "eddy"
+      ]
     }
   ]
 }

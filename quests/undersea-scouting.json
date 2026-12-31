@@ -3,9 +3,8 @@
   "label": "Aht Urhgan 9",
   "page": "Aht Urhgan Mission 9",
   "order": 3008,
-  "about": "Treasures of Aht Urhgan mission.",
+  "about": "Patrol the Alzadaal Undersea Ruins.",
   "checked": false,
-  "stub": true,
   "mission": 8,
   "current": {
     "log": 128,
@@ -17,16 +16,18 @@
   "finished": "Next is Astral Waves.",
   "steps": [
     {
-      "title": "Go to Aht Urhgan Whitegate",
-      "note": "BG Wiki says what to do.",
+      "title": "Enter Alzadaal Undersea Ruins",
+      "note": "Alzadaal Undersea Ruins via Nyzul Isle Staging Point, cutscene and Astral compass",
+      "head": "Enter the Alzadaal Undersea Ruins",
+      "text": "The Runic Portal in the Chamber of Passage (Aht Urhgan Whitegate, K-8) takes you to Nyzul Isle Staging Point. From there, take the southeastern transport device at H-9 to Bhaflau Remnants, then take the eastern transport device into Alzadaal Undersea Ruins. A cutscene starts when you arrive, giving you the Astral compass and finishing the mission. If you have not reached Nyzul Isle Staging Point yet, bring an Imperial Silver Piece to Kamih Mapokhalam at F-6 in Bhaflau Thickets first.",
+      "zone": 72,
+      "spot": "undersea-ruins",
+      "cutscene": "72:1",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Aht Urhgan Whitegate",
-      "text": "",
-      "zone": 50
+      ]
     }
   ]
 }

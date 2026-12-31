@@ -2,33 +2,26 @@
   "name": "Missionary Moblin",
   "label": "Other areas quest",
   "order": 14058,
-  "about": "Other areas quest.",
+  "about": "Help Koblakiq find out about a missing brother.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 112,
-    "bit": 103
-  },
-  "completed": {
-    "log": 176,
-    "bit": 103
-  },
+  "current": {"log": 112, "bit": 103},
+  "completed": {"log": 176, "bit": 103},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Koblakiq",
-      "note": "Koblakiq, H-11.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "11:9",
-      "head": "Go to Koblakiq",
-      "text": "",
-      "zone": 11,
-      "spot": "koblakiq"
-    }
+    {"title": "Talk to Koblakiq", "note": "Oldton Movalpolos, H-11. Starts the quest.",
+     "done": [{"active": true}],
+     "cutscene": "11:7",
+     "zone": 11, "spot": "koblakiq",
+     "head": "Talk to Koblakiq to start the quest", "text": "Talk to Koblakiq at H-11 in Oldton Movalpolos and accept the quest. No other quest or item is needed to start it. Koblakiq asks you to search for Zeelozok, a brother who went to see the Orcish overlord in Davoi and stopped sending letters."},
+    {"title": "Get a Soiled Letter", "note": "Orcish Footsoldiers in Davoi, level 44 to 47.",
+     "done": [{"item": 1686}, {"event": "11:9"}],
+     "zone": 149,
+     "head": "Get a Soiled Letter from Orcish Footsoldiers", "text": "Defeat Orcish Footsoldiers in Davoi (level 44 to 47) until one drops the Soiled Letter. They attack on sight and help each other. The letter is Rare and Exclusive, so you cannot buy it. Orcish Footsoldiers in Monastic Cavern (43 to 47), Castle Zvahl Baileys and Castle Zvahl Keep (both 47 to 49) drop it too."},
+    {"title": "Trade the letter to Koblakiq", "note": "Oldton Movalpolos, H-11. You get 4,000 gil.",
+     "done": [{"completed": true}],
+     "cutscene": "11:9",
+     "zone": 11, "spot": "koblakiq",
+     "head": "Trade the Soiled Letter to Koblakiq", "text": "Return to Koblakiq at H-11 in Oldton Movalpolos. Trade the Soiled Letter to finish the quest. You receive 4,000 gil."}
   ]
 }

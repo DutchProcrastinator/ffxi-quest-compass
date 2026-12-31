@@ -2,34 +2,64 @@
   "name": "A Furious Finale",
   "label": "Jeuno quest",
   "order": 13096,
-  "about": "Jeuno quest.",
+  "about": "Prove your worth as a Dancer to raise your level limit.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 104,
-    "bit": 99
-  },
-  "completed": {
-    "log": 168,
-    "bit": 99
-  },
-  "requires": [
-    "comeback-queen"
-  ],
+  "current": {"log": 104, "bit": 99},
+  "completed": {"log": 168, "bit": 99},
+  "requires": ["comeback-queen"],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Laila",
-      "note": "Laila, G-7.",
+      "title": "Talk to Laila",
+      "note": "Laila, G-7. Starts the quest.",
+      "head": "Talk to Laila",
+      "text": "You need Comeback Queen finished and Dancer at level 66 or higher. After Comeback Queen, change zone and wait until the next game day. Then talk to Laila as a Dancer to start the quest.",
+      "zone": 244,
+      "spot": "laila",
+      "wait": {
+        "day": "game",
+        "zone": true,
+        "after": "comeback-queen"
+      },
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Get a Dancer's Testimony",
+      "note": "North Gustaberg [S] or Grauberg [S]. Dropped by Quadav.",
+      "head": "Get a Dancer's Testimony",
+      "text": "Kill Young Quadav, Amber Quadav, Amethyst Quadav or Veteran Quadav until one drops a Dancer's Testimony. They are about level 59 to 63. They are found in North Gustaberg [S] and also in Grauberg [S]. The testimony is Rare and Exclusive, so you can't buy it.",
+      "zone": 88,
+      "done": [
+        {
+          "item": 2556
+        }
+      ]
+    },
+    {
+      "title": "Trade the testimony to Laila",
+      "note": "Laila, G-7. She sends you to Qu'Bia Arena.",
+      "head": "Trade the Dancer's Testimony to Laila",
+      "text": "Trade the Dancer's Testimony to Laila. She teleports you to Qu'Bia Arena for the fight.",
+      "zone": 244,
+      "spot": "laila",
+      "done": []
+    },
+    {
+      "title": "Defeat Laila",
+      "note": "Burning Circle, Qu'Bia Arena. Battle.",
+      "head": "Trade the testimony to the Burning Circle and fight Laila",
+      "text": "In Qu'Bia Arena, trade the Dancer's Testimony to the Burning Circle to start the battle. You have 10 minutes to bring Laila down to about 25% HP. With the key item Rhapsody in Umber you can call Trust Magic. One testimony is good for up to three attempts, then you need a new one.",
+      "zone": 204,
+      "spot": "qubia-arena",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Laila",
-      "text": "",
-      "zone": 244,
-      "spot": "laila"
+      ]
     }
   ]
 }

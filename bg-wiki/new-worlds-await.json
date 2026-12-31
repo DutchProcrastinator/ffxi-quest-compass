@@ -1,8 +1,11 @@
 {
  "page": "New Worlds Await",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to the Nomad Moogle in Ru'Lude Gardens at (H-5).\n• Trade the Nomad Moogle 5 Kindred's Seals while having 3 Merit Points to complete the quest.\nNotes\n• Keep in mind that besides obtaining seals from mobs, two easier ways exist to obtain various seals:\n • Spend Login Campaign points at a Greeter Moogle; each seal is only 5 points.\n • Shemo can exchange any other type of seal at a 3:1 ratio."
+  "",
+  "• Speak to the Nomad Moogle in Ru'Lude Gardens at (H-5).",
+  "• Keep in mind that besides obtaining seals from mobs, two easier ways exist to obtain various seals:\n • Spend Login Campaign points at a Greeter Moogle; each seal is only 5 points.\n • Shemo can exchange any other type of seal at a 3:1 ratio.",
+  "• Trade the Nomad Moogle 5 Kindred's Seals while having 3 Merit Points to complete the quest."
  ]
 }

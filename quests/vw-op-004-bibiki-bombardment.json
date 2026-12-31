@@ -2,9 +2,8 @@
   "name": "VW Op. 004: Bibiki Bombardment",
   "label": "Other areas quest",
   "order": 14052,
-  "about": "Other areas quest.",
+  "about": "Owain sends you to deal with planar rifts in Bibiki Bay.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 112,
     "bit": 85
@@ -19,15 +18,54 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Owain",
+      "note": "Owain, Tavnazian Safehold, H-6. You get Hyacinth stratum abyssite II and the quest.",
+      "head": "Talk to Owain in Tavnazian Safehold",
+      "text": "You need VW Op. 026: Tavnazian Terrors finished, level 75 or higher and an Adventurer's Certificate. Owain is near Home Point #1. Talking to Owain at the end of Op. 026 upgrades your abyssite to Hyacinth stratum abyssite II and starts this quest by itself.",
+      "zone": 26,
+      "spot": "owain",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 2061
+        }
+      ]
+    },
+    {
+      "title": "Defeat Bismarck",
+      "note": "Planar Rift on Purgonorgo Isle, Bibiki Bay map 2: F-9, J-9 or I-10.",
+      "head": "Defeat Bismarck at a Planar Rift",
+      "text": "Examine any of the three rifts to start the fight; you need a voidstone, which a Voidwatch Officer such as Owain gives. Bismarck calls Primordial Pugils, casts water and thunder spells, and Thar She Blows in front of it kills instantly. An Atmacite Refiner can teleport you to the zone for 1000 cruor. Otherwise take the Manaclipper from Bibiki Bay: buy a ticket from Tswe Panipahr at H-7 for 80 gil; it leaves at 5:30 and 17:30.",
+      "places": [
+        [
+          4,
+          "planar-rift-f9"
+        ],
+        [
+          4,
+          "planar-rift-j9"
+        ],
+        [
+          4,
+          "planar-rift-i10"
+        ]
+      ],
+      "done": []
+    },
+    {
+      "title": "Return to Owain",
+      "note": "Owain, Tavnazian Safehold, H-6. The quest is completed.",
+      "head": "Return to Owain",
+      "text": "Talk to Owain in Tavnazian Safehold after the battle to complete the quest.",
+      "zone": 26,
+      "spot": "owain",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      ]
     }
   ]
 }

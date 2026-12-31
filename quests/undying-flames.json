@@ -2,32 +2,26 @@
   "name": "Undying Flames",
   "label": "San d'Oria quest",
   "order": 10021,
-  "about": "San d'Oria quest.",
+  "about": "A request for help with candle making in San d'Oria.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 80,
-    "bit": 26
-  },
-  "completed": {
-    "log": 144,
-    "bit": 26
-  },
+  "current": {"log": 80, "bit": 26},
+  "completed": {"log": 144, "bit": 26},
   "requires": [],
+  "bring": [{"item": 913, "name": "Beeswax", "until": 2}],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Pagisalis",
-      "note": "Pagisalis, M-6.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Pagisalis",
-      "text": "",
-      "zone": 231,
-      "spot": "pagisalis"
-    }
+    {"title": "Talk to Pagisalis", "note": "Cathedral basement, Northern San d'Oria, M-6. Starts the quest.",
+     "done": [{"active": true}],
+     "cutscene": "231:562",
+     "zone": 231, "spot": "pagisalis",
+     "head": "Talk to Pagisalis", "text": "Pagisalis is in the basement of the cathedral. You need San d'Oria fame 2 first. Accept the request to start the quest."},
+    {"title": "Get 2 lumps of beeswax", "note": "Auction House, or Alchemy.",
+     "done": [{"item": 913}, {"event": "231:563"}],
+     "head": "Get 2 Beeswax", "text": "You need two, so check that you have both. With the Auction House, look under Alchemy. Without it, make it with Alchemy 5 and a Fire Crystal: 3 Beehive Chips and Distilled Water give one. Odoba in Bastok Mines, K-6, sells Beehive Chips."},
+    {"title": "Trade the beeswax to Pagisalis", "note": "Cathedral basement, M-6. You get a Friar's Rope.",
+     "done": [{"completed": true}],
+     "cutscene": "231:563",
+     "zone": 231, "spot": "pagisalis",
+     "head": "Trade 2 Beeswax to Pagisalis", "text": "Trade exactly two Beeswax and nothing else. Keep one inventory slot free for the Friar's Rope. If your inventory is full, nothing is taken: make room and trade again."}
   ]
 }

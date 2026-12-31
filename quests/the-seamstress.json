@@ -2,33 +2,42 @@
   "name": "The Seamstress",
   "label": "San d'Oria quest",
   "order": 10005,
-  "about": "San d'Oria quest.",
+  "about": "Bring three sheepskins to Hanaa Punaa in Southern San d'Oria.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 80,
-    "bit": 5
-  },
-  "completed": {
-    "log": 144,
-    "bit": 5
-  },
+  "current": {"log": 80, "bit": 5},
+  "completed": {"log": 144, "bit": 5},
   "requires": [],
+  "bring": [{"item": 505, "name": "Sheepskin", "until": 2}],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Hanaa Punaa",
-      "note": "Hanaa Punaa, E-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "230:530",
-      "head": "Go to Hanaa Punaa",
-      "text": "",
+      "title": "Get three Sheepskins",
+      "note": "Cletae, Southern San d'Oria, D-8, or Auction House.",
+      "done": [{"item": 505}],
       "zone": 230,
-      "spot": "hanaa-punaa"
+      "spot": "cletae",
+      "head": "Get three Sheepskins",
+      "text": "Buy three Sheepskins from Cletae inside the Leathercraft Guild for 100 gil each, or get them from the Auction House under Leathercraft. Keep them in your main inventory."
+    },
+    {
+      "title": "Talk to Hanaa Punaa",
+      "note": "Hanaa Punaa, Southern San d'Oria, E-8. Starts the quest.",
+      "done": [{"active": true}],
+      "cutscene": "230:528",
+      "zone": 230,
+      "spot": "hanaa-punaa",
+      "head": "Talk to Hanaa Punaa to start the quest",
+      "text": "Hanaa Punaa is on the second floor balcony of the Leathercraft Guild. Talk to her and accept her request to collect three sheepskins."
+    },
+    {
+      "title": "Trade three Sheepskins to Hanaa Punaa",
+      "note": "Hanaa Punaa, Southern San d'Oria, E-8. You get Leather Gloves.",
+      "done": [{"completed": true}],
+      "cutscene": "230:530",
+      "zone": 230,
+      "spot": "hanaa-punaa",
+      "head": "Trade three Sheepskins to Hanaa Punaa",
+      "text": "Trade exactly three Sheepskins to Hanaa Punaa. Have a free inventory slot for the Leather Gloves she gives you, along with the title The Silencer of the Lambs. The quest can be repeated by trading three more Sheepskins."
     }
   ]
 }

@@ -1,8 +1,14 @@
 {
  "page": "The Prince and the Hopper",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Talk to Maudaal at (E-9) in Aht Urhgan Whitegate for a long cutscene that starts this quest.\n• Afterwards, go to the \"secret entrance\" to Wajaom Woodlands at (G/H-10) in Whitegate. Upon zoning out into Wajaom, you will see another cutscene.\n• Reach Mamook by entering the cave at D-12 on the Wajaom Woodlands map or by using the Mamook Survival Guide warp.\n• Once you've entered, you will find a \"Toad's Footprint\" at (J-7). Examine it for another cutscene.\n• Enter the hallway in the southern part of G-7/H-7 and examine another \"Toad's Footprint\" for another cutscene.\n• Examine the Footprint again to start a fight.\n• You will spawn a Poroggo Casanova, assisted by Mikiruru‎, Mikiluru‎, Mikirulu‎, Nikilulu, and Mikilulu‎.\n • They are immune to Sleep (even with Elemental Seal.)\n • The helpers are ordinary Frog with low attack and accuracy, but the Casanova can use normal Poroggo spells/abilities, including Sleepga, Tier IV and Ancient magic, and \"Frog Song\".\n • Killing the Casanova will make the other frogs despawn.\n • Mikilulu can't be killed, but can be brought down to 1% HP\n• After winning, check the Toad's Footprint again for another cutscene.\n • You only have to fight it once for it to count for the rest of your party if they are at that stage in the quest.\n• Return to Whitegate and talk to Maudaal again for the final cutscene and your reward."
+  "• Talk to Maudaal at (E-9) in Aht Urhgan Whitegate for a long cutscene that starts this quest.",
+  "• Afterwards, go to the \"secret entrance\" to Wajaom Woodlands at (G/H-10) in Whitegate. Upon zoning out into Wajaom, you will see another cutscene.",
+  "• Reach Mamook by entering the cave at D-12 on the Wajaom Woodlands map or by using the Mamook Survival Guide warp.\n• Once you've entered, you will find a \"Toad's Footprint\" at (J-7). Examine it for another cutscene.",
+  "• Enter the hallway in the southern part of G-7/H-7 and examine another \"Toad's Footprint\" for another cutscene.",
+  "• Examine the Footprint again to start a fight.\n• You will spawn a Poroggo Casanova, assisted by Mikiruru‎, Mikiluru‎, Mikirulu‎, Nikilulu, and Mikilulu‎.\n • They are immune to Sleep (even with Elemental Seal.)\n • The helpers are ordinary Frog with low attack and accuracy, but the Casanova can use normal Poroggo spells/abilities, including Sleepga, Tier IV and Ancient magic, and \"Frog Song\".\n • Killing the Casanova will make the other frogs despawn.\n • Mikilulu can't be killed, but can be brought down to 1% HP",
+  "• After winning, check the Toad's Footprint again for another cutscene.\n • You only have to fight it once for it to count for the rest of your party if they are at that stage in the quest.",
+  "• Return to Whitegate and talk to Maudaal again for the final cutscene and your reward."
  ]
 }

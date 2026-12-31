@@ -3,9 +3,8 @@
   "label": "Aht Urhgan 34",
   "page": "Aht Urhgan Mission 34",
   "order": 3033,
-  "about": "Treasures of Aht Urhgan mission.",
+  "about": "Look for the Black Coffin in Arrapago Reef.",
   "checked": false,
-  "stub": true,
   "mission": 33,
   "current": {
     "log": 128,
@@ -17,16 +16,31 @@
   "finished": "Next is Legacy of the Lost.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Get an Ephramadian gold coin",
+      "note": "Caedarva Mire, E-10, Jazaraat's Headstone. Key item: Ephramadian gold coin.",
+      "zone": 79,
+      "spot": "jazaraats-headstone",
+      "done": [
+        {
+          "key_item": 786
+        }
+      ],
+      "head": "Examine Jazaraat's Headstone in Caedarva Mire",
+      "text": "You need another Ephramadian gold coin for this mission. Examine Jazaraat's Headstone at E-10 in Caedarva Mire to get one. You can reach it from Caedarva Mire Home Point #1 or the western exit of Nashmau."
+    },
+    {
+      "title": "Approach the Cutter",
+      "note": "Arrapago Reef, H-8 (Map 5), Cutter. Cutscene; moves you to Talacca Cove.",
+      "zone": 54,
+      "spot": "cutter",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "137:24",
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "cutscene": "54:15",
+      "head": "Approach the Cutter in Arrapago Reef",
+      "text": "Go to the Cutter at H-8 on Map 5 of Arrapago Reef and approach it for a cutscene. An Arrapago Ring teleports you right in front of it, or you can enter from Caedarva Mire at G-8 (south of the Survival Guide) or F-9 (west of Dvucca Isle Staging Point). If you pick the wrong choice in the cutscene, you must zone out and come back to try again. The cutscene moves you to Talacca Cove and gives the Percipient eye; stay there for the next mission."
     }
   ]
 }

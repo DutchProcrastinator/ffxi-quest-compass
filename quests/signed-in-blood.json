@@ -2,9 +2,8 @@
   "name": "Signed in Blood",
   "label": "San d'Oria quest",
   "order": 10073,
-  "about": "San d'Oria quest.",
+  "about": "Sobane of Southern San d'Oria has a request for someone who can be trusted.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 108
@@ -14,21 +13,120 @@
     "bit": 108
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 1662,
+      "name": "Cathedral Tapestry",
+      "until": 2
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Sobane",
-      "note": "Sobane, D-6.",
+      "title": "Talk to Sobane",
+      "note": "Southern San d'Oria, D-6. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "230:732",
+      "head": "Talk to Sobane",
+      "text": "You need San d'Oria fame level 3. Sobane asks you to bring a Cathedral Tapestry; accept to start the quest.",
+      "zone": 230,
+      "spot": "sobane"
+    },
+    {
+      "title": "Get a Cathedral Tapestry",
+      "note": "Orcish Fighters: Fort Ghelsba or Yughott Grotto.",
+      "done": [
+        {
+          "item": 1662
+        },
+        {
+          "event": "230:734"
+        }
+      ],
+      "head": "Get a Cathedral Tapestry",
+      "text": "Orcish Fighters drop it, in Fort Ghelsba (level 21) or Yughott Grotto (level 21-23). In the grotto they spawn mostly around K-6 and L-6. They attack on sight and link. You can't buy the tapestry at the Auction House.",
+      "zone": 142
+    },
+    {
+      "title": "Trade the tapestry to Sobane",
+      "note": "Southern San d'Oria, D-6.",
+      "done": [
+        {
+          "event": "230:734"
+        }
+      ],
+      "head": "Trade the Cathedral Tapestry to Sobane",
+      "text": "Trade it to Sobane, who then tells you what to do next.",
+      "zone": 230,
+      "spot": "sobane"
+    },
+    {
+      "title": "Talk to Abelard",
+      "note": "Selbina, G-9.",
+      "done": [
+        {
+          "event": "248:1104"
+        }
+      ],
+      "head": "Talk to Abelard in Selbina",
+      "text": "Abelard has a diary with pages missing. This talk sends you after them.",
+      "zone": 248,
+      "spot": "abelard"
+    },
+    {
+      "title": "Get an Ordelle Chest Key",
+      "note": "Monsters in Ordelle's Caves.",
+      "done": [
+        {
+          "key_item": 626
+        }
+      ],
+      "head": "Get an Ordelle Chest Key",
+      "text": "Monsters such as Goliath Beetles, Napalms, Stropers and goblins drop it, at about level 29 to 36. For the area with key droppers, take path D on map 1, drop into the south-eastern hole on map 2, then take path E. Buds Bunnies, Swagger Spruces and Targe Beetles there do not attack on sight. With the Rhapsody in White key item, a Curio Vendor Moogle also sells the key for 2,500 gil.",
+      "zone": 193
+    },
+    {
+      "title": "Open a Treasure Chest",
+      "note": "Ordelle's Caves. You get the torn-out pages.",
+      "done": [
+        {
+          "key_item": 626
+        }
+      ],
+      "head": "Open a Treasure Chest with the key",
+      "text": "Find a Treasure Chest in the caves and trade it the Ordelle Chest Key. You get the torn-out pages, a key item. A thief can also try thief's tools instead of the key, but those can fail.",
+      "zone": 193
+    },
+    {
+      "title": "Return to Abelard",
+      "note": "Selbina, G-9.",
+      "done": [
+        {
+          "event": "248:1106"
+        }
+      ],
+      "head": "Return to Abelard",
+      "text": "Talk to Abelard with the torn-out pages. What you learn there is for Sobane.",
+      "zone": 248,
+      "spot": "abelard"
+    },
+    {
+      "title": "Return to Sobane",
+      "note": "Southern San d'Oria, D-6. Cunning Earring and 3,500 gil.",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "230:736",
-      "head": "Go to Sobane",
-      "text": "",
+      "head": "Talk to Sobane to finish",
+      "text": "Talk to Sobane to finish the quest. You get a Cunning Earring and 3,500 gil, so keep a free inventory slot.",
       "zone": 230,
-      "spot": "sobane"
+      "spot": "sobane",
+      "cutscene": "230:736"
     }
   ]
 }

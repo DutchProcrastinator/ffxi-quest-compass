@@ -2,33 +2,26 @@
   "name": "Fear of the Dark II",
   "label": "Aht Urhgan quest",
   "order": 4025,
-  "about": "Aht Urhgan quest.",
+  "about": "Suldiran in Al Zahbi wants something from imps.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 128,
-    "bit": 14
-  },
-  "completed": {
-    "log": 192,
-    "bit": 14
-  },
+  "current": {"log": 128, "bit": 14},
+  "completed": {"log": 192, "bit": 14},
   "requires": [],
-  "finished": "Quest complete.",
+  "bring": [{"item": 2163, "name": "Imp Wing", "until": 2}],
+  "finished": "You received 200 gil and the title Dark Resistant. You can repeat the quest.",
   "steps": [
-    {
-      "title": "Go to Suldiran",
-      "note": "Suldiran, J-10.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "48:16",
-      "head": "Go to Suldiran",
-      "text": "",
-      "zone": 48,
-      "spot": "suldiran"
-    }
+    {"title": "Talk to Suldiran", "note": "Al Zahbi, upper level, J-10. This starts the quest.",
+     "done": [{"active": true}],
+     "cutscene": "48:14",
+     "zone": 48, "spot": "suldiran",
+     "head": "Talk to Suldiran to start the quest", "text": "Suldiran is on the upper level of Al Zahbi, at J-10. Say yes when he asks. You need 2 Imp Wings for the next steps; get them before you come back. If Suldiran was taken prisoner during Besieged, the quest is not available until he is rescued."},
+    {"title": "Get 2 Imp Wings", "note": "From imps in various zones, or the Auction House (Alchemy)",
+     "done": [{"item": 2163}, {"event": "48:16"}],
+     "head": "Get 2 Imp Wings", "text": "Imps drop them. You can also buy them at the Auction House under Alchemy, or find them in a Goblin Box. Keep them in your main inventory, because you can't trade from a satchel or a sack."},
+    {"title": "Trade 2 Imp Wings to Suldiran", "note": "Al Zahbi, J-10. You get 200 gil and a title.",
+     "done": [{"completed": true}],
+     "cutscene": "48:16",
+     "zone": 48, "spot": "suldiran",
+     "head": "Trade 2 Imp Wings to Suldiran", "text": "Trade exactly 2 Imp Wings and nothing else. You get 200 gil and the title Dark Resistant."}
   ]
 }

@@ -1,8 +1,10 @@
 {
  "page": "Minesweeper",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Gerbaum asks you to exterminate the pests that roam inside Zeruhn Mines.\n• Collect 3x Zeruhn Soot either by killing the monsters in Zeruhn Mines, or by buying them off the auction house.\n• Trade them to Gerbaum for your reward."
+  "• Gerbaum asks you to exterminate the pests that roam inside Zeruhn Mines.",
+  "• Collect 3x Zeruhn Soot either by killing the monsters in Zeruhn Mines, or by buying them off the auction house.",
+  "• Trade them to Gerbaum for your reward."
  ]
 }

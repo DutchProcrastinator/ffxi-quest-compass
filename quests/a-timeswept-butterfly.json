@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Enter La Vaule [S] from Jugner Forest [S]", "note": "Jugner Forest [S], G-12. Cutscene on arrival.",
      "done": [{"completed": true}],
+     "cutscene": "85:1",
      "zone": 82, "spot": "la-vaule",
      "head": "Walk into La Vaule [S]", "text": "The cutscene only plays when you come in from Jugner Forest [S]. La Vaule [S] is an orc stronghold, and the battle of mission 7 is inside. Set your jobs, trusts and medicine before you go in, so you can carry on without leaving."}
   ]

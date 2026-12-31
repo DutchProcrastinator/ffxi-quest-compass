@@ -2,33 +2,27 @@
   "name": "Seeing Spots",
   "label": "Crystal War quest",
   "order": 7010,
-  "about": "Crystal War quest.",
+  "about": "Wyatt in San d'Oria [S] needs some ladybug wings.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 136,
-    "bit": 10
-  },
-  "completed": {
-    "log": 200,
-    "bit": 10
-  },
+  "current": {"log": 136, "bit": 10},
+  "completed": {"log": 200, "bit": 10},
   "requires": [],
+  "bring": [{"item": 2506, "name": "Ladybug Wing", "until": 2}],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Wyatt",
-      "note": "Wyatt, L-6.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "80:4",
-      "head": "Go to Wyatt",
-      "text": "",
-      "zone": 80,
-      "spot": "wyatt"
-    }
+    {"title": "Talk to Wyatt", "note": "Southern San d'Oria [S], L-6. This starts the quest.",
+     "done": [{"active": true}],
+     "cutscene": "80:2",
+     "zone": 80, "spot": "wyatt",
+     "head": "Talk to Wyatt", "text": "Wyatt is in Southern San d'Oria [S] at L-6. The quest has no other requirements. Talking to him starts it. He wants four Ladybug Wings."},
+    {"title": "Get four Ladybug Wings", "note": "Any ladybug, for example in East Ronfaure [S]",
+     "done": [{"item": 2506}, {"event": "80:4"}],
+     "zone": 81,
+     "head": "Collect four Ladybug Wings", "text": "Any ladybug can drop a wing. Ladybugs live in East Ronfaure [S], at level 44 to 47, and they are aggressive in the daytime only. You can also buy Ladybug Wings at the Auction House under Clothcraft. Keep the wings in your main inventory, because you can't trade from a satchel or a sack."},
+    {"title": "Trade the wings to Wyatt", "note": "Southern San d'Oria [S], L-6. You get 3,000 gil.",
+     "done": [{"completed": true}],
+     "cutscene": "80:4",
+     "zone": 80, "spot": "wyatt",
+     "head": "Trade four Ladybug Wings to Wyatt", "text": "Trade exactly four Ladybug Wings to Wyatt and nothing else. You get 3,000 gil and the title Lady Killer. You can do this quest again."}
   ]
 }

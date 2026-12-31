@@ -1,8 +1,10 @@
 {
  "page": "Starting a Flame",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Legata in the Lion Spring's Tavern to begin the quest.\n• Trade her 4x Flint Stones for your reward.\n • Optional: Activate the Records of Eminence objective \"Combat (Wide Area) -> Combat (Spoils) 2 -> Spoils (Flint Stone)\" for sparks and experience, if you're farming the drops yourself."
+  "• Speak to Legata in the Lion Spring's Tavern to begin the quest.",
+  "• Optional: Activate the Records of Eminence objective \"Combat (Wide Area) -> Combat (Spoils) 2 -> Spoils (Flint Stone)\" for sparks and experience, if you're farming the drops yourself.",
+  "• Trade her 4x Flint Stones for your reward."
  ]
 }

@@ -2,9 +2,8 @@
   "name": "Water Way to Go!",
   "label": "Windurst quest",
   "order": 12020,
-  "about": "Windurst quest.",
+  "about": "Fetch some special water for a resident of Windurst Waters.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 16
@@ -19,18 +18,57 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Ohbiru-Dohbiru",
-      "note": "Ohbiru-Dohbiru, J-9.",
+      "title": "Talk to Ohbiru-Dohbiru",
+      "note": "Windurst Waters (South), J-9. You get the Rhinostery Canteen.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "238:352",
+      "zone": 238,
+      "spot": "ohbiru-dohbiru",
+      "head": "Talk to Ohbiru-Dohbiru",
+      "text": "You need Windurst fame 3 and must have finished Overnight Delivery. If you just finished it, change zones first. Accept the request to get the Rhinostery Canteen, an item, so keep a free inventory slot."
+    },
+    {
+      "title": "Fill the canteen at a Giddeus Spring",
+      "note": "Giddeus, K-12 or E-12. You get the Canteen of Giddeus water.",
+      "done": [
+        {
+          "item": 4351
+        },
+        {
+          "event": "238:355"
+        }
+      ],
+      "cutscene": "145:55",
+      "places": [
+        [
+          145,
+          "giddeus-spring-east"
+        ],
+        [
+          145,
+          "giddeus-spring-west"
+        ]
+      ],
+      "head": "Trade the Rhinostery Canteen to a Giddeus Spring",
+      "text": "Either of the two springs will do. Keep a free inventory slot for the Canteen of Giddeus water. If you lost the Rhinostery Canteen, talk to Ohbiru-Dohbiru for another one."
+    },
+    {
+      "title": "Bring the water to Ohbiru-Dohbiru",
+      "note": "Windurst Waters (South), J-9. You get 900 gil.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "238:355",
-      "head": "Go to Ohbiru-Dohbiru",
-      "text": "",
       "zone": 238,
-      "spot": "ohbiru-dohbiru"
+      "spot": "ohbiru-dohbiru",
+      "head": "Trade the Canteen of Giddeus water to Ohbiru-Dohbiru",
+      "text": "Trade the full canteen to Ohbiru-Dohbiru to finish the quest. You get 900 gil."
     }
   ]
 }

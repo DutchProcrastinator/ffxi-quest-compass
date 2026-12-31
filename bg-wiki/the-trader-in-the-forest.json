@@ -1,8 +1,10 @@
 {
  "page": "The Trader in the Forest",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Start this quest by speaking to Abeaule. He needs someone to fill an order for him. Accept this task and he will give you a Supplies Order.\n• Take the Supplies Order to the tower at (I-11) in West Ronfaure and trade them to Phairet. You will receive the batagreens.\n • Trading him 50 gil will also get you the batagreens as long as the quest has been flagged.\n• Take the batagreens back to Abeaule for your reward."
+  "• Start this quest by speaking to Abeaule. He needs someone to fill an order for him. Accept this task and he will give you a Supplies Order.",
+  "• Take the Supplies Order to the tower at (I-11) in West Ronfaure and trade them to Phairet. You will receive the batagreens.\n • Trading him 50 gil will also get you the batagreens as long as the quest has been flagged.",
+  "• Take the batagreens back to Abeaule for your reward."
  ]
 }

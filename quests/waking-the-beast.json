@@ -2,9 +2,8 @@
   "name": "Waking the Beast",
   "label": "Other areas quest",
   "order": 14028,
-  "about": "Other areas quest.",
+  "about": "Carbuncle asks for your help with the sleeping gods.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 112,
     "bit": 32
@@ -16,19 +15,14 @@
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Carbuncle",
-      "note": "Carbuncle, G-6.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "102:208",
-      "head": "Go to Carbuncle",
-      "text": "",
-      "zone": 102,
-      "spot": "carbuncle"
-    }
+    {"title": "Examine the ??? in La Theine", "note": "La Theine Plateau, G-6. You get the Rainbow resonator.", "done": [{"active": true}, {"key_item": 363}, {"event": "102:207"}], "cutscene": "102:207", "zone": 102, "spot": "stone-circle", "head": "Examine the ??? to meet Carbuncle", "text": "You first need all six avatars: Ifrit, Shiva, Garuda, Ramuh, Leviathan and Titan. Without them nothing happens here. Examine the ??? at G-6 to start the quest and get the Rainbow resonator."},
+    {"title": "Defeat Ifrit", "note": "Cloister of Flames, from Ifrit's Cauldron G-6. You get the Eye of flames.", "done": [{"key_item": 747}], "any_order": true, "zone": 205, "spot": "cloister-of-flames", "head": "Win the Ifrit battle in the Cloister of Flames", "text": "Enter the cloister from Ifrit's Cauldron and choose \"Waking the Beast\" at the protocrystal. Ifrit is level 85, can use Astral Flow and has four fire elementals helping. Up to 18 players may enter, but Trusts can't be used. You can do the six battles in any order; winning gives you the Eye of flames."},
+    {"title": "Defeat Shiva", "note": "Cloister of Frost, from Fei'Yin I-5. You get the Eye of frost.", "done": [{"key_item": 751}], "any_order": true, "zone": 204, "spot": "cloister-of-frost", "head": "Win the Shiva battle in the Cloister of Frost", "text": "Enter the cloister from Fei'Yin and choose \"Waking the Beast\" at the protocrystal. Shiva is level 85, can use Astral Flow and has four ice elementals helping. Up to 18 players may enter, but Trusts can't be used. You can do the six battles in any order; winning gives you the Eye of frost."},
+    {"title": "Defeat Garuda", "note": "Cloister of Gales, from Cape Teriggan F-5. You get the Eye of gales.", "done": [{"key_item": 750}], "any_order": true, "zone": 113, "spot": "cloister-of-gales", "head": "Win the Garuda battle in the Cloister of Gales", "text": "Enter the cloister from Cape Teriggan and choose \"Waking the Beast\" at the protocrystal. Garuda is level 85, can use Astral Flow and has four air elementals helping. Up to 18 players may enter, but Trusts can't be used. You can do the six battles in any order; winning gives you the Eye of gales."},
+    {"title": "Defeat Ramuh", "note": "Cloister of Storms, from The Boyahda Tree J-12. You get the Eye of storms.", "done": [{"key_item": 752}], "any_order": true, "zone": 153, "spot": "cloister-of-storms", "head": "Win the Ramuh battle in the Cloister of Storms", "text": "Enter the cloister from The Boyahda Tree and choose \"Waking the Beast\" at the protocrystal. Ramuh is level 85, can use Astral Flow and has four lightning elementals helping. Up to 18 players may enter, but Trusts can't be used. You can do the six battles in any order; winning gives you the Eye of storms."},
+    {"title": "Defeat Leviathan", "note": "Cloister of Tides, from Den of Rancor I-8. You get the Eye of tides.", "done": [{"key_item": 749}], "any_order": true, "zone": 160, "spot": "cloister-of-tides", "head": "Win the Leviathan battle in the Cloister of Tides", "text": "Enter the cloister from the Den of Rancor and choose \"Waking the Beast\" at the protocrystal. Leviathan is level 85, can use Astral Flow and has four water elementals helping. Up to 18 players may enter, but Trusts can't be used. You can do the six battles in any order; winning gives you the Eye of tides."},
+    {"title": "Defeat Titan", "note": "Cloister of Tremors, from Quicksand Caves C-8. You get the Eye of tremors.", "done": [{"key_item": 748}], "any_order": true, "zone": 208, "spot": "cloister-of-tremors", "head": "Win the Titan battle in the Cloister of Tremors", "text": "Enter the cloister from Quicksand Caves and choose \"Waking the Beast\" at the protocrystal. Titan is level 85, can use Astral Flow and has four earth elementals helping. Up to 18 players may enter, but Trusts can't be used. You can do the six battles in any order; winning gives you the Eye of tremors."},
+    {"title": "Win the battle at Full Moon Fountain", "note": "Full Moon Fountain, from Toraimarai Canal. You get the Faded ruby.", "done": [{"key_item": 364}], "zone": 169, "spot": "to-full-moon-fountain", "head": "Defeat Carbuncle at Full Moon Fountain", "text": "With all six eyes, go in from Toraimarai Canal; its Home Point is the fastest way. Carbuncle is replaced by the avatars at 75%, 50% and 25% of its health: first one, then two, then the last three. Then five Carbuncle Primes appear, which use Searing Light. Up to 18 players may enter; if you lose, you keep the six eyes. After winning, a cutscene lets you choose whether to return the Faded ruby, which decides your title."},
+    {"title": "Return to the ??? in La Theine", "note": "La Theine Plateau, G-6. You get Carbuncle's Pole.", "done": [{"completed": true}], "cutscene": "102:208", "zone": 102, "spot": "stone-circle", "head": "Examine the ??? again to finish", "text": "Keep a free inventory slot for Carbuncle's Pole. Examine the ??? at G-6. You get the title Disturber of Slumber if you returned the ruby, or Interrupter of Dreams if you did not. The other rewards can drop at the end of the last battle. To repeat the quest, wait for the next weekly conquest tally."}
   ]
 }

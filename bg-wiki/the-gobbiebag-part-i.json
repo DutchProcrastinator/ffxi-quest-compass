@@ -1,8 +1,13 @@
 {
  "page": "The Gobbiebag Part I",
- "taken": "2026-12-28",
- "changed": "left out: tables",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Bluffnix in Muckvix's Junk Shop located in Lower Jeuno at (H-9).\n• Trade Bluffnix a square of dhalmel leather, a steel ingot, a square of linen cloth, and a peridot; or a Goblin Stew 880.\n • Dhalmel Leather: AH ➞ Materials ➞ Leathercraft\n • Steel Ingot: AH ➞ Materials ➞ Smithing\n • Linen Cloth: AH ➞ Materials ➞ Clothcraft\n • Peridot: AH ➞ Materials ➞ Goldsmithing\n• After trading the items, your Gobbiebag capacity will be increased by 5 slots to a new total of 35.\nNotes\n• If you have a Mog Satchel, it is also upgraded immediately to the same maximum capacity.\n• If you have a Mog Sack, talk to an Artisan Moogle and ask for an upgrade after completing this quest to increase your Mog Sack capacity by 5 as well.\n• If you do not yet have a Mog Satchel and/or Mog Sack but you acquire one later, it is automatically upgraded to the maximum capacity of your Gobbiebag.\nRequired Item Comparison"
+  "• Speak to Bluffnix in Muckvix's Junk Shop located in Lower Jeuno at (H-9).",
+  "• Dhalmel Leather: AH ➞ Materials ➞ Leathercraft",
+  "• Steel Ingot: AH ➞ Materials ➞ Smithing",
+  "• Linen Cloth: AH ➞ Materials ➞ Clothcraft",
+  "• Peridot: AH ➞ Materials ➞ Goldsmithing",
+  "• Trade Bluffnix a square of dhalmel leather, a steel ingot, a square of linen cloth, and a peridot; or a Goblin Stew 880.\n• After trading the items, your Gobbiebag capacity will be increased by 5 slots to a new total of 35.\n• If you have a Mog Satchel, it is also upgraded immediately to the same maximum capacity.\n• If you have a Mog Sack, talk to an Artisan Moogle and ask for an upgrade after completing this quest to increase your Mog Sack capacity by 5 as well."
  ]
 }

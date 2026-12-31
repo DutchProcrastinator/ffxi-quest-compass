@@ -24,7 +24,7 @@
         }
       ],
       "head": "Defeat the Propagator on floor 3",
-      "text": "Get past the Memory Receptacles. Check the Memory Flux at J-8 to make the Propagator appear, defeat it, and check the flux again for a cutscene. Do not check it again during the fight.",
+      "text": "Get past the Memory Receptacles. The Memory Flux at J-8 brings out the Propagator. Beat it, then check the same flux for a cutscene. Do not check it again during the fight.",
       "zone": 22
     },
     {
@@ -36,7 +36,7 @@
         }
       ],
       "head": "Defeat the Solicitor on floor 4",
-      "text": "Get past the Memory Receptacles. Check the Memory Flux at M-6 to make the Solicitor appear, defeat it, and check the flux again for a cutscene. Do not check it again during the fight.",
+      "text": "Get past the Memory Receptacles. The Memory Flux at M-6 brings out the Solicitor. Beat it, then check the same flux for a cutscene. Do not check it again during the fight.",
       "zone": 22
     },
     {
@@ -48,7 +48,7 @@
         }
       ],
       "head": "Defeat the Ponderer on floor 5",
-      "text": "Get past the Memory Receptacles. Check the Memory Flux at D-6 to make the Ponderer appear, defeat it, and check the flux again for a cutscene. Do not check it again during the fight.",
+      "text": "Get past the Memory Receptacles. The Memory Flux at D-6 brings out the Ponderer. Beat it, then check the same flux for a cutscene. Do not check it again during the fight.",
       "zone": 22
     },
     {

@@ -3,9 +3,8 @@
   "label": "Windurst 1-1",
   "page": "Windurst Mission 1-1",
   "order": 9200,
-  "about": "Windurst mission.",
+  "about": "Assist the Orastery with an experiment in the Horutoto Ruins.",
   "checked": false,
-  "stub": true,
   "mission": 0,
   "current": {
     "log": 65535,
@@ -15,16 +14,91 @@
   "finished": "Next is The Heart of the Matter.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Accept the mission from a Windurst Gate Guard",
+      "note": "Any Windurst Gate Guard.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "places": [
+        [238, "mokyokyo"],
+        [239, "zokima-rokima"],
+        [240, "janshura-rashura"],
+        [241, "rakoh-buuma"]
+      ],
+      "head": "Talk to a Windurst Gate Guard",
+      "text": "You must be a citizen of Windurst to accept this mission; switch your allegiance to Windurst first if you belong to Bastok. Talk to any Windurst Gate Guard to accept it: Mokyokyo in Windurst Waters (F-5), Zokima-Rokima in Windurst Walls (H-7), Janshura-Rashura in Port Windurst (B-5), or Rakoh Buuma in Windurst Woods (K-10)."
+    },
+    {
+      "title": "Talk to Hakkuru-Rinkuru",
+      "note": "Port Windurst, E-7 (Orastery). Cutscene.",
+      "done": [
+        {
+          "event": "240:90"
+        }
+      ],
+      "zone": 240,
+      "spot": "hakkuru-rinkuru",
+      "head": "Talk to Hakkuru-Rinkuru in Port Windurst",
+      "text": "Go to the Orastery in Port Windurst (E-7) and talk to Hakkuru-Rinkuru for a cutscene."
+    },
+    {
+      "title": "Examine Gate: Magical Gizmo",
+      "note": "Inner Horutoto Ruins, I-9 (Map 1). Cutscene.",
+      "done": [
+        {
+          "event": "192:42"
+        }
+      ],
+      "zone": 192,
+      "spot": "gate-magical-gizmo",
+      "head": "Examine Gate: Magical Gizmo in Inner Horutoto Ruins",
+      "text": "Go to East Sarutabaruta (J-7) and enter the large stone tower (Lily Tower) into Inner Horutoto Ruins. You can optionally talk to Sama Gohjima near the entrance. Inside on Map 1, go down the stairs into the main room, pass through the Cracked Wall around H-9, and go left to examine Gate: Magical Gizmo at I-9 for a cutscene."
+    },
+    {
+      "title": "Find the Cracked Mana Orb",
+      "note": "Inner Horutoto Ruins (Map 1). Key item.",
+      "done": [
+        {
+          "key_item": 28
+        },
+        {
+          "event": "192:48"
+        },
+        {
+          "event": "192:50"
+        },
+        {
+          "event": "192:52"
+        },
+        {
+          "event": "192:54"
+        },
+        {
+          "event": "192:56"
+        },
+        {
+          "event": "192:58"
+        }
+      ],
+      "zone": 192,
+      "head": "Check the Ancient Magical Gizmos",
+      "text": "Head back out to the main room and examine the six Ancient Magical Gizmos until one gives you the Cracked Mana Orb key item. Which gizmo has it is random."
+    },
+    {
+      "title": "Return to Hakkuru-Rinkuru",
+      "note": "Port Windurst, E-7 (Orastery). Mission complete.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "240:94",
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "zone": 240,
+      "spot": "hakkuru-rinkuru",
+      "head": "Report back to Hakkuru-Rinkuru",
+      "text": "Return to the Orastery in Port Windurst (E-7) and talk to Hakkuru-Rinkuru to turn in the Cracked Mana Orb and finish the mission."
     }
   ],
   "completed": {

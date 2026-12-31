@@ -2,9 +2,8 @@
   "name": "Brygid the Stylist",
   "label": "Bastok quest",
   "order": 11044,
-  "about": "Bastok quest.",
+  "about": "A Bastok stylist wants to see you in a better outfit.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 88,
     "bit": 44
@@ -14,21 +13,75 @@
     "bit": 44
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 12600,
+      "name": "Robe",
+      "until": 3
+    },
+    {
+      "item": 12832,
+      "name": "Bronze Subligar",
+      "until": 3
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Brygid",
-      "note": "Brygid, K-9.",
+      "title": "Talk to Brygid",
+      "note": "Brygid, K-9. Starts the quest.",
+      "head": "Talk to Brygid",
+      "text": "Talk to Brygid in Bastok Markets. She criticizes your outfit and asks you to come back wearing a Robe and a Bronze Subligar.",
+      "zone": 235,
+      "spot": "brygid",
+      "cutscene": "235:310",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Get a Robe",
+      "note": "Buy from a merchant, Sparks vendor, or the Auction House.",
+      "head": "Get a Robe",
+      "text": "Buy a Robe from Gelzerio in Bastok Mines for 220 gil, or from Isakoth in Bastok Markets for 50 Sparks. You can also buy one on the Auction House or from armor merchants in Southern San d'Oria and Port Windurst.",
+      "done": [
+        {
+          "item": 12600
+        },
+        {
+          "event": "235:311"
+        }
+      ]
+    },
+    {
+      "title": "Get a Bronze Subligar",
+      "note": "Buy from a merchant, Sparks vendor, or the Auction House.",
+      "head": "Get a Bronze Subligar",
+      "text": "Buy a Bronze Subligar from Charging Chocobo in Bastok Markets or Zemedars in Bastok Mines for 191 gil, or from Isakoth in Bastok Markets for 50 Sparks. You can also buy one on the Auction House, or get one as a drop from low-level Quadav, Goblins, Yagudo, or Orcs.",
+      "done": [
+        {
+          "item": 12832
+        },
+        {
+          "event": "235:311"
+        }
+      ]
+    },
+    {
+      "title": "Return to Brygid",
+      "note": "Brygid, K-9. Reward: Gloves.",
+      "head": "Equip both and talk to Brygid",
+      "text": "Equip both the Robe and the Bronze Subligar, then talk to Brygid. Only certain jobs can wear both at once, such as Monk, Red Mage, Thief, Dark Knight, Bard, Blue Mage, Corsair, Dancer, and Rune Fencer. Keep a free inventory slot for the Gloves reward; you also earn the title Brygid Approved and unlock Brygid the Stylist Returns.",
+      "zone": 235,
+      "spot": "brygid",
+      "cutscene": "235:311",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "235:311",
-      "head": "Go to Brygid",
-      "text": "",
-      "zone": 235,
-      "spot": "brygid"
+      ]
     }
   ]
 }

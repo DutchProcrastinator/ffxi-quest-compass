@@ -1,32 +1,23 @@
 {
   "name": "Borghertz's Shadowy Hands",
   "label": "Jeuno quest",
+  "about": "Jeuno quest for Dark Knights' artifact gauntlets.",
   "order": 13043,
-  "about": "Jeuno quest.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 104,
-    "bit": 51
-  },
-  "completed": {
-    "log": 168,
-    "bit": 51
-  },
+  "current": {"log": 104, "bit": 51},
+  "completed": {"log": 168, "bit": 51},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to The Eldieme Necropolis",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to The Eldieme Necropolis",
-      "text": "",
-      "zone": 195
-    }
+    {"title": "Talk to Guslam", "note": "Durable Shields, Upper Jeuno, H-8. Cutscene starts the quest.", "done": [{"active": true}, {"key_item": 210}], "cutscene": "244:155", "zone": 244, "spot": "guslam", "head": "Talk to Guslam on Dark Knight", "text": "You need Dark Knight as your main job, level 50 or higher. First you must have started the Bastok quest Dark Puppet. You can't start while another Borghertz's Hands quest is active."},
+    {"title": "Get an Eldieme Coffer Key", "note": "The Eldieme Necropolis. Not needed if you pick the lock as a Thief.", "done": [{"item": 1046}, {"item": 1022}, {"key_item": 210}], "zone": 195, "head": "Get an Eldieme Coffer Key", "text": "Haunts, Spriggans, Tomb Mages and Tomb Warriors (level 60 to 65) drop it, around J-10 on the third map; walk over the burial pads at \"C\" on the second map to get there. A Thief can use Thief's Tools on the coffer instead. To open the doors here alone you need the Magicked astrolabe, which Churano-Shurano in Windurst Waters (F-8) sells for 10,000 gil."},
+    {"title": "Open a Treasure Coffer", "note": "The Eldieme Necropolis. You get the old gauntlets.", "done": [{"key_item": 210}], "zone": 195, "head": "Open a coffer for the old gauntlets", "text": "Trade the Eldieme Coffer Key to a Treasure Coffer. A Thief can trade Thief's Tools instead, but that can fail, set off a trap or wake a Mimic. You don't need to be on Dark Knight for this. The old gauntlets are a key item."},
+    {"title": "Show the gauntlets to Guslam", "note": "Upper Jeuno, H-8. Cutscene.", "done": [{"event": "244:26"}, {"key_item": 211}], "zone": 244, "spot": "guslam", "head": "Bring the old gauntlets to Guslam", "text": "Talk to Guslam. Guslam can't repair the gauntlets. If this is your first Borghertz's Hands quest on any job, Deadly Minnow and Yin Pocanakhu come next; if not, go on to the ??? in Port Jeuno."},
+    {"title": "Talk to Deadly Minnow", "note": "Durable Shields, Upper Jeuno. Only for your first Hands quest.", "done": [{"event": "244:24"}, {"event": "245:220"}, {"key_item": 211}], "zone": 244, "spot": "deadly-minnow", "head": "Talk to Deadly Minnow", "text": "Deadly Minnow is in the same shop as Guslam. This is only needed if you have never completed a Borghertz's Hands quest. If you have, skip it."},
+    {"title": "Pay Yin Pocanakhu", "note": "Tenshodo in Lower Jeuno, J-8. 1,000 gil. Only for your first Hands quest.", "done": [{"event": "245:220"}, {"key_item": 211}], "zone": 245, "spot": "yin-pocanakhu", "head": "Talk to Yin Pocanakhu and pay 1,000 gil", "text": "Have 1,000 gil with you. Yin Pocanakhu is inside the Tenshodo area. Without enough gil you are sent away, and you must talk to Yin Pocanakhu again. This is only needed if you have never completed a Borghertz's Hands quest."},
+    {"title": "Examine the ??? by the crates", "note": "Port Jeuno, H-8. Cutscene.", "done": [{"event": "246:20"}, {"key_item": 211}], "zone": 246, "spot": "qm-borghertz", "head": "Examine the ??? in Port Jeuno", "text": "The ??? is at the crates near the Auction House and the Jeuno Duty-Free Shop. After the cutscene you need the shadow flames from Castle Zvahl Baileys. If nothing happens, talk to Guslam with the old gauntlets first, and on your first Hands quest also see Deadly Minnow and Yin Pocanakhu."},
+    {"title": "Defeat Dark Spark", "note": "Castle Zvahl Baileys, F-8, first map. Examine a torch.", "done": [], "zone": 161, "spot": "torch-2", "head": "Examine a torch and defeat Dark Spark", "text": "Examining one of the torches spawns Dark Spark, a level 55 bomb with about 8,500 HP. It is a Dark Knight that casts Bio III, Drain and Aspir and uses Berserk. Below 10% HP it can use Self-Destruct. Remember which torch you used."},
+    {"title": "Examine the same torch", "note": "Castle Zvahl Baileys, F-8. You get the shadow flames.", "done": [{"key_item": 211}], "zone": 161, "spot": "torch-2", "head": "Examine the same torch again", "text": "After Dark Spark is defeated, examine the torch you used to spawn it. You get the shadow flames, a key item."},
+    {"title": "Return to the ???", "note": "Port Jeuno, H-8. Cutscene, you get the Chaos Gauntlets.", "done": [{"completed": true}], "cutscene": "246:48", "zone": 246, "spot": "qm-borghertz", "head": "Examine the ??? in Port Jeuno again", "text": "Keep a free inventory slot for the Chaos Gauntlets. Two more armor pieces can be had from coffers in Castle Oztroja (Chaos Cuirass) and Monastic Cavern (Chaos Flanchard), with those coffers' keys and Dark Knight as your main job. They are not needed to finish the quest."}
   ]
 }

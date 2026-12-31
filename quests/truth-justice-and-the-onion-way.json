@@ -2,9 +2,8 @@
   "name": "Truth, Justice, and the Onion Way!",
   "label": "Windurst quest",
   "order": 12038,
-  "about": "Windurst quest.",
+  "about": "Prove yourself to a youngster in Port Windurst.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 36
@@ -17,18 +16,46 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Kohlo-Lakolo",
-      "note": "Kohlo-Lakolo, G-5.",
+      "title": "Talk to Kohlo-Lakolo",
+      "note": "Port Windurst, G-5. Starts the quest.",
+      "head": "Talk to Kohlo-Lakolo",
+      "text": "Kohlo-Lakolo is behind warehouse #1. Accept the request to start the quest. You will need a Rarab Tail for it.",
+      "zone": 240,
+      "spot": "kohlo-lakolo",
+      "cutscene": "240:368",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Get a Rarab Tail",
+      "note": "Auction House, a regional vendor or Bumblebees. You get the item to trade.",
+      "head": "Get a Rarab Tail",
+      "text": "Buy one at the Auction House, under Ingredients. Somn-Paemn in Bastok Markets (H-9) also sells it while Bastok holds Sarutabaruta in Conquest. Or defeat level 1 Bumblebees in East or West Sarutabaruta, which drop it now and then.",
+      "done": [
+        {
+          "item": 4444
+        },
+        {
+          "event": "240:378"
+        }
+      ]
+    },
+    {
+      "title": "Trade the tail to Kohlo-Lakolo",
+      "note": "Port Windurst, G-5. You get the Justice Badge.",
+      "head": "Trade the Rarab Tail to Kohlo-Lakolo",
+      "text": "Trade one Rarab Tail, with nothing else, to Kohlo-Lakolo behind warehouse #1. Keep a free inventory slot for the Justice Badge.",
+      "zone": 240,
+      "spot": "kohlo-lakolo",
+      "cutscene": "240:378",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "240:378",
-      "head": "Go to Kohlo-Lakolo",
-      "text": "",
-      "zone": 240,
-      "spot": "kohlo-lakolo"
+      ]
     }
   ]
 }

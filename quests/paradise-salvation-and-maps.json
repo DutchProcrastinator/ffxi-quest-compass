@@ -2,9 +2,8 @@
   "name": "Paradise, Salvation, and Maps",
   "label": "Other areas quest",
   "order": 14035,
-  "about": "Other areas quest.",
+  "about": "Help Nivorajean complete a map.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 112,
     "bit": 68
@@ -17,18 +16,83 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Nivorajean",
-      "note": "Nivorajean, I-9.",
+      "title": "Talk to Nivorajean",
+      "note": "Tavnazian Safehold, I-9. The quest starts.",
+      "head": "Talk to Nivorajean",
+      "text": "First you need the Promathia mission The Savage (4-2) finished. Talk to Nivorajean on the first floor of Tavnazian Safehold to get the quest.",
+      "zone": 26,
+      "spot": "nivorajean",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "26:223"
+        }
+      ]
+    },
+    {
+      "title": "Get a Sacrarium Chest Key",
+      "note": "Sacrarium. A rare drop from its monsters.",
+      "head": "Get a Sacrarium Chest Key",
+      "text": "Sacrarium monsters such as Fomors, Gazers and Mummies (about level 48 to 58) rarely drop it. To get into Sacrarium you also need to have examined the Walnut Door at the start of Promathia mission 4-3. With Rhapsody in White you can instead buy the key for 2,500 gil from a Curio Vendor Moogle, for example in Port Bastok at K-13.",
+      "zone": 28,
+      "done": [
+        {
+          "item": 1061
+        },
+        {
+          "key_item": 605
+        },
+        {
+          "event": "26:225"
+        }
+      ]
+    },
+    {
+      "title": "Open a Treasure Chest",
+      "note": "Sacrarium. You get the Piece of Ripped Floorplans.",
+      "head": "Open a Treasure Chest and remember where",
+      "text": "Find a Treasure Chest in Sacrarium and trade the key to it. Note the map square where you stand, because Nivorajean asks which spot it was. A Thief can use thieves' tools instead of the key. You get the Piece of Ripped Floorplans.",
+      "zone": 28,
+      "done": [
+        {
+          "key_item": 605
+        },
+        {
+          "event": "26:225"
+        }
+      ]
+    },
+    {
+      "title": "Report to Nivorajean",
+      "note": "Tavnazian Safehold, I-9. Pick where the chest was.",
+      "head": "Tell Nivorajean where the chest was",
+      "text": "Talk to Nivorajean and choose the place of the chest where you found the floorplans. He takes the key item. Your answer is judged on the next game day.",
+      "zone": 26,
+      "spot": "nivorajean",
+      "done": [
+        {
+          "event": "26:225"
+        }
+      ]
+    },
+    {
+      "title": "Wait, then see Nivorajean",
+      "note": "Tavnazian Safehold, I-9. Next game day. You get the map.",
+      "head": "Talk to Nivorajean on the next game day",
+      "text": "Wait until the next game day, then talk to Nivorajean again. A right answer gives you the Map of the Sacrarium, 2,000 experience points and 2,000 gil. After a wrong answer, talk to him once, then get a new key, open a chest again and report once more.",
+      "zone": 26,
+      "spot": "nivorajean",
+      "wait": {
+        "day": "game"
+      },
+      "cutscene": "26:228",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "26:228",
-      "head": "Go to Nivorajean",
-      "text": "",
-      "zone": 26,
-      "spot": "nivorajean"
+      ]
     }
   ]
 }

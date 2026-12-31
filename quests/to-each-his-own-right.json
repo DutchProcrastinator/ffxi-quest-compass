@@ -3,9 +3,8 @@
   "label": "Windurst 3-1",
   "page": "Windurst Mission 3-1",
   "order": 9206,
-  "about": "Windurst mission.",
+  "about": "Track down Ajido-Marujido on the Sibyl Guards' orders.",
   "checked": false,
-  "stub": true,
   "mission": 10,
   "current": {
     "log": 65535,
@@ -17,17 +16,76 @@
   "finished": "Next is Written in the Stars.",
   "steps": [
     {
-      "title": "Go to Heavens Tower",
-      "note": "BG Wiki says what to do.",
+      "title": "Accept the mission",
+      "note": "Any Windurst Gate Guard.",
+      "places": [
+        [238, "mokyokyo"],
+        [239, "zokima-rokima"],
+        [240, "janshura-rashura"],
+        [241, "rakoh-buuma"]
+      ],
       "done": [
-        {
-          "completed": true
-        }
+        {"active": true}
+      ],
+      "head": "Talk to a Windurst Gate Guard",
+      "text": "You must belong to Windurst and have finished The Three Kingdoms. If the mission is not open yet, trade crystals to a Conquest NPC to raise your Rank bar. Talk to any Windurst Gate Guard: Mokyokyo in Windurst Waters (F-5), Zokima-Rokima in Windurst Walls (H-7), Janshura-Rashura in Port Windurst (B-5), or Rakoh Buuma in Windurst Woods (K-10), and accept To Each His Own Right."
+    },
+    {
+      "title": "Talk to Kupipi",
+      "note": "Heavens Tower. Starway Stairway bauble.",
+      "zone": 242,
+      "spot": "kupipi",
+      "done": [
+        {"event": "242:103"},
+        {"key_item": 36}
+      ],
+      "head": "Talk to Kupipi in Heavens Tower",
+      "text": "Go to Heavens Tower and talk to Kupipi. She gives you the Starway Stairway bauble key item, which lets you reach the upper floors of the tower. Check the door on the left to go up."
+    },
+    {
+      "title": "Talk to Rhy Epocan",
+      "note": "Heavens Tower, top floor. Cutscene.",
+      "zone": 242,
+      "spot": "rhy-epocan",
+      "done": [
+        {"event": "242:107"}
+      ],
+      "head": "Talk to Rhy Epocan at the top of Heavens Tower",
+      "text": "Go up to the top of Heavens Tower and talk to Rhy Epocan for a cutscene. Use the blue teleporter at the top to return to the main floor."
+    },
+    {
+      "title": "Talk to Hakkuru-Rinkuru",
+      "note": "Port Windurst, E-7. Cutscene.",
+      "zone": 240,
+      "spot": "hakkuru-rinkuru",
+      "done": [
+        {"event": "240:147"}
+      ],
+      "head": "Talk to Hakkuru-Rinkuru in Port Windurst",
+      "text": "Go to the Orastery in Port Windurst (E-7), closest to Home Point #1. Talk to Hakkuru-Rinkuru for a cutscene about where Ajido-Marujido went."
+    },
+    {
+      "title": "Fall through the trap door",
+      "note": "Castle Oztroja, I-8 (map 1). Cutscene.",
+      "zone": 151,
+      "spot": "handle",
+      "done": [
+        {"event": "151:43"}
+      ],
+      "head": "Pull the trap door handle in Castle Oztroja",
+      "text": "Enter Castle Oztroja and go to (I-8) on the first map, where two handles sit beside a floor panel. One handle opens the door and the other opens the trap door, and they switch randomly. Stand between the two handles and pull one; if it opens the door, pull the other to drop through for a cutscene. You must pull the handle yourself to get the cutscene."
+    },
+    {
+      "title": "Return to Rhy Epocan",
+      "note": "Heavens Tower, top floor. Finishes the mission.",
+      "zone": 242,
+      "spot": "rhy-epocan",
+      "done": [
+        {"completed": true}
       ],
       "cutscene": "242:114",
-      "head": "Go to Heavens Tower",
-      "text": "",
-      "zone": 242
+      "head": "Talk to Rhy Epocan at the top of Heavens Tower",
+      "text": "Return to Rhy Epocan at the top of Heavens Tower for a cutscene that finishes the mission and awards rank points."
     }
   ],
   "completed": {

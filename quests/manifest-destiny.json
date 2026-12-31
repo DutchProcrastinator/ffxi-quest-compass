@@ -16,7 +16,7 @@
     {"title": "Examine the Mithran Bivouac", "note": "Meriphataud Mountains [S], I-8. Cutscene.",
      "done": [],
      "zone": 97, "spot": "mithran-bivouac",
-     "head": "Check the Mithran Bivouac", "text": "Go to Meriphataud Mountains [S] and examine the Mithran Bivouac at I-8, just northeast of the Recall-Meriph telepoint, for a cutscene."},
+     "head": "Check the Mithran Bivouac", "text": "Go to Meriphataud Mountains [S] and examine the Mithran Bivouac at I-8 for a cutscene."},
     {"title": "Enter Castle Oztroja [S]", "note": "From Meriphataud Mountains [S], K-8. Cutscene.",
      "done": [],
      "zone": 97, "spot": "castle-oztroja",

@@ -2,9 +2,8 @@
   "name": "A Question of Taste",
   "label": "Outlands quest",
   "order": 15002,
-  "about": "Outlands quest.",
+  "about": "Carry a young artist's work to where it should hang.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 120,
     "bit": 3
@@ -17,17 +16,95 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Etteh Sulaej",
-      "note": "Etteh Sulaej, J-9.",
+      "title": "Talk to Etteh Sulaej",
+      "note": "Kazham, J-9. You get the Letter to Angelica.",
+      "head": "Talk to Etteh Sulaej",
+      "text": "First you need Windurst fame level 6. You also need the quest A Pose by Any Other Name done, and you must have changed zones since, or Angelica will not help. Talk to Etteh Sulaej to start the quest. You get the key item Letter to Angelica.",
+      "zone": 250,
+      "spot": "etteh-sulaej",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "250:44"
+        },
+        {
+          "key_item": 213
+        }
+      ]
+    },
+    {
+      "title": "Take the letter to Angelica",
+      "note": "Windurst Waters, F-10. You get her letter and a painting.",
+      "head": "Talk to Angelica",
+      "text": "Angelica is at the Rarab Tail Hostelry. You get the key items Angelica's letter and \"Final Fantasy\", a painting to hang in the Temple of Uggalepih. If nothing happens, check that A Pose by Any Other Name is done and that you have changed zones since.",
+      "zone": 238,
+      "spot": "angelica",
+      "done": [
+        {
+          "event": "238:771"
+        },
+        {
+          "key_item": 214
+        },
+        {
+          "key_item": 259
+        }
+      ]
+    },
+    {
+      "title": "Bring Angelica's letter back",
+      "note": "Etteh Sulaej, Kazham, J-9.",
+      "head": "Talk to Etteh Sulaej",
+      "text": "Go back to Kazham and talk to Etteh Sulaej. Do this before you go to the temple: the picture frame does nothing for this quest until you have.",
+      "zone": 250,
+      "spot": "etteh-sulaej",
+      "done": [
+        {
+          "event": "250:47"
+        }
+      ]
+    },
+    {
+      "title": "Hang the painting",
+      "note": "Stone Picture Frame, Temple of Uggalepih, G-8. A monster appears.",
+      "head": "Examine the Stone Picture Frame",
+      "text": "The frame is on the south wall of the Paintbrush Room, on the first map. Hanging the painting spawns Trompe L'Oeil, a level 60 golem with about 16,000 HP. It is aggressive and detects by sight and magic, so be ready to fight before you do it.",
+      "zone": 159,
+      "spot": "stone-picture-frame",
+      "done": [
+        {
+          "event": "159:50",
+          "not_key_item": 214
+        }
+      ]
+    },
+    {
+      "title": "Defeat Trompe L'Oeil",
+      "note": "Then examine the frame. You get the ripped painting.",
+      "head": "Defeat the golem and check the frame",
+      "text": "Defeat Trompe L'Oeil, then examine the Stone Picture Frame again. You get the key item Ripped \"Final Fantasy\" painting. If you lose, wait and examine the frame again to bring the golem back. The wait is up to 15 minutes from when you hung the painting.",
+      "zone": 159,
+      "spot": "stone-picture-frame",
+      "done": [
+        {
+          "key_item": 215
+        }
+      ]
+    },
+    {
+      "title": "Return to Etteh Sulaej",
+      "note": "Kazham, J-9. You get 3,000 gil.",
+      "head": "Talk to Etteh Sulaej",
+      "text": "Take the ripped painting to Etteh Sulaej in Kazham. You get 3,000 gil.",
+      "zone": 250,
+      "spot": "etteh-sulaej",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Etteh Sulaej",
-      "text": "",
-      "zone": 250,
-      "spot": "etteh-sulaej"
+      ]
     }
   ]
 }

@@ -1,8 +1,13 @@
 {
  "page": "Rubbish Day",
- "taken": "2026-12-28",
- "changed": "left out: tables",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Ask Chululu to test your compatibility with another player on 3 different game days.\n • To test compatibility, type the name of nearby player as the password.\n• Speak to her one game day after testing your compatibility 3 times and she will give you this quest.\n • If she mentions \"spreading the wonder of tarut cards\", then that's the wrong quest (All in the Cards). Say no and talk to her again.\n• Chululu gives you Magic trash.\n• The Magic trash can only be disposed of in the Incinerator in Garlaige Citadel.\n• To access the Incinerator, you need a Garlaige Key\n • The key is dropped by Fallen Evacuee in Garlaige Citadel. Found in the rooms right near the entrance to the zone on Map 1.\n• To reach the Incinerator, pass through the first two Banishing Gates in Garlaige Citadel.\n• After you get through the Second Banishing Gate, go to (I-7) on the map (3) and trade your key to the Crematory Hatch to enter the Incinerator Room.\n• Speak with Mashira who will dispose of the trash for you.\n• Return to Chululu for your reward.\nNotes\n• This quest sends you to the same Incinerator Room as the quest Making Amens!. It is recommended you pick up that quest if you want to save the trouble of farming the key twice."
+  "• Ask Chululu to test your compatibility with another player on 3 different game days.\n • To test compatibility, type the name of nearby player as the password.",
+  "• Speak to her one game day after testing your compatibility 3 times and she will give you this quest.\n • If she mentions \"spreading the wonder of tarut cards\", then that's the wrong quest (All in the Cards). Say no and talk to her again.\n• Chululu gives you Magic trash.",
+  "• The Magic trash can only be disposed of in the Incinerator in Garlaige Citadel.\n• To access the Incinerator, you need a Garlaige Key\n • The key is dropped by Fallen Evacuee in Garlaige Citadel. Found in the rooms right near the entrance to the zone on Map 1.",
+  "• To reach the Incinerator, pass through the first two Banishing Gates in Garlaige Citadel.\n• After you get through the Second Banishing Gate, go to (I-7) on the map (3) and trade your key to the Crematory Hatch to enter the Incinerator Room.",
+  "• Speak with Mashira who will dispose of the trash for you.",
+  "• Return to Chululu for your reward."
  ]
 }

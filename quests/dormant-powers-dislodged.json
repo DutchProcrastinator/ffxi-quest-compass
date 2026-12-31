@@ -2,9 +2,8 @@
   "name": "Dormant Powers Dislodged",
   "label": "Jeuno quest",
   "order": 13124,
-  "about": "Jeuno quest.",
+  "about": "Help a Nomad Moogle with a new way to push your limits.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 136
@@ -19,18 +18,100 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Nomad Moogle",
-      "note": "Nomad Moogle, H-5.",
+      "title": "Talk to the Nomad Moogle",
+      "note": "Ru'Lude Gardens, H-5. Accept the quest and hear which item is wanted.",
+      "head": "Talk to the Nomad Moogle",
+      "text": "You need level 86 or higher, the Limit breaker key item and Beyond the Stars completed, with your level cap at 90. Talk to the Nomad Moogle and accept the offer. You are asked for one item, picked at random: remember which one. Later you also need a Kindred's Crest and 10 merit points.",
+      "zone": 243,
+      "spot": "nomad-moogle",
+      "cutscene": "243:10045",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Get the requested item",
+      "note": "Only the one item the Nomad Moogle named.",
+      "head": "Get the item the Moogle asked for",
+      "text": "Sunsand: ??? on the beached boat in Valkurm Dunes (H-9) in dust storms, or the Auction House; Faded Crystal: trade a crystal to a telepoint, or the Auction House; Dangruf Stone: ??? in Dangruf Wadi (I-5/J-5) in sunny or clear weather; Siren's Tear: ??? along the river in North Gustaberg (J-8/J-9), with no weapon or shield equipped. Magicked Skull: Ghouls (some only at night); Bloody Robe: Bogies (most only at night); Damselfly Worm: Damselflies, and Crab Apron: Snippers, both in Valkurm Dunes. Dhalmel Saliva: Bull Dhalmels, and Wild Rabbit Tail: Mighty Rarabs, both in Buburimu Peninsula. Orcish Axe: Orcish Fodder in East or West Ronfaure; Orcish Armor Plate: Orcish Grunts in Yughott Grotto; Yagudo Caulk: Yagudo in Giddeus; Quadav Backscale: Quadavs in Palborough Mines. For Damselfly Worm, Crab Apron, Bloody Robe or Wild Rabbit Tail, tick this step yourself.",
+      "done": [
+        {
+          "item": 503
+        },
+        {
+          "item": 538
+        },
+        {
+          "item": 541
+        },
+        {
+          "item": 16656
+        },
+        {
+          "item": 613
+        },
+        {
+          "item": 2759
+        },
+        {
+          "item": 2757
+        },
+        {
+          "item": 2758
+        },
+        {
+          "item": 553
+        },
+        {
+          "item": 576
+        },
+        {
+          "event": "243:10191"
+        }
+      ]
+    },
+    {
+      "title": "Get a Kindred's Crest",
+      "note": "One crest.",
+      "head": "Get one Kindred's Crest",
+      "text": "Monsters of level 70 or higher drop Kindred's Crests. Shemo can also exchange other kinds of seals for it at 3 to 1. During Login Campaigns it can be bought with Login Points.",
+      "done": [
+        {
+          "item": 2955
+        },
+        {
+          "event": "243:10191"
+        }
+      ]
+    },
+    {
+      "title": "Trade both to the Nomad Moogle",
+      "note": "Ru'Lude Gardens, H-5. Costs 10 merit points.",
+      "head": "Trade the item and the crest",
+      "text": "Trade exactly one Kindred's Crest and the requested item together to the Nomad Moogle. You must have at least 10 merit points, and they are used up. If nothing happens, check your merit points and that the item is the one asked for.",
+      "zone": 243,
+      "spot": "nomad-moogle",
+      "done": [
+        {
+          "event": "243:10191"
+        }
+      ]
+    },
+    {
+      "title": "Win the Moogle's timing game",
+      "note": "Ru'Lude Gardens, H-5. Push after about 10 seconds. Level cap rises to 95.",
+      "head": "Talk to the Moogle and push at 10 seconds",
+      "text": "Talk to the Nomad Moogle again. When told to start, wait ten seconds, then choose \"Push!\". Each \"...\" the Moogle says is one second, but it stops after four, so keep counting yourself; the close-up of your character is the moment to press. If you are too early or too late, talk to the Moogle and try again. You get the Soul gem key item.",
+      "zone": 243,
+      "spot": "nomad-moogle",
+      "cutscene": "243:10192",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "243:10192",
-      "head": "Go to Nomad Moogle",
-      "text": "",
-      "zone": 243,
-      "spot": "nomad-moogle"
+      ]
     }
   ]
 }

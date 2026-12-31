@@ -2,32 +2,31 @@
   "name": "An Affable Adamantking?",
   "label": "Other areas quest",
   "order": 14062,
-  "about": "Other areas quest.",
+  "about": "A Quadav Adamantking quest that starts in Qulun Dome.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 112,
-    "bit": 107
-  },
-  "completed": {
-    "log": 176,
-    "bit": 107
-  },
+  "current": {"log": 112, "bit": 107},
+  "completed": {"log": 176, "bit": 107},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Raptorlegs Gedwad",
-      "note": "Raptorlegs Gedwad, F-7.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Raptorlegs Gedwad",
-      "text": "",
-      "zone": 148,
-      "spot": "raptorlegs-gedwad"
-    }
+    {"title": "Enter Qulun Dome", "note": "From Beadeaux, H-7. A cutscene starts the quest.", "done": [{"active": true}], "zone": 148, "from": {"147": "to-qulun-dome"}, "spot": "raptorlegs-gedwad", "head": "Enter Qulun Dome from Beadeaux", "text": "You need level 60, and only one of the four beastman headgear quests can be active at a time. In Beadeaux, turn left after you first go underground and enter Qulun Dome at H-7. Raptorlegs Gedwad's cutscene offers the quest. If you decline, you can't get it again until the next Conquest Tally."},
+    {"title": "Talk to Peshi Yohnts", "note": "Windurst Woods, H-13. Cutscene.", "done": [], "zone": 241, "spot": "peshi-yohnts", "head": "Talk to Peshi Yohnts", "text": "Peshi Yohnts is the bonecraft guild master in Windurst Woods, at H-13. Talk for a cutscene. After that you need a Bugard Leather, a Turtle Shell and 10,000 gil."},
+    {"title": "Get a Bugard Leather", "note": "Auction House, or Leathercraft", "done": [{"item": 1637}], "any_order": true, "head": "Get a Bugard Leather", "text": "Peshi Yohnts wants one. It is sold under Leathercraft at the Auction House. Without it, make one from a Bugard Skin with Leathercraft 24."},
+    {"title": "Get a Turtle Shell", "note": "Auction House, or Retto-Marutto in Windurst Woods, H-13", "done": [{"item": 885}], "any_order": true, "head": "Get a Turtle Shell", "text": "Peshi Yohnts wants one. It is sold under Bonecraft at the Auction House. Retto-Marutto in Windurst Woods, H-13, also sells it for 6,000 gil to Bonecraft Journeymen and higher."},
+    {"title": "Trade Peshi Yohnts", "note": "Windurst Woods, H-13. Leather, shell and 10,000 gil.", "done": [], "zone": 241, "spot": "peshi-yohnts", "head": "Trade the materials and gil to Peshi Yohnts", "text": "Trade Peshi Yohnts the Bugard Leather, the Turtle Shell and 10,000 gil. Then wait for the next game day."},
+    {"title": "Get the Quadav Parts", "note": "Windurst Woods, H-13, after a game day. You get Quadav Parts.", "done": [], "wait": {"day": "game"}, "zone": 241, "spot": "peshi-yohnts", "head": "Talk to Peshi Yohnts again", "text": "Wait until the next game day, then talk to Peshi Yohnts. You don't need to change zones. Have a free inventory slot: you get Quadav Parts and learn how to make a Quadav Barbut from them."},
+    {"title": "Get a Tiger Leather", "note": "Auction House, or Leathercraft", "done": [{"item": 855}], "any_order": true, "head": "Get a Tiger Leather", "text": "One of the materials for the barbut. It is sold under Leathercraft at the Auction House. Without it, make one from a Tiger Hide with Leathercraft 61."},
+    {"title": "Get a Lizard Molt", "note": "Auction House, or chocobo digging", "done": [{"item": 869}], "any_order": true, "head": "Get a Lizard Molt", "text": "One of the materials for the barbut. It is sold under Leathercraft at the Auction House. You can also rarely dig one up with a chocobo, for example in South Gustaberg, North Gustaberg or Konschtat Highlands."},
+    {"title": "Get a Bugard Tusk", "note": "Auction House, bugards, or Retto-Marutto", "done": [{"item": 1622}], "any_order": true, "head": "Get a Bugard Tusk", "text": "One of the materials for the barbut. It is sold under Bonecraft at the Auction House. Bugards of level 34 to 37 in Lufaise Meadows and Misareaux Coast drop it, very rarely. Retto-Marutto in Windurst Woods, H-13, sells it for 4,000 gil to Bonecraft Journeymen and higher."},
+    {"title": "Get a Wool Thread", "note": "Auction House, or Clothcraft", "done": [{"item": 820}], "any_order": true, "head": "Get a Wool Thread", "text": "One of the materials for the barbut. It is sold under Clothcraft at the Auction House. Without it, make one from two Sheep Wool with Clothcraft 35."},
+    {"title": "Get a Red Grass Cloth", "note": "Auction House, or Clothcraft", "done": [{"item": 1829}], "any_order": true, "head": "Get a Red Grass Cloth", "text": "One of the materials for the barbut. It is sold under Clothcraft at the Auction House. Without it, weave one from three Red Grass Thread with Clothcraft 16."},
+    {"title": "Get two Black Pearls", "note": "Auction House, or Teerth in Bastok Markets, H-8", "done": [{"item": 793}], "any_order": true, "head": "Get two Black Pearls", "text": "You need two for the barbut, and this step is ticked as soon as you have one. They are sold under Goldsmithing at the Auction House. Teerth in Bastok Markets, H-8, also sells them for 12,000 gil to Goldsmithing Apprentices and higher."},
+    {"title": "Get an Earth Crystal", "note": "Auction House, or earth monsters", "done": [{"item": 4099}], "any_order": true, "head": "Get an Earth Crystal", "text": "The synthesis needs one. It is sold under Crystals at the Auction House. Earth monsters that give experience also drop them while you have Signet, Sanction, Sigil or Ionis."},
+    {"title": "Make the Quadav Barbut", "note": "Bonecraft 78", "done": [], "head": "Synthesize the Quadav Barbut", "text": "Use an Earth Crystal with the Quadav Parts, Tiger Leather, Lizard Molt, Bugard Tusk, Wool Thread, Red Grass Cloth and two Black Pearls. It needs Bonecraft 78, with some Clothcraft and Leathercraft too. The parts and the barbut can't be sold at the Auction House or sent by delivery."},
+    {"title": "Enter Qulun Dome with the barbut", "note": "From Beadeaux, H-7. You get the Orcish seeker bats.", "done": [{"key_item": 724}], "zone": 148, "from": {"147": "to-qulun-dome"}, "spot": "raptorlegs-gedwad", "head": "Wear the Quadav Barbut and enter Qulun Dome", "text": "Put on the Quadav Barbut, which needs level 61. Enter Qulun Dome from Beadeaux at H-7 for a cutscene. You get the Orcish seeker bats, a key item."},
+    {"title": "Fight at the Beastmen's Banner", "note": "Qulun Dome, F-8. Defeat Diamond Quadav.", "done": [], "zone": 148, "from": {"147": "to-qulun-dome"}, "spot": "beastmens-banner", "head": "Check the Beastmen's Banner and fight", "text": "Wear the Quadav Barbut and check the Beastmen's Banner at F-8. This spawns seven notorious monsters. You only have to defeat Diamond Quadav, a level 75 White Mage, and the others then disappear. Its Benediction can heal and wake the others nearby."},
+    {"title": "Check the banner again", "note": "Qulun Dome, F-8. Cutscene.", "done": [], "zone": 148, "from": {"147": "to-qulun-dome"}, "spot": "beastmens-banner", "head": "Check the Beastmen's Banner again", "text": "Keep the Quadav Barbut on. After Diamond Quadav is defeated, check the banner once more for a cutscene."},
+    {"title": "Trade the barbut to the banner", "note": "Qulun Dome, F-8. You get Da'Vhu's Barbut.", "done": [{"item": 15215}], "zone": 148, "from": {"147": "to-qulun-dome"}, "spot": "beastmens-banner", "head": "Trade the Quadav Barbut to the banner", "text": "Trade your Quadav Barbut to the Beastmen's Banner. You get Da'Vhu's Barbut in its place. Then wear it, leave Qulun Dome and come back in: a cutscene gives you a Gold Beastcoin."},
+    {"title": "Zone back into Qulun Dome", "note": "Wear Da'Vhu's Barbut. You get a Gold Beastcoin.", "done": [{"completed": true}], "zone": 148, "from": {"147": "to-qulun-dome"}, "spot": "raptorlegs-gedwad", "head": "Enter Qulun Dome wearing Da'Vhu's Barbut", "text": "Put on Da'Vhu's Barbut, leave Qulun Dome and enter it again. A cutscene plays and you get a Gold Beastcoin. Have a free inventory slot."}
   ]
 }

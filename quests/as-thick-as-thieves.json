@@ -2,35 +2,25 @@
   "name": "As Thick as Thieves",
   "label": "Windurst quest",
   "order": 12063,
-  "about": "Windurst quest.",
+  "about": "A Thief artifact quest from Nanaa Mihgo.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 96,
-    "bit": 70
-  },
-  "completed": {
-    "log": 160,
-    "bit": 70
-  },
-  "requires": [
-    "the-tenshodo-showdown"
-  ],
+  "current": {"log": 96, "bit": 70},
+  "completed": {"log": 160, "bit": 70},
+  "requires": ["the-tenshodo-showdown"],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Nanaa Mihgo",
-      "note": "Nanaa Mihgo, J-3.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "241:508",
-      "head": "Go to Nanaa Mihgo",
-      "text": "",
-      "zone": 241,
-      "spot": "nanaa-mihgo"
-    }
+    {"title": "Talk to Nanaa Mihgo", "note": "Nanaa Mihgo, J-3. You get the gang whereabouts note and two forged envelopes.", "done": [{"active": true}, {"event": "241:504"}, {"key_item": 186}], "zone": 241, "spot": "nanaa-mihgo", "head": "Talk to Nanaa Mihgo", "text": "You need The Tenshodo Showdown finished, and Thief as your main job at level 50 or higher. Nanaa Mihgo asks about the letter that signed the last envelope: answer V. You get three key items: the gang whereabouts note and two forged envelopes."},
+    {"title": "Get a Grapnel", "note": "Climbpix Highrise at one of six towers in Sauromugue Champaign", "done": [{"item": 17474}, {"event": "120:2"}, {"key_item": 189}], "places": [[120, "tower-g6"], [120, "tower-h8"], [120, "tower-i7"], [120, "tower-k8"], [120, "tower-k9"], [120, "tower-i9"]], "head": "Get a Grapnel from Climbpix Highrise", "text": "Examine the ??? at the towers until Climbpix Highrise, a level 55 Goblin, comes down; which tower it is, is random. A message that you can't climb the wall with bare hands means you are at a right ???. Defeat it for the Grapnel. The I-9 tower is cut off from most of the zone: one way in is from Garlaige Citadel, through the third Banishing Gate."},
+    {"title": "Trade the Grapnel at the tower", "note": "Tower at I-7, with all equipment off. You get the first signed envelope.", "done": [{"event": "120:2"}, {"key_item": 189}], "zone": 120, "spot": "tower-i7", "head": "Take off all equipment and trade the Grapnel", "text": "Use the tower at I-7; the other towers don't take it. Remove every piece of equipment first, then trade the Grapnel to the ???. The cutscene gives you the first signed forged envelope."},
+    {"title": "Talk to Sniggnix", "note": "Muckvix's Junk Shop, H-10. Play dice.", "done": [{"event": "245:10024"}, {"event": "191:136"}, {"event": "191:142"}, {"event": "191:137"}, {"event": "191:138"}, {"event": "106:200"}, {"key_item": 190}], "zone": 245, "spot": "sniggnix", "any_order": true, "head": "Play dice with Sniggnix", "text": "Sniggnix is in the back hallway of Muckvix's Junk Shop. Beat Sniggnix at dice; talk again to keep rolling if you lose. After this, three more Goblins wait in Dangruf Wadi."},
+    {"title": "Have Rock Salt", "note": "For Saltvix, the first Goblin", "done": [{"item": 936}, {"event": "191:136"}, {"event": "191:142"}, {"event": "191:137"}, {"event": "191:138"}, {"event": "106:200"}, {"key_item": 190}], "head": "Get Rock Salt", "text": "Saltvix wants Rock Salt, Grasswix wants Gausebit Grass and Eggblix wants a Lizard Egg. Each roll uses up one item, win or lose, so bring spares of all three. Rock Salt is on the Auction House under Alchemy and sold by some merchants, such as Lebondur in Port Windurst."},
+    {"title": "Beat Saltvix", "note": "Dangruf Wadi, F-7", "done": [{"event": "191:136"}, {"event": "191:142"}, {"event": "191:137"}, {"event": "191:138"}, {"event": "106:200"}, {"key_item": 190}], "zone": 191, "spot": "saltvix-qm", "any_order": true, "head": "Trade Rock Salt to the ??? and beat Saltvix", "text": "Look for the ??? just inside F-7, at the west end of the G-7 room. Trade it Rock Salt and roll. If you lose, trade another one."},
+    {"title": "Have Gausebit Grass", "note": "For Grasswix, the second Goblin", "done": [{"item": 534}, {"event": "191:137"}, {"event": "191:138"}, {"event": "106:200"}, {"key_item": 190}], "head": "Get Gausebit Grass", "text": "Gausebit Grass is on the Auction House under Pet Items. Without it: Wadi Hares in Dangruf Wadi, level 11 to 14, sometimes drop it."},
+    {"title": "Beat Grasswix", "note": "Dangruf Wadi, F-4", "done": [{"event": "191:137"}, {"event": "191:138"}, {"event": "106:200"}, {"key_item": 190}], "zone": 191, "spot": "grasswix-qm", "any_order": true, "head": "Trade Gausebit Grass to the ??? and beat Grasswix", "text": "Where the underground tunnel ends, at F-4/5, you find the ???. Beat Saltvix first. If you lose, trade another Gausebit Grass; you don't have to beat Saltvix again."},
+    {"title": "Have a Lizard Egg", "note": "For Eggblix, the third Goblin", "done": [{"item": 4362}, {"event": "191:138"}, {"event": "106:200"}, {"key_item": 190}], "head": "Get a Lizard Egg", "text": "Lizard Eggs are on the Auction House under Ingredients, and Chomo Jinjahl in Windurst Waters sells them. Without that: lizards of the Hill Lizard family drop them, but not often."},
+    {"title": "Beat Eggblix", "note": "Dangruf Wadi, E-12, through a hidden cave", "done": [{"event": "191:138"}, {"event": "106:200"}, {"key_item": 190}], "zone": 191, "spot": "eggblix-qm", "any_order": true, "head": "Trade a Lizard Egg to the ??? and beat Eggblix", "text": "Go west along the area across F-11 and G-11. At F-11 walk through the wall into a hidden cave, follow the tunnel, drop down the hole and head south to E-12. Trade the Lizard Egg to the ??? there; if you lose, trade another."},
+    {"title": "Get the Regal Die", "note": "North Gustaberg, at the waterfall. Defeat Gambilox Wanderling.", "done": [{"item": 1092}, {"event": "106:200"}, {"key_item": 190}], "zone": 106, "spot": "gambilox-qm", "head": "Defeat Gambilox Wanderling, then examine the ??? again", "text": "Stay on the south side of the river and examine the ??? by the waterfall to call Gambilox Wanderling, a level 53 Goblin. After winning, examine the ??? again for the cutscene and the Regal Die; keep an inventory slot free. If it only smells like a Goblin, wait a few minutes and try again. From Dangruf Wadi, the geyser at J-3 leads up to North Gustaberg."},
+    {"title": "Trade the Regal Die to Sniggnix", "note": "Lower Jeuno, H-10. You get the second signed envelope.", "done": [{"event": "245:10026"}, {"key_item": 190}], "zone": 245, "spot": "sniggnix", "any_order": true, "head": "Trade the Regal Die to Sniggnix", "text": "Sniggnix takes the die and signs: you get the second signed forged envelope."},
+    {"title": "Return to Nanaa Mihgo", "note": "Nanaa Mihgo, J-3. You get the Rogue's Bonnet.", "done": [{"completed": true}], "cutscene": "241:508", "zone": 241, "spot": "nanaa-mihgo", "head": "Talk to Nanaa Mihgo to finish", "text": "Bring both signed forged envelopes. Keep an inventory slot free for the Rogue's Bonnet."}
   ]
 }

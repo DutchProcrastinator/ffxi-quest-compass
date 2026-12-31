@@ -3,7 +3,7 @@
   "label": "Mission 16",
   "order": 25,
   "about": "Wings of the Goddess mission.",
-  "checked": false,
+  "checked": true,
   "mission": 15,
   "current": {"log": 128},
   "completed": {"log": 216, "bit": 79},
@@ -14,6 +14,6 @@
      "done": [{"completed": true}],
      "cutscene": "80:146",
      "zone": 80, "spot": "lion-springs",
-     "head": "Touch the Lion Springs door", "text": "Go to the Lion Springs Tavern at K-6 in Southern San d'Oria [S] and touch the door for a cutscene. The cutscene finishes the mission."}
+     "head": "Touch the Lion Springs door", "text": "Touch the door of the Lion Springs Tavern (Southern San d'Oria [S], K-6) to see a cutscene. The cutscene finishes the mission."}
   ]
 }

@@ -2,35 +2,26 @@
   "name": "Father Figure",
   "label": "Bastok quest",
   "order": 11029,
-  "about": "Bastok quest.",
+  "about": "Help Michea craft a present in Bastok Markets.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 88,
-    "bit": 29
-  },
-  "completed": {
-    "log": 152,
-    "bit": 29
-  },
-  "requires": [
-    "the-elvaan-goldsmith"
-  ],
+  "requires": ["the-elvaan-goldsmith"],
+  "current": {"log": 88, "bit": 29},
+  "completed": {"log": 152, "bit": 29},
+  "bring": [{"item": 744, "name": "Silver Ingot", "until": 2}],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Michea",
-      "note": "Michea, F-10.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "235:241",
-      "head": "Go to Michea",
-      "text": "",
-      "zone": 235,
-      "spot": "michea"
-    }
+    {"title": "Talk to Michea", "note": "Bastok Markets, F-10. Starts the quest.",
+     "done": [{"active": true}],
+     "cutscene": "235:240",
+     "zone": 235, "spot": "michea",
+     "head": "Talk to Michea to start the quest", "text": "You need Bastok fame level 2 and to have finished The Elvaan Goldsmith. Talk to Michea to accept her request for a Silver Ingot."},
+    {"title": "Have a Silver Ingot", "note": "Auction House, or Goldsmithing.",
+     "done": [{"item": 744}, {"event": "235:241"}],
+     "head": "Get a Silver Ingot", "text": "You need one Silver Ingot in your main inventory. Buy one from the Auction House under Goldsmithing, or craft it with Goldsmithing (level 18 with four Silver Beastcoins, or level 20 with four Silver Ores or a Goldsmithing Kit 20, using a Fire Crystal)."},
+    {"title": "Trade the Silver Ingot to Michea", "note": "Bastok Markets, F-10. You get 2,200 gil.",
+     "done": [{"completed": true}],
+     "cutscene": "235:241",
+     "zone": 235, "spot": "michea",
+     "head": "Trade the Silver Ingot to Michea", "text": "Trade one Silver Ingot to Michea to finish the quest. You receive 2,200 gil."}
   ]
 }

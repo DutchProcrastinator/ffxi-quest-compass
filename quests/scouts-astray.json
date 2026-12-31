@@ -2,9 +2,8 @@
   "name": "Scouts Astray",
   "label": "Abyssea quest",
   "order": 5161,
-  "about": "Abyssea quest.",
+  "about": "Find Rondipur's lost scouts in Abyssea - Uleguerand.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 74
@@ -14,19 +13,90 @@
     "bit": 74
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 4416,
+      "name": "Pea Soup",
+      "until": 1
+    },
+    {
+      "item": 768,
+      "name": "Flint Stone",
+      "until": 2
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Uleguerand",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Rondipur",
+      "note": "Abyssea - Uleguerand, G-11. Starts the quest.",
+      "head": "Talk to Rondipur at the base camp",
+      "text": "You need Abyssea - Uleguerand fame level 2 to start this quest. Bring a Pea Soup (or Emerald Soup) and a Flint Stone with you. Talk to Rondipur at the base camp near Veridical Conflux #01 at G-11.",
+      "zone": 253,
+      "spot": "rondipur",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Trade Pea Soup to Cannau",
+      "note": "Abyssea - Uleguerand, G-6. Give Pea Soup or Emerald Soup.",
+      "head": "Find Cannau and trade her a Pea Soup",
+      "text": "Warp to Veridical Conflux #07 and head north past the golems to G-6. Find Cannau walking around the area and trade her a Pea Soup or Emerald Soup. Besides the Auction House, you can cook Pea Soup (Cooking 18) or buy it from Glyke in Upper Jeuno (F-7, Marble Bridge cafe) for 1,400 gil.",
+      "zone": 253,
+      "spot": "cannau",
+      "done": []
+    },
+    {
+      "title": "Trade Flint Stone to Wanzo-Unzozo",
+      "note": "Abyssea - Uleguerand, I-5. Talk, then trade a Flint Stone.",
+      "head": "Find Wanzo-Unzozo and trade him a Flint Stone",
+      "text": "Warp to Veridical Conflux #06 and go west to I-5. Search the area for Wanzo-Unzozo, talk to him, and then trade him a Flint Stone. Besides the Auction House, worms such as Tunnel Worm, Stone Eater, and Carrion Worm drop Flint Stone.",
+      "zone": 253,
+      "spot": "wanzo-unzozo",
+      "done": []
+    },
+    {
+      "title": "Talk to Olavia",
+      "note": "Abyssea - Uleguerand, J-10. Near Conflux #04.",
+      "head": "Find Olavia near Conflux #04 and talk to her",
+      "text": "Warp to Veridical Conflux #04 and look for Olavia wandering between the tigers and buffalo. Talk to her to learn what to check next.",
+      "zone": 253,
+      "spot": "olavia",
+      "done": []
+    },
+    {
+      "title": "Examine Strewn Carrion",
+      "note": "Abyssea - Uleguerand, J-11. Near the wall by the tigers.",
+      "head": "Examine the Strewn Carrion at J-11",
+      "text": "Walk to J-11 and look near the wall by the tigers. Examine the Strewn Carrion target there.",
+      "zone": 253,
+      "spot": "strewn-carrion",
+      "done": []
+    },
+    {
+      "title": "Return to Olavia",
+      "note": "Abyssea - Uleguerand, J-10. Report back.",
+      "head": "Return to Olavia and talk to her",
+      "text": "Go back to Olavia wandering between the tigers and buffalo near Conflux #04. Talk to her after checking the Strewn Carrion.",
+      "zone": 253,
+      "spot": "olavia",
+      "done": []
+    },
+    {
+      "title": "Return to Rondipur",
+      "note": "Abyssea - Uleguerand, G-11. 800 Cruor (400 on repeats) and a chance at a Hands seal.",
+      "head": "Return to Rondipur at the base camp",
+      "text": "Go back to Rondipur at G-11 to finish the quest. You receive 800 Cruor the first time (400 Cruor on repeats) and a chance at Tantra Seal: Hands, Sylvan Seal: Hands, Cirque Seal: Hands, or Creed Seal: Hands. You must zone out and back in to repeat this quest.",
+      "zone": 253,
+      "spot": "rondipur",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Abyssea - Uleguerand",
-      "text": "",
-      "zone": 253
+      ]
     }
   ]
 }

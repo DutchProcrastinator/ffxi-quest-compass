@@ -23,6 +23,7 @@
           "completed": true
         }
       ],
+      "cutscene": ["277:4", "261:29"],
       "head": "Examine the Ominous Postern in Ra'Kaznar Turris",
       "text": "Examine the Ominous Postern in Ra'Kaznar Turris to fight Hades (Second Form). Drawing your weapon starts the battle right away, no matter how far away you are. Arciela and Teodor fight alongside you, and the battle fails if either dies; you can cure Arciela, but you cannot target Teodor, so try to keep Hades off him. Hades's HP bar stays hidden, and after you win you get a cutscene and return to Ceizak Battlegrounds. If you lose, re-zone into Ra'Kaznar Inner Court to get another Awakened crystallized psyche.",
       "zone": 277

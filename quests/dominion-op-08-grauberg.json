@@ -2,9 +2,8 @@
   "name": "Dominion Op 08 (Grauberg)",
   "label": "Abyssea quest",
   "order": 5174,
-  "about": "Abyssea quest.",
+  "about": "Defeat five Deimobugards in Abyssea - Grauberg for the Resistance.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 122
@@ -17,16 +16,41 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Grauberg",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Dominion Sergeant",
+      "note": "Abyssea - Grauberg, F-10. Accept the op.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to the Dominion Sergeant",
+      "text": "Talk to the Dominion Sergeant near Conflux #7 at F-10 in Abyssea - Grauberg to accept Dominion Op 08. You can enter Abyssea - Grauberg from North Gustaberg (G-7).",
+      "zone": 254,
+      "spot": "dsgt-tosuka"
+    },
+    {
+      "title": "Defeat 5 Deimobugards",
+      "note": "Abyssea - Grauberg, F-9. Level 85-100.",
+      "done": [],
+      "head": "Defeat 5 Deimobugards",
+      "text": "Defeat 5 Deimobugards around F-9 in Abyssea - Grauberg. They are level 85 to 100 bugards that detect by sound and are weak to ice.",
+      "zone": 254
+    },
+    {
+      "title": "Report to Dominion Sergeant",
+      "note": "Abyssea - Grauberg, F-10, G-12 or L-6. Quest complete.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Grauberg",
-      "text": "",
-      "zone": 254
+      "head": "Report to any Dominion Sergeant",
+      "text": "Return to any Dominion Sergeant in Abyssea - Grauberg (F-10, G-12 or L-6) to complete the op. You receive Experience Points, Cruor, Dominion Notes, and a chance at a random Empyrean Armor +1 body or hands seal. This quest is repeatable.",
+      "places": [
+        [254, "dsgt-tosuka"],
+        [254, "dsgt-cornelia"],
+        [254, "dsgt-wolfgang"]
+      ]
     }
   ]
 }

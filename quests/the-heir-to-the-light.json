@@ -3,9 +3,8 @@
   "label": "San d'Oria 9-2",
   "page": "San d'Oria Mission 9-2",
   "order": 9019,
-  "about": "San d'Oria mission.",
+  "about": "Stand guard at the Rites of Succession and face a final threat to the San d'Orian throne.",
   "checked": false,
-  "stub": true,
   "mission": 23,
   "current": {
     "log": 65535,
@@ -15,22 +14,107 @@
     "breaking-barriers"
   ],
   "finished": "This was the last mission.",
-  "steps": [
-    {
-      "title": "Go to Northern San d'Oria",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Northern San d'Oria",
-      "text": "",
-      "zone": 231
-    }
-  ],
   "completed": {
     "log": 208,
     "bit": 23
-  }
+  },
+  "steps": [
+    {
+      "title": "Accept the mission from a San d'Oria Gate Guard",
+      "note": "Ambrotien (K-10), Endracion (F-9), or Grilau (D-8).",
+      "done": [
+        {"active": true}
+      ],
+      "places": [
+        [230, "ambrotien"],
+        [230, "endracion"],
+        [231, "grilau"]
+      ],
+      "head": "Accept The Heir to the Light from a San d'Oria Gate Guard",
+      "text": "You must belong to San d'Oria to accept this mission. If it is not offered yet, trade enough crystals to a Conquest NPC to raise your Rank bar. Then talk to Ambrotien (K-10) or Endracion (F-9) in Southern San d'Oria, or Grilau (D-8) in Northern San d'Oria."
+    },
+    {
+      "title": "Zone into Northern San d'Oria",
+      "note": "Northern San d'Oria. Long cutscene.",
+      "done": [
+        {"event": "231:1"}
+      ],
+      "zone": 231,
+      "head": "Enter Northern San d'Oria for a cutscene",
+      "text": "Zone into Northern San d'Oria for a long cutscene. If you accepted the mission from Grilau in Northern San d'Oria, zone out and back in; you can also talk to Arnau before zoning for extra dialogue. You cannot enter Chateau d'Oraguille until you watch this cutscene."
+    },
+    {
+      "title": "Zone into Chateau d'Oraguille",
+      "note": "Chateau d'Oraguille. Cutscene.",
+      "done": [
+        {"event": "233:10"}
+      ],
+      "zone": 233,
+      "head": "Enter Chateau d'Oraguille for a cutscene",
+      "text": "Zone into Chateau d'Oraguille from Northern San d'Oria for a cutscene."
+    },
+    {
+      "title": "Zone into Fei'Yin",
+      "note": "Fei'Yin. Cutscene.",
+      "done": [
+        {"event": "204:23"}
+      ],
+      "zone": 204,
+      "head": "Enter Fei'Yin for a cutscene",
+      "text": "Travel to Fei'Yin and zone in for a cutscene."
+    },
+    {
+      "title": "Win the battle in Qu'Bia Arena",
+      "note": "Fei'Yin, K-8. Two-part battlefield.",
+      "done": [],
+      "zone": 204,
+      "spot": "qubia-arena",
+      "head": "Enter Qu'Bia Arena and win The Heir to the Light",
+      "text": "Go to Qu'Bia Arena from K-8 in Fei'Yin (Home Point #1 or Domenic puts you right outside) and check the Burning Circle for the two-part battlefield The Heir to the Light. The first part has Death Clan Destroyer (a WHM Warmachine), Yukvok of Clan Death (RNG Orc, can't be slept) and nine Orcs that can. Part Two follows at once, so sleep the last one and rest. In Part Two, Prince Trion fights beside you against Warlord Rojgnoj (unsleepable PLD), Rojgnoj's Left Hand (BLM), and Rojgnoj's Right Hand (DRK). Keep Prince Trion alive, as his death ejects you from the battlefield."
+    },
+    {
+      "title": "Zone into Northern San d'Oria",
+      "note": "Northern San d'Oria. Cutscene.",
+      "done": [
+        {"event": "231:0"}
+      ],
+      "zone": 231,
+      "head": "Return to Northern San d'Oria for a cutscene",
+      "text": "Once the battlefield is won, a cutscene plays on entering Northern San d'Oria."
+    },
+    {
+      "title": "Check the Great Hall door",
+      "note": "Chateau d'Oraguille, I-9. Cutscene.",
+      "done": [
+        {"event": "233:8"}
+      ],
+      "zone": 233,
+      "spot": "great-hall",
+      "head": "Check the Great Hall door in Chateau d'Oraguille",
+      "text": "Go to Chateau d'Oraguille and examine Door:Great Hall at I-9 for a cutscene."
+    },
+    {
+      "title": "Check the Heavy Stone Door",
+      "note": "King Ranperre's Tomb, H-8. Cutscene.",
+      "done": [
+        {"event": "190:14"}
+      ],
+      "zone": 190,
+      "spot": "heavy-stone-door",
+      "head": "Check the Heavy Stone Door in King Ranperre's Tomb",
+      "text": "Travel to King Ranperre's Tomb and examine the Heavy Stone Door at H-8 for a cutscene."
+    },
+    {
+      "title": "Talk to Halver",
+      "note": "Chateau d'Oraguille, I-9. Finishes the mission.",
+      "done": [
+        {"completed": true}
+      ],
+      "cutscene": "233:9",
+      "zone": 233,
+      "spot": "halver",
+      "head": "Talk to Halver in Chateau d'Oraguille",
+      "text": "Return to Chateau d'Oraguille and talk to Halver at I-9 to finish the mission and receive Rank 10, 100,000 gil, and the San d'Orian Flag. Leave a free inventory slot for the flag (if full, talk to Halver again later). Afterwards, you can optionally check the Papal Chamber door in Northern San d'Oria and zone into Southern San d'Oria for an epilogue cutscene."
+    }
+  ]
 }

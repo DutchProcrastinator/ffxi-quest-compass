@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Enter Southern San d'Oria from East Ronfaure", "note": "East Ronfaure, G-6. Cutscene starts the quest.",
      "done": [{"active": true}],
+     "cutscene": "230:957",
      "zone": 101, "spot": "sandoria",
      "head": "Walk into Southern San d'Oria from East Ronfaure",
      "text": "Walk through the gate at G-6 in East Ronfaure into Southern San d'Oria. A cutscene starts the quest and opens three sub-quests you can do in any order: Old Bean, The Faux Pas and The Grave Resolve. Doing them in the order shown here keeps the app in step. A teleporter does not trigger it; you must cross from East Ronfaure."},
@@ -54,7 +55,7 @@
      "done": [{"completed": true}],
      "zone": 105, "spot": "gravestone",
      "head": "Examine the Weathered Gravestone, then trade the Lilac",
-     "text": "The Weathered Gravestone is on the hill at I-10, just above the entrance to The Eldieme Necropolis; the fastest route is the Survival Guide to The Eldieme Necropolis and walking outside. Examine it first for a cutscene, then trade one Lilac. Finishing all three sub-quests combines your tiny fragments into a Large memory fragment.",
+     "text": "The Weathered Gravestone is on the hill at I-10, just above the entrance to The Eldieme Necropolis. Examine it first for a cutscene, then trade one Lilac. Finishing all three sub-quests combines your tiny fragments into a Large memory fragment.",
      "after": {"event": "105:5", "head": "Trade the Lilac to the Weathered Gravestone", "text": "You have examined the Weathered Gravestone. Now trade one Lilac to finish The Grave Resolve and combine your tiny fragments into a Large memory fragment."}}
   ]
 }

@@ -2,9 +2,8 @@
   "name": "A Quaternary Trial in Tandem",
   "label": "Jeuno quest",
   "order": 13130,
-  "about": "Jeuno quest.",
+  "about": "The Magian Mooglehood asks for you and your companion once more.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 163
@@ -19,15 +18,65 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Luto Mewrilah",
-      "note": "Luto Mewrilah, G-8.",
+      "title": "Talk to Luto Mewrilah",
+      "note": "Upper Jeuno, G-8. You get the Magian Mooglehood missive.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1771
+        }
+      ],
+      "head": "Talk to Luto Mewrilah",
+      "text": "Finish Yet Another Trial in Tandem first. You need job level 75 or higher, an Adventuring Fellow of level 81 or higher and the Magian trial log. Talk to Luto Mewrilah to start the quest and get the Magian Mooglehood missive.",
+      "zone": 244,
+      "spot": "luto-mewrilah"
+    },
+    {
+      "title": "Talk to the Magian Moogle",
+      "note": "Ru'Lude Gardens, H-5. You get a Tandem Necklace +3.",
+      "done": [],
+      "head": "Talk to the Magian Moogle",
+      "text": "Talk to the Magian Moogle in Ru'Lude Gardens. After a cutscene you get a Tandem Necklace +3.",
+      "zone": 243,
+      "spot": "magian-moogle"
+    },
+    {
+      "title": "Start Magian Trial 4449",
+      "note": "Trade the Tandem Necklace +3 to the blue Magian Moogle, H-5.",
+      "done": [],
+      "head": "Trade the necklace to the blue Magian Moogle",
+      "text": "Trade the Tandem Necklace +3 to the blue Magian Moogle in Ru'Lude Gardens. This starts Magian Trial 4449.",
+      "zone": 243,
+      "spot": "magian-moogle"
+    },
+    {
+      "title": "Land 20 Fellow weapon skills",
+      "note": "Vermin that give experience. Wear the Tandem Necklace +3.",
+      "done": [],
+      "head": "Have your Fellow weapon skill vermin 20 times",
+      "text": "Wear the Tandem Necklace +3. Your Fellow must hit vermin that give experience with a weapon skill 20 times; Moonlight and Starlight don't count, so set your Fellow to Fierce Attacker and give it no club. The chat log shows how many are left. You can fight Wamoura and Wamoura Princes in Mount Zhayolm, Spinners in Mamook or Gnats in Meriphataud Mountains [S]."
+    },
+    {
+      "title": "Trade the necklace for a Dark Meed",
+      "note": "Blue Magian Moogle, Ru'Lude Gardens, H-5.",
+      "done": [],
+      "head": "Trade the necklace back",
+      "text": "After the 20 weapon skills, trade the Tandem Necklace +3 to the blue Magian Moogle. You get a Dark Meed.",
+      "zone": 243,
+      "spot": "magian-moogle"
+    },
+    {
+      "title": "Trade the Dark Meed to Luto Mewrilah",
+      "note": "Upper Jeuno, G-8. This completes the quest.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Luto Mewrilah",
-      "text": "",
+      "head": "Trade the Dark Meed to Luto Mewrilah",
+      "text": "Luto Mewrilah takes the Dark Meed in a trade, which finishes the quest. The reward is a level cap of 90 for your Adventuring Fellow.",
       "zone": 244,
       "spot": "luto-mewrilah"
     }

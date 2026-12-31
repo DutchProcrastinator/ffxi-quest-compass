@@ -2,9 +2,8 @@
   "name": "Go! Go! Gobmuffin!",
   "label": "Other areas quest",
   "order": 14036,
-  "about": "Other areas quest.",
+  "about": "Epinolle wants someone to bring back a Goblin mapmaker.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 112,
     "bit": 69
@@ -17,16 +16,43 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Riverne - Site B01",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Epinolle",
+      "note": "Tavnazian Safehold, F-8. The quest starts.",
+      "head": "Talk to Epinolle in Tavnazian Safehold",
+      "text": "You need to be on Chains of Promathia mission 4-2, The Savage, or past it. BG Wiki also says to have been in Riverne - Site B01 once before. Epinolle asks you to bring back a Goblin that went there to make a map. If the quest does not start, check your mission and visit Riverne first.",
+      "zone": 26,
+      "spot": "epinolle",
+      "done": [
+        {
+          "event": "26:232"
+        },
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Defeat the three Goblins",
+      "note": "Riverne - Site B01, island at J-6. Three notorious monsters appear.",
+      "head": "Go to the J-6 island and defeat the Goblins",
+      "text": "You can enter Riverne - Site B01 at the Dilapidated Gate in Misareaux Coast (F-7). Take the Spatial Displacement to the island at J-6; three level 55 Goblins appear: Book Browser Bokabraq (black mage), Chemical Cook Chemachiq (white mage) and Spell Spitter Spilospok (warrior). Defeat all three in one visit: if you leave the zone first, you have to fight all of them again.",
+      "zone": 29,
+      "spot": "spatial-displacement-gobmuffin",
+      "done": []
+    },
+    {
+      "title": "Return to Epinolle",
+      "note": "Tavnazian Safehold, F-8. You get the map, experience and gil.",
+      "head": "Return to Epinolle",
+      "text": "Talk to Epinolle after all three Goblins are defeated. You get 2000 experience points, 2000 gil and the map of Cape Riverne. If Epinolle does not finish the quest, go back to the island and defeat all three in one visit.",
+      "zone": 26,
+      "spot": "epinolle",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Riverne - Site B01",
-      "text": "",
-      "zone": 29
+      "cutscene": "26:234"
     }
   ]
 }

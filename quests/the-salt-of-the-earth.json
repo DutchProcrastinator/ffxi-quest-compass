@@ -3,9 +3,8 @@
   "label": "Bastok 9-1",
   "page": "Bastok Mission 9-1",
   "order": 9118,
-  "about": "Bastok mission.",
+  "about": "Investigate a disturbance in the Vollbow region for Senator Alois.",
   "checked": false,
-  "stub": true,
   "mission": 22,
   "current": {
     "log": 65535,
@@ -15,24 +14,90 @@
     "enter-the-talekeeper"
   ],
   "finished": "Next is Where Two Paths Converge.",
-  "steps": [
-    {
-      "title": "Go to Alois",
-      "note": "Alois, J-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "237:776",
-      "head": "Go to Alois",
-      "text": "",
-      "zone": 237,
-      "spot": "alois"
-    }
-  ],
   "completed": {
     "log": 208,
     "bit": 86
-  }
+  },
+  "steps": [
+    {
+      "title": "Accept the mission from a Bastok Gate Guard",
+      "note": "Rashid (H-10), Cleades (D-11), Argus (L-7), or Malduc (J-8).",
+      "done": [
+        {"active": true}
+      ],
+      "places": [
+        [234, "rashid"],
+        [235, "cleades"],
+        [236, "argus"],
+        [237, "malduc"]
+      ],
+      "head": "Accept The Salt of the Earth from a Bastok Gate Guard",
+      "text": "If the mission is not offered yet, trade crystals to a Conquest NPC to raise your Rank bar. Then accept the mission from any Bastok Gate Guard: Rashid in Bastok Mines (H-10), Cleades in Bastok Markets (D-11), Argus in Port Bastok (L-7), or Malduc in Metalworks (J-8)."
+    },
+    {
+      "title": "Talk to Alois",
+      "note": "Metalworks, J-8.",
+      "done": [
+        {"event": "237:773"}
+      ],
+      "zone": 237,
+      "spot": "alois",
+      "head": "Talk to Alois in Metalworks",
+      "text": "Go to the President's Office Conference Room in Metalworks (J-8) and talk to Alois for a cutscene."
+    },
+    {
+      "title": "Talk to Dancing Wolf",
+      "note": "Rabao, G-7.",
+      "done": [
+        {"event": "247:102"}
+      ],
+      "zone": 247,
+      "spot": "dancing-wolf",
+      "head": "Talk to Dancing Wolf in Rabao",
+      "text": "Go to Rabao and talk to Dancing Wolf at G-7 for a cutscene. You may have to talk to him several times until he mentions Miraclesalt. If he repeats the same lines without mentioning it, zone out and back in; up to three cycles can be needed."
+    },
+    {
+      "title": "Defeat Gigaplasm",
+      "note": "Gustav Tunnel, Map 2, G-6. Spawns splitting slime NMs.",
+      "done": [],
+      "zone": 212,
+      "spot": "qm2-salt",
+      "head": "Examine the ??? in Gustav Tunnel and defeat Gigaplasm",
+      "text": "Go to the pond at G-6 on Map 2 of Gustav Tunnel (Unity Warp 128 puts you just south of it; the Survival Guide goes to Map 1). Monsters around the pond aggro, though H-7 is safe for party members to wait. Check the ??? to spawn Gigaplasm, a slime NM with high melee resistance; it splits into two Macroplasms, each into two Microplasms, and each into two Nanoplasms. Keep extra slimes asleep and watch out for Fluid Spread; the fight is trivial at level 99 with Trusts."
+    },
+    {
+      "title": "Check the ??? for Miraclesalt",
+      "note": "Gustav Tunnel, Map 2, G-6. Gives Miraclesalt.",
+      "done": [
+        {"key_item": 477}
+      ],
+      "zone": 212,
+      "spot": "qm2-salt",
+      "head": "Check the ??? in Gustav Tunnel again",
+      "text": "Once all the slimes are defeated, use Sneak to return to the ??? in the pond at G-6 on Map 2. Examine it to receive the key item Miraclesalt."
+    },
+    {
+      "title": "Return to Dancing Wolf",
+      "note": "Rabao, G-7.",
+      "done": [
+        {"event": "247:104"}
+      ],
+      "zone": 247,
+      "spot": "dancing-wolf",
+      "head": "Talk to Dancing Wolf in Rabao",
+      "text": "Return to Rabao and talk to Dancing Wolf at G-7 for a cutscene."
+    },
+    {
+      "title": "Return to Alois",
+      "note": "Metalworks, J-8. Finishes the mission.",
+      "done": [
+        {"completed": true}
+      ],
+      "cutscene": "237:776",
+      "zone": 237,
+      "spot": "alois",
+      "head": "Talk to Alois in Metalworks",
+      "text": "Finish with Alois in Metalworks (J-8), in the conference room of the President's Office: a cutscene ends the mission."
+    }
+  ]
 }

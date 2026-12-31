@@ -61,7 +61,7 @@
       "text": "Get multiple Pickaxes before heading out to mine, since they can break. You can buy them from vendors like Blingbrix in Bastok Markets [S] at I-7, craft them with Smithing, or buy them from the Auction House."
     },
     {
-      "title": "Mine in North Gustaberg [S]",
+      "title": "Mine in North Gustaberg [S]", "scan": {"88": "Mining Point"},
       "note": "Mining Points for Liquid quicksilver and Gelid sulfur",
       "done": [],
       "zone": 88,

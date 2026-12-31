@@ -2,9 +2,8 @@
   "name": "The Art of War",
   "label": "Aht Urhgan quest",
   "order": 4059,
-  "about": "Aht Urhgan quest.",
+  "about": "Hishahma wants to know how to beat three kinds of monsters.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 128,
     "bit": 10
@@ -19,15 +18,44 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Hishahma",
-      "note": "Hishahma, K-8.",
+      "title": "Talk to Hishahma",
+      "note": "Hishahma, K-8, Aht Urhgan Whitegate. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Hishahma",
+      "text": "You must have finished Finding Faults with all three monster types first. Then Hishahma offers you this quest. He wants to know how to beat certain monsters.",
+      "zone": 50,
+      "spot": "hishahma"
+    },
+    {
+      "title": "Defeat a monster at a stronghold",
+      "note": "Orobon at Arrapago Reef (E-11, map 2), Wamouracampa at Halvung (L-8), or Puk at Mamook (G-8, upstairs).",
+      "done": [],
+      "head": "Spawn and defeat one of the three monsters",
+      "text": "Go to a stronghold and spawn the monster at its ???. This time you must kill it. The three are Ornery Orobon in Arrapago Reef, Wheel Wamoura in Halvung and Carpophagous Puk in Mamook. If you are alone, the wiki recommends the Wamouracampa. In Arrapago Reef you may need a Lamian Fang Key to reach the ???, unless you come in through the Ilrusi Atoll Staging Point. The Wamouracampa takes no damage until it lowers its defense: light it up at the Light Point, cast enfeebling magic on it, or hit it. The Puk runs away at about 90% HP and takes little damage while running. It stops if you disguise as a Mamool Ja, click a red Fruit, or use several weapon skills. If it reaches the end of its path it despawns, and you must zone to spawn it again."
+    },
+    {
+      "title": "Tell Hishahma what worked",
+      "note": "Hishahma, K-8, Aht Urhgan Whitegate.",
+      "done": [],
+      "head": "Return to Hishahma and tell him what worked",
+      "text": "Talk to Hishahma and tell him what worked against the monster. You may also guess.",
+      "zone": 50,
+      "spot": "hishahma"
+    },
+    {
+      "title": "Zone and talk to Hishahma again",
+      "note": "Hishahma, K-8. He tells you if you were right and gives the reward, a ??? Box.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Hishahma",
-      "text": "",
+      "head": "Zone, then talk to Hishahma again",
+      "text": "Change zone and come back to Hishahma. He tells you if you were right. If you were, you get a ??? Box.",
       "zone": 50,
       "spot": "hishahma"
     }

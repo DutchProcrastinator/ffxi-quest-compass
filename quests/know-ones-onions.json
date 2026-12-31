@@ -2,9 +2,8 @@
   "name": "Know One's Onions",
   "label": "Windurst quest",
   "order": 12042,
-  "about": "Windurst quest.",
+  "about": "Help the Star Onion Brigade gather what they need for a trap.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 40
@@ -19,17 +18,90 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Kohlo-Lakolo",
-      "note": "Kohlo-Lakolo, G-5.",
+      "title": "Talk to Kohlo-Lakolo",
+      "note": "Kohlo-Lakolo, Port Windurst, G-5. Starts the quest.",
+      "head": "Talk to Kohlo-Lakolo",
+      "text": "You need Truth, Justice, and the Onion Way! finished and level 5. If you have just finished that quest, change zones first. Kohlo-Lakolo stands behind the warehouse.",
+      "zone": 240,
+      "spot": "kohlo-lakolo",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "240:391"
+        },
+        {
+          "event": "240:388"
+        }
+      ]
+    },
+    {
+      "title": "Get 4 Wild Onions",
+      "note": "From Goblin Thugs or the Auction House.",
+      "head": "Get four Wild Onions",
+      "text": "You need four Wild Onions. The Auction House sells them under Ingredients. Without it, hunt Goblin Thugs, for example in East or West Sarutabaruta; they are about level 1 to 10. This step is ticked at the first onion, so check that you have four.",
+      "done": [
+        {
+          "item": 4387
+        },
+        {
+          "event": "240:398"
+        },
+        {
+          "event": "240:390"
+        }
+      ]
+    },
+    {
+      "title": "Trade the onions to Kohlo-Lakolo",
+      "note": "Kohlo-Lakolo, G-5. Trade 4 Wild Onions.",
+      "head": "Trade four Wild Onions to Kohlo-Lakolo",
+      "text": "Trade exactly four Wild Onions at once. Sometimes this ends the quest right away and gives you a Scroll of Blaze Spikes, so keep one inventory slot free. The exact reason is not known; it seems linked to progress in Windurst missions.",
+      "zone": 240,
+      "spot": "kohlo-lakolo",
+      "done": [
+        {
+          "event": "240:398"
+        },
+        {
+          "event": "240:390"
+        }
+      ]
+    },
+    {
+      "title": "Try the door of the House of the Hero",
+      "note": "House of the Hero, Windurst Walls, G-3. A cutscene plays.",
+      "head": "Try to enter the House of the Hero",
+      "text": "Examine the door to see a cutscene. If the quest already ended when you traded the onions, there is nothing to do here. If no cutscene plays, talk to Kohlo-Lakolo.",
+      "zone": 239,
+      "spot": "house-of-the-hero",
+      "done": [
+        {
+          "event": "239:288"
+        }
+      ]
+    },
+    {
+      "title": "Return to Kohlo-Lakolo",
+      "note": "Kohlo-Lakolo, G-5. Reward: Scroll of Blaze Spikes.",
+      "head": "Talk to Kohlo-Lakolo again",
+      "text": "Talk to him to finish the quest. You receive a Scroll of Blaze Spikes, so keep one inventory slot free.",
+      "zone": 240,
+      "spot": "kohlo-lakolo",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Kohlo-Lakolo",
-      "text": "",
-      "zone": 240,
-      "spot": "kohlo-lakolo"
+      "cutscene": "240:400"
+    }
+  ],
+  "bring": [
+    {
+      "item": 4387,
+      "name": "Wild Onion",
+      "until": 2
     }
   ]
 }

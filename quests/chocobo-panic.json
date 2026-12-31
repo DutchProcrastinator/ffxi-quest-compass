@@ -2,9 +2,8 @@
   "name": "Chocobo Panic",
   "label": "Abyssea quest",
   "order": 5166,
-  "about": "Abyssea quest.",
+  "about": "Feed Kuoh Rhel's sickly pack chocobo in Abyssea - Grauberg.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 60
@@ -17,16 +16,44 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Grauberg",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Kuoh Rhel",
+      "note": "Abyssea - Grauberg, G-7. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Kuoh Rhel",
+      "text": "Talk to Kuoh Rhel on the eastern edge of G-7, east of Conflux #5, to start the quest. Her pack chocobo refuses to eat and needs food that will entice it.",
+      "zone": 254,
+      "spot": "kuoh-rhel"
+    },
+    {
+      "title": "Get Grauberg Greens or 10 Woozyshrooms",
+      "note": "Harvesting in Abyssea - Grauberg (G-11 to H-11), Funguar drops, or the Auction House.",
+      "done": [
+        {
+          "item": 5444
+        },
+        {
+          "item": 4373
+        }
+      ],
+      "head": "Get Grauberg Greens or 10 Woozyshrooms",
+      "text": "Choose which reward path you want. For Cruor and a chance at Empyrean Armor +1 Hands seals (repeatable), get a bunch of Grauberg Greens by harvesting near Conflux #4 (G-11 to H-11) in Abyssea - Grauberg or from the Auction House. For the Indigo abyssite of confluence (one-time only), get 10 Woozyshrooms from the Auction House, by harvesting in Yuhtunga Jungle or Yhoator Jungle, or as drops from Funguar monsters such as Forest Funguar in East or West Ronfaure."
+    },
+    {
+      "title": "Feed the Chocobo",
+      "note": "Abyssea - Grauberg, G-7. Trade Grauberg Greens or 10 Woozyshrooms.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Grauberg",
-      "text": "",
-      "zone": 254
+      "head": "Trade the food to the Chocobo",
+      "text": "Trade the food to the Chocobo next to Kuoh Rhel at G-7. Trading Grauberg Greens finishes the quest for 400 Cruor the first time (200 on repeats) and a chance at an Orison, Raider's, Bale, or Aoidos' Seal: Hands. Trading a Woozyshroom makes the chocobo refuse anything else until satisfied; trade 9 more Woozyshrooms, one at a time, to finish and receive the Indigo abyssite of confluence.",
+      "zone": 254,
+      "spot": "chocobo"
     }
   ]
 }

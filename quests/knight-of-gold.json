@@ -3,9 +3,8 @@
   "label": "Aht Urhgan 4",
   "page": "Aht Urhgan Mission 4",
   "order": 3003,
-  "about": "Treasures of Aht Urhgan mission.",
+  "about": "Track down Raillefal in Aht Urhgan Whitegate.",
   "checked": false,
-  "stub": true,
   "mission": 3,
   "current": {
     "log": 128,
@@ -17,17 +16,56 @@
   "finished": "Next is Confessions of Royalty.",
   "steps": [
     {
-      "title": "Go to Cacaroon",
-      "note": "Cacaroon, G-11.",
+      "title": "Talk to Cacaroon",
+      "note": "Aht Urhgan Whitegate, G-11.",
+      "done": [
+        {
+          "event": "50:3035"
+        }
+      ],
+      "head": "Talk to Cacaroon",
+      "text": "This mission starts right after President Salaheem. Talk to Cacaroon at G-11 in Aht Urhgan Whitegate, across from the Mog House, for a cutscene.",
+      "zone": 50,
+      "spot": "cacaroon"
+    },
+    {
+      "title": "Pay Cacaroon",
+      "note": "Cacaroon, G-11: trade 1,000 gil or 1 Imperial Bronze Piece.",
+      "done": [
+        {
+          "event": "50:3022"
+        }
+      ],
+      "head": "Trade 1,000 gil or 1 Imperial Bronze Piece to Cacaroon",
+      "text": "Another cutscene plays when you give Cacaroon 1,000 gil or an Imperial Bronze Piece. If you chose to pay in gil, he does not take it automatically; you have to trade it to him.",
+      "zone": 50,
+      "spot": "cacaroon"
+    },
+    {
+      "title": "Enter Walahra Temple",
+      "note": "Aht Urhgan Whitegate, K-8.",
+      "done": [
+        {
+          "event": "50:3024"
+        }
+      ],
+      "head": "Enter Walahra Temple",
+      "text": "Go into Walahra Temple at K-8 in Aht Urhgan Whitegate for a cutscene.",
+      "zone": 50,
+      "spot": "walahra-temple-2"
+    },
+    {
+      "title": "Go to Shararat Teahouse",
+      "note": "Aht Urhgan Whitegate, K-12. You get Raillefal's letter.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Cacaroon",
-      "text": "",
+      "head": "Go to Shararat Teahouse",
+      "text": "Head to the Shararat Teahouse at K-12 in Aht Urhgan Whitegate for a cutscene. Pick all three choices for the first question, then choose Raillefal's secret, A San d'Orian Prince, and Prince Trion. You receive the key item Raillefal's letter.",
       "zone": 50,
-      "spot": "cacaroon"
+      "spot": "shararat-teahouse"
     }
   ]
 }

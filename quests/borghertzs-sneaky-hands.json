@@ -2,9 +2,8 @@
   "name": "Borghertz's Sneaky Hands",
   "label": "Jeuno quest",
   "order": 13041,
-  "about": "Jeuno quest.",
+  "about": "Find a lost pair of gauntlets for a Thief.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 49
@@ -17,17 +16,149 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Guslam",
+      "title": "Talk to Guslam",
+      "note": "Guslam, H-8. The quest starts.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Guslam",
+      "text": "Have Thief as your main job, at level 50 or higher. You must have started the Windurst quest As Thick as Thieves. You can't start this while another Borghertz's Hands quest is active. Guslam is in the Durable Shields shop.",
+      "zone": 244,
+      "spot": "guslam"
+    },
+    {
+      "title": "Get a coffer key or tools",
+      "note": "Davoi Coffer Key or Thief's Tools.",
+      "done": [
+        {
+          "item": 1042
+        },
+        {
+          "item": 1022
+        },
+        {
+          "key_item": 210
+        }
+      ],
+      "head": "Get a Davoi Coffer Key or Thief's Tools",
+      "text": "Orcs in Davoi and Monastic Cavern drop the key, for example Orcish Champions of level 66 to 72. A Curio Vendor Moogle sells it for 5,000 gil if you have the Rhapsody in Umber. You can use Thief's Tools on Thief instead: buy them at the Auction House, or from Boytz in Bastok Mines (H-7) for 3,643 gil while Bastok is 2nd or 3rd in Conquest.",
+      "zone": 150
+    },
+    {
+      "title": "Open a Treasure Coffer",
+      "note": "Monastic Cavern. You get the Old gauntlets.",
+      "done": [
+        {
+          "key_item": 210
+        },
+        {
+          "event": "244:26"
+        }
+      ],
+      "head": "Open a Treasure Coffer in Monastic Cavern",
+      "text": "You reach Monastic Cavern through Davoi. Find a Treasure Coffer, then trade the Davoi Coffer Key to it, or try to pick it with Thief's Tools. You don't need to be on Thief if you use the key. You get the Old gauntlets.",
+      "zone": 150
+    },
+    {
+      "title": "Show Guslam the gauntlets",
       "note": "Guslam, H-8.",
+      "done": [
+        {
+          "event": "244:26"
+        },
+        {
+          "key_item": 211
+        }
+      ],
+      "head": "Talk to Guslam",
+      "text": "Talk to Guslam in the Durable Shields shop. He can't repair the gauntlets. If this is your first Borghertz's Hands quest, you see Deadly Minnow and Yin Pocanakhu next. If not, you skip to Port Jeuno.",
+      "zone": 244,
+      "spot": "guslam"
+    },
+    {
+      "title": "Talk to Deadly Minnow",
+      "note": "Deadly Minnow, H-9.",
+      "done": [
+        {
+          "event": "244:24"
+        },
+        {
+          "key_item": 211
+        }
+      ],
+      "head": "Talk to Deadly Minnow",
+      "text": "Only for your first Borghertz's Hands quest. Deadly Minnow is in the Durable Shields shop. If you have finished another of these quests, skip this step.",
+      "zone": 244,
+      "spot": "deadly-minnow"
+    },
+    {
+      "title": "Pay Yin Pocanakhu",
+      "note": "Yin Pocanakhu, J-8. Costs 1,000 gil.",
+      "done": [
+        {
+          "event": "245:220"
+        },
+        {
+          "key_item": 211
+        }
+      ],
+      "head": "Talk to Yin Pocanakhu",
+      "text": "Only for your first Borghertz's Hands quest. Bring 1,000 gil. Yin Pocanakhu is inside the Tenshodo area. Pay the 1,000 gil to go on. If you have finished another of these quests, skip this step.",
+      "zone": 245,
+      "spot": "yin-pocanakhu"
+    },
+    {
+      "title": "Check the ??? in Port Jeuno",
+      "note": "???, H-8. A cutscene.",
+      "done": [
+        {
+          "event": "246:20"
+        },
+        {
+          "key_item": 211
+        }
+      ],
+      "head": "Examine the ???",
+      "text": "Examine the ??? toolbox on top of the crates near the Auction House and the Duty-Free Shop. A cutscene plays and you are asked for Shadow flames.",
+      "zone": 246,
+      "spot": "qm-borghertz"
+    },
+    {
+      "title": "Defeat Dark Spark",
+      "note": "Torch, F-8, first map.",
+      "done": [],
+      "head": "Defeat Dark Spark",
+      "text": "Examine one of the torches to spawn Dark Spark. It is a level 55 bomb with about 8,500 HP. It casts Bio III, Drain and Aspir, and uses Berserk and Self-Destruct. If you lose, examine a torch to spawn it again.",
+      "zone": 161,
+      "spot": "torch"
+    },
+    {
+      "title": "Take the Shadow flames",
+      "note": "Torch, F-8. You get the Shadow flames.",
+      "done": [
+        {
+          "key_item": 211
+        }
+      ],
+      "head": "Examine a torch",
+      "text": "After Dark Spark is defeated, examine one of the torches again. You get the Shadow flames. If nothing happens, check that you were there when Dark Spark died.",
+      "zone": 161,
+      "spot": "torch"
+    },
+    {
+      "title": "Return to the ???",
+      "note": "???, H-8. You get the Rogue's Armlets.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Guslam",
-      "text": "",
-      "zone": 244,
-      "spot": "guslam"
+      "head": "Examine the ??? again",
+      "text": "Keep a free inventory slot. Examine the ??? in Port Jeuno again. After the cutscene you get the Rogue's Armlets and the quest is complete.",
+      "zone": 246,
+      "spot": "qm-borghertz"
     }
   ]
 }

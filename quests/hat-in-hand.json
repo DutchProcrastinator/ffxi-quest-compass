@@ -2,9 +2,8 @@
   "name": "Hat in Hand",
   "label": "Windurst quest",
   "order": 12000,
-  "about": "Windurst quest.",
+  "about": "Show off a hat maker's newest design around Windurst Waters.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 0
@@ -17,17 +16,157 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Baren-Moren",
-      "note": "Baren-Moren, H-7.",
+      "title": "Get the new model hat",
+      "note": "Baren-Moren, H-7. You get the New model hat.",
+      "head": "Talk to Baren-Moren",
+      "text": "Talk to Baren-Moren and accept to get the New model hat. If All at Sea is active and Baren-Moren is asking you for Dhalmel Hides there, this quest seems to be blocked until you finish that one. From now on, do not leave Windurst Waters until you have reported back.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 115
+        }
+      ],
+      "zone": 238,
+      "spot": "baren-moren"
+    },
+    {
+      "title": "Show the hat to Bondada",
+      "note": "Bondada, H-7. You show off the hat.",
+      "head": "Talk to Bondada",
+      "text": "Bondada is inside the hat shop. This is one of eight people who must see the hat, in any order. Listen to the whole dialog.",
+      "done": [
+        {
+          "event": "238:53"
+        },
+        {
+          "event": "238:61"
+        }
+      ],
+      "zone": 238,
+      "spot": "bondada",
+      "any_order": true
+    },
+    {
+      "title": "Show the hat to Honoi-Gomoi",
+      "note": "Honoi-Gomoi, E-7. You show off the hat.",
+      "head": "Talk to Honoi-Gomoi",
+      "text": "Honoi-Gomoi is upstairs in Gingerberry Grove. Go around the back of the house on the right and up the stairs. Listen to the whole dialog.",
+      "done": [
+        {
+          "event": "238:59"
+        }
+      ],
+      "zone": 238,
+      "spot": "honoi-gomoi",
+      "any_order": true
+    },
+    {
+      "title": "Show the hat to Kenapa-Keppa",
+      "note": "Kenapa-Keppa, J-9. You show off the hat.",
+      "head": "Talk to Kenapa-Keppa",
+      "text": "Kenapa-Keppa is inside the southernmost door of the Rhinostery. Listen to the whole dialog.",
+      "done": [
+        {
+          "event": "238:56"
+        }
+      ],
+      "zone": 238,
+      "spot": "kenapa-keppa",
+      "any_order": true
+    },
+    {
+      "title": "Show the hat to Clais",
+      "note": "Clais, G-10. You show off the hat.",
+      "head": "Talk to Clais",
+      "text": "Clais is on the wooden bridge that leads to Timbre Timbers Tavern. Listen to the whole dialog.",
+      "done": [
+        {
+          "event": "238:57"
+        }
+      ],
+      "zone": 238,
+      "spot": "clais",
+      "any_order": true
+    },
+    {
+      "title": "Show the hat to Kyume-Romeh",
+      "note": "Kyume-Romeh, F-10. You show off the hat.",
+      "head": "Talk to Kyume-Romeh",
+      "text": "Kyume-Romeh is in Timbre Timbers Tavern. Listen to the whole dialog.",
+      "done": [
+        {
+          "event": "238:60"
+        }
+      ],
+      "zone": 238,
+      "spot": "kyume-romeh",
+      "any_order": true
+    },
+    {
+      "title": "Show the hat to Tosuka-Porika",
+      "note": "Tosuka-Porika, G-8. You show off the hat.",
+      "head": "Talk to Tosuka-Porika",
+      "text": "Tosuka-Porika is in the east Optistery building. Listen to the whole dialog.",
+      "done": [
+        {
+          "event": "238:55"
+        }
+      ],
+      "zone": 238,
+      "spot": "tosuka-porika",
+      "any_order": true
+    },
+    {
+      "title": "Show the hat to Pechiru-Mashiru",
+      "note": "Pechiru-Mashiru, L-6. You show off the hat.",
+      "head": "Talk to Pechiru-Mashiru",
+      "text": "Pechiru-Mashiru is in the east Aurastery building. Listen to the whole dialog.",
+      "done": [
+        {
+          "event": "238:54"
+        }
+      ],
+      "zone": 238,
+      "spot": "pechiru-mashiru",
+      "any_order": true
+    },
+    {
+      "title": "Show the hat to Machitata",
+      "note": "Machitata, L-11. You show off the hat.",
+      "head": "Talk to Machitata",
+      "text": "Machitata is near the Mog House. Listen to the whole dialog.",
+      "done": [
+        {
+          "event": "238:58"
+        }
+      ],
+      "zone": 238,
+      "spot": "machitata",
+      "any_order": true
+    },
+    {
+      "title": "Show the hat to 12 more people",
+      "note": "Anywhere in Windurst Waters, both maps.",
+      "head": "Show the hat to at least 12 more people",
+      "text": "Talk to at least 12 other people, for 20 in total. Once the chat log says you showed off the hat, you can cancel their dialog. Shopkeepers count, even with a closed shop, and so do the Cardians, two of them at the south edge of the zone. Kerutoto may need a second talk, and some people, such as the moogles and rabbits, cannot be shown the hat. Zoning resets everyone you talked to.",
+      "done": [],
+      "zone": 238
+    },
+    {
+      "title": "Report to Baren-Moren",
+      "note": "Baren-Moren, H-7. Gil, and a Windshear Hat from 40 people.",
+      "head": "Return to Baren-Moren",
+      "text": "Talk to Baren-Moren without having left Windurst Waters. The reward grows with the number of people: 20 to 29 give 50 gil, 30 to 39 give 120 gil, 40 to 79 give 150 gil and a Windshear Hat, and 80 or more give 200 gil and the hat. Keep a free inventory slot for the hat. With fewer than 20 you do not get credit.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Baren-Moren",
-      "text": "",
       "zone": 238,
-      "spot": "baren-moren"
+      "spot": "baren-moren",
+      "cutscene": "238:52"
     }
   ]
 }

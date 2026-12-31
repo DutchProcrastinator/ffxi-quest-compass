@@ -1,8 +1,13 @@
 {
  "page": "The Gobbiebag Part X",
- "taken": "2026-12-28",
- "changed": "left out: tables",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Bluffnix in Muckvix's Junk Shop located in Lower Jeuno at (H-9).\n• Trade Bluffnix a Molybdenum Ingot, a square of griffon leather, a square of foulard, and an angel skin orb; or a Goblin Stew 880.\n • All items are purchasable at the Auction House.\n • Molybdenum Ingot: AH ➞ Materials ➞ Smithing\n • Foulard: AH ➞ Materials ➞ Clothcraft\n • Griffon Leather: AH ➞ Materials ➞ Leathercraft\n • Angel Skin Orb: AH ➞ Materials ➞ Bonecraft\nRequired Item Comparison"
+  "• Speak to Bluffnix in Muckvix's Junk Shop located in Lower Jeuno at (H-9).",
+  "• All items are purchasable at the Auction House.\n• Molybdenum Ingot: AH ➞ Materials ➞ Smithing",
+  "• Griffon Leather: AH ➞ Materials ➞ Leathercraft",
+  "• Foulard: AH ➞ Materials ➞ Clothcraft",
+  "• Angel Skin Orb: AH ➞ Materials ➞ Bonecraft",
+  "• Trade Bluffnix a Molybdenum Ingot, a square of griffon leather, a square of foulard, and an angel skin orb; or a Goblin Stew 880."
  ]
 }

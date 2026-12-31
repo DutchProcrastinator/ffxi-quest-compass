@@ -3,9 +3,8 @@
   "label": "Jeuno quest",
   "page": "Unlocking a Myth",
   "order": 13116,
-  "about": "Jeuno quest.",
+  "about": "Unlock the hidden power of a Puppetmaster's weapon.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 119
@@ -18,17 +17,55 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Zalsuhm",
-      "note": "Zalsuhm, H-9.",
+      "title": "Get the Inferno Claws",
+      "note": "Nyzul Isle: a drop from its bosses.",
+      "head": "Get the Inferno Claws",
+      "text": "You need the Inferno Claws, a level 75 Puppetmaster weapon from Nyzul Isle Investigation. Get your Assault orders from the Sorrowful Sage in Aht Urhgan Whitegate (L-9), then enter at the Gilded Doors of the Nyzul Isle Staging Point. The floor 100 boss always drops them if the person who chose the floor is on Puppetmaster. The bosses on floors 20, 40, 60 and 80 and other notorious monsters there can drop them too. If Ghanraam stores yours (Aht Urhgan Whitegate, K-10), get them from him.",
+      "zone": 72,
+      "spot": "gilded-doors",
+      "done": [
+        {
+          "item": 18754
+        },
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Talk to Zalsuhm",
+      "note": "Lower Jeuno, H-9. The quest starts.",
+      "head": "Talk to Zalsuhm with the claws equipped",
+      "text": "Change your main job to Puppetmaster and equip the Inferno Claws. Talk to Zalsuhm inside Muckvix's Junk Shop and accept. If you turn Zalsuhm down, leave the zone before you ask again.",
+      "zone": 245,
+      "spot": "zalsuhm",
+      "cutscene": "245:10086",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Earn weapon skill points",
+      "note": "250 points with the claws equipped.",
+      "head": "Use weapon skills with the claws",
+      "text": "Keep the Inferno Claws equipped and use weapon skills on monsters that give experience (Incredibly Easy Prey or better). You need 250 points: 5 for a weapon skill without a skillchain, and 7, 9 or 11 with a level 1, 2 or 3 skillchain. Stringing Pummel then shows in your weapon skill list, only while you wear the claws. Trade them to Zalsuhm to hear how far you are. Do not store them with Ghanraam, or the points are lost.",
+      "done": []
+    },
+    {
+      "title": "Trade the claws to Zalsuhm",
+      "note": "Lower Jeuno, H-9. The quest ends.",
+      "head": "Trade the Inferno Claws to Zalsuhm",
+      "text": "When Stringing Pummel is in your list, trade only the Inferno Claws to Zalsuhm, with Puppetmaster as your main job. You keep the claws, and Stringing Pummel now works with any hand-to-hand weapon. If Zalsuhm only comments on the energy in them, earn more points.",
+      "zone": 245,
+      "spot": "zalsuhm",
+      "cutscene": "245:10088",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Zalsuhm",
-      "text": "",
-      "zone": 245,
-      "spot": "zalsuhm"
+      ]
     }
   ]
 }

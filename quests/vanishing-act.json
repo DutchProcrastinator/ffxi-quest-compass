@@ -2,9 +2,8 @@
   "name": "Vanishing Act",
   "label": "Aht Urhgan quest",
   "order": 4004,
-  "about": "Aht Urhgan quest.",
+  "about": "Help find the missing leader of the Epicureans.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 128,
     "bit": 62
@@ -16,20 +15,84 @@
   "requires": [
     "delivering-the-goods"
   ],
-  "finished": "Quest complete.",
+  "bring": [
+    {
+      "item": 1020,
+      "name": "Sickle",
+      "until": 3
+    }
+  ],
+  "finished": "Quest complete. You get an Imperial Silver Piece. A Taste of Honey is next.",
   "steps": [
     {
-      "title": "Go to Aht Urhgan Whitegate",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Ulamaal",
+      "note": "Ulamaal, K-12. Starts the quest.",
+      "head": "Talk to Ulamaal",
+      "text": "Finish Delivering the Goods first, then zone once. Until then Ulamaal will not give you this quest. Talk to Ulamaal in Aht Urhgan Whitegate and accept. Qutiba, next to Ulamaal, can also start it. Get a Sickle for harvesting later.",
+      "zone": 50,
+      "spot": "ulamaal",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "50:42"
+    },
+    {
+      "title": "Talk to Fochacha",
+      "note": "Fochacha, I-9. A cutscene plays.",
+      "head": "Talk to Fochacha",
+      "text": "Go to Fochacha in Aht Urhgan Whitegate and talk to him.",
+      "zone": 50,
+      "spot": "fochacha",
+      "done": [
+        {
+          "event": "50:43"
+        }
+      ]
+    },
+    {
+      "title": "Visit the Alchemy Guild",
+      "note": "Alchemy Guild, G-5. A cutscene plays.",
+      "head": "Go to the Alchemy Guild",
+      "text": "Walk into the Alchemists' Guild in Aht Urhgan Whitegate to start a cutscene. Talk to Fochacha first, or nothing happens.",
+      "zone": 50,
+      "done": [
+        {
+          "event": "50:44"
+        }
+      ]
+    },
+    {
+      "title": "Harvest a Rainbow berry", "scan": {"51": "Harvesting Point"},
+      "note": "Wajaom Woodlands. You get the key item Rainbow berry.",
+      "head": "Harvest a Rainbow berry in Wajaom Woodlands",
+      "text": "Go to Wajaom Woodlands and trade a Sickle to a Harvesting Point. You get the key item Rainbow berry. A harvest that breaks the Sickle gives nothing, so try again with another one.",
+      "zone": 51,
+      "done": [
+        {
+          "key_item": 776
+        },
+        {
+          "event": "51:507"
+        },
+        {
+          "event": "50:45"
+        }
+      ]
+    },
+    {
+      "title": "Talk to Ulamaal again",
+      "note": "Ulamaal, K-12. You get an Imperial Silver Piece.",
+      "head": "Give the Rainbow berry to Ulamaal",
+      "text": "Go back to Ulamaal (or Qutiba) in Aht Urhgan Whitegate and talk to them with the Rainbow berry. Keep a free inventory slot for the reward.",
+      "zone": 50,
+      "spot": "ulamaal",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "50:45",
-      "head": "Go to Aht Urhgan Whitegate",
-      "text": "",
-      "zone": 50
+      ]
     }
   ]
 }

@@ -2,32 +2,28 @@
   "name": "Trial-Size Trial by Water",
   "label": "Outlands quest",
   "order": 15038,
-  "about": "Outlands quest.",
+  "about": "Summoners can fight a small version of an avatar's trial.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 120,
-    "bit": 148
-  },
-  "completed": {
-    "log": 184,
-    "bit": 148
-  },
+  "current": {"log": 120, "bit": 148},
+  "completed": {"log": 184, "bit": 148},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Verctissa",
-      "note": "Verctissa, H-9.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Verctissa",
-      "text": "",
-      "zone": 252,
-      "spot": "verctissa"
-    }
+    {"title": "Talk to Verctissa", "note": "Norg, H-9. You get the Mini Tuning Fork of Water.",
+     "done": [{"active": true}, {"item": 1549}],
+     "zone": 252, "spot": "verctissa",
+     "head": "Talk to Verctissa", "text": "You need Summoner as your main job at level 20 or higher, and Norg fame level 2. Keep one inventory slot free: she gives you the Mini Tuning Fork of Water. Choose to accept when she asks. If you lose the fork, talk to her again for a new one."},
+    {"title": "Get ready and go to the Cloister of Tides", "note": "Norg, H-9, or walk through the Den of Rancor",
+     "done": [{"event": "252:200"}],
+     "zone": 252, "spot": "verctissa",
+     "head": "Trade the fork to Verctissa", "text": "Prepare for the fight first. Only Carbuncle can be summoned in the battle, and you fight alone. Buffs you cast outside stay on. When you are ready, trade the fork to Verctissa to be sent to the Cloister of Tides. You can also walk there through the Den of Rancor, but then Verctissa will not send you again."},
+    {"title": "Trade the fork to the Water Protocrystal", "note": "Cloister of Tides. The fork lets you into the arena.",
+     "done": [],
+     "zone": 211, "spot": "water-protocrystal",
+     "head": "Trade the fork to the Water Protocrystal", "text": "Trade the Mini Tuning Fork of Water to the Water Protocrystal to enter the arena. You can only enter alone."},
+    {"title": "Defeat Leviathan Prime", "note": "Arena in the Cloister of Tides. 15 minute limit.",
+     "done": [{"completed": true}],
+     "zone": 211, "spot": "water-protocrystal",
+     "head": "Defeat Leviathan Prime", "text": "You have 15 minutes. Use only Carbuncle. Bring pet food and a few items to restore MP, unless you want to use Astral Flow. Winning ends the quest and gives you the Leviathan avatar and a Scroll of Instant Warp."}
   ]
 }

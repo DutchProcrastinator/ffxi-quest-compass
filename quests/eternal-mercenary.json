@@ -3,9 +3,8 @@
   "label": "Aht Urhgan 48",
   "page": "Aht Urhgan Mission 48",
   "order": 3047,
-  "about": "Treasures of Aht Urhgan mission.",
+  "about": "Return to Naja Salaheem for the end of the Aht Urhgan story.",
   "checked": false,
-  "stub": true,
   "mission": 47,
   "current": {
     "log": 128,
@@ -17,16 +16,18 @@
   "finished": "This was the last mission.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Naja Salaheem",
+      "note": "Aht Urhgan Whitegate (I-10), final cutscene",
+      "zone": 50,
+      "spot": "naja-salaheem",
+      "cutscene": "50:3151",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "89:36",
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Talk to Naja Salaheem",
+      "text": "Naja Salaheem plays the last cutscene and returns your Glory Crown. Talk to Naja. Afterward, you can return to the Imperial Whitegate to obtain Nashmeira as a Trust."
     }
   ]
 }

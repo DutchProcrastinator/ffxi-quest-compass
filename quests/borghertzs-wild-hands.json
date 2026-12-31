@@ -2,9 +2,8 @@
   "name": "Borghertz's Wild Hands",
   "label": "Jeuno quest",
   "order": 13046,
-  "about": "Jeuno quest.",
+  "about": "Look for a pair of gauntlets made by a legendary craftsman.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 52
@@ -19,16 +18,140 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Crawlers' Nest",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Guslam",
+      "note": "Guslam, H-8. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "244:155"
+        }
+      ],
+      "head": "Talk to Guslam",
+      "text": "First start the quest Scattered Into Shadow. Come as Beastmaster, level 50 or higher, as your main job. You can't start this while another Borghertz's Hands quest is active.",
+      "zone": 244,
+      "spot": "guslam"
+    },
+    {
+      "title": "Get a Nest Coffer Key",
+      "note": "Crawlers' Nest. Or bring Thief's Tools as a Thief.",
+      "done": [
+        {
+          "item": 1045
+        },
+        {
+          "item": 1022
+        },
+        {
+          "key_item": 210
+        }
+      ],
+      "head": "Get a Nest Coffer Key",
+      "text": "Helm Beetles (level 59-62), Crawler Hunters (60-62) and Knight Crawlers (60-63) in Crawlers' Nest sometimes drop the key. A Thief can pick the lock with Thief's Tools instead.",
+      "zone": 197
+    },
+    {
+      "title": "Open a Treasure Coffer",
+      "note": "Crawlers' Nest. You get the Old gauntlets.",
+      "done": [
+        {
+          "key_item": 210
+        }
+      ],
+      "head": "Open a Treasure Coffer",
+      "text": "Trade the Nest Coffer Key to a Treasure Coffer, or pick its lock as a Thief. You don't need to be a Beastmaster for this. You get the key item Old gauntlets.",
+      "zone": 197
+    },
+    {
+      "title": "Show Guslam the gauntlets",
+      "note": "Guslam, H-8.",
+      "done": [
+        {
+          "event": "244:26"
+        }
+      ],
+      "head": "Talk to Guslam again",
+      "text": "Guslam can't repair the Old gauntlets.",
+      "zone": 244,
+      "spot": "guslam"
+    },
+    {
+      "title": "Talk to Deadly Minnow",
+      "note": "Deadly Minnow, H-9. First Borghertz quest only.",
+      "done": [
+        {
+          "event": "244:24"
+        }
+      ],
+      "head": "Talk to Deadly Minnow",
+      "text": "Only needed if you have never completed a Borghertz's Hands quest. If you have, skip this and the next step and examine the ??? in Port Jeuno.",
+      "zone": 244,
+      "spot": "deadly-minnow"
+    },
+    {
+      "title": "Pay Yin Pocanakhu",
+      "note": "Yin Pocanakhu, J-8. Costs 1,000 gil.",
+      "done": [
+        {
+          "event": "245:220"
+        }
+      ],
+      "head": "Talk to Yin Pocanakhu",
+      "text": "Yin Pocanakhu is in the Tenshodo area. Bring 1,000 gil and pay it to go on. Only needed for your first Borghertz's Hands quest.",
+      "zone": 245,
+      "spot": "yin-pocanakhu"
+    },
+    {
+      "title": "Examine the ???",
+      "note": "???, H-8. By the crates.",
+      "done": [
+        {
+          "event": "246:20"
+        },
+        {
+          "key_item": 211
+        }
+      ],
+      "head": "Examine the ???",
+      "text": "The ??? is by the crates near the Auction House and the Duty-Free shop. A cutscene plays, and you are asked for Shadow flames.",
+      "zone": 246,
+      "spot": "qm-borghertz"
+    },
+    {
+      "title": "Defeat Dark Spark",
+      "note": "Torch, F-8, first map.",
+      "done": [],
+      "head": "Defeat Dark Spark",
+      "text": "Examine one of the torches to spawn Dark Spark, a level 55 bomb with about 8,500 HP. It casts Bio III, Drain and Aspir, and uses Berserk. When it is low it can use Self-Destruct. If you lose, examine a torch again.",
+      "zone": 161,
+      "spot": "torch-2"
+    },
+    {
+      "title": "Take the Shadow flames",
+      "note": "Torch, F-8. You get the Shadow flames.",
+      "done": [
+        {
+          "key_item": 211
+        }
+      ],
+      "head": "Examine the torch again",
+      "text": "After Dark Spark is defeated, examine the torch you used to spawn it. You get the key item Shadow flames.",
+      "zone": 161,
+      "spot": "torch-2"
+    },
+    {
+      "title": "Return to the ???",
+      "note": "???, H-8. You get the Beast Gloves.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Crawlers' Nest",
-      "text": "",
-      "zone": 197
+      "head": "Examine the ??? again",
+      "text": "Bring the Shadow flames. Keep a free inventory slot for the Beast Gloves. Two optional coffers can give you more Beastmaster armor later: Beast Helm in Garlaige Citadel and Beast Jackcoat in Beadeaux.",
+      "zone": 246,
+      "spot": "qm-borghertz"
     }
   ]
 }

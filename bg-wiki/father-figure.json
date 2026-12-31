@@ -1,8 +1,10 @@
 {
  "page": "Father Figure",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Obtain a Silver Ingot from Auction House or by Crafting\n• Speak to Michea to start quest.\n• When the cutscene ends, trade her the Ingot to complete quest."
+  "• Speak to Michea to start quest.",
+  "• Obtain a Silver Ingot from Auction House or by Crafting",
+  "• When the cutscene ends, trade her the Ingot to complete quest."
  ]
 }

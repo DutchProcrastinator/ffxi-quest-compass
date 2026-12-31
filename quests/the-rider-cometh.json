@@ -2,9 +2,8 @@
   "name": "The Rider Cometh",
   "label": "Aht Urhgan quest",
   "order": 4000,
-  "about": "Aht Urhgan quest.",
+  "about": "Look into the rumors of a Dark Rider.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 128,
     "bit": 76
@@ -17,16 +16,95 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Aht Urhgan Whitegate",
-      "note": "BG Wiki says what to do.",
+      "title": "Enter the Walahra Temple",
+      "note": "Door: Walahra Temple, J-8. A cutscene starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Enter the Walahra Temple",
+      "text": "First finish all the Treasures of Aht Urhgan missions, up to Eternal Mercenary. Then walk through the Walahra Temple door in Aht Urhgan Whitegate for a cutscene. The quest may not show in your quest log, but go on anyway.",
+      "zone": 50,
+      "spot": "walahra-temple"
+    },
+    {
+      "title": "Talk to Yoyoroon",
+      "note": "Yoyoroon, G-6, upper level stalls in Nashmau. You get the Message from Yoyoroon.",
+      "done": [
+        {
+          "key_item": 1250
+        }
+      ],
+      "head": "Talk to Yoyoroon in Nashmau",
+      "text": "Yoyoroon is at the upper level stalls, not Yuyuroon on the lower level. If you are a Blue Mage, change jobs and talk to him again. After the cutscene you get the key item Message from Yoyoroon.",
+      "zone": 53,
+      "spot": "yoyoroon"
+    },
+    {
+      "title": "Get a Timeworn Talisman",
+      "note": "Ephramadian Shades in Caedarva Mire or Arrapago Reef.",
+      "done": [],
+      "head": "Get a Timeworn Talisman from an Ephramadian Shade",
+      "text": "Ephramadian Shades drop the Timeworn Talisman in Caedarva Mire and Arrapago Reef. In Caedarva Mire, look near the Survival Guide. A Talisman you got before the quest also works. Also get a Sutlac or an Irmik Helvasi from Fayeewah or Yafaaf at the Shararat Teahouse in Whitegate.",
+      "zone": 79
+    },
+    {
+      "title": "Trade the talisman and food to Yoyoroon",
+      "note": "Yoyoroon, G-6. Trade the Talisman and food. You get the Talisman of the rebel gods.",
+      "done": [
+        {
+          "key_item": 1249
+        }
+      ],
+      "head": "Trade the Timeworn Talisman and food to Yoyoroon",
+      "text": "Trade the Timeworn Talisman with a Sutlac, an Irmik Helvasi or both. Both gives the best chance. The +1 foods are not accepted. If his check fails, you lose the items and must get them again. If it works, zone and talk to Yoyoroon again to get the Talisman of the rebel gods.",
+      "zone": 53,
+      "spot": "yoyoroon"
+    },
+    {
+      "title": "Enter the Walahra Temple again",
+      "note": "Door: Walahra Temple, J-8. You get the Talisman key.",
+      "done": [
+        {
+          "key_item": 1263
+        }
+      ],
+      "head": "Enter the Walahra Temple again",
+      "text": "Walk through the Walahra Temple door for a cutscene. You get the key item Talisman key. If nothing happens, examine the Imperial Whitegate instead.",
+      "zone": 50,
+      "spot": "walahra-temple"
+    },
+    {
+      "title": "Examine the Entry Gate",
+      "note": "Entry Gate in Hazhalm Testing Grounds. A cutscene plays.",
+      "done": [],
+      "head": "Examine the Entry Gate in Hazhalm Testing Grounds",
+      "text": "Hazhalm Testing Grounds is the Einherjar area. Examine the Entry Gate to see a cutscene.",
+      "zone": 78,
+      "spot": "entry-gate"
+    },
+    {
+      "title": "Defeat Odin Prime",
+      "note": "Entry Gate, Hazhalm Testing Grounds. Battle, then choose your reward.",
+      "done": [],
+      "head": "Examine the Entry Gate again and defeat Odin Prime",
+      "text": "Examine the Entry Gate again to enter the battle. Trust magic cannot be used. Odin Prime casts Paralyze, Dispelga and elemental magic, and can call up to 3 Odin Images. He may rarely use Zantetsuken if the fight drags on. After you win, choose your reward in the cutscene.",
+      "zone": 78,
+      "spot": "entry-gate"
+    },
+    {
+      "title": "Examine the Imperial Whitegate",
+      "note": "Imperial Whitegate, L-9. A cutscene ends the quest.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Aht Urhgan Whitegate",
-      "text": "",
-      "zone": 50
+      "head": "Examine the Imperial Whitegate",
+      "text": "Examine the Imperial Whitegate in Aht Urhgan Whitegate for the last cutscene. If the Trust: Nashmeira cutscene comes first, finish it and examine the gate again.",
+      "zone": 50,
+      "spot": "imperial-whitegate"
     }
   ]
 }

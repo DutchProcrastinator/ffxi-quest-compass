@@ -2,35 +2,62 @@
   "name": "All in the Cards",
   "label": "Jeuno quest",
   "order": 13132,
-  "about": "Jeuno quest.",
+  "about": "Trade with other players to put a set of Tarut cards together.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 104,
-    "bit": 166
-  },
-  "completed": {
-    "log": 168,
-    "bit": 166
-  },
-  "requires": [
-    "collect-tarut-cards"
-  ],
+  "current": {"log": 104, "bit": 166},
+  "completed": {"log": 168, "bit": 166},
+  "requires": ["collect-tarut-cards"],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Chululu",
-      "note": "Chululu, I-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
+      "title": "Talk to Chululu",
+      "note": "Lower Jeuno, I-8. Starts the quest; you get 5 cards of one kind.",
+      "done": [{"active": true}],
+      "cutscene": "245:10110",
+      "zone": 245, "spot": "chululu",
+      "head": "Talk to Chululu",
+      "text": "First finish Collect Tarut Cards; BG Wiki says you also need Jeuno fame 5. Talk to Chululu at I-8 in Lower Jeuno and accept the quest. You get five copies of one of the four Tarut cards, picked at random, so have 1 free inventory slot."
+    },
+    {
+      "title": "Get Tarut:Death",
+      "note": "From another player: trade or bazaar.",
+      "done": [{"item": 559}, {"event": "245:10114"}],
+      "any_order": true,
+      "head": "Get one Tarut:Death",
+      "text": "You need one Tarut:Death. If Chululu did not give you this one, get it from another player, by trading your spare cards or from a bazaar. These cards can't be bought on the Auction House. Chululu gives five more cards of a random kind each real day, after midnight in Japan."
+    },
+    {
+      "title": "Get Tarut:The Hermit",
+      "note": "From another player: trade or bazaar.",
+      "done": [{"item": 562}, {"event": "245:10114"}],
+      "any_order": true,
+      "head": "Get one Tarut:The Hermit",
+      "text": "You need one Tarut:The Hermit. If Chululu did not give you this one, get it from another player, by trading your spare cards or from a bazaar. These cards can't be bought on the Auction House. Chululu gives five more cards of a random kind each real day, after midnight in Japan."
+    },
+    {
+      "title": "Get Tarut:The King",
+      "note": "From another player: trade or bazaar.",
+      "done": [{"item": 561}, {"event": "245:10114"}],
+      "any_order": true,
+      "head": "Get one Tarut:The King",
+      "text": "You need one Tarut:The King. If Chululu did not give you this one, get it from another player, by trading your spare cards or from a bazaar. These cards can't be bought on the Auction House. Chululu gives five more cards of a random kind each real day, after midnight in Japan."
+    },
+    {
+      "title": "Get Tarut:The Fool",
+      "note": "From another player: trade or bazaar.",
+      "done": [{"item": 558}, {"event": "245:10114"}],
+      "any_order": true,
+      "head": "Get one Tarut:The Fool",
+      "text": "You need one Tarut:The Fool. If Chululu did not give you this one, get it from another player, by trading your spare cards or from a bazaar. These cards can't be bought on the Auction House. Chululu gives five more cards of a random kind each real day, after midnight in Japan."
+    },
+    {
+      "title": "Trade the four cards to Chululu",
+      "note": "Lower Jeuno, I-8. Reward: 600 gil.",
+      "done": [{"completed": true}],
       "cutscene": "245:10114",
-      "head": "Go to Chululu",
-      "text": "",
-      "zone": 245,
-      "spot": "chululu"
+      "zone": 245, "spot": "chululu",
+      "head": "Trade the four cards to Chululu",
+      "text": "Trade one Tarut:Death, one Tarut:The Hermit, one Tarut:The King and one Tarut:The Fool to Chululu at I-8 in Lower Jeuno, all in one trade. You get 600 gil and the title Card Collector. The quest can be done again from the next real day, after midnight in Japan."
     }
   ]
 }

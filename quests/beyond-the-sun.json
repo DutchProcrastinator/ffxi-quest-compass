@@ -2,9 +2,8 @@
   "name": "Beyond the Sun",
   "label": "Jeuno quest",
   "order": 13073,
-  "about": "Jeuno quest.",
+  "about": "Maat has one more thing for those who pass all of his challenges.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 76
@@ -19,18 +18,45 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Maat",
-      "note": "Maat, H-5.",
+      "title": "Talk to Maat",
+      "note": "Maat, H-5. He asks for the testimony of your job.",
+      "head": "Talk to Maat on your job",
+      "text": "You need Shattering Stars done first. Talk to Maat on one of the 15 jobs from before Treasures of Aht Urhgan on which you have not beaten him yet. You must be at least level 66 to fight him. Talk to him before each fight.",
+      "zone": 243,
+      "spot": "maat",
+      "done": [
+        {
+          "event": "243:78"
+        }
+      ]
+    },
+    {
+      "title": "Get a testimony",
+      "note": "The testimony of the job you are on.",
+      "head": "Get the testimony for your job",
+      "text": "Each job has its own testimony, dropped by monsters: BG Wiki's page of that testimony lists them. It can be used for three fights, then you need a new one. You need one for every job you still have to win on.",
+      "done": []
+    },
+    {
+      "title": "Beat Maat on 15 jobs",
+      "note": "One-on-one battles, one for each job.",
+      "head": "Beat Maat on all 15 jobs",
+      "text": "Trade the testimony to the Burning Circle of your job: Horlais Peak for WAR, BLM, RNG; Balga's Dais for MNK, WHM, SMN; Qu'Bia Arena for PLD, DRK, BRD; Waughroon Shrine for RDM, THF, BST; Chamber of Oracles for SAM, NIN, DRG. Make your own way there. You fight alone for up to 10 minutes without your support job, and there is no level cap. White Mages can also win by staying alive for 5 minutes, Thieves by stealing his Scroll of Instant Warp (not if you already have one). Talk to Maat again before each fight; the guide can't see which jobs you have won, but Teyrnon in the Feretory can tell you.",
+      "done": []
+    },
+    {
+      "title": "Return to Maat",
+      "note": "Maat, H-5. You get Maat's Cap.",
+      "head": "Talk to Maat for your reward",
+      "text": "After your last win, talk to Maat to see the cutscene and get Maat's Cap. Be on one of the 15 old jobs when you do, and keep a free inventory slot.",
+      "zone": 243,
+      "spot": "maat",
+      "cutscene": "243:74",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "243:74",
-      "head": "Go to Maat",
-      "text": "",
-      "zone": 243,
-      "spot": "maat"
+      ]
     }
   ]
 }

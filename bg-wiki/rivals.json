@@ -1,8 +1,10 @@
 {
  "page": "Rivals",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Obtain a Mythril Sallet from the auction house (Armor ➞ Head) or for 437 Sparks.\n• Speak to Detzo to begin quest.\n• Trade Sallet to Detzo to complete quest and receive your reward.\n • You will also have returned to you the Sallet, so make sure you have space in your inventory!"
+  "• Speak to Detzo to begin quest.",
+  "• Obtain a Mythril Sallet from the auction house (Armor ➞ Head) or for 437 Sparks.",
+  "• Trade Sallet to Detzo to complete quest and receive your reward.\n • You will also have returned to you the Sallet, so make sure you have space in your inventory!"
  ]
 }

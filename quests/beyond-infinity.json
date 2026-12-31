@@ -2,9 +2,8 @@
   "name": "Beyond Infinity",
   "label": "Jeuno quest",
   "order": 13126,
-  "about": "Jeuno quest.",
+  "about": "Face the last challenge that stands between you and your full strength.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 137
@@ -19,16 +18,93 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Accept the challenge",
+      "note": "Nomad Moogle, H-5. Answer \"But of course!\", then \"Nowhere yet\".",
+      "head": "Accept the quest at the Nomad Moogle",
+      "text": "You need Prelude to Puissance done, level 91 or higher, the Limit breaker, the Soul gem and the Soul gem clasp. Talk to the Nomad Moogle in Ru'Lude Gardens and answer \"But of course!\" to accept. Choose \"Nowhere yet\" as the destination, so you can prepare first. You may already have the quest from the end of Prelude to Puissance.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "243:10045",
+      "zone": 243,
+      "spot": "nomad-moogle"
+    },
+    {
+      "title": "Talk to Maat",
+      "note": "Maat, H-5. He tells you about Degenhard.",
+      "head": "Talk to Maat",
+      "text": "Maat stands next to the Nomad Moogle. Talk to him until he speaks of paying Degenhard a visit; this may take a few talks. BG Wiki says Degenhard won't take your trade without this. It starts the optional but strongly recommended side task for an item that weakens your opponent.",
+      "done": [
+        {
+          "event": "243:10193"
+        }
+      ],
+      "zone": 243,
+      "spot": "maat"
+    },
+    {
+      "title": "Hear what Degenhard wants",
+      "note": "Degenhard, Bastok Markets (I-10), near Home Point #4.",
+      "head": "Talk to Degenhard",
+      "text": "Talk to Degenhard at least once before you trade, or he won't accept the items. From Home Point #4 go south and down the stairs; he is on the left.",
+      "done": [],
+      "zone": 235,
+      "spot": "degenhard"
+    },
+    {
+      "title": "Get a Seasoning Stone",
+      "note": "Level 90+ monsters, or login points when offered.",
+      "head": "Get a Seasoning Stone",
+      "text": "BG Wiki says it seems to drop from any level 90+ monster outside Abyssea. A Greeter Moogle sells it for login points during some Repeat Login Campaigns. For more than one Olde Rarab Tail, get one stone for each; BG Wiki suggests three.",
+      "done": []
+    },
+    {
+      "title": "Get a Fossilized Fang",
+      "note": "Level 90+ monsters in Bostaunieux Oubliette and three other places.",
+      "head": "Get a Fossilized Fang",
+      "text": "It drops from level 90+ monsters in Bostaunieux Oubliette, Dangruf Wadi, Gustav Tunnel and the Labyrinth of Onzozo. A Greeter Moogle sells it for login points during some Repeat Login Campaigns. Get one for each Olde Rarab Tail you want.",
+      "done": []
+    },
+    {
+      "title": "Get a Fossilized Bone",
+      "note": "Level 90+ monsters in Kuftal Tunnel and three other places.",
+      "head": "Get a Fossilized Bone",
+      "text": "It drops from level 90+ monsters in Kuftal Tunnel, Ranguemont Pass, The Boyahda Tree and Toraimarai Canal. A Greeter Moogle sells it for login points during some Repeat Login Campaigns. Get one for each Olde Rarab Tail you want.",
+      "done": []
+    },
+    {
+      "title": "Trade Degenhard",
+      "note": "Degenhard, Bastok Markets (I-10). You get an Olde Rarab Tail.",
+      "head": "Trade the three items to Degenhard",
+      "text": "Trade him one Seasoning Stone, one Fossilized Fang and one Fossilized Bone together. Keep a free inventory slot for the Olde Rarab Tail. Repeat the trade for each extra tail.",
+      "done": [],
+      "zone": 235,
+      "spot": "degenhard"
+    },
+    {
+      "title": "Defeat Atori-Tutori",
+      "note": "Warp from the Nomad Moogle, H-5. A battle for up to six.",
+      "head": "Fight Atori-Tutori",
+      "text": "Ask the Nomad Moogle to warp you to one of the Burning Circles; the fight is the same in each, and party members who already finished the quest must travel there themselves. Atori-Tutori is level 99 and the fight is difficult; an Olde Rarab Tail lifts his damage limit and terrorizes him for 2 minutes, but his Hundred Fists removes enfeebles. Keep a free inventory slot for the Scroll of Instant Warp you get for winning. If you lose, pay the Nomad Moogle 1 Merit Point or trade it 5 High Kindred's Crests to try again.",
+      "done": [],
+      "zone": 243,
+      "spot": "nomad-moogle"
+    },
+    {
+      "title": "Return to the Nomad Moogle",
+      "note": "Nomad Moogle, H-5. Your level limit rises to 99.",
+      "head": "Talk to the Nomad Moogle",
+      "text": "After winning, go back to Ru'Lude Gardens and talk to the Nomad Moogle. Your level limit rises to 99 and the quest is complete. Domenic in Lower Jeuno can then warp you to the Burning Circle zones.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "243:10139",
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "zone": 243,
+      "spot": "nomad-moogle"
     }
   ]
 }

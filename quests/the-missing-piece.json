@@ -2,32 +2,34 @@
   "name": "The Missing Piece",
   "label": "Outlands quest",
   "order": 15046,
-  "about": "Outlands quest.",
+  "about": "A friar in Rabao needs help with a broken stone tablet.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 120,
-    "bit": 193
-  },
-  "completed": {
-    "log": 184,
-    "bit": 193
-  },
+  "current": {"log": 120, "bit": 193},
+  "completed": {"log": 184, "bit": 193},
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received the scroll of Teleport-Altep, the title Acquirer of Ancient Arcanum, and fame in San d'Oria and Bastok.",
   "steps": [
-    {
-      "title": "Go to Alfesar",
-      "note": "Alfesar, H-7.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Alfesar",
-      "text": "",
-      "zone": 247,
-      "spot": "alfesar"
-    }
+    {"title": "Talk to Alfesar", "note": "Rabao, H-7. He asks you to find a tablet fragment.",
+     "done": [{"active": true}, {"key_item": 274}],
+     "cutscene": "247:6",
+     "zone": 247, "spot": "alfesar",
+     "head": "Talk to Alfesar", "text": "He is in Rabao at H-7. The quest only starts with at least fame level 4 in Selbina and Rabao and at least level 10. If he gives you nothing, check your fame first."},
+    {"title": "Find the ancient tablet fragment", "note": "Quicksand Caves: one of five ??? spots. You get the key item.",
+     "done": [{"key_item": 274}],
+     "zone": 208, "places": [[208, "qm-h6"], [208, "qm-e9"], [208, "qm-h10"], [208, "qm-d9"], [208, "qm-l11"]],
+     "head": "Check the ??? for the tablet fragment", "text": "There are five ??? spots in Quicksand Caves. Three are on the first map, at H-6, H-10 and E-9. Two are on the second map, at D-9 and L-11. Only one is there at a time. When you check it, you get the Ancient tablet fragment and the ??? moves to one of the other spots."},
+    {"title": "Return to Alfesar", "note": "Rabao, H-7. You get two key items.",
+     "done": [{"event": "247:8"}, {"key_item": 277}],
+     "zone": 247, "spot": "alfesar",
+     "head": "Bring the fragment to Alfesar", "text": "Talk to Alfesar with the fragment. You get the Tablet of ancient magic and the Letter from Alfesar. Both are key items."},
+    {"title": "Talk to Charlaimagnat", "note": "Northern San d'Oria, M-7",
+     "done": [{"event": "231:703"}],
+     "zone": 231, "spot": "charlaimagnat",
+     "head": "Talk to Charlaimagnat", "text": "Charlaimagnat is in Northern San d'Oria at M-7. He takes the two key items from you."},
+    {"title": "Talk to Charlaimagnat again", "note": "Northern San d'Oria, M-7. You get the scroll.",
+     "done": [{"completed": true}],
+     "cutscene": "231:705",
+     "zone": 231, "spot": "charlaimagnat",
+     "head": "Talk to Charlaimagnat once more", "text": "Wait one minute of real time and change zones, then talk to Charlaimagnat again. He gives you the scroll of Teleport-Altep, so keep a free inventory slot. Before that minute is over he only repeats himself."}
   ]
 }

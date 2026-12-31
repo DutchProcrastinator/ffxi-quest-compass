@@ -1,8 +1,16 @@
 {
  "page": "San d'Oria Mission 6-2",
- "taken": "2026-12-28",
- "changed": "left out: pictures",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "Trade enough Crystals to the Conquest NPC to raise your Rank bar and unlock the Mission, then accept it from the Gate Guard.\n• You'll be instructed to go see Prince Trion. Visit him in his room at (H-7) in Chateau d'Oraguille\n• If you're low level, gather a party or use Trusts.\n• Head for (H-8) in King Ranperre's Tomb on Map 1.\n • The Proto-Waypoint warp to Jugner Forest is the fastest way to get to the location in King Ranperre's Tomb.\n• When ready, check the Heavy Stone Door to spawn three (3) Skeleton NMs: Corrupted Soffeil (BLM), Corrupted Yorgos (WAR) and Corrupted Ulbrig (BLM).\n • They can be pulled one by one using Sneak.\n • All 3 must be slain.\n • The NMs are immune to Sleep and Lullaby.\n • They will use Blood Saber, so keep damage negating buffs up to reduce the HP regained.\n • Corrupted Yorgos has approximately 7250 HP.\n• When defeated, check the Heavy Stone Door again, and enter. Check the Tombstone inside for a cutscene, at the end of which, you'll receive the Ancient San d'Orian book.\n • (Optional): Return to Prince Trion, and you will be instructed to go see the Gate Guard.\n• Talk to any Gate Guard. A cutscene will play out saying they sent the book to scholars to decipher.\n• You must talk to the Gate Guard once more to have them tell you that the deciphering will take some time.\n• Zone and talk to the Guard again who will tell you to see Prince Trion.\n• Return to Prince Trion and speak with him for a cutscene. You may need to talk to him twice.\n• Return to the Heavy Stone Door in King Ranperre's Tomb again for another cutscene. You'll be instructed to defeat enemies, but you only need to activate the door again.\n• Return to a Gate Guard to complete the Mission."
+  "Trade enough Crystals to the Conquest NPC to raise your Rank bar and unlock the Mission, then accept it from the Gate Guard.",
+  "• You'll be instructed to go see Prince Trion. Visit him in his room at (H-7) in Chateau d'Oraguille",
+  "• If you're low level, gather a party or use Trusts.\n• Head for (H-8) in King Ranperre's Tomb on Map 1.\n • The Proto-Waypoint warp to Jugner Forest is the fastest way to get to the location in King Ranperre's Tomb.\n• When ready, check the Heavy Stone Door to spawn three (3) Skeleton NMs: Corrupted Soffeil (BLM), Corrupted Yorgos (WAR) and Corrupted Ulbrig (BLM).\n • They can be pulled one by one using Sneak.\n • All 3 must be slain.\n • The NMs are immune to Sleep and Lullaby.\n • They will use Blood Saber, so keep damage negating buffs up to reduce the HP regained.\n • Corrupted Yorgos has approximately 7250 HP.",
+  "• When defeated, check the Heavy Stone Door again, and enter. Check the Tombstone inside for a cutscene, at the end of which, you'll receive the Ancient San d'Orian book.\n • (Optional): Return to Prince Trion, and you will be instructed to go see the Gate Guard.",
+  "• Talk to any Gate Guard. A cutscene will play out saying they sent the book to scholars to decipher.",
+  "• You must talk to the Gate Guard once more to have them tell you that the deciphering will take some time.\n• Zone and talk to the Guard again who will tell you to see Prince Trion.",
+  "• Return to Prince Trion and speak with him for a cutscene. You may need to talk to him twice.",
+  "• Return to the Heavy Stone Door in King Ranperre's Tomb again for another cutscene. You'll be instructed to defeat enemies, but you only need to activate the door again.",
+  "• Return to a Gate Guard to complete the Mission."
  ]
 }

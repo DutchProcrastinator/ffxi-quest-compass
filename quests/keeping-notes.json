@@ -2,33 +2,32 @@
   "name": "Keeping Notes",
   "label": "Aht Urhgan quest",
   "order": 4032,
-  "about": "Aht Urhgan quest.",
+  "about": "Help Ahkk Jharcham write something down.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 128,
-    "bit": 0
-  },
-  "completed": {
-    "log": 192,
-    "bit": 0
-  },
+  "current": {"log": 128, "bit": 0},
+  "completed": {"log": 192, "bit": 0},
   "requires": [],
-  "finished": "Quest complete.",
+  "bring": [
+    {"item": 917, "name": "Parchment", "until": 3},
+    {"item": 929, "name": "Black Ink", "until": 3}
+  ],
+  "finished": "Quest complete. You can now leave the Mog House to any zone within Aht Urhgan Whitegate, and warp to your second floor and Mog Garden if you have them.",
   "steps": [
-    {
-      "title": "Go to Ahkk Jharcham",
-      "note": "Ahkk Jharcham, I-10.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "50:11",
-      "head": "Go to Ahkk Jharcham",
-      "text": "",
-      "zone": 50,
-      "spot": "ahkk-jharcham"
-    }
+    {"title": "Talk to Ahkk Jharcham", "note": "Aht Urhgan Whitegate, I-10. Cutscene, the quest starts.",
+     "done": [{"active": true}, {"event": "50:9"}],
+     "cutscene": "50:9",
+     "zone": 50, "spot": "ahkk-jharcham",
+     "head": "Talk to Ahkk Jharcham", "text": "She stands in Aht Urhgan Whitegate at I-10. Talking to her starts the quest. You need one Parchment and one Black Ink for the next steps, so you can already get them."},
+    {"title": "Have a Parchment", "note": "Auction House (Leathercraft), or make it",
+     "done": [{"item": 917}, {"event": "50:11"}],
+     "head": "Get a Parchment", "text": "You need one. Keep it in your main inventory, because you can't trade from a satchel or a sack. Buy it at the Auction House under Leathercraft. Without it: it is a Leathercraft recipe (skill 31, dark crystal) from Karakul Leather and a Rolanberry."},
+    {"title": "Have a Black Ink", "note": "Auction House (Alchemy), or make it",
+     "done": [{"item": 929}, {"event": "50:11"}],
+     "head": "Get a Black Ink", "text": "You need one. Keep it in your main inventory. Buy it at the Auction House under Alchemy. Without it: it is an Alchemy recipe (skill 4, dark crystal) from a Nebimonite, Distilled Water and two Windurstian Tea Leaves."},
+    {"title": "Trade the Parchment and Black Ink to Ahkk Jharcham", "note": "Aht Urhgan Whitegate, I-10",
+     "done": [{"completed": true}],
+     "cutscene": "50:11",
+     "zone": 50, "spot": "ahkk-jharcham",
+     "head": "Trade the Parchment and Black Ink to Ahkk Jharcham", "text": "Trade exactly one Parchment and one Black Ink, and nothing else. Any other trade only gets a short reply. The Mog House exit reward comes at once."}
   ]
 }

@@ -16,7 +16,7 @@
     {"title": "Examine the ??? in the crates", "note": "Eastern Adoulin, I-9. Starts the quest and gives Portrait of Melvien.",
      "done": [{"active": true}, {"key_item": 2812}],
      "zone": 257, "spot": "qm-melvien",
-     "head": "Examine the ??? in the crates at I-9", "text": "Check the ??? among the crates in the alcove next to the base of the ramp at I-9. A cutscene plays, the quest appears in your log, and you receive Portrait of Melvien."},
+     "head": "Examine the ??? in the crates at I-9", "text": "By the foot of the ramp (I-9) is an alcove with crates. Check the ??? among them. A cutscene plays, the quest appears in your log, and you receive Portrait of Melvien."},
     {"title": "Talk to Chumli-Mojumli", "note": "Eastern Adoulin, K-10. You get Melvien's turn.",
      "done": [{"key_item": 2813}],
      "zone": 257, "spot": "chumli-mojumli",

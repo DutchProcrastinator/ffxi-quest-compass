@@ -3,9 +3,8 @@
   "label": "Bastok quest",
   "page": "Inheritance",
   "order": 11068,
-  "about": "Bastok quest.",
+  "about": "Train with a Great Sword to learn Ground Strike.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 88,
     "bit": 68
@@ -18,16 +17,77 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Gumbah",
-      "note": "Gumbah, J-7.",
+      "title": "Talk to Gumbah",
+      "note": "Gumbah, J-7. Receive Sword of Trials and Weapon training guide.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "234:190"
+        }
+      ],
+      "head": "Talk to Gumbah",
+      "text": "You need level 71, Great Sword skill 250 or higher, and a job that can equip the Sword of Trials (WAR, PLD, DRK, or RUN). You cannot have another Weapon Skill quest active; cancel any active one first. Have a free inventory slot, then talk to Gumbah to receive the Sword of Trials and the Weapon training guide.",
+      "zone": 234,
+      "spot": "gumbah"
+    },
+    {
+      "title": "Break the latent",
+      "note": "Earn 300 weapon skill points with the Sword of Trials.",
+      "done": [],
+      "head": "Break the latent on the Sword of Trials",
+      "text": "Equip the Sword of Trials and earn 300 weapon skill points by using weapon skills and closing skillchains. The sword is ready when its latent effect (HP+20, Ice+10, Earth+10) disappears. If you lose the sword, talk to Gumbah to get another."
+    },
+    {
+      "title": "Trade the sword to Gumbah",
+      "note": "Gumbah, J-7. Receive Map to the Annals of Truth.",
+      "done": [
+        {
+          "key_item": 344
+        },
+        {
+          "event": "234:193"
+        }
+      ],
+      "head": "Trade the Sword of Trials to Gumbah",
+      "text": "Trade the finished Sword of Trials back to Gumbah. He takes the sword and gives you the Map to the Annals of Truth. If you have not reached 300 points yet, he tells you to keep training.",
+      "zone": 234,
+      "spot": "gumbah"
+    },
+    {
+      "title": "Defeat Maharaja",
+      "note": "???, E-9. Spawn and defeat the tiger NM Maharaja.",
+      "done": [],
+      "head": "Examine the ??? and defeat Maharaja",
+      "text": "South of the oasis, check the ??? to call Maharaja, a tiger NM with the Warrior job. It is weak to Fire and Thunder and resists Ice. Defeat it before examining the ??? again.",
+      "zone": 125,
+      "spot": "qm-inheritance"
+    },
+    {
+      "title": "Examine the ??? again",
+      "note": "???, E-9. Receive Annals of Truth.",
+      "done": [
+        {
+          "key_item": 345
+        }
+      ],
+      "head": "Examine the ??? again",
+      "text": "After defeating Maharaja, examine the ??? again to receive the Annals of Truth.",
+      "zone": 125,
+      "spot": "qm-inheritance"
+    },
+    {
+      "title": "Talk to Gumbah",
+      "note": "Gumbah, J-7. Learn Ground Strike.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "234:194",
-      "head": "Go to Gumbah",
-      "text": "",
+      "head": "Return to Gumbah",
+      "text": "Talk to Gumbah to hand over the Annals of Truth and complete the quest. You learn the Great Sword weapon skill Ground Strike.",
       "zone": 234,
       "spot": "gumbah"
     }

@@ -2,9 +2,8 @@
   "name": "Early Bird Catches the Bookworm",
   "label": "Windurst quest",
   "order": 12014,
-  "about": "Windurst quest.",
+  "about": "Help the Library of Magic get back an overdue book.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 20
@@ -19,18 +18,91 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Tosuka-Porika",
-      "note": "Tosuka-Porika, G-8.",
+      "title": "Talk to Tosuka-Porika",
+      "note": "Windurst Waters, G-8. Accept to start the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "238:387",
+      "zone": 238,
+      "spot": "tosuka-porika",
+      "head": "Talk to Tosuka-Porika",
+      "text": "You need to have finished Glyph Hanger and have Windurst fame 2. After Glyph Hanger, change zones before you talk to Tosuka-Porika. Accept the request to start the quest."
+    },
+    {
+      "title": "Talk to Furakku-Norakku",
+      "note": "Windurst Waters, G-8. You get the overdue book notification.",
+      "done": [
+        {
+          "event": "238:389"
+        },
+        {
+          "key_item": 10
+        }
+      ],
+      "zone": 238,
+      "spot": "furakku-norakku",
+      "head": "Talk to Furakku-Norakku",
+      "text": "Furakku-Norakku gives you the overdue book notification, a key item. It is meant for Orn."
+    },
+    {
+      "title": "Deliver the notification to Orn",
+      "note": "Rarab Tail Hostelry, F-10, Windurst Waters.",
+      "done": [
+        {
+          "event": "238:395"
+        }
+      ],
+      "zone": 238,
+      "spot": "orn",
+      "head": "Talk to Orn",
+      "text": "Orn is in the Rarab Tail Hostelry, in the room above the Timbre Timbers Tavern. Talk to Orn to deliver the notification."
+    },
+    {
+      "title": "Have a Silver Beastcoin",
+      "note": "Auction House, or from a Goblin Box.",
+      "done": [
+        {
+          "item": 750
+        },
+        {
+          "event": "145:58"
+        }
+      ],
+      "head": "Get a Silver Beastcoin",
+      "text": "You need one to trade. With the Auction House, look under Others, Beast-made. Without it, the wiki says it can be obtained from a Goblin Box."
+    },
+    {
+      "title": "Trade the coin to Quu Bokye",
+      "note": "Giddeus, F-6, lower level. You get \"Art For Everyone\".",
+      "done": [
+        {
+          "event": "145:58"
+        },
+        {
+          "key_item": 27
+        }
+      ],
+      "zone": 145,
+      "spot": "quu-bokye-2",
+      "head": "Trade the Silver Beastcoin to Quu Bokye",
+      "text": "Look for Quu Bokye in the underground map's Treasure Room, the north-west room where a U-turn ends. Talk to Quu Bokye, then trade exactly one Silver Beastcoin and nothing else. You get \"Art For Everyone\", a key item. The trade only works after you have delivered the notification to Orn."
+    },
+    {
+      "title": "Return to Furakku-Norakku",
+      "note": "Windurst Waters, G-8. Reward: 1,500 gil.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "238:400",
-      "head": "Go to Tosuka-Porika",
-      "text": "",
       "zone": 238,
-      "spot": "tosuka-porika"
+      "spot": "furakku-norakku",
+      "head": "Bring the book to Furakku-Norakku",
+      "text": "Talk to Furakku-Norakku with the book to finish the quest. You receive 1,500 gil and the title Savior of Knowledge."
     }
   ]
 }

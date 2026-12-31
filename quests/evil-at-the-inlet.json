@@ -2,32 +2,24 @@
   "name": "Evil at the Inlet",
   "label": "Crystal War quest",
   "order": 7021,
-  "about": "Crystal War quest.",
+  "about": "Help a seeker of the Crawlers' Nest ward off an evil at the coast.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 136,
-    "bit": 21
-  },
-  "completed": {
-    "log": 200,
-    "bit": 21
-  },
+  "current": {"log": 136, "bit": 21},
+  "completed": {"log": 200, "bit": 21},
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "Quest complete. You received a Scroll of Recall-Jugner.",
   "steps": [
-    {
-      "title": "Go to Rodeupansat",
-      "note": "Rodeupansat, J-7.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Rodeupansat",
-      "text": "",
-      "zone": 171,
-      "spot": "rodeupansat"
-    }
+    {"title": "Talk to Rodeupansat", "note": "Crawlers' Nest [S], J-7. You get the evil warding seal.",
+     "done": [{"active": true}, {"key_item": 968}],
+     "zone": 171, "spot": "rodeupansat",
+     "head": "Talk to Rodeupansat", "text": "You need the Bronze Ribbon of Service, a key item, and level 30 or higher; the wiki names the Brass Ribbon of Service. Talking to Rodeupansat starts the quest and gives you the evil warding seal, a key item."},
+    {"title": "Examine the ??? at Vunkerl Inlet [S]", "note": "Vunkerl Inlet [S], D-11, behind the tower. You lose the seal.",
+     "done": [{"not_key_item": 968, "event": "83:112"}],
+     "zone": 83, "spot": "qm6",
+     "head": "Examine the ??? behind the tower", "text": "It is behind the tower, not at the glowing markings. Many Djinns float around here. Bring a way to cast Invisible again, like a powder or tonko. Examining it takes the evil warding seal away. It only works while you have the seal."},
+    {"title": "Return to Rodeupansat", "note": "Crawlers' Nest [S], J-7. You get a Scroll of Recall-Jugner.",
+     "done": [{"completed": true}],
+     "zone": 171, "spot": "rodeupansat",
+     "head": "Talk to Rodeupansat to finish", "text": "Talk to him again after the seal is gone. You get a Scroll of Recall-Jugner, so keep an inventory slot free."}
   ]
 }

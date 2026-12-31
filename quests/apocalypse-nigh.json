@@ -2,9 +2,8 @@
   "name": "Apocalypse Nigh",
   "label": "Jeuno quest",
   "order": 13086,
-  "about": "Jeuno quest.",
+  "about": "Put a stop to a new threat that is trying to cross into Vana'diel.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 89
@@ -19,17 +18,104 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Esha'ntarl",
-      "note": "Esha'ntarl, H-6.",
+      "title": "Walk into the palace",
+      "note": "Ru'Lude Gardens, H-7. Cutscene; the quest starts.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "243:123"
+        }
+      ],
+      "wait": {
+        "day": "game",
+        "zone": true,
+        "after": "shadows-of-the-departed"
+      },
+      "zone": 243,
+      "spot": "mystic-retriever",
+      "head": "Walk into the palace in Ru'Lude Gardens",
+      "text": "You need Shadows of the Departed, Zilart Mission 17 and Promathia Mission 8-4 (Dawn) done first, and you need nation Rank 5 later for Aldo. After Shadows of the Departed, zone and wait for the next game day. Then walk up to the palace entrance for a cutscene."
+    },
+    {
+      "title": "Enter Sealion's Den",
+      "note": "Sealion's Den. Cutscene on entering.",
+      "done": [
+        {
+          "event": "32:29"
+        }
+      ],
+      "zone": 32,
+      "spot": "sueleen",
+      "head": "Enter Sealion's Den",
+      "text": "A cutscene with Prishe plays when you enter. If you get one with Sueleen instead, which can happen on your first return since you first went to Al'Taieu, go back to Tavnazian Safehold and enter again."
+    },
+    {
+      "title": "Check the Gate of the Gods",
+      "note": "Grand Palace of Hu'Xzoi, H-8. Cutscene.",
+      "done": [
+        {
+          "event": "34:4"
+        }
+      ],
+      "zone": 34,
+      "spot": "gate-of-the-gods",
+      "head": "Check the Gate of the Gods in the Grand Palace of Hu'Xzoi",
+      "text": "Sueleen in Sealion's Den takes you to Al'Taieu. Click the Gate of the Gods, the entrance to The Garden of Ru'Hmet, for a cutscene. It takes you into the Garden."
+    },
+    {
+      "title": "Check the Transcendental Radiance",
+      "note": "Empyreal Paradox. Cutscene.",
+      "done": [
+        {
+          "event": "36:4"
+        }
+      ],
+      "zone": 35,
+      "head": "Check the Transcendental Radiance in the Empyreal Paradox",
+      "text": "Take the lift in The Garden of Ru'Hmet down to the Empyreal Paradox. A Rhapsodies of Vana'diel cutscene may play when you choose to descend. Check the Transcendental Radiance for a cutscene."
+    },
+    {
+      "title": "Defeat Kam'lanaut and Eald'narche",
+      "note": "Empyreal Paradox. Battle, then a cutscene.",
+      "done": [
+        {
+          "event": "36:7"
+        }
+      ],
+      "zone": 35,
+      "head": "Defeat Kam'lanaut and Eald'narche",
+      "text": "Check the Transcendental Radiance again to enter the battle. You fight both brothers at once, and Trusts are allowed. It was made for level 75, so level 99 players should have little trouble. Kam'lanaut's en-spell lets magic of the same element heal him, and Eald'narche casts strong area spells. A cutscene follows your win and you get the title Breaker of the Chains."
+    },
+    {
+      "title": "Talk to Aldo",
+      "note": "Lower Jeuno, J-8. Cutscene; Rank 5 needed.",
+      "done": [
+        {
+          "event": "245:10057"
+        }
+      ],
+      "zone": 245,
+      "spot": "aldo",
+      "head": "Talk to Aldo in Lower Jeuno",
+      "text": "Talk to Aldo for a cutscene. You need Rank 5 or higher in your current nation. If nothing happens, check your rank."
+    },
+    {
+      "title": "Talk to Gilgamesh",
+      "note": "Norg, L-8. Choose an earring.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Esha'ntarl",
-      "text": "",
-      "zone": 243,
-      "spot": "eshantarl"
+      "wait": {
+        "day": "game"
+      },
+      "zone": 252,
+      "spot": "gilgamesh",
+      "head": "Talk to Gilgamesh in Norg",
+      "text": "You must wait for the next game day after winning the battle; talking to Aldo does not restart the wait. If you try too early, zone and come back. Gilgamesh lets you choose an Ethereal, Hollow, Magnetic or Static Earring, so keep an inventory slot free. If you get no earring, talk to Gilgamesh again."
     }
   ]
 }

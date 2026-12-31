@@ -2,9 +2,8 @@
   "name": "Greetings to the Guardian",
   "label": "Outlands quest",
   "order": 15001,
-  "about": "Outlands quest.",
+  "about": "Carry an offering for the people of Kazham.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 120,
     "bit": 2
@@ -17,17 +16,53 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Hari Pakhroib",
-      "note": "Hari Pakhroib, I-11.",
+      "title": "Talk to Hari Pakhroib",
+      "note": "Hari Pakhroib, Kazham, I-11. Accept to start the quest.",
+      "head": "Talk to Hari Pakhroib",
+      "text": "You need Windurst fame level 7, which counts in Kazham. Talk to Hari Pakhroib and accept to start the quest. Hari asks you to take Wild Pamamas to an altar.",
+      "zone": 250,
+      "spot": "hari-pakhroib",
+      "cutscene": "250:68",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Get Wild Pamamas",
+      "note": "Young Opo-opo in Yuhtunga Jungle, or the Auction House.",
+      "head": "Get a bunch of Wild Pamamas",
+      "text": "Young Opo-opo (level 34-36) in Yuhtunga Jungle drop them, but very rarely. They do not attack first, but they link. You can also sometimes buy the fruit on the Auction House. You do not need Ice Clusters.",
+      "zone": 123,
+      "done": [
+        {
+          "item": 4596
+        }
+      ]
+    },
+    {
+      "title": "Trade at the Altar of Ashes",
+      "note": "Altar of Ashes, Ifrit's Cauldron, I-9 on map 2.",
+      "head": "Trade the Wild Pamamas to the Altar of Ashes",
+      "text": "Enter Ifrit's Cauldron from G-6 in Yhoator Jungle. Take the left path at the fork and go on to the altar, a black pillar near the edge of the path. Trade the Wild Pamamas to it. You do not need to shout your name.",
+      "zone": 205,
+      "spot": "altar-of-ashes",
+      "done": []
+    },
+    {
+      "title": "Return to Hari Pakhroib",
+      "note": "Hari Pakhroib, Kazham, I-11. You get 5,000 gil.",
+      "head": "Return to Hari Pakhroib",
+      "text": "Talk to Hari Pakhroib after your offering at the altar. You receive 5,000 gil and the title Kazham Caller. If Hari only reminds you, trade the Wild Pamamas to the Altar of Ashes first.",
+      "zone": 250,
+      "spot": "hari-pakhroib",
+      "cutscene": "250:71",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Hari Pakhroib",
-      "text": "",
-      "zone": 250,
-      "spot": "hari-pakhroib"
+      ]
     }
   ]
 }

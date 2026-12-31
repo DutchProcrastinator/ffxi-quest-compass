@@ -2,9 +2,8 @@
   "name": "Faded Promises",
   "label": "Bastok quest",
   "order": 11073,
-  "about": "Bastok quest.",
+  "about": "Track down the author of threatening letters sent to Senator Alois.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 88,
     "bit": 73
@@ -16,21 +15,107 @@
   "requires": [
     "ayame-and-kaede"
   ],
+  "bring": [
+    {
+      "item": 1025,
+      "name": "Plb. Chest Key",
+      "until": 3
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Romualdo",
-      "note": "Romualdo, K-9.",
+      "title": "Talk to Romualdo",
+      "note": "Metalworks, K-9. Needs Ninja level 20+ and Norg fame 4.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "237:802",
+      "zone": 237,
+      "spot": "romualdo",
+      "head": "Talk to Romualdo in the southern Cannonry",
+      "text": "Change your main job to Ninja at level 20 or above, and have Norg fame level 4 or higher. Speak to Romualdo in the southern Cannonry to start the quest."
+    },
+    {
+      "title": "Talk to Ayame",
+      "note": "Metalworks, K-7.",
+      "done": [
+        {
+          "event": "237:803"
+        }
+      ],
+      "zone": 237,
+      "spot": "ayame",
+      "head": "Talk to Ayame in the northern Cannonry",
+      "text": "Speak with Ayame in the other Cannonry across from Romualdo. Accept the task in the cutscene to continue."
+    },
+    {
+      "title": "Get a Plb. Chest Key",
+      "note": "Curio Vendor Moogle for 2,500 gil, or drops in Palborough Mines.",
+      "done": [
+        {
+          "item": 1025
+        },
+        {
+          "key_item": 493
+        }
+      ],
+      "head": "Get a Plb. Chest Key",
+      "text": "You need one Plb. Chest Key to open a Treasure Chest in Palborough Mines. You can buy one for 2,500 gil from a Curio Vendor Moogle in Port Bastok (K-13), Port San d'Oria (J-9), or Port Windurst (M-4) if you have the key item Rhapsody in White. Without that, defeat Scimitar Scorpion (level 19 to 21) or Brass Quadav, Copper Quadav, and Old Quadav (level 21 to 23) on the west and south sides of Map 3 in Palborough Mines."
+    },
+    {
+      "title": "Open a Treasure Chest",
+      "note": "Palborough Mines. You get the Diary of Mukunda.",
+      "done": [
+        {
+          "key_item": 493
+        }
+      ],
+      "zone": 143,
+      "head": "Open a Treasure Chest in Palborough Mines",
+      "text": "Find a Treasure Chest in Palborough Mines and trade your Plb. Chest Key to it. Opening the chest gives you the key item Diary of Mukunda."
+    },
+    {
+      "title": "Talk to Kagetora",
+      "note": "Port Bastok, F-6.",
+      "done": [
+        {
+          "event": "236:296"
+        }
+      ],
+      "zone": 236,
+      "spot": "kagetora",
+      "head": "Talk to Kagetora",
+      "text": "Speak to Kagetora with the Diary of Mukunda."
+    },
+    {
+      "title": "Talk to Ayame again",
+      "note": "Metalworks, K-7.",
+      "done": [
+        {
+          "event": "237:804"
+        }
+      ],
+      "zone": 237,
+      "spot": "ayame",
+      "head": "Return to Ayame",
+      "text": "Speak with Ayame again after talking to Kagetora."
+    },
+    {
+      "title": "Talk to Alois",
+      "note": "Metalworks, J-8. You get the Fukuro.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "237:805",
-      "head": "Go to Romualdo",
-      "text": "",
       "zone": 237,
-      "spot": "romualdo"
+      "spot": "alois",
+      "head": "Speak to Alois to finish",
+      "text": "Speak to Alois in the conference room of the President's Office to complete the quest. Keep a free inventory slot for the Fukuro."
     }
   ]
 }

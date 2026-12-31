@@ -3,9 +3,8 @@
   "label": "Bastok 7-2",
   "page": "Bastok Mission 7-2",
   "order": 9115,
-  "about": "Bastok mission.",
+  "about": "Bastok mission to search for the missing Galkan elder, Werei.",
   "checked": false,
-  "stub": true,
   "mission": 19,
   "current": {
     "log": 65535,
@@ -17,17 +16,86 @@
   "finished": "Next is The Chains That Bind Us.",
   "steps": [
     {
-      "title": "Go to Metalworks",
-      "note": "BG Wiki says what to do.",
+      "title": "Accept the mission from a Bastok Gate Guard",
+      "note": "Any Bastok Gate Guard. Raise your rank bar first if needed.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "places": [
+        [234, "rashid"],
+        [235, "cleades"],
+        [236, "argus"],
+        [237, "malduc"]
+      ],
+      "head": "Accept On My Way from a Gate Guard",
+      "text": "If the mission is not offered yet, trade crystals to a Conquest NPC to raise your rank bar. Then talk to any Bastok Gate Guard (Rashid, Cleades, Argus, or Malduc) to accept the mission."
+    },
+    {
+      "title": "Talk to Karst",
+      "note": "Metalworks, J-8. President's Office.",
+      "done": [
+        {
+          "event": "237:765"
+        }
+      ],
+      "zone": 237,
+      "spot": "karst",
+      "head": "Talk to Karst in Metalworks",
+      "text": "Go to the President's Office in Metalworks and talk to Karst for a cutscene with your mission details."
+    },
+    {
+      "title": "Talk to Hilda",
+      "note": "Port Bastok, E-6. Steaming Sheep.",
+      "done": [
+        {
+          "event": "236:255"
+        }
+      ],
+      "zone": 236,
+      "spot": "hilda",
+      "head": "Talk to Hilda in Port Bastok",
+      "text": "Go to the Steaming Sheep at E-6 in Port Bastok, near Home Point #3. Talk to Hilda for a cutscene; you can reach her from the bottom floor."
+    },
+    {
+      "title": "Win the battle in Waughroon Shrine",
+      "note": "Palborough Mines, I-10 to Waughroon Shrine. Key item: Letter from Werei.",
+      "done": [
+        {
+          "key_item": 290
+        }
+      ],
+      "zone": 143,
+      "spot": "waughroon-shrine",
+      "head": "Enter Waughroon Shrine and win On My Way",
+      "text": "Enter Waughroon Shrine from Palborough Mines (near Home Point #1). Examine the Burning Circle for On My Way: an uncapped fight for up to 6 players, Trusts allowed, buffs erased on entry, no EXP loss. Defeat four Quadavs (Sa'Nha Soulsaver, Go'Bha Slaughterer, Ku'Jhu Graniteskin, and Da'Shu Knightslayer), who use their SP abilities; level 70 with Trusts can solo it. Winning gives the Letter from Werei."
+    },
+    {
+      "title": "Return to Karst",
+      "note": "Metalworks, J-8. Reward: Rank 8 and 60,000 gil.",
+      "done": [
+        {
+          "event": "237:766"
+        }
+      ],
+      "zone": 237,
+      "spot": "karst",
+      "head": "Report back to Karst in Metalworks",
+      "text": "Return to the President's Office in Metalworks and talk to Karst. You receive Rank 8 and 60,000 gil."
+    },
+    {
+      "title": "Deliver the letter to Gumbah",
+      "note": "Bastok Mines, J-7. Finishes the mission.",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "237:766",
-      "head": "Go to Metalworks",
-      "text": "",
-      "zone": 237
+      "zone": 234,
+      "spot": "gumbah",
+      "head": "Talk to Gumbah in Bastok Mines",
+      "text": "Go to the house next to Home Point #3 at J-7 in Bastok Mines, up the stairs and across the bridge, and talk to Gumbah to deliver the Letter from Werei. Keep talking to him if he plays other cutscenes first, until he reads the letter and repeats his normal dialog. If The Voracious Resurgence is active, you may need to zone before talking to him again."
     }
   ],
   "completed": {

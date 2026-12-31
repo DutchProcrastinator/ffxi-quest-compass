@@ -2,9 +2,8 @@
   "name": "The Promise",
   "label": "Windurst quest",
   "order": 12071,
-  "about": "Windurst quest.",
+  "about": "The Star Onion Brigade asks for your help again.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 78
@@ -19,17 +18,84 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Kohlo-Lakolo",
-      "note": "Kohlo-Lakolo, G-5.",
+      "title": "Talk to Kohlo-Lakolo",
+      "note": "Port Windurst, G-5. The quest starts.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "240:513"
+        },
+        {
+          "event": "240:532"
+        }
+      ],
+      "zone": 240,
+      "spot": "kohlo-lakolo",
+      "head": "Talk to Kohlo-Lakolo",
+      "text": "You need Wild Card finished first, level 5 and Windurst fame 5. After finishing Wild Card, change zones before you talk to Kohlo-Lakolo. The cutscene starts the quest."
+    },
+    {
+      "title": "Talk to Chamama",
+      "note": "Windurst Waters, F-10. Chamama asks for Shoalweed.",
+      "done": [
+        {
+          "event": "238:797"
+        },
+        {
+          "key_item": 271
+        }
+      ],
+      "zone": 238,
+      "spot": "chamama",
+      "head": "Talk to Chamama",
+      "text": "Chamama can make the Invisible Man Sticker if you bring a clump of Shoalweed. Talk to Chamama before you try to trade it."
+    },
+    {
+      "title": "Get Shoalweed",
+      "note": "Recluse Spiders in Kuftal Tunnel",
+      "done": [
+        {
+          "item": 1148
+        },
+        {
+          "event": "238:799"
+        }
+      ],
+      "zone": 174,
+      "head": "Get a clump of Shoalweed",
+      "text": "Recluse Spiders in Kuftal Tunnel drop it, but rarely. They are level 63 to 66, attack when they hear you, and link with each other. The item is Rare and Exclusive, so you can't buy it on the Auction House."
+    },
+    {
+      "title": "Trade Shoalweed to Chamama",
+      "note": "Windurst Waters, F-10. You get the Invisible Man Sticker.",
+      "done": [
+        {
+          "key_item": 271
+        },
+        {
+          "event": "238:799"
+        }
+      ],
+      "zone": 238,
+      "spot": "chamama",
+      "head": "Trade the Shoalweed to Chamama",
+      "text": "Trade exactly one clump of Shoalweed and nothing else. You get the Invisible Man Sticker, a key item."
+    },
+    {
+      "title": "Return to Kohlo-Lakolo",
+      "note": "Port Windurst, G-5. You get the Promise Badge.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Kohlo-Lakolo",
-      "text": "",
       "zone": 240,
-      "spot": "kohlo-lakolo"
+      "spot": "kohlo-lakolo",
+      "head": "Return to Kohlo-Lakolo",
+      "text": "Talk to Kohlo-Lakolo with the sticker to finish the quest. Keep one inventory slot free for the reward, the Promise Badge.",
+      "cutscene": "240:522"
     }
   ]
 }

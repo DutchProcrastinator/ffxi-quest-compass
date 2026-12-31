@@ -1,8 +1,13 @@
 {
  "page": "A Bitter Past",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Talk to Frescheque (H-8, 3rd floor)\n• Talk to Raminey. (J-7, 3rd floor)\n• Talk to Equette (I-9, 2nd floor)\n• Go to Lufaise Meadows and click on the ??? at (I-8) to spawn two Orc NMs:\n • Blackbone Frazdiz (DRK)\n • Rainbringer Vjatvot (BLM)\n • Both NMs can be slept, but the duration is very short.\n • Other Orcs in the area can and will link.\n• Defeat the NMs and select ??? again to obtain Tiny wristlet.\n• Return to the Tavnazian Safehold and talk to Frescheque for your reward.\n• Talk to Equette again for an additional cutscene."
+  "• Talk to Frescheque (H-8, 3rd floor)",
+  "• Talk to Raminey. (J-7, 3rd floor)",
+  "• Talk to Equette (I-9, 2nd floor)",
+  "• Go to Lufaise Meadows and click on the ??? at (I-8) to spawn two Orc NMs:\n • Blackbone Frazdiz (DRK)\n • Rainbringer Vjatvot (BLM)\n • Both NMs can be slept, but the duration is very short.\n • Other Orcs in the area can and will link.",
+  "• Defeat the NMs and select ??? again to obtain Tiny wristlet.",
+  "• Return to the Tavnazian Safehold and talk to Frescheque for your reward.\n• Talk to Equette again for an additional cutscene."
  ]
 }

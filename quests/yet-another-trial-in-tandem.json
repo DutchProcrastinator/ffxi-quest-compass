@@ -2,9 +2,8 @@
   "name": "Yet Another Trial in Tandem",
   "label": "Jeuno quest",
   "order": 13129,
-  "about": "Jeuno quest.",
+  "about": "Take on another Magian trial together with your Adventuring Fellow.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 162
@@ -19,15 +18,65 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Luto Mewrilah",
-      "note": "Luto Mewrilah, G-8.",
+      "title": "Talk to Luto Mewrilah",
+      "note": "Upper Jeuno, G-8. You get the Magian Mooglehood missive.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1770
+        }
+      ],
+      "head": "Talk to Luto Mewrilah",
+      "text": "First finish A Trial in Tandem, Redux. You need job level 75 or higher, an Adventuring Fellow of level 76 or higher and the Magian trial log. Talk to Luto Mewrilah to start the quest.",
+      "zone": 244,
+      "spot": "luto-mewrilah"
+    },
+    {
+      "title": "Talk to the Magian Moogle",
+      "note": "Ru'Lude Gardens, H-5. You get a Tandem Necklace +2.",
+      "done": [],
+      "head": "Talk to the Magian Moogle",
+      "text": "Talk to the Magian Moogle at H-5. The wiki's page for the first trial quest names the one with the orange ball on its head, by the crates. After the cutscene you receive a Tandem Necklace +2.",
+      "zone": 243,
+      "spot": "magian-moogle-orange"
+    },
+    {
+      "title": "Start the Magian trial",
+      "note": "Ru'Lude Gardens, H-5. Trade the necklace to the blue Magian Moogle.",
+      "done": [],
+      "head": "Trade the Tandem Necklace +2",
+      "text": "Trade the Tandem Necklace +2 to the blue Magian Moogle. This starts Magian Trial 4446.",
+      "zone": 243,
+      "spot": "magian-moogle"
+    },
+    {
+      "title": "Finish the trial",
+      "note": "20 weapon skills by your Adventuring Fellow.",
+      "done": [],
+      "head": "Let your Adventuring Fellow use 20 weapon skills",
+      "text": "Wear the Tandem Necklace +2. Your Adventuring Fellow must hit monsters that give it experience with 20 weapon skills. Moonlight and Starlight do not count, so set your Fellow to Fierce Attacker and do not give it a club. The wiki says the Weapons in Ro'Maeve, not far from the Survival Guide, have good HP for this."
+    },
+    {
+      "title": "Get the Mythril Meed",
+      "note": "Ru'Lude Gardens, H-5. Trade the necklace to the blue Magian Moogle.",
+      "done": [],
+      "head": "Trade the necklace for a Mythril Meed",
+      "text": "After the 20 weapon skills, trade the Tandem Necklace +2 to the blue Magian Moogle. You receive a Mythril Meed.",
+      "zone": 243,
+      "spot": "magian-moogle"
+    },
+    {
+      "title": "Trade the Mythril Meed",
+      "note": "Luto Mewrilah, Upper Jeuno, G-8.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Luto Mewrilah",
-      "text": "",
+      "head": "Trade the Mythril Meed to Luto Mewrilah",
+      "text": "Luto Mewrilah takes the Mythril Meed in a trade, which finishes the quest. Your Adventuring Fellow's level cap goes up to 85.",
       "zone": 244,
       "spot": "luto-mewrilah"
     }

@@ -2,9 +2,8 @@
   "name": "Led Astray",
   "label": "Aht Urhgan quest",
   "order": 4033,
-  "about": "Aht Urhgan quest.",
+  "about": "Help some Galka find their missing employer.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 128,
     "bit": 65
@@ -14,20 +13,105 @@
     "bit": 65
   },
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received an Imperial Silver Piece.",
   "steps": [
     {
-      "title": "Go to Mhasbaf",
-      "note": "Mhasbaf, J-8.",
+      "title": "Talk to Mhasbaf",
+      "note": "Aht Urhgan Whitegate, J-8. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "50:808",
+      "zone": 50,
+      "spot": "mhasbaf",
+      "head": "Talk to Mhasbaf",
+      "text": "Mhasbaf stands in Aht Urhgan Whitegate at J-8. Talking to him starts the quest."
+    },
+    {
+      "title": "Walk to the pillar",
+      "note": "Aht Urhgan Whitegate, J-8, downstairs. Cutscene.",
+      "done": [
+        {
+          "event": "50:809"
+        }
+      ],
+      "zone": 50,
+      "spot": "led-astray-pillar",
+      "head": "Walk down to the pillar",
+      "text": "Go downstairs from Mhasbaf to the pillar, also at J-8. Walking up to it starts a cutscene."
+    },
+    {
+      "title": "Talk to Tohka Telposkha",
+      "note": "Aht Urhgan Whitegate, I-8. Cutscene and a choice.",
+      "done": [
+        {
+          "event": "50:810"
+        }
+      ],
+      "zone": 50,
+      "spot": "tohka-telposkha",
+      "head": "Talk to Tohka Telposkha",
+      "text": "A cutscene starts and the Galka asks where to go. Choose Port Ephramad. If you choose another port, you get to choose again."
+    },
+    {
+      "title": "Talk to Rubahah",
+      "note": "Aht Urhgan Whitegate, F-9. Cutscene and a choice.",
+      "done": [
+        {
+          "event": "50:811"
+        }
+      ],
+      "any_order": true,
+      "zone": 50,
+      "spot": "rubahah",
+      "head": "Talk to Rubahah",
+      "text": "Do the same as before: choose Port Ephramad. You can do Rubahah and Cacaroon in either order."
+    },
+    {
+      "title": "Talk to Cacaroon",
+      "note": "Aht Urhgan Whitegate, G-11. Cutscene and a choice.",
+      "done": [
+        {
+          "event": "50:812"
+        }
+      ],
+      "any_order": true,
+      "zone": 50,
+      "spot": "cacaroon",
+      "head": "Talk to Cacaroon",
+      "text": "Choose Port Ephramad again. You must have talked to both Rubahah and Cacaroon before the quest goes on."
+    },
+    {
+      "title": "Walk down the ramp by the ferry",
+      "note": "Aht Urhgan Whitegate, I-11. Cutscene; you get the Letter from Bernahn.",
+      "done": [
+        {
+          "event": "50:813"
+        },
+        {
+          "key_item": 853
+        }
+      ],
+      "zone": 50,
+      "spot": "ferry-ramp",
+      "head": "Walk to the ramp beside the ferry",
+      "text": "Go down the ramp beside the ferry, at I-11. A cutscene plays and you get the key item Letter from Bernahn."
+    },
+    {
+      "title": "Talk to Tataroon in Nashmau",
+      "note": "Nashmau, G-8. Finishes the quest.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Mhasbaf",
-      "text": "",
-      "zone": 50,
-      "spot": "mhasbaf"
+      "cutscene": "53:305",
+      "zone": 53,
+      "spot": "tataroon",
+      "head": "Talk to Tataroon",
+      "text": "Take the boat from Aht Urhgan Whitegate to Nashmau. Talk to Tataroon at G-8 with the letter. You receive an Imperial Silver Piece, so keep a free inventory slot."
     }
   ]
 }

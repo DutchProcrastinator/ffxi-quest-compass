@@ -2,33 +2,27 @@
   "name": "Growing Flowers",
   "label": "San d'Oria quest",
   "order": 10025,
-  "about": "San d'Oria quest.",
+  "about": "Help a flower-loving Mithra in Northern San d'Oria.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 80,
-    "bit": 58
-  },
-  "completed": {
-    "log": 144,
-    "bit": 58
-  },
+  "current": {"log": 80, "bit": 58},
+  "completed": {"log": 144, "bit": 58},
   "requires": [],
+  "bring": [{"item": 958, "name": "Marguerite", "until": 2}],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Kuu Mohzolhi",
-      "note": "Kuu Mohzolhi, F-7.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "231:605",
-      "head": "Go to Kuu Mohzolhi",
-      "text": "",
-      "zone": 231,
-      "spot": "kuu-mohzolhi"
-    }
+    {"title": "Talk to Kuu Mohzolhi", "note": "Northern San d'Oria, F-7. Cutscene.",
+     "done": [{"active": true}],
+     "cutscene": "231:605",
+     "zone": 231, "spot": "kuu-mohzolhi",
+     "head": "Talk to Kuu Mohzolhi", "text": "Talk to Kuu Mohzolhi to start the quest. She does not say right away which flower she wants: it is a Marguerite. Talking first is optional, as you can also trade her the Marguerite straight away."},
+    {"title": "Get a Marguerite", "note": "Upper Jeuno, H-6, from Areebah for 120 gil, or Auction House.",
+     "done": [{"item": 958}],
+     "zone": 244, "spot": "areebah",
+     "head": "Get a Marguerite", "text": "Buy a Marguerite from Areebah in Upper Jeuno for 120 gil. You can also buy one on the Auction House under Alchemy, or from Dabih Jajalioh in Ru'Lude Gardens at F-9 when that shop is tier 1 to 3. Keep it in your main inventory so you can trade it."},
+    {"title": "Trade the Marguerite to Kuu Mohzolhi", "note": "Northern San d'Oria, F-7. Quest complete.",
+     "done": [{"completed": true}],
+     "cutscene": "231:605",
+     "zone": 231, "spot": "kuu-mohzolhi",
+     "head": "Trade the Marguerite to Kuu Mohzolhi", "text": "Trade one Marguerite to Kuu Mohzolhi to finish the quest. Do not trade a different flower: she keeps it, and you still need a Marguerite. Afterwards you can leave your Mog House into any zone of San d'Oria."}
   ]
 }

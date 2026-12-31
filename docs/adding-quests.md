@@ -54,12 +54,14 @@ A step has:
 - `title`: the action, short. `note`: place with map square, and what happens or what you get.
 - `head`: the action as an instruction. `text`: two to five sentences of help, see "Texts".
 - `zone` and `spot`: where to go. Or `places`, `[[zone, "spot"], ...]`, when any of them will do. `zone` alone when the place in it isn't known. Leave both out when there is no one place. `from`, `{"zone": "spot"}`: which exit to take when the player is in that zone.
+- `scan`: for a step that gathers, `{"zone": "name"}` with the game's name of the point (`{"81": "Logging Point"}`), one for each zone it can be done in. There the add-on marks the points it has loaded, and says so below the text by itself.
 - `wait`: only when the step can't be done before a new day. `{"day": "game", "zone": true, "after": "quest-file"}`. `day` is `game` (Vana'diel day: `VanadielUniqueDay` in the script, "game day" on the wiki) or `earth` (real day, midnight in Japan). `zone` when a zone change is needed too. `after` is the quest whose end starts the wait; leave it out when it is the step before. Not for a wait that only comes after losing or a wrong trade: say that in the `text`. The wait of a next quest goes in that quest's file.
-- `cutscene`: optional, `"zone:number"`: the event of the step's cutscene when no test names it. Only for the reading time; it never ticks the step. `tools/build_cutscenes.py SERVER` fills in the clear ones.
+- `cutscene`: optional, `"zone:number"`: the event of the step's cutscene when no test names it. A list when several play one after the other by themselves (the script starts the next one, or moves the player into an `onZoneIn` event): their dialog is added up. Only for the reading time; it never ticks the step. `tools/build_cutscenes.py SERVER` fills in the clear ones. It may be in another zone than the step's, as with a scene on entering a zone.
 - `done`: a list of tests; the step is finished when **one** of them is true. Within one `{}`, **all** must be true:
   - `{"event": "zone:number"}`: a cutscene or talk has ended. The most used.
   - `{"active": true}`: the quest is in the log. For the step that starts it.
   - `{"key_item": id}`, `{"not_key_item": id}`, `{"item": id}`, `{"not_item": id}`: what the player holds.
+    For a minimum quantity, use `{"item": id, "count": 3}`. The default is one.
     Never use a `not_` test alone: it is also true before the player ever had the thing, and then the guide skips to that step. Put the event before it in the same `{}`: `{"event": "zone:number", "not_item": id}`.
   - `{"completed": true}`: only for the last step, and then as the only test.
 
@@ -70,7 +72,7 @@ The same, except:
 - `name` as on the wiki, `label` "Rhapsodies 2-14", `current` always `{"log": 65535}`, and no `completed` field. `mission` is the number in the server's `ROV` table; it has gaps.
 - `page`: the wiki page, "Rhapsodies of Vanadiel Mission 2-14". The page by the mission's name is only a redirect and not in the local copy.
 - The first step's `text` says what the player needs from other expansions or their nation, where the wiki or script names it.
-- From mission 2-26 on, and for 2-8, the server has no script. Then the wiki is the only source for what happens, and `npcs.yaml` for positions. Such a step has no known event: write `"done": []`, and the player or a later step ticks it. Never make up an event. A `key_item` or `item` test is fine when the wiki names it and its number is in `data/enums/key_item.yaml` or `scripts/enum/item.lua`.
+- From mission 2-26 on, and for 2-8, the server has no script. Then the wiki is the only source for what happens, and `npcs.yaml` for positions. Such a step has no known event: write `"done": []`, and the player or a later step ticks it. Never make up an event. A `key_item` or `item` test is fine when the wiki names it and its number is in `data/enums/key_item.yaml` or `data/items.yaml`.
 - If a cutscene plays in any of several towns or zones, use `places`.
 
 ### Seekers of Adoulin
@@ -113,6 +115,7 @@ In `places.json`, under the zone's number: `"short-name": {"world": [x, north, h
 
 ## Texts
 - Simple English, short sentences, spoken to the player ("Talk to..."). Own words: never copy sentences from the wiki.
+- Don't write how to get to a step: no "go to G-7", no warps, Home Points, Survival Guides or "the fastest way". The route does that. Write only what a route can't know: an entrance that matters for the cutscene, that teleporting in won't trigger it, and the way through doors, maps and instances.
 - Say what triggers it, what to bring, what you get, what a battle is like (levels, dangers, solo or not), waits for a new game day, what to do after losing, and what to check when nothing happens.
 - Mention a free inventory slot only when the script gives an item, not for key items.
 - If a step needs an item from the Auction House, also say how to get it without.

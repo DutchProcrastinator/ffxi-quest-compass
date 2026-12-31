@@ -1,8 +1,11 @@
 {
  "page": "Way of the Cook",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "Note: You need to wait 8 real life hours after completing Rycharde the Chef before this quest is offered.\n• Speak to Rycharde to begin this quest.\n• Trade Rycharde a Dhalmel Meat and a Beehive Chip to complete this quest.\n • If it takes you more then three game days (three real life hours) to give him the items he asked for, you will only get 1,000 gil as your reward, not the full 1,500 gil."
+  "Note: You need to wait 8 real life hours after completing Rycharde the Chef before this quest is offered.\n• Speak to Rycharde to begin this quest.",
+  "• Trade Rycharde a Dhalmel Meat and a Beehive Chip to complete this quest.",
+  "• Trade Rycharde a Dhalmel Meat and a Beehive Chip to complete this quest.",
+  "• Trade Rycharde a Dhalmel Meat and a Beehive Chip to complete this quest.\n • If it takes you more then three game days (three real life hours) to give him the items he asked for, you will only get 1,000 gil as your reward, not the full 1,500 gil."
  ]
 }

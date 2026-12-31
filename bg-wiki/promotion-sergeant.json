@@ -1,8 +1,14 @@
 {
  "page": "Promotion: Sergeant",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "Rhapsodies of Vanadiel\nCurio Vendor Moogles will sell the Key Item reward once \"Rhapsody in Azure\" is obtained from Rhapsodies of Vanadiel.\n• Talk to Naja. When presented an option, choose Balrahn Way.\n• Go to Balrahn Way for another cutscene. When presented an option, choose Where have you been.\n• Obtain a Sutlac and head off to Nashmau.\n• At (H-9) in Nashmau, another cutscene will take place.\n • Choose No, let's keep trying!\n • If you choose the wrong answer during the cutscene, you will need to wait for a new game day before repeating the cutscene.\n• Trade a Sutlac to Totoroon.\n• Exit East to Caedarva Mire and go to (I-10). Check the ??? on the East side of the pond for a cutscene.\n• Return to Naja to complete the quest.\nRelated Links"
+  "• Talk to Naja. When presented an option, choose Balrahn Way.",
+  "• Go to Balrahn Way for another cutscene. When presented an option, choose Where have you been.",
+  "• Obtain a Sutlac and head off to Nashmau.",
+  "• At (H-9) in Nashmau, another cutscene will take place.\n • Choose No, let's keep trying!\n • If you choose the wrong answer during the cutscene, you will need to wait for a new game day before repeating the cutscene.",
+  "• Trade a Sutlac to Totoroon.",
+  "• Exit East to Caedarva Mire and go to (I-10). Check the ??? on the East side of the pond for a cutscene.",
+  "• Return to Naja to complete the quest."
  ]
 }

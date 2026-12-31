@@ -3,9 +3,8 @@
   "label": "San d'Oria 3-1",
   "page": "San d'Oria Mission 3-1",
   "order": 9006,
-  "about": "San d'Oria mission.",
+  "about": "Assist a Royal Knights scout in Davoi.",
   "checked": false,
-  "stub": true,
   "mission": 10,
   "current": {
     "log": 65535,
@@ -17,15 +16,76 @@
   "finished": "Next is The Crystal Spring.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Accept the mission",
+      "note": "Any San d'Oria Gate Guard.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "places": [
+        [230, "ambrotien"],
+        [230, "endracion"],
+        [231, "grilau"]
+      ],
+      "head": "Talk to a San d'Oria Gate Guard",
+      "text": "Trade at least one crystal to a Conquest NPC first if your Rank bar is not high enough to unlock the mission. Then talk to Ambrotien (K-6) or Endracion (F-9) in Southern San d'Oria, or Grilau (D-8) in Northern San d'Oria, and accept Infiltrate Davoi."
+    },
+    {
+      "title": "Talk to Prince Trion",
+      "note": "Door:Prince Royal's Rm, H-7, Chateau d'Oraguille. Cutscene.",
+      "done": [
+        {
+          "event": "233:553"
+        }
+      ],
+      "zone": 233,
+      "spot": "prince-royal-door",
+      "head": "Examine Door:Prince Royal's Rm",
+      "text": "Go to Chateau d'Oraguille and examine Door:Prince Royal's Rm on the north side of the courtyard at H-7 for a cutscene with Prince Trion."
+    },
+    {
+      "title": "Enter Davoi",
+      "note": "Jugner Forest, G-12. Cutscene on arrival.",
+      "done": [
+        {
+          "event": "149:116"
+        }
+      ],
+      "zone": 104,
+      "spot": "davoi",
+      "head": "Zone into Davoi",
+      "text": "Follow the right wall of Jugner Forest to the entrance to Davoi at G-12 for a cutscene on arrival. Invisible is recommended inside Davoi, so bring Prism Powder or an Invisible spell. If you need a map of Davoi, you can buy one for 3,000 gil from Elesca (I-8) in Northern San d'Oria or Violitte (G-10) in Southern San d'Oria."
+    },
+    {
+      "title": "Talk to Quemaricond",
+      "note": "Davoi, G-7 / H-7. Royal Knights' Davoi report.",
+      "done": [
+        {
+          "event": "149:117"
+        },
+        {
+          "key_item": 237
+        }
+      ],
+      "zone": 149,
+      "spot": "quemaricond",
+      "head": "Find and talk to Quemaricond",
+      "text": "Look for Quemaricond patrolling around G-7 and H-7 in Davoi. Wait until it is safe to drop Invisible, then talk to him for a cutscene and the Royal Knights' Davoi report key item."
+    },
+    {
+      "title": "Return to Prince Trion",
+      "note": "Door:Prince Royal's Rm, H-7, Chateau d'Oraguille. Finishes the mission.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "cutscene": "233:554",
+      "zone": 233,
+      "spot": "prince-royal-door",
+      "head": "Examine Door:Prince Royal's Rm",
+      "text": "Return to Chateau d'Oraguille and examine Door:Prince Royal's Rm at H-7 for a final cutscene with Prince Trion to finish the mission."
     }
   ],
   "completed": {

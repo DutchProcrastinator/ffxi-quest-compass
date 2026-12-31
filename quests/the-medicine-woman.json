@@ -2,9 +2,8 @@
   "name": "The Medicine Woman",
   "label": "San d'Oria quest",
   "order": 10018,
-  "about": "San d'Oria quest.",
+  "about": "Help get medicine for a sick guest at an inn.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 30
@@ -19,18 +18,130 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abeaule",
-      "note": "Abeaule, F-8.",
+      "title": "Talk to Abeaule",
+      "note": "Abeaule, F-8. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Abeaule",
+      "text": "You need San d'Oria fame 3 and the quest The Trader in the Forest finished. Later you will trade an Insect Wing, a Malboro Vine and a Zinc Ore, so you can get them early. Talk to Abeaule and accept the quest.",
+      "zone": 231,
+      "spot": "abeaule",
+      "cutscene": "231:613"
+    },
+    {
+      "title": "Talk to Amaura",
+      "note": "Amaura, G-6. You get Amaura's formula.",
+      "done": [
+        {
+          "key_item": 148
+        }
+      ],
+      "head": "Talk to Amaura",
+      "text": "Ask Amaura for the medicine. You get the key item Amaura's formula, which lists the three ingredients.",
+      "zone": 230,
+      "spot": "amaura",
+      "cutscene": "230:636"
+    },
+    {
+      "title": "Get an Insect Wing",
+      "note": "Auction House, or hornets and other insects.",
+      "done": [
+        {
+          "item": 846
+        },
+        {
+          "event": "230:637"
+        },
+        {
+          "key_item": 147
+        }
+      ],
+      "head": "Get an Insect Wing",
+      "text": "Buy it on the Auction House, under Clothcraft materials. Or hunt it: Huge Hornets (level 1) and Maneating Hornets (levels 2 to 6) in North and South Gustaberg can drop it.",
+      "any_order": true,
+      "zone": 106
+    },
+    {
+      "title": "Get a Malboro Vine",
+      "note": "Maymunah, K-7, or Morbol-type monsters.",
+      "done": [
+        {
+          "item": 920
+        },
+        {
+          "event": "230:637"
+        },
+        {
+          "key_item": 147
+        }
+      ],
+      "head": "Get a Malboro Vine",
+      "text": "Maymunah of the Alchemy Guild sells it, open 8:00 to 23:00 game time. Or buy it on the Auction House. Morbol-type monsters also drop it, such as Malboros (levels 25 to 28) in Pashhow Marshlands.",
+      "any_order": true,
+      "zone": 234,
+      "spot": "maymunah"
+    },
+    {
+      "title": "Get a Zinc Ore",
+      "note": "Teerth, H-8, or Celestina in Mhaura, G-8.",
+      "done": [
+        {
+          "item": 642
+        },
+        {
+          "event": "230:637"
+        },
+        {
+          "key_item": 147
+        }
+      ],
+      "head": "Get a Zinc Ore",
+      "text": "Teerth in Bastok Markets and Celestina in Mhaura sell it for the Goldsmiths' Guild. You can also look on the Auction House.",
+      "any_order": true,
+      "places": [
+        [
+          235,
+          "teerth"
+        ],
+        [
+          249,
+          "celestina"
+        ]
+      ]
+    },
+    {
+      "title": "Trade the ingredients",
+      "note": "Amaura, G-6. You get the Cold medicine.",
+      "done": [
+        {
+          "event": "230:637"
+        },
+        {
+          "key_item": 147
+        }
+      ],
+      "head": "Trade the ingredients to Amaura",
+      "text": "Trade the Insect Wing, the Malboro Vine and the Zinc Ore to Amaura together, in one trade with nothing else. You get the key item Cold medicine.",
+      "zone": 230,
+      "spot": "amaura",
+      "cutscene": "230:637"
+    },
+    {
+      "title": "Bring the medicine to Abeaule",
+      "note": "Abeaule, F-8. 2,100 gil.",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "231:614",
-      "head": "Go to Abeaule",
-      "text": "",
+      "head": "Bring the medicine to Abeaule",
+      "text": "Talk to Abeaule with the Cold medicine. You get 2,100 gil and the title Traveling Medicine Man.",
       "zone": 231,
-      "spot": "abeaule"
+      "spot": "abeaule",
+      "cutscene": "231:614"
     }
   ]
 }

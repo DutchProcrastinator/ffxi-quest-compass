@@ -1,8 +1,13 @@
 {
  "page": "A Question of Taste",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Talk to Etteh Sulaej J-9. You will receive the Letter to Angelica.\n• Take the letter to Windurst Waters, and talk to Angelica at the Rarab Tail Hostelry. Then you will receive Angelica's letter and a painting \"Final Fantasy\" that she wants you to hang in Temple of Uggalepih.\n• Go back to Kazham, talk to Etteh Sulaej.\n• Go to (G-8) on the first map for the Temple of Uggalepih, and hang the picture at Stone Picture Frame (it is on the south wall of the Paintbrush Room) to spawn the Golem NM, Trompe L'Oeil .\n • Temple of Uggalepih Survival Guide warp puts you a short distance from the Stone Frame.\n• Defeat the NM, then check the frame and you will obtain a Ripped \"Final Fantasy\" painting.\n • If in a party, there is a 10 minute wait between being able to respawn the NM.\n• Return to Etteh Sulaej. As a reward, you will receive 3000 Gil.\nRepeating the Quest\nYou can repeat the quest. The only difference is when you speak to Angelica, you will instead receive the \"Final Fantasy Part II\" key item rather than the original. The rest of the steps are the same."
+  "• Talk to Etteh Sulaej J-9. You will receive the Letter to Angelica.",
+  "• Take the letter to Windurst Waters, and talk to Angelica at the Rarab Tail Hostelry. Then you will receive Angelica's letter and a painting \"Final Fantasy\" that she wants you to hang in Temple of Uggalepih.",
+  "• Go back to Kazham, talk to Etteh Sulaej.",
+  "• Go to (G-8) on the first map for the Temple of Uggalepih, and hang the picture at Stone Picture Frame (it is on the south wall of the Paintbrush Room) to spawn the Golem NM, Trompe L'Oeil .\n • Temple of Uggalepih Survival Guide warp puts you a short distance from the Stone Frame.",
+  "• Defeat the NM, then check the frame and you will obtain a Ripped \"Final Fantasy\" painting.\n • If in a party, there is a 10 minute wait between being able to respawn the NM.",
+  "• Return to Etteh Sulaej. As a reward, you will receive 3000 Gil."
  ]
 }

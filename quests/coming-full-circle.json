@@ -2,9 +2,8 @@
   "name": "Coming Full Circle",
   "label": "Aht Urhgan quest",
   "order": 4017,
-  "about": "Aht Urhgan quest.",
+  "about": "Take your mythic weapon back to where it began.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 128,
     "bit": 73
@@ -16,19 +15,47 @@
   "requires": [
     "forging-a-new-myth"
   ],
-  "finished": "Quest complete.",
+  "finished": "You get the unlocked level 75 mythic weapon and 3 Imperial Silver Pieces.",
   "steps": [
     {
-      "title": "Go to Nyzul Isle",
-      "note": "BG Wiki says what to do.",
+      "title": "Visit the Seaprince's Tombstone",
+      "note": "Seaprince's Tombstone, E-10, Caedarva Mire. A cutscene plays.",
+      "done": [],
+      "head": "Go back to the Seaprince's Tombstone in Caedarva Mire",
+      "text": "You need the quest Forging a New Myth finished first, with the Serpentking Zahak relief shard and your statless mythic weapon. The tombstone is in the cemetery at E-10, by the west exit of Nashmau or the Caedarva Mire home point. Examine it to see a cutscene.",
+      "zone": 79,
+      "spot": "seaprinces-tombstone"
+    },
+    {
+      "title": "Trade your mythic weapon",
+      "note": "Seaprince's Tombstone, E-10. You get the unlocked level 75 mythic weapon.",
+      "done": [],
+      "head": "Trade your statless mythic weapon to the tombstone",
+      "text": "Trade the mythic weapon to the Seaprince's Tombstone after the cutscene. You get back the fully unlocked level 75 mythic weapon. Keep a free inventory slot.",
+      "zone": 79,
+      "spot": "seaprinces-tombstone"
+    },
+    {
+      "title": "Examine the Palace doors",
+      "note": "Imperial Whitegate, L-9, Aht Urhgan Whitegate. A cutscene plays.",
+      "done": [],
+      "head": "Examine the Palace doors in Aht Urhgan Whitegate",
+      "text": "Take off any weapon you wear, or the cutscene will not start. The mythic weapon must be in your inventory, at any level. Examine the Imperial Whitegate to see the cutscene.",
+      "zone": 50,
+      "spot": "imperial-whitegate"
+    },
+    {
+      "title": "Talk to Naja Salaheem",
+      "note": "Naja Salaheem, I-10. You get 3 Imperial Silver Pieces.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Nyzul Isle",
-      "text": "",
-      "zone": 77
+      "head": "Talk to Naja Salaheem",
+      "text": "Go up to Naja Salaheem to see a cutscene. You get 3 Imperial Silver Pieces and the quest ends. Keep a free inventory slot.",
+      "zone": 50,
+      "spot": "naja-salaheem"
     }
   ]
 }

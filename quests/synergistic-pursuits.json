@@ -2,9 +2,8 @@
   "name": "Synergistic Pursuits",
   "label": "Bastok quest",
   "order": 11089,
-  "about": "Bastok quest.",
+  "about": "Help Hildolf in Metalworks with a Synergy lesson.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 88,
     "bit": 89
@@ -14,18 +13,45 @@
     "bit": 89
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 637,
+      "name": "Slime Oil",
+      "until": 2
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Hildolf",
-      "note": "Hildolf, F-8.",
+      "title": "Talk to Hildolf",
+      "note": "Metalworks, F-8.",
+      "done": [],
+      "head": "Talk to Hildolf",
+      "text": "The original quest for a Synergy crucible was removed; if you need one, talk to a Synergy Engineer instead. Speaking to Hildolf still starts a quest under this name, and he asks for a vial of Slime Oil. You need Bastok fame rank 1.",
+      "zone": 237,
+      "spot": "hildolf"
+    },
+    {
+      "title": "Have a Slime Oil",
+      "note": "Auction House, Odoba, or slimes.",
+      "done": [
+        {
+          "item": 637
+        }
+      ],
+      "head": "Get a Slime Oil",
+      "text": "You need one vial of Slime Oil in your main inventory. Buy it on the Auction House under Alchemy, or from Odoba in Bastok Mines for 1,500 gil if you have Alchemy Guild Initiate rank or higher, or from the Green Thumb Moogle in the Mog Garden for 2,000 gil with a Slime memento. Without buying, slimes drop it, such as Oil Slick (level 7 to 9) in Ranguemont Pass, Rotten Jam (level 12 to 15) in Outer Horutoto Ruins, or Jelly (level 23 to 27) in Korroloka Tunnel."
+    },
+    {
+      "title": "Trade Slime Oil to Hildolf",
+      "note": "Metalworks, F-8. You get three Fewell.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Hildolf",
-      "text": "",
+      "head": "Trade the Slime Oil to Hildolf",
+      "text": "Have a free inventory slot before trading. Trade the Slime Oil to Hildolf and choose a Fewell element. He crafts three of that Fewell for you while explaining the process, and the quest finishes.",
       "zone": 237,
       "spot": "hildolf"
     }

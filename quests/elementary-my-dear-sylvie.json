@@ -41,7 +41,7 @@
       "zone": 265,
       "spot": "dabnorrin",
       "head": "Get the Vessel of summoning from Dabnorrin",
-      "text": "Go to Frontier Bivouac #1 at J-8 in Morimar Basalt Fields and talk to Dabnorrin to receive the Vessel of summoning key item. If you lose the fight ahead, come back to Dabnorrin to buy another Vessel of summoning for 5,000 Bayld, 10 Beastmen's Seals, or 50,000 gil."
+      "text": "Go to Frontier Bivouac #1 at J-8 in Morimar Basalt Fields and talk to Dabnorrin to receive the Vessel of summoning key item. Should you lose that fight, Dabnorrin sells another Vessel of summoning. It costs 10 Beastmen's Seals, 5,000 Bayld or 50,000 gil."
     },
     {
       "title": "Defeat Burgeoning Flames",
@@ -50,7 +50,7 @@
       "zone": 265,
       "spot": "primordial-convergence",
       "head": "Spawn and defeat Burgeoning Flames",
-      "text": "Enter the unmarked area at J-6 and go to the Primordial Convergence at K-6 with Geomancer as your main job. Examine it from the south or west to spawn Burgeoning Flames, a solo Fire Elemental with under 3,800 HP. You have ten minutes, lose your support job and buffs on spawn, and any active Trusts are dismissed; with Rhapsody in Umber you can summon Trusts again before engaging. It does not melee and casts Fire spells quickly (Burn, Fire II, Fire III, Firaga II) for up to about 350 damage without buffs; at item level 119 the fight is trivial."
+      "text": "Enter the unmarked area at J-6 and go to the Primordial Convergence at K-6 with Geomancer as your main job. Burgeoning Flames appears when you examine it from the west or south. This Fire Elemental has less than 3,800 HP and can be beaten solo. You have ten minutes, lose your support job and buffs on spawn, and any active Trusts are dismissed; with Rhapsody in Umber you can summon Trusts again before engaging. It does not melee and casts Fire spells quickly (Burn, Fire II, Fire III, Firaga II) for up to about 350 damage without buffs; at item level 119 the fight is trivial."
     },
     {
       "title": "Examine the Primordial Convergence",
@@ -63,7 +63,7 @@
       "zone": 265,
       "spot": "primordial-convergence",
       "head": "Examine the Primordial Convergence again",
-      "text": "After defeating Burgeoning Flames, examine the Primordial Convergence again for a cutscene and your reward."
+      "text": "Once Burgeoning Flames is down, a second look at the Primordial Convergence plays a cutscene and pays your reward."
     }
   ]
 }

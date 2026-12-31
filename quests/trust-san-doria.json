@@ -2,9 +2,8 @@
   "name": "Trust: San d'Oria",
   "label": "San d'Oria quest",
   "order": 10081,
-  "about": "San d'Oria quest.",
+  "about": "Learn to call on companions through Trust magic.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 119
@@ -17,17 +16,69 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Gondebaud",
-      "note": "Gondebaud, L-6.",
+      "title": "Talk to Gondebaud",
+      "note": "Southern San d'Oria, L-6. You get the Red institute card.",
+      "head": "Talk to Gondebaud",
+      "text": "You need level 5 on any job. Gondebaud does not offer this while another nation's Trust quest is still open, so finish that one first. Talk to Gondebaud and accept to get the Red institute card.",
+      "zone": 230,
+      "spot": "gondebaud",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 2500
+        }
+      ]
+    },
+    {
+      "title": "Talk to Excenmille",
+      "note": "Northern San d'Oria, D-9. First Trust quest: you learn the Excenmille spell.",
+      "head": "Talk to Excenmille",
+      "text": "Talk to Excenmille with the Red institute card. If this is your first Trust quest, you learn the Trust spell Excenmille. If you finished another nation's Trust quest before, you learn the spell, get the San d'Oria Trust permit and the quest ends here.",
+      "zone": 231,
+      "spot": "excenmille",
+      "done": [
+        {
+          "event": "231:893"
+        },
+        {
+          "event": "231:897"
+        },
+        {
+          "key_item": 2501
+        }
+      ]
+    },
+    {
+      "title": "Call Excenmille",
+      "note": "West or East Ronfaure. Use the Trust spell.",
+      "head": "Use the Excenmille Trust spell",
+      "text": "Cast the Trust spell Excenmille in West Ronfaure or East Ronfaure. Trust spells are in their own category of the Magic menu. You cannot call a Trust after you have drawn a monster's attention.",
+      "places": [
+        [
+          100,
+          "sandoria"
+        ],
+        [
+          101,
+          "sandoria"
+        ]
+      ],
+      "done": []
+    },
+    {
+      "title": "Return to Excenmille",
+      "note": "Northern San d'Oria, D-9. You get the San d'Oria Trust permit.",
+      "head": "Talk to Excenmille again",
+      "text": "Talk to Excenmille after you have called the Trust. You get the San d'Oria Trust permit and hand in the Red institute card. If Excenmille only reminds you what to do, cast the spell in West or East Ronfaure first.",
+      "zone": 231,
+      "spot": "excenmille",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Gondebaud",
-      "text": "",
-      "zone": 230,
-      "spot": "gondebaud"
+      ]
     }
   ]
 }

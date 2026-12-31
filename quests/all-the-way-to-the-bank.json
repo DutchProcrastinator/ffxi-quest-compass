@@ -35,7 +35,7 @@
         }
       ],
       "head": "Talk to Peladi Shalmohr at the Mummers' Coalition",
-      "text": "You need Adoulin Fame rank 3, must have finished No Laughing Matter, and must wait until the next Vana'diel day after completing it. Bring 39,432 gil for the quest. Talk to Peladi Shalmohr at the Mummers' Coalition in Western Adoulin (G-10) to start the quest and receive the Tarutaru Sauce invoice key item."
+      "text": "You need Adoulin Fame rank 3, must have finished No Laughing Matter, and must wait until the next Vana'diel day after completing it. Bring 39,432 gil for the quest. The quest starts with Peladi Shalmohr (G-10, the Mummers' Coalition), who gives you the Tarutaru Sauce invoice key item."
     },
     {
       "title": "Pay the five merchants",
@@ -62,7 +62,7 @@
       "spot": "peladi-shalmohr",
       "done": [],
       "head": "Return to Peladi Shalmohr",
-      "text": "Go back to Peladi Shalmohr at the Mummers' Coalition in Western Adoulin (G-10) for a cutscene."
+      "text": "Peladi Shalmohr has a cutscene for you at G-10, so report back."
     },
     {
       "title": "Examine the Mischief Marker",

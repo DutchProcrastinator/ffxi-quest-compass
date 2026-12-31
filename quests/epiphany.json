@@ -24,7 +24,7 @@
         }
       ],
       "head": "Talk to Octavernost",
-      "text": "You must be a level 99 Rune Fencer and have obtained at least one piece of Rune Fencer Relic armor (using a Kupon A-AF +3 to skip earlier quests will not work). Talk to Octavernost at K-9 near the Big Bridge waypoint in Western Adoulin to start the quest.",
+      "text": "You must be a level 99 Rune Fencer and have obtained at least one piece of Rune Fencer Relic armor (using a Kupon A-AF +3 to skip earlier quests will not work). Octavernost starts the quest. Find them in Western Adoulin at K-9, by the big bridge.",
       "zone": 256,
       "spot": "octavernost"
     },
@@ -37,7 +37,7 @@
         }
       ],
       "head": "Check the Meeting Point in Outer Ra'Kaznar",
-      "text": "Go to Outer Ra'Kaznar at M-6, near the enigmatic waypoint warp. Examine the Meeting Point for a cutscene and the Refined Ra'Kaznar fiber key item.",
+      "text": "Go to Outer Ra'Kaznar at M-6. Examine the Meeting Point for a cutscene and the Refined Ra'Kaznar fiber key item.",
       "zone": 274,
       "spot": "meeting-point"
     },
@@ -56,7 +56,7 @@
         }
       ],
       "head": "Return to Octavernost to choose a fight",
-      "text": "Return to Octavernost at K-9 in Western Adoulin and pick one of three solo fights. Iridal core of the tomb is a level 109 fight in King Ranperre's Tomb, Iridal core of the ruins is a level 125 fight in Fei'Yin, and the blank option gives Iridal core of the pass for a level 135 fight in Ranguemont Pass.",
+      "text": "Return to Octavernost at K-9 in Western Adoulin and pick one of three solo fights. There are three choices. Iridal core of the tomb: a level 109 fight (King Ranperre's Tomb). Iridal core of the ruins: level 125 (Fei'Yin). The blank option: Iridal core of the pass, level 135 (Ranguemont Pass).",
       "zone": 256,
       "spot": "octavernost"
     },
@@ -80,7 +80,7 @@
       "note": "Western Adoulin, J-10. Cutscene.",
       "done": [],
       "head": "Check Amchuchu's Laboratory",
-      "text": "You may optionally talk to Octavernost first, who sends you to Amchuchu. Examine Amchuchu's Laboratory at the Inventor's Coalition in Western Adoulin (J-10) for a cutscene.",
+      "text": "You may optionally talk to Octavernost first, who sends you to Amchuchu. A cutscene plays at Amchuchu's Laboratory, inside the Inventor's Coalition (J-10).",
       "zone": 256,
       "spot": "amchuchus-laboratory"
     },

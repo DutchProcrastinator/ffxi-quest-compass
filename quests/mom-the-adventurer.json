@@ -2,32 +2,34 @@
   "name": "Mom, the Adventurer?",
   "label": "Bastok quest",
   "order": 11021,
-  "about": "Bastok quest.",
+  "about": "Deliver a gift from Nbu Latteh to her daughter in Bastok Mines.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 88,
-    "bit": 21
-  },
-  "completed": {
-    "log": 152,
-    "bit": 21
-  },
+  "current": {"log": 88, "bit": 21},
+  "completed": {"log": 152, "bit": 21},
   "requires": [],
+  "bring": [{"item": 13454, "name": "Copper Ring", "until": 2}],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Nbu Latteh",
-      "note": "Nbu Latteh, J-9.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Nbu Latteh",
-      "text": "",
-      "zone": 235,
-      "spot": "nbu-latteh"
-    }
+    {"title": "Talk to Nbu Latteh", "note": "Bastok Markets, J-9. Starts the quest and gives a Fire Crystal.",
+     "done": [{"active": true}],
+     "cutscene": "235:230",
+     "zone": 235, "spot": "nbu-latteh",
+     "head": "Talk to Nbu Latteh",
+     "text": "Talk to Nbu Latteh on Gold Street to start the quest. Leave a free inventory slot: she gives you a Fire Crystal, and the quest will not start if your inventory is full."},
+    {"title": "Have a Copper Ring", "note": "Auction House, merchants in Bastok Markets, or Goldsmithing.",
+     "done": [{"item": 13454}, {"key_item": 107}, {"event": "234:95"}],
+     "head": "Get a Copper Ring",
+     "text": "You need one Copper Ring in your main inventory. You can buy one from the Auction House, or for 69 gil from Carmelide (I-8) or Raghd (J-8) in Bastok Markets. You can also craft one with Goldsmithing level 5 using a Fire Crystal and two Copper Ingots."},
+    {"title": "Trade the Copper Ring to Roh Latteh", "note": "Bastok Mines, H-7. You get Letter from Roh Latteh.",
+     "done": [{"event": "234:95"}, {"key_item": 107}],
+     "zone": 234, "spot": "roh-latteh",
+     "head": "Trade the Copper Ring to Roh Latteh",
+     "text": "Roh Latteh is in the first-floor house on Ore Street. Trade her one Copper Ring to receive the key item Letter from Roh Latteh. Do not read the letter from your Key Items menu, or your gil reward will be cut in half."},
+    {"title": "Return to Nbu Latteh", "note": "Bastok Markets, J-9. Reward: 200 gil (100 gil if you read the letter) and Ringbearer.",
+     "done": [{"completed": true}],
+     "cutscene": "235:233",
+     "zone": 235, "spot": "nbu-latteh",
+     "head": "Talk to Nbu Latteh to finish",
+     "text": "Talk to Nbu Latteh with Letter from Roh Latteh to complete the quest. You receive 200 gil (or 100 gil if you checked the letter) and the title Ringbearer. While your Bastok fame is still level 1, you can zone out and repeat this quest."}
   ]
 }

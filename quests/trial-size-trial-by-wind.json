@@ -2,9 +2,8 @@
   "name": "Trial-Size Trial by Wind",
   "label": "Outlands quest",
   "order": 15050,
-  "about": "Outlands quest.",
+  "about": "A summoner takes a small tuning fork to a one-on-one battle.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 120,
     "bit": 197
@@ -14,20 +13,46 @@
     "bit": 197
   },
   "requires": [],
+  "bring": [
+    {"item": 1546, "name": "Mini Tuning Fork of Wind", "until": 2}
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Rahi Fohlatti",
-      "note": "Rahi Fohlatti, G-9.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Rahi Fohlatti",
-      "text": "",
+      "title": "Talk to Rahi Fohlatti",
+      "note": "Rahi Fohlatti, G-9: you get a Mini Tuning Fork of Wind.",
+      "done": [{"active": true}, {"item": 1546}],
+      "head": "Talk to Rahi Fohlatti in Rabao",
+      "text": "Your main job must be Summoner, at level 20 or higher. You also need fame level 2 in Selbina and Rabao. Rahi Fohlatti starts the quest and gives you a Mini Tuning Fork of Wind. Keep a free inventory slot for it.",
       "zone": 247,
       "spot": "rahi-fohlatti"
+    },
+    {
+      "title": "Trade the fork to Rahi Fohlatti",
+      "note": "Rahi Fohlatti, G-9: you are sent to the Cloister of Gales.",
+      "done": [{"event": "247:109"}],
+      "head": "Trade the fork to Rahi Fohlatti when you are ready",
+      "text": "Prepare first. Only Carbuncle can be summoned in the battle, and you must fight alone. You can use buffs before you go in. Trading the fork to Rahi Fohlatti sends you to the Cloister of Gales. He only does this for the first fork. After a lost fight, walk there from Cape Teriggan.",
+      "zone": 247,
+      "spot": "rahi-fohlatti"
+    },
+    {
+      "title": "Trade the fork to the Wind Protocrystal",
+      "note": "Wind Protocrystal, Cloister of Gales: the arena opens.",
+      "done": [],
+      "head": "Trade the fork to the Wind Protocrystal",
+      "text": "Trade the Mini Tuning Fork of Wind to the Wind Protocrystal in the Cloister of Gales. This takes you into the arena. The fight has a time limit of 15 minutes.",
+      "zone": 113,
+      "spot": "cloister-of-gales"
+    },
+    {
+      "title": "Defeat Garuda Prime",
+      "note": "Cloister of Gales arena: win to finish the quest.",
+      "done": [{"completed": true}],
+      "head": "Defeat Garuda Prime",
+      "text": "Fight Garuda Prime alone, with Carbuncle. Siren also works, but her Clarsach Call is wind and gets absorbed. Bring pet food and a few restoratives if you do not want to use Astral Flow. You get the Scroll of Instant Warp and the Garuda avatar. If you lose, get a new fork from Rahi Fohlatti and try again.",
+      "zone": 113,
+      "spot": "cloister-of-gales"
     }
   ]
 }

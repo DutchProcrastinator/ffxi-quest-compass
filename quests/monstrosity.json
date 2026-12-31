@@ -3,9 +3,9 @@
   "label": "Other areas quest",
   "page": "Monstrosity (Quest)",
   "order": 14030,
-  "about": "Other areas quest.",
+  "about": "Learn to step into the body of a monster.",
   "checked": false,
-  "stub": true,
+  "requires": [],
   "current": {
     "log": 112,
     "bit": 34
@@ -14,21 +14,90 @@
     "log": 176,
     "bit": 34
   },
-  "requires": [],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Suspicious Hume",
-      "note": "Suspicious Hume, E-12.",
+      "title": "Talk to the Suspicious Hume",
+      "note": "Pashhow Marshlands, E-12. Cutscene, starts the quest.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 2350
+        }
+      ],
+      "cutscene": "109:40",
+      "zone": 109,
+      "spot": "suspicious-hume",
+      "head": "Talk to the Suspicious Hume",
+      "text": "Nothing is needed before this. The Suspicious Hume is in Pashhow Marshlands at E-12. Talk to them to start the quest. You are asked for a rabbit hide, a lizard tail or a two-leaf mandragora bud."
+    },
+    {
+      "title": "Get a hide, tail or bud",
+      "note": "Rabbit Hide, Lizard Tail or Two-Leaf Mandragora Bud. One is enough.",
+      "done": [
+        {
+          "item": 856
+        },
+        {
+          "item": 926
+        },
+        {
+          "item": 4368
+        },
+        {
+          "event": "236:419"
+        },
+        {
+          "event": "231:883"
+        },
+        {
+          "event": "240:881"
+        },
+        {
+          "key_item": 2350
+        }
+      ],
+      "head": "Get one of the three items",
+      "text": "You need one rabbit hide, lizard tail or two-leaf mandragora bud. Bog Bunnies just north of the Suspicious Hume drop rabbit hides; they are level 15 to 16, do not attack first, but help each other. Without fighting, Cletae in Southern San d'Oria (D-8) sells a rabbit hide for 80 gil."
+    },
+    {
+      "title": "Trade it to the Suspicious Galka",
+      "note": "Port Bastok, K-12. You get the Ring of supernal disjunction.",
+      "done": [
+        {
+          "event": "236:419"
+        },
+        {
+          "event": "231:883"
+        },
+        {
+          "event": "240:881"
+        },
+        {
+          "key_item": 2350
+        }
+      ],
+      "cutscene": "236:419",
+      "zone": 236,
+      "spot": "suspicious-galka",
+      "head": "Trade the item to the Suspicious Galka",
+      "text": "The Suspicious Galka is in Port Bastok at K-12, near Home Point #2. Trade exactly one of the three items, with nothing else. You get the Ring of supernal disjunction, a key item. The Suspicious Elvaan in Northern San d'Oria (L-8) and the Suspicious Tarutaru in Port Windurst (M-4) take it too."
+    },
+    {
+      "title": "Enter the Odyssean Passage",
+      "note": "Port Bastok, next to the Suspicious Galka. Cutscene in the Feretory.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Suspicious Hume",
-      "text": "",
-      "zone": 109,
-      "spot": "suspicious-hume"
+      "cutscene": "285:2",
+      "zone": 236,
+      "spot": "odyssean-passage",
+      "head": "Enter the Odyssean Passage",
+      "text": "Examine the Odyssean Passage next to the Suspicious Galka and choose to enter. It takes you to the Feretory, where a cutscene finishes the quest. If nothing happens at the passage, check that you have the Ring of supernal disjunction."
     }
   ]
 }

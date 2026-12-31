@@ -2,34 +2,18 @@
   "name": "To Cure a Cough",
   "label": "San d'Oria quest",
   "order": 10019,
-  "about": "San d'Oria quest.",
+  "about": "Help find a remedy for a cough in San d'Oria.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 80,
-    "bit": 20
-  },
-  "completed": {
-    "log": 144,
-    "bit": 20
-  },
-  "requires": [
-    "the-medicine-woman"
-  ],
+  "current": {"log": 80, "bit": 20},
+  "completed": {"log": 144, "bit": 20},
+  "requires": ["the-medicine-woman"],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Nenne",
-      "note": "Nenne, F-6.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Nenne",
-      "text": "",
-      "zone": 230,
-      "spot": "nenne"
-    }
+    {"title": "Talk to Nenne", "note": "Southern San d'Oria, F-6. Nenne tells a story.", "done": [{"event": "230:538"}], "zone": 230, "spot": "nenne", "head": "Talk to Nenne", "text": "You need The Medicine Woman finished, and BG Wiki lists San d'Oria fame 3. Listen to Nenne's story. The quest does not show in your log yet; that happens later, at Amaura."},
+    {"title": "Read the diary up to page 3", "note": "House on Watchdog Alley, G-7, upstairs. Diary on a bedroom table.", "done": [{"event": "230:641"}, {"event": "230:722"}], "zone": 230, "spot": "diary", "head": "Read the diary up to page 3", "text": "Go into the first house on Watchdog Alley and upstairs to a bedroom. Examine the diary on the table and choose to read it. Read on until you have seen page 3; examine it again if it closes before that. If page 3 does not come up, you may need to finish the quest A Squire's Test II first."},
+    {"title": "Talk to Amaura", "note": "Southern San d'Oria, G-6. Amaura asks for thyme moss.", "done": [{"active": true}, {"event": "230:645"}], "zone": 230, "spot": "amaura", "head": "Talk to Amaura", "text": "Amaura asks for thyme moss, and the quest now appears in your log. If Amaura says nothing about it, read the diary up to page 3 first."},
+    {"title": "Get the thyme moss", "note": "Davoi, F-9. Examine the ??? for a key item.", "done": [{"key_item": 153}, {"event": "230:646"}], "zone": 149, "spot": "thyme-moss", "head": "Examine the ??? for thyme moss", "text": "The ??? is behind a one-way barrier in the north middle of F-9. Get into the waterway at J-10 and follow it north and west, then go south at D-8. Examine the ??? to get the thyme moss, a key item."},
+    {"title": "Bring the moss to Amaura", "note": "Southern San d'Oria, G-6. You get the cough medicine.", "done": [{"key_item": 154}, {"event": "230:646"}], "zone": 230, "spot": "amaura", "head": "Take the thyme moss to Amaura", "text": "Talk to Amaura. The moss is a key item, so there is nothing to trade. You get the cough medicine, also a key item."},
+    {"title": "Take the medicine to Nenne", "note": "Southern San d'Oria, F-6. You get a scroll of treasure.", "done": [{"completed": true}], "cutscene": "230:647", "zone": 230, "spot": "nenne", "head": "Take the cough medicine to Nenne", "text": "Talk to Nenne to finish the quest. You get the scroll of treasure, a key item. It points to a signpost in East Ronfaure at H-6: examine that one afterwards for 3,000 gil."}
   ]
 }

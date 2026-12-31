@@ -3,9 +3,8 @@
   "label": "Aht Urhgan 21",
   "page": "Aht Urhgan Mission 21",
   "order": 3020,
-  "about": "Treasures of Aht Urhgan mission.",
+  "about": "Follow Lady Karababa to Salaheem's Sentinels after she takes the Olduum artifact.",
   "checked": false,
-  "stub": true,
   "mission": 20,
   "current": {
     "log": 128,
@@ -17,16 +16,18 @@
   "finished": "Next is Shield of Diplomacy.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Enter Salaheem's Sentinels",
+      "note": "Salaheem's Sentinels, I-10.",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "80:148",
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "cutscene": "50:3093",
+      "head": "Enter Salaheem's Sentinels",
+      "text": "Enter Salaheem's Sentinels in Aht Urhgan Whitegate at I-10 for a cutscene. The mission completes when the cutscene ends.",
+      "zone": 50,
+      "spot": "salaheems-sentinels"
     }
   ]
 }

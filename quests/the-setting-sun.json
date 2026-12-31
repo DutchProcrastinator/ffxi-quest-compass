@@ -2,9 +2,8 @@
   "name": "The Setting Sun",
   "label": "San d'Oria quest",
   "order": 10039,
-  "about": "San d'Oria quest.",
+  "about": "Help Vamorcote get hold of an old key.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 72
@@ -19,18 +18,48 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Vamorcote",
-      "note": "Vamorcote, F-5.",
+      "title": "Talk to Vamorcote",
+      "note": "Vamorcote, F-5. Accept to start the quest.",
+      "head": "Talk to Vamorcote",
+      "text": "You need San d'Oria fame 5 and the quest Blackmail completed. Talk to Vamorcote and accept the request.",
+      "zone": 231,
+      "spot": "vamorcote",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "231:654"
+    },
+    {
+      "title": "Get the Engraved Key",
+      "note": "Island in Batallia Downs, J-11. Defeat Ahtu (level 51-52).",
+      "head": "Defeat Ahtu for the Engraved Key",
+      "text": "Ahtu is a notorious monster that returns every 2 to 4 hours, and it detects by sound. Only The Eldieme Necropolis leads to the island: go in at I-10, keep to the south side until the big G-9 room, drop through its middle grave and take the path south. To reach that room, bring someone to work the gates or have the Magicked astrolabe. Monsters after the drop attack even level 99, so Sneak is recommended.",
+      "zone": 105,
+      "spot": "ahtu",
+      "done": [
+        {
+          "item": 535
+        },
+        {
+          "event": "231:658"
+        }
+      ]
+    },
+    {
+      "title": "Trade the key to Vamorcote",
+      "note": "Vamorcote, F-5. 10,000 gil.",
+      "head": "Trade the Engraved Key to Vamorcote",
+      "text": "Trade the Engraved Key to Vamorcote to finish the quest. You get 10,000 gil.",
+      "zone": 231,
+      "spot": "vamorcote",
+      "cutscene": "231:658",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "231:658",
-      "head": "Go to Vamorcote",
-      "text": "",
-      "zone": 231,
-      "spot": "vamorcote"
+      ]
     }
   ]
 }

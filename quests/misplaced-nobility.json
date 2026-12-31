@@ -3,9 +3,8 @@
   "label": "Aht Urhgan 27",
   "page": "Aht Urhgan Mission 27",
   "order": 3026,
-  "about": "Treasures of Aht Urhgan mission.",
+  "about": "Search Aydeewa Subterrane for the Immortal Rishfee.",
   "checked": false,
-  "stub": true,
   "mission": 26,
   "current": {
     "log": 128,
@@ -17,16 +16,18 @@
   "finished": "Next is Bastion of Knowledge.",
   "steps": [
     {
-      "title": "Go to Aydeewa Subterrane",
-      "note": "BG Wiki says what to do.",
+      "title": "Examine the blank target",
+      "note": "Aydeewa Subterrane, Map 5 (F-8/G-8). Cutscene.",
+      "head": "Examine the blank target in Aydeewa Subterrane",
+      "text": "Enter Aydeewa Subterrane using the Survival Guide, the CL125 Wajaom Woodlands Unity Warp (the entrance is right behind you), or the Wajaom Woodlands entrance at (G-7). You want the west end of Map 5. Either go west on Map 2 from the Survival Guide and take drop point D down, or head south there from G-7. At F-8/G-8 is a target with no name; checking it plays the cutscene that ends the mission.",
+      "zone": 68,
+      "spot": "blank-toau20",
+      "cutscene": "68:12",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Aydeewa Subterrane",
-      "text": "",
-      "zone": 68
+      ]
     }
   ]
 }

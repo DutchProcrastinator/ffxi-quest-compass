@@ -2,9 +2,8 @@
   "name": "The Talekeeper's Gift",
   "label": "Bastok quest",
   "order": 11056,
-  "about": "Bastok quest.",
+  "about": "Bastok Warrior artifact armor quest.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 88,
     "bit": 56
@@ -16,20 +15,99 @@
   "requires": [
     "the-talekeepers-truth"
   ],
+  "bring": [
+    {
+      "item": 4394,
+      "name": "Ginger Cookie",
+      "until": 3
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Deidogg",
-      "note": "Deidogg, H-6.",
+      "title": "Talk to Deidogg",
+      "note": "Bastok Mines, H-6.",
+      "wait": {
+        "day": "game",
+        "zone": true,
+        "after": "the-talekeepers-truth"
+      },
+      "done": [
+        {
+          "event": "234:170"
+        }
+      ],
+      "zone": 234,
+      "spot": "deidogg",
+      "head": "Talk to Deidogg",
+      "text": "You must be a level 50 or higher Warrior, have finished The Talekeeper's Truth, changed zones, and waited until the next Vana'diel day. Speak to Deidogg for a cutscene."
+    },
+    {
+      "title": "Talk to Detzo",
+      "note": "Bastok Mines, I-6.",
+      "done": [
+        {
+          "event": "234:171"
+        }
+      ],
+      "zone": 234,
+      "spot": "detzo",
+      "head": "Talk to Detzo",
+      "text": "Detzo is in the alleyway around the corner from Deidogg. Speak to him for a cutscene. If he mentions a Mythril Sallet, talk to him again."
+    },
+    {
+      "title": "Have a Ginger Cookie",
+      "note": "Auction House, Curio Vendor Moogle, or Valeriano.",
+      "done": [
+        {
+          "item": 4394
+        },
+        {
+          "event": "234:172"
+        }
+      ],
+      "head": "Get a Ginger Cookie",
+      "text": "You need one Ginger Cookie in your main inventory. On the Auction House, look under Food and Sweets. Without the Auction House, buy one for 12 gil from a Curio Vendor Moogle if you have the Rhapsody in Azure key item, or for 11 gil from Valeriano when your nation is first in Conquest. You can also craft it with Cooking."
+    },
+    {
+      "title": "Trade the Ginger Cookie to Deidogg",
+      "note": "Bastok Mines, H-6. Flags the quest.",
+      "done": [
+        {
+          "event": "234:172"
+        },
+        {
+          "active": true
+        }
+      ],
+      "zone": 234,
+      "spot": "deidogg",
+      "head": "Trade a Ginger Cookie to Deidogg",
+      "text": "Trade one Ginger Cookie to Deidogg. The quest is added to your log after this cutscene."
+    },
+    {
+      "title": "Examine the ??? and defeat the three goblins",
+      "note": "Behemoth's Dominion, K-9. Spawns three level 58 to 60 goblin NMs.",
+      "done": [],
+      "cutscene": "127:100",
+      "zone": 127,
+      "spot": "talekeeper-qm",
+      "head": "Examine the ??? and defeat the three goblin NMs",
+      "text": "Checking the ??? calls Doglix Muttsnout (WHM, level 58), Moxnix Nightgoggle (RNG, level 58) and Picklix Longindex (THF, level 60). All three aggressively use Bomb Toss. You can fight them on any job once the quest is active. They can only be spawned once per Vana'diel day."
+    },
+    {
+      "title": "Walk into Qufim Island",
+      "note": "Behemoth's Dominion, M-9. Cutscene and Fighter's Lorica.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Deidogg",
-      "text": "",
-      "zone": 234,
-      "spot": "deidogg"
+      "cutscene": "126:100",
+      "zone": 127,
+      "spot": "qufim",
+      "head": "Walk out to Qufim Island",
+      "text": "After defeating all three goblins, walk out of Behemoth's Dominion into Qufim Island. Teleporting out will not trigger the cutscene. Have a free inventory slot for the Fighter's Lorica."
     }
   ]
 }

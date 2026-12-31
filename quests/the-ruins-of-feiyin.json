@@ -3,9 +3,8 @@
   "label": "San d'Oria 5-1",
   "page": "San d'Oria Mission 5-1",
   "order": 9010,
-  "about": "San d'Oria mission.",
+  "about": "Investigate the ruins of Fei'Yin for San d'Oria.",
   "checked": false,
-  "stub": true,
   "mission": 14,
   "current": {
     "log": 65535,
@@ -17,17 +16,87 @@
   "finished": "Next is The Shadow Lord.",
   "steps": [
     {
-      "title": "Go to Chateau d'Oraguille",
-      "note": "BG Wiki says what to do.",
+      "title": "Enter Chateau d'Oraguille",
+      "note": "Chateau d'Oraguille, from Northern San d'Oria I-6. Cutscene.",
+      "done": [
+        {
+          "event": "233:509"
+        }
+      ],
+      "zone": 233,
+      "head": "Enter Chateau d'Oraguille from Northern San d'Oria",
+      "text": "You must belong to San d'Oria, be Rank 5, and have completed Magicite (San d'Oria 4-1). Walk into Chateau d'Oraguille from Northern San d'Oria at I-6 for a cutscene with King Destin. Northern San d'Oria Home Point #2 is right outside the gate."
+    },
+    {
+      "title": "Accept the mission",
+      "note": "Any San d'Oria Gate Guard.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "places": [
+        [230, "ambrotien"],
+        [230, "endracion"],
+        [231, "grilau"]
+      ],
+      "head": "Talk to a San d'Oria Gate Guard",
+      "text": "Talk to a San d'Oria Gate Guard to accept the mission: Ambrotien in Southern San d'Oria at K-10, Endracion in Southern San d'Oria at F-9, or Grilau in Northern San d'Oria at D-8."
+    },
+    {
+      "title": "Talk to Halver",
+      "note": "Halver, Chateau d'Oraguille I-9. Key item: New Fei'Yin seal.",
+      "done": [
+        {
+          "event": "233:533"
+        },
+        {
+          "key_item": 72
+        }
+      ],
+      "zone": 233,
+      "spot": "halver",
+      "head": "Talk to Halver in Chateau d'Oraguille",
+      "text": "Return to Chateau d'Oraguille and talk to Halver at I-9 to receive the New Fei'Yin seal key item. Bring Trusts or a level 50+ party for the upcoming battle."
+    },
+    {
+      "title": "Enter Fei'Yin",
+      "note": "Fei'Yin, from Beaucedine Glacier J-4 or Home Point #1. Cutscene.",
+      "done": [
+        {
+          "event": "204:1"
+        }
+      ],
+      "zone": 204,
+      "head": "Enter Fei'Yin",
+      "text": "Travel to Fei'Yin for a cutscene with Zeid. If you teleport directly to Qu'Bia Arena via Domenic, zone out into Fei'Yin for the cutscene and then zone back in."
+    },
+    {
+      "title": "Win The Rank 5 Mission",
+      "note": "Qu'Bia Arena, from Fei'Yin K-8. Key item: Burnt seal.",
+      "done": [
+        {
+          "key_item": 73
+        }
+      ],
+      "zone": 204,
+      "spot": "qubia-arena",
+      "head": "Enter Qu'Bia Arena and win The Rank 5 Mission",
+      "text": "From the entrance of Fei'Yin, head east to K-8 (most enemies detect by sound and some by magic) and open the Cermet Portal to enter Qu'Bia Arena. Examine the Burning Circle to enter The Rank 5 Mission; buffs wear off on entry. Defeat Archlich Taber'quoan (a Black Mage who casts Sleepga II, Freeze, and Manafont) while managing two Ancient Sorcerers and spawning Ancient Warriors; only the Archlich must fall to win and receive the Burnt seal key item."
+    },
+    {
+      "title": "Return to Halver",
+      "note": "Halver, Chateau d'Oraguille I-9. Completes the mission.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "233:534",
-      "head": "Go to Chateau d'Oraguille",
-      "text": "",
-      "zone": 233
+      "zone": 233,
+      "spot": "halver",
+      "head": "Talk to Halver in Chateau d'Oraguille",
+      "text": "Return to Chateau d'Oraguille and talk to Halver at I-9 to complete the mission and receive rank points."
     }
   ],
   "completed": {

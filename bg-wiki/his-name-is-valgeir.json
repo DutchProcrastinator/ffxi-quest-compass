@@ -1,8 +1,10 @@
 {
  "page": "His Name Is Valgeir",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Rycharde who gives you an Aragoneu pizza to deliver to Valgeir in Selbina.\n • Rycharde will pay your fare for the next Ferry - Mhaura/Selbina if you choose to take it.\n• Deliver the pizza to Valgeir, Selbina (I-9).\n• Return to Rycharde for your reward.\nNote: You need to wait two, possibly three game days after completing Unending Chase before this quest is offered."
+  "• Speak to Rycharde who gives you an Aragoneu pizza to deliver to Valgeir in Selbina.\nNote: You need to wait two, possibly three game days after completing Unending Chase before this quest is offered.",
+  " • Rycharde will pay your fare for the next Ferry - Mhaura/Selbina if you choose to take it.\n• Deliver the pizza to Valgeir, Selbina (I-9).",
+  "• Return to Rycharde for your reward."
  ]
 }

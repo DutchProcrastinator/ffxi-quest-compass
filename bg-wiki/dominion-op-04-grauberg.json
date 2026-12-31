@@ -1,8 +1,10 @@
 {
  "page": "Dominion Op 04 (Grauberg)",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Accept the quest from the Dominion Sergeant located near Conflux #4.\n• Defeat 5 Faunus Wyverns, which are located around (I-10).\n• Report to any Dominion Sergeant to complete the quest.\nFor more information, see Dominion Ops."
+  "• Accept the quest from the Dominion Sergeant located near Conflux #4.",
+  "• Defeat 5 Faunus Wyverns, which are located around (I-10).",
+  "• Report to any Dominion Sergeant to complete the quest."
  ]
 }

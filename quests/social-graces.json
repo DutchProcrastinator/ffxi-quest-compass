@@ -3,9 +3,8 @@
   "label": "Aht Urhgan 23",
   "page": "Aht Urhgan Mission 23",
   "order": 3022,
-  "about": "Treasures of Aht Urhgan mission.",
+  "about": "Report back to Salaheem's Sentinels after protecting Lady Karababa.",
   "checked": false,
-  "stub": true,
   "mission": 22,
   "current": {
     "log": 128,
@@ -17,16 +16,18 @@
   "finished": "Next is Foiled Ambition.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Enter Salaheem's Sentinels",
+      "note": "Salaheem's Sentinels, I-10. Cutscene.",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "136:18",
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "cutscene": "50:3095",
+      "zone": 50,
+      "spot": "salaheems-sentinels",
+      "head": "Enter Salaheem's Sentinels",
+      "text": "Walk into Salaheem's Sentinels in Aht Urhgan Whitegate at I-10 for a cutscene. This cutscene completes the mission and unlocks Foiled Ambition."
     }
   ]
 }

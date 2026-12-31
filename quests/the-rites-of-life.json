@@ -21,6 +21,7 @@
           "event": "184:39"
         }
       ],
+      "cutscene": ["184:22", "184:36", "184:37", "184:38", "184:39"],
       "head": "Enter Lower Delkfutt's Tower",
       "text": "Walk in from Qufim Island. A long cutscene starts Chapter 1. If you put it off, use Tales' Beginning at H-10 inside the tower.",
       "zone": 126
@@ -45,7 +46,7 @@
           "completed": true
         }
       ],
-      "cutscene": "244:207",
+      "cutscene": ["244:10", "244:206", "244:207"],
       "head": "Talk to Monberaux",
       "text": "He is in the infirmary at G-10, near Home Point #3. You get the Mysterious Amulet.",
       "zone": 244,

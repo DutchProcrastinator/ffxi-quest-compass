@@ -1,8 +1,10 @@
 {
  "page": "Blast from the Past",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Zone in and out if you just completed Star Struck.\n• Speak to Koru-Moru to begin the quest.\n • (Optional) Talk to the NPCs outside for some hints. Specifically: Luuh Koplehn, Bonchacha, Maan-Pokuun.\n  • Maan-Pokuun suggests talking to Yoran-Oran, who recites some cryptic poetry about the past and fossils.\n  • Luuh suggests asking the fisherman's guild. Mhe Quryobhi hasn't heard of the shell, and Tokaka says that Yoran-Oran used to have one.\n  • After getting the hint from Tokaka, Yoran-Oran will now specifically mention the Maze of Shakhrami as a place to find marine fossils.\n• Head to the Maze of Shakhrami.\n• Examine the Fossil Rock at (F-8) on Map 2, to spawn the NM Ichorous Ire. It will drop a Burnite Shell ().\n• Trade the Burnite Shell to Koru-Moru to complete the quest.\n • (Optional) Talk to Yoran-Oran again for some concluding dialogue."
+  "• Zone in and out if you just completed Star Struck.\n• Speak to Koru-Moru to begin the quest.",
+  " • (Optional) Talk to the NPCs outside for some hints. Specifically: Luuh Koplehn, Bonchacha, Maan-Pokuun.\n  • Maan-Pokuun suggests talking to Yoran-Oran, who recites some cryptic poetry about the past and fossils.\n  • Luuh suggests asking the fisherman's guild. Mhe Quryobhi hasn't heard of the shell, and Tokaka says that Yoran-Oran used to have one.\n  • After getting the hint from Tokaka, Yoran-Oran will now specifically mention the Maze of Shakhrami as a place to find marine fossils.\n• Head to the Maze of Shakhrami.\n• Examine the Fossil Rock at (F-8) on Map 2, to spawn the NM Ichorous Ire. It will drop a Burnite Shell ().",
+  "• Trade the Burnite Shell to Koru-Moru to complete the quest.\n • (Optional) Talk to Yoran-Oran again for some concluding dialogue."
  ]
 }

@@ -2,9 +2,8 @@
   "name": "Glyph Hanger",
   "label": "Windurst quest",
   "order": 12013,
-  "about": "Windurst quest.",
+  "about": "Carry a note about an unreadable letter for a scholar in Windurst.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 30
@@ -17,16 +16,49 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Hariga-Origa",
-      "note": "Hariga-Origa, F-8.",
+      "title": "Talk to Hariga-Origa",
+      "note": "Hariga-Origa, F-8. You get the Note from Hariga-Origa.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 25
+        }
+      ],
+      "cutscene": "238:381",
+      "head": "Talk to Hariga-Origa",
+      "text": "Talk to Hariga-Origa and accept the request. You get the key item Note from Hariga-Origa, to take to Ipupu.",
+      "zone": 238,
+      "spot": "hariga-origa"
+    },
+    {
+      "title": "Take the note to Ipupu",
+      "note": "Ipupu, J-8. You get the Note from Ipupu.",
+      "done": [
+        {
+          "event": "115:47"
+        },
+        {
+          "key_item": 26
+        }
+      ],
+      "head": "Talk to Ipupu",
+      "text": "Talk to Ipupu, who is near the entrance to Windurst Waters. Ipupu takes your note and gives you the key item Note from Ipupu.",
+      "zone": 115,
+      "spot": "ipupu"
+    },
+    {
+      "title": "Return to Hariga-Origa",
+      "note": "Hariga-Origa, F-8. The quest ends.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "238:385",
-      "head": "Go to Hariga-Origa",
-      "text": "",
+      "head": "Talk to Hariga-Origa",
+      "text": "Bring the Note from Ipupu to Hariga-Origa. You get 2,000 experience points, and the Map of the Horutoto Ruins if you do not have it yet.",
       "zone": 238,
       "spot": "hariga-origa"
     }

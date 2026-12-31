@@ -1,8 +1,14 @@
 {
  "page": "Give a Moogle a Break",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Place a Bronze Bed in your Mog House.\n• Wait one earth minute, then speak to the Moogle.\n • If you have enough fame, you will receive a cutscene.\n • If you get the cutscene for A Moogle Kupo d'Etat you need to speak again.\n • If you have an item that gives weekly conquest rewards, such as Aurum Coffer, you may need to remove this item from your layout in order to trigger the quest\n• Trade your Moogle a Power Bow and a Beetle Ring.\n • You can purchase a Power Bow from a Records of Eminence NPC using Sparks (Equ. Lv.10 - 19)\n • Beetle Ring +1 does NOT count\n• When your Moogle returns from his trip after one earth minute, (but somehow never leaving your Mog House), he will give you a Mog Safe that holds 60 items."
+  "",
+  "• Place a Bronze Bed in your Mog House.",
+  "• Wait one earth minute, then speak to the Moogle.\n • If you have enough fame, you will receive a cutscene.\n • If you get the cutscene for A Moogle Kupo d'Etat you need to speak again.\n • If you have an item that gives weekly conquest rewards, such as Aurum Coffer, you may need to remove this item from your layout in order to trigger the quest",
+  "• You can purchase a Power Bow from a Records of Eminence NPC using Sparks (Equ. Lv.10 - 19)",
+  "• Beetle Ring +1 does NOT count",
+  "• Trade your Moogle a Power Bow and a Beetle Ring.",
+  "• When your Moogle returns from his trip after one earth minute, (but somehow never leaving your Mog House), he will give you a Mog Safe that holds 60 items."
  ]
 }

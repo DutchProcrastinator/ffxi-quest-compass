@@ -2,9 +2,8 @@
   "name": "Master Missing, Master Missed",
   "label": "Abyssea quest",
   "order": 5186,
-  "about": "Abyssea quest.",
+  "about": "Look for signs of Eight of Clubs's missing master in Abyssea - Grauberg.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 65
@@ -19,16 +18,43 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Grauberg",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Eight of Clubs",
+      "note": "Abyssea - Grauberg, H-8. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Eight of Clubs in Abyssea - Grauberg",
+      "text": "You need Fame level 2 in Abyssea - Grauberg. You do not need to zone after finishing The Mysterious Head Patrol. Talk to Eight of Clubs at H-8, southeast of Veridical Conflux #05, to start the quest.",
+      "zone": 254,
+      "spot": "eight-of-clubs"
+    },
+    {
+      "title": "Examine the Faint Glister",
+      "note": "Abyssea - Grauberg, J-8. Receive the Elegant gemstone.",
+      "done": [
+        {
+          "key_item": 1712
+        }
+      ],
+      "head": "Examine the Faint Glister in Abyssea - Grauberg",
+      "text": "Go to the northwest corner of J-8, south of Veridical Conflux #08 or a short walk east from Eight of Clubs. Examine the Faint Glister there to receive the Elegant gemstone key item.",
+      "zone": 254,
+      "spot": "faint-glister"
+    },
+    {
+      "title": "Return to Eight of Clubs",
+      "note": "Abyssea - Grauberg, H-8. Receive 800 Cruor.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Grauberg",
-      "text": "",
-      "zone": 254
+      "head": "Return to Eight of Clubs in Abyssea - Grauberg",
+      "text": "Talk to Eight of Clubs at H-8 again to finish the quest and receive 800 Cruor.",
+      "zone": 254,
+      "spot": "eight-of-clubs"
     }
   ]
 }

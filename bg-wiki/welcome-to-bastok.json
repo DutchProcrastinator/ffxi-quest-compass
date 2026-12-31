@@ -1,8 +1,11 @@
 {
  "page": "Welcome to Bastok",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Obtain a Shell Shield either via Auction House or by farming it from Young Quadavs in North Gustaberg, South Gustaberg, Palborough Mines or Konschtat Highlands\n• You will notice that only levels 7+ of the following jobs can equip the shield: WAR / RDM / PLD / BST / SAM\n• Speak to Powhatan to start the quest. (Inside Steaming Sheep)\n• Equip the shield.\n• Speak to Bartolomeo in Port Bastok (F-7) (Downstairs Air Travel Agency, enter through Arrival's Exit)\n• After the cutscene, return to Powhatan and complete quest."
+  "• Speak to Powhatan to start the quest. (Inside Steaming Sheep)",
+  "• Obtain a Shell Shield either via Auction House or by farming it from Young Quadavs in North Gustaberg, South Gustaberg, Palborough Mines or Konschtat Highlands\n• You will notice that only levels 7+ of the following jobs can equip the shield: WAR / RDM / PLD / BST / SAM",
+  "• Equip the shield.\n• Speak to Bartolomeo in Port Bastok (F-7) (Downstairs Air Travel Agency, enter through Arrival's Exit)",
+  "• After the cutscene, return to Powhatan and complete quest."
  ]
 }

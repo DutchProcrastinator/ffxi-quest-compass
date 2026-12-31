@@ -36,7 +36,7 @@
       "zone": 143,
       "spot": "peculiar-fissure",
       "head": "Examine the Peculiar Fissure",
-      "text": "Go to Palborough Mines, Map 3, at G-8; the Palborough Mines Home Point is the fastest way. Examine the Peculiar Fissure, bang on the rock three times, and then think."
+      "text": "Go to Palborough Mines, Map 3, at G-8. Examine the Peculiar Fissure, bang on the rock three times, and then think."
     },
     {
       "title": "Return to Raibaht",
@@ -70,7 +70,7 @@
       "zone": 143,
       "spot": "peculiar-fissure",
       "head": "Spawn and defeat Incensed Pineapple",
-      "text": "Return to the Peculiar Fissure in Palborough Mines, Map 3, at G-8 and examine it for a short cutscene. Examine it again to spawn Incensed Pineapple, a bomb NM; only players at this step or who have finished the quest can help. Dispel its Berserk right away so it does not use Self-Destruct, and bring multiple dispels or stuns because it spams Blaze Spikes and Berserk; Trusts that dispel such as Qultada, Koru-Moru, Arciela, Ovjang, and Ajido-Marujido help. If it uses Self-Destruct before 1 HP, you fail and must re-examine the Contemplation Site and trade another Sabiki Rig for a new key item."
+      "text": "Return to the Peculiar Fissure in Palborough Mines, Map 3, at G-8 and examine it for a short cutscene. A second examination brings out Incensed Pineapple, a bomb NM. Help is only possible from players on this step or done with the quest. Dispel its Berserk right away so it does not use Self-Destruct, and bring multiple dispels or stuns because it spams Blaze Spikes and Berserk; Trusts that dispel such as Qultada, Koru-Moru, Arciela, Ovjang, and Ajido-Marujido help. If it uses Self-Destruct before 1 HP, you fail and must re-examine the Contemplation Site and trade another Sabiki Rig for a new key item."
     },
     {
       "title": "Examine the Peculiar Fissure again",

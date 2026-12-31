@@ -2,9 +2,8 @@
   "name": "Dominion Op 10 (Grauberg)",
   "label": "Abyssea quest",
   "order": 5176,
-  "about": "Abyssea quest.",
+  "about": "Defeat glen crabs in Abyssea - Grauberg for the Resistance.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 187
@@ -17,16 +16,41 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Grauberg",
-      "note": "BG Wiki says what to do.",
+      "title": "Accept the quest from the Dominion Sergeant",
+      "note": "Abyssea - Grauberg, G-12 (near Conflux #4).",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 254,
+      "spot": "dsgt-cornelia",
+      "head": "Talk to the Dominion Sergeant near Conflux #4",
+      "text": "Talk to the Dominion Sergeant at G-12 near Veridical Conflux #04 in Abyssea - Grauberg and accept Dominion Op 10. You need Abyssea - Grauberg fame level 1. Only one Dominion Op can be active at a time."
+    },
+    {
+      "title": "Defeat 5 Glen Crabs",
+      "note": "Abyssea - Grauberg, around G-11.",
+      "done": [],
+      "zone": 254,
+      "head": "Defeat 5 Glen Crabs around G-11",
+      "text": "Hunt 5 Glen Crabs around G-11 in Abyssea - Grauberg. They are level 85 to 100 aquans that detect by sound, resist Water, and are weak to Ice."
+    },
+    {
+      "title": "Report to any Dominion Sergeant",
+      "note": "Abyssea - Grauberg (G-12, F-10, or L-6).",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Grauberg",
-      "text": "",
-      "zone": 254
+      "places": [
+        [254, "dsgt-cornelia"],
+        [254, "dsgt-tosuka"],
+        [254, "dsgt-wolfgang"]
+      ],
+      "head": "Report back to a Dominion Sergeant",
+      "text": "Return to any Dominion Sergeant in Abyssea - Grauberg (G-12, F-10, or L-6) to complete the quest. You receive Experience Points, Cruor, Dominion Notes, and a chance at a random Empyrean Armor +1 Body or Hands seal. This quest is repeatable."
     }
   ]
 }

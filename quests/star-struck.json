@@ -2,33 +2,30 @@
   "name": "Star Struck",
   "label": "Windurst quest",
   "order": 12011,
-  "about": "Windurst quest.",
+  "about": "Help a Windurst scholar with a peculiar request.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 96,
-    "bit": 10
-  },
-  "completed": {
-    "log": 160,
-    "bit": 10
-  },
+  "current": {"log": 96, "bit": 10},
+  "completed": {"log": 160, "bit": 10},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Koru-Moru",
-      "note": "Koru-Moru, E-7.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "239:211",
-      "head": "Go to Koru-Moru",
-      "text": "",
-      "zone": 239,
-      "spot": "koru-moru"
-    }
+    {"title": "Get a Torn Epistle", "note": "Savanna Rarabs, West Sarutabaruta",
+     "done": [{"item": 584}, {"active": true}, {"event": "239:197"}],
+     "zone": 115,
+     "head": "Get a Torn Epistle from Savanna Rarabs", "text": "You need a Torn Epistle before Koru-Moru gives you this quest. Savanna Rarabs in West Sarutabaruta drop it, but rarely. They are low level and not aggressive."},
+    {"title": "Talk to Koru-Moru", "note": "Windurst Walls, E-7. The quest starts.",
+     "done": [{"active": true}],
+     "cutscene": "239:197",
+     "zone": 239, "spot": "koru-moru",
+     "head": "Talk to Koru-Moru", "text": "Have the Torn Epistle with you and agree to help. You may also trade the Torn Epistle to Koru-Moru for 50 gil, but the quest does not need that."},
+    {"title": "Get a Meteorite", "note": "Crawlers on Starfall Hillock, West Sarutabaruta",
+     "done": [{"item": 582}, {"event": "239:211"}],
+     "zone": 115,
+     "head": "Get a Meteorite from crawlers", "text": "Only the crawlers on Starfall Hillock, in the hills in the northeast of West Sarutabaruta, drop it, and rarely. Crawlers elsewhere in the zone don't. They don't attack first, but they help each other when you fight one."},
+    {"title": "Trade the Meteorite to Koru-Moru", "note": "Windurst Walls, E-7. You get the reward.",
+     "done": [{"completed": true}],
+     "cutscene": "239:211",
+     "zone": 239, "spot": "koru-moru",
+     "head": "Trade the Meteorite to Koru-Moru", "text": "Trade exactly one Meteorite and nothing else. Keep a free inventory slot: you get a Compound Eye Circlet."}
   ]
 }

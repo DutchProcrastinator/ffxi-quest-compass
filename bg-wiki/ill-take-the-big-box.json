@@ -1,8 +1,15 @@
 {
  "page": "I'll Take the Big Box",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Travel to Norg and speak with Ryoma to receive the quest.\n • If you just completed 20 in Pirate Years you will need to zone and re-enter Norg for Ryoma to begin this quest\n• Talk to Ensetsu in Port Bastok at (I-5), who tells you to speak with Leodarion.\n• Head to Rabao and talk to Leodarion at (F-8) on the west side of the lake near the windmill.\n• Leodarion will request an Oak Pole, which is purchasable via Sparks from a Records of Eminence NPC:\n • Rolandienne in Southern San d'Oria (G-10)\n • Isakoth in Bastok Markets (E-11)\n • Fhelm Jobeizat in Windurst Woods (J-10)\n • Eternal Flame in Western Adoulin (H-11)\n  • Costs 156 Sparks. Can be found under \"Equ. Lv. 40 - 50.\", on Page 2.\n• After trading it to him, speak to Leodarion again on the next Vana'diel day. You will receive the Seance staff with instructions to travel to Mhaura.\n• Once in Mhaura, take the ferry to Selbina so that you will be traveling at nighttime.\n • Suitable ferry departure times for this quest leave Mhaura at 16:00 and 0:00.\n• The NM Enagakure will spawn on the main deck.\n • On the ferry departing at 0:00, it will already be on the deck and will disappear at 4:00.\n • On the ferry departing at 16:00, you must wait for night time at 20:00 for it to appear.\n • Make sure you have unloaded FastCS, as they will cause you to be booted straight to Selbina if zoning into the Mhaura-Selbina Ferry at night.\n• Once you have defeated Enagakure, make sure you have at least one inventory slot free and wait until the ferry docks in Selbina.\n• You will receive a cutscene, Ninja Hakama, and the quest will be complete."
+  "• Travel to Norg and speak with Ryoma to receive the quest.\n • If you just completed 20 in Pirate Years you will need to zone and re-enter Norg for Ryoma to begin this quest",
+  "• Talk to Ensetsu in Port Bastok at (I-5), who tells you to speak with Leodarion.",
+  "• Head to Rabao and talk to Leodarion at (F-8) on the west side of the lake near the windmill.",
+  "• Leodarion will request an Oak Pole, which is purchasable via Sparks from a Records of Eminence NPC:\n • Rolandienne in Southern San d'Oria (G-10)\n • Isakoth in Bastok Markets (E-11)\n • Fhelm Jobeizat in Windurst Woods (J-10)\n • Eternal Flame in Western Adoulin (H-11)\n  • Costs 156 Sparks. Can be found under \"Equ. Lv. 40 - 50.\", on Page 2.",
+  "• After trading it to him, speak to Leodarion again on the next Vana'diel day. You will receive the Seance staff with instructions to travel to Mhaura.",
+  "• After trading it to him, speak to Leodarion again on the next Vana'diel day. You will receive the Seance staff with instructions to travel to Mhaura.",
+  "• Once in Mhaura, take the ferry to Selbina so that you will be traveling at nighttime.\n • Suitable ferry departure times for this quest leave Mhaura at 16:00 and 0:00.\n• The NM Enagakure will spawn on the main deck.\n • On the ferry departing at 0:00, it will already be on the deck and will disappear at 4:00.\n • On the ferry departing at 16:00, you must wait for night time at 20:00 for it to appear.\n • Make sure you have unloaded FastCS, as they will cause you to be booted straight to Selbina if zoning into the Mhaura-Selbina Ferry at night.",
+  "• Once you have defeated Enagakure, make sure you have at least one inventory slot free and wait until the ferry docks in Selbina.\n• You will receive a cutscene, Ninja Hakama, and the quest will be complete."
  ]
 }

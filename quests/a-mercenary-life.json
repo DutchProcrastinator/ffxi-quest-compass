@@ -3,9 +3,8 @@
   "label": "Aht Urhgan 8",
   "page": "Aht Urhgan Mission 8",
   "order": 3007,
-  "about": "Treasures of Aht Urhgan mission.",
+  "about": "Return to Salaheem's Sentinels for your next assignment.",
   "checked": false,
-  "stub": true,
   "mission": 7,
   "current": {
     "log": 128,
@@ -17,16 +16,18 @@
   "finished": "Next is Undersea Scouting.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Return to Salaheem's Sentinels",
+      "note": "Aht Urhgan Whitegate (I-10), cutscene.",
+      "zone": 50,
+      "spot": "salaheems-sentinels",
+      "cutscene": "50:3050",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "80:85",
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Zone and return to Salaheem's Sentinels",
+      "text": "Leave Aht Urhgan Whitegate and come back, then enter Salaheem's Sentinels at I-10 for a cutscene. You must choose both topics during the cutscene to advance and finish the mission."
     }
   ]
 }

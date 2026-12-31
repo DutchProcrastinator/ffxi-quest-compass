@@ -1,8 +1,10 @@
 {
  "page": "The Perils of Kororo",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "You do not need to zone after completing Master Missing, Master Missed to start this quest.\n• Speak to Kororo (A) at (H-13), southwest of Conflux #2, to start this quest.\n• Talk to Eight of Clubs (A) at (H-8).\n • He is a short walk from Conflux #5\n• Return and speak to Kororo (A) at (H-13) to complete the quest."
+  "You do not need to zone after completing Master Missing, Master Missed to start this quest.\n• Speak to Kororo (A) at (H-13), southwest of Conflux #2, to start this quest.",
+  "• Talk to Eight of Clubs (A) at (H-8).\n • He is a short walk from Conflux #5",
+  "• Return and speak to Kororo (A) at (H-13) to complete the quest."
  ]
 }

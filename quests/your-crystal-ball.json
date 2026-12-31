@@ -2,33 +2,35 @@
   "name": "Your Crystal Ball",
   "label": "Jeuno quest",
   "order": 13012,
-  "about": "Jeuno quest.",
+  "about": "A fortune teller in Lower Jeuno needs a new crystal ball.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 104,
-    "bit": 9
-  },
-  "completed": {
-    "log": 168,
-    "bit": 9
-  },
   "requires": [],
+  "current": {"log": 104, "bit": 9},
+  "completed": {"log": 168, "bit": 9},
+  "bring": [{"item": 557, "name": "Ahriman Lens", "until": 2}],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Kurou-Morou",
-      "note": "Kurou-Morou, I-7.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "245:196",
-      "head": "Go to Kurou-Morou",
-      "text": "",
-      "zone": 245,
-      "spot": "kurou-morou"
-    }
+    {"title": "Talk to Kurou-Morou", "note": "Lower Jeuno, I-7. Starts the quest.",
+     "done": [{"active": true}],
+     "cutscene": "245:194",
+     "zone": 245, "spot": "kurou-morou",
+     "head": "Talk to Kurou-Morou", "text": "You need Jeuno fame 2 for this quest. Kurou-Morou is the fortune teller above the Auction House. Accept when asked to bring a crystal ball."},
+    {"title": "Have an Ahriman Lens", "note": "From Ahriman-type monsters, such as Bat Eyes and Evil Eyes",
+     "done": [{"item": 557}, {"item": 556}],
+     "head": "Get an Ahriman Lens", "text": "It can't be bought on the Auction House, so get it from a flying eye monster. Bat Eyes are level 42 to 44 in Ranguemont Pass and 40 to 42 on Beaucedine Glacier. Evil Eyes in Xarcabard are level 45 to 48 and attack on sight. If you already put a lens in the pool, you don't need another: tick this step."},
+    {"title": "Trade the lens to the Rockwell", "note": "Maze of Shakhrami, G-5",
+     "done": [{"item": 556}],
+     "zone": 198, "spot": "rockwell",
+     "head": "Trade the Ahriman Lens to the Rockwell", "text": "The Rockwell is on the first map, at the top of the path east of the exit to Attohwa Chasm. Trade it one Ahriman Lens. A message says the lens is in the pool. This only works after you have accepted the quest."},
+    {"title": "Examine the Rockwell", "note": "Maze of Shakhrami, G-5. You get the Divination Sphere.",
+     "done": [{"item": 556}, {"event": "245:196"}],
+     "cutscene": "198:52",
+     "zone": 198, "spot": "rockwell",
+     "head": "Wait a minute, then examine the Rockwell", "text": "Wait one real minute after the trade, then examine the Rockwell to get the Divination Sphere. If you are too early, it tells you to wait a bit longer. Keep one inventory slot free. If you had no room, make some and examine it again."},
+    {"title": "Trade the sphere to Kurou-Morou", "note": "Lower Jeuno, I-7",
+     "done": [{"completed": true}],
+     "cutscene": "245:196",
+     "zone": 245, "spot": "kurou-morou",
+     "head": "Trade the Divination Sphere to Kurou-Morou", "text": "Trade the sphere; talking is not enough. This finishes the quest, and from then on Kurou-Morou will tell your fortune when you ask."}
   ]
 }

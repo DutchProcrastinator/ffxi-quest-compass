@@ -2,9 +2,8 @@
   "name": "Voidwatch Ops: Border Crossing",
   "label": "Outlands quest",
   "order": 15014,
-  "about": "Outlands quest.",
+  "about": "Take orders from the Voidwatch and help two of its agents.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 120,
     "bit": 100
@@ -17,17 +16,60 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Kieran",
-      "note": "Kieran, I-8.",
+      "title": "Speak to Kieran",
+      "note": "Kieran, Norg, I-8. A cutscene plays and you get the key item Ashen stratum abyssite.",
+      "head": "Speak to Kieran in Norg",
+      "text": "You need an Adventurer's Certificate and level 75 or higher. No other Voidwatch quest has to be done first. Kieran shows you a cutscene and gives you the key item Ashen stratum abyssite.",
+      "zone": 252,
+      "spot": "kieran",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 1447
+        }
+      ]
+    },
+    {
+      "title": "Speak to Hildegard",
+      "note": "Hildegard, Kazham, F-9. Starts VW Op. 054: Elshimo List.",
+      "head": "Speak to Hildegard in Kazham",
+      "text": "Hildegard gives you the first sub-quest, VW Op. 054: Elshimo List. Talk to her before you kill any Voidwatch monsters, or those kills will not count.",
+      "zone": 250,
+      "spot": "hildegard",
+      "any_order": true,
+      "done": []
+    },
+    {
+      "title": "Speak to Gushing Spring",
+      "note": "Gushing Spring, Rabao, G-8. Starts VW Op. 101: Detour to Zepwell.",
+      "head": "Speak to Gushing Spring in Rabao",
+      "text": "Gushing Spring gives you the second sub-quest, VW Op. 101: Detour to Zepwell. Talk to this NPC before you kill any Voidwatch monsters, or those kills will not count.",
+      "zone": 247,
+      "spot": "gushing-spring",
+      "any_order": true,
+      "done": []
+    },
+    {
+      "title": "Finish both sub-quests",
+      "note": "Voidwatch fights for VW Op. 054 and VW Op. 101.",
+      "head": "Finish both sub-quests",
+      "text": "Do VW Op. 054: Elshimo List and VW Op. 101: Detour to Zepwell. Both have to be finished before you go back to Kieran.",
+      "done": []
+    },
+    {
+      "title": "Return to Kieran",
+      "note": "Kieran, Norg, I-8. Completes the quest.",
+      "head": "Return to Kieran in Norg",
+      "text": "With both sub-quests finished, talk to Kieran again to complete the quest.",
+      "zone": 252,
+      "spot": "kieran",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Kieran",
-      "text": "",
-      "zone": 252,
-      "spot": "kieran"
+      ]
     }
   ]
 }

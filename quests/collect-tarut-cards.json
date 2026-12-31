@@ -2,9 +2,8 @@
   "name": "Collect Tarut Cards",
   "label": "Jeuno quest",
   "order": 13013,
-  "about": "Jeuno quest.",
+  "about": "Gather a full set of fortune-telling cards for Chululu.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 10
@@ -17,18 +16,92 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Chululu",
-      "note": "Chululu, I-8.",
+      "title": "Talk to Chululu",
+      "note": "Chululu, Lower Jeuno I-8. You get five copies of one Tarut card.",
+      "head": "Talk to Chululu and accept",
+      "text": "You need Jeuno fame 3 (BG Wiki says 2). Talk to Chululu and accept the quest. Keep an inventory slot free. You get five copies of one of the four cards, picked at random.",
+      "zone": 245,
+      "spot": "chululu",
+      "cutscene": "245:28",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Get Tarut:Death",
+      "note": "From another player, or in a new batch from Chululu.",
+      "head": "Get a Tarut:Death card",
+      "text": "You need at least one Tarut:Death. Trade your spare cards with other players, or buy it from a bazaar; it is not sold on the Auction House. Without other players, talk to Chululu after midnight in Japan for five more cards of one random kind. You may already have this one.",
+      "any_order": true,
+      "done": [
+        {
+          "item": 559
+        },
+        {
+          "event": "245:200"
+        }
+      ]
+    },
+    {
+      "title": "Get Tarut:The Hermit",
+      "note": "From another player, or in a new batch from Chululu.",
+      "head": "Get a Tarut:The Hermit card",
+      "text": "You need at least one Tarut:The Hermit. Trade your spare cards with other players, or buy it from a bazaar; it is not sold on the Auction House. Without other players, talk to Chululu after midnight in Japan for five more cards of one random kind. You may already have this one.",
+      "any_order": true,
+      "done": [
+        {
+          "item": 562
+        },
+        {
+          "event": "245:200"
+        }
+      ]
+    },
+    {
+      "title": "Get Tarut:The King",
+      "note": "From another player, or in a new batch from Chululu.",
+      "head": "Get a Tarut:The King card",
+      "text": "You need at least one Tarut:The King. Trade your spare cards with other players, or buy it from a bazaar; it is not sold on the Auction House. Without other players, talk to Chululu after midnight in Japan for five more cards of one random kind. You may already have this one.",
+      "any_order": true,
+      "done": [
+        {
+          "item": 561
+        },
+        {
+          "event": "245:200"
+        }
+      ]
+    },
+    {
+      "title": "Get Tarut:The Fool",
+      "note": "From another player, or in a new batch from Chululu.",
+      "head": "Get a Tarut:The Fool card",
+      "text": "You need at least one Tarut:The Fool. Trade your spare cards with other players, or buy it from a bazaar; it is not sold on the Auction House. Without other players, talk to Chululu after midnight in Japan for five more cards of one random kind. You may already have this one.",
+      "any_order": true,
+      "done": [
+        {
+          "item": 558
+        },
+        {
+          "event": "245:200"
+        }
+      ]
+    },
+    {
+      "title": "Trade the cards to Chululu",
+      "note": "Chululu, Lower Jeuno I-8. Trade one of each card.",
+      "head": "Trade the four cards to Chululu",
+      "text": "Trade Chululu one Tarut:Death, one Tarut:The Hermit, one Tarut:The King and one Tarut:The Fool in a single trade.",
+      "zone": 245,
+      "spot": "chululu",
+      "cutscene": "245:200",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "245:200",
-      "head": "Go to Chululu",
-      "text": "",
-      "zone": 245,
-      "spot": "chululu"
+      ]
     }
   ]
 }

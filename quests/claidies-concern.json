@@ -39,7 +39,7 @@
       "text": "Walk west from the Central Garden toward Queen Leaute's Memorial Garden at F-7 in Chateau d'Oraguille. A cutscene plays as you approach."
     },
     {
-      "title": "Harvest a Solidago flower",
+      "title": "Harvest a Solidago flower", "scan": {"7": "Harvesting Point"},
       "note": "Attohwa Chasm, H-8. Key item: Solidago flower.",
       "zone": 7,
       "spot": "harvesting-point",
@@ -49,7 +49,7 @@
         }
       ],
       "head": "Harvest the glowing flower in Attohwa Chasm",
-      "text": "Bring regular Sickles (buy them from NPCs such as Blingbrix in Bastok Markets [S] at I-7 for 300 gil, craft them with Smithing, or buy them on the Auction House). Trailblazing Sickles and their +1 version do not work here. Unity Warp 125 is the fastest way into Attohwa Chasm; turn around and follow the tunnel to H-8 near the Flesh Eaters, then trade a Sickle to the glowing Harvesting Point to get the Solidago flower."
+      "text": "Bring regular Sickles (buy them from NPCs such as Blingbrix in Bastok Markets [S] at I-7 for 300 gil, craft them with Smithing, or buy them on the Auction House). Trailblazing Sickles and their +1 version do not work here. Turn around and follow the tunnel to H-8 near the Flesh Eaters, then trade a Sickle to the glowing Harvesting Point to get the Solidago flower."
     },
     {
       "title": "Talk to Chalvatot",

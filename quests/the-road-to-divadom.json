@@ -2,9 +2,8 @@
   "name": "The Road to Divadom",
   "label": "Jeuno quest",
   "order": 13094,
-  "about": "Jeuno quest.",
+  "about": "Follow Laila's childhood memory of a piper to become a better dancer.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 97
@@ -16,21 +15,101 @@
   "requires": [
     "the-unfinished-waltz"
   ],
+  "bring": [
+    {
+      "item": 2558,
+      "name": "Block of Yagudo Glue",
+      "until": 4
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Laila",
-      "note": "Laila, G-7.",
+      "title": "Talk to Laila",
+      "note": "Upper Jeuno, G-7. Cutscene, starts the quest.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "244:10136"
+        }
+      ],
+      "wait": {
+        "day": "game",
+        "zone": true,
+        "after": "the-unfinished-waltz"
+      },
+      "zone": 244,
+      "spot": "laila",
+      "head": "Talk to Laila",
+      "text": "You need The Unfinished Waltz done, Dancer as your main job at level 50 or higher, and Jeuno fame 1. Zone and wait for a new game day after The Unfinished Waltz, then talk to Laila. Stay on Dancer for the whole quest. Later you need a Block of Yagudo Glue, so you can get one already."
+    },
+    {
+      "title": "Enter Jugner Forest [S]",
+      "note": "Jugner Forest [S]. Cutscene on entering.",
+      "done": [
+        {
+          "event": "82:105"
+        }
+      ],
+      "zone": 82,
+      "head": "Enter Jugner Forest [S]",
+      "text": "Go into Jugner Forest [S] as Dancer. A cutscene plays as you enter."
+    },
+    {
+      "title": "Examine the Glowing Pebbles",
+      "note": "Jugner Forest [S], I-5. Cutscene.",
+      "done": [
+        {
+          "event": "82:106"
+        }
+      ],
+      "zone": 82,
+      "spot": "glowing-pebbles",
+      "head": "Examine the Glowing Pebbles",
+      "text": "Examine the Glowing Pebbles as Dancer for a cutscene. If nothing happens, check that you saw the cutscene on entering the zone."
+    },
+    {
+      "title": "Get Yagudo Glue",
+      "note": "Yagudo in Shadowreign zones.",
+      "done": [
+        {
+          "item": 2558
+        },
+        {
+          "event": "82:107"
+        }
+      ],
+      "head": "Get a Block of Yagudo Glue",
+      "text": "Skip this if you have one. It drops from Yagudo in the past: Yagudo Piper (61-63) in West Sarutabaruta [S], Yagudo Drummer (64-68) in Fort Karugo-Narugo [S], Yagudo Lutenist (71-73) in Garlaige Citadel [S] and Sauromugue Champaign [S], Yagudo Chanter (76-79) in Meriphataud Mountains [S] and Castle Oztroja [S]. It is Rare and Exclusive, so you have to get it yourself."
+    },
+    {
+      "title": "Trade the glue to the Glowing Pebbles",
+      "note": "Jugner Forest [S], I-5. Cutscene.",
+      "done": [
+        {
+          "event": "82:107"
+        }
+      ],
+      "zone": 82,
+      "spot": "glowing-pebbles",
+      "head": "Trade the Yagudo Glue",
+      "text": "Trade the Block of Yagudo Glue, and nothing else, to the Glowing Pebbles. You must be on Dancer."
+    },
+    {
+      "title": "Talk to Laila",
+      "note": "Upper Jeuno, G-7. Cutscenes and your reward.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "244:10170",
-      "head": "Go to Laila",
-      "text": "",
       "zone": 244,
-      "spot": "laila"
+      "spot": "laila",
+      "head": "Talk to Laila",
+      "text": "Keep a free inventory slot and talk to Laila as Dancer. After the cutscenes you get the Dancer's Tights. If your inventory was full, make room and talk to Laila again."
     }
   ]
 }

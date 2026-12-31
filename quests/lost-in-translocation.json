@@ -2,33 +2,68 @@
   "name": "Lost in Translocation",
   "label": "Crystal War quest",
   "order": 7000,
-  "about": "Crystal War quest.",
+  "about": "Help a soldier find a lost map.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 136,
-    "bit": 0
-  },
-  "completed": {
-    "log": 200,
-    "bit": 0
-  },
+  "current": {"log": 136, "bit": 0},
+  "completed": {"log": 200, "bit": 0},
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received the Map of Grauberg (if you did not have it), 2,000 experience points and 2,000 gil.",
   "steps": [
     {
-      "title": "Go to Thorben",
-      "note": "Thorben, J-10.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
+      "title": "Talk to Thorben",
+      "note": "Batallia Downs [S], J-10. Starts the quest.",
+      "done": [{"event": "84:103"}, {"active": true}],
+      "cutscene": "84:103",
+      "zone": 84, "spot": "thorben",
+      "head": "Talk to Thorben",
+      "text": "Thorben is at J-10 in Batallia Downs [S]. He lost his squad's map of Grauberg inside The Eldieme Necropolis [S]. Talking to him starts the quest."
+    },
+    {
+      "title": "Get the right map piece",
+      "note": "The Eldieme Necropolis [S], I-9. Examine the Sarcophagus; you get the right map piece.",
+      "done": [{"key_item": 914}],
+      "cutscene": "175:5",
+      "any_order": true,
+      "zone": 175, "spot": "map-sarcophagus", "from": {"84": "eldieme"},
+      "head": "Examine the Sarcophagus at I-9",
+      "text": "Go in through the Crypt Door next to Thorben. The map has three pieces and you can get them in any order. This one is in a Sarcophagus at I-9, and it gives you a key item."
+    },
+    {
+      "title": "Get the middle map piece",
+      "note": "The Eldieme Necropolis [S], H-8. Examine the Gravestone; you get the middle map piece.",
+      "done": [{"key_item": 913}],
+      "cutscene": "175:4",
+      "any_order": true,
+      "zone": 175, "spot": "gravestone",
+      "head": "Examine the Gravestone at H-8",
+      "text": "The Gravestone at H-8 gives you the middle map piece as a key item. If nothing happens, check that you do not have the piece already."
+    },
+    {
+      "title": "Get the left map piece from Erik",
+      "note": "The Eldieme Necropolis [S], H-7. Erik gives you the left map piece.",
+      "done": [{"key_item": 912}],
+      "cutscene": "175:3",
+      "any_order": true,
+      "zone": 175, "spot": "erik",
+      "head": "Talk to Erik at H-7",
+      "text": "Erik gives you the left map piece as a key item. The wiki says he is only there while the Campaign is on. If you do not see him, he is not out."
+    },
+    {
+      "title": "Leave through the brazier",
+      "note": "The Eldieme Necropolis [S], H-7, next to Erik. Takes you back to Batallia Downs [S].",
+      "done": [],
+      "zone": 175, "spot": "erik",
+      "head": "Examine the Blank Target next to Erik",
+      "text": "With all three map pieces, examine the brazier next to Erik. It is called the Blank Target. Choose \"Into the fire\" to be sent back to Batallia Downs [S] at J-10."
+    },
+    {
+      "title": "Return to Thorben",
+      "note": "Batallia Downs [S], J-10. Cutscene, then the reward.",
+      "done": [{"completed": true}],
       "cutscene": "84:107",
-      "head": "Go to Thorben",
-      "text": "",
-      "zone": 84,
-      "spot": "thorben"
+      "zone": 84, "spot": "thorben",
+      "head": "Talk to Thorben to finish",
+      "text": "Talk to Thorben again. A cutscene plays and the three pieces are taken from you."
     }
   ]
 }

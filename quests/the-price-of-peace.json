@@ -3,9 +3,8 @@
   "label": "Windurst 1-3",
   "page": "Windurst Mission 1-3",
   "order": 9202,
-  "about": "Windurst mission.",
+  "about": "Deliver two offerings to the Yagudo in Giddeus for the Rhinostery.",
   "checked": false,
-  "stub": true,
   "mission": 2,
   "current": {
     "log": 65535,
@@ -17,15 +16,122 @@
   "finished": "Next is Lost for Words.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Accept the mission from a Gate Guard",
+      "note": "Any Windurst Gate Guard; starts the mission",
+      "places": [
+        [
+          238,
+          "mokyokyo"
+        ],
+        [
+          240,
+          "janshura-rashura"
+        ],
+        [
+          241,
+          "rakoh-buuma"
+        ],
+        [
+          239,
+          "zokima-rokima"
+        ]
+      ],
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Accept the mission from any Windurst Gate Guard",
+      "text": "You must belong to Windurst to accept Windurst missions. Talk to Mokyokyo in Windurst Waters (F-5), Janshura-Rashura in Port Windurst (B-5), Rakoh Buuma in Windurst Woods (K-10), or Zokima-Rokima in Windurst Walls (H-7) to start the mission. Buying a Map of Giddeus first makes finding the Yagudo much easier."
+    },
+    {
+      "title": "Talk to Leepe-Hoppe",
+      "note": "Windurst Waters (J-9), roof of the Rhinostery; get Food offering and Drink offering",
+      "zone": 238,
+      "spot": "leepe-hoppe",
+      "done": [
+        {
+          "event": "238:140"
+        },
+        {
+          "key_item": 17
+        },
+        {
+          "key_item": 18
+        }
+      ],
+      "head": "Talk to Leepe-Hoppe on the Rhinostery roof",
+      "text": "Go to the Rhinostery in southern Windurst Waters (J-8/J-9), near Home Point #3, and climb to the roof. Talk to Leepe-Hoppe to receive the Food offering and Drink offering key items."
+    },
+    {
+      "title": "Deliver Food offering to Laa Mozi",
+      "note": "Giddeus (H-7); hand over Food offering",
+      "zone": 145,
+      "spot": "laa-mozi",
+      "any_order": true,
+      "done": [
+        {
+          "event": "145:45"
+        }
+      ],
+      "head": "Deliver the Food offering to Laa Mozi in Giddeus",
+      "text": "Enter Giddeus from West Sarutabaruta (F-8). From the West Sarutabaruta entrance, take all left turns to reach Laa Mozi at (H-7). Talk to him to hand over the Food offering."
+    },
+    {
+      "title": "Deliver Drink offering to Ghoo Pakya",
+      "note": "Giddeus (G-7); hand over Drink offering",
+      "zone": 145,
+      "spot": "ghoo-pakya",
+      "any_order": true,
+      "done": [
+        {
+          "event": "145:49"
+        }
+      ],
+      "head": "Deliver the Drink offering to Ghoo Pakya in Giddeus",
+      "text": "Return to the West Sarutabaruta entrance in Giddeus and take all right turns to reach Ghoo Pakya at (G-7). Talk to him to hand over the Drink offering."
+    },
+    {
+      "title": "Return to the Rhinostery roof",
+      "note": "Windurst Waters (J-9); cutscene on the stairs",
+      "zone": 238,
+      "spot": "leepe-hoppe",
+      "done": [
+        {
+          "event": "238:146"
+        }
+      ],
+      "head": "Climb the stairs to the Rhinostery roof",
+      "text": "Return to the Rhinostery in southern Windurst Waters (J-8/J-9). Climb the stairs toward the roof to trigger a cutscene."
+    },
+    {
+      "title": "Report to a Gate Guard",
+      "note": "Any Windurst Gate Guard; Rank 2 and 1,000 gil",
+      "places": [
+        [
+          238,
+          "mokyokyo"
+        ],
+        [
+          240,
+          "janshura-rashura"
+        ],
+        [
+          241,
+          "rakoh-buuma"
+        ],
+        [
+          239,
+          "zokima-rokima"
+        ]
+      ],
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Report to any Windurst Gate Guard",
+      "text": "Return to any Windurst Gate Guard to complete the mission. You receive Rank 2 and 1,000 gil."
     }
   ],
   "completed": {

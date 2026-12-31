@@ -2,9 +2,8 @@
   "name": "Give a Moogle a Break",
   "label": "Other areas quest",
   "order": 14055,
-  "about": "Other areas quest.",
+  "about": "Your Moogle would like a little help for the holidays.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 112,
     "bit": 100
@@ -17,15 +16,106 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Get a Bronze Bed",
+      "note": "Auction House or synthesis.",
+      "done": [
+        {
+          "item": 5
+        },
+        {
+          "active": true
+        }
+      ],
+      "head": "Get a Bronze Bed",
+      "text": "You need Bastok fame level 3 for this quest. Buy a Bronze Bed at the Auction House, under Furnishings. Without the Auction House, make it with Smithing 19 and Clothcraft 19, or buy it from the Green Thumb Moogle in Mog Garden during the Mog Gardens Campaign."
+    },
+    {
+      "title": "Place the Bronze Bed",
+      "note": "Your Mog House in Bastok.",
+      "done": [],
+      "head": "Place the Bronze Bed in your Bastok Mog House",
+      "text": "Put the bed in the layout of your Mog House in Bastok Mines, Bastok Markets or Port Bastok. Then wait one real minute before you talk to your Moogle."
+    },
+    {
+      "title": "Talk to your Moogle",
+      "note": "Your Bastok Mog House. Cutscene starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to your Moogle in your Bastok Mog House",
+      "text": "Talk to your Moogle and accept the request. If you turn it down, or nothing happens, leave the area and come back. A cutscene of A Moogle Kupo d'Etat may play first; if so, talk once more. An item that gives weekly conquest rewards, such as an Aurum Coffer, may block this cutscene: take it out of your layout."
+    },
+    {
+      "title": "Get a Power Bow",
+      "note": "Auction House, or Isakoth, Bastok Markets E-11.",
+      "done": [
+        {
+          "item": 17161
+        },
+        {
+          "event": "234:30007"
+        },
+        {
+          "event": "235:30007"
+        },
+        {
+          "event": "236:30007"
+        }
+      ],
+      "zone": 235,
+      "spot": "isakoth",
+      "head": "Get a Power Bow",
+      "text": "Buy a Power Bow at the Auction House. Without it, buy one from Isakoth in Bastok Markets (E-11) for 99 Sparks of Eminence, with the equipment for levels 10 to 19."
+    },
+    {
+      "title": "Get a Beetle Ring",
+      "note": "Auction House, guild shop or synthesis.",
+      "done": [
+        {
+          "item": 13457
+        },
+        {
+          "event": "234:30007"
+        },
+        {
+          "event": "235:30007"
+        },
+        {
+          "event": "236:30007"
+        }
+      ],
+      "head": "Get a Beetle Ring",
+      "text": "Buy a Beetle Ring at the Auction House. A Beetle Ring +1 does not count. Without the Auction House, try Shih Tayuun of the Bonecraft Guild in Windurst Woods (H-12), or make it with Bonecraft 25 from a Beetle Jaw."
+    },
+    {
+      "title": "Trade the bow and ring",
+      "note": "Your Bastok Mog House. Cutscene.",
+      "done": [
+        {
+          "event": "234:30007"
+        },
+        {
+          "event": "235:30007"
+        },
+        {
+          "event": "236:30007"
+        }
+      ],
+      "head": "Trade the Power Bow and Beetle Ring to your Moogle",
+      "text": "Trade one Power Bow and one Beetle Ring together to your Moogle in your Bastok Mog House. Your Moogle then leaves on a trip that takes one real minute."
+    },
+    {
+      "title": "Talk to your Moogle again",
+      "note": "After one minute. Mog Safe grows to 60.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Wait one minute, then talk to your Moogle",
+      "text": "Wait one real minute after the trade and talk to your Moogle in your Bastok Mog House. If you only get the usual menu, leave the area, come back and talk again. Your Mog Safe then holds 60 items."
     }
   ]
 }

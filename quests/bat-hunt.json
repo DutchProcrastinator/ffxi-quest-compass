@@ -3,9 +3,8 @@
   "label": "San d'Oria 1-2",
   "page": "San d'Oria Mission 1-2",
   "order": 9001,
-  "about": "San d'Oria mission.",
+  "about": "Hunt bats in King Ranperre's Tomb and bring back proof to a San d'Orian Gate Guard.",
   "checked": false,
-  "stub": true,
   "mission": 1,
   "current": {
     "log": 65535,
@@ -14,18 +13,80 @@
   "requires": [
     "smash-the-orcish-scouts"
   ],
+  "bring": [
+    {
+      "item": 1112,
+      "name": "Orcish Mail Scales",
+      "until": 3
+    }
+  ],
   "finished": "Next is Save the Children.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Accept Bat Hunt from a Gate Guard",
+      "note": "Southern or Northern San d'Oria — choose Bat Hunt.",
+      "places": [
+        [230, "ambrotien"],
+        [230, "endracion"],
+        [231, "grilau"]
+      ],
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to a San d'Orian Gate Guard to start the mission",
+      "text": "You must belong to San d'Oria and have no other nation mission active. Talk to Ambrotien (K-10) or Endracion (F-9) in Southern San d'Oria, or Grilau (D-8) in Northern San d'Oria, and select Bat Hunt."
+    },
+    {
+      "title": "Get Orcish Mail Scales from Ding Bats",
+      "note": "King Ranperre's Tomb — Ding Bats (18:00 to 6:00).",
+      "zone": 190,
+      "done": [
+        {
+          "item": 1112
+        },
+        {
+          "event": "230:2023"
+        },
+        {
+          "event": "230:1023"
+        },
+        {
+          "event": "231:1023"
+        }
+      ],
+      "head": "Defeat Ding Bats in King Ranperre's Tomb for Orcish Mail Scales",
+      "text": "Enter King Ranperre's Tomb from East Ronfaure at H-11. Get Orcish Mail Scales from Ding Bats (level 1 to 5). They are only out at night, 18:00 to 6:00. Two spawn near the entrance and more around the Tombstone. You can do this before or after checking the Tombstone."
+    },
+    {
+      "title": "Check the Tombstone",
+      "note": "King Ranperre's Tomb, H-10 — cutscene.",
+      "zone": 190,
+      "spot": "tombstone",
+      "done": [
+        {
+          "event": "190:4"
+        }
+      ],
+      "head": "Examine the Tombstone in King Ranperre's Tomb",
+      "text": "Go to the Tombstone at H-10 (H/I-10) in King Ranperre's Tomb and examine it for a cutscene. At night, a ghost nearby can aggro low-level players; use Sneak or click the Tombstone to drop aggro."
+    },
+    {
+      "title": "Trade Orcish Mail Scales to a Gate Guard",
+      "note": "Southern or Northern San d'Oria — mission complete.",
+      "places": [
+        [230, "ambrotien"],
+        [230, "endracion"],
+        [231, "grilau"]
+      ],
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Trade Orcish Mail Scales to a San d'Orian Gate Guard",
+      "text": "Return to Ambrotien (K-10) or Endracion (F-9) in Southern San d'Oria, or Grilau (D-8) in Northern San d'Oria, and trade them the Orcish Mail Scales to finish the mission and earn Rank Points."
     }
   ],
   "completed": {

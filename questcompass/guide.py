@@ -116,6 +116,12 @@ def reading(words, stub=False):
     return f"{length} of dialog {'in one of the cutscenes of this quest' if stub else 'to read'}."
 
 
+def scenes(step):
+    """The events in a step's "cutscene": one, or several that play one after the other."""
+    value = step.get("cutscene", [])
+    return [value] if isinstance(value, str) else value
+
+
 def span(seconds):
     """A countdown: "3 d 4 h", "2 h 5 min" or "12 min"."""
     minutes = math.ceil(seconds / 60)
@@ -423,7 +429,7 @@ class Guide:
         places = json.loads((Path(folder) / "places.json").read_text(encoding="utf8"))
         self.places, self.hints = places["zones"], places["hints"]
         self.ways = Travel(folder, names, places["avoid"], places["entrances"])
-        self.ways.opened = lambda progress: frozenset(e["name"] for e in self.ways.entrances if self.entered(e, progress))
+        self.ways.opened = lambda progress: frozenset(e["name"] for e in self.ways.entrances if "quest" in e and self.entered(e, progress))
         for zone, place in self.places.items():
             for name, spot in list(place["spots"].items()):
                 if len(zones.get(int(zone), [])) > spot.get("map", 0):
@@ -637,7 +643,7 @@ class Guide:
     def locked(self, zone, progress):
         """What the story still has to open before there is a way into this zone, "" when nothing."""
         for e in self.ways.entrances:
-            if e["to"] == zone and not self.entered(e, progress):
+            if e["to"] == zone and "quest" in e and not self.entered(e, progress):
                 quest = self.by_id[e["quest"]]
                 return f"The {e['name']} opens {'after' if e['after'] else 'in'} {quest['label']}, {quest['name']}."
         return ""
@@ -733,7 +739,8 @@ class Guide:
             "completed": lambda v: self.completed(quest, progress),
             "key_item": lambda v: v in held,
             "not_key_item": lambda v: v not in held,
-            "item": lambda v: progress.get("items", {}).get(str(v), 0) > 0,
+            "item": lambda v: progress.get("items", {}).get(str(v), 0) >= test.get("count", 1),
+            "count": lambda v: "item" in test,
             "not_item": lambda v: "items" in progress and str(v) not in progress["items"],
             "event": lambda v: v in events,
         }
@@ -1087,7 +1094,7 @@ class Guide:
             "wait": None if destination else self.wait(quest, shown, times, now), "peek": peek, "ahead": self.ahead(quest, current, progress),
             "needs": [self.by_id[r]["name"] for r in quest.get("requires", []) if not self.passed(self.by_id[r], progress)]
             if current == 0 and ("mission" in quest or not self.active(quest, progress.get("quests", {}))) else [],
-            "quest": quest["name"], "about": quest["about"] + ("" if quest.get("checked", True) else " Not checked in the game yet."), "zone": zone, "zoneName": self.name(zone) if zone else "",
+            "quest": quest["name"], "about": quest["about"], "zone": zone, "zoneName": self.name(zone) if zone else "",
             "maps": len(maps), "map": chosen, "me": me, "cell": cell, "target": None, "route": [], "guess": False, "box": None, "travel": None,
             "current": current, "undo": current > 0 and not self.completed(quest, progress), "destination": label if destination else "",
             "steps": [{"title": s["title"], "note": s["note"], "spots": pointed(s), "wait": "" if "wait" not in s or self.dawned(quest, i, times, now) else s["wait"]["day"],
@@ -1118,11 +1125,12 @@ class Guide:
             out["noQuote"] = not out["quote"]
             own = "" if out["quote"] else own
         out |= {"head": words["head"], "text": own}
-        # Any of the step's cutscenes may be the one that plays, so the longest.
-        events_of = [test["event"] for test in step.get("done", []) if "event" in test]
-        events_of += [step["cutscene"]] if "cutscene" in step else []
-        said = [self.dialog(*map(int, event.split(":"))) for event in events_of]
-        if count := max(filter(None, said), default=0):
+        # Any of the step's cutscenes may be the one that plays, so the longest. A list in "cutscene" is scenes that
+        # play one after the other: those count together.
+        runs = [[test["event"]] for test in step.get("done", []) if "event" in test]
+        runs += [scenes(step)] if "cutscene" in step else []
+        said = [sum(self.dialog(*map(int, event.split(":"))) or 0 for event in run) for run in runs]
+        if count := max(said, default=0):
             out["length"] = reading(count, quest.get("stub"))
         # A step can name only its zone: once there, there is nowhere to point.
         if not goal or not zone or destination and arrived or goal == zone and not spot:

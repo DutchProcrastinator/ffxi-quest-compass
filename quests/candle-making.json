@@ -3,35 +3,25 @@
   "label": "Jeuno quest",
   "page": "Candle-making",
   "order": 13023,
-  "about": "Jeuno quest.",
+  "about": "Help make a candle at the temple in Upper Jeuno.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 104,
-    "bit": 22
-  },
-  "completed": {
-    "log": 168,
-    "bit": 22
-  },
-  "requires": [
-    "a-candlelight-vigil"
-  ],
+  "current": {"log": 104, "bit": 22},
+  "completed": {"log": 168, "bit": 22},
+  "requires": ["a-candlelight-vigil"],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Rouliette",
-      "note": "Rouliette, H-9.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "244:37",
-      "head": "Go to Rouliette",
-      "text": "",
-      "zone": 244,
-      "spot": "rouliette"
-    }
+    {"title": "Talk to Rouliette", "note": "Upper Jeuno, H-9. Starts the quest.",
+     "done": [{"active": true}, {"event": "244:36"}],
+     "zone": 244, "spot": "rouliette",
+     "head": "Talk to Rouliette", "text": "You need the quest A Candlelight Vigil in your log first, and BG Wiki lists Jeuno fame 4. Rouliette is in the Goddess Temple and agrees to make a candle for a Lanolin Cube. If Rouliette does not offer this, check that you have talked to Ilumida and started A Candlelight Vigil."},
+    {"title": "Get a Lanolin Cube", "note": "Battering Rams in La Theine Plateau, level 21 to 23.",
+     "done": [{"item": 531}, {"event": "244:37"}],
+     "zone": 102,
+     "head": "Get a Lanolin Cube", "text": "Battering Rams in La Theine Plateau drop it. They are level 21 to 23 and attack on sight. Rams in Lufaise Meadows, Abyssea - La Theine and Caedarva Mire drop it too."},
+    {"title": "Trade Rouliette the cube", "note": "Upper Jeuno, H-9. You get the Holy candle.",
+     "done": [{"completed": true}],
+     "cutscene": "244:37",
+     "zone": 244, "spot": "rouliette",
+     "head": "Trade the Lanolin Cube to Rouliette", "text": "Trade one Lanolin Cube to Rouliette in the Goddess Temple. You receive the Holy candle, a key item, and the title Believer of Altana. The candle is what A Candlelight Vigil asks for."}
   ]
 }

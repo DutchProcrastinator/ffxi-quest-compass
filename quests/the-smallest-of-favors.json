@@ -11,7 +11,7 @@
   "finished": "Next is Summoned by Spirits.",
   "steps": [
     {"title": "Enter Ceizak Battlegrounds from Western Adoulin", "note": "The exit at C-9, after a new game day. Cutscene on arrival.",
-     "done": [{"completed": true}], "wait": {"day": "game", "after": "dark-clouds-ahead"},
+     "done": [{"completed": true}], "cutscene": "261:20", "wait": {"day": "game", "after": "dark-clouds-ahead"},
      "zone": 256, "spot": "ceizak",
      "head": "Walk into Ceizak Battlegrounds", "text": "Wait until a new game day has started since Dark Clouds Ahead. Then walk into Ceizak Battlegrounds from Western Adoulin at C-9; a Waypoint will not start the cutscene. The cutscene is the whole mission."}
   ]

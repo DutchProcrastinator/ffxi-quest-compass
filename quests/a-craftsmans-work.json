@@ -2,9 +2,8 @@
   "name": "A Craftsman's Work",
   "label": "San d'Oria quest",
   "order": 10060,
-  "about": "San d'Oria quest.",
+  "about": "Help Miaux get a family heirloom repaired.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 94
@@ -19,17 +18,57 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Miaux",
-      "note": "Miaux, E-6.",
+      "title": "Talk to Miaux",
+      "note": "Miaux, E-6. Starts the quest.",
+      "head": "Talk to Miaux as a Dragoon",
+      "text": "You need Dragoon as your main job, at level 40 or higher, and The Holy Crest finished. Talk to Miaux and accept the request for an Altepa polishing stone. After that you may change to another job.",
+      "zone": 231,
+      "spot": "miaux",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 297
+        }
+      ],
+      "cutscene": "231:73"
+    },
+    {
+      "title": "Defeat Decurio I-III",
+      "note": "???, H-8. A notorious monster appears.",
+      "head": "Examine the ??? and defeat Decurio I-III",
+      "text": "Examine the ??? in the lower part of H-8 to make Decurio I-III appear. It is a Paladin Antica of about level 55 and can use Invincible. You can't put it to sleep or silence it. If it is gone before you beat it, examine the ??? again.",
+      "zone": 114,
+      "spot": "craftsmans-work-qm",
+      "done": []
+    },
+    {
+      "title": "Get the polishing stone",
+      "note": "???, H-8. Key item: Altepa polishing stone.",
+      "head": "Examine the ??? again",
+      "text": "After you defeat Decurio I-III, examine the same ??? again. You receive the Altepa polishing stone, a key item.",
+      "zone": 114,
+      "spot": "craftsmans-work-qm",
+      "done": [
+        {
+          "key_item": 297
+        }
+      ]
+    },
+    {
+      "title": "Return to Miaux",
+      "note": "Miaux, E-6. You receive Peregrine.",
+      "head": "Bring the stone to Miaux",
+      "text": "Talk to Miaux with the Altepa polishing stone. You receive Peregrine, a polearm, so keep one inventory slot free.",
+      "zone": 231,
+      "spot": "miaux",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Miaux",
-      "text": "",
-      "zone": 231,
-      "spot": "miaux"
+      "cutscene": "231:70"
     }
   ]
 }

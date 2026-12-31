@@ -2,9 +2,8 @@
   "name": "In a Pickle",
   "label": "Windurst quest",
   "order": 12006,
-  "about": "Windurst quest.",
+  "about": "Help Chamama in Windurst Waters with a pickle-making problem.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 5
@@ -17,15 +16,44 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Chamama",
-      "note": "Chamama, F-10.",
+      "title": "Talk to Chamama",
+      "note": "Chamama, F-10. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Chamama",
+      "text": "Talk to Chamama and accept the quest. You need some Windurst fame (level 1). Chamama may only chat with you; if so, talk again.",
+      "zone": 238,
+      "spot": "chamama",
+      "cutscene": "238:654"
+    },
+    {
+      "title": "Get a Smooth Stone",
+      "note": "Crawlers in East or West Sarutabaruta. You get a Smooth Stone.",
+      "done": [
+        {
+          "item": 583
+        },
+        {
+          "event": "238:659"
+        }
+      ],
+      "head": "Get a Smooth Stone from a Crawler",
+      "text": "Defeat Crawlers in East Sarutabaruta or West Sarutabaruta until one drops a Smooth Stone. They are about level 3 to 8, do not attack on sight, but help each other. The drop is rare, and the stone cannot be bought at the Auction House or sent to you.",
+      "zone": 116
+    },
+    {
+      "title": "Trade the stone to Chamama",
+      "note": "Chamama, F-10. You get a Bone Hairpin and 200 gil.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Chamama",
-      "text": "",
+      "head": "Trade the Smooth Stone to Chamama",
+      "text": "Trade one Smooth Stone to Chamama, with nothing else in the trade. Chamama may reject it as too light or too small, and you lose that stone. Then get another one and trade again; this can happen several times in a row. Keep a free inventory slot for the Bone Hairpin.",
       "zone": 238,
       "spot": "chamama"
     }

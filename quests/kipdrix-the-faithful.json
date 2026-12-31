@@ -18,7 +18,7 @@
       "note": "Oldton Movalpolos, K-10. Cutscene.",
       "done": [],
       "head": "Talk to Tarnotik in Oldton Movalpolos",
-      "text": "Speak to Tarnotik at K-10 in Oldton Movalpolos for a cutscene. The Proto-Waypoint puts you right at K-10, or you can use the Survival Guide to Oldton Movalpolos.",
+      "text": "Speak to Tarnotik at K-10 in Oldton Movalpolos for a cutscene.",
       "zone": 11,
       "spot": "tarnotik"
     },
@@ -44,7 +44,7 @@
       "note": "Throne Room. Cutscene.",
       "done": [],
       "head": "Check the Throne Room door",
-      "text": "Go to the Throne Room and examine the Throne Room door for a cutscene. The Home Point in Castle Zvahl Keep is the closest warp.",
+      "text": "Go to the Throne Room and examine the Throne Room door for a cutscene.",
       "zone": 165,
       "spot": "throne-room"
     },

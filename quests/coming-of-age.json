@@ -3,9 +3,8 @@
   "label": "San d'Oria 8-1",
   "page": "San d'Oria Mission 8-1",
   "order": 9016,
-  "about": "San d'Oria mission.",
+  "about": "Help prepare for Princess Claidie's coming-of-age ceremony in Chateau d'Oraguille.",
   "checked": false,
-  "stub": true,
   "mission": 20,
   "current": {
     "log": 65535,
@@ -15,23 +14,77 @@
     "secret-weapon"
   ],
   "finished": "Next is Lightbringer.",
-  "steps": [
-    {
-      "title": "Go to Chateau d'Oraguille",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "233:102",
-      "head": "Go to Chateau d'Oraguille",
-      "text": "",
-      "zone": 233
-    }
-  ],
   "completed": {
     "log": 208,
     "bit": 20
-  }
+  },
+  "steps": [
+    {
+      "title": "Accept the mission from a San d'Oria Gate Guard",
+      "note": "Ambrotien (K-10), Endracion (F-9), or Grilau (D-8).",
+      "done": [
+        {"active": true}
+      ],
+      "places": [
+        [230, "ambrotien"],
+        [230, "endracion"],
+        [231, "grilau"]
+      ],
+      "head": "Accept Coming of Age from a San d'Oria Gate Guard",
+      "text": "You must belong to San d'Oria to accept this mission. If it is not offered yet, trade crystals to a Conquest NPC to raise your Rank bar. Then talk to Ambrotien (K-10) or Endracion (F-9) in Southern San d'Oria, or Grilau (D-8) in Northern San d'Oria."
+    },
+    {
+      "title": "Enter Chateau d'Oraguille",
+      "note": "Chateau d'Oraguille. Cutscene on entry.",
+      "done": [
+        {"event": "233:116"}
+      ],
+      "zone": 233,
+      "head": "Enter Chateau d'Oraguille",
+      "text": "Enter Chateau d'Oraguille from Northern San d'Oria for a cutscene."
+    },
+    {
+      "title": "Talk to Halver",
+      "note": "Chateau d'Oraguille, I-9.",
+      "done": [
+        {"event": "233:58"}
+      ],
+      "zone": 233,
+      "spot": "halver",
+      "head": "Talk to Halver in Chateau d'Oraguille",
+      "text": "Speak to Halver at I-9 in Chateau d'Oraguille for your instructions. Optional: each of the two doors to the Princes' quarters then has a short cutscene."
+    },
+    {
+      "title": "Defeat Honor and Valor",
+      "note": "Quicksand Caves, G-14 (Map 2). Two level 70 Kraken NMs.",
+      "done": [],
+      "zone": 208,
+      "spot": "fountain-of-kings",
+      "head": "Defeat Honor and Valor at the Fountain of Kings",
+      "text": "Enter Quicksand Caves Map 2 from Eastern Altepa Desert (H-10). Drop down the hole at E-11 on Map 2 and go to the Fountain of Kings at G-14. Clear nearby monsters and check the Fountain of Kings to spawn two level 70 Sea Monk NMs, Honor (casts Paralyga and Silencega) and Valor (uses Hundred Fists). They aggro to sound and do not link, so you can pull them one at a time or let one despawn while fighting the other; both resist Sleep but can be hit with Blind and Gravity."
+    },
+    {
+      "title": "Get the Drops of Amnio",
+      "note": "Quicksand Caves, G-14 (Map 2). Gives Drops of Amnio.",
+      "done": [
+        {"key_item": 288}
+      ],
+      "zone": 208,
+      "spot": "fountain-of-kings",
+      "head": "Check the Fountain of Kings for Drops of Amnio",
+      "text": "Wait for the defeated NMs' bodies to disappear, then check the Fountain of Kings at G-14 again to receive the key item Drops of Amnio."
+    },
+    {
+      "title": "Return to Halver",
+      "note": "Chateau d'Oraguille, I-9. Finishes the mission.",
+      "done": [
+        {"completed": true}
+      ],
+      "cutscene": "233:102",
+      "zone": 233,
+      "spot": "halver",
+      "head": "Return to Halver in Chateau d'Oraguille",
+      "text": "Return to Halver at I-9 in Chateau d'Oraguille to finish the mission and receive Rank Points. Afterward, wait one real-world minute and exit into Northern San d'Oria for a final cutscene; Gate Guards will not offer the next mission until you watch it."
+    }
+  ]
 }

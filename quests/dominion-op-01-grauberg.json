@@ -2,31 +2,27 @@
   "name": "Dominion Op 01 (Grauberg)",
   "label": "Abyssea quest",
   "order": 5167,
-  "about": "Abyssea quest.",
+  "about": "Slay five Sinister Seidels in Abyssea - Grauberg for the Dominion.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 224,
-    "bit": 115
-  },
-  "completed": {
-    "log": 232,
-    "bit": 115
-  },
+  "current": {"log": 224, "bit": 115},
+  "completed": {"log": 232, "bit": 115},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Abyssea - Grauberg",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Abyssea - Grauberg",
-      "text": "",
-      "zone": 254
-    }
+    {"title": "Accept the op from the Dominion Sergeant", "note": "Abyssea - Grauberg, L-6, near Conflux #8.",
+     "done": [{"active": true}],
+     "zone": 254, "spot": "dsgt-wolfgang",
+     "head": "Accept Dominion Op 01 from the Dominion Sergeant",
+     "text": "Talk to the Dominion Sergeant near Conflux #8 at L-6 in Abyssea - Grauberg and accept Dominion Op 01."},
+    {"title": "Defeat 5 Sinister Seidels", "note": "Abyssea - Grauberg, around J-5.",
+     "done": [],
+     "zone": 254,
+     "head": "Defeat 5 Sinister Seidels",
+     "text": "Defeat 5 Sinister Seidels around J-5 in Abyssea - Grauberg. They are level 85 to 100 magic pots that detect by magic."},
+    {"title": "Report to a Dominion Sergeant", "note": "Abyssea - Grauberg, L-6, G-12 or F-10.",
+     "done": [{"completed": true}],
+     "places": [[254, "dsgt-wolfgang"], [254, "dsgt-cornelia"], [254, "dsgt-tosuka"]],
+     "head": "Report to any Dominion Sergeant",
+     "text": "Talk to any Dominion Sergeant in Abyssea - Grauberg (at L-6, G-12 or F-10) to complete the op. You receive experience points, Cruor and Dominion Notes, with a chance at a random Empyrean Armor +1 body or hands seal. This op can be repeated."}
   ]
 }

@@ -3,9 +3,8 @@
   "label": "Bastok 8-1",
   "page": "Bastok Mission 8-1",
   "order": 9116,
-  "about": "Bastok mission.",
+  "about": "Investigate Zepwell Island and the Quicksand Caves for Bastok.",
   "checked": false,
-  "stub": true,
   "mission": 20,
   "current": {
     "log": 65535,
@@ -15,24 +14,89 @@
     "on-my-way"
   ],
   "finished": "Next is Enter the Talekeeper.",
+  "completed": {
+    "log": 208,
+    "bit": 84
+  },
   "steps": [
     {
-      "title": "Go to Iron Eater",
-      "note": "Iron Eater, J-8.",
+      "title": "Accept the mission from a Bastok Gate Guard",
+      "note": "Rashid (H-10), Cleades (D-11), Argus (L-7), or Malduc (J-8).",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "places": [
+        [234, "rashid"],
+        [235, "cleades"],
+        [236, "argus"],
+        [237, "malduc"]
+      ],
+      "head": "Accept The Chains That Bind Us from a Bastok Gate Guard",
+      "text": "If the mission is not offered yet, trade crystals to a Conquest NPC to raise your Rank bar. Then accept the mission from any Bastok Gate Guard: Rashid in Bastok Mines (H-10), Cleades in Bastok Markets (D-11), Argus in Port Bastok (L-7), or Malduc in Metalworks (J-8). To open the weighted Ornate Doors in Quicksand Caves solo, you need the Loadstone key item from the quest Open Sesame."
+    },
+    {
+      "title": "Talk to Iron Eater",
+      "note": "Metalworks, J-8. Cutscene.",
+      "done": [
+        {
+          "event": "237:767"
+        }
+      ],
+      "zone": 237,
+      "spot": "iron-eater",
+      "head": "Talk to Iron Eater in Metalworks",
+      "text": "Go to the President's Office in Metalworks and talk to Iron Eater at J-8 for a briefing. Keep talking to him until his dialogue repeats."
+    },
+    {
+      "title": "Defeat the three Antica NMs",
+      "note": "Quicksand Caves, G-11 (Map 7). Battle at ???.",
+      "done": [],
+      "zone": 208,
+      "spot": "qm-statue",
+      "head": "Defeat the three Antica NMs at the ??? in Quicksand Caves",
+      "text": "Enter Quicksand Caves (Map 7) from Western Altepa Desert at G-5; the Kuftal Tunnel Survival Guide drops you nearby. Open the weighted Ornate Doors at H-8 and I-10 by standing on the weight sensors (needs 3 points: Galka 3, Hume/Elvaan/Mithra 2, Tarutaru 1, or solo with the Loadstone). At G-11, kill what is in the room, then use the ??? before the Galka Statue. Three level 70 Antica NMs appear: Centurio IV-VII (WAR), Princeps IV-XLV (PLD) and Triarius IV-XIV (BLM). They can be slept and are easy at level 99 with Trusts."
+    },
+    {
+      "title": "Check the ??? by the Galka Statue again",
+      "note": "Quicksand Caves, G-11 (Map 7). Cutscene.",
+      "done": [
+        {
+          "event": "208:11"
+        }
+      ],
+      "zone": 208,
+      "spot": "qm-statue",
+      "head": "Check the ??? in front of the Galka Statue again",
+      "text": "Wait for the bodies of the three Antica NMs to disappear, then check the ??? at G-11 again for a cutscene with Zeid."
+    },
+    {
+      "title": "Check the ??? by the mural",
+      "note": "Quicksand Caves, H-8 (Map 6). Cutscene.",
+      "done": [
+        {
+          "event": "208:10"
+        }
+      ],
+      "zone": 208,
+      "spot": "qm-battle",
+      "head": "Check the ??? in front of the mural in Quicksand Caves",
+      "text": "Leave and enter Quicksand Caves (Map 5) from Western Altepa Desert at D-12 (via the hidden path at C/D-11), or warp to the Quicksand Caves Waypoint (Geomagnetic Fount near F-7 on Map 5). Go east through the weighted Ornate Doors at K-8 to Map 6, then east through the weight door at G-8. Check the ??? on the floor in front of the mural at H-8 for a cutscene with Zeid."
+    },
+    {
+      "title": "Return to Iron Eater",
+      "note": "Metalworks, J-8. Finishes the mission.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "237:768",
-      "head": "Go to Iron Eater",
-      "text": "",
       "zone": 237,
-      "spot": "iron-eater"
+      "spot": "iron-eater",
+      "head": "Return to Iron Eater in Metalworks",
+      "text": "Return to Iron Eater at J-8 in Metalworks for the final cutscene to complete the mission."
     }
-  ],
-  "completed": {
-    "log": 208,
-    "bit": 84
-  }
+  ]
 }

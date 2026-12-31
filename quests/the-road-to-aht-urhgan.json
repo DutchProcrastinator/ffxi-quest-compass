@@ -2,32 +2,17 @@
   "name": "The Road to Aht Urhgan",
   "label": "Jeuno quest",
   "order": 13088,
-  "about": "Jeuno quest.",
+  "about": "A way to the Near East, starting in Lower Jeuno.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 104,
-    "bit": 91
-  },
-  "completed": {
-    "log": 168,
-    "bit": 91
-  },
+  "current": {"log": 104, "bit": 91},
+  "completed": {"log": 168, "bit": 91},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Faursel",
-      "note": "Faursel, J-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Faursel",
-      "text": "",
-      "zone": 245,
-      "spot": "faursel"
-    }
+    {"title": "Talk to Faursel", "note": "Neptune's Spire, J-8. Cutscene.", "done": [{"event": "245:10062"}, {"active": true}], "zone": 245, "spot": "faursel", "head": "Hear Faursel out", "text": "The wiki names Tenshodo membership (the Tenshodo Member's Card) as needed for this quest, and Jeuno fame 1. Faursel is in Neptune's Spire. After the cutscene you get three choices: pick the third one, hidden at the bottom."},
+    {"title": "Talk to Faursel again", "note": "Neptune's Spire, J-8. The quest starts.", "done": [{"active": true}], "cutscene": "245:10063", "zone": 245, "spot": "faursel", "head": "Talk to Faursel a second time", "text": "Choose \"I want to go\". Faursel offers three sets of items to bring, or a payment of 500,000 gil. If you are on Rhapsodies of Vana'diel mission 2-5, choose \"Where's Tenzen?\" to get the Boarding permit for free and finish the quest."},
+    {"title": "Get the items for Faursel", "note": "One set of items. Not needed if you pay.", "done": [{"item": 1042}, {"item": 1043}, {"item": 1044}, {"item": 1049}, {"item": 1050}, {"item": 1054}, {"item": 1059}, {"item": 1426}, {"item": 1427}, {"item": 1428}, {"item": 1429}, {"item": 1430}, {"item": 1431}, {"item": 1432}, {"item": 1433}, {"item": 1434}, {"item": 1435}, {"item": 1436}, {"item": 1437}, {"item": 1438}, {"item": 1439}, {"item": 1440}, {"item": 2331}, {"item": 2332}, {"item": 2333}, {"item": 2556}, {"item": 2557}, {"event": "245:10069"}, {"event": "245:10067"}, {"key_item": 781}], "head": "Collect one set of items", "text": "One complete set is enough. A testimony. Or a coffer key (Beadeaux, Davoi, Castle Oztroja, Den of Rancor, Temple of Uggalepih, Sea Serpent Grotto or Quicksand Caves). Or the Carmine, Cyan and Gray Chips from Pso'Xja. Or the Jade Cryptex, Silver Engraving and 13 Knot Quipu. Or the Bloody Robe, Crab Apron, Magicked Skull, Dhalmel Saliva, Damselfly Worm and Wild Rabbit Tail. With the key item Rhapsody in Umber, a Curio Vendor Moogle sells coffer keys for 5,000 gil. The guide only sees a key or a testimony by itself; with another set this step is ticked when you hand it in."},
+    {"title": "Trade the items, or pay", "note": "Faursel, J-8. Then wait for the next game day.", "done": [{"event": "245:10069"}, {"event": "245:10067"}, {"key_item": 781}, {"key_item": 1858}], "zone": 245, "spot": "faursel", "head": "Give Faursel the items or the gil", "text": "Trade one full set to Faursel. To pay 500,000 gil instead, talk to Faursel and choose to pay. Either way, you have to come back on a later game day."},
+    {"title": "Return to Faursel", "note": "Neptune's Spire, J-8. You get the Boarding permit.", "done": [{"completed": true}], "wait": {"day": "game", "zone": true}, "cutscene": "245:10070", "zone": 245, "spot": "faursel", "head": "Talk to Faursel on the next game day", "text": "Change zones and wait for the next game day. If you traded items, talking to Faursel gets you the Boarding permit. If you paid, Faursel also gives you the Map of Wajaom Woodlands and sends you to the Leypoint there; according to the server's script you then talk to Faursel once more to finish. Afterwards, Naja Salaheem in Aht Urhgan Whitegate (I-10) starts the Aht Urhgan missions.", "after": {"event": "245:10067", "head": "Talk to Faursel once more", "text": "You paid and were sent to Wajaom Woodlands. Talk to Faursel in Lower Jeuno again to finish the quest; this needs no new game day."}}
   ]
 }

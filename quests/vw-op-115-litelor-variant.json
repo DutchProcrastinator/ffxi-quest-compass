@@ -2,34 +2,40 @@
   "name": "VW Op. 115: Li'Telor Variant",
   "label": "Outlands quest",
   "order": 15017,
-  "about": "Outlands quest.",
+  "about": "Voidwatch quest about rifts in the Li'Telor region.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 120,
-    "bit": 103
-  },
-  "completed": {
-    "log": 184,
-    "bit": 103
-  },
-  "requires": [
-    "voidwatch-ops-border-crossing"
-  ],
-  "finished": "Quest complete.",
+  "requires": ["voidwatch-ops-border-crossing"],
+  "current": {"log": 120, "bit": 103},
+  "completed": {"log": 184, "bit": 103},
+  "finished": "You received the key item Ashen stratum abyssite III. The next quest, Skyward Ho, Voidwatcher!, starts.",
   "steps": [
-    {
-      "title": "Go to Kieran",
-      "note": "Kieran, I-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Kieran",
-      "text": "",
-      "zone": 252,
-      "spot": "kieran"
-    }
+    {"title": "Talk to Kieran", "note": "Norg, I-8.",
+     "done": [],
+     "zone": 252, "spot": "kieran",
+     "head": "Talk to Kieran", "text": "Finish Voidwatch Ops: Border Crossing first. You must also have started Zilart Mission 14, Ark Angels, or you get no cutscene. The quest is not in your log yet after this talk."},
+    {"title": "Talk to Gilgamesh", "note": "Norg, L-8. Cutscene.",
+     "done": [],
+     "zone": 252, "spot": "gilgamesh",
+     "head": "Talk to Gilgamesh", "text": "Talk to him for a cutscene."},
+    {"title": "Return to Kieran", "note": "Norg, I-8. Cutscene, then you get Ashen stratum abyssite II.",
+     "done": [{"active": true}, {"key_item": 1448}],
+     "zone": 252, "spot": "kieran",
+     "head": "Go back to Kieran", "text": "A cutscene plays and you get the key item Ashen stratum abyssite II. The quest is in your log from here."},
+    {"title": "Defeat Cath Palug", "note": "The Sanctuary of Zi'Tah. Rifts at E-9, F-8 and G-10 (south-east corner of the square; the Survival Guide is close).",
+     "done": [],
+     "zone": 121,
+     "head": "Beat Cath Palug in a Tier II Voidwatch fight", "text": "Find a planar rift at E-9, F-8 or G-10 and fight the Voidwalker Cath Palug at Tier II."},
+    {"title": "Defeat Modron", "note": "The Boyahda Tree. Map 1: G-5 and K-8. Map 2: F-7, close to the Unity warp.",
+     "done": [],
+     "zone": 153,
+     "head": "Beat Modron in a Tier II Voidwatch fight", "text": "Find a planar rift on map 1 at G-5 or K-8, or on map 2 at F-7, and fight the Voidwalker Modron at Tier II."},
+    {"title": "Defeat Mimic King", "note": "Ro'Maeve. Rifts at E-7, I-9 and K-7.",
+     "done": [],
+     "zone": 122,
+     "head": "Beat Mimic King in a Tier II Voidwatch fight", "text": "Find a planar rift at E-7, I-9 or K-7 and fight the Voidwalker Mimic King at Tier II."},
+    {"title": "Return to Kieran", "note": "Norg, I-8. Finishes the quest and gives Ashen stratum abyssite III.",
+     "done": [{"completed": true}],
+     "zone": 252, "spot": "kieran",
+     "head": "Go to Kieran to finish", "text": "The quest ends by itself when you talk to him, and you get the key item Ashen stratum abyssite III. The next quest starts."}
   ]
 }

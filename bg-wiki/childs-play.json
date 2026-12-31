@@ -1,8 +1,10 @@
 {
  "page": "Child's Play",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Karl tells you that he will give you a Wonder Magic Set if you bring him a White Rock.\n• Trade a White Rock to Karl and he will give you the Wonder Magic Set."
+  "• Karl tells you that he will give you a Wonder Magic Set if you bring him a White Rock.",
+  "",
+  "• Trade a White Rock to Karl and he will give you the Wonder Magic Set."
  ]
 }

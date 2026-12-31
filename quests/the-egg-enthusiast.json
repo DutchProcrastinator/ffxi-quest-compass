@@ -2,9 +2,8 @@
   "name": "The Egg Enthusiast",
   "label": "Abyssea quest",
   "order": 5184,
-  "about": "Abyssea quest.",
+  "about": "Bring Ranpi-Monpi a fresh wivre egg from the nesting grounds without breaking it.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 61
@@ -17,16 +16,52 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Grauberg",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Ranpi-Monpi",
+      "note": "Abyssea - Grauberg, L-6, northeast of Conflux #8.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Ranpi-Monpi in Abyssea - Grauberg",
+      "text": "Talk to Ranpi-Monpi at L-6, northeast of Conflux #8, to start the quest. He asks you to bring back a fresh Wivre egg without damaging it.",
+      "zone": 254,
+      "spot": "ranpi-monpi"
+    },
+    {
+      "title": "Examine an Earthy Mound",
+      "note": "Abyssea - Grauberg, H-8, J-10 or J-6. Key item: Wivre egg.",
+      "done": [
+        {
+          "key_item": 1713
+        },
+        {
+          "key_item": 1714
+        },
+        {
+          "key_item": 1715
+        }
+      ],
+      "head": "Get a Wivre egg from an Earthy Mound",
+      "text": "Examine one of the three Earthy Mounds to get a Wivre egg. You can use Confluxes on the way there. The mounds at H-8 and J-10 (near Conflux #3) reward 400 Cruor the first time (200 on repeats) and a chance at a body seal; the mound at J-6 rewards 200 Cruor (100 on repeats) and no seal.",
+      "places": [
+        [254, "earthy-mound-h8"],
+        [254, "earthy-mound-j10"],
+        [254, "earthy-mound-j6"]
+      ]
+    },
+    {
+      "title": "Return to Ranpi-Monpi",
+      "note": "Abyssea - Grauberg, L-6. Do not warp or take damage.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Grauberg",
-      "text": "",
-      "zone": 254
+      "head": "Bring the Wivre egg back to Ranpi-Monpi",
+      "text": "Walk back to Ranpi-Monpi at L-6 and talk to him without breaking the Wivre egg. Do not use Confluxes, get attacked by monsters, take too long, or lose HP by changing gear. If the egg breaks, zone out and back in to try again.",
+      "zone": 254,
+      "spot": "ranpi-monpi"
     }
   ]
 }

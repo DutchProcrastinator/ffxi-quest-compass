@@ -15,6 +15,12 @@ Read `HANDOFF.md`, `TASKS.md` and `DECISIONS.md` before exploring or editing.
 - `ui/`: the page inside the window.
 - `.github/workflows/build.yml`: tests and packs every push; on `main` it replaces the `latest` release. `tools/build_release.sh` makes the Linux package, `tools/build_windows.py` the Windows one (tried by `tools/check_windows.py` on Windows only): a new top-level file or folder the app needs must be added to both.
 
+## Keep both projects in step
+`../quest-companion` is the sibling project (the Windower add-on); both are maintained. **Every change made here is also made there, in the same session**: features, fixes, quest data, BG Wiki text, tools and tests. Read its `AGENTS.md` first, run its checks, commit and push it too.
+- Shared files are identical: `quests/`, `bg-wiki/`, `questcompass/`, `tools/`, `tests/` and `docs/adding-quests.md` here are `source/…` there (files only the app has, such as `app.py`, stay here). Check with `diff -rq`.
+- The rest is translated (Python and JavaScript in the app, Lua in the add-on). What can't exist in one of them: note why in both `DECISIONS.md`.
+- Can't do it now: list it in the sibling's `TASKS.md` under "To port from quest-compass".
+
 ## Rules
 - Never commit game images, DATs, add-on output, character names or ids. Only exception: screenshots of the demo in `docs/screenshots/`, with the game's own maps, not an overlay's.
 - No names, usernames or home folder paths in committed files: use `~` or an argument.
@@ -50,4 +56,4 @@ The notice covers the wiki's work; it doesn't change the rule on game images. BG
 Verify first. Keep `README.md`, `TASKS.md`, `DECISIONS.md` and `HANDOFF.md` current. Make small commits after verified changes and push to `main`.
 
 ## Before every commit and push
-The owner tests the quests they play. Run `python3 -B tools/newly_completed.py`: in each file it lists, set `"checked": true` (the app then drops "Not checked in the game yet."), include that in the commit, then run it with `--seen`. Quests completed before the app guided them are not tested: leave them.
+The owner tests the quests they play. Run `python3 -B tools/newly_completed.py`: in each file it lists, set `"checked": true`, copy it to the sibling, include that in both commits, then run it with `--seen`. Quests completed before the app guided them are not tested: leave them.

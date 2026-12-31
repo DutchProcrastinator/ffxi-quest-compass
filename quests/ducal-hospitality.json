@@ -2,9 +2,8 @@
   "name": "Ducal Hospitality",
   "label": "Jeuno quest",
   "order": 13060,
-  "about": "Jeuno quest.",
+  "about": "Collect things wanted by the guests of the duchy.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 68
@@ -13,22 +12,43 @@
     "log": 168,
     "bit": 68
   },
-  "requires": [],
+  "requires": ["a-vessel-without-a-captain"],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Taillegeas",
-      "note": "Taillegeas, I-7.",
+      "title": "Talk to Taillegeas",
+      "note": "Ru'Lude Gardens, I-7, in the Dining Hall. Taillegeas asks for 3 to 5 items.",
+      "head": "Talk to Taillegeas in the Dining Hall",
+      "text": "First finish the Chains of Promathia mission 3-2, A Vessel Without a Captain. You also need Jeuno fame 4, and the wiki says level 40 or higher. Accept the request to start the quest, and note which items Taillegeas asks for. Talk to Taillegeas again to hear the list once more.",
+      "zone": 243,
+      "spot": "taillegeas",
+      "cutscene": "243:10057",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Get the items",
+      "note": "3 to 5 items, depending on the list you were given.",
+      "head": "Get the items on your list",
+      "text": "List 1: Counterfeit Gil (Goblin Pathfinders), and Goblin Bread, Goblin Doll, Goblin Mushpot and Goblin Pie (Auction House, or Pawkrix in Lower Jeuno). List 2: Chocobo Bedding (Albinie in Port San d'Oria), Kaiserin Cosmetics (Denvihr in Port Bastok) and My First Magic Kit (Uli Pehkowa in Port Windurst); these shops want an Airship Pass. List 3: Eastern Paper (Yagudo Heralds and Interrogators in Sauromugue Champaign), Shuriken (Auction House, or Akamafula in Lower Jeuno), Silver Obi (Clothcraft, or Numa in Port Bastok while Bastok is first in Conquest) and Tonosama Rice Ball (Auction House, or Cooking). List 4: Dart (Auction House, or Rhimonne in Lower Jeuno), Kongou Inaho (Auction House, or Pyropox in Port Jeuno), Nyumomo Doll (Orcs in Batallia Downs, level 30-36) and Snoll Gelato (Auction House, or Cooking). List 5: Fernan's Diaries (Sauromugue Skinks in Sauromugue Champaign), Naphille Pochette (Ochu in Rolanberry Fields, level 34-37), Sphene Earring and Turquoise Ring (both made with Goldsmithing).",
+      "done": []
+    },
+    {
+      "title": "Trade the items to Taillegeas",
+      "note": "Ru'Lude Gardens, I-7. You get 4,000 gil.",
+      "head": "Trade all the items to Taillegeas",
+      "text": "Trade all the items on your list at once, with nothing else in the trade. You get 4,000 gil and the title Ducal Dupe. The quest can be repeated: change zones before you ask Taillegeas for a new list.",
+      "zone": 243,
+      "spot": "taillegeas",
+      "cutscene": "243:10058",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "243:10058",
-      "head": "Go to Taillegeas",
-      "text": "",
-      "zone": 243,
-      "spot": "taillegeas"
+      ]
     }
   ]
 }

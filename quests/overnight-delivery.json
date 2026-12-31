@@ -2,9 +2,8 @@
   "name": "Overnight Delivery",
   "label": "Windurst quest",
   "order": 12019,
-  "about": "Windurst quest.",
+  "about": "Help Kenapa-Keppa with a delivery from Mhaura.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 15
@@ -19,18 +18,48 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Kenapa-Keppa",
-      "note": "Kenapa-Keppa, J-9.",
+      "title": "Start the quest with Kenapa-Keppa",
+      "note": "Kenapa-Keppa, J-9. Talk four times to start the quest.",
+      "head": "Talk to Kenapa-Keppa four times",
+      "text": "You need Windurst fame 2 and the quest Food for Thought done, and you must change zones after finishing it. Talk to Kenapa-Keppa four times between 7:00 and midnight Vana'diel time, and agree to help at the end. If you turn the job down, you start over at the first talk.",
+      "zone": 238,
+      "spot": "kenapa-keppa",
+      "cutscene": "238:339",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Get the Small bag in Mhaura",
+      "note": "Kotan-Purutan, I-9, near the ferry tickets. You get the Small bag.",
+      "head": "Get the Small bag from Kotan-Purutan",
+      "text": "Talk to Kotan-Purutan between 18:00 and 6:00 Vana'diel time. You get the key item Small bag. It must reach Kenapa-Keppa before the next 6:00.",
+      "zone": 249,
+      "spot": "kotan-purutan",
+      "done": [
+        {
+          "event": "249:141"
+        },
+        {
+          "key_item": 99
+        }
+      ]
+    },
+    {
+      "title": "Deliver the bag to Kenapa-Keppa",
+      "note": "Kenapa-Keppa, J-9. Before 6:00. You get the Power Gi.",
+      "head": "Bring the Small bag to Kenapa-Keppa before 6:00",
+      "text": "Talk to Kenapa-Keppa before 6:00 Vana'diel time on the morning after you got the bag, or the same morning if you got it after midnight. Keep one inventory slot free for the Power Gi. If you are too late, you lose the bag and the quest leaves your log. Then talk to Kenapa-Keppa once, and start again with the four talks.",
+      "zone": 238,
+      "spot": "kenapa-keppa",
+      "cutscene": "238:348",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "238:348",
-      "head": "Go to Kenapa-Keppa",
-      "text": "",
-      "zone": 238,
-      "spot": "kenapa-keppa"
+      ]
     }
   ]
 }

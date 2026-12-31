@@ -3,9 +3,8 @@
   "label": "Windurst 1-2",
   "page": "Windurst Mission 1-2",
   "order": 9201,
-  "about": "Windurst mission.",
+  "about": "Energize six Mana Orbs for the Manustery in Outer Horutoto Ruins.",
   "checked": false,
-  "stub": true,
   "mission": 1,
   "current": {
     "log": 65535,
@@ -15,21 +14,97 @@
     "the-horutoto-ruins-experiment"
   ],
   "finished": "Next is The Price of Peace.",
-  "steps": [
-    {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
-    }
-  ],
   "completed": {
     "log": 208,
     "bit": 129
-  }
+  },
+  "steps": [
+    {
+      "title": "Accept the mission from a Windurst Gate Guard",
+      "note": "Any Windurst Gate Guard: Mokyokyo (F-5), Janshura-Rashura (B-5), Rakoh Buuma (K-10) or Zokima-Rokima (H-7).",
+      "done": [
+        {"active": true},
+        {"event": "238:111"},
+        {"event": "239:93"},
+        {"event": "240:78"},
+        {"event": "241:114"}
+      ],
+      "places": [
+        [238, "mokyokyo"],
+        [240, "janshura-rashura"],
+        [241, "rakoh-buuma"],
+        [239, "zokima-rokima"]
+      ],
+      "head": "Accept the mission from a Gate Guard",
+      "text": "You must belong to Windurst and have finished The Horutoto Ruins Experiment to take this mission. Speak to any Windurst Gate Guard: Mokyokyo in Windurst Waters (F-5), Janshura-Rashura in Port Windurst (B-5), Rakoh Buuma in Windurst Woods (K-10) or Zokima-Rokima in Windurst Walls (H-7). Choose The Heart of the Matter to begin."
+    },
+    {
+      "title": "Talk to Apururu in Windurst Woods",
+      "note": "Manustery, H-9. Receive six dark Mana Orbs.",
+      "done": [
+        {"event": "241:137"},
+        {"key_item": 37}
+      ],
+      "zone": 241,
+      "spot": "apururu",
+      "head": "Talk to Apururu",
+      "text": "Go to the Manustery in Windurst Woods (H-9) and talk to Apururu. She gives you six dark Mana Orb key items and sends you to Outer Horutoto Ruins. If you hold a Windurst Trust permit, you may need to talk to her twice."
+    },
+    {
+      "title": "Talk to Pore-Ohre in East Sarutabaruta",
+      "note": "Marguerite Tower, J-11. Receive Southeastern star charm.",
+      "done": [
+        {"event": "116:46"},
+        {"key_item": 112}
+      ],
+      "zone": 116,
+      "spot": "pore-ohre",
+      "head": "Talk to Pore-Ohre",
+      "text": "Head to Marguerite Tower at J-11 in East Sarutabaruta and talk to Pore-Ohre outside the entrance. He gives you the Southeastern star charm key item. Make sure you get it before entering, or you cannot energize the orbs."
+    },
+    {
+      "title": "Place the six dark Mana Orbs on the pedestals",
+      "note": "Outer Horutoto Ruins (Marguerite Tower). Six Ancient Magical Gizmo pedestals.",
+      "done": [
+        {"key_item": 112, "not_key_item": 55}
+      ],
+      "zone": 194,
+      "spot": "ancient-magical-gizmo",
+      "head": "Place all six dark Mana Orbs",
+      "text": "Enter Marguerite Tower into Outer Horutoto Ruins and examine each of the six Ancient Magical Gizmo pedestals to place a dark Mana Orb. Two pedestals are in hidden rooms, opened by checking Cracked Walls on the north and south sides."
+    },
+    {
+      "title": "Examine Gate: Magical Gizmo",
+      "note": "Outer Horutoto Ruins (Marguerite Tower), behind the east Cracked Wall. Cutscene.",
+      "done": [
+        {"event": "194:44"}
+      ],
+      "zone": 194,
+      "spot": "gate-magical-gizmo-2",
+      "head": "Examine Gate: Magical Gizmo",
+      "text": "Once all six dark Mana Orbs are placed, pass through the Cracked Wall on the east side. Past it, check the Gate: Magical Gizmo to get a cutscene. This uses up your Southeastern star charm and energizes the orbs."
+    },
+    {
+      "title": "Retrieve the six glowing Mana Orbs",
+      "note": "Outer Horutoto Ruins (Marguerite Tower). Receive six glowing Mana Orbs.",
+      "done": [
+        {"key_item": 64}
+      ],
+      "zone": 194,
+      "spot": "ancient-magical-gizmo",
+      "head": "Collect all six glowing Mana Orbs",
+      "text": "Check each of the six Ancient Magical Gizmo pedestals again to collect all six glowing Mana Orb key items."
+    },
+    {
+      "title": "Return to Apururu in Windurst Woods",
+      "note": "Manustery, H-9. Mission complete.",
+      "done": [
+        {"completed": true}
+      ],
+      "zone": 241,
+      "spot": "apururu",
+      "head": "Report back to Apururu",
+      "text": "Leave Outer Horutoto Ruins and return to Apururu at the Manustery in Windurst Woods (H-9) to finish the mission. Walking out to East Sarutabaruta triggers a cutscene on arrival (and optional dialogue from Quh Berhuja nearby). Warping or teleporting out skips that cutscene and gives a slightly different ending with Apururu."
+    }
+  ]
 }

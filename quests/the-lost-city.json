@@ -24,7 +24,7 @@
         }
       ],
       "head": "Talk to Despachiaire",
-      "text": "Open the Walnut Door at K-9 on the top floor, not the one at K-7. Despachiaire is inside.",
+      "text": "Use the top floor's Walnut Door at K-9; the one at K-7 is wrong. Despachiaire is inside.",
       "zone": 26,
       "spot": "walnut-door-2"
     },

@@ -2,9 +2,8 @@
   "name": "Lizard Skins",
   "label": "San d'Oria quest",
   "order": 10014,
-  "about": "San d'Oria quest.",
+  "about": "Hanaa Punaa in Southern San d'Oria needs lizard skins for her leatherwork.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 15
@@ -16,21 +15,56 @@
   "requires": [
     "the-seamstress"
   ],
+  "bring": [
+    {
+      "item": 852,
+      "name": "Lizard Skin",
+      "until": 2
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Hanaa Punaa",
-      "note": "Hanaa Punaa, E-8.",
+      "title": "Have 3 Lizard Skins",
+      "note": "Auction House, or Cletae in Southern San d'Oria, D-8.",
+      "done": [
+        {
+          "item": 852
+        },
+        {
+          "event": "230:561"
+        }
+      ],
+      "head": "Get 3 Lizard Skins",
+      "text": "You need San d'Oria fame rank 2 and to have finished The Seamstress first. Keep three Lizard Skins in your main inventory. On the Auction House: Materials, Leathercraft. Without it: Cletae at the Tanners' Guild in Southern San d'Oria sells them for 600 gil at Leathercraft Recruit rank or higher, or the Green Thumb Moogle in your Mog Garden sells them for 760 gil with a Baby lizard memento."
+    },
+    {
+      "title": "Talk to Hanaa Punaa",
+      "note": "Southern San d'Oria, E-8. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "230:559",
+      "zone": 230,
+      "spot": "hanaa-punaa",
+      "head": "Talk to Hanaa Punaa",
+      "text": "Talk to Hanaa Punaa and accept her request to start the quest. If she does not offer it, check that you have San d'Oria fame rank 2 and have finished The Seamstress."
+    },
+    {
+      "title": "Trade 3 Lizard Skins to Hanaa Punaa",
+      "note": "Southern San d'Oria, E-8. You get Lizard Gloves.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "230:561",
-      "head": "Go to Hanaa Punaa",
-      "text": "",
       "zone": 230,
-      "spot": "hanaa-punaa"
+      "spot": "hanaa-punaa",
+      "head": "Trade 3 Lizard Skins to Hanaa Punaa",
+      "text": "Trade exactly three Lizard Skins to Hanaa Punaa. Leave a free inventory slot for the Lizard Gloves. You also receive the title Lizard Skinner."
     }
   ]
 }

@@ -1,35 +1,90 @@
 {
-  "name": "Duties, Tasks, and Deeds",
-  "label": "Aht Urhgan quest",
-  "order": 4015,
-  "about": "Aht Urhgan quest.",
-  "checked": false,
-  "stub": true,
-  "current": {
-    "log": 128,
-    "bit": 71
-  },
-  "completed": {
-    "log": 192,
-    "bit": 71
-  },
-  "requires": [
-    "an-imperial-heist"
-  ],
-  "finished": "Quest complete.",
-  "steps": [
+ "name": "Duties, Tasks, and Deeds",
+ "label": "Aht Urhgan quest",
+ "order": 4015,
+ "about": "Prove again that you have earned the right to a mythic weapon.",
+ "checked": false,
+ "current": {
+  "log": 128,
+  "bit": 71
+ },
+ "completed": {
+  "log": 192,
+  "bit": 71
+ },
+ "requires": [
+  "an-imperial-heist"
+ ],
+ "bring": [
+  {
+   "item": 2571,
+   "name": "Balrahn's Eyepatch",
+   "until": 4
+  }
+ ],
+ "finished": "Quest complete.",
+ "steps": [
+  {
+   "title": "Talk to Paparoon",
+   "note": "Paparoon, Nashmau, G-7. Choose every option; you get five assault logs.",
+   "done": [
     {
-      "title": "Go to Paparoon",
-      "note": "Paparoon, G-7.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Paparoon",
-      "text": "",
-      "zone": 53,
-      "spot": "paparoon"
+     "active": true
     }
-  ]
+   ],
+   "zone": 53,
+   "spot": "paparoon",
+   "head": "Talk to Paparoon and pick every option",
+   "text": "You need to have finished An Imperial Heist first. Paparoon is on the first floor, under the archway. Choose every option. Ask about the assault memoires to get five logs. You need 5 free slots in your Gobbiebag, or the cutscene is cancelled."
+  },
+  {
+   "title": "Get a Copy of Wyrmseeker Areuhat",
+   "note": "Zasshal, Aht Urhgan Whitegate, K-9. Costs 150,000 Nyzul Tokens.",
+   "done": [],
+   "zone": 50,
+   "spot": "zasshal",
+   "head": "Buy the Copy of Wyrmseeker Areuhat from Zasshal",
+   "text": "Zasshal sells it for 150,000 Nyzul Tokens. You earn those on Nyzul Isle."
+  },
+  {
+   "title": "Get 30,000 Alexandrite",
+   "note": "From Salvage and the Nyzul Isle Uncharted Area Survey. One Cat's Eye also works.",
+   "done": [],
+   "head": "Collect 30,000 Alexandrite",
+   "text": "Alexandrite comes from Salvage and the Nyzul Isle Uncharted Area Survey. One Cat's Eye from Mog Bonanza counts as all of it. A Cat's Eye wipes out any Alexandrite you traded before, so think about it if you are far along."
+  },
+  {
+   "title": "Get Balrahn's Eyepatch",
+   "note": "Kilusha, Nashmau, H-7. Costs 100,000 Ampoules of Therion Ichor from Einherjar.",
+   "done": [
+    {
+     "item": 2571
+    }
+   ],
+   "zone": 53,
+   "spot": "kilusha",
+   "head": "Buy Balrahn's Eyepatch from Kilusha",
+   "text": "Kilusha sells it for 100,000 Ampoules of Therion Ichor. You earn those in Einherjar."
+  },
+  {
+   "title": "Redo all 50 assaults",
+   "note": "Trade each log to the Rune of Release at the end of every assault.",
+   "done": [],
+   "head": "Finish all 50 assaults again",
+   "text": "When each assault ends, give the Rune of Release its log: Leujaoam Observation Log, Mamool Ja Battle Journal, Lebros Exploration Chronicle, Periqia Adventure Diary or Ilrusi Travel Ledger. The help text of each log shows its completions. If you change weapons, all progress here is lost."
+  },
+  {
+   "title": "Give everything to Paparoon",
+   "note": "Paparoon, Nashmau, G-7. You get Paparoon's sealed invitation.",
+   "done": [
+    {
+     "completed": true
+    }
+   ],
+   "zone": 53,
+   "spot": "paparoon",
+   "head": "Talk to Paparoon again",
+   "text": "Hand over the items and the proof. Talk to him again to get Paparoon's sealed invitation, a key item."
+  }
+ ]
 }

@@ -2,33 +2,41 @@
   "name": "Petals for Parelbriaux",
   "label": "Other areas quest",
   "order": 14041,
-  "about": "Other areas quest.",
+  "about": "Find a rare plant for Tavnazian Safehold.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 112,
-    "bit": 74
-  },
-  "completed": {
-    "log": 176,
-    "bit": 74
-  },
+  "current": {"log": 112, "bit": 74},
+  "completed": {"log": 176, "bit": 74},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Ondieulix",
-      "note": "Ondieulix, I-7.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "26:516",
-      "head": "Go to Ondieulix",
-      "text": "",
-      "zone": 26,
-      "spot": "ondieulix"
-    }
+    {"title": "Talk to Chemioue", "note": "Tavnazian Safehold, top floor, J-6. A cutscene.",
+     "done": [{"event": "26:512"}],
+     "zone": 26, "spot": "chemioue",
+     "head": "Talk to Chemioue", "text": "You need Chains of Promathia mission 3-5, Darkness Named, finished first. Chemioue is on the top floor of Tavnazian Safehold at J-6, a little north of Home Point #3. Talk to Chemioue for a cutscene."},
+    {"title": "Talk to Tressia", "note": "Next to Chemioue, J-6.",
+     "done": [],
+     "zone": 26, "spot": "tressia",
+     "head": "Talk to Tressia", "text": "Tressia stands next to Chemioue. Talk to Tressia, then go on to Parelbriaux."},
+    {"title": "Talk to Parelbriaux", "note": "Tavnazian Safehold, K-7. A cutscene.",
+     "done": [{"event": "26:513"}],
+     "zone": 26, "spot": "parelbriaux",
+     "head": "Talk to Parelbriaux", "text": "Go back to the Home Point, then up the ramp to the east, to K-7. If you get a cutscene about a Shikaree tracker, that belongs to the quest Tango with a Tracker. Then talk to Despachiaire behind a Walnut Door at K-10, come back and talk to Parelbriaux twice more."},
+    {"title": "Talk to Ondieulix", "note": "Middle floor, I-7. The quest starts.",
+     "done": [{"active": true}, {"event": "26:514"}],
+     "zone": 26, "spot": "ondieulix",
+     "head": "Talk to Ondieulix", "text": "Ondieulix is on the middle floor at I-7, a little south of Home Point #1. The cutscene adds the quest to your log."},
+    {"title": "Defeat Baumesel", "note": "Lufaise Meadows, ??? at G-6, only in fog.",
+     "done": [],
+     "zone": 24, "spot": "qm-baumesel",
+     "head": "Examine the ??? in fog and defeat Baumesel", "text": "Go to the ??? at G-6 in Lufaise Meadows. It brings out the notorious monster Baumesel only in foggy weather, which comes most often in the early morning hours. Baumesel is level 56 to 58 and detects by sound. If nothing happens, check the weather."},
+    {"title": "Examine the ??? again", "note": "Same ???, G-6. You get the petal.",
+     "done": [{"event": "24:115"}, {"key_item": 679}],
+     "zone": 24, "spot": "qm-baumesel",
+     "head": "Examine the ??? again", "text": "After the fight, examine the same ??? to get the Particularly Poignant Petal, a key item. Do this before you leave the zone, or you have to defeat Baumesel again."},
+    {"title": "Return to Ondieulix", "note": "Tavnazian Safehold, I-7. You get the Powerful Rope.",
+     "done": [{"completed": true}],
+     "cutscene": "26:516",
+     "zone": 26, "spot": "ondieulix",
+     "head": "Return to Ondieulix", "text": "Talk to Ondieulix on the middle floor at I-7 to finish. Keep a slot free in your inventory for the reward, a Powerful Rope."}
   ]
 }

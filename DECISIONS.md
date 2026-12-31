@@ -115,3 +115,4 @@
 - [2026-12-29] While the Warp Ring or Cudgel is on cooldown, a line under the ways says how long, and the trip's time and cost with it and without, so the player decides whether to wait — asked by the owner. Only when nothing else can warp now and the way with it would differ; without a known home point it gives the cooldown alone. In whole minutes, so the panel isn't drawn again every second.
 - [2026-12-30] A step shows its cutscene's dialog as minutes of reading, counting every branch at 200 words a minute — the files don't say which answers the player gives or how long animations take.
 - [2026-12-30] A cutscene number for the reading time is its own field, not a test — a test would also change when the step is ticked.
+- [2026-12-31] `quest-compass` and `quest-companion` are both maintained, and a change in one is made in the other — asked by the owner. Replaces the entries saying the app is archived or no longer kept up.

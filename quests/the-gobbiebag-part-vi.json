@@ -2,34 +2,51 @@
   "name": "The Gobbiebag Part VI",
   "label": "Jeuno quest",
   "order": 13067,
-  "about": "Jeuno quest.",
+  "about": "Help Bluffnix in Lower Jeuno make your bag bigger.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 104,
-    "bit": 75
-  },
-  "completed": {
-    "log": 168,
-    "bit": 75
-  },
-  "requires": [
-    "the-gobbiebag-part-v"
-  ],
+  "current": {"log": 104, "bit": 75},
+  "completed": {"log": 168, "bit": 75},
+  "requires": ["the-gobbiebag-part-v"],
   "finished": "Quest complete.",
+  "bring": [{"item": 1739, "name": "Balloon Cloth", "until": 5}, {"item": 1738, "name": "Shakudo Ingot", "until": 5}, {"item": 1741, "name": "H.Q. Eft Skin", "until": 5}, {"item": 1740, "name": "Iolite", "until": 5}],
   "steps": [
-    {
-      "title": "Go to Bluffnix",
-      "note": "Bluffnix, H-9.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Bluffnix",
-      "text": "",
-      "zone": 245,
-      "spot": "bluffnix"
-    }
+    {"title": "Talk to Bluffnix",
+     "note": "Lower Jeuno, H-9",
+     "done": [{"active": true}],
+     "zone": 245,
+     "spot": "bluffnix",
+     "head": "Talk to Bluffnix in Lower Jeuno",
+     "text": "You need The Gobbiebag Part V completed, Jeuno fame level 3 and an inventory of 55 slots. Bluffnix is in Muckvix's Junk Shop. Accept to start the quest. The list is a shakudo ingot, a square of balloon cloth, an iolite and a high-quality eft skin."},
+    {"title": "Get a square of balloon cloth",
+     "note": "Auction House, or from fomors",
+     "any_order": true,
+     "done": [{"item": 1739}, {"item": 4094}, {"event": "245:73"}],
+     "head": "Get a square of balloon cloth",
+     "text": "Buy it at the Auction House under Materials, Clothcraft. Without the Auction House, Fomor Rangers and Fomor Thieves drop it in Phomiuna Aqueducts (level 41 to 48) and Sacrarium (level 54 to 58). Farming there needs Chains of Promathia. A Goblin Stew 880 replaces all four items."},
+    {"title": "Get a shakudo ingot",
+     "note": "Auction House, or from fomors",
+     "any_order": true,
+     "done": [{"item": 1738}, {"item": 4094}, {"event": "245:73"}],
+     "head": "Get a shakudo ingot",
+     "text": "Buy it at the Auction House under Materials, Smithing. Without the Auction House, Fomor Ninjas and Fomor Samurai drop it in Phomiuna Aqueducts and Sacrarium. Farming there needs Chains of Promathia. A Goblin Stew 880 replaces all four items."},
+    {"title": "Get a high-quality eft skin",
+     "note": "Auction House, or from efts in Bibiki Bay",
+     "any_order": true,
+     "done": [{"item": 1741}, {"item": 4094}, {"event": "245:73"}],
+     "head": "Get a high-quality eft skin",
+     "text": "Buy it at the Auction House under Materials, Leathercraft. Without the Auction House, it drops in Bibiki Bay from Eft (level 33 to 36) and Tartarus Eft (level 76 to 78). Farming there needs Chains of Promathia. A Goblin Stew 880 replaces all four items."},
+    {"title": "Get an iolite",
+     "note": "Auction House, or from corses in Attohwa Chasm",
+     "any_order": true,
+     "done": [{"item": 1740}, {"item": 4094}, {"event": "245:73"}],
+     "head": "Get an iolite",
+     "text": "Buy it at the Auction House under Materials, Goldsmithing. Without the Auction House, it drops in Attohwa Chasm from Corse (level 66 to 67) and Arch Corse (level 75 to 81). Farming there needs Chains of Promathia. A Goblin Stew 880 replaces all four items."},
+    {"title": "Trade the items to Bluffnix",
+     "note": "Lower Jeuno, H-9. Your inventory grows to 60 slots.",
+     "done": [{"completed": true}],
+     "zone": 245,
+     "spot": "bluffnix",
+     "head": "Trade the four items to Bluffnix",
+     "text": "Trade Bluffnix the balloon cloth, shakudo ingot, high-quality eft skin and iolite together in one trade. You can trade a Goblin Stew 880 instead; Pawkrix in Lower Jeuno (H-10) sells it for 150,000 gil. Your inventory grows to 60 slots."}
   ]
 }

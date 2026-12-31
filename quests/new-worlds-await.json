@@ -2,9 +2,8 @@
   "name": "New Worlds Await",
   "label": "Jeuno quest",
   "order": 13121,
-  "about": "Jeuno quest.",
+  "about": "The Nomad Moogle in Jeuno offers a way past your level limit.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 133
@@ -14,21 +13,72 @@
     "bit": 133
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 1127,
+      "name": "Kindred's Seal",
+      "until": 3
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Nomad Moogle",
-      "note": "Nomad Moogle, H-5.",
+      "title": "Get the Limit breaker",
+      "note": "Nomad Moogle, H-5. You receive the Limit breaker key item.",
+      "done": [
+        {
+          "key_item": 606
+        },
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "243:10045",
+      "zone": 243,
+      "spot": "nomad-moogle",
+      "head": "Talk to the Nomad Moogle",
+      "text": "You need a level limit of 75, from your level 75 limit break (Shattering Stars or your job's own quest), and your main job at 75. Ask the Nomad Moogle next to Maat for the Limit breaker. It lets you earn merit points. If you already have it, this step is done."
+    },
+    {
+      "title": "Accept the quest",
+      "note": "Nomad Moogle, H-5. The quest starts.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 243,
+      "spot": "nomad-moogle",
+      "head": "Accept the quest from the Nomad Moogle",
+      "text": "Talk to the Nomad Moogle again, with your main job at level 75 and the Limit breaker. Choose to take on the quest. To finish it you need 5 Kindred's Seals and 3 merit points."
+    },
+    {
+      "title": "Get 5 Kindred's Seals",
+      "note": "Monsters of level 50 or higher that check as Easy Prey or better.",
+      "done": [
+        {
+          "item": 1127
+        },
+        {
+          "event": "243:10135"
+        }
+      ],
+      "head": "Collect 5 Kindred's Seals and 3 merit points",
+      "text": "Defeat monsters of level 50 or higher that check as Easy Prey or better. Shemo in Port Jeuno (H-8) also gives one seal for three seals or crests of another kind, and some login campaigns sell them at a Greeter Moogle. Keep 3 merit points unspent. The guide ticks this step at your first seal, so check that you have all 5 in your inventory."
+    },
+    {
+      "title": "Trade the seals",
+      "note": "Nomad Moogle, H-5. Your level limit rises to 80.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "243:10135",
-      "head": "Go to Nomad Moogle",
-      "text": "",
       "zone": 243,
-      "spot": "nomad-moogle"
+      "spot": "nomad-moogle",
+      "head": "Trade 5 Kindred's Seals to the Nomad Moogle",
+      "text": "Trade exactly 5 Kindred's Seals, and nothing else, while you have at least 3 merit points. The quest takes the seals and 3 merit points, and raises your level limit to 80. If nothing happens, check the number of seals and your merit points."
     }
   ]
 }

@@ -3,9 +3,8 @@
   "label": "Windurst 2-1",
   "page": "Windurst Mission 2-1",
   "order": 9203,
-  "about": "Windurst mission.",
+  "about": "Help the Optistery track down a missing restricted tome.",
   "checked": false,
-  "stub": true,
   "mission": 3,
   "current": {
     "log": 65535,
@@ -15,24 +14,105 @@
     "the-price-of-peace"
   ],
   "finished": "Next is A Testing Time.",
-  "steps": [
-    {
-      "title": "Go to Tosuka-Porika",
-      "note": "Tosuka-Porika, G-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "238:168",
-      "head": "Go to Tosuka-Porika",
-      "text": "",
-      "zone": 238,
-      "spot": "tosuka-porika"
-    }
-  ],
   "completed": {
     "log": 208,
     "bit": 131
-  }
+  },
+  "steps": [
+    {
+      "title": "Accept the mission from a Windurst Gate Guard",
+      "note": "Mokyokyo (F-5), Zokima-Rokima (H-7), Janshura-Rashura (B-5), or Rakoh Buuma (K-10).",
+      "done": [
+        {"active": true}
+      ],
+      "places": [
+        [238, "mokyokyo"],
+        [239, "zokima-rokima"],
+        [240, "janshura-rashura"],
+        [241, "rakoh-buuma"]
+      ],
+      "head": "Accept Lost for Words from a Windurst Gate Guard",
+      "text": "If the mission is not offered yet, trade a crystal to a Conquest NPC to raise your Rank bar. Then talk to any Windurst Gate Guard: Mokyokyo in Windurst Waters (F-5), Zokima-Rokima in Windurst Walls (H-7), Janshura-Rashura in Port Windurst (B-5), or Rakoh Buuma in Windurst Woods (K-10)."
+    },
+    {
+      "title": "Talk to Tosuka-Porika",
+      "note": "Windurst Waters, G-8.",
+      "done": [
+        {"event": "238:160"}
+      ],
+      "zone": 238,
+      "spot": "tosuka-porika",
+      "head": "Talk to Tosuka-Porika in Windurst Waters",
+      "text": "Go to the Optistery on the north map of Windurst Waters, near Home Point #1, and enter by the east door. Talk to Tosuka-Porika at G-8."
+    },
+    {
+      "title": "Talk to Nanaa Mihgo",
+      "note": "Windurst Woods, J-3. Gives Lapis monocle.",
+      "done": [
+        {"event": "241:165"},
+        {"key_item": 88}
+      ],
+      "zone": 241,
+      "spot": "nanaa-mihgo",
+      "head": "Talk to Nanaa Mihgo in Windurst Woods",
+      "text": "Go to J-3 in Windurst Woods and talk to Nanaa Mihgo. Agree to listen to her to receive the key item Lapis monocle. You may need to talk to her more than once if you have a Windurst Trust permit or Lure of the Wildcat active."
+    },
+    {
+      "title": "Find the Lapis coral in Maze of Shakhrami",
+      "note": "Maze of Shakhrami, Map 2, H-5 and nearby rooms. Gives Lapis coral.",
+      "done": [
+        {"key_item": 68}
+      ],
+      "zone": 198,
+      "spot": "fossil-rock",
+      "head": "Check Fossil Rocks in Maze of Shakhrami",
+      "text": "Enter Maze of Shakhrami from Tahrongi Canyon at K-5. Go to G-6 on Map 1 to drop down to Map 2, then check Fossil Rocks in the rooms at H-5, I-7, F-7/G-7/G-8/F-8, and I-8 until you receive the key item Lapis coral. Keep Sneak and Invisible up at lower levels, as monsters here aggro by sound and Goblins by sight."
+    },
+    {
+      "title": "Return to Nanaa Mihgo",
+      "note": "Windurst Woods, J-3. Gives Hideout key.",
+      "done": [
+        {"event": "241:169"},
+        {"key_item": 67}
+      ],
+      "zone": 241,
+      "spot": "nanaa-mihgo",
+      "head": "Return to Nanaa Mihgo in Windurst Woods",
+      "text": "Go back to Nanaa Mihgo at J-3 in Windurst Woods. She takes the Lapis monocle and Lapis coral and gives you the key item Hideout key."
+    },
+    {
+      "title": "Check the Mahogany Door",
+      "note": "Inner Horutoto Ruins, Map 2, G-8. Cutscene.",
+      "done": [
+        {"event": "192:46"}
+      ],
+      "zone": 192,
+      "spot": "mahogany-door",
+      "head": "Check the Mahogany Door in Inner Horutoto Ruins",
+      "text": "Enter Inner Horutoto Ruins through the Lily Tower in East Sarutabaruta at J-7. Go to the southwest room and open the Cracked Wall at G-9 to reach Map 2, then head to G-8 and check the Mahogany Door for a cutscene. Use Sneak and Invisible and stay above 75% HP, as level 90+ monsters here can aggro by sight, sound, or low HP."
+    },
+    {
+      "title": "Check the House of the Hero",
+      "note": "Windurst Walls, G-3. Cutscene.",
+      "done": [
+        {"event": "239:337"}
+      ],
+      "zone": 239,
+      "spot": "house-of-the-hero",
+      "head": "Check the House of the Hero in Windurst Walls",
+      "text": "Go to the House of the Hero at G-3 in Windurst Walls, near Home Point #1. Check the door for a cutscene."
+    },
+    {
+      "title": "Return to Tosuka-Porika",
+      "note": "Windurst Waters, G-8. Finishes the mission.",
+      "done": [
+        {"completed": true}
+      ],
+      "cutscene": "238:168",
+      "zone": 238,
+      "spot": "tosuka-porika",
+      "head": "Return to Tosuka-Porika in Windurst Waters",
+      "text": "Go back to Tosuka-Porika at G-8 in the Optistery in Windurst Waters to finish the mission."
+    }
+  ]
 }

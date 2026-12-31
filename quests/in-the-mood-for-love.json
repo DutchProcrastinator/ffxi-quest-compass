@@ -2,9 +2,8 @@
   "name": "In the Mood for Love",
   "label": "Jeuno quest",
   "order": 13061,
-  "about": "Jeuno quest.",
+  "about": "Help a lovesick man outside a gem shop.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 69
@@ -17,18 +16,49 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Odasel",
-      "note": "Odasel, H-9.",
+      "title": "Talk to Odasel",
+      "note": "Odasel, H-9. Starts the quest.",
+      "head": "Talk to Odasel",
+      "text": "You need Promathia Mission 3-2, A Vessel Without a Captain, finished first. Odasel stands outside Gems by Kshama. Talking to him starts the quest.",
+      "zone": 245,
+      "spot": "odasel",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "245:10035"
+        }
+      ]
+    },
+    {
+      "title": "Get a Chameleon Diamond",
+      "note": "Lufaise Meadows. Dropped by Gigas.",
+      "head": "Get a Chameleon Diamond",
+      "text": "Defeat Gigas until one drops the Chameleon Diamond. Gigas Fighters, Slingers and Wrestlers are level 35-38; Bravers, Catapulters, Martialists and Warwolves are level 41-44. They attack on sight and link. The diamond can't be bought on the Auction House or sent to you.",
+      "zone": 24,
+      "done": [
+        {
+          "item": 1666
+        },
+        {
+          "event": "245:10036"
+        }
+      ]
+    },
+    {
+      "title": "Trade the diamond to Odasel",
+      "note": "Odasel, H-9. You get 4,800 gil.",
+      "head": "Trade the diamond to Odasel",
+      "text": "Trade him the Chameleon Diamond alone. You get 4,800 gil and the title Pick-up Artist. Afterwards, talk to Matoaka inside the shop for one more cutscene.",
+      "zone": 245,
+      "spot": "odasel",
+      "cutscene": "245:10036",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "245:10036",
-      "head": "Go to Odasel",
-      "text": "",
-      "zone": 245,
-      "spot": "odasel"
+      ]
     }
   ]
 }

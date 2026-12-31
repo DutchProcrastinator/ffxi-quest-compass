@@ -43,7 +43,7 @@
         }
       ],
       "head": "Talk to Nhili Uvolep",
-      "text": "Talk to Nhili Uvolep at Sverdhried Hillock (I-7), near Waypoint #7, for a cutscene and the key item Lhaiso Neftereh's bell. If you still have the Trial Wand or receive the quest Geomancerrific first, talk to her again. Unload the FastCS add-on and set your frame rate to 30 fps before talking to her, as otherwise this cutscene can freeze.",
+      "text": "Talk to Nhili Uvolep at Sverdhried Hillock (I-7), near Waypoint #7, for a cutscene and the key item Lhaiso Neftereh's bell. Talk to her once more first if you get the quest Geomancerrific or still hold the Trial Wand. Unload the FastCS add-on and set your frame rate to 30 fps before talking to her, as otherwise this cutscene can freeze.",
       "zone": 257,
       "spot": "nhili-uvolep"
     },
@@ -52,7 +52,7 @@
       "note": "Cirdas Caverns, M-8. Watch the cutscene.",
       "done": [],
       "head": "Examine the Overgrown Grave",
-      "text": "Go to M-8/9 in Cirdas Caverns and examine the Overgrown Grave for a cutscene. The fastest way is warping to Cirdas Caverns - Augural Conveyor, or entering from Yorcia Weald Frontier Station. A Colonization Reive may block the path and must be cleared first.",
+      "text": "Examine the Overgrown Grave (Cirdas Caverns, M-8/9) to see a cutscene. A Colonization Reive may block the path and must be cleared first.",
       "zone": 270,
       "spot": "overgrown-grave"
     },
@@ -61,7 +61,7 @@
       "note": "Cirdas Caverns, M-8. Examine the Overgrown Grave to spawn the NM.",
       "done": [],
       "head": "Spawn and defeat Ancestral Rage",
-      "text": "Examine the Overgrown Grave again to spawn Ancestral Rage. It has about 70,000 HP, is a Gravitation elemental with very high physical damage reduction, and Monk's Formless Strikes does not work on it. It casts Sleepga II, AOE Drain, AOE Aspir, Entomb (AOE earth damage, Slow, Petrify, and hate reset), and Tenebral Crush (AOE darkness damage and Defense Down), and can be slept with Repose and Lullaby. Helpers without Lhaiso Neftereh's bell can receive up to 10,000 Bayld once for assisting.",
+      "text": "Examine the Overgrown Grave again to spawn Ancestral Rage. It has about 70,000 HP, is a Gravitation elemental with very high physical damage reduction, and Monk's Formless Strikes does not work on it. Its spells: Sleepga II, area Drain and Aspir, Entomb (area earth damage with Slow and Petrify, resets hate) and Tenebral Crush (area darkness damage, lowers Defense). Lullaby and Repose can put it to sleep. Helpers without Lhaiso Neftereh's bell can receive up to 10,000 Bayld once for assisting.",
       "zone": 270,
       "spot": "overgrown-grave"
     },

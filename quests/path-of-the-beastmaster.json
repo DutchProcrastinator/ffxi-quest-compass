@@ -2,9 +2,8 @@
   "name": "Path of the Beastmaster",
   "label": "Jeuno quest",
   "order": 13020,
-  "about": "Jeuno quest.",
+  "about": "Learn what it takes to become a beastmaster.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 19
@@ -19,16 +18,16 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Brutus",
-      "note": "Brutus, G-7.",
+      "title": "Talk to Brutus",
+      "note": "Brutus, Upper Jeuno, G-7. A cutscene, and you can become a Beastmaster.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "244:70",
-      "head": "Go to Brutus",
-      "text": "",
+      "head": "Talk to Brutus",
+      "text": "First finish the quests Chocobo's Wounds and Save My Son, and have your main job at level 30 or higher. Talk to Brutus to see the cutscene. You may have to talk to Brutus more than once. The quest only shows in your quest log once it is complete, and then you can become a Beastmaster.",
       "zone": 244,
       "spot": "brutus"
     }

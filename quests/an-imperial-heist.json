@@ -2,9 +2,8 @@
   "name": "An Imperial Heist",
   "label": "Aht Urhgan quest",
   "order": 4011,
-  "about": "Aht Urhgan quest.",
+  "about": "Help the Empire find its stolen ancient weapons.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 128,
     "bit": 70
@@ -17,15 +16,114 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Naja Salaheem",
-      "note": "Naja Salaheem, I-10.",
+      "title": "Start the quest in Salaheem's Sentinels",
+      "note": "Salaheem's Sentinels, I-10. A cutscene starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Go into Salaheem's Sentinels",
+      "text": "You need the key items Captain Wildcat badge and Runic key, and you must have finished Aht Urhgan Mission 48. Walk into Salaheem's Sentinels in Aht Urhgan Whitegate. A cutscene plays and the quest starts.",
+      "zone": 50,
+      "spot": "salaheems-sentinels"
+    },
+    {
+      "title": "Talk to Abquhbah",
+      "note": "Abquhbah, I-10. Ask about the weapons.",
+      "done": [],
+      "head": "Talk to Abquhbah",
+      "text": "Abquhbah is in Aht Urhgan Whitegate. He tells you about the stolen weapons.",
+      "zone": 50,
+      "spot": "abquhbah"
+    },
+    {
+      "title": "Trade a Vigil Weapon to Abquhbah",
+      "note": "Abquhbah, I-10. Trade the Vigil Weapon of the Mythic Weapon you want.",
+      "done": [],
+      "head": "Trade a Vigil Weapon to Abquhbah",
+      "text": "Trade the Vigil Weapon from the Nyzul Isle Investigation assault that matches your future Mythic Weapon. You also need the Runic key from clearing floor 100. He will not take a weapon of a type you already made into a Mythic Weapon. If you forget which weapon you gave, trade a new one and he tells you the old one. Ghanraam can hold Vigil Weapons for you.",
+      "zone": 50,
+      "spot": "abquhbah"
+    },
+    {
+      "title": "Defeat Gulool Ja Ja",
+      "note": "Jade Sepulcher entrance, Bhaflau Thickets, I-8. Title: Shining Scale Rifler.",
+      "done": [],
+      "head": "Defeat Gulool Ja Ja",
+      "text": "You can fight Gulool Ja Ja in the battlefield Jade Sepulcher, for the title Shining Scale Rifler. Examine the entrance in Bhaflau Thickets. You may skip this if you already have the title; you can check your titles with Koyol-Futenol. Parties of 1 to 18 can go in. You have 30 minutes.",
+      "zone": 52,
+      "spot": "jade-sepulcher",
+      "any_order": true
+    },
+    {
+      "title": "Defeat Gurfurlur the Menacing",
+      "note": "Navukgo Execution Chamber entrance, Mount Zhayolm, D-8. Title: Troll Subjugator.",
+      "done": [],
+      "head": "Defeat Gurfurlur the Menacing",
+      "text": "Gurfurlur the Menacing is in the battlefield Navukgo Execution Chamber, for the title Troll Subjugator. Examine the entrance in Mount Zhayolm; the Home Point there brings you close. You may skip this if you already have the title. You have 30 minutes.",
+      "zone": 61,
+      "any_order": true
+    },
+    {
+      "title": "Defeat Medusa",
+      "note": "Talacca Cove entrance, Caedarva Mire. Title: Gorgonstone Sunderer.",
+      "done": [],
+      "head": "Defeat Medusa",
+      "text": "Medusa is in the battlefield Talacca Cove, for the title Gorgonstone Sunderer. The Caedarva Mire Home Point brings you close. Run straight ahead into a cave tunnel to a door called Rock Slab, and examine it. You may skip this if you already have the title. You have 30 minutes.",
+      "zone": 79,
+      "any_order": true
+    },
+    {
+      "title": "Defeat the Battleclad Chariot",
+      "note": "Zhayolm Remnants. Title: Star Charioteer.",
+      "done": [],
+      "head": "Defeat the Battleclad Chariot",
+      "text": "Defeat the Battleclad Chariot in Zhayolm Remnants for the title Star Charioteer. The title only comes after the chariot has fully faded away.",
+      "any_order": true
+    },
+    {
+      "title": "Defeat the Long-Armed Chariot",
+      "note": "Silver Sea Remnants. Title: Moon Charioteer.",
+      "done": [],
+      "head": "Defeat the Long-Armed Chariot",
+      "text": "Defeat the Long-Armed Chariot in Silver Sea Remnants for the title Moon Charioteer. The title only comes after the chariot has fully faded away.",
+      "any_order": true
+    },
+    {
+      "title": "Defeat the Long-Bowed Chariot",
+      "note": "Bhaflau Remnants. Title: Comet Charioteer.",
+      "done": [],
+      "head": "Defeat the Long-Bowed Chariot",
+      "text": "Defeat the Long-Bowed Chariot in Bhaflau Remnants for the title Comet Charioteer. The title only comes after the chariot has fully faded away.",
+      "any_order": true
+    },
+    {
+      "title": "Defeat the Armored Chariot",
+      "note": "Arrapago Remnants. Title: Sun Charioteer.",
+      "done": [],
+      "head": "Defeat the Armored Chariot",
+      "text": "Defeat the Armored Chariot in Arrapago Remnants for the title Sun Charioteer. Arrapago Remnants has a real-world day lockout that resets at midnight in Japan. The title only comes after the chariot has fully faded away.",
+      "any_order": true
+    },
+    {
+      "title": "Defeat Odin",
+      "note": "Odin's Chamber (Einherjar). Title: Elite Einherjar.",
+      "done": [],
+      "head": "Defeat Odin",
+      "text": "Defeat Odin in Einherjar for the title Elite Einherjar.",
+      "any_order": true
+    },
+    {
+      "title": "Talk to Naja Salaheem",
+      "note": "Naja Salaheem, I-10. A cutscene ends the quest.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Naja Salaheem",
-      "text": "",
+      "head": "Return to Naja Salaheem",
+      "text": "When you have all the titles, return to Salaheem's Sentinels in Aht Urhgan Whitegate and talk to Naja Salaheem for a cutscene.",
       "zone": 50,
       "spot": "naja-salaheem"
     }

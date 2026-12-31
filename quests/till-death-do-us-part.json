@@ -2,9 +2,8 @@
   "name": "Till Death Do Us Part",
   "label": "Bastok quest",
   "order": 11018,
-  "about": "Bastok quest.",
+  "about": "Romilda wants a present for her husband in Port Bastok.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 88,
     "bit": 18
@@ -16,21 +15,56 @@
   "requires": [
     "forever-to-hold"
   ],
+  "bring": [
+    {
+      "item": 12721,
+      "name": "Cotton Gloves",
+      "until": 2
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Romilda",
-      "note": "Romilda, I-7.",
+      "title": "Talk to Romilda",
+      "note": "Port Bastok, I-7. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "236:128",
+      "zone": 236,
+      "spot": "romilda",
+      "head": "Talk to Romilda",
+      "text": "You need Bastok fame level 3 and must have changed zones after finishing Forever to Hold. Talk to Romilda to start the quest. She asks for a pair of Cotton Gloves as a present for her husband, Qiji."
+    },
+    {
+      "title": "Get Cotton Gloves",
+      "note": "Auction House, craft, or shop in Port Windurst.",
+      "done": [
+        {
+          "item": 12721
+        },
+        {
+          "event": "236:129"
+        }
+      ],
+      "head": "Get a pair of Cotton Gloves",
+      "text": "You need one pair of Cotton Gloves in your main inventory. Buy them from the Auction House, or craft them with Clothcraft level 16 using an Earth Crystal, one Cotton Thread, two Cotton Cloth, and two Saruta Cotton. You can also buy them from Guruna-Maguruna in Port Windurst for 6,844 gil when Windurst is at least second in Conquest."
+    },
+    {
+      "title": "Trade Cotton Gloves to Romilda",
+      "note": "Port Bastok, I-7. Reward: 2,000 gil.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "236:129",
-      "head": "Go to Romilda",
-      "text": "",
       "zone": 236,
-      "spot": "romilda"
+      "spot": "romilda",
+      "head": "Trade Cotton Gloves to Romilda",
+      "text": "Trade one pair of Cotton Gloves to Romilda to finish the quest. You receive 2,000 gil and the title Qiji's Rival."
     }
   ]
 }

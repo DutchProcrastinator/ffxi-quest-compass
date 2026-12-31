@@ -1,8 +1,13 @@
 {
  "page": "The Road to Divadom",
- "taken": "2026-12-28",
- "changed": "left out: tables",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Laila in Upper Jeuno (G-7).\n • To complete this quest, you must have a Block of Yagudo Glue. It would save time to obtain it before the next step.\n  • Obtained from Yagudo Piper, Yagudo Lutenist, Yagudo Chanter, Yagudo Conductor, or Yagudo Drummer in a Shadowreign zone.\n   • See the Yagudo Glue page for details on which zones these mobs are located in.\n   • If you have the Survival Guide, the easiest way to obtain this is by taking it to Meriphataud Mountains (S) and farming inside Castle Oztroja (S).\n• Zone into Jugner Forest (S) for a cutscene.\n • The fastest way to do this is to warp to the Survival Guide in Batallia Downs (S) if you have it.\n• Examine the Glowing Pebbles in Jugner Forest (S) (I-5) for a cutscene.\n• Trade the Yagudo Glue to the Glowing Pebbles in Jugner Forest (S) (I-5).\n • You must be on Dancer to obtain this cutscene.\n• Speak to Laila in Upper Jeuno (G-7) for a cutscene and your reward.\n • You must be on Dancer to obtain this cutscene."
+  "• Speak to Laila in Upper Jeuno (G-7).",
+  "• Zone into Jugner Forest (S) for a cutscene.\n • The fastest way to do this is to warp to the Survival Guide in Batallia Downs (S) if you have it.",
+  "• Examine the Glowing Pebbles in Jugner Forest (S) (I-5) for a cutscene.",
+  "• To complete this quest, you must have a Block of Yagudo Glue. It would save time to obtain it before the next step.\n • Obtained from Yagudo Piper, Yagudo Lutenist, Yagudo Chanter, Yagudo Conductor, or Yagudo Drummer in a Shadowreign zone.\n  • See the Yagudo Glue page for details on which zones these mobs are located in.\n  • If you have the Survival Guide, the easiest way to obtain this is by taking it to Meriphataud Mountains (S) and farming inside Castle Oztroja (S).",
+  "• Trade the Yagudo Glue to the Glowing Pebbles in Jugner Forest (S) (I-5).\n • You must be on Dancer to obtain this cutscene.",
+  "• Speak to Laila in Upper Jeuno (G-7) for a cutscene and your reward.\n • You must be on Dancer to obtain this cutscene."
  ]
 }

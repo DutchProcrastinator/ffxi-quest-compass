@@ -2,9 +2,8 @@
   "name": "Beyond the Stars",
   "label": "Jeuno quest",
   "order": 13123,
-  "about": "Jeuno quest.",
+  "about": "Another trial from the Nomad Moogle in Ru'Lude Gardens.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 135
@@ -16,21 +15,69 @@
   "requires": [
     "expanding-horizons"
   ],
+  "bring": [
+    {
+      "item": 2955,
+      "name": "Kindred's Crest",
+      "until": 2
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Nomad Moogle",
-      "note": "Nomad Moogle, H-5.",
+      "title": "Accept the quest from the Nomad Moogle",
+      "note": "Ru'Lude Gardens, H-5. The quest starts.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "243:10045",
+      "zone": 243,
+      "spot": "nomad-moogle",
+      "head": "Talk to the Nomad Moogle",
+      "text": "First finish Expanding Horizons. You also need level 81 or higher and the Limit Breaker key item. Talk to the Nomad Moogle next to Maat and accept the quest. Later you hand over 10 Kindred's Crests and 5 merit points."
+    },
+    {
+      "title": "Have 10 Kindred's Crests",
+      "note": "From monsters of level 70 or higher, or an exchange.",
+      "done": [
+        {
+          "item": 2955
+        },
+        {
+          "event": "243:10137"
+        }
+      ],
+      "head": "Get 10 Kindred's Crests",
+      "text": "Monsters of level 70 or higher drop them. Shemo in Port Jeuno (H-8) gives one for three other seals or crests. Some login campaigns also sell them for login points. Take stored crests out first. This step is ticked at your first crest, so check that you have 10."
+    },
+    {
+      "title": "Trade the crests to the Nomad Moogle",
+      "note": "Ru'Lude Gardens, H-5. The crests and 5 merit points are taken.",
+      "done": [
+        {
+          "event": "243:10137"
+        }
+      ],
+      "zone": 243,
+      "spot": "nomad-moogle",
+      "head": "Trade 10 Kindred's Crests",
+      "text": "Have at least 5 merit points. Trade exactly 10 Kindred's Crests and nothing else to the Nomad Moogle. If nothing happens, check your merit points and the number of crests."
+    },
+    {
+      "title": "Win the game",
+      "note": "Nomad Moogle, H-5. Your level cap goes up to 90.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "243:10161",
-      "head": "Go to Nomad Moogle",
-      "text": "",
       "zone": 243,
-      "spot": "nomad-moogle"
+      "spot": "nomad-moogle",
+      "head": "Talk to the Nomad Moogle again and win",
+      "text": "You play a kind of rock, paper, scissors; win 5 rounds. The winners: Raging Beast over Silent Wind, Silent Wind over Soaring Dragon, Soaring Dragon over Raging Beast. It is all luck. If you lose, talk to the Nomad Moogle to try again; each loss lowers the number of rounds you need by 1. Winning raises your level cap to 90."
     }
   ]
 }

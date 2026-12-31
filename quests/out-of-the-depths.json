@@ -2,32 +2,54 @@
   "name": "Out of the Depths",
   "label": "Bastok quest",
   "order": 11075,
-  "about": "Bastok quest.",
+  "about": "Ayame asks you to investigate Movalpolos with a visiting scholar.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 88,
-    "bit": 75
-  },
-  "completed": {
-    "log": 152,
-    "bit": 75
-  },
+  "current": {"log": 88, "bit": 75},
+  "completed": {"log": 152, "bit": 75},
   "requires": [],
+  "bring": [{"item": 1669, "name": "Hoary Bomb Ash", "until": 6}],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Ayame",
-      "note": "Ayame, K-7.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Ayame",
-      "text": "",
-      "zone": 237,
-      "spot": "ayame"
-    }
+    {"title": "Talk to Ayame", "note": "Metalworks, K-7",
+     "done": [{"active": true}],
+     "cutscene": "237:859",
+     "zone": 237, "spot": "ayame",
+     "head": "Talk to Ayame to start the quest", "text": "You need Bastok fame level 3. Talk to Ayame and agree twice during the cutscene to accept the quest."},
+    {"title": "Talk to Ravorara", "note": "Port Bastok, E-7",
+     "done": [{"event": "236:307"}],
+     "zone": 236, "spot": "ravorara",
+     "head": "Talk to Ravorara outside the Steaming Sheep", "text": "Ravorara is outside the Steaming Sheep Restaurant. If you have Fallen Comrades active, finish it first before Ravorara will start this part."},
+    {"title": "Talk to Brakobrik", "note": "Oldton Movalpolos, K-10",
+     "done": [{"event": "11:2"}],
+     "zone": 11, "spot": "brakobrik",
+     "head": "Talk to Brakobrik in Oldton Movalpolos", "text": "Talk to Brakobrik and agree to help him. He wants Hoary Bomb Ash from the bombs in this area."},
+    {"title": "Get 11 Hoary Bomb Ash", "note": "Oldton Movalpolos. Dropped by Ancient Bombs.",
+     "done": [{"item": 1669}, {"event": "11:4"}],
+     "zone": 11,
+     "head": "Collect 11 Hoary Bomb Ash", "text": "Defeat Ancient Bombs in Oldton Movalpolos, level 40 to 45. They are aggressive to sight and magic, and do not link. Each bomb drops at least one Hoary Bomb Ash, and Treasure Hunter can yield more. It is not auctionable, and you need 11 in total."},
+    {"title": "Trade ash to Brakobrik", "note": "Oldton Movalpolos, K-10. Four key items.",
+     "done": [{"key_item": 597}, {"key_item": 598}, {"key_item": 599}, {"key_item": 600}],
+     "cutscene": "11:4",
+     "zone": 11, "spot": "brakobrik",
+     "head": "Trade 1, 2, 3, and 4 Hoary Bomb Ash to Brakobrik", "text": "Make four separate trades of 1, 2, 3, and 4 Hoary Bomb Ash to get four key items: Dusty tome, Pointed jug, Cracked club, and Peeling hairpin. Do not trade the same amount twice, or he will take the ash and give you nothing. Save the 11th ash for later."},
+    {"title": "Show the key items to Ravorara", "note": "Port Bastok, E-7. Talk four times.",
+     "done": [{"event": "236:309"}],
+     "zone": 236, "spot": "ravorara",
+     "head": "Talk to Ravorara four times", "text": "Talk to Ravorara once for each of the four key items. She gives you 100 gil for the Dusty tome, 200 gil for the Pointed jug, 300 gil for the Cracked club, and 400 gil for the Peeling hairpin."},
+    {"title": "Trade the last ash to Brakobrik", "note": "Oldton Movalpolos, K-10. You get the Old nametag.",
+     "done": [{"key_item": 601}],
+     "cutscene": "11:4",
+     "zone": 11, "spot": "brakobrik",
+     "head": "Trade 1 Hoary Bomb Ash to Brakobrik and refuse", "text": "After turning in all four key items to Ravorara, trade 1 Hoary Bomb Ash to Brakobrik. Choose \"No Thanks\" when he offers something in return to receive the Old nametag."},
+    {"title": "Return to Ravorara", "note": "Port Bastok, E-7",
+     "done": [],
+     "cutscene": "236:309",
+     "zone": 236, "spot": "ravorara",
+     "head": "Talk to Ravorara with the Old nametag", "text": "Talk to Ravorara for a cutscene. She takes the Old nametag and sends you to Pavvke in Bastok Mines."},
+    {"title": "Talk to Pavvke", "note": "Bastok Mines, I-7",
+     "done": [{"completed": true}],
+     "cutscene": "234:238",
+     "zone": 234, "spot": "pavvke",
+     "head": "Talk to Pavvke to finish", "text": "Pavvke is in his residence on the lower level. Talk to him for the final cutscene, 1,200 gil, and the title Trash Collector."}
   ]
 }

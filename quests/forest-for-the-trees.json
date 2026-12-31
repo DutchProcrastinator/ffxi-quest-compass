@@ -2,32 +2,20 @@
   "name": "Forest for the Trees",
   "label": "San d'Oria quest",
   "order": 10080,
-  "about": "San d'Oria quest.",
+  "about": "Help a busy guild worker with a timber survey.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 80,
-    "bit": 118
-  },
-  "completed": {
-    "log": 144,
-    "bit": 118
-  },
   "requires": [],
+  "current": {"log": 80, "bit": 118},
+  "completed": {"log": 144, "bit": 118},
+  "bring": [{"item": 1021, "name": "Hatchet", "until": 5}],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Ramua",
-      "note": "Ramua, E-3.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Ramua",
-      "text": "",
-      "zone": 231,
-      "spot": "ramua"
-    }
+    {"title": "Talk to Ramua", "note": "Northern San d'Oria, E-3. You get the checklist and a hatchet.", "done": [{"active": true}, {"key_item": 1065}], "zone": 231, "spot": "ramua", "head": "Talk to Ramua", "text": "You must have joined the Woodworking Guild first, or the quest does not start: talk to Guild Master Cheupirudaux in Northern San d'Oria. Ramua then gives you the timber survey checklist, a key item, and one hatchet. Take spares, since a hatchet is likely to break. The nearest one to buy is from Ostalie at E-9 in Southern San d'Oria."},
+    {"title": "Log an Arrowwood Log", "note": "Jugner Forest, any Logging Point. Any order.", "done": [{"item": 688}], "any_order": true, "places": [[104, "logging-north"], [104, "logging-south"]], "head": "Log an Arrowwood Log", "text": "Trade a hatchet to a Logging Point, which shows as yellow sparkles. You get an item or nothing, and the hatchet may break. Get the Arrowwood Log by logging it yourself: it seems that a bought one does not count. A message says when it is recorded on your checklist."},
+    {"title": "Log an Ash Log", "note": "Jugner Forest, any Logging Point. Any order.", "done": [{"item": 698}], "any_order": true, "places": [[104, "logging-north"], [104, "logging-south"]], "head": "Log an Ash Log", "text": "Trade a hatchet to a Logging Point, which shows as yellow sparkles. You get an item or nothing, and the hatchet may break. Get the Ash Log by logging it yourself: it seems that a bought one does not count. A message says when it is recorded on your checklist."},
+    {"title": "Log a Yew Log", "note": "Jugner Forest, any Logging Point. Any order.", "done": [{"item": 696}], "any_order": true, "places": [[104, "logging-north"], [104, "logging-south"]], "head": "Log a Yew Log", "text": "Trade a hatchet to a Logging Point, which shows as yellow sparkles. You get an item or nothing, and the hatchet may break. Get the Yew Log by logging it yourself: it seems that a bought one does not count. A message says when it is recorded on your checklist."},
+    {"title": "Log a Willow Log", "note": "Jugner Forest, any Logging Point. Any order.", "done": [{"item": 695}], "any_order": true, "places": [[104, "logging-north"], [104, "logging-south"]], "head": "Log a Willow Log", "text": "Trade a hatchet to a Logging Point, which shows as yellow sparkles. You get an item or nothing, and the hatchet may break. Get the Willow Log by logging it yourself: it seems that a bought one does not count. A message says when it is recorded on your checklist."},
+    {"title": "Log a Walnut Log", "note": "Jugner Forest, any Logging Point. Any order.", "done": [{"item": 693}], "any_order": true, "places": [[104, "logging-north"], [104, "logging-south"]], "head": "Log a Walnut Log", "text": "Trade a hatchet to a Logging Point, which shows as yellow sparkles. You get an item or nothing, and the hatchet may break. Get the Walnut Log by logging it yourself: it seems that a bought one does not count. A message says when it is recorded on your checklist."},
+    {"title": "Trade the five logs to Ramua", "note": "Northern San d'Oria, E-3. You get the Trainee Axe.", "done": [{"completed": true}], "zone": 231, "spot": "ramua", "head": "Trade the logs to Ramua", "text": "Trade her the Arrowwood Log, Ash Log, Yew Log, Willow Log and Walnut Log. You get the Trainee Axe, and she gives the logs back."}
   ]
 }

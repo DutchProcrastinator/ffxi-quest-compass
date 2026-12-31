@@ -2,35 +2,35 @@
   "name": "The Sacred Katana",
   "label": "Outlands quest",
   "order": 15030,
-  "about": "Outlands quest.",
+  "about": "Forge a katana for a ritual in Norg.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 120,
-    "bit": 140
-  },
-  "completed": {
-    "log": 184,
-    "bit": 140
-  },
-  "requires": [
-    "forge-your-destiny"
-  ],
+  "current": {"log": 120, "bit": 140},
+  "completed": {"log": 184, "bit": 140},
+  "requires": ["forge-your-destiny"],
+  "bring": [{"item": 17809, "name": "Mumeito", "until": 4}],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Jaucribaix",
-      "note": "Jaucribaix, K-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "252:141",
-      "head": "Go to Jaucribaix",
-      "text": "",
-      "zone": 252,
-      "spot": "jaucribaix"
-    }
+    {"title": "Talk to Jaucribaix", "note": "Norg, K-8. Starts the quest.",
+     "done": [{"active": true}],
+     "cutscene": "252:139",
+     "zone": 252, "spot": "jaucribaix",
+     "head": "Talk to Jaucribaix", "text": "You need to finish Forge Your Destiny first, and you must be a Samurai of level 40 or higher with your Mumeito. Talk to Jaucribaix near the Captain's Chamber and accept. You may change job afterwards."},
+    {"title": "Get a Sack of Fish Bait", "note": "Goblin Robbers in The Sanctuary of Zi'Tah. It is a common drop.",
+     "done": [{"item": 1168}],
+     "zone": 121,
+     "head": "Get a Sack of Fish Bait", "text": "Kill Goblin Robbers in The Sanctuary of Zi'Tah. They drop the bait often. Keep it in your main inventory."},
+    {"title": "Trade the bait to the ???", "note": "The Sanctuary of Zi'Tah, E-8. Isonade, a fish NM, appears.",
+     "done": [],
+     "zone": 121, "spot": "qm3",
+     "head": "Trade the Fish Bait to the ???", "text": "The ??? is at E-8. Trade one Sack of Fish Bait to it. This makes Isonade appear. It has about 6,100 HP, so bring help if you need it. Defeat it."},
+    {"title": "Examine the ???", "note": "The Sanctuary of Zi'Tah, E-8. You get the handful of crystal scales.",
+     "done": [{"key_item": 453}],
+     "zone": 121, "spot": "qm3",
+     "head": "Examine the ??? again", "text": "After Isonade is dead, examine the ??? again to get the handful of crystal scales, a key item. If nothing happens, you may have to defeat Isonade first."},
+    {"title": "Trade the Mumeito to Jaucribaix", "note": "Norg, K-8. You get the Magoroku.",
+     "done": [{"completed": true}],
+     "cutscene": "252:141",
+     "zone": 252, "spot": "jaucribaix",
+     "head": "Trade the Mumeito to Jaucribaix", "text": "Trade your Mumeito to Jaucribaix and keep a free inventory slot for the Magoroku. If you lost your Mumeito, Ranemaud at I-7 gives a new one for 30,000 gil."}
   ]
 }

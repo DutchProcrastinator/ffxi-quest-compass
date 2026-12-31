@@ -3,9 +3,8 @@
   "label": "Jeuno quest",
   "page": "Unlocking a Myth",
   "order": 13112,
-  "about": "Jeuno quest.",
+  "about": "Draw out the hidden power of a Dragoon's weapon.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 115
@@ -15,20 +14,63 @@
     "bit": 115
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 18120,
+      "name": "Radiant Lance",
+      "until": 3
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Zalsuhm",
-      "note": "Zalsuhm, H-9.",
+      "title": "Get the Radiant Lance",
+      "note": "Nyzul Isle, entered at the Runic Seal in Alzadaal Undersea Ruins. A drop from its bosses.",
+      "head": "Get a Radiant Lance in Nyzul Isle",
+      "text": "You need Dragoon as your main job and a Radiant Lance, which is level 75 and can't be traded between players or bought. The floor 100 boss of Nyzul Isle Investigation always drops it when the Runic Disc holder who chose the floor is a Dragoon. Other bosses and notorious monsters there can drop it too. The group's leader needs an Assault Armband before using the Runic Seal.",
+      "zone": 72,
+      "spot": "runic-seal",
+      "done": [
+        {
+          "item": 18120
+        },
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Talk to Zalsuhm",
+      "note": "Zalsuhm, Lower Jeuno, H-9. The quest starts.",
+      "head": "Talk to Zalsuhm with the lance equipped",
+      "text": "Equip the Radiant Lance, with Dragoon as your main job, and talk to Zalsuhm in Muckvix's Junk Shop. Watch the cutscene and accept. If your answer upsets Zalsuhm, change zones and talk to them again.",
+      "zone": 245,
+      "spot": "zalsuhm",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Earn 250 weapon skill points",
+      "note": "Fight with the Radiant Lance until its new weapon skill appears.",
+      "head": "Use weapon skills with the Radiant Lance",
+      "text": "Keep the lance in your main hand and use weapon skills on enemies that give experience (Incredibly Easy Prey or better). A weapon skill gives 5 points, or 7, 9 or 11 with a level 1, 2 or 3 skillchain, and you need 250. You are done when Drakesbane appears in your weapon skill list. Do not store the lance with Ghanraam before then, as that resets the points.",
+      "done": []
+    },
+    {
+      "title": "Trade the lance to Zalsuhm",
+      "note": "Zalsuhm, Lower Jeuno, H-9. You get the lance back.",
+      "head": "Trade the Radiant Lance to Zalsuhm",
+      "text": "With Dragoon as your main job, trade the Radiant Lance to Zalsuhm. You keep the lance, and Drakesbane then works with any polearm. If the points are not full yet, Zalsuhm only tells you roughly how far you are.",
+      "zone": 245,
+      "spot": "zalsuhm",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Zalsuhm",
-      "text": "",
-      "zone": 245,
-      "spot": "zalsuhm"
+      ]
     }
   ]
 }

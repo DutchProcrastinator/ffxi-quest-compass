@@ -13,6 +13,6 @@
     {"title": "Talk to Naillina or Numi Adaligo", "note": "Selbina (F-9) or Mhaura (F-9), whichever town you entered for Resonance.",
      "done": [{"completed": true}],
      "places": [[248, "naillina"], [249, "numi-adaligo"]],
-     "head": "Talk to the town's leader", "text": "Go to the town you entered for Resonance, as that locks your path for this mission. In Selbina, talk to Naillina at F-9 in the Mayor's Residence and choose \"You wanted an adventurer?\". In Mhaura, talk to Numi Adaligo at F-9 in the Governor's House and choose \"You're searching for adventurers?\"."}
+     "head": "Talk to the town's leader", "text": "Go to the town you entered for Resonance, as that locks your path for this mission. Selbina: Naillina is in the Mayor's Residence (F-9). Pick \"You wanted an adventurer?\". Mhaura: Numi Adaligo is in the Governor's House (F-9). Pick \"You're searching for adventurers?\"."}
   ]
 }

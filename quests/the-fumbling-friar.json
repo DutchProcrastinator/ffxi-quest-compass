@@ -2,33 +2,26 @@
   "name": "The Fumbling Friar",
   "label": "Crystal War quest",
   "order": 7022,
-  "about": "Crystal War quest.",
+  "about": "A friar lost a package in a river and needs it back.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 136,
-    "bit": 22
-  },
-  "completed": {
-    "log": 200,
-    "bit": 22
-  },
+  "current": {"log": 136, "bit": 22},
+  "completed": {"log": 200, "bit": 22},
   "requires": [],
-  "finished": "Quest complete.",
+  "finished": "You received a Scroll of Recall-Pashh.",
   "steps": [
-    {
-      "title": "Go to Fondactiont",
-      "note": "Fondactiont, I-6.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "164:28",
-      "head": "Go to Fondactiont",
-      "text": "",
-      "zone": 164,
-      "spot": "fondactiont"
-    }
+    {"title": "Talk to Fondactiont", "note": "Garlaige Citadel [S], I-6. Cutscene, the quest starts.",
+     "done": [{"active": true}],
+     "cutscene": "164:26",
+     "zone": 164, "spot": "fondactiont",
+     "head": "Talk to Fondactiont", "text": "You need the Bronze Ribbon of Service (the wiki names the Brass Ribbon of Service) and level 30 or higher. Fondactiont is at I-6 in Garlaige Citadel [S]. Talk to him to start the quest."},
+    {"title": "Examine the ??? in the river", "note": "Grauberg [S], border of G-6 and H-6, on a rock. You get the Ornate package.",
+     "done": [{"key_item": 969}],
+     "zone": 89, "spot": "qm-package",
+     "head": "Examine the ??? on the rock in the river", "text": "Get into the river (G-6) and go downstream. At the border of G-6 and H-6 there is a ??? on a rock. Examine it to get the Ornate package, a key item."},
+    {"title": "Return to Fondactiont", "note": "Garlaige Citadel [S], I-6. You get the Scroll of Recall-Pashh.",
+     "done": [{"completed": true}],
+     "cutscene": "164:28",
+     "zone": 164, "spot": "fondactiont",
+     "head": "Bring the package to Fondactiont", "text": "Talk to Fondactiont with the Ornate package. You get the Scroll of Recall-Pashh, so keep an inventory slot free. If he only repeats himself, check that you hold the package."}
   ]
 }

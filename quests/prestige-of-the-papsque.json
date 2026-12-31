@@ -3,9 +3,8 @@
   "label": "San d'Oria 7-1",
   "page": "San d'Oria Mission 7-1",
   "order": 9014,
-  "about": "San d'Oria mission.",
+  "about": "Answer the papsque's summons and recover an ancient tablet in West Ronfaure.",
   "checked": false,
-  "stub": true,
   "mission": 18,
   "current": {
     "log": 65535,
@@ -17,17 +16,52 @@
   "finished": "Next is Secret Weapon.",
   "steps": [
     {
-      "title": "Go to Northern San d'Oria",
-      "note": "BG Wiki says what to do.",
+      "title": "Accept the mission",
+      "note": "Any San d'Oria Gate Guard.",
+      "places": [
+        [230, "ambrotien"],
+        [230, "endracion"],
+        [231, "grilau"]
+      ],
       "done": [
-        {
-          "completed": true
-        }
+        {"active": true}
+      ],
+      "head": "Talk to a San d'Oria Gate Guard",
+      "text": "You must belong to San d'Oria and have finished Ranperre's Final Rest. Trade crystals to a Conquest NPC if needed to raise your Rank bar and unlock the mission. Talk to any San d'Oria Gate Guard: Ambrotien in Southern San d'Oria (K-10), Endracion in Southern San d'Oria (F-9), or Grilau in Northern San d'Oria (D-8), and accept Prestige of the Papsque."
+    },
+    {
+      "title": "Visit the Papal Chambers",
+      "note": "Northern San d'Oria, M-6.",
+      "zone": 231,
+      "spot": "papal-chambers",
+      "done": [
+        {"event": "231:7"}
+      ],
+      "head": "Check Door:Papal Chambers in Northern San d'Oria",
+      "text": "Go to the Cathedral in Northern San d'Oria and climb to the third floor at (M-6). Check Door:Papal Chambers for a cutscene."
+    },
+    {
+      "title": "Defeat Marauder Dvogzog",
+      "note": "West Ronfaure, E-8. Ancient San d'Orian tablet.",
+      "zone": 100,
+      "spot": "qm4",
+      "done": [
+        {"key_item": 283}
+      ],
+      "head": "Check the ??? in West Ronfaure",
+      "text": "Bring Silent Oils and Trusts or a party if you are low level. Enter Bostaunieux Oubliette from Chateau d'Oraguille (I-8), go to (E-7/8) with Sneak, and talk to Couchatorage by the Sewer Lid to drop to Map 2; then follow the right wall to zone out to West Ronfaure (E-8). Check the ??? on the ledge to spawn Marauder Dvogzog (level 67 Orc MNK, about 16,000 HP, uses Hundred Fists, immune to Sleep). Once it is dead, check the ??? again for the Ancient San d'Orian tablet. Stay on the ledge: a fall means coming back through the Oubliette and fighting the NM once more."
+    },
+    {
+      "title": "Return to the Papal Chambers",
+      "note": "Northern San d'Oria, M-6. Finishes the mission.",
+      "zone": 231,
+      "spot": "papal-chambers",
+      "done": [
+        {"completed": true}
       ],
       "cutscene": "231:8",
-      "head": "Go to Northern San d'Oria",
-      "text": "",
-      "zone": 231
+      "head": "Check Door:Papal Chambers in Northern San d'Oria",
+      "text": "Return to Door:Papal Chambers on the third floor of the Cathedral in Northern San d'Oria (M-6) for the final cutscene. You receive Rank Points and finish the mission."
     }
   ],
   "completed": {

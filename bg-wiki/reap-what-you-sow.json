@@ -1,8 +1,10 @@
 {
  "page": "Reap What You Sow",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "Note: if your Windurst fame is level 4 or higher, you will be assigned Let Sleeping Dogs Lie instead, and cannot start this quest until after you complete that one.\n• Speak to Mashuu-Ajuu who will give you a bag of Herb Seeds and ask you to plant them.\n • (Optional) speak to the other students for vague tips about what can be grown from various seed types.\n• You can plant the seeds and grow them into a Deathball or Sobbing Fungus, or you can just purchase them off the Auction House.\n • The Sobbing Fungas can also be bought at Soupox in Leafallia for 60 Gil.\n• Trading Mashuu-Ajuu a Deathball will reward you with a Stationery Set and 700 gil.\n• Trading Mashuu-Ajuu a Sobbing Fungus will reward you with a Stationery Set and 500 gil.\n• Repeat attempts will not reward the Stationery Set.\n• You will not get any more Herb Seeds other than the first time.\n• If you set your home point to Windurst and have the appropriate Rhapsodies Key Item, this will only cost 160 by using a BLM Warp. Profiting 340 Gil each turn-in by buying the Sobbing Fungus from Soupox."
+  "Note: if your Windurst fame is level 4 or higher, you will be assigned Let Sleeping Dogs Lie instead, and cannot start this quest until after you complete that one.\n• Speak to Mashuu-Ajuu who will give you a bag of Herb Seeds and ask you to plant them.\n • (Optional) speak to the other students for vague tips about what can be grown from various seed types.",
+  "• You can plant the seeds and grow them into a Deathball or Sobbing Fungus, or you can just purchase them off the Auction House.\n • The Sobbing Fungas can also be bought at Soupox in Leafallia for 60 Gil.",
+  "• Trading Mashuu-Ajuu a Deathball will reward you with a Stationery Set and 700 gil.\n• Trading Mashuu-Ajuu a Sobbing Fungus will reward you with a Stationery Set and 500 gil.\n• Repeat attempts will not reward the Stationery Set.\n• You will not get any more Herb Seeds other than the first time."
  ]
 }

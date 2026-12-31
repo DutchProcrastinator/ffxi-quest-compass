@@ -2,9 +2,8 @@
   "name": "The Weight of Your Limits",
   "label": "Bastok quest",
   "order": 11066,
-  "about": "Bastok quest.",
+  "about": "Iron Eater asks you to test your strength with a special great axe.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 88,
     "bit": 66
@@ -17,16 +16,66 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Iron Eater",
-      "note": "Iron Eater, J-8.",
+      "title": "Talk to Iron Eater",
+      "note": "Iron Eater, J-8. Start the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "237:790",
+      "head": "Talk to Iron Eater",
+      "text": "You need level 71 on a job that can equip the Axe of Trials, Great Axe skill 240 or higher, and no other Weapon Skill Quest active. Keep a free inventory slot. Talk to Iron Eater to receive the Axe of Trials and the key item Weapon training guide.",
+      "zone": 237,
+      "spot": "iron-eater"
+    },
+    {
+      "title": "Break the latent on Axe of Trials",
+      "note": "Accumulate 300 weapon skill points.",
+      "done": [],
+      "head": "Break the latent on Axe of Trials",
+      "text": "Equip the Axe of Trials and accumulate 300 weapon skill points through weapon skills and skillchains. The latent effect disappears from the weapon when you have enough points. If you lose the axe, talk to Iron Eater to get another one."
+    },
+    {
+      "title": "Trade Axe of Trials to Iron Eater",
+      "note": "Iron Eater, J-8. Receive Map to the Annals of Truth.",
+      "done": [
+        {
+          "event": "237:793"
+        },
+        {
+          "key_item": 344
+        }
+      ],
+      "head": "Trade Axe of Trials to Iron Eater",
+      "text": "Trade the Axe of Trials to Iron Eater once its latent is broken. The axe is taken from you and you receive the Map to the Annals of Truth, a key item.",
+      "zone": 237,
+      "spot": "iron-eater"
+    },
+    {
+      "title": "Defeat Greenman",
+      "note": "???, F-6. Defeat Greenman and examine ??? again.",
+      "done": [
+        {
+          "key_item": 345
+        }
+      ],
+      "head": "Examine the ??? and defeat Greenman",
+      "text": "Examine the ??? to spawn Greenman, a level 80-81 treant NM with high attack power, high speed, and Auto Regen. It is weak to Fire and Dark attacks. After defeating it, examine the ??? again to receive the key item Annals of Truth.",
+      "zone": 121,
+      "spot": "greenman-qm"
+    },
+    {
+      "title": "Return to Iron Eater",
+      "note": "Iron Eater, J-8. Learn Steel Cyclone.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "237:794",
-      "head": "Go to Iron Eater",
-      "text": "",
+      "head": "Talk to Iron Eater",
+      "text": "Talk to Iron Eater with the Annals of Truth to finish the quest and learn the Steel Cyclone weapon skill.",
       "zone": 237,
       "spot": "iron-eater"
     }

@@ -3,9 +3,8 @@
   "label": "Aht Urhgan 18",
   "page": "Aht Urhgan Mission 18",
   "order": 3017,
-  "about": "Treasures of Aht Urhgan mission.",
+  "about": "Check in with Naja Salaheem at Salaheem's Sentinels.",
   "checked": false,
-  "stub": true,
   "mission": 17,
   "current": {
     "log": 128,
@@ -17,16 +16,23 @@
   "finished": "Next is Sweets for the Soul.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Approach Naja Salaheem",
+      "note": "Aht Urhgan Whitegate, I-10; cutscene.",
+      "zone": 50,
+      "spot": "naja-salaheem",
+      "wait": {
+        "day": "game",
+        "zone": true,
+        "after": "guests-of-the-empire"
+      },
+      "cutscene": "50:3090",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "136:14",
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Approach Naja Salaheem in Aht Urhgan Whitegate",
+      "text": "Wait until the next Vana'diel day and change zones after Guests of the Empire. Then approach or talk to Naja Salaheem at Salaheem's Sentinels in Aht Urhgan Whitegate (I-10) for a cutscene. Finishing this mission unlocks the Ashu Talif Assault."
     }
   ]
 }

@@ -1,8 +1,14 @@
 {
  "page": "Wild Card (Quest)",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Zone after finishing the previous quest.\n• Speak to Honoi-Gomoi to begin the quest.\n • He is upstairs in his house, which is accessed through a back stairway.\n• Speak to Kohlo-Lakolo, Port Windurst (G-5).\n• Head to Windurst Walls (G-3) and check the door at the House of the Hero.\n• Head to Toraimarai Canal and open a Coffer there to obtain the Joker card.\n • Picking the coffer as a Thief will work.\n • Various mobs in this zone drops the Toraimarai Coffer Key, or you can buy one from the Curio Vendor Moogle for 5,000 gil.\n• If you spoke to Joker during the previous cut-scene, return to to the House of the Hero for your reward.\n• If you spoke to Apururu, return to the Manustery in Windurst Woods (use Home Point #3).\n• Return to Honoi-Gomoi to complete the quest."
+  "• Zone after finishing the previous quest.\n• Speak to Honoi-Gomoi to begin the quest.\n • He is upstairs in his house, which is accessed through a back stairway.",
+  "• Speak to Kohlo-Lakolo, Port Windurst (G-5).",
+  "• Head to Windurst Walls (G-3) and check the door at the House of the Hero.",
+  "• Picking the coffer as a Thief will work.\n• Various mobs in this zone drops the Toraimarai Coffer Key, or you can buy one from the Curio Vendor Moogle for 5,000 gil.",
+  "• Head to Toraimarai Canal and open a Coffer there to obtain the Joker card.",
+  "• If you spoke to Joker during the previous cut-scene, return to to the House of the Hero for your reward.\n• If you spoke to Apururu, return to the Manustery in Windurst Woods (use Home Point #3).",
+  "• Return to Honoi-Gomoi to complete the quest."
  ]
 }

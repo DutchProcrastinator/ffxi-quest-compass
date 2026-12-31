@@ -1,8 +1,11 @@
 {
  "page": "Recycling Rods",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Keshab-Menjab at the lower level of (H-9) in Mhaura.\n • (Optional) You can speak to Keshab-Menjab again for some additional dialogue.\n• Head to Bibiki Bay - Purgonorgo Isle and fish up a Lancet Jagil.\n • Lancet Jagil seems to like Minnows as bait, but other baits may work as well.\n• Defeat Lancet Jagils to obtain a Cleanly Snapped Rod.\n• Return the rod to Keshab-Menjab to complete the quest."
+  "• Speak to Keshab-Menjab at the lower level of (H-9) in Mhaura.\n • (Optional) You can speak to Keshab-Menjab again for some additional dialogue.",
+  "",
+  "• Head to Bibiki Bay - Purgonorgo Isle and fish up a Lancet Jagil.\n • Lancet Jagil seems to like Minnows as bait, but other baits may work as well.\n• Defeat Lancet Jagils to obtain a Cleanly Snapped Rod.",
+  "• Return the rod to Keshab-Menjab to complete the quest."
  ]
 }

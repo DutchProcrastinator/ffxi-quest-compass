@@ -2,33 +2,45 @@
   "name": "The Potential Within",
   "label": "Outlands quest",
   "order": 15036,
-  "about": "Outlands quest.",
+  "about": "Earn the weapon skill Tachi: Kasha from Jaucribaix in Norg.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 120,
-    "bit": 146
-  },
-  "completed": {
-    "log": 184,
-    "bit": 146
-  },
+  "current": {"log": 120, "bit": 146},
+  "completed": {"log": 184, "bit": 146},
   "requires": [],
-  "finished": "Quest complete.",
+  "bring": [{"item": 17815, "name": "Tachi of Trials", "until": 2}],
+  "finished": "Quest complete. You learn the weapon skill Tachi: Kasha.",
   "steps": [
-    {
-      "title": "Go to Jaucribaix",
-      "note": "Jaucribaix, K-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "252:183",
-      "head": "Go to Jaucribaix",
-      "text": "",
-      "zone": 252,
-      "spot": "jaucribaix"
-    }
+    {"title": "Talk to Jaucribaix", "note": "Norg, K-8. You get the Weapons Training Guide and the Tachi of Trials.",
+     "done": [{"active": true}, {"key_item": 343}],
+     "cutscene": "252:178",
+     "zone": 252, "spot": "jaucribaix",
+     "head": "Talk to Jaucribaix",
+     "text": "You need Great Katana skill 250 or more, and level 71. You also need to be able to equip the Tachi of Trials. You can't start if another weapon skill quest is active: end that one first with the person who gave it. Accept his offer. You get the Tachi of Trials, so keep a free inventory slot."},
+    {"title": "Break the latent on the Tachi of Trials", "note": "Use the Tachi of Trials in battle until its weapon skill points are full.",
+     "done": [],
+     "head": "Fill the Tachi of Trials with weapon skill points",
+     "text": "Fight with the Tachi of Trials equipped. The sword must reach 300 weapon skill points. Jaucribaix does not accept it before that. If you lose the sword, talk to Jaucribaix and he gives you a new one."},
+    {"title": "Trade the Tachi of Trials to Jaucribaix", "note": "Norg, K-8. You get the Map to the Annals of Truth.",
+     "done": [{"event": "252:181"}, {"key_item": 344}],
+     "cutscene": "252:181",
+     "zone": 252, "spot": "jaucribaix",
+     "head": "Trade the Tachi of Trials to Jaucribaix",
+     "text": "Trade only the sword. If it has too few points, he tells you it is not ready. Afterwards you are sent to Kuftal Tunnel."},
+    {"title": "Defeat Kettenkaefer", "note": "Kuftal Tunnel, L-7. Examine the ??? to make the beetle appear.",
+     "done": [],
+     "zone": 174, "spot": "qm3",
+     "head": "Examine the ??? and defeat Kettenkaefer",
+     "text": "You need the Map to the Annals of Truth. Go along the tunnel to its first fork, then head north. Keep going north through the large tunnel to I-5, then southeast. The ??? is at L-7. Kettenkaefer is a beetle and is weak to ice and light. The wiki suggests taking Silent Oil and Prism Powder."},
+    {"title": "Examine the ??? again", "note": "Kuftal Tunnel, L-7. You get the Annals of Truth.",
+     "done": [{"key_item": 345}],
+     "zone": 174, "spot": "qm3",
+     "head": "Examine the ??? again",
+     "text": "After the beetle is dead, examine the ??? once more to get the Annals of Truth."},
+    {"title": "Return to Jaucribaix", "note": "Norg, K-8. You learn Tachi: Kasha.",
+     "done": [{"completed": true}],
+     "cutscene": "252:183",
+     "zone": 252, "spot": "jaucribaix",
+     "head": "Talk to Jaucribaix to finish",
+     "text": "Talk to Jaucribaix with the Annals of Truth to get your reward, the weapon skill Tachi: Kasha."}
   ]
 }

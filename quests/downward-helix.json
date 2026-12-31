@@ -2,35 +2,46 @@
   "name": "Downward Helix",
   "label": "Crystal War quest",
   "order": 7033,
-  "about": "Crystal War quest.",
+  "about": "A Scholar quest to find out why Allied magicians keep vanishing.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 136,
-    "bit": 33
-  },
-  "completed": {
-    "log": 200,
-    "bit": 33
-  },
-  "requires": [
-    "on-sabbatical"
-  ],
+  "current": {"log": 136, "bit": 33},
+  "completed": {"log": 200, "bit": 33},
+  "requires": ["on-sabbatical"],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Erlene",
-      "note": "Erlene, J-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "175:27",
-      "head": "Go to Erlene",
-      "text": "",
-      "zone": 175,
-      "spot": "erlene"
-    }
+    {"title": "Talk to Erlene as a Scholar", "note": "The Eldieme Necropolis [S], J-8. Cutscene starts the quest.",
+     "done": [{"active": true}],
+     "cutscene": "175:23",
+     "zone": 175, "spot": "erlene",
+     "wait": {"day": "game", "zone": true, "after": "on-sabbatical"},
+     "head": "Talk to Erlene",
+     "text": "You need On Sabbatical finished first. Your main job must be Scholar, at level 50 or higher. After On Sabbatical you must change zones and wait for the next Vana'diel day. Then talk to Erlene to start the quest."},
+    {"title": "Enter Southern San d'Oria [S] from East Ronfaure [S]", "note": "East Ronfaure [S], exit at G-6. Cutscene in San d'Oria.",
+     "done": [{"event": "80:65"}],
+     "cutscene": "80:65",
+     "zone": 81, "spot": "sandoria",
+     "head": "Walk into Southern San d'Oria [S]",
+     "text": "Go to San d'Oria through East Ronfaure [S] and walk through the zone line. The cutscene only plays when you come from East Ronfaure [S]. The Survival Guide and a telecrystal do not work for this."},
+    {"title": "Return to Erlene", "note": "The Eldieme Necropolis [S], J-8. Cutscene.",
+     "done": [{"event": "175:25"}],
+     "zone": 175, "spot": "erlene",
+     "head": "Talk to Erlene again",
+     "text": "Go back and talk to Erlene. If she only repeats herself, the cutscene in San d'Oria did not play: do that step again."},
+    {"title": "Enter Sauromugue Champaign [S] from Rolanberry Fields [S]", "note": "Rolanberry Fields [S], exit at L-5. Cutscene on the other side.",
+     "done": [{"event": "98:3"}],
+     "zone": 91, "spot": "sauromugue",
+     "head": "Walk into Sauromugue Champaign [S]",
+     "text": "Use the zone line in Rolanberry Fields [S] at L-5. The cutscene only plays when you come from Rolanberry Fields [S]."},
+    {"title": "Examine the Indescript Markings", "note": "Sauromugue Champaign [S], south-east corner of J-7, on a ledge near a ???. You get Ulbrecht's mortarboard.",
+     "done": [{"event": "98:4"}, {"key_item": 985}],
+     "zone": 98, "spot": "indescript-markings",
+     "head": "Examine the Indescript Markings",
+     "text": "They are on the ledge in the south-east of J-7, near a ???. They are gone in dust weather, so come back in other weather. The cutscene gives you the key item Ulbrecht's mortarboard."},
+    {"title": "Talk to Erlene to finish", "note": "The Eldieme Necropolis [S], J-8. Cutscene, then you get Scholar's Bracers.",
+     "done": [{"completed": true}],
+     "cutscene": "175:27",
+     "zone": 175, "spot": "erlene",
+     "head": "Talk to Erlene to finish",
+     "text": "Bring the mortarboard to Erlene by talking to her. Keep one inventory slot free for Scholar's Bracers. Afterwards you can order the other artifact pieces from Loussaire in Bastok Markets [S], G-10."}
   ]
 }

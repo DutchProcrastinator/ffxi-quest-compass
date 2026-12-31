@@ -59,6 +59,28 @@ def notorious(folder, names):
     return sorted(name for name in names if key(name) in found)
 
 
+TOWNS = {80, 87, 94}        # San d'Oria, Bastok and Windurst [S], where monsters only come with a Campaign battle
+
+
+def campaign(folder, monsters):
+    """Which of these monsters only appear in a Campaign battle: BG Wiki says so or names a town [S] as their zone,
+    or they have a place in such a town."""
+    names = {key(name): name for name in monsters}
+    found = {name for name, zones in monsters.items() if any(len(zones.get(town, zones.get(str(town), []))) > 2 for town in TOWNS)}
+    with gzip.open(Path(folder) / "bg-wiki.jsonl.gz", "rt", encoding="utf8") as file:
+        for line in file:
+            page = json.loads(line)
+            name = names.get(key(page["title"]))
+            if not name:
+                continue
+            text = page.get("wikitext", "")
+            if ({"Campaign", "Campaign Battle NPCs", "Shadowreign NPCs"} & set(page.get("categories", []))
+                    or re.search(r"Spawns during \[\[Campaign", text)
+                    or re.search(r"\|\s*Zone\s*=\s*(\[\[)?(Southern San d'Oria|Bastok Markets|Windurst Waters) \(S\)", text)):
+                found.add(name)
+    return sorted(found)
+
+
 def read_zone(path):
     """({monster: {zone: levels and places}}, {person: {zone: places}}) of one zone's folder."""
     monsters, people = {}, {}
@@ -116,15 +138,18 @@ def main(folder, target, wiki="~/.local/share/bg-wiki"):
     monsters, people = named(monsters, add_monster), named(people, add_person)
 
     nms = notorious(Path(wiki).expanduser(), monsters)
+    battle = campaign(Path(wiki).expanduser(), monsters)
 
     def lines(found):
         return "{\n" + ",\n".join(f"{json.dumps(name)}:{json.dumps(zones, separators=(',', ':'))}" for name, zones in sorted(found.items())) + "\n}"
     about = ("Made by tools/build_search.py from LandSandBoat, a server emulator. Not checked in the game. Monsters: per zone the lowest and "
              "highest level (0: not known), then the places as [x, north, height]; none when a script brings it up. People: per zone the places. "
-             "pageless: names without a page on BG Wiki. notorious: monsters BG Wiki calls Notorious Monsters.")
+             "pageless: names without a page on BG Wiki. notorious: monsters BG Wiki calls Notorious Monsters. "
+             "campaign: monsters that only appear in a Campaign battle.")
     Path(target).write_text(f'{{"about": {json.dumps(about)},\n"monsters": {lines(monsters)},\n"people": {lines(people)},\n'
                             f'"pageless": {json.dumps(sorted(pageless), separators=(",", ":"))},\n'
-                            f'"notorious": {json.dumps(nms, separators=(",", ":"))}}}\n', encoding="utf8")
+                            f'"notorious": {json.dumps(nms, separators=(",", ":"))},\n'
+                            f'"campaign": {json.dumps(battle, separators=(",", ":"))}}}\n', encoding="utf8")
     print(f"{len(monsters)} monsters, {len(people)} people, {len(pageless)} names without a page, {len(nms)} notorious, {Path(target).stat().st_size // 1024} KB")
 
 

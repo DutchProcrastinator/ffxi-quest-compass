@@ -2,9 +2,8 @@
   "name": "Dominion Op 09 (Grauberg)",
   "label": "Abyssea quest",
   "order": 5175,
-  "about": "Abyssea quest.",
+  "about": "Defeat five Peak Pugils in Abyssea - Grauberg for the Resistance.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 123
@@ -17,16 +16,41 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Grauberg",
-      "note": "BG Wiki says what to do.",
+      "title": "Accept the Dominion Op",
+      "note": "Abyssea - Grauberg, G-12: Dominion Sergeant near Conflux #4.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to the Dominion Sergeant near Conflux #4",
+      "text": "Talk to the Dominion Sergeant at G-12 near Veridical Conflux #04 in Abyssea - Grauberg and accept Dominion Op 09 (Grauberg). This quest is repeatable.",
+      "zone": 254,
+      "spot": "dsgt-cornelia"
+    },
+    {
+      "title": "Defeat 5 Peak Pugils",
+      "note": "Abyssea - Grauberg, H-11: defeat 5 Peak Pugils (level 85-100).",
+      "done": [],
+      "head": "Defeat 5 Peak Pugils around H-11",
+      "text": "Go to H-11 in Abyssea - Grauberg and defeat 5 Peak Pugils. Peak Pugils are level 85-100 Aquans that detect by sound, are weak to Lightning, and resist Water.",
+      "zone": 254
+    },
+    {
+      "title": "Report to a Dominion Sergeant",
+      "note": "Abyssea - Grauberg: any Dominion Sergeant (G-12, F-10, or L-6).",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Grauberg",
-      "text": "",
-      "zone": 254
+      "head": "Report to any Dominion Sergeant",
+      "text": "Return to any Dominion Sergeant in Abyssea - Grauberg (G-12, F-10, or L-6) to complete the quest. You receive Experience Points, Cruor, Dominion Notes, and a chance at a random Empyrean Armor +1 Body or Hands seal.",
+      "places": [
+        [254, "dsgt-cornelia"],
+        [254, "dsgt-tosuka"],
+        [254, "dsgt-wolfgang"]
+      ]
     }
   ]
 }

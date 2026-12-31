@@ -2,9 +2,8 @@
   "name": "Grave Concerns",
   "label": "San d'Oria quest",
   "order": 10012,
-  "about": "San d'Oria quest.",
+  "about": "Replace the water offering at King Ranperre's Tomb.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 11
@@ -17,17 +16,46 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Andecia",
-      "note": "Andecia, M-7.",
+      "title": "Talk to Andecia twice",
+      "note": "Andecia, M-7. You get Well Water.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "230:541",
+      "zone": 230,
+      "spot": "andecia",
+      "head": "Talk to Andecia twice",
+      "text": "On Squire's Alley, Andecia lives in the ground floor's middle house. Talk to her once to hear her story, then talk to her again to start the quest and receive Well Water. Keep one inventory slot free."
+    },
+    {
+      "title": "Trade Well Water to the Tombstone",
+      "note": "Tombstone, I-10 (first map). You get a Tomb Waterskin.",
+      "done": [
+        {
+          "item": 547
+        }
+      ],
+      "cutscene": "190:2",
+      "zone": 190,
+      "spot": "tombstone",
+      "head": "Trade Well Water to the Tombstone",
+      "text": "Find the Tombstone on the first map of King Ranperre's Tomb and trade it the Well Water. You receive a Tomb Waterskin in return. If you lose the Well Water before this, examine the Tombstone for a Tomb Waterskin and trade it to the Well at F-6 in Southern San d'Oria to refill it."
+    },
+    {
+      "title": "Trade the Tomb Waterskin to Andecia",
+      "note": "Andecia, M-7. Reward: 560 gil and the title Royal Grave Keeper.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Andecia",
-      "text": "",
+      "cutscene": "230:558",
       "zone": 230,
-      "spot": "andecia"
+      "spot": "andecia",
+      "head": "Trade the Tomb Waterskin to Andecia",
+      "text": "Return to Andecia in Squire's Alley and trade her the Tomb Waterskin to finish the quest. You receive 560 gil and the title Royal Grave Keeper."
     }
   ]
 }

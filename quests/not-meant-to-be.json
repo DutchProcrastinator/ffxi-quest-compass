@@ -2,9 +2,8 @@
   "name": "Not Meant to Be",
   "label": "Aht Urhgan quest",
   "order": 4036,
-  "about": "Aht Urhgan quest.",
+  "about": "Help a worried mother in Nashmau find her son.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 128,
     "bit": 64
@@ -17,18 +16,86 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Fhe Maksojha",
-      "note": "Fhe Maksojha, H-6.",
+      "title": "Talk to Fhe Maksojha",
+      "note": "Nashmau, H-6. Starts the quest.",
+      "head": "Talk to Fhe Maksojha in Nashmau",
+      "text": "Fhe Maksojha is in Nashmau. Talk to her to start the quest. She asks you to look for her son, who ran away. Nothing else is needed first.",
+      "zone": 53,
+      "spot": "fhe-maksojha",
+      "done": [
+        {
+          "event": "53:293"
+        },
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Check the ??? in Caedarva Mire",
+      "note": "Caedarva Mire, K-8.",
+      "head": "Check the ??? in Caedarva Mire",
+      "text": "Go to Caedarva Mire and check the ??? at K-8. A short scene plays.",
+      "zone": 79,
+      "spot": "qm12",
+      "done": [
+        {
+          "event": "79:16"
+        }
+      ]
+    },
+    {
+      "title": "Talk to Fhe Maksojha again",
+      "note": "Nashmau, H-6.",
+      "head": "Go back to Fhe Maksojha",
+      "text": "Return to Nashmau and talk to Fhe Maksojha again. She tells you what to do next.",
+      "zone": 53,
+      "spot": "fhe-maksojha",
+      "done": [
+        {
+          "event": "53:294"
+        }
+      ]
+    },
+    {
+      "title": "Check the ??? to call the NMs",
+      "note": "Caedarva Mire, K-8. Two NMs appear: Lamia No. 27 and Moshdahn.",
+      "head": "Check the ??? again to make the NMs appear",
+      "text": "Go back to the ??? at K-8 in Caedarva Mire and check it. After a long scene the NMs Lamia No. 27 and Moshdahn appear and are claimed for you. Be ready to fight both. If the NMs are already up, wait until they are gone.",
+      "zone": 79,
+      "spot": "qm12",
+      "done": [
+        {
+          "event": "79:17"
+        }
+      ]
+    },
+    {
+      "title": "Defeat the NMs and check the ???",
+      "note": "Caedarva Mire, K-8.",
+      "head": "Defeat Lamia No. 27 and Moshdahn, then check the ???",
+      "text": "Defeat both Lamia No. 27 and Moshdahn. Then check the ??? again to see the next scene. If you lose, check the ??? again to call them back.",
+      "zone": 79,
+      "spot": "qm12",
+      "done": [
+        {
+          "event": "79:18"
+        }
+      ]
+    },
+    {
+      "title": "Talk to Fhe Maksojha for your reward",
+      "note": "Nashmau, H-6. You get 3 Imperial Gold Pieces.",
+      "head": "Go back to Fhe Maksojha for your reward",
+      "text": "Talk to Fhe Maksojha in Nashmau to finish the quest. You get 3 Imperial Gold Pieces, so keep a free slot.",
+      "zone": 53,
+      "spot": "fhe-maksojha",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "53:297",
-      "head": "Go to Fhe Maksojha",
-      "text": "",
-      "zone": 53,
-      "spot": "fhe-maksojha"
+      "cutscene": "53:297"
     }
   ]
 }

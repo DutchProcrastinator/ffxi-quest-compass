@@ -1,35 +1,95 @@
 {
-  "name": "Making Amens!",
-  "label": "Windurst quest",
-  "order": 12009,
-  "about": "Windurst quest.",
-  "checked": false,
-  "stub": true,
-  "current": {
-    "log": 96,
-    "bit": 8
-  },
-  "completed": {
-    "log": 160,
-    "bit": 8
-  },
-  "requires": [
-    "making-amends"
-  ],
-  "finished": "Quest complete.",
-  "steps": [
+ "name": "Making Amens!",
+ "label": "Windurst quest",
+ "order": 12009,
+ "about": "A follow-up errand for Windurst takes you into Garlaige Citadel.",
+ "checked": false,
+ "current": {
+  "log": 96,
+  "bit": 8
+ },
+ "completed": {
+  "log": 160,
+  "bit": 8
+ },
+ "requires": [
+  "making-amends"
+ ],
+ "finished": "Quest complete.",
+ "steps": [
+  {
+   "title": "Talk to Kuroido-Moido",
+   "note": "Port Windurst, E-7. Starts the quest.",
+   "head": "Talk to Kuroido-Moido",
+   "text": "You need Making Amends completed and Windurst fame level 4. If you have just finished Making Amends, change zones first. The quest cannot be completed while you are on Windurst Mission 8-1. Later you need a Garlaige Key, which drops from monsters in Garlaige Citadel.",
+   "zone": 240,
+   "spot": "kuroido-moido",
+   "done": [
     {
-      "title": "Go to Kuroido-Moido",
-      "note": "Kuroido-Moido, E-7.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Kuroido-Moido",
-      "text": "",
-      "zone": 240,
-      "spot": "kuroido-moido"
+     "active": true
+    },
+    {
+     "event": "240:280"
     }
-  ]
+   ]
+  },
+  {
+   "title": "Get a Garlaige Key",
+   "note": "Garlaige Citadel. Fallen Evacuees drop it.",
+   "head": "Get a Garlaige Key from Fallen Evacuees",
+   "text": "Defeat Fallen Evacuees in the small rooms fairly near the entrance until one drops the key. They are level 42-43 skeletons and are aggressive. They detect sound and low HP. The key is Rare and Exclusive, so you cannot buy it.",
+   "zone": 200,
+   "done": [
+    {
+     "item": 502
+    },
+    {
+     "key_item": 128
+    }
+   ]
+  },
+  {
+   "title": "Get the weighted stones",
+   "note": "Garlaige Citadel, map 1, G-8. Key item.",
+   "head": "Examine the ??? for a Pouch of weighted stones",
+   "text": "The ??? is on the ground on the first map. The pouch lets you open the Banishing Gates alone: just select the gate. You keep it for good, so skip this if you already have it.",
+   "zone": 200,
+   "spot": "pouch-qm",
+   "cutscene": "200:23",
+   "any_order": true,
+   "done": [
+    {
+     "key_item": 1846
+    }
+   ]
+  },
+  {
+   "title": "Talk to Mashira",
+   "note": "Incinerator room, map 3, I-7. You get the Broken wand.",
+   "head": "Talk to Mashira in the incinerator room",
+   "text": "Pass the Banishing Gate at I-9 on the first map, then the one at H-10 on the second map. Use the Garlaige Key on the Crematory Hatch at I-7 on the third map to get in. Mashira gives you the Broken wand, a key item. The quest Rubbish Day uses the same room, so you can do both on one trip.",
+   "zone": 200,
+   "spot": "mashira",
+   "cutscene": "200:11",
+   "done": [
+    {
+     "key_item": 128
+    }
+   ]
+  },
+  {
+   "title": "Return to Kuroido-Moido",
+   "note": "Port Windurst, E-7. Reward: 6,000 gil.",
+   "head": "Return to Kuroido-Moido",
+   "text": "Talk to Kuroido-Moido with the Broken wand to get your reward. If you are also on Orastery Woes, you may have to talk more than once.",
+   "zone": 240,
+   "spot": "kuroido-moido",
+   "cutscene": "240:284",
+   "done": [
+    {
+     "completed": true
+    }
+   ]
+  }
+ ]
 }

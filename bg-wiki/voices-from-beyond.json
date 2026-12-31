@@ -1,8 +1,13 @@
 {
  "page": "Voices from Beyond",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Talk to Rukususu (A) (F-10)\n • South of Veridical Conflux #7, near the encampment by the waterfall. Do not drop down the river!\n• Interact with a ??? location at (C-8) in Skyrend for a cutscene.\n • This is further past Azdaja's ???, at the very end of the canyon.\n• Kill Sensenmann until you receive the Decaying Molar, or purchase it on the Auction House.\n• Spawn and defeat Xibalba with the molar and obtain an Ominous Skull.\n • He can Doom even iLevel 119 characters, so be ready.\n• Go to the the westernmost ??? in (C-8) for the short message.\n • The message is \"A spectral voice echoes within your mind... Death becomes...he who trespasses...these grounds...\".\n • This is required before Rukususu will accept the Ominous Skull.\n• Trade Rukususu the Ominous Skull to complete the quest."
+  "• Talk to Rukususu (A) (F-10)\n • South of Veridical Conflux #7, near the encampment by the waterfall. Do not drop down the river!",
+  "• Interact with a ??? location at (C-8) in Skyrend for a cutscene.\n • This is further past Azdaja's ???, at the very end of the canyon.",
+  "• Kill Sensenmann until you receive the Decaying Molar, or purchase it on the Auction House.",
+  "• Spawn and defeat Xibalba with the molar and obtain an Ominous Skull.\n • He can Doom even iLevel 119 characters, so be ready.",
+  "• Go to the the westernmost ??? in (C-8) for the short message.\n • The message is \"A spectral voice echoes within your mind... Death becomes...he who trespasses...these grounds...\".\n • This is required before Rukususu will accept the Ominous Skull.",
+  "• Trade Rukususu the Ominous Skull to complete the quest."
  ]
 }

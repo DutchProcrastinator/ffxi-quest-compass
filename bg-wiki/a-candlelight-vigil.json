@@ -1,8 +1,12 @@
 {
  "page": "A Candlelight Vigil",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Ilumida in Upper Jeuno at (G-8) to begin this quest.\n• Speak to Rouliette at (H-9) in the Temple of the Goddess.\n• Rouliette will provide you with the Holy candle once you complete the quest Candle-making.\n • Obtain a Lanolin Cube from Battering Rams in La Theine Plateau or Rams in Lufaise Meadows, Abyssea - La Theine, or Caedarva Mire.\n• Return and speak to Ilumida in Upper Jeuno at (G-8) to complete the quest."
+  "• Speak to Ilumida in Upper Jeuno at (G-8) to begin this quest.",
+  "• Speak to Rouliette at (H-9) in the Temple of the Goddess.",
+  "• Obtain a Lanolin Cube from Battering Rams in La Theine Plateau or Rams in Lufaise Meadows, Abyssea - La Theine, or Caedarva Mire.",
+  "• Rouliette will provide you with the Holy candle once you complete the quest Candle-making.",
+  "• Return and speak to Ilumida in Upper Jeuno at (G-8) to complete the quest."
  ]
 }

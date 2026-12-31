@@ -2,9 +2,8 @@
   "name": "Trial-Size Trial by Earth",
   "label": "Bastok quest",
   "order": 11072,
-  "about": "Bastok quest.",
+  "about": "A solo Summoner trial against Titan.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 88,
     "bit": 72
@@ -17,17 +16,44 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Ferrol",
-      "note": "Ferrol, I-7.",
+      "title": "Talk to Ferrol",
+      "note": "Ferrol, I-8. You get the Mini Tuning Fork of Earth.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "236:297",
+      "zone": 236,
+      "spot": "ferrol",
+      "head": "Talk to Ferrol",
+      "text": "You need Summoner as your main job at level 20 or higher, and Bastok fame level 2 or higher. Keep a free inventory slot: Ferrol gives you a Mini Tuning Fork of Earth when you accept the quest."
+    },
+    {
+      "title": "Trade the fork to Ferrol",
+      "note": "Ferrol, I-8. Teleports you to Cloister of Tremors.",
+      "done": [
+        {
+          "event": "236:298"
+        }
+      ],
+      "zone": 236,
+      "spot": "ferrol",
+      "head": "Trade the Mini Tuning Fork of Earth to Ferrol",
+      "text": "Prepare for the battle first, then trade the Mini Tuning Fork of Earth to Ferrol as a Summoner to be sent straight to the Cloister of Tremors. If you lost the fork, talk to Ferrol to get another one. He only teleports you once: if you lose and get a new fork, he will not warp you again."
+    },
+    {
+      "title": "Defeat Titan Prime",
+      "note": "Earth Protocrystal, Cloister of Tremors. Solo level 20 cap.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Ferrol",
-      "text": "",
-      "zone": 236,
-      "spot": "ferrol"
+      "zone": 209,
+      "spot": "earth-protocrystal",
+      "head": "Trade the fork to the Earth Protocrystal and defeat Titan Prime",
+      "text": "Trade the Mini Tuning Fork of Earth to the Earth Protocrystal to enter the battlefield. It is a solo fight capped at level 20 with a 15-minute time limit; buffs applied outside stay on. Only Carbuncle can be used (Siren may also work). Bring pet food such as Grape Daifuku, plus Dawn Mulsum and juices if you do not rely on Astral Flow. Winning unlocks Titan and gives a Scroll of Instant Warp if you do not already hold one."
     }
   ]
 }

@@ -1,8 +1,13 @@
 {
  "page": "The Gobbiebag Part IV",
- "taken": "2026-12-28",
- "changed": "left out: tables",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Bluffnix in Muckvix's Junk Shop located in Lower Jeuno at (H-9).\n• Trade Bluffnix a cermet chunk, a darksteel ingot, a square of silk cloth, and a goshenite; or a Goblin Stew 880.\n • Cermet Chunk: AH ➞ Materials ➞ Alchemy\n • Darksteel Ingot: AH ➞ Materials ➞ Smithing\n • Silk Cloth: AH ➞ Materials ➞ Clothcraft\n • Goshenite: AH ➞ Materials ➞ Goldsmithing\nRequired Item Comparison"
+  "• Speak to Bluffnix in Muckvix's Junk Shop located in Lower Jeuno at (H-9).",
+  "• Cermet Chunk: AH ➞ Materials ➞ Alchemy",
+  "• Darksteel Ingot: AH ➞ Materials ➞ Smithing",
+  "• Silk Cloth: AH ➞ Materials ➞ Clothcraft",
+  "• Goshenite: AH ➞ Materials ➞ Goldsmithing",
+  "• Trade Bluffnix a cermet chunk, a darksteel ingot, a square of silk cloth, and a goshenite; or a Goblin Stew 880."
  ]
 }

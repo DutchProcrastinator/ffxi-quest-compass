@@ -3,9 +3,8 @@
   "label": "Jeuno quest",
   "page": "Crest of Davoi (Quest)",
   "order": 13000,
-  "about": "Jeuno quest.",
+  "about": "Baudin in Upper Jeuno would like something to eat.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 0
@@ -18,16 +17,44 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Baudin",
-      "note": "Baudin, G-7.",
+      "title": "Talk to Baudin",
+      "note": "Baudin, G-8. Accept the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "244:174",
+      "head": "Talk to Baudin",
+      "text": "You first need the Silver Bell key item. You get it in Bastok Mission 4-1, Magicite, from Aldo's cutscene in Lower Jeuno. Talk to Baudin and accept the quest.",
+      "zone": 244,
+      "spot": "baudin"
+    },
+    {
+      "title": "Get a slice of Coeurl Meat",
+      "note": "Auction House (Ingredients), or from Coeurls in Meriphataud Mountains.",
+      "done": [
+        {
+          "item": 4377
+        },
+        {
+          "event": "244:171"
+        }
+      ],
+      "head": "Get a slice of Coeurl Meat",
+      "text": "You need one slice of Coeurl Meat in your main inventory. You can buy it on the Auction House under Ingredients. Without the Auction House, defeat Coeurls in Meriphataud Mountains. They are level 22 to 25 and attack you when they see you."
+    },
+    {
+      "title": "Trade the Coeurl Meat to Baudin",
+      "note": "Baudin, G-8. You get the Crest of Davoi.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "244:171",
-      "head": "Go to Baudin",
-      "text": "",
+      "head": "Trade the Coeurl Meat to Baudin",
+      "text": "Trade Baudin one slice of Coeurl Meat. You receive the Crest of Davoi key item and the quest is complete.",
       "zone": 244,
       "spot": "baudin"
     }

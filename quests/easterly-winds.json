@@ -3,9 +3,8 @@
   "label": "Aht Urhgan 6",
   "page": "Aht Urhgan Mission 6",
   "order": 3005,
-  "about": "Treasures of Aht Urhgan mission.",
+  "about": "Attend an international summit in Jeuno.",
   "checked": false,
-  "stub": true,
   "mission": 5,
   "current": {
     "log": 128,
@@ -17,16 +16,18 @@
   "finished": "Next is Westerly Winds.",
   "steps": [
     {
-      "title": "Go to Ru'Lude Gardens",
-      "note": "BG Wiki says what to do.",
+      "title": "Approach the Palace",
+      "note": "Ru'Lude Gardens, H-6. Cutscene.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Ru'Lude Gardens",
-      "text": "",
-      "zone": 243
+      "cutscene": "243:10094",
+      "zone": 243,
+      "spot": "audience-chamber",
+      "head": "Approach the Palace in Ru'Lude Gardens",
+      "text": "Wait one real-time minute after finishing Confessions of Royalty, then head toward the Palace in Ru'Lude Gardens (H-6) for a cutscene. Keep a free inventory slot if you want the reward. Answer \"Yes\" and then \"That's what I'm here for!\" to receive 10 Imperial Bronze Pieces. Choosing \"What am I, a donkey?\" still finishes the mission, but forfeits the reward."
     }
   ]
 }

@@ -2,9 +2,8 @@
   "name": "Dominion Op 14 (Uleguerand)",
   "label": "Abyssea quest",
   "order": 5154,
-  "about": "Abyssea quest.",
+  "about": "Defeat five Sierra Tigers in Abyssea - Uleguerand for the Resistance.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 114
@@ -17,16 +16,41 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Uleguerand",
-      "note": "BG Wiki says what to do.",
+      "title": "Accept Dominion Op 14",
+      "note": "Abyssea - Uleguerand, K-9: talk to Dominion Sergeant.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to the Dominion Sergeant near Conflux #5",
+      "text": "Talk to the Dominion Sergeant at K-9 in Abyssea - Uleguerand, near Veridical Conflux #5, and accept Dominion Op 14.",
+      "zone": 253,
+      "spot": "dominion-sergeant-romaa"
+    },
+    {
+      "title": "Defeat 5 Sierra Tigers",
+      "note": "Abyssea - Uleguerand, I-10 to J-11: defeat 5 Sierra Tigers.",
+      "done": [],
+      "head": "Defeat 5 Sierra Tigers",
+      "text": "Defeat 5 Sierra Tigers in Abyssea - Uleguerand. They are around I-10 to J-11, level 85 to 100, and detect by sight.",
+      "zone": 253
+    },
+    {
+      "title": "Report to a Dominion Sergeant",
+      "note": "Abyssea - Uleguerand: talk to any Dominion Sergeant.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Uleguerand",
-      "text": "",
-      "zone": 253
+      "head": "Report back to any Dominion Sergeant",
+      "text": "Talk to any Dominion Sergeant in Abyssea - Uleguerand (at K-9, J-5, or F-7) to complete the quest. You receive experience points, Cruor, and Dominion Notes, with a chance at a random Empyrean Armor +1 body or hands seal.",
+      "places": [
+        [253, "dominion-sergeant-romaa"],
+        [253, "dominion-sergeant-maat"],
+        [253, "dominion-sergeant-zazarg"]
+      ]
     }
   ]
 }

@@ -2,9 +2,8 @@
   "name": "Trial-Size Trial by Fire",
   "label": "Outlands quest",
   "order": 15013,
-  "about": "Outlands quest.",
+  "about": "A Summoner fights Ifrit with Carbuncle alone.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 120,
     "bit": 15
@@ -14,20 +13,66 @@
     "bit": 15
   },
   "requires": [],
-  "finished": "Quest complete.",
+  "bring": [
+    {
+      "item": 1544,
+      "name": "Mini Tuning Fork of Fire",
+      "until": 2
+    }
+  ],
+  "finished": "Quest complete. You received the Scroll of Instant Warp and Ifrit as an avatar.",
   "steps": [
     {
-      "title": "Go to Dodmos",
-      "note": "Dodmos, J-9.",
+      "title": "Talk to Dodmos",
+      "note": "Dodmos, J-9, Kazham. Starts the quest; you get a Mini Tuning Fork of Fire.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "item": 1544
+        }
+      ],
+      "head": "Talk to Dodmos in Kazham",
+      "text": "You need to be a Summoner of level 20 or higher, with fame level 2 in Kazham (the game checks it as Windurst fame). Talk to Dodmos at J-9. He gives you a Mini Tuning Fork of Fire, so keep one inventory slot free.",
+      "zone": 250,
+      "spot": "dodmos"
+    },
+    {
+      "title": "Trade the fork to Dodmos",
+      "note": "Dodmos, J-9. He sends you to the Cloister of Flames.",
+      "done": [
+        {
+          "event": "250:287"
+        }
+      ],
+      "head": "Trade the fork to Dodmos when you are ready",
+      "text": "Get ready for the fight first. Buff outside the arena; the level cap does not remove buffs. When ready, trade the Mini Tuning Fork of Fire to Dodmos to be taken to the Cloister of Flames. This works only the first time; later you must walk there through Ifrit's Cauldron.",
+      "zone": 250,
+      "spot": "dodmos"
+    },
+    {
+      "title": "Trade the fork to the Fire Protocrystal",
+      "note": "Fire Protocrystal, Cloister of Flames. Opens the arena.",
+      "done": [],
+      "head": "Trade the fork to the Fire Protocrystal",
+      "text": "Trade the Mini Tuning Fork of Fire to the Fire Protocrystal near where you arrive in the Cloister of Flames. You must go in alone. If you walk, the Cloister of Flames is entered from Ifrit's Cauldron. If you lost the fork, Dodmos gives you another.",
+      "zone": 207,
+      "spot": "fire-protocrystal",
+      "from": {
+        "205": "cloister-of-flames"
+      }
+    },
+    {
+      "title": "Defeat Ifrit Prime",
+      "note": "Arena in the Cloister of Flames. Carbuncle only; 15 minute limit.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Dodmos",
-      "text": "",
-      "zone": 250,
-      "spot": "dodmos"
+      "head": "Defeat Ifrit Prime",
+      "text": "Fight alone with Carbuncle only. The wiki says Siren also works, but it seems unintended. You have 15 minutes. Bring pet food and a few Dawn Mulsum or juices if you do not want to use Astral Flow."
     }
   ]
 }

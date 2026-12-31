@@ -43,6 +43,29 @@ class Matching(unittest.TestCase):
         found = build_cutscenes.matches(quest, SCRIPT, server)
         self.assertEqual({i: event for i, (event, _) in found.items()}, {0: "5:1", 1: "5:2", 3: "5:3"})
 
+    def test_a_scene_on_walking_in(self):
+        script = """
+[xi.zone.TOWN] =
+{
+    onZoneIn = function(player, prevZone)
+        if prevZone == xi.zone.FIELD then
+            return 7
+        end
+    end,
+    onEventFinish =
+    {
+        [7] = function(player, csid, option, npc)
+            mission:complete(player)
+        end,
+    },
+},
+"""
+        server = SimpleNamespace(zones={5: "town", 6: "field", 8: "cave"}, key_items={}, items={})
+        step = lambda zone: {"head": "Walk in", "zone": zone, "done": [{"completed": True}]}
+        found = build_cutscenes.matches({"steps": [step(6)]}, script, server)
+        self.assertEqual({i: event for i, (event, _) in found.items()}, {0: "5:7"})
+        self.assertEqual(build_cutscenes.matches({"steps": [step(8)]}, script, server), {})
+
     def test_insert_keeps_the_layout(self):
         text = '{"steps": [\n  {"done": [],\n   "zone": 5},\n  {"done": [{"completed": true}], "zone": 5}\n]}\n'
         out = build_cutscenes.insert(text, {0: ("5:2", ""), 1: ("5:3", "")})

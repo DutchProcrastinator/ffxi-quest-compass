@@ -2,9 +2,8 @@
   "name": "Scouting the Ashu Talif",
   "label": "Aht Urhgan quest",
   "order": 4054,
-  "about": "Aht Urhgan quest.",
+  "about": "A Maelstrom Company job to board a pirate ship and defeat its crew.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 128,
     "bit": 101
@@ -14,20 +13,40 @@
     "bit": 101
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 2184,
+      "name": "Imperial Bronze Piece",
+      "until": 1
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Halshaob",
-      "note": "Halshaob, H-10.",
+      "title": "Trade 3 Imperial Bronze Pieces to Halshaob",
+      "note": "Nashmau, H-10. This starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 53,
+      "spot": "halshaob",
+      "head": "Trade 3 Imperial Bronze Pieces to Halshaob",
+      "text": "You need Aht Urhgan Mission 18 finished first. Trade exactly 3 Imperial Bronze Pieces to Halshaob. You can only do this quest once every real day, and it shares that limit with Royal Painter Escort and Targeting the Captain."
+    },
+    {
+      "title": "Board the Cutter and win the battle",
+      "note": "Arrapago Reef, H-8. Battle inside The Ashu Talif, 30 minute limit.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Halshaob",
-      "text": "",
-      "zone": 53,
-      "spot": "halshaob"
+      "zone": 54,
+      "spot": "cutter",
+      "head": "Board the Cutter and beat the Ashu Talif's crew",
+      "text": "Go to Dvucca Isle Staging Point, exit into Caedarva Mire, walk west to G-9 and zone into Arrapago Reef. The Cutter is north at H-8. You have 30 minutes. Waves of crew come first, about 600 HP each, then Watch Imps that cast strong Ancient Magic from far away. Swiftwinged Gekko appears now and then and can be stunned; killing it gives a second treasure box. Win to finish, then leave by the Lifeboat Ramp, Cutter Fireflies or Warp."
     }
   ]
 }

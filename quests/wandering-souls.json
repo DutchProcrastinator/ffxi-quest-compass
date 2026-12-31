@@ -2,32 +2,39 @@
   "name": "Wandering Souls",
   "label": "Outlands quest",
   "order": 15041,
-  "about": "Outlands quest.",
+  "about": "Soothe the spirits at a headstone in Cape Teriggan.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 120,
-    "bit": 161
-  },
-  "completed": {
-    "log": 184,
-    "bit": 161
-  },
+  "current": {"log": 120, "bit": 161},
+  "completed": {"log": 184, "bit": 161},
   "requires": [],
-  "finished": "Quest complete.",
+  "bring": [{"item": 949, "name": "Rain Lily", "until": 2}],
+  "finished": "You received a Flagellant's Rope and the title Bearer of Bonds Beyond Time.",
   "steps": [
     {
-      "title": "Go to Cape Teriggan",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
+      "title": "Get the Wind fragment",
+      "note": "Cermet Headstone, Cape Teriggan, H-5. The quest starts when you get the fragment.",
+      "done": [{"active": true}],
+      "head": "Get the Wind fragment from the Cermet Headstone",
+      "text": "You need Zilart Mission 5, Headstone Pilgrimage, active, with the headstones activated. Defeat Axesarion the Wanderer and examine the headstone at Cape Teriggan to get the Wind fragment. This starts the quest. If you already did the quest, you have nothing more to do here.",
+      "zone": 113,
+      "spot": "cermet-headstone"
+    },
+    {
+      "title": "Get a Rain Lily",
+      "note": "Shops in Upper Jeuno, H-6 (Areebah) and Ru'Lude Gardens, F-9 (Dabih Jajalioh). Also at the Auction House, Alchemy.",
+      "done": [{"item": 949}],
+      "head": "Get a Rain Lily",
+      "text": "Buy one from Areebah in Upper Jeuno or from Dabih Jajalioh in Ru'Lude Gardens. Both sell it for 96 gil. You can also buy it at the Auction House under Alchemy. Keep it in your main inventory: you can't trade from a satchel or sack."
+    },
+    {
+      "title": "Trade the Rain Lily to the headstone",
+      "note": "Cermet Headstone, Cape Teriggan, H-5. You get the Flagellant's Rope.",
+      "done": [{"completed": true}],
       "cutscene": "113:202",
-      "head": "Go to Cape Teriggan",
-      "text": "",
-      "zone": 113
+      "head": "Trade the Rain Lily to the Cermet Headstone",
+      "text": "Trade exactly one Rain Lily and nothing else. Leave a free inventory slot for the Flagellant's Rope. Nothing happens if the quest is not in your log.",
+      "zone": 113,
+      "spot": "cermet-headstone"
     }
   ]
 }

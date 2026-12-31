@@ -12,7 +12,8 @@
   "steps": [
     {"title": "Enter Lower Delkfutt's Tower from Qufim Island", "note": "The exit at F-6. Cutscene on arrival.",
      "done": [{"completed": true}],
+     "cutscene": "184:51",
      "zone": 126, "spot": "delkfutt",
-     "head": "Enter Lower Delkfutt's Tower", "text": "Walk into Lower Delkfutt's Tower from Qufim Island at F-6 for a cutscene. The Qufim Island Survival Guide and Home Point are close to the entrance. Warping to the Lower Delkfutt's Tower Survival Guide may also trigger it; if not, zone out and back in. Grab the Lower Delkfutt's Tower Survival Guide afterwards. The cutscene is the whole mission."}
+     "head": "Enter Lower Delkfutt's Tower", "text": "Walk into Lower Delkfutt's Tower from Qufim Island at F-6 for a cutscene. Warping to the Lower Delkfutt's Tower Survival Guide may also trigger it; if not, zone out and back in. The cutscene is the whole mission."}
   ]
 }

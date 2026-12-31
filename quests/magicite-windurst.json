@@ -3,9 +3,8 @@
   "label": "Windurst 4-1",
   "page": "Windurst Mission 4-1",
   "order": 9209,
-  "about": "Windurst mission.",
+  "about": "Confiscate three kinds of magicite from the beastman strongholds for Jeuno.",
   "checked": false,
-  "stub": true,
   "mission": 13,
   "current": {
     "log": 65535,
@@ -17,16 +16,157 @@
   "finished": "Next is The Final Seal.",
   "steps": [
     {
-      "title": "Go to Pakh Jatalfih",
-      "note": "Pakh Jatalfih, I-9.",
+      "title": "Visit the Windurstian Embassy",
+      "note": "Door:Windurstian Emb., I-9. Starts the mission, Archducal audience permit.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "243:131"
+        }
+      ],
+      "head": "Examine Door:Windurstian Emb. in Ru'Lude Gardens",
+      "text": "You need Rank 4 in Windurst and enough rank points; trade crystals to a Conquest Overseer in Windurst or Jeuno until your rank bar is full. Go to the Windurstian Embassy at I-9, pass through the door to the left of Pakh Jatalfih, and examine Door:Windurstian Emb. at the end of the corridor. Watch the cutscene to start the mission and receive the Archducal audience permit.",
+      "zone": 243,
+      "spot": "windurstian-embassy"
+    },
+    {
+      "title": "Visit the Audience Chamber",
+      "note": "Door:Audience Chamber, H-6. Cutscene, Letter to Aldo.",
+      "done": [
+        {
+          "event": "243:128"
+        },
+        {
+          "key_item": 22
+        }
+      ],
+      "head": "Examine Door:Audience Chamber in Ru'Lude Gardens",
+      "text": "Head to the Audience Chamber at H-6 in Ru'Lude Gardens and examine Door:Audience Chamber. Watch the cutscene to receive the Letter to Aldo.",
+      "zone": 243,
+      "spot": "door-audience-chamber"
+    },
+    {
+      "title": "Talk to Aldo",
+      "note": "Aldo, J-8. Cutscene, Silver bell.",
+      "done": [
+        {
+          "event": "245:152"
+        }
+      ],
+      "head": "Talk to Aldo in Lower Jeuno",
+      "text": "You need access to the Tenshodo H.Q. inside Neptune's Spire; if you do not have it yet, complete Tenshodo Membership by trading a Tenshodo Invite from the Auction House to Ghebi Damomohe. Go through the door at the end of the hall and talk to Aldo at J-8 for a cutscene and the Silver bell. If you already hold the Silver bell from another nation's mission, you still need this cutscene.",
+      "zone": 245,
+      "spot": "aldo"
+    },
+    {
+      "title": "Talk to Paya-Sabya",
+      "note": "Paya-Sabya, I-8. Cutscene for the Yagudo torch.",
+      "done": [
+        {
+          "event": "244:80"
+        },
+        {
+          "key_item": 20
+        }
+      ],
+      "head": "Talk to Paya-Sabya in Upper Jeuno",
+      "text": "Talk to Paya-Sabya at I-8 in Upper Jeuno to trigger the cutscene leading to the Yagudo torch. If you already hold the Yagudo torch from another nation, you can skip this step.",
+      "zone": 244,
+      "spot": "paya-sabya"
+    },
+    {
+      "title": "Get the Yagudo torch from Muckvix",
+      "note": "Muckvix, H-10. Cutscene, Yagudo torch.",
+      "done": [
+        {
+          "event": "245:184"
+        },
+        {
+          "key_item": 20
+        }
+      ],
+      "head": "Talk to Muckvix in Lower Jeuno",
+      "text": "Go to Muckvix's Junk Shop at H-10 in Lower Jeuno and talk to Muckvix for a cutscene and the Yagudo torch. You need this key item to reach the magicite in Castle Oztroja.",
+      "zone": 245,
+      "spot": "muckvix"
+    },
+    {
+      "title": "Get Magicite: Optistone",
+      "note": "Magicite, E-6. Cutscene, Magicite: Optistone.",
+      "any_order": true,
+      "done": [
+        {
+          "event": "150:0"
+        },
+        {
+          "key_item": 14
+        }
+      ],
+      "head": "Examine the Magicite in Monastic Cavern",
+      "text": "You need the Crest of Davoi first: trade a Coeurl Meat (from the Auction House or Coeurls in Sauromugue Champaign or Meriphataud Mountains) to Baudin in Upper Jeuno at G-8. Enter Davoi from Jugner Forest at G-12, head to the Wall of Dark Arts at G-7, drop Invisible, and click it to enter Monastic Cavern. There are no monsters inside; examine the Magicite at E-6 for the Magicite: Optistone.",
+      "zone": 150,
+      "spot": "magicite"
+    },
+    {
+      "title": "Get Magicite: Orastone",
+      "note": "Magicite, G-8. Cutscene, Magicite: Orastone.",
+      "any_order": true,
+      "done": [
+        {
+          "event": "152:44"
+        },
+        {
+          "key_item": 16
+        }
+      ],
+      "head": "Examine the Magicite in Altar Room",
+      "text": "Bring Silent Oils and Prism Powders; enemies here aggro up to level 60. Enter Castle Oztroja from Meriphataud Mountains at L-8, pass the lever Brass Door at I-8, go up to Map 2 and exit at G-7 to Map 6, then take the hallway at I-7 to Map 7 and light the Torch at H-9 using your Yagudo torch. Go south and right through the Brass Door into Altar Room, where there are no monsters, and examine the Magicite at G-8 for the Magicite: Orastone.",
+      "zone": 152,
+      "spot": "magicite"
+    },
+    {
+      "title": "Get Magicite: Aurastone",
+      "note": "Magicite, F-9. Cutscene, Magicite: Aurastone.",
+      "any_order": true,
+      "done": [
+        {
+          "event": "148:0"
+        },
+        {
+          "key_item": 15
+        }
+      ],
+      "head": "Examine the Magicite in Qulun Dome",
+      "text": "You need the Coruscant rosary and Black matinee necklace first: start Mysteries of Beadeaux I and II from Sattal-Mansal in Lower Jeuno at J-8, defeat De'Vyu Headhunter (H-9/10) and Go'Bhu Gascon (F-6) in Beadeaux for the Quadav Charm and Quadav Augury Shell, and trade them to him separately. Enter Beadeaux from Pashhow Marshlands at L-11 with Sneak, hug the left wall to the tunnel at H-7, and take the left branch into Qulun Dome. Open the Door and examine the Magicite at F-9 for the Magicite: Aurastone.",
+      "zone": 148,
+      "spot": "magicite"
+    },
+    {
+      "title": "Report to the Audience Chamber",
+      "note": "Door:Audience Chamber, H-6. Cutscene, Airship Pass or 20,000 gil.",
+      "done": [
+        {
+          "event": "243:60"
+        }
+      ],
+      "head": "Examine Door:Audience Chamber in Ru'Lude Gardens",
+      "text": "With all three magicite key items, return to Ru'Lude Gardens and examine Door:Audience Chamber at H-6. Watch the cutscene to hand over the magicites and receive the Airship Pass, or 20,000 gil if you already have one, along with the title Have Wings Will Fly.",
+      "zone": 243,
+      "spot": "door-audience-chamber"
+    },
+    {
+      "title": "Report to Pakh Jatalfih",
+      "note": "Pakh Jatalfih, I-9. Mission complete, Rank 5 and 10,000 gil.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "243:37",
-      "head": "Go to Pakh Jatalfih",
-      "text": "",
+      "head": "Talk to Pakh Jatalfih in Ru'Lude Gardens",
+      "text": "Return to Pakh Jatalfih in the Windurstian Embassy at I-9 to complete the mission. You receive Rank 5 in Windurst, 10,000 gil, and the Message to Jeuno (Windurst).",
       "zone": 243,
       "spot": "pakh-jatalfih"
     }

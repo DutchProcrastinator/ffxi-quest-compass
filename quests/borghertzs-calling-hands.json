@@ -2,9 +2,8 @@
   "name": "Borghertz's Calling Hands",
   "label": "Jeuno quest",
   "order": 13054,
-  "about": "Jeuno quest.",
+  "about": "Help with a pair of gauntlets made by a legendary craftsman.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 58
@@ -14,20 +13,141 @@
     "bit": 58
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 749,
+      "name": "Mythril Beastcoin",
+      "until": 2
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Guslam",
-      "note": "Guslam, H-8.",
+      "title": "Talk to Guslam",
+      "note": "Guslam, Upper Jeuno, H-8. Starts the quest.",
+      "head": "Talk to Guslam",
+      "text": "First you must have started the quest Class Reunion. Talk to Guslam with Summoner as your main job, at level 50 or higher. You can't start it while another Borghertz's Hands quest is active.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 244,
+      "spot": "guslam"
+    },
+    {
+      "title": "Get a Grotto Coffer Key",
+      "note": "Sea Serpent Grotto. Dropped by Sahagins, Rock Crabs and others.",
+      "head": "Get a Grotto Coffer Key",
+      "text": "Bog, Marsh and Swamp Sahagins, Rock Crabs, Blubber Eyes and Razorjaw Pugils there can drop it. A Curio Vendor Moogle sells it for 5,000 gil if you have Rhapsody in Umber. A Thief can pick the lock with Thief's Tools instead.",
+      "done": [
+        {
+          "item": 1059
+        },
+        {
+          "key_item": 210
+        }
+      ],
+      "zone": 176
+    },
+    {
+      "title": "Open a coffer",
+      "note": "Sea Serpent Grotto, behind the Mythril Door, map 3. You get the Old gauntlets.",
+      "head": "Open a coffer",
+      "text": "Trade the key to a Treasure Coffer. Coffers can appear at H-7, I-9, H-8, G-6, F-6, G-10, F-9, D-9 or E-11. To open the Mythril Door, examine it until you see a message about mythril dust, then trade it a Mythril Beastcoin.",
+      "done": [
+        {
+          "key_item": 210
+        }
+      ],
+      "zone": 176
+    },
+    {
+      "title": "Show Guslam the gauntlets",
+      "note": "Guslam, Upper Jeuno, H-8.",
+      "head": "Show Guslam the gauntlets",
+      "text": "Talk to Guslam. Guslam can't repair the gauntlets.",
+      "done": [
+        {
+          "event": "244:26"
+        }
+      ],
+      "zone": 244,
+      "spot": "guslam"
+    },
+    {
+      "title": "Talk to Deadly Minnow",
+      "note": "Deadly Minnow, Upper Jeuno, H-8.",
+      "head": "Talk to Deadly Minnow",
+      "text": "Talk to Deadly Minnow in the Durable Shields shop. This is only needed for your first Borghertz's Hands quest. If you have finished another one, skip to the ??? in Port Jeuno.",
+      "done": [
+        {
+          "event": "244:24"
+        }
+      ],
+      "zone": 244,
+      "spot": "deadly-minnow"
+    },
+    {
+      "title": "Pay Yin Pocanakhu",
+      "note": "Yin Pocanakhu, Lower Jeuno, J-8. Costs 1,000 gil.",
+      "head": "Pay Yin Pocanakhu",
+      "text": "Talk to Yin Pocanakhu inside the Tenshodo area and pay 1,000 gil. Bring the gil with you. This is only needed for your first Borghertz's Hands quest.",
+      "done": [
+        {
+          "event": "245:220"
+        }
+      ],
+      "zone": 245,
+      "spot": "yin-pocanakhu"
+    },
+    {
+      "title": "Examine the ???",
+      "note": "???, Port Jeuno, H-8. A cutscene.",
+      "head": "Examine the ???",
+      "text": "Examine the ??? by the crates near the Auction House. Agree to what is asked in the cutscene. If nothing happens, check that you have done the talks before this one.",
+      "done": [
+        {
+          "event": "246:20"
+        }
+      ],
+      "zone": 246,
+      "spot": "qm-borghertz"
+    },
+    {
+      "title": "Defeat Dark Spark",
+      "note": "Castle Zvahl Baileys, F-8, first map. Level 55 bomb.",
+      "head": "Defeat Dark Spark",
+      "text": "Examine one of the torches to make Dark Spark appear. It is a level 55 bomb that casts Bio III, Drain and Aspir. It can use Berserk, and Self-Destruct when it is nearly dead.",
+      "done": [],
+      "zone": 161,
+      "spot": "torch"
+    },
+    {
+      "title": "Take the Shadow flames",
+      "note": "Torch, Castle Zvahl Baileys, F-8.",
+      "head": "Take the Shadow flames",
+      "text": "After the fight, examine a torch again. You get the Shadow flames.",
+      "done": [
+        {
+          "key_item": 211
+        }
+      ],
+      "zone": 161,
+      "spot": "torch"
+    },
+    {
+      "title": "Return to the ???",
+      "note": "???, Port Jeuno, H-8. You get the Evoker's Bracers.",
+      "head": "Return to the ???",
+      "text": "Examine the ??? again with the Shadow flames. Keep a free inventory slot for the Evoker's Bracers.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Guslam",
-      "text": "",
-      "zone": 244,
-      "spot": "guslam"
+      "zone": 246,
+      "spot": "qm-borghertz"
     }
   ]
 }

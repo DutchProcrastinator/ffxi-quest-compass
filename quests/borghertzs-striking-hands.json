@@ -2,9 +2,8 @@
   "name": "Borghertz's Striking Hands",
   "label": "Jeuno quest",
   "order": 13037,
-  "about": "Jeuno quest.",
+  "about": "A pair of gauntlets by a legendary craftsman lies hidden somewhere.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 45
@@ -17,17 +16,133 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Guslam",
-      "note": "Guslam, H-8.",
+      "title": "Talk to Guslam",
+      "note": "Upper Jeuno (H-8), in Durable Shields. The quest starts.",
+      "done": [
+        {
+          "event": "244:155"
+        },
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Guslam",
+      "text": "You must first have started The First Meeting, the Bastok Monk quest. Talk to Guslam on Monk at level 50 or higher, with Jeuno fame 1. You can't start it while another Borghertz's Hands quest is active.",
+      "zone": 244,
+      "spot": "guslam"
+    },
+    {
+      "title": "Get a Nest Coffer Key",
+      "note": "Crawlers' Nest monsters or the Curio Vendor Moogle.",
+      "done": [
+        {
+          "item": 1045
+        },
+        {
+          "key_item": 210
+        }
+      ],
+      "head": "Get a Nest Coffer Key",
+      "text": "Helm Beetles, Crawler Hunters and Knight Crawlers (about level 59 to 63) in the Crawlers' Nest can drop the key, rarely. The Curio Vendor Moogle sells it for 5,000 gil if you have \"Rhapsody in Umber\", for example in Port Bastok (K-13). A Thief can pick the lock with Thief's Tools instead and needs no key."
+    },
+    {
+      "title": "Open a Treasure Coffer",
+      "note": "Crawlers' Nest. You get the Old gauntlets.",
+      "done": [
+        {
+          "key_item": 210
+        }
+      ],
+      "head": "Open a Treasure Coffer",
+      "text": "Trade the Nest Coffer Key to a Treasure Coffer in the Crawlers' Nest, or pick it as a Thief. You do not need to be on Monk for this. You receive the key item Old gauntlets.",
+      "zone": 197
+    },
+    {
+      "title": "Show Guslam the gauntlets",
+      "note": "Upper Jeuno (H-8). Guslam can't repair them.",
+      "done": [
+        {
+          "event": "244:26"
+        }
+      ],
+      "head": "Show Guslam the gauntlets",
+      "text": "Talk to Guslam again.",
+      "zone": 244,
+      "spot": "guslam"
+    },
+    {
+      "title": "Talk to Deadly Minnow",
+      "note": "Upper Jeuno (H-8). Only for your first Borghertz quest.",
+      "done": [
+        {
+          "event": "244:24"
+        }
+      ],
+      "head": "Talk to Deadly Minnow",
+      "text": "Deadly Minnow is inside the Durable Shields shop. If you have finished another Borghertz's Hands quest before, skip this step and the next, and go to Port Jeuno.",
+      "zone": 244,
+      "spot": "deadly-minnow"
+    },
+    {
+      "title": "Pay Yin Pocanakhu",
+      "note": "Lower Jeuno (J-8), Tenshodo. Costs 1,000 gil.",
+      "done": [
+        {
+          "event": "245:220"
+        }
+      ],
+      "head": "Pay Yin Pocanakhu",
+      "text": "Only for your first Borghertz quest. Talk to Yin Pocanakhu in the Tenshodo area and pay 1,000 gil. Without enough gil you get nowhere: talk to Yin again when you have it.",
+      "zone": 245,
+      "spot": "yin-pocanakhu"
+    },
+    {
+      "title": "Examine the ???",
+      "note": "Port Jeuno (H-8), by the crates. A cutscene.",
+      "done": [
+        {
+          "event": "246:20"
+        }
+      ],
+      "head": "Examine the ??? by the crates",
+      "text": "Examine the ??? near the crates by the Auction House and the Duty-Free Shop.",
+      "zone": 246,
+      "spot": "qm-borghertz"
+    },
+    {
+      "title": "Defeat Dark Spark",
+      "note": "Castle Zvahl Baileys (F-8), first map. A battle.",
+      "done": [],
+      "head": "Defeat Dark Spark",
+      "text": "Examine one of the torches to make Dark Spark appear. It is a level 55 notorious monster of the bomb family with about 8,500 HP. It attacks on sight and on magic, casts Bio III, Drain and Aspir, and can use Self-Destruct.",
+      "zone": 161,
+      "spot": "torch-2"
+    },
+    {
+      "title": "Take the Shadow flames",
+      "note": "Examine a torch after the fight. You get the key item.",
+      "done": [
+        {
+          "key_item": 211
+        }
+      ],
+      "head": "Examine a torch again",
+      "text": "Examine one of the torches again after Dark Spark is defeated. You receive the key item Shadow flames.",
+      "zone": 161,
+      "spot": "torch-2"
+    },
+    {
+      "title": "Return to the ???",
+      "note": "Port Jeuno (H-8). You receive the Temple Gloves.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Guslam",
-      "text": "",
-      "zone": 244,
-      "spot": "guslam"
+      "head": "Examine the ??? again",
+      "text": "Examine the ??? again for a cutscene, with a free inventory slot for the Temple Gloves. Afterwards, Monks can also get the Temple Crown from a coffer in Garlaige Citadel and the Temple Cyclas from one in Beadeaux, each with that zone's coffer key.",
+      "zone": 246,
+      "spot": "qm-borghertz"
     }
   ]
 }

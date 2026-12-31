@@ -55,7 +55,7 @@
       "note": "Cirdas Caverns, M-9. Cutscene.",
       "done": [],
       "head": "Examine the Overgrown Grave",
-      "text": "Go to M-8/9 in Cirdas Caverns and examine the Overgrown Grave on the ground to the right of the Ergon Locus for a cutscene. The fastest way is the Cirdas Caverns Augural Conveyor, or Yorcia Weald Frontier Station. A Colonization Reive at M-8 may block the way and must be cleared first.",
+      "text": "A cutscene is at the Overgrown Grave (Cirdas Caverns, M-8/9), on the ground right of the Ergon Locus. A Colonization Reive at M-8 may block the way and must be cleared first.",
       "zone": 270,
       "spot": "overgrown-grave"
     },
@@ -68,7 +68,7 @@
         }
       ],
       "head": "Talk to Nhili Uvolep",
-      "text": "Talk to Nhili Uvolep at I-7 in Eastern Adoulin (Sverdhried Hillock, Waypoint #7) for a cutscene and your reward, Geomancy Mitaines. Make sure you have a free inventory slot.",
+      "text": "Nhili Uvolep (Sverdhried Hillock, I-7 in Eastern Adoulin) gives a cutscene and your reward: Geomancy Mitaines. Make sure you have a free inventory slot.",
       "zone": 257,
       "spot": "nhili-uvolep"
     }

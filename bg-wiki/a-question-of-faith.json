@@ -1,8 +1,12 @@
 {
  "page": "A Question of Faith",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Talk to Ayame for a cut-scene that starts the quest.\n• Go to Bastok Mines and talk with Virnage at (I-5) for a cut-scene. Agree to his proposal, and you will receive the Dawn talisman.\n• Go to Oldton Movalpolos and talk with Rakorok at (K-10). This will spawn the NM Bugallug, which must be defeated. It has around 5000HP and does the standard Bugbear attacks (Earthshock, Heavy Whisk, Flying Hip Press, etc.)\n • Closest warp is via Proto-Waypoint to the Geomagnetic Fount at (K-11) if you have it.\n• After defeating Bugallug, talk with Rakorok for a cut-scene where you will lose the Dawn talisman.\n• Return to Bastok Mines and talk with Virnage to complete the quest and receive your reward."
+  "• Talk to Ayame for a cut-scene that starts the quest.",
+  "• Go to Bastok Mines and talk with Virnage at (I-5) for a cut-scene. Agree to his proposal, and you will receive the Dawn talisman.",
+  "• Go to Oldton Movalpolos and talk with Rakorok at (K-10). This will spawn the NM Bugallug, which must be defeated. It has around 5000HP and does the standard Bugbear attacks (Earthshock, Heavy Whisk, Flying Hip Press, etc.)\n • Closest warp is via Proto-Waypoint to the Geomagnetic Fount at (K-11) if you have it.",
+  "• After defeating Bugallug, talk with Rakorok for a cut-scene where you will lose the Dawn talisman.",
+  "• Return to Bastok Mines and talk with Virnage to complete the quest and receive your reward."
  ]
 }

@@ -2,32 +2,21 @@
   "name": "Borghertz's Healing Hands",
   "label": "Jeuno quest",
   "order": 13038,
-  "about": "Jeuno quest.",
+  "about": "Help with a pair of gauntlets made by a legendary craftsman.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 104,
-    "bit": 46
-  },
-  "completed": {
-    "log": 168,
-    "bit": 46
-  },
+  "current": {"log": 104, "bit": 46},
+  "completed": {"log": 168, "bit": 46},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Guslam",
-      "note": "Guslam, H-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Guslam",
-      "text": "",
-      "zone": 244,
-      "spot": "guslam"
-    }
+    {"title": "Talk to Guslam", "note": "Upper Jeuno, H-8. Starts the quest.", "done": [{"active": true}], "head": "Talk to Guslam in the Durable Shields shop", "text": "You need White Mage as your main job at level 50 or higher, and you must have started the San d'Oria quest Prelude of Black and White. No other Borghertz's Hands quest may be active. Talk to Guslam to start. After that you can finish the quest on another job.", "zone": 244, "spot": "guslam"},
+    {"title": "Get a Beadeaux Coffer Key", "note": "Dropped by Quadav in Beadeaux, or sold by a Curio Vendor Moogle.", "done": [{"item": 1043}, {"item": 1022}, {"key_item": 210}, {"event": "244:26"}], "head": "Get a Beadeaux Coffer Key", "text": "Quadav in Beadeaux drop the key, for example Platinum, Sapphire and Darksteel Quadav. A Curio Vendor Moogle sells it for 5,000 gil if you have Rhapsody in Umber. With Thief as your main job, you can use Thief's Tools instead.", "zone": 147},
+    {"title": "Open a Treasure Coffer", "note": "Beadeaux. Receive the Old gauntlets.", "done": [{"key_item": 210}, {"event": "244:26"}], "head": "Open a Treasure Coffer in Beadeaux", "text": "Find a Treasure Coffer and trade it the Beadeaux Coffer Key. A Thief can trade it Thief's Tools and try to pick the lock. You receive the Old gauntlets key item.", "zone": 147},
+    {"title": "Show Guslam the gauntlets", "note": "Upper Jeuno, H-8.", "done": [{"event": "244:26"}], "head": "Talk to Guslam again", "text": "Talk to Guslam with the Old gauntlets. Guslam cannot repair them. If you have finished another Borghertz's Hands quest before, the next two steps are skipped: go on to the ??? in Port Jeuno.", "zone": 244, "spot": "guslam"},
+    {"title": "Talk to Deadly Minnow", "note": "Upper Jeuno, H-8. Only for your first Borghertz quest.", "done": [{"event": "244:24"}], "head": "Talk to Deadly Minnow", "text": "Talk to Deadly Minnow inside the Durable Shields shop. Skip this step if you have finished a Borghertz's Hands quest before.", "zone": 244, "spot": "deadly-minnow"},
+    {"title": "Pay Yin Pocanakhu", "note": "Lower Jeuno, J-8. Costs 1,000 gil.", "done": [{"event": "245:220"}], "head": "Talk to Yin Pocanakhu", "text": "Talk to Yin Pocanakhu in the Tenshodo area and agree to pay 1,000 gil. Have the gil with you: without it you have to talk to Yin again. Skip this step if you have finished a Borghertz's Hands quest before.", "zone": 245, "spot": "yin-pocanakhu"},
+    {"title": "Examine the ???", "note": "Port Jeuno, H-8. A cutscene.", "done": [{"event": "246:20"}], "head": "Examine the ??? by the crates", "text": "The ??? is at the crates near the Auction House and the Jeuno Duty-Free Shop. Examine it for a cutscene.", "zone": 246, "spot": "qm-borghertz"},
+    {"title": "Defeat Dark Spark", "note": "Castle Zvahl Baileys, F-8. Receive the Shadow flames.", "done": [{"key_item": 211}], "head": "Defeat Dark Spark and examine a torch", "text": "Examine one of the torches at F-8 on the first map to spawn Dark Spark. It is a level 55 notorious monster, a bomb that is aggressive and uses Self-Destruct. After you defeat it, examine a torch again to receive the Shadow flames key item.", "zone": 161, "spot": "torch-2"},
+    {"title": "Return to the ???", "note": "Port Jeuno, H-8. Receive the Healer's Mitts.", "done": [{"completed": true}], "head": "Examine the ??? again", "text": "Examine the ??? with the Shadow flames. After the cutscene the quest is complete and you receive the Healer's Mitts. Keep a free inventory slot for them.", "zone": 246, "spot": "qm-borghertz"}
   ]
 }

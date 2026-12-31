@@ -23,7 +23,7 @@ LENGTHS = dict(enumerate((
     1, 3, 6, 3, 6, 3, 1, 5, 1, 5, 1, 1, 3, None, 2, 17,        # 0x90
     15, 15, 15, 15, 2, 2, None, None, 6, 3, 17, None, None, 12, None, 8,    # 0xa0
     12, 4, None, None, None, 4, None, None, 27, 8, 13, 17, 15, 15, 3, None, # 0xb0
-    3, 5, None, 7, 11, 17, 15, 15, 7, 1, None, None, None, 17, 15, 15,      # 0xc0
+    3, 5, None, 7, 12, 17, 15, 15, 7, 1, None, None, None, 17, 15, 15,      # 0xc0
     17, 15, 15, 6, None, 17, 15, 15, None, 2)))                 # 0xd0
 
 

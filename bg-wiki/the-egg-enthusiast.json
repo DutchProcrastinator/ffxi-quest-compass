@@ -1,8 +1,10 @@
 {
  "page": "The Egg Enthusiast",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Ranpi-Monpi (A) at (L-6), northeast of Conflux #8, to begin the quest.\n• You must interact with one of three Earthy Mound targetable locations in order to obtain a Wivre egg.\n • One can be found near (H-8)/(I-8).\n  • Reward: 200 Cruor (400 first time completion), and a chance at a seal.\n • One is at (J-10), near Conflux #3.\n  • Reward: 200 Cruor (400 first time completion), and a chance at a seal.\n • The last option is at (J-6).\n  • Reward: 100 Cruor (200 first time completion), and will not reward a seal.\n• Note: You can use Confluxes TO OBTAIN the egg, it does not affect the outcome.\n• After collecting the Wivre egg, you must return to Ranpi-Monpi (A) without breaking it.\n • This means you cannot use Confluxes to warp back and cannot be attacked by any monster.\n • Additional ways the egg can break: Taking too long after obtaining the egg, or even losing HP by switching gear on the way back to Ranpi-Monpi (A)!\n• Speak to Ranpi-Monpi (A) to complete the quest.\n • If you break the egg, you must zone to re-try the quest.\nZoning is required in order to repeat this quest."
+  "• Speak to Ranpi-Monpi (A) at (L-6), northeast of Conflux #8, to begin the quest.",
+  "• You must interact with one of three Earthy Mound targetable locations in order to obtain a Wivre egg.\n • One can be found near (H-8)/(I-8).\n  • Reward: 200 Cruor (400 first time completion), and a chance at a seal.\n • One is at (J-10), near Conflux #3.\n  • Reward: 200 Cruor (400 first time completion), and a chance at a seal.\n • The last option is at (J-6).\n  • Reward: 100 Cruor (200 first time completion), and will not reward a seal.\n• Note: You can use Confluxes TO OBTAIN the egg, it does not affect the outcome.",
+  "• After collecting the Wivre egg, you must return to Ranpi-Monpi (A) without breaking it.\n • This means you cannot use Confluxes to warp back and cannot be attacked by any monster.\n • Additional ways the egg can break: Taking too long after obtaining the egg, or even losing HP by switching gear on the way back to Ranpi-Monpi (A)!\n• Speak to Ranpi-Monpi (A) to complete the quest.\n • If you break the egg, you must zone to re-try the quest.\nZoning is required in order to repeat this quest."
  ]
 }

@@ -16,7 +16,7 @@
     {"title": "Get Ionis from Fleuricette", "note": "Western Adoulin, D-8. Ask for Ionis.",
      "done": [],
      "zone": 256, "spot": "fleuricette",
-     "head": "Get Ionis from Fleuricette", "text": "Fleuricette is at D-8 in Western Adoulin, near the Pioneers' Coalition Waypoint. Talk to her to receive Ionis."},
+     "head": "Get Ionis from Fleuricette", "text": "You will find Fleuricette near the Pioneers' Coalition, at D-8 in Western Adoulin. Talk to her to receive Ionis."},
     {"title": "Return to Merleg", "note": "Western Adoulin, H-11. You get the F.A.I.L. badge, 500 EXP and 200 Bayld.",
      "done": [{"completed": true}],
      "zone": 256, "spot": "merleg",

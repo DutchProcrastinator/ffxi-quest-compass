@@ -1,8 +1,11 @@
 {
  "page": "Eco-Warrior (Bastok)",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Talk to Raifa (D-6) in the Steaming Sheep Restaurant in Port Bastok.\n• Head to Gusgen Mines and talk to Degga (H-9).\n • Your level will be restricted to 25.\n• Head to (H-6) to find a ???.\n • This is on the top floor. Do not go down the stairs.\n • It is advised to clear the area around the ??? before clicking it.\n• Clicking the ??? will spawn two Pudding NMs.\n• Click the ??? after the NMs are defeated to receive Indigested ore.\n• Return to Raifa in Port Bastok to receive your reward.\nNotes\n• You can only have one Eco-Warrior quest active at any time.\n• Eco-Warrior quests cannot be deactivated.\n• Only one Eco-Warrior quest can be completed once per Conquest Tally.\n• Can summon trusts.\n• Before you have the level restriction applied, you can use all normal buffs (songs/rolls/Indi-Bubbles) and they will carry over, making this quest much easier to do regardless of it being level capped."
+  "• Talk to Raifa (D-6) in the Steaming Sheep Restaurant in Port Bastok.\nNotes\n• You can only have one Eco-Warrior quest active at any time.\n• Eco-Warrior quests cannot be deactivated.\n• Only one Eco-Warrior quest can be completed once per Conquest Tally.",
+  "• Head to Gusgen Mines and talk to Degga (H-9).\n • Your level will be restricted to 25.\n• Can summon trusts.\n• Before you have the level restriction applied, you can use all normal buffs (songs/rolls/Indi-Bubbles) and they will carry over, making this quest much easier to do regardless of it being level capped.",
+  "• Head to (H-6) to find a ???.\n • This is on the top floor. Do not go down the stairs.\n • It is advised to clear the area around the ??? before clicking it.\n• Clicking the ??? will spawn two Pudding NMs.\n• Click the ??? after the NMs are defeated to receive Indigested ore.",
+  "• Return to Raifa in Port Bastok to receive your reward."
  ]
 }

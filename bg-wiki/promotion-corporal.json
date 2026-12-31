@@ -1,8 +1,10 @@
 {
  "page": "Promotion: Corporal",
- "taken": "2026-12-28",
- "changed": "left out: pictures",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "Rhapsodies of Vanadiel\nCurio Vendor Moogles will sell the Key Item reward once \"Rhapsody in Azure\" is obtained from Rhapsodies of Vanadiel.\n• Talk to Naja to receive the Quartz transmitter.\n• Find the Warhorse Hoofprint and click on it to place the Quartz Transmitter.\n • The Warhorse Hoofprint is visible on Widescan and found in four different zones:\n  • Bhaflau Thickets\n  • Caedarva Mire\n  • Mount Zhayolm\n  • Wajaom Woodlands\n• Return to Naja to complete the quest.\nRelated Links\n• Japanese tracking wiki: Pukiwiki"
+  "• Talk to Naja to receive the Quartz transmitter.",
+  "• Find the Warhorse Hoofprint and click on it to place the Quartz Transmitter.\n • The Warhorse Hoofprint is visible on Widescan and found in four different zones:\n  • Bhaflau Thickets\n  • Caedarva Mire\n  • Mount Zhayolm\n  • Wajaom Woodlands",
+  "• Return to Naja to complete the quest."
  ]
 }

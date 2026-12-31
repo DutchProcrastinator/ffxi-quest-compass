@@ -3,9 +3,8 @@
   "label": "Aht Urhgan 15",
   "page": "Aht Urhgan Mission 15",
   "order": 3014,
-  "about": "Treasures of Aht Urhgan mission.",
+  "about": "Investigate an ominous presence off the coast of Arrapago Reef.",
   "checked": false,
-  "stub": true,
   "mission": 14,
   "current": {
     "log": 128,
@@ -17,16 +16,30 @@
   "finished": "Next is Ghosts of the Past.",
   "steps": [
     {
-      "title": "Go to Arrapago Reef",
-      "note": "BG Wiki says what to do.",
+      "title": "Approach the Cutter",
+      "note": "Arrapago Reef, H-8 (Map 5), cutscene",
+      "done": [
+        {
+          "event": "54:35"
+        }
+      ],
+      "head": "Approach the Cutter in Arrapago Reef",
+      "text": "You need the Ephramadian gold coin key item from the previous mission; if you lost it, examine Jazaraat's Headstone at Caedarva Mire (E-10). Go to the Cutter at Arrapago Reef (H-8, Map 5) using an Arrapago Ring if you have visited before, or by going south from the Caedarva Mire Survival Guide to the (G-8) entrance, or west from Dvucca Isle Staging Point to the (F-9) entrance. Walk up to the Cutter for a cutscene.",
+      "zone": 54,
+      "spot": "cutter"
+    },
+    {
+      "title": "Win the Ashu Talif battle",
+      "note": "Arrapago Reef, H-8 (Map 5), battlefield",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Arrapago Reef",
-      "text": "",
-      "zone": 54
+      "head": "Examine the Cutter to enter the battlefield",
+      "text": "Every party member needs an Ephramadian gold coin to enter. Examine the Cutter to start the fight. Trusts can be summoned, and Gessho joins after a minute or two; the fight continues even if he falls. Defeat two waves of Ashu Talif Crew (Rangers, Red Mages, and a Corsair; resistant to sleep without Elemental Seal, though Lullaby lands at Item Level 119), then bring the Ashu Talif Captain to about 20% HP. Winning plays cutscenes and sends you to Nashmau.",
+      "zone": 54,
+      "spot": "cutter"
     }
   ]
 }

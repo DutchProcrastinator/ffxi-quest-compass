@@ -2,9 +2,8 @@
   "name": "Fisherman's Heart",
   "label": "Other areas quest",
   "order": 14011,
-  "about": "Other areas quest.",
+  "about": "A man in Mhaura knows a lot about your fishing.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 112,
     "bit": 11
@@ -17,15 +16,39 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Katsunaga",
-      "note": "Katsunaga, G-10.",
+      "title": "Talk to Katsunaga",
+      "note": "Katsunaga, Mhaura, G-10. Starts the quest.",
+      "head": "Talk to Katsunaga",
+      "text": "You need a Fishing skill of 20 for this quest. The wiki also lists fame level 2. Talk to Katsunaga in Mhaura. Katsunaga wants a Gugru Tuna, so bring one if you have it.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 249,
+      "spot": "katsunaga"
+    },
+    {
+      "title": "Get a Gugru Tuna",
+      "note": "Auction House (Fish), or fish it on the ferry.",
+      "head": "Get a Gugru Tuna",
+      "text": "Buy a Gugru Tuna at the Auction House, under Fish. You can also fish it up on the ferry between Mhaura and Selbina, or between Mhaura and Al Zahbi. Use a Sinking Minnow, Minnow or Shrimp Lure. Its skill cap is 41.",
+      "done": [
+        {
+          "item": 4480
+        }
+      ]
+    },
+    {
+      "title": "Trade the tuna to Katsunaga",
+      "note": "Katsunaga, G-10. You get your fishing history.",
+      "head": "Trade Katsunaga the Gugru Tuna",
+      "text": "Trade the Gugru Tuna to Katsunaga. You get a report of your casts and catches, your longest and heaviest fish, and which fish you have caught. Fish you released because your inventory was full don't count.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Katsunaga",
-      "text": "",
       "zone": 249,
       "spot": "katsunaga"
     }

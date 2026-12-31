@@ -2,33 +2,62 @@
   "name": "Forge Your Destiny",
   "label": "Outlands quest",
   "order": 15019,
-  "about": "Outlands quest.",
+  "about": "Gather two rare materials for a new blade.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 120,
-    "bit": 129
-  },
-  "completed": {
-    "log": 184,
-    "bit": 129
-  },
+  "current": {"log": 120, "bit": 129},
+  "completed": {"log": 184, "bit": 129},
   "requires": [],
-  "finished": "Quest complete.",
+  "bring": [
+    {"item": 1151, "name": "Lump of Oriental Steel", "until": 3},
+    {"item": 1198, "name": "Sacred Sprig", "until": 5},
+    {"item": 1021, "name": "Hatchet", "until": 4},
+    {"item": 1152, "name": "Lump of Bomb Steel", "until": 6},
+    {"item": 1153, "name": "Sacred Branch", "until": 6}
+  ],
+  "finished": "You received the Mumeito, the Samurai job and the title Bushido Blade. The Sacred Katana comes next.",
   "steps": [
-    {
-      "title": "Go to Jaucribaix",
-      "note": "Jaucribaix, K-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "252:29",
-      "head": "Go to Jaucribaix",
-      "text": "",
-      "zone": 252,
-      "spot": "jaucribaix"
-    }
+    {"title": "Speak to Jaucribaix", "note": "Norg, K-8, near the Captain's Chamber. This starts the quest.",
+     "done": [{"active": true}],
+     "cutscene": "252:25",
+     "zone": 252, "spot": "jaucribaix",
+     "head": "Speak to Jaucribaix to start",
+     "text": "You need to be at least level 30, on any job. Jaucribaix is in Norg at K-8, near the Captain's Chamber. Say yes to start the quest. The quest is not repeatable."},
+    {"title": "Get Oriental Steel from Aeka", "note": "Norg, I-8. You get a lump of Oriental Steel.",
+     "done": [{"item": 1151}, {"event": "252:44"}],
+     "zone": 252, "spot": "aeka",
+     "head": "Speak to Aeka",
+     "text": "Aeka is in Norg at I-8. Talk to Aeka to get a lump of Oriental Steel. Keep a free inventory slot. If you lose it later, Aeka gives another one for a Chunk of Darksteel Ore."},
+    {"title": "Get a Sacred Sprig from Ranemaud", "note": "Norg, I-7. You get a Sacred Sprig.",
+     "done": [{"item": 1198}, {"event": "252:40"}, {"event": "252:43"}],
+     "zone": 252, "spot": "ranemaud",
+     "head": "Speak to Ranemaud",
+     "text": "Ranemaud is in Norg at I-7. Talk to Ranemaud to get a Sacred Sprig. Keep a free inventory slot."},
+    {"title": "Trade the Oriental Steel and beat Forger", "note": "Konschtat Highlands, D-8, the ??? inside the cave. Forger drops Bomb Steel.",
+     "done": [{"item": 1152}, {"event": "252:27"}],
+     "zone": 108, "spot": "qm-forger",
+     "head": "Trade the Oriental Steel to the ???",
+     "text": "The ??? is inside the cave at D-8. Stand close to it and trade the Oriental Steel. This calls Forger, a Bomb Notorious Monster of about level 33. When it is beaten it drops a lump of Bomb Steel. If you lose the steel, Aeka gives you more Oriental Steel for a Chunk of Darksteel Ore. If you do this for other players, wait 4 minutes before Forger can be called again."},
+    {"title": "Trade a Hatchet and beat Guardian Treant", "note": "The Sanctuary of Zi'Tah, L-9, on top of a rock. Needs the Sacred Sprig in your inventory.",
+     "done": [],
+     "zone": 121, "spot": "qm-treant",
+     "head": "Trade a Hatchet to the ???",
+     "text": "Buy a plain Hatchet first: the Trailblazing Hatchet does not work. In the north of K-10 is an area off the map that leads to a block at L-9. Climb the rock nearby to reach the ???. Keep the Sacred Sprig with you, then trade the Hatchet. This calls Guardian Treant, a Treant Notorious Monster. Beat it. It can be called again 10 minutes after it is gone."},
+    {"title": "Trade the Sacred Sprig for a Sacred Branch", "note": "The Sanctuary of Zi'Tah, L-9, same ???. You get a Sacred Branch.",
+     "done": [{"item": 1153}, {"event": "252:27"}],
+     "zone": 121, "spot": "qm-treant",
+     "head": "Trade the Sacred Sprig to the ???",
+     "text": "After Guardian Treant is beaten, trade the Sacred Sprig to the same ???. You get a Sacred Branch. Keep a free inventory slot. Nothing happens if you did not beat the Treant yourself."},
+    {"title": "Trade both materials to Jaucribaix", "note": "Norg, K-8. Then a wait of 3 game days.",
+     "done": [{"event": "252:27"}],
+     "cutscene": "252:27",
+     "zone": 252, "spot": "jaucribaix",
+     "head": "Trade the Bomb Steel and Sacred Branch to Jaucribaix",
+     "text": "Trade both items at once. Jaucribaix needs 72 game hours (about 3 real hours) to forge the blade."},
+    {"title": "Return to Jaucribaix for the reward", "note": "Norg, K-8, 3 game days later. You get the Mumeito.",
+     "done": [{"completed": true}],
+     "cutscene": "252:29",
+     "zone": 252, "spot": "jaucribaix",
+     "head": "Talk to Jaucribaix again",
+     "text": "Come back after 72 game hours and talk to Jaucribaix. Keep a free inventory slot for the Mumeito. Keep the Mumeito if you want to play Samurai: the next quest needs it."}
   ]
 }

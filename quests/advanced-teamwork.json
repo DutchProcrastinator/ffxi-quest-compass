@@ -2,9 +2,8 @@
   "name": "Advanced Teamwork",
   "label": "San d'Oria quest",
   "order": 10032,
-  "about": "San d'Oria quest.",
+  "about": "Vilatroire has one more lesson in forming a party.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 65
@@ -19,18 +18,38 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Vilatroire",
-      "note": "Vilatroire, H-5.",
+      "title": "Start the quest with Vilatroire",
+      "note": "West Ronfaure, H-5, on the watchtower. The quest is added to your log.",
+      "head": "Talk to Vilatroire",
+      "text": "First finish \"Intermediate Teamwork\". You also need San d'Oria fame 4 and level 10. Enter the watchtower from C-7 in Northern San d'Oria, then talk to Vilatroire and accept the quest. If he does not offer it, check your fame and level.",
+      "zone": 100,
+      "spot": "vilatroire",
+      "from": {
+        "231": "to-watchtower"
+      },
+      "cutscene": "100:131",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Talk to Vilatroire with a party of two",
+      "note": "West Ronfaure, H-5. You receive a Horn Ring.",
+      "head": "Talk to Vilatroire with a partner",
+      "text": "Form a party of two: you and one other player with the same main job. Stand close together by Vilatroire and talk to him. Keep a free inventory slot for the Horn Ring. Nothing happens if you are alone; if he turns you down, check that your partner is in the zone, close to you and on your job.",
+      "zone": 100,
+      "spot": "vilatroire",
+      "from": {
+        "231": "to-watchtower"
+      },
+      "cutscene": "100:129",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "100:129",
-      "head": "Go to Vilatroire",
-      "text": "",
-      "zone": 100,
-      "spot": "vilatroire"
+      ]
     }
   ]
 }

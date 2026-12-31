@@ -2,32 +2,38 @@
   "name": "Rock Bottom",
   "label": "Aht Urhgan quest",
   "order": 4053,
-  "about": "Aht Urhgan quest.",
+  "about": "Help a miner in Mount Zhayolm who lost his tool.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 128,
-    "bit": 20
-  },
-  "completed": {
-    "log": 192,
-    "bit": 20
-  },
+  "current": {"log": 128, "bit": 20},
+  "completed": {"log": 192, "bit": 20},
   "requires": [],
+  "bring": [{"item": 605, "name": "Pickaxe", "until": 2}, {"item": 16651, "name": "Mythril Pick", "until": 5}],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Mount Zhayolm",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "61:9",
-      "head": "Go to Mount Zhayolm",
-      "text": "",
-      "zone": 61
-    }
+    {"title": "Examine the target on the manhole cover", "note": "Zurtermor, Mount Zhayolm, L-7. Cutscene that starts the quest.",
+     "done": [{"active": true}, {"event": "61:7"}],
+     "cutscene": "61:7",
+     "zone": 61, "spot": "zurtermor",
+     "head": "Examine Zurtermor on the manhole cover", "text": "Zurtermor is an unnamed target on a manhole cover at L-7. Examine it to start the quest. You need Aht Urhgan fame and access to Mount Zhayolm. Later you need a Pickaxe and a Mythril Pick: you can already get them while you walk here."},
+    {"title": "Get a Pickaxe", "note": "Sold by NPCs in most towns, about 184 to 200 gil. Or craft it with Smithing.",
+     "done": [{"item": 605}, {"event": "61:8"}],
+     "head": "Get a Pickaxe", "text": "Buy one from an NPC shop: Blingbrix in Bastok Markets [S] (I-7), Boytz in Bastok Mines (H-7) or Numa in Port Bastok (E-7). It can also be crafted with Smithing, or come from a Goblin Box. Keep it in your main inventory, because you can't trade from a satchel or a sack."},
+    {"title": "Trade the Pickaxe to Zurtermor", "note": "Mount Zhayolm, L-7. Cutscene. The Pickaxe is given back.",
+     "done": [{"event": "61:8"}],
+     "cutscene": "61:8",
+     "zone": 61, "spot": "zurtermor",
+     "head": "Trade the Pickaxe to Zurtermor", "text": "Trade one Pickaxe to the same target on the manhole cover. A cutscene plays and you get the Pickaxe back. If nothing happens, the quest is not started yet: examine the target first."},
+    {"title": "Zone out and back in", "note": "Leave Mount Zhayolm through a zone line, then return.",
+     "done": [],
+     "zone": 61, "spot": "zurtermor",
+     "head": "Leave Mount Zhayolm and come back", "text": "Zone out to the south, then come back in. The last trade does not work until you have changed zones. After that, return to Zurtermor."},
+    {"title": "Get a Mythril Pick", "note": "Craft it with Smithing, or buy it for 740 Sparks.",
+     "done": [{"item": 16651}, {"item": 16670}, {"event": "61:9"}],
+     "head": "Get a Mythril Pick", "text": "Craft one with Smithing (Mythril Ingot and Elm Lumber), or buy it for 740 Sparks from Rolandienne in Southern San d'Oria (G-10), Isakoth in Bastok Markets (E-11) or Fhelm Jobeizat in Windurst Woods (J-10). A Mythril Pick +1 works too. Keep it in your main inventory."},
+    {"title": "Trade the Mythril Pick to Zurtermor", "note": "Mount Zhayolm, L-7. Final cutscene, then your reward.",
+     "done": [{"completed": true}],
+     "cutscene": "61:9",
+     "zone": 61, "spot": "zurtermor",
+     "head": "Trade the Mythril Pick to Zurtermor", "text": "Trade one Mythril Pick to the target on the manhole cover. You get the Map of Mount Zhayolm, or 2,000 gil if you already own it. If nothing happens, change zones once and try again."}
   ]
 }

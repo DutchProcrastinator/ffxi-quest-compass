@@ -2,9 +2,8 @@
   "name": "Sleepless Nights",
   "label": "San d'Oria quest",
   "order": 10046,
-  "about": "San d'Oria quest.",
+  "about": "Help someone in Southern San d'Oria who can't sleep.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 80
@@ -17,18 +16,56 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Paouala",
-      "note": "Paouala, M-8.",
+      "title": "Talk to Paouala",
+      "note": "Paouala, M-8. Starts the quest.",
+      "head": "Talk to Paouala",
+      "text": "You need San d'Oria fame level 2 first. Talk to Paouala, who can't sleep, and agree to help to start the quest.",
+      "zone": 230,
+      "spot": "paouala",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "230:85"
+    },
+    {
+      "title": "Get a Jug of Mary's Milk",
+      "note": "Stray Mary, Konschtat Highlands, F-6 or F-9. Or the Auction House.",
+      "head": "Get a Jug of Mary's Milk",
+      "text": "Buy it on the Auction House, or get it from the notorious monster Stray Mary, level 19-20. Stray Mary can appear in place of certain Mad Sheep, which return 5 minutes after you defeat them. Check both sheep groups.",
+      "places": [
+        [
+          108,
+          "mad-sheep-f6"
+        ],
+        [
+          108,
+          "mad-sheep-f9"
+        ]
+      ],
+      "done": [
+        {
+          "item": 4527
+        },
+        {
+          "event": "230:84"
+        }
+      ]
+    },
+    {
+      "title": "Trade the milk to Paouala",
+      "note": "Paouala, M-8. You receive 5,000 gil.",
+      "head": "Trade the Jug of Mary's Milk to Paouala",
+      "text": "Trade one Jug of Mary's Milk to Paouala. You receive 5,000 gil and the title Sheep's Milk Deliverer.",
+      "zone": 230,
+      "spot": "paouala",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "230:84",
-      "head": "Go to Paouala",
-      "text": "",
-      "zone": 230,
-      "spot": "paouala"
+      "cutscene": "230:84"
     }
   ]
 }

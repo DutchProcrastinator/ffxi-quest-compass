@@ -2,9 +2,9 @@
   "name": "Rat Race",
   "label": "Aht Urhgan quest",
   "order": 4052,
-  "about": "Aht Urhgan quest.",
+  "about": "Help Kakkaroon meet a child who loves Qiqirn.",
   "checked": false,
-  "stub": true,
+  "requires": [],
   "current": {
     "log": 128,
     "bit": 66
@@ -13,22 +13,115 @@
     "log": 192,
     "bit": 66
   },
-  "requires": [],
-  "finished": "Quest complete.",
+  "bring": [
+    {
+      "item": 2184,
+      "name": "Imperial Bronze Piece",
+      "until": 2
+    }
+  ],
+  "finished": "You received 2 Imperial Gold Pieces, 2 Imperial Mythril Pieces and 3 Imperial Silver Pieces.",
   "steps": [
     {
-      "title": "Go to Kakkaroon",
-      "note": "Kakkaroon, H-8.",
+      "title": "Talk to Kakkaroon",
+      "note": "Nashmau, H-8. This starts the quest.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "53:308"
+        }
+      ],
+      "cutscene": "53:308",
+      "zone": 53,
+      "spot": "kakkaroon",
+      "head": "Speak to Kakkaroon",
+      "text": "Kakkaroon is in Nashmau at H-8. Talking to him starts the quest. Get one Imperial Bronze Piece before you go on: you trade it later. Do not do Cook-a-roon? yet. It has to be started after this point, or it will not count."
+    },
+    {
+      "title": "Talk to Nadee Periyaha",
+      "note": "Aht Urhgan Whitegate, H-9.",
+      "done": [
+        {
+          "event": "50:849"
+        }
+      ],
+      "cutscene": "50:849",
+      "zone": 50,
+      "spot": "nadee-periyaha",
+      "head": "Speak to Nadee Periyaha",
+      "text": "Nadee Periyaha is in Aht Urhgan Whitegate at H-9. She gives you advice about Kakkaroon's problem."
+    },
+    {
+      "title": "Trade a bronze piece to Cacaroon",
+      "note": "Aht Urhgan Whitegate, G-11.",
+      "done": [
+        {
+          "event": "50:850"
+        }
+      ],
+      "cutscene": "50:850",
+      "zone": 50,
+      "spot": "cacaroon",
+      "head": "Trade one Imperial Bronze Piece to Cacaroon",
+      "text": "Cacaroon is in Aht Urhgan Whitegate at G-11. Trade him one Imperial Bronze Piece. If you talk to him without trading, nothing moves on."
+    },
+    {
+      "title": "Talk to Ququroon",
+      "note": "Nashmau, G-6.",
+      "done": [
+        {
+          "event": "53:309"
+        }
+      ],
+      "cutscene": "53:309",
+      "zone": 53,
+      "spot": "ququroon",
+      "head": "Speak to Ququroon",
+      "text": "Ququroon is in Nashmau at G-6. Talk to him after Cacaroon. This is the moment Cook-a-roon? has to be started for this quest. If you did that quest earlier, a stew from before does not count."
+    },
+    {
+      "title": "Make the Nashmau Stew",
+      "note": "Nashmau, G-6. Cook-a-roon?: you get a Nashmau Stew.",
+      "done": [
+        {
+          "event": "53:310"
+        }
+      ],
+      "cutscene": "53:310",
+      "zone": 53,
+      "spot": "ququroon",
+      "head": "Trade Ququroon his fish",
+      "text": "Do Cook-a-roon? now: trade Ququroon one each of Ahtapot, Istakoz, Istavrit, Istiridye and Mercanbaligi, all in one trade. Keep a free inventory slot for the stew. A stew bought at the Auction House or kept from before will not work. Buy the fish at the Auction House, or catch or find them yourself."
+    },
+    {
+      "title": "Trade the stew to Kyokyoroon",
+      "note": "Nashmau, H-7.",
+      "done": [
+        {
+          "event": "53:311"
+        }
+      ],
+      "cutscene": "53:311",
+      "zone": 53,
+      "spot": "kyokyoroon",
+      "head": "Trade the Nashmau Stew to Kyokyoroon",
+      "text": "Kyokyoroon is in Nashmau at H-7. Trade the stew, and only the stew. If nothing happens, you made the stew before this point in the quest, so do Cook-a-roon? again."
+    },
+    {
+      "title": "Talk to Kakkaroon",
+      "note": "Nashmau, H-8. The quest ends.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "53:312",
-      "head": "Go to Kakkaroon",
-      "text": "",
       "zone": 53,
-      "spot": "kakkaroon"
+      "spot": "kakkaroon",
+      "head": "Speak to Kakkaroon to finish",
+      "text": "Go back to Kakkaroon at H-8 and talk to him. Keep free space for the coins."
     }
   ]
 }

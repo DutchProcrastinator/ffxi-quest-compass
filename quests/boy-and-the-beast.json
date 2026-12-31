@@ -34,7 +34,7 @@
       "zone": 83,
       "spot": "qm7",
       "head": "Examine the ??? near the bridge",
-      "text": "Go to Vunkerl Inlet [S] and examine the ??? near the bridge at H-6. The Survival Guide at E-7 is a fast way into the zone. The cutscene starts the quest and gives you the Vunkerl herb memo key item, which lists three colors by Vana'diel time: 00:00 to 07:59 Red (San d'Oria), 08:00 to 15:59 Blue (Bastok), and 16:00 to 23:59 Green (Windurst)."
+      "text": "Go to Vunkerl Inlet [S] and examine the ??? near the bridge at H-6. The cutscene starts the quest and gives you the Vunkerl herb memo key item, which lists three colors by Vana'diel time: 00:00 to 07:59 Red (San d'Oria), 08:00 to 15:59 Blue (Bastok), and 16:00 to 23:59 Green (Windurst)."
     },
     {
       "title": "Gather the Vunkerl herb",

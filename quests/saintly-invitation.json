@@ -3,9 +3,8 @@
   "label": "Windurst 6-2",
   "page": "Windurst Mission 6-2",
   "order": 9213,
-  "about": "Windurst mission.",
+  "about": "Answer the Yagudo Holy One's invitation and compete in a contest at Balga's Dais.",
   "checked": false,
-  "stub": true,
   "mission": 17,
   "current": {
     "log": 65535,
@@ -15,23 +14,84 @@
     "full-moon-fountain"
   ],
   "finished": "Next is The Sixth Ministry.",
-  "steps": [
-    {
-      "title": "Go to Heavens Tower",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "242:312",
-      "head": "Go to Heavens Tower",
-      "text": "",
-      "zone": 242
-    }
-  ],
   "completed": {
     "log": 208,
     "bit": 145
-  }
+  },
+  "steps": [
+    {
+      "title": "Accept the mission from a Windurst Gate Guard",
+      "note": "Mokyokyo (F-5), Zokima-Rokima (H-7), Janshura-Rashura (B-5), or Rakoh Buuma (K-10).",
+      "done": [
+        {"active": true}
+      ],
+      "places": [
+        [238, "mokyokyo"],
+        [239, "zokima-rokima"],
+        [240, "janshura-rashura"],
+        [241, "rakoh-buuma"]
+      ],
+      "head": "Accept Saintly Invitation from a Windurst Gate Guard",
+      "text": "Windurst missions require Windurst allegiance. If the mission is not offered yet, trade crystals to a Conquest NPC to raise your Rank bar. Then talk to any Windurst Gate Guard: Mokyokyo in Windurst Waters (F-5), Zokima-Rokima in Windurst Walls (H-7), Janshura-Rashura in Port Windurst (B-5), or Rakoh Buuma in Windurst Woods (K-10)."
+    },
+    {
+      "title": "Examine Door: Vestal Chamber",
+      "note": "Heavens Tower, top floor. Gives Holy One's invitation.",
+      "done": [
+        {"event": "242:310"},
+        {"key_item": 249}
+      ],
+      "zone": 242,
+      "spot": "vestal-chamber",
+      "head": "Examine Door: Vestal Chamber in Heavens Tower",
+      "text": "Go to the top of Heavens Tower and examine Door: Vestal Chamber for a cutscene. This gives you the Holy One's invitation (a key item) and a title, Hero on Behalf of Windurst."
+    },
+    {
+      "title": "Win the battle at Balga's Dais",
+      "note": "Giddeus, G-12. Gives Balga champion certificate.",
+      "done": [
+        {"key_item": 199}
+      ],
+      "zone": 145,
+      "spot": "balgas-dais",
+      "head": "Enter Balga's Dais and win Saintly Invitation",
+      "text": "Go to Balga's Dais through Giddeus (G-12; Home Point #1 is the fastest way) and enter the battlefield Saintly Invitation. Only players who are on this mission or have completed it can enter. You face four Yagudo NMs, all with 2-hour abilities: Nuu Kofu the Gentle is a WHM, Chaa Paqa the Profound a SMN, Buu Xolo the Bloodfaced a SAM and Juu Zeni the Poisonmist a NIN. They can be slept; pull the WHM away from the others so Benediction does not wake them, and win to receive Balga champion certificate."
+    },
+    {
+      "title": "Get a Judgment Key",
+      "note": "Castle Oztroja, Map 4. Drops from Yagudo Flagellants.",
+      "done": [
+        {"item": 1142},
+        {"event": "151:45"},
+        {"key_item": 200}
+      ],
+      "zone": 151,
+      "head": "Get a Judgment Key in Castle Oztroja",
+      "text": "Go to Castle Oztroja from Meriphataud Mountains (the Survival Guide drops you at the entrance) and climb to Map 4. On Map 1, pull one of the two levers at I-8 and step back right away to open the Brass Door without falling into the trapdoor, then go up at A. On Map 2, solve or brute-force the four levers for the Brass Door at G-8, go up at G to Map 3, then straight to H to reach Map 4. Defeat Yagudo Flagellants (level 69-72, sight aggro and link) on Map 4 until you get a Judgment Key."
+    },
+    {
+      "title": "Talk to Kaa Toru the Just",
+      "note": "Castle Oztroja, Map 4, H-5. Gives Holy One's oath and Ashura Necklace.",
+      "done": [
+        {"event": "151:45"},
+        {"key_item": 200}
+      ],
+      "zone": 151,
+      "spot": "kaa-toru-the-just",
+      "head": "Reach and talk to Kaa Toru the Just",
+      "text": "Castle Oztroja, Map 4: an unlit Torch in one of the corner rooms opens the big Brass Door. Give the password to the Brass Statue and fall through the trapdoor. Move past the true-sight Yagudo High Priest to the small Brass Door at H-5 and trade the Judgment Key (one use only; bring party members through together). Leave a free inventory slot and talk to Kaa Toru the Just inside to receive Holy One's oath and an Ashura Necklace."
+    },
+    {
+      "title": "Return to Door: Vestal Chamber",
+      "note": "Heavens Tower, top floor. Finishes the mission.",
+      "done": [
+        {"completed": true}
+      ],
+      "cutscene": "242:312",
+      "zone": 242,
+      "spot": "vestal-chamber",
+      "head": "Return to Door: Vestal Chamber in Heavens Tower",
+      "text": "Return to the top of Heavens Tower and examine Door: Vestal Chamber to finish the mission. You receive 40,000 gil and Windurst Rank 7."
+    }
+  ]
 }

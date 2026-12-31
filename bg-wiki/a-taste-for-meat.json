@@ -1,8 +1,10 @@
 {
  "page": "A Taste for Meat",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Talk to Antreneau, then Thierride. They are both located in the Rusty Anchor Pub (@ G-7 in Port San d'Oria), to begin the quest.\n• Trade 5 Hare Meat to Thierride to complete the quest.\n • For low leveled players, both Wild Rabbit and Forest Hare can be defeated for Experience Points and have a chance to drop the Hare Meat needed for this quest.\n• Afterwards, Antreneau will give you a Grilled Hare if you speak with him."
+  "• Talk to Antreneau, then Thierride. They are both located in the Rusty Anchor Pub (@ G-7 in Port San d'Oria), to begin the quest.",
+  "• For low leveled players, both Wild Rabbit and Forest Hare can be defeated for Experience Points and have a chance to drop the Hare Meat needed for this quest.",
+  "• Trade 5 Hare Meat to Thierride to complete the quest.\n• Afterwards, Antreneau will give you a Grilled Hare if you speak with him."
  ]
 }

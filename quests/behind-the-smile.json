@@ -2,9 +2,8 @@
   "name": "Behind the Smile",
   "label": "Other areas quest",
   "order": 14044,
-  "about": "Other areas quest.",
+  "about": "Help Enaremand find the last material for a masterpiece.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 112,
     "bit": 77
@@ -19,18 +18,69 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Enaremand",
-      "note": "Enaremand, J-7.",
+      "title": "Talk to Enaremand",
+      "note": "Tavnazian Safehold, J-7. Starts the quest.",
+      "head": "Talk to Enaremand",
+      "text": "You need It's Raining Mannequins finished, and Chains of Promathia. Enaremand is on the upper level of the Tavnazian Safehold, at Home Point #3. Talk to Enaremand to start the quest.",
+      "zone": 26,
+      "spot": "enaremand",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "26:533"
+        }
+      ]
+    },
+    {
+      "title": "Talk to Fyi Chalmwoh",
+      "note": "Mhaura, G-8. A clue about the material.",
+      "head": "Talk to Fyi Chalmwoh",
+      "text": "Go to Mhaura and talk to Fyi Chalmwoh at G-8. Do this before you go to Carpenters' Landing: the ??? there does nothing until you have.",
+      "zone": 249,
+      "spot": "fyi-chalmwoh",
+      "done": [
+        {
+          "event": "249:320"
+        }
+      ]
+    },
+    {
+      "title": "Defeat Bullheaded Grosvez",
+      "note": "Carpenters' Landing, I-10. Touch the ??? to call the Orc.",
+      "head": "Defeat Bullheaded Grosvez",
+      "text": "Touch the ??? on a red mushroom at I-10 to make Bullheaded Grosvez appear. It is a level 45 Orc Monk that uses Hundred Fists. If you lose, touch the ??? again.",
+      "zone": 2,
+      "spot": "behind-the-smile-mushroom",
+      "done": []
+    },
+    {
+      "title": "Get the Red oil",
+      "note": "Carpenters' Landing, I-10. Touch the ??? after the fight.",
+      "head": "Touch the ??? again",
+      "text": "After you defeat Bullheaded Grosvez, touch the ??? on the red mushroom again. You get the key item Red oil.",
+      "zone": 2,
+      "spot": "behind-the-smile-mushroom",
+      "done": [
+        {
+          "key_item": 704
+        }
+      ]
+    },
+    {
+      "title": "Bring Enaremand the oil",
+      "note": "Tavnazian Safehold, J-7. You get Mannequin Pumps.",
+      "head": "Talk to Enaremand",
+      "text": "Go back to Enaremand on the upper level of the Tavnazian Safehold. Keep one inventory slot free for your reward, the Mannequin Pumps.",
+      "zone": 26,
+      "spot": "enaremand",
+      "cutscene": "26:534",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "26:534",
-      "head": "Go to Enaremand",
-      "text": "",
-      "zone": 26,
-      "spot": "enaremand"
+      ]
     }
   ]
 }

@@ -2,9 +2,8 @@
   "name": "A Knight's Test",
   "label": "San d'Oria quest",
   "order": 10023,
-  "about": "San d'Oria quest.",
+  "about": "Prove yourself worthy of becoming a knight.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 29
@@ -18,19 +17,10 @@
   ],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Balasiel",
-      "note": "Balasiel, F-7.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "230:628",
-      "head": "Go to Balasiel",
-      "text": "",
-      "zone": 230,
-      "spot": "balasiel"
-    }
+    {"title": "Talk to Balasiel", "note": "Southern San d'Oria, F-7. You get the Book of Tasks.", "done": [{"active": true}, {"key_item": 143}], "cutscene": "230:627", "zone": 230, "spot": "balasiel", "head": "Talk to Balasiel", "text": "Finish A Squire's Test II first. The quest also needs level 30 on your current job. Accept the task to get the Book of Tasks, a key item with hints. If you turn the offer down, talk to Balasiel again."},
+    {"title": "Get the Book of the East", "note": "Cahaurme, J-9, above the East Gate. You get a key item.", "done": [{"event": "230:633"}, {"key_item": 144}], "any_order": true, "zone": 230, "spot": "cahaurme", "head": "Talk to Cahaurme", "text": "Cahaurme is up in the \"tower\" above the East Gate. The way there starts at L-8: take the archway to the east, go up both sets of stairs and turn right at once into a small tunnel. You get the Book of the East."},
+    {"title": "Get the Book of the West", "note": "Baunise, H-9, above the West Gate. You get a key item.", "done": [{"event": "230:634"}, {"key_item": 145}], "any_order": true, "zone": 230, "spot": "baunise", "head": "Talk to Baunise", "text": "Baunise is up in the \"tower\" above the West Gate. The way there is through the small tunnel at F-8, across from Coderiant and Deraquien. You get the Book of the West."},
+    {"title": "Examine the Disused Well", "note": "Davoi, E-10. You get the Knight's soul.", "done": [{"key_item": 146}], "zone": 149, "spot": "disused-well", "head": "Examine the Disused Well", "text": "You need both books, or the well does nothing. It is at a dead end: follow the river west from J-10, then head south after D-8. Orcish Farkillers on the ledge above can attack you even at level 99. Pugils in the river hear you and attack characters near level 30."},
+    {"title": "Return to Balasiel", "note": "Southern San d'Oria, F-7. Kite Shield and the Paladin job.", "done": [{"completed": true}], "cutscene": "230:628", "zone": 230, "spot": "balasiel", "head": "Report to Balasiel", "text": "Talk to Balasiel with the Knight's soul. You receive a Kite Shield and can now become a Paladin. Keep a free inventory slot for the shield."}
   ]
 }

@@ -2,33 +2,30 @@
   "name": "Teacher's Pet",
   "label": "Windurst quest",
   "order": 12004,
-  "about": "Windurst quest.",
+  "about": "Gather teaching materials for the School of Magic in Windurst.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 96,
-    "bit": 28
-  },
-  "completed": {
-    "log": 160,
-    "bit": 28
-  },
+  "current": {"log": 96, "bit": 28},
+  "completed": {"log": 160, "bit": 28},
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Moreno-Toeno",
-      "note": "Moreno-Toeno, L-6.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "238:440",
-      "head": "Go to Moreno-Toeno",
-      "text": "",
-      "zone": 238,
-      "spot": "moreno-toeno"
-    }
+    {"title": "Talk to Moreno-Toeno", "note": "Aurastery, Windurst Waters, L-6. Starts the quest.",
+     "done": [{"active": true}],
+     "cutscene": "238:438",
+     "zone": 238, "spot": "moreno-toeno",
+     "head": "Talk to Moreno-Toeno", "text": "Moreno-Toeno is in the east Aurastery, on the northern map. You may need to talk twice before the quest is in your log. Moreno-Toeno asks for a Bird Feather and a Two-Leaf Mandragora Bud."},
+    {"title": "Have a Bird Feather", "note": "Auction House, or from Carrion Crows in East or West Sarutabaruta.",
+     "done": [{"item": 847}, {"event": "238:440"}],
+     "any_order": true,
+     "head": "Get a Bird Feather", "text": "You need one Bird Feather. With the Auction House: Materials, Clothcraft. Without it: Carrion Crows in East Sarutabaruta (level 2 to 5) and West Sarutabaruta (level 2 to 6) drop it."},
+    {"title": "Have a Two-Leaf Mandragora Bud", "note": "From Mandragoras in East or West Sarutabaruta.",
+     "done": [{"item": 4368}, {"event": "238:440"}],
+     "any_order": true,
+     "head": "Get a Two-Leaf Mandragora Bud", "text": "You need one. It can't be bought at the Auction House or sent to you, so you have to get it from a Mandragora. Tiny Mandragoras and Mandragoras in East and West Sarutabaruta drop it. The Mandragoras there are level 3 to 6."},
+    {"title": "Trade both to Moreno-Toeno", "note": "Windurst Waters, L-6. You get 250 gil.",
+     "done": [{"completed": true}],
+     "cutscene": "238:440",
+     "zone": 238, "spot": "moreno-toeno",
+     "head": "Trade the feather and the bud to Moreno-Toeno", "text": "Trade one Bird Feather and one Two-Leaf Mandragora Bud together, with nothing else. You get 250 gil and the quest is complete."}
   ]
 }

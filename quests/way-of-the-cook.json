@@ -2,9 +2,8 @@
   "name": "Way of the Cook",
   "label": "Other areas quest",
   "order": 14001,
-  "about": "Other areas quest.",
+  "about": "Rycharde in Mhaura needs help finding ingredients.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 112,
     "bit": 1
@@ -19,17 +18,80 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Rycharde",
-      "note": "Rycharde, H-8.",
+      "title": "Talk to Rycharde",
+      "note": "Mhaura, H-8. Accept the job.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "249:76",
+      "zone": 249,
+      "spot": "rycharde",
+      "head": "Talk to Rycharde",
+      "text": "Rycharde is on the second floor of the Sailor's Stay. You need Rycharde the Chef finished and Windurst fame 3, and 8 game days (about 8 real hours) must have passed since that quest. Accept when asked. If Rycharde only chats, it is too soon or your fame is too low."
+    },
+    {
+      "title": "Have a slice of Dhalmel Meat",
+      "note": "Auction House, or from dhalmels: Buburimu Peninsula",
+      "done": [
+        {
+          "item": 4359
+        },
+        {
+          "event": "249:80"
+        },
+        {
+          "event": "249:81"
+        }
+      ],
+      "head": "Get a slice of Dhalmel Meat",
+      "text": "You need one. With the Auction House: Ingredients. Without it: Bull Dhalmels, level 20 to 23, in Buburimu Peninsula drop it. Yafafa in Bastok Markets, I-5, also sells it, but only while Bastok controls Kolshushu."
+    },
+    {
+      "title": "Have a Beehive Chip",
+      "note": "Odoba, Bastok Mines, K-6, or the Auction House",
+      "done": [
+        {
+          "item": 912
+        },
+        {
+          "event": "249:80"
+        },
+        {
+          "event": "249:81"
+        }
+      ],
+      "zone": 234,
+      "spot": "odoba",
+      "head": "Get a Beehive Chip",
+      "text": "You need one. Odoba, the Alchemy Guild merchant in Bastok Mines at K-6, sells it. You can also buy it at the Auction House, under Alchemy materials."
+    },
+    {
+      "title": "Trade both to Rycharde",
+      "note": "Mhaura, H-8. You get up to 1,500 gil.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Rycharde",
-      "text": "",
+      "cutscene": "249:80",
       "zone": 249,
-      "spot": "rycharde"
+      "spot": "rycharde",
+      "head": "Trade both items to Rycharde",
+      "text": "Trade one Dhalmel Meat and one Beehive Chip together, and nothing else. Within 3 game days (about 3 real hours) of accepting you get 1,500 gil. Later you still finish the quest, but get only 1,000 gil. Talk to Rycharde to hear how much time is left."
+    }
+  ],
+  "bring": [
+    {
+      "item": 4359,
+      "name": "Dhalmel Meat",
+      "until": 3
+    },
+    {
+      "item": 912,
+      "name": "Beehive Chip",
+      "until": 3
     }
   ]
 }

@@ -11,6 +11,7 @@
   "steps": [
     {"title": "Enter Bastok Markets [S]", "note": "From North Gustaberg [S], J-9. Cutscene, then you get the silvermine key.",
      "done": [{"active": true}, {"key_item": 988}],
+     "cutscene": ["87:60", "87:77"],
      "zone": 88, "spot": "bastok",
      "head": "Walk into Bastok Markets [S]", "text": "Enter Bastok Markets [S] on foot from North Gustaberg [S] at J-9. A teleporter does not start the cutscene. The cutscene begins the quest and gives you the silvermine key."},
     {"title": "Examine the Stonehoused Adit", "note": "North Gustaberg [S], E-9",

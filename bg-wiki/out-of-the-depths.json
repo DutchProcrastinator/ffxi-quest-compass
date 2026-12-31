@@ -1,8 +1,16 @@
 {
  "page": "Out of the Depths",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Talk to Ayame for a starting cut-scene, agree twice to start the quest.\n• Go to Port Bastok and talk with Ravorara (E-7) outside the Steaming Sheep Restaurant for a cutscene.\n • If you have Fallen Comrades open you will have to finish that before Ravorara will start this portion of Out of Depths.\n• Go to Oldton Movalpolos and talk to Brakobrik (K-10).\n • Closest warp is via Proto-Waypoint to the Geomagnetic Fount at (K-11) if you have it.\n• Kill Ancient Bombs in Oldton Movalpolos to get Hoary Bomb Ash. At least 1 ash will always drop from a bomb, with up to 3 dropping with Treasure Hunter. Obtain 11 bomb ash in total.\n• Trade between 1 to 4 Hoary Bomb Ash to Brakobrik at (K-11) to receive 4 different key items. You can only have one of each key item; trading the same amount of ashes twice will just waste the ashes. He'll offer you the following key items in exchange for the ash:\n • Trade 1 ash for the Dusty tome - (100 gil from Ravorara)\n • Trade 2 ash for the Pointed jug - (200 gil from Ravorara)\n • Trade 3 ash for the Cracked club - (300 gil from Ravorara)\n • Trade 4 ash for the Peeling hairpin - (400 gil from Ravorara)\n• After getting the 4 key items, return to Port Bastok and talk to Ravorara four (4) times, once for each key item. You will see a cutscene and receive gil for each key item, as listed above.\n• Return to Oldton Movalpolos and trade the final/11th ash to Brakobrik at (K-11), but choose \"No Thanks\" when he offers to give you something in return. He'll give you the Old nametag.\n• Return to Port Bastok and talk with Ravorara for another cutscene.\n• Go to Bastok Mines and talk with Pavvke in his residence on the lower level (I-7) for a cutscene, completing the quest and receiving your reward."
+  "• Talk to Ayame for a starting cut-scene, agree twice to start the quest.",
+  "• Go to Port Bastok and talk with Ravorara (E-7) outside the Steaming Sheep Restaurant for a cutscene.\n • If you have Fallen Comrades open you will have to finish that before Ravorara will start this portion of Out of Depths.",
+  "• Go to Oldton Movalpolos and talk to Brakobrik (K-10).\n • Closest warp is via Proto-Waypoint to the Geomagnetic Fount at (K-11) if you have it.",
+  "• Kill Ancient Bombs in Oldton Movalpolos to get Hoary Bomb Ash. At least 1 ash will always drop from a bomb, with up to 3 dropping with Treasure Hunter. Obtain 11 bomb ash in total.",
+  "• Trade between 1 to 4 Hoary Bomb Ash to Brakobrik at (K-11) to receive 4 different key items. You can only have one of each key item; trading the same amount of ashes twice will just waste the ashes. He'll offer you the following key items in exchange for the ash:\n • Trade 1 ash for the Dusty tome - (100 gil from Ravorara)\n • Trade 2 ash for the Pointed jug - (200 gil from Ravorara)\n • Trade 3 ash for the Cracked club - (300 gil from Ravorara)\n • Trade 4 ash for the Peeling hairpin - (400 gil from Ravorara)",
+  "• After getting the 4 key items, return to Port Bastok and talk to Ravorara four (4) times, once for each key item. You will see a cutscene and receive gil for each key item, as listed above.",
+  "• Return to Oldton Movalpolos and trade the final/11th ash to Brakobrik at (K-11), but choose \"No Thanks\" when he offers to give you something in return. He'll give you the Old nametag.",
+  "• Return to Port Bastok and talk with Ravorara for another cutscene.",
+  "• Go to Bastok Mines and talk with Pavvke in his residence on the lower level (I-7) for a cutscene, completing the quest and receiving your reward."
  ]
 }

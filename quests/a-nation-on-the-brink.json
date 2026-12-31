@@ -3,7 +3,7 @@
   "label": "Mission 14",
   "order": 21,
   "about": "Wings of the Goddess mission.",
-  "checked": false,
+  "checked": true,
   "mission": 13,
   "current": {"log": 128},
   "completed": {"log": 216, "bit": 77},
@@ -16,7 +16,7 @@
      "head": "Examine the Underpass Hatch in Batallia Downs [S]", "text": "The hatch is at J-9, on the rampart inside one of the towers. Examine it for a cutscene."},
     {"title": "Win the battlefield", "note": "Batallia Downs [S], J-9. Everbloom Hollow instance.",
      "done": [{"completed": true}],
-     "cutscene": "84:22",
+     "cutscene": ["84:4", "84:20", "84:21", "84:22"],
      "zone": 84, "spot": "underpass-hatch",
      "head": "Enter Everbloom Hollow and defeat One-eyed Gwajboj", "text": "Examine the Underpass Hatch again to enter the battlefield (up to six players; the party leader needs the Underpass hatch key, and Trusts can be summoned). Help the nine allied NPCs clear the waves of beastmen, then defeat One-eyed Gwajboj, a Paladin who can use Invincible more than once; all enemies are immune to Sleep. If you lose and need a new Underpass hatch key, check the Bulwark Gate in Sauromugue Champaign [S] at E-6. Keep a free inventory slot for the Jeunoan Flag; if your inventory is full, claim it from the ??? on top of some barrels just north of the entrance."}
   ]

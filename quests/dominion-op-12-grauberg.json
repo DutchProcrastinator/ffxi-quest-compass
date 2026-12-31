@@ -2,9 +2,8 @@
   "name": "Dominion Op 12 (Grauberg)",
   "label": "Abyssea quest",
   "order": 5178,
-  "about": "Abyssea quest.",
+  "about": "Defeat five Unseelies in Abyssea - Grauberg for the Resistance.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 189
@@ -17,16 +16,41 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Grauberg",
-      "note": "BG Wiki says what to do.",
+      "title": "Accept Dominion Op 12",
+      "note": "Abyssea - Grauberg F-10, Dominion Sergeant.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to the Dominion Sergeant at F-10",
+      "text": "Talk to the Dominion Sergeant at F-10 in Abyssea - Grauberg, near Veridical Conflux #7 and Tosuka-Porika's camp, and accept Dominion Op 12. You need Fame level 1 in Abyssea - Grauberg. This quest is repeatable.",
+      "zone": 254,
+      "spot": "dsgt-tosuka"
+    },
+    {
+      "title": "Defeat five Unseelies",
+      "note": "Abyssea - Grauberg F-5 to F-6.",
+      "done": [],
+      "head": "Defeat 5 Unseelies",
+      "text": "Defeat five Unseelies around F-5 and F-6 (Wichfire Glen) in Abyssea - Grauberg. They are level 85 to 100 White Mage pixies that detect by sight, resist Silence, and take extra damage from melee attacks and weapon skills. Your progress is kept if you leave the zone or change jobs.",
+      "zone": 254
+    },
+    {
+      "title": "Report to a Dominion Sergeant",
+      "note": "Any Dominion Sergeant in Abyssea - Grauberg; XP, Cruor, Dominion Notes, chance at a seal.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Grauberg",
-      "text": "",
-      "zone": 254
+      "head": "Report to any Dominion Sergeant",
+      "text": "Talk to any Dominion Sergeant in Abyssea - Grauberg (at F-10, G-12, or L-6) to complete the quest. You receive Experience Points, Cruor, and Dominion Notes, with a chance at a random Empyrean Armor +1 Body or Hands seal. Leave an inventory slot free in case you receive a seal.",
+      "places": [
+        [254, "dsgt-tosuka"],
+        [254, "dsgt-cornelia"],
+        [254, "dsgt-wolfgang"]
+      ]
     }
   ]
 }

@@ -1,8 +1,11 @@
 {
  "page": "Trust: San d'Oria",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Gondebaud in Southern San d'Oria at (L-6), he will give you the Red institute card.\n• Head to Northern San d'Oria and speak to Excenmille at (D-9).\n • If this is not your first Trust quest that you are completing, at this point you will be finished with the quest and receive the San d'Oria Trust permit.\n • If this is your first Trust quest, you must use the Trust magic spell \"Excenmille\" in either West Ronfaure or East Ronfaure. After, return to Excenmille for the San d'Oria Trust permit."
+  "• Speak to Gondebaud in Southern San d'Oria at (L-6), he will give you the Red institute card.",
+  "• Head to Northern San d'Oria and speak to Excenmille at (D-9).\n • If this is not your first Trust quest that you are completing, at this point you will be finished with the quest and receive the San d'Oria Trust permit.",
+  "• If this is your first Trust quest, you must use the Trust magic spell \"Excenmille\" in either West Ronfaure or East Ronfaure. After, return to Excenmille for the San d'Oria Trust permit.",
+  "• If this is your first Trust quest, you must use the Trust magic spell \"Excenmille\" in either West Ronfaure or East Ronfaure. After, return to Excenmille for the San d'Oria Trust permit."
  ]
 }

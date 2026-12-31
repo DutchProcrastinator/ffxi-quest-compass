@@ -2,9 +2,8 @@
   "name": "Promotion: First Lieutenant",
   "label": "Aht Urhgan quest",
   "order": 4049,
-  "about": "Aht Urhgan quest.",
+  "about": "The last term at the Salaheem Officer Academy, with three trials.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 128,
     "bit": 98
@@ -16,21 +15,99 @@
   "requires": [
     "promotion-second-lieutenant"
   ],
-  "finished": "Quest complete.",
+  "finished": "You received the FL Wildcat badge, the title First Lieutenant, and access to FL Assaults. Promotion: Captain is next.",
   "steps": [
     {
-      "title": "Go to Salaheem's Sentinels",
-      "note": "Salaheem's Sentinels, I-10.",
+      "title": "Enter Salaheem's Sentinels",
+      "note": "Salaheem's Sentinels, I-10. A cutscene starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "50:5080",
+      "zone": 50,
+      "spot": "salaheems-sentinels",
+      "head": "Walk into the Salaheem's Sentinels office",
+      "text": "You need Promotion: Second Lieutenant done first, and 25 points of Assault as Second Lieutenant. Walking into the office at I-10 starts the quest. Have 5 Imperial Gold Pieces ready for the next step."
+    },
+    {
+      "title": "Trade 5 Imperial Gold Pieces to Abquhbah",
+      "note": "Salaheem's Sentinels, I-10. This is the academy tuition.",
+      "done": [
+        {
+          "event": "50:5081"
+        }
+      ],
+      "zone": 50,
+      "spot": "abquhbah",
+      "head": "Trade 5 Imperial Gold Pieces to Abquhbah",
+      "text": "Trade exactly 5 Imperial Gold Pieces and nothing else. Keep them in your main inventory. Talking to him without the coins only gives a reminder."
+    },
+    {
+      "title": "Trial 1: the logic puzzle",
+      "note": "Salaheem's Sentinels, I-10. Find the Qiqirn spies among 12 humes.",
+      "done": [],
+      "cutscene": "50:5082",
+      "zone": 50,
+      "spot": "abquhbah",
+      "wait": {
+        "day": "game",
+        "zone": true
+      },
+      "head": "Talk to Abquhbah for the first trial",
+      "text": "Wait for a new game day and change zones first. You must solve 3 rounds: find the spies among 12 humes by asking about sets of 4 in a row and about pairs. The spies are 3, 4 and then 5, with a limited number of questions each time. After a failure you can try again after an Earth minute, free."
+    },
+    {
+      "title": "Trial 2: the cipher",
+      "note": "Salaheem's Sentinels, I-10. Answer 4 questions in the cipher language.",
+      "done": [],
+      "cutscene": "50:5083",
+      "zone": 50,
+      "spot": "abquhbah",
+      "head": "Talk to Abquhbah for the second trial",
+      "text": "The wiki says to wait for a new game day and change zones after the first trial. The server only checks the day when you talk to him again. You get 4 questions and must answer in the cipher. After a failure you can try again after an Earth minute, free."
+    },
+    {
+      "title": "Trial 3: the critter game",
+      "note": "Salaheem's Sentinels, I-10. A game like rock-paper-scissors against four opponents.",
+      "done": [],
+      "cutscene": "50:5084",
+      "zone": 50,
+      "spot": "abquhbah",
+      "head": "Talk to Abquhbah for the third trial",
+      "text": "Beetle beats Crab, Crab beats Ghost, Ghost beats Beetle. You face Arcuhbah, then Fubruhn and Ugrihd together, then the Drill Sergeant, and last Koja Salaheem. Against Koja, choose Beetle. After a failure you can try again after an Earth minute, free."
+    },
+    {
+      "title": "Talk to Abquhbah between 15:00 and 17:00",
+      "note": "Salaheem's Sentinels, I-10. Game time 15:00 to 17:00.",
+      "done": [],
+      "cutscene": "50:5089",
+      "zone": 50,
+      "spot": "abquhbah",
+      "head": "Talk to Abquhbah between 15:00 and 17:00",
+      "text": "Wait for a new game day first. Talk to him when the game clock is between 15:00 and 17:00. Outside those hours nothing moves on. Afterwards you must change zones."
+    },
+    {
+      "title": "Zone, then talk to Abquhbah again",
+      "note": "Salaheem's Sentinels, I-10. Game time 15:00 to 17:00. You get the FL Wildcat badge.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "50:5085",
-      "head": "Go to Salaheem's Sentinels",
-      "text": "",
       "zone": 50,
-      "spot": "salaheems-sentinels"
+      "spot": "abquhbah",
+      "head": "Talk to Abquhbah between 15:00 and 17:00 to finish",
+      "text": "Change zones, come back and talk to Abquhbah again while the game clock is between 15:00 and 17:00. The quest ends and you get the FL Wildcat badge. Your Assault points are set back to 0."
+    }
+  ],
+  "bring": [
+    {
+      "item": 2187,
+      "name": "Imperial Gold Piece",
+      "until": 1
     }
   ]
 }

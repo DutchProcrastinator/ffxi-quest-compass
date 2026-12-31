@@ -1,8 +1,15 @@
 {
  "page": "Healing Herbs",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Begin the quest by checking the Rhinostery door in Windurst Waters (S) at (J-8) second map. There will be cutscene dialogue between Dantie-Corantie and Maju-Naju.\n • There are two Rhinostery doors, the one on the left activates this quest.\n• Go to the present Windurst Waters and approach the door of the Rhinostery for a cutscene. You will be given a \"The Healing Herb\".\n• Go back to the past Rhinostery and check the door for another cutscene.\n• Go to Grauberg (S) and touch the ??? located near center of (H-13) for a Fireblossom.\n• Go back to Windurst Waters (S) and check the Rhinostery door once again for a cutscene.\n• Wait until the next game day and check the Rhinostery door once again for a cutscene.\n• Wait once again for the next game day. Check the Rhinostery door once more for a final cutscene and your reward, in form of a Tincture, as well as the \"The Healing Herb\" once again.\n• Go back to the present Windurst Waters and check the Rhinostery door for an extra cut scene. The \"The Healing Herb\" will be taken from you."
+  "• Begin the quest by checking the Rhinostery door in Windurst Waters (S) at (J-8) second map. There will be cutscene dialogue between Dantie-Corantie and Maju-Naju.\n • There are two Rhinostery doors, the one on the left activates this quest.",
+  "• Go to the present Windurst Waters and approach the door of the Rhinostery for a cutscene. You will be given a \"The Healing Herb\".",
+  "• Go back to the past Rhinostery and check the door for another cutscene.",
+  "• Go to Grauberg (S) and touch the ??? located near center of (H-13) for a Fireblossom.",
+  "• Go back to Windurst Waters (S) and check the Rhinostery door once again for a cutscene.",
+  "• Wait until the next game day and check the Rhinostery door once again for a cutscene.",
+  "• Wait once again for the next game day. Check the Rhinostery door once more for a final cutscene and your reward, in form of a Tincture, as well as the \"The Healing Herb\" once again.",
+  "• Go back to the present Windurst Waters and check the Rhinostery door for an extra cut scene. The \"The Healing Herb\" will be taken from you."
  ]
 }

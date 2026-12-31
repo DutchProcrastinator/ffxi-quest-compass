@@ -2,9 +2,8 @@
   "name": "Shattering Stars",
   "label": "Jeuno quest",
   "order": 13072,
-  "about": "Jeuno quest.",
+  "about": "Maat sets one last test of your limits.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 132
@@ -19,18 +18,132 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Maat",
-      "note": "Maat, H-5.",
+      "title": "Talk to Maat",
+      "note": "Maat, Ru'Lude Gardens, H-5. Maat asks for your job's testimony.",
+      "head": "Talk to Maat",
+      "text": "Finish Riding on the Clouds first. Talk to Maat on one of the first fifteen jobs (Warrior to Summoner), at level 66 or higher, with your level limit at 70. Maat asks you to bring the testimony of your job.",
+      "zone": 243,
+      "spot": "maat",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "event": "243:92"
+        }
+      ]
+    },
+    {
+      "title": "Get your job's testimony",
+      "note": "Dropped by monsters. Which ones depends on your job.",
+      "head": "Get the testimony of your job",
+      "text": "Each job has its own testimony, and monsters drop it. BG Wiki's page for your testimony lists who drops it, where and at what level. Get the one for the job you will fight Maat with.",
+      "done": [
+        {
+          "item": 1426
+        },
+        {
+          "item": 1427
+        },
+        {
+          "item": 1428
+        },
+        {
+          "item": 1429
+        },
+        {
+          "item": 1430
+        },
+        {
+          "item": 1431
+        },
+        {
+          "item": 1432
+        },
+        {
+          "item": 1433
+        },
+        {
+          "item": 1434
+        },
+        {
+          "item": 1435
+        },
+        {
+          "item": 1436
+        },
+        {
+          "item": 1437
+        },
+        {
+          "item": 1438
+        },
+        {
+          "item": 1439
+        },
+        {
+          "item": 1440
+        },
+        {
+          "event": "243:64"
+        }
+      ]
+    },
+    {
+      "title": "Trade the testimony to Maat",
+      "note": "Maat, Ru'Lude Gardens, H-5. Maat offers to send you to your battlefield.",
+      "head": "Trade your testimony to Maat",
+      "text": "Trade the testimony while on the job it belongs to. Maat asks if you are ready; say yes to be sent to the battlefield for your job. You keep the testimony.",
+      "zone": 243,
+      "spot": "maat",
+      "done": [
+        {
+          "event": "243:64"
+        }
+      ]
+    },
+    {
+      "title": "Beat Maat",
+      "note": "Trade the testimony to a Burning Circle. One-on-one fight, 10 minutes.",
+      "head": "Beat Maat in the battlefield",
+      "text": "Trade your testimony to the Burning Circle: Balga's Dais for MNK, WHM, SMN; Horlais Peak for WAR, BLM, RNG; Waughroon Shrine for RDM, THF, BST; Qu'Bia Arena for PLD, DRK, BRD; Chamber of Oracles for SAM, NIN, DRG. Your support job is removed, and Maat uses your job's abilities and spells; after about 5 minutes Maat starts using Asuran Fists. Trusts can be called if you have Rhapsody in Umber. A White Mage can also win by staying alive for 5 minutes, a Thief by stealing a Scroll of Instant Warp (not if you already have one). If you lose, try again: a testimony can be used three times before you need a new one.",
+      "places": [
+        [
+          145,
+          "balgas-dais"
+        ],
+        [
+          142,
+          "to-horlais-peak"
+        ],
+        [
+          143,
+          "waughroon-shrine-2"
+        ],
+        [
+          204,
+          "qubia-arena"
+        ],
+        [
+          208,
+          "chamber-of-oracles"
+        ]
+      ],
+      "done": []
+    },
+    {
+      "title": "Talk to Maat",
+      "note": "Maat, Ru'Lude Gardens, H-5. Your level limit rises to 75.",
+      "head": "Return to Maat",
+      "text": "After winning, talk to Maat on one of the first fifteen jobs, at level 66 or higher, to finish the quest. Your level limit becomes 75.",
+      "zone": 243,
+      "spot": "maat",
+      "cutscene": "243:93",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "243:93",
-      "head": "Go to Maat",
-      "text": "",
-      "zone": 243,
-      "spot": "maat"
+      ]
     }
   ]
 }

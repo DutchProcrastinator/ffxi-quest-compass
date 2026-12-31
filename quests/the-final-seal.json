@@ -3,9 +3,8 @@
   "label": "Windurst 5-1",
   "page": "Windurst Mission 5-1",
   "order": 9210,
-  "about": "Windurst mission.",
+  "about": "Check on the final seal in the northern ruins of Fei'Yin.",
   "checked": false,
-  "stub": true,
   "mission": 14,
   "current": {
     "log": 65535,
@@ -15,22 +14,71 @@
     "magicite-windurst"
   ],
   "finished": "Next is The Shadow Awaits.",
+  "completed": {
+    "log": 208,
+    "bit": 142
+  },
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Check Door: Vestal Chamber in Heavens Tower",
+      "note": "Top of Heavens Tower. Starts the mission and gives the New Fei'Yin seal.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 72
+        },
+        {
+          "event": "242:166"
+        },
+        {
+          "event": "242:190"
+        }
+      ],
+      "zone": 242,
+      "spot": "vestal-chamber",
+      "head": "Start the mission at the Vestal Chamber",
+      "text": "You must belong to Windurst and be Rank 5 (after finishing Magicite for Windurst) to start this mission. Go to the top of Heavens Tower in Windurst Walls and examine Door:Vestal Chamber to begin and receive the New Fei'Yin seal. If you are low level, bring Trusts or a level 50+ party for the fight ahead."
+    },
+    {
+      "title": "Enter Fei'Yin",
+      "note": "Northeast corner of Beaucedine Glacier. Cutscene with Zeid.",
+      "done": [
+        {
+          "event": "204:1"
+        }
+      ],
+      "zone": 204,
+      "head": "Go to Fei'Yin",
+      "text": "Enter Fei'Yin for a cutscene with Zeid."
+    },
+    {
+      "title": "Win the battlefield in Qu'Bia Arena",
+      "note": "Enter from Fei'Yin at K-8. Gives the Burnt seal.",
+      "done": [
+        {
+          "key_item": 73
+        }
+      ],
+      "zone": 204,
+      "spot": "qubia-arena",
+      "head": "Defeat Archlich Taber'quoan in Qu'Bia Arena",
+      "text": "Head east in Fei'Yin to the Cermet Portal at K-8 (past two Dolls; most monsters here detect by sound and some by magic) and enter Qu'Bia Arena. Examine the Burning Circle to start The Rank 5 Mission; buffs wear off on entry. Defeat Archlich Taber'quoan, a Black Mage who casts Sleepga II and Freeze and uses Manafont, while two Ancient Sorcerers and incoming Ancient Warriors assist; only the Archlich must fall. Winning plays a cutscene and gives the Burnt seal."
+    },
+    {
+      "title": "Return to Door: Vestal Chamber in Heavens Tower",
+      "note": "Top of Heavens Tower. Completes the mission.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "242:192",
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "zone": 242,
+      "spot": "vestal-chamber",
+      "head": "Report back at the Vestal Chamber",
+      "text": "Go back to the top of Heavens Tower and examine Door:Vestal Chamber to turn in the Burnt seal and finish the mission."
     }
-  ],
-  "completed": {
-    "log": 208,
-    "bit": 142
-  }
+  ]
 }

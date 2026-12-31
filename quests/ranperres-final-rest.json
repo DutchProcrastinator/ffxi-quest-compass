@@ -3,9 +3,8 @@
   "label": "San d'Oria 6-2",
   "page": "San d'Oria Mission 6-2",
   "order": 9013,
-  "about": "San d'Oria mission.",
+  "about": "Prince Trion asks you to investigate King Ranperre's Tomb.",
   "checked": false,
-  "stub": true,
   "mission": 17,
   "current": {
     "log": 65535,
@@ -17,16 +16,148 @@
   "finished": "Next is Prestige of the Papsque.",
   "steps": [
     {
-      "title": "Go to Chateau d'Oraguille",
-      "note": "BG Wiki says what to do.",
+      "title": "Accept the mission from a Gate Guard",
+      "note": "Ambrotien, Endracion, or Grilau.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "places": [
+        [230, "ambrotien"],
+        [230, "endracion"],
+        [231, "grilau"]
+      ],
+      "head": "Accept the mission from a Gate Guard",
+      "text": "You must belong to San d'Oria to take this mission. Trade Crystals to a Conquest NPC until your rank bar is high enough, then accept the mission from Ambrotien, Endracion, or Grilau."
+    },
+    {
+      "title": "Visit Prince Trion",
+      "note": "Door:Prince Royal's Rm, H-7. Cutscene.",
+      "done": [
+        {
+          "event": "233:81"
+        }
+      ],
+      "zone": 233,
+      "spot": "prince-royal-door",
+      "head": "Visit Prince Trion in Chateau d'Oraguille",
+      "text": "Check the door to Prince Trion's room at H-7 in Chateau d'Oraguille for a cutscene."
+    },
+    {
+      "title": "Defeat the three Skeleton NMs",
+      "note": "Heavy Stone Door, H-8. Battle, then enter.",
+      "done": [
+        {
+          "event": "190:6"
+        }
+      ],
+      "zone": 190,
+      "spot": "heavy-stone-door",
+      "head": "Fight the three NMs at the Heavy Stone Door",
+      "text": "Head to the Heavy Stone Door at H-8 on Map 1 of King Ranperre's Tomb. Bring Trusts or a party if you are low level, then check the door to spawn Corrupted Soffeil, Corrupted Yorgos, and Corrupted Ulbrig. You can pull them one by one with Sneak, though they are immune to Sleep and Lullaby and use Blood Saber. Defeat all three, then check the Heavy Stone Door again to enter."
+    },
+    {
+      "title": "Check the Tombstone",
+      "note": "Tombstone, H-8. Ancient San d'Orian book.",
+      "done": [
+        {
+          "event": "190:8"
+        },
+        {
+          "key_item": 269
+        }
+      ],
+      "zone": 190,
+      "spot": "tombstone-2",
+      "head": "Examine the Tombstone inside",
+      "text": "Examine the Tombstone inside the chamber for a cutscene and the Ancient San d'Orian book."
+    },
+    {
+      "title": "Bring the book to a Gate Guard",
+      "note": "Ambrotien, Endracion, or Grilau. Cutscene.",
+      "done": [
+        {
+          "event": "230:1035"
+        },
+        {
+          "event": "230:1036"
+        },
+        {
+          "event": "231:1035"
+        }
+      ],
+      "places": [
+        [230, "ambrotien"],
+        [230, "endracion"],
+        [231, "grilau"]
+      ],
+      "head": "Talk to a Gate Guard",
+      "text": "Talk to Ambrotien, Endracion, or Grilau for a cutscene where they send the Ancient San d'Orian book to scholars to decipher."
+    },
+    {
+      "title": "Zone and talk to a Gate Guard again",
+      "note": "Ambrotien, Endracion, or Grilau.",
+      "done": [
+        {
+          "event": "230:1039"
+        },
+        {
+          "event": "230:1040"
+        },
+        {
+          "event": "231:1039"
+        }
+      ],
+      "places": [
+        [230, "ambrotien"],
+        [230, "endracion"],
+        [231, "grilau"]
+      ],
+      "head": "Zone and talk to a Gate Guard again",
+      "text": "Talk to the Gate Guard again, then zone out and back in and speak with them once more. They will tell you to see Prince Trion."
+    },
+    {
+      "title": "Return to Prince Trion",
+      "note": "Door:Prince Royal's Rm, H-7. Cutscene.",
+      "done": [
+        {
+          "event": "233:21"
+        }
+      ],
+      "zone": 233,
+      "spot": "prince-royal-door",
+      "head": "Return to Prince Trion",
+      "text": "Go back to Prince Trion's room at H-7 in Chateau d'Oraguille for a cutscene. You may need to check the door twice."
+    },
+    {
+      "title": "Return to the Heavy Stone Door",
+      "note": "Heavy Stone Door, H-8. Cutscene.",
+      "done": [
+        {
+          "event": "190:5"
+        }
+      ],
+      "zone": 190,
+      "spot": "heavy-stone-door",
+      "head": "Check the Heavy Stone Door again",
+      "text": "Return to the Heavy Stone Door at H-8 in King Ranperre's Tomb and check it for a cutscene. You do not need to fight again."
+    },
+    {
+      "title": "Report to a Gate Guard",
+      "note": "Ambrotien, Endracion, or Grilau. Rank 7, 40,000 gil.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Chateau d'Oraguille",
-      "text": "",
-      "zone": 233
+      "places": [
+        [230, "ambrotien"],
+        [230, "endracion"],
+        [231, "grilau"]
+      ],
+      "head": "Report to a Gate Guard",
+      "text": "Return to Ambrotien, Endracion, or Grilau to complete the mission and receive Rank 7 and 40,000 gil."
     }
   ],
   "completed": {

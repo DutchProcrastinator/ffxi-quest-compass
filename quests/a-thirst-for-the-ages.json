@@ -26,7 +26,7 @@
       "zone": 257,
       "spot": "bernegeois",
       "head": "Buy a Frontier Soda",
-      "text": "Buy a Frontier Soda from Bernegeois at G-8 in Eastern Adoulin for 125 gil. Preterig at H-9 in Western Adoulin also sells it for 125 gil."
+      "text": "Bernegeois (Eastern Adoulin, G-8) sells a Frontier Soda for 125 gil. Preterig at H-9 in Western Adoulin also sells it for 125 gil."
     },
     {
       "title": "Bring the Frontier Soda to Roskin",
@@ -44,7 +44,7 @@
       "zone": 261,
       "spot": "qm-f6",
       "head": "Use a Pickaxe on the ??? at F-6",
-      "text": "Go to the ??? on the line between E-6 and F-6 in Ceizak Battlegrounds (Bivouac #2 is closest) and use a Pickaxe on it to receive Royal fiat banning colonization and 1,500 EXP. Treants in this area aggro by sound, so keep Sneak up. You can buy a Pickaxe for 200 gil from Tallula in Eastern Adoulin (G-6) or Tevigogo in Western Adoulin (D-9)."
+      "text": "Use a Pickaxe on the ??? between E-6 and F-6 of Ceizak Battlegrounds. You get Royal fiat banning colonization and 1,500 EXP. Treants in this area aggro by sound, so keep Sneak up. You can buy a Pickaxe for 200 gil from Tallula in Eastern Adoulin (G-6) or Tevigogo in Western Adoulin (D-9)."
     },
     {
       "title": "Talk to Nikkhail",
@@ -80,7 +80,7 @@
       "zone": 257,
       "spot": "roskin",
       "head": "Tell Roskin which documents are important",
-      "text": "Return to Roskin at H-8 in Eastern Adoulin. Answer that Royal fiat banning colonization, Record of the 17th Assembly, and Copy of the alliance agreement are important, but not Copy of \"Adoulin's Patroness\" or Ulbukan navigation chart (he may ask about the chart even if you skipped it). You receive 500 Bayld and he asks you to come back another day."
+      "text": "Return to Roskin at H-8 in Eastern Adoulin. The important ones are Royal fiat banning colonization, Record of the 17th Assembly and Copy of the alliance agreement. Copy of \"Adoulin's Patroness\" and Ulbukan navigation chart are not; he may ask about the chart even when you skipped it. You receive 500 Bayld and he asks you to come back another day."
     },
     {
       "title": "Wait a game day and talk to Roskin",

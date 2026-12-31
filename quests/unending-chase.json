@@ -2,35 +2,39 @@
   "name": "Unending Chase",
   "label": "Other areas quest",
   "order": 14002,
-  "about": "Other areas quest.",
+  "about": "Rycharde the cook is after another ingredient.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 112,
-    "bit": 2
-  },
-  "completed": {
-    "log": 176,
-    "bit": 2
-  },
-  "requires": [
-    "way-of-the-cook"
-  ],
+  "current": {"log": 112, "bit": 2},
+  "completed": {"log": 176, "bit": 2},
+  "requires": ["way-of-the-cook"],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Rycharde",
-      "note": "Rycharde, H-8.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "249:83",
-      "head": "Go to Rycharde",
-      "text": "",
+      "title": "Talk to Rycharde",
+      "note": "Rycharde, H-8 in Mhaura. Accept the quest.",
+      "head": "Talk to Rycharde in Mhaura",
+      "text": "You need Way of the Cook finished and Windurst fame 3. Rycharde offers this only after 8 game days (about 8 real hours) have passed since Way of the Cook. Talk to Rycharde at H-8 and accept. If you say no, talk to Rycharde again to get the offer.",
       "zone": 249,
-      "spot": "rycharde"
+      "spot": "rycharde",
+      "cutscene": "249:82",
+      "done": [{"active": true}]
+    },
+    {
+      "title": "Get a Puffball", "scan": {"123": "Harvesting Point"},
+      "note": "Auction House, or harvesting.",
+      "head": "Get a Puffball",
+      "text": "Rycharde needs one Puffball. You can buy it at the Auction House, under Ingredients. You can also get one by harvesting in Yuhtunga Jungle with a Sickle, but it is very rare there.",
+      "done": [{"item": 4448}, {"event": "249:83"}]
+    },
+    {
+      "title": "Trade the Puffball to Rycharde",
+      "note": "Rycharde, H-8 in Mhaura. You get 2,100 gil.",
+      "head": "Trade the Puffball to Rycharde",
+      "text": "Go back to Rycharde at H-8 in Mhaura. Trade one Puffball and nothing else. You get 2,100 gil and the title Two-star Purveyor.",
+      "zone": 249,
+      "spot": "rycharde",
+      "cutscene": "249:83",
+      "done": [{"completed": true}]
     }
   ]
 }

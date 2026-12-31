@@ -3,30 +3,40 @@
   "label": "Aht Urhgan 13",
   "page": "Aht Urhgan Mission 13",
   "order": 3012,
-  "about": "Treasures of Aht Urhgan mission.",
+  "about": "Search the grave in Caedarva Mire that Pyopyoroon mentioned.",
   "checked": false,
-  "stub": true,
   "mission": 12,
-  "current": {
-    "log": 128,
-    "series": "toau"
-  },
-  "requires": [
-    "royal-puppeteer"
-  ],
+  "current": {"log": 128, "series": "toau"},
+  "requires": ["royal-puppeteer"],
   "finished": "Next is The Dolphin Crest.",
   "steps": [
     {
-      "title": "Go to Caedarva Mire",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Caedarva Mire",
-      "text": "",
-      "zone": 79
+      "title": "Examine Jazaraat's Headstone",
+      "note": "Caedarva Mire, E-10. Cutscene.",
+      "done": [{"event": "79:8"}],
+      "zone": 79,
+      "spot": "jazaraats-headstone",
+      "head": "Examine Jazaraat's Headstone in Caedarva Mire",
+      "text": "Leave Nashmau by the west exit into Caedarva Mire, or use Home Point #1 and head southeast to E-10. Examine Jazaraat's Headstone for a cutscene. You must have the Vial of spectral scent key item for the cutscene to play."
+    },
+    {
+      "title": "Defeat Jazaraat",
+      "note": "Caedarva Mire, E-10. Level 68 Fomor NM.",
+      "done": [],
+      "zone": 79,
+      "spot": "jazaraats-headstone",
+      "head": "Examine Jazaraat's Headstone to fight Jazaraat",
+      "text": "Examine Jazaraat's Headstone again to spawn Jazaraat, a level 68 Fomor Corsair with about 10,000 HP. Below 25% HP he uses Wild Card and a high-TP Foxfire, which you can avoid by kiting. If you lose, examine the headstone again to try again."
+    },
+    {
+      "title": "Examine Jazaraat's Headstone again",
+      "note": "Caedarva Mire, E-10. Gives Ephramadian gold coin.",
+      "done": [{"completed": true}],
+      "cutscene": "79:9",
+      "zone": 79,
+      "spot": "jazaraats-headstone",
+      "head": "Examine Jazaraat's Headstone a third time",
+      "text": "After defeating Jazaraat, examine Jazaraat's Headstone once more for a cutscene. This uses up the Vial of spectral scent and gives you the Ephramadian gold coin key item, finishing the mission. Helpers who have already finished the mission can also touch the headstone to get the coin for upcoming battles."
     }
   ]
 }

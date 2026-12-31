@@ -3,9 +3,8 @@
   "label": "Bastok 3-1",
   "page": "Bastok Mission 3-1",
   "order": 9106,
-  "about": "Bastok mission.",
+  "about": "Join a surprise attack on the Quadav stronghold in Beadeaux.",
   "checked": false,
-  "stub": true,
   "mission": 10,
   "current": {
     "log": 65535,
@@ -17,17 +16,69 @@
   "finished": "Next is To the Forsaken Mines.",
   "steps": [
     {
-      "title": "Go to Iron Eater",
-      "note": "Iron Eater, J-8.",
+      "title": "Accept the mission",
+      "note": "Any Bastok Gate Guard",
+      "places": [
+        [234, "rashid"],
+        [235, "cleades"],
+        [236, "argus"],
+        [237, "malduc"]
+      ],
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Accept The Four Musketeers from a Bastok Gate Guard",
+      "text": "To unlock this mission, give a Conquest NPC one crystal or more, raising your Rank bar. Then talk to any Bastok Gate Guard (Rashid in Bastok Mines H-10, Cleades in Bastok Markets D-11, Argus in Port Bastok L-7, or Malduc in Metalworks J-8) to accept it."
+    },
+    {
+      "title": "Talk to Iron Eater",
+      "note": "Metalworks (J-8), President's Office. Cutscene.",
+      "zone": 237,
+      "spot": "iron-eater",
+      "done": [
+        {
+          "event": "237:715"
+        }
+      ],
+      "head": "Talk to Iron Eater in Metalworks",
+      "text": "Speak to Iron Eater in the President's Office in Metalworks (J-8), near Home Point #1, for a cutscene. You may need to talk to him more than once. A job change may be needed first if The Weight of Your Limits is already under way."
+    },
+    {
+      "title": "Enter Beadeaux",
+      "note": "Beadeaux (E-7). Cutscene on arrival.",
+      "zone": 147,
+      "spot": "pashhow",
+      "done": [
+        {
+          "event": "147:120"
+        }
+      ],
+      "head": "Go to Beadeaux",
+      "text": "Enter Beadeaux for a cutscene."
+    },
+    {
+      "title": "Defeat 20 Copper Quadavs",
+      "note": "Beadeaux. Levels 22-27, aggro and link by sound.",
+      "zone": 147,
+      "done": [],
+      "head": "Defeat 20 Copper Quadavs in Beadeaux",
+      "text": "Defeat 20 Copper Quadavs in Beadeaux (levels 22-27; they aggro and link by sound). The tunnel holds 3 by the first afflictor, and the entry area ahead of it has 7. Kills by party members count, and the count is saved if you leave. Avoid Trust Valaineral, because his Uriel Blade area attack can kill several at once and extra kills will not count."
+    },
+    {
+      "title": "Exit to Pashhow Marshlands",
+      "note": "Beadeaux (E-7) to Pashhow Marshlands. Cutscene.",
+      "zone": 147,
+      "spot": "pashhow",
+      "cutscene": "109:11",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Iron Eater",
-      "text": "",
-      "zone": 237,
-      "spot": "iron-eater"
+      "head": "Walk out to Pashhow Marshlands",
+      "text": "After defeating 20 Copper Quadavs, walk out of Beadeaux at E-7 into Pashhow Marshlands for a cutscene with Ayame that finishes the mission and awards 350 rank points. Do not use Escape or teleport out, or the cutscene will not play. If you get a different cutscene without Ayame, you have not reached 20 kills yet."
     }
   ],
   "completed": {

@@ -1,7 +1,6 @@
 # quest-compass
 
-> [!IMPORTANT]
-> **No longer maintained.** [Quest Companion](https://github.com/DutchProcrastinator/quest-companion), a Windower add-on that shows the guide inside the game, is the successor. Quest Compass still works and its [latest release](https://github.com/DutchProcrastinator/quest-compass/releases/latest) stays available, but it gets no more updates or fixes.
+[Quest Companion](https://github.com/DutchProcrastinator/quest-companion), a Windower add-on that shows the guide inside the game, is the sister project. Both are maintained; some of its newer features are not in the app yet.
 
 A live quest guide for Final Fantasy XI on Linux and Windows, in a window you can dock beside the game. It follows your character: it shows what to do next, where that is on the map, how to walk there, and which ways there are to travel to another zone.
 

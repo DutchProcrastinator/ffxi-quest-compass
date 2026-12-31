@@ -10,7 +10,7 @@
   "requires": ["ortharsyne"],
   "finished": "You received the key item Rosulatia's pome and the title Queen's Confidante. Next is The Twin World Trees.",
   "steps": [
-    {"title": "Get Yorcia's tear in Yorcia Weald", "note": "Ergon Locus ???, south I-8 (or harvest with a Sickle). Gives Yorcia's tear.",
+    {"title": "Get Yorcia's tear in Yorcia Weald", "scan": {"263": "Harvesting Point"}, "note": "Ergon Locus ???, south I-8 (or harvest with a Sickle). Gives Yorcia's tear.",
      "done": [{"key_item": 2385}],
      "zone": 263, "spot": "ergon-locus-qm",
      "head": "Check the Ergon Locus ???", "text": "Check the Ergon Locus ??? in southern I-8 of Yorcia Weald to get the key item Yorcia's tear. Enter I-8 from the west; a wall sometimes blocks the path and opens at 21:00. Stand on the Suspicious Place and face north-east to see the right Ergon Locus ???, not the ones in northern I-8. You can also harvest a Harvesting Point with a Sickle, though sickles can break and points despawn."},

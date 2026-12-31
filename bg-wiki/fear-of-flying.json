@@ -1,8 +1,10 @@
 {
  "page": "Fear of Flying",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Kurando to begin quest.\n• Travel to Rolanberry Fields and proceed to (K-7).\n• Look for the NM Silk Caterpillar. It will spawn when an airship goes by about every 14 minutes.\n• Upon defeating the NM, you will receive a Silkworm Egg\n• Return to Kurando and trade him the egg to complete quest."
+  "• Speak to Kurando to begin quest.",
+  "• Travel to Rolanberry Fields and proceed to (K-7).\n• Look for the NM Silk Caterpillar. It will spawn when an airship goes by about every 14 minutes.\n• Upon defeating the NM, you will receive a Silkworm Egg",
+  "• Return to Kurando and trade him the egg to complete quest."
  ]
 }

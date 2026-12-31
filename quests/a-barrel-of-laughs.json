@@ -39,7 +39,7 @@
       "zone": 256,
       "spot": "mischief-marker",
       "head": "Examine the Mischief Marker",
-      "text": "Wait until a new Vana'diel day after finishing To Laugh Is to Love. Then examine the Mischief Marker at J-11 in Western Adoulin for a cutscene to start the quest."
+      "text": "Wait until a new Vana'diel day after finishing To Laugh Is to Love. The quest starts with a cutscene at the Mischief Marker (J-11, Western Adoulin): examine it."
     },
     {
       "title": "Examine Door: Depository",
@@ -78,7 +78,7 @@
       "text": "Go to Door: Svenja's Manor at I-8 in Western Adoulin, near the Couriers' Coalition waypoint, and examine it for a cutscene. If you have already started Flowers for Svenja, enter Celennia Memorial Library for its cutscene first, then examine the door again until you get the cutscene with Musto-Rusto, Svenja, and Othellius."
     },
     {
-      "title": "Harvest a Guffawshroom",
+      "title": "Harvest a Guffawshroom", "scan": {"268": "Harvesting Point"},
       "note": "Sih Gates, any Harvesting Point. You get the Guffawshroom.",
       "done": [
         {
@@ -108,7 +108,7 @@
       "zone": 256,
       "spot": "mischief-marker",
       "head": "Examine the Mischief Marker to finish",
-      "text": "Return to the Mischief Marker at J-11 in Western Adoulin for the final cutscene. The quest finishes here with 1,000 Experience Points and the title Sauce Supreme. Afterward, talk to Peladi Shalmohr at the Mummers' Coalition in Western Adoulin (G-10) with a free inventory slot to pick your reward earring: Anastasi Earring, Burana Earring, Gelos Earring, or Hija Earring."
+      "text": "The final cutscene is back at the same Mischief Marker, at J-11. The quest finishes here with 1,000 Experience Points and the title Sauce Supreme. Afterward, keep an inventory slot free and talk to Peladi Shalmohr (G-10, the Mummers' Coalition). Pick one reward earring: Anastasi, Burana, Gelos or Hija Earring."
     }
   ]
 }

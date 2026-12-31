@@ -3,9 +3,8 @@
   "label": "Aht Urhgan 30",
   "page": "Aht Urhgan Mission 30",
   "order": 3029,
-  "about": "Treasures of Aht Urhgan mission.",
+  "about": "Track down Luzaf and his captives in Arrapago Reef.",
   "checked": false,
-  "stub": true,
   "mission": 29,
   "current": {
     "log": 128,
@@ -17,16 +16,30 @@
   "finished": "Next is Shades of Vengeance.",
   "steps": [
     {
-      "title": "Go to Arrapago Reef",
-      "note": "BG Wiki says what to do.",
+      "title": "Enter Arrapago Reef",
+      "note": "Arrapago Reef. Cutscene on arrival.",
+      "done": [
+        {
+          "event": "54:13"
+        }
+      ],
+      "zone": 54,
+      "head": "Enter Arrapago Reef",
+      "text": "A cutscene plays as soon as you enter Arrapago Reef. The fastest way is an Arrapago Ring, which puts you right in front of the Cutter. You can also take the Survival Guide to Caedarva Mire and head south to the Arrapago Reef entrance at G-8, not the G-6 entrance to the east. Another route is the Runic Portal to Dvucca Isle Staging Point with an Imperial Silver Piece or 200 Imperial Standing, then west to the F-9 entrance."
+    },
+    {
+      "title": "Approach the Cutter",
+      "note": "Arrapago Reef, H-8 (Map 5). Cutscene, Periqia Assault area entry permit.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Arrapago Reef",
-      "text": "",
-      "zone": 54
+      "cutscene": "54:14",
+      "zone": 54,
+      "spot": "cutter",
+      "head": "Approach the Cutter at H-8",
+      "text": "Walk up to the Cutter at H-8 on Map 5 (south from the G-8 entrance, north from F-9, or right ahead if you used an Arrapago Ring). A cutscene finishes the mission and gives you the Periqia Assault area entry permit. You can walk south into Caedarva Mire for the next mission, or warp out if you have the Dvucca Isle Staging Point."
     }
   ]
 }

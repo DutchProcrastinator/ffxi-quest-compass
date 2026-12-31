@@ -2,9 +2,8 @@
   "name": "Mysteries of Beadeaux I",
   "label": "Jeuno quest",
   "order": 13031,
-  "about": "Jeuno quest.",
+  "about": "A man in Lower Jeuno wants something that only the Quadavs carry.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 31
@@ -17,18 +16,48 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Sattal-Mansal",
-      "note": "Sattal-Mansal, J-8.",
+      "title": "Talk to Sattal-Mansal",
+      "note": "Lower Jeuno, J-8. Starts the quest.",
+      "head": "Talk to Sattal-Mansal",
+      "text": "First you need the Silver bell key item, which you get from Aldo during Mission 4-1, Magicite. Talk to Sattal-Mansal to start the quest. This also adds Mysteries of Beadeaux II to your log.",
+      "zone": 245,
+      "spot": "sattal-mansal",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "245:89"
+    },
+    {
+      "title": "Get a Quadav Charm",
+      "note": "Beadeaux, I-9. Dropped by De'Vyu Headhunter.",
+      "head": "Get a Quadav Charm",
+      "text": "Defeat De'Vyu Headhunter in Beadeaux to get a Quadav Charm. It is a level 45 notorious monster that returns a few minutes after it is defeated, and it detects by sound. The charm is Rare and Exclusive, so you cannot buy it.",
+      "zone": 147,
+      "spot": "devyu-headhunter",
+      "done": [
+        {
+          "item": 495
+        },
+        {
+          "event": "245:91"
+        }
+      ]
+    },
+    {
+      "title": "Trade the charm to Sattal-Mansal",
+      "note": "Lower Jeuno, J-8. You get the Coruscant rosary.",
+      "head": "Trade the Quadav Charm",
+      "text": "Trade the Quadav Charm to Sattal-Mansal. You receive the Coruscant rosary key item and the quest is complete.",
+      "zone": 245,
+      "spot": "sattal-mansal",
+      "cutscene": "245:91",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "245:91",
-      "head": "Go to Sattal-Mansal",
-      "text": "",
-      "zone": 245,
-      "spot": "sattal-mansal"
+      ]
     }
   ]
 }

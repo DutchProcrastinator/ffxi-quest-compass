@@ -2,9 +2,8 @@
   "name": "Tenshodo Membership",
   "label": "Jeuno quest",
   "order": 13019,
-  "about": "Jeuno quest.",
+  "about": "Join the Tenshodo in Lower Jeuno.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 17
@@ -17,15 +16,50 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Ghebi Damomohe",
-      "note": "Ghebi Damomohe, I-7.",
+      "title": "Talk to Ghebi Damomohe",
+      "note": "Ghebi Damomohe, I-7. You learn what you need to join.",
+      "done": [
+        {
+          "event": "245:106"
+        },
+        {
+          "key_item": 121
+        }
+      ],
+      "head": "Talk to Ghebi Damomohe",
+      "text": "You need Jeuno fame level 3. Ghebi Damomohe is at the counter inside Neptune's Spire. Choose the third line, which is blank. Ghebi then asks for a Tenshodo application form or a Tenshodo Invite.",
+      "zone": 245,
+      "spot": "ghebi-damomohe"
+    },
+    {
+      "title": "Get the application form from Jabbar",
+      "note": "Jabbar, F-6. You get the Tenshodo application form.",
+      "done": [
+        {
+          "event": "236:151"
+        },
+        {
+          "key_item": 121
+        },
+        {
+          "item": 548
+        }
+      ],
+      "head": "Get the application form from Jabbar",
+      "text": "Jabbar is on the upper level of Warehouse #2. Talk to Jabbar to get the form. Instead, you can buy a Tenshodo Invite on the Auction House (Others, Misc.) and skip this step. Buying it does not skip the fame you need.",
+      "zone": 236,
+      "spot": "jabbar"
+    },
+    {
+      "title": "Return to Ghebi Damomohe",
+      "note": "Ghebi Damomohe, I-7. You get the Tenshodo Member's Card.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Ghebi Damomohe",
-      "text": "",
+      "head": "Return to Ghebi Damomohe",
+      "text": "Talk to Ghebi Damomohe with the application form. If you bought a Tenshodo Invite, trade it to Ghebi instead. You get the Tenshodo Member's Card and a Tenshodo Invite, so keep a free inventory slot. The card lets you into the Tenshodo back room.",
       "zone": 245,
       "spot": "ghebi-damomohe"
     }

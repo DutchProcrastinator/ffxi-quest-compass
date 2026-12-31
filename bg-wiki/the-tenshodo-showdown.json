@@ -1,8 +1,13 @@
 {
  "page": "The Tenshodo Showdown",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Talk to Nanaa Mihgo as a Thief to begin this quest, and she will give you a Letter from the Tenshodo.\n • You must have the Tenshodo Membership to continue with this quest.\n• Head to Lower Jeuno and talk to Harnek inside of the Tenshodo at (J-7) for a cutscene.\n• You will be given the Tenshodo envelope.\n• Travel to Selbina and talk to Elfriede (J-9) of the Shepherd's Muster Inn. You will receive a cutscene with Sneaking Tiger who will ask for a Quadav Stew.\n• Quadav Stew can only be stolen from certain Quadavs in Beadeaux.\n • The stew can be stolen BEFORE you go to Selbina to save yourself some time.\n• Head to Beadeaux and Steal from Garnet Quadav, Silver Quadav, Zircon Quadav, and/or Bronze Quadav until you obtain the Quadav Stew.\n• Once you get the Quadav Stew, go back to Selbina and trade the stew to Elfriede (J-9).\n• You will receive the Signed envelope.\n• Head back to Lower Jeuno and talk to Harnek (J-7) for a final cutscene and to receive your reward.\nNotes\n• Having Windurst Mission 2-1 active will prevent you from starting this quest.\n• Nanaa Mihgo is involved in several quests and missions, so you may have to talk to her multiple times to trigger the cutscene that begins this quest."
+  "• Talk to Nanaa Mihgo as a Thief to begin this quest, and she will give you a Letter from the Tenshodo.\n • You must have the Tenshodo Membership to continue with this quest.\n• Having Windurst Mission 2-1 active will prevent you from starting this quest.\n• Nanaa Mihgo is involved in several quests and missions, so you may have to talk to her multiple times to trigger the cutscene that begins this quest.",
+  "• Head to Lower Jeuno and talk to Harnek inside of the Tenshodo at (J-7) for a cutscene.\n• You will be given the Tenshodo envelope.",
+  "• Travel to Selbina and talk to Elfriede (J-9) of the Shepherd's Muster Inn. You will receive a cutscene with Sneaking Tiger who will ask for a Quadav Stew.",
+  "• Quadav Stew can only be stolen from certain Quadavs in Beadeaux.\n • The stew can be stolen BEFORE you go to Selbina to save yourself some time.\n• Head to Beadeaux and Steal from Garnet Quadav, Silver Quadav, Zircon Quadav, and/or Bronze Quadav until you obtain the Quadav Stew.",
+  "• Once you get the Quadav Stew, go back to Selbina and trade the stew to Elfriede (J-9).\n• You will receive the Signed envelope.",
+  "• Head back to Lower Jeuno and talk to Harnek (J-7) for a final cutscene and to receive your reward."
  ]
 }

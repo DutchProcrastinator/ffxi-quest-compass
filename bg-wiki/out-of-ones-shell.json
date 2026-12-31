@@ -1,8 +1,11 @@
 {
  "page": "Out of One's Shell",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Ronan to activate quest.\n• This quest will not show up in Chronicle if you're using it to track quests, however after you talk to Ronan and he mentions that you gave him \"that cursed thing\" (the quadav backplate from the previous quest), he will accept the shell bugs.\n• Obtain 3 Shell Bugs from Quadavs or the Auction House, and trade them to Ronan.\n • Shell bugs can be obtained from the Green Thumb Moogle if you have a Baby eft memento (Goods and rank one and two creatures).\n• Zone out (leave the area) and back in again, then speak to Ronan to complete quest."
+  "• Speak to Ronan to activate quest.\n• This quest will not show up in Chronicle if you're using it to track quests, however after you talk to Ronan and he mentions that you gave him \"that cursed thing\" (the quadav backplate from the previous quest), he will accept the shell bugs.",
+  "• Obtain 3 Shell Bugs from Quadavs or the Auction House, and trade them to Ronan.\n • Shell bugs can be obtained from the Green Thumb Moogle if you have a Baby eft memento (Goods and rank one and two creatures).",
+  "• Obtain 3 Shell Bugs from Quadavs or the Auction House, and trade them to Ronan.",
+  "• Zone out (leave the area) and back in again, then speak to Ronan to complete quest."
  ]
 }

@@ -17,17 +17,17 @@
     {"title": "Check the Suspicious Place at J-8", "note": "Yorcia Weald, southwest corner of J-8. Cutscene.",
      "done": [],
      "zone": 263, "spot": "suspicious-place-j8",
-     "head": "Check the Suspicious Place at J-8", "text": "Go to Yorcia Weald and head south from the Frontier Station into J-9, then back up into the southwest corner of J-8. The Suspicious Place is behind a tree. Examine it for a cutscene."},
+     "head": "Check the Suspicious Place at J-8", "text": "In Yorcia Weald, go south from the Frontier Station to J-9, then up again to the southwest corner of J-8. The Suspicious Place is behind a tree. Examine it for a cutscene."},
     {"title": "Have 12 Holy Waters", "note": "Auction House, Curio Vendor Moogle, or Galdeo",
      "done": [{"item": 4154}],
      "head": "Get 12 Holy Waters", "text": "You need a stack of 12 Holy Waters in your main inventory to trade. With the Auction House: Medicines. Without it: buy them from the Curio Vendor Moogle in Port Bastok (K-13) for 1,000 gil each if you have Rhapsody in Emerald, or from Galdeo in Bastok Mines (E-6) for 2,668 gil each when Bastok controls Li'Telor. You can also craft them with Alchemy (level 51)."},
     {"title": "Trade 12 Holy Waters at I-8", "note": "Yorcia Weald, south side of I-8, in the grove of Numbing Blossoms.",
      "done": [],
      "zone": 263, "spot": "suspicious-place-i8",
-     "head": "Trade 12 Holy Waters to the Suspicious Place at I-8", "text": "Head northwest from Bivouac #2 toward the Cirdas Caverns entrance and the south side of I-8. You may have to clear a Reive along the way. Trade 12 Holy Waters to the Suspicious Place in the large grove of Numbing Blossoms."},
+     "head": "Trade 12 Holy Waters to the Suspicious Place at I-8", "text": "Head northwest from Bivouac #2 toward the Cirdas Caverns entrance and the south side of I-8. You may have to clear a Reive along the way. The large grove of Numbing Blossoms has a Suspicious Place. Trade it 12 Holy Waters."},
     {"title": "Check the Suspicious Place at H-9", "note": "Yorcia Weald, southwest corner of H-9. Final cutscene and reward.",
      "done": [{"completed": true}],
      "zone": 263, "spot": "suspicious-place-h9",
-     "head": "Check the Suspicious Place at H-9", "text": "Double back from I-8 or head northwest from Bivouac #2 to the southwest corner of H-9, near a Lost article spawn. Examine the Suspicious Place for the final cutscene and your reward."}
+     "head": "Check the Suspicious Place at H-9", "text": "A Lost article spawns near the southwest corner of H-9. Reach it by heading northwest of Bivouac #2, or by doubling back from I-8. Examine the Suspicious Place for the final cutscene and your reward."}
   ]
 }

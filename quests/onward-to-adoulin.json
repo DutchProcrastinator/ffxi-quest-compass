@@ -12,7 +12,7 @@
   "steps": [
     {"title": "Use the Waypoint", "note": "Lower Jeuno, H-7; warps you to Ceizak Battlegrounds",
      "done": [{"completed": true}],
-     "cutscene": "245:10120",
+     "cutscene": ["245:10120", "261:3"],
      "zone": 245, "spot": "waypoint",
      "head": "Use the Waypoint in Lower Jeuno", "text": "Check the Waypoint at H-7 in Lower Jeuno and choose to depart for Adoulin. You are warped to Ceizak Battlegrounds and a cutscene plays on arrival, finishing the mission."}
   ]

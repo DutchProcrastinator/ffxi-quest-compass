@@ -2,9 +2,8 @@
   "name": "Elderly Pursuits",
   "label": "Other areas quest",
   "order": 14042,
-  "about": "Other areas quest.",
+  "about": "Despachiaire asks you to look into the past of a keepsake.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 112,
     "bit": 75
@@ -19,18 +18,91 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Despachiaire",
-      "note": "Despachiaire, K-10.",
+      "title": "Talk to Despachiaire",
+      "note": "Despachiaire, K-10. You get the Antique amulet.",
+      "head": "Talk to Despachiaire",
+      "text": "You need the quest Secrets of Ovens Lost finished first. Talk to Despachiaire in Tavnazian Safehold. You watch a cutscene and receive the key item Antique amulet.",
+      "zone": 26,
+      "spot": "despachiaire",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 680
+        },
+        {
+          "event": "26:517"
+        }
+      ]
+    },
+    {
+      "title": "Talk to Rouva",
+      "note": "Rouva, I-8, Southern San d'Oria.",
+      "head": "Talk to Rouva",
+      "text": "Talk to Rouva in Southern San d'Oria while you hold the Antique amulet. After the cutscene you can fight the monster in Carpenters' Landing.",
+      "zone": 230,
+      "spot": "rouva",
+      "done": [
+        {
+          "event": "230:747"
+        }
+      ]
+    },
+    {
+      "title": "Defeat Para",
+      "note": "???, F-9, Carpenters' Landing. Para appears.",
+      "head": "Defeat Para",
+      "text": "Enter Carpenters' Landing from Jugner Forest at E-6 and check the ??? to call Para, a level 50 to 51 notorious monster. Below half health, its mushroom TP moves can make copies of it, so try to finish it quickly. Only the first Para has to die, and magic does less damage to it. If nothing happens at the ???, talk to Rouva first.",
+      "zone": 2,
+      "spot": "qm-para",
+      "from": {
+        "104": "to-carpenters-landing"
+      },
+      "done": []
+    },
+    {
+      "title": "Check the ??? again",
+      "note": "???, F-9. You get the Cathedral medallion.",
+      "head": "Check the ??? again",
+      "text": "After Para is defeated, check the same ??? before you leave the zone. You trade the Antique amulet for the key item Cathedral medallion. If you left the zone first, you have to fight Para again.",
+      "zone": 2,
+      "spot": "qm-para",
+      "from": {
+        "104": "to-carpenters-landing"
+      },
+      "done": [
+        {
+          "key_item": 681
+        }
+      ]
+    },
+    {
+      "title": "Return to Rouva",
+      "note": "Rouva, I-8, Southern San d'Oria.",
+      "head": "Return to Rouva",
+      "text": "Talk to Rouva again while you hold the Cathedral medallion. You watch another cutscene.",
+      "zone": 230,
+      "spot": "rouva",
+      "done": [
+        {
+          "event": "230:748"
+        }
+      ]
+    },
+    {
+      "title": "Return to Despachiaire",
+      "note": "Despachiaire, K-10. You get an Elegant Ribbon.",
+      "head": "Return to Despachiaire",
+      "text": "Talk to Despachiaire in Tavnazian Safehold to finish the quest. Keep one inventory slot free for the Elegant Ribbon.",
+      "zone": 26,
+      "spot": "despachiaire",
+      "cutscene": "26:518",
       "done": [
         {
           "completed": true
         }
-      ],
-      "cutscene": "26:518",
-      "head": "Go to Despachiaire",
-      "text": "",
-      "zone": 26,
-      "spot": "despachiaire"
+      ]
     }
   ]
 }

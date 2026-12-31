@@ -2,35 +2,30 @@
   "name": "Wings of Gold",
   "label": "Jeuno quest",
   "order": 13044,
-  "about": "Jeuno quest.",
+  "about": "Brutus asks you to find a bell for a chocobo that has died.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 104,
-    "bit": 60
-  },
-  "completed": {
-    "log": 168,
-    "bit": 60
-  },
-  "requires": [
-    "path-of-the-beastmaster"
-  ],
+  "current": {"log": 104, "bit": 60},
+  "completed": {"log": 168, "bit": 60},
+  "requires": ["path-of-the-beastmaster"],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Brutus",
-      "note": "Brutus, G-7.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "244:138",
-      "head": "Go to Brutus",
-      "text": "",
-      "zone": 244,
-      "spot": "brutus"
-    }
+    {"title": "Talk to Brutus", "note": "Upper Jeuno, G-7. Beastmaster, level 40 or higher.",
+     "done": [{"active": true}],
+     "cutscene": "244:139",
+     "zone": 244, "spot": "brutus",
+     "head": "Talk to Brutus", "text": "You must be on Beastmaster, level 40 or higher, with Path of the Beastmaster finished. Accept the request to start the quest. After this you can do the rest on any job."},
+    {"title": "Get a Delkfutt Chest Key", "note": "Dropped in Upper Delkfutt's Tower by Gigas and Magic Urns.",
+     "done": [],
+     "zone": 158,
+     "head": "Get a Delkfutt Chest Key", "text": "Gigas Bonecutters, Stonemasons, Spirekeepers, Torturers and Magic Urns in Upper Delkfutt's Tower can drop it, but rarely. The monsters are about level 34 to 35. With the Rhapsody in White key item you can also buy the key from a Curio Vendor Moogle for 2,500 gil."},
+    {"title": "Open a Treasure Chest", "note": "Upper Delkfutt's Tower. You get the Guiding bell.",
+     "done": [{"key_item": 232}],
+     "zone": 158,
+     "head": "Trade the key to a Treasure Chest", "text": "Trade the Delkfutt Chest Key, and nothing else, to a Treasure Chest while standing close to it. The chest moves between several places. You get the Guiding bell, a key item. You can't open a chest while you are weakened."},
+    {"title": "Return to Brutus", "note": "Upper Jeuno, G-7. You get the Barbaroi Axe.",
+     "done": [{"completed": true}],
+     "cutscene": "244:138",
+     "zone": 244, "spot": "brutus",
+     "head": "Bring the bell to Brutus", "text": "Talk to Brutus with the Guiding bell. Keep one inventory slot free for the Barbaroi Axe."}
   ]
 }

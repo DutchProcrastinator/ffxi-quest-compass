@@ -3,9 +3,8 @@
   "label": "Windurst quest",
   "page": "Escort for Hire (Windurst)",
   "order": 12081,
-  "about": "Windurst quest.",
+  "about": "Guard a client on a trip through Garlaige Citadel.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 88
@@ -18,17 +17,55 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Dehn Harzhapan",
-      "note": "Dehn Harzhapan, G-6.",
+      "title": "Talk to Dehn Harzhapan",
+      "note": "Dehn Harzhapan, Port Windurst (G-6). The quest starts.",
+      "head": "Talk to Dehn Harzhapan",
+      "text": "You need Windurst fame level 6. You can have only one Escort for Hire quest active at a time, and complete only one in each Conquest Tally. Talk to Dehn Harzhapan again to drop the quest.",
+      "zone": 240,
+      "spot": "dehn-harzhapan",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 346
+        }
+      ]
+    },
+    {
+      "title": "Enter Garlaige Citadel",
+      "note": "From Sauromugue Champaign (G-11). A cutscene plays and Wanzo-Unzozo appears.",
+      "head": "Enter Garlaige Citadel",
+      "text": "The cutscene plays as soon as you zone in, and Wanzo-Unzozo appears after it. You then have 30 minutes. You can use Trusts, but zoning in with an Adventuring Fellow makes Wanzo-Unzozo disappear.",
+      "zone": 120,
+      "spot": "to-garlaige",
+      "done": []
+    },
+    {
+      "title": "Escort Wanzo-Unzozo",
+      "note": "Garlaige Citadel. When he stops on his own, talk to him for the Completion certificate.",
+      "head": "Escort Wanzo-Unzozo",
+      "text": "Talk to him to stop him, and again to let him walk on. He draws almost every monster, and at low HP also the undead, so cure him. He runs through Banishing Gates: stop him before you open one, or have the Pouch of weighted stones (??? at G-8 on the first map). When he stops on his own, talk to him quickly: if he vanishes first, you must do the quest again.",
+      "zone": 200,
+      "spot": "wanzo-unzozo",
+      "done": [
+        {
+          "key_item": 346
+        }
+      ]
+    },
+    {
+      "title": "Return to Dehn Harzhapan",
+      "note": "Dehn Harzhapan, Port Windurst (G-6). Your reward.",
+      "head": "Return to Dehn Harzhapan",
+      "text": "Talk to Dehn Harzhapan with the Completion certificate. The reward is a Miratete's Memoirs page, and 10,000 gil the first time.",
+      "zone": 240,
+      "spot": "dehn-harzhapan",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Dehn Harzhapan",
-      "text": "",
-      "zone": 240,
-      "spot": "dehn-harzhapan"
+      ]
     }
   ]
 }

@@ -2,9 +2,8 @@
   "name": "A Job for the Consortium",
   "label": "San d'Oria quest",
   "order": 10034,
-  "about": "San d'Oria quest.",
+  "about": "Carry a package to Jeuno for the Brugaire Consortium.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 67
@@ -16,18 +15,9 @@
   "requires": [],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Portaure",
-      "note": "Portaure, H-9.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Portaure",
-      "text": "",
-      "zone": 232,
-      "spot": "portaure"
-    }
+    {"title": "Talk to Portaure", "note": "Port San d'Oria, H-9, Cargo Room B. You get the Brugaire goods.", "done": [{"active": true}, {"key_item": 159}], "cutscene": "232:651", "zone": 232, "spot": "portaure", "head": "Accept the job from Portaure", "text": "You first need San d'Oria fame 5, the Tenshodo Membership and an Airship pass. Portaure is in Cargo Room B. Accept the job to get the Brugaire goods, a key item. If you were caught at customs before, Portaure will not give you the job again until after midnight Japan time."},
+    {"title": "Pass customs at Haubijoux", "note": "Port Jeuno, Air Travel Agency, Arrivals Entrance. Safest from 18:00 to 6:00.", "done": [{"event": "246:54", "key_item": 159}], "zone": 246, "spot": "haubijoux", "head": "Take the package through customs", "text": "Talk to Haubijoux at the Arrivals Entrance of the Air Travel Agency. From 18:00 to 6:00 Vana'diel time you can't be caught; in the daytime you can. If you are caught, the goods are taken, the quest fails and your Airship pass is suspended until midnight Japan time. Do not skip this: without customs the package counts as damaged at delivery and the quest fails. You do not need an airship ticket."},
+    {"title": "Deliver to Yin Pocanakhu", "note": "Lower Jeuno, Tenshodo HQ, J-8.", "done": [{"event": "245:218"}, {"event": "245:219"}, {"event": "246:54", "not_key_item": 159}], "zone": 245, "spot": "yin-pocanakhu", "head": "Deliver the package to Yin Pocanakhu", "text": "Yin Pocanakhu is in the Tenshodo HQ. Talk to hand over the Brugaire goods. If customs took them, there is nothing to deliver: go back to Portaure."},
+    {"title": "Return to Portaure", "note": "Port San d'Oria, H-9. 1,000 gil.", "done": [{"completed": true}], "zone": 232, "spot": "portaure", "head": "Report back to Portaure", "text": "Talk to Portaure in Cargo Room B. If the package arrived in good shape, you get 1,000 gil and Norg fame. If it was confiscated or damaged, you get no reward. The quest can be repeated."}
   ]
 }

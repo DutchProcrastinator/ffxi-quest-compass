@@ -2,9 +2,8 @@
   "name": "The Wondrous Whatchamacallit",
   "label": "Bastok quest",
   "order": 11090,
-  "about": "Bastok quest.",
+  "about": "Help Selliste create Astral Matter with Synergy.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 88,
     "bit": 90
@@ -19,17 +18,101 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Selliste",
-      "note": "Selliste, K-7.",
+      "title": "Talk to Selliste",
+      "note": "Bastok Mines, K-7. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 234,
+      "spot": "selliste",
+      "head": "Talk to Selliste",
+      "text": "Talk to Selliste to start the quest. You need Bastok fame 1, a Synergy skill of 5 or higher, and to have finished Synergistic Pursuits or Synergistic Support."
+    },
+    {
+      "title": "Get a Flamestone",
+      "note": "Cloister of Flames, ??? next to the Fire Protocrystal.",
+      "any_order": true,
+      "done": [],
+      "zone": 207,
+      "spot": "qm",
+      "head": "Examine the ??? for a Flamestone",
+      "text": "Examine the ??? next to the Fire Protocrystal in the Cloister of Flames to get a Flamestone. You can gather the six elemental stones in any order."
+    },
+    {
+      "title": "Get a Froststone",
+      "note": "Cloister of Frost, ??? next to the Ice Protocrystal.",
+      "any_order": true,
+      "done": [],
+      "zone": 203,
+      "spot": "qm",
+      "head": "Examine the ??? for a Froststone",
+      "text": "Examine the ??? next to the Ice Protocrystal in the Cloister of Frost to get a Froststone. You can gather the six elemental stones in any order."
+    },
+    {
+      "title": "Get a Galestone",
+      "note": "Cloister of Gales, ??? next to the Wind Protocrystal.",
+      "any_order": true,
+      "done": [],
+      "zone": 201,
+      "spot": "qm",
+      "head": "Examine the ??? for a Galestone",
+      "text": "Examine the ??? next to the Wind Protocrystal in the Cloister of Gales to get a Galestone. You can gather the six elemental stones in any order."
+    },
+    {
+      "title": "Get a Tremorstone",
+      "note": "Cloister of Tremors, ??? next to the Earth Protocrystal.",
+      "any_order": true,
+      "done": [
+        {
+          "item": 2796
+        }
+      ],
+      "zone": 209,
+      "spot": "qm",
+      "head": "Examine the ??? for a Tremorstone",
+      "text": "Examine the ??? next to the Earth Protocrystal in the Cloister of Tremors to get a Tremorstone. You can gather the six elemental stones in any order."
+    },
+    {
+      "title": "Get a Stormstone",
+      "note": "Cloister of Storms, ??? next to the Lightning Protocrystal.",
+      "any_order": true,
+      "done": [],
+      "zone": 202,
+      "spot": "qm",
+      "head": "Examine the ??? for a Stormstone",
+      "text": "Examine the ??? next to the Lightning Protocrystal in the Cloister of Storms to get a Stormstone. You can gather the six elemental stones in any order."
+    },
+    {
+      "title": "Get a Tidestone",
+      "note": "Cloister of Tides, ??? next to the Water Protocrystal.",
+      "any_order": true,
+      "done": [],
+      "zone": 211,
+      "spot": "qm",
+      "head": "Examine the ??? for a Tidestone",
+      "text": "Examine the ??? next to the Water Protocrystal in the Cloister of Tides to get a Tidestone. You can gather the six elemental stones in any order."
+    },
+    {
+      "title": "Synergize Astral Matter",
+      "note": "Any Synergy Furnace. Needs all six stones.",
+      "done": [],
+      "head": "Synergize Astral Matter at a Synergy Furnace",
+      "text": "Combine the Flamestone, Froststone, Galestone, Tremorstone, Stormstone and Tidestone at a Synergy Furnace to make Astral Matter. The recipe is Amateur rank and needs 10 Fire, 10 Light and 10 Dark elemental balance."
+    },
+    {
+      "title": "Trade Astral Matter to Selliste",
+      "note": "Bastok Mines, K-7. You get a Portafurnace.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Selliste",
-      "text": "",
       "zone": 234,
-      "spot": "selliste"
+      "spot": "selliste",
+      "head": "Trade Astral Matter to Selliste",
+      "text": "Trade the Astral Matter to Selliste to finish the quest and receive a Portafurnace. Make sure you have a free inventory slot. Keep your frame rate at 30fps and disable Enternity, as they can lock up the cutscene."
     }
   ]
 }

@@ -2,32 +2,58 @@
   "name": "The Dawn of Delectability",
   "label": "Crystal War quest",
   "order": 7005,
-  "about": "Crystal War quest.",
+  "about": "A young cook in the past dreams of a dish nobody has made yet.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 136,
-    "bit": 5
-  },
-  "completed": {
-    "log": 200,
-    "bit": 5
-  },
+  "current": {"log": 136, "bit": 5},
+  "completed": {"log": 200, "bit": 5},
   "requires": [],
-  "finished": "Quest complete.",
+  "bring": [
+    {"item": 5473, "name": "Bastore Sweeper", "until": 6},
+    {"item": 5661, "name": "Walnut", "until": 6},
+    {"item": 5662, "name": "Dragon Fruit", "until": 6},
+    {"item": 5660, "name": "Pepperoni", "until": 6}
+  ],
+  "finished": "You received a Trainee Knife.",
   "steps": [
-    {
-      "title": "Go to Ranpi-Monpi",
-      "note": "Ranpi-Monpi, E-9.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Ranpi-Monpi",
-      "text": "",
-      "zone": 94,
-      "spot": "ranpi-monpi"
-    }
+    {"title": "Talk to Ranpi-Monpi in the past", "note": "Windurst Waters [S], E-9. Cutscene, the quest starts.",
+     "done": [{"active": true}, {"event": "94:117"}],
+     "zone": 94, "spot": "ranpi-monpi",
+     "head": "Talk to Ranpi-Monpi", "text": "Ranpi-Monpi stands in Windurst Waters [S] at E-9, on the north side. Talking to him starts the quest. You can talk to him again for extra dialogue. Later you need four items that you can buy at the Auction House: a Bastore Sweeper, a Walnut, a Dragon Fruit and a Pepperoni."},
+    {"title": "Talk to Ranpi-Monpi in the present", "note": "Windurst Waters, D-9. Cutscene, he asks for ingredients.",
+     "done": [{"event": "238:978"}],
+     "zone": 238, "spot": "ranpi-monpi",
+     "head": "Talk to the present Ranpi-Monpi", "text": "Go to the normal Windurst Waters and talk to Ranpi-Monpi at D-9. He tells you what he needs for the dish. Nothing happens if you did not talk to him in Windurst Waters [S] first."},
+    {"title": "Get a Bastore Sweeper", "note": "Auction House, or fish in Vunkerl Inlet [S]",
+     "done": [{"item": 5473}, {"event": "238:983"}], "any_order": true,
+     "zone": 83,
+     "head": "Get a Bastore Sweeper", "text": "You can buy it at the Auction House. Without it, fish for it in Vunkerl Inlet [S]. Keep it in your main inventory, as you can't trade from a satchel or a sack."},
+    {"title": "Get a Walnut", "note": "Auction House, or harvest in East Ronfaure [S]",
+     "done": [{"item": 5661}, {"event": "238:983"}], "any_order": true,
+     "zone": 81,
+     "head": "Get a Walnut", "text": "You can buy it at the Auction House. Without it, harvest it in East Ronfaure [S]. It is an uncommon find there."},
+    {"title": "Get a Dragon Fruit", "note": "Auction House, or harvest at Fort Karugo-Narugo [S]",
+     "done": [{"item": 5662}, {"event": "238:983"}], "any_order": true,
+     "zone": 96,
+     "head": "Get a Dragon Fruit", "text": "You can buy it at the Auction House. Without it, harvest it at Fort Karugo-Narugo [S]. It is a common find there."},
+    {"title": "Get a Pepperoni", "note": "Auction House, or cook it (Cooking 85)",
+     "done": [{"item": 5660}, {"event": "238:983"}], "any_order": true,
+     "head": "Get a Pepperoni", "text": "You can buy it at the Auction House. Without it, make it with a Cooking synthesis. It needs Cooking skill 85."},
+    {"title": "Trade the four items to Ranpi-Monpi", "note": "Windurst Waters, D-9. Then wait one game day.",
+     "done": [{"event": "238:983"}],
+     "zone": 238, "spot": "ranpi-monpi",
+     "head": "Trade the four items to Ranpi-Monpi", "text": "Trade the Bastore Sweeper, Walnut, Dragon Fruit and Pepperoni together in one trade, and nothing else. He needs one game day to make the dish. If you talk to him before that, you only get extra dialogue."},
+    {"title": "Get the dish after one game day", "note": "Windurst Waters, D-9. You get the Ranpi-Monpi Specialty.",
+     "done": [{"event": "238:980"}, {"key_item": 954}],
+     "wait": {"day": "game"},
+     "zone": 238, "spot": "ranpi-monpi",
+     "head": "Talk to Ranpi-Monpi after one game day", "text": "Wait one Vana'diel day after the trade, then talk to him. He gives you the Ranpi-Monpi Specialty, a key item."},
+    {"title": "Feed Ranpi-Monpi in the past", "note": "Windurst Waters [S], E-9. You get the Culinary knife.",
+     "done": [{"event": "94:118"}, {"key_item": 955}],
+     "zone": 94, "spot": "ranpi-monpi",
+     "head": "Take the dish to Ranpi-Monpi in the past", "text": "Return to Ranpi-Monpi in Windurst Waters [S] (E-9). You give him the dish and get the Culinary knife, a key item. You can talk to him again for extra dialogue."},
+    {"title": "Return the knife in the present", "note": "Windurst Waters, D-9. You get the Trainee Knife.",
+     "done": [{"completed": true}], "cutscene": "238:981",
+     "zone": 238, "spot": "ranpi-monpi",
+     "head": "Give the knife back to Ranpi-Monpi", "text": "Talk to the present Ranpi-Monpi in Windurst Waters at D-9. The knife is a key item, so there is nothing to trade. You get the Trainee Knife, so keep a free inventory slot."}
   ]
 }

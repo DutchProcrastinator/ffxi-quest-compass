@@ -1,8 +1,12 @@
 {
  "page": "Wondering Minstrel",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• In Windurst Waters (North), go into the Timbre Timbers tavern (F-10) and speak to Yuli Yaam, Yung Yaam, then Jatan-Paratan.\n • Respond with \"I have no recollection at all\" to continue, then speak with him again. The quest will now appear in your quest log.\n• Speak to Aramu-Paramu.\n• Head to Lower Jeuno and speak to Ruslan (I-8) in the Merry Minstrel tavern.\n• Trade a piece of Rosewood Lumber to Jatan-Paratan for your reward.\n• (Optional) Speak to Jatan-Paratan, Yuli Yaam, Yung Yaam, and Aramu-Paramu for some closing dialogue."
+  "• In Windurst Waters (North), go into the Timbre Timbers tavern (F-10) and speak to Yuli Yaam, Yung Yaam, then Jatan-Paratan.\n • Respond with \"I have no recollection at all\" to continue, then speak with him again. The quest will now appear in your quest log.",
+  "• Speak to Aramu-Paramu.",
+  "• Head to Lower Jeuno and speak to Ruslan (I-8) in the Merry Minstrel tavern.",
+  "",
+  "• Trade a piece of Rosewood Lumber to Jatan-Paratan for your reward.\n• (Optional) Speak to Jatan-Paratan, Yuli Yaam, Yung Yaam, and Aramu-Paramu for some closing dialogue."
  ]
 }

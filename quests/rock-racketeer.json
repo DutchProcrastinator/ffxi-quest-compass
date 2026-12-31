@@ -2,9 +2,8 @@
   "name": "Rock Racketeer",
   "label": "Windurst quest",
   "order": 12030,
-  "about": "Windurst quest.",
+  "about": "Nanaa Mihgo wants to know what a rock she \"found\" is worth.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 26
@@ -16,21 +15,91 @@
   "requires": [
     "mihgos-amigo"
   ],
-  "finished": "Quest complete.",
+  "finished": "Quest complete. You received 2,100 gil.",
   "steps": [
     {
-      "title": "Go to Nanaa Mihgo",
+      "title": "Talk to Nanaa Mihgo",
+      "note": "Nanaa Mihgo, J-3. You get the Sharp gray stone.",
+      "head": "Talk to Nanaa Mihgo",
+      "text": "You need Mihgo's Amigo finished and Windurst fame level 3. If you just finished Mihgo's Amigo, change zones first. Talk to Nanaa Mihgo and accept to receive the Sharp gray stone.",
+      "zone": 241,
+      "spot": "nanaa-mihgo",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 122
+        }
+      ],
+      "cutscene": "241:93"
+    },
+    {
+      "title": "Sell the stone to Ardea",
+      "note": "Ardea, H-8. You get 10 gil.",
+      "head": "Sell the stone to Ardea",
+      "text": "Talk to Ardea and choose to sell the stone. You get 10 gil and the key item is gone. If you refuse, talk to Ardea again.",
+      "zone": 235,
+      "spot": "ardea",
+      "done": [
+        {
+          "event": "235:261",
+          "not_key_item": 122
+        }
+      ]
+    },
+    {
+      "title": "Return to Nanaa Mihgo",
       "note": "Nanaa Mihgo, J-3.",
+      "head": "Return to Nanaa Mihgo",
+      "text": "Tell Nanaa Mihgo about the sale. The Sharp Stone can't be mined before you have done this.",
+      "zone": 241,
+      "spot": "nanaa-mihgo",
+      "done": [
+        {
+          "event": "241:98"
+        }
+      ]
+    },
+    {
+      "title": "Get some Pickaxes",
+      "note": "Boytz, H-7, sells them for about 200 gil.",
+      "head": "Get some Pickaxes",
+      "text": "Bring several Pickaxes, because they can break. Boytz sells them, and so do some other shops and the Auction House.",
+      "zone": 234,
+      "spot": "boytz",
+      "done": [
+        {
+          "item": 598
+        }
+      ]
+    },
+    {
+      "title": "Mine a Sharp Stone",
+      "note": "Western Mythril Seam on the third floor, I-9.",
+      "head": "Mine a Sharp Stone",
+      "text": "Trade a Pickaxe to the western of the two Mythril Seams here, and keep an inventory slot free. It can take several tries: you may get Mine Gravel or break the Pickaxe. Talking to Varun before this is optional and not needed.",
+      "zone": 143,
+      "spot": "mythril-seam",
+      "done": [
+        {
+          "item": 598
+        }
+      ]
+    },
+    {
+      "title": "Trade the Sharp Stone to Varun",
+      "note": "Varun, H-9. You get 2,100 gil.",
+      "head": "Trade the Sharp Stone to Varun",
+      "text": "Trade the Sharp Stone to Varun to finish the quest. If you threw the stone away, you can mine it again.",
+      "zone": 241,
+      "spot": "varun",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "241:102",
-      "head": "Go to Nanaa Mihgo",
-      "text": "",
-      "zone": 241,
-      "spot": "nanaa-mihgo"
+      "cutscene": "241:102"
     }
   ]
 }

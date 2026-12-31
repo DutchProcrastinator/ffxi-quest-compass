@@ -2,9 +2,8 @@
   "name": "Unlisted Qualities",
   "label": "Jeuno quest",
   "order": 13074,
-  "about": "Jeuno quest.",
+  "about": "Help Luto Mewrilah look for someone.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 77
@@ -17,17 +16,86 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Luto Mewrilah",
-      "note": "Luto Mewrilah, G-8.",
+      "title": "Talk to Luto Mewrilah",
+      "note": "Luto Mewrilah, G-8. Choose a race and a name.",
+      "head": "Talk to Luto Mewrilah",
+      "text": "Talk to Luto Mewrilah to start the quest. Choose a race and sex, then a name: this is your Adventuring Fellow. After you confirm, you can only choose differently once you have finished this quest, Girl in the Looking Glass and Mirror, Mirror, and then start over with a new fellow.",
+      "zone": 244,
+      "spot": "luto-mewrilah",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "244:10031"
+    },
+    {
+      "title": "Talk to Akta",
+      "note": "Akta, H-10. Choose the height.",
+      "head": "Choose your fellow's height with Akta",
+      "text": "Talk to Akta and choose short, medium or tall for your fellow. You can see Akta, Kuah Dakonsa and Red Ghost in any order.",
+      "zone": 243,
+      "spot": "akta",
+      "done": [
+        {
+          "event": "243:10103"
+        }
+      ],
+      "any_order": true
+    },
+    {
+      "title": "Talk to Kuah Dakonsa",
+      "note": "Kuah Dakonsa, H-8. Choose the face and hair.",
+      "head": "Choose your fellow's face and hair with Kuah Dakonsa",
+      "text": "Talk to Kuah Dakonsa and choose a face and hair for your fellow. There are eight faces, each with two kinds of hair. You see a preview before you confirm.",
+      "zone": 245,
+      "spot": "kuah-dakonsa",
+      "done": [
+        {
+          "event": "245:20000"
+        }
+      ],
+      "any_order": true
+    },
+    {
+      "title": "Talk to Red Ghost",
+      "note": "Red Ghost, G-8. Choose the personality.",
+      "head": "Choose your fellow's personality with Red Ghost",
+      "text": "Talk to Red Ghost and choose your fellow's personality. It sets how your fellow talks and which homemade food your fellow makes.",
+      "zone": 246,
+      "spot": "red-ghost",
+      "done": [
+        {
+          "event": "246:320"
+        }
+      ],
+      "any_order": true
+    },
+    {
+      "title": "Talk to Bheem",
+      "note": "Bheem, F-5. A cutscene.",
+      "head": "Talk to Bheem",
+      "text": "After you have chosen the height, face and personality, talk to Bheem for a cutscene. If Bheem only gives a short talk, check that you made all three choices.",
+      "zone": 244,
+      "spot": "bheem",
+      "done": [
+        {
+          "event": "244:10171"
+        }
+      ]
+    },
+    {
+      "title": "Return to Luto Mewrilah",
+      "note": "Luto Mewrilah, G-8. Finishes the quest.",
+      "head": "Return to Luto Mewrilah",
+      "text": "Talk to Luto Mewrilah to finish the quest. You get a Silver Ingot, so keep one inventory slot free.",
+      "zone": 244,
+      "spot": "luto-mewrilah",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Luto Mewrilah",
-      "text": "",
-      "zone": 244,
-      "spot": "luto-mewrilah"
+      ]
     }
   ]
 }

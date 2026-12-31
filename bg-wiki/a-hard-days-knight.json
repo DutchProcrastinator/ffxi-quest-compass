@@ -1,8 +1,10 @@
 {
  "page": "A Hard Day's Knight",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Talk to Quelveuiat. (I-10, Middle Floor)\n• Zone into Lufaise Meadows by taking the south exit at (I-6).\n• Head to (H-10) afterwards.\n • Clear any nearby Orcs as they will link.\n• Click the ??? at the top of the platform to spawn Splinterspine Grukjuk, a Ranger Orc NM.\n • Defeat Splinterspine Grukjuk.\n• Return to Tavnazian Safehold and speak with Quelveuiat to complete the quest.\nOptional\n• After completing the quest you may trade Quelveuiat a Sealion Crest Key and a Coral Crest Key to obtain a Temple Knight key.\n • This allows you to open the large door to the inner part of Sacrarium at (H-7) solo."
+  "• Talk to Quelveuiat. (I-10, Middle Floor)",
+  "• Zone into Lufaise Meadows by taking the south exit at (I-6).\n• Head to (H-10) afterwards.\n • Clear any nearby Orcs as they will link.\n• Click the ??? at the top of the platform to spawn Splinterspine Grukjuk, a Ranger Orc NM.\n • Defeat Splinterspine Grukjuk.",
+  "• Return to Tavnazian Safehold and speak with Quelveuiat to complete the quest.\nOptional\n• After completing the quest you may trade Quelveuiat a Sealion Crest Key and a Coral Crest Key to obtain a Temple Knight key.\n • This allows you to open the large door to the inner part of Sacrarium at (H-7) solo."
  ]
 }

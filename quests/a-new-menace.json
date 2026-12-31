@@ -2,9 +2,8 @@
   "name": "A New Menace",
   "label": "Crystal War quest",
   "order": 7083,
-  "about": "Crystal War quest.",
+  "about": "Finish the Voidwatch battles to earn the next rank of your abyssite.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 136,
     "bit": 87
@@ -16,18 +15,67 @@
   "requires": [
     "re-drafted-by-the-duchy"
   ],
-  "finished": "Quest complete.",
+  "finished": "You get White stratum abyssite V and 50,000 gil. Next: No Rest for the Weary.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Finish Re-Drafted by the Duchy",
+      "note": "Ru'Lude Gardens. The quest is flagged when the previous one ends.",
+      "head": "Finish Re-Drafted by the Duchy first",
+      "text": "This quest starts by itself when you finish Re-Drafted by the Duchy. You need the White stratum abyssite IV from that quest. Later you also need Voidwatch know-how: Voidstones and a party to fight. If A New Menace is not in your quest log, finish the previous quest first.",
+      "zone": 243,
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Win three tier IV Voidwatch battles",
+      "note": "West Ronfaure (H-6, H-8, H-10), South Gustaberg (J-10, K-7, L-9), East Sarutabaruta (G-11, H-6, J-5).",
+      "head": "Win the three tier IV Voidwatch battles",
+      "text": "Fight Lancing Lamorak in West Ronfaure, Bhishani in South Gustaberg and Rw Nw Prt M Hrw in East Sarutabaruta. Each fight is at a rift on the map squares in the note. You don't need to go back to a refiner between the fights.",
+      "done": []
+    },
+    {
+      "title": "Upgrade the abyssite at an Atmacite Refiner",
+      "note": "Atmacite Refiner, Bastok Markets, D-11. You get White stratum abyssite V.",
+      "head": "Have your White stratum abyssite IV upgraded",
+      "text": "Talk to any Atmacite Refiner after all three tier IV battles. The refiner upgrades your White stratum abyssite IV to White stratum abyssite V.",
+      "zone": 235,
+      "spot": "atmacite-refiner",
+      "done": [
+        {
+          "key_item": 1451
+        }
+      ]
+    },
+    {
+      "title": "Win three tier V Voidwatch battles",
+      "note": "La Theine Plateau (E-5, I-11, L-8), Konschtat Highlands (G-4, I-11, J-8), Tahrongi Canyon (I-9, I-12, J-6).",
+      "head": "Win the three tier V Voidwatch battles",
+      "text": "Fight Stachysaurus in La Theine Plateau, Gwynn Ap Nudd in Konschtat Highlands and Smierc in Tahrongi Canyon. Each fight is at a rift on the map squares in the note.",
+      "done": []
+    },
+    {
+      "title": "Get a Voidwatch alarum",
+      "note": "Voidwatch Officer, Bastok Markets, D-11.",
+      "head": "Talk to a Voidwatch Officer",
+      "text": "Speak with any Voidwatch Officer to receive a Voidwatch alarum. Keep a free inventory slot.",
+      "zone": 235,
+      "spot": "voidwatch-officer",
+      "done": [{"key_item": 2048}]
+    },
+    {
+      "title": "Report to the Audience Chamber",
+      "note": "Audience Chamber, Ru'Lude Gardens. You get 50,000 gil.",
+      "head": "Go to the Audience Chamber in Ru'Lude Gardens",
+      "text": "Go to the Audience Chamber in Ru'Lude Gardens. A cutscene plays and you get 50,000 gil.",
+      "zone": 243,
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      ]
     }
   ]
 }

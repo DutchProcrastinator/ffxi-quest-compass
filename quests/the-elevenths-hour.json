@@ -2,35 +2,51 @@
   "name": "The Eleventh's Hour",
   "label": "Bastok quest",
   "order": 11007,
-  "about": "Bastok quest.",
+  "about": "Investigate the identity of the eleventh Palborough Pioneer for Elki.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 88,
-    "bit": 7
-  },
-  "completed": {
-    "log": 152,
-    "bit": 7
-  },
-  "requires": [
-    "hearts-of-mythril"
-  ],
+  "requires": ["hearts-of-mythril"],
+  "current": {"log": 88, "bit": 7},
+  "completed": {"log": 152, "bit": 7},
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Elki",
-      "note": "Elki, H-5.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "234:45",
-      "head": "Go to Elki",
-      "text": "",
+      "title": "Talk to Elki",
+      "note": "Bastok Mines, H-5.",
+      "done": [{"active": true}],
+      "cutscene": "234:43",
       "zone": 234,
-      "spot": "elki"
+      "spot": "elki",
+      "head": "Speak to Elki to start the quest",
+      "text": "You need Bastok fame level 3 and must have zoned after finishing Hearts of Mythril. Talk to Elki and agree to help him investigate the eleventh Palborough Pioneer."
+    },
+    {
+      "title": "Examine the Old Toolbox",
+      "note": "Palborough Mines, Map 3, H-7/H-8. You get the Old toolbox.",
+      "done": [{"key_item": 24}],
+      "cutscene": "143:23",
+      "zone": 143,
+      "spot": "old-toolbox",
+      "head": "Examine the Old Toolbox on the top floor",
+      "text": "Head to the top floor of Palborough Mines (Map 3). Where H-7 meets H-8 is an Old Toolbox; check it for the Old toolbox key item."
+    },
+    {
+      "title": "Return to Elki",
+      "note": "Bastok Mines, H-5.",
+      "done": [{"event": "234:44"}],
+      "zone": 234,
+      "spot": "elki",
+      "head": "Speak to Elki with the Old toolbox",
+      "text": "Return to Elki in Bastok Mines and talk to him while holding the Old toolbox for a cutscene."
+    },
+    {
+      "title": "Speak to Babenn",
+      "note": "Bastok Mines, J-6. Quest complete.",
+      "done": [{"completed": true}],
+      "cutscene": "234:45",
+      "zone": 234,
+      "spot": "babenn",
+      "head": "Speak to Babenn to finish",
+      "text": "Talk to Babenn in Bastok Mines to complete the quest. Make sure you have a free inventory slot for the Small Sword reward."
     }
   ]
 }

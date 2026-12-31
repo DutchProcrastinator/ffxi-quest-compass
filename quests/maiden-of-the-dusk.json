@@ -20,6 +20,7 @@
      "head": "Examine the Ornate Door in Walk of Echoes", "text": "Head north from the Veridical Conflux and examine the Ornate Door for a cutscene before the battle."},
     {"title": "Defeat Lilith at the Ornate Door", "note": "Walk of Echoes. Two-phase battlefield.",
      "done": [{"completed": true}],
+     "cutscene": ["182:6", "182:7", "182:8", "182:9"],
      "zone": 89, "spot": "conflux",
      "head": "Examine the Ornate Door to fight Lilith", "text": "Examine the Ornate Door again to enter the Maiden of the Dusk battlefield; this uses your Primal glow. First you fight Lilith (AoE knockback, Dispel, Comet, Meteor, and Fatal Attraction gaze charm during Trance, so turn away), then you return to the entrance to rest before fighting Lilith Ascendant (conal Dark attacks, Dark Moon weakness, Elemental Gyves where black ones inflict 5-second Doom, and Dark Sun AoE Death below 50% HP after a warning). Both phases are easy at item level 119 apart from Fatal Attraction; winning plays a long cutscene and awards the Moonshade earring key item. If you lose, wait for the next game day and check the Veridical Conflux in Grauberg [S] (F-5) for another Primal glow."}
   ]

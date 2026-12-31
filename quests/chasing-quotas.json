@@ -2,9 +2,8 @@
   "name": "Chasing Quotas",
   "label": "San d'Oria quest",
   "order": 10061,
-  "about": "San d'Oria quest.",
+  "about": "Help Ceraulian of the Brugaire Consortium meet a quota.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 80,
     "bit": 95
@@ -19,18 +18,135 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Ceraulian",
-      "note": "Ceraulian, H-10.",
+      "title": "Talk to Ceraulian",
+      "note": "Ceraulian, H-10, in Cargo Room A. The quest starts.",
+      "head": "Talk to Ceraulian",
+      "text": "Talk to Ceraulian with Dragoon as your main job, level 50 or higher, and agree to help. After this you can finish on any job. If you have started Rock Racketeer, you must finish it before Ardea will go on with this quest. Later you also need a Magicked astrolabe, or someone to work the gates in The Eldieme Necropolis.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "zone": 232,
+      "spot": "ceraulian"
+    },
+    {
+      "title": "Get a Gold Hairpin",
+      "note": "A plain Gold Hairpin, not +1.",
+      "head": "Get a Gold Hairpin",
+      "text": "You need a Gold Hairpin. Buy it on the Auction House, or have it made with Goldsmithing 58 from a Gold Ingot and a Wind crystal. A Goblin Box can also give one. A Gold Hairpin +1 does not work.",
+      "done": [
+        {
+          "item": 12494
+        },
+        {
+          "event": "232:17"
+        }
+      ]
+    },
+    {
+      "title": "Trade the hairpin to Ceraulian",
+      "note": "Ceraulian, H-10. A cutscene.",
+      "head": "Trade the hairpin to Ceraulian",
+      "text": "Trade the Gold Hairpin to Ceraulian. A Gold Hairpin +1 does not work.",
+      "done": [
+        {
+          "event": "232:17"
+        }
+      ],
+      "zone": 232,
+      "spot": "ceraulian"
+    },
+    {
+      "title": "Talk to Ceraulian again",
+      "note": "Ceraulian, H-10, after one minute.",
+      "head": "Talk to Ceraulian again",
+      "text": "Wait one minute, then talk to Ceraulian. If nothing new happens, change zones and talk to him again.",
+      "done": [
+        {
+          "event": "232:7"
+        }
+      ],
+      "zone": 232,
+      "spot": "ceraulian"
+    },
+    {
+      "title": "Talk to Miaux",
+      "note": "Miaux, E-6. You get the Shiny earring.",
+      "head": "Talk to Miaux",
+      "text": "Talk to Miaux. You get the key item Shiny earring.",
+      "done": [
+        {
+          "event": "231:67"
+        },
+        {
+          "key_item": 449
+        }
+      ],
+      "zone": 231,
+      "spot": "miaux"
+    },
+    {
+      "title": "Talk to Ardea",
+      "note": "Ardea, H-8, in front of the Goldsmiths' Guild.",
+      "head": "Talk to Ardea",
+      "text": "Talk to Ardea. If you have started Rock Racketeer, finish that quest first, or Ardea will not go on with this one.",
+      "done": [
+        {
+          "event": "235:264"
+        }
+      ],
+      "zone": 235,
+      "spot": "ardea"
+    },
+    {
+      "title": "Talk to Esca",
+      "note": "Esca, F-6. Esca takes the earring.",
+      "head": "Talk to Esca",
+      "text": "Talk to Esca. You hand over the Shiny earring and learn where to look next.",
+      "done": [
+        {
+          "event": "100:137"
+        }
+      ],
+      "zone": 100,
+      "spot": "esca"
+    },
+    {
+      "title": "Defeat Sturmtiger",
+      "note": "???, I-11, on the island. Examine it to call Sturmtiger.",
+      "head": "Defeat Sturmtiger",
+      "text": "The island is reached only through The Eldieme Necropolis: go south inside to the large room at G-9, which needs a Magicked astrolabe or someone at the gates. Fall through the grave in its middle, go on to the third map and follow it south, back out to Batallia Downs. Examine the ??? on the west side of the island, at the cliff's edge. Sturmtiger is a level 52 tiger that attacks on sight, and the enemies in the fall area of the Necropolis notice you by sound, even at level 99. If you lose, examine the ??? again.",
+      "done": [],
+      "zone": 105,
+      "spot": "chasing-quotas-qm"
+    },
+    {
+      "title": "Examine the ??? again",
+      "note": "???, I-11. You get Ranchuriome's legacy.",
+      "head": "Examine the ??? again",
+      "text": "After Sturmtiger is defeated, examine the ??? again. You get the key item Ranchuriome's legacy.",
+      "done": [
+        {
+          "key_item": 299
+        }
+      ],
+      "zone": 105,
+      "spot": "chasing-quotas-qm"
+    },
+    {
+      "title": "Return to Ceraulian",
+      "note": "Ceraulian, H-10. You get the Drachen Brais.",
+      "head": "Return to Ceraulian",
+      "text": "Talk to Ceraulian to finish the quest. Keep a free inventory slot for the Drachen Brais.",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "232:15",
-      "head": "Go to Ceraulian",
-      "text": "",
       "zone": 232,
-      "spot": "ceraulian"
+      "spot": "ceraulian",
+      "cutscene": "232:15"
     }
   ]
 }

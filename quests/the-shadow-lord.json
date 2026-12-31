@@ -3,9 +3,8 @@
   "label": "San d'Oria 5-2",
   "page": "San d'Oria Mission 5-2",
   "order": 9011,
-  "about": "San d'Oria mission.",
+  "about": "San d'Oria mission to confront the Shadow Lord in Castle Zvahl.",
   "checked": false,
-  "stub": true,
   "mission": 15,
   "current": {
     "log": 65535,
@@ -17,16 +16,89 @@
   "finished": "Next is Leaute's Last Wishes.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Accept the mission from a San d'Oria Gate Guard",
+      "note": "Ambrotien (K-10) or Endracion (F-9) in Southern San d'Oria, or Grilau (D-8) in Northern San d'Oria.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "places": [
+        [230, "ambrotien"],
+        [230, "endracion"],
+        [231, "grilau"]
+      ],
+      "head": "Accept the mission from a Gate Guard",
+      "text": "You must belong to San d'Oria to accept this mission. Two Crystals traded to a Conquest NPC raise your Rank bar enough to unlock it. Then take the mission from Ambrotien, Endracion or Grilau."
+    },
+    {
+      "title": "Talk to Halver",
+      "note": "Chateau d'Oraguille, I-9. Cutscene.",
+      "done": [
+        {
+          "event": "233:546"
+        }
+      ],
+      "zone": 233,
+      "spot": "halver",
+      "head": "Talk to Halver",
+      "text": "Speak to Halver in Chateau d'Oraguille at I-9. He tells you about Prince Trion."
+    },
+    {
+      "title": "Examine Door: Prince Royal's Rm",
+      "note": "Chateau d'Oraguille, H-7. Cutscene with Trion.",
+      "done": [
+        {
+          "event": "233:547"
+        }
+      ],
+      "zone": 233,
+      "spot": "prince-royal-door",
+      "head": "Examine Door: Prince Royal's Rm",
+      "text": "Examine Door: Prince Royal's Rm in Chateau d'Oraguille at H-7 for a cutscene with Trion. If you are level 55-60 and not using Trusts, form a full party before heading to Castle Zvahl."
+    },
+    {
+      "title": "Examine the Throne Room door",
+      "note": "Throne Room. Cutscene before the battle.",
+      "done": [
+        {
+          "event": "165:6"
+        }
+      ],
+      "zone": 165,
+      "spot": "throne-room",
+      "head": "Examine the Throne Room door",
+      "text": "Travel to the Throne Room through Castle Zvahl Baileys (from Xarcabard at D-7/8) and Castle Zvahl Keep. Click the Throne Room door for a cutscene."
+    },
+    {
+      "title": "Win The Shadow Lord Battle",
+      "note": "Throne Room. Defeat the Shadow Lord for the Shadow fragment.",
+      "done": [
+        {
+          "event": "165:7"
+        },
+        {
+          "key_item": 74
+        }
+      ],
+      "zone": 165,
+      "spot": "throne-room",
+      "head": "Win The Shadow Lord Battle",
+      "text": "Click the Throne Room door again and select The Shadow Lord Battle. In his first form, the Shadow Lord alternates between physical and magical immunity. After a brief cutscene, his second form has around 4,000 HP, no immunities, and uses only AoE attacks. Winning plays a cutscene, gives you the Shadow fragment, and returns you to the entrance of Castle Zvahl Baileys."
+    },
+    {
+      "title": "Return to Halver",
+      "note": "Chateau d'Oraguille, I-9. Rank 6 and 20,000 gil.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "233:548",
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "zone": 233,
+      "spot": "halver",
+      "head": "Return to Halver",
+      "text": "Speak to Halver in Chateau d'Oraguille at I-9 to receive Rank 6 and 20,000 gil. Afterward, you can optionally check the Great Hall door for a final cutscene, and check Door: Prince Royal's Rm to learn Trust: Trion if you have the San d'Oria Trust permit."
     }
   ],
   "completed": {

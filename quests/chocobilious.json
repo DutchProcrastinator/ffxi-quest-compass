@@ -3,9 +3,8 @@
   "label": "Windurst quest",
   "page": "Chocobilious",
   "order": 12031,
-  "about": "Windurst quest.",
+  "about": "Help a sick chocobo at the Windurst stables.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 27
@@ -15,18 +14,78 @@
     "bit": 27
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 938,
+      "name": "Papaka Grass",
+      "until": 3
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Kuoh Rhel",
-      "note": "Kuoh Rhel, K-12.",
+      "title": "Talk to Kuoh Rhel",
+      "note": "Kuoh Rhel, K-12. The quest starts.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Kuoh Rhel",
+      "text": "You need Windurst fame level 2 to start. Kuoh Rhel is in the corral of the Chocobo Stables; talk and take the quest.",
+      "zone": 241,
+      "spot": "kuoh-rhel"
+    },
+    {
+      "title": "Talk to Tapoh Lihzeh",
+      "note": "Tapoh Lihzeh, I-8. An ingredient is missing.",
+      "done": [
+        {
+          "event": "241:227"
+        }
+      ],
+      "head": "Talk to Tapoh Lihzeh",
+      "text": "Talk to Tapoh Lihzeh at the medicine shop, past the Dhalmel farm. Do this before you trade: the trade only works after this talk. Tapoh needs one Papaka Grass.",
+      "zone": 241,
+      "spot": "tapoh-lihzeh"
+    },
+    {
+      "title": "Get a Papaka Grass",
+      "note": "Auction House, monsters or chocobo digging.",
+      "done": [
+        {
+          "item": 938
+        },
+        {
+          "event": "241:229"
+        }
+      ],
+      "head": "Get a Papaka Grass",
+      "text": "Buy it at the Auction House, under Alchemy. Or get it from Desert Dhalmels in Eastern Altepa Desert (level 39 to 44) or Western Altepa Desert (level 44 to 48), or from the notorious monster Serpopard Ishtar in Tahrongi Canyon (level 18 to 20). Chocobo digging in East or West Sarutabaruta can also find it."
+    },
+    {
+      "title": "Trade Tapoh Lihzeh the grass",
+      "note": "Tapoh Lihzeh, I-8. Trade one Papaka Grass.",
+      "done": [
+        {
+          "event": "241:229"
+        }
+      ],
+      "head": "Trade Tapoh Lihzeh the grass",
+      "text": "Trade one Papaka Grass to Tapoh Lihzeh at the medicine shop. If nothing happens, talk to Tapoh first, then trade again.",
+      "zone": 241,
+      "spot": "tapoh-lihzeh"
+    },
+    {
+      "title": "Return to Kuoh Rhel",
+      "note": "Kuoh Rhel, K-12. You receive 1,500 gil.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Kuoh Rhel",
-      "text": "",
+      "head": "Return to Kuoh Rhel",
+      "text": "Talk to Kuoh Rhel again to complete the quest. You receive 1,500 gil.",
       "zone": 241,
       "spot": "kuoh-rhel"
     }

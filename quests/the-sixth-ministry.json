@@ -3,9 +3,8 @@
   "label": "Windurst 7-1",
   "page": "Windurst Mission 7-1",
   "order": 9214,
-  "about": "Windurst mission.",
+  "about": "Search for Karaha-Baruha's laboratory in Toraimarai Canal for the Optistery.",
   "checked": false,
-  "stub": true,
   "mission": 18,
   "current": {
     "log": 65535,
@@ -15,24 +14,80 @@
     "saintly-invitation"
   ],
   "finished": "Next is Awakening of the Gods.",
+  "completed": {
+    "log": 208,
+    "bit": 146
+  },
   "steps": [
     {
-      "title": "Go to Tosuka-Porika",
-      "note": "Tosuka-Porika, G-8.",
+      "title": "Accept the mission from a Windurst Gate Guard",
+      "note": "Mokyokyo (F-5), Zokima-Rokima (H-7), Janshura-Rashura (B-5), or Rakoh Buuma (K-10).",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "places": [
+        [238, "mokyokyo"],
+        [239, "zokima-rokima"],
+        [240, "janshura-rashura"],
+        [241, "rakoh-buuma"]
+      ],
+      "head": "Accept The Sixth Ministry from a Windurst Gate Guard",
+      "text": "You must belong to Windurst to accept this mission. If it is not offered yet, trade crystals to a Conquest NPC to raise your Rank bar. Then talk to any Windurst Gate Guard: Mokyokyo in Windurst Waters (F-5), Zokima-Rokima in Windurst Walls (H-7), Janshura-Rashura in Port Windurst (B-5), or Rakoh Buuma in Windurst Woods (K-10)."
+    },
+    {
+      "title": "Talk to Tosuka-Porika",
+      "note": "Windurst Waters, G-8. Gives Optistery ring.",
+      "done": [
+        {
+          "event": "238:715"
+        },
+        {
+          "key_item": 250
+        }
+      ],
+      "zone": 238,
+      "spot": "tosuka-porika",
+      "head": "Talk to Tosuka-Porika in Windurst Waters",
+      "text": "Go to the eastern building of the Optistery in Windurst Waters (G-8, near Home Point #1) and talk to Tosuka-Porika. Watch the cutscene to receive the Optistery ring key item."
+    },
+    {
+      "title": "Defeat the four Hinge Oils and open the Marble Door",
+      "note": "Toraimarai Canal, G-8 to H-8 (Map 2).",
+      "done": [],
+      "cutscene": "169:70",
+      "zone": 169,
+      "spot": "marble-door",
+      "head": "Defeat the four Hinge Oils and open the Marble Door",
+      "text": "Go to Map 2 of Toraimarai Canal (G-8). The quickest route is through the Priming Gate in Windurst Walls (I-3) with the Rhinostery certificate, or from Toraimarai Canal Home Point #1. Defeat all four level 65 Hinge Oil slimes (they detect by sound and respawn after 16 minutes). With all four beaten, climb the H-8 stairs; the Marble Door there leads into The Animastery when checked."
+    },
+    {
+      "title": "Examine the Tome of Magic",
+      "note": "Toraimarai Canal, H-8 (Map 2). Cutscene.",
+      "done": [
+        {
+          "event": "169:69"
+        }
+      ],
+      "zone": 169,
+      "spot": "tome-of-magic",
+      "head": "Examine the Tome of Magic",
+      "text": "Inside The Animastery, examine the Tome of Magic lying on the ground near the desk and the skull resting on a chair to start a cutscene."
+    },
+    {
+      "title": "Return to Tosuka-Porika",
+      "note": "Windurst Waters, G-8. Finishes the mission.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "238:724",
-      "head": "Go to Tosuka-Porika",
-      "text": "",
       "zone": 238,
-      "spot": "tosuka-porika"
+      "spot": "tosuka-porika",
+      "head": "Return to Tosuka-Porika in Windurst Waters",
+      "text": "Go back to Tosuka-Porika in the Optistery in Windurst Waters (G-8) to finish the mission. You receive the Blank Book of the Gods key item and Rank points."
     }
-  ],
-  "completed": {
-    "log": 208,
-    "bit": 146
-  }
+  ]
 }

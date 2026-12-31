@@ -1,8 +1,12 @@
 {
  "page": "An Undying Pledge",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-30",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Stray Cloud for a cutscene.\n• Head towards Sea Serpent Grotto, you will get another cutscene shortly before you reach the zoneline.\n• Once inside Sea Serpent Grotto, head to (K-6) where you will find a ???.\n• Check the ??? to spawn Glyryvilu.\n• Defeat Glyryvilu, then check the ??? again to receive the Caliginous Blade.\n• Return to Stray Cloud for your reward."
+  "• Speak to Stray Cloud for a cutscene.",
+  "• Head towards Sea Serpent Grotto, you will get another cutscene shortly before you reach the zoneline.",
+  "• Once inside Sea Serpent Grotto, head to (K-6) where you will find a ???.\n• Check the ??? to spawn Glyryvilu.",
+  "• Defeat Glyryvilu, then check the ??? again to receive the Caliginous Blade.",
+  "• Return to Stray Cloud for your reward."
  ]
 }

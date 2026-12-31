@@ -3,9 +3,8 @@
   "label": "Jeuno quest",
   "page": "Unlocking a Myth",
   "order": 13106,
-  "about": "Jeuno quest.",
+  "about": "Learn what power a Dark Knight's Vigil Weapon holds.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 104,
     "bit": 109
@@ -18,17 +17,51 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Zalsuhm",
-      "note": "Zalsuhm, H-9.",
+      "title": "Get a Death Sickle",
+      "note": "A drop from Notorious Monsters in Nyzul Isle Investigation.",
+      "head": "Get a Death Sickle",
+      "text": "You need the Death Sickle, the Dark Knight's Vigil Weapon, from Nyzul Isle Investigation. That assault asks for the rank Private Second Class and level 75. Notorious Monsters can drop it, and so can the Enemy Leaders on floors 20, 40, 60 and 80. The floor 100 boss always drops it if the Runic Disc holder who started the run is a Dark Knight. It can't be bought at the Auction House.",
+      "done": [
+        {
+          "item": 18944
+        },
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Talk to Zalsuhm",
+      "note": "Zalsuhm, Lower Jeuno, H-9. The quest starts.",
+      "head": "Talk to Zalsuhm",
+      "text": "Be a Dark Knight with the Death Sickle equipped, then talk to Zalsuhm inside Muckvix's Junk Shop. A cutscene plays and you can take the quest. If you turn the offer down and upset Zalsuhm, change zones before you talk to them again.",
+      "zone": 245,
+      "spot": "zalsuhm",
+      "done": [
+        {
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Earn 250 Weapon Skill Points",
+      "note": "Fight with the Death Sickle in your main hand.",
+      "head": "Earn Weapon Skill Points",
+      "text": "Keep the Death Sickle in your main hand and use weapon skills on enemies that give experience points (Incredibly Easy Prey or better). You need 250 points: 5 for a weapon skill without a skillchain, and 7, 9 or 11 with a level 1, 2 or 3 skillchain. Only weapon skills after the quest started count. When you have enough, Insurgency shows in your weapon skill list while the Death Sickle is equipped. Don't store the sickle with Ghanraam, as that resets its points.",
+      "done": []
+    },
+    {
+      "title": "Trade the Death Sickle to Zalsuhm",
+      "note": "Zalsuhm, Lower Jeuno, H-9. You keep the sickle.",
+      "head": "Trade Zalsuhm the Death Sickle",
+      "text": "As a Dark Knight, trade the Death Sickle to Zalsuhm. You get the sickle back and can then use Insurgency with any scythe. If you trade it too early, Zalsuhm only tells you roughly how far you are.",
+      "zone": 245,
+      "spot": "zalsuhm",
       "done": [
         {
           "completed": true
         }
-      ],
-      "head": "Go to Zalsuhm",
-      "text": "",
-      "zone": 245,
-      "spot": "zalsuhm"
+      ]
     }
   ]
 }

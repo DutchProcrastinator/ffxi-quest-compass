@@ -1,8 +1,12 @@
 {
  "page": "The Usual",
- "taken": "2026-12-28",
- "changed": "",
+ "taken": "2026-12-31",
+ "changed": "split over the steps, shortened",
  "steps": [
-  "• Speak to Hilda to begin the quest.\n• Trade a King Truffle to Hilda to receive the Steaming Sheep invitation.\n • This can be found via Auction House, via Voidwatch, or dropped from some Funguar enemies in Crawlers' Nest.\n• Travel to the Metalworks and speak with Raibaht at G-8 (Cid's Lab).\n • Make sure that you receive a short dialog pertaining to this specific quest and not a cutscene for one of the multiple quests that involve Raibaht.\n• Return to the Steaming Sheep restaurant, and speak with Hilda to complete the quest."
+  "• Speak to Hilda to begin the quest.",
+  "• This can be found via Auction House, via Voidwatch, or dropped from some Funguar enemies in Crawlers' Nest.",
+  "• Trade a King Truffle to Hilda to receive the Steaming Sheep invitation.",
+  "• Travel to the Metalworks and speak with Raibaht at G-8 (Cid's Lab).\n • Make sure that you receive a short dialog pertaining to this specific quest and not a cutscene for one of the multiple quests that involve Raibaht.",
+  "• Return to the Steaming Sheep restaurant, and speak with Hilda to complete the quest."
  ]
 }

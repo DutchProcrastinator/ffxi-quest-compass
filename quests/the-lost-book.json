@@ -2,32 +2,57 @@
   "name": "The Lost Book",
   "label": "Crystal War quest",
   "order": 7026,
-  "about": "Crystal War quest.",
+  "about": "Help Yoran-Oran find a library book that went missing.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 136,
-    "bit": 26
-  },
-  "completed": {
-    "log": 200,
-    "bit": 26
-  },
+  "current": {"log": 136, "bit": 26},
+  "completed": {"log": 200, "bit": 26},
   "requires": [],
-  "finished": "Quest complete.",
+  "bring": [
+    {"item": 749, "name": "Mythril Beastcoin", "until": 2},
+    {"item": 2550, "name": "Vellum", "until": 7}
+  ],
+  "finished": "You received a Scroll of Retrace.",
   "steps": [
-    {
-      "title": "Go to Windurst Waters (S)",
-      "note": "BG Wiki says what to do.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "cutscene": "94:147",
-      "head": "Go to Windurst Waters (S)",
-      "text": "",
-      "zone": 94
-    }
+    {"title": "Examine the south Rhinostery door", "note": "Windurst Waters [S], J-9 (southern map). A cutscene starts the quest.",
+     "done": [{"active": true}],
+     "cutscene": "94:143",
+     "zone": 94, "spot": "rhinostery-door-2",
+     "head": "Examine the right (south) Rhinostery door", "text": "You need level 30 and the key item Bronze Ribbon of Service first. There are two Rhinostery doors: the right one, to the south, starts the quest. A cutscene plays. Examine it again later for a reminder of where to go."},
+    {"title": "Have a Mythril Beastcoin", "note": "Auction House (Others, Beast-made), or from monsters",
+     "done": [{"item": 749}, {"event": "145:65"}, {"key_item": 971}],
+     "head": "Get a Mythril Beastcoin", "text": "You need one for Quu Bokye. Keep it in your main inventory, because you can't trade from a satchel or a sack. Buy it at the Auction House under Others, Beast-made. Without it: beastmen and some monsters drop it."},
+    {"title": "Trade the coin to Quu Bokye", "note": "Giddeus, in the lower levels, F-6. You get the Leather-bound book.",
+     "done": [{"event": "145:65"}, {"key_item": 971}],
+     "cutscene": "145:65",
+     "zone": 145, "spot": "quu-bokye",
+     "head": "Trade the Mythril Beastcoin to Quu Bokye", "text": "Quu Bokye is in the lower levels of Giddeus. Talk to him first if you want to hear his story. Then trade exactly one Mythril Beastcoin and nothing else. You get the key item Leather-bound book."},
+    {"title": "Return to the Rhinostery door", "note": "Windurst Waters [S], J-9. Cutscene.",
+     "done": [{"event": "94:144"}],
+     "cutscene": "94:144",
+     "zone": 94, "spot": "rhinostery-door-2",
+     "head": "Examine the south Rhinostery door again", "text": "Take the book back to the same right-hand Rhinostery door. A cutscene plays. Examine the door once more for a reminder of where to go next."},
+    {"title": "Examine the Optistery door", "note": "Windurst Waters [S], F-8 (first map). Cutscene.",
+     "done": [{"event": "94:145"}],
+     "cutscene": "94:145",
+     "zone": 94, "spot": "optistery-door",
+     "head": "Examine the Optistery door", "text": "A cutscene plays. They ask for a sheet of Vellum and a Lynx pelt. The Leather-bound book is taken from you."},
+    {"title": "Have a sheet of Vellum", "note": "Auction House (Materials, Leathercraft), or crafted",
+     "done": [{"item": 2550}, {"event": "94:146"}],
+     "head": "Get a sheet of Vellum", "text": "You need one. Keep it in your main inventory, because you can't trade from a satchel or a sack. Buy it at the Auction House under Materials, Leathercraft. Without it: craft it with Leathercraft."},
+    {"title": "Examine the ??? in Castle Oztroja [S]", "note": "Castle Oztroja [S], G-8 (first floor). You get the Lynx pelt.",
+     "done": [{"key_item": 972}, {"event": "94:146"}],
+     "zone": 99, "spot": "qm-lynx-pelt",
+     "head": "Examine the ??? for the Lynx pelt", "text": "The ??? is on the first floor at G-8. Examine it to get the key item Lynx pelt."},
+    {"title": "Trade the Vellum to the Optistery door", "note": "Windurst Waters [S], F-8. Cutscene.",
+     "done": [{"event": "94:146"}],
+     "cutscene": "94:146",
+     "zone": 94, "spot": "optistery-door",
+     "head": "Trade the Vellum to the Optistery door", "text": "Trade exactly one sheet of Vellum and nothing else. You must hold the Lynx pelt. A cutscene plays and the pelt is taken. Then wait one game day."},
+    {"title": "Return to the Optistery door", "note": "Windurst Waters [S], F-8. You get the Scroll of Retrace.",
+     "done": [{"completed": true}],
+     "cutscene": "94:147",
+     "wait": {"day": "game"},
+     "zone": 94, "spot": "optistery-door",
+     "head": "Examine the Optistery door to finish", "text": "Come back after one game day. Examine the door for the last cutscene and the Scroll of Retrace. Keep a free inventory slot."}
   ]
 }

@@ -2,9 +2,8 @@
   "name": "Fallen Comrades",
   "label": "Bastok quest",
   "order": 11019,
-  "about": "Bastok quest.",
+  "about": "Recover a fallen comrade's name tag for Pavvke.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 88,
     "bit": 19
@@ -14,20 +13,56 @@
     "bit": 19
   },
   "requires": [],
+  "bring": [
+    {
+      "item": 13116,
+      "name": "Silver Name Tag",
+      "until": 2
+    }
+  ],
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Pavvke",
-      "note": "Pavvke, I-7.",
+      "title": "Talk to Pavvke",
+      "note": "Bastok Mines, I-7. Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "cutscene": "234:90",
+      "zone": 234,
+      "spot": "pavvke",
+      "head": "Talk to Pavvke",
+      "text": "You need Bastok fame level 2 to start this quest. Talk to Pavvke in Bastok Mines. He asks you to bring back a Silver Name Tag from Palborough Mines."
+    },
+    {
+      "title": "Have a Silver Name Tag",
+      "note": "Auction House, or from Onyx Quadav and Greater Quadav in Palborough Mines.",
+      "done": [
+        {
+          "item": 13116
+        },
+        {
+          "event": "234:91"
+        }
+      ],
+      "head": "Get a Silver Name Tag",
+      "text": "You can buy a Silver Name Tag on the Auction House, or farm one in Palborough Mines from Onyx Quadav or Greater Quadav (level 11 to 18; they detect by sound, are aggressive, and link). The tag is Rare, so you can only hold one at a time. If you farm it yourself, you can also activate the Records of Eminence objective Spoils (Silver Name Tag) under Combat (Spoils) 2."
+    },
+    {
+      "title": "Trade the Silver Name Tag to Pavvke",
+      "note": "Bastok Mines, I-7. Reward: 550 gil.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Pavvke",
-      "text": "",
+      "cutscene": "234:91",
       "zone": 234,
-      "spot": "pavvke"
+      "spot": "pavvke",
+      "head": "Trade the Silver Name Tag to Pavvke",
+      "text": "Trade one Silver Name Tag to Pavvke in Bastok Mines to finish the quest and receive 550 gil. This quest is repeatable, one tag at a time."
     }
   ]
 }

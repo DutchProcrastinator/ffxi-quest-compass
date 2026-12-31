@@ -3,9 +3,8 @@
   "label": "Bastok 6-1",
   "page": "Bastok Mission 6-1",
   "order": 9112,
-  "about": "Bastok mission.",
+  "about": "Investigate rumors of a new Galkan Talekeeper for Bastok.",
   "checked": false,
-  "stub": true,
   "mission": 16,
   "current": {
     "log": 65535,
@@ -17,18 +16,74 @@
   "finished": "Next is The Pirates' Cove.",
   "steps": [
     {
-      "title": "Go to Medicine Eagle",
-      "note": "Medicine Eagle, H-5.",
+      "title": "Accept the mission",
+      "note": "Any Bastok Gate Guard.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "places": [
+        [236, "argus"],
+        [235, "cleades"],
+        [234, "rashid"],
+        [237, "malduc"]
+      ],
+      "head": "Talk to a Bastok Gate Guard",
+      "text": "If the mission is not offered yet, trade crystals to a Conquest NPC to raise your Rank bar first. Then talk to any Bastok Gate Guard to accept the mission: Argus in Port Bastok at L-7, Cleades in Bastok Markets at D-11, Rashid in Bastok Mines at H-10, or Malduc in Metalworks at J-8."
+    },
+    {
+      "title": "Talk to Medicine Eagle",
+      "note": "Medicine Eagle, Bastok Mines H-5. Cutscene.",
+      "done": [
+        {
+          "event": "234:180"
+        }
+      ],
+      "zone": 234,
+      "spot": "medicine-eagle",
+      "head": "Talk to Medicine Eagle in Bastok Mines",
+      "text": "Go to the north end of Bastok Mines and talk to Medicine Eagle at H-5 for a cutscene."
+    },
+    {
+      "title": "Talk to Drake Fang",
+      "note": "Drake Fang, Zeruhn Mines H-6. Cutscene.",
+      "done": [
+        {
+          "event": "172:200"
+        }
+      ],
+      "zone": 172,
+      "spot": "drake-fang",
+      "head": "Talk to Drake Fang in Zeruhn Mines",
+      "text": "Enter Zeruhn Mines from Bastok Mines at D-7. Talk to Drake Fang near the boat at H-6 for a cutscene."
+    },
+    {
+      "title": "Get the Altepa moonpebble",
+      "note": "???, Western Altepa Desert G-8. Battle, then key item: Altepa moonpebble.",
+      "done": [
+        {
+          "key_item": 266
+        }
+      ],
+      "zone": 125,
+      "spot": "qm2",
+      "head": "Examine ??? in Western Altepa Desert and defeat the Sphinxes",
+      "text": "Find the ??? on the west side of G-8 between three glowing rocks. Examining it spawns two level 62 manticore NMs, Eastern Sphinx and Western Sphinx, with about 7,000 HP each and immunity to Sleep and Lullaby. Defeat both (or defeat one while the other is despawned), then examine the ??? again before zoning to receive the Altepa moonpebble key item; zoning first resets the fight."
+    },
+    {
+      "title": "Talk to Tall Mountain",
+      "note": "Tall Mountain, Bastok Mines J-7. Completes the mission.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "234:182",
-      "head": "Go to Medicine Eagle",
-      "text": "",
       "zone": 234,
-      "spot": "medicine-eagle"
+      "spot": "tall-mountain",
+      "head": "Talk to Tall Mountain in Bastok Mines",
+      "text": "Return to Bastok Mines and talk to Tall Mountain on the bottom level near the restricted area at J-7 for a cutscene that completes the mission and awards rank points."
     }
   ],
   "completed": {

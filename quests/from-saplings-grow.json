@@ -2,9 +2,8 @@
   "name": "From Saplings Grow",
   "label": "Windurst quest",
   "order": 12078,
-  "about": "Windurst quest.",
+  "about": "Earn a new archery weapon skill through training with a special bow.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 96,
     "bit": 85
@@ -17,18 +16,92 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Perih Vashai",
-      "note": "Perih Vashai, K-7.",
+      "title": "Talk to Perih Vashai",
+      "note": "Windurst Woods, K-7. You receive the Bow of Trials and the Weapon training guide.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 343
+        }
+      ],
+      "cutscene": "241:661",
+      "zone": 241,
+      "spot": "perih-vashai",
+      "head": "Talk to Perih Vashai",
+      "text": "You need to be a level 71 or higher Ranger with an Archery skill of 250 or more, and have no other weapon skill quest active. Talk to Perih Vashai to start. Keep a free inventory slot for the Bow of Trials."
+    },
+    {
+      "title": "Break the bow's latent effect",
+      "note": "Earn 300 points with the Bow of Trials.",
+      "done": [],
+      "head": "Earn 300 points with the Bow of Trials",
+      "text": "Equip the Bow of Trials and use weapon skills or close skillchains on monsters that give experience. A weapon skill without a skillchain gives 5 points, and closing a level 1, 2 or 3 skillchain gives 7, 9 or 11. The latent is broken when its elemental resistances disappear from your active resistances. The item's description does not change."
+    },
+    {
+      "title": "Trade the bow to Perih Vashai",
+      "note": "Windurst Woods, K-7. You receive the Map to the Annals of Truth.",
+      "done": [
+        {
+          "event": "241:664"
+        },
+        {
+          "key_item": 344
+        }
+      ],
+      "zone": 241,
+      "spot": "perih-vashai",
+      "head": "Trade the Bow of Trials to Perih Vashai",
+      "text": "Trade only the Bow of Trials to Perih Vashai. If the bow does not have 300 points yet, you don't get the map: keep using it. If you lost the bow, talk to Perih Vashai to ask for another one."
+    },
+    {
+      "title": "Defeat Stolas",
+      "note": "Cape Teriggan, G-7. Examine the ??? to make it appear.",
+      "done": [],
+      "zone": 113,
+      "spot": "stolas-qm",
+      "head": "Examine the ??? and defeat Stolas",
+      "text": "Examine the ??? to make Stolas appear. It is a level 80 bird with Double Attack and Triple Attack. It is weak to ice and resists magic damage. Take Silent Oil and Prism Powder for the way through Kuftal Tunnel; they are on the Auction House and can be made with Alchemy. If you lose, examine the ??? again."
+    },
+    {
+      "title": "Examine the ??? again",
+      "note": "Cape Teriggan, G-7. You receive the Annals of Truth.",
+      "done": [
+        {
+          "key_item": 345
+        }
+      ],
+      "zone": 113,
+      "spot": "stolas-qm",
+      "head": "Examine the ??? again for the Annals of Truth",
+      "text": "Right after the fight, examine the ??? again to get the Annals of Truth. Do this before you leave the zone. If you left first, you have to defeat Stolas again."
+    },
+    {
+      "title": "Return to Perih Vashai",
+      "note": "Windurst Woods, K-7. You learn Empyreal Arrow.",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "241:666",
-      "head": "Go to Perih Vashai",
-      "text": "",
       "zone": 241,
-      "spot": "perih-vashai"
+      "spot": "perih-vashai",
+      "cutscene": "241:666",
+      "head": "Talk to Perih Vashai",
+      "text": "Talk to Perih Vashai with the Annals of Truth to finish the quest and learn Empyreal Arrow."
+    }
+  ],
+  "bring": [
+    {
+      "item": 4165,
+      "name": "Silent Oil",
+      "until": 3
+    },
+    {
+      "item": 4164,
+      "name": "Prism Powder",
+      "until": 3
     }
   ]
 }

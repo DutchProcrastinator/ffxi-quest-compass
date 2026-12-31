@@ -3,9 +3,8 @@
   "label": "Aht Urhgan 11",
   "page": "Aht Urhgan Mission 11",
   "order": 3010,
-  "about": "Treasures of Aht Urhgan mission.",
+  "about": "Return to Salaheem's Sentinels for your next assignment.",
   "checked": false,
-  "stub": true,
   "mission": 10,
   "current": {
     "log": 128,
@@ -17,16 +16,23 @@
   "finished": "Next is Royal Puppeteer.",
   "steps": [
     {
-      "title": "Follow BG Wiki's walkthrough",
-      "note": "BG Wiki says what to do.",
+      "title": "Return to Salaheem's Sentinels",
+      "note": "Aht Urhgan Whitegate, I-10. Cutscene on entering.",
+      "zone": 50,
+      "spot": "salaheems-sentinels",
+      "wait": {
+        "day": "game",
+        "zone": true,
+        "after": "astral-waves"
+      },
+      "cutscene": "50:3070",
       "done": [
         {
           "completed": true
         }
       ],
-      "cutscene": "80:87",
-      "head": "Follow BG Wiki's walkthrough",
-      "text": ""
+      "head": "Return to Salaheem's Sentinels",
+      "text": "Wait for the next Vana'diel day and change zones after Astral Waves, then return to Naja Salaheem at Salaheem's Sentinels (I-10). The cutscene plays as you step onto the first platform inside and completes the mission."
     }
   ]
 }

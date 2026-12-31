@@ -2,9 +2,8 @@
   "name": "Imperial Espionage",
   "label": "Abyssea quest",
   "order": 5160,
-  "about": "Abyssea quest.",
+  "about": "Gather information on the four nations of Altana for a stranger in Abyssea - Uleguerand.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 224,
     "bit": 70
@@ -17,16 +16,70 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Abyssea - Uleguerand",
-      "note": "BG Wiki says what to do.",
+      "title": "Talk to Tyamah",
+      "note": "Abyssea - Uleguerand, F-7 (Conflux #7). Starts the quest.",
+      "done": [
+        {
+          "active": true
+        }
+      ],
+      "head": "Talk to Tyamah",
+      "text": "You need fame level 2 in Abyssea - Uleguerand to start this quest. Talk to Tyamah near Veridical Conflux #7 at F-7. He asks you to gather information from four people around the zone.",
+      "zone": 253,
+      "spot": "tyamah"
+    },
+    {
+      "title": "Talk to Purere",
+      "note": "Abyssea - Uleguerand, F-7 (Conflux #7).",
+      "any_order": true,
+      "done": [],
+      "head": "Talk to Purere",
+      "text": "Talk to Purere near Veridical Conflux #7 at F-7, right by Tyamah. You can speak to the four contacts in any order.",
+      "zone": 253,
+      "spot": "purere"
+    },
+    {
+      "title": "Talk to Latifah",
+      "note": "Abyssea - Uleguerand, J-5 (Conflux #6).",
+      "any_order": true,
+      "done": [],
+      "head": "Talk to Latifah",
+      "text": "Talk to Latifah near Veridical Conflux #6 at J-5. You can speak to the four contacts in any order.",
+      "zone": 253,
+      "spot": "latifah"
+    },
+    {
+      "title": "Talk to Valderotaux",
+      "note": "Abyssea - Uleguerand, K-9 (Conflux #5).",
+      "any_order": true,
+      "done": [],
+      "head": "Talk to Valderotaux",
+      "text": "Talk to Valderotaux near Veridical Conflux #5 at K-9. Take the southern tunnel from the conflux to reach him. You can speak to the four contacts in any order.",
+      "zone": 253,
+      "spot": "valderotaux"
+    },
+    {
+      "title": "Talk to Polly",
+      "note": "Abyssea - Uleguerand, G-11 (Conflux #1).",
+      "any_order": true,
+      "done": [],
+      "head": "Talk to Polly",
+      "text": "Talk to Polly near Veridical Conflux #1 at G-11. You can speak to the four contacts in any order.",
+      "zone": 253,
+      "spot": "polly"
+    },
+    {
+      "title": "Return to Tyamah",
+      "note": "Abyssea - Uleguerand, F-7 (Conflux #7). Reward: 1,000 Cruor.",
       "done": [
         {
           "completed": true
         }
       ],
-      "head": "Go to Abyssea - Uleguerand",
-      "text": "",
-      "zone": 253
+      "head": "Return to Tyamah",
+      "text": "After speaking with all four contacts, return to Tyamah at F-7 near Veridical Conflux #7. He rewards you with 1,000 Cruor.",
+      "zone": 253,
+      "spot": "tyamah"
     }
   ]
 }

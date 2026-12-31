@@ -2,9 +2,8 @@
   "name": "Trial by Earth",
   "label": "Bastok quest",
   "order": 11061,
-  "about": "Bastok quest.",
+  "about": "Face the avatar of earth in the Cloister of Tremors.",
   "checked": false,
-  "stub": true,
   "current": {
     "log": 88,
     "bit": 61
@@ -17,18 +16,48 @@
   "finished": "Quest complete.",
   "steps": [
     {
-      "title": "Go to Juroro",
-      "note": "Juroro, I-8.",
+      "title": "Talk to Juroro",
+      "note": "Port Bastok, I-8. You get the Tuning fork of earth.",
+      "done": [
+        {
+          "active": true
+        },
+        {
+          "key_item": 329
+        }
+      ],
+      "cutscene": "236:249",
+      "zone": 236,
+      "spot": "juroro",
+      "head": "Talk to Juroro",
+      "text": "You need Bastok fame level 6 to start this quest. Talk to Juroro and accept the trial to receive the Tuning fork of earth. If you have the fame and she does not offer the quest, speak with her again until her dialogue changes."
+    },
+    {
+      "title": "Defeat Titan Prime",
+      "note": "Quicksand Caves, C-8, to Cloister of Tremors. You get the Whisper of tremors.",
+      "done": [
+        {
+          "key_item": 321
+        }
+      ],
+      "zone": 208,
+      "spot": "cloister-of-tremors",
+      "head": "Enter the Cloister of Tremors and defeat Titan Prime",
+      "text": "Watch for hidden tunnels and falls on the way through Quicksand Caves. Inside the Cloister of Tremors, examine the Earth Protocrystal to enter the battlefield Trial by Earth. Up to 6 party members can enter, each with a Tuning fork of earth, and Trust magic cannot be used. The time limit is 30 minutes; Titan Prime is level 60, detects magic from a long range, and uses Earthen Fury 10 minutes into the fight. Winning gives you the Whisper of tremors; if you lose, return to Juroro for a new Tuning fork of earth."
+    },
+    {
+      "title": "Return to Juroro",
+      "note": "Port Bastok, I-8. Choose a reward.",
       "done": [
         {
           "completed": true
         }
       ],
       "cutscene": "236:252",
-      "head": "Go to Juroro",
-      "text": "",
       "zone": 236,
-      "spot": "juroro"
+      "spot": "juroro",
+      "head": "Return to Juroro",
+      "text": "Talk to Juroro with the Whisper of tremors to choose one reward: a pact with Titan, Earth Belt, Earth Ring, Titan's Cudgel, Desert Light, or 10,000 gil. Leave a free inventory slot if you pick an item. You can also keep the Whisper of tremors instead of finishing if you need it for The Moonlit Path. This quest can be repeated once per Earth day."
     }
   ]
 }

@@ -2,34 +2,27 @@
   "name": "Her Memories: Old Bean",
   "label": "Crystal War quest",
   "order": 7065,
-  "about": "Crystal War quest.",
+  "about": "Deliver a dish from a pub owner to his old friend in San d'Oria.",
   "checked": false,
-  "stub": true,
-  "current": {
-    "log": 136,
-    "bit": 65
-  },
-  "completed": {
-    "log": 200,
-    "bit": 65
-  },
-  "requires": [
-    "her-memories-homecoming-queen"
-  ],
+  "current": {"log": 136, "bit": 65},
+  "completed": {"log": 200, "bit": 65},
+  "requires": ["her-memories-homecoming-queen"],
   "finished": "Quest complete.",
   "steps": [
-    {
-      "title": "Go to Thierride",
-      "note": "Thierride, G-7.",
-      "done": [
-        {
-          "completed": true
-        }
-      ],
-      "head": "Go to Thierride",
-      "text": "",
-      "zone": 232,
-      "spot": "thierride"
-    }
+    {"title": "Talk to Thierride", "note": "Port San d'Oria, G-7, Rusty Anchor Pub. Starts the quest; you get Thierride's bean creation.",
+     "done": [{"active": true}, {"event": "232:792"}, {"key_item": 1604}],
+     "zone": 232, "spot": "thierride",
+     "head": "Speak to Thierride in Port San d'Oria",
+     "text": "You need Her Memories: Homecoming Queen started first: it opens this sub-quest. Thierride is inside the Rusty Anchor Pub at G-7, near Home Point #1. Talk to him to start the quest and get the key item Thierride's bean creation."},
+    {"title": "Bring the dish to Amaura", "note": "Southern San d'Oria, G-6, near Home Point #4. She takes the bean creation.",
+     "done": [{"event": "230:958"}],
+     "zone": 230, "spot": "amaura",
+     "head": "Speak to Amaura in Southern San d'Oria",
+     "text": "Amaura is at G-6, near Home Point #4. Talk to her and let her try the dish. She may show more than one cutscene; the one where you give her the dish is the one for this quest. Another cutscene with Lilisette belongs to Her Memories: Of Malign Maladies."},
+    {"title": "Return to Thierride", "note": "Port San d'Oria, G-7. You get a Tiny memory fragment.",
+     "done": [{"completed": true}],
+     "zone": 232, "spot": "thierride",
+     "head": "Return to Thierride in Port San d'Oria",
+     "text": "Go back to Thierride in the Rusty Anchor Pub at G-7. Talk to him to finish the quest and get a Tiny memory fragment."}
   ]
 }
