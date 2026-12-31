@@ -671,6 +671,19 @@ frames()
 command('go')
 assert(not text('Your own route'))
 
+local function switch_button(label, value)     -- on the Settings page, one of the add-on buttons
+    icon('settings')
+    frames()
+    local at = read_on(label).set_location
+    for _, object in pairs(texts) do
+        if words(object) == value and visible(object) and math.abs(object.set_location[2] - at[2]) < 8 then
+            click(object.set_location[1] + 2, object.set_location[2] + 5)
+            return frames()
+        end
+    end
+    error('no switch: ' .. label)
+end
+
 do      -- with the Superwarp add-on there, a button types a teleport's command in chat, and only a click does
     local travel_command, path = travel.superwarp, windower.windower_path
     travel.superwarp = function() return '//hp Test 1' end
@@ -685,6 +698,12 @@ do      -- with the Superwarp add-on there, a button types a teleport's command 
     assert(#sent == before, 'sent without a click')
     press('Superwarp')
     assert(#sent == before + 1 and sent[#sent] == 'input //hp Test 1', sent[#sent])
+    switch_button('Superwarp button at teleports', 'Off')     -- the command stays, without its button
+    command('go', 'southern', 'san')
+    frames()
+    read_on('//hp Test 1')
+    assert(not labelled('Superwarp'), 'a button that is switched off')
+    switch_button('Superwarp button at teleports', 'On')
     command('go')
     travel.superwarp, windower.windower_path = travel_command, path
     frames()
@@ -709,7 +728,15 @@ do      -- on a step that says FastCS gets in the way, a button unloads it, and 
     assert(not button('Unload FastCS'), 'a button without FastCS installed')
     os.execute('mkdir -p "' .. root .. '/cs/addons/fastcs"')
     assert(io.open(root .. '/cs/addons/fastcs/fastcs.lua', 'w')):close()
+    switch_button('Unload FastCS button at cutscenes', 'Off')
+    command('go', 'southern', 'san')
     command('go')
+    frames()
+    assert(not button('Unload FastCS'), 'a button that is switched off')
+    switch_button('Unload FastCS button at cutscenes', 'On')
+    command('go', 'southern', 'san')
+    command('go')
+    frames()
     local before = #sent
     assert(button('Unload FastCS'))
     assert(#sent == before, 'sent without a click')

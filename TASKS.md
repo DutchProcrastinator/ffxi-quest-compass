@@ -30,6 +30,7 @@
 - None known.
 
 ## Recently Completed
+- [2026-12-31] Version 1.0.1: the Superwarp and Unload FastCS buttons can be switched off in Settings (both on at first). Tests; not tried in the game.
 - [2026-12-31] Versions 0.99.9 to 0.99.11: a map you miss on Upgrades leads to the quickest vendor or to where it is got; In Defiant Challenge's crumb spots and seven squares fixed; routes through Delkfutt's Tower porters. Tests; not tried in the game.
 - [2026-12-31] Version 0.99.8: cutscene estimates include the scenes' pauses (Betrayal at Beaucedine's end: 4 min before, 10 now); reading times timed earlier are dropped once. Tests; the owner checked it in the game.
 - [2026-12-31] Version 0.99.7: bug hunt in `source/`: table and battle template code no longer shows in four quests' BG Wiki texts; Wrath of the Opo-opos has its bag sign again; `check_quest.py` knows `scan`, keeps each nation's missions apart and knows six more server spellings. Tests; not tried in the game.

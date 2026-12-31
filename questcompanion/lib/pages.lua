@@ -182,7 +182,8 @@ local function travel_rows(app, rows)
                     add(rows, {text = leg.from .. ': ' .. leg.text, back = 'panel', tight = true})
                     if leg.command then
                         add(rows, {text = leg.command, color = 'me', indent = 10, back = 'panel', tight = true,
-                                   buttons = {{'Superwarp', function() app.superwarp(leg.command) end}}})
+                                   buttons = app.memory.superwarp_button ~= false
+                                       and {{'Superwarp', function() app.superwarp(leg.command) end}} or nil})
                     end
                 end
                 if not way.legs[1] then add(rows, {text = way.name, back = 'panel', tight = true}) end
@@ -316,7 +317,7 @@ function pages.quest(app)
     -- Stays until you load it again, also when the step that asked for it is done.
     if app.fastcs_off then
         add(rows, {text = 'FastCS is unloaded.', color = 'claim', buttons = {{'Load FastCS', function() app.fastcs(false) end}}})
-    elseif advised and app.has_addon('fastcs') then
+    elseif advised and memory.fastcs_button ~= false and app.has_addon('fastcs') then
         add(rows, {buttons = {{'Unload FastCS', function() app.fastcs(true) end}}})
     end
     -- What is left to do after the quest: shown from the start, ticked only once it is finished.
@@ -1032,7 +1033,12 @@ function pages.settings(app)
         head('Warnings'),
         toggle('Warn on new day when waiting', 'notify'),
         toggle('Warn when rings run out', 'rings', function() memory.lost = {} end),
-        toggle('Warn when Warp Ring is still equipped', 'warp_ring'))
+        toggle('Warn when Warp Ring is still equipped', 'warp_ring'),
+        gap(),
+        head('Add-on buttons'),
+        toggle('Superwarp button at teleports', 'superwarp_button'),
+        toggle('Unload FastCS button at cutscenes', 'fastcs_button'),
+        note('Shown only if you have that add-on.'))
     return rows, 'Settings'
 end
 
