@@ -4,7 +4,6 @@
 Get 1.0 out, which also goes to Windower. The owner tested A1-A4, L1-L3, L6-L9, M1, M2 and M4 of the in-game checks on 2026-12-31; the other checks there wait until after 1.0.
 
 ## Before 1.0
-- Repeat M1 (ticks kept after a reload) and M2 (no instance maps on Upgrades): the installed copy was 0.97, older than both changes. 0.99.7 is installed now.
 - The owner: ask on Windower's Discord about the open points in `docs/windower-submission.md` (GPL data, size).
 - Then: version 1.0, `python3 tools/build_release.py`, GitHub release, Windower pull request (ask first).
 
