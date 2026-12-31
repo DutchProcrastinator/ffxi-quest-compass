@@ -391,8 +391,46 @@ local function keyed(values)
     return out
 end
 
--- The sections of the page. game: {res, folder, progress, player, spells, bags, masters, master}: bags are the slots
--- of inventory, safe, sack and locker by name, nil while zoning.
+local uses, uses_of       -- bg-wiki/uses.lua: what asks for each item, by its name
+
+-- What you have that an unfinished quest or an upgrade asks for, so you don't sell it or throw it away.
+local function keeping(who)
+    if uses_of ~= who.folder then
+        local chunk = loadfile(who.folder .. 'bg-wiki/uses.lua')
+        uses_of, uses = who.folder, chunk and chunk()
+    end
+    if not uses then return nil end
+    local rows = {}
+    for _, id in ipairs(sorted_ids(who.stored)) do
+        local item = who.res.items[id]
+        local found = item and (uses[plain(item.en or '')] or uses[plain(item.enl or '')])
+        local wanted, quest = {}, nil
+        for _, use in ipairs(found or {}) do
+            local asks = use[2] and story.by_id[use[2]]
+            if not (asks and story.completed(asks, who.progress)) then
+                wanted[#wanted + 1] = use[1]
+                quest = quest or asks and use[2]
+            end
+        end
+        if wanted[1] then
+            local total, places = 0, {}
+            for _, place in ipairs(who.stored[id]) do
+                total, places[#places + 1] = total + place[2], place[1]
+            end
+            table.sort(wanted)
+            local more = #wanted > 4 and (' and %d more'):format(#wanted - 4) or ''
+            local need = ('For %s%s. In %s.'):format(table.concat(wanted, ', ', 1, math.min(#wanted, 4)), more,
+                                                    table.concat(places, ', '))
+            rows[#rows + 1] = row(item.en, false, 'x' .. total, need, nil, quest, links.url(item.enl or item.en))
+        end
+    end
+    table.sort(rows, function(a, b) return a.name < b.name end)
+    return section('keep', "Don't sell", rows, 'What you have that an unfinished quest or an upgrade asks for. A finished '
+                   .. 'quest no longer counts, also one you can repeat. Crafting is not looked at.', false)
+end
+
+-- The sections of the page. game: {res, folder, progress, player, spells, bags, masters, master, stored}: bags are the
+-- slots of inventory, safe, sack and locker by name, nil while zoning; stored is what is in all bags, by item id.
 function upgrades.sections(game)
     story.list()
     local who = {}
@@ -406,6 +444,7 @@ function upgrades.sections(game)
     local function add(found)
         if found and found.rows[1] then out[#out + 1] = found end
     end
+    add(keeping(who))
     add(storage(who))
     add(jobs(who))
     add(weapon_skills(who))

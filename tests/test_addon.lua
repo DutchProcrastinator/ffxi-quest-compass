@@ -354,7 +354,7 @@ local pages = require('lib/pages')
 local nothing = {quests = {}, events = {}, key_items = {}, items = {}}
 local app = {memory = {ticks = {}, marks = {}, logs = {}, events = {}}, view = {open = {}, scroll = {}}, res = require('resources'),
              zone = 87, progress = nothing, quest = story.list()[1],
-             current_plan = function() end, destination = function() end,
+             current_plan = function() end, destination = function() end, holdings = function() return {} end,
              linked = function(words) return words, {} end, named = function(name) return name, {} end}
 app.view.link = {name = 'Test Zone'}
 for name, page in pairs(pages) do
@@ -1654,6 +1654,22 @@ do
     assert(by_id['spells-WhiteMagic'].rows[1].note == 'PLD 5')
     assert(by_id.trusts.rows[1].done and by_id.mounts.rows[1].name == 'Chocobo companion')
     assert(by_id.crafts.rows[1].note == 'level 3' and not by_id.crafts.counted)
+
+    -- Don't sell: what you hold that is still asked for, and not once its quest is done.
+    res.items[501] = {en = 'Elixir', enl = 'elixir'}
+    res.items[502] = {en = 'Chestnut', enl = 'chestnut'}
+    game.stored = {[501] = {{'inventory', 1}, {'Mog Safe', 2}}, [502] = {{'inventory', 1}}}
+    local kept = upgrades.sections(game)[1]
+    assert(kept.id == 'keep' and #kept.rows == 1 and kept.rows[1].name == 'Elixir' and kept.rows[1].note == 'x3')
+    assert(kept.rows[1].need:find('The Truth Lies Hid', 1, true) and kept.rows[1].quest)
+    local truth = own_story.by_id['the-truth-lies-hid']
+    local flags = {}
+    for byte = 0, 31 do
+        flags[byte + 1] = ('%02x'):format(byte == math.floor(truth.done_bit / 8) and 2 ^ (truth.done_bit % 8) or 0)
+    end
+    game.progress.quests[tostring(truth.done_log)] = table.concat(flags)
+    kept = upgrades.sections(game)[1].rows[1]
+    assert(kept.need:find('Forging New Bonds', 1, true) and not kept.need:find('The Truth Lies Hid', 1, true))
 end
 command('records')
 frames()

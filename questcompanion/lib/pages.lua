@@ -870,7 +870,8 @@ local function character_now(app)
     end
     if bags.inventory == 0 then bags = nil end      -- while zoning
     return {res = app.res, folder = windower.addon_path, progress = app.progress, player = player,
-            spells = windower.ffxi.get_spells and windower.ffxi.get_spells(), bags = bags, master = app.memory.master}
+            spells = windower.ffxi.get_spells and windower.ffxi.get_spells(), bags = bags, master = app.memory.master,
+            stored = app.holdings()}
 end
 
 local function upgrade_rows(app, rows, found, all)

@@ -504,8 +504,10 @@ def main():
     guide = Guide(SOURCE / "quests", {}, {})
     ways = guide.ways
     db, words = ROOT / "questcompanion" / "db", ROOT / "questcompanion" / "bg-wiki"
-    # Made by tools/build_models.py and build_mounts.py, which need a LandSandBoat checkout.
-    kept = {path: path.read_bytes() for path in (db / "models.lua", db / "mounts.lua") if path.exists()}
+    # Made by tools/build_models.py and build_mounts.py, which need a LandSandBoat checkout, and by build_uses.py,
+    # which needs the wiki dump.
+    kept = {path: path.read_bytes() for path in (db / "models.lua", db / "mounts.lua", words / "uses.lua")
+            if path.exists()}
     for folder in (db, words):
         shutil.rmtree(folder, ignore_errors=True)
         folder.mkdir(parents=True)
@@ -582,7 +584,7 @@ def main():
     }, "The expansions, from quest-compass (GPL-3.0-or-later).")
 
     (words / "README.md").write_text(
-        "# Text from BG Wiki\n\nThe `words*.lua` files hold text from [BG Wiki](https://www.bg-wiki.com), copied by "
+        "# Text from BG Wiki\n\nThe `words*.lua` and `uses.lua` files hold text and names from [BG Wiki](https://www.bg-wiki.com), copied by "
         f"Quest Compass,\nunder [{licence['name']}]({licence.get('url', '')}). Credit is BG Wiki and its editors; each entry\n"
         "names its page and says what was changed. They are **not** under this project's GPL: noncommercial use only,\n"
         "and share alike. Delete this folder to have the add-on without them.\n", encoding="utf8")

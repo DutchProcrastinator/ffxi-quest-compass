@@ -3,7 +3,7 @@
 -- you click its Superwarp button. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.90'
+_addon.version = '0.91'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -146,18 +146,31 @@ local STORES = {[0] = 'inventory', 'Mog Safe', 'Storage', 'Temporary', 'Mog Lock
                 'Wardrobe', 'Mog Safe 2', 'Wardrobe 2', 'Wardrobe 3', 'Wardrobe 4', 'Wardrobe 5', 'Wardrobe 6',
                 'Wardrobe 7', 'Wardrobe 8'}
 
--- Where the items of a quest's Bring lines are, over all bags: {item = {{bag, count}, ...}}. The inventory comes first.
-local function find_items(bring)
+-- What is where, over all bags: {item = {{bag, count}, ...}}, the inventory first. With wanted, only those items.
+function app.holdings(wanted)
     local found = {}
-    if #bring == 0 then return found end
-    for _, entry in ipairs(bring) do found[entry.item] = {} end
     for bag = 0, #STORES do
         local count = {}
         for _, item in pairs(windower.ffxi.get_items(bag) or {}) do
-            if type(item) == 'table' and found[item.id] then count[item.id] = (count[item.id] or 0) + item.count end
+            if type(item) == 'table' and item.id and item.id > 0 and (not wanted or wanted[item.id]) then
+                count[item.id] = (count[item.id] or 0) + item.count
+            end
         end
-        for id, number in pairs(count) do table.insert(found[id], {STORES[bag], number}) end
+        for id, number in pairs(count) do
+            found[id] = found[id] or {}
+            table.insert(found[id], {STORES[bag], number})
+        end
     end
+    return found
+end
+
+-- Where the items of a quest's Bring lines are.
+local function find_items(bring)
+    local wanted = {}
+    if #bring == 0 then return wanted end
+    for _, entry in ipairs(bring) do wanted[entry.item] = true end
+    local found = app.holdings(wanted)
+    for id in pairs(wanted) do found[id] = found[id] or {} end
     return found
 end
 

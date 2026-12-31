@@ -29,7 +29,7 @@ Read `HANDOFF.md` (if present), `TASKS.md` and `DECISIONS.md` before exploring o
 ## Verify
 - `luajit tests/test_addon.lua`
 - After a change in `source/`: `(cd source && python3 -B -m unittest discover tests)`, `python3 tools/build_data.py`,
-  then `git checkout questcompanion/db/locks.lua`.
+  then `git checkout questcompanion/db/locks.lua`. When what quests need changed: `python3 tools/build_uses.py`.
 
 ## Wrap-up
 Verify first. Keep `README.md`, `TASKS.md`, `DECISIONS.md` and `HANDOFF.md` current. Make small commits after verified changes and push to `origin` without asking.
