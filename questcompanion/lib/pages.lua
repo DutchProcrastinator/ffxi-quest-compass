@@ -898,6 +898,15 @@ function pages.upgrades(app)
         end
     end
     local rows = {{text = 'Show', buttons = {{'Missing', show_all(false), not view.all_upgrades}, {'All', show_all(true), view.all_upgrades == true}}}}
+    local function place(label, key)
+        local on = app.memory[key] ~= false
+        return {function()
+            app.memory[key] = not on
+            app.changed()
+        end, check = true, on = on, label = label}
+    end
+    add(rows, {text = "Don't sell", buttons = {place('In inventory', 'keep_inventory'), place('In storage', 'keep_storage')}})
+    game.places = {inventory = app.memory.keep_inventory ~= false, storage = app.memory.keep_storage ~= false}
     if not next(app.progress.quests) then add(rows, note('The game has not sent your quest log yet: change zones once.')) end
     for _, found in ipairs(upgrades.sections(game)) do
         local have, open = 0, 0

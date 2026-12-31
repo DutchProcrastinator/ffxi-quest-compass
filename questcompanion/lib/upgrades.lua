@@ -394,7 +394,8 @@ end
 local uses, uses_of       -- bg-wiki/uses.lua: what asks for each item, by its name
 
 -- What you have that an unfinished quest or mission, or an upgrade, asks for, so you don't sell it or throw it
--- away. Two sections; an item both ask for is in both.
+-- away. Two sections; an item both ask for is in both. who.places leaves out the inventory or the storage (every
+-- other bag) when false.
 local function keeping(who)
     if uses_of ~= who.folder then
         local chunk = loadfile(who.folder .. 'bg-wiki/uses.lua')
@@ -402,8 +403,13 @@ local function keeping(who)
     end
     if not uses then return {} end
     local quests, others = {}, {}
+    local shown = who.places or {}
     for _, id in ipairs(sorted_ids(who.stored)) do
-        local item = who.res.items[id]
+        local held = {}
+        for _, place in ipairs(who.stored[id]) do
+            if shown[place[1] == 'inventory' and 'inventory' or 'storage'] ~= false then held[#held + 1] = place end
+        end
+        local item = held[1] and who.res.items[id]
         local found = item and (uses[plain(item.en or '')] or uses[plain(item.enl or '')])
         local asked, upgraded, quest = {}, {}, nil
         for _, use in ipairs(found or {}) do
@@ -418,7 +424,7 @@ local function keeping(who)
         local function add(rows, wanted, open)
             if not wanted[1] then return end
             local total, places = 0, {}
-            for _, place in ipairs(who.stored[id]) do
+            for _, place in ipairs(held) do
                 total, places[#places + 1] = total + place[2], place[1]
             end
             table.sort(wanted)
@@ -439,7 +445,7 @@ local function keeping(who)
                     .. 'you still want that upgrade or not. Crafting is not looked at.', false)}
 end
 
--- The sections of the page. game: {res, folder, progress, player, spells, bags, masters, master, stored}: bags are the
+-- The sections of the page. game: {res, folder, progress, player, spells, bags, masters, master, stored, places}: bags are the
 -- slots of inventory, safe, sack and locker by name, nil while zoning; stored is what is in all bags, by item id.
 function upgrades.sections(game)
     story.list()

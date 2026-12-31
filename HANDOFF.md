@@ -5,6 +5,7 @@ Reviewed the 0.86 fixes and the 0.87 import. 0.88/0.89: repeated names removed f
 four wiki links restored, `source/tools/queue/merge.py` builds on the project's files, `check_quest.py` accepts `count`.
 
 ## Current State
+- 0.93: "In inventory" / "In storage" checkboxes on the Upgrades page filter both Don't sell lists. Copied to Windower's folder, not tried in the game.
 - 0.92: "Don't sell" is two sections, quests/missions and upgrades, split by the wiki table's type (`build_uses.py`). Copied to Windower's folder, not tried in the game.
 - 0.91: Upgrades page, "Don't sell" (`tools/build_uses.py` writes `questcompanion/bg-wiki/uses.lua` from the wiki dump; `build_data.py` keeps it). Not tried in the game.
 - 0.90: "Keep the ..." reminders after quests whose item reward is needed later (`KEEP` in `tools/build_data.py`, from BG Wiki's usage tables). Not tried in the game.

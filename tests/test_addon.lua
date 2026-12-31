@@ -1676,6 +1676,15 @@ do
     local found = upgrades.sections(game)
     assert(found[1].id == 'keep-upgrades' and found[1].rows[1].need:find('Relic Weapons', 1, true))
     assert(found[2].id ~= 'keep')
+    -- The inventory and the storage can each be left out.
+    game.stored = {[503] = {{'inventory', 4}, {'Mog Safe', 2}}}
+    game.places = {inventory = false}
+    local row = upgrades.sections(game)[1].rows[1]
+    assert(row.note == 'x2' and row.need:find('In Mog Safe.', 1, true) and not row.need:find('inventory', 1, true))
+    game.places = {storage = false}
+    assert(upgrades.sections(game)[1].rows[1].note == 'x4')
+    game.places = {inventory = false, storage = false}
+    assert(upgrades.sections(game)[1].id ~= 'keep-upgrades')
 end
 command('records')
 frames()
@@ -1684,6 +1693,11 @@ do
     click(at[1] + 5, at[2] + 5)
 end
 need('Storage')
+need('In storage')
+press('In inventory')
+assert(image('checked.png') and image('check.png'), 'one filter off, one on')
+press('In inventory')
+assert(not image('check.png'))
 press('+ Storage')
 -- The made-up bags are full size, so only the flowers are left to do.
 need('Mog Safe 2')

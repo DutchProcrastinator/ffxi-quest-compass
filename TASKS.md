@@ -4,7 +4,7 @@
 Port as much of Quest Compass as possible into the add-on.
 
 ## Immediate Next Steps
-- Version 0.92 in the game: Upgrades, both Don't sell lists: they match your bags, each item is in the right list, opens without a stutter, and Open quest works.
+- Version 0.93 in the game: Upgrades, both Don't sell lists and their two checkboxes: they match your bags, each item is in the right list, opens without a stutter, and Open quest works.
 - Version 0.90 in the game: finish Bonds That Never Die or another quest with a kept item (Boy and the Beast list in `KEEP`, `tools/build_data.py`): the add-on stays on it and shows the Keep line under Optional.
 - Version 0.86 in the game: check the three hides in Breaking the Ice, the switch to trade instructions after speaking to Leadavox, and a later step ticking when you get its item early. Check that a preview ends on reaching its step and that the main map opens whole after switching characters.
 - Version 0.82 in the game: zoom the second map, log out and open that map on another character. It should show the whole map. Check that the main map redraws when the route disappears.
