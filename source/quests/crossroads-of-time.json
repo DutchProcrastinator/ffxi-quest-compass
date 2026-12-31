@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Enter Southern San d'Oria [S] from East Ronfaure [S]", "note": "The exit at G-6. Cutscene on arrival.",
      "done": [{"completed": true}],
+     "cutscene": "80:145",
      "zone": 81, "spot": "sandoria",
      "head": "Walk into Southern San d'Oria [S]", "text": "Walk in from East Ronfaure [S] to start the cutscene; a teleporter will not trigger it. If you are already in Southern San d'Oria [S], step out and come back in. The cutscene finishes the mission and flags Sandswept Memories."}
   ]

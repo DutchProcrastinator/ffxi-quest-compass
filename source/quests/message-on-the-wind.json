@@ -15,6 +15,7 @@
      "head": "Talk to Romualdo", "text": "Romualdo stands at K-9 in Metalworks, in the present. You need to be level 20 or higher. The quest does not show in your log yet: it starts in the next step."},
     {"title": "Talk to Romualdo in Batallia Downs [S]", "note": "Batallia Downs [S], I-7, on a hill just past the Rampart Gate. The quest starts.",
      "done": [{"active": true}],
+     "cutscene": "84:109",
      "zone": 84, "spot": "romualdo-s",
      "head": "Find Romualdo in the past", "text": "Go to the past and talk to Romualdo in Batallia Downs [S]. Past the Rampart Gate, find him up on a hill. Now the quest appears in your log. You can talk to him again for extra text."},
     {"title": "Talk to Childerich", "note": "Grauberg [S], E-12, by the Old Cabin. Cutscene.",
@@ -31,6 +32,7 @@
      "head": "Go back to Childerich", "text": "Talk to Childerich at E-12 again. You can talk to him once more for extra text."},
     {"title": "Report to Romualdo", "note": "Batallia Downs [S], I-7. You get the Smart Grenade.",
      "done": [{"completed": true}],
+     "cutscene": "84:111",
      "zone": 84, "spot": "romualdo-s",
      "head": "Tell Romualdo to finish", "text": "Talk to Romualdo in Batallia Downs [S] to finish the quest. Keep one inventory slot free for the Smart Grenade. For the title Windtalker: talk to Romualdo in Metalworks, then to Childerich in Grauberg [S] and pick the option \"Message on the Wind\"."}
   ]

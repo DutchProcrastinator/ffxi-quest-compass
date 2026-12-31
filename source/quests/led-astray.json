@@ -23,6 +23,7 @@
           "active": true
         }
       ],
+      "cutscene": "50:808",
       "zone": 50,
       "spot": "mhasbaf",
       "head": "Talk to Mhasbaf",
@@ -106,6 +107,7 @@
           "completed": true
         }
       ],
+      "cutscene": "53:305",
       "zone": 53,
       "spot": "tataroon",
       "head": "Talk to Tataroon",

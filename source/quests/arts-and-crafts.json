@@ -47,6 +47,7 @@
      "head": "Bring the letters to Hadahda", "text": "Talk to Hadahda once you have all seven letters. After the cutscene he gives you a bowl of sutlac, so keep one inventory slot free."},
     {"title": "Trade the sutlac to Hadahda", "note": "Aht Urhgan Whitegate, F-10. You get an Imperial Bronze Piece.",
      "done": [{"completed": true}],
+     "cutscene": "50:573",
      "zone": 50, "spot": "hadahda",
      "head": "Trade the bowl of sutlac to Hadahda", "text": "Trade the bowl of sutlac to Hadahda to finish and get an Imperial Bronze Piece. Keep one inventory slot free."}
   ]

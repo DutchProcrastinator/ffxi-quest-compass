@@ -11,6 +11,7 @@
   "steps": [
     {"title": "Talk to Koblakiq", "note": "Oldton Movalpolos, H-11. Starts the quest.",
      "done": [{"active": true}],
+     "cutscene": "11:7",
      "zone": 11, "spot": "koblakiq",
      "head": "Talk to Koblakiq to start the quest", "text": "Talk to Koblakiq at H-11 in Oldton Movalpolos and accept the quest. No other quest or item is needed to start it. Koblakiq asks you to search for Zeelozok, a brother who went to see the Orcish overlord in Davoi and stopped sending letters."},
     {"title": "Get a Soiled Letter", "note": "Orcish Footsoldiers in Davoi, level 44 to 47.",

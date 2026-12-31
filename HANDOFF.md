@@ -4,7 +4,7 @@
 0.98 to 0.99.1: preparation for 1.0 (crash-safe saving, two bugs, licence and readme in the add-on folder, `tools/build_release.py`, `docs/windower-submission.md`). Not tried in the game. Not copied to Windower: the in-game chat should copy `questcompanion/.` first.
 
 ## Current State
-- Add-on tests pass at 0.99.1. No known bugs.
+- Add-on tests pass at 0.99.2 (not copied to Windower yet). No known bugs.
 - Not tried in the game: 0.50, 0.57 and newer (the owner's list in `TESTING.local.md`, not committed).
 - The unused-event, no-test and no-server-script `LOOK` lines were not read one by one. Spots no walking line reaches are in `ISLANDS` (`source/tests/test_guide.py`), why not looked into.
 - Server checkout for `check_quest.py`: the small-scripts container's `/root/quest-compass-stubs/server` (2026-12-26); copy its `data` and `scripts` here to check map squares too.

@@ -11,6 +11,7 @@
   "steps": [
     {"title": "Enter Castle Zvahl Baileys [S] from Castle Zvahl Keep [S]", "note": "Castle Zvahl Keep [S], I-8. Cutscene starts the quest.",
      "done": [{"active": true}],
+     "cutscene": "138:13",
      "zone": 155, "spot": "baileys",
      "head": "Walk into Castle Zvahl Baileys [S] from Castle Zvahl Keep [S]", "text": "Walk out of Castle Zvahl Keep [S] at I-8 into Castle Zvahl Baileys [S]. A cutscene plays and starts the quest. You must enter from Castle Zvahl Keep [S]; a teleporter will not start it."},
     {"title": "Examine the ??? in Castle Zvahl Keep [S]", "note": "Map 3, south-west room at G-9. Cutscene.",

@@ -16,6 +16,7 @@
      "head": "Talk to Naiko-Paneiko", "text": "He stands just inside Crawlers' Nest [S], where you come in from Rolanberry Fields [S], at L-8. Talking to him starts the quest and gives you a key item, the Scoop-Dedicated Linkpearl. You need no other quest first."},
     {"title": "Answer Rakula-Motakula's questions", "note": "Rolanberry Fields [S], G-9, on a ballista up the hill behind the long fence.",
      "done": [],
+     "cutscene": "91:3",
      "zone": 91, "spot": "rakula-motakula",
      "head": "Talk to Rakula-Motakula and pass his quiz", "text": "He is on a ballista up the hill, behind the long fence. Choose to talk about the Mandragoras. He asks how many leafed, black and flowered mandragoras there are. The answers are 4, 4 and 5. If you pick the wrong subject or answer wrong, talk to Naiko-Paneiko, then come back and try again."},
     {"title": "Report to Naiko-Paneiko", "note": "Crawlers' Nest [S], L-8",

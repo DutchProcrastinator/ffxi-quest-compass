@@ -25,6 +25,7 @@
           "active": true
         }
       ],
+      "cutscene": "50:5030",
       "zone": 50,
       "spot": "abquhbah",
       "head": "Talk to Abquhbah",
@@ -110,6 +111,7 @@
           "key_item": 823
         }
       ],
+      "cutscene": "52:10",
       "any_order": true,
       "zone": 52,
       "spot": "mythralline-wellspring-5",

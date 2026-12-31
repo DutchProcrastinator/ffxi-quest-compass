@@ -41,7 +41,8 @@
         {
           "key_item": 343
         }
-      ]
+      ],
+      "cutscene": "233:43"
     },
     {
       "title": "Break the latent",
@@ -117,7 +118,8 @@
         {
           "completed": true
         }
-      ]
+      ],
+      "cutscene": "233:48"
     }
   ]
 }

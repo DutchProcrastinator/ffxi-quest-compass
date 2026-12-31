@@ -15,6 +15,7 @@
      "head": "Speak to Wazyih", "text": "Wazyih stands at F-11. Talk to him first, because Saliyahf only starts the quest after this talk. You need Aht Urhgan fame, and nothing else. Munahda's package comes later, in Al Zahbi."},
     {"title": "Talk to Saliyahf", "note": "Aht Urhgan Whitegate, G-7. This starts the quest.",
      "done": [{"active": true}],
+     "cutscene": "50:686",
      "zone": 50, "spot": "saliyahf",
      "head": "Speak to Saliyahf", "text": "Saliyahf is at G-7. Talking to her starts the quest."},
     {"title": "Return to Wazyih", "note": "Aht Urhgan Whitegate, F-11",
@@ -43,6 +44,7 @@
      "head": "Return to Aht Urhgan Whitegate", "text": "Leave Al Zahbi for Aht Urhgan Whitegate. A cutscene plays when you arrive, and the package is taken from you. The wiki then says to talk to Wazyih at F-11; the script does not need that, but there is no harm in doing it."},
     {"title": "Talk to Saliyahf to finish", "note": "Aht Urhgan Whitegate, G-7. You get 3 Imperial Bronze Pieces.",
      "done": [{"completed": true}],
+     "cutscene": "50:696",
      "zone": 50, "spot": "saliyahf",
      "head": "Speak to Saliyahf to finish", "text": "Talk to Saliyahf at G-7. You get 3 Imperial Bronze Pieces, so keep one inventory slot free."}
   ]

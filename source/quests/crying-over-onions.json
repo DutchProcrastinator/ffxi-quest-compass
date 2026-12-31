@@ -41,6 +41,7 @@
           "active": true
         }
       ],
+      "cutscene": "240:496",
       "head": "Talk to Kohlo-Lakolo again",
       "text": "Change zones after you get the Bouncer Club, then talk to Kohlo-Lakolo for the cutscene that starts the quest. It needs level 5 and Windurst fame 5. If nothing new happens, check these.",
       "zone": 240,

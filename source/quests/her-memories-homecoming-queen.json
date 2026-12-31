@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Enter Southern San d'Oria from East Ronfaure", "note": "East Ronfaure, G-6. Cutscene starts the quest.",
      "done": [{"active": true}],
+     "cutscene": "230:957",
      "zone": 101, "spot": "sandoria",
      "head": "Walk into Southern San d'Oria from East Ronfaure",
      "text": "Walk through the gate at G-6 in East Ronfaure into Southern San d'Oria. A cutscene starts the quest and opens three sub-quests you can do in any order: Old Bean, The Faux Pas and The Grave Resolve. Doing them in the order shown here keeps the app in step. A teleporter does not trigger it; you must cross from East Ronfaure."},

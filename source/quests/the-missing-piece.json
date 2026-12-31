@@ -11,6 +11,7 @@
   "steps": [
     {"title": "Talk to Alfesar", "note": "Rabao, H-7. He asks you to find a tablet fragment.",
      "done": [{"active": true}, {"key_item": 274}],
+     "cutscene": "247:6",
      "zone": 247, "spot": "alfesar",
      "head": "Talk to Alfesar", "text": "He is in Rabao at H-7. The quest only starts with at least fame level 4 in Selbina and Rabao and at least level 10. If he gives you nothing, check your fame first."},
     {"title": "Find the ancient tablet fragment", "note": "Quicksand Caves: one of five ??? spots. You get the key item.",
@@ -27,6 +28,7 @@
      "head": "Talk to Charlaimagnat", "text": "Charlaimagnat is in Northern San d'Oria at M-7. He takes the two key items from you."},
     {"title": "Talk to Charlaimagnat again", "note": "Northern San d'Oria, M-7. You get the scroll.",
      "done": [{"completed": true}],
+     "cutscene": "231:705",
      "zone": 231, "spot": "charlaimagnat",
      "head": "Talk to Charlaimagnat once more", "text": "Wait one minute of real time and change zones, then talk to Charlaimagnat again. He gives you the scroll of Teleport-Altep, so keep a free inventory slot. Before that minute is over he only repeats himself."}
   ]

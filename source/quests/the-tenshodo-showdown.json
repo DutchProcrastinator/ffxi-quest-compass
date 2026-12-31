@@ -46,6 +46,7 @@
     {"title": "Return to Harnek",
      "note": "Lower Jeuno, J-7. Cutscene and your reward.",
      "done": [{"completed": true}],
+     "cutscene": "245:10022",
      "head": "Talk to Harnek",
      "text": "Harnek is inside the Tenshodo. After the cutscene you receive the Marauder's Knife, so keep one inventory slot free.",
      "zone": 245,

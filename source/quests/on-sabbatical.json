@@ -28,6 +28,7 @@
           "key_item": 975
         }
       ],
+      "cutscene": "175:18",
       "head": "Talk to Erlene to start the quest",
       "text": "You need Scholar as your main job, at level 40 or higher. You also need to have finished A Little Knowledge. Talk to Erlene in The Eldieme Necropolis [S]. She gives you Ulbrecht's sealed letter.",
       "zone": 175,
@@ -70,6 +71,7 @@
           "completed": true
         }
       ],
+      "cutscene": "175:20",
       "head": "Take the letter back to Erlene",
       "text": "Talk to Erlene again in The Eldieme Necropolis [S]. She gives you the Klimaform scroll. Keep one inventory slot free.",
       "zone": 175,

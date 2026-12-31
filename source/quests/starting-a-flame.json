@@ -12,6 +12,7 @@
   "steps": [
     {"title": "Talk to Legata", "note": "Legata, K-6. Starts the quest.",
      "done": [{"active": true}],
+     "cutscene": "230:37",
      "zone": 230, "spot": "legata",
      "head": "Talk to Legata to start the quest",
      "text": "Legata is in the Lion Spring's Tavern. Talk to her and accept the quest. She wants four Flint Stones."},

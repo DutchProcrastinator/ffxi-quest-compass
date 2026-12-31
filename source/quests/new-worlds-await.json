@@ -33,6 +33,7 @@
           "active": true
         }
       ],
+      "cutscene": "243:10045",
       "zone": 243,
       "spot": "nomad-moogle",
       "head": "Talk to the Nomad Moogle",

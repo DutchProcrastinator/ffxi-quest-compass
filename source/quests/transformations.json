@@ -46,6 +46,7 @@
      "text": "Fight it at the blank spot. Do not leave the zone after you win, or you have to fight it again."},
     {"title": "Examine the blank spot again", "note": "Alzadaal Undersea Ruins, G-7. Final cutscene and reward.",
      "done": [{"completed": true}],
+     "cutscene": "72:5",
      "zone": 72, "spot": "blank",
      "head": "Examine the blank spot for the reward",
      "text": "Examine the spot again for the last cutscene. You get the Magus Keffiyeh, so keep a slot free. If you zone first without this cutscene, you must fight the soulflayer again."}

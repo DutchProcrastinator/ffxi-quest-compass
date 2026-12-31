@@ -16,6 +16,7 @@
   "steps": [
     {"title": "Enter Batallia Downs [S] from Jugner Forest [S]", "note": "Jugner Forest [S], L-4. Cutscene starts the quest.",
      "done": [{"active": true}],
+     "cutscene": "84:23",
      "zone": 82, "spot": "batallia",
      "head": "Walk into Batallia Downs [S] from Jugner Forest [S]", "text": "You must cross the zone line on foot from Jugner Forest [S] at L-4; teleporting straight to Batallia Downs [S] does not start the cutscene. You need to be on the mission Her Memories."},
     {"title": "Examine the Bulwark Gate", "note": "Sauromugue Champaign [S], E-6.",
@@ -32,6 +33,7 @@
      "head": "Examine the Bulwark Gate again", "text": "Go back to the Bulwark Gate at E-6 in Sauromugue Champaign [S] and examine it with the pot of martial relish. The cutscene takes the key item and moves the quest to its final step."},
     {"title": "Enter Batallia Downs [S] from Rolanberry Fields [S]", "note": "Rolanberry Fields [S], I-4. Cutscene finishes the quest.",
      "done": [{"completed": true}],
+     "cutscene": "84:24",
      "zone": 91, "spot": "batallia",
      "head": "Walk into Batallia Downs [S] from Rolanberry Fields [S]", "text": "Cross into Batallia Downs [S] on foot from Rolanberry Fields [S] at I-4; teleporting does not trigger it. A cutscene finishes the quest and gives you a large memory fragment."}
   ]

@@ -17,6 +17,7 @@
      "text": "You must be a level 40 or higher Warrior. Talk to Phara beside the Gobbie Mystery Box to start the quest. She asks you to find sword grip material in a tent in Davoi."},
     {"title": "Defeat the NMs at the Hide Flap", "note": "Davoi, K-9. Defeat Barakbok and Gavotvut, then check the Hide Flap for Sword grip material.",
      "done": [{"key_item": 208}],
+     "cutscene": "149:110",
      "zone": 149, "spot": "hide-flap",
      "head": "Check the Hide Flap and defeat the NMs",
      "text": "Stand close to the Hide Flap and examine it to spawn two Orc NMs: Barakbok (level 43 Dark Knight, uses Blood Weapon) and Gavotvut (level 45 Warrior, uses Mighty Strikes). Defeat both, then examine the Hide Flap again to receive the Sword grip material. The Hide Flap moves to a random spot nearby after you check it, and there is a 5-minute wait if someone else just spawned them."},

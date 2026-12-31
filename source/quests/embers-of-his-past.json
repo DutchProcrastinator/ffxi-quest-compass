@@ -73,7 +73,8 @@
       "text": "Talk to Fari-Wari for the last cutscene. You get 500 Imperial Standing and an Imperial Gold Piece, so keep one inventory slot free. Talk to him again to learn Trust: Gadalar, and once more after the game day changes for a Mercenary Camp Entry Slip.",
       "zone": 50,
       "spot": "fari-wari",
-      "done": [{"completed": true}]
+      "done": [{"completed": true}],
+      "cutscene": "50:920"
     }
   ]
 }

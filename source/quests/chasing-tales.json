@@ -28,7 +28,8 @@
         {
           "active": true
         }
-      ]
+      ],
+      "cutscene": "238:403"
     },
     {
       "title": "Talk to Furakku-Norakku",
@@ -99,7 +100,8 @@
         {
           "completed": true
         }
-      ]
+      ],
+      "cutscene": "238:410"
     }
   ]
 }

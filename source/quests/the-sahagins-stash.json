@@ -26,7 +26,8 @@
         {
           "active": true
         }
-      ]
+      ],
+      "cutscene": "252:33"
     },
     {
       "title": "Find the ??? in Sea Serpent Grotto",
@@ -55,7 +56,8 @@
         {
           "completed": true
         }
-      ]
+      ],
+      "cutscene": "252:35"
     }
   ]
 }

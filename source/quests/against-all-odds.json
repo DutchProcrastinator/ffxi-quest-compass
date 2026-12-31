@@ -23,6 +23,7 @@
      "text": "You can get to Arrapago Reef from the Dvucca Isle Staging Point and Caedarva Mire (entrance 3, F-9), from the Survival Guide in Caedarva Mire, from Alzadaal Undersea Ruins, or with an Arrapago Ring (100 Imperial standing accolades). The Cutter is at H-8. Walking close to it starts a cutscene."},
     {"title": "Beat Yazquhl and Gowam", "note": "Examine the Cutter, Arrapago Reef, H-8. Battle in The Ashu Talif; the reward comes after the cutscene.",
      "done": [{"completed": true}],
+     "cutscene": "54:238",
      "zone": 54, "spot": "cutter",
      "head": "Examine the Cutter and win the battle",
      "text": "Examine the Cutter to enter the battle against Yazquhl and Gowam. Up to six players can enter. There is no level cap, and your buffs wear off when you go in. You can summon Trusts. After you win, a cutscene plays and you get Corsair's Tricorne. Make sure you have a free inventory slot. If nothing happens at the Cutter, you need the Life float."}

@@ -23,6 +23,7 @@
           "completed": true
         }
       ],
+      "cutscene": "239:511",
       "head": "Walk into Windurst Walls from Windurst Waters or Windurst Woods",
       "text": "Walk into Windurst Walls from Windurst Waters (L-9) or Windurst Woods (F-5) for the final cutscene. Entering by Home Point warp, Mog House, or any other way will not start it. You receive the Behemoth key.",
       "places": [

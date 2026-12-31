@@ -25,6 +25,7 @@
           "active": true
         }
       ],
+      "cutscene": "50:705",
       "zone": 50,
       "spot": "waoud",
       "head": "Talk to Waoud to start the quest",

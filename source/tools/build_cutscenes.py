@@ -5,6 +5,7 @@
 
 A step gets "cutscene": "zone:number" only when the script leaves one answer: the event that finishes the quest, the one
 that starts it, the one that gives the step's key item or item, or the only event of the person or thing the step names.
+The event is one of the step's zone, or one that plays on walking from there into another zone.
 It is not a test: the step is ticked as before. Numbers already there are kept. A stub is one step for the whole quest, so it gets one of its scenes.
 """
 import json
@@ -49,6 +50,19 @@ def read_script(script, zones):
     return ends, people
 
 
+def entries(script, zones):
+    """{(zone, event): zones you walk in from that start it}."""
+    numbers = {name.upper(): number for number, name in zones.items()}
+    out = {}
+    for found in re.finditer(r"\[xi\.zone\.(\w+)\]\s*=", script):
+        zone, part = numbers.get(found[1]), block(script, found.end())
+        for arrival in re.finditer(r"^([ \t]*)onZoneIn\s*=(.*?)^\1(?:end\b|\})", part, re.M | re.S):
+            for condition, number in re.findall(r"\bif\b((?:(?!\bthen\b).)*)\bthen\s+return\s+(\d+)", arrival[2], re.S):
+                for name in re.findall(r"prevZone\s*==\s*xi\.zone\.(\w+)", condition):
+                    out.setdefault((zone, int(number)), set()).add(numbers.get(name))
+    return out
+
+
 def words(text):
     return f" {' '.join(re.findall(r'[a-z0-9]+', text.lower().replace(chr(39), '')))} "
 
@@ -68,6 +82,7 @@ def zones_of(step):
 def matches(quest, script, server):
     """{step index: ("zone:number", the rule that found it)}."""
     ends, people = read_script(script, server.zones)
+    entered = entries(script, server.zones)
     taken = {test["event"] for step in quest["steps"] for test in step["done"] if "event" in test}
     for step in quest["steps"]:
         value = step.get("cutscene", [])
@@ -77,7 +92,8 @@ def matches(quest, script, server):
     def only(index, events, rule):
         """Take the event when there is just one, in the step's zone if it names one."""
         here = zones_of(quest["steps"][index])
-        found = {f"{zone}:{n}" for zone, n in events if zone is not None and n not in LEAVE and (not here or zone in here)}
+        found = {f"{zone}:{n}" for zone, n in events if zone is not None and n not in LEAVE
+                 and (not here or zone in here or here & entered.get((zone, n), set()))}
         if len(found) == 1 and not found & taken:
             out[index] = found.pop(), rule
             taken.add(out[index][0])

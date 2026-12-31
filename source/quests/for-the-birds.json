@@ -32,6 +32,7 @@
           "active": true
         }
       ],
+      "cutscene": "11:14",
       "head": "Talk to Koblakiq",
       "text": "Talk to Koblakiq in Oldton Movalpolos and accept the quest. You need Missionary Moblin finished. If Koblakiq does not offer it, change zones and come back. You will visit all three beastmen strongholds, so their Survival Guides help.",
       "zone": 11,
@@ -118,6 +119,7 @@
           "completed": true
         }
       ],
+      "cutscene": "11:18",
       "head": "Report to Koblakiq",
       "text": "Go back to Oldton Movalpolos and talk to Koblakiq to finish the quest. Keep one inventory slot free for the Jaguar Mantle.",
       "zone": 11,

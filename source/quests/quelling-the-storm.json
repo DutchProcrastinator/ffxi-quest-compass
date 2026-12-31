@@ -17,6 +17,7 @@
     {"title": "Enter Bastok Markets [S] from North Gustaberg [S]", "note": "North Gustaberg [S], J-9. Cutscene starts the quest.",
      "wait": {"day": "game", "zone": true, "after": "fire-in-the-hole"},
      "done": [{"active": true}],
+     "cutscene": "87:179",
      "zone": 88, "spot": "bastok",
      "head": "Walk into Bastok Markets [S] from North Gustaberg [S]", "text": "Enter Bastok Markets [S] on foot from North Gustaberg [S] at J-9. A teleporter does not start the cutscene. If nothing happens, wait one game day after Fire in the Hole and re-zone, and make sure you received an Elixir from Blatherix after Burden of Suspicion."},
     {"title": "Talk to Gentle Tiger", "note": "Bastok Markets [S], H-6",

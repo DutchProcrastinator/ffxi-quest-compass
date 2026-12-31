@@ -22,7 +22,8 @@
       "text": "Talk to Ahaadah in Aht Urhgan Whitegate to start the quest. Nothing else is needed first.",
       "zone": 50,
       "spot": "ahaadah",
-      "done": [{"active": true}]
+      "done": [{"active": true}],
+      "cutscene": "50:1"
     },
     {
       "title": "Go under the shack roof",
@@ -56,7 +57,8 @@
       "text": "After Plague Chigoe is defeated, check the ??? again. The quest ends and you get the Map of Caedarva Mire, if you do not own it yet.",
       "zone": 52,
       "spot": "qm3",
-      "done": [{"completed": true}]
+      "done": [{"completed": true}],
+      "cutscene": "52:2"
     }
   ]
 }

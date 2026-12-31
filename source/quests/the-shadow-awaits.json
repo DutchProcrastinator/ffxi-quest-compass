@@ -81,6 +81,7 @@
           "completed": true
         }
       ],
+      "cutscene": "242:216",
       "zone": 242,
       "spot": "vestal-chamber",
       "head": "Check Door: Vestal Chamber in Heavens Tower",

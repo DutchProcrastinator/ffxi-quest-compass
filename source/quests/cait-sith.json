@@ -13,6 +13,7 @@
   "steps": [
     {"title": "Enter Southern San d'Oria [S] from East Ronfaure [S]", "note": "The exit at G-6. Cutscene on arrival.",
      "done": [{"completed": true}],
+     "cutscene": "80:67",
      "zone": 81, "spot": "sandoria",
      "head": "Walk into Southern San d'Oria [S]", "text": "The cutscene only plays when you come in on foot from East Ronfaure [S], not by teleporter. If you are already in the city, go out and come straight back in. The cutscene is the whole mission."}
   ]

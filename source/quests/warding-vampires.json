@@ -23,6 +23,7 @@
           "active": true
         }
       ],
+      "cutscene": "231:24",
       "head": "Talk to Maloquedil",
       "text": "You need San d'Oria fame 3 to start. Talk to Maloquedil and accept the request. Maloquedil asks for two Shaman Garlic.",
       "zone": 231,

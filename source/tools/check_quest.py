@@ -58,7 +58,7 @@ class Server:
         self.folder = Path(folder)
         self.zones = {number: name for name, number in self.values("zone").items()}
         self.key_items = {number: name.upper() for name, number in self.values("key_item").items()}
-        self.items = {int(n): name for name, n in re.findall(r"^\s*(\w+)\s*=\s*(\d+)", self.read("scripts/enum/item.lua"), re.M)}
+        self.items = {int(n): name.upper() for name, n in re.findall(r"^  (\w+):\n    id:\s*(\d+)", self.read("data/items.yaml"), re.M)}
         self.quests = {log: self.numbers("scripts/globals/quests.lua", f"xi.questLog.{name}")
                        for log, (_, name, _) in QUEST_LOGS.items()}
         self.missions = {name: self.numbers("scripts/globals/missions.lua", f"xi.mission.log_id.{name}") for name in SERIES}

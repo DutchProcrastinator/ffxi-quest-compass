@@ -39,6 +39,7 @@
           "key_item": 120
         }
       ],
+      "cutscene": "245:198",
       "zone": 245,
       "spot": "chululu",
       "wait": {
@@ -86,6 +87,7 @@
           "completed": true
         }
       ],
+      "cutscene": "245:197",
       "zone": 245,
       "spot": "chululu"
     }

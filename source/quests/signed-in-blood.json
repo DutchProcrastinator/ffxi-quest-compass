@@ -30,6 +30,7 @@
           "active": true
         }
       ],
+      "cutscene": "230:732",
       "head": "Talk to Sobane",
       "text": "You need San d'Oria fame level 3. Sobane asks you to bring a Cathedral Tapestry; accept to start the quest.",
       "zone": 230,
