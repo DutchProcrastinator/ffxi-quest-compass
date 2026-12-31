@@ -24,7 +24,7 @@ Adds QuestCompanion, a quest and mission guide inside the game: the current step
 and the way there with the teleporters you have. This replaces #2626, which needed an app; this one needs nothing else.
 
 - It injects and sends no packets and opens no network connection. The one command it sends to the game is a Superwarp
-  command, when you click its button.
+  command, when you click its button. A button on some steps unloads or loads the FastCS add-on.
 - The code is BSD 3-clause. The tables in `db/` made from LandSandBoat and xiNavmeshes keep their GPL licences.
 - About 11 MB, nearly all of it data.
 - Only a small part of the quests have been tried in the game.

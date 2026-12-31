@@ -9,7 +9,8 @@ The window opens once your character is in a zone. `//qcm` shows it, `//qcm off`
 All commands and pages: <https://github.com/DutchProcrastinator/quest-companion>
 
 - Read-only: it injects and sends no packets and opens no network connection. It sends nothing to the game, except a
-  Superwarp command when you click its button.
+  Superwarp command when you click its button. When you click its FastCS button, it has Windower unload or load
+  that add-on.
 - Only a small part of the quests and missions have been tried in the game. A step can be wrong or incomplete.
 - Windower and add-ons are third-party tools, which Square Enix's terms do not allow. Use it at your own risk.
 

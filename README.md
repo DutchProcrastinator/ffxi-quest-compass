@@ -16,7 +16,7 @@ The window shows what Quest Compass's does: the current step, the zone's map, an
 
 What the game already shows you, such as your character, bags, equipment and currencies, is left out.
 
-The map is the one your own game shows, XIPivot overlays included. The add-on only reads: it sends nothing to the game or the server, except a Superwarp command when you click its button. While you type in the search field it tells Windower to keep the keyboard from the game.
+The map is the one your own game shows, XIPivot overlays included. The add-on only reads: it sends nothing to the game or the server, except a Superwarp command when you click its button. It unloads or loads the FastCS add-on only when you click for that too. While you type in the search field it tells Windower to keep the keyboard from the game.
 
 ## What is carried over
 | Part of Quest Compass | In the add-on |
@@ -128,6 +128,8 @@ On a step where you log, mine, harvest or excavate, run around its zone with the
 
 ## Routes
 When the step is in another zone, the quickest way is listed below the map: zone lines, home points, survival guides, waypoints, spells, maws, ships and the other teleporters you have. The first walk is drawn on the map as Quest Compass's line with stripes, with longer stripes where it is only a straight guess. "More routes" shows the alternatives, and "Route" at a teleporter you can claim here leads you to it. If you have the Superwarp add-on, its command is shown with each teleport, with a Superwarp button that types it in chat and sends it. Stand by the teleporter before you click.
+
+If you have the FastCS add-on, a step that says it gets in the way of a cutscene has an "Unload FastCS" button, and after that "Load FastCS" stays on the page until you press it. Windower does not tell add-ons which others are loaded, so the button shows when FastCS is installed, loaded or not.
 
 The add-on reads your teleporters when the game sends them, on changing zones, and keeps them. Some lists only come when you open that teleporter's menu, and the add-on needs to know where your Warp Ring, spell or scroll takes you: under My teleporters, press Change, or Warp at a home point. Don't want routes to use a way of travel? Under My teleporters, press Off at Use Warp in routes, or open a kind and press Off at Use in routes. It stays off for that character until you press On, for the teleports route too. Times are estimates, and positions come from a server emulator, so details can differ from the game.
 

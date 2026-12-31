@@ -1,9 +1,9 @@
 -- Quest Companion: Quest Compass's window inside the game.
--- Read-only towards the game, and writes only in its own data folder. It types a Superwarp command in chat only when
--- you click its Superwarp button. Windower blocks the keyboard while you type in the search field (lib/field.lua).
+-- Read-only towards the game, and writes only in its own data folder. It types a Superwarp command in chat, or unloads and loads
+-- FastCS, only when you click the button for it. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '0.99.4'
+_addon.version = '0.99.5'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local ui = require('lib/ui')
@@ -283,6 +283,18 @@ end
 -- Types the command in chat and sends it, as if you did: only ever on a click.
 function app.superwarp(command)
     windower.send_command('input ' .. command)
+end
+-- Unloads FastCS, or loads it again: only ever on a click. Windower does not tell which add-ons run, so only what
+-- this button did is known.
+function app.fastcs(off)
+    windower.send_command('lua ' .. (off and 'unload' or 'load') .. ' fastcs')
+    app.fastcs_off = off
+    draw()
+end
+function app.has_addon(name)
+    local file = io.open(windower.windower_path .. 'addons/' .. name .. '/' .. name .. '.lua', 'r')
+    if file then file:close() end
+    return file ~= nil
 end
 function app.open_url(url)
     windower.open_url(url)
@@ -1078,12 +1090,6 @@ local function watch_ring()
     if changed then dirty = shown end
 end
 
-local function superwarp_here()
-    local file = io.open(windower.windower_path .. 'addons/superwarp/superwarp.lua', 'r')
-    if file then file:close() end
-    return file ~= nil
-end
-
 -- What shows of a plan in the window: when this changes it is drawn again. The dots are moved without that.
 local function looks(plan)
     if not plan then return '' end
@@ -1106,7 +1112,7 @@ local function start_plan()
     if view.destination and not route.to_claim(view.destination, progress, marks) then view.destination, view.option = nil, nil end
     local me = windower.ffxi.get_mob_by_target('me')
     local env = {zone = app.zone, x = me and me.x, north = me and me.y, height = me and me.z, progress = progress, marks = marks,
-                 step = (step_in_view()), destination = app.destination(), option = view.option, superwarp = superwarp_here()}
+                 step = (step_in_view()), destination = app.destination(), option = view.option, superwarp = app.has_addon('superwarp')}
     job_for = plan_key()
     job = coroutine.create(function() return route.plan(env) end)
 end

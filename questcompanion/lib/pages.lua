@@ -252,6 +252,7 @@ function pages.quest(app)
                    back = 'panel', buttons = buttons})
     end
     travel_rows(app, rows)
+    local advised = false       -- this step says FastCS gets in its way
     if app.destination() then       -- a route of your own, or the teleports route, takes the step's place
     elseif step then
         if current == 0 and (quest.mission or not story.active(quest, progress)) then
@@ -287,6 +288,7 @@ function pages.quest(app)
         else
             add(rows, note('No text for this step.'))
         end
+        advised = (text .. ' ' .. quoted):lower():find('fast ?cs') ~= nil
         if step.scan then
             add(rows, note('Run around with the map open. Green squares are gathering points near you, faint ones spots where you saw one before. The circle is how far it sees.'))
         end
@@ -310,6 +312,12 @@ function pages.quest(app)
         end
     else
         add(rows, head('Quest complete'), linked(app, {text = story.told(details.finished, quest, memory, progress), color = 'mute'}))
+    end
+    -- Stays until you load it again, also when the step that asked for it is done.
+    if app.fastcs_off then
+        add(rows, {text = 'FastCS is unloaded.', color = 'claim', buttons = {{'Load FastCS', function() app.fastcs(false) end}}})
+    elseif advised and app.has_addon('fastcs') then
+        add(rows, {buttons = {{'Unload FastCS', function() app.fastcs(true) end}}})
     end
     -- What is left to do after the quest: shown from the start, ticked only once it is finished.
     local extras, ticked = details.extras or {}, story.extras_ticked(quest, memory)

@@ -686,6 +686,42 @@ do      -- with the Superwarp add-on there, a button types a teleport's command 
     frames()
 end
 
+do      -- on a step that says FastCS gets in the way, a button unloads it, and it stays to load it again
+    local story, path = require('lib/story'), windower.windower_path
+    local words_of = story.words_of
+    local advice = 'Turn FastCS off first.'
+    story.words_of = function() return {text = advice} end
+    windower.windower_path = root .. '/cs/'
+    command('go', 'southern', 'san')
+    command('go')
+    frames()
+    wheel(20)
+    local function button(label)
+        for _ = 1, 20 do
+            if labelled(label) then return true end
+            wheel(1)
+        end
+    end
+    assert(not button('Unload FastCS'), 'a button without FastCS installed')
+    os.execute('mkdir -p "' .. root .. '/cs/addons/fastcs"')
+    assert(io.open(root .. '/cs/addons/fastcs/fastcs.lua', 'w')):close()
+    command('go')
+    local before = #sent
+    assert(button('Unload FastCS'))
+    assert(#sent == before, 'sent without a click')
+    press('Unload FastCS')
+    assert(#sent == before + 1 and sent[#sent] == 'lua unload fastcs', sent[#sent])
+    advice = 'Talk to someone.'      -- the next step: loading it again is still offered
+    command('go')
+    assert(button('Load FastCS'))
+    press('Load FastCS')
+    assert(sent[#sent] == 'lua load fastcs', sent[#sent])
+    assert(not button('Unload FastCS') and not button('Load FastCS'))
+    story.words_of, windower.windower_path = words_of, path
+    command('go')
+    frames()
+end
+
 -- What the game sends about your teleporters shows on their page and shortens the way.
 local function options_to(progress, marks)
     return travel.options({234, 0, 0}, {230, nil, nil}, progress, marks or {})[1]
