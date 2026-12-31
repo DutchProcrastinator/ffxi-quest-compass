@@ -59,6 +59,35 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(self.errors(), [])
         self.assertEqual(self.errors(wait={"day": "earth", "zone": True, "after": "fire-in-the-hole"}), [])
 
+    def test_bring_until(self):
+        """"until" counts the steps from 0, as the add-on and the guide do."""
+        def errors(until):
+            check = check_quest.Check(Server(), {})
+            check.server.items = {790: "GARNET"}
+            quest = {"name": "A Knight's Test", "current": {"log": 136, "bit": 4}, "completed": {"log": 200, "bit": 4},
+                     "steps": [{"done": [{"completed": True}]}], "bring": [{"item": 790, "name": "Garnet", "until": until}]}
+            return [text for kind, text in check.quest(quest) if kind == "ERROR" and "no step" in text]
+        self.assertEqual(errors(0), [])
+        self.assertEqual(len(errors(1)), 1)
+        self.assertEqual(len(errors(-1)), 1)
+
+    def test_scan(self):
+        self.assertEqual(self.errors(scan={"1": "Logging Point"}), [])
+
+    def test_missions_of_the_same_name(self):
+        """San d'Oria and Windurst both have a Magicite, and Journey Abroad's parts are named Journey to ..."""
+        check = check_quest.Check(Server(), {})
+        check.server.missions = {"SANDORIA": {13: "MAGICITE", 6: "JOURNEY_ABROAD"}, "WINDURST": {13: "MAGICITE"}}
+        check.server.scripts = {("Mission", series, name): ("x.lua", f"[xi.zone.TOWN] = {name} {series}") for series, name in
+                                (("sandoria", "MAGICITE"), ("windurst", "MAGICITE"), ("sandoria", "JOURNEY_ABROAD"),
+                                 ("sandoria", "JOURNEY_TO_BASTOK2"), ("bastok", "JOURNEY_TO_WINDURST"))}
+        def script(series, number, name):
+            return check.numbers({"name": name, "mission": number, "current": {"log": 65535, "series": series}})
+        self.assertEqual(script("sandoria", 13, "Magicite"), "[xi.zone.TOWN] = MAGICITE sandoria")
+        self.assertEqual(script("windurst", 13, "Magicite"), "[xi.zone.TOWN] = MAGICITE windurst")
+        self.assertEqual(script("sandoria", 6, "Journey Abroad"),
+                         "[xi.zone.TOWN] = JOURNEY_ABROAD sandoria[xi.zone.TOWN] = JOURNEY_TO_BASTOK2 sandoria")
+
     def test_wrong(self):
         for wrong in ({"done": [{"event": "1:5"}]}, {"done": [{"event": "2:77"}]}, {"done": [{"key_item": 11}]}, {"done": [{"key_item": 12}]},
                       {"done": [{"seen": True}]}, {"done": [{"not_key_item": 10}]}, {"spot": "woman"}, {"spot_": "man"}, {"spot": "man", "zone": 2},

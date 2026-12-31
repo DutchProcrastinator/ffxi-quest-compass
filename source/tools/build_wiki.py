@@ -1254,11 +1254,20 @@ def chosen(spec):
         yield from range(int(first), int(last or first) + 1)
 
 
+# What is left of a template or a layout table that was not taken out. The line stays, as PICK and LOCAL count it.
+MARKUP = re.compile(r"(?:(?:Mission )?Battle (?:Table|Row)|\|[^=|]+=|\|[-}+]?|\|?\s*(?:style|class)=[^|]*\|?)\s*$")
+
+
+def shown(words):
+    """A line as the player gets it, "" for markup alone."""
+    return "" if MARKUP.match(words) else re.sub(r"^\|([^=|]+)=\s*\*?", r"\1: ", words)
+
+
 def passage(found, spec):
     """The chosen lines as text, the list's shape kept with bullets."""
-    numbers = list(chosen(spec))
+    numbers = [n for n in chosen(spec) if shown(found[n][1])]
     top = min((found[n][0] for n in numbers if found[n][0]), default=0)
-    return "\n".join("\u2003" * max(0, found[n][0] - top) + ("• " if found[n][0] else "") + found[n][1] for n in numbers)
+    return "\n".join("\u2003" * max(0, found[n][0] - top) + ("• " if found[n][0] else "") + shown(found[n][1]) for n in numbers)
 
 
 def wiki_clean(text):
@@ -1293,6 +1302,7 @@ def wiki_clean(text):
     while (new := re.sub(r"\{\{([^{}]*)\}\}", template, text)) != text:
         text = new
     text = html.unescape(re.sub(r"</?\w+[^<>]*>", "", text)).replace("\xa0", " ")
+    text = re.sub(r"\[\[|\]\]", "", text)     # a link's end left by a slip on the page
     return re.sub(r" {2,}", " ", re.sub(r"'{2,}|[{}]", "", text)).strip()      # some pages have a brace too many
 
 

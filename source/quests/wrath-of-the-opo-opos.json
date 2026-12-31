@@ -7,7 +7,7 @@
   "current": {"log": 120, "bit": 160},
   "completed": {"log": 184, "bit": 160},
   "requires": [],
-  "bring": [{"item": 790, "name": "Garnet", "until": 1}],
+  "bring": [{"item": 790, "name": "Garnet", "until": 0}],
   "finished": "You received the Opo-opo Necklace and the title Friend of the Opo-opos.",
   "steps": [
     {"title": "Trade a Garnet to the Cermet Headstone", "note": "Yuhtunga Jungle, L-7. You get the Opo-opo Necklace.",

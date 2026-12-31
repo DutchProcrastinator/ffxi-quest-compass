@@ -28,13 +28,16 @@ from questcompass import gamemaps   # noqa: E402
 LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 NEAR, NEAR_EXIT = 8, 15         # yalms a spot may be from a person or thing (some mark where to stand), and from a zone line
 LEAVE = (10000, 32001)          # events that end an instance or a battlefield
-# Missions the server names unlike the wiki and the game.
+# Quests and missions the server names unlike the wiki and the game.
 SERVER_NAMES = {"MELVIEN_DE_MALECROIX": "Melvien de Malecroix (Mission)", "PREDATOR_AND_PREY": "Predators and Prey",
                 "THE_LIGHT_OF_DAWN_COMES": "The Light of Dawn Comes from the East",
                 "CURSES_FOILED_AGAIN_1": "Curses, Foiled Again!", "CURSES_FOILED_AGAIN_2": "Curses, Foiled...Again!?",
                 "SYNERGUSTIC_PURSUITS": "Synergistic Pursuits",
-                "DAZBOGS_101": "101 Dazbogs", "GEOLOGICAL_SURVEY": "A Geological Survey", "OSHASHAS_VIOLATION": "Oshasha Violation"}
-STEP_KEYS = {"title", "note", "done", "zone", "spot", "places", "from", "head", "text", "after", "wait", "any_order", "cutscene"}
+                "DAZBOGS_101": "101 Dazbogs",
+                "TWENTY_IN_PIRATE_YEARS": "20 in Pirate Years", "HER_MEMORIES_THE_GRAVE_RESOLVE": "Her Memories: Grave Resolve",
+                "MESSAGE_ON_THE_WINDS": "Message on the Wind", "THE_SECRET_WEAPON": "Secret Weapon",
+                "THE_MOOGLE_PICNIC": "The Moogle's Picnic!", "VOIDWALKER_OP_126": "VW Op. 126: Qufim Incursion", "GEOLOGICAL_SURVEY": "A Geological Survey", "OSHASHAS_VIOLATION": "Oshasha Violation"}
+STEP_KEYS = {"title", "note", "done", "zone", "spot", "places", "from", "head", "text", "after", "wait", "any_order", "cutscene", "scan"}
 SERIES = ("WOTG", "TOAU", "ROV", "SOA", "ZILART", "COP", "ACP", "AMK", "ASA",
           "SANDORIA", "BASTOK", "WINDURST", "TVR")         # the server's names of the mission series
 NATIONS = ("sandoria", "bastok", "windurst")      # as in the log of finished missions
@@ -71,8 +74,8 @@ class Server:
             for path in sorted((self.folder / place).glob("*.lua")):
                 text = re.sub(r"--.*", "", path.read_text(encoding="utf8"))
                 if made := re.search(r"(Quest|Mission):new\([^,]+,\s*xi\.(?:quest|mission)\.id\.(\w+)\.(\w+)\)", text):
-                    # Two areas can have a quest of the same name (Eco-Warrior); a mission's name says enough.
-                    self.scripts[made[1], made[2] if made[1] == "Quest" else "", made[3]] = path.name, text
+                    # Two areas can have a quest of the same name (Eco-Warrior), two series a mission (Magicite).
+                    self.scripts[made[1], made[2], made[3]] = path.name, text
 
     def read(self, path):
         return (self.folder / path).read_text(encoding="utf8")
@@ -187,7 +190,7 @@ class Check:
             self.step_places(where, step)
         for item in quest.get("bring", []):
             self.item(f"bring {item['name']}", item["item"], script, item["name"])
-            if not 1 <= item["until"] <= len(quest["steps"]):
+            if not 0 <= item["until"] < len(quest["steps"]):
                 self.error(f"bring {item['name']}: there is no step {item['until']}")
         for zone, numbers in matter.items():
             if script and (rest := sorted(numbers - {n for z, n in used if z == zone})):
@@ -233,10 +236,12 @@ class Check:
         single = lambda words: re.sub(r"(.)\1", r"\1", words.replace("_", ""))
         if quest["name"] != SERVER_NAMES.get(name) and single(re.sub("_I+$", "", name or "")) != single(re.sub("_I+$", "", key(quest["name"]))):
             self.error(f"number {number} is {name} on the server, not {key(quest['name'])}")
-        file, script = self.server.scripts.get(("Mission", "", name) if is_mission else ("Quest", area, name), (None, ""))
+        kind, area = ("Mission", series.lower()) if is_mission else ("Quest", area)
+        file, script = self.server.scripts.get((kind, area, name), (None, ""))
         # A nation mission done in the other two nations has a script per part.
-        for (kind, _, other), (_, part) in self.server.scripts.items():
-            if kind == "Mission" and script and re.fullmatch(f"{name}_(SANDORIA|BASTOK|WINDURST)2?", other):
+        parts = "JOURNEY_TO" if name == "JOURNEY_ABROAD" else name       # San d'Oria's are named otherwise
+        for (other_kind, other_area, other), (_, part) in self.server.scripts.items():
+            if is_mission and script and (other_kind, other_area) == (kind, area) and re.fullmatch(f"{parts}_(SANDORIA|BASTOK|WINDURST)2?", other):
                 script += part
         if not script:
             self.look("the server has no script for it: no event could be checked")

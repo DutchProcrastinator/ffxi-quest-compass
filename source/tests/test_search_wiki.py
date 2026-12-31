@@ -46,6 +46,26 @@ The end.
             [(1, "Go to the Cavernous Maws in Batallia."), (2, "Bring Mandragora Dewdrop & Orb."), (0, "Notes")],
             ["tables", "pictures", "Plot Details"]))
 
+    def test_no_markup_in_a_passage(self):
+        """Battle templates and layout tables that were left as lines keep their numbers but don't show."""
+        page = """== Walkthrough ==
+*Fight [[Zeid]], it is close also]].
+{{Mission Battle Table
+|Mission Battle Row=
+{{Mission Battle Row
+|Area= [[Throne Room]]
+|Abilities=
+|Notes= *Part one is simple.
+}}
+}}
+{| style="width: 100%;"
+|-
+| style="vertical-align: top" |
+*Go on."""
+        found, _ = build_wiki.wiki_lines(page)
+        self.assertEqual(build_wiki.passage(found, f"0-{len(found) - 1}"),
+                         "• Fight Zeid, it is close also.\nArea: Throne Room\nNotes: Part one is simple.\n• Go on.")
+
 
 if __name__ == "__main__":
     unittest.main()
