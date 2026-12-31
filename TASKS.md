@@ -38,6 +38,7 @@ Port as much of Quest Compass as possible into the add-on.
 - None known.
 
 ## Recently Completed
+- [2026-12-31] Version 0.89: removed the 25 older repeated place names; Runic Seal (Aht Urhgan instance map), the Waughroon Shrine exit and Grilau have their right floor or square again. Tests; not checked in the game.
 - [2026-12-31] Version 0.88: review of 0.87: removed 16 repeated place names that overrode older spots (floor numbers were lost), restored the Jack of … wiki links, `merge.py` now builds on the project's current files. Tests; not checked in the game.
 - [2026-12-31] Version 0.87: real steps for 67 more quests and missions (`agy`), Aht Urhgan missions among them; 351 stubs left. Tests and checker; not read through or checked in the game.
 - Version 0.86: fixed five progress and map bugs with regression tests in `tests/test_addon.lua` and `source/tests/test_guide.py`.
