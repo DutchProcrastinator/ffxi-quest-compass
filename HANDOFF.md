@@ -1,13 +1,12 @@
 # HANDOFF.md
 
 ## Resume here
-**Goal (owner, 2026-12-30):** real steps for all stubs, in `quest-companion` only (`quest-compass` is outdated; never write there). All runs on the small-scripts container. Abyssea first, then the main missions from the start of the game, then other quests. Let `agy` run until the weekly Gemini limit is spent (resets 2027-01-06 19:04 UTC). Check every 15 minutes that it runs and how far it is; when the five-hour limit stops it, collect and import, then restart. Keep doing this without asking again.
+**Goal (owner, 2026-12-30):** real steps for all stubs, in `quest-companion` only (`quest-compass` is outdated; never write there). All runs on the small-scripts container. Abyssea first, then the main missions from the start of the game, then other quests. Let `agy` run until the weekly Gemini limit is spent (resets 2027-01-06 19:04 UTC). Since 2026-12-31 (owner): both writers run unattended overnight; collect when the owner is up, no 15-minute checks.
 
-**State at 2026-12-30 23:58 UTC:** version 0.87 holds everything written so far (agy 81 quests tonight, Claude 115); 351 stubs left. `agy` stopped at its five-hour limit (weekly 49% left); timer `qc-agy-order.timer` restarts it 2026-12-31 02:51 UTC: then check every 15 minutes and import when it stops. The Claude writer is stopped.
+**State at 2026-12-31 00:05 UTC:** version 0.87 holds everything written so far; 351 stubs left. Timers `qc-agy-order.timer` and `qc-claude-order.timer` (second Claude login, `-j 4`) start the writers every half hour (:20 and :50) until the end of 2026-12-31 UTC; a start at a spent limit writes nothing. Both can work together: `agy` takes the queue from the front, Claude from the end. Limits reset 02:40 (Claude) and 02:49 UTC (`agy`). Nothing imported from this run yet.
 
-- Status: `systemctl is-active qc-agy-order; grep -c ": written" order.log; grep quota order.log`, and `SSH_CONNECTION="x 1 y 22" /root/.local/bin/agy usage`.
-- Restart: `systemd-run --unit=qc-agy-order --collect /usr/bin/python3 /root/quest-compass-agy/tools/run_order.py` (the container's copy is current: it skips what Claude wrote).
-- Wait with a background `sleep 900; ssh ...` command, one per check. After a five-hour stop, restart at the reset time `agy usage` shows (`systemd-run ... --on-calendar='YYYY-MM-DD HH:MM:00 UTC'` survives a clear).
+- Status: `systemctl list-timers "qc-*"`, `grep -c ": written" order.log claude.log`, `tail` of both logs; written jobs are in `jobs/` and `jobs-claude/` (import both).
+- Before importing: `systemctl stop qc-agy-order.timer qc-claude-order.timer` if no more runs are wanted.
 - Other sessions may be editing this checkout (`git status` first): commit only your own files, and build the add-on data (step 8) only when theirs are committed.
 
 **Import** (`source/` unless said):
@@ -21,9 +20,9 @@
 7. `python3 -B -m unittest discover tests` (needs about 2 min): missing item names go in `TERMS` (`questcompass/wiki.py`); spots no line reaches go in `ISLANDS` (`tests/test_guide.py`) after checking their position.
 8. At the root: `python3 -B tools/build_data.py`, `git checkout questcompanion/db/locks.lua`, raise `_addon.version`, `luajit tests/test_addon.lua`, update docs, commit, push, copy `questcompanion/.` to Windower's `addons/questcompanion/`.
 
-**Other session:** "Claude2 quest integration" runs the Claude writer (`source/tools/queue/run_claude.py`, output `jobs-claude/`; imported up to its 23:13 CET stop). This session does the imports, and only it edits `source/quests` and `questcompanion/db`.
+**Claude writer:** `source/tools/queue/run_claude.py`, output `jobs-claude/`; imported up to its 2026-12-30 23:13 CET stop. The collecting session does the imports, and only it edits `source/quests` and `questcompanion/db`.
 
-**Next step:** check the writer (status command above); when it has stopped, import.
+**Next step:** check both writers (status above), then import.
 
 **Known leftovers:** checker errors in `journey-abroad` and `magicite` are events in other parts of split server scripts (checked). The checker reports five names that differ from the server's and two `magicite-bastok` events that are in script 4_1.
 
