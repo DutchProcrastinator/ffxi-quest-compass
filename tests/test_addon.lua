@@ -1641,7 +1641,9 @@ do
     local res = {jobs = {{en = 'Warrior', ens = 'WAR'}, [7] = {en = 'Paladin', ens = 'PLD'}}, items = {[500] = {en = 'Dhalmel Leather'}},
                  skills = {[3] = {en = 'Sword', category = 'Combat'}, [49] = {en = 'Cooking', category = 'Synthesis'}},
                  spells = {[1] = {en = 'Cure', type = 'WhiteMagic', levels = {[7] = 5}}, [900] = {en = 'Shantotto', type = 'Trust'}},
-                 key_items = {[9] = {en = '\226\153\170chocobo companion', category = 'Mounts'}}}
+                 key_items = {[9] = {en = '\226\153\170chocobo companion', category = 'Mounts'},
+                              [10] = {en = 'map of Norg', category = 'Magical Maps'},
+                              [11] = {en = 'map of Periqia', category = 'Magical Maps'}}}
     local game = {res = res, folder = addon, progress = {quests = {}, events = {}, key_items = {}, items = {[500] = 1}},
                   player = {main_job_id = 7, main_job_level = 75, jobs = {PLD = 75, WAR = 0}, skills = {sword = 200, cooking = 3}},
                   spells = {[900] = true}, bags = {inventory = 30, safe = 50, sack = 0, locker = 0}}
@@ -1654,6 +1656,7 @@ do
     assert(by_id['spells-WhiteMagic'].rows[1].note == 'PLD 5')
     assert(by_id.trusts.rows[1].done and by_id.mounts.rows[1].name == 'Chocobo companion')
     assert(by_id.crafts.rows[1].note == 'level 3' and not by_id.crafts.counted)
+    assert(#by_id.maps.rows == 1 and by_id.maps.rows[1].name == 'Map of Norg')      -- not an instance's map
 
     -- Don't sell: what you hold that is still asked for, and not once its quest is done.
     res.items[501] = {en = 'Elixir', enl = 'elixir'}
