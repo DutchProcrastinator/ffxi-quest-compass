@@ -8,6 +8,7 @@ import time
 from collections import Counter
 from pathlib import Path
 
+from . import patches
 from .collect import Collector
 from .gamemaps import cell_center, cell_name, to_map
 from .search import Search
@@ -67,6 +68,18 @@ def until(day, now):
 def day_passed(day, since, now):
     """Whether a new game day or real day has started after since."""
     return (game_time(day, now) - DAY_ZERO) // DAYS[day][1] > (game_time(day, since) - DAY_ZERO) // DAYS[day][1]
+
+
+def game_hours(start, end, now):
+    """Whether the game's clock is between the hours start and end, and the seconds until that changes."""
+    length = DAYS["game"][1]
+    since = (day_part("game", now) - start * length / 24) % length       # since start:00 last came
+    open_for = (end - start) % 24 * length / 24
+    return (True, open_for - since) if since < open_for else (False, length - since)
+
+
+def hour(number):
+    return f"{number % 24}:00"
 
 
 def vana_time(now):
@@ -428,7 +441,7 @@ class Guide:
         self.superwarp = False      # show the Superwarp add-on's commands: the player has it
         places = json.loads((Path(folder) / "places.json").read_text(encoding="utf8"))
         self.places, self.hints = places["zones"], places["hints"]
-        self.ways = Travel(folder, names, places["avoid"], places["entrances"])
+        self.ways = Travel(folder, names, places["avoid"], places["entrances"] + patches.doors())
         self.ways.opened = lambda progress: frozenset(e["name"] for e in self.ways.entrances if "quest" in e and self.entered(e, progress))
         for zone, place in self.places.items():
             for name, spot in list(place["spots"].items()):
@@ -436,7 +449,7 @@ class Guide:
                     spot["at"] = to_map(zones[int(zone)][spot.get("map", 0)], *spot["world"][:2])
                 else:
                     del place["spots"][name]
-        roads = json.loads((Path(folder) / "roads.json").read_text(encoding="utf8"))["zones"]
+        roads = patches.roads(json.loads((Path(folder) / "roads.json").read_text(encoding="utf8"))["zones"])
         self.roads = {int(zone): Roads(**lines) for zone, lines in roads.items()}
         self.ways.reaches = self.reaches
         self.floor = lambda zone, x, north, height: None        # which map a position is on; the app sets it
@@ -447,6 +460,9 @@ class Guide:
         files = sorted(Path(folder).glob("*.json"))
         self.quests = [json.loads(f.read_text(encoding="utf8")) | {"id": f.stem} for f in files if f.name not in ("places.json", "roads.json", "search.json", "spawns.json", "travel.json", "walks.json")]
         self.by_id = {q["id"]: q for q in self.quests}
+        patches.check(self.by_id)
+        for quest in self.quests:
+            patches.apply(quest)
         self.campaign = DEFAULT_CAMPAIGN
         self.home = None        # nation whose missions to follow, when the player chose another than the game's
         self.plain = {q["id"]: (q["order"], q.get("requires", [])) for q in self.quests}     # as written, for join
@@ -778,6 +794,34 @@ class Guide:
         ticked = {i for i in range(target, len(quest["steps"])) if back and self._ticked(quest, i, progress, events)}
         return target, sorted({i for i in undone if i >= target} | ticked)
 
+    # Optional steps once a quest is finished, ticked by hand only
+
+    def extras_ticked(self, quest, memory):
+        return min(memory.get("extras", {}).get(quest["id"], 0), len(quest.get("extras", ())))
+
+    def tick_extra(self, quest, memory, count):
+        """count: how many of its optional steps are ticked now."""
+        total = len(quest.get("extras", ()))
+        ticked = memory.setdefault("extras", {})[quest["id"]] = max(0, min(count, total))
+        if ticked < total:
+            memory["after"] = quest["id"]       # also a tick taken back
+        elif memory.get("after") == quest["id"]:
+            memory.pop("after")
+
+    def hold(self, running, progress, events, memory):
+        """A quest finished while you were on it stays until its optional steps are ticked. running: the id of the one
+        you were on. Returns the quest to stay on for them, else None."""
+        quest = self.by_id.get(running)
+        if quest and quest.get("extras") and memory.get("after") != running and self.extras_ticked(quest, memory) < len(quest["extras"]) \
+                and self.step(quest, progress, events, memory["manual"].get(running, 0), memory["undone"].get(running, ()))[0] == len(quest["steps"]):
+            memory["after"] = running
+            if memory.get("quest") == running:
+                memory["quest"] = None
+        held = self.by_id.get(memory.get("after"))
+        if held and memory.get("expansion") not in (None, self.expansion(held)):
+            return None
+        return held
+
     # Travel
 
     def map_of(self, zone, at, height):
@@ -981,7 +1025,7 @@ class Guide:
         before = dict(times)
         for quest in self.quests:
             for number, step in enumerate(quest["steps"]):
-                if "wait" not in step:
+                if "wait" not in step or "from" in step["wait"]:        # hours have no start to keep
                     continue
                 key = self.wait_key(quest, number)
                 if "after" in step["wait"]:
@@ -994,18 +1038,27 @@ class Guide:
         return times != before
 
     def dawned(self, quest, number, times, now):
-        """Whether the new day a step waited for has started."""
+        """Whether the new day a step waited for has started; for hours, whether it is within them now."""
         wait = quest["steps"][number]["wait"]
+        if "from" in wait:
+            return game_hours(wait["from"], wait["to"], now)[0]
         since = times.get(self.wait_key(quest, number))
         return since is not None and day_passed(wait["day"], since, now)
 
     def waits_for(self, quest, times, now):
         """The kind of day the quest still waits for, "" when none."""
-        return next((s["wait"]["day"] for i, s in enumerate(quest["steps"]) if "wait" in s and not self.dawned(quest, i, times, now)), "")
+        return next((s["wait"]["day"] for i, s in enumerate(quest["steps"]) if "day" in s.get("wait", ()) and not self.dawned(quest, i, times, now)), "")
 
-    def due(self, quest, number, times, now):
-        """(when, title, text) of the notification for a step still waiting for a new day, else None."""
+    def due(self, quest, number, times, now, told=None):
+        """(when, title, text) of the notification for a step still waiting for a new day or for its hours, else None.
+        told: the step whose hours were told before: those are told once, a game night comes back every hour."""
         wait = quest["steps"][number].get("wait") if number < len(quest["steps"]) else None
+        if wait and "from" in wait:
+            open_now, left = game_hours(wait["from"], wait["to"], now)
+            if open_now or told == f"{quest['id']}:{number}":
+                return None
+            at = hour(wait["from"])
+            return math.ceil(now + left - 0.01), f"It is {at} in the game", f"You can continue {quest['name']}."
         since = wait and times.get(self.wait_key(quest, number))
         if since is None or self.dawned(quest, number, times, now):
             return None
@@ -1017,6 +1070,13 @@ class Guide:
         wait = quest["steps"][number].get("wait") if number < len(quest["steps"]) else None
         if not wait:
             return None
+        if "from" in wait:
+            open_now, left = game_hours(wait["from"], wait["to"], now)
+            change = hour(wait["to" if open_now else "from"])
+            text = f"It is {vana_time(now)} in the game. {change} comes in {math.ceil(left / 60)} min."
+            if open_now:
+                return {"dawned": True, "head": f"You can do this now, until {change}.", "text": text}
+            return {"head": f"Wait until {change}", "text": text}
         name, _, length = DAYS[wait["day"]]
         if self.dawned(quest, number, times, now):
             return {"dawned": True, "head": "A new day has dawned, you can continue your hard work.",
@@ -1028,6 +1088,8 @@ class Guide:
     def ahead(self, quest, current, progress):
         """Waits still to come: in later steps of this quest, and in the next quest to do, if it counts from finishing this one."""
         def need(wait):
+            if "from" in wait:
+                return f"the hours {hour(wait['from'])} to {hour(wait['to'])}"
             return f"a new {DAYS[wait['day']][0]}" + (" and a zone change" if wait.get("zone") else "")
         out = [f"step {i + 1} needs {need(s['wait'])}" for i, s in enumerate(quest["steps"]) if i > current and "wait" in s]
         known = {}
@@ -1038,7 +1100,7 @@ class Guide:
 
     # Everything the window needs
 
-    def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None, destination=None, wording=None, undone=(), floor=None, now=None, times=None, peek=None, dangers=True):
+    def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None, destination=None, wording=None, undone=(), floor=None, now=None, times=None, peek=None, dangers=True, ticked=0):
         """now: seconds since 1970, for the time until a new day; the clock when left out.
         floor: the map the player is on, None when not known. number: the map the player chose to look at.
         wording: "wiki" shows BG Wiki's words for the step where there are any; so does a step without text of its own.
@@ -1046,6 +1108,7 @@ class Guide:
         destination: (zone, spot name, teleporter id or None) the player asked a route to, instead of the current step's.
         times: when the start of each wait was seen, see time_waits.
         peek: index of a step the player wants to read, instead of the current one. Progress stays as it is.
+        ticked: how many of the quest's optional steps are ticked.
         dangers: mark the Notorious Monsters and the monsters above your level on the map."""
         now, times = time.time() if now is None else now, times or {}
         picked, quest = quest, self.by_id.get(quest) or self.current(progress)
@@ -1053,10 +1116,16 @@ class Guide:
         maps = self.zones.get(zone, [])
         steps = quest["steps"]
         current, done = self.step(quest, progress, events, manual, undone)
+        extras = quest.get("extras", [])
+        ticked = min(ticked, len(extras))
         if destination or peek is None or peek == current or not 0 <= peek < len(steps):
             peek = None
         shown = current if peek is None else peek      # the step in view
         step = steps[shown] if shown < len(steps) else {}
+        # Finished, and something optional left to do: its place is where the route goes.
+        extra = extras[ticked] if current == len(steps) and peek is None and not destination and ticked < len(extras) else None
+        if extra:
+            step = extra
         if destination:
             label = self.destination_label(*destination)
             there = self.spot(*destination) if destination[1] else None
@@ -1097,9 +1166,16 @@ class Guide:
             "quest": quest["name"], "about": quest["about"], "zone": zone, "zoneName": self.name(zone) if zone else "",
             "maps": len(maps), "map": chosen, "me": me, "cell": cell, "target": None, "route": [], "guess": False, "box": None, "travel": None,
             "current": current, "undo": current > 0 and not self.completed(quest, progress), "destination": label if destination else "",
-            "steps": [{"title": s["title"], "note": s["note"], "spots": pointed(s), "wait": "" if "wait" not in s or self.dawned(quest, i, times, now) else s["wait"]["day"],
+            "steps": [{"title": s["title"], "note": s["note"], "spots": pointed(s),
+                       "wait": "" if "wait" not in s or self.dawned(quest, i, times, now) else s["wait"].get("day", "hours"),
                        "state": "done" if i in done else "now" if i == current else "", "read": i == peek} for i, s in enumerate(steps)],
-            "bring": [{"name": b["name"], "count": progress.get("items", {}).get(str(b["item"]), 0)} for b in quest.get("bring", []) if current <= b["until"]],
+            "bring": [{"name": b["name"], "count": progress.get("items", {}).get(str(b["item"]), 0), "either": bool(b.get("either")),
+                      "url": self.links.get(b["name"]) or url(b["name"]),
+                      "several": b.get("several") or ""} for b in quest.get("bring", []) if current <= b["until"]],
+            # Shown from the start, ticked only once the quest is finished.
+            "extras": [{"title": e["title"], "text": e["text"], "spots": pointed(e),
+                        "state": "done" if i < ticked else "now" if i == ticked and current == len(steps) else ""} for i, e in enumerate(extras)],
+            "optional": extra["text"] if extra else "",
             "claims": self.claims(zone, progress, marks or {}, destination, chosen),
             "logKnown": self.active(quest, progress.get("quests", {})) is not None, "quote": None, "noQuote": False,
         }
@@ -1110,17 +1186,20 @@ class Guide:
         if quest.get("stub"):
             out["steps"] = [s | {"note": ""} if s["note"] == "BG Wiki says what to do." else s for s in out["steps"]]
             if "zone" not in steps[0] and not destination:
-                out["bare"] = True      # no list of one empty step
+                out["bare"] = not extras        # no list of one empty step
                 if current < len(steps):
                     return out | {"head": "", "text": "", "quote": self.quote(quest, current)}
-        if shown == len(steps) and not destination:
-            done_words = self.quote(quest, 0) if quest.get("stub") else None       # still there to read
-            return out | {"head": "Quest complete", "text": quest["finished"], "bring": [], "quote": done_words}
+        finished = shown == len(steps) and not destination
+        if finished:
+            out |= {"head": "Quest complete", "bring": [], "quote": self.quote(quest, 0) if quest.get("stub") else None}       # a stub's is still there to read
+            if not extra:
+                return out | {"text": quest["finished"]}
 
-        words = step["after"] if "after" in step and step["after"]["event"] in events else step
+        words = {"head": "Quest complete", "text": quest["finished"]} if finished else \
+            step["after"] if "after" in step and step["after"]["event"] in events else step
         own = words["text"]
         # A step nobody has written yet ("stub") has only the wiki's words.
-        if (wording == "wiki" or not own) and not destination:
+        if (wording == "wiki" or not own) and not destination and not finished:
             out["quote"] = self.quote(quest, shown)
             out["noQuote"] = not out["quote"]
             own = "" if out["quote"] else own
@@ -1133,7 +1212,8 @@ class Guide:
         if count := max(said, default=0):
             out["length"] = reading(count, quest.get("stub"))
         # A step can name only its zone: once there, there is nowhere to point.
-        if not goal or not zone or destination and arrived or goal == zone and not spot:
+        # A battle in a zone of its own: there you are where the step wants you.
+        if not goal or not zone or destination and arrived or goal == zone and not spot or not destination and step.get("battle") == zone:
             return out
         if not here:
             aim = self.spot(goal, spot)
@@ -1141,7 +1221,9 @@ class Guide:
             option = next((i for i, o in enumerate(options) if o["id"] == option), 0)
             out["head"] = f"Go to {self.name(goal)}"
             round_trip = apart and goal == zone
-            if round_trip:
+            if finished:        # the words stay, the optional step below them says what the route is for
+                out["head"] = f"Go to {self.name(goal)}"
+            elif round_trip:
                 out["head"] = words["head"]
                 out["text"] = f"You can't walk there from this part of {self.name(zone)}: go round, as below. {own}".strip()
             elif destination:

@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from questcompass import demo, gamemaps, guide, travel, wiki   # noqa: E402
+from questcompass import demo, gamemaps, guide, patches, travel, wiki   # noqa: E402
 
 ZONES = {87: [(0, .8, -424, -208, 156)], 88: [(0, .2, -248, -328, 157)], 83: [(0, .2, -264, -264, 152)],
          89: [(0, .2, -224, -288, 158)], 105: [(0, .2, 0, 0, 1), (1, .4, 0, 0, 2)]}
@@ -54,6 +54,8 @@ ISLANDS |= {("194", "qm1")}
 # Spots of the add-on missions that no walking line leads to in the mesh; why was not looked into.
 ISLANDS |= {("160", "cloister-of-tides"), ("163", "mahogany-door"), ("208", "goblin-geologist"), ("208", "cloister-of-tremors")}
 ISLANDS |= {("162", "craggy-pillar-1"), ("162", "craggy-pillar-3"), ("162", "craggy-pillar-4")}
+# The cliff and barrier traced in patches.py cut these off from the rest of Sauromugue Champaign [S]; not checked in the game.
+ISLANDS |= {("120", "stone-monument"), ("120", "to-garlaige")}
 # Behind a fake wall, or up a wall that needs Climbing.
 ISLANDS |= {("190", "hazy-rune"), ("197", "hazy-rune"), ("265", "cliff-qm"), ("266", "qm-k5")}
 
@@ -142,7 +144,7 @@ class GuideTest(unittest.TestCase):
         self.assertEqual(self.guide.links["Bastok Markets [S]"], wiki.BASE + "Bastok_Markets_(S)")
         self.assertEqual(wiki.url("Better Part of Valor"), wiki.BASE + "Better_Part_of_Valor")
         for quest in self.guide.quests:
-            for item in quest.get("bring", []):
+            for item in (b for b in quest.get("bring", []) if "either" not in b):      # the files' own: patches' link from the view
                 self.assertIn(item["name"], self.guide.links)
 
     def test_quest_links(self):
@@ -320,7 +322,7 @@ class GuideTest(unittest.TestCase):
     def test_waits_count_from_an_earlier_quest(self):
         for quest in self.guide.quests:
             for number, step in enumerate(quest["steps"]):
-                if "wait" in step:
+                if "day" in step.get("wait", ()):
                     after = step["wait"].get("after")
                     self.assertTrue(number if after is None else self.guide.by_id[after]["order"] < quest["order"], quest["id"])
 
@@ -348,7 +350,7 @@ class GuideTest(unittest.TestCase):
     def test_every_spot_has_a_route(self):
         """From every exit or teleporter of the zone, and between spots: over the lines, which end near the spot."""
         for zone, place in self.raw["zones"].items():
-            if int(zone) not in self.guide.ways.by_zone:     # Abyssea: no way in yet, so no walking lines
+            if int(zone) not in self.guide.ways.by_zone or int(zone) in {maw[2] for maw in patches.MAWS} | {door[3] for door in patches.DOORS}:     # no walking lines: only the patches lead there
                 continue
             roads = self.guide.roads[int(zone)]
             for name, spot in place["spots"].items():
@@ -445,8 +447,11 @@ class GuideTest(unittest.TestCase):
         """Measured walks are never shorter than a straight line, fit the drawn lines, and cover what a trip needs, in every zone."""
         ways, ratios = self.guide.ways, []
         OFF_THE_MESH = {(9.5, 87.5), (-108.3, -12.4)}       # no ground near: Aydeewa Subterrane, a waypoint in Cirdas Caverns
-        self.assertEqual(set(ways.measured), set(ways.by_zone))
-        self.assertLessEqual(set(self.guide.roads), set(ways.measured))
+        # Not measured: zones measured along the mended lines, and those only a Cavernous Maw of the patches leads into.
+        doors = {(e[end], *e[at][:2]) for e in ways.entrances if e.get("door") for end, at in (("from", "at"), ("to", "arrive"))}
+        self.assertLessEqual(set(ways.measured), set(ways.by_zone) - patches.CHANGED)
+        self.assertLessEqual(set(ways.by_zone) - set(ways.measured), patches.CHANGED | {zone for zone, *_ in doors})
+        self.assertLessEqual(set(self.guide.roads) - patches.CHANGED, set(ways.measured))
         for zone, walks in ways.measured.items():
             for (a, b), yalms in walks.items():
                 self.assertGreater(yalms + 15, math.dist(a, b), (zone, a, b))
@@ -454,9 +459,9 @@ class GuideTest(unittest.TestCase):
                     ratios.append(self.guide.roads[zone].length(a, b) / yalms)
             starts, goals = ({pair[i] for pair in walks} | OFF_THE_MESH for i in (0, 1))
             leaves = [n for n in ways.by_zone[zone] if n in ways.edges or n in ways.desk_of]
-            self.assertLessEqual({ways.nodes[n][1:] for n in leaves}, goals, zone)
+            self.assertLessEqual({ways.nodes[n][1:] for n in leaves if ways.nodes[n] not in doors}, goals, zone)
             arrived = {ways.nodes[to][1:] for edges in ways.edges.values() for to, _, _ in edges if ways.nodes[to][0] == zone}
-            self.assertLessEqual(arrived | {ways.nodes[n][1:] for p, n in ways.arrive.items() if ways.nodes[n][0] == zone}, starts, zone)
+            self.assertLessEqual((arrived - {d[1:] for d in doors if d[0] == zone}) | {ways.nodes[n][1:] for p, n in ways.arrive.items() if ways.nodes[n][0] == zone}, starts, zone)
         self.assertGreater(sum(0.9 < r < 1.25 for r in ratios) / len(ratios), 0.95)
 
     def test_walks_between_parts_of_a_mesh(self):
@@ -1071,7 +1076,8 @@ class GuideTest(unittest.TestCase):
                     continue
                 places = step.get("places") or [[step["zone"], step["spot"]]] if "zone" in step or "places" in step else []
                 for zone, spot in [*places, *step.get("from", {}).items()]:
-                    self.assertIn(spot, self.raw["zones"][str(zone)]["spots"], quest["id"])
+                    if not spot.startswith("monster:"):       # a hunt spot, from search.json
+                        self.assertIn(spot, self.raw["zones"][str(zone)]["spots"], quest["id"])
 
     def stub(self, **place):
         """A quest nobody has written yet. None is left, so one is made of a written quest."""

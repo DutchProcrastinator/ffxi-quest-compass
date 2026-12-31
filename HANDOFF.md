@@ -8,6 +8,7 @@
 - The GitHub fork `Lua` stays: it carries the open now-playing pull request. The local `../windower-lua` clone was removed.
 
 ## Current State
+- The data patches moved to `source/questcompass/patches.py` and the app has them; the built data is the same, so no new version. Open, in both: with the traced cliff the Stone Monument and the exit at (-104, -428) in Sauromugue Champaign [S] have no walking way (not checked in the game).
 - `../quest-compass` is maintained again: every change goes into both (`AGENTS.md`). It still lacks features of this add-on (its `TASKS.md`).
 - Add-on tests pass at 1.0.2; source tests last run at 0.99.11 (`source/` unchanged since). No uncommitted changes.
 - 1.0.2 is not tried in the game, so neither is Windower's `sqlite3` with it (`tests/sqlite3.lua` stands in for it).

@@ -41,6 +41,8 @@ A file with `"stub": true` has one step and only BG Wiki's words. Replace it wit
 | `finished` | What the player received and what comes next. |
 | `steps` | One for each thing the player does. |
 
+Not in the quest file but in `questcompass/patches.py`: optional steps after a quest, items to keep, battles in a zone of their own, steps that only work at some game hours, hunt spots, and doors, walls and shut gates.
+
 ### How many steps
 Split the quest yourself: one step for each thing the player does. Before writing, list those things from the wiki page, and the script if there is one:
 - a place to go to for something to happen, a person to talk to or a thing to examine;

@@ -225,7 +225,7 @@ class Controller:
             name = str(message["maps"])
             # A link in the list of steps means that step, elsewhere the one in view.
             view, number = self.last or {}, message.get("step")
-            steps = view.get("steps", [])
+            steps = view.get("steps", []) + view.get("extras", [])      # as listed
             step = steps[number] if isinstance(number, int) and 0 <= number < len(steps) else view
             words = ". ".join(step.get(key, "") for key in ("title", "note", "text"))
             found = self.guide.link_maps(name, step.get("spots", ()), *(self.place or (None, None))[:2], words=words)
@@ -278,6 +278,9 @@ class Controller:
             self.mark(message["marks"])
         if "map" in message:
             self.number = int(message["map"])
+        if "extra" in message and self.maps:
+            self.guide.tick_extra(self.guide.by_id[self.shown], self.memory(), int(message["extra"]))
+            self.keep()
         if "manual" in message and self.maps:
             self.memory()["manual"][self.shown] = int(message["manual"])
             if not self.is_demo:
@@ -440,7 +443,7 @@ class Controller:
         ran = "bonuses have" if len(lost) > 1 else "bonus has"
         return f"Your {names} {ran} run out. Use your ring again if you want it." if names else ""
 
-    def follow(self, progress, memory):
+    def follow(self, progress, memory, events=()):
         """The quest to show: the player's choice until it is finished, else the next one in the expansion they chose, or in the whole story."""
         guide = self.guide
         running = self.running or memory.get("running")     # also one finished while the app was closed
@@ -448,7 +451,8 @@ class Controller:
         if running and memory.get("quest") == running and guide.completed(guide.by_id[running], progress):
             after = guide.following(guide.by_id[running], progress)
             memory["quest"] = after and after["id"]
-        quest = guide.by_id.get(memory.get("quest")) or guide.current(progress, memory.get("expansion"))
+        held = guide.hold(running, progress, events, memory) if progress.get("quests") else None
+        quest = guide.by_id.get(memory.get("quest")) or held or guide.current(progress, memory.get("expansion"))
         if running and running != quest["id"] and guide.completed(guide.by_id[running], progress):
             self.finished = guide.by_id[running]
         if progress.get("quests"):      # without the logs nothing can be told
@@ -502,7 +506,7 @@ class Controller:
         if (stop and stop["to"]) != self.tour_to:
             self.tour_to, self.option, self.number = stop and stop["to"], None, None
         before = self.running
-        quest = self.follow(progress, memory)
+        quest = self.follow(progress, memory, events)
         self.seen = progress, events
         manual, undone = memory["manual"].get(quest["id"], 0), memory["undone"].get(quest["id"], ())
         place = (position.get("zone"), quest["id"], self.guide.step(quest, progress, events, manual, undone)[0])
@@ -530,10 +534,23 @@ class Controller:
         if self.guide.time_waits(times, progress, events, memory["manual"], memory["undone"], time.time(), written and written / 1e9):
             self.keep()
         if not self.is_demo:
-            self.notifier.update(self.state.get("notify", True) is not False, quest["id"], place[2],
-                                 self.guide.due(quest, place[2], times, time.time()))
+            now = time.time()
+            # Hours that have come were told; a game night comes back every hour.
+            soon = memory.get("hours")
+            if soon and now >= soon[1]:
+                memory["told"] = memory.pop("hours")[0]
+                self.keep()
+            due = self.guide.due(quest, place[2], times, now, memory.get("told"))
+            step = quest["steps"][place[2]] if place[2] < len(quest["steps"]) else {}
+            if due and "from" in step.get("wait", ()):
+                wanted = [f"{quest['id']}:{place[2]}", due[0]]
+                if memory.get("hours") != wanted:
+                    memory["hours"] = wanted
+                    self.keep()
+            self.notifier.update(self.state.get("notify", True) is not False, quest["id"], place[2], due)
         view = self.guide.view(position, progress, events, manual, self.option, self.number, memory.get("marks"), quest["id"],
                                None if self.peek is not None else destination, self.state.get("wording"), undone, floor, times=times, peek=self.peek,
+                               ticked=self.guide.extras_ticked(quest, memory),
                                dangers=self.state.get("dangers", True) is not False)
         view["picked"] = memory.get("quest") == quest["id"]
         view["bonus"] = bonus

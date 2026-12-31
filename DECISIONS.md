@@ -1,5 +1,6 @@
 # DECISIONS.md — Architecture Decision Log
 
+- [2026-12-31] The tables once in `tools/build_data.py` (`DOORS`, `MAWS`, `CLIFF`, `BARRIER`, `GATES`, `BRING`, `AFTER`, `KEEP`, `GATHER`, `BATTLES`, `HOURS`, `HUNTS`) are in `source/questcompass/patches.py`, shared with the app, which now has them too. Older entries naming `build_data.py` for these mean that file.
 - [2026-12-31] Maps come from `tools/build_maps.py`: who sells them and the price are facts from BG Wiki, positions from LandSandBoat; how to get the unsold ones is in words of our own, so none of it is wiki text and Windower's copy has it too.
 
 - [2026-12-31] Delkfutt's Tower porters are `entrances` in `source/quests/places.json` without a `quest`: always open. Positions are the server's trigger areas.

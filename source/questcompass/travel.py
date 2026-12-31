@@ -7,6 +7,8 @@ import time
 from itertools import count
 from pathlib import Path
 
+from .patches import CHANGED
+
 RUN = 5 / 1.4               # yalms per second in a straight line, with a margin because paths are never straight
 PATH = 5 / 1.1              # and along a measured path, with a margin for steering
 GAP = 600                   # seconds extra where the measured ground has no way: no proof, but a poor bet
@@ -78,7 +80,7 @@ CHECK = {
 
 def superwarp(kind, p, there, name):
     """The command of the Superwarp add-on for one leg of a trip, or None when it has none. there: the zone arrived in, name: its name."""
-    if p and "quest" in p:            # a door you examine yourself
+    if p and ("quest" in p or p.get("door")):            # a door you examine yourself
         return None
     if p and p.get("id") in SUPERWARP:
         system, name, number = SUPERWARP[p["id"]]
@@ -171,7 +173,7 @@ class Travel:
         # Yalms on foot from a to b, by zone: math.inf where the measured ground has no way. Not every zone is measured.
         self.measured = {int(zone): {(tuple(a), tuple(b)): math.inf if yalms is None else yalms
                                      for a, row in zip(walks["from"], walks["yalms"]) for b, yalms in zip(walks["to"], row)}
-                         for zone, walks in json.loads((Path(folder) / "walks.json").read_text(encoding="utf8"))["zones"].items()}
+                         for zone, walks in json.loads((Path(folder) / "walks.json").read_text(encoding="utf8"))["zones"].items() if int(zone) not in CHANGED}
         self.reaches = lambda zone, a, b: True      # can you walk from a to b inside this zone? The guide knows.
         self.length = lambda zone, a, b: None       # yalms from anywhere, over the zone's lines; None when it has none. Also the guide's.
         self.walks = {}                             # seconds between two places
