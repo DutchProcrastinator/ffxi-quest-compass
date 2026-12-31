@@ -15,12 +15,13 @@ Get everything done for 1.0, which also goes to Windower. The in-game checks are
 - In Defiant Challenge: the three crumb steps' notes and texts follow BG Wiki's order, which differs from the server's; the marked spots follow the server. Which is right on retail needs the game.
 - A Fluttery Fiend step 3 says the Cavernous Maw is at E-3; the marked spot is at G-10.
 - About 285 step notes name another square than the game's map has for the marked spot, nearly all the wiki's. 20 are two or more squares apart; only the two above were judged.
-- Bug hunt of the Python in `source/`: only skimmed. Start with `build_wiki.py`, `check_quest.py`, `guide.py`.
+- `check_quest.py` still has 41 ERROR lines (server of 2026-12-26), not judged: mostly items and key items a script doesn't name; also A Candlelight Vigil's events 244:36 and 244:37 and three incense spots of Acting in Good Faith, far from any `???`.
+- Bug hunt of the Python in `source/`, not yet covered: `questcompass/` apart from `guide.py` (read, nothing proven) and parts of `wiki.py`; `tools/` apart from `build_wiki.py`, `check_quest.py` and `search_wiki.py` (`import_wiki.py`, `build_roads.py`, `build_cutscenes.py`, `build_travel.py`, `build_search.py`).
 
 ## Later
 - No way known yet (route check, 0.45): Middle Delkfutt's Tower, Stellar Fulcrum and Empyreal Paradox (on the way of some missions), and battle or instance zones such as Dynamis, Nyzul Isle, Walk of Echoes, Provenance.
 - Long walk estimates that may be gaps in the walking lines, not real detours: in Reisenjima, Castle Oztroja [S], Castle Zvahl Keep [S], Woh Gates, Rala Waterways. (Abyssea has no walking lines at all: the map shows a straight line there.)
-- Bug hunt: every Lua file of the add-on and `tools/*.py` read once (2026-12-31); the Python in `source/` not.
+- Bug hunt: every Lua file of the add-on and `tools/*.py` read once (2026-12-31); the Python in `source/` in part (see above).
 
 ## From Quest Compass (relevant here, not yet done)
 - Windower's add-on collection: prepared, see `docs/windower-submission.md`.
@@ -29,6 +30,7 @@ Get everything done for 1.0, which also goes to Windower. The in-game checks are
 - None known.
 
 ## Recently Completed
+- [2026-12-31] Version 0.99.7: bug hunt in `source/`: table and battle template code no longer shows in four quests' BG Wiki texts; Wrath of the Opo-opos has its bag sign again; `check_quest.py` knows `scan`, keeps each nation's missions apart and knows six more server spellings. Tests; not tried in the game.
 - [2026-12-31] Versions 0.99.3 and 0.99.4: Windower's copy without BG Wiki's text; 137 step sentences reworded (four still match, on long mission and item names); `build_data.py` no longer deletes `db/locks.lua`; the release takes only files in git. Tests; not tried in the game.
 - [2026-12-31] Versions 0.98 to 0.99.1: saving is crash-safe; instance maps left off Upgrades; a zone's floors are no longer lost when two planning jobs read them. `LICENSE` and readme in the add-on folder, release build script, Windower files. Tests; not tried in the game.
 - [2026-12-31] Version 0.89: removed the 25 older repeated place names; Runic Seal (Aht Urhgan instance map), the Waughroon Shrine exit and Grilau have their right floor or square again. Tests; not checked in the game.

@@ -3,7 +3,7 @@
 ## Resume here
 **Goal** (the owner): do as much as possible before 1.0; 1.0 is also what gets offered to Windower. In-game checks happen in another chat. Never publish the 1.0 release or open the Windower pull request unasked. Commit and push small verified changes (AGENTS.md).
 
-**Done** (0.99.6): auto-ticks for nine key item steps (pouch of weighted stones, tuning forks, loadstone, Voidwatch alarum). Quest data checked: no spot references missing. `source/` Python only skimmed (tests pass, `merge.py` read); no full hunt yet.
+**Done** (0.99.7): a first bug hunt in `source/` (wiki markup in four quests, a `bring` step number, the checker). What it did not cover is in `TASKS.md`. Not copied to Windower.
 
 **Open:** see "Found, not fixed" in `TASKS.md`.
 
@@ -16,7 +16,7 @@
 - Add-on tests pass at 0.99.4, also with `NO_WIKI=1` (not copied to Windower yet). No known bugs.
 - Not tried in the game: 0.50, 0.57 and newer (the owner's list in `TESTING.local.md`, not committed).
 - The unused-event, no-test and no-server-script `LOOK` lines were not read one by one. Spots no walking line reaches are in `ISLANDS` (`source/tests/test_guide.py`), why not looked into.
-- Server checkout for `check_quest.py`: the small-scripts container's `/root/quest-compass-stubs/server` (2026-12-26); copy its `data` and `scripts` here to check map squares too.
+- Server checkout for `check_quest.py`: the small-scripts container's `/root/quest-compass-stubs/server` (2026-12-26); copy its `data` and `scripts` here to check map squares too. It is older than `check_quest.py` expects: it has no `data/items.yaml` (for a run, one was made in the copy from `scripts/enum/item.lua`).
 - The `agy` writers are done. `quest-compass` is outdated: never write there. `merge.py`'s last change is not tried on a real import.
 - Other sessions may be editing this checkout (`git status` first).
 - Test server: `~/Documents/Projects/ffxi/lsb-test-server/server.sh start|stop|status|logs <name>|gm <character>`; Windower profile "Test server".
