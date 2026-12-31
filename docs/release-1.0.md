@@ -1,4 +1,4 @@
-# GitHub release 1.0 (draft, not published)
+# GitHub release 1.0 (published)
 
 Tag `v1.0`, title `Quest Companion 1.0`, file `dist/questcompanion-1.0.zip`.
 

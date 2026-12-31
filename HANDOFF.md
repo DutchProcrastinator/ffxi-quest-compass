@@ -1,13 +1,11 @@
 # HANDOFF.md
 
 ## Resume here
-**Goal** (the owner): do as much as possible before 1.0; 1.0 is also what gets offered to Windower. In-game checks happen in another chat. Never publish the 1.0 release or open the Windower pull request unasked. Commit and push small verified changes (AGENTS.md).
+**Goal** (the owner): 1.0 is released on GitHub (`v1.0`); next it is offered to Windower. In-game checks happen in another chat. Never publish a release or open the Windower pull request unasked. Commit and push small verified changes (AGENTS.md).
 
 **Done** (0.99.9 to 0.99.11): Upgrades maps are clickable; loose ends judged or fixed (see `TASKS.md`); Delkfutt porters. Tests pass; not tried in the game (N in `TESTING.local.md`). Copied to Windower.
 
-**1.0:** prepared, committed locally, not pushed or published (see `TASKS.md`).
-
-**Next:** push and publish when the owner asks. No size question on Discord (the owner's call).
+**Next:** the Windower pull request (`docs/windower-submission.md`) when the owner asks. No size question on Discord (the owner's call).
 
 ## Completed (2026-12-31)
 0.98 to 0.99.1: preparation for 1.0 (crash-safe saving, two bugs, licence and readme in the add-on folder, `tools/build_release.py`, `docs/windower-submission.md`). Not tried in the game.
@@ -23,7 +21,7 @@
 - Windower (`Windower4/`) and the game are below the `drive_c` named in `~/.config/quest-compass/config.json`.
 
 ## Next Step
-1.0 (see `TASKS.md`). In-game checks that turn something up: fix it in `source/quests/*.json` and `source/quests/places.json`.
+Windower pull request (see `TASKS.md`). In-game checks that turn something up: fix it in `source/quests/*.json` and `source/quests/places.json`.
 
 **Import** (`source/` unless said):
 1. Into a new empty folder FETCHED: the container's `repo/` (without `.git`) as `repo/`, and each written job of `jobs/` as `jobs/<id>/` (only `quests/<id>.json`, `quests/places.json`, `questcompass/wiki.py`, `tools/build_wiki.py` are needed).

@@ -54,8 +54,8 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 ## Install
 Windower and add-ons are third-party tools, which Square Enix's terms do not allow: use them at your own risk.
 
-Download this repository (green **Code** button, **Download ZIP**) and unpack it. Copy the folder `questcompanion`
-into Windower's `addons` folder, then type in the game:
+Download `questcompanion-VERSION.zip` from the [latest release](https://github.com/DutchProcrastinator/quest-companion/releases/latest)
+and unpack it. Copy the folder `questcompanion` into Windower's `addons` folder, then type in the game:
 
     //lua load questcompanion
 
