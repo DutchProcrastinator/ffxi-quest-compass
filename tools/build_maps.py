@@ -3,7 +3,7 @@
 
   python3 -B tools/build_maps.py SERVER [WIKI], then tools/build_data.py
 
-SERVER is a LandSandBoat checkout (see build_shops.py), for where the NPCs stand. WIKI is the folder of the local copy
+SERVER is a LandSandBoat checkout (see source/tools/build_shops.py), for where the NPCs stand. WIKI is the folder of the local copy
 of BG Wiki (source/tools/search_wiki.py), for who sells which map and for what. Only those facts are taken, no text.
 The maps' names and the zones' come from Windower, found through ~/.config/quest-compass/config.json.
 """
@@ -13,10 +13,10 @@ import sys
 from pathlib import Path
 
 import build_data
-import build_shops
 
-sys.path.insert(0, str(build_shops.SOURCE / "tools"))
-import search_wiki
+sys.path.insert(0, str(build_data.SOURCE / "tools"))
+import build_shops                                                                # noqa: E402
+import search_wiki                                                                # noqa: E402
 
 # Maps that are not bought, in words of our own: (zone, NPC or None, how).
 OTHER = {

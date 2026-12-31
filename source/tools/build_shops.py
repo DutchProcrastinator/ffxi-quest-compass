@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Make source/questcompass/shops.json, the NPCs that sell what a step asks you to bring, from a LandSandBoat
+"""Make questcompass/shops.json, the NPCs that sell what a step asks you to bring, from a LandSandBoat
 checkout (GPL-3.0).
 
   git clone --depth 1 --filter=blob:none --sparse https://github.com/LandSandBoat/server.git FOLDER
   git -C FOLDER sparse-checkout set data scripts
 
-  python3 -B tools/build_shops.py FOLDER, then tools/build_data.py
+  python3 -B tools/build_shops.py FOLDER (in the add-on's repository under source/, then tools/build_data.py there)
 
 In zones with more maps, the game's files say which one a shop is on: the game folder is found through
 ~/.config/quest-compass/config.json ({"drive_c": ...}).
@@ -16,10 +16,10 @@ import sys
 import tempfile
 from pathlib import Path
 
-import build_data
-from questcompass import gamemaps
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 
-SOURCE = Path(__file__).resolve().parent.parent / "source"
+from questcompass import gamemaps, patches                                        # noqa: E402
 NATIONS = {"SANDORIA": "San d'Oria", "BASTOK": "Bastok", "WINDURST": "Windurst"}
 DAYS = {"FIRESDAY": "Firesday", "EARTHSDAY": "Earthsday", "WATERSDAY": "Watersday", "WINDSDAY": "Windsday",
         "ICEDAY": "Iceday", "LIGHTNINGDAY": "Lightningday", "LIGHTSDAY": "Lightsday", "DARKSDAY": "Darksday"}
@@ -32,14 +32,11 @@ def plain(name):
 def wanted():
     """{item id: every name the steps use for it}."""
     out = {}
-    for file in (SOURCE / "quests").glob("*.json"):
+    for file in (ROOT / "quests").glob("*.json"):
         data = json.loads(file.read_text(encoding="utf8"))
-        for row in data.get("bring", []) if isinstance(data, dict) else []:
-            out.setdefault(row["item"], set()).add(row["name"])
-    for steps in build_data.BRING.values():
-        for _, _, items in steps:
-            for item, name in items:
-                out.setdefault(item, set()).add(name)
+        if isinstance(data, dict) and "steps" in data:
+            for row in patches.bring(data | {"id": file.stem}):
+                out.setdefault(row["item"], set()).add(row["name"])
     return out
 
 
@@ -123,7 +120,7 @@ def main():
     set_maps([row for found in out.values() for row in found])
     rows = ",\n".join(f"  {json.dumps(name)}: [\n" + ",\n".join(f"    {json.dumps(row)}" for row in out[name]) + "\n  ]"
                       for name in sorted(out))
-    (SOURCE / "questcompass" / "shops.json").write_text(
+    (ROOT / "questcompass" / "shops.json").write_text(
         "{\n\"about\": \"Made by tools/build_shops.py from LandSandBoat, a server emulator: check in the game.\",\n"
         f"\"items\": {{\n{rows}\n}}}}\n", encoding="utf8")
     print(f"{len(out)} items sold, of {len(names)} asked for")

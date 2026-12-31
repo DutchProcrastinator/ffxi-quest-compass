@@ -100,7 +100,7 @@ def map_sources():
 
 
 def shops():
-    """{item: the NPCs that sell it}, from tools/build_shops.py."""
+    """{item: the NPCs that sell it}, from source/tools/build_shops.py."""
     return json.loads((SOURCE / "questcompass" / "shops.json").read_text(encoding="utf8"))["items"]
 
 

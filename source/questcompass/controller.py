@@ -83,7 +83,8 @@ class Controller:
         self.page, self.page_shown = "", None       # "ports", "tour", "currencies", "guides", "settings" or "" for the main page, and what it showed last
         self.res, self.icons, self.banners = None, {}, {}    # Windower's lists, and the pictures read so far
         self.tour_key, self.tour_plan, self.tour_to = None, None, None      # what the plan was made for; (rows, lost); its next stop
-        self.destination = None     # (zone, spot or teleporter) of a route the player asked for
+        self.destination = None     # (zone, spot or teleporter) of a route the player asked for, or the name of an item to buy
+        self.back = []              # where the player was before each click on an item's name, for "Go back"
         self.peek = None            # index of a step the player is reading, not the current one
         self.left = None            # which progress file was there at the title screen: the character before
         self.ready = False
@@ -157,11 +158,13 @@ class Controller:
         """What the settings page shows."""
         return {"wording": "wiki" if self.state.get("wording") == "wiki" else "own",
                 "saveMaps": self.state.get("save_maps", True) is not False, "notify": self.state.get("notify", True) is not False,
-                "dangers": self.state.get("dangers", True) is not False}
+                "dangers": self.state.get("dangers", True) is not False, "stepIcons": self.state.get("step_icons") is True}
 
     def change_settings(self, change):
         if change.get("wording") in ("own", "wiki"):
             self.state["wording"] = change["wording"]
+        if "stepIcons" in change:
+            self.state["step_icons"] = bool(change["stepIcons"])
         if "dangers" in change:
             self.state["dangers"] = bool(change["dangers"])
         if "notify" in change:
@@ -210,7 +213,7 @@ class Controller:
         if message.get("ready"):
             self.ready, self.last, self.page, self.page_shown = True, None, "", None     # a new page shows the main one
             routes = {name: [self.guide.destination_label(*to) for to in found] for name, found in self.guide.routes.items()}
-            self.front.evaluate(f"setLinks({json.dumps(self.guide.links)}, {json.dumps(routes)}, {json.dumps(self.guide.spawns)}, {json.dumps(self.guide.quest_links)})")
+            self.front.evaluate(f"setLinks({json.dumps(self.guide.links)}, {json.dumps(routes)}, {json.dumps(self.guide.spawns)}, {json.dumps(self.guide.quest_links)}, {json.dumps(list(self.guide.sellers))})")
         if "search" in message and self.maps:       # needs nothing from the rest of the page
             text = str(message["search"])
             self.call("showFound", text, self.guide.search.find(text, self.place and self.place[0]))
@@ -232,6 +235,8 @@ class Controller:
             if found:
                 self.call("showMaps", name, found)
             return
+        if any(k in message for k in ("quest", "expansion", "destination", "go", "claim", "tour", "rewind", "peek", "nation")):
+            self.back = []      # gone elsewhere: nothing to go back to
         if any(k in message for k in ("quest", "expansion", "destination", "go", "claim", "tour", "rewind")):
             self.peek = None
         if "peek" in message and self.maps:
@@ -244,6 +249,12 @@ class Controller:
             memory["manual"][quest], memory["undone"][quest] = self.guide.rewind(
                 self.guide.by_id[quest], *self.seen, int(message["rewind"]), memory["manual"].get(quest, 0), memory["undone"].get(quest, ()))
             self.keep()
+        if "seller" in message and self.maps and message["seller"] in self.guide.sellers:
+            self.back.append((self.destination, self.peek, self.option, self.number, self.page))
+            self.destination, self.peek, self.option, self.number = message["seller"], None, None, None
+        if message.get("back") and self.back:
+            self.destination, self.peek, self.option, self.number, page = self.back.pop()
+            self.show_page(page)
         if "option" in message:
             self.option = str(message["option"])
         if "destination" in message and self.maps:
@@ -415,7 +426,7 @@ class Controller:
         """What the game does not keep: finished cutscenes, steps ticked by hand and ticks taken back."""
         if character is not None and str(character) != getattr(self, "character", None):
             self.character = str(character)
-            self.running, self.finished, self.destination = None, None, None
+            self.running, self.finished, self.destination, self.back = None, None, None, []
         key = "demo" if self.is_demo else getattr(self, "character", "0")
         memory = self.state.setdefault("characters", {}).setdefault(key, {"events": [], "manual": {}})
         if not isinstance(memory["manual"], dict):      # before 2026-12-27 there was one quest
@@ -495,7 +506,7 @@ class Controller:
         logged_out = alive and position.get("logged_in") is False      # at the title screen or the character list
         if not alive or logged_out:      # the last map stays in view until a character is in the game
             position = last_seen({"zone": 0} if logged_out else position, memory.get("last"))
-        if self.destination and not self.guide.to_claim(self.destination, progress, memory.get("marks", {})):
+        if isinstance(self.destination, tuple) and not self.guide.to_claim(self.destination, progress, memory.get("marks", {})):
             self.destination, self.option, self.number = None, None, None      # claimed: back to the quest
         self.guide.join(memory.get("campaign") or self.guide.campaign_of(progress))
         self.guide.home = memory.get("home")
@@ -551,7 +562,9 @@ class Controller:
         view = self.guide.view(position, progress, events, manual, self.option, self.number, memory.get("marks"), quest["id"],
                                None if self.peek is not None else destination, self.state.get("wording"), undone, floor, times=times, peek=self.peek,
                                ticked=self.guide.extras_ticked(quest, memory),
-                               dangers=self.state.get("dangers", True) is not False)
+                               dangers=self.state.get("dangers", True) is not False, bags=self.about("items").get("bags"),
+                               icons=self.state.get("step_icons") is True)
+        view["back"] = bool(self.back)
         view["picked"] = memory.get("quest") == quest["id"]
         view["bonus"] = bonus
         view["finished"] = f"{self.finished['name']} is finished. {self.finished['finished']}" if self.finished else ""

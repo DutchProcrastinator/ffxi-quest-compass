@@ -8,6 +8,7 @@
 - The GitHub fork `Lua` stays: it carries the open now-playing pull request. The local `../windower-lua` clone was removed.
 
 ## Current State
+- `quest-compass` now has the bag lines, sellers and step signs (`source/questcompass/guide.py`, `source/tests/test_items.py`). `build_shops.py` is in `source/tools/`, not run since the move (no server checkout). The add-on did not change: no new version.
 - The data patches moved to `source/questcompass/patches.py` and the app has them; the built data is the same, so no new version. Open, in both: with the traced cliff the Stone Monument and the exit at (-104, -428) in Sauromugue Champaign [S] have no walking way (not checked in the game).
 - `../quest-compass` is maintained again: every change goes into both (`AGENTS.md`). It still lacks features of this add-on (its `TASKS.md`).
 - Add-on tests pass at 1.0.2; source tests last run at 0.99.11 (`source/` unchanged since). No uncommitted changes.
