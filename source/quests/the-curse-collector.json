@@ -34,21 +34,21 @@
     },
     {
       "title": "Get cursed by The Afflictor",
-      "note": "Beadeaux, G-8 (lower map). Walk near it to get cursed.",
+      "note": "Beadeaux, F-10 (lower map). Walk near it to get cursed.",
       "done": [],
       "zone": 147,
       "spot": "the-afflictor",
       "head": "Walk near The Afflictor in Beadeaux",
-      "text": "Visit The Afflictor before The Mute, because The Afflictor will not curse you if you are already silenced. From the entrance, go straight to the wall at F-7, turn north to F-6, then east to H-6 and south into a cave leading down to H-7 on the lower map. Go west, south, and west again to approach the glowing red Afflictor at G-8, which curses you and lowers your maximum HP and MP."
+      "text": "Visit The Afflictor before The Mute, because The Afflictor will not curse you if you are already silenced. From the entrance, go straight to the wall at F-7, turn north to F-6, then east to H-6 and south into a cave leading down to H-7 on the lower map. Go west, south, and west again to approach the glowing red Afflictor at F-10, which curses you and lowers your maximum HP and MP."
     },
     {
       "title": "Touch The Mute",
-      "note": "Beadeaux, G-7 (lower map). Touch it while cursed to get silenced.",
+      "note": "Beadeaux, F-9 (lower map). Touch it while cursed to get silenced.",
       "done": [],
       "zone": 147,
       "spot": "the-mute",
       "head": "Touch The Mute in Beadeaux",
-      "text": "From The Afflictor, head back east and take the first turn north to G-7. Examine The Mute to become silenced and capture the second curse on the Cursepaper."
+      "text": "From The Afflictor, head back east and take the first turn north to F-9. Examine The Mute to become silenced and capture the second curse on the Cursepaper."
     },
     {
       "title": "Return to Zon-Fobun",

@@ -42,7 +42,7 @@
     },
     {
       "title": "Exit Abyssea - Attohwa",
-      "note": "Cavernous Maw, E-3. Cutscene finishes the quest.",
+      "note": "Cavernous Maw, G-10. Cutscene finishes the quest.",
       "done": [
         {
           "completed": true
@@ -51,7 +51,7 @@
       "zone": 215,
       "spot": "cavernous-maw",
       "head": "Leave Abyssea - Attohwa through the Cavernous Maw",
-      "text": "After defeating Itzpapalotl, exit Abyssea - Attohwa through the Cavernous Maw at E-3. A cutscene plays and completes the quest. Your reward is a Lunar abyssite or an Ivory abyssite, depending on how many Abyssea storyline quests you have completed."
+      "text": "After defeating Itzpapalotl, exit Abyssea - Attohwa through the Cavernous Maw at G-10. A cutscene plays and completes the quest. Your reward is a Lunar abyssite or an Ivory abyssite, depending on how many Abyssea storyline quests you have completed."
     }
   ]
 }

@@ -123,28 +123,8 @@
      "text": "Go north, then left down a hallway. Run past the third Banishing Gate: the ??? is on your right in the first room. With all three fragments you get Bomb Coal, so keep one inventory slot free. With no room, make space and check a ??? here again."
     },
     {
-     "title": "Exoray Mold: crumb 1",
+     "title": "Exoray Mold: first crumb",
      "note": "Crawlers' Nest, on the way from I-10 on the first map to the third. You get a key item.",
-     "done": [
-      {
-       "key_item": 2137
-      },
-      {
-       "item": 1089
-      },
-      {
-       "event": "243:81"
-      }
-     ],
-     "any_order": true,
-     "zone": 197,
-     "spot": "exoray-mold-qm-1",
-     "head": "Examine the ??? for crumb 1",
-     "text": "Go up the hill, drop into the sack room and keep going south-southwest; the south-southeast way is a dead end. Use Sneak against Exorays. Cancel Invisible, not Sneak, to select the ???, then put it on again. Instead of the three crumbs, you can get Exoray Mold from Exorays, level 51 to 54. Their breath hits in a cone."
-    },
-    {
-     "title": "Exoray Mold: crumb 2",
-     "note": "Crawlers' Nest, I-6 on the third map. You get a key item.",
      "done": [
       {
        "key_item": 2138
@@ -159,12 +139,12 @@
      "any_order": true,
      "zone": 197,
      "spot": "exoray-mold-qm-i6",
-     "head": "Examine the ??? for crumb 2",
-     "text": "Follow the same path further from the first ???. Cancel Invisible, not Sneak, to select the ???, then put it on again. If this is your third crumb, keep one inventory slot free: the three turn into Exoray Mold."
+     "head": "Examine the ??? for the first crumb",
+     "text": "Go up the hill, drop into the sack room and keep going south-southwest; the south-southeast way is a dead end. Use Sneak against Exorays. Cancel Invisible, not Sneak, to select the ???, then put it on again. Instead of the three crumbs, you can get Exoray Mold from Exorays, level 51 to 54. Their breath hits in a cone."
     },
     {
-     "title": "Exoray Mold: crumb 3",
-     "note": "Crawlers' Nest, G-10 on the second map. You get a key item.",
+     "title": "Exoray Mold: second crumb",
+     "note": "Crawlers' Nest, I-6 on the third map. You get a key item.",
      "done": [
       {
        "key_item": 2139
@@ -179,7 +159,27 @@
      "any_order": true,
      "zone": 197,
      "spot": "exoray-mold-qm-g10",
-     "head": "Examine the ??? for crumb 3",
+     "head": "Examine the ??? for the second crumb",
+     "text": "Follow the same path further from the first ???. Cancel Invisible, not Sneak, to select the ???, then put it on again. If this is your third crumb, keep one inventory slot free: the three turn into Exoray Mold."
+    },
+    {
+     "title": "Exoray Mold: third crumb",
+     "note": "Crawlers' Nest, G-10 on the second map. You get a key item.",
+     "done": [
+      {
+       "key_item": 2137
+      },
+      {
+       "item": 1089
+      },
+      {
+       "event": "243:81"
+      }
+     ],
+     "any_order": true,
+     "zone": 197,
+     "spot": "exoray-mold-qm-1",
+     "head": "Examine the ??? for the third crumb",
      "text": "From the sack room, take the northwest tunnel, run through the green glow, up the hill and drop into a new sack room. Take the west-southwest tunnel, turn right at the ledge without falling, then take the next left into a dead end. With all three crumbs you get Exoray Mold, so keep one inventory slot free."
     },
     {

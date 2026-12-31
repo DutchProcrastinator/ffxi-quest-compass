@@ -33,7 +33,7 @@
     },
     {
       "title": "Talk to Zantaviat in Davoi",
-      "note": "Davoi, H-7. Just inside the entrance.",
+      "note": "Davoi, J-7. Just inside the entrance.",
       "done": [
         {
           "event": "149:100"
@@ -42,7 +42,7 @@
       "zone": 149,
       "spot": "zantaviat",
       "head": "Talk to Zantaviat in Davoi",
-      "text": "Davoi is reached through Jugner Forest: come in from La Theine Plateau (M-8) and keep the wall on your right until G-12. Talk to Zantaviat at H-7 just inside Davoi."
+      "text": "Davoi is reached through Jugner Forest: come in from La Theine Plateau (M-8) and keep the wall on your right until G-12. Talk to Zantaviat at J-7 just inside Davoi."
     },
     {
       "title": "Examine the ! at the pond",
@@ -59,7 +59,7 @@
     },
     {
       "title": "Return to Zantaviat",
-      "note": "Davoi, H-7. Receive Temple Knights' Davoi report.",
+      "note": "Davoi, J-7. Receive Temple Knights' Davoi report.",
       "done": [
         {
           "event": "149:104"
@@ -71,7 +71,7 @@
       "zone": 149,
       "spot": "zantaviat",
       "head": "Return to Zantaviat in Davoi",
-      "text": "Talk to Zantaviat at H-7 again. He takes the Lost document and gives you the Temple Knights' Davoi report key item."
+      "text": "Talk to Zantaviat at J-7 again. He takes the Lost document and gives you the Temple Knights' Davoi report key item."
     },
     {
       "title": "Return to a Gate Guard",
