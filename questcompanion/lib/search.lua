@@ -1,6 +1,7 @@
 -- Finds zones, monsters, people and quests by a part of their name, and says where they are
 -- (quest-compass's questcompass/search.py).
 local map = require('lib/map')
+local db = require('lib/db')
 local story = require('lib/story')
 local travel = require('lib/travel')
 local route = require('lib/route')
@@ -14,16 +15,8 @@ local DOTS = 250            -- so many dots on one map, so the window stays quic
 local KINDS = {zone = {1, 'Zone'}, quest = {2, 'Quest or mission'}, monster = {3, 'Monster'}, person = {4, 'NPC'}}
 local KEYS = {monster = 'm', person = 'p'}
 
-local folder                -- of the add-on
 local data, names, zones = nil, nil, {}
 local last = {}             -- what was looked for and found last: a redraw asks again
-
-local function load(path)
-    local chunk = loadfile(folder .. path)
-    return chunk and chunk()
-end
-
-function search.init(addon_path) folder = addon_path end
 
 -- For comparing: small letters, without the signs nobody types. Ku'Jhu and kujhu are the same.
 local function plain(text)
@@ -40,7 +33,7 @@ end
 
 -- What one zone holds: {m = monsters, p = people}.
 local function in_zone(zone)
-    if zones[zone] == nil then zones[zone] = load(('db/zones/%d.lua'):format(zone)) or {m = {}, p = {}} end
+    if zones[zone] == nil then zones[zone] = db.read('zones/' .. zone) or {m = {}, p = {}} end
     return zones[zone]
 end
 search.in_zone = in_zone
@@ -48,7 +41,7 @@ search.in_zone = in_zone
 -- {kind, key, title, plain, where}: where is a list of {zone, low, high, count}.
 local function index()
     if names then return names end
-    data = load('db/found.lua') or {monsters = '', people = '', pageless = {}}
+    data = db.read('found') or {monsters = '', people = '', pageless = {}}
     names = {}
     local by_name = {}
     for _, id in ipairs(travel.zones()) do

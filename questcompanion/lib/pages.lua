@@ -1,6 +1,7 @@
 -- The pages of quest-compass's window (ui/index.html and ui/app.js), each as a list of rows for ui.list.
 -- app holds what they need: memory, progress, quest, view, res, go(page), open(quest), changed(), redraw().
 local ui = require('lib/ui')
+local db = require('lib/db')
 local skin = require('lib/skin')
 local story = require('lib/story')
 local waits = require('lib/waits')
@@ -717,12 +718,11 @@ local function reward(record)
     return 'Reward: ' .. table.concat(parts, ', ') .. (record.repeatable and '. Can be done again.' or '.')
 end
 
--- What records wait for (db/locks.lua), read when first asked.
+-- What records wait for (guide.db's locks), read when first asked.
 local locks
 local function lock_data()
     if not locks then
-        local chunk = loadfile(windower.addon_path .. 'db/locks.lua')
-        locks = chunk and chunk() or {gates = {}, hidden = {}}
+        locks = db.read('locks') or {gates = {}, hidden = {}}
     end
     return locks
 end
@@ -878,7 +878,7 @@ local function character_now(app)
         bags[name] = bag and (bag.enabled == false and 0 or bag.max) or 0
     end
     if bags.inventory == 0 then bags = nil end      -- while zoning
-    return {res = app.res, folder = windower.addon_path, progress = app.progress, player = player,
+    return {res = app.res, progress = app.progress, player = player,
             spells = windower.ffxi.get_spells and windower.ffxi.get_spells(), bags = bags, master = app.memory.master,
             stored = app.holdings()}
 end

@@ -1,6 +1,7 @@
 -- The fastest way to another zone, over zone lines and the teleporters this character has.
--- A port of questcompass/travel.py; its data is in db/travel.lua and db/walks.lua.
+-- A port of questcompass/travel.py; its data is in guide.db.
 local budget = require('lib/budget')
+local db = require('lib/db')
 local roads = require('lib/roads')
 
 local RUN = 5 / 1.4             -- yalms per second in a straight line, with a margin because paths are never straight
@@ -24,11 +25,6 @@ travel.opened = function() return {} end
 
 local open = {}
 
-local function load(path)
-    local chunk = loadfile(windower.addon_path .. path)
-    return chunk and chunk()
-end
-
 local function node(zone, at, height)
     local index = #nodes + 1
     nodes[index], heights[index] = {zone, at[1], at[2]}, height
@@ -44,7 +40,7 @@ end
 
 function travel.load()
     if data then return data end
-    data = load('db/travel.lua') or {points = {}, desks = {}, ships = {}, lines = {}, regions = {}, avoid = {}, entrances = {}, hints = {},
+    data = db.read('travel') or {points = {}, desks = {}, ships = {}, lines = {}, regions = {}, avoid = {}, entrances = {}, hints = {},
                                      walled = {}, kinds = {}, claim = {}, check = {}, menus = {}, warp_items = {}, short = {}, superwarp = {}}
     nodes, heights, by_zone, edges, desks, desk_of, arrive, signs, points, ships, by_kind, group = {}, {}, {}, {}, {}, {}, {}, {}, {}, data.ships, {}, {}
     local one = {}
@@ -137,7 +133,7 @@ end
 
 function travel.roads(zone)
     if zone_roads[zone] == nil then
-        local lines = load(('db/roads/%d.lua'):format(zone))
+        local lines = db.read('roads/' .. zone)
         zone_roads[zone] = lines and roads.new(lines) or false
     end
     return zone_roads[zone] or nil
@@ -154,7 +150,7 @@ local function key_of(x, north) return ('%.2f,%.2f'):format(x, north) end
 
 local function walks(zone)
     if measured[zone] == nil then
-        walks_data = walks_data or load('db/walks.lua') or {}
+        walks_data = walks_data or db.read('walks') or {}
         local found, table_of = {}, walks_data[zone]
         if table_of then
             local from, to, yalms = roads.rows(table_of.from), roads.rows(table_of.to), roads.rows(table_of.yalms)

@@ -1,4 +1,4 @@
-"""Makes questcompanion/db/models.lua, the model each monster looks like, from a LandSandBoat checkout (GPL-3.0):
+"""Makes the row models of questcompanion/guide.db, the model each monster looks like, from a LandSandBoat checkout (GPL-3.0):
 
   git clone --depth 1 --filter=blob:none --sparse https://github.com/LandSandBoat/server.git FOLDER
   git -C FOLDER sparse-checkout set data/zones
@@ -12,6 +12,8 @@ import sys
 from pathlib import Path
 
 import yaml
+
+import database
 
 ROOT = Path(__file__).resolve().parent.parent
 LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
@@ -44,10 +46,10 @@ def main(folder):
         others = [(zone, models.most_common(1)[0][0]) for zone, models in sorted(zones.items())]
         others = ",".join(f"[{zone}]={model}" for zone, model in others if model != usual)
         lines.append(f"[{json.dumps(name, ensure_ascii=False)}]={{{usual}{',' if others else ''}{others}}},")
-    (ROOT / "questcompanion" / "db" / "models.lua").write_text(
+    database.put(database.GUIDE, {"models": (
         "-- Made by tools/build_models.py from LandSandBoat (GPL-3.0), a server emulator. Do not edit.\n"
         "-- Per monster the number of its usual model, and by zone where it differs.\n"
-        "return {\n" + "\n".join(lines) + "\n}\n", encoding="utf8")
+        "return {\n" + "\n".join(lines) + "\n}\n")})
     print(f"{len(lines)} of {len(names)} monsters have a model")
 
 

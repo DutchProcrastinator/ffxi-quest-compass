@@ -1,10 +1,10 @@
 # TASKS.md — Project State & Continuity Tracker
 
 ## Current Focus
-1.0 is released on GitHub and offered to Windower; waiting for their review. The owner tested A1-A4, L1-L3, L6-L9, M1, M2 and M4 of the in-game checks on 2026-12-31; the other checks there wait until after 1.0.
+1.0 is released on GitHub. Windower closed the pull request; 1.0.2 (on `main`, not released) keeps the data in SQLite (`docs/windower-submission.md`). Not tried in the game. The owner tested A1-A4, L1-L3, L6-L9, M1, M2 and M4 of the in-game checks on 2026-12-31; the other checks there wait until after 1.0.
 
 ## Windower
-- Waiting for review: https://github.com/Windower/Lua/pull/2629 (`docs/windower-submission.md`).
+- https://github.com/Windower/Lua/pull/2629 was closed (`docs/windower-submission.md`).
 
 ## After 1.0
 - The in-game checks not done yet: B to K, L4, L5, M3 (clean install) and N (0.99.9 to 0.99.11) in `TESTING.local.md` (private, not committed).
@@ -30,6 +30,7 @@
 - None known.
 
 ## Recently Completed
+- [2026-12-31] Version 1.0.2: the data is in `guide.db` and `bg-wiki/words.db` instead of 510 files, after Windower's review. Tests; not tried in the game.
 - [2026-12-31] Version 1.0.1: the Superwarp and Unload FastCS buttons can be switched off in Settings (both on at first). Tests; not tried in the game.
 - [2026-12-31] Versions 0.99.9 to 0.99.11: a map you miss on Upgrades leads to the quickest vendor or to where it is got; In Defiant Challenge's crumb spots and seven squares fixed; routes through Delkfutt's Tower porters. Tests; not tried in the game.
 - [2026-12-31] Version 0.99.8: cutscene estimates include the scenes' pauses (Betrayal at Beaucedine's end: 4 min before, 10 now); reading times timed earlier are dropped once. Tests; the owner checked it in the game.

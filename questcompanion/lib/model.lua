@@ -4,6 +4,8 @@
 local budget = require('lib/budget')
 local map = require('lib/map')
 
+local db = require('lib/db')
+
 local model = {}
 local SIZE, EDGE = 256, 8
 local YAW, PITCH = math.rad(-60), math.rad(12)     -- turned a little from facing you
@@ -372,15 +374,14 @@ function model.picture(data)
     return dds(pixels)
 end
 
-local numbers                   -- name -> {usual model, [zone] = another}, from db/models.lua
+local numbers                   -- name -> {usual model, [zone] = another}, from guide.db
 local made = {}                 -- model -> the picture's path, or false when there is none
 local wanted, job, making       -- {number, folder}, its coroutine, and what that draws
 
 -- The model of a monster in a zone, nil when it has none of its own (one built from equipment parts).
 function model.of(name, zone)
     if numbers == nil then
-        local chunk = loadfile(windower.addon_path .. 'db/models.lua')
-        numbers = chunk and chunk() or {}
+        numbers = db.read('models') or {}
     end
     local found = numbers[name]
     return found and (found[zone] or found[1])

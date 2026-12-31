@@ -1,4 +1,4 @@
-"""Makes questcompanion/db/mounts.lua, the zones where a mount can be called, from a LandSandBoat checkout (GPL-3.0):
+"""Makes the row mounts of questcompanion/guide.db, the zones where a mount can be called, from a LandSandBoat checkout (GPL-3.0):
 
   git clone --depth 1 --filter=blob:none --sparse https://github.com/LandSandBoat/server.git FOLDER
   git -C FOLDER sparse-checkout set data/zones data/enums
@@ -10,7 +10,7 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parent.parent
+import database
 LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 
@@ -23,10 +23,10 @@ def main(folder):
     zones = sorted(numbers[path.parent.name] for path in Path(folder, "data/zones").glob("*/zone.yaml")
                    if "mount" in (read(path).get("misc") or []))
     lines = (",".join(f"[{zone}]=true" for zone in zones[start:start + 10]) + "," for start in range(0, len(zones), 10))
-    (ROOT / "questcompanion" / "db" / "mounts.lua").write_text(
+    database.put(database.GUIDE, {"mounts": (
         "-- Made by tools/build_mounts.py from LandSandBoat (GPL-3.0), a server emulator. Do not edit.\n"
         "-- The zones where a mount can be called.\n"
-        "return {\n" + "\n".join(lines) + "\n}\n", encoding="utf8")
+        "return {\n" + "\n".join(lines) + "\n}\n")})
     print(f"mounts can be called in {len(zones)} zones")
 
 

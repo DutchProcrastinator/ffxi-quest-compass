@@ -1,4 +1,4 @@
-"""Makes questcompanion/bg-wiki/uses.lua: what quests and upgrades ask for each item, for the Upgrades page's list of
+"""Makes the row uses of questcompanion/bg-wiki/words.db: what quests and upgrades ask for each item, for the Upgrades page's list of
 items not to sell. From BG Wiki's "used in quests" tables and quest headers, and from the guide's own Bring lines.
 
     python3 tools/build_uses.py [FOLDER]      FOLDER holds bg-wiki.jsonl.gz, by default ~/.local/share/bg-wiki
@@ -9,6 +9,7 @@ import re
 import sys
 from pathlib import Path
 
+import database
 from build_data import ROOT, SOURCE, bring, lua
 
 # The usage tables' types that are a quest or mission, and those that are an upgrade. Left out: monsters,
@@ -99,10 +100,9 @@ def main(folder):
 
     # An entry is {name} or {name, quest id} for a quest or mission, {name, true} for an upgrade.
     out = {item: [[v for v in one if v] for one in found.values()] for item, found in sorted(uses.items()) if item}
-    path = ROOT / "questcompanion" / "bg-wiki" / "uses.lua"
-    path.write_text("-- From BG Wiki (https://www.bg-wiki.com), CC BY-NC-SA 3.0, changed: only item and quest names. Not GPL.\n"
-                    f"-- Made by tools/build_uses.py; don't edit.\nreturn {lua(out)}\n", encoding="utf8")
-    print(f"{len(out)} items, {path.stat().st_size // 1024} KB")
+    database.put(database.WORDS, {"uses": "-- From BG Wiki (https://www.bg-wiki.com), CC BY-NC-SA 3.0, changed: only item and quest names. Not GPL.\n"
+                    f"-- Made by tools/build_uses.py; don't edit.\nreturn {lua(out)}\n"})
+    print(f"{len(out)} items")
 
 
 if __name__ == "__main__":

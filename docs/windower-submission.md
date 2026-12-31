@@ -7,6 +7,12 @@ Pull request to the `dev` branch of `Windower/Lua`, from the branch `questcompan
 
 The earlier request (https://github.com/Windower/Lua/pull/2626) was closed because it needed an app of its own.
 
+## Outcome
+Closed 2026-12-31 (Nifim): "Too many files, poor design choices, addons should not rely on unofficial addons (or
+official ones for that matter)". RubenatorX suggested Windower's own `sqlite3` for data. Since then: the Superwarp and
+FastCS buttons can be switched off (1.0.1), and 510 data files became two databases (1.0.2). A new request only when
+the owner says so.
+
 ## Decided
 - The add-on's code is BSD 3-clause in Windower's copy. This repository stays GPL-3.0.
 - Windower's copy has no `bg-wiki/` (noncommercial). The GitHub release has it.

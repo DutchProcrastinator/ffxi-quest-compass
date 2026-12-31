@@ -1,22 +1,21 @@
--- The quests and missions from db/, and how far the player is in them.
+-- The quests and missions from guide.db, and how far the player is in them.
 -- A port of quest-compass's questcompass/guide.py: keep the two the same.
 --
 -- progress: {quests = {log = hex flags}, key_items = {id = true}, items = {id = count}, events = {'zone:event' = true}}
 -- as far as the game has sent it. memory: the player's choices and ticks.
+local db = require('lib/db')
+
 local story = {}
 local CHUNK = 50        -- as in tools/build_data.py
 
 local loaded = {}
-local function load(path)
-    if loaded[path] == nil then
-        local chunk = loadfile(windower.addon_path .. path)
-        loaded[path] = chunk and chunk() or false
-    end
-    return loaded[path] or nil
+local function load(name, read)
+    if loaded[name] == nil then loaded[name] = (read or db.read)(name) or false end
+    return loaded[name] or nil
 end
 
 function story.list()
-    local list = load('db/quests.lua') or {}
+    local list = load('quests') or {}
     if not story.by_id then
         story.by_id = {}
         for index, quest in ipairs(list) do
@@ -27,17 +26,17 @@ function story.list()
     return list
 end
 
-local function chunked(folder, name, quest)
-    local file = load(('%s/%s%d.lua'):format(folder, name, math.floor((quest.index - 1) / CHUNK) + 1))
+local function chunked(name, quest, read)
+    local file = load(name .. (math.floor((quest.index - 1) / CHUNK) + 1), read)
     return file and file[(quest.index - 1) % CHUNK + 1]
 end
 
-function story.details(quest) return chunked('db', 'steps', quest) end
--- BG Wiki's words, nil when there are none: they are in a folder of their own, which may be left out.
-function story.words(quest) return chunked('bg-wiki', 'words', quest) end
-function story.has_words() return load('bg-wiki/uses.lua') ~= nil end       -- false in Windower's copy
-function story.places() return load('db/places.lua') or {} end
-function story.ports() return load('db/ports.lua') or {expansions = {}} end
+function story.details(quest) return chunked('steps', quest) end
+-- BG Wiki's words, nil when there are none: they are in a database of their own, which may be left out.
+function story.words(quest) return chunked('words', quest, db.wiki) end
+function story.has_words() return load('uses', db.wiki) ~= nil end       -- false in Windower's copy
+function story.places() return load('places') or {} end
+function story.ports() return load('ports') or {expansions = {}} end
 
 -- A step's words as they are now: some change once a cutscene on the way has been seen.
 function story.words_of(step, progress)

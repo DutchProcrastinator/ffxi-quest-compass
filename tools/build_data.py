@@ -1,10 +1,9 @@
-"""Makes questcompanion/db/ and questcompanion/bg-wiki/ from source/: python3 tools/build_data.py
+"""Makes questcompanion/guide.db and questcompanion/bg-wiki/words.db from source/: python3 tools/build_data.py
 
 The order of the story, the expansions and the teleporter list come from quest-compass's own code."""
 import json
 import re
 import math
-import shutil
 import sys
 from pathlib import Path
 
@@ -12,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "source"
 sys.path.insert(0, str(SOURCE))
 
+import database                                                                   # noqa: E402
 from questcompass import travel, wiki                                                 # noqa: E402
 from questcompass.guide import (CAMPAIGNS, DEFAULT_CAMPAIGN, EXPANSIONS, NATIONS, Guide, Roads, crossing,   # noqa: E402
                                 joined, series_of)
@@ -354,8 +354,8 @@ def lua(value):
     return "{" + ",".join(map(lua, value)) + "}"
 
 
-def write(path, value, header):
-    path.write_text(f"-- {header}\n-- Made by tools/build_data.py; don't edit.\nreturn {lua(value)}\n", encoding="utf8")
+def write(rows, name, value, header):
+    rows[name] = f"-- {header}\n-- Made by tools/build_data.py; don't edit.\nreturn {lua(value)}\n"
 
 
 def mine(text):
@@ -392,7 +392,7 @@ def shut(lines, gates, links, one_way):
             "drops": drops + down}
 
 
-def write_roads(folder, roads):
+def write_roads(db, roads):
     """Each zone's walkable lines, already cut where they cross, so that the game doesn't have to."""
     for zone, lines in roads.items():
         points, at = [], {}
@@ -407,7 +407,7 @@ def write_roads(folder, roads):
                                                                for a, b in zip(road, road[1:])])]
         drops = [(number(a), number(b)) for a, b in lines.get("drops", [])]
         walls = [(*a[:2], *b[:2]) for wall in lines.get("walls", []) for a, b in zip(wall, wall[1:])]
-        write(folder / f"{zone}.lua", {"points": numbers(points), "segments": numbers(segments), "drops": numbers(drops),
+        write(db, f"roads/{zone}", {"points": numbers(points), "segments": numbers(segments), "drops": numbers(drops),
                                        "walls": numbers(walls)},
               "Walkable lines, from quest-compass; computed from LandSandBoat's navigation meshes (xiNavmeshes, GPL-2.0).")
 
@@ -420,7 +420,7 @@ def write_travel(db, ways):
         roads[str(zone)] = mend(roads[str(zone)], walls)
     for zone, gates in GATES.items():
         roads[str(zone)] = shut(roads[str(zone)], gates, LINKS.get(zone, []), ONE_WAY.get(zone, []))
-    write(db / "travel.lua", {
+    write(db, "travel", {
         "points": data["points"], "desks": data["desks"], "ships": data["ships"], "lines": data["lines"],
         "regions": {int(z): n for z, n in data["regions"].items()}, "avoid": places["avoid"], "entrances": places["entrances"] + doors(),
         "hints": places["hints"], "walled": {int(z): True for z, lines in roads.items() if lines.get("walls")},
@@ -438,12 +438,11 @@ def write_travel(db, ways):
     walks = json.loads((SOURCE / "quests" / "walks.json").read_text(encoding="utf8"))["zones"]
     for zone in [*MENDS, *GATES]:
         walks.pop(str(zone), None)      # measured through the walls: the add-on measures along the mended lines
-    write(db / "walks.lua", {int(z): {"from": numbers(w["from"]), "to": numbers(w["to"]),
+    write(db, "walks", {int(z): {"from": numbers(w["from"]), "to": numbers(w["to"]),
                                       "yalms": numbers([[-1 if y is None else y for y in row] for row in w["yalms"]])}
                              for z, w in walks.items()},
           "Yalms on foot, from quest-compass; computed from LandSandBoat's navigation meshes (xiNavmeshes, GPL-2.0).")
-    (db / "roads").mkdir()
-    write_roads(db / "roads", roads)
+    write_roads(db, roads)
 
 
 def map_sources():
@@ -460,7 +459,7 @@ def write_links(db, guide):
     """The names that become links (questcompass/wiki.py and guide.py). Zone names are the game's, added in the add-on."""
     places = json.loads((SOURCE / "quests" / "places.json").read_text(encoding="utf8"))
     spawns = json.loads((SOURCE / "quests" / "spawns.json").read_text(encoding="utf8"))
-    write(db / "links.lua", {
+    write(db, "links", {
         "names": sorted(guide.links), "pages": wiki.PAGES, "quests": guide.quest_links,
         "spawns": {name: [{"zone": p["zone"], "level": p["level"], "at": numbers([at[:2] for at in p["at"]])} for p in found]
                    for name, found in spawns.items()},
@@ -498,26 +497,16 @@ def write_search(db, guide):
                     where.append(f"{zone}:0:0:{len(places)}")
             rows.append(f"{name}\t{','.join(where)}")
     header = "Monsters and people, from quest-compass (GPL-3.0-or-later; positions from LandSandBoat)."
-    (db / "zones").mkdir()
     for zone, found in zones.items():
-        write(db / "zones" / f"{zone}.lua", found, header)
-    write(db / "found.lua", {"monsters": "\n".join(index["m"]), "people": "\n".join(index["p"]),
+        write(db, f"zones/{zone}", found, header)
+    write(db, "found", {"monsters": "\n".join(index["m"]), "people": "\n".join(index["p"]),
                              "pageless": {name: True for name in data["pageless"]}}, header)
 
 
 def main():
     guide = Guide(SOURCE / "quests", {}, {})
     ways = guide.ways
-    db, words = ROOT / "questcompanion" / "db", ROOT / "questcompanion" / "bg-wiki"
-    # Made by tools/build_models.py and build_mounts.py, which need a LandSandBoat checkout, by build_locks.lua, which
-    # needs the Chronicle add-on, and by build_uses.py, which needs the wiki dump.
-    made_elsewhere = (db / "models.lua", db / "mounts.lua", db / "locks.lua", words / "uses.lua")
-    kept = {path: path.read_bytes() for path in made_elsewhere if path.exists()}
-    for folder in (db, words):
-        shutil.rmtree(folder, ignore_errors=True)
-        folder.mkdir(parents=True)
-    for path, content in kept.items():
-        path.write_bytes(content)
+    db, words = {}, {}          # the rows of guide.db and of bg-wiki/words.db
 
     campaign_of = {q: name for name, line in CAMPAIGNS.items() for q in line}
     order = {q["id"]: q["order"] for q in guide.quests}
@@ -564,11 +553,11 @@ def main():
         texts.append(page and {"page": page["page"], "url": wiki.url(page["page"]), "changed": page["changed"] or None,
                                "steps": page["steps"]})
 
-    write(db / "quests.lua", index, "Every quest and mission in story order, from quest-compass (GPL-3.0-or-later).")
+    write(db, "quests", index, "Every quest and mission in story order, from quest-compass (GPL-3.0-or-later).")
     for first in range(0, len(quests), CHUNK):
         number = first // CHUNK + 1
-        write(db / f"steps{number}.lua", steps[first:first + CHUNK], "Quest steps from quest-compass (GPL-3.0-or-later).")
-        write(words / f"words{number}.lua", {i + 1: t for i, t in enumerate(texts[first:first + CHUNK]) if t},
+        write(db, f"steps{number}", steps[first:first + CHUNK], "Quest steps from quest-compass (GPL-3.0-or-later).")
+        write(words, f"words{number}", {i + 1: t for i, t in enumerate(texts[first:first + CHUNK]) if t},
               f"Text from BG Wiki (https://www.bg-wiki.com), {licence['name']}, {licence.get('url', '')}. Not GPL.")
 
     spots = {int(zone): {name: {"world": s["world"], "map": s.get("map", 0) + 1, "label": s["label"]}
@@ -581,21 +570,25 @@ def main():
         for s in found:
             if "spot" in s:
                 spots.setdefault(s["zone"], {})[s["spot"]] = {"world": s["world"], "map": s.get("map", 0) + 1, "label": s["label"]}
-    write(db / "maps.lua", {name: [{1: s["zone"], 2: s.get("spot", ""), "note": s["note"]} for s in found] for name, found in map_sources().items()},
+    write(db, "maps", {name: [{1: s["zone"], 2: s.get("spot", ""), "note": s["note"]} for s in found] for name, found in map_sources().items()},
           "Where each map is bought or obtained: zone, spot, price or how (BG Wiki's facts; positions from LandSandBoat).")
-    write(db / "places.lua", spots, "Places the steps point at, from quest-compass (GPL-3.0-or-later; positions from LandSandBoat).")
+    write(db, "places", spots, "Places the steps point at, from quest-compass (GPL-3.0-or-later; positions from LandSandBoat).")
 
     write_travel(db, ways)
     write_links(db, guide)
     write_search(db, guide)
-    write(db / "skills.lua", json.loads((SOURCE / "questcompass" / "skills.json").read_text(encoding="utf8")),
+    write(db, "skills", json.loads((SOURCE / "questcompass" / "skills.json").read_text(encoding="utf8")),
           "Skill ranks of the jobs and caps by level, from quest-compass (GPL-3.0-or-later).")
-    write(db / "ports.lua", {
+    write(db, "ports", {
         "expansions": [{"id": i, "name": name, "short": short} for i, name, short, _ in EXPANSIONS],
     }, "The expansions, from quest-compass (GPL-3.0-or-later).")
 
-    (words / "README.md").write_text(
-        "# Text from BG Wiki\n\nThe `words*.lua` and `uses.lua` files hold text and names from [BG Wiki](https://www.bg-wiki.com), copied by "
+    # Made by tools/build_models.py and build_mounts.py, which need a LandSandBoat checkout, by build_locks.lua, which
+    # needs the Chronicle add-on, and by build_uses.py, which needs the wiki dump: those rows stay.
+    database.put(database.GUIDE, db, keep={"models", "mounts", "locks"})
+    database.put(database.WORDS, words, keep={"uses"})
+    (database.WORDS.parent / "README.md").write_text(
+        "# Text from BG Wiki\n\n`words.db` holds text and names from [BG Wiki](https://www.bg-wiki.com), copied by "
         f"Quest Compass,\nunder [{licence['name']}]({licence.get('url', '')}). Credit is BG Wiki and its editors; each entry\n"
         "names its page and says what was changed. They are **not** under this project's GPL: noncommercial use only,\n"
         "and share alike. Delete this folder to have the add-on without them.\n", encoding="utf8")

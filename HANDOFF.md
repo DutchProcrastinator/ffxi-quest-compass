@@ -1,11 +1,11 @@
 # HANDOFF.md
 
 ## Resume here
-**Goal** (the owner): 1.0 is released on GitHub (`v1.0`); it is offered to Windower (https://github.com/Windower/Lua/pull/2629). In-game checks happen in another chat. Never publish a release or change the Windower pull request unasked. Commit and push small verified changes (AGENTS.md).
+**Goal** (the owner): learn from Windower's rejection of https://github.com/Windower/Lua/pull/2629 and improve the add-on. Never publish a release or open or change a Windower pull request unasked. Commit and push small verified changes (AGENTS.md).
 
-**Done** (0.99.9 to 0.99.11): Upgrades maps are clickable; loose ends judged or fixed (see `TASKS.md`); Delkfutt porters. Tests pass; not tried in the game (N in `TESTING.local.md`). Copied to Windower.
+**Done:** 1.0.1, the Superwarp and FastCS buttons can be switched off. 1.0.2, data in `questcompanion/guide.db` and `bg-wiki/words.db` (`lib/db.lua`, `tools/database.py`; the test stands in for Windower's `sqlite3` with `tests/sqlite3.lua`). Not tried in the game.
 
-**Next:** answer Windower's review when it comes. No size question on Discord (the owner's call).
+**Next:** the owner tries 1.0.2 in the game: the window, a quest's steps, the map and route, search, Upgrades.
 
 ## Completed (2026-12-31)
 0.98 to 0.99.1: preparation for 1.0 (crash-safe saving, two bugs, licence and readme in the add-on folder, `tools/build_release.py`, `docs/windower-submission.md`). Not tried in the game.
@@ -21,7 +21,7 @@
 - Windower (`Windower4/`) and the game are below the `drive_c` named in `~/.config/quest-compass/config.json`.
 
 ## Next Step
-Windower's review (see `TASKS.md`). In-game checks that turn something up: fix it in `source/quests/*.json` and `source/quests/places.json`.
+See "Resume here". In-game checks that turn something up: fix it in `source/quests/*.json` and `source/quests/places.json`.
 
 **Import** (`source/` unless said):
 1. Into a new empty folder FETCHED: the container's `repo/` (without `.git`) as `repo/`, and each written job of `jobs/` as `jobs/<id>/` (only `quests/<id>.json`, `quests/places.json`, `questcompass/wiki.py`, `tools/build_wiki.py` are needed).

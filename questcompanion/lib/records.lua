@@ -1,6 +1,6 @@
 -- Records of Eminence: what the game sends of them. Their names and rewards are in Windower's own resources.
 -- Read-only: it only looks at what the game sends. The game sends both packets when you change zones, and the
--- first one again as your counts go up. What a record waits for before the game offers it is in db/locks.lua.
+-- first one again as your counts go up. What a record waits for before the game offers it is in guide.db's locks.
 local records = {}
 local ACTIVE, DONE, BYTES, CHARACTER = 0x111, 0x112, 0x110, 0x061
 records.incoming = {ACTIVE, DONE, BYTES, CHARACTER}
@@ -78,7 +78,7 @@ function records.done(memory, id)
     return math.floor(value / 2 ^ (at % 8)) % 2 == 1
 end
 
--- What a record waits for, of its gates in db/locks.lua: {kind, value}, or nil when the game offers it. A gate
+-- What a record waits for, of its gates in guide.db's locks: {kind, value}, or nil when the game offers it. A gate
 -- that can't be checked yet, as the game has not sent that part, locks nothing.
 function records.locked(memory, gates)
     local kept = memory.records

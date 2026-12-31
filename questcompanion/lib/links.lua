@@ -1,6 +1,7 @@
 -- Names in the guide's texts that can be clicked, and what each offers: a port of the links of quest-compass
 -- (questcompass/wiki.py, guide.py and ui/app.js): keep them the same.
 local map = require('lib/map')
+local db = require('lib/db')
 local story = require('lib/story')
 local travel = require('lib/travel')
 local ui = require('lib/ui')
@@ -11,8 +12,7 @@ local data, known, routes, sellers, zones, built_for
 
 local function load()
     if data == nil then
-        local chunk = loadfile(windower.addon_path .. 'db/links.lua')
-        data = chunk and chunk() or {names = {}, pages = {}, quests = {}, spawns = {}, sources = {}}
+        data = db.read('links') or {names = {}, pages = {}, quests = {}, spawns = {}, sources = {}}
     end
     return data
 end

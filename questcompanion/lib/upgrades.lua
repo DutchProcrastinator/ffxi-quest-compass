@@ -1,6 +1,7 @@
 -- The Upgrades page: what the character can still get, with the next step for each (quest-compass's
 -- questcompass/upgrades.py). A row's done is true, false, or nil while the game has not said.
 local story = require('lib/story')
+local db = require('lib/db')
 local links = require('lib/links')
 
 local upgrades = {}
@@ -260,8 +261,7 @@ local function skill_caps(who)
     local player = who.player
     local main, sub = player.main_job_id, player.sub_job_id
     if not main or not next(who.skills) then return nil end
-    local chunk = loadfile(who.folder .. 'db/skills.lua')
-    local tables = chunk and chunk()
+    local tables = db.read('skills')
     if not tables then return nil end
     local rows = {}
     for _, id in ipairs(sorted_ids(who.res.skills)) do
@@ -365,10 +365,10 @@ local function mounts(who)
     return section('mounts', 'Mounts', rows)
 end
 
-local map_sources      -- db/maps.lua: {zone, spot, note = price or how} of each map, by its name
+local map_sources      -- guide.db's maps: {zone, spot, note = price or how} of each map, by its name
 
 local function maps(who)
-    map_sources = map_sources or require('db/maps')
+    map_sources = map_sources or db.read('maps') or {}
     local rows = {}
     for _, found in ipairs(key_item_rows(who, 'Magical Maps')) do
         if not TEMPORARY_MAPS[found[2]:lower()] then
@@ -397,16 +397,13 @@ local function keyed(values)
     return out
 end
 
-local uses, uses_of       -- bg-wiki/uses.lua: what asks for each item, by its name
+local uses                -- bg-wiki/words.db's uses: what asks for each item, by its name
 
 -- What you have that an unfinished quest or mission, or an upgrade, asks for, so you don't sell it or throw it
 -- away. Two sections; an item both ask for is in both. who.places leaves out the inventory or the storage (every
 -- other bag) when false.
 local function keeping(who)
-    if uses_of ~= who.folder then
-        local chunk = loadfile(who.folder .. 'bg-wiki/uses.lua')
-        uses_of, uses = who.folder, chunk and chunk()
-    end
+    if uses == nil then uses = db.wiki('uses') or false end
     if not uses then return {} end
     local quests, others = {}, {}
     local shown = who.places or {}

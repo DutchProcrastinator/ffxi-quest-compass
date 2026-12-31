@@ -3,9 +3,10 @@
 -- FastCS, only when you click the button for it. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '1.0.1'
+_addon.version = '1.0.2'
 _addon.commands = {'questcompanion', 'qcm'}
 
+local db = require('lib/db')
 local ui = require('lib/ui')
 local zoom = require('lib/zoom')
 local skin = require('lib/skin')
@@ -651,14 +652,14 @@ end
 
 -- The map of the zone you are in, with the step's place and you on it. Returns how tall it came out.
 local MARKS = 200        -- so many dangers on the map at most
-local rideable           -- the zones where a mount can be called, from db/mounts.lua
+local rideable           -- the zones where a mount can be called, from guide.db
 local map_zoom = zoom.new()
 
 -- Notorious Monsters and the monsters that can be above your level, as quest-compass marks them.
 local function draw_dangers(zone, floor)
     if not memory or memory.dangers == false then return end
     if memory.dangers_on_foot then
-        rideable = rideable or dofile(windower.addon_path .. 'db/mounts.lua')
+        rideable = rideable or db.read('mounts') or {}
         if rideable[zone] then return end
     end
     local player = windower.ffxi.get_player()
@@ -1469,7 +1470,6 @@ windower.register_event('unload', function()
     field.release()
 end)
 
-search.init(windower.addon_path)
 pace.init(folder .. 'reading.lua')
 scan.init(folder .. 'points.lua')
 side.init(app, folder, icons)

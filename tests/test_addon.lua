@@ -2,11 +2,13 @@
 local repo = arg[0]:match('^(.*)tests/') or './'
 local addon = repo .. 'questcompanion/'
 package.path = addon .. '?.lua;' .. package.path
+local sqlite3 = dofile(repo .. 'tests/sqlite3.lua')
+package.preload.sqlite3 = function() return sqlite3 end
 
 local root = os.tmpname()
 os.remove(root)
 assert(os.execute('mkdir -p "' .. root .. '/game/ROM/0" "' .. root .. '/addon"'))
-assert(os.execute('cp -r "' .. addon .. 'db" "' .. root .. '/addon/"'))
+assert(os.execute('cp "' .. addon .. 'guide.db" "' .. root .. '/addon/"'))
 -- NO_WIKI=1 runs it as Windower's copy, which has no bg-wiki/.
 local wiki = not os.getenv('NO_WIKI')
 if wiki then assert(os.execute('cp -r "' .. addon .. 'bg-wiki" "' .. root .. '/addon/"')) end
@@ -828,7 +830,7 @@ do
     assert(plan(230).label == 'Hatchet from Ostalie, 500 gil', plan(230).label)
     assert(not links.sellers(res, 'Gnole Claw'))
     -- Maps: every place one is got from is planned, the nearest vendor first; a zone alone does too.
-    local sources = require('db/maps')
+    local sources = require('lib/db').read('maps')
     local function get(name, zone)
         return route.plan({zone = zone, progress = bare, marks = {}, destination = {item = name, places = sources[name]}})
     end
@@ -1329,7 +1331,7 @@ do
     -- The Cavernous Maw of Sauromugue Champaign is only walked to from the Garlaige Citadel entrance at J-10.
     local roads = require('lib/roads')
     for _, zone in ipairs({98, 120}) do
-        local lines = roads.new(dofile(windower.addon_path .. 'db/roads/' .. zone .. '.lua'))
+        local lines = roads.new(require('lib/db').read('roads/' .. zone))
         local maw = {366.9, -228.9}
         assert(lines:reaches({264, -388}, maw) and lines:length({264, -388}, maw) < 300)
         for _, west in ipairs({{-104, -426}, {310, -165}}) do assert(not lines:reaches(west, maw)) end
@@ -1661,7 +1663,7 @@ do
         end
         assert((kept() == true) == (value == 'On'), value)
     end
-    local rideable = dofile(addon .. 'db/mounts.lua')
+    local rideable = require('lib/db').read('mounts')
     assert(rideable[100] and not rideable[230] and not rideable[87])     -- West Ronfaure; not Southern San d'Oria
     -- On the map: the marks of zone 87 go once you can ride there and the setting is on.
     -- Zone 87 is a town: give it a made-up Notorious Monster, and another level to look it up again.
@@ -1677,9 +1679,9 @@ do
         return false
     end
     assert(marked(), 'no marks on the map')
-    local file = assert(io.open(root .. '/addon/db/mounts.lua', 'w'))
-    file:write('return {[87]=true}')
-    file:close()
+    local made = sqlite3.open(root .. '/addon/guide.db')
+    assert(made:exec("UPDATE data SET body = 'return {[87]=true}' WHERE name = 'mounts'") == 0)
+    made:close()
     assert(marked(), 'the setting is off: the marks stay')
     local at = assert(image('settings-mythril.png') or image('settings-mythril-on.png'), 'settings').set_position
     click(at[1] + 5, at[2] + 5)
@@ -1735,7 +1737,7 @@ do
                  key_items = {[9] = {en = '\226\153\170chocobo companion', category = 'Mounts'},
                               [10] = {en = 'map of Norg', category = 'Magical Maps'},
                               [11] = {en = 'map of Periqia', category = 'Magical Maps'}}}
-    local game = {res = res, folder = addon, progress = {quests = {}, events = {}, key_items = {}, items = {[500] = 1}},
+    local game = {res = res, progress = {quests = {}, events = {}, key_items = {}, items = {[500] = 1}},
                   player = {main_job_id = 7, main_job_level = 75, jobs = {PLD = 75, WAR = 0}, skills = {sword = 200, cooking = 3}},
                   spells = {[900] = true}, bags = {inventory = 30, safe = 50, sack = 0, locker = 0}}
     local by_id = {}
