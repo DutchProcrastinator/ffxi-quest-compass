@@ -10,7 +10,8 @@ import sys
 from pathlib import Path
 
 import database
-from build_data import ROOT, SOURCE, bring, lua
+from build_data import ROOT, SOURCE, lua
+from questcompass import patches
 
 # The usage tables' types that are a quest or mission, and those that are an upgrade. Left out: monsters,
 # battlefields, events, gardening and such. A table without a type mostly lists quests.
@@ -67,6 +68,15 @@ def wiki_uses(pages):
                     yield found.group(2).strip(), page, False
 
 
+def write_shared(out):
+    """The same as source/bg-wiki/items/uses.json, for quest-compass."""
+    rows = ",\n".join(f"  {json.dumps(item, ensure_ascii=False)}: {json.dumps(found, ensure_ascii=False)}" for item, found in out.items())
+    path = SOURCE / "bg-wiki" / "items" / "uses.json"
+    path.parent.mkdir(exist_ok=True)
+    path.write_text('{\n"about": "From BG Wiki (https://www.bg-wiki.com), CC BY-NC-SA 3.0, changed: only item and quest names. Not GPL. '
+                    'Made by quest-companion\'s tools/build_uses.py.",\n"items": {\n' + rows + "\n}\n}\n", encoding="utf8")
+
+
 def main(folder):
     quests = {}
     for path in sorted((SOURCE / "quests").glob("*.json")):
@@ -89,7 +99,7 @@ def main(folder):
             one[1] = False
 
     for id, quest in quests.items():
-        for entry in bring(quest):
+        for entry in patches.bring(quest):
             add(entry["name"], quest.get("page") or quest["name"])
     with gzip.open(folder / "bg-wiki.jsonl.gz", "rt", encoding="utf8") as dump:
         pages = ((page["title"], page["wikitext"]) for page in map(json.loads, dump))
@@ -100,6 +110,7 @@ def main(folder):
 
     # An entry is {name} or {name, quest id} for a quest or mission, {name, true} for an upgrade.
     out = {item: [[v for v in one if v] for one in found.values()] for item, found in sorted(uses.items()) if item}
+    write_shared(out)
     database.put(database.WORDS, {"uses": "-- From BG Wiki (https://www.bg-wiki.com), CC BY-NC-SA 3.0, changed: only item and quest names. Not GPL.\n"
                     f"-- Made by tools/build_uses.py; don't edit.\nreturn {lua(out)}\n"})
     print(f"{len(out)} items")

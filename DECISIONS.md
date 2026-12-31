@@ -1,5 +1,6 @@
 # DECISIONS.md — Architecture Decision Log
 
+- [2026-12-31] `quest-compass` has the Log, Go back after any link, "Don't sell" and map sellers too (`source/questcompass/records.py`, `upgrades.py`). `tools/build_locks.lua` also writes `source/questcompass/locks.json`, and `build_uses.py` also `source/bg-wiki/items/uses.json`, for it; `guide.db` and `words.db` did not change.
 - [2026-12-31] `quest-compass` has the bag lines, the sellers and the step signs too, from `source/questcompass/guide.py`; the add-on keeps its own Lua. `build_shops.py` moved to `source/tools/`, shared.
 - [2026-12-31] The tables once in `tools/build_data.py` (`DOORS`, `MAWS`, `CLIFF`, `BARRIER`, `GATES`, `BRING`, `AFTER`, `KEEP`, `GATHER`, `BATTLES`, `HOURS`, `HUNTS`) are in `source/questcompass/patches.py`, shared with the app, which now has them too. Older entries naming `build_data.py` for these mean that file.
 - [2026-12-31] Maps come from `tools/build_maps.py`: who sells them and the price are facts from BG Wiki, positions from LandSandBoat; how to get the unsold ones is in words of our own, so none of it is wiki text and Windower's copy has it too.

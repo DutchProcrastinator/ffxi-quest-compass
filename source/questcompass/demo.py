@@ -18,6 +18,14 @@ def currencies():
         out[menu] = [1700000000, data.hex()]
     return out
 
+def records():
+    """A made-up Records of Eminence list: some done, three set."""
+    slots = bytearray(256)
+    for slot, number, count in ((0, 12, 143), (1, 2, 1), (2, 57, 4)):
+        slots[slot * 4:slot * 4 + 4] = (number + count * 4096).to_bytes(4, "little")
+    return {"active": slots.hex(), "done": {"0": "0e" + "00" * 127, "1": "00" * 128}}
+
+
 def about(name):
     """A made-up character, as the add-on would write it."""
     if name == "profile":
@@ -65,7 +73,7 @@ def states(zones, speed=9):
     """Yield (position, progress) for each tick of the trip."""
     for zone, key_items, events, claw, completed, path in TRIP:
         _, scale, dx, dy, _ = zones[zone][0]
-        progress = {"character": 0, "key_items": key_items + OWNED, "items": {"2521": claw} if claw else {}, "events": events, "teleports": PORTS, "jobs": {"1": 75, "13": 37}, "gil": 1234567, "bag": [7, 55], "exp": [39800, 44000], "warps": {"28540": 0}, "currencies": currencies(),
+        progress = {"character": 0, "key_items": key_items + OWNED, "items": {"2521": claw} if claw else {}, "events": events, "teleports": PORTS, "jobs": {"1": 75, "13": 37}, "gil": 1234567, "bag": [7, 55], "exp": [39800, 44000], "warps": {"28540": 0}, "currencies": currencies(), "records": records(),
                     "quests": {CURRENT: BIT if key_items or events else NONE, COMPLETED: DONE_AFTER if completed else DONE_BEFORE} | MISSIONS | FINISHED}
         for a, b in zip(path, path[1:]):
             count = max(1, int(math.dist(a, b) / speed))

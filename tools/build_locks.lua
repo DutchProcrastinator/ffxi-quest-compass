@@ -1,5 +1,5 @@
--- Makes the row locks of questcompanion/guide.db, what has to be done before the game offers a Record of Eminence, from the
--- files of the Chronicle add-on (https://github.com/jintawk/ffxi-chronicle, BSD 3-clause).
+-- Makes the row locks of questcompanion/guide.db and source/questcompass/locks.json (for quest-compass), what has to be
+-- done before the game offers a Record of Eminence, from the files of the Chronicle add-on (https://github.com/jintawk/ffxi-chronicle, BSD 3-clause).
 -- Run: luajit tools/build_locks.lua <Windower>/addons/chronicle
 local chronicle = assert(arg[1], 'name the folder of the chronicle add-on')
 local index = dofile(chronicle .. '/roe/index.lua')
@@ -43,3 +43,17 @@ out:write('},\nhidden = {\n')
 for _, id in ipairs(sorted(unlocks)) do out:write(('[%d]=%q,\n'):format(id, unlocks[id])) end
 out:write('},\n}\n')
 out:close()
+
+local function quoted(text)
+    return '"' .. text:gsub('[\\"]', '\\%0'):gsub('%c', function(c) return ('\\u%04x'):format(c:byte()) end) .. '"'
+end
+
+local lines, needed, told = {}, {}, {}
+for _, line in ipairs(notice) do lines[#lines + 1] = quoted((line:gsub('^%-%- ?', ''))) end
+for _, id in ipairs(sorted(gates)) do needed[#needed + 1] = ('"%d": [%s]'):format(id, gates[id]) end
+for _, id in ipairs(sorted(unlocks)) do told[#told + 1] = ('"%d": %s'):format(id, quoted(unlocks[id])) end
+local json = assert(io.open((arg[0]:match('^(.*)/') or '.') .. '/../source/questcompass/locks.json', 'w'))
+json:write('{\n"about": "Made by quest-companion\'s tools/build_locks.lua from the Chronicle add-on. gates: what a record waits for, ',
+           'as kind * 65536 + value. hidden: records no menu shows, and how to set them.",\n"notice": [\n', table.concat(lines, ',\n'),
+           '\n],\n"gates": {\n', table.concat(needed, ',\n'), '\n},\n"hidden": {\n', table.concat(told, ',\n'), '\n}\n}\n')
+json:close()

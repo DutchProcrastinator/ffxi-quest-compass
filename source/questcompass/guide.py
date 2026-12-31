@@ -463,7 +463,8 @@ class Guide:
         self.ways = Travel(folder, names, places["avoid"], places["entrances"] + patches.doors())
         self.ways.opened = lambda progress: frozenset(e["name"] for e in self.ways.entrances if "quest" in e and self.entered(e, progress))
         shops = json.loads((Path(__file__).parent / "shops.json").read_text(encoding="utf8"))["items"]
-        for row in (row for found in shops.values() for row in found):
+        maps = json.loads((Path(__file__).parent / "maps.json").read_text(encoding="utf8"))["maps"]
+        for row in (row for found in [*shops.values(), *maps.values()] for row in found if "spot" in row):
             spots = self.places.setdefault(str(row["zone"]), {"spots": {}})["spots"]
             spots[row["spot"]] = {key: row[key] for key in ("label", "world", "map") if key in row}
         for zone, place in self.places.items():
@@ -521,6 +522,8 @@ class Guide:
                 self.sellers[item] = known
         self.bought = None      # (what it was chosen for, the seller): finding the quickest takes a while
         self.routes = self.destinations(places["sources"] | {item: [r[:2] for r in found] for item, found in self.sellers.items()})
+        # {map's name in small letters: [(zone, spot name or "", price or how)]}, for the Upgrades page.
+        self.map_sources = {name: [(r["zone"], r.get("spot", ""), r["note"]) for r in found] for name, found in maps.items()}
         self.spawns = self.spawn_maps(json.loads((Path(folder) / "spawns.json").read_text(encoding="utf8")))
         self.search = Search(folder, self)
         self.licence, self.wiki = texts(Path(folder).parent / "bg-wiki")
@@ -1034,11 +1037,15 @@ class Guide:
             return place[0] == zone and (not spot or self.reaches(zone, start[1:], spot["world"][:2]))
         return next((p for p in places if near(p)), None) or min(places, key=seconds)
 
+    def sold(self, item):
+        """Where an item or a map is got: [(zone, spot name, note)], empty when not known."""
+        return self.sellers.get(item) or self.map_sources.get(item.lower(), [])
+
     def seller(self, item, zone, position, progress, marks):
-        """(zone, spot name, note) of the NPC that sells an item and is quickest to reach from here."""
+        """(zone, spot name, note) of where an item or a map is got that is quickest to reach from here."""
         key = item, zone, sorted(marks.items()), progress.get("character"), progress.get("teleports")
         if not self.bought or self.bought[0] != key:
-            found = self.sellers[item]
+            found = self.sold(item)
             best = self.goal({"places": [r[:2] for r in found]}, zone, position, progress, marks)
             self.bought = key, next(r for r in found if list(r[:2]) == list(best))
         return self.bought[1]

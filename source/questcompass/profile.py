@@ -24,6 +24,7 @@ TEXT = re.compile(r'(\w+)="((?:[^"\\]|\\.)*)"')
 NUMBER = re.compile(r'(\w+)=(-?\d+)')
 LEVELS = re.compile(r'\blevels=\{([^}]*)\}')        # of a spell: {[job]=level}
 PAIR = re.compile(r'\[(\d+)\]=(\d+)')
+OBJECTIVES = re.compile(r'\bobjectives=S?\{([^}]*)\}')     # of a record category
 
 
 def unescape(text):
@@ -48,8 +49,12 @@ class Resources:
                 levels = LEVELS.search(body)
                 if levels:
                     entry["levels"] = {int(job): int(level) for job, level in PAIR.findall(levels[1])}
-                if "unlearnable=true" in body:
-                    entry["unlearnable"] = True
+                listed = OBJECTIVES.search(body)
+                if listed:
+                    entry["objectives"] = [int(number) for number in re.findall(r"\d+", listed[1])]
+                for flag in ("unlearnable", "repeatable"):
+                    if f"{flag}=true" in body:
+                        entry[flag] = True
                 found[int(number)] = entry
             self.lists[name] = found
         return self.lists[name]
