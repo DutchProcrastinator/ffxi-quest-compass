@@ -26,8 +26,11 @@ put('FFXiMain.dll', ('\0'):rep(32) .. anchor .. entry(88, 1) .. entry(82, 1) .. 
 -- Files 5907 and 6507 are zone 87's event scripts and dialog.
 put('VTABLE.DAT', ('\0'):rep(5312) .. '\1\1' .. ('\0'):rep(593) .. '\1' .. ('\0'):rep(599) .. '\1')
 put('FTABLE.DAT', ('\0'):rep(5312 * 2) .. le16(3) .. le16(6) .. ('\0'):rep(593 * 2) .. le16(4) .. ('\0'):rep(599 * 2) .. le16(5))
--- One actor with event 1, which says line 0 (0x1D with constant 0) and ends.
-local script = le32(5) .. le32(1) .. le16(0) .. le16(1) .. le32(1) .. le32(0) .. le32(4) .. '\29' .. le16(32768) .. '\0'
+-- One actor with event 1, which says line 0 (0x1D with constant 0) and ends, and event 2, which first
+-- waits a minute (0x1C with constant 1, 3600 ticks).
+local say = '\29' .. le16(32768) .. '\0'
+local script = le32(5) .. le32(2) .. le16(0) .. le16(4) .. le16(1) .. le16(2) .. le32(2) .. le32(0) .. le32(3600)
+    .. le32(11) .. say .. '\28' .. le16(32769) .. say
 put('ROM/0/4.DAT', le32(1) .. le32(#script) .. script)
 local dialog = le32(4) .. ('word '):rep(400)
 put('ROM/0/5.DAT', le32(#dialog) .. dialog:gsub('.', function(c) return string.char((c:byte() + 128) % 256) end))
@@ -1162,11 +1165,14 @@ local cutscenes = require('lib/cutscenes')
 local step = {done = {{event = '87:1'}}}
 assert(cutscenes.length(step) == nil)
 assert(cutscenes.work(1))
-assert(cutscenes.length(step) == 'About 2 min of dialog to read.', cutscenes.length(step))
-assert(cutscenes.length(step, true) == 'About 2 min of dialog in one of the cutscenes of this quest.')
+assert(cutscenes.length(step) == 'About 2 min of cutscene.', cutscenes.length(step))
+assert(cutscenes.length(step, true) == 'About 2 min in one of the cutscenes of this quest.')
 -- A list is scenes that play one after the other: their dialog adds up.
 local row = cutscenes.length({done = {}, cutscene = {'87:1', '87:1', '87:1'}})
-assert(row == 'About 6 min of dialog to read.', row)
+assert(row == 'About 6 min of cutscene.', row)
+-- Scripted pauses count too.
+assert(cutscenes.length({done = {}, cutscene = '87:2'}) == nil and cutscenes.work(1))
+assert(cutscenes.length({done = {}, cutscene = '87:2'}) == 'About 3 min of cutscene.')
 -- A zone without files says nothing, and is not tried again.
 assert(cutscenes.length({done = {}, cutscene = '99:1'}) == nil and cutscenes.work(1))
 assert(cutscenes.length({done = {}, cutscene = '99:1'}) == nil and not cutscenes.work(1))
@@ -1866,7 +1872,7 @@ do
     pace.init(file)
     pace.set(true)
     for _ = 1, 4 do scene_of(60) end
-    assert(pace.measured() == nil and cutscenes.length(step) == 'About 2 min of dialog to read.')
+    assert(pace.measured() == nil and cutscenes.length(step) == 'About 2 min of cutscene.')
     scene_of(60)
     assert(pace.measured() == 400)
     assert(cutscenes.length(step) == 'About 1 min of cutscene at your speed.', cutscenes.length(step))
@@ -1878,6 +1884,11 @@ do
     assert(pace.measured() == 100 and select(2, pace.measured()) == 50 and #store.load(file) == 50)
     assert(cutscenes.length(step) == 'About 4 min of cutscene at your speed.', cutscenes.length(step))
     pace.watch(0, 0)
+    pace.watch(4, 0)
+    pace.answered('87:2', 135)          -- a minute of it is the scene's own pause
+    for _ = 1, 3 do pace.work() cutscenes.work(1) end
+    assert(store.load(file)[50][2] == 75)
+    pace.watch(0, 0)
     pace.watch(4, 0)            -- two events in a row: the second is timed from the first's answer
     pace.answered('87:1', 90)
     pace.answered('87:1', 165)
@@ -1886,8 +1897,8 @@ do
     assert(kept[49][2] == 90 and kept[50][2] == 75)
     pace.set(false)             -- switched off: nothing timed, 200 words a minute again
     scene_of(60)
-    assert(cutscenes.length(step) == 'About 2 min of dialog to read.' and store.load(file)[50][2] == 75)
-    store.save(file, {{400, 1}, {400, 60}})      -- impossible times from an earlier version are dropped
+    assert(cutscenes.length(step) == 'About 2 min of cutscene.' and store.load(file)[50][2] == 75)
+    store.save(file, {{400, 1, true}, {400, 60}, {400, 60, true}})     -- impossible times, and those with pauses in
     pace.init(file)
     assert(select(2, pace.measured()) == 1)
 end

@@ -84,6 +84,7 @@
 - [2026-12-30] A click on an item an NPC sells goes straight to the seller that is quickest to reach (asked by the owner; not in `quest-compass`). Sellers come from LandSandBoat (`tools/build_shops.py`); one only open at times (nation ranking, Astral Candescence) is left out when another always sells it; guild shops say their hours.
 - [2026-12-30] A step with `scan` marks the gathering points the game has loaded (`lib/scan.lua`), and keeps a faint mark for one you walked away from until you are within 30 yalms and it is gone — asked by the owner for The Price of Valor; the points move, so no fixed positions are stored.
 - [2026-12-30] Every gathering step scans, and every spot seen is kept in `data/points.lua` and drawn faint, also where the point has gone — asked by the owner; replaces forgetting a spot once you are close and it is empty.
+- [2026-12-31] A cutscene's estimate is its reading time plus the script's pauses (instruction 0x1C, 60 ticks a second, the actor that waits longest) — reported: Betrayal at Beaucedine showed 4 min and took much longer. Motions and camera moves waited for otherwise are not counted. The 60 is from how the game counts frame delay, not measured.
 
 ## Formats and ways of checking (moved from HANDOFF.md, 2026-12-31)
 

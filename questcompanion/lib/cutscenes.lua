@@ -1,12 +1,13 @@
--- How much dialog a cutscene has, from the game's own event scripts. Nothing is written to the game folder.
--- A port of quest-compass's questcompass/cutscenes.py: keep the two the same. Unlike there, only what an event
--- needs is decoded, as this runs on the game's thread.
+-- How long a cutscene takes: its dialog and scripted pauses, from the game's event scripts. Nothing is written there.
+-- A port of quest-compass's questcompass/cutscenes.py: keep the reading of dialog the same. Unlike there, pauses
+-- are added up too, and only what an event needs is decoded, as this runs on the game's thread.
 local map = require('lib/map')
 local budget = require('lib/budget')
 
 local cutscenes = {}
 -- File numbers of the zone's scripts and English dialog: below zone 256, and from there on.
 local EVENTS, TEXTS = {5820, 84735}, {6420, 85335}
+local TICKS = 60        -- a second, in the scripts' pauses (0x1C counts down by the frame delay)
 
 -- Bytes of each instruction, from atom0s/XiEvents. 0: unknown, ends that path. A table: the length depends on the
 -- byte after the instruction, [-1] when that byte isn't listed.
@@ -159,9 +160,10 @@ local function count_words(text)
     return count
 end
 
--- Numbers of the dialog the event can show.
+-- Numbers of the dialog the event can show, and the seconds it stands still on the way.
 local function said(zone, event)
     local todo, seen, found, variables, asked = {}, {}, {}, {}, {}
+    local waits = {}                -- actor -> ticks of its pauses, each instruction once
     local function follow(actor, at) todo[#todo + 1] = {actor, at} end
     for actor in pairs(zone.blocks) do
         budget.pause()
@@ -188,6 +190,7 @@ local function said(zone, event)
             pcall(function()        -- an error: ran off the end of the script
                 local op = number(code, at, 1)
                 local length = LENGTHS[op]
+                if op == 0x1C then waits[actor] = (waits[actor] or 0) + (value(at + 1) or 0) end
                 if type(length) == 'table' then length = length[number(code, at + 1, 1)] or length[-1] end
                 if SAYS[op] and (op ~= 0xB0 or number(code, at + 1, 1) == 0) then
                     local text = value(at + SAYS[op])
@@ -215,11 +218,14 @@ local function said(zone, event)
     for name in pairs(asked) do
         for text in pairs(variables[name] or {}) do found[text] = true end
     end
-    return found
+    -- The actors wait side by side, so the one that waits longest, mostly the scene's director.
+    local ticks = 0
+    for _, waited in pairs(waits) do ticks = math.max(ticks, waited) end
+    return found, ticks / TICKS
 end
 
 local current               -- the zone read last: {id, scripts, texts, blocks, read}
-local known = {}            -- 'zone:event' -> words, false when the game's files don't say
+local known = {}            -- 'zone:event' -> {words, seconds of pauses}, false when the game's files don't say
 
 local function open(id)
     if current and current.id == id then return current end
@@ -238,18 +244,19 @@ local function open(id)
     return current
 end
 
--- Words of dialog the event ('zone:number') can show, nil when it shows none. An error when the game's files
+-- The words and pauses of an event ('zone:number'), nil when it shows no words. An error when the game's files
 -- don't say. It pauses on the way, so nothing here may be inside a pcall: Lua 5.1 can't yield across one.
 local function words(key)
     local id, event = key:match('^(%d+):(%d+)$')
     local zone = open(tonumber(id))
     local total = 0
-    for index in pairs(said(zone, tonumber(event))) do
+    local texts, pause = said(zone, tonumber(event))
+    for index in pairs(texts) do
         budget.pause()
         local text = line(zone, index)
         if text then total = total + count_words(text) end
     end
-    if total > 0 then return total end
+    if total > 0 then return {total, pause} end
 end
 
 local wanted                -- the event to count next
@@ -269,24 +276,28 @@ function cutscenes.work(slice)
     return true
 end
 
--- How long a step's dialog takes to read: at your own speed once lib/pace.lua knows it, else at 200 words a
--- minute. A stub's one step has the whole quest.
-local function reading(count, stub)
-    local minutes = count / (cutscenes.speed or 200)
+-- Reading at your own speed once lib/pace.lua knows it, else at 200 words a minute, and the pauses.
+local function minutes_of(words, pause) return words / (cutscenes.speed or 200) + pause / 60 end
+
+-- The line about a step's cutscene. A stub's one step has the whole quest.
+local function reading(minutes, stub)
     local length = minutes < 0.75 and 'Under a minute' or ('About %d min'):format(math.max(1, math.floor(minutes + 0.5)))
     if cutscenes.speed then
         return length .. (stub and ' in one of the cutscenes of this quest,' or ' of cutscene') .. ' at your speed.'
     end
-    return length .. ' of dialog ' .. (stub and 'in one of the cutscenes of this quest' or 'to read') .. '.'
+    return length .. (stub and ' in one of the cutscenes of this quest.' or ' of cutscene.')
 end
 
--- Words of dialog of an event: false when there is none to tell, nil while it is being counted.
+-- Words of dialog of an event and the seconds of its pauses: false when there is none to tell, nil while it is
+-- being counted.
 function cutscenes.count(key)
-    if known[key] == nil then wanted = key end
-    return known[key]
+    local found = known[key]
+    if found == nil then wanted = key end
+    if found then return found[1], found[2] end
+    return found
 end
 
--- Words of a step's dialog: nil while it is being counted, or when the game's files don't say.
+-- Minutes of a step's cutscene: nil while it is being counted, or when the game's files don't say.
 -- Any of the step's cutscenes may be the one that plays, so the longest. A list in `cutscene` is scenes that
 -- play one after the other: those count together.
 local function longest(step)
@@ -300,28 +311,25 @@ local function longest(step)
     for _, run in ipairs(runs) do
         local total = 0
         for _, key in ipairs(run) do
-            if known[key] == nil then
-                wanted = key
-                return nil
-            end
-            total = total + (known[key] or 0)
+            local words, pause = cutscenes.count(key)
+            if words == nil then return nil end
+            if words then total = total + minutes_of(words, pause) end
         end
         most = math.max(most, total)
     end
     if most > 0 then return most end
 end
 
--- The line about a step's dialog.
+-- The line about a step's cutscene.
 function cutscenes.length(step, stub)
-    local count = longest(step)
-    if count then return reading(count, stub) end
+    local minutes = longest(step)
+    if minutes then return reading(minutes, stub) end
 end
 
 -- The same as a few characters, beside a clock: '2 min', or '<1 min'.
 function cutscenes.short(step)
-    local count = longest(step)
-    if not count then return end
-    local minutes = count / (cutscenes.speed or 200)
+    local minutes = longest(step)
+    if not minutes then return end
     return minutes < 0.75 and '<1 min' or ('%d min'):format(math.max(1, math.floor(minutes + 0.5)))
 end
 

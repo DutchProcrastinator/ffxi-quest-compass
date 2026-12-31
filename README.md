@@ -24,7 +24,7 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 | Step text, step list, ticking, reading ahead, choosing a quest or expansion | yes |
 | Progress from your quest logs, key items, inventory and cutscenes | yes, see Progress |
 | BG Wiki's words for a step | yes |
-| How long a cutscene's dialog takes to read | yes, read from your game's files |
+| How long a cutscene takes | yes, read from your game's files |
 | Map with you on it, the step's place and the walking way as a striped line | yes, with the map of your floor |
 | Search for quests, missions, zones, monsters and NPCs | yes, see Search |
 | My teleporters | yes, read from the game where it tells; your own marks count first |
@@ -118,9 +118,9 @@ To show another quest or mission, open the expansions with the expansion's butto
 
 Reading ahead ends when you reach the step you were previewing. A later step can tick early if you already have its item. In Breaking the Ice the Rabbit Hide step ticks once you have three in your inventory.
 
-Below a step's text is how long its cutscene's dialog takes to read, at 200 words a minute, from your game's own event scripts. It is all the scene can say, so one viewing may show less.
+Below a step's text is how long its cutscene takes: its dialog at 200 words a minute, plus the pauses the scene makes, both from your game's own event scripts. It counts all the scene can say, so one viewing may show less.
 
-Every cutscene you watch is timed, from its start to your last answer. After 5, the reading times use your own speed instead: the median words a minute of the last 50 cutscenes, so one you left standing while away hardly counts. Events with less than 50 words (menus) are left out, and so is anything faster than 400 words a minute: a skipped scene, or a menu with many lines. The times are kept in the add-on's `data/reading.lua`; switch it off under Settings, where "Reset read speed" also throws away what was timed, to start over.
+Every cutscene you watch is timed, from its start to your last answer, and its pauses are taken off. After 5, the estimates use your own reading speed instead: the median words a minute of the last 50 cutscenes, so one you left standing while away hardly counts. Events with less than 50 words (menus) are left out, and so is anything faster than 400 words a minute: a skipped scene, or a menu with many lines. The times are kept in the add-on's `data/reading.lua`; switch it off under Settings, where "Reset read speed" also throws away what was timed, to start over.
 
 Where a step asks for items, a line below each says which of your bags holds it and how many, or that none does. It is green when it is in your inventory, where trades take it from. Where one of several items will do, the lines say so. Where you gather with a tool that can break, the line says to bring several, and turns green from two in your inventory. Porter Moogle slips, the delivery box and the Auction House are not looked at. Click the name of an item that an NPC sells and the guide leads you to the seller that is quickest to reach, with the price; Go back returns you. The sellers come from the server emulator, so check them in the game; other items open their BG Wiki page.
 

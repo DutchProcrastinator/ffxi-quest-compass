@@ -3,7 +3,7 @@
 ## Resume here
 **Goal** (the owner): do as much as possible before 1.0; 1.0 is also what gets offered to Windower. In-game checks happen in another chat. Never publish the 1.0 release or open the Windower pull request unasked. Commit and push small verified changes (AGENTS.md).
 
-**Done** (0.99.7): a first bug hunt in `source/` (wiki markup in four quests, a `bring` step number, the checker). What it did not cover is in `TASKS.md`. Copied to Windower.
+**Done** (0.99.8): cutscene estimates include pauses (not tried in the game). (0.99.7): a first bug hunt in `source/` (wiki markup in four quests, a `bring` step number, the checker). What it did not cover is in `TASKS.md`. Copied to Windower.
 
 **Open:** see "Found, not fixed" in `TASKS.md`.
 

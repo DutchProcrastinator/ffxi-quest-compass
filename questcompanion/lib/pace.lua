@@ -1,5 +1,5 @@
--- How fast you get through cutscenes: each is timed from its start to your last answer, and the median words a
--- minute of the last 50 says how long the next one takes. The add-on's own, not in quest-compass.
+-- How fast you get through cutscenes: each is timed from its start to your last answer, its scripted pauses are
+-- taken off, and the median words a minute of the rest, over the last 50, says how fast you read. The add-on's own, not in quest-compass.
 local cutscenes = require('lib/cutscenes')
 local store = require('lib/store')
 
@@ -11,7 +11,7 @@ local SHORT = 50                -- words: an event with less is a menu or a few 
 local MOST = 400
 local EVENT = 4                 -- the player's status in a cutscene or menu
 
-local path, samples             -- {words, seconds} of the latest cutscenes, oldest first
+local path, samples             -- {words, seconds without pauses, true} of the latest cutscenes, oldest first
 local on = false
 local status, start             -- as last seen, and when this cutscene began
 local pending = {}              -- timed, its words not counted yet
@@ -32,8 +32,9 @@ local function apply() cutscenes.speed = on and speed() or nil end
 -- One file for every character: it is you who reads.
 function pace.init(file)
     path, samples = file, {}
-    for _, sample in ipairs(store.load(file)) do      -- earlier versions kept the impossible ones too
-        if readable(sample) then samples[#samples + 1] = sample end
+    for _, sample in ipairs(store.load(file)) do
+        -- Earlier versions counted the pauses as reading (no third value), and kept impossible times too.
+        if sample[3] and readable(sample) then samples[#samples + 1] = sample end
     end
 end
 
@@ -71,11 +72,13 @@ end
 function pace.work()
     local next_one = pending[1]
     if not next_one then return end
-    local words = cutscenes.count(next_one.key)
+    local words, pause = cutscenes.count(next_one.key)
     if words == nil then return end         -- still being counted
     table.remove(pending, 1)
-    if not words or words < SHORT or not readable({words, next_one.seconds}) then return end
-    samples[#samples + 1] = {words, next_one.seconds}
+    if not words or words < SHORT then return end
+    local sample = {words, next_one.seconds - pause, true}
+    if not readable(sample) then return end
+    samples[#samples + 1] = sample
     while #samples > KEPT do table.remove(samples, 1) end
     store.save(path, samples)
     apply()
