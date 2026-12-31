@@ -13,6 +13,6 @@
     {"title": "Enter a starting city", "note": "Any Bastok, San d'Oria or Windurst area with a Mog House. Cutscene on arrival.",
      "done": [{"completed": true}],
      "places": [[234, "tales-beginning"], [235, "tales-beginning"], [236, "tales-beginning"], [230, "tales-beginning"], [231, "tales-beginning"], [232, "tales-beginning"], [238, "tales-beginning"], [239, "tales-beginning"], [240, "tales-beginning"], [241, "tales-beginning"]],
-     "head": "Enter a starting city area with a Mog House", "text": "Zone into any area in Bastok, San d'Oria or Windurst that has a Mog House entrance (such as Bastok Mines, Bastok Markets or Port Bastok) for a brief cutscene. If your inventory was full when you reached this mission, check the Mystic Retriever in Reisenjima first to receive Cipher: Iroha, or the cutscene will not play. The cutscene is the whole mission."}
+     "head": "Enter a starting city area with a Mog House", "text": "Zone into any area in Bastok, San d'Oria or Windurst that has a Mog House entrance (such as Bastok Mines, Bastok Markets or Port Bastok) for a brief cutscene. Did you reach this mission with a full inventory? Then the cutscene won't play until you have checked the Mystic Retriever in Reisenjima for Cipher: Iroha. The cutscene is the whole mission."}
   ]
 }

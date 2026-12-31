@@ -62,7 +62,7 @@
         }
       ],
       "head": "Dig at the ??? in Yorcia Weald",
-      "text": "Go to Yorcia Weald (I-8): from Bivouac #2, head north past the Colonization Reive and east into the field of numbing blossoms. A bush at (H-8) may block the path and opens from 21:00 to 03:00 game time. Examine the ??? (there is more than one here; try another if nothing happens) until your \"Enlightened Endeavor\" resonates, then trade your Pickaxe to get the Numbing blossom seed key item and keep digging until you receive the Broken rapier hilt key item.",
+      "text": "The field of numbing blossoms is in Yorcia Weald (I-8). From Bivouac #2 go north, past the Colonization Reive, then east. A bush at (H-8) may block the path and opens from 21:00 to 03:00 game time. Examine the ??? (there is more than one here; try another if nothing happens) until your \"Enlightened Endeavor\" resonates, then trade your Pickaxe to get the Numbing blossom seed key item and keep digging until you receive the Broken rapier hilt key item.",
       "zone": 263,
       "spot": "qm-quiescence"
     },
@@ -106,7 +106,7 @@
         }
       ],
       "head": "Defeat Zurko-Bazurko in Rala Waterways",
-      "text": "Change to Rune Fencer, enter Rala Waterways from Eastern Adoulin (F-7), and examine the door behind Yeggha Dolashi at (M-6). Choose \"Quiescence\" to enter a 15-minute solo battlefield with no subjob against Zurko-Bazurko. He dual-wields swords, casts Protect IV, Shell V, and Phalanx, parries often (making Swipe and Lunge effective), and uses Lunge for heavy damage if no opposing runes are active. Winning grants the \"Quiescence\" key item.",
+      "text": "As a Rune Fencer, go into Rala Waterways by the Eastern Adoulin entrance (F-7). Behind Yeggha Dolashi (M-6) is the door to examine. Choose \"Quiescence\" to enter a 15-minute solo battlefield with no subjob against Zurko-Bazurko. He dual-wields swords, casts Protect IV, Shell V, and Phalanx, parries often (making Swipe and Lunge effective), and uses Lunge for heavy damage if no opposing runes are active. Winning grants the \"Quiescence\" key item.",
       "zone": 258,
       "spot": "entrance-coliseum"
     },

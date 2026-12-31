@@ -13,6 +13,6 @@
     {"title": "Examine the ??? at H-5", "note": "Reisenjima, H-5. Cutscene.",
      "done": [{"completed": true}],
      "zone": 291, "spot": "qm",
-     "head": "Examine the ??? in Reisenjima", "text": "Return to Reisenjima and examine the ??? on the hill right next to the large ruins at H-5 for a cutscene. Warp to Ethereal Ingress #5 and run west along the path, watching out for True Sight Hippogryph enemies. If you get a message about a Tribulens, you checked the wrong ??? further down the hill. The cutscene will not trigger if you are on Promathia Mission 8-1 (Garden of Antiquity), Promathia Mission 8-4 (Dawn, before its final cutscenes), or possibly other Tenzen missions."}
+     "head": "Examine the ??? in Reisenjima", "text": "Return to Reisenjima and examine the ??? on the hill right next to the large ruins at H-5 for a cutscene. From Ethereal Ingress #5, follow the path west. Beware of the Hippogryphs: they have True Sight. If you get a message about a Tribulens, you checked the wrong ??? further down the hill. No cutscene plays while you are on Promathia Mission 8-1 (Garden of Antiquity) or on 8-4 (Dawn) before its last cutscenes, and perhaps also on other Tenzen missions."}
   ]
 }

@@ -16,7 +16,7 @@
     {"title": "Examine the Ergon Locus", "note": "Foret de Hennetiel, J-11. You get a Fistful of pristine sand.",
      "done": [{"key_item": 2186}],
      "zone": 262, "spot": "ergon-locus-j11",
-     "head": "Examine the Ergon Locus on the secret beach", "text": "Head west toward the beach with the tree reive, but do not cross the tree. Go south along the coast until you reach the secret beach at J-11. Examine the Ergon Locus there to receive the Fistful of pristine sand key item."},
+     "head": "Examine the Ergon Locus on the secret beach", "text": "Head west toward the beach with the tree reive, but do not cross the tree. Follow the coast southward to J-11, where the secret beach is. Examine the Ergon Locus there to receive the Fistful of pristine sand key item."},
     {"title": "Return to Inmot-Pinmot", "note": "Foret de Hennetiel, J-10, Bivouac #2.",
      "done": [{"completed": true}],
      "zone": 262, "spot": "inmot-pinmot",

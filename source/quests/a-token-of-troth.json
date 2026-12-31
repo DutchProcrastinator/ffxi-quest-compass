@@ -13,7 +13,7 @@
     {"title": "Examine the Bulwark Gate", "note": "Sauromugue Champaign [S], E-6. Unequip main and sub weapons.",
      "done": [{"event": "98:115"}],
      "zone": 98, "spot": "bulwark-gate",
-     "head": "Examine the Bulwark Gate", "text": "Unequip both your main and sub weapons, then examine the Bulwark Gate in Sauromugue Champaign [S] at E-6 for a cutscene. If you still have a weapon or shield equipped, the cutscene will not advance the mission."},
+     "head": "Examine the Bulwark Gate", "text": "The cutscene is at the Bulwark Gate (E-6, Sauromugue Champaign [S]). Examine it with both your main and sub weapon slots empty. If you still have a weapon or shield equipped, the cutscene will not advance the mission."},
     {"title": "Examine the Bulwark Gate again", "note": "Sauromugue Champaign [S], E-6. Finishes the mission.",
      "done": [{"completed": true}],
      "cutscene": "98:116",

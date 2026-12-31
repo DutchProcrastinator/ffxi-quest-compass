@@ -33,7 +33,7 @@
       "note": "Around the ??? at I-6/I-7.",
       "done": [],
       "head": "Defeat Calfcleaving Chapuli",
-      "text": "Head north to the border of I-6 and I-7, where a ??? sits between two small areas of Calfcleaving Chapuli. Defeat Calfcleaving Chapuli until you see the message \"You are suddenly overcome with a sense of foreboding...\" or \"The smell of bloodlust hangs thick in the air!\" The number needed is random. Calfcleaving Chapuli link, and checking the ??? too early only shows \"You feel something approaching from the shadows.\"",
+      "text": "Head north to the border of I-6 and I-7, where a ??? sits between two small areas of Calfcleaving Chapuli. Keep beating Calfcleaving Chapuli (the number is random) until a message appears: \"You are suddenly overcome with a sense of foreboding...\" or \"The smell of bloodlust hangs thick in the air!\" Calfcleaving Chapuli link, and checking the ??? too early only shows \"You feel something approaching from the shadows.\"",
       "zone": 260,
       "spot": "qm-chapuli"
     },

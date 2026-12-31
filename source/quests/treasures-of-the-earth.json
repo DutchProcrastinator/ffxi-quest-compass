@@ -20,7 +20,7 @@
     {"title": "Examine the ??? under the cliff", "note": "Morimar Basalt Fields, H-6/7, beneath the Ergon Locus. Cutscene.",
      "done": [],
      "zone": 265, "spot": "cliff-qm",
-     "head": "Check the ??? at H-6/7", "text": "Go to G/H-7 near the northwest side of the Hot Spring and climb the Scalable Area with the Climbing key item. Then head straight east to H-6/7 and examine the ??? at the base of the cliff overhang, beneath the Ergon Locus, for a cutscene. Without Climbing, you can die, Tractor, and Raise twice down from Bivouac #5."},
+     "head": "Check the ??? at H-6/7", "text": "Go to G/H-7 near the northwest side of the Hot Spring and climb the Scalable Area with the Climbing key item. Next go due east to H-6/7. Under the Ergon Locus, where the cliff overhangs, a ??? plays a cutscene. Without Climbing, you can die, Tractor, and Raise twice down from Bivouac #5."},
     {"title": "Return to Sylvie for a challenge", "note": "Western Adoulin, I-5. Pick one of three crystal key items.",
      "done": [{"key_item": 2795}, {"key_item": 2796}, {"key_item": 2797}],
      "zone": 256, "spot": "sylvie",

@@ -35,7 +35,7 @@
       "note": "Cirdas Caverns, east side of E-7. Cutscene.",
       "done": [],
       "head": "Examine the Congregation Site in Cirdas Caverns",
-      "text": "Head to Cirdas Caverns and examine the Congregation Site on the east side of E-7 for a cutscene. One route is Marjami Ravine waypoint #4, west into Woh Gates, then north and east into Cirdas Caverns, which requires climbing. If you have the Augural Conveyor at H-3 in Cirdas Caverns, you can use that instead.",
+      "text": "Head to Cirdas Caverns and examine the Congregation Site on the east side of E-7 for a cutscene. One route is Marjami Ravine waypoint #4, west into Woh Gates, then north and east into Cirdas Caverns, which requires climbing. The Augural Conveyor at H-3 of Cirdas Caverns, if you have it, works too.",
       "zone": 270
     },
     {
@@ -51,7 +51,7 @@
       "note": "Dho Gates, west of G-8.",
       "done": [],
       "head": "Defeat 5 Velkk west of the Rocky Outcrop",
-      "text": "Defeat 5 Velkk in the area west of the Rocky Outcrop in Dho Gates. Velkk in other parts of the zone do not count.",
+      "text": "West of the Rocky Outcrop in Dho Gates, kill 5 Velkk. Velkk in other parts of the zone do not count.",
       "zone": 272
     },
     {

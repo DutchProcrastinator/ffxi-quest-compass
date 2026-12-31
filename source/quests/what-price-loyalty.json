@@ -17,7 +17,7 @@
     {"title": "Deliver the victuals to Roderich", "note": "North Gustaberg [S], E-11, Benedikt Watchtower",
      "done": [{"event": "88:10"}, {"active": true, "not_key_item": 1171}],
      "zone": 88, "spot": "roderich",
-     "head": "Speak to Roderich at Benedikt Watchtower", "text": "Head to Benedikt Watchtower in North Gustaberg [S] at E-11 and talk to Roderich."},
+     "head": "Speak to Roderich at Benedikt Watchtower", "text": "Roderich waits at Benedikt Watchtower (E-11, North Gustaberg [S])."},
     {"title": "Return to Gentle Tiger", "note": "Bastok Markets [S], H-6",
      "done": [{"event": "87:349"}],
      "zone": 87, "spot": "tiger",

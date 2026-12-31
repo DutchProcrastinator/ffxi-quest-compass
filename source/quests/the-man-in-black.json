@@ -13,6 +13,6 @@
     {"title": "Talk to Masad", "note": "Masad, G-10; Boom or Bust against Teodor.",
      "done": [{"completed": true}],
      "zone": 256, "spot": "masad",
-     "head": "Talk to Masad at the Mummers' Coalition", "text": "Speak to Masad in Western Adoulin for a cutscene with Teodor and a game of Boom or Bust. Win 3 rounds by getting closer to 11 than Teodor without going over, using Shoot, Stay, a trick (Peek, Swap, or Crooked Cards, once per round), or Fold. If you hold Rhapsody in Azure, you can instead buy Card Jailer Teodor from a Curio Vendor Moogle for 1,000 gil and talk to Masad to skip the game. If you lose, this mission still ends and you can talk to Masad again in the next mission to retry."}
+     "head": "Talk to Masad at the Mummers' Coalition", "text": "Speak to Masad in Western Adoulin for a cutscene with Teodor and a game of Boom or Bust. Win 3 rounds by getting closer to 11 than Teodor without going over, using Shoot, Stay, a trick (Peek, Swap, or Crooked Cards, once per round), or Fold. With Rhapsody in Azure you can skip the game: a Curio Vendor Moogle sells Card Jailer Teodor for 1,000 gil, and then you talk to Masad. If you lose, this mission still ends and you can talk to Masad again in the next mission to retry."}
   ]
 }

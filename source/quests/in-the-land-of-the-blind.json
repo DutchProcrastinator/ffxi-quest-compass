@@ -44,7 +44,7 @@
       "note": "Yorcia Weald, I-8. Cutscene.",
       "done": [],
       "head": "Check the Suspicious Place",
-      "text": "Go to Yorcia Weald and head to the large grove of Numbing Blossoms on the south side of I-8. You can go northwest from Bivouac #2 and zigzag north, or zigzag south from Bivouac #1. Check the Suspicious Place for a cutscene.",
+      "text": "The place to go is the big Numbing Blossoms grove in Yorcia Weald, south side of I-8. You can go northwest from Bivouac #2 and zigzag north, or zigzag south from Bivouac #1. Check the Suspicious Place for a cutscene.",
       "zone": 263,
       "spot": "suspicious-place-i8"
     },
@@ -62,7 +62,7 @@
       "note": "Yorcia Weald, I-8. Cutscene after the fight.",
       "done": [],
       "head": "Check the Suspicious Place again",
-      "text": "After defeating Jovial Ahriman, check the Suspicious Place a third time for a cutscene.",
+      "text": "With Jovial Ahriman beaten, a third check of the Suspicious Place plays a cutscene.",
       "zone": 263,
       "spot": "suspicious-place-i8"
     },

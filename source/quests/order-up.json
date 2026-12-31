@@ -57,7 +57,7 @@
       "note": "Palomel, Eastern Adoulin, G-9. Order of Haverton.",
       "done": [],
       "head": "Talk to Palomel in Eastern Adoulin",
-      "text": "Talk to Palomel nearby in Eastern Adoulin (G-9) about the Order of Haverton. If she mentions Maester Svenja instead, finish A Thirst for the Ages first. If you are on A Thirst for the Eons and she only gives its dialogue, you can skip Palomel and still finish this quest.",
+      "text": "Talk to Palomel nearby in Eastern Adoulin (G-9) about the Order of Haverton. If she mentions Maester Svenja instead, finish A Thirst for the Ages first. On A Thirst for the Eons she may only give that quest's dialogue. Then skip Palomel: this quest can still be finished.",
       "zone": 257,
       "spot": "palomel"
     },

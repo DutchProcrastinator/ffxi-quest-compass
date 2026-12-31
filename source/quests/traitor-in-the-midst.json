@@ -17,7 +17,7 @@
     {"title": "Bug Cait Sith Seachd", "note": "Regal Pawprints at I-7 in Beaucedine Glacier [S]. Direct Lilisette.",
      "done": [{"event": "136:9"}],
      "zone": 136, "spot": "pawprints-seachd",
-     "head": "Check Regal Pawprints at the I-7 tower", "text": "Direct Lilisette in a game of Red Light, Green Light until she is close enough to plant the bug on Cait Sith Seachd. Wait until Cait Sith turns 45 degrees sideways, because her next turn always faces away, giving you a safe window to move. When Lilisette puts her hands on her hips, she moves two steps on your next command. Unload FastCS if you use it."},
+     "head": "Check Regal Pawprints at the I-7 tower", "text": "Play Red Light, Green Light with Lilisette in your hands: get her close to Cait Sith Seachd so she can plant the bug. Wait until Cait Sith turns 45 degrees sideways, because her next turn always faces away, giving you a safe window to move. When Lilisette puts her hands on her hips, she moves two steps on your next command. Unload FastCS if you use it."},
     {"title": "Bug Cait Sith Ceithir", "note": "Regal Pawprints at G-9 in Beaucedine Glacier [S]. Direct Portia.",
      "done": [{"event": "136:10"}],
      "zone": 136, "spot": "pawprints-ceithir",

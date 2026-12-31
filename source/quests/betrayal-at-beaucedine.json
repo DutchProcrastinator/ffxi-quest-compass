@@ -13,7 +13,7 @@
     {"title": "Examine Regal Pawprints in Beaucedine Glacier [S]", "note": "At H-9, behind the tree near the bottom of the ramp from the Campaign Arbiter.",
      "done": [{"event": "136:15"}],
      "zone": 136, "spot": "pawprints",
-     "head": "Examine Regal Pawprints at H-9", "text": "Go to Beaucedine Glacier [S] and examine the Regal Pawprints at H-9. They are behind the tree near the bottom of the ramp from the Campaign Arbiter. This starts a cutscene."},
+     "head": "Examine Regal Pawprints at H-9", "text": "Go to Beaucedine Glacier [S] and examine the Regal Pawprints at H-9. Look behind the tree close to where the ramp from the Campaign Arbiter ends. This starts a cutscene."},
     {"title": "Defeat Count Halphas", "note": "Examine Regal Pawprints at H-9 to spawn Count Halphas and 4 Dark Demons, then examine it again after winning.",
      "done": [{"completed": true}],
      "cutscene": ["136:16", "136:30"],

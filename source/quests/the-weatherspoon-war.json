@@ -70,7 +70,7 @@
       "note": "Western Adoulin, I-9; cutscene.",
       "done": [],
       "head": "Check the Hospital in Western Adoulin",
-      "text": "Return to Western Adoulin and examine Door:Hospital at I-9, across from Flapano, for a cutscene.",
+      "text": "Back in Western Adoulin, the Door:Hospital facing Flapano (I-9) has a cutscene. Examine it.",
       "zone": 256,
       "spot": "door-hospital"
     },

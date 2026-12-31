@@ -15,7 +15,7 @@
      "head": "Examine Door: Research Chamber", "text": "Go to the Door: Research Chamber at J-8 in Eastern Adoulin, on the ramp near the Sverdhried Hillock waypoint. Examine the door for a cutscene to start the quest. You need Adoulin fame level 1."},
     {"title": "Get Yahse Humus", "note": "Auction House, or from Pinetorum in Yahse Hunting Grounds, J-9",
      "done": [],
-     "head": "Get a clump of Yahse Humus", "text": "You need one Yahse Humus to trade. You can buy it on the Auction House under Others, Misc. Without the Auction House, it is an uncommon drop from Pinetorum, level 100 mandragoras in Yahse Hunting Grounds. A group of five or six spawns just south of the Frontier Station waypoint at J-9; they do not aggro or link."},
+     "head": "Get a clump of Yahse Humus", "text": "You need one Yahse Humus to trade. You can buy it on the Auction House under Others, Misc. Without the Auction House, it is an uncommon drop from Pinetorum, level 100 mandragoras in Yahse Hunting Grounds. By the Frontier Station, a little to the south (J-9), a group of five or six appears. They don't link and won't attack first."},
     {"title": "Trade Yahse Humus to the door", "note": "Eastern Adoulin, J-8. Cutscene.",
      "done": [],
      "zone": 257, "spot": "door-research-chamber",

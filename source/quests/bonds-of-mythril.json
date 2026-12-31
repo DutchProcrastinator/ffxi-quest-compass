@@ -17,7 +17,7 @@
     {"title": "Examine the ??? in Castle Zvahl Keep [S]", "note": "Map 3, south-west room at G-9. Cutscene.",
      "done": [{"event": "155:17"}],
      "zone": 155, "spot": "qm",
-     "head": "Examine the ??? at G-9 on map 3", "text": "Go to the south-west room at G-9 on the third map of Castle Zvahl Keep [S], the map with the teleporters. Examine the ??? for a cutscene. Do not kill the four Keep Imps in the main room before this cutscene, or you will have to wait for them to respawn."},
+     "head": "Examine the ??? at G-9 on map 3", "text": "Your goal is the room in the south-west (G-9) of the teleporter map, which is map 3 of Castle Zvahl Keep [S]. Examine the ??? for a cutscene. Do not kill the four Keep Imps in the main room before this cutscene, or you will have to wait for them to respawn."},
     {"title": "Defeat Gargouille Warden and examine the ???", "note": "Castle Zvahl Keep [S], map 3, G-9. You get the Zvahl passkey.",
      "done": [{"event": "155:18"}, {"key_item": 1270}],
      "zone": 155, "spot": "qm",
