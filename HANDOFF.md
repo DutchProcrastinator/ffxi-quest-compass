@@ -7,7 +7,7 @@
 
 **Open:** see "Found, not fixed" in `TASKS.md`.
 
-**Next:** the owner asks on Windower's Discord about the GPL data and the size (`docs/windower-submission.md`), then 1.0 (release and pull request only when asked). The owner tested part of the in-game checks on 2026-12-31; the other checks there wait until after 1.0. M1 and M2 were repeated on 0.99.7.
+**Next:** the owner asks on Windower's Discord about the size (`docs/windower-submission.md`), then 1.0 (release and pull request only when asked). The owner tested part of the in-game checks on 2026-12-31; the other checks there wait until after 1.0. M1 and M2 were repeated on 0.99.7.
 
 ## Completed (2026-12-31)
 0.98 to 0.99.1: preparation for 1.0 (crash-safe saving, two bugs, licence and readme in the add-on folder, `tools/build_release.py`, `docs/windower-submission.md`). Not tried in the game.

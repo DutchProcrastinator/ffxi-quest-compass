@@ -12,8 +12,6 @@ The earlier request (https://github.com/Windower/Lua/pull/2626) was closed becau
 - Windower's copy has no `bg-wiki/` (noncommercial). The GitHub release has it.
 
 ## Open before sending
-- The data keeps other licences, which Windower's rules don't mention and may not accept: positions made from
-  LandSandBoat (GPL-3.0) and walking lines from xiNavmeshes (GPL-2.0). Ask on their Discord first.
 - Size: about 11 MB in 642 files. Ask whether that is fine.
 
 ## Title
@@ -25,7 +23,7 @@ and the way there with the teleporters you have. This replaces #2626, which need
 
 - It injects and sends no packets and opens no network connection. The one command it sends to the game is a Superwarp
   command, when you click its button. A button on some steps unloads or loads the FastCS add-on.
-- The code is BSD 3-clause. The tables in `db/` made from LandSandBoat and xiNavmeshes keep their GPL licences.
+- The code is BSD 3-clause.
 - About 11 MB, nearly all of it data.
 - Only a small part of the quests have been tried in the game.
 - The code was written with AI (Claude).
