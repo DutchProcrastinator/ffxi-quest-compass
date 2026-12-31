@@ -5,7 +5,8 @@
 
 dist/questcompanion-VERSION.zip   the GitHub release: the add-on folder as it is, GPL-3.0.
 dist/windower/addons/             for a pull request to Windower/Lua (branch dev): the add-on folder with its code
-                                  under BSD 3-clause, which Windower requires, and the entry for addons.xml.
+                                  under BSD 3-clause, which Windower requires, without bg-wiki/ (noncommercial),
+                                  and the entry for addons.xml.
 """
 import re
 import shutil
@@ -57,6 +58,13 @@ def files():
     return sorted(p for p in ADDON.rglob("*") if p.is_file() and p.relative_to(ADDON).parts[0] != "data")
 
 
+# Windower's copy says in its readme what it has instead of BG Wiki's credit.
+WIKI_CREDIT = """The text in `bg-wiki/` is from [BG Wiki](https://www.bg-wiki.com), CC BY-NC-SA 3.0 (noncommercial). Positions come
+from"""
+NO_WIKI_CREDIT = """The release on GitHub also has BG Wiki's words for each step and lists of items not to sell. Positions come
+from"""
+
+
 def code(path):
     """Code gets the licence on top; Windower asks none for data."""
     where = path.relative_to(ADDON)
@@ -72,10 +80,16 @@ def main():
         for path in files():
             where = path.relative_to(ADDON)
             release.write(path, Path("questcompanion") / where)
+            if where.parts[0] == "bg-wiki":
+                continue
             to = out / where
             to.parent.mkdir(parents=True, exist_ok=True)
             if where.name == "LICENSE":
                 to.write_text(BSD)
+            elif where.name == "readme.md":
+                text = path.read_text()
+                assert WIKI_CREDIT in text, "the readme's BG Wiki credit changed"
+                to.write_text(text.replace(WIKI_CREDIT, NO_WIKI_CREDIT))
             elif code(path):
                 to.write_text(f"--[[\n{BSD}]]\n\n" + path.read_text())
             else:

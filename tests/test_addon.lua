@@ -6,7 +6,10 @@ package.path = addon .. '?.lua;' .. package.path
 local root = os.tmpname()
 os.remove(root)
 assert(os.execute('mkdir -p "' .. root .. '/game/ROM/0" "' .. root .. '/addon"'))
-assert(os.execute('cp -r "' .. addon .. 'db" "' .. addon .. 'bg-wiki" "' .. root .. '/addon/"'))
+assert(os.execute('cp -r "' .. addon .. 'db" "' .. root .. '/addon/"'))
+-- NO_WIKI=1 runs it as Windower's copy, which has no bg-wiki/.
+local wiki = not os.getenv('NO_WIKI')
+if wiki then assert(os.execute('cp -r "' .. addon .. 'bg-wiki" "' .. root .. '/addon/"')) end
 
 local function le16(n) return string.char(n % 256, math.floor(n / 256) % 256) end
 local function le32(n) return le16(n % 65536) .. le16(math.floor(n / 65536)) end
@@ -393,8 +396,13 @@ local function icon(name)
 end
 icon('tour') need('Teleports route')
 icon('upgrades') need('Missing') need('Storage')
-icon('settings') press("BG Wiki's words")
-assert(select(2, quest_title()).wording == 'wiki')
+icon('settings')
+if wiki then
+    press("BG Wiki's words")
+    assert(select(2, quest_title()).wording == 'wiki')
+else
+    assert(not labelled("BG Wiki's words"))
+end
 icon('find') need('Search')
 
 -- The search field: a click blocks the keyboard for the game, typing searches, Enter gives it back.
@@ -1018,7 +1026,7 @@ do
         open('settings')
         press(style[2])
         assert(select(2, quest_title()).style == style[1])
-        need('Step text')
+        need(wiki and 'Step text' or 'Extra step icons')
         open('find')
         need('Search')
         assert(not labelled('Back'))
@@ -1377,7 +1385,7 @@ do
     press('150%')
     local x, y, w, h = window()
     assert(ui.scale == 1.5 and x == 100 and y == 50 and w == 660 and h == 900, ('%s %s %s %s'):format(x, y, w, h))
-    assert(need('Step text').set_font_size[1] == 15)
+    assert(need(wiki and 'Step text' or 'Extra step icons').set_font_size[1] == 15)
     for _, label in ipairs({'80%', '115%', '150%'}) do assert(labelled(label), label) end
     press('80%')                                -- clicks land at the new scale
     x, y, w, h = window()
@@ -1658,6 +1666,10 @@ do
     assert(by_id.crafts.rows[1].note == 'level 3' and not by_id.crafts.counted)
     assert(#by_id.maps.rows == 1 and by_id.maps.rows[1].name == 'Map of Norg')      -- not an instance's map
 
+    if not wiki then
+        game.stored = {[503] = {{'inventory', 4}}}
+        assert(upgrades.sections(game)[1].id == 'storage')
+    else
     -- Don't sell: what you hold that is still asked for, and not once its quest is done.
     res.items[501] = {en = 'Elixir', enl = 'elixir'}
     res.items[502] = {en = 'Chestnut', enl = 'chestnut'}
@@ -1688,6 +1700,7 @@ do
     assert(upgrades.sections(game)[1].rows[1].note == 'x4')
     game.places = {inventory = false, storage = false}
     assert(upgrades.sections(game)[1].id ~= 'keep-upgrades')
+    end
 end
 command('records')
 frames()
@@ -1696,11 +1709,15 @@ do
     click(at[1] + 5, at[2] + 5)
 end
 need('Storage')
-need('In storage')
-press('In inventory')
-assert(image('checked.png') and image('check.png'), 'one filter off, one on')
-press('In inventory')
-assert(not image('check.png'))
+if wiki then
+    need('In storage')
+    press('In inventory')
+    assert(image('checked.png') and image('check.png'), 'one filter off, one on')
+    press('In inventory')
+    assert(not image('check.png'))
+else
+    assert(not labelled('In storage'))
+end
 press('+ Storage')
 -- The made-up bags are full size, so only the flowers are left to do.
 need('Mog Safe 2')

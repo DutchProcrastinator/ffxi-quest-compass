@@ -905,7 +905,7 @@ function pages.upgrades(app)
             app.changed()
         end, check = true, on = on, label = label}
     end
-    add(rows, {text = "Don't sell", buttons = {place('In inventory', 'keep_inventory'), place('In storage', 'keep_storage')}})
+    if story.has_words() then add(rows, {text = "Don't sell", buttons = {place('In inventory', 'keep_inventory'), place('In storage', 'keep_storage')}}) end
     game.places = {inventory = app.memory.keep_inventory ~= false, storage = app.memory.keep_storage ~= false}
     if not next(app.progress.quests) then add(rows, note('The game has not sent your quest log yet: change zones once.')) end
     for _, found in ipairs(upgrades.sections(game)) do
@@ -973,8 +973,6 @@ function pages.settings(app)
         {text = '', buttons = sizes[2]},
         gap(),
         head('Quests'),
-        {text = 'Step text', buttons = {{'Own', choose('wording', nil), memory.wording ~= 'wiki'},
-                                        {"BG Wiki's words", choose('wording', 'wiki'), memory.wording == 'wiki'}}},
         {text = 'Extra step icons', wrap = true,
          buttons = {{'On', choose('step_icons', true), memory.step_icons == true, 40},
                     {'Off', choose('step_icons', nil), not memory.step_icons, 40}}},
@@ -982,6 +980,15 @@ function pages.settings(app)
         toggle('Time cutscenes for reading times', 'timing', function() pace.set(memory.timing ~= false) end),
         note(timing),
     }
+    if story.has_words() then
+        for index, row in ipairs(rows) do
+            if row.text == 'Extra step icons' then
+                table.insert(rows, index, {text = 'Step text', buttons = {{'Own', choose('wording', nil), memory.wording ~= 'wiki'},
+                             {"BG Wiki's words", choose('wording', 'wiki'), memory.wording == 'wiki'}}})
+                break
+            end
+        end
+    end
     if timed > 0 then
         add(rows, {text = '', buttons = {{'Reset read speed', function()
             pace.reset()
