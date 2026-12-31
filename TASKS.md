@@ -1,7 +1,7 @@
 # TASKS.md — Project State & Continuity Tracker
 
 ## Current Focus
-Get 1.0 out, which also goes to Windower. The owner tested A1-A4, L1-L3, L6-L9, M1, M2 and M4 of the in-game checks on 2026-12-31; everything else open waits until after 1.0.
+Get 1.0 out, which also goes to Windower. The owner tested A1-A4, L1-L3, L6-L9, M1, M2 and M4 of the in-game checks on 2026-12-31; the other checks there wait until after 1.0.
 
 ## Before 1.0
 - Repeat M1 (ticks kept after a reload) and M2 (no instance maps on Upgrades): the installed copy was 0.97, older than both changes. 0.99.7 is installed now.
@@ -11,9 +11,11 @@ Get 1.0 out, which also goes to Windower. The owner tested A1-A4, L1-L3, L6-L9, 
 ## After 1.0
 - Upgrades page, maps (owner's idea, at test M2): clicking a map gives the route to the closest vendor that sells it, or else to where it is obtained.
 - The in-game checks not done yet: B to K, L4, L5 and M3 (clean install) in `TESTING.local.md` (private, not committed).
+
+## Immediate Next Steps
 - Spots no walking line reaches (`ISLANDS`): their mesh is cut off there (ledges, doors, warps); rebuilding changes nothing (checked 2026-12-31). The route ends in a straight guess. Fixing one needs the way in, seen in the game (`JOINS` in `source/tools/build_roads.py`).
 
-## Found, not fixed (2026-12-31, after 1.0)
+## Found, not fixed (2026-12-31)
 - In Defiant Challenge: the three crumb steps' notes and texts follow BG Wiki's order, which differs from the server's; the marked spots follow the server. Which is right on retail needs the game.
 - A Fluttery Fiend step 3 says the Cavernous Maw is at E-3; the marked spot is at G-10.
 - About 285 step notes name another square than the game's map has for the marked spot, nearly all the wiki's. 20 are two or more squares apart; only the two above were judged.
