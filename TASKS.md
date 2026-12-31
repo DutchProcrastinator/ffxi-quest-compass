@@ -1,7 +1,7 @@
 # TASKS.md — Project State & Continuity Tracker
 
 ## Current Focus
-1.0 is released on GitHub. Windower closed the pull request; 1.0.2 (on `main`, not released) keeps the data in SQLite (`docs/windower-submission.md`). Not tried in the game. The owner tested A1-A4, L1-L3, L6-L9, M1, M2 and M4 of the in-game checks on 2026-12-31; the other checks there wait until after 1.0.
+1.0 is released on GitHub. Windower closed the pull request; 1.0.2 (released) keeps the data in SQLite (`docs/windower-submission.md`). Not tried in the game. The owner tested A1-A4, L1-L3, L6-L9, M1, M2 and M4 of the in-game checks on 2026-12-31; the other checks there wait until after 1.0.
 
 ## Windower
 - https://github.com/Windower/Lua/pull/2629 was closed (`docs/windower-submission.md`).

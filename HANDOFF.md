@@ -1,7 +1,7 @@
 # HANDOFF.md
 
 ## Resume here
-**Goal** (the owner): learn from Windower's rejection of https://github.com/Windower/Lua/pull/2629 and improve the add-on. Never publish a release or open or change a Windower pull request unasked. Commit and push small verified changes (AGENTS.md).
+**Goal** (the owner): learn from Windower's rejection of https://github.com/Windower/Lua/pull/2629 and improve the add-on. Publish a GitHub release for each new version (the owner's standing yes). Never open or change a Windower pull request unasked. Commit and push small verified changes (AGENTS.md).
 
 **Done:** 1.0.1, the Superwarp and FastCS buttons can be switched off. 1.0.2, data in `questcompanion/guide.db` and `bg-wiki/words.db` (`lib/db.lua`, `tools/database.py`; the test stands in for Windower's `sqlite3` with `tests/sqlite3.lua`). Not tried in the game.
 
