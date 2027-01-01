@@ -200,8 +200,13 @@ def timers(now):
             "resets": [{"name": n, "in": span(s), "at": when(now + s)} for n, s in resets]}
 
 
+def half_up(value):
+    """To a whole number, halves up, as the add-on does; round() goes to the even one."""
+    return math.floor(value + 0.5)
+
+
 def duration(seconds):
-    minutes = max(1, round(seconds / 60))
+    minutes = max(1, half_up(seconds / 60))
     return f"{minutes // 60} h {minutes % 60} min" if minutes >= 60 else f"{minutes} min"
 
 
@@ -450,7 +455,7 @@ def eta(way, mounted, guess):
     """How long walking a route takes, as "ETA 1:30". way: its points in the game."""
     yalms = sum(math.dist(a[:len(b)], b[:len(a)]) for a, b in zip(way, way[1:]))
     seconds = yalms / (MOUNT if mounted else RUN) * (STRAIGHT if guess else ALONG)
-    minutes, rest = divmod(max(5, 5 * round(seconds / 5)), 60)
+    minutes, rest = divmod(max(5, 5 * half_up(seconds / 5)), 60)
     return f"ETA {minutes}:{rest:02d}"
 
 
@@ -999,7 +1004,7 @@ class Guide:
                     text = f"{sign if point else 'exit'}{spot_text} to {self.name(there)}. {hint}".strip()
                 elif kind == "ship":
                     sign = f"{point['name']} to {self.name(there)}"
-                    text = f"{point['name'].lower()}{spot_text} to {self.name(there)}, about {round((point['wait'] + point['ride']) / 60)} min with waiting."
+                    text = f"{point['name'].lower()}{spot_text} to {self.name(there)}, about {half_up((point['wait'] + point['ride']) / 60)} min with waiting."
                 elif kind == "maw":
                     sign = "Cavernous Maw"
                     text = f"Cavernous Maw{spot_text} to {self.name(there)}."
@@ -1027,7 +1032,7 @@ class Guide:
                 came = here
                 command = self.superwarp and superwarp(kind, point, there, self.name(there))
                 lines.append([self.name(here), text[0].upper() + text[1:], *([command] if command else [])])
-            minutes = max(1, round(way["seconds"] / 60))
+            minutes = max(1, half_up(way["seconds"] / 60))
             unsure = way["unsure"]
             out.append({
                 "id": way["id"], "name": ", then ".join(names) or way.get("name", "On foot"), "note": f"About {minutes} min",

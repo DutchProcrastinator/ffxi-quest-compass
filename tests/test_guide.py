@@ -494,6 +494,11 @@ class GuideTest(unittest.TestCase):
         self.assertEqual(guide.eta(way, True, True), "ETA 2:20")
         self.assertEqual(guide.eta([(0, 0), (1, 0)], False, False), "ETA 0:05")
 
+    def test_halves_round_up(self):
+        """As in the add-on: 375 yalms on foot are 82.5 seconds, and 150 seconds are two and a half minutes."""
+        self.assertEqual(guide.eta([(0, 0), (375, 0)], False, False), "ETA 1:25")
+        self.assertEqual(guide.duration(150), "3 min")
+
     def test_travel(self):
         def ways(zone, goal, state, marks=None, x=0, y=0):
             return self.guide.travel(zone, goal, {"x": x, "y": y}, None, state, marks or {})
