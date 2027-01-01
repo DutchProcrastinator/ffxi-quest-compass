@@ -65,6 +65,17 @@ local function add(rows, ...)
     for _, row in ipairs({...}) do rows[#rows + 1] = row end
 end
 
+-- A step in BG Wiki's words, and where they are from.
+local function wiki_rows(app, rows, words, quoted)
+    for line in quoted:gmatch('[^\n]+') do
+        -- The wiki's indents are em spaces, its bullets dots.
+        add(rows, linked(app, {text = (line:gsub('\226\128\131', '   ')), back = 'panel', tight = true}))
+    end
+    rows[#rows].tight = nil
+    add(rows, {text = ('From BG Wiki: %s, CC BY-NC-SA 3.0.%s'):format(words.page, words.changed and ' Changed: ' .. words.changed .. '.' or ' Not changed.'),
+               color = 'mute', size = 9, call = function() app.open_url(words.url) end})
+end
+
 local NATION_CHOICES = {{'sandoria', "San d'Oria"}, {'bastok', 'Bastok'}, {'windurst', 'Windurst'}}
 
 -- The buttons above an expansion's list: whose quests in Wings of the Goddess, or whose missions in the original story.
@@ -180,7 +191,7 @@ local function travel_rows(app, rows)
             local chosen = index == t.chosen
             if chosen then
                 for _, leg in ipairs(way.legs) do
-                    add(rows, {text = leg.from .. ': ' .. leg.text, back = 'panel', tight = true})
+                    add(rows, linked(app, {text = leg.from .. ': ' .. leg.text, back = 'panel', tight = true}))
                     if leg.command then
                         add(rows, {text = leg.command, color = 'me', indent = 10, back = 'panel', tight = true,
                                    buttons = app.memory.superwarp_button ~= false
@@ -253,44 +264,51 @@ function pages.quest(app)
         add(rows, {text = ('Reading step %d of %d. Your progress stays as it is.'):format(peek + 1, #details.steps), color = 'me',
                    back = 'panel', buttons = buttons})
     end
+    if app.finished and app.finished ~= quest then
+        add(rows, {text = app.finished.name .. ' is finished. ' .. story.details(app.finished).finished, color = 'ok', back = 'panel'})
+    end
     travel_rows(app, rows)
     local advised = false       -- this step says FastCS gets in its way
-    if app.destination() then       -- a route of your own, or the teleports route, takes the step's place
-    elseif step then
-        if current == 0 and (quest.mission or not story.active(quest, progress)) then
-            local needs = story.needs(quest, memory, progress)
-            if #needs > 0 then
-                local names, calls = {}, {}
-                for index, name in ipairs(needs) do
-                    local text, does = app.named(name, true)
-                    names[index], calls[index] = text, does[1]
+    -- A route of your own, or the teleports route, takes the step's words' place; what you need for the step stays.
+    local away = app.destination()
+    if step then
+        if not away then
+            if current == 0 and (quest.mission or not story.active(quest, progress)) then
+                local needs = story.needs(quest, memory, progress)
+                if #needs > 0 then
+                    local names, calls = {}, {}
+                    for index, name in ipairs(needs) do
+                        local text, does = app.named(name, true)
+                        names[index], calls[index] = text, does[1]
+                    end
+                    add(rows, {text = 'First: ' .. table.concat(names, ', ') .. '.', links = calls, color = 'claim', back = 'panel'})
                 end
-                add(rows, {text = 'First: ' .. table.concat(names, ', ') .. '.', links = calls, color = 'claim', back = 'panel'})
             end
-        end
-        local warning, more, dawned = waits.warning(quest, shown, memory, os.time())
-        if warning then
-            add(rows, {text = warning, color = dawned and 'ok' or 'claim', back = 'panel', tight = true})
-            -- How long is left says nothing about a step read ahead.
-            if more ~= '' and (dawned or not peek) then add(rows, {text = more, color = 'mute', size = 9, back = 'panel'}) end
-        end
-        local text = story.told(story.words_of(step, progress).text, quest, memory, progress)
-        local words = story.words(quest)
-        local quoted = words and words.steps[shown + 1] or ''
-        if text ~= '' and not (memory.wording == 'wiki' and quoted ~= '') then
-            add(rows, linked(app, {text = text, color = 'mute'}))
-        elseif quoted ~= '' then
-            for line in quoted:gmatch('[^\n]+') do
-                -- The wiki's indents are em spaces, its bullets dots.
-                add(rows, linked(app, {text = (line:gsub('\226\128\131', '   ')), back = 'panel', tight = true}))
+            local warning, more, dawned = waits.warning(quest, shown, memory, os.time())
+            if warning then
+                add(rows, {text = warning, color = dawned and 'ok' or 'claim', back = 'panel', tight = true})
+                -- How long is left says nothing about a step read ahead.
+                if more ~= '' and (dawned or not peek) then add(rows, {text = more, color = 'mute', size = 9, back = 'panel'}) end
             end
-            rows[#rows].tight = nil
-            add(rows, {text = ('From BG Wiki: %s, CC BY-NC-SA 3.0.%s'):format(words.page, words.changed and ' Changed: ' .. words.changed .. '.' or ' Not changed.'),
-                       color = 'mute', size = 9, call = function() app.open_url(words.url) end})
-        else
-            add(rows, note('No text for this step.'))
+            local text = story.told(story.words_of(step, progress).text, quest, memory, progress)
+            local words = story.words(quest)
+            local quoted = words and words.steps[shown + 1] or ''
+            -- Somewhere else, the route's heading takes the step's: it is said here.
+            local plan = app.current_plan()
+            local heading = story.words_of(step, progress).head
+            local there = plan and plan.travel and plan.travel.options[1] and (plan.head or ''):find('^Go to ') and heading
+                and heading .. ' there.'
+            if text ~= '' and not (memory.wording == 'wiki' and quoted ~= '') then
+                add(rows, linked(app, {text = there and there .. ' ' .. text or text, color = 'mute'}))
+                if memory.wording == 'wiki' then add(rows, note("No BG Wiki text for this step. This is Quest Compass's own.")) end
+            elseif quoted ~= '' then
+                if there then add(rows, linked(app, {text = there, color = 'mute'})) end
+                wiki_rows(app, rows, words, quoted)
+            else
+                add(rows, note('No text for this step.'))
+            end
+            advised = (text .. ' ' .. quoted):lower():find('fast ?cs') ~= nil
         end
-        advised = (text .. ' ' .. quoted):lower():find('fast ?cs') ~= nil
         -- The count is of the step you are on, also while you read another.
         local tally = (details.steps[current + 1] or step).tally
         if tally then
@@ -326,11 +344,11 @@ function pages.quest(app)
                 end
             end
         end
-        if step.scan then
+        if step.scan and not away then
             add(rows, note('Run around with the map open. Green squares are gathering points near you, faint ones spots where you saw one before. The circle is how far it sees.'))
         end
         local length = cutscenes.length(step, quest.stub)
-        if length then add(rows, note(length)) end
+        if length and not away then add(rows, note(length)) end
         for _, bring in ipairs(details.bring) do
             if current <= bring['until'] then
                 local places = app.stored and app.stored[bring.item] or {}
@@ -347,8 +365,11 @@ function pages.quest(app)
                 if many then add(rows, note(bring.several)) end
             end
         end
-    else
+    elseif not away then
         add(rows, head('Quest complete'), linked(app, {text = story.told(details.finished, quest, memory, progress), color = 'mute'}))
+        -- A stub's BG Wiki words are still there to read.
+        local words = quest.stub and story.words(quest)
+        if words and words.steps[1] and words.steps[1] ~= '' then wiki_rows(app, rows, words, words.steps[1]) end
     end
     -- Stays until you load it again, also when the step that asked for it is done.
     if app.fastcs_off then
@@ -417,7 +438,9 @@ function pages.quest(app)
         end
         if found.travel or found.fight or found.bag or found.wait or found.time then return found end
     end
-    for index, item in ipairs(details.steps) do
+    -- A stub without a place has nothing of its own to say: no list of one empty step.
+    local bare = quest.stub and not (details.steps[1] or {}).zone and not extras[1] and not app.destination()
+    for index, item in ipairs(bare and {} or details.steps) do
         local now = index == current + 1
         local wait = quest.waits and quest.waits[index - 1]
         local mark = ''
@@ -429,16 +452,21 @@ function pages.quest(app)
         local row = {text = item.title .. mark, signs = signed, back = peek == index - 1 and 'line' or nil,
                      call = function()
                          view.peek, view.peek_of = view.peek ~= index - 1 and index - 1 or nil, quest.id
+                         view.floor = nil      -- the map of that step
                          view.scroll.quest = 0
                          app.redraw()
                      end}
         skin.step(row, done[index] and 'done' or now and 'now' or 'todo', index)
         if now and can_tick then row.buttons, row.wrap = {{tick, check = true}}, true end
         add(rows, row)
+        -- A step's short note, except under the one whose words stand above.
+        if item.note and item.note ~= '' and index ~= (peek or current) + 1 and not (quest.stub and item.note == 'BG Wiki says what to do.') then
+            add(rows, linked(app, {text = item.note, color = 'mute', size = 9, indent = 10}))
+        end
     end
     for index, item in ipairs(extras) do
         local state = index <= ticked and 'done' or finished and index == ticked + 1 and 'now' or 'todo'
-        local row = {text = 'Optional: ' .. item.title}
+        local row = linked(app, {text = item.title}, 'Optional: ')
         skin.step(row, state, #details.steps + index)
         if state == 'now' and not peek then
             row.buttons, row.wrap = {{function() tick_extra(ticked + 1) end, check = true}}, true
@@ -446,11 +474,11 @@ function pages.quest(app)
             row.call = function() tick_extra(index - 1) end
         end
         add(rows, row)
-        if not finished then add(rows, {text = item.text, color = 'mute', size = 9, indent = 10}) end
+        if not finished then add(rows, linked(app, {text = item.text, color = 'mute', size = 9, indent = 10})) end
     end
     add(rows, gap())
     local ahead = waits.ahead(quest, current, memory, progress)
-    if ahead then add(rows, {text = ahead, color = 'claim', size = 9}) end
+    if ahead then add(rows, linked(app, {text = ahead, color = 'claim', size = 9})) end
     add(rows, note(story.told(details.about, quest, memory, progress)), {text = 'Open BG Wiki', color = 'me', call = function() app.open_url(quest.url) end})
     if story.active(quest, progress) == nil and not completed then
         add(rows, note(quest.series == 'tvr' and 'The game does not tell how far you are in this one: tick steps yourself.'

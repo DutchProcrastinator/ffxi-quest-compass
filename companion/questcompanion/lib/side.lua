@@ -61,15 +61,15 @@ end
 
 local function draw_map(at_x, at_y, place)
     local maps = map.zone(place.zone)
-    local entry = maps and maps[place.map]
+    local entry = maps and place.map and maps[place.map]
     local path, why
     if entry then path, why = map.image(place.zone, place.map, folder) end
     if not path then
         ui.rect(at_x, at_y, size, size, 'panel')
-        ui.text(at_x + 10, at_y + 11, why or 'No map of this zone.', 'mute')
+        ui.text(at_x + 10, at_y + 11, why or (maps and maps[1] and 'Map not known.' or 'No map of this zone.'), 'mute')
         return
     end
-    zoom.on(map_zoom, place.zone .. ' ' .. place.map)
+    zoom.on(map_zoom, shown.name .. ' ' .. place.zone .. ' ' .. place.map)
     ui.image(at_x, at_y, size, size, zoom.image(map_zoom, path))
     if not shown.big then
         ui.wheel(at_x, at_y, size, size, function(by, mouse_x, mouse_y)
@@ -233,6 +233,14 @@ function side.open(name, url, places, beside, monster)
     local index = 1
     for number, place in ipairs(places) do
         if place.zone == app.zone and places[1].zone ~= app.zone and not places[1].boxes[1] then index = number break end
+    end
+    -- In a zone of several maps, the one you are on, unless a marked square says where to look.
+    local me = windower.ffxi.get_mob_by_target('me')
+    if me and places[index].zone == app.zone and not places[index].boxes[1] and #(map.zone(app.zone) or {}) > 1 then
+        local mine = floors.mine(app.zone, me.x, me.y, me.z)
+        for number, place in ipairs(places) do
+            if place.zone == app.zone and place.map == mine then index = number break end
+        end
     end
     shown, drag = {name = name, url = url, places = places, index = index, monster = monster}, nil
     side.draw()

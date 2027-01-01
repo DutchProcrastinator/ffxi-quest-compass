@@ -59,6 +59,7 @@ local done_this_frame = {}       -- scroll, move: whether that was drawn in this
 local waiting = {}               -- and what is to be drawn at the next
 
 local QUEST_LOG, DIALOG_CHOICE = 0x056, 0x05B
+local ZONE_OUT, BAGS_DONE = 0x00B, 0x01D
 local logs = {}                  -- the quest logs the game sent since you logged in: log -> hex flags
 local stale = true               -- the quest to show has to be worked out again
 local signature                  -- what the quest page showed of your progress
@@ -109,6 +110,7 @@ end
 
 local EVENT = 4                  -- the player's status in a cutscene or menu
 local waiting_for_scene          -- progress was left as it was, for a cutscene to end
+local loading                    -- zoning, until the bags are in; given up on after a minute
 
 local function copy(source)
     local out = {}
@@ -121,7 +123,8 @@ end
 -- during a cutscene, and while zoning, progress stays as it was before.
 local function read_progress()
     local player = windower.ffxi.get_player()
-    if app.progress and (not player or player.status == EVENT) then
+    if loading and os.time() >= loading then loading = nil end
+    if app.progress and (not player or player.status == EVENT or loading) then
         waiting_for_scene = true
         return
     end
@@ -138,8 +141,12 @@ end
 local function choose_quest()
     if not stale then return end
     stale = false
+    local was = memory.running
     if story.follow(memory, app.progress) then keep() end
     app.quest = story.current(memory, app.progress)
+    -- What you got for a finished quest stays in view until the first step of the next one is done.
+    local before = was and was ~= app.quest.id and story.by_id[was]
+    if before and story.completed(before, app.progress) then app.finished, app.finished_at = before, nil end
     -- A step read ahead belongs to its quest.
     if app.view.peek_of ~= app.quest.id then app.view.peek = nil end
 end
@@ -204,6 +211,14 @@ local function progress_signature()
     local quest = app.quest
     local current, done = story.step(quest, memory, app.progress)
     if app.view.peek == current then app.view.peek = nil end
+    -- The quest moved on: show where it is now.
+    if app.at_quest == quest.id and app.at_step ~= current then app.view.peek, app.view.option, next_plan = nil, nil, 0 end
+    app.at_quest, app.at_step = quest.id, current
+    if app.finished then
+        local at = quest.id .. ':' .. current
+        if not app.finished_at then app.finished_at = at
+        elseif app.finished_at ~= at then app.finished = nil end
+    end
     local shown = app.view.peek or current
     local details = story.details(quest)
     local parts = {quest.id, current, story.extras_ticked(quest, memory)}
@@ -296,6 +311,7 @@ function app.go(page)
     draw()
 end
 function app.open(id)
+    app.finished = nil
     if app.view.page ~= 'link' then app.view.back = nil end
     memory.quest, memory.running, app.view.peek, app.view.scroll.quest, stale = id, nil, nil, 0, true
     app.view.destination, app.view.option, next_plan = nil, nil, 0
@@ -922,16 +938,24 @@ local function draw_map(x, y, room, size)
     end
     live.line = squares(LINE, 6, {255, 248, 230})
     live.stripes = squares(STRIPES, 4, {194, 42, 20})
+    local claimed = {}
     for _, claim in ipairs(plan and plan.claims or {}) do
         if claim.spot and claim.spot.map == floor then
             local at_x, at_y = map.to_map(entry, claim.spot.world[1], claim.spot.world[2])
             local seen
             at_x, at_y, seen = zoom.point(view_of, at_x, at_y, size)
-            if seen then ui.rect(x + at_x - 4, y + at_y - 4, 8, 8, 'claim') end
+            if seen then
+                ui.rect(x + at_x - 4, y + at_y - 4, 8, 8, 'claim')
+                claimed[#claimed + 1] = {x = at_x, y = at_y, label = claim.name}
+            end
         end
     end
     live.entry, live.map_x, live.map_y, live.map_size, live.floor = entry, x, y, size, floor
     draw_dangers(zone, floor)
+    for _, mark in ipairs(claimed) do
+        live.dangers = live.dangers or {}
+        table.insert(live.dangers, mark)
+    end
     place_route()
     draw_scan()
     local seen
@@ -1464,6 +1488,10 @@ windower.register_event('prerender', function()
         if shown and not (minimized or drag) and live.frame_way and live.frame_way() then dirty = true
         else place_me() end
         side.place_me()
+        local me = app.view.floor and windower.ffxi.get_mob_by_target('me')
+        local mine = me and floors.mine(app.zone, me.x, me.y, me.z)
+        if mine and app.picked_at and mine ~= app.picked_at then app.view.floor, dirty = nil, shown end
+        app.picked_at = mine
         local player = windower.ffxi.get_player()
         pace.watch(player and player.status, now)
         talk.watch(player and player.status, app.zone, current_step)
@@ -1559,6 +1587,9 @@ windower.register_event('lose focus', function() field.release() end)
 
 windower.register_event('incoming chunk', function(id, data)
     if id == 0x00A then ring.arrived(os.time()) end     -- in a zone, also the one you were in
+    -- While zoning the bags can read as empty, which would look like items you no longer have.
+    if id == ZONE_OUT then loading = os.time() + 60
+    elseif id == BAGS_DONE and #data >= 5 and data:byte(5) == 1 and loading then loading, stale, dirty = nil, true, shown end
     if id == QUEST_LOG then return read_quest_log(data) end
     -- Both read the packet about your character.
     local travels = character.read(id, data) and memory_of and character.keep(memory)
@@ -1615,6 +1646,7 @@ windower.register_event('logout', function()
     memory, memory_of, app.memory, left, top, ui.scale = nil, nil, nil, nil, nil, 1
     logs, app.progress, app.quest, stale = {}, nil, nil, true
     job, touring, app.plan = nil, nil, nil
+    app.finished, app.at_quest, loading = nil, nil, nil
     tour.forget()
     character.forget()
     records.forget()

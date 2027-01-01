@@ -187,6 +187,7 @@ function search.maps(kind, name, zone)
     local maps = map.zone(zone) or {}
     local found, low, high = places(kind, name, zone)
     local by_map, order = {}, {}
+    local lost = 0      -- places whose map can't be told
     local function of(number)
         if not by_map[number] then
             by_map[number] = {}
@@ -202,6 +203,8 @@ function search.maps(kind, name, zone)
         if number then
             local list = of(number)
             list[#list + 1] = index
+        else
+            lost = lost + 1
         end
     end
     table.sort(order, function(a, b)
@@ -239,19 +242,36 @@ function search.maps(kind, name, zone)
         -- A route ends where there are many: the place with the most others around it.
         local go, to
         if can then
-            local best, best_count
+            -- A place off the edge of the map can't be shown as a target: then the next best one.
+            local crowd, spot = {}, nil
             for _, index in ipairs(list) do
                 local close = 0
                 for _, other in ipairs(list) do
                     if (found[index][1] - found[other][1]) ^ 2 + (found[index][2] - found[other][2]) ^ 2 < NEAR * NEAR then close = close + 1 end
                 end
-                if not best_count or close > best_count then best, best_count = index, close end
+                crowd[#crowd + 1] = {index = index, close = close}
             end
-            local spot = best and ('%s:%s:%d'):format(kind, name, best)
-            spot = spot and search.spot(zone, spot) and spot or nil
+            table.sort(crowd, function(a, b)
+                if a.close ~= b.close then return a.close > b.close end
+                return a.index < b.index
+            end)
+            for _, one in ipairs(crowd) do
+                local id = ('%s:%s:%d'):format(kind, name, one.index)
+                if search.spot(zone, id) then spot = id break end
+            end
             go, to = {zone = zone, spot = spot}, spot and name .. ', ' .. named or named
         end
         out[#out + 1] = {zone = zone, map = number, dots = dots, boxes = {}, text = text, go = go, to = to}
+    end
+    if kind ~= 'zone' and (lost > 0 or #order == 0) then
+        local text = named .. '. '
+        if lost == 0 then
+            text = text .. 'Where in the zone is not known, often because something you do makes it appear.'
+        else
+            text = ('%s%d %s%s. Which map of the zone is not known. Not checked in the game.'):format(text, lost,
+                kind == 'monster' and 'spawn point' or 'place', lost == 1 and '' or 's')
+        end
+        out[#out + 1] = {zone = zone, dots = {}, boxes = {}, text = text, go = can and {zone = zone} or nil, to = can and named or nil}
     end
     return out
 end

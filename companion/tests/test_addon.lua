@@ -2477,4 +2477,18 @@ do
     logged_in.buffs, os.clock, windower.ffxi.get_info = buffs, clock, here
 end
 
+-- A monster whose place is not known still gets a window that says so.
+do
+    local found = require('lib/search').maps('monster', 'No Such Beast', 87)
+    assert(found[1].text:find('Where in the zone is not known', 1, true) and not found[1].map)
+end
+
+-- Zoning: the bags read as empty until they are in, which must not be taken for progress.
+do
+    events['incoming chunk'](0x00B, '\0\0\0\0')
+    frames(5)
+    events['incoming chunk'](0x01D, '\0\0\0\0\1')
+    frames(5)
+end
+
 print('ok')
