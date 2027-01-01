@@ -39,12 +39,32 @@ class Shops(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         sold = json.loads((ROOT / "questcompass" / "shops.json").read_text(encoding="utf8"))["items"]
-        zones = {row["zone"]: [(0, .2, -256, -256, 1)] * (row.get("map", 0) + 1) for found in sold.values() for row in found}
+        counters = json.loads((ROOT / "questcompass" / "shops.json").read_text(encoding="utf8"))["counters"]
+        rows = [*(row for found in sold.values() for row in found), *counters]
+        zones = {}
+        for row in rows:
+            zones[row["zone"]] = [(0, .2, -256, -256, 1)] * max(len(zones.get(row["zone"], [])), row.get("map", 0) + 1)
         cls.guide = guide.Guide(ROOT / "quests", zones | ZONES, NAMES)
 
     def test_every_asked_item_has_its_name(self):
         asked = {row["name"] for quest in self.guide.quests for row in patches.bring(quest)}
-        self.assertLessEqual(set(self.guide.sellers), asked)
+        texts = " ".join(step.get(key, "") for quest in self.guide.quests for step in quest["steps"] for key in ("title", "head", "note", "text"))
+        needs = {need["name"] for quest in self.guide.quests for step in quest["steps"] for one in step.get("talk", []) for need in one.get("needs", [])}
+        self.assertEqual({item for item in self.guide.sellers if item not in asked | needs and item not in texts}, set())
+
+    def test_auction_house_for_what_no_npc_sells(self):
+        self.assertEqual(self.guide.sellers["Flint Stone"], self.guide.counters)
+        view = self.guide.view({"zone": 87}, progress(), quest=QUEST, destination="Flint Stone")
+        self.assertIn("Flint Stone from the Auction House, ", view["destination"])
+        self.assertFalse(view["bought"]["other"])
+
+    def test_auction_house_instead_of_a_shop(self):
+        item = next(iter(sorted(self.guide.either)))
+        shop = self.guide.view({"zone": 87}, progress(), quest=QUEST, destination=item)
+        self.assertEqual(shop["bought"]["other"]["label"], "Auction House instead")
+        auction = self.guide.view({"zone": 87}, progress(), quest=QUEST, destination=shop["bought"]["other"]["seller"])
+        self.assertIn(f"{item} from the Auction House, ", auction["destination"])
+        self.assertEqual(auction["bought"]["other"], {"seller": item, "label": "Shop instead"})
 
     def test_route_to_a_seller(self):
         item = next(iter(self.guide.sellers))

@@ -6,7 +6,8 @@ from urllib.parse import quote
 BASE = "https://www.bg-wiki.com/ffxi/"
 LICENCE = "https://creativecommons.org/licenses/by-nc-sa/"
 # People, monsters and items in the quest files. Zones and quests are added by the guide.
-TERMS = """Ahtapot, Ancients' Key, Aquamarine, Balrahn's Eyepatch, Banishing Charm, Bastore Sardine, Bastore Sweeper, Black Ink, Blue
+TERMS = """Crossbow Bolt, Manticore Leather, Orc Helmet, Orc Pauldron,
+Ahtapot, Ancients' Key, Aquamarine, Balrahn's Eyepatch, Banishing Charm, Bastore Sardine, Bastore Sweeper, Black Ink, Blue
 Mage's Testimony, Bottle of Illuminink, Broken Lu Shang's Rod, Bubbly Water, Chunk of Lufet Salt, Chunk of Tin Ore, Cobalt
 Jellyfish, Corsair's Testimony, Cup of Chai, Damp Scroll, Dangruf Stone, Desert Light, Dragon Fruit, Eastern Gem, Egil's Torch,
 Elder Branch, Eye of Nept, Flask of Sleeping Potion, Frayed Arrow, Garnet, Heavy Quadav Backplate, Heavy Quadav Chestplate,

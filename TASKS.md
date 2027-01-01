@@ -8,6 +8,10 @@
 - [ ] Check "Items to sell or drop" with your own bags: is everything on it really useless? (2027-01-01)
 - [ ] Check the gear sets on the Upgrades page in the game and in the app's window, also the pieces' sources and their maps (2027-01-01).
 
+## Auction House routes
+- [ ] Check in the game and the app's window (2027-01-02): click Flint Stone in Songbirds in a Snowstorm, then Distilled Water and "Auction House instead".
+- [ ] A name in the plural ("Flint Stones") is not linked; the step's Bring line is.
+
 ## To port to the app
 The quest data, shared code and tests are copied (2026-12-31). Each item below is in the add-on; its `companion/README.md` and `DECISIONS.md` say how it behaves. Not ported: what the add-on leaves out on purpose.
 - [x] The three styles, Mythril (default), Crystal and Cartographer, as a setting, and the map above the step's text (2027-01-01, `ui/skins.css`). Looked at in demo mode, not with the game.

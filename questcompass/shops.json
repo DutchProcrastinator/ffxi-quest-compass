@@ -4,9 +4,51 @@
   "Ahtapot": [
     {"zone": 50, "spot": "shop-wahnid", "label": "Wahnid", "world": [-31.7, -94.9, -6.0], "note": "guild shop, 01:00 to 18:00, closed on Lightsday", "map": 0}
   ],
+  "Amaryllis": [
+    {"zone": 243, "spot": "shop-dabih_jajalioh", "label": "Dabih Jajalioh", "world": [-64.7, -34.7, 12.0], "note": "120 gil"},
+    {"zone": 244, "spot": "shop-areebah", "label": "Areebah", "world": [-39.4, 137.9, -1.2], "note": "120 gil"}
+  ],
+  "Amber Earring": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
+  ],
+  "Angelstone": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
+  ],
+  "Animal Glue": [
+    {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
+    {"zone": 234, "spot": "shop-maymunah", "label": "Maymunah", "world": [108.7, -3.1, 6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightsday"}
+  ],
+  "Apple Pie": [
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
   "Aquamarine": [
     {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
     {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
+  ],
+  "Arrowwood Log": [
+    {"zone": 48, "spot": "shop-dehbi_moshal", "label": "Dehbi Moshal", "world": [-71.6, -57.5, -6.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 2, "spot": "shop-beugungel", "label": "Beugungel", "world": [-333.7, 475.6, -5.5], "note": "guild shop, 05:00 to 22:00, closed on Firesday", "map": 2},
+    {"zone": 26, "spot": "shop-mazurooozuro", "label": "Mazuro-Oozuro", "world": [-89.3, 9.3, -12.8], "note": "20 gil"},
+    {"zone": 26, "spot": "shop-mazurooozuro", "label": "Mazuro-Oozuro", "world": [-89.3, 9.3, -12.8], "note": "20 gil"},
+    {"zone": 26, "spot": "shop-nilerouche", "label": "Nilerouche", "world": [-83.4, 72.4, -20.0], "note": "20 gil", "map": 1},
+    {"zone": 26, "spot": "shop-nilerouche", "label": "Nilerouche", "world": [-83.4, 72.4, -20.0], "note": "20 gil", "map": 1}
+  ],
+  "Artificial Lens": [
+    {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
+    {"zone": 234, "spot": "shop-maymunah", "label": "Maymunah", "world": [108.7, -3.1, 6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightsday"}
+  ],
+  "Ash Log": [
+    {"zone": 48, "spot": "shop-dehbi_moshal", "label": "Dehbi Moshal", "world": [-71.6, -57.5, -6.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 2, "spot": "shop-beugungel", "label": "Beugungel", "world": [-333.7, 475.6, -5.5], "note": "guild shop, 05:00 to 22:00, closed on Firesday", "map": 2},
+    {"zone": 231, "spot": "shop-chaupire", "label": "Chaupire", "world": [-174.5, 281.9, 4.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 236, "spot": "shop-denvihr", "label": "Denvihr", "world": [-49.0, -10.5, 2.3], "note": "96 gil, only while Bastok ranks first or second"},
+    {"zone": 232, "spot": "shop-albinie", "label": "Albinie", "world": [-12.1, 22.2, -8.3], "note": "96 gil"},
+    {"zone": 240, "spot": "shop-uli_pehkowa", "label": "Uli Pehkowa", "world": [236.3, 104.7, -6.0], "note": "96 gil, only while Windurst ranks first or second"}
+  ],
+  "Astragalos": [
+    {"zone": 241, "spot": "shop-shih_tayuun", "label": "Shih Tayuun", "world": [-3.1, -131.4, -5.2], "note": "guild shop, 08:00 to 23:00, closed on Windsday"}
   ],
   "Bastore Sardine": [
     {"zone": 46, "spot": "shop-cehn_teyohngo", "label": "Cehn Teyohngo", "world": [5.0, -12.0, -2.1], "note": "guild shop, 01:00 to 23:00, closed on Lightningday"},
@@ -15,9 +57,41 @@
     {"zone": 248, "spot": "shop-graegham", "label": "Graegham", "world": [-12.4, 8.7, -7.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"},
     {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
   ],
+  "Bat Wing": [
+    {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
+    {"zone": 234, "spot": "shop-maymunah", "label": "Maymunah", "world": [108.7, -3.1, 6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightsday"}
+  ],
+  "Batagreens": [
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
+  "Beehive Chip": [
+    {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0}
+  ],
   "Beeswax": [
     {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
     {"zone": 234, "spot": "shop-maymunah", "label": "Maymunah", "world": [108.7, -3.1, 6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightsday"}
+  ],
+  "Beetle Jaw": [
+    {"zone": 241, "spot": "shop-shih_tayuun", "label": "Shih Tayuun", "world": [-3.1, -131.4, -5.2], "note": "guild shop, 08:00 to 23:00, closed on Windsday"}
+  ],
+  "Beetle Ring": [
+    {"zone": 241, "spot": "shop-shih_tayuun", "label": "Shih Tayuun", "world": [-3.1, -131.4, -5.2], "note": "guild shop, 08:00 to 23:00, closed on Windsday"}
+  ],
+  "Beetle Shell": [
+    {"zone": 241, "spot": "shop-shih_tayuun", "label": "Shih Tayuun", "world": [-3.1, -131.4, -5.2], "note": "guild shop, 08:00 to 23:00, closed on Windsday"}
+  ],
+  "Bird Feather": [
+    {"zone": 248, "spot": "shop-tilala", "label": "Tilala", "world": [14.3, 10.3, -7.9], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "Black Chip": [
+    {"zone": 231, "spot": "shop-gaudylox", "label": "Gaudylox", "world": [-147.6, 222.6, 12.0], "note": "guild shop, 11:00 to 22:00, closed on Firesday"},
+    {"zone": 236, "spot": "shop-blabbivix", "label": "Blabbivix", "world": [-110.2, 23.0, 4.9], "note": "guild shop, 11:00 to 22:00, closed on Darksday"},
+    {"zone": 239, "spot": "shop-scavnix", "label": "Scavnix", "world": [17.7, 239.6, 0.1], "note": "guild shop, 11:00 to 22:00, closed on Lightsday"}
+  ],
+  "Black Earring": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
   ],
   "Black Ink": [
     {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
@@ -26,6 +100,105 @@
   "Black Pepper": [
     {"zone": 50, "spot": "shop-malfud", "label": "Malfud", "world": [-97.3, 14.8, 0.0], "note": "255 gil", "map": 0},
     {"zone": 245, "spot": "shop-amalasanda", "label": "Amalasanda", "world": [28.1, -44.8, 3.9], "note": "255 gil"}
+  ],
+  "Black Tiger Fang": [
+    {"zone": 241, "spot": "shop-shih_tayuun", "label": "Shih Tayuun", "world": [-3.1, -131.4, -5.2], "note": "guild shop, 08:00 to 23:00, closed on Windsday"}
+  ],
+  "Black Tiger Hide": [
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
+  ],
+  "Blue Peas": [
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
+  "Bomb Arm": [
+    {"zone": 237, "spot": "shop-nogga", "label": "Nogga", "world": [-28.3, 25.6, -10.0], "note": "750 gil, only while Bastok ranks first or second"}
+  ],
+  "Bomb Ash": [
+    {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
+    {"zone": 234, "spot": "shop-maymunah", "label": "Maymunah", "world": [108.7, -3.1, 6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightsday"},
+    {"zone": 237, "spot": "shop-olaf", "label": "Olaf", "world": [-22.1, 30.8, -10.0], "note": "515 gil"},
+    {"zone": 53, "spot": "shop-pipiroon", "label": "Pipiroon", "world": [2.8, 47.9, 0.0], "note": "515 gil"}
+  ],
+  "Brass Hairpin": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
+  ],
+  "Brass Ingot": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 249, "spot": "shop-yabby_tanmikey", "label": "Yabby Tanmikey", "world": [-36.5, 76.8, -16.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
+  ],
+  "Brass Ring": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-raghd", "label": "Raghd", "world": [-149.2, -74.9, -4.8], "note": "200 gil, only while Bastok ranks first or second"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
+  ],
+  "Brass Rod": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-ciqala", "label": "Ciqala", "world": [-283.1, -143.7, -10.3], "note": "690 gil"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 249, "spot": "shop-runitomonito", "label": "Runito-Monito", "world": [14.4, 88.6, -16.6], "note": "690 gil"},
+    {"zone": 231, "spot": "shop-tavourine", "label": "Tavourine", "world": [-185.7, 208.2, 1.7], "note": "690 gil"},
+    {"zone": 240, "spot": "shop-hohbibamubiba", "label": "Hohbiba-Mubiba", "world": [16.6, 36.9, -3.3], "note": "690 gil"}
+  ],
+  "Brigandine": [
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
+  ],
+  "Bronze Bed": [
+    {"zone": 237, "spot": "shop-amulya", "label": "Amulya", "world": [-106.1, -24.6, 2.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"}
+  ],
+  "Bronze Harness": [
+    {"zone": 235, "spot": "shop-brunhilde", "label": "Brunhilde", "world": [-305.8, -152.2, -10.3], "note": "256 gil"},
+    {"zone": 234, "spot": "shop-deegis", "label": "Deegis", "world": [-25.4, 12.8, -0.0], "note": "256 gil"},
+    {"zone": 237, "spot": "shop-amulya", "label": "Amulya", "world": [-106.1, -24.6, 2.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 249, "spot": "shop-graine", "label": "Graine", "world": [17.2, 69.1, -8.0], "note": "256 gil"},
+    {"zone": 240, "spot": "shop-ryan", "label": "Ryan", "world": [9.1, 107.0, -4.0], "note": "256 gil"},
+    {"zone": 230, "spot": "shop-miogique", "label": "Miogique", "world": [68.4, 37.0, 0.0], "note": "256 gil"}
+  ],
+  "Bronze Knife": [
+    {"zone": 48, "spot": "shop-kahah_hobichai", "label": "Kahah Hobichai", "world": [53.7, 55.5, 0.0], "note": "164 gil"},
+    {"zone": 235, "spot": "shop-peritrage", "label": "Peritrage", "world": [-287.0, -142.6, -10.3], "note": "164 gil"},
+    {"zone": 237, "spot": "shop-amulya", "label": "Amulya", "world": [-106.1, -24.6, 2.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 231, "spot": "shop-tavourine", "label": "Tavourine", "world": [-185.7, 208.2, 1.7], "note": "164 gil"},
+    {"zone": 236, "spot": "shop-sugandhi", "label": "Sugandhi", "world": [-50.1, 2.2, 2.3], "note": "164 gil"}
+  ],
+  "Bronze Subligar": [
+    {"zone": 235, "spot": "shop-charging_chocobo", "label": "Charging Chocobo", "world": [-301.5, -157.2, -10.3], "note": "208 gil"},
+    {"zone": 234, "spot": "shop-zemedars", "label": "Zemedars", "world": [-25.1, 3.5, -0.0], "note": "208 gil"},
+    {"zone": 237, "spot": "shop-amulya", "label": "Amulya", "world": [-106.1, -24.6, 2.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 249, "spot": "shop-graine", "label": "Graine", "world": [17.2, 69.1, -8.0], "note": "208 gil"},
+    {"zone": 240, "spot": "shop-ryan", "label": "Ryan", "world": [9.1, 107.0, -4.0], "note": "208 gil"},
+    {"zone": 230, "spot": "shop-carautia", "label": "Carautia", "world": [68.4, 39.4, 0.0], "note": "208 gil"}
+  ],
+  "Bronze Sword": [
+    {"zone": 48, "spot": "shop-ndego", "label": "???", "world": [-37.2, -33.9, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 235, "spot": "shop-zhikkom", "label": "Zhikkom", "world": [-288.7, -135.1, -10.3], "note": "268 gil"},
+    {"zone": 231, "spot": "shop-doggomehr", "label": "Doggomehr", "world": [-193.9, 162.0, 4.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 236, "spot": "shop-sugandhi", "label": "Sugandhi", "world": [-50.1, 2.2, 2.3], "note": "268 gil"},
+    {"zone": 240, "spot": "shop-ryan", "label": "Ryan", "world": [9.1, 107.0, -4.0], "note": "268 gil"},
+    {"zone": 230, "spot": "shop-ashene", "label": "Ashene", "world": [68.7, 61.9, 0.0], "note": "268 gil"}
+  ],
+  "Cactus Stems": [
+    {"zone": 280, "spot": "shop-green_thumb_moogle", "label": "Green Thumb Moogle", "world": [0.0, 0.0, 0.0], "note": "1,685 gil"}
+  ],
+  "Carbon Fish. Rod": [
+    {"zone": 248, "spot": "shop-graegham", "label": "Graegham", "world": [-12.4, 8.7, -7.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"}
+  ],
+  "Chain Choker": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
+  ],
+  "Chakram": [
+    {"zone": 53, "spot": "shop-tsutsuroon", "label": "Tsutsuroon", "world": [-15.2, 31.4, 0.0], "note": "guild shop, 01:00 to 23:00, closed on Darksday"},
+    {"zone": 252, "spot": "shop-jirokichi", "label": "Jirokichi", "world": [-1.5, 18.8, 0.0], "note": "guild shop, 09:00 to 23:00, closed on Darksday"},
+    {"zone": 236, "spot": "shop-silver_owl", "label": "Silver Owl", "world": [-99.2, 23.3, 4.6], "note": "guild shop, 01:00 to 23:00, closed on Iceday"},
+    {"zone": 247, "spot": "shop-shiny_teeth", "label": "Shiny Teeth", "world": [-33.5, 103.2, 8.0], "note": "9,996 gil"}
+  ],
+  "Chicken Bone": [
+    {"zone": 241, "spot": "shop-shih_tayuun", "label": "Shih Tayuun", "world": [-3.1, -131.4, -5.2], "note": "guild shop, 08:00 to 23:00, closed on Windsday"}
+  ],
+  "Chocobo Bedding": [
+    {"zone": 232, "spot": "shop-albinie", "label": "Albinie", "world": [-12.1, 22.2, -8.3], "note": "2,000 gil"}
   ],
   "Chunk of Tin Ore": [
     {"zone": 48, "spot": "shop-ndego", "label": "???", "world": [-37.2, -33.9, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
@@ -38,6 +211,15 @@
     {"zone": 230, "spot": "shop-benaige", "label": "Benaige", "world": [-141.4, 49.7, -6.0], "note": "260 gil, only while San d'Oria ranks first"},
     {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
   ],
+  "Clothespole": [
+    {"zone": 50, "spot": "shop-wahnid", "label": "Wahnid", "world": [-31.7, -94.9, -6.0], "note": "guild shop, 01:00 to 18:00, closed on Lightsday", "map": 0},
+    {"zone": 240, "spot": "shop-babubu", "label": "Babubu", "world": [-175.2, 70.4, -3.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"},
+    {"zone": 248, "spot": "shop-graegham", "label": "Graegham", "world": [-12.4, 8.7, -7.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"},
+    {"zone": 26, "spot": "shop-mazurooozuro", "label": "Mazuro-Oozuro", "world": [-89.3, 9.3, -12.8], "note": "2,640 gil"},
+    {"zone": 26, "spot": "shop-mazurooozuro", "label": "Mazuro-Oozuro", "world": [-89.3, 9.3, -12.8], "note": "2,640 gil"},
+    {"zone": 26, "spot": "shop-nilerouche", "label": "Nilerouche", "world": [-83.4, 72.4, -20.0], "note": "2,640 gil", "map": 1},
+    {"zone": 26, "spot": "shop-nilerouche", "label": "Nilerouche", "world": [-83.4, 72.4, -20.0], "note": "2,640 gil", "map": 1}
+  ],
   "Cobalt Jellyfish": [
     {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
     {"zone": 234, "spot": "shop-maymunah", "label": "Maymunah", "world": [108.7, -3.1, 6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightsday"},
@@ -47,14 +229,171 @@
     {"zone": 240, "spot": "shop-babubu", "label": "Babubu", "world": [-175.2, 70.4, -3.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"},
     {"zone": 248, "spot": "shop-graegham", "label": "Graegham", "world": [-12.4, 8.7, -7.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"}
   ],
+  "Cockatrice Skin": [
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
+  ],
+  "Copper Ingot": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 249, "spot": "shop-yabby_tanmikey", "label": "Yabby Tanmikey", "world": [-36.5, 76.8, -16.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
+  ],
+  "Copper Ore": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 48, "spot": "shop-ndego", "label": "???", "world": [-37.2, -33.9, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 236, "spot": "shop-denvihr", "label": "Denvihr", "world": [-49.0, -10.5, 2.3], "note": "12 gil"},
+    {"zone": 232, "spot": "shop-albinie", "label": "Albinie", "world": [-12.1, 22.2, -8.3], "note": "12 gil, only while San d'Oria ranks first or second"},
+    {"zone": 240, "spot": "shop-uli_pehkowa", "label": "Uli Pehkowa", "world": [236.3, 104.7, -6.0], "note": "12 gil, only while Windurst ranks first or second"}
+  ],
+  "Copper Ring": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-carmelide", "label": "Carmelide", "world": [-151.7, -69.6, -4.8], "note": "76 gil"},
+    {"zone": 235, "spot": "shop-raghd", "label": "Raghd", "world": [-149.2, -74.9, -4.8], "note": "76 gil"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
+  ],
+  "Cornette": [
+    {"zone": 235, "spot": "shop-harmodios", "label": "Harmodios", "world": [-79.9, -135.1, -4.8], "note": "244 gil, only while Bastok ranks first or second"}
+  ],
+  "Cotton Cape": [
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "Cotton Gloves": [
+    {"zone": 240, "spot": "shop-gurunamaguruna", "label": "Guruna-Maguruna", "world": [17.8, 3.7, -3.3], "note": "7,440 gil, only while Windurst ranks first or second"},
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "Cotton Headband": [
+    {"zone": 238, "spot": "shop-orezebrez", "label": "Orez-Ebrez", "world": [-67.7, -145.7, -2.9], "note": "2,000 gil", "map": 1},
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "Crayfish Ball": [
+    {"zone": 50, "spot": "shop-wahnid", "label": "Wahnid", "world": [-31.7, -94.9, -6.0], "note": "guild shop, 01:00 to 18:00, closed on Lightsday", "map": 0},
+    {"zone": 240, "spot": "shop-babubu", "label": "Babubu", "world": [-175.2, 70.4, -3.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"}
+  ],
+  "Crossbow Bolt": [
+    {"zone": 235, "spot": "shop-mjoll", "label": "Mjoll", "world": [-318.9, -178.1, -10.3], "note": "6 gil"},
+    {"zone": 234, "spot": "shop-boytz", "label": "Boytz", "world": [-28.2, -7.2, -0.0], "note": "6 gil"},
+    {"zone": 245, "spot": "shop-stinknix", "label": "Stinknix", "world": [-51.1, -116.7, 5.1], "note": "6 gil"},
+    {"zone": 237, "spot": "shop-amulya", "label": "Amulya", "world": [-106.1, -24.6, 2.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 249, "spot": "shop-runitomonito", "label": "Runito-Monito", "world": [14.4, 88.6, -16.6], "note": "6 gil"},
+    {"zone": 53, "spot": "shop-wata_khamazom", "label": "Wata Khamazom", "world": [10.7, -66.9, 0.0], "note": "6 gil"},
+    {"zone": 231, "spot": "shop-pirvidiauce", "label": "Pirvidiauce", "world": [-218.4, 60.6, 8.0], "note": "6 gil, only while San d'Oria ranks first or second"},
+    {"zone": 236, "spot": "shop-galvin", "label": "Galvin", "world": [-142.6, -20.9, -1.7], "note": "6 gil"},
+    {"zone": 246, "spot": "shop-leyla", "label": "Leyla", "world": [-67.0, -0.6, 8.0], "note": "6 gil"},
+    {"zone": 240, "spot": "shop-ryan", "label": "Ryan", "world": [9.1, 107.0, -4.0], "note": "6 gil"},
+    {"zone": 248, "spot": "shop-torapiont", "label": "Torapiont", "world": [64.3, 13.4, -15.3], "note": "6 gil"},
+    {"zone": 230, "spot": "shop-thadiene", "label": "Thadiene", "world": [68.7, 64.3, 0.0], "note": "6 gil, only while San d'Oria ranks first or second"},
+    {"zone": 244, "spot": "shop-champalpieu", "label": "Champalpieu", "world": [-37.1, 134.1, -1.2], "note": "6 gil"},
+    {"zone": 238, "spot": "shop-ensasa", "label": "Ensasa", "world": [18.3, 67.4, -2.9], "note": "6 gil, only while Windurst ranks first or second", "map": 0},
+    {"zone": 241, "spot": "shop-mono_nchaa", "label": "Mono Nchaa", "world": [17.6, -155.8, -4.5], "note": "6 gil"}
+  ],
   "Cup of Chai": [
     {"zone": 50, "spot": "shop-fayeewah", "label": "Fayeewah", "world": [81.3, -140.2, -6.0], "note": "68 gil"}
+  ],
+  "Cupboard": [
+    {"zone": 231, "spot": "shop-justi", "label": "Justi", "world": [-97.1, 39.1, -2.3], "note": "11,508 gil"}
+  ],
+  "Dark Bass": [
+    {"zone": 50, "spot": "shop-wahnid", "label": "Wahnid", "world": [-31.7, -94.9, -6.0], "note": "guild shop, 01:00 to 18:00, closed on Lightsday", "map": 0},
+    {"zone": 240, "spot": "shop-babubu", "label": "Babubu", "world": [-175.2, 70.4, -3.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"},
+    {"zone": 248, "spot": "shop-graegham", "label": "Graegham", "world": [-12.4, 8.7, -7.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"}
+  ],
+  "Darksteel Ingot": [
+    {"zone": 237, "spot": "shop-amulya", "label": "Amulya", "world": [-106.1, -24.6, 2.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"}
+  ],
+  "Darksteel Ore": [
+    {"zone": 237, "spot": "shop-amulya", "label": "Amulya", "world": [-106.1, -24.6, 2.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"}
+  ],
+  "Darksteel Sheet": [
+    {"zone": 48, "spot": "shop-ndego", "label": "???", "world": [-37.2, -33.9, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 237, "spot": "shop-amulya", "label": "Amulya", "world": [-106.1, -24.6, 2.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 231, "spot": "shop-doggomehr", "label": "Doggomehr", "world": [-193.9, 162.0, 4.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"}
+  ],
+  "Dart": [
+    {"zone": 48, "spot": "shop-chayaya", "label": "Chayaya", "world": [75.7, 24.1, 0.0], "note": "10 gil"},
+    {"zone": 234, "spot": "shop-neigepance", "label": "Neigepance", "world": [46.7, -102.3, 0.9], "note": "10 gil, only while Bastok ranks first"},
+    {"zone": 245, "spot": "shop-rhimonne", "label": "Rhimonne", "world": [-83.6, -194.6, -0.1], "note": "10 gil"},
+    {"zone": 249, "spot": "shop-runitomonito", "label": "Runito-Monito", "world": [14.4, 88.6, -16.6], "note": "10 gil"},
+    {"zone": 246, "spot": "shop-challoux", "label": "Challoux", "world": [-17.6, 1.5, 8.0], "note": "10 gil"},
+    {"zone": 248, "spot": "shop-torapiont", "label": "Torapiont", "world": [64.3, 13.4, -15.3], "note": "10 gil"},
+    {"zone": 230, "spot": "shop-ferdoulemiont", "label": "Ferdoulemiont", "world": [11.2, -95.8, 2.2], "note": "10 gil, only while San d'Oria ranks first or second"},
+    {"zone": 244, "spot": "shop-mejuone", "label": "Mejuone", "world": [-57.0, 105.1, 8.0], "note": "10 gil"},
+    {"zone": 241, "spot": "shop-quesse", "label": "Quesse", "world": [132.1, -133.0, -5.2], "note": "10 gil, only while Windurst ranks first or second"}
+  ],
+  "Deathstone": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
+  ],
+  "Degen": [
+    {"zone": 235, "spot": "shop-zhikkom", "label": "Zhikkom", "world": [-288.7, -135.1, -10.3], "note": "10,224 gil"},
+    {"zone": 237, "spot": "shop-amulya", "label": "Amulya", "world": [-106.1, -24.6, 2.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 236, "spot": "shop-sugandhi", "label": "Sugandhi", "world": [-50.1, 2.2, 2.3], "note": "10,224 gil"}
+  ],
+  "Dhalmel Hide": [
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
   ],
   "Dhalmel Leather": [
     {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
   ],
+  "Dhalmel Mantle": [
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
+  ],
   "Dhalmel Meat": [
     {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
+  "Distilled Water": [
+    {"zone": 50, "spot": "shop-gavrie", "label": "Gavrie", "world": [-115.2, 15.2, 0.0], "note": "12 gil", "map": 0},
+    {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
+    {"zone": 234, "spot": "shop-griselda", "label": "Griselda", "world": [-25.7, 52.4, -0.0], "note": "12 gil"},
+    {"zone": 234, "spot": "shop-maymunah", "label": "Maymunah", "world": [108.7, -3.1, 6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightsday"},
+    {"zone": 250, "spot": "shop-pahya_lolohoiv", "label": "Pahya Lolohoiv", "world": [57.0, -51.6, -12.1], "note": "12 gil"},
+    {"zone": 245, "spot": "shop-yoskolo", "label": "Yoskolo", "world": [-21.0, -56.1, -0.1], "note": "12 gil"},
+    {"zone": 237, "spot": "shop-tomasa", "label": "Tomasa", "world": [-12.8, -26.4, -10.0], "note": "12 gil"},
+    {"zone": 249, "spot": "shop-pikinimikini", "label": "Pikini-Mikini", "world": [-47.2, 35.3, -4.1], "note": "12 gil"},
+    {"zone": 231, "spot": "shop-boncort", "label": "Boncort", "world": [-156.2, 49.2, -5.2], "note": "12 gil"},
+    {"zone": 236, "spot": "shop-melloa", "label": "Melloa", "world": [-167.6, 3.9, -7.5], "note": "12 gil"},
+    {"zone": 236, "spot": "shop-sawyer", "label": "Sawyer", "world": [-160.2, 15.8, -7.5], "note": "12 gil"},
+    {"zone": 246, "spot": "shop-leyla", "label": "Leyla", "world": [-67.0, -0.6, 8.0], "note": "12 gil"},
+    {"zone": 232, "spot": "shop-croumangue", "label": "Croumangue", "world": [-64.8, -32.0, -5.5], "note": "12 gil"},
+    {"zone": 247, "spot": "shop-scamplix", "label": "Scamplix", "world": [-39.3, 71.0, 8.0], "note": "12 gil"},
+    {"zone": 248, "spot": "shop-dohdjuma", "label": "Dohdjuma", "world": [-59.0, -28.6, -2.6], "note": "12 gil"},
+    {"zone": 230, "spot": "shop-benaige", "label": "Benaige", "world": [-141.4, 49.7, -6.0], "note": "12 gil"},
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"},
+    {"zone": 230, "spot": "shop-shilah", "label": "Shilah", "world": [93.3, 117.2, 0.0], "note": "12 gil"},
+    {"zone": 26, "spot": "shop-komalata", "label": "Komalata", "world": [-72.9, 63.8, -20.2], "note": "12 gil", "map": 1},
+    {"zone": 26, "spot": "shop-komalata", "label": "Komalata", "world": [-72.9, 63.8, -20.2], "note": "12 gil", "map": 1},
+    {"zone": 244, "spot": "shop-leillaine", "label": "Leillaine", "world": [-51.6, 7.0, -0.5], "note": "12 gil"},
+    {"zone": 238, "spot": "shop-ness_rugetomal", "label": "Ness Rugetomal", "world": [-75.9, -6.8, -3.8], "note": "12 gil", "map": 0},
+    {"zone": 238, "spot": "shop-taajiji", "label": "Taajiji", "world": [-67.3, 27.7, -3.8], "note": "12 gil", "map": 0},
+    {"zone": 241, "spot": "shop-wije_tiren", "label": "Wije Tiren", "world": [51.8, 52.3, -3.7], "note": "12 gil"}
+  ],
+  "Dried Marjoram": [
+    {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
+    {"zone": 234, "spot": "shop-maymunah", "label": "Maymunah", "world": [108.7, -3.1, 6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightsday"},
+    {"zone": 230, "spot": "shop-benaige", "label": "Benaige", "world": [-141.4, 49.7, -6.0], "note": "48 gil, only while San d'Oria ranks first or second"},
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0},
+    {"zone": 238, "spot": "shop-upih_khachla", "label": "Upih Khachla", "world": [18.0, 68.9, -2.2], "note": "48 gil", "map": 0}
+  ],
+  "Echo Drops": [
+    {"zone": 50, "spot": "shop-gavrie", "label": "Gavrie", "world": [-115.2, 15.2, 0.0], "note": "800 gil", "map": 0},
+    {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
+    {"zone": 235, "spot": "shop-olwyn", "label": "Olwyn", "world": [-322.1, -169.4, -10.3], "note": "800 gil, only while Bastok ranks first or second"},
+    {"zone": 234, "spot": "shop-boytz", "label": "Boytz", "world": [-28.2, -7.2, -0.0], "note": "800 gil, only while Bastok ranks first or second"},
+    {"zone": 234, "spot": "shop-maymunah", "label": "Maymunah", "world": [108.7, -3.1, 6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightsday"},
+    {"zone": 250, "spot": "shop-pahya_lolohoiv", "label": "Pahya Lolohoiv", "world": [57.0, -51.6, -12.1], "note": "800 gil"},
+    {"zone": 249, "spot": "shop-pikinimikini", "label": "Pikini-Mikini", "world": [-47.2, 35.3, -4.1], "note": "800 gil"},
+    {"zone": 231, "spot": "shop-pirvidiauce", "label": "Pirvidiauce", "world": [-218.4, 60.6, 8.0], "note": "800 gil, only while San d'Oria ranks first or second"},
+    {"zone": 236, "spot": "shop-galvin", "label": "Galvin", "world": [-142.6, -20.9, -1.7], "note": "800 gil, only while Bastok ranks first or second"},
+    {"zone": 246, "spot": "shop-gekko", "label": "Gekko", "world": [-66.8, -5.4, 8.0], "note": "800 gil"},
+    {"zone": 232, "spot": "shop-coullave", "label": "Coullave", "world": [-95.3, -127.3, -8.0], "note": "800 gil, only while San d'Oria ranks first or second"},
+    {"zone": 230, "spot": "shop-ostalie", "label": "Ostalie", "world": [-143.4, -11.8, -6.0], "note": "800 gil, only while San d'Oria ranks first or second"},
+    {"zone": 244, "spot": "shop-leillaine", "label": "Leillaine", "world": [-51.6, 7.0, -0.5], "note": "800 gil"},
+    {"zone": 238, "spot": "shop-upih_khachla", "label": "Upih Khachla", "world": [18.0, 68.9, -2.2], "note": "800 gil, only while Windurst ranks first or second", "map": 0},
+    {"zone": 241, "spot": "shop-wije_tiren", "label": "Wije Tiren", "world": [51.8, 52.3, -3.7], "note": "800 gil"}
+  ],
+  "Elm Staff": [
+    {"zone": 48, "spot": "shop-dehbi_moshal", "label": "Dehbi Moshal", "world": [-71.6, -57.5, -6.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 231, "spot": "shop-arlenne", "label": "Arlenne", "world": [-188.3, 203.9, 1.7], "note": "3,606 gil, only while San d'Oria ranks first"},
+    {"zone": 231, "spot": "shop-chaupire", "label": "Chaupire", "world": [-174.5, 281.9, 4.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 240, "spot": "shop-hohbibamubiba", "label": "Hohbiba-Mubiba", "world": [16.6, 36.9, -3.3], "note": "3,606 gil, only while Windurst ranks first"}
   ],
   "Elshimo Coconut": [
     {"zone": 250, "spot": "shop-ghemi_sinterilo", "label": "Ghemi Sinterilo", "world": [-21.3, -2.3, -4.0], "note": "172 gil"}
@@ -62,6 +401,18 @@
   "Faerie Apple": [
     {"zone": 230, "spot": "shop-aveline", "label": "Aveline", "world": [-138.9, 49.1, -6.0], "note": "43 gil, only while San d'Oria ranks first or second"},
     {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
+  "Firesand": [
+    {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
+    {"zone": 234, "spot": "shop-maymunah", "label": "Maymunah", "world": [108.7, -3.1, 6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightsday"}
+  ],
+  "Flame Degen": [
+    {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
+    {"zone": 234, "spot": "shop-maymunah", "label": "Maymunah", "world": [108.7, -3.1, 6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightsday"}
+  ],
+  "Fly Lure": [
+    {"zone": 50, "spot": "shop-wahnid", "label": "Wahnid", "world": [-31.7, -94.9, -6.0], "note": "guild shop, 01:00 to 18:00, closed on Lightsday", "map": 0},
+    {"zone": 240, "spot": "shop-babubu", "label": "Babubu", "world": [-175.2, 70.4, -3.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"}
   ],
   "Forest Carp": [
     {"zone": 50, "spot": "shop-wahnid", "label": "Wahnid", "world": [-31.7, -94.9, -6.0], "note": "guild shop, 01:00 to 18:00, closed on Lightsday", "map": 0},
@@ -75,11 +426,61 @@
     {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
     {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
   ],
+  "Giant Catfish": [
+    {"zone": 240, "spot": "shop-babubu", "label": "Babubu", "world": [-175.2, 70.4, -3.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"},
+    {"zone": 248, "spot": "shop-graegham", "label": "Graegham", "world": [-12.4, 8.7, -7.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"}
+  ],
   "Giant Sheep Meat": [
     {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
   ],
+  "Ginger Cookie": [
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0},
+    {"zone": 238, "spot": "shop-ness_rugetomal", "label": "Ness Rugetomal", "world": [-75.9, -6.8, -3.8], "note": "12 gil, only while Windurst ranks first", "map": 0}
+  ],
+  "Glass Fiber F. Rod": [
+    {"zone": 50, "spot": "shop-wahnid", "label": "Wahnid", "world": [-31.7, -94.9, -6.0], "note": "guild shop, 01:00 to 18:00, closed on Lightsday", "map": 0},
+    {"zone": 240, "spot": "shop-babubu", "label": "Babubu", "world": [-175.2, 70.4, -3.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"}
+  ],
+  "Gloves": [
+    {"zone": 234, "spot": "shop-gelzerio", "label": "Gelzerio", "world": [-15.3, -6.8, -0.0], "note": "1,515 gil"},
+    {"zone": 240, "spot": "shop-gurunamaguruna", "label": "Guruna-Maguruna", "world": [17.8, 3.7, -3.3], "note": "1,515 gil"},
+    {"zone": 230, "spot": "shop-victoire", "label": "Victoire", "world": [68.4, 38.2, 0.0], "note": "1,515 gil"},
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "Goblin Bread": [
+    {"zone": 245, "spot": "shop-pawkrix", "label": "Pawkrix", "world": [-27.0, -144.1, 4.1], "note": "300 gil"},
+    {"zone": 247, "spot": "shop-scamplix", "label": "Scamplix", "world": [-39.3, 71.0, 8.0], "note": "300 gil"}
+  ],
+  "Goblin Doll": [
+    {"zone": 245, "spot": "shop-pawkrix", "label": "Pawkrix", "world": [-27.0, -144.1, 4.1], "note": "500 gil"},
+    {"zone": 11, "spot": "shop-bartabaq", "label": "Bartabaq", "world": [-261.9, -49.1, 8.0], "note": "500 gil"},
+    {"zone": 243, "spot": "shop-dabih_jajalioh", "label": "Dabih Jajalioh", "world": [-64.7, -34.7, 12.0], "note": "490 gil"}
+  ],
   "Goblin Mushpot": [
     {"zone": 245, "spot": "shop-pawkrix", "label": "Pawkrix", "world": [-27.0, -144.1, 4.1], "note": "1,140 gil"}
+  ],
+  "Goblin Pie": [
+    {"zone": 245, "spot": "shop-pawkrix", "label": "Pawkrix", "world": [-27.0, -144.1, 4.1], "note": "650 gil"}
+  ],
+  "Goblin Stew 880": [
+    {"zone": 245, "spot": "shop-pawkrix", "label": "Pawkrix", "world": [-27.0, -144.1, 4.1], "note": "150,000 gil"}
+  ],
+  "Gold Earring": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
+  ],
+  "Gold Ingot": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 249, "spot": "shop-yabby_tanmikey", "label": "Yabby Tanmikey", "world": [-36.5, 76.8, -16.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
+  ],
+  "Gorget": [
+    {"zone": 235, "spot": "shop-charging_chocobo", "label": "Charging Chocobo", "world": [-301.5, -157.2, -10.3], "note": "18,360 gil, only while Bastok ranks first or second"},
+    {"zone": 237, "spot": "shop-amulya", "label": "Amulya", "world": [-106.1, -24.6, 2.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"}
+  ],
+  "Grass Thread": [
+    {"zone": 248, "spot": "shop-tilala", "label": "Tilala", "world": [14.3, 10.3, -7.9], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
   ],
   "Greedie": [
     {"zone": 50, "spot": "shop-wahnid", "label": "Wahnid", "world": [-31.7, -94.9, -6.0], "note": "guild shop, 01:00 to 18:00, closed on Lightsday", "map": 0},
@@ -88,11 +489,20 @@
     {"zone": 240, "spot": "shop-babubu", "label": "Babubu", "world": [-175.2, 70.4, -3.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"},
     {"zone": 248, "spot": "shop-graegham", "label": "Graegham", "world": [-12.4, 8.7, -7.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"}
   ],
+  "Grilled Hare": [
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
   "Ground Wasabi": [
     {"zone": 245, "spot": "shop-amalasanda", "label": "Amalasanda", "world": [28.1, -44.8, 3.9], "note": "2,595 gil"},
     {"zone": 53, "spot": "shop-tsutsuroon", "label": "Tsutsuroon", "world": [-15.2, 31.4, 0.0], "note": "guild shop, 01:00 to 23:00, closed on Darksday"},
     {"zone": 252, "spot": "shop-vuliaie", "label": "Vuliaie", "world": [-24.3, -19.6, 0.9], "note": "guild shop, 09:00 to 23:00, closed on Darksday"},
     {"zone": 236, "spot": "shop-jabbar", "label": "Jabbar", "world": [-99.7, 26.0, -2.3], "note": "guild shop, 01:00 to 23:00, closed on Iceday"}
+  ],
+  "Gugru Tuna": [
+    {"zone": 46, "spot": "shop-cehn_teyohngo", "label": "Cehn Teyohngo", "world": [5.0, -12.0, -2.1], "note": "guild shop, 01:00 to 23:00, closed on Lightningday"},
+    {"zone": 47, "spot": "shop-pashi_maccaleh", "label": "Pashi Maccaleh", "world": [5.0, -12.0, -2.1], "note": "guild shop, 01:00 to 23:00, closed on Lightningday"},
+    {"zone": 240, "spot": "shop-babubu", "label": "Babubu", "world": [-175.2, 70.4, -3.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"},
+    {"zone": 248, "spot": "shop-graegham", "label": "Graegham", "world": [-12.4, 8.7, -7.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"}
   ],
   "Gysahl Greens": [
     {"zone": 234, "spot": "shop-neigepance", "label": "Neigepance", "world": [46.7, -102.3, 0.9], "note": "68 gil"},
@@ -107,6 +517,10 @@
   "Hamsi": [
     {"zone": 50, "spot": "shop-wahnid", "label": "Wahnid", "world": [-31.7, -94.9, -6.0], "note": "guild shop, 01:00 to 18:00, closed on Lightsday", "map": 0}
   ],
+  "Hard-boiled Egg": [
+    {"zone": 237, "spot": "shop-tomasa", "label": "Tomasa", "world": [-12.8, -26.4, -10.0], "note": "80 gil, only while Bastok ranks first"},
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
   "Hare Meat": [
     {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
   ],
@@ -119,6 +533,31 @@
     {"zone": 80, "spot": "shop-geltpix", "label": "Geltpix", "world": [154.4, 103.2, -2.0], "note": "500 gil"},
     {"zone": 94, "spot": "shop-pelftrix", "label": "Pelftrix", "world": [153.6, -20.4, 1.0], "note": "500 gil", "map": 0}
   ],
+  "Heavy Axe": [
+    {"zone": 237, "spot": "shop-amulya", "label": "Amulya", "world": [-106.1, -24.6, 2.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"}
+  ],
+  "Heko Obi": [
+    {"zone": 53, "spot": "shop-tsutsuroon", "label": "Tsutsuroon", "world": [-15.2, 31.4, 0.0], "note": "guild shop, 01:00 to 23:00, closed on Darksday"},
+    {"zone": 252, "spot": "shop-achika", "label": "Achika", "world": [1.3, 19.3, 0.0], "note": "guild shop, 09:00 to 23:00, closed on Darksday"},
+    {"zone": 236, "spot": "shop-silver_owl", "label": "Silver Owl", "world": [-99.2, 23.3, 4.6], "note": "guild shop, 01:00 to 23:00, closed on Iceday"}
+  ],
+  "Herb Seeds": [
+    {"zone": 280, "spot": "shop-green_thumb_moogle", "label": "Green Thumb Moogle", "world": [0.0, 0.0, 0.0], "note": "280 gil"}
+  ],
+  "Hi-Ether": [
+    {"zone": 87, "spot": "shop-blingbrix", "label": "Blingbrix", "world": [-185.5, -25.3, -8.0], "note": "28,000 gil"},
+    {"zone": 96, "spot": "shop-spondulix", "label": "Spondulix", "world": [-62.8, -5.2, -68.0], "note": "28,000 gil", "map": 1},
+    {"zone": 80, "spot": "shop-geltpix", "label": "Geltpix", "world": [154.4, 103.2, -2.0], "note": "28,000 gil"},
+    {"zone": 94, "spot": "shop-pelftrix", "label": "Pelftrix", "world": [153.6, -20.4, 1.0], "note": "28,000 gil", "map": 0}
+  ],
+  "Hi-Potion": [
+    {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
+    {"zone": 87, "spot": "shop-blingbrix", "label": "Blingbrix", "world": [-185.5, -25.3, -8.0], "note": "4,500 gil"},
+    {"zone": 234, "spot": "shop-maymunah", "label": "Maymunah", "world": [108.7, -3.1, 6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightsday"},
+    {"zone": 96, "spot": "shop-spondulix", "label": "Spondulix", "world": [-62.8, -5.2, -68.0], "note": "4,500 gil", "map": 1},
+    {"zone": 80, "spot": "shop-geltpix", "label": "Geltpix", "world": [154.4, 103.2, -2.0], "note": "4,500 gil"},
+    {"zone": 94, "spot": "shop-pelftrix", "label": "Pelftrix", "world": [153.6, -20.4, 1.0], "note": "4,500 gil", "map": 0}
+  ],
   "Holy Basil": [
     {"zone": 245, "spot": "shop-amalasanda", "label": "Amalasanda", "world": [28.1, -44.8, 3.9], "note": "800 gil"},
     {"zone": 53, "spot": "shop-tsutsuroon", "label": "Tsutsuroon", "world": [-15.2, 31.4, 0.0], "note": "guild shop, 01:00 to 23:00, closed on Darksday"},
@@ -126,12 +565,56 @@
     {"zone": 236, "spot": "shop-jabbar", "label": "Jabbar", "world": [-99.7, 26.0, -2.3], "note": "guild shop, 01:00 to 23:00, closed on Iceday"},
     {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
   ],
+  "Holy Mace": [
+    {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
+    {"zone": 234, "spot": "shop-maymunah", "label": "Maymunah", "world": [108.7, -3.1, 6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightsday"}
+  ],
   "Holy Water": [
     {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
     {"zone": 234, "spot": "shop-maymunah", "label": "Maymunah", "world": [108.7, -3.1, 6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightsday"}
   ],
+  "Honey": [
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
+  "Horn Hairpin": [
+    {"zone": 241, "spot": "shop-shih_tayuun", "label": "Shih Tayuun", "world": [-3.1, -131.4, -5.2], "note": "guild shop, 08:00 to 23:00, closed on Windsday"}
+  ],
+  "Horn Ring": [
+    {"zone": 241, "spot": "shop-shih_tayuun", "label": "Shih Tayuun", "world": [-3.1, -131.4, -5.2], "note": "guild shop, 08:00 to 23:00, closed on Windsday"}
+  ],
+  "Icecap Rolanberry": [
+    {"zone": 245, "spot": "shop-yoskolo", "label": "Yoskolo", "world": [-21.0, -56.1, -0.1], "note": "5,544 gil"},
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
   "Imp Wing": [
     {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0}
+  ],
+  "Insect Ball": [
+    {"zone": 50, "spot": "shop-wahnid", "label": "Wahnid", "world": [-31.7, -94.9, -6.0], "note": "guild shop, 01:00 to 18:00, closed on Lightsday", "map": 0},
+    {"zone": 250, "spot": "shop-toji_mumosulah", "label": "Toji Mumosulah", "world": [51.5, -50.6, -11.5], "note": "40 gil"},
+    {"zone": 240, "spot": "shop-babubu", "label": "Babubu", "world": [-175.2, 70.4, -3.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"}
+  ],
+  "Iron Ore": [
+    {"zone": 48, "spot": "shop-ndego", "label": "???", "world": [-37.2, -33.9, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 237, "spot": "shop-amulya", "label": "Amulya", "world": [-106.1, -24.6, 2.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 249, "spot": "shop-kamilah", "label": "Kamilah", "world": [-64.3, 35.3, -16.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 231, "spot": "shop-doggomehr", "label": "Doggomehr", "world": [-193.9, 162.0, 4.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 236, "spot": "shop-denvihr", "label": "Denvihr", "world": [-49.0, -10.5, 2.3], "note": "900 gil, only while Bastok ranks first or second"},
+    {"zone": 232, "spot": "shop-albinie", "label": "Albinie", "world": [-12.1, 22.2, -8.3], "note": "900 gil, only while San d'Oria ranks first or second"},
+    {"zone": 240, "spot": "shop-uli_pehkowa", "label": "Uli Pehkowa", "world": [236.3, 104.7, -6.0], "note": "900 gil, only while Windurst ranks first or second"}
+  ],
+  "Iron Sheet": [
+    {"zone": 48, "spot": "shop-ndego", "label": "???", "world": [-37.2, -33.9, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 237, "spot": "shop-amulya", "label": "Amulya", "world": [-106.1, -24.6, 2.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 249, "spot": "shop-kamilah", "label": "Kamilah", "world": [-64.3, 35.3, -16.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 231, "spot": "shop-doggomehr", "label": "Doggomehr", "world": [-193.9, 162.0, 4.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"}
+  ],
+  "Iron Sword": [
+    {"zone": 48, "spot": "shop-ndego", "label": "???", "world": [-37.2, -33.9, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 235, "spot": "shop-zhikkom", "label": "Zhikkom", "world": [-288.7, -135.1, -10.3], "note": "7,920 gil, only while Bastok ranks first or second"},
+    {"zone": 231, "spot": "shop-doggomehr", "label": "Doggomehr", "world": [-193.9, 162.0, 4.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 236, "spot": "shop-sugandhi", "label": "Sugandhi", "world": [-50.1, 2.2, 2.3], "note": "7,920 gil"},
+    {"zone": 230, "spot": "shop-ashene", "label": "Ashene", "world": [68.7, 61.9, 0.0], "note": "7,920 gil, only while San d'Oria ranks first or second"}
   ],
   "Istakoz": [
     {"zone": 50, "spot": "shop-wahnid", "label": "Wahnid", "world": [-31.7, -94.9, -6.0], "note": "guild shop, 01:00 to 18:00, closed on Lightsday", "map": 0}
@@ -146,9 +629,120 @@
     {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
     {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
   ],
+  "Kenpogi": [
+    {"zone": 245, "spot": "shop-akamafula", "label": "Akamafula", "world": [28.5, -46.7, 3.9], "note": "1,245 gil"},
+    {"zone": 53, "spot": "shop-tsutsuroon", "label": "Tsutsuroon", "world": [-15.2, 31.4, 0.0], "note": "guild shop, 01:00 to 23:00, closed on Darksday"},
+    {"zone": 252, "spot": "shop-achika", "label": "Achika", "world": [1.3, 19.3, 0.0], "note": "guild shop, 09:00 to 23:00, closed on Darksday"},
+    {"zone": 236, "spot": "shop-numa", "label": "Numa", "world": [-135.0, -17.1, -1.7], "note": "1,245 gil, only while Bastok ranks first or second"},
+    {"zone": 236, "spot": "shop-silver_owl", "label": "Silver Owl", "world": [-99.2, 23.3, 4.6], "note": "guild shop, 01:00 to 23:00, closed on Iceday"},
+    {"zone": 232, "spot": "shop-coullave", "label": "Coullave", "world": [-95.3, -127.3, -8.0], "note": "1,245 gil, only while San d'Oria ranks first or second"},
+    {"zone": 240, "spot": "shop-ryan", "label": "Ryan", "world": [9.1, 107.0, -4.0], "note": "1,245 gil"},
+    {"zone": 248, "spot": "shop-herminia", "label": "Herminia", "world": [56.2, 8.6, -15.3], "note": "1,245 gil"}
+  ],
+  "Kite Shield": [
+    {"zone": 48, "spot": "shop-ndego", "label": "???", "world": [-37.2, -33.9, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 231, "spot": "shop-doggomehr", "label": "Doggomehr", "world": [-193.9, 162.0, 4.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 230, "spot": "shop-carautia", "label": "Carautia", "world": [68.4, 39.4, 0.0], "note": "11,424 gil, only while San d'Oria ranks first"}
+  ],
+  "Kongou Inaho": [
+    {"zone": 246, "spot": "shop-pyropox", "label": "Pyropox", "world": [-17.6, 24.6, 4.0], "note": "50 gil"}
+  ],
+  "Lauan Shield": [
+    {"zone": 48, "spot": "shop-dehbi_moshal", "label": "Dehbi Moshal", "world": [-71.6, -57.5, -6.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 234, "spot": "shop-zemedars", "label": "Zemedars", "world": [-25.1, 3.5, -0.0], "note": "120 gil"},
+    {"zone": 250, "spot": "shop-tahn_posbei", "label": "Tahn Posbei", "world": [4.9, -103.8, -8.5], "note": "120 gil"},
+    {"zone": 231, "spot": "shop-chaupire", "label": "Chaupire", "world": [-174.5, 281.9, 4.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 240, "spot": "shop-kumama", "label": "Kumama", "world": [19.4, 3.6, -3.3], "note": "120 gil"},
+    {"zone": 230, "spot": "shop-carautia", "label": "Carautia", "world": [68.4, 39.4, 0.0], "note": "120 gil"}
+  ],
+  "Leather Gloves": [
+    {"zone": 234, "spot": "shop-deegis", "label": "Deegis", "world": [-25.4, 12.8, -0.0], "note": "360 gil, only while Bastok ranks first or second"},
+    {"zone": 250, "spot": "shop-tahn_posbei", "label": "Tahn Posbei", "world": [4.9, -103.8, -8.5], "note": "360 gil"},
+    {"zone": 249, "spot": "shop-graine", "label": "Graine", "world": [17.2, 69.1, -8.0], "note": "360 gil"},
+    {"zone": 240, "spot": "shop-gurunamaguruna", "label": "Guruna-Maguruna", "world": [17.8, 3.7, -3.3], "note": "360 gil"},
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"},
+    {"zone": 230, "spot": "shop-miogique", "label": "Miogique", "world": [68.4, 37.0, 0.0], "note": "360 gil"}
+  ],
+  "Leather Gorget": [
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
+  ],
+  "Leather Ring": [
+    {"zone": 235, "spot": "shop-balthilda", "label": "Balthilda", "world": [-300.0, -161.5, -10.3], "note": "1,250 gil"},
+    {"zone": 232, "spot": "shop-coullave", "label": "Coullave", "world": [-95.3, -127.3, -8.0], "note": "1,250 gil"},
+    {"zone": 240, "spot": "shop-drozga", "label": "Drozga", "world": [6.5, 105.8, -4.0], "note": "1,250 gil"},
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
+  ],
+  "Leather Vest": [
+    {"zone": 234, "spot": "shop-deegis", "label": "Deegis", "world": [-25.4, 12.8, -0.0], "note": "672 gil, only while Bastok ranks first or second"},
+    {"zone": 250, "spot": "shop-tahn_posbei", "label": "Tahn Posbei", "world": [4.9, -103.8, -8.5], "note": "672 gil"},
+    {"zone": 249, "spot": "shop-graine", "label": "Graine", "world": [17.2, 69.1, -8.0], "note": "671 gil"},
+    {"zone": 240, "spot": "shop-gurunamaguruna", "label": "Guruna-Maguruna", "world": [17.8, 3.7, -3.3], "note": "672 gil"},
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"},
+    {"zone": 230, "spot": "shop-miogique", "label": "Miogique", "world": [68.4, 37.0, 0.0], "note": "672 gil"}
+  ],
   "Lilac": [
     {"zone": 243, "spot": "shop-dabih_jajalioh", "label": "Dabih Jajalioh", "world": [-64.7, -34.7, 12.0], "note": "120 gil"},
     {"zone": 244, "spot": "shop-areebah", "label": "Areebah", "world": [-39.4, 137.9, -1.2], "note": "120 gil"}
+  ],
+  "Linen Cloth": [
+    {"zone": 248, "spot": "shop-tilala", "label": "Tilala", "world": [14.3, 10.3, -7.9], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "Linen Robe": [
+    {"zone": 235, "spot": "shop-balthilda", "label": "Balthilda", "world": [-300.0, -161.5, -10.3], "note": "3,085 gil"},
+    {"zone": 240, "spot": "shop-gurunamaguruna", "label": "Guruna-Maguruna", "world": [17.8, 3.7, -3.3], "note": "3,085 gil"},
+    {"zone": 230, "spot": "shop-capucine", "label": "Capucine", "world": [-144.9, -11.8, -6.0], "note": "3,085 gil"},
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "Linen Thread": [
+    {"zone": 248, "spot": "shop-tilala", "label": "Tilala", "world": [14.3, 10.3, -7.9], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "Living Key": [
+    {"zone": 234, "spot": "shop-boytz", "label": "Boytz", "world": [-28.2, -7.2, -0.0], "note": "5,258 gil"},
+    {"zone": 230, "spot": "shop-ostalie", "label": "Ostalie", "world": [-143.4, -11.8, -6.0], "note": "5,308 gil"},
+    {"zone": 238, "spot": "shop-upih_khachla", "label": "Upih Khachla", "world": [18.0, 68.9, -2.2], "note": "5,308 gil", "map": 0}
+  ],
+  "Lizard Gloves": [
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
+  ],
+  "Lizard Skin": [
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
+  ],
+  "Lufaise Fly": [
+    {"zone": 26, "spot": "shop-mazurooozuro", "label": "Mazuro-Oozuro", "world": [-89.3, 9.3, -12.8], "note": "108 gil"},
+    {"zone": 26, "spot": "shop-mazurooozuro", "label": "Mazuro-Oozuro", "world": [-89.3, 9.3, -12.8], "note": "108 gil"},
+    {"zone": 26, "spot": "shop-nilerouche", "label": "Nilerouche", "world": [-83.4, 72.4, -20.0], "note": "108 gil", "map": 1},
+    {"zone": 26, "spot": "shop-nilerouche", "label": "Nilerouche", "world": [-83.4, 72.4, -20.0], "note": "108 gil", "map": 1}
+  ],
+  "Lugworm": [
+    {"zone": 50, "spot": "shop-dwago", "label": "Dwago", "world": [22.2, 114.2, 0.0], "note": "9 gil", "map": 0},
+    {"zone": 50, "spot": "shop-wahnid", "label": "Wahnid", "world": [-31.7, -94.9, -6.0], "note": "guild shop, 01:00 to 18:00, closed on Lightsday", "map": 0},
+    {"zone": 234, "spot": "shop-gelzerio", "label": "Gelzerio", "world": [-15.3, -6.8, -0.0], "note": "12 gil"},
+    {"zone": 249, "spot": "shop-pikinimikini", "label": "Pikini-Mikini", "world": [-47.2, 35.3, -4.1], "note": "12 gil"},
+    {"zone": 252, "spot": "shop-solbymaholby", "label": "Solby-Maholby", "world": [-30.3, -34.5, 1.1], "note": "9 gil"},
+    {"zone": 46, "spot": "shop-cehn_teyohngo", "label": "Cehn Teyohngo", "world": [5.0, -12.0, -2.1], "note": "guild shop, 01:00 to 23:00, closed on Lightningday"},
+    {"zone": 47, "spot": "shop-pashi_maccaleh", "label": "Pashi Maccaleh", "world": [5.0, -12.0, -2.1], "note": "guild shop, 01:00 to 23:00, closed on Lightningday"},
+    {"zone": 240, "spot": "shop-babubu", "label": "Babubu", "world": [-175.2, 70.4, -3.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"},
+    {"zone": 248, "spot": "shop-dohdjuma", "label": "Dohdjuma", "world": [-59.0, -28.6, -2.6], "note": "12 gil"},
+    {"zone": 230, "spot": "shop-lusiane", "label": "Lusiane", "world": [-141.0, 14.7, -2.0], "note": "12 gil, only while San d'Oria ranks first or second"},
+    {"zone": 238, "spot": "shop-ensasa", "label": "Ensasa", "world": [18.3, 67.4, -2.9], "note": "12 gil", "map": 0}
+  ],
+  "Magicmart Flyer": [
+    {"zone": 232, "spot": "shop-regine", "label": "Regine", "world": [68.3, -73.7, -8.1], "note": "1 gil"},
+    {"zone": 232, "spot": "shop-regine", "label": "Regine", "world": [68.3, -73.7, -8.1], "note": "14 gil"}
+  ],
+  "Mahogany Log": [
+    {"zone": 48, "spot": "shop-dehbi_moshal", "label": "Dehbi Moshal", "world": [-71.6, -57.5, -6.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 231, "spot": "shop-chaupire", "label": "Chaupire", "world": [-174.5, 281.9, 4.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "Mahogany Lumber": [
+    {"zone": 48, "spot": "shop-dehbi_moshal", "label": "Dehbi Moshal", "world": [-71.6, -57.5, -6.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 231, "spot": "shop-chaupire", "label": "Chaupire", "world": [-174.5, 281.9, 4.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "Malboro Vine": [
+    {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
+    {"zone": 234, "spot": "shop-maymunah", "label": "Maymunah", "world": [108.7, -3.1, 6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightsday"}
   ],
   "Manticore Leather": [
     {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
@@ -157,21 +751,120 @@
     {"zone": 230, "spot": "shop-benaige", "label": "Benaige", "world": [-141.4, 49.7, -6.0], "note": "40 gil, only while San d'Oria ranks first or second"},
     {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
   ],
+  "Marguerite": [
+    {"zone": 243, "spot": "shop-dabih_jajalioh", "label": "Dabih Jajalioh", "world": [-64.7, -34.7, 12.0], "note": "120 gil"},
+    {"zone": 244, "spot": "shop-areebah", "label": "Areebah", "world": [-39.4, 137.9, -1.2], "note": "120 gil"}
+  ],
+  "Maul": [
+    {"zone": 237, "spot": "shop-amulya", "label": "Amulya", "world": [-106.1, -24.6, 2.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"}
+  ],
+  "Meat Jerky": [
+    {"zone": 234, "spot": "shop-griselda", "label": "Griselda", "world": [-25.7, 52.4, -0.0], "note": "120 gil"},
+    {"zone": 249, "spot": "shop-pikinimikini", "label": "Pikini-Mikini", "world": [-47.2, 35.3, -4.1], "note": "120 gil"},
+    {"zone": 231, "spot": "shop-boncort", "label": "Boncort", "world": [-156.2, 49.2, -5.2], "note": "120 gil"},
+    {"zone": 247, "spot": "shop-scamplix", "label": "Scamplix", "world": [-39.3, 71.0, 8.0], "note": "120 gil"},
+    {"zone": 26, "spot": "shop-komalata", "label": "Komalata", "world": [-72.9, 63.8, -20.2], "note": "120 gil", "map": 1},
+    {"zone": 26, "spot": "shop-komalata", "label": "Komalata", "world": [-72.9, 63.8, -20.2], "note": "120 gil", "map": 1},
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0},
+    {"zone": 238, "spot": "shop-ness_rugetomal", "label": "Ness Rugetomal", "world": [-75.9, -6.8, -3.8], "note": "120 gil", "map": 0}
+  ],
   "Mercanbaligi": [
     {"zone": 50, "spot": "shop-wahnid", "label": "Wahnid", "world": [-31.7, -94.9, -6.0], "note": "guild shop, 01:00 to 18:00, closed on Lightsday", "map": 0}
+  ],
+  "Millioncorn": [
+    {"zone": 50, "spot": "shop-rubahah", "label": "Rubahah", "world": [-96.7, -14.7, 0.0], "note": "48 gil", "map": 0},
+    {"zone": 230, "spot": "shop-benaige", "label": "Benaige", "world": [-141.4, 49.7, -6.0], "note": "48 gil, only while San d'Oria ranks first"},
+    {"zone": 26, "spot": "shop-komalata", "label": "Komalata", "world": [-72.9, 63.8, -20.2], "note": "48 gil", "map": 1},
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
+  "Minnow": [
+    {"zone": 50, "spot": "shop-wahnid", "label": "Wahnid", "world": [-31.7, -94.9, -6.0], "note": "guild shop, 01:00 to 18:00, closed on Lightsday", "map": 0},
+    {"zone": 46, "spot": "shop-cehn_teyohngo", "label": "Cehn Teyohngo", "world": [5.0, -12.0, -2.1], "note": "guild shop, 01:00 to 23:00, closed on Lightningday"},
+    {"zone": 47, "spot": "shop-pashi_maccaleh", "label": "Pashi Maccaleh", "world": [5.0, -12.0, -2.1], "note": "guild shop, 01:00 to 23:00, closed on Lightningday"},
+    {"zone": 240, "spot": "shop-babubu", "label": "Babubu", "world": [-175.2, 70.4, -3.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"}
+  ],
+  "Moat Carp": [
+    {"zone": 50, "spot": "shop-wahnid", "label": "Wahnid", "world": [-31.7, -94.9, -6.0], "note": "guild shop, 01:00 to 18:00, closed on Lightsday", "map": 0},
+    {"zone": 240, "spot": "shop-babubu", "label": "Babubu", "world": [-175.2, 70.4, -3.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"},
+    {"zone": 248, "spot": "shop-graegham", "label": "Graegham", "world": [-12.4, 8.7, -7.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"},
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
+  "Moccasins": [
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
+  ],
+  "Mulsum": [
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
+  "Mutton Tortilla": [
+    {"zone": 238, "spot": "shop-taajiji", "label": "Taajiji", "world": [-67.3, 27.7, -3.8], "note": "5,670 gil, only while Windurst ranks first or second", "map": 0}
+  ],
+  "My First Magic Kit": [
+    {"zone": 240, "spot": "shop-uli_pehkowa", "label": "Uli Pehkowa", "world": [236.3, 104.7, -6.0], "note": "2,000 gil"}
+  ],
+  "Mythril Earring": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 245, "spot": "shop-matoaka", "label": "Matoaka", "world": [-37.2, -121.9, -6.1], "note": "4,500 gil"},
+    {"zone": 245, "spot": "shop-morefie", "label": "Morefie", "world": [-38.2, -123.9, -6.1], "note": "4,500 gil"},
+    {"zone": 247, "spot": "shop-scamplix", "label": "Scamplix", "world": [-39.3, 71.0, 8.0], "note": "4,500 gil"}
+  ],
+  "Mythril Ingot": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 48, "spot": "shop-ndego", "label": "???", "world": [-37.2, -33.9, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 237, "spot": "shop-amulya", "label": "Amulya", "world": [-106.1, -24.6, 2.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 249, "spot": "shop-yabby_tanmikey", "label": "Yabby Tanmikey", "world": [-36.5, 76.8, -16.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 231, "spot": "shop-doggomehr", "label": "Doggomehr", "world": [-193.9, 162.0, 4.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"}
+  ],
+  "Mythril Ore": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 48, "spot": "shop-ndego", "label": "???", "world": [-37.2, -33.9, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 237, "spot": "shop-amulya", "label": "Amulya", "world": [-106.1, -24.6, 2.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 249, "spot": "shop-yabby_tanmikey", "label": "Yabby Tanmikey", "world": [-36.5, 76.8, -16.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 231, "spot": "shop-doggomehr", "label": "Doggomehr", "world": [-193.9, 162.0, 4.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 236, "spot": "shop-denvihr", "label": "Denvihr", "world": [-49.0, -10.5, 2.3], "note": "1,981 gil, only while Bastok ranks first"},
+    {"zone": 232, "spot": "shop-albinie", "label": "Albinie", "world": [-12.1, 22.2, -8.3], "note": "2,000 gil, only while San d'Oria ranks first"},
+    {"zone": 240, "spot": "shop-uli_pehkowa", "label": "Uli Pehkowa", "world": [236.3, 104.7, -6.0], "note": "2,000 gil, only while Windurst ranks first"}
   ],
   "Mythril Pick": [
     {"zone": 48, "spot": "shop-ndego", "label": "???", "world": [-37.2, -33.9, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
     {"zone": 231, "spot": "shop-doggomehr", "label": "Doggomehr", "world": [-193.9, 162.0, 4.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"}
+  ],
+  "Mythril Rod": [
+    {"zone": 48, "spot": "shop-ndego", "label": "???", "world": [-37.2, -33.9, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 231, "spot": "shop-doggomehr", "label": "Doggomehr", "world": [-193.9, 162.0, 4.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 244, "spot": "shop-coumuna", "label": "Coumuna", "world": [-36.6, 74.6, -0.7], "note": "6,256 gil"}
+  ],
+  "Mythril Sallet": [
+    {"zone": 235, "spot": "shop-brunhilde", "label": "Brunhilde", "world": [-305.8, -152.2, -10.3], "note": "56,295 gil, only while Bastok ranks first"}
   ],
   "Oak Pole": [
     {"zone": 48, "spot": "shop-dehbi_moshal", "label": "Dehbi Moshal", "world": [-71.6, -57.5, -6.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
     {"zone": 231, "spot": "shop-chaupire", "label": "Chaupire", "world": [-174.5, 281.9, 4.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
     {"zone": 244, "spot": "shop-coumuna", "label": "Coumuna", "world": [-36.6, 74.6, -0.7], "note": "37,440 gil"}
   ],
+  "Oak Staff": [
+    {"zone": 48, "spot": "shop-dehbi_moshal", "label": "Dehbi Moshal", "world": [-71.6, -57.5, -6.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 231, "spot": "shop-chaupire", "label": "Chaupire", "world": [-174.5, 281.9, 4.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "Ogre Eel": [
+    {"zone": 50, "spot": "shop-wahnid", "label": "Wahnid", "world": [-31.7, -94.9, -6.0], "note": "guild shop, 01:00 to 18:00, closed on Lightsday", "map": 0},
+    {"zone": 46, "spot": "shop-cehn_teyohngo", "label": "Cehn Teyohngo", "world": [5.0, -12.0, -2.1], "note": "guild shop, 01:00 to 23:00, closed on Lightningday"},
+    {"zone": 47, "spot": "shop-pashi_maccaleh", "label": "Pashi Maccaleh", "world": [5.0, -12.0, -2.1], "note": "guild shop, 01:00 to 23:00, closed on Lightningday"},
+    {"zone": 240, "spot": "shop-babubu", "label": "Babubu", "world": [-175.2, 70.4, -3.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"},
+    {"zone": 248, "spot": "shop-graegham", "label": "Graegham", "world": [-12.4, 8.7, -7.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"}
+  ],
   "Olive Oil": [
     {"zone": 50, "spot": "shop-malfud", "label": "Malfud", "world": [-97.3, 14.8, 0.0], "note": "16 gil", "map": 0},
     {"zone": 230, "spot": "shop-aveline", "label": "Aveline", "world": [-138.9, 49.1, -6.0], "note": "15 gil"}
+  ],
+  "Pamtam Kelp": [
+    {"zone": 4, "spot": "shop-mep_nhapopoluko", "label": "Mep Nhapopoluko", "world": [464.4, 752.7, -5.0], "note": "guild shop, 01:00 to 18:00, closed on Lightningday", "map": 0},
+    {"zone": 46, "spot": "shop-cehn_teyohngo", "label": "Cehn Teyohngo", "world": [5.0, -12.0, -2.1], "note": "guild shop, 01:00 to 23:00, closed on Lightningday"},
+    {"zone": 47, "spot": "shop-pashi_maccaleh", "label": "Pashi Maccaleh", "world": [5.0, -12.0, -2.1], "note": "guild shop, 01:00 to 23:00, closed on Lightningday"},
+    {"zone": 240, "spot": "shop-babubu", "label": "Babubu", "world": [-175.2, 70.4, -3.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"},
+    {"zone": 248, "spot": "shop-graegham", "label": "Graegham", "world": [-12.4, 8.7, -7.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"}
   ],
   "Parchment": [
     {"zone": 249, "spot": "shop-pikinimikini", "label": "Pikini-Mikini", "world": [-47.2, 35.3, -4.1], "note": "1,980 gil"},
@@ -180,6 +873,10 @@
   "Pea Soup": [
     {"zone": 244, "spot": "shop-glyke", "label": "Glyke", "world": [-102.9, 93.6, -0.2], "note": "1,400 gil"},
     {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
+  "Peridot": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
   ],
   "Pickaxe": [
     {"zone": 48, "spot": "shop-kahah_hobichai", "label": "Kahah Hobichai", "world": [53.7, 55.5, 0.0], "note": "200 gil, only while Al Zahbi holds the Astral Candescence"},
@@ -199,18 +896,111 @@
     {"zone": 240, "spot": "shop-babubu", "label": "Babubu", "world": [-175.2, 70.4, -3.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"},
     {"zone": 248, "spot": "shop-graegham", "label": "Graegham", "world": [-12.4, 8.7, -7.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"}
   ],
+  "Poison Cesti": [
+    {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
+    {"zone": 234, "spot": "shop-maymunah", "label": "Maymunah", "world": [108.7, -3.1, 6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightsday"}
+  ],
   "Popoto": [
     {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
+  "Pot of honey": [
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
+  "Power Bow": [
+    {"zone": 48, "spot": "shop-dehbi_moshal", "label": "Dehbi Moshal", "world": [-71.6, -57.5, -6.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 231, "spot": "shop-chaupire", "label": "Chaupire", "world": [-174.5, 281.9, 4.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "Prism Powder": [
+    {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
+    {"zone": 234, "spot": "shop-maymunah", "label": "Maymunah", "world": [108.7, -3.1, 6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightsday"}
+  ],
+  "Quake Grenade": [
+    {"zone": 53, "spot": "shop-tsutsuroon", "label": "Tsutsuroon", "world": [-15.2, 31.4, 0.0], "note": "guild shop, 01:00 to 23:00, closed on Darksday"},
+    {"zone": 252, "spot": "shop-jirokichi", "label": "Jirokichi", "world": [-1.5, 18.8, 0.0], "note": "guild shop, 09:00 to 23:00, closed on Darksday"},
+    {"zone": 236, "spot": "shop-silver_owl", "label": "Silver Owl", "world": [-99.2, 23.3, 4.6], "note": "guild shop, 01:00 to 23:00, closed on Iceday"}
+  ],
+  "Quus": [
+    {"zone": 50, "spot": "shop-wahnid", "label": "Wahnid", "world": [-31.7, -94.9, -6.0], "note": "guild shop, 01:00 to 18:00, closed on Lightsday", "map": 0},
+    {"zone": 46, "spot": "shop-cehn_teyohngo", "label": "Cehn Teyohngo", "world": [5.0, -12.0, -2.1], "note": "guild shop, 01:00 to 23:00, closed on Lightningday"},
+    {"zone": 47, "spot": "shop-pashi_maccaleh", "label": "Pashi Maccaleh", "world": [5.0, -12.0, -2.1], "note": "guild shop, 01:00 to 23:00, closed on Lightningday"},
+    {"zone": 240, "spot": "shop-babubu", "label": "Babubu", "world": [-175.2, 70.4, -3.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"},
+    {"zone": 248, "spot": "shop-graegham", "label": "Graegham", "world": [-12.4, 8.7, -7.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"}
+  ],
+  "Rabbit Mantle": [
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
   ],
   "Rain Lily": [
     {"zone": 243, "spot": "shop-dabih_jajalioh", "label": "Dabih Jajalioh", "world": [-64.7, -34.7, 12.0], "note": "96 gil"},
     {"zone": 244, "spot": "shop-areebah", "label": "Areebah", "world": [-39.4, 137.9, -1.2], "note": "96 gil"}
+  ],
+  "Rainbow Cloth": [
+    {"zone": 248, "spot": "shop-tilala", "label": "Tilala", "world": [14.3, 10.3, -7.9], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "Ram Horn": [
+    {"zone": 241, "spot": "shop-shih_tayuun", "label": "Shih Tayuun", "world": [-3.1, -131.4, -5.2], "note": "guild shop, 08:00 to 23:00, closed on Windsday"}
+  ],
+  "Ram Leather": [
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
+  ],
+  "Ram Mantle": [
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
+  ],
+  "Raptor Mantle": [
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
+  ],
+  "Rarab Tail": [
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
+  "Red Rose": [
+    {"zone": 243, "spot": "shop-dabih_jajalioh", "label": "Dabih Jajalioh", "world": [-64.7, -34.7, 12.0], "note": "80 gil"},
+    {"zone": 244, "spot": "shop-areebah", "label": "Areebah", "world": [-39.4, 137.9, -1.2], "note": "80 gil"}
+  ],
+  "Remedy": [
+    {"zone": 50, "spot": "shop-gavrie", "label": "Gavrie", "world": [-115.2, 15.2, 0.0], "note": "3,360 gil", "map": 0},
+    {"zone": 244, "spot": "shop-leillaine", "label": "Leillaine", "world": [-51.6, 7.0, -0.5], "note": "3,360 gil"}
   ],
   "Rice Vinegar": [
     {"zone": 245, "spot": "shop-amalasanda", "label": "Amalasanda", "world": [28.1, -44.8, 3.9], "note": "200 gil"},
     {"zone": 53, "spot": "shop-tsutsuroon", "label": "Tsutsuroon", "world": [-15.2, 31.4, 0.0], "note": "guild shop, 01:00 to 23:00, closed on Darksday"},
     {"zone": 252, "spot": "shop-vuliaie", "label": "Vuliaie", "world": [-24.3, -19.6, 0.9], "note": "guild shop, 09:00 to 23:00, closed on Darksday"},
     {"zone": 236, "spot": "shop-jabbar", "label": "Jabbar", "world": [-99.7, 26.0, -2.3], "note": "guild shop, 01:00 to 23:00, closed on Iceday"}
+  ],
+  "Robe": [
+    {"zone": 234, "spot": "shop-gelzerio", "label": "Gelzerio", "world": [-15.3, -6.8, -0.0], "note": "240 gil"},
+    {"zone": 240, "spot": "shop-gurunamaguruna", "label": "Guruna-Maguruna", "world": [17.8, 3.7, -3.3], "note": "240 gil"},
+    {"zone": 230, "spot": "shop-ostalie", "label": "Ostalie", "world": [-143.4, -11.8, -6.0], "note": "240 gil"},
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "Rock Salt": [
+    {"zone": 50, "spot": "shop-malfud", "label": "Malfud", "world": [-97.3, 14.8, 0.0], "note": "16 gil", "map": 0},
+    {"zone": 230, "spot": "shop-benaige", "label": "Benaige", "world": [-141.4, 49.7, -6.0], "note": "15 gil"},
+    {"zone": 26, "spot": "shop-komalata", "label": "Komalata", "world": [-72.9, 63.8, -20.2], "note": "16 gil", "map": 1},
+    {"zone": 26, "spot": "shop-komalata", "label": "Komalata", "world": [-72.9, 63.8, -20.2], "note": "16 gil", "map": 1}
+  ],
+  "Rolanberry": [
+    {"zone": 246, "spot": "shop-gekko", "label": "Gekko", "world": [-66.8, -5.4, 8.0], "note": "120 gil"},
+    {"zone": 244, "spot": "shop-champalpieu", "label": "Champalpieu", "world": [-37.1, 134.1, -1.2], "note": "120 gil"},
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
+  "Rose Wand": [
+    {"zone": 48, "spot": "shop-dehbi_moshal", "label": "Dehbi Moshal", "world": [-71.6, -57.5, -6.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 231, "spot": "shop-chaupire", "label": "Chaupire", "world": [-174.5, 281.9, 4.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "Rosewood Log": [
+    {"zone": 48, "spot": "shop-dehbi_moshal", "label": "Dehbi Moshal", "world": [-71.6, -57.5, -6.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 231, "spot": "shop-chaupire", "label": "Chaupire", "world": [-174.5, 281.9, 4.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "Rosewood Lumber": [
+    {"zone": 48, "spot": "shop-dehbi_moshal", "label": "Dehbi Moshal", "world": [-71.6, -57.5, -6.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 231, "spot": "shop-chaupire", "label": "Chaupire", "world": [-174.5, 281.9, 4.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "Ruby": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
+  ],
+  "Rusty Bucket": [
+    {"zone": 48, "spot": "shop-kahah_hobichai", "label": "Kahah Hobichai", "world": [53.7, 55.5, 0.0], "note": "200 gil"}
   ],
   "Sabiki Rig": [
     {"zone": 50, "spot": "shop-wahnid", "label": "Wahnid", "world": [-31.7, -94.9, -6.0], "note": "guild shop, 01:00 to 18:00, closed on Lightsday", "map": 0},
@@ -219,15 +1009,88 @@
     {"zone": 240, "spot": "shop-babubu", "label": "Babubu", "world": [-175.2, 70.4, -3.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"},
     {"zone": 248, "spot": "shop-graegham", "label": "Graegham", "world": [-12.4, 8.7, -7.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"}
   ],
+  "Salinator": [
+    {"zone": 238, "spot": "shop-upih_khachla", "label": "Upih Khachla", "world": [18.0, 68.9, -2.2], "note": "4,400 gil", "map": 0}
+  ],
+  "San d'Orian Tea": [
+    {"zone": 230, "spot": "shop-shilah", "label": "Shilah", "world": [93.3, 117.2, 0.0], "note": "2,772 gil, only while San d'Oria ranks first"}
+  ],
+  "Sandfish": [
+    {"zone": 50, "spot": "shop-wahnid", "label": "Wahnid", "world": [-31.7, -94.9, -6.0], "note": "guild shop, 01:00 to 18:00, closed on Lightsday", "map": 0},
+    {"zone": 240, "spot": "shop-babubu", "label": "Babubu", "world": [-175.2, 70.4, -3.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"}
+  ],
+  "Sardine Ball": [
+    {"zone": 50, "spot": "shop-wahnid", "label": "Wahnid", "world": [-31.7, -94.9, -6.0], "note": "guild shop, 01:00 to 18:00, closed on Lightsday", "map": 0},
+    {"zone": 240, "spot": "shop-babubu", "label": "Babubu", "world": [-175.2, 70.4, -3.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"}
+  ],
+  "Saruta Cotton": [
+    {"zone": 248, "spot": "shop-tilala", "label": "Tilala", "world": [14.3, 10.3, -7.9], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "Scale Cuisses": [
+    {"zone": 48, "spot": "shop-ndego", "label": "???", "world": [-37.2, -33.9, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 235, "spot": "shop-charging_chocobo", "label": "Charging Chocobo", "world": [-301.5, -157.2, -10.3], "note": "1,790 gil"},
+    {"zone": 231, "spot": "shop-doggomehr", "label": "Doggomehr", "world": [-193.9, 162.0, 4.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 240, "spot": "shop-drozga", "label": "Drozga", "world": [6.5, 105.8, -4.0], "note": "1,790 gil"},
+    {"zone": 230, "spot": "shop-victoire", "label": "Victoire", "world": [68.4, 38.2, 0.0], "note": "1,790 gil"}
+  ],
+  "Scale Greaves": [
+    {"zone": 48, "spot": "shop-ndego", "label": "???", "world": [-37.2, -33.9, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 235, "spot": "shop-charging_chocobo", "label": "Charging Chocobo", "world": [-301.5, -157.2, -10.3], "note": "1,085 gil"},
+    {"zone": 249, "spot": "shop-kamilah", "label": "Kamilah", "world": [-64.3, 35.3, -16.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 231, "spot": "shop-doggomehr", "label": "Doggomehr", "world": [-193.9, 162.0, 4.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 240, "spot": "shop-drozga", "label": "Drozga", "world": [6.5, 105.8, -4.0], "note": "1,085 gil"},
+    {"zone": 230, "spot": "shop-victoire", "label": "Victoire", "world": [68.4, 38.2, 0.0], "note": "1,085 gil"}
+  ],
+  "Scale Mail": [
+    {"zone": 48, "spot": "shop-ndego", "label": "???", "world": [-37.2, -33.9, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 235, "spot": "shop-brunhilde", "label": "Brunhilde", "world": [-305.8, -152.2, -10.3], "note": "2,230 gil"},
+    {"zone": 249, "spot": "shop-kamilah", "label": "Kamilah", "world": [-64.3, 35.3, -16.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 231, "spot": "shop-doggomehr", "label": "Doggomehr", "world": [-193.9, 162.0, 4.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 240, "spot": "shop-drozga", "label": "Drozga", "world": [6.5, 105.8, -4.0], "note": "2,230 gil"},
+    {"zone": 230, "spot": "shop-victoire", "label": "Victoire", "world": [68.4, 38.2, 0.0], "note": "2,230 gil"}
+  ],
+  "Seashell": [
+    {"zone": 241, "spot": "shop-shih_tayuun", "label": "Shih Tayuun", "world": [-3.1, -131.4, -5.2], "note": "guild shop, 08:00 to 23:00, closed on Windsday"}
+  ],
   "Selbina Butter": [
     {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
+  "Selbina Milk": [
+    {"zone": 248, "spot": "shop-dohdjuma", "label": "Dohdjuma", "world": [-59.0, -28.6, -2.6], "note": "61 gil"},
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
+  "Shall Shell": [
+    {"zone": 4, "spot": "shop-mep_nhapopoluko", "label": "Mep Nhapopoluko", "world": [464.4, 752.7, -5.0], "note": "guild shop, 01:00 to 18:00, closed on Lightningday", "map": 0},
+    {"zone": 46, "spot": "shop-cehn_teyohngo", "label": "Cehn Teyohngo", "world": [5.0, -12.0, -2.1], "note": "guild shop, 01:00 to 23:00, closed on Lightningday"},
+    {"zone": 47, "spot": "shop-pashi_maccaleh", "label": "Pashi Maccaleh", "world": [5.0, -12.0, -2.1], "note": "guild shop, 01:00 to 23:00, closed on Lightningday"},
+    {"zone": 240, "spot": "shop-babubu", "label": "Babubu", "world": [-175.2, 70.4, -3.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"},
+    {"zone": 248, "spot": "shop-graegham", "label": "Graegham", "world": [-12.4, 8.7, -7.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"}
   ],
   "Sheep Leather": [
     {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
   ],
+  "Sheep Wool": [
+    {"zone": 248, "spot": "shop-tilala", "label": "Tilala", "world": [14.3, 10.3, -7.9], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"},
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
   "Sheet of Parchment": [
     {"zone": 249, "spot": "shop-pikinimikini", "label": "Pikini-Mikini", "world": [-47.2, 35.3, -4.1], "note": "1,980 gil"},
     {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
+  ],
+  "Shell Ring": [
+    {"zone": 241, "spot": "shop-shih_tayuun", "label": "Shih Tayuun", "world": [-3.1, -131.4, -5.2], "note": "guild shop, 08:00 to 23:00, closed on Windsday"}
+  ],
+  "Shrimp Lure": [
+    {"zone": 50, "spot": "shop-wahnid", "label": "Wahnid", "world": [-31.7, -94.9, -6.0], "note": "guild shop, 01:00 to 18:00, closed on Lightsday", "map": 0},
+    {"zone": 240, "spot": "shop-babubu", "label": "Babubu", "world": [-175.2, 70.4, -3.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"}
+  ],
+  "Shuriken": [
+    {"zone": 245, "spot": "shop-akamafula", "label": "Akamafula", "world": [28.5, -46.7, 3.9], "note": "50 gil"},
+    {"zone": 53, "spot": "shop-tsutsuroon", "label": "Tsutsuroon", "world": [-15.2, 31.4, 0.0], "note": "guild shop, 01:00 to 23:00, closed on Darksday"},
+    {"zone": 252, "spot": "shop-jirokichi", "label": "Jirokichi", "world": [-1.5, 18.8, 0.0], "note": "guild shop, 09:00 to 23:00, closed on Darksday"},
+    {"zone": 236, "spot": "shop-silver_owl", "label": "Silver Owl", "world": [-99.2, 23.3, 4.6], "note": "guild shop, 01:00 to 23:00, closed on Iceday"}
   ],
   "Sickle": [
     {"zone": 48, "spot": "shop-kahah_hobichai", "label": "Kahah Hobichai", "world": [53.7, 55.5, 0.0], "note": "300 gil, only while Al Zahbi holds the Astral Candescence"},
@@ -235,17 +1098,96 @@
     {"zone": 238, "spot": "shop-upih_khachla", "label": "Upih Khachla", "world": [18.0, 68.9, -2.2], "note": "300 gil", "map": 0},
     {"zone": 94, "spot": "shop-pelftrix", "label": "Pelftrix", "world": [153.6, -20.4, 1.0], "note": "300 gil", "map": 0}
   ],
+  "Silent Oil": [
+    {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
+    {"zone": 234, "spot": "shop-maymunah", "label": "Maymunah", "world": [108.7, -3.1, 6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightsday"}
+  ],
+  "Silk Cloth": [
+    {"zone": 245, "spot": "shop-amalasanda", "label": "Amalasanda", "world": [28.1, -44.8, 3.9], "note": "21,000 gil"},
+    {"zone": 53, "spot": "shop-tsutsuroon", "label": "Tsutsuroon", "world": [-15.2, 31.4, 0.0], "note": "guild shop, 01:00 to 23:00, closed on Darksday"},
+    {"zone": 252, "spot": "shop-vuliaie", "label": "Vuliaie", "world": [-24.3, -19.6, 0.9], "note": "guild shop, 09:00 to 23:00, closed on Darksday"},
+    {"zone": 236, "spot": "shop-jabbar", "label": "Jabbar", "world": [-99.7, 26.0, -2.3], "note": "guild shop, 01:00 to 23:00, closed on Iceday"},
+    {"zone": 248, "spot": "shop-tilala", "label": "Tilala", "world": [14.3, 10.3, -7.9], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
   "Silk Thread": [
     {"zone": 248, "spot": "shop-tilala", "label": "Tilala", "world": [14.3, 10.3, -7.9], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
     {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "Silver Chain": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 249, "spot": "shop-yabby_tanmikey", "label": "Yabby Tanmikey", "world": [-36.5, 76.8, -16.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
+  ],
+  "Silver Earring": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-raghd", "label": "Raghd", "world": [-149.2, -74.9, -4.8], "note": "1,250 gil, only while Bastok ranks first or second"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 245, "spot": "shop-adelflete", "label": "Adelflete", "world": [-35.9, -119.7, -6.1], "note": "1,250 gil"},
+    {"zone": 245, "spot": "shop-matoaka", "label": "Matoaka", "world": [-37.2, -121.9, -6.1], "note": "1,250 gil"},
+    {"zone": 245, "spot": "shop-morefie", "label": "Morefie", "world": [-38.2, -123.9, -6.1], "note": "1,250 gil"},
+    {"zone": 232, "spot": "shop-coullave", "label": "Coullave", "world": [-95.3, -127.3, -8.0], "note": "1,250 gil, only while San d'Oria ranks first or second"},
+    {"zone": 240, "spot": "shop-drozga", "label": "Drozga", "world": [6.5, 105.8, -4.0], "note": "1,250 gil"}
+  ],
+  "Silver Ingot": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 249, "spot": "shop-yabby_tanmikey", "label": "Yabby Tanmikey", "world": [-36.5, 76.8, -16.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
+  ],
+  "Silver Obi": [
+    {"zone": 53, "spot": "shop-tsutsuroon", "label": "Tsutsuroon", "world": [-15.2, 31.4, 0.0], "note": "guild shop, 01:00 to 23:00, closed on Darksday"},
+    {"zone": 252, "spot": "shop-achika", "label": "Achika", "world": [1.3, 19.3, 0.0], "note": "guild shop, 09:00 to 23:00, closed on Darksday"},
+    {"zone": 236, "spot": "shop-numa", "label": "Numa", "world": [-135.0, -17.1, -1.7], "note": "3,643 gil, only while Bastok ranks first"},
+    {"zone": 236, "spot": "shop-silver_owl", "label": "Silver Owl", "world": [-99.2, 23.3, 4.6], "note": "guild shop, 01:00 to 23:00, closed on Iceday"}
+  ],
+  "Sinking Minnow": [
+    {"zone": 50, "spot": "shop-wahnid", "label": "Wahnid", "world": [-31.7, -94.9, -6.0], "note": "guild shop, 01:00 to 18:00, closed on Lightsday", "map": 0},
+    {"zone": 46, "spot": "shop-cehn_teyohngo", "label": "Cehn Teyohngo", "world": [5.0, -12.0, -2.1], "note": "guild shop, 01:00 to 23:00, closed on Lightningday"},
+    {"zone": 47, "spot": "shop-pashi_maccaleh", "label": "Pashi Maccaleh", "world": [5.0, -12.0, -2.1], "note": "guild shop, 01:00 to 23:00, closed on Lightningday"},
+    {"zone": 240, "spot": "shop-babubu", "label": "Babubu", "world": [-175.2, 70.4, -3.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"}
+  ],
+  "Sitabaki": [
+    {"zone": 245, "spot": "shop-akamafula", "label": "Akamafula", "world": [28.5, -46.7, 3.9], "note": "995 gil"},
+    {"zone": 53, "spot": "shop-tsutsuroon", "label": "Tsutsuroon", "world": [-15.2, 31.4, 0.0], "note": "guild shop, 01:00 to 23:00, closed on Darksday"},
+    {"zone": 252, "spot": "shop-achika", "label": "Achika", "world": [1.3, 19.3, 0.0], "note": "guild shop, 09:00 to 23:00, closed on Darksday"},
+    {"zone": 236, "spot": "shop-numa", "label": "Numa", "world": [-135.0, -17.1, -1.7], "note": "995 gil, only while Bastok ranks first or second"},
+    {"zone": 236, "spot": "shop-silver_owl", "label": "Silver Owl", "world": [-99.2, 23.3, 4.6], "note": "guild shop, 01:00 to 23:00, closed on Iceday"},
+    {"zone": 232, "spot": "shop-coullave", "label": "Coullave", "world": [-95.3, -127.3, -8.0], "note": "995 gil, only while San d'Oria ranks first or second"},
+    {"zone": 240, "spot": "shop-ryan", "label": "Ryan", "world": [9.1, 107.0, -4.0], "note": "995 gil"},
+    {"zone": 248, "spot": "shop-herminia", "label": "Herminia", "world": [56.2, 8.6, -15.3], "note": "995 gil"}
   ],
   "Slime Oil": [
     {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
     {"zone": 234, "spot": "shop-maymunah", "label": "Maymunah", "world": [108.7, -3.1, 6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightsday"}
   ],
+  "Spatha": [
+    {"zone": 48, "spot": "shop-ndego", "label": "???", "world": [-37.2, -33.9, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 235, "spot": "shop-zhikkom", "label": "Zhikkom", "world": [-288.7, -135.1, -10.3], "note": "1,860 gil"},
+    {"zone": 231, "spot": "shop-doggomehr", "label": "Doggomehr", "world": [-193.9, 162.0, 4.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 240, "spot": "shop-tanikomaniko", "label": "Taniko-Maniko", "world": [18.4, 36.4, -3.3], "note": "1,860 gil"},
+    {"zone": 230, "spot": "shop-ashene", "label": "Ashene", "world": [68.7, 61.9, 0.0], "note": "1,860 gil"}
+  ],
+  "Sphene Earring": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
+  ],
   "Spool of Gold Thread": [
     {"zone": 248, "spot": "shop-tilala", "label": "Tilala", "world": [14.3, 10.3, -7.9], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
     {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "Steel Ingot": [
+    {"zone": 48, "spot": "shop-ndego", "label": "???", "world": [-37.2, -33.9, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 237, "spot": "shop-amulya", "label": "Amulya", "world": [-106.1, -24.6, 2.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 249, "spot": "shop-kamilah", "label": "Kamilah", "world": [-64.3, 35.3, -16.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 231, "spot": "shop-doggomehr", "label": "Doggomehr", "world": [-193.9, 162.0, 4.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"}
+  ],
+  "Steel Sheet": [
+    {"zone": 48, "spot": "shop-ndego", "label": "???", "world": [-37.2, -33.9, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 237, "spot": "shop-amulya", "label": "Amulya", "world": [-106.1, -24.6, 2.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 231, "spot": "shop-doggomehr", "label": "Doggomehr", "world": [-193.9, 162.0, 4.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"}
+  ],
+  "Stick of Selbina Butter": [
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
   ],
   "Sunstone": [
     {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
@@ -254,12 +1196,78 @@
   "Sutlac": [
     {"zone": 50, "spot": "shop-yafaaf", "label": "Yafaaf", "world": [76.9, -140.4, -6.0], "note": "1,500 gil", "map": 0}
   ],
+  "Targe": [
+    {"zone": 234, "spot": "shop-zemedars", "label": "Zemedars", "world": [-25.1, 3.5, -0.0], "note": "12,040 gil, only while Bastok ranks first or second"},
+    {"zone": 237, "spot": "shop-amulya", "label": "Amulya", "world": [-106.1, -24.6, 2.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"}
+  ],
+  "Thief's Tools": [
+    {"zone": 234, "spot": "shop-boytz", "label": "Boytz", "world": [-28.2, -7.2, -0.0], "note": "3,960 gil"},
+    {"zone": 230, "spot": "shop-ostalie", "label": "Ostalie", "world": [-143.4, -11.8, -6.0], "note": "3,999 gil"},
+    {"zone": 238, "spot": "shop-upih_khachla", "label": "Upih Khachla", "world": [18.0, 68.9, -2.2], "note": "3,999 gil", "map": 0}
+  ],
+  "Tiger Hide": [
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
+  ],
+  "Tiger Leather": [
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
+  ],
+  "Tortilla": [
+    {"zone": 244, "spot": "shop-glyke", "label": "Glyke", "world": [-102.9, 93.6, -0.2], "note": "140 gil"},
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0},
+    {"zone": 238, "spot": "shop-taajiji", "label": "Taajiji", "world": [-67.3, 27.7, -3.8], "note": "140 gil", "map": 0}
+  ],
+  "Tunic": [
+    {"zone": 235, "spot": "shop-balthilda", "label": "Balthilda", "world": [-300.0, -161.5, -10.3], "note": "1,400 gil"},
+    {"zone": 240, "spot": "shop-gurunamaguruna", "label": "Guruna-Maguruna", "world": [17.8, 3.7, -3.3], "note": "1,400 gil"},
+    {"zone": 248, "spot": "shop-herminia", "label": "Herminia", "world": [56.2, 8.6, -15.3], "note": "1,400 gil"},
+    {"zone": 230, "spot": "shop-capucine", "label": "Capucine", "world": [-144.9, -11.8, -6.0], "note": "1,400 gil"},
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "Turquoise": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
+  ],
+  "Turtle Shell": [
+    {"zone": 241, "spot": "shop-shih_tayuun", "label": "Shih Tayuun", "world": [-3.1, -131.4, -5.2], "note": "guild shop, 08:00 to 23:00, closed on Windsday"}
+  ],
   "Twinkle Powder": [
     {"zone": 243, "spot": "shop-dabih_jajalioh", "label": "Dabih Jajalioh", "world": [-64.7, -34.7, 12.0], "note": "375 gil"},
     {"zone": 238, "spot": "shop-upih_khachla", "label": "Upih Khachla", "world": [18.0, 68.9, -2.2], "note": "385 gil", "map": 0}
   ],
+  "Velvet Cloth": [
+    {"zone": 248, "spot": "shop-tilala", "label": "Tilala", "world": [14.3, 10.3, -7.9], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "Walnut Log": [
+    {"zone": 48, "spot": "shop-dehbi_moshal", "label": "Dehbi Moshal", "world": [-71.6, -57.5, -6.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 2, "spot": "shop-beugungel", "label": "Beugungel", "world": [-333.7, 475.6, -5.5], "note": "guild shop, 05:00 to 22:00, closed on Firesday", "map": 2},
+    {"zone": 231, "spot": "shop-chaupire", "label": "Chaupire", "world": [-174.5, 281.9, 4.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
   "Watermelon": [
     {"zone": 247, "spot": "shop-scamplix", "label": "Scamplix", "world": [-39.3, 71.0, 8.0], "note": "200 gil"},
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
+  "White Bread": [
+    {"zone": 231, "spot": "shop-boncort", "label": "Boncort", "world": [-156.2, 49.2, -5.2], "note": "200 gil, only while San d'Oria ranks first or second"},
+    {"zone": 232, "spot": "shop-croumangue", "label": "Croumangue", "world": [-64.8, -32.0, -5.5], "note": "200 gil, only while San d'Oria ranks first or second"},
+    {"zone": 230, "spot": "shop-shilah", "label": "Shilah", "world": [93.3, 117.2, 0.0], "note": "200 gil, only while San d'Oria ranks first or second"},
+    {"zone": 244, "spot": "shop-glyke", "label": "Glyke", "world": [-102.9, 93.6, -0.2], "note": "200 gil"},
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
+  "White Chip": [
+    {"zone": 231, "spot": "shop-gaudylox", "label": "Gaudylox", "world": [-147.6, 222.6, 12.0], "note": "guild shop, 11:00 to 22:00, closed on Firesday"},
+    {"zone": 236, "spot": "shop-blabbivix", "label": "Blabbivix", "world": [-110.2, 23.0, 4.9], "note": "guild shop, 11:00 to 22:00, closed on Darksday"},
+    {"zone": 239, "spot": "shop-scavnix", "label": "Scavnix", "world": [17.7, 239.6, 0.1], "note": "guild shop, 11:00 to 22:00, closed on Lightsday"}
+  ],
+  "White Rock": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 249, "spot": "shop-yabby_tanmikey", "label": "Yabby Tanmikey", "world": [-36.5, 76.8, -16.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
+  ],
+  "Whitefish Stew": [
+    {"zone": 238, "spot": "shop-taajiji", "label": "Taajiji", "world": [-67.3, 27.7, -3.8], "note": "6,592 gil, only while Windurst ranks first or second", "map": 0}
+  ],
+  "Wild Onion": [
     {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
   ],
   "Willow Fishing Rod": [
@@ -267,5 +1275,85 @@
     {"zone": 234, "spot": "shop-gelzerio", "label": "Gelzerio", "world": [-15.3, -6.8, -0.0], "note": "71 gil"},
     {"zone": 240, "spot": "shop-babubu", "label": "Babubu", "world": [-175.2, 70.4, -3.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"},
     {"zone": 230, "spot": "shop-lusiane", "label": "Lusiane", "world": [-141.0, 14.7, -2.0], "note": "72 gil"}
+  ],
+  "Willow Log": [
+    {"zone": 48, "spot": "shop-dehbi_moshal", "label": "Dehbi Moshal", "world": [-71.6, -57.5, -6.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 2, "spot": "shop-beugungel", "label": "Beugungel", "world": [-333.7, 475.6, -5.5], "note": "guild shop, 05:00 to 22:00, closed on Firesday", "map": 2},
+    {"zone": 231, "spot": "shop-chaupire", "label": "Chaupire", "world": [-174.5, 281.9, 4.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
+  ],
+  "Windshear Hat": [
+    {"zone": 238, "spot": "shop-orezebrez", "label": "Orez-Ebrez", "world": [-67.7, -145.7, -2.9], "note": "750 gil", "map": 1}
+  ],
+  "Windurst Salad": [
+    {"zone": 244, "spot": "shop-glyke", "label": "Glyke", "world": [-102.9, 93.6, -0.2], "note": "1,860 gil"},
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0},
+    {"zone": 238, "spot": "shop-taajiji", "label": "Taajiji", "world": [-67.3, 27.7, -3.8], "note": "1,860 gil", "map": 0}
+  ],
+  "Windurstian Tea": [
+    {"zone": 238, "spot": "shop-taajiji", "label": "Taajiji", "world": [-67.3, 27.7, -3.8], "note": "200 gil", "map": 0}
+  ],
+  "Wolf Gorget": [
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
+  ],
+  "Wolf Hide": [
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
+  ],
+  "Wool Hat": [
+    {"zone": 245, "spot": "shop-chetak", "label": "Chetak", "world": [-20.1, -91.8, -6.1], "note": "12,138 gil"},
+    {"zone": 238, "spot": "shop-orezebrez", "label": "Orez-Ebrez", "world": [-67.7, -145.7, -2.9], "note": "12,138 gil, only while Windurst ranks first or second", "map": 1},
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "Wool Thread": [
+    {"zone": 248, "spot": "shop-tilala", "label": "Tilala", "world": [14.3, 10.3, -7.9], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "Workbench": [
+    {"zone": 48, "spot": "shop-dehbi_moshal", "label": "Dehbi Moshal", "world": [-71.6, -57.5, -6.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 231, "spot": "shop-chaupire", "label": "Chaupire", "world": [-174.5, 281.9, 4.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "Wrapped Bow": [
+    {"zone": 48, "spot": "shop-dehbi_moshal", "label": "Dehbi Moshal", "world": [-71.6, -57.5, -6.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 53, "spot": "shop-wata_khamazom", "label": "Wata Khamazom", "world": [10.7, -66.9, 0.0], "note": "7,920 gil"},
+    {"zone": 231, "spot": "shop-chaupire", "label": "Chaupire", "world": [-174.5, 281.9, 4.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 230, "spot": "shop-thadiene", "label": "Thadiene", "world": [68.7, 64.3, 0.0], "note": "7,920 gil, only while San d'Oria ranks first"},
+    {"zone": 241, "spot": "shop-mono_nchaa", "label": "Mono Nchaa", "world": [17.6, -155.8, -4.5], "note": "7,920 gil, only while Windurst ranks first"}
+  ],
+  "Yagudo Cherry": [
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
+  "Yellow Rock": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 249, "spot": "shop-yabby_tanmikey", "label": "Yabby Tanmikey", "world": [-36.5, 76.8, -16.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
+  ],
+  "Yew Log": [
+    {"zone": 48, "spot": "shop-dehbi_moshal", "label": "Dehbi Moshal", "world": [-71.6, -57.5, -6.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 2, "spot": "shop-beugungel", "label": "Beugungel", "world": [-333.7, 475.6, -5.5], "note": "guild shop, 05:00 to 22:00, closed on Firesday", "map": 2},
+    {"zone": 231, "spot": "shop-chaupire", "label": "Chaupire", "world": [-174.5, 281.9, 4.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "Zafmlug Bass": [
+    {"zone": 4, "spot": "shop-mep_nhapopoluko", "label": "Mep Nhapopoluko", "world": [464.4, 752.7, -5.0], "note": "guild shop, 01:00 to 18:00, closed on Lightningday", "map": 0},
+    {"zone": 46, "spot": "shop-cehn_teyohngo", "label": "Cehn Teyohngo", "world": [5.0, -12.0, -2.1], "note": "guild shop, 01:00 to 23:00, closed on Lightningday"},
+    {"zone": 47, "spot": "shop-pashi_maccaleh", "label": "Pashi Maccaleh", "world": [5.0, -12.0, -2.1], "note": "guild shop, 01:00 to 23:00, closed on Lightningday"},
+    {"zone": 240, "spot": "shop-babubu", "label": "Babubu", "world": [-175.2, 70.4, -3.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"},
+    {"zone": 248, "spot": "shop-graegham", "label": "Graegham", "world": [-12.4, 8.7, -7.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"}
+  ],
+  "Zinc Ore": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
   ]
-}}
+},
+"auction": ["Acidic Humus", "Acuex Ore", "Adaman Ingot", "Adaman Ore", "Ahriman Tears", "Ahtapot", "Alkaline Humus", "Amaryllis", "Amber Earring", "Ancestral Cloth", "Ancient Blood", "Angel Skin", "Angel Skin Orb", "Angelstone", "Animal Glue", "Apkallu Egg", "Apple Pie", "Apple Pie +1", "Aquamarine", "Arnica Root", "Arrowwood Log", "Artificial Lens", "Ash Log", "Ashura Necklace", "Astragalos", "Azouph Greens", "Balloon Cloth", "Barnacle", "Bastore Sardine", "Bastore Sweeper", "Bat Wing", "Batagreens", "Beast Whistle", "Beastcoin", "Beastman Blood", "Bee Pollen", "Beef Stewpot", "Beehive Chip", "Beeswax", "Beetle Jaw", "Beetle Ring", "Beetle Shell", "Behemoth Horn", "Behemoth Ring", "Benumbed Eye", "Bird Feather", "Bison Steak", "Black Curry", "Black Earring", "Black Ink", "Black Mantle", "Black Neckerchief", "Black Pepper", "Black Tiger Fang", "Black Tiger Hide", "Black Whisker", "Blackened Siredon", "Blackened Toad", "Blazing Peppers", "Blue Peas", "Bomb Arm", "Bomb Ash", "Bone Chip", "Bouncer Club", "Bowyer Ring", "Boyahda Moss", "Brass Canteen", "Brass Hairpin", "Brass Ingot", "Brass Ring", "Brass Rod", "Brigandine", "Broken Lu Shang's Rod", "Broken Mithran Fishing Rod", "Bronze Bed", "Bronze Harness", "Bronze Knife", "Bronze Subligar", "Bronze Sword", "Brown Belt", "Bruised Starfruit", "Bubbling Oil", "Buffalo Hide", "Buffalo Horn", "Buffalo Leather", "Bugard Leather", "Bugard Skin", "Bugard Tusk", "CCB Polymer", "Cache-nez", "Cactus Stems", "Carbon Fish. Rod", "Chain Choker", "Chakram", "Chicken Bone", "Chunk of Tin Ore", "Cinnamon", "Clionid Wing", "Clothespole", "Cluster Core", "Cobalt Jellyfish", "Cockatrice Skin", "Coeurl Mantle", "Coeurl Meat", "Cold Bone", "Copper Ingot", "Copper Ore", "Copper Ring", "Cornette", "Cotton Cape", "Cotton Gloves", "Cotton Headband", "Crawler Egg", "Crayfish Ball", "Crossbow Bolt", "Crystal Bass", "Cunning Earring", "Cup of Chai", "Cursed Beverage", "Dahlia", "Damascus Ingot", "Damp Scroll", "Dance Shoes", "Danceshroom", "Dark Bass", "Darkness Earring", "Darksteel Ingot", "Darksteel Ore", "Darksteel Sheet", "Dart", "Dawn Mulsum", "Deathball", "Deathbringer", "Deathstone", "Decaying Molar", "Degen", "Derfland Humus", "Dhalmel Hide", "Dhalmel Leather", "Dhalmel Mantle", "Dhalmel Meat", "Distilled Water", "Dog Collar", "Doll Gizmo", "Drachenfall Water", "Dragon Fruit", "Dried Marjoram", "Earth Crystal", "Eastern Gem", "Eastern Ginger", "Echo Drops", "Eft Skin", "Eight of Cups", "Elegant Ribbon", "Elite Beret", "Elixir", "Elixir Tank", "Elm Staff", "Elshimo Coconut", "Emerald Soup", "Faerie Apple", "Faerie Piccolo", "Felicifruit", "Fenrite", "Fetich Arms", "Fetich Head", "Fetich Legs", "Fetich Torso", "Filthy Gnole Claw", "Fingernail Sack", "Fire Crystal", "Firesand", "Fish Bones", "Fish Scale Shield", "Flame Degen", "Flapano's Paella", "Flask of Sleeping Potion", "Flint Stone", "Flower Necklace", "Fluorite Ring", "Fly Lure", "Forest Carp", "Foulard", "Frayed Arrow", "Friar's Rope", "Frontier Soda", "Frost Turnip", "Fukuro", "Galkan Sausage", "Garnet", "Garnet Ring", "Gausebit Grass", "Giant Catfish", "Giant Sheep Meat", "Giant Shell Bug", "Ginger Cookie", "Glass Fiber F. Rod", "Gloves", "Gnole Claw", "Goblin Bread", "Goblin Cup", "Goblin Die", "Goblin Doll", "Goblin Drink", "Goblin Grenade", "Goblin Mess Tin", "Goblin Mushpot", "Goblin Pie", "Gold Beastcoin", "Gold Earring", "Gold Hairpin", "Gold Ingot", "Gorget", "Gramary Cape", "Grape Daifuku", "Grass Thread", "Grauberg Greens", "Greedie", "Green Cape", "Griffon Leather", "Grilled Hare", "Ground Wasabi", "Gugru Tuna", "Gysahl Greens", "H-P Bayld", "H.Q. Eft Skin", "Habaneros", "Halcyon Rod", "Hamsi", "Hard-boiled Egg", "Hardened Bone", "Hare Meat", "Hatchet", "Heavy Axe", "Heavy Quadav Backplate", "Heavy Quadav Chestplate", "Hecteyes Eye", "Heko Obi", "Herb Seeds", "Hermes Quencher", "Hi-Elixir", "Hi-Ether", "Hi-Potion", "Hi-Reraiser", "Holy Basil", "Holy Mace", "Holy Water", "Honey", "Horn Hairpin", "Horn Ring", "Hydrangea", "Hypno Staff", "Hysteroanima", "Icarus Wing", "Ice Cluster", "Icecap Rolanberry", "Ifritite", "Imp Sentry's Horn", "Imp Wing", "Imperial Bronze Piece", "Imperial Gold Piece", "Imperial Mythril Piece", "Imperial Silver Piece", "Insect Ball", "Insect Wing", "Iolite", "Iron Ore", "Iron Sheet", "Iron Sword", "Istakoz", "Istavrit", "Istiridye", "Jack of Batons", "Jadeite", "Jaguar Mantle", "Jupiter's Ring", "Justice Badge", "Kaiser Sword", "Kenpogi", "King Truffle", "Kite Shield", "Kongou Inaho", "Ladybug Wing", "Lamia Harp", "Lauan Shield", "Leather Gloves", "Leather Gorget", "Leather Ring", "Leather Vest", "Light Axe", "Light Buckler", "Light Cluster", "Light Crystal", "Lilac", "Lilith's Rod", "Limule Pincer", "Linen Cloth", "Linen Robe", "Linen Thread", "Living Key", "Lizard Egg", "Lizard Gloves", "Lizard Molt", "Lizard Skin", "Lizard Tail", "Lufaise Fly", "Lugworm", "Luminicloth", "Lynx Baghnakhs", "Lynx Hide", "Lynx Leather", "Lynx Meat", "M. Counteragent", "Magicmart Flyer", "Mahogany Bed", "Mahogany Log", "Mahogany Lumber", "Malboro Vine", "Mandragora Dewdrop", "Manigordo Tusk", "Manticore Hair", "Manticore Leather", "Maple Sugar", "Marble Nugget", "Marguerite", "Mary's Milk", "Maul", "Meat Jerky", "Medieval Collar", "Memento Muffler", "Mercanbaligi", "Merrow Scale", "Midrium Ingot", "Millioncorn", "Mine Gravel", "Minnow", "Misery Staff", "Mistletoe", "Mistmelt", "Mithran Stone", "Moat Carp", "Moblin Thread", "Moblinweave", "Moccasins", "Molybdenum Ore", "Monk's Headgear", "Muddy Siredon", "Mulsum", "Murex Spicule", "Mussel", "Mutton Tortilla", "Mythril Beastcoin", "Mythril Earring", "Mythril Ingot", "Mythril Ore", "Mythril Pick", "Mythril Rod", "Mythril Sallet", "New Moon Armlets", "Noble's Bed", "Norg Shell", "Northern Fur", "Oak Pole", "Oak Staff", "Oden", "Ogre Eel", "Olive Oil", "Onion Dagger", "Onion Knife", "Onion Rod", "Onion Staff", "Onion Sword", "Orc Helmet", "Orc Pauldron", "Oxblood Orb", "Padded Box", "Paktong Ingot", "Pamtam Kelp", "Papaka Grass", "Parchment", "Pea Soup", "Peiste Skin", "Pepperoni", "Peridot", "Petrified Log", "Philosopher's Stone", "Pickaxe", "Piece of Ancient Lumber", "Piece of Eastern Pottery", "Pinch of Valkurm Sunsand", "Pipira", "Poison Cesti", "Popoto", "Pot of White Honey", "Pot of honey", "Powder Boots", "Power Bow", "Powerful Rope", "Prism Powder", "Promise Badge", "Psychoanima", "Puffball", "Pugil Scales", "Puppet's Blood", "Purple Belt", "Purple Polypore", "Pursuer's Wing", "Qiqirn Hood", "Quadav Backplate", "Quadav Helm", "Quake Grenade", "Queen of Coins", "Queen of Swords", "Quus", "Raaz Leather", "Raaz Tusk", "Rabbit Hide", "Rabbit Mantle", "Rain Lily", "Rainbow Cloth", "Ram Horn", "Ram Leather", "Ram Mantle", "Ranger's Necklace", "Raptor Mantle", "Rarab Tail", "Red Grass Cloth", "Red Rose", "Red Textile Dye", "Remedy", "Remi Shell", "Replica Maul", "Resilient Mantle", "Revival Tree Root", "Rhodonite", "Rice Vinegar", "Rimed Wing", "Robber Rig", "Robe", "Rock Salt", "Rogue Rig", "Rolanberry", "Rolanberry 864", "Rolanberry 874", "Rolanberry 881", "Rose Wand", "Rosewood Log", "Rosewood Lumber", "Rotten Meat", "Ruby", "Rusty Bucket", "Rusty Kunai", "Rusty Leggings", "Rusty Medal", "Rusty Shield", "Rusty Spear", "Rusty Subligar", "Rusty Zaghnal", "Ruszor Hide", "Sabiki Rig", "Sabulous Clay", "Saffron", "Salinator", "San d'Orian Tea", "Sand Bat Fang", "Sandfish", "Sands of Silence", "Sanguinet", "Sardine Ball", "Saruta Cotton", "Scale Cuisses", "Scale Greaves", "Scale Mail", "Scentless Armlets", "Scream Fungus", "Seafood Gratin", "Seashell", "Selbina Butter", "Selbina Milk", "Senroh Skewer", "Shakudo Ingot", "Shall Shell", "Sheep Leather", "Sheep Wool", "Sheepskin", "Sheet of Parchment", "Sheet of Vellum", "Shell Bug", "Shell Ring", "Shell Shield", "Shrimp Lure", "Shuriken", "Sickle", "Sieglinde Putty", "Silent Oil", "Silk Cloth", "Silk Thread", "Silver Beastcoin", "Silver Chain", "Silver Earring", "Silver Ingot", "Silver Name Tag", "Silver Obi", "Sinking Minnow", "Siren Flute", "Sisyphus Fragment", "Sitabaki", "Skeleton Key", "Slab of Plumbago", "Sleep Dagger", "Sleepshroom", "Slice of Land Crab Meat", "Slime Oil", "Small Sword", "Snoll Gelato", "Snow God Core", "Snow Lily", "Sobbing Fungus", "Soil Gem", "Soil Geode", "Southern Mummy", "Spatha", "Speed Bow", "Sphene Earring", "Spicy Cracker", "Spool of Gold Thread", "Star Globe", "Starfall Tear", "Steam Clock", "Stearc Subligar", "Steel Ingot", "Steel Sheet", "Stick of Selbina Butter", "Sunsand", "Sunstone", "Super Reraiser", "Sutlac", "Tableware Set", "Targe", "Tea Set", "Teeth Sack", "Ten of Coins", "Ten of Cups", "Ten of Cups Card", "Tenshodo Invite", "Terroanima", "Test Answers", "Thief's Tools", "Tiger Hide", "Tiger Leather", "Tiger Stole", "Time Hammer", "Tortilla", "Traveler's Hat", "Treant Bulb", "Tree Saplings", "Tuft of Colorful Hair", "Tunic", "Turquoise", "Turquoise Ring", "Turtle Shell", "Twinkle Powder", "Twinstone Earring", "Twitherym Scale", "Twitherym Wing", "Two of Swords", "Ulbuconut Milk", "Uleguerand Milk", "Umbril Ooze", "Undead Skin", "Urunday Lumber", "Velkk Mask", "Velkk Necklace", "Vellum", "Velvet Cloth", "Versa Breeches", "Vial of Desert Venom", "Vile Elixir", "Vile Elixir +1", "W. Spider's Web", "Walnut", "Walnut Log", "Wandering Bulb", "Warm Egg", "Water Crystal", "Watermelon", "White Bread", "White Cape", "White Rock", "Whitefish Stew", "Wild Onion", "Wild Pamamas", "Willow Fishing Rod", "Willow Log", "Willpower Torque", "Wind Crystal", "Windurst Salad", "Windurstian Tea", "Windurstian Tea Leaves", "Wisdom Soup", "Wolf Gorget", "Wolf Hide", "Wool Hat", "Wool Thread", "Woozyshroom", "Workbench", "Wrapped Bow", "Wyvern Skull", "Yagudo Cherry", "Yagudo Drink", "Yagudo Necklace", "Yahse Humus", "Yellow Liquid", "Yellow Rock", "Yew Log", "Yinyang Lorgnette", "Zafmlug Bass", "Zaru Soba", "Zeruhn Soot", "Zinc Ore"],
+"counters": [
+  {"zone": 50, "spot": "auction-counter", "label": "Auction Counter", "world": [-137.8, 79.2, -7.0]},
+  {"zone": 235, "spot": "auction-counter", "label": "Auction Counter", "world": [-330.9, -68.0, -15.3]},
+  {"zone": 234, "spot": "auction-counter", "label": "Auction Counter", "world": [-0.0, -51.6, -4.1]},
+  {"zone": 257, "spot": "auction-counter", "label": "Auction Counter", "world": [-21.0, -108.0, -0.6]},
+  {"zone": 245, "spot": "auction-counter", "label": "Auction Counter", "world": [-11.3, -23.4, -0.1]},
+  {"zone": 232, "spot": "auction-counter", "label": "Auction Counter", "world": [-10.0, -159.6, -13.3]},
+  {"zone": 243, "spot": "auction-counter", "label": "Auction Counter", "world": [-74.1, -10.9, 5.6]},
+  {"zone": 230, "spot": "auction-counter", "label": "Auction Counter", "world": [2.2, -39.9, -3.3]},
+  {"zone": 256, "spot": "auction-counter", "label": "Auction Counter", "world": [-89.3, -81.9, 2.8]},
+  {"zone": 239, "spot": "auction-counter", "label": "Auction Counter", "world": [40.1, -56.6, -3.6]},
+  {"zone": 241, "spot": "auction-counter", "label": "Auction Counter", "world": [63.4, -115.9, -3.6]}
+]}

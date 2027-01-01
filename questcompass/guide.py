@@ -475,6 +475,9 @@ def square(at):
     return tuple(16.5 + int((v - 16) // 32) * 32 for v in at)
 
 
+AUCTION = "ah:"
+
+
 class Guide:
     def __init__(self, folder, zones, names):
         self.zones, self.names = zones, names
@@ -484,9 +487,10 @@ class Guide:
         self.places, self.hints = places["zones"], places["hints"]
         self.ways = Travel(folder, names, places["avoid"], places["entrances"] + patches.doors())
         self.ways.opened = lambda progress: frozenset(e["name"] for e in self.ways.entrances if "quest" in e and self.entered(e, progress))
-        shops = json.loads((Path(__file__).parent / "shops.json").read_text(encoding="utf8"))["items"]
+        sold = json.loads((Path(__file__).parent / "shops.json").read_text(encoding="utf8"))
+        shops = sold["items"]
         maps = json.loads((Path(__file__).parent / "maps.json").read_text(encoding="utf8"))["maps"]
-        for row in (row for found in [*shops.values(), *maps.values()] for row in found if "spot" in row):
+        for row in (row for found in [*shops.values(), *maps.values(), sold["counters"]] for row in found if "spot" in row):
             spots = self.places.setdefault(str(row["zone"]), {"spots": {}})["spots"]
             spots[row["spot"]] = {key: row[key] for key in ("label", "world", "map") if key in row}
         for zone, place in self.places.items():
@@ -545,6 +549,11 @@ class Guide:
             found = [r for r in found if "only while" not in r["note"]] or found
             if known := [(r["zone"], r["spot"], r["note"]) for r in found if self.spot(r["zone"], r["spot"])]:
                 self.sellers[item] = known
+        # The Auction House: where an item no NPC sells leads, and the other choice for one an NPC does sell.
+        self.counters = [(r["zone"], r["spot"], "Auction House") for r in sold["counters"] if self.spot(r["zone"], r["spot"])]
+        listed = set(sold["auction"]) - set(places["sources"]) if self.counters else set()
+        self.either = listed & set(self.sellers)
+        self.sellers |= {item: self.counters for item in listed - self.either}
         self.bought = None      # (what it was chosen for, the seller): finding the quickest takes a while
         self.routes = self.destinations(places["sources"] | {item: [r[:2] for r in found] for item, found in self.sellers.items()})
         # {map's name in small letters: [(zone, spot name or "", price or how)]}, for the Upgrades page.
@@ -1096,7 +1105,10 @@ class Guide:
         return next((p for p in places if near(p)), None) or min(places, key=seconds)
 
     def sold(self, item):
-        """Where an item or a map is got: [(zone, spot name, note)], empty when not known."""
+        """Where an item or a map is got: [(zone, spot name, note)], empty when not known.
+        AUCTION before an item's name: the Auction House, though an NPC sells it too."""
+        if item.startswith(AUCTION):
+            return self.counters if item.removeprefix(AUCTION) in self.either else []
         return self.sellers.get(item) or self.map_sources.get(item.lower(), [])
 
     def seller(self, item, zone, position, progress, marks):
@@ -1311,10 +1323,12 @@ class Guide:
         now, times = time.time() if now is None else now, times or {}
         picked, quest = quest, self.by_id.get(quest) or self.current(progress)
         zone = position.get("zone", 0)
-        bought = None
+        bought = item = None
         if isinstance(destination, str):
             there_zone, there_spot, note = self.seller(destination, zone, position, progress, marks or {})
-            bought = f"{destination} from {self.destination_label(there_zone, there_spot)}, {note}"
+            item = destination.removeprefix(AUCTION)
+            there = self.destination_label(there_zone, there_spot)
+            bought = f"{item} from the Auction House, {there}" if note == "Auction House" else f"{item} from {there}, {note}"
             destination = there_zone, there_spot
         maps = self.zones.get(zone, [])
         steps = quest["steps"]
@@ -1379,6 +1393,10 @@ class Guide:
             "quest": quest["name"], "about": quest["about"], "zone": zone, "zoneName": self.name(zone) if zone else "",
             "maps": len(maps), "map": chosen, "me": me, "cell": cell, "target": None, "route": [], "eta": "", "guess": False, "box": None, "travel": None,
             "current": current, "undo": current > 0 and not self.completed(quest, progress), "destination": label if destination else "",
+            # For an item's route: its page, and the other way of getting it when there are two.
+            "bought": item and {"wiki": self.links.get(item) or url(item),
+                                "other": item in self.either and ({"seller": item, "label": "Shop instead"} if note == "Auction House"
+                                                                  else {"seller": AUCTION + item, "label": "Auction House instead"})},
             "steps": [{"title": s["title"], "note": s["note"], "spots": pointed(s),
                        "wait": "" if "wait" not in s or self.dawned(quest, i, times, now) else s["wait"].get("day", "hours"),
                        "state": "done" if i in done else "now" if i == current else "", "read": i == peek} for i, s in enumerate(steps)],

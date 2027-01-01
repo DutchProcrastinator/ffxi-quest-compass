@@ -97,6 +97,19 @@ function links.sellers(res, name)
     return sellers[name]
 end
 
+-- The other way of getting an item an NPC sells and the Auction House has: {label, places}, or nil. note: the
+-- one of the way shown now.
+function links.other(res, name, note)
+    build(res)
+    if not (data.either or {})[name] then return nil end
+    if note == 'Auction House' then return {label = 'Shop instead', places = sellers[name]} end
+    local places = {}
+    for _, to in ipairs(data.counters) do
+        if spot_of(to[1], to[2]) then places[#places + 1] = {to[1], to[2], note = to[3]} end
+    end
+    return places[1] and {label = 'Auction House instead', places = places} or nil
+end
+
 local CALLED_WORDS = {'mission', 'missions', 'quest', 'quests'}
 -- Whether the words before a name say it is a quest or mission.
 local function called(before)

@@ -637,11 +637,17 @@ function drawSide() {
 function drawTrip(v) {
   const t = v.tour && !v.tour.aside ? v.tour : null;
   $("trip").hidden = !v.destination && !t;
-  part("trip", [t, Boolean(v.tour)], () => {
+  part("trip", [t, Boolean(v.tour), v.bought], () => {
     $("tripname").replaceChildren(...t ? [make("b", "Fastest missing teleports route"), make("span", ` ${t.text}`), make("p", t.next)] : ["Your own route"]);
     $("triphave").hidden = !t?.mark;
     $("tripskip").hidden = !t?.id;
     $("triplist").hidden = !t;
+    const other = v.destination && v.bought?.other, page = v.destination && v.bought?.wiki;
+    $("tripother").hidden = !other;
+    $("tripother").textContent = other ? other.label : "";
+    $("tripother").onclick = () => follow({seller: other.seller});
+    $("tripwiki").hidden = !page;
+    if (page) $("tripwiki").href = page;
     $("tripback").textContent = v.tour && !t ? "Back to the teleports route" : "Back to the quest";
     $("triphave").onclick = () => send({marks: {[t.own]: true}});
     $("tripskip").onclick = () => send({tour: {skip: t.id}});

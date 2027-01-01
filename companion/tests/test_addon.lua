@@ -960,6 +960,14 @@ do
     end
     assert(plan(230).label == 'Hatchet from Ostalie, 500 gil', plan(230).label)
     assert(not links.sellers(res, 'Gnole Claw'))
+    -- The Auction House: where an item no NPC sells leads, and the other choice for one an NPC does sell.
+    local counters = assert(links.sellers(res, 'Flint Stone'))
+    local listed = route.plan({zone = 230, progress = bare, marks = {}, destination = {item = 'Flint Stone', places = counters}})
+    assert(listed.label == 'Flint Stone from the Auction House, Auction Counter', listed.label)
+    assert(listed.bought.note == 'Auction House' and not links.other(res, 'Flint Stone', 'Auction House'))
+    local instead = assert(links.other(res, 'Distilled Water', '12 gil'))
+    assert(instead.label == 'Auction House instead' and instead.places[1].note == 'Auction House')
+    assert(links.other(res, 'Distilled Water', 'Auction House').label == 'Shop instead')
     -- Maps: every place one is got from is planned, the nearest vendor first; a zone alone does too.
     local sources = require('lib/db').read('maps')
     local function get(name, zone)

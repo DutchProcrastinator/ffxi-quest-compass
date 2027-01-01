@@ -104,16 +104,27 @@ def shops():
     return json.loads((SOURCE / "questcompass" / "shops.json").read_text(encoding="utf8"))["items"]
 
 
+def auction(places):
+    """The Auction House: its counters as {zone, spot, note}, the items only it has a place for, and those an NPC
+    sells too."""
+    sold = json.loads((SOURCE / "questcompass" / "shops.json").read_text(encoding="utf8"))
+    counters = [[c["zone"], c["spot"], "Auction House"] for c in sold["counters"]]
+    listed = set(sold["auction"]) - set(places["sources"])
+    return counters, sorted(listed - set(sold["items"])), sorted(listed & set(sold["items"]))
+
+
 def write_links(db, guide):
     """The names that become links (questcompass/wiki.py and guide.py). Zone names are the game's, added in the add-on."""
     places = json.loads((SOURCE / "quests" / "places.json").read_text(encoding="utf8"))
     spawns = json.loads((SOURCE / "quests" / "spawns.json").read_text(encoding="utf8"))
+    counters, only, either = auction(places)
     write(db, "links", {
         "names": sorted(guide.links), "pages": wiki.PAGES, "quests": guide.quest_links, "longer": guide.longer,
         "spawns": {name: [{"zone": p["zone"], "level": p["level"], "at": numbers([at[:2] for at in p["at"]])} for p in found]
                    for name, found in spawns.items()},
         # A shop that is only open to you at times stays out when another one always sells the item.
-        "sources": places["sources"] | {item: [[s["zone"], s["spot"], s["note"]] for s in
+        "counters": counters, "either": {item: True for item in either},
+        "sources": places["sources"] | {item: counters for item in only} | {item: [[s["zone"], s["spot"], s["note"]] for s in
                                                [s for s in found if "only while" not in s["note"]] or found]
                                         for item, found in shops().items()},
     }, "Names that are links, from quest-compass (GPL-3.0-or-later; positions from LandSandBoat).")
@@ -206,7 +217,8 @@ def main():
     spots = {int(zone): {name: {"world": s["world"], "map": s.get("map", 0) + 1, "label": s["label"]}
                          for name, s in place["spots"].items()}
              for zone, place in json.loads((SOURCE / "quests" / "places.json").read_text(encoding="utf8"))["zones"].items()}
-    for found in shops().values():
+    counter_spots = json.loads((SOURCE / "questcompass" / "shops.json").read_text(encoding="utf8"))["counters"]
+    for found in [*shops().values(), counter_spots]:
         for s in found:
             spots.setdefault(s["zone"], {})[s["spot"]] = {"world": s["world"], "map": s.get("map", 0) + 1, "label": s["label"]}
     for found in map_sources().values():

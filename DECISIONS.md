@@ -1,5 +1,6 @@
 # DECISIONS.md — Architecture Decision Log
 
+- [2027-01-02] An item no NPC sells but the Auction House takes leads straight to an Auction Counter, and one with both has a button to switch (asked by the owner): the Songbirds Flint Stone only opened BG Wiki. What can be listed is LandSandBoat's `auction` category without its `no_auction` flag; stock and price are not known. Items with their own places in `places.json` keep those.
 - [2027-01-01] A short link name inside a longer one is not linked. The longer names come from BG Wiki's titles and the NPC and monster names, not from new links, which would add pages nobody checked. Possessives, "Lady"/"President" and "Tenshodo H.Q." stay linked: they mean the same one.
 - [2027-01-01] A `not_key_item` test does not hold while the key items read as empty or are missing, as `not_item` with empty bags: the game has not sent them yet. Both forms.
 - [2027-01-01] The app's pages (Log, Upgrades, Guides and the rest) have no Back button either, asked by the owner: the expansion's button leads to the quest, as in the add-on. Go back after a link, "Back to the quest" and the Back of a step being reread stay.

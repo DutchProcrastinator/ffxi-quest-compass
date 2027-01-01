@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Make questcompass/shops.json, the NPCs that sell what a step asks you to bring, from a LandSandBoat
-checkout (GPL-3.0).
+"""Make questcompass/shops.json: the NPCs that sell what the steps ask for or name, which of those items can
+be on the Auction House, and where its counters are. From a LandSandBoat checkout (GPL-3.0).
 
   git clone --depth 1 --filter=blob:none --sparse https://github.com/LandSandBoat/server.git FOLDER
   git -C FOLDER sparse-checkout set data scripts
 
   python3 -B tools/build_shops.py FOLDER (then companion/tools/build_data.py)
 
-In zones with more maps, the game's files say which one a shop is on: the game folder is found through
+Item names come from Windower's list, and in zones with more maps the game's files say which one a shop is
+on: the game folder is found through
 ~/.config/quest-compass/config.json ({"drive_c": ...}).
 """
 import json
@@ -19,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from questcompass import gamemaps, patches                                        # noqa: E402
+from questcompass import gamemaps, patches, wiki                                  # noqa: E402
 NATIONS = {"SANDORIA": "San d'Oria", "BASTOK": "Bastok", "WINDURST": "Windurst"}
 DAYS = {"FIRESDAY": "Firesday", "EARTHSDAY": "Earthsday", "WATERSDAY": "Watersday", "WINDSDAY": "Windsday",
         "ICEDAY": "Iceday", "LIGHTNINGDAY": "Lightningday", "LIGHTSDAY": "Lightsday", "DARKSDAY": "Darksday"}
@@ -29,15 +30,72 @@ def plain(name):
     return re.sub(r"\W", "", name.replace("_[S]", "_S")).lower()
 
 
-def wanted():
-    """{item id: every name the steps use for it}."""
-    out = {}
+def zone_key(name):
+    """A zone's name in scripts, data/zones and data/enums/zone.yaml alike."""
+    return re.sub(r"[\W_]", "", name).lower()
+
+
+def game_folder():
+    return Path(json.loads((Path.home() / ".config/quest-compass/config.json").read_text(encoding="utf8"))["drive_c"])
+
+
+def item_names():
+    """{item id: its short and full name}, from Windower's list."""
+    text = (game_folder() / gamemaps.WINDOWER / "res/items.lua").read_text(encoding="utf8")
+    found = re.finditer(r'\[(\d+)\] = \{id=\d+,en="((?:[^"\\]|\\.)*)",ja="(?:[^"\\]|\\.)*",enl="((?:[^"\\]|\\.)*)"', text)
+    return {int(m[1]): [m[2].replace("\\", ""), m[3].replace("\\", "")] for m in found}
+
+
+def wanted(items):
+    """{item id: every name the steps use for it}: what they ask you to bring, hand over or hold, and the items
+    they name that are a link. items: server_items()."""
+    out, texts = {}, []
     for file in (ROOT / "quests").glob("*.json"):
         data = json.loads(file.read_text(encoding="utf8"))
-        if isinstance(data, dict) and "steps" in data:
-            for row in patches.bring(data | {"id": file.stem}):
-                out.setdefault(row["item"], set()).add(row["name"])
+        if not isinstance(data, dict) or "steps" not in data:
+            continue
+        rows = patches.bring(data | {"id": file.stem})
+        rows += [need for step in data["steps"] for one in step.get("talk", []) for need in one.get("needs", [])]
+        for row in rows:
+            out.setdefault(row["item"], set()).add(row["name"])
+        texts += [step.get(key, "") for step in data["steps"] for key in ("title", "head", "note", "text")]
+    text = "\n".join(texts)
+    terms = set(wiki.TERMS)
+    for number, names in item_names().items():
+        # A scroll has the name of its spell: "Sneak" in a text is not the item.
+        if number in items and "scroll" not in items[number]["flags"]:
+            for name in names:
+                if name in terms and re.search(rf"(?<![\w']){re.escape(name)}(?!\w)", text):
+                    out.setdefault(number, set()).add(name)
     return out
+
+
+def server_items(server):
+    """{item id: {"key": its name in scripts, "auction": can it be listed, "flags": [...]}}."""
+    out = {}
+    for block in re.split(r"^  (?=\w+:$)", (server / "data/items.yaml").read_text(encoding="utf8"), flags=re.M)[1:]:
+        number = re.search(r"^    id:\s+(\d+)", block, re.M)
+        if not number:
+            continue
+        flags = re.search(r"^    flags:\s+\[([^\]]*)\]", block, re.M)
+        flags = [f.strip() for f in flags[1].split(",")] if flags else []
+        auction = re.search(r"^    auction:\s+(\w+)", block, re.M)
+        out[int(number[1])] = {"key": block.split(":", 1)[0].upper(), "flags": flags,
+                               "auction": bool(auction) and auction[1] != "none" and "no_auction" not in flags}
+    return out
+
+
+def counters(server, ids, folders):
+    """One Auction Counter for each zone that has them."""
+    for folder in sorted(folders.values()):
+        if not (folder / "npcs.yaml").exists() or zone_key(folder.name) not in ids:
+            continue
+        found = re.findall(r"display_name:\s+Auction Counter\n(?:    .*\n)*?    at:\s+\[([^\]]+)\]",
+                           (folder / "npcs.yaml").read_text(encoding="utf8"))
+        if found:
+            x, height, north = (float(v) for v in found[len(found) // 2].split(",")[:3])
+            yield {"zone": ids[zone_key(folder.name)], "spot": "auction-counter", "label": "Auction Counter",
+                   "world": [round(x, 1), round(north, 1), round(height, 1)]}
 
 
 def sellers(server, items):
@@ -79,8 +137,7 @@ def sellers(server, items):
 
 def set_maps(rows):
     """Put "map" (0 the first) on the shops of zones with more maps."""
-    config = json.loads((Path.home() / ".config/quest-compass/config.json").read_text(encoding="utf8"))
-    drive = Path(config["drive_c"])
+    drive = game_folder()
     maps = gamemaps.GameMaps(drive / gamemaps.GAME, drive / gamemaps.WINDOWER, tempfile.mkdtemp())
     for row in rows:
         numbers = [entry[0] for entry in maps.zones.get(row["zone"], [])]
@@ -98,15 +155,15 @@ def set_maps(rows):
 
 def main():
     server = Path(sys.argv[1])
-    names = wanted()
-    enum = (server / "scripts/enum/item.lua").read_text(encoding="utf8")
-    items = {m[1]: int(m[2]) for m in re.finditer(r"^\s*(\w+)\s*=\s*(\d+)", enum, re.M) if int(m[2]) in names}
-    ids = {plain(m[1]): int(m[2]) for m in re.finditer(r"^\s*(\w+)\s*=\s*(\d+)",
-                                                       (server / "scripts/enum/zone.codegen.lua").read_text(encoding="utf8"), re.M)}
-    folders = {plain(f.name): f for f in (server / "data/zones").iterdir()}
+    known = server_items(server)
+    names = wanted(known)
+    items = {known[number]["key"]: number for number in names if number in known}
+    zones = (server / "data/enums/zone.yaml").read_text(encoding="utf8").split("\nvalues:", 1)[1]
+    ids = {zone_key(m[1]): int(m[2]) for m in re.finditer(r"^  (\w+):\s+(\d+)", zones, re.M)}
+    folders = {zone_key(f.name): f for f in (server / "data/zones").iterdir()}
     out = {}
     for zone, npc, item, note in sellers(server, items):
-        npcs = (folders[plain(zone)] / "npcs.yaml").read_text(encoding="utf8")
+        npcs = (folders[zone_key(zone)] / "npcs.yaml").read_text(encoding="utf8")
         found = re.search(rf"script:\s+{re.escape(npc)}\n(?:    .*\n)*?    at:\s+\[([^\]]+)\]", npcs)
         if not found:
             print("no position:", zone, npc)
@@ -115,15 +172,18 @@ def main():
         label = re.search(rf"script:\s+{re.escape(npc)}\n    display_name:\s+(.+)", npcs)
         label = label[1].strip("'\" ").replace("_", " ") if label else npc.replace("_", " ")
         for name in sorted(names[item]):
-            out.setdefault(name, []).append({"zone": ids[plain(zone)], "spot": "shop-" + plain(npc), "label": label,
+            out.setdefault(name, []).append({"zone": ids[zone_key(zone)], "spot": "shop-" + plain(npc), "label": label,
                                              "world": [round(x, 1), round(north, 1), round(height, 1)], "note": note})
-    set_maps([row for found in out.values() for row in found])
+    listed = sorted({name for number, used in names.items() if number in known and known[number]["auction"] for name in used})
+    at = list(counters(server, ids, folders))
+    set_maps([row for found in out.values() for row in found] + at)
     rows = ",\n".join(f"  {json.dumps(name)}: [\n" + ",\n".join(f"    {json.dumps(row)}" for row in out[name]) + "\n  ]"
                       for name in sorted(out))
     (ROOT / "questcompass" / "shops.json").write_text(
         "{\n\"about\": \"Made by tools/build_shops.py from LandSandBoat, a server emulator: check in the game.\",\n"
-        f"\"items\": {{\n{rows}\n}}}}\n", encoding="utf8")
-    print(f"{len(out)} items sold, of {len(names)} asked for")
+        f"\"items\": {{\n{rows}\n}},\n\"auction\": {json.dumps(listed)},\n"
+        "\"counters\": [\n" + ",\n".join(f"  {json.dumps(row)}" for row in at) + "\n]}\n", encoding="utf8")
+    print(f"{len(out)} items sold and {len(listed)} listed on the Auction House, of {len(names)} asked for")
 
 
 if __name__ == "__main__":

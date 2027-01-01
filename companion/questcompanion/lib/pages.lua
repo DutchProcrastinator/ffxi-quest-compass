@@ -162,6 +162,14 @@ local function travel_rows(app, rows)
     if view.destination then
         add(rows, {text = 'Your own route' .. (plan and plan.label and ': ' .. plan.label or ''), color = 'me', back = 'panel',
                    buttons = {{on and 'Back to the teleports route' or 'Back to the quest', leave}}})
+        local bought = view.destination.item and plan and plan.bought
+        if bought then       -- an item's route: the other way of getting it, and its page
+            local buttons = {}
+            local other = links.other(app.res, bought.item, bought.note)
+            if other then buttons[1] = {other.label, function() app.go_to({item = bought.item, places = other.places}) end} end
+            buttons[#buttons + 1] = {'BG Wiki', function() app.open_url(links.address(bought.item)) end}
+            add(rows, {buttons = buttons, back = 'panel'})
+        end
     elseif on and not view.peek then
         local stop = tour.stop()
         add(rows, {text = 'Fastest missing teleports route', color = 'me', back = 'panel', tight = true},

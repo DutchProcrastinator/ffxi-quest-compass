@@ -3,7 +3,7 @@
 -- FastCS, only when you click the button for it. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '1.6.0'
+_addon.version = '1.7.0'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local db = require('lib/db')
@@ -266,7 +266,7 @@ end
 
 local function plan_key()
     local to = app.destination()
-    return table.concat({app.quest.id, select(2, step_in_view()), app.zone, to and (to.zone or to.item) or '', to and to.spot or ''}, ' ')
+    return table.concat({app.quest.id, select(2, step_in_view()), app.zone, to and (to.zone or to.item) or '', to and (to.spot or to.places and to.places[1].note) or ''}, ' ')
 end
 
 -- The last route planned, when it is still about what is in view.
