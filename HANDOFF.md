@@ -2,6 +2,7 @@
 Written 2027-01-01. How things work: `docs/notes.md`. Older work: "Recently Completed" in `TASKS.md`.
 
 ## Completed
+- App: the gathering spots stay, faint, on the last map after logout (`questcompass/controller.py`). Test; not seen in the window.
 - App: a character switch or a new session no longer keeps the step you were reading ahead and the map you picked (`questcompass/controller.py`). Tests; not tried in the game.
 - Companion 1.5.3: a timed cutscene is no longer lost when you zone or log out before its words are counted (`lib/pace.lua`). Tests; not tried in the game.
 - Companion 1.5.2: a missing mob list no longer crashes the gathering point scan (`lib/scan.lua`). Tests; not tried in the game.

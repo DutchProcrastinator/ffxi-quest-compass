@@ -685,6 +685,8 @@ class Controller:
         logged_out = alive and position.get("logged_in") is False      # at the title screen or the character list
         if not alive or logged_out:      # the last map stays in view until a character is in the game
             position = last_seen({"zone": 0} if logged_out else position, memory.get("last"))
+        if not playing and not self.is_demo:       # the spots seen stay on that map, none of them loaded
+            gathered = gathering.listing(self.state.get("gathered", {}), position.get("zone"), {})
         if isinstance(self.destination, tuple) and not self.guide.to_claim(self.destination, progress, memory.get("marks", {})):
             self.destination, self.option, self.number = None, None, None      # claimed: back to the quest
         self.guide.join(memory.get("campaign") or self.guide.campaign_of(progress))

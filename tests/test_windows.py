@@ -136,6 +136,22 @@ class WholeApp(Folders):
         self.assertEqual(control.last["image"], image)
         self.assertIn("Log in", control.last["notice"])
 
+    def test_keeps_the_gathering_marks_after_logout(self):
+        front, control = self.controller({"windower": str(self.windower), "game": str(self.game)})
+        control.open_game()
+        data = self.windower / "addons/questcompass/data"
+        (data / "position.json").write_text(json.dumps({"logged_in": True, "zone": 87, "x": 0, "y": 0, "z": 0, "facing": 0,
+                                                        "points": [["Mining Point", 10, 20, 0]]}))
+        (data / "progress.json").write_text(json.dumps({"character": 1}))
+        control.on_message({"ready": True})
+        with mock.patch.object(control.guide, "view", wraps=control.guide.view) as view:
+            control.update()
+            self.assertEqual([spot[3] for spot in view.call_args.kwargs["gathered"]["Mining Point"]], [True])
+            (data / "position.json").write_text(json.dumps({"logged_in": False, "zone": 0}))
+            os.utime(data / "position.json", ns=(time.time_ns(), time.time_ns() + 1))
+            control.update()
+            self.assertEqual([spot[3] for spot in view.call_args.kwargs["gathered"]["Mining Point"]], [False])
+
     def test_warns_when_a_ring_bonus_runs_out(self):
         front, control = self.controller({"windower": str(self.windower), "game": str(self.game)})
         control.open_game()
