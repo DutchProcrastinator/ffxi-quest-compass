@@ -4,7 +4,7 @@ Written 2027-01-01. How things work: `docs/notes.md`. Older work: "Recently Comp
 ## Completed
 - Small gaps between the two forms ported both ways (app add-on 0.21, companion 1.3.5): among others, progress held while zoning in the in-game add-on, the finished quest's words, step notes and links there; campaign monsters, a locked zone's reason and "The whole story" in the app. Larger ones are under "To port" in `TASKS.md`. Not tried in the game.
 - The add-on's three styles as a setting in the app, and the map above the step's text (`ui/skins.css`). Looked at in demo mode at narrow and wide sizes, not beside the game; not seen on Windows.
-- Add-on 1.3.5: the optional-step hold is skipped while another nation is followed (`hold` in `questcompass/guide.py`, `story.current` in `lib/story.lua`). Not seen in the window or the game.
+- Add-on 1.3.6: the optional-step hold is skipped while another nation is followed (`hold` in `questcompass/guide.py`, `story.current` in `lib/story.lua`). Not seen in the window or the game.
 - Add-on 1.3.3: the wait-ahead line leaves out other nations' Wings of the Goddess quests (`story.after` in `lib/story.lua`). Not seen in the game.
 - Other nations' Wings of the Goddess quests are left out of the app's next quest, list, counts and wait-ahead line (`other_campaign` in `questcompass/guide.py`). Not seen in the window.
 - Items not to sell: red border on the app's inventory page and advice on the bag to gather them in (`gather` in `questcompass/upgrades.py` and `lib/upgrades.lua`; the add-on shows it on Upgrades, companion 1.3.4). Looked at in a browser with demo bags; not in the app's window or the game.
@@ -19,7 +19,7 @@ Written 2027-01-01. How things work: `docs/notes.md`. Older work: "Recently Comp
 - Map squares now sit on the grid lines when zoomed in (add-on 1.2.1).
 
 ## Current State
-- All committed and pushed; tests pass. Release `companion-v1.3.5` is out.
+- All committed and pushed; tests pass. Release `companion-v1.3.6` is out.
 - The installed app (`~/.local/opt/quest-compass`) and the in-game add-on in Windower's `addons` folder are up to date. The owner still has to restart the app and `//lua reload questcompass` / `questcompanion`.
 - Not tried in the game: all of the above (above all the signature chat line as `incoming text` gives it, and whether an NPC stays targeted while you answer), and most features ported on 2026-12-31 and 2027-01-01 (see `TASKS.md`). Not seen in the app's own window.
 - Traced cliff: the Stone Monument and the exit at (-104, -428) in Sauromugue Champaign [S] have no walking way, in both forms (`ISLANDS`).
