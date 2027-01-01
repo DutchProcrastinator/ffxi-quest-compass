@@ -570,6 +570,11 @@ def links(names):
     return {name: url(name) for name in [*TERMS, *names] if name}
 
 
+def longer():
+    """Longer names that hold a link name, which is not linked inside them; from tools/build_longer.py."""
+    return json.loads((Path(__file__).parent / "longer.json").read_text(encoding="utf8"))["names"]
+
+
 def texts(folder):
     """(licence, {quest id: its file}) of the texts copied from BG Wiki."""
     licence = json.loads((Path(folder) / "licence.json").read_text(encoding="utf8"))

@@ -8,7 +8,7 @@ local ui = require('lib/ui')
 
 local links = {}
 local BASE = 'https://www.bg-wiki.com/ffxi/'
-local data, known, routes, sellers, zones, built_for
+local data, known, routes, sellers, zones, longer, built_for
 
 local function load()
     if data == nil then
@@ -42,10 +42,11 @@ local function key(text, at) return text:match('^%w+', at) or text:sub(at or 1, 
 -- The names that are links, and where a route can lead for them: {zone, spot}. The zones' names are the game's.
 local function build(res)
     if known and built_for == res then return end
-    built_for, known, routes, sellers, zones = res, {}, {}, {}, {}
+    built_for, known, routes, sellers, zones, longer = res, {}, {}, {}, {}, {}
     local names, all = {}, {}
     for _, name in ipairs(load().names) do names[name] = true end
     for name in pairs(data.quests) do all[name] = true end
+    for _, name in ipairs(data.longer or {}) do longer[name], all[name] = true, true end
     for _, id in ipairs(travel.zones()) do
         local name = zone_name(res, id)
         if name then
@@ -128,8 +129,10 @@ function links.find(res, text)
                 if same:sub(at, to) == name and not same:find('^%w', to + 1) and not same:find('^ %[S%]', to + 1) then
                     local quest = data.quests[name]
                     local as_quest = quest ~= nil and (not (quest.strict or zones[name]) or called(same:sub(1, at - 1)))
-                    if address(name, as_quest) then
-                        found[#found + 1] = {at, to, name = name, as_quest = as_quest}
+                    local link = address(name, as_quest)
+                    if link or longer[name] then
+                        -- A longer name that is no link is passed over whole.
+                        if link then found[#found + 1] = {at, to, name = name, as_quest = as_quest} end
                         next_at = to + 1
                         break
                     end

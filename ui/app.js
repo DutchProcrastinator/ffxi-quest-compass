@@ -20,13 +20,14 @@ function make(tag, text, className) {
 
 // Names with a BG Wiki page become links. The app opens them in the browser, or shows the way when it knows the place, or a map of where a monster appears.
 let links = {}, routes = {}, spawns = {}, quests = {}, sellers = new Set(), known = null;
-window.setLinks = (list, places, monsters, named = {}, sold = []) => {
+window.setLinks = (list, places, monsters, named = {}, sold = [], longer = []) => {
   links = list;
   sellers = new Set(sold);
   quests = named;
   routes = places;
   spawns = monsters;
-  const names = [...new Set([...Object.keys(list), ...Object.keys(named)])].sort((a, b) => b.length - a.length).map(n => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace("\\[S\\]", "(?:\\[S\\]|\\(S\\))"));
+  // longer: names that are no link but hold one ("Walnut Door"): matched whole, so the short one is not linked inside.
+  const names = [...new Set([...Object.keys(list), ...Object.keys(named), ...longer])].sort((a, b) => b.length - a.length).map(n => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace("\\[S\\]", "(?:\\[S\\]|\\(S\\))"));
   known = new RegExp(`(?<![\\w'])(${names.join("|")})(?!\\w| \\[S\\]| \\(S\\))`, "g");
 };
 // asQuest: the name means the quest or mission here, so the link can open it in the app.

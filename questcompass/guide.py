@@ -16,7 +16,7 @@ from .gathering import RANGE
 from .hexes import unhex
 from .search import Search
 from .travel import CLAIM, KINDS, MOUNTS, UNSURE, WARP, Travel, superwarp
-from .wiki import TERMS, links, texts, url
+from .wiki import TERMS, links, longer, texts, url
 
 LIFT = 3       # yalms: some zone lines stand a little below the ground
 RUN, MOUNT = 5, 8                   # yalms per second on foot without gear, and on a mount (BG Wiki: Movement Speed)
@@ -536,6 +536,7 @@ class Guide:
         # Missions with a page of their own name are left out: "Sin" or "Banished" would link ordinary words.
         self.links = links([*names.values(), *(q["name"] for q in self.quests if "page" not in q)])
         self.quest_links = self.named_quests()
+        self.longer = longer()
         # {item: [(zone, spot name, price and limits)]}. A shop only open to you at times stays out when another always sells it.
         self.sellers = {}
         for item, found in shops.items():

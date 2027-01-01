@@ -10,7 +10,8 @@ from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
+import build_longer                                                 # noqa: E402
 from questcompass import demo, gamemaps, guide, patches, travel, wiki   # noqa: E402
 
 ZONES = {87: [(0, .8, -424, -208, 156)], 88: [(0, .2, -248, -328, 157)], 83: [(0, .2, -264, -264, 152)],
@@ -156,6 +157,19 @@ class GuideTest(unittest.TestCase):
         for quest in self.guide.quests:
             for item in (b for b in quest.get("bring", []) if "either" not in b):      # the files' own: patches' link from the view
                 self.assertIn(item["name"], self.guide.links)
+
+    def test_longer_names(self):
+        """A short name is not linked inside a longer one."""
+        for name in ("Lion Springs", "Walnut Door", "Twitherym Wings", "Manigordo Tusks"):
+            self.assertIn(name, self.guide.longer)
+        # These still name the short one.
+        for name in ("President Karst", "Lady Lilith", "Amchuchu's Laboratory", "Tonberry key (Shantotto)"):
+            self.assertNotIn(name, self.guide.longer)
+        found = build_longer.longer(
+            ["Lion Springs Tavern, two Lion Tails, a Lion Tailor, Lion II and Gloves +1 by the Sin Hunters."],
+            {"Lion", "Gloves"}, {"Sin": {"strict": True}},
+            {"Lion Springs", "Lion Tail", "Lion (A)", "Gloves +1", "Sin Hunters"})
+        self.assertEqual(found, ["Lion Springs", "Lion Tails"])
 
     def test_quest_links(self):
         """Names of quests open them in the app, with a mark for the finished and the current ones."""

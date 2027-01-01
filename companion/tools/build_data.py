@@ -109,7 +109,7 @@ def write_links(db, guide):
     places = json.loads((SOURCE / "quests" / "places.json").read_text(encoding="utf8"))
     spawns = json.loads((SOURCE / "quests" / "spawns.json").read_text(encoding="utf8"))
     write(db, "links", {
-        "names": sorted(guide.links), "pages": wiki.PAGES, "quests": guide.quest_links,
+        "names": sorted(guide.links), "pages": wiki.PAGES, "quests": guide.quest_links, "longer": guide.longer,
         "spawns": {name: [{"zone": p["zone"], "level": p["level"], "at": numbers([at[:2] for at in p["at"]])} for p in found]
                    for name, found in spawns.items()},
         # A shop that is only open to you at times stays out when another one always sells the item.

@@ -1335,6 +1335,9 @@ do
     assert(found('Kill a Decrepit Gnole in Jugner Forest.') == 'Decrepit Gnole|Jugner Forest')
     assert(found('Decrepit Gnoles, or theGnole Claw.') == '')
     assert(found('Accept the mission A Crystalline Prophecy.') == 'A Crystalline Prophecy*')
+    -- A short name is not linked inside a longer one, and stays a link elsewhere.
+    assert(found('Lion Springs Tavern, the Walnut Door, two Twitherym Wings and three Manigordo Tusks.') == '')
+    assert(found('Lion, Walnut, a Twitherym and President Karst.') == 'Lion|Walnut|Twitherym|Karst')
     assert(links.url('Cait Sith') == 'https://www.bg-wiki.com/ffxi/Cait_Sith_(Character)')
     assert(links.url("Count Borel's letter") == "https://www.bg-wiki.com/ffxi/Count_Borel's_letter")
     assert(#links.routes(res, 'Jugner Forest') == 1 and #links.routes(res, 'Iron Eater') <= 1)

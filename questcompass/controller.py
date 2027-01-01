@@ -259,7 +259,7 @@ class Controller:
         if message.get("ready"):
             self.ready, self.last, self.page, self.page_shown = True, None, "", None     # a new page shows the main one
             routes = {name: [self.guide.destination_label(*to) for to in found] for name, found in self.guide.routes.items()}
-            self.front.evaluate(f"setLinks({json.dumps(self.guide.links)}, {json.dumps(routes)}, {json.dumps(self.guide.spawns)}, {json.dumps(self.guide.quest_links)}, {json.dumps(list(self.guide.sellers))})")
+            self.front.evaluate(f"setLinks({json.dumps(self.guide.links)}, {json.dumps(routes)}, {json.dumps(self.guide.spawns)}, {json.dumps(self.guide.quest_links)}, {json.dumps(list(self.guide.sellers))}, {json.dumps(self.guide.longer)})")
         if "search" in message and self.maps:       # needs nothing from the rest of the page
             text = str(message["search"])
             self.call("showFound", text, self.guide.search.find(text, self.place and self.place[0]))
