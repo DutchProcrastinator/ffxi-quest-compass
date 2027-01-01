@@ -12,6 +12,10 @@
     {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
     {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
   ],
+  "Ancient Lumber": [
+    {"zone": 48, "spot": "shop-dehbi_moshal", "label": "Dehbi Moshal", "world": [-71.6, -57.5, -6.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 231, "spot": "shop-chaupire", "label": "Chaupire", "world": [-174.5, 281.9, 4.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
   "Angelstone": [
     {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
     {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
@@ -183,6 +187,9 @@
   ],
   "Carbon Fish. Rod": [
     {"zone": 248, "spot": "shop-graegham", "label": "Graegham", "world": [-12.4, 8.7, -7.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"}
+  ],
+  "Chai": [
+    {"zone": 50, "spot": "shop-fayeewah", "label": "Fayeewah", "world": [81.3, -140.2, -6.0], "note": "68 gil"}
   ],
   "Chain Choker": [
     {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
@@ -465,6 +472,9 @@
   "Goblin Stew 880": [
     {"zone": 245, "spot": "shop-pawkrix", "label": "Pawkrix", "world": [-27.0, -144.1, 4.1], "note": "150,000 gil"}
   ],
+  "Goblin stew 880": [
+    {"zone": 245, "spot": "shop-pawkrix", "label": "Pawkrix", "world": [-27.0, -144.1, 4.1], "note": "150,000 gil"}
+  ],
   "Gold Earring": [
     {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
     {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
@@ -473,6 +483,10 @@
     {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
     {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
     {"zone": 249, "spot": "shop-yabby_tanmikey", "label": "Yabby Tanmikey", "world": [-36.5, 76.8, -16.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
+  ],
+  "Gold Thread": [
+    {"zone": 248, "spot": "shop-tilala", "label": "Tilala", "world": [14.3, 10.3, -7.9], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
   ],
   "Gorget": [
     {"zone": 235, "spot": "shop-charging_chocobo", "label": "Charging Chocobo", "world": [-301.5, -157.2, -10.3], "note": "18,360 gil, only while Bastok ranks first or second"},
@@ -593,6 +607,9 @@
     {"zone": 50, "spot": "shop-wahnid", "label": "Wahnid", "world": [-31.7, -94.9, -6.0], "note": "guild shop, 01:00 to 18:00, closed on Lightsday", "map": 0},
     {"zone": 250, "spot": "shop-toji_mumosulah", "label": "Toji Mumosulah", "world": [51.5, -50.6, -11.5], "note": "40 gil"},
     {"zone": 240, "spot": "shop-babubu", "label": "Babubu", "world": [-175.2, 70.4, -3.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"}
+  ],
+  "Irmik Helvasi": [
+    {"zone": 50, "spot": "shop-fayeewah", "label": "Fayeewah", "world": [81.3, -140.2, -6.0], "note": "2,075 gil"}
   ],
   "Iron Ore": [
     {"zone": 48, "spot": "shop-ndego", "label": "???", "world": [-37.2, -33.9, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
@@ -1156,6 +1173,9 @@
     {"zone": 240, "spot": "shop-ryan", "label": "Ryan", "world": [9.1, 107.0, -4.0], "note": "995 gil"},
     {"zone": 248, "spot": "shop-herminia", "label": "Herminia", "world": [56.2, 8.6, -15.3], "note": "995 gil"}
   ],
+  "Slice of Hare Meat": [
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
   "Slime Oil": [
     {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
     {"zone": 234, "spot": "shop-maymunah", "label": "Maymunah", "world": [108.7, -3.1, 6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightsday"}
@@ -1341,9 +1361,251 @@
   ],
   "Zinc Ore": [
     {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
+  ],
+  "ahtapot": [
+    {"zone": 50, "spot": "shop-wahnid", "label": "Wahnid", "world": [-31.7, -94.9, -6.0], "note": "guild shop, 01:00 to 18:00, closed on Lightsday", "map": 0}
+  ],
+  "angelstone": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
+  ],
+  "animal glue": [
+    {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
+    {"zone": 234, "spot": "shop-maymunah", "label": "Maymunah", "world": [108.7, -3.1, 6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightsday"}
+  ],
+  "baked popoto": [
+    {"zone": 237, "spot": "shop-tomasa", "label": "Tomasa", "world": [-12.8, -26.4, -10.0], "note": "320 gil"},
+    {"zone": 236, "spot": "shop-melloa", "label": "Melloa", "world": [-167.6, 3.9, -7.5], "note": "320 gil"},
+    {"zone": 236, "spot": "shop-sawyer", "label": "Sawyer", "world": [-160.2, 15.8, -7.5], "note": "320 gil"},
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
+  "beeswax": [
+    {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
+    {"zone": 234, "spot": "shop-maymunah", "label": "Maymunah", "world": [108.7, -3.1, 6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightsday"}
+  ],
+  "block of animal glue": [
+    {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
+    {"zone": 234, "spot": "shop-maymunah", "label": "Maymunah", "world": [108.7, -3.1, 6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightsday"}
+  ],
+  "bowl of Goblin Stew 880": [
+    {"zone": 245, "spot": "shop-pawkrix", "label": "Pawkrix", "world": [-27.0, -144.1, 4.1], "note": "150,000 gil"}
+  ],
+  "bowl of Goblin stew 880": [
+    {"zone": 245, "spot": "shop-pawkrix", "label": "Pawkrix", "world": [-27.0, -144.1, 4.1], "note": "150,000 gil"}
+  ],
+  "bowl of Whitefish Stew": [
+    {"zone": 238, "spot": "shop-taajiji", "label": "Taajiji", "world": [-67.3, 27.7, -3.8], "note": "6,592 gil, only while Windurst ranks first or second", "map": 0}
+  ],
+  "bowl of sutlac": [
+    {"zone": 50, "spot": "shop-yafaaf", "label": "Yafaaf", "world": [76.9, -140.4, -6.0], "note": "1,500 gil", "map": 0}
+  ],
+  "cermet chunk": [
+    {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
+    {"zone": 234, "spot": "shop-maymunah", "label": "Maymunah", "world": [108.7, -3.1, 6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightsday"}
+  ],
+  "darksteel ingot": [
+    {"zone": 237, "spot": "shop-amulya", "label": "Amulya", "world": [-106.1, -24.6, 2.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"}
+  ],
+  "dhalmel leather": [
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
+  ],
+  "flask of holy water": [
+    {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
+    {"zone": 234, "spot": "shop-maymunah", "label": "Maymunah", "world": [108.7, -3.1, 6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightsday"}
+  ],
+  "gold ingot": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 249, "spot": "shop-yabby_tanmikey", "label": "Yabby Tanmikey", "world": [-36.5, 76.8, -16.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
+  ],
+  "gorget": [
+    {"zone": 235, "spot": "shop-charging_chocobo", "label": "Charging Chocobo", "world": [-301.5, -157.2, -10.3], "note": "18,360 gil, only while Bastok ranks first or second"},
+    {"zone": 237, "spot": "shop-amulya", "label": "Amulya", "world": [-106.1, -24.6, 2.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"}
+  ],
+  "goshenite": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
+  ],
+  "holy water": [
+    {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
+    {"zone": 234, "spot": "shop-maymunah", "label": "Maymunah", "world": [108.7, -3.1, 6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightsday"}
+  ],
+  "honey": [
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
+  "istakoz": [
+    {"zone": 50, "spot": "shop-wahnid", "label": "Wahnid", "world": [-31.7, -94.9, -6.0], "note": "guild shop, 01:00 to 18:00, closed on Lightsday", "map": 0}
+  ],
+  "istavrit": [
+    {"zone": 50, "spot": "shop-wahnid", "label": "Wahnid", "world": [-31.7, -94.9, -6.0], "note": "guild shop, 01:00 to 18:00, closed on Lightsday", "map": 0}
+  ],
+  "istiridye": [
+    {"zone": 50, "spot": "shop-wahnid", "label": "Wahnid", "world": [-31.7, -94.9, -6.0], "note": "guild shop, 01:00 to 18:00, closed on Lightsday", "map": 0}
+  ],
+  "linen cloth": [
+    {"zone": 248, "spot": "shop-tilala", "label": "Tilala", "world": [14.3, 10.3, -7.9], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "loaf of White Bread": [
+    {"zone": 231, "spot": "shop-boncort", "label": "Boncort", "world": [-156.2, 49.2, -5.2], "note": "200 gil, only while San d'Oria ranks first or second"},
+    {"zone": 232, "spot": "shop-croumangue", "label": "Croumangue", "world": [-64.8, -32.0, -5.5], "note": "200 gil, only while San d'Oria ranks first or second"},
+    {"zone": 230, "spot": "shop-shilah", "label": "Shilah", "world": [93.3, 117.2, 0.0], "note": "200 gil, only while San d'Oria ranks first or second"},
+    {"zone": 244, "spot": "shop-glyke", "label": "Glyke", "world": [-102.9, 93.6, -0.2], "note": "200 gil"},
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
+  "mercanbaligi": [
+    {"zone": 50, "spot": "shop-wahnid", "label": "Wahnid", "world": [-31.7, -94.9, -6.0], "note": "guild shop, 01:00 to 18:00, closed on Lightsday", "map": 0}
+  ],
+  "mythril ingot": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 48, "spot": "shop-ndego", "label": "???", "world": [-37.2, -33.9, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 237, "spot": "shop-amulya", "label": "Amulya", "world": [-106.1, -24.6, 2.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 249, "spot": "shop-yabby_tanmikey", "label": "Yabby Tanmikey", "world": [-36.5, 76.8, -16.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 231, "spot": "shop-doggomehr", "label": "Doggomehr", "world": [-193.9, 162.0, 4.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"}
+  ],
+  "painite": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
+  ],
+  "peridot": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
+  ],
+  "piece of Mahogany Lumber": [
+    {"zone": 48, "spot": "shop-dehbi_moshal", "label": "Dehbi Moshal", "world": [-71.6, -57.5, -6.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 231, "spot": "shop-chaupire", "label": "Chaupire", "world": [-174.5, 281.9, 4.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "piece of Rosewood Lumber": [
+    {"zone": 48, "spot": "shop-dehbi_moshal", "label": "Dehbi Moshal", "world": [-71.6, -57.5, -6.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 231, "spot": "shop-chaupire", "label": "Chaupire", "world": [-174.5, 281.9, 4.0], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "pinch of Bomb Ash": [
+    {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
+    {"zone": 234, "spot": "shop-maymunah", "label": "Maymunah", "world": [108.7, -3.1, 6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightsday"},
+    {"zone": 237, "spot": "shop-olaf", "label": "Olaf", "world": [-22.1, 30.8, -10.0], "note": "515 gil"},
+    {"zone": 53, "spot": "shop-pipiroon", "label": "Pipiroon", "world": [2.8, 47.9, 0.0], "note": "515 gil"}
+  ],
+  "pinch of Twinkle Powder": [
+    {"zone": 243, "spot": "shop-dabih_jajalioh", "label": "Dabih Jajalioh", "world": [-64.7, -34.7, 12.0], "note": "375 gil"},
+    {"zone": 238, "spot": "shop-upih_khachla", "label": "Upih Khachla", "world": [18.0, 68.9, -2.2], "note": "385 gil", "map": 0}
+  ],
+  "pod of Blue Peas": [
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
+  "pot of San d'Orian Tea": [
+    {"zone": 230, "spot": "shop-shilah", "label": "Shilah", "world": [93.3, 117.2, 0.0], "note": "2,772 gil, only while San d'Oria ranks first"}
+  ],
+  "pot of honey": [
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
+  "ram leather": [
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
+  ],
+  "shall shell": [
+    {"zone": 4, "spot": "shop-mep_nhapopoluko", "label": "Mep Nhapopoluko", "world": [464.4, 752.7, -5.0], "note": "guild shop, 01:00 to 18:00, closed on Lightningday", "map": 0},
+    {"zone": 46, "spot": "shop-cehn_teyohngo", "label": "Cehn Teyohngo", "world": [5.0, -12.0, -2.1], "note": "guild shop, 01:00 to 23:00, closed on Lightningday"},
+    {"zone": 47, "spot": "shop-pashi_maccaleh", "label": "Pashi Maccaleh", "world": [5.0, -12.0, -2.1], "note": "guild shop, 01:00 to 23:00, closed on Lightningday"},
+    {"zone": 240, "spot": "shop-babubu", "label": "Babubu", "world": [-175.2, 70.4, -3.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"},
+    {"zone": 248, "spot": "shop-graegham", "label": "Graegham", "world": [-12.4, 8.7, -7.3], "note": "guild shop, 03:00 to 18:00, closed on Lightningday"}
+  ],
+  "sheet of parchment": [
+    {"zone": 249, "spot": "shop-pikinimikini", "label": "Pikini-Mikini", "world": [-47.2, 35.3, -4.1], "note": "1,980 gil"},
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
+  ],
+  "silk cloth": [
+    {"zone": 245, "spot": "shop-amalasanda", "label": "Amalasanda", "world": [28.1, -44.8, 3.9], "note": "21,000 gil"},
+    {"zone": 53, "spot": "shop-tsutsuroon", "label": "Tsutsuroon", "world": [-15.2, 31.4, 0.0], "note": "guild shop, 01:00 to 23:00, closed on Darksday"},
+    {"zone": 252, "spot": "shop-vuliaie", "label": "Vuliaie", "world": [-24.3, -19.6, 0.9], "note": "guild shop, 09:00 to 23:00, closed on Darksday"},
+    {"zone": 236, "spot": "shop-jabbar", "label": "Jabbar", "world": [-99.7, 26.0, -2.3], "note": "guild shop, 01:00 to 23:00, closed on Iceday"},
+    {"zone": 248, "spot": "shop-tilala", "label": "Tilala", "world": [14.3, 10.3, -7.9], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "silk thread": [
+    {"zone": 248, "spot": "shop-tilala", "label": "Tilala", "world": [14.3, 10.3, -7.9], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "slice of Dhalmel Meat": [
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
+  "square of Rainbow Cloth": [
+    {"zone": 248, "spot": "shop-tilala", "label": "Tilala", "world": [14.3, 10.3, -7.9], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "square of dhalmel leather": [
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
+  ],
+  "square of linen cloth": [
+    {"zone": 248, "spot": "shop-tilala", "label": "Tilala", "world": [14.3, 10.3, -7.9], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "square of ram leather": [
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
+  ],
+  "square of silk cloth": [
+    {"zone": 245, "spot": "shop-amalasanda", "label": "Amalasanda", "world": [28.1, -44.8, 3.9], "note": "21,000 gil"},
+    {"zone": 53, "spot": "shop-tsutsuroon", "label": "Tsutsuroon", "world": [-15.2, 31.4, 0.0], "note": "guild shop, 01:00 to 23:00, closed on Darksday"},
+    {"zone": 252, "spot": "shop-vuliaie", "label": "Vuliaie", "world": [-24.3, -19.6, 0.9], "note": "guild shop, 09:00 to 23:00, closed on Darksday"},
+    {"zone": 236, "spot": "shop-jabbar", "label": "Jabbar", "world": [-99.7, 26.0, -2.3], "note": "guild shop, 01:00 to 23:00, closed on Iceday"},
+    {"zone": 248, "spot": "shop-tilala", "label": "Tilala", "world": [14.3, 10.3, -7.9], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "square of velvet cloth": [
+    {"zone": 248, "spot": "shop-tilala", "label": "Tilala", "world": [14.3, 10.3, -7.9], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "square of wool cloth": [
+    {"zone": 248, "spot": "shop-tilala", "label": "Tilala", "world": [14.3, 10.3, -7.9], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "steel ingot": [
+    {"zone": 48, "spot": "shop-ndego", "label": "???", "world": [-37.2, -33.9, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 237, "spot": "shop-amulya", "label": "Amulya", "world": [-106.1, -24.6, 2.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 249, "spot": "shop-kamilah", "label": "Kamilah", "world": [-64.3, 35.3, -16.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"},
+    {"zone": 231, "spot": "shop-doggomehr", "label": "Doggomehr", "world": [-193.9, 162.0, 4.0], "note": "guild shop, 08:00 to 23:00, closed on Watersday"}
+  ],
+  "stick of Cinnamon": [
+    {"zone": 250, "spot": "shop-ghemi_sinterilo", "label": "Ghemi Sinterilo", "world": [-21.3, -2.3, -4.0], "note": "260 gil"},
+    {"zone": 230, "spot": "shop-benaige", "label": "Benaige", "world": [-141.4, 49.7, -6.0], "note": "260 gil, only while San d'Oria ranks first"},
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
+  "stick of Selbina Butter": [
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0}
+  ],
+  "strip of Meat Jerky": [
+    {"zone": 234, "spot": "shop-griselda", "label": "Griselda", "world": [-25.7, 52.4, -0.0], "note": "120 gil"},
+    {"zone": 249, "spot": "shop-pikinimikini", "label": "Pikini-Mikini", "world": [-47.2, 35.3, -4.1], "note": "120 gil"},
+    {"zone": 231, "spot": "shop-boncort", "label": "Boncort", "world": [-156.2, 49.2, -5.2], "note": "120 gil"},
+    {"zone": 247, "spot": "shop-scamplix", "label": "Scamplix", "world": [-39.3, 71.0, 8.0], "note": "120 gil"},
+    {"zone": 26, "spot": "shop-komalata", "label": "Komalata", "world": [-72.9, 63.8, -20.2], "note": "120 gil", "map": 1},
+    {"zone": 26, "spot": "shop-komalata", "label": "Komalata", "world": [-72.9, 63.8, -20.2], "note": "120 gil", "map": 1},
+    {"zone": 238, "spot": "shop-kopopo", "label": "Kopopo", "world": [-103.9, 74.3, -2.9], "note": "guild shop, 05:00 to 20:00, closed on Darksday", "map": 0},
+    {"zone": 238, "spot": "shop-ness_rugetomal", "label": "Ness Rugetomal", "world": [-75.9, -6.8, -3.8], "note": "120 gil", "map": 0}
+  ],
+  "sutlac": [
+    {"zone": 50, "spot": "shop-yafaaf", "label": "Yafaaf", "world": [76.9, -140.4, -6.0], "note": "1,500 gil", "map": 0}
+  ],
+  "tiger leather": [
+    {"zone": 230, "spot": "shop-kueh_igunahmori", "label": "Kueh Igunahmori", "world": [-194.8, 13.1, -8.8], "note": "guild shop, 03:00 to 18:00, closed on Iceday"}
+  ],
+  "turquoise": [
+    {"zone": 48, "spot": "shop-bornahn", "label": "Bornahn", "world": [46.0, -42.7, 0.0], "note": "guild shop, 08:00 to 23:00, closed on Iceday"},
+    {"zone": 235, "spot": "shop-visala", "label": "Visala", "world": [-202.0, -56.8, -6.8], "note": "guild shop, 08:00 to 23:00, closed on Iceday"}
+  ],
+  "velvet cloth": [
+    {"zone": 248, "spot": "shop-tilala", "label": "Tilala", "world": [14.3, 10.3, -7.9], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
+  ],
+  "vial of Slime Oil": [
+    {"zone": 50, "spot": "shop-wahraga", "label": "Wahraga", "world": [-76.8, 140.3, -6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightningday", "map": 0},
+    {"zone": 234, "spot": "shop-maymunah", "label": "Maymunah", "world": [108.7, -3.1, 6.0], "note": "guild shop, 08:00 to 23:00, closed on Lightsday"}
+  ],
+  "wool cloth": [
+    {"zone": 248, "spot": "shop-tilala", "label": "Tilala", "world": [14.3, 10.3, -7.9], "note": "guild shop, 06:00 to 21:00, closed on Firesday"},
+    {"zone": 241, "spot": "shop-kuzah_hpirohpon", "label": "Kuzah Hpirohpon", "world": [-80.1, -127.7, -2.2], "note": "guild shop, 06:00 to 21:00, closed on Firesday"}
   ]
 },
-"auction": ["Acidic Humus", "Acuex Ore", "Adaman Ingot", "Adaman Ore", "Ahriman Tears", "Ahtapot", "Alkaline Humus", "Amaryllis", "Amber Earring", "Ancestral Cloth", "Ancient Blood", "Angel Skin", "Angel Skin Orb", "Angelstone", "Animal Glue", "Apkallu Egg", "Apple Pie", "Apple Pie +1", "Aquamarine", "Arnica Root", "Arrowwood Log", "Artificial Lens", "Ash Log", "Ashura Necklace", "Astragalos", "Azouph Greens", "Balloon Cloth", "Barnacle", "Bastore Sardine", "Bastore Sweeper", "Bat Wing", "Batagreens", "Beast Whistle", "Beastcoin", "Beastman Blood", "Bee Pollen", "Beef Stewpot", "Beehive Chip", "Beeswax", "Beetle Jaw", "Beetle Ring", "Beetle Shell", "Behemoth Horn", "Behemoth Ring", "Benumbed Eye", "Bird Feather", "Bison Steak", "Black Curry", "Black Earring", "Black Ink", "Black Mantle", "Black Neckerchief", "Black Pepper", "Black Tiger Fang", "Black Tiger Hide", "Black Whisker", "Blackened Siredon", "Blackened Toad", "Blazing Peppers", "Blue Peas", "Bomb Arm", "Bomb Ash", "Bone Chip", "Bouncer Club", "Bowyer Ring", "Boyahda Moss", "Brass Canteen", "Brass Hairpin", "Brass Ingot", "Brass Ring", "Brass Rod", "Brigandine", "Broken Lu Shang's Rod", "Broken Mithran Fishing Rod", "Bronze Bed", "Bronze Harness", "Bronze Knife", "Bronze Subligar", "Bronze Sword", "Brown Belt", "Bruised Starfruit", "Bubbling Oil", "Buffalo Hide", "Buffalo Horn", "Buffalo Leather", "Bugard Leather", "Bugard Skin", "Bugard Tusk", "CCB Polymer", "Cache-nez", "Cactus Stems", "Carbon Fish. Rod", "Chain Choker", "Chakram", "Chicken Bone", "Chunk of Tin Ore", "Cinnamon", "Clionid Wing", "Clothespole", "Cluster Core", "Cobalt Jellyfish", "Cockatrice Skin", "Coeurl Mantle", "Coeurl Meat", "Cold Bone", "Copper Ingot", "Copper Ore", "Copper Ring", "Cornette", "Cotton Cape", "Cotton Gloves", "Cotton Headband", "Crawler Egg", "Crayfish Ball", "Crossbow Bolt", "Crystal Bass", "Cunning Earring", "Cup of Chai", "Cursed Beverage", "Dahlia", "Damascus Ingot", "Damp Scroll", "Dance Shoes", "Danceshroom", "Dark Bass", "Darkness Earring", "Darksteel Ingot", "Darksteel Ore", "Darksteel Sheet", "Dart", "Dawn Mulsum", "Deathball", "Deathbringer", "Deathstone", "Decaying Molar", "Degen", "Derfland Humus", "Dhalmel Hide", "Dhalmel Leather", "Dhalmel Mantle", "Dhalmel Meat", "Distilled Water", "Dog Collar", "Doll Gizmo", "Drachenfall Water", "Dragon Fruit", "Dried Marjoram", "Earth Crystal", "Eastern Gem", "Eastern Ginger", "Echo Drops", "Eft Skin", "Eight of Cups", "Elegant Ribbon", "Elite Beret", "Elixir", "Elixir Tank", "Elm Staff", "Elshimo Coconut", "Emerald Soup", "Faerie Apple", "Faerie Piccolo", "Felicifruit", "Fenrite", "Fetich Arms", "Fetich Head", "Fetich Legs", "Fetich Torso", "Filthy Gnole Claw", "Fingernail Sack", "Fire Crystal", "Firesand", "Fish Bones", "Fish Scale Shield", "Flame Degen", "Flapano's Paella", "Flask of Sleeping Potion", "Flint Stone", "Flower Necklace", "Fluorite Ring", "Fly Lure", "Forest Carp", "Foulard", "Frayed Arrow", "Friar's Rope", "Frontier Soda", "Frost Turnip", "Fukuro", "Galkan Sausage", "Garnet", "Garnet Ring", "Gausebit Grass", "Giant Catfish", "Giant Sheep Meat", "Giant Shell Bug", "Ginger Cookie", "Glass Fiber F. Rod", "Gloves", "Gnole Claw", "Goblin Bread", "Goblin Cup", "Goblin Die", "Goblin Doll", "Goblin Drink", "Goblin Grenade", "Goblin Mess Tin", "Goblin Mushpot", "Goblin Pie", "Gold Beastcoin", "Gold Earring", "Gold Hairpin", "Gold Ingot", "Gorget", "Gramary Cape", "Grape Daifuku", "Grass Thread", "Grauberg Greens", "Greedie", "Green Cape", "Griffon Leather", "Grilled Hare", "Ground Wasabi", "Gugru Tuna", "Gysahl Greens", "H-P Bayld", "H.Q. Eft Skin", "Habaneros", "Halcyon Rod", "Hamsi", "Hard-boiled Egg", "Hardened Bone", "Hare Meat", "Hatchet", "Heavy Axe", "Heavy Quadav Backplate", "Heavy Quadav Chestplate", "Hecteyes Eye", "Heko Obi", "Herb Seeds", "Hermes Quencher", "Hi-Elixir", "Hi-Ether", "Hi-Potion", "Hi-Reraiser", "Holy Basil", "Holy Mace", "Holy Water", "Honey", "Horn Hairpin", "Horn Ring", "Hydrangea", "Hypno Staff", "Hysteroanima", "Icarus Wing", "Ice Cluster", "Icecap Rolanberry", "Ifritite", "Imp Sentry's Horn", "Imp Wing", "Imperial Bronze Piece", "Imperial Gold Piece", "Imperial Mythril Piece", "Imperial Silver Piece", "Insect Ball", "Insect Wing", "Iolite", "Iron Ore", "Iron Sheet", "Iron Sword", "Istakoz", "Istavrit", "Istiridye", "Jack of Batons", "Jadeite", "Jaguar Mantle", "Jupiter's Ring", "Justice Badge", "Kaiser Sword", "Kenpogi", "King Truffle", "Kite Shield", "Kongou Inaho", "Ladybug Wing", "Lamia Harp", "Lauan Shield", "Leather Gloves", "Leather Gorget", "Leather Ring", "Leather Vest", "Light Axe", "Light Buckler", "Light Cluster", "Light Crystal", "Lilac", "Lilith's Rod", "Limule Pincer", "Linen Cloth", "Linen Robe", "Linen Thread", "Living Key", "Lizard Egg", "Lizard Gloves", "Lizard Molt", "Lizard Skin", "Lizard Tail", "Lufaise Fly", "Lugworm", "Luminicloth", "Lynx Baghnakhs", "Lynx Hide", "Lynx Leather", "Lynx Meat", "M. Counteragent", "Magicmart Flyer", "Mahogany Bed", "Mahogany Log", "Mahogany Lumber", "Malboro Vine", "Mandragora Dewdrop", "Manigordo Tusk", "Manticore Hair", "Manticore Leather", "Maple Sugar", "Marble Nugget", "Marguerite", "Mary's Milk", "Maul", "Meat Jerky", "Medieval Collar", "Memento Muffler", "Mercanbaligi", "Merrow Scale", "Midrium Ingot", "Millioncorn", "Mine Gravel", "Minnow", "Misery Staff", "Mistletoe", "Mistmelt", "Mithran Stone", "Moat Carp", "Moblin Thread", "Moblinweave", "Moccasins", "Molybdenum Ore", "Monk's Headgear", "Muddy Siredon", "Mulsum", "Murex Spicule", "Mussel", "Mutton Tortilla", "Mythril Beastcoin", "Mythril Earring", "Mythril Ingot", "Mythril Ore", "Mythril Pick", "Mythril Rod", "Mythril Sallet", "New Moon Armlets", "Noble's Bed", "Norg Shell", "Northern Fur", "Oak Pole", "Oak Staff", "Oden", "Ogre Eel", "Olive Oil", "Onion Dagger", "Onion Knife", "Onion Rod", "Onion Staff", "Onion Sword", "Orc Helmet", "Orc Pauldron", "Oxblood Orb", "Padded Box", "Paktong Ingot", "Pamtam Kelp", "Papaka Grass", "Parchment", "Pea Soup", "Peiste Skin", "Pepperoni", "Peridot", "Petrified Log", "Philosopher's Stone", "Pickaxe", "Piece of Ancient Lumber", "Piece of Eastern Pottery", "Pinch of Valkurm Sunsand", "Pipira", "Poison Cesti", "Popoto", "Pot of White Honey", "Pot of honey", "Powder Boots", "Power Bow", "Powerful Rope", "Prism Powder", "Promise Badge", "Psychoanima", "Puffball", "Pugil Scales", "Puppet's Blood", "Purple Belt", "Purple Polypore", "Pursuer's Wing", "Qiqirn Hood", "Quadav Backplate", "Quadav Helm", "Quake Grenade", "Queen of Coins", "Queen of Swords", "Quus", "Raaz Leather", "Raaz Tusk", "Rabbit Hide", "Rabbit Mantle", "Rain Lily", "Rainbow Cloth", "Ram Horn", "Ram Leather", "Ram Mantle", "Ranger's Necklace", "Raptor Mantle", "Rarab Tail", "Red Grass Cloth", "Red Rose", "Red Textile Dye", "Remedy", "Remi Shell", "Replica Maul", "Resilient Mantle", "Revival Tree Root", "Rhodonite", "Rice Vinegar", "Rimed Wing", "Robber Rig", "Robe", "Rock Salt", "Rogue Rig", "Rolanberry", "Rolanberry 864", "Rolanberry 874", "Rolanberry 881", "Rose Wand", "Rosewood Log", "Rosewood Lumber", "Rotten Meat", "Ruby", "Rusty Bucket", "Rusty Kunai", "Rusty Leggings", "Rusty Medal", "Rusty Shield", "Rusty Spear", "Rusty Subligar", "Rusty Zaghnal", "Ruszor Hide", "Sabiki Rig", "Sabulous Clay", "Saffron", "Salinator", "San d'Orian Tea", "Sand Bat Fang", "Sandfish", "Sands of Silence", "Sanguinet", "Sardine Ball", "Saruta Cotton", "Scale Cuisses", "Scale Greaves", "Scale Mail", "Scentless Armlets", "Scream Fungus", "Seafood Gratin", "Seashell", "Selbina Butter", "Selbina Milk", "Senroh Skewer", "Shakudo Ingot", "Shall Shell", "Sheep Leather", "Sheep Wool", "Sheepskin", "Sheet of Parchment", "Sheet of Vellum", "Shell Bug", "Shell Ring", "Shell Shield", "Shrimp Lure", "Shuriken", "Sickle", "Sieglinde Putty", "Silent Oil", "Silk Cloth", "Silk Thread", "Silver Beastcoin", "Silver Chain", "Silver Earring", "Silver Ingot", "Silver Name Tag", "Silver Obi", "Sinking Minnow", "Siren Flute", "Sisyphus Fragment", "Sitabaki", "Skeleton Key", "Slab of Plumbago", "Sleep Dagger", "Sleepshroom", "Slice of Land Crab Meat", "Slime Oil", "Small Sword", "Snoll Gelato", "Snow God Core", "Snow Lily", "Sobbing Fungus", "Soil Gem", "Soil Geode", "Southern Mummy", "Spatha", "Speed Bow", "Sphene Earring", "Spicy Cracker", "Spool of Gold Thread", "Star Globe", "Starfall Tear", "Steam Clock", "Stearc Subligar", "Steel Ingot", "Steel Sheet", "Stick of Selbina Butter", "Sunsand", "Sunstone", "Super Reraiser", "Sutlac", "Tableware Set", "Targe", "Tea Set", "Teeth Sack", "Ten of Coins", "Ten of Cups", "Ten of Cups Card", "Tenshodo Invite", "Terroanima", "Test Answers", "Thief's Tools", "Tiger Hide", "Tiger Leather", "Tiger Stole", "Time Hammer", "Tortilla", "Traveler's Hat", "Treant Bulb", "Tree Saplings", "Tuft of Colorful Hair", "Tunic", "Turquoise", "Turquoise Ring", "Turtle Shell", "Twinkle Powder", "Twinstone Earring", "Twitherym Scale", "Twitherym Wing", "Two of Swords", "Ulbuconut Milk", "Uleguerand Milk", "Umbril Ooze", "Undead Skin", "Urunday Lumber", "Velkk Mask", "Velkk Necklace", "Vellum", "Velvet Cloth", "Versa Breeches", "Vial of Desert Venom", "Vile Elixir", "Vile Elixir +1", "W. Spider's Web", "Walnut", "Walnut Log", "Wandering Bulb", "Warm Egg", "Water Crystal", "Watermelon", "White Bread", "White Cape", "White Rock", "Whitefish Stew", "Wild Onion", "Wild Pamamas", "Willow Fishing Rod", "Willow Log", "Willpower Torque", "Wind Crystal", "Windurst Salad", "Windurstian Tea", "Windurstian Tea Leaves", "Wisdom Soup", "Wolf Gorget", "Wolf Hide", "Wool Hat", "Wool Thread", "Woozyshroom", "Workbench", "Wrapped Bow", "Wyvern Skull", "Yagudo Cherry", "Yagudo Drink", "Yagudo Necklace", "Yahse Humus", "Yellow Liquid", "Yellow Rock", "Yew Log", "Yinyang Lorgnette", "Zafmlug Bass", "Zaru Soba", "Zeruhn Soot", "Zinc Ore"],
+"auction": ["Acidic Humus", "Acuex Ore", "Adaman Ingot", "Adaman Ore", "Ahriman Tears", "Ahtapot", "Alkaline Humus", "Amaryllis", "Amber Earring", "Ancestral Cloth", "Ancient Blood", "Ancient Lumber", "Angel Skin", "Angel Skin Orb", "Angelstone", "Animal Glue", "Apkallu Egg", "Apple Pie", "Apple Pie +1", "Aquamarine", "Arnica Root", "Arrowwood Log", "Artificial Lens", "Ash Log", "Ashura Necklace", "Astragalos", "Azouph Greens", "Balloon Cloth", "Barnacle", "Bastore Sardine", "Bastore Sweeper", "Bat Wing", "Batagreens", "Beast Whistle", "Beastcoin", "Beastman Blood", "Bee Pollen", "Beef Stewpot", "Beehive Chip", "Beeswax", "Beetle Jaw", "Beetle Ring", "Beetle Shell", "Behemoth Horn", "Behemoth Ring", "Benumbed Eye", "Bird Feather", "Bison Steak", "Black Curry", "Black Earring", "Black Ink", "Black Mantle", "Black Neckerchief", "Black Pepper", "Black Tiger Fang", "Black Tiger Hide", "Black Whisker", "Blackened Siredon", "Blackened Toad", "Blazing Peppers", "Blue Peas", "Bomb Arm", "Bomb Ash", "Bone Chip", "Bouncer Club", "Bowyer Ring", "Boyahda Moss", "Brass Canteen", "Brass Hairpin", "Brass Ingot", "Brass Ring", "Brass Rod", "Brigandine", "Broken Lu Shang's Rod", "Broken Mithran Fishing Rod", "Bronze Bed", "Bronze Harness", "Bronze Knife", "Bronze Subligar", "Bronze Sword", "Brown Belt", "Bruised Starfruit", "Bubbling Oil", "Buffalo Hide", "Buffalo Horn", "Buffalo Leather", "Bugard Leather", "Bugard Skin", "Bugard Tusk", "CCB Polymer", "Cache-nez", "Cactus Stems", "Carbon Fish. Rod", "Chai", "Chain Choker", "Chakram", "Chicken Bone", "Chunk of Tin Ore", "Cinnamon", "Clionid Wing", "Clothespole", "Cluster Core", "Cobalt Jellyfish", "Cockatrice Skin", "Coeurl Mantle", "Coeurl Meat", "Cold Bone", "Colorful Hair", "Copper Ingot", "Copper Ore", "Copper Ring", "Cornette", "Cotton Cape", "Cotton Gloves", "Cotton Headband", "Crawler Egg", "Crayfish Ball", "Crossbow Bolt", "Crystal Bass", "Cunning Earring", "Cup of Chai", "Cursed Beverage", "Dahlia", "Damascus Ingot", "Damp Scroll", "Dance Shoes", "Danceshroom", "Dark Bass", "Darkness Earring", "Darksteel Ingot", "Darksteel Ore", "Darksteel Sheet", "Dart", "Dawn Mulsum", "Deathball", "Deathbringer", "Deathstone", "Decaying Molar", "Degen", "Derfland Humus", "Desert Venom", "Dhalmel Hide", "Dhalmel Leather", "Dhalmel Mantle", "Dhalmel Meat", "Distilled Water", "Dog Collar", "Doll Gizmo", "Drachenfall Water", "Dragon Fruit", "Dried Marjoram", "Earth Crystal", "Eastern Gem", "Eastern Ginger", "Eastern Pottery", "Echo Drops", "Eft Skin", "Eight of Cups", "Elegant Ribbon", "Elite Beret", "Elixir", "Elixir Tank", "Elm Staff", "Elshimo Coconut", "Emerald Soup", "Faerie Apple", "Faerie Piccolo", "Felicifruit", "Fenrite", "Fetich Arms", "Fetich Head", "Fetich Legs", "Fetich Torso", "Filthy Gnole Claw", "Fingernail Sack", "Fire Crystal", "Firesand", "Fish Bones", "Fish Scale Shield", "Flame Degen", "Flapano's Paella", "Flask of Sleeping Potion", "Flint Stone", "Flower Necklace", "Fluorite Ring", "Fly Lure", "Forest Carp", "Foulard", "Frayed Arrow", "Friar's Rope", "Frontier Soda", "Frost Turnip", "Fukuro", "Galkan Sausage", "Garnet", "Garnet Ring", "Gausebit Grass", "Giant Catfish", "Giant Sheep Meat", "Giant Shell Bug", "Ginger Cookie", "Glass Fiber F. Rod", "Gloves", "Gnole Claw", "Goblin Bread", "Goblin Cup", "Goblin Die", "Goblin Doll", "Goblin Drink", "Goblin Grenade", "Goblin Mess Tin", "Goblin Mushpot", "Goblin Pie", "Gold Beastcoin", "Gold Earring", "Gold Hairpin", "Gold Ingot", "Gold Thread", "Gorget", "Gramary Cape", "Grape Daifuku", "Grass Thread", "Grauberg Greens", "Greedie", "Green Cape", "Griffon Leather", "Grilled Hare", "Ground Wasabi", "Gugru Tuna", "Gysahl Greens", "H-P Bayld", "H.Q. Eft Skin", "Habaneros", "Halcyon Rod", "Hamsi", "Hard-boiled Egg", "Hardened Bone", "Hare Meat", "Hatchet", "Heavy Axe", "Heavy Quadav Backplate", "Heavy Quadav Chestplate", "Hecteyes Eye", "Heko Obi", "Herb Seeds", "Hermes Quencher", "Hi-Elixir", "Hi-Ether", "Hi-Potion", "Hi-Reraiser", "Holy Basil", "Holy Mace", "Holy Water", "Honey", "Horn Hairpin", "Horn Ring", "Hydrangea", "Hypno Staff", "Hysteroanima", "Icarus Wing", "Ice Cluster", "Icecap Rolanberry", "Ifritite", "Imp Sentry's Horn", "Imp Wing", "Imperial Bronze Piece", "Imperial Gold Piece", "Imperial Mythril Piece", "Imperial Silver Piece", "Insect Ball", "Insect Wing", "Iolite", "Irmik Helvasi", "Iron Ore", "Iron Sheet", "Iron Sword", "Istakoz", "Istavrit", "Istiridye", "Jack of Batons", "Jadagna -1", "Jadeite", "Jaguar Mantle", "Januwiyah -1", "Jug of Mary's Milk", "Jupiter's Ring", "Justice Badge", "Kaiser Sword", "Kenpogi", "King Truffle", "Kite Shield", "Kongou Inaho", "Ladybug Wing", "Lamia Harp", "Lamian Armlet", "Lamian Kaman -1", "Lauan Shield", "Leather Gloves", "Leather Gorget", "Leather Ring", "Leather Vest", "Light Axe", "Light Buckler", "Light Cluster", "Light Crystal", "Lilac", "Lilith's Rod", "Limule Pincer", "Linen Cloth", "Linen Robe", "Linen Thread", "Living Key", "Lizard Egg", "Lizard Gloves", "Lizard Molt", "Lizard Skin", "Lizard Tail", "Lufaise Fly", "Lugworm", "Luminicloth", "Lynx Baghnakhs", "Lynx Hide", "Lynx Leather", "Lynx Meat", "M. Counteragent", "Macuahuitl -1", "Magicmart Flyer", "Mahogany Bed", "Mahogany Log", "Mahogany Lumber", "Malboro Vine", "Mamool Ja Collar", "Mandragora Dewdrop", "Manigordo Tusk", "Manticore Hair", "Manticore Leather", "Maple Sugar", "Marble Nugget", "Marguerite", "Mary's Milk", "Maul", "Meat Jerky", "Medieval Collar", "Memento Muffler", "Mercanbaligi", "Merrow Scale", "Midrium Ingot", "Millioncorn", "Mine Gravel", "Minnow", "Misery Staff", "Mistletoe", "Mistmelt", "Mithran Stone", "Moat Carp", "Moblin Thread", "Moblinweave", "Moccasins", "Molybdenum Ingot", "Molybdenum Ore", "Monk's Headgear", "Muddy Siredon", "Mulsum", "Murex Spicule", "Mussel", "Mutton Tortilla", "Mythril Beastcoin", "Mythril Earring", "Mythril Ingot", "Mythril Ore", "Mythril Pick", "Mythril Pick +1", "Mythril Rod", "Mythril Sallet", "New Moon Armlets", "Noble's Bed", "Norg Shell", "Northern Fur", "Oak Pole", "Oak Staff", "Oden", "Ogre Eel", "Olive Oil", "Onion Dagger", "Onion Knife", "Onion Rod", "Onion Staff", "Onion Sword", "Orc Helmet", "Orc Pauldron", "Oxblood Orb", "Padded Box", "Paktong Ingot", "Pamtam Kelp", "Papaka Grass", "Parchment", "Pea Soup", "Peiste Skin", "Pepperoni", "Peridot", "Petrified Log", "Philosopher's Stone", "Pickaxe", "Piece of Ancient Lumber", "Piece of Eastern Pottery", "Pinch of Valkurm Sunsand", "Pipira", "Plumbago", "Poison Cesti", "Popoto", "Pot of White Honey", "Pot of honey", "Powder Boots", "Power Bow", "Powerful Rope", "Prism Powder", "Promise Badge", "Psychoanima", "Puffball", "Pugil Scales", "Puppet's Blood", "Purple Belt", "Purple Polypore", "Pursuer's Wing", "Qiqirn Hood", "Quadav Backplate", "Quadav Helm", "Quake Grenade", "Queen of Coins", "Queen of Swords", "Qutrub Gorget", "Quus", "Raaz Leather", "Raaz Tusk", "Rabbit Hide", "Rabbit Mantle", "Rain Lily", "Rainbow Cloth", "Ram Horn", "Ram Leather", "Ram Mantle", "Ranger's Necklace", "Raptor Mantle", "Rarab Tail", "Red Grass Cloth", "Red Rose", "Red Textile Dye", "Remedy", "Remi Shell", "Replica Maul", "Resilient Mantle", "Revival Tree Root", "Rhodonite", "Rice Vinegar", "Rimed Wing", "Robber Rig", "Robe", "Rock Salt", "Rogue Rig", "Rolanberry", "Rolanberry 864", "Rolanberry 874", "Rolanberry 881", "Rose Wand", "Rosewood Log", "Rosewood Lumber", "Rotten Meat", "Ruby", "Rusty Bucket", "Rusty Kunai", "Rusty Leggings", "Rusty Medal", "Rusty Shield", "Rusty Spear", "Rusty Subligar", "Rusty Zaghnal", "Ruszor Hide", "Sabiki Rig", "Sabulous Clay", "Saffron", "Salinator", "San d'Orian Tea", "Sand Bat Fang", "Sandfish", "Sands of Silence", "Sanguinet", "Sardine Ball", "Saruta Cotton", "Scale Cuisses", "Scale Greaves", "Scale Mail", "Scentless Armlets", "Scream Fungus", "Seafood Gratin", "Seashell", "Selbina Butter", "Selbina Milk", "Senroh Skewer", "Shakudo Ingot", "Shall Shell", "Sheep Leather", "Sheep Wool", "Sheepskin", "Sheet of Parchment", "Sheet of Vellum", "Shell Bug", "Shell Ring", "Shell Shield", "Shrimp Lure", "Shuriken", "Sickle", "Sieglinde Putty", "Silent Oil", "Silk Cloth", "Silk Thread", "Silver Beastcoin", "Silver Chain", "Silver Earring", "Silver Ingot", "Silver Name Tag", "Silver Obi", "Sinking Minnow", "Siren Flute", "Sisyphus Fragment", "Sitabaki", "Skeleton Key", "Slab of Plumbago", "Sleep Dagger", "Sleeping Potion", "Sleepshroom", "Slice of Hare Meat", "Slice of Land Crab Meat", "Slime Oil", "Small Sword", "Snoll Gelato", "Snow God Core", "Snow Lily", "Sobbing Fungus", "Soil Gem", "Soil Geode", "Southern Mummy", "Spatha", "Speed Bow", "Sphene Earring", "Spicy Cracker", "Spool of Gold Thread", "Star Globe", "Starfall Tear", "Steam Clock", "Stearc Subligar", "Steel Ingot", "Steel Sheet", "Stick of Selbina Butter", "Sunsand", "Sunstone", "Super Reraiser", "Sutlac", "Tableware Set", "Targe", "Tariqah -1", "Tea Set", "Teeth Sack", "Ten of Coins", "Ten of Cups", "Ten of Cups Card", "Tenshodo Invite", "Terroanima", "Test Answers", "Thief's Tools", "Tiger Hide", "Tiger Leather", "Tiger Stole", "Time Hammer", "Tincture", "Tortilla", "Traveler's Hat", "Treant Bulb", "Tree Saplings", "Troll Pauldron", "Troll Vambrace", "Tuft of Colorful Hair", "Tunic", "Turquoise", "Turquoise Ring", "Turtle Shell", "Twinkle Powder", "Twinstone Earring", "Twitherym Scale", "Twitherym Wing", "Two of Swords", "Ulbuconut Milk", "Uleguerand Milk", "Umbril Ooze", "Undead Skin", "Urunday Lumber", "Velkk Mask", "Velkk Necklace", "Vellum", "Velvet Cloth", "Versa Breeches", "Vial of Desert Venom", "Vile Elixir", "Vile Elixir +1", "W. Spider's Web", "Walnut", "Walnut Log", "Wandering Bulb", "Warm Egg", "Water Crystal", "Watermelon", "White Bread", "White Cape", "White Rock", "Whitefish Stew", "Wild Onion", "Wild Pamamas", "Willow Fishing Rod", "Willow Log", "Willpower Torque", "Wind Crystal", "Windurst Salad", "Windurstian Tea", "Windurstian Tea Leaves", "Wisdom Soup", "Wolf Gorget", "Wolf Hide", "Wool Hat", "Wool Thread", "Woozyshroom", "Workbench", "Wrapped Bow", "Wyvern Skull", "Yagudo Cherry", "Yagudo Drink", "Yagudo Necklace", "Yahse Humus", "Yellow Liquid", "Yellow Rock", "Yew Log", "Yinyang Lorgnette", "Zafmlug Bass", "Zaru Soba", "Zeruhn Soot", "Zinc Ore", "ahtapot", "angelstone", "animal glue", "baked popoto", "balloon cloth", "beeswax", "block of animal glue", "bottle of Ahriman Tears", "bottle of Sieglinde Putty", "bowl of Whitefish Stew", "bowl of Wisdom Soup", "bowl of sutlac", "bunch of Grauberg Greens", "bunch of Wild Pamamas", "cermet chunk", "cilice", "clump of Boyahda Moss", "clump of Windurstian Tea Leaves", "darksteel ingot", "dhalmel leather", "electrum ingot", "flask of holy water", "gold ingot", "gorget", "goshenite", "handful of Pugil Scales", "high-quality eft skin", "holy water", "honey", "iolite", "istakoz", "istavrit", "istiridye", "jar of Umbril Ooze", "land crab meat", "linen cloth", "lizard tail", "loaf of White Bread", "mercanbaligi", "mythril ingot", "orichalcum ingot", "oxblood orb", "painite", "peiste leather", "peridot", "piece of Mahogany Lumber", "piece of Rosewood Lumber", "pile of answer sheets", "pinch of Bomb Ash", "pinch of Twinkle Powder", "pod of Blue Peas", "pot of San d'Orian Tea", "pot of honey", "pot of white honey", "rabbit hide", "ram leather", "set of Fish Bones", "shakudo ingot", "shall shell", "sheet of Vellum", "sheet of parchment", "silk cloth", "silk thread", "slice of Coeurl Meat", "slice of Dhalmel Meat", "slice of land crab meat", "sprig of Mistletoe", "square of Foulard", "square of Griffon Leather", "square of Lynx Leather", "square of Moblinweave", "square of Rainbow Cloth", "square of balloon cloth", "square of bugard leather", "square of cilice", "square of dhalmel leather", "square of linen cloth", "square of oil-soaked cloth", "square of peiste leather", "square of ram leather", "square of silk cloth", "square of smilodon leather", "square of velvet cloth", "square of wool cloth", "steel ingot", "stick of Cinnamon", "stick of Selbina Butter", "strip of Meat Jerky", "sunsand", "sutlac", "tiger leather", "turquoise", "vellum", "velvet cloth", "vial of Beastman Blood", "vial of Puppet's Blood", "vial of Slime Oil", "white honey", "wool cloth"],
 "counters": [
   {"zone": 50, "spot": "auction-counter", "label": "Auction Counter", "world": [-137.8, 79.2, -7.0]},
   {"zone": 235, "spot": "auction-counter", "label": "Auction Counter", "world": [-330.9, -68.0, -15.3]},

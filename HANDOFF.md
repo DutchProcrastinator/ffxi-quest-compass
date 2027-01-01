@@ -2,7 +2,7 @@
 Written 2027-01-02. How things work: `docs/notes.md`. Older work: "Recently Completed" in `TASKS.md`.
 
 ## Completed
-- Companion 1.7.0 and the app: items that can be listed on the Auction House lead to an Auction Counter when no NPC sells them; NPC items have "Auction House instead" (`tools/build_shops.py` on a sparse LandSandBoat clone with `data` and `scripts`, then `companion/tools/build_data.py`). Tests, and the trip bar in a browser; not seen in the app's window or the game.
+- Companion 1.7.1 and the app: items that can be listed on the Auction House lead to an Auction Counter when no NPC sells them; NPC items have "Auction House instead" (`tools/build_shops.py` on a sparse LandSandBoat clone with `data` and `scripts`, then `companion/tools/build_data.py`). Tests, and the trip bar in a browser; not seen in the app's window or the game.
 - Companion 1.5.11 and the app: FastCS advice in the own words of `distant-beliefs`, `kipdrix-the-faithful`, `moon-reading` and `traitor-in-the-midst` (steps 3, 4), so they get the Unload button; the app no longer hides it with BG Wiki's words on. The buttons need FastCS in Windower's `addons` folder; the owner's does not have it. Tests; not seen in the window or the game.
 - Companion 1.6.0 and the app: click a square to mark it (three colours), double-click to place your own marker with a route (`mark_square`, `place_marker` in `questcompass/controller.py`; `lib/marks.lua`). Tests, and the app's page in a browser with the demo; not seen in the app's window or the game.
 - Companion 1.5.9 and the app: marked squares follow the grid lines of the map pack in use, read from each map picture (`docs/notes.md`, "Map grid"). Checked on every map of the owner's packs and in tests; not seen in the window or the game.

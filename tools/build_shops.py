@@ -49,7 +49,7 @@ def item_names():
 def wanted(items):
     """{item id: every name the steps use for it}: what they ask you to bring, hand over or hold, and the items
     they name that are a link. items: server_items()."""
-    out, texts = {}, []
+    out, texts, known_names = {}, [], item_names()
     for file in (ROOT / "quests").glob("*.json"):
         data = json.loads(file.read_text(encoding="utf8"))
         if not isinstance(data, dict) or "steps" not in data:
@@ -59,9 +59,15 @@ def wanted(items):
         for row in rows:
             out.setdefault(row["item"], set()).add(row["name"])
         texts += [step.get(key, "") for step in data["steps"] for key in ("title", "head", "note", "text")]
+        # Items a step only checks that you hold: by the names its texts use, as written there.
+        said = "\n".join(texts[-4 * len(data["steps"]):])
+        for test in (test for step in data["steps"] for test in step.get("done", []) if "item" in test):
+            for name in known_names.get(test["item"], []):
+                if found := re.search(rf"(?<![\w']){re.escape(name)}(?!\w)", said, re.I):
+                    out.setdefault(test["item"], set()).add(found[0])
     text = "\n".join(texts)
     terms = set(wiki.TERMS)
-    for number, names in item_names().items():
+    for number, names in known_names.items():
         # A scroll has the name of its spell: "Sneak" in a text is not the item.
         if number in items and "scroll" not in items[number]["flags"]:
             for name in names:
