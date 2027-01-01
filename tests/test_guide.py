@@ -481,7 +481,7 @@ class GuideTest(unittest.TestCase):
         self.assertEqual(view["route"][0], view["me"]["at"])
         self.assertTrue(all(0 <= v <= 512 for p in view["route"] for v in p))
         self.assertFalse(view["guess"])
-        self.assertRegex(view["eta"], r"^ETA .+ (on a mount|on foot)$")
+        self.assertRegex(view["eta"], r"^ETA \d+:\d\d$")
         del self.guide.roads[88]
         view = self.guide.view({"zone": 88, "x": 380.1, "y": 144.1, "z": 0.7}, state, quest=VALOR)
         self.assertEqual((view["guess"], len(view["route"])), (True, 2))
@@ -489,10 +489,10 @@ class GuideTest(unittest.TestCase):
     def test_eta(self):
         """A mount is 8 yalms a second, running 5; a path is a bit longer than its line, a straight guess much longer."""
         way = [(0, 0), (800, 0, 5)]
-        self.assertEqual(guide.eta(way, True, False), "ETA 1 min 50 s on a mount")
-        self.assertEqual(guide.eta(way, False, False), "ETA 2 min 55 s on foot")
-        self.assertEqual(guide.eta(way, True, True), "ETA 2 min 20 s on a mount")
-        self.assertEqual(guide.eta([(0, 0), (1, 0)], False, False), "ETA 5 s on foot")
+        self.assertEqual(guide.eta(way, True, False), "ETA 1:50")
+        self.assertEqual(guide.eta(way, False, False), "ETA 2:55")
+        self.assertEqual(guide.eta(way, True, True), "ETA 2:20")
+        self.assertEqual(guide.eta([(0, 0), (1, 0)], False, False), "ETA 0:05")
 
     def test_travel(self):
         def ways(zone, goal, state, marks=None, x=0, y=0):

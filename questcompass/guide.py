@@ -446,12 +446,11 @@ class Roads:
 
 
 def eta(way, mounted, guess):
-    """How long walking a route takes, in words. way: its points in the game."""
+    """How long walking a route takes, as "ETA 1:30". way: its points in the game."""
     yalms = sum(math.dist(a[:len(b)], b[:len(a)]) for a, b in zip(way, way[1:]))
     seconds = yalms / (MOUNT if mounted else RUN) * (STRAIGHT if guess else ALONG)
     minutes, rest = divmod(max(5, 5 * round(seconds / 5)), 60)
-    words = " ".join(f"{n} {unit}" for n, unit in ((minutes, "min"), (rest, "s")) if n)
-    return f"ETA {words} {'on a mount' if mounted else 'on foot'}"
+    return f"ETA {minutes}:{rest:02d}"
 
 
 def last_seen(position, last):

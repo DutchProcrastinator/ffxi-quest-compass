@@ -34,10 +34,7 @@ local function eta(way, mounted, guess)
     for index = 2, #way do yalms = yalms + roads.dist(way[index - 1], way[index]) end
     local seconds = yalms / (mounted and MOUNT or RUN) * (guess and STRAIGHT or ALONG)
     seconds = math.max(5, 5 * math.floor(seconds / 5 + 0.5))
-    local minutes, rest, words = math.floor(seconds / 60), seconds % 60, {}
-    if minutes > 0 then words[#words + 1] = minutes .. ' min' end
-    if rest > 0 then words[#words + 1] = rest .. ' s' end
-    return ('ETA %s %s'):format(table.concat(words, ' '), mounted and 'on a mount' or 'on foot')
+    return ('ETA %d:%02d'):format(math.floor(seconds / 60), seconds % 60)
 end
 
 -- Which map of its zone a teleporter or exit is on; nil when there is none, or the ground doesn't say.
