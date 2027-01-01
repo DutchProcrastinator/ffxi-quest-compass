@@ -446,12 +446,13 @@ function drawText(v) {
   $("steps").replaceChildren(...v.steps.map((s, i) => {
     const row = make("li", undefined, `${s.state}${s.read ? " read" : ""}`), words = make("span"), note = make("small");
     const number = make("button", s.state === "done" ? "✓" : i + 1);
+    const box = s.state === "now" && !reading && tickBox(`Tick step ${i + 1}: ${s.title}`, {manual: i + 1});
     number.dataset.key = `step ${i}`;
     number.setAttribute("aria-label", `Read step ${i + 1}: ${s.title}${s.state === "done" ? ", done" : ""}`);
     number.setAttribute("aria-pressed", s.read);
     // The whole row reads the step, but its links keep doing their own thing.
     row.onclick = event => {
-      if (event.target.closest("a") || String(getSelection())) return;
+      if (event.target.closest("a, .tick") || String(getSelection())) return;
       send({peek: s.read || i === view.current ? null : i});
       document.querySelector("main").scrollTop = 0;
     };
@@ -465,6 +466,7 @@ function drawText(v) {
     words.append(...linked(s.title), note);
     row.append(number, words);
     if (s.signs) row.append(signs(s.signs));
+    if (box) row.append(box);
     return row;
   }), ...v.extras.map((e, i) => {
     // Left to do once the quest is finished: only you can tick these.
@@ -473,25 +475,33 @@ function drawText(v) {
     number.dataset.key = `extra ${i}`;
     number.disabled = !e.state;
     number.setAttribute("aria-label", `${e.state === "done" ? "Untick" : "Tick"} optional step: ${e.title}`);
-    number.onclick = () => send({extra: e.state === "done" ? i : i + 1});
+    // A click anywhere on a ticked one goes back to it; the number's click arrives here too.
+    if (e.state === "done") row.onclick = event => {
+      if (!event.target.closest("a") && !String(getSelection())) send({extra: i});
+    };
+    else number.onclick = () => send({extra: i + 1});
     words.append("Optional: ", ...linked(e.title));
     if (v.current < v.steps.length) words.append(make("small", undefined));
     words.querySelector("small")?.append(...linked(e.text));
     row.append(number, words);
+    if (e.state === "now" && !reading) row.append(tickBox(`Tick optional step: ${e.title}`, {extra: i + 1}));
     return row;
   }));
   if (focused) $("steps").querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus();
   });
   $("undo").hidden = !v.undo || reading;
-  $("tick").hidden = reading;
-  $("tick").disabled = !nextTick(v);
 }
 
-// What "Tick this step" does: the current step, or once the quest is finished the optional step that is next.
-function nextTick(v) {
-  if (v.current < v.steps.length) return {manual: v.current + 1};
-  const extra = v.extras.findIndex(e => e.state === "now");
-  return extra < 0 ? null : {extra: extra + 1};
+// The checkbox on the step you are on. Its label takes clicks a little around the box.
+function tickBox(name, message) {
+  const label = make("label", undefined, "tick"), box = make("input");
+  box.type = "checkbox";
+  box.title = "Tick this step";
+  box.dataset.key = "tick";
+  box.setAttribute("aria-label", name);
+  box.onchange = () => send(message);
+  label.append(box);
+  return label;
 }
 
 // The bar at the bottom: what matters while you play. What isn't known yet takes no room. The rest is on the Character page.
@@ -1355,7 +1365,6 @@ $("spawnpicture").onclick = () => $("spawnpicture").classList.toggle("big");
 $("spawnpictureimg").onerror = () => { $("spawnpicture").hidden = true; };
 $("floor").onchange = event => send({map: Number(event.target.value)});
 $("pick").onchange = event => send({quest: event.target.value});
-$("tick").onclick = () => send(nextTick(view));
 $("undo").onclick = () => send({undo: true});
 $("resume").onclick = () => send({rewind: view.peek});
 $("readback").onclick = () => send({peek: null});

@@ -65,7 +65,6 @@ The quest data, shared code and tests are copied (2026-12-31). Each item below i
     - Tests: the timing in `tests/test_addon.lua`, the median and filtering in Python.
 
 ## Asked 2027-01-01 (not started)
-- [ ] Tasks: replace the "Tick this step" button with a clickable checkbox on the current step, as in the add-on (`companion/questcompanion/lib/pages.lua`, the `check = true` row button). Clicking a ticked step goes back to it, as the add-on does. App side: `ui/index.html` (`#tick`), `ui/app.js` (the `steps` rendering), `ui/style.css` (`#steps button`).
 - [ ] Check for more things that didn't get ported properly, both ways between the app and the add-on (`AGENTS.md`: a feature goes in both forms).
 - [ ] Bottom bar: time, character and bags open the matching desktop sidebar icons (the clock window, the Character and Inventories pages). App only: `ui/app.js` `drawBar`, `PAGES`.
 - [ ] Inventory: in the desktop app's inventory page, give items that must not be sold (the "Don't sell" lists) a red border, and recommend moving them all into one storage bag, an empty or almost empty one if possible. Both forms (`AGENTS.md`): the app (`questcompass/guide.py`, `ui/`) and the add-on's inventory page (`companion/questcompanion/lib/pages.lua`), same session.
@@ -93,6 +92,7 @@ Ideas asked for by the owner, not planned and not to be built until asked. They 
 
 ## Recently Completed
 - [2027-01-01] App: another nation's Wings of the Goddess quests are no longer picked as next, listed or counted (the add-on already left them out). Tests; not seen in the window.
+- [2027-01-01] The app's "Tick this step" button is now a checkbox on the current step, as in the add-on; a click anywhere on a ticked optional step unticks it. Tests; the page seen in a browser at narrow and wide sizes (demo), not in the GTK or Windows window.
 - [2027-01-01] A teleport is offered within the same zone when it saves 30 seconds or more; travel times count mount speed (app, add-on 1.2.7). Tests; not seen in the window or the game.
 - [2027-01-01] A walking time (ETA) under the map, mounted or on foot (app, add-on 1.2.6). The owner measured the Beaucedine Glacier [S] walk and it matched. The add-on's line not looked at in the game.
 - [2027-01-01] Reading speed: type your own in Settings, and two switches (off by default) count cutscenes below 50 or above 400 words a minute (app, add-on 1.2.5). Tests; the app's page seen in a browser; not tried in the game.
