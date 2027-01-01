@@ -401,6 +401,27 @@ do      -- done with everything in Wings of the Goddess but the other nations' l
     assert(not theirs[nextq.campaign], nextq.id)
     assert(not story.mine(story.by_id['gifts-of-the-griffon'], memory, progress))
 end
+do      -- the next quest after one of your line is not another nation's, so its wait is told
+    local waits = require('lib/waits')
+    local valor = story.by_id['better-part-of-valor']
+    local progress = {quests = {}, events = {}, key_items = {}, items = {}}
+    local flags = {}
+    for _, id in ipairs({'the-fighting-fourth', valor.id}) do
+        local quest = story.by_id[id]
+        local log, byte = tostring(quest.done_log), math.floor(quest.done_bit / 8)
+        flags[log] = flags[log] or {}
+        flags[log][byte] = (flags[log][byte] or 0) + 2 ^ (quest.done_bit % 8)
+    end
+    for log, bytes in pairs(flags) do
+        local text = {}
+        for byte = 0, 127 do text[#text + 1] = ('%02x'):format(bytes[byte] or 0) end
+        progress.quests[log] = table.concat(text)
+    end
+    local memory = {ticks = {}}
+    assert(story.after(valor, memory, progress).id == 'fires-of-discontent')
+    local ahead = waits.ahead(valor, valor.steps - 1, memory, progress)
+    assert(ahead == 'Wait ahead: after this quest, Fires of Discontent needs a new game day and a zone change.', ahead)
+end
 local pages = require('lib/pages')
 local nothing = {quests = {}, events = {}, key_items = {}, items = {}}
 local app = {memory = {ticks = {}, marks = {}, logs = {}, events = {}}, view = {open = {}, scroll = {}}, res = require('resources'),

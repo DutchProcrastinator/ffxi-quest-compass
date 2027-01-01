@@ -297,11 +297,13 @@ local function context_of(memory, progress)
     return {progress = progress, campaign = campaign, plan = plan, known = {}, settled = settled(memory, progress, plan)}
 end
 
--- The next quest still to do after this one, in story order.
+-- The next quest still to do after this one, in story order, leaving out other nations' campaign quests: they stand
+-- at the same places in the order as your own line's.
 function story.after(quest, memory, progress)
     local context, list = context_of(memory, progress), story.list()
     for index = quest.index + 1, #list do
-        if not passed(list[index], context) then return list[index] end
+        local after = list[index]
+        if (not after.campaign or after.campaign == context.campaign) and not passed(after, context) then return after end
     end
 end
 

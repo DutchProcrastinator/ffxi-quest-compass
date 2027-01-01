@@ -2,6 +2,7 @@
 Written 2027-01-01. How things work: `docs/notes.md`. Older work: "Recently Completed" in `TASKS.md`.
 
 ## Completed
+- Add-on 1.3.3: the wait-ahead line leaves out other nations' Wings of the Goddess quests (`story.after` in `lib/story.lua`). Not seen in the game.
 - Other nations' Wings of the Goddess quests are left out of the app's next quest, list, counts and wait-ahead line (`other_campaign` in `questcompass/guide.py`). Not seen in the window.
 - Walking time moved into the goal's label on the map (app, companion 1.3.1). Add-on label not looked at in the game.
 - Countdown on timed steps and the square under the mouse on maps (app, add-on 0.20, companion 1.3.0). Not tried in the game.
@@ -14,7 +15,7 @@ Written 2027-01-01. How things work: `docs/notes.md`. Older work: "Recently Comp
 - Map squares now sit on the grid lines when zoomed in (add-on 1.2.1).
 
 ## Current State
-- All committed and pushed; tests pass. Release `companion-v1.2.7` is out.
+- All committed and pushed; tests pass. Release `companion-v1.3.3` is out.
 - The installed app (`~/.local/opt/quest-compass`) and the in-game add-on in Windower's `addons` folder are up to date. The owner still has to restart the app and `//lua reload questcompass` / `questcompanion`.
 - Not tried in the game: all of the above (above all the signature chat line as `incoming text` gives it, and whether an NPC stays targeted while you answer), and most features ported on 2026-12-31 and 2027-01-01 (see `TASKS.md`). Not seen in the app's own window.
 - Traced cliff: the Stone Monument and the exit at (-104, -428) in Sauromugue Champaign [S] have no walking way, in both forms (`ISLANDS`).
