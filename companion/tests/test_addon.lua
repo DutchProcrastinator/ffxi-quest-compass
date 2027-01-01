@@ -2506,6 +2506,24 @@ do
     assert(found[1].text:find('Where in the zone is not known', 1, true) and not found[1].map)
 end
 
+-- A route still leads somewhere when the most crowded place can't be a target, or no map can be told.
+do
+    local search, route = require('lib/search'), require('lib/route')
+    local monsters = search.in_zone(87).m
+    local map_of, spot = route.map_of, search.spot
+    -- Two places close together and one on its own.
+    monsters['Made Beast'] = {low = 1, high = 1, at = '0,0,0;1,0,0;90,0,0'}
+    route.map_of = function() return 1 end
+    search.spot = function(_, id) return id == 'monster:Made Beast:3' and {} or nil end
+    local found = search.maps('monster', 'Made Beast', 87)
+    assert(found[1].go.spot == 'monster:Made Beast:3', found[1].go.spot)
+    route.map_of = function() return nil end
+    found = search.maps('monster', 'Made Beast', 87)
+    assert(#found == 1 and not found[1].map and found[1].go.zone == 87 and not found[1].go.spot)
+    assert(found[1].text:find('3 spawn points. Which map of the zone is not known.', 1, true), found[1].text)
+    route.map_of, search.spot, monsters['Made Beast'] = map_of, spot, nil
+end
+
 -- Zoning: the bags read as empty until they are in, which must not be taken for progress.
 do
     events['incoming chunk'](0x00B, '\0\0\0\0')
