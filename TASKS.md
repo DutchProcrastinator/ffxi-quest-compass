@@ -101,6 +101,7 @@ Ideas asked for by the owner, not planned and not to be built until asked. They 
 - Grow from a quest companion into a general companion that can do it all.
 
 ## Recently Completed
+- [2027-01-01] App and its add-on (0.22): only Superwarp travel lines can be copied or sent; `//hp missing`, `warp`/`w`, `help`, `//ca return`, `//po assault` and the like are refused. Tests; not tried in the game.
 - [2027-01-01] App: Send is refused while no character is logged in; it wrote `command.txt` for the last one. Tests; not seen in the window or the game.
 - [2027-01-01] Optional steps left over no longer hold their quest after the followed nation changes; switching back brings them back (app, add-on 1.3.6). Tests; not seen in the window or the game.
 - [2027-01-01] Add-on 1.3.3: the wait-ahead line no longer looks at another nation's Wings of the Goddess quest, which hid the wait after Better Part of Valor. Tests; not seen in the game.

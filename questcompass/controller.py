@@ -27,8 +27,11 @@ GONE_AFTER = 10                                                 # seconds: after
 SETTLE = 5                                                      # seconds after arriving, for the game to send what you wear
 STYLES = ("mythril", "crystal", "cartographer")                  # the looks of the window, as the add-on's
 PAGES = ("log", "ports", "tour", "currencies", "guides", "settings", "profile", "inventory", "equipment", "upgrades")
-# The only commands the page may copy or send: Superwarp's travel commands, and FastCS off or on. The add-on checks again.
-COMMAND = re.compile(r"//(?!.* (?i:all|a|party|p|set)(?: |$))(?:(?:hp|sg|wp|po|ca|un) [A-Za-z0-9 '\[\]().#-]+|ew (?:enter|exit)|lua (?:un)?load fastcs)")
+# The only commands the page may copy or send: what travel.superwarp() makes, and FastCS off or on. The add-on checks again.
+# A first word such as "missing" or "return" makes Superwarp do something else than travel to a place.
+COMMAND = re.compile(r"//(?:ca port|po return|ew (?:enter|exit)|lua (?:un)?load fastcs|"
+                     r"(?!.* (?i:all|a|party|p|set)(?: |$))(?!ca (?i:port)(?: |$))(?:hp|sg|wp|po|ca|un) "
+                     r"(?!(?i:missing|help|warp|w|return|assault|domain|enter|exit)(?: |$))[A-Za-z][A-Za-z0-9 '\[\]().#-]*)")
 PICKUP = 3          # seconds for the add-on to take a command
 TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".webp": "image/webp"}
 

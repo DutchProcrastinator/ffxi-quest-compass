@@ -8,7 +8,7 @@
 -- switches it on in the app: a click there leaves a Superwarp or FastCS command in command.txt, which is run here.
 _addon.name = 'QuestCompass'
 _addon.author = 'quest-compass'
-_addon.version = '0.21'
+_addon.version = '0.22'
 _addon.commands = {'questcompass', 'qc'}
 
 local POSITION_DELAY, HEARTBEAT, PROGRESS_DELAY = 0.2, 2, 1
@@ -86,14 +86,19 @@ local function write(name, text)
     return file ~= nil
 end
 
--- "a" and "p" are Superwarp's short words for all and party.
 -- What the app may ask for: Superwarp's travel commands, never for other characters or to set a home point, and FastCS.
+local FIXED = {['//ca port'] = true, ['//po return'] = true, ['//ew enter'] = true, ['//ew exit'] = true,
+    ['//lua load fastcs'] = true, ['//lua unload fastcs'] = true}
+-- As the first word these make Superwarp do something else than travel to a place.
+local OTHER = {missing = true, help = true, warp = true, w = true, ['return'] = true, assault = true, domain = true,
+    enter = true, exit = true}
 local function allowed(text)
-    if text == '//lua load fastcs' or text == '//lua unload fastcs' or text == '//ew enter' or text == '//ew exit' then
-        return true
-    end
-    local system, rest = text:match("^//(%l%l) ([%w '%[%]%(%)%.#%-]+)$")
+    if FIXED[text] then return true end
+    local system, rest = text:match("^//(%l%l) (%a[%w '%[%]%(%)%.#%-]*)$")
     if not ({hp = true, sg = true, wp = true, po = true, ca = true, un = true})[system] then return false end
+    local first = rest:lower():match('^%S+')
+    if OTHER[first] or system == 'ca' and first == 'port' then return false end
+    -- "a" and "p" are Superwarp's short words for all and party.
     for word in rest:lower():gmatch('%S+') do
         if word == 'all' or word == 'a' or word == 'party' or word == 'p' or word == 'set' then return false end
     end

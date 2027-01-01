@@ -2,6 +2,7 @@
 Written 2027-01-01. How things work: `docs/notes.md`. Older work: "Recently Completed" in `TASKS.md`.
 
 ## Completed
+- App add-on 0.22: the command allowlists (`COMMAND` in `questcompass/controller.py`, `allowed` in `questcompass.lua`) take only Superwarp travel lines and FastCS. Not tried in the game.
 - Small gaps between the two forms ported both ways (app add-on 0.21, companion 1.3.5): among others, progress held while zoning in the in-game add-on, the finished quest's words, step notes and links there; campaign monsters, a locked zone's reason and "The whole story" in the app. Larger ones are under "To port" in `TASKS.md`. Not tried in the game.
 - The add-on's three styles as a setting in the app, and the map above the step's text (`ui/skins.css`). Looked at in demo mode at narrow and wide sizes, not beside the game; not seen on Windows.
 - Add-on 1.3.6: the optional-step hold is skipped while another nation is followed (`hold` in `questcompass/guide.py`, `story.current` in `lib/story.lua`). Not seen in the window or the game.

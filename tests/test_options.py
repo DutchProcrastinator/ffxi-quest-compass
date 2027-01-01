@@ -1,4 +1,7 @@
 """Ways of travel switched off, the map settings, your own floor and monster pictures. Needs no game files."""
+import re
+import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -114,14 +117,41 @@ class Commands(unittest.TestCase):
         self.assertFalse(file.exists())
         self.assertEqual(said[-1], "Log in to a character first")
 
+    def generated(self):
+        """Every command a route can show: each point, arriving in its own zone and in each zone Superwarp knows."""
+        ways = guide.Guide(ROOT / "quests", ZONES, NAMES).ways
+        names = {name for zones in travel.SHORT.values() for name in zones} | {"Port Jeuno", "Ru'Aun Gardens [S]"}
+        zones = {p.get("zone") for p in ways.points.values()} | {50} | travel.ESCHA | travel.ADOULIN
+        made = {travel.superwarp(p["kind"], p, p.get("zone"), NAMES.get(p.get("zone"), "x")) for p in ways.points.values()}
+        made |= {travel.superwarp(p["kind"], p, there, name)
+                 for p in ways.points.values() if p["kind"] != "waypoint"     # numbered by where you arrive
+                 for there in {p.get("zone"), 50}
+                 for name in (travel.SHORT["ca"] if p["kind"] == "campaign" else names)}   # campaigns go to the past only
+        made |= {travel.superwarp(p["kind"], p, there, "Port Jeuno") for p in ways.points.values()
+                 if p["kind"] not in ("waypoint", "campaign") for there in zones}
+        # The short names by themselves, with and without the number of a point.
+        made |= {f"//{system} {short}{tail}" for system, known in travel.SHORT.items()
+                 for short, _ in known.values() for tail in ("", " 1")}
+        return sorted(made - {None} | {"//ca port", "//po return", "//ew enter", "//ew exit",
+                                       "//lua load fastcs", "//lua unload fastcs"})
+
     def test_every_superwarp_command_is_allowed(self):
-        ways, refused = guide.Guide(ROOT / "quests", ZONES, NAMES).ways, set()
-        for p in ways.points.values():
-            zone = p.get("zone")
-            command = travel.superwarp(p["kind"], p, zone, NAMES.get(zone, "x"))
-            if command and not COMMAND.fullmatch(command):
-                refused.add(command)
-        self.assertEqual(refused, set())
+        self.assertEqual([c for c in self.generated() if not COMMAND.fullmatch(c)], [])
+
+    def test_only_travel_is_allowed(self):
+        for command in ("//hp missing", "//hp warp por 1", "//hp w por 1", "//hp Help", "//sg missing", "//un missing",
+                        "//ca return", "//ca port 1", "//po assault", "//po return x", "//hp  missing", "//hp set",
+                        "//hp por set", "//hp all por", "//ew domain", "//lua load other"):
+            self.assertIsNone(COMMAND.fullmatch(command), command)
+
+    @unittest.skipUnless(shutil.which("luajit"), "needs luajit")
+    def test_the_add_on_allows_them_too(self):
+        source = (ROOT / "addon/questcompass/questcompass.lua").read_text(encoding="utf8")
+        check = re.search(r"^local FIXED = .*?^local function allowed\(text\).*?^end$", source, re.M | re.S)[0]
+        check += "\nfor line in io.lines() do if not allowed(line) then print(line) end end\n"
+        done = subprocess.run(["luajit", "-e", check], input="".join(c + "\n" for c in self.generated()),
+                              capture_output=True, text=True, check=True)
+        self.assertEqual(done.stdout, "")
 
 
 class Floor(unittest.TestCase):

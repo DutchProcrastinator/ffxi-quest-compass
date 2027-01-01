@@ -82,7 +82,9 @@ local function request(text, character, age)
     now = now + 0.3; handlers.prerender()
 end
 request('//hp por 1'); request('//lua unload fastcs'); request('//ew exit')
-for _, text in ipairs({'//hp set', '//hp all por', '//hp a por', '//sg p x', '//hp w ALL por', '//hp por set', '//lua load other', '//hp a;input /shutdown', '/shutdown'}) do request(text) end
+for _, text in ipairs({'//hp set', '//hp all por', '//hp a por', '//sg p x', '//hp w ALL por', '//hp por set', '//lua load other', '//hp a;input /shutdown', '/shutdown',
+    '//hp missing', '//hp warp por 1', '//hp w por 1', '//hp Help', '//sg missing', '//un missing', '//ca return', '//ca port 1',
+    '//po assault', '//po return x', '//hp  missing', '//ew domain'}) do request(text) end
 request('//sg por', 7, 60); request('//sg por', 8)
 same(table.concat(ran, '|'), 'input //hp por 1|lua unload fastcs|input //ew exit')
 assert(io.open(folder .. 'data/command.txt'), "another character's request stays")
