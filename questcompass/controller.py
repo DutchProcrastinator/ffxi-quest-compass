@@ -559,6 +559,7 @@ class Controller:
         if character is not None and str(character) != getattr(self, "character", None):
             self.character = str(character)
             self.running, self.finished, self.destination, self.back = None, None, None, []
+            self.peek, self.number = None, None
         key = "demo" if self.is_demo else getattr(self, "character", "0")
         memory = self.state.setdefault("characters", {}).setdefault(key, {"events": [], "manual": {}})
         if not isinstance(memory["manual"], dict):      # before 2026-12-27 there was one quest
@@ -606,6 +607,7 @@ class Controller:
             memory.pop("quest", None)
             memory.pop("expansion", None)
             self.back = []
+            self.peek, self.number = None, None
             self.fastcs_off = False     # a restart of the game loads it again
         memory["session"] = session
         self.keep()

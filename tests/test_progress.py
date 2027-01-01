@@ -44,6 +44,21 @@ class Session(unittest.TestCase):
         control.new_session({"session": 9}, memory)
         self.assertEqual((memory.get("quest"), memory.get("expansion"), memory["campaign"]), (None, None, "windurst"))
 
+    def test_the_map_and_step_in_view_are_not_for_the_next_character_or_session(self):
+        control = controller(self)
+        memory = control.memory(1)
+        control.new_session({"session": 5}, memory)
+        control.peek, control.number = 2, 1
+        control.new_session({"session": 5}, control.memory(1))
+        self.assertEqual((control.peek, control.number), (2, 1))
+        control.memory(2)
+        self.assertEqual((control.peek, control.number), (None, None))
+        control.peek, control.number = 2, 1
+        control.new_session({"session": 9}, control.memory(1))
+        control.peek, control.number = 2, 1
+        control.new_session({"session": 12}, control.memory(1))      # the same character, logged in again
+        self.assertEqual((control.peek, control.number), (None, None))
+
 
 class WarpRing(unittest.TestCase):
     def test_once_after_arriving_until_taken_off_or_seen(self):
