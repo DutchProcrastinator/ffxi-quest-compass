@@ -458,6 +458,9 @@ def mark_kept(page, guide, res, progress, held, asked_for=None):
             asked, upgraded, _ = wanting(who, entry, asked_for) if entry else ([], [], None)
             if asked or upgraded:
                 item["keep"] = kept[item["id"]] = f"Don't sell: for {named(asked + upgraded)}."
+    for item in page.get("split", ()):
+        if item["id"] in kept:
+            item["keep"] = kept[item["id"]]
     return page | {"advice": gather(page["bags"], kept)}
 
 

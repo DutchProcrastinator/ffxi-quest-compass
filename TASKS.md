@@ -12,6 +12,7 @@ The quest data, shared code and tests are copied (2026-12-31). Each item below i
 - [x] Extra step icons (setting, 2026-12-31). Not tried in the game.
 - [x] Records of Eminence and the list of quests under way (2026-12-31, the Log page; `questcompass/records.py`, add-on 0.14). Not tried in the game.
 - [x] Links: check marks behind finished and current quests (were there already; now also under the ways to travel); Go back after any link (2026-12-31). Not tried in the game.
+- [x] Inventory: list of stacks in more than one bag that fit in fewer slots (app only, 2027-01-01). Looked at in a browser with demo bags; not in the app's window or the game.
 - [x] Inventory: red border on items not to sell, and which storage bag to gather them in (app; add-on 1.3.4 gives the advice on its Upgrades page) (2027-01-01). Not tried in the game or in the app's window.
 - [x] Upgrades: the "Don't sell" lists; maps you miss lead to their seller (2026-12-31). Not tried in the game.
 - [x] Routes: switch a kind of travel or Warp off; Superwarp and FastCS settings (2027-01-01; the app shows the commands, it sends none). Not tried in the game.

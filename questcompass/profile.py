@@ -170,7 +170,27 @@ def inventory(res, held):
             rows = bag.get("items") or []
             found.append({"key": key, "name": title, "used": len(rows), "size": bag.get("size", 0),
                           "items": [item(res, number, count) for number, count in rows]})
-    return {"bags": found}
+    return {"bags": found, "split": split(res, found)}
+
+
+def split(res, bags):
+    """The items whose stacks in different bags fit in fewer slots. Temporary items stay put."""
+    held = {}
+    for bag in bags:
+        if bag["key"] == "temporary":
+            continue
+        for entry in bag["items"]:
+            where = held.setdefault(entry["id"], (entry, {}))[1]
+            where[bag["name"]] = where.get(bag["name"], 0) + entry["count"]
+    out = []
+    for number, (entry, where) in held.items():
+        stack = res("items").get(number, {}).get("stack", 1)
+        # Each bag on its own after sorting, against all of it together.
+        slots = sum(-(-count // stack) for count in where.values()) - -(-sum(where.values()) // stack)
+        if stack > 1 and slots > 0:
+            out.append(entry | {"count": sum(where.values()), "slots": slots,
+                                "where": ", ".join(f"{count} in {name}" for name, count in where.items())})
+    return sorted(out, key=lambda entry: entry["name"])
 
 
 def equipment(res, held):

@@ -2,6 +2,7 @@
 
 - [2027-01-01] Names in the add-on's step list titles are not links, unlike the app: a click on a row reads that step, and Windower's text can't tell the two apart reliably. The notes under them are links.
 - [2027-01-01] The app offers "Load FastCS" after its step only when it sent the unload itself: a copied command may never have been run.
+- [2027-01-01] The app's inventory page lists stacks in more than one bag, only where combining them frees a slot (full stacks and gear are left out). App only — asked by the owner; the add-on has no inventory page.
 - [2027-01-01] Items not to sell on the app's inventory page have a red border and a line naming one storage bag to gather them in: the one with the least else in it that has room for all. Wardrobes (worn gear) and temporary items are not moved. The add-on has no inventory page (2026-12-30), so no border there; it gives the same line on its Upgrades page.
 - [2027-01-01] `questcompass.lua` is GPL-3.0-or-later like the rest — asked by the owner; BSD was only for the Windower submission, which is gone. Replaces the 2026-12-29 decision.
 - [2027-01-01] The app can send Superwarp and FastCS commands, off by default, else their button copies them — asked by the owner. Through `command.txt` in the add-on's folder, checked by both sides; replaces "shown, never sent" (2026-12-28) and "the app sends nothing". The in-game add-on keeps its own buttons, on by default, and has no Copy.

@@ -77,6 +77,16 @@ class UpgradesTest(unittest.TestCase):
     def bag(self, key, size, *ids):
         return {"key": key, "name": key, "size": size, "items": [{"id": i} for i in ids]}
 
+    def test_split(self):
+        stacks = {1: {"stack": 12}, 2: {"stack": 12}, 3: {"stack": 1}}
+        def bag(key, *items):
+            return {"key": key, "name": key, "items": [{"id": n, "name": str(n), "count": c} for n, c in items]}
+        # Two full stacks, gear, temporary items and two stacks in one bag only are left alone.
+        found = profile.split({"items": stacks}.get, [bag("inventory", (1, 7), (2, 12), (3, 1)), bag("sack", (1, 5), (2, 12), (3, 1)),
+                                                     bag("temporary", (1, 1))])
+        self.assertEqual([(i["name"], i["count"], i["slots"], i["where"]) for i in found], [("1", 12, 1, "7 in inventory, 5 in sack")])
+        self.assertEqual(profile.split({"items": stacks}.get, [bag("case", (1, 2), (1, 3))]), [])
+
     def test_gather(self):
         bag = self.bag
         # The one with the least else in it wins, before the one needing the fewest moves.

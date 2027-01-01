@@ -889,9 +889,9 @@ function tile(item, label) {
   return box;
 }
 
-let bags = null, advice = null;
+let bags = null, advice = null, split = [];
 const closed = new Set();
-window.showInventory = list => { bags = list.bags; advice = list.advice; drawBags(); };
+window.showInventory = list => { bags = list.bags; advice = list.advice; split = list.split; drawBags(); };
 function drawBags() {
   if (!bags) return;
   $("tip").hidePopover();
@@ -910,6 +910,22 @@ function drawBags() {
     box.append(head, grid);
     return [box];
   });
+  const apart = split.filter(i => !words || i.name.toLowerCase().includes(words));
+  if (apart.length) {
+    const box = make("details"), head = make("summary"), list = make("ul");
+    const slots = apart.reduce((sum, i) => sum + i.slots, 0);
+    head.append(make("b", "Stacks in more than one bag"), make("span", `frees ${slots} slot${slots > 1 ? "s" : ""}`));
+    box.open = Boolean(words) || !closed.has("split");
+    head.onclick = () => { if (!words) closed[box.open ? "add" : "delete"]("split"); };
+    list.append(...apart.map(i => {
+      const row = make("li"), text = make("div");
+      text.append(make("b", i.name), make("small", i.where));
+      row.append(tile(i), text);
+      return row;
+    }));
+    box.append(head, list);
+    found.unshift(box);
+  }
   $("bags").replaceChildren(...found.length ? found : [make("p", "Nothing found.", "note")]);
 }
 

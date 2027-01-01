@@ -38,10 +38,10 @@ def about(name):
                 "skills": {"great_axe": 424, "axe": 388, "sword": 368, "evasion": 373, "parrying": 334, "healing_magic": 210,
                            "enhancing_magic": 180, "fishing": 42, "cooking": 70, "woodworking": 11},
                 "trusts": [896, 897, 898], "spells": [1, 2, 7, 43, 47, 338, 339], "eminence": "00" * 8 + "40" + "00" * 119}
-    return {"bags": {"inventory": {"size": 55, "items": [[2521, 1], [4096, 36], [4112, 12], [4148, 4], [16535, 1], [12497, 1], [28540, 1]]},
+    return {"bags": {"inventory": {"size": 55, "items": [[2521, 1], [4096, 7], [4112, 12], [4148, 4], [16535, 1], [12497, 1], [28540, 1]]},
                      "safe": {"size": 60, "items": [[4097, 3]]},
                      "sack": {"size": 50, "items": [[4096, 5]]},
-                     "satchel": {"size": 80, "items": [[4097, 99], [640, 7], [13454, 1]]},
+                     "satchel": {"size": 80, "items": [[4097, 7], [640, 7], [13454, 1]]},
                      "wardrobe": {"size": 80, "items": [[16535, 1], [12497, 1], [12576, 1], [12832, 1], [13014, 1]]}},
             "equipment": {"main": 16535, "head": 12497, "body": 12576, "legs": 12832, "feet": 13014, "left_ring": 13454}}
 
