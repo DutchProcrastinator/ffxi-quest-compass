@@ -44,6 +44,7 @@ Written 2027-01-02. How things work: `docs/notes.md`. Older work: "Recently Comp
 - All committed and pushed; tests pass. Release `companion-v1.6.0` is out.
 - The installed app (`~/.local/opt/quest-compass`) and the in-game add-on in Windower's `addons` folder are up to date. The owner still has to restart the app and `//lua reload questcompass` / `questcompanion`.
 - Not tried in the game: all of the above (above all the signature chat line as `incoming text` gives it, and whether an NPC stays targeted while you answer), and most features ported on 2026-12-31 and 2027-01-01 (see `TASKS.md`). Not seen in the app's own window.
+- 2027-01-02: the owner checked the Upgrades page, prices, gear sets, menus, maps, timers, waits, routes, doors and warnings in the game.
 - Traced cliff: the Stone Monument and the exit at (-104, -428) in Sauromugue Champaign [S] have no walking way, in both forms (`ISLANDS`).
 
 ## Where things are
@@ -56,13 +57,10 @@ Written 2027-01-02. How things work: `docs/notes.md`. Older work: "Recently Comp
 - With more than one session at work, use a git worktree per change and rebase on `main`.
 
 ## `agy` queue
-- Small-scripts container, `/root/quest-compass-agy`; all finished jobs collected. 780 stubs left, 36 of them Abyssea side quests. Start a run only after the owner approves; `git pull` in its `repo/` first. `agy usage` is in `/root/.local/bin` (needs `SSH_CONNECTION`, as in `tools/run_side.py`).
-- Abyssea side quests: `systemd-run --unit=qc-agy-abyssea --collect /usr/bin/python3 /root/quest-compass-agy/tools/run_side.py abyssea-side` (log `abyssea-side.log`). The rest: unit `qc-agy-chain`, `tools/chain.py`.
-- Collecting: copy `repo/` and only the written `jobs/<id>/` into a new empty folder FETCHED, run `python3 -I ~/.local/share/qc-agy-queue/merge.py FETCHED PROJECT --write`, set map squares of new spots (`squares.py` there), `tools/build_wiki.py` (it rewrites every date in `bg-wiki/`: `git restore` the other files), `tools/build_roads.py` (new zones in `DRAWN`), `tools/check_quest.py SERVER`, tests. Reword step texts sharing ten words in a row with `bg-wiki/` (`copied.py QUEST...`).
+- No stubs left, so nothing to run. The runner is in `/root/quest-compass-agy` on the small-scripts container.
 
 ## Next Step
-The owner checks Proof of Valor in the game; fix what is wrong in `quests/proof-of-valor.json`, `questcompass/guide.py` or `companion/questcompanion/questcompanion.lua`.
-Then: the Upgrades page check (step 43 in `TASKS.md`) and the owner's other in-game checks there.
+The owner answers the questions on the items under "Asked, not started" in `TASKS.md`. Open in-game checks are under "Waiting on the owner or others" there.
 
 ## CI
 - 2027-01-01: the Python tests also run on every push and pull request with the shared workflow (`.github/workflows/test.yml`), beside `build.yml`.

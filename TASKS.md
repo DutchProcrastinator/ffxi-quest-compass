@@ -1,12 +1,9 @@
 # TASKS.md — Project State & Continuity Tracker
 
-## Current Focus
-- The owner's check of the Upgrades page in the game (step 43).
-- The checks in the game that are still open; old expansions wait for a server emulator.
+"App" is the desktop app with its add-on `vanasuitelink`; "add-on" is the in-game add-on `vanasuite`. Entries under "Recently Completed" keep the names of their time (Quest Compass, Companion).
 
-- [ ] Check the Auction House prices on the app's inventory page in its own window, against the game's Auction House (2027-01-01).
-- [ ] Check "Items to sell or drop" with your own bags: is everything on it really useless? (2027-01-01)
-- [ ] Check the gear sets on the Upgrades page in the game and in the app's window, also the pieces' sources and their maps (2027-01-01).
+## Current Focus
+- The owner's answers on the items under "Asked, not started".
 
 ## Auction House routes
 - [ ] Check in the game and the app's window (2027-01-02): click Flint Stone in Songbirds in a Snowstorm, then Distilled Water and "Auction House instead".
@@ -15,27 +12,15 @@
 - [ ] Faded Crystal, Hoptoad and Kupipi's Dilemma's two Rolanberries have no Auction House category in LandSandBoat: check in the game, or give them another source in `places.json`.
 - [ ] Items only mentioned in step texts or BG Wiki's words (not asked for or tested) can still open only the wiki.
 
+## Asked, not started
+- [ ] "Data gathering" button: collect the quests the player has completed into a file, and one button opens a GitHub issue in the browser with the text already pasted, so the player only submits it. Each entry: quest id, name and a checksum, so the owner can match quests without mix-ups. Open questions: the issue's URL length limit (a long list may need a file instead) and where the file is kept. No character name or id (`AGENTS.md`). Both forms.
+- [ ] Arrow that points the right way in 3D, like Zygor's for WoW: it turns with the character and points at the next step's place, in the game's 3D view if possible. Both forms. Ask the owner about the look before building.
+- [ ] About button: an About entry (in the app's settings or sidebar, and in the add-on's Settings page) with the version, the licence, BG Wiki's credit and licence link (CC BY-NC-SA 3.0, as `AGENTS.md` requires), and the project's links. Ask the owner what else goes on it before building. Both forms.
+
 ## To port to the app
-The quest data, shared code and tests are copied (2026-12-31). Each item below is in the add-on; its `companion/README.md` and `DECISIONS.md` say how it behaves. Not ported: what the add-on leaves out on purpose.
-- [x] The three styles, Mythril (default), Crystal and Cartographer, as a setting, and the map above the step's text (2027-01-01, `ui/skins.css`). Looked at in demo mode, not with the game.
-- [x] Data patches (2026-12-31, now shared in `questcompass/patches.py`): doors and Cavernous Maws, cliffs, barrier, shut gates and one-way spots, items to bring, optional steps after quests, items to keep, battles, game hours, gathering steps (data only, the scan is below), hunt spots. Not tried in the game.
-- [x] Items a step asks for, per bag; click one to go to its seller (2026-12-31, `shops.json`; `tools/build_shops.py` is shared now). Go back only after a click on an item; after other links it is in the Links item below. Not tried in the game.
-- [x] Extra step icons (setting, 2026-12-31). Not tried in the game.
-- [x] Records of Eminence and the list of quests under way (2026-12-31, the Log page; `questcompass/records.py`, add-on 0.14). Not tried in the game.
-- [x] Links: check marks behind finished and current quests (were there already; now also under the ways to travel); Go back after any link (2026-12-31). Not tried in the game.
-- [x] Inventory: list of stacks in more than one bag that fit in fewer slots (app only, 2027-01-01). Looked at in a browser with demo bags; not in the app's window or the game.
-- [x] Inventory: red border on items not to sell, and which storage bag to gather them in (app; add-on 1.3.4 gives the advice on its Upgrades page) (2027-01-01). Not tried in the game or in the app's window.
-- [x] Upgrades: the "Don't sell" lists; maps you miss lead to their seller (2026-12-31). Not tried in the game.
-- [x] Routes: switch a kind of travel or Warp off; Superwarp and FastCS settings (2027-01-01; the app shows the commands, it sends none). Not tried in the game.
-- [x] Map: wheel zoom, follow you, zoom to the route, floor choice within 2.5 yalms, mounts setting for dangers; wheel zoom and coordinates on the monster maps too (2027-01-01). Not tried in the game or in the app's window.
-- [x] Search: monster pictures (2027-01-01, `questcompass/models.py`). Not tried in the app's window.
-- [x] Gathering scan (2027-01-01, `questcompass/gathering.py`, add-on 0.16). Not tried in the game.
-- [x] Cutscene times at your own reading speed, with the scripts' pauses (2027-01-01, `questcompass/pace.py`, add-on 0.16). Not tried in the game.
-- [x] Progress: held during cutscenes and zoning; story order until Wings of the Goddess; a picked quest or expansion ends at logout; optional steps (the last already with the data patches). Not tried in the game.
-- [x] Warp Ring still equipped warning (2027-01-01). Not tried in the game.
 - [ ] A size setting for the window and its text (the add-on has 80% to 150%).
-- [ ] Mark one square for a moment by its name (the add-on's `//qcm h-7`). Marking by a click is in both (2027-01-01).
-- [ ] Cutscenes answered while the app is closed are forgotten after a relog: the app's add-on keeps the last 50 in memory only (the in-game one saves them all per character). The timed ones for reading speed likewise.
+- [ ] Mark one square for a moment by its name (the add-on's `//qcm h-7`). Marking by a click is in both.
+- [ ] Cutscenes answered while the app is closed are forgotten after a relog: `vanasuitelink` keeps the last 50 in memory only (the add-on saves them all per character). The timed ones for reading speed likewise.
 - [ ] Settings per character, as in the add-on; the app keeps one set for all. Ask the owner whether they want this.
 
 ## To port to the add-on
@@ -44,76 +29,40 @@ The quest data, shared code and tests are copied (2026-12-31). Each item below i
 - [ ] A countdown shows on the map only, so a zone without a map would have none (the app shows it above the step's text). Not checked whether a timed zone lacks a map.
 - [ ] Enter and the arrow keys don't pick a search result.
 
-## Immediate Next Steps
-46. Check in the game (the owner): click squares through the three colours, double-click a marker in this zone, on another floor and from the map window, walk its route, and double-click it away.
-44. Check in the game (the owner): the countdown in a timed battlefield or instance (does it start at the right moment, and does it match the log's time warnings? Everbloom Hollow itself was finished before the timer existed), and the square under the mouse in the add-on's two maps.
-45. Only eight steps have a `timer`. Add one to other steps with a time limit once their zone is known (escorts, assaults, Omen fights).
-43. Check the Upgrades page in the game (the owner), after restarting the app and `//lua reload questcompass` (add-on 0.13): are storage, jobs, weapon skills, Trusts, mounts and maps right for your character, are the skill caps the same as in the game's menu, and do the listed spells make sense?
-- Windower pull request open (https://github.com/Windower/Lua/pull/2626): answer what they ask, see `docs/windower-submission.md`. The owner has tested the app in the game with Wings of the Goddess only.
-2. Check the teleporter menus in-game (the owner): use the Runic Portal in Whitegate, ask a Campaign Arbiter for a teleport, and talk to your nation's outpost teleporter and a Unity teleporter: each list under My teleporters should fill in. Outposts are the least certain, they come only from the emulator. Not tested yet; the rest of this check was (2026-12-28).
-3. Test the missions and quests of expansions the owner already finished with a server emulator, later (task 31): they can't be played again. Does the app pick the right one, move on when it is finished, and do steps tick off? Set `checked` to true in a quest file, or remove it, once it was played.
-8. Check the regions in-game (the owner): is each place under the region the route names, in the menus of survival guides, home points and outposts?
-9. Check the "?" beside "Do you have ...?" in-game (the owner): does doing what it says make the question go away, and is the advice for checking it yourself right?
-11. Check the way round in Jugner Forest [S] (the owner): from the north-east part to the Survival Guide at G-11, out at L-6 and through Vunkerl Inlet [S] to its exit at D-10. Is that whole walk possible? Vunkerl Inlet [S] has a river and one-way spots too, which were not checked.
-17. Check the new missions in-game (the owner), above all where the sources are thin: see "Not certain in the quest data" in `docs/notes.md`.
-18. Check the waits in-game (the owner): does the time until the next game day match the game's clock, and do the 11 marked quests and missions really wait? Missions 2, 4 and 8 say "wait until the next game day" if nothing happens, but neither source names a wait, so they have no mark: do they wait?
+## Other work
+- [ ] Only some steps with a time limit have a `timer`. Add it to the others once their zone is known (escorts, assaults, Omen fights).
+- [ ] Spots no walking line reaches (`ISLANDS`): their mesh is cut off there (ledges, doors, warps). The route ends in a straight guess. Fixing one needs the way in, seen in the game (`JOINS` in `tools/build_roads.py`).
+- [ ] Test sending commands to the game for bugs and security holes, also in the real game (off by default, `sendCommands`): only Superwarp travel and FastCS load/unload can ever run (try to get past `COMMAND` in `vanasuite/controller.py` and `allowed` in `addon/vanasuitelink/vanasuitelink.lua`, also from the page, with a changed `command.txt`, and against Superwarp's other subcommands and their aliases); nothing runs with the setting off, twice, late or for another character; two game windows at once; Windows.
 
-- Check the fastest missing teleports route in-game (the owner): menu, Fastest missing teleports route, Start. Is the list what you miss, does it go on to the next stop after claiming (else press "I have it"), and is the order sensible? Say which stops you couldn't get into.
-20. Check Rhapsodies in-game (the owner): choose your current Rhapsodies mission under Show. Is it the one the game says, and does the app move on to the next one when it is finished? Does the way to Escha and Reisenjima go through the portals?
+## Waiting on the owner or others
+- [ ] Which page of a teleporter's menu each region is on (asked by the owner, for example: The Gustaberg Front is on page 2). Neither BG Wiki nor LandSandBoat says; the game draws the menu itself. Needed per kind of teleporter: the regions on each page, and whether a region with nothing unlocked still takes a place. If pages move with what is unlocked, show no number. Regions are under `regions` in `quests/travel.json`: add the pages in `tools/build_travel.py`.
+- [ ] Rhapsodies in the game: choose your current mission under Show. Is it the one the game says, and does the app move on when it is finished? Does the way to Escha and Reisenjima go through the portals?
+- [ ] In the game: are the nation, add-on, town and Crystal War logs read right, and does the sidebar with 12 entries look right? Not known: how the game reports The Voracious Resurgence, and an add-on's finished story.
+- [ ] New missions in the game, above all where the sources are thin: "Not certain in the quest data" in `docs/notes.md`.
+- [ ] Treasures of Aht Urhgan mission 48: is it really not completed, as the app shows it?
+- [ ] The app's own window: are the expansion list and its banners, the character tabs and the shorter bar as you want them?
+- [ ] The Windows version beside the game (someone with Windows): does it find the game and Windower, does the add-on load and the window follow, do the maps show (also with XIPivot), does a new-day notification arrive with the app closed, are the window's size and place kept?
+- [ ] The add-on checks not reported yet: B to K, L4, L5, M3 (clean install) and N in `ingame/TESTING.local.md` (private, not committed).
 
-- Look at the tidier window (the owner): in the app's own window, are the expansion list and its banners, the character tabs and the shorter bar as you want them?
+## Later, with a server emulator
+- [ ] Missions and quests of expansions the owner already finished: does the app pick the right one, move on when it is finished, and do steps tick off? Above all *Headstone Pilgrimage*, *The Road Forks* and *Three Paths*, where the order is free. Set `checked` to true, or remove it, once played.
+- [ ] Real-time testing with the emulator (asked by the owner). Nothing decided.
 
-- Check the saved maps (the owner): play in a few zones, close the game and disconnect its drive, then start the app. Do you see the last zone's map and the saved-maps notice?
-23. Also say on which page of the teleporter's menu the option is, for example: The Gustaberg Front is on page 2 (asked by the owner). The route now names only the region and the stop.
-    - Looked (2026-12-28): the local BG Wiki names no pages (its Home Point page lists the regions in the menu's order), and LandSandBoat only tells the game which places are unlocked; the game draws the menu itself. So it needs the owner: for each kind of teleporter, which regions are on which page, and whether a region with nothing unlocked still takes a place.
-    - If the pages move with what is unlocked, don't show a fixed number.
-    - Regions are under `regions` in `quests/travel.json`, made by `tools/build_travel.py`: add the pages there, not by hand. Check them in the game (the owner).
-28. Check the two story doors in-game (the owner): does the Blockaded Path still lead into Leafallia after Adoulin 4-3-5, and the Liseran Door into Outer Ra'Kaznar from 4-3-2 on? Where you arrive in Ra'Kaznar is taken to be near Lerene.
-29. Stubs for all quests and missions (asked by the owner): all imported with the game's data. Left: look at the sidebar with 12 entries, and check in the game that the nation, add-on, town and Crystal War logs are read right (the owner). Not known: how the game reports The Voracious Resurgence, and an add-on's finished story.
-35. Test the Zilart and Chains of Promathia steps with a server emulator, later (task 31): do they tick off, above all *Headstone Pilgrimage*, *The Road Forks* and *Three Paths*, where the order is free?
-30. Write our own steps for the stubs with `agy` (`docs/adding-quests.md`). Done: the Zilart and CoP missions (Claude); Rhapsodies, Adoulin, the three add-ons, The Voracious Resurgence, Bastok missions 1-1 to 2-3 and 156 Abyssea quests, the 27 storyline ones and 110 side quests among them, and the 28 San d'Oria and Windurst Crystal War nation quests (`agy`; not checked in the game). Left: 780 stubs, 36 of them Abyssea side quests.
-31. Test real-time with the server emulator (asked by the owner). Not started, nothing decided.
-32. Check the dangers on the map in-game (the owner): do the marks match where the monsters are, and are there too many in any zone?
-33. Check add-on 0.10 in-game (the owner): after `//lua reload questcompass` the app keeps showing your quests, with a banner until you change zones. Do steps with "you no longer have the item" stay unticked while zoning?
-34. Check the ring warning in-game (the owner): after `//lua reload questcompass` (add-on 0.11), use an XP or CP ring; does the warning stay away while you have the bonus, also across zones, and appear when it runs out or you cancel it?
-
-40. Check the Windows version beside the game (someone with Windows; the owner can't): does it find the game and Windower, does the add-on load and does the window follow, do the maps show (also with XIPivot), does a new-day notification arrive with the app closed, and is the window's size and place kept?
-41. Check Treasures of Aht Urhgan mission 48 in-game (the owner): is it really not completed, as the app shows it? The stub was added from the game's data; see `TASKS.md` "Recently Completed" (ToAU). Test with the owner's own progress, not a guess.
-44. Learn the player's own cutscene time (asked by the owner; planned only, build when asked).
-    - Add-on (a new version, still read-only): start timing when the status becomes "in event", stop at the end-of-event answer (0x05B, not the automated ones), restart for chained events, drop on logout. Write the last 50 (end time, zone, event, seconds) to `progress.json`.
-    - App: keep timings of quest steps' events with at least 100 words (leaves out menus and short chats); save the latest 50 seconds-per-word values with its progress, shared by all characters.
-    - Pace: the median of those and 5 starting values of 0.3 s per word (200 words a minute), so breaks and mashing through barely count.
-    - Page: "About 3 min of dialog to read" until 5 timings, then "About 4 min of cutscene, at your pace."
-    - Later, with plenty of timings: does a fixed time per scene plus a time per word fit better?
-    - Check in the game first (the owner): does a cutscene that starts on entering a zone set the status too? If not, time it from zone-in.
-    - Tests: the timing in `tests/test_addon.lua`, the median and filtering in Python.
-
-## Asked 2027-01-01 (not started)
-- [x] Check for more things that didn't get ported properly, both ways (2027-01-01): small gaps ported (app add-on 0.21, companion 1.3.5); the rest is under "To port" above. Not tried in the game.
-- [ ] "Data gathering" button: collect the quests the player has completed into a file, and one button opens a GitHub issue in the browser with the text already pasted, so the player only submits it. Each entry: quest id, name and a checksum, so the owner can match quests without mix-ups. Open questions before building: the issue's URL length limit (a long list may need a file instead), whether a character name or id goes in (no: `AGENTS.md`, and the owner's privacy rule), and where the file is kept. Both forms.
-- [ ] Arrow that points the right way in 3D, like Zygor's for WoW: it turns with the character and points at the next step's place, in the game's 3D view if possible. Both forms. Ask the owner about the look before building.
-- [ ] About button: an About entry (in the app's settings or sidebar, and in the add-on's Settings page) with the version, the licence, BG Wiki's credit and licence link (CC BY-NC-SA 3.0, as `AGENTS.md` requires), and the project's links. Ask the owner what else goes on it before building. Both forms.
-
-## To test: sending commands to the game (security)
-- [ ] Test thoroughly for bugs and security holes, also in the real game (off by default, `sendCommands`): only Superwarp travel and FastCS load/unload can ever run (try to get past `COMMAND` in `questcompass/controller.py` and `allowed` in `addon/questcompass/questcompass.lua`, also from the page, with a changed `command.txt`, and against Superwarp's other subcommands and their aliases); nothing runs with the setting off, twice, late or for another character; two game windows at once; Windows.
-
-## Active Bugs / Blockers
-- None known.
-
-## Final Task
-Only when nothing is left above: no open steps, tests in the game included, and no known bugs (asked by the owner).
-- Offer the add-on to Windower's own collection, so players can switch it on in the launcher. Prepare the files, then ask the owner before opening the pull request.
-  - The owner must agree to the BSD 3-clause licence for `questcompass.lua`; its text goes at the top of that file instead of GPL-3.0. The rest of the app stays GPL.
-  - Add a `readme.md` to the add-on's folder and an entry in `addons/addons.xml` (name, author, description, bug tracker), with no personal details.
-  - Pull request to the `dev` branch of `Windower/Lua`. They want add-ons small and clean, and maintain them after accepting. Rules: https://github.com/Windower/Lua/wiki/Writing-Addons
-  - AI-written code (checked 2026-12-27): no written rule found for or against it in their wiki page, repository or recent pull requests; their Discord was not checked. Byrth, who can merge there, merged fixes found with Gemini (Windower/Lua#2600); reviewers do question unproven claims ("did you use AI?", #2526). So say in the pull request that AI wrote it, test in the game first, and keep it small. Ask on their Discord before preparing it.
+## Known gaps, left as they are
+- Step notes that name another square than the marked spot: the far ones mean another place or have several possible positions on the server. Only the game can settle those; one-square differences are borders.
+- `check_quest.py`'s 41 ERROR lines are false alarms: items and events another server script handles, and incense spots that are one `???` that moves.
+- Maps: some vendor zones (Abyssea among them) have no walking line. No source for the Nyzul Isle and Colosseum maps.
+- No way known yet: Empyreal Paradox, and battle or instance zones such as Dynamis, Nyzul Isle, Walk of Echoes, Provenance.
+- Long walk estimates that may be gaps in the walking lines: Reisenjima, Castle Oztroja [S], Castle Zvahl Keep [S], Woh Gates, Rala Waterways.
 
 ## Far Future
-Ideas asked for by the owner, not planned and not to be built until asked. They don't hold back other tasks.
-- A phone app that connects with Quest Compass.
-- Grow from a quest companion into a general companion that can do it all.
+Ideas asked for by the owner, not planned and not to be built until asked.
+- A phone app that connects with Vana'Suite.
+- Grow from a quest guide into a general companion that can do it all.
 
 ## Recently Completed
+- [2027-01-02] The owner checked in the game: the Upgrades page, Auction House prices, "Items to sell or drop", gear sets, teleporter menus, maps and markers, timers, waits, routes, doors and warnings.
+- [2027-01-02] No quest files are stubs any more (all have their own steps; most are not checked in the game).
 - [2027-01-01] App and Companion 1.5.10: a zoomed map can be dragged. Tried in the app's page in a browser with demo data, not in its window or the game.
 - [2027-01-01] *Distorter of Time* is two steps: the way to the Regal Pawprints, and the fight. The first ticks itself while you are in Ruhotz Silvermines (`in_zone`). Tests; not tried in the game.
 - [2027-01-01] Companion 1.5.6 and the app: a short name is no longer a link inside a longer one (Lion in Lion Springs, Walnut in Walnut Door). Tests; not seen in the window or the game.
@@ -233,40 +182,7 @@ Ideas asked for by the owner, not planned and not to be built until asked. They 
 - [2026-12-27] Travel: fastest ways over the whole world, only with teleporters the player has, and a page to mark them.
 - [2026-12-27] First version: add-on, window, one quest, demo, tests, installer.
 
-## Quest Companion (the in-game add-on)
-
-### Current Focus
-1.0.2 is released on GitHub. Not tried in the game. The owner tested A1-A4, L1-L3, L6-L9, M1, M2 and M4 of the in-game checks on 2026-12-31; the other checks there wait until after 1.0.
-
-
-### After 1.0
-- The in-game checks not done yet: B to K, L4, L5, M3 (clean install) and N (0.99.9 to 0.99.11) in `TESTING.local.md` (private, not committed).
-
-### Immediate Next Steps
-- Spots no walking line reaches (`ISLANDS`): their mesh is cut off there (ledges, doors, warps). The route ends in a straight guess. Fixing one needs the way in, seen in the game (`JOINS` in `tools/build_roads.py`).
-
-### Judged, left as it is (2026-12-31)
-- Step notes that name another square than the marked spot: of the far ones, the rest mean another place (a zone entrance, an escort's goal) or have several possible positions on the server (markings, martellos, Memory Flux, Woh Gates and Kuftal Tunnel `???`, the four Quicksand Caves `???`). Only the game can settle those; one-square differences are borders.
-- `check_quest.py`'s 41 ERROR lines are false alarms: items and events another server script handles, and incense spots that are one `???` that moves.
-- Bug hunt: the generator scripts in `tools/` were read and the shipped texts scanned for wiki markup, nothing found. `questcompass/` apart from `guide.py` and parts of `wiki.py` were not proven (mostly the archived app's code).
-- Maps: In some vendor zones (Abyssea among them) there is no walking line. No source for the Nyzul Isle and Colosseum maps.
-
-### Later
-- No way known yet: Empyreal Paradox (behind a porter in The Garden of Ru'Hmet; no walking data for the zone), and battle or instance zones such as Dynamis, Nyzul Isle, Walk of Echoes, Provenance.
-- Long walk estimates that may be gaps in the walking lines, not real detours: in Reisenjima, Castle Oztroja [S], Castle Zvahl Keep [S], Woh Gates, Rala Waterways. (Abyssea has no walking lines at all: the map shows a straight line there.)
-- Bug hunt: every Lua file of the add-on and `tools/*.py` read once (2026-12-31).
-
-### Far Future
-Ideas asked for by the owner, not planned and not to be built until asked. They don't hold back other tasks.
-- A phone app that connects with Quest Companion.
-- Grow from a quest companion into a general companion that can do it all.
-
-### From Quest Compass (relevant here, not yet done)
-
-### Active Bugs / Blockers
-- None known.
-
-### Recently Completed
+## Recently Completed (the add-on, before it joined this repository)
 - [2026-12-31] Version 1.0.2: the data is in `guide.db` and `bg-wiki/words.db` instead of 510 files, after Windower's review. Tests; not tried in the game.
 - [2026-12-31] Version 1.0.1: the Superwarp and Unload FastCS buttons can be switched off in Settings (both on at first). Tests; not tried in the game.
 - [2026-12-31] Versions 0.99.9 to 0.99.11: a map you miss on Upgrades leads to the quickest vendor or to where it is got; In Defiant Challenge's crumb spots and seven squares fixed; routes through Delkfutt's Tower porters. Tests; not tried in the game.
