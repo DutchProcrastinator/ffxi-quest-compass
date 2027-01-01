@@ -23,7 +23,7 @@
 <nav id="tabs" class="row" aria-label="Your character" hidden><button data-page="profile">Character</button><button data-page="inventory">Inventories</button><button data-page="equipment">Equipment</button><button data-page="currencies">Currencies</button></nav>
 <main>
 <aside id="talking" role="status" hidden></aside>
-<section id="todo"><button id="goback" hidden>Go back</button><p id="finished" role="status" hidden></p><div id="reading" hidden><span></span><div class="row"><button id="resume">Continue from here</button><button id="readback">Back</button></div></div><div id="trip" hidden><div id="tripname"></div><div class="row"><button id="triphave">I have it</button><button id="tripskip">Skip</button><button id="triplist">All stops</button><button id="tripback"></button></div></div><h1 id="head"></h1><div id="wait" hidden><b></b><span></span></div><p id="text"></p><p id="length"></p><p id="unload" hidden>FastCS can get in the way here. Before the cutscene, type <code>//lua unload fastcs</code> in the game, and afterwards <code>//lua load fastcs</code>.</p><figure id="quote" hidden></figure><p id="noquote" hidden>No BG Wiki text for this step. This is Quest Compass's own.</p><p id="tally" role="status" hidden></p><div id="talk" hidden></div><div id="optional" hidden><b>Optional, now it is finished</b><p></p></div><p id="bring"></p><div id="claims" role="status" hidden></div></section>
+<section id="todo"><button id="goback" hidden>Go back</button><p id="finished" role="status" hidden></p><div id="reading" hidden><span></span><div class="row"><button id="resume">Continue from here</button><button id="readback">Back</button></div></div><div id="trip" hidden><div id="tripname"></div><div class="row"><button id="triphave">I have it</button><button id="tripskip">Skip</button><button id="triplist">All stops</button><button id="tripback"></button></div></div><h1 id="head"></h1><div id="wait" hidden><b></b><span></span></div><p id="text"></p><p id="length"></p><p id="unload" hidden></p><figure id="quote" hidden></figure><p id="noquote" hidden>No BG Wiki text for this step. This is Quest Compass's own.</p><p id="tally" role="status" hidden></p><div id="talk" hidden></div><div id="optional" hidden><b>Optional, now it is finished</b><p></p></div><p id="bring"></p><div id="claims" role="status" hidden></div></section>
 <section id="map">
 <svg id="svg" viewBox="0 0 512 512" role="img">
 <image id="img" width="512" height="512"/>
@@ -140,6 +140,8 @@
 <p class="note">The mouse wheel zooms a map, whatever these say.</p>
 <label class="check"><input id="superwarp" type="checkbox">Show Superwarp's command at teleports</label>
 <label class="check"><input id="fastcs" type="checkbox">Say how to unload FastCS at cutscenes</label>
+<label class="check"><input id="sendcommands" type="checkbox">Send these commands to the game</label>
+<p class="note">Off: their buttons copy the command. On: a click runs it in the game, through the add-on.</p>
 <label class="check"><input id="notify" type="checkbox">Notify when a new day starts</label>
 <label class="check"><input id="warpcheck" type="checkbox">Warn when Warp Ring is still equipped</label>
 <label class="check"><input id="timing" type="checkbox">Time cutscenes for reading times</label>

@@ -6,7 +6,7 @@
 Read `HANDOFF.md`, `TASKS.md` and `DECISIONS.md` before exploring or editing.
 
 ## Layout
-- `addon/questcompass/`: the add-on. Read-only towards the game: it never sends anything.
+- `addon/questcompass/`: the add-on. It sends nothing to the game, except a command the player asked to be sent (see Rules).
 - `questcompass/gamemaps.py`: the game's map table and map images; `floors.py`: which map a position is on; `cutscenes.py`: how much dialog a step's cutscene has (event numbers that aren't tests: `tools/build_cutscenes.py`). `search.py`: the search field. `models.py`: monster pictures from the game's model files (`models.json`, and `mounts.json` for the dangers setting, are written by `companion/tools/build_models.py` and `build_mounts.py`). `guide.py`: progress and the view; `travel.py`: fastest ways and owned teleporters; `collect.py`: the order to claim missing teleporters; no GUI code in any. `upgrades.py`: the Upgrades page (skill caps in `skills.json`, made by `tools/build_skills.py`). `records.py`: the Log page (`locks.json`, and `bg-wiki/items/uses.json` for "Don't sell", are made in quest-companion by `tools/build_locks.lua` and `build_uses.py`). `controller.py`: what the window does, shared. `app.py`: the Linux window. `win.py`: the Windows one, with `windows.py` (folders, Start menu), `server.py` and `ui/windows.js`. `demo.py`: made-up trip. `setup.py`: first start (finds the game, copies the add-on, app menu entry).
 - `quests/`: one JSON file per quest or mission (`order` is the place in the story), `places.json` (spots, roads, hints, zone lines to avoid) and `travel.json` (teleporters, zone lines; made by `tools/build_travel.py`, don't edit by hand). `spawns.json`: where monsters appear, made by `tools/build_spawns.py`. `roads.json` (lines to walk along) and `walks.json` (yalms on foot between places), made by `tools/build_roads.py`; run it again after adding a spot. `search.json`: every monster and NPC, made by `tools/build_search.py`. `questcompass/superwarp.json`: short zone names for Superwarp's commands, made by `tools/build_superwarp.py`.
 - `docs/adding-quests.md`: how to add a quest, for any agent; follow it exactly. `tools/check_quest.py` checks a quest's numbers against LandSandBoat.
@@ -25,8 +25,8 @@ Read `HANDOFF.md`, `TASKS.md` and `DECISIONS.md` before exploring or editing.
 ## Rules
 - Never commit game images, DATs, add-on output, character names or ids. Only exception: screenshots of the demo in `docs/screenshots/`, with the game's own maps, not an overlay's.
 - No names, usernames or home folder paths in committed files: use `~` or an argument.
-- Never write to the game's folders, except the add-on's own folder through `questcompass/setup.py`, after the player chose the game folder. Raise `_addon.version` with every change to the add-on: the app doesn't replace a higher version.
-- The `questcompass` add-on must stay read-only: no injected packets, no commands to the game.
+- Never write to the game's folders, except the add-on's own folder through `questcompass/setup.py` (the add-on, and `data/command.txt`), after the player chose the game folder. Raise `_addon.version` with every change to the add-on: the app doesn't replace a higher version.
+- The `questcompass` add-on sends no packets. Its only commands: Superwarp travel and FastCS load/unload, on a click, off by default (`sendCommands`). Ask the owner before widening that list.
 - Mark quest data and routes that were not checked in-game as such.
 - Always add BG Wiki's words with a new quest or mission: run `tools/build_wiki.py <name>` (more than one step: fill in its lines in `LOCAL` first) and put `bg-wiki/<name>.json` in the same change. No wiki page or local copy: say so, don't skip it silently.
 - BG Wiki text may be used, under its licence (see below). Text from other wikis and guides: write it in own words.

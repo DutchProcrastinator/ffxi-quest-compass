@@ -91,7 +91,7 @@ class Window(Adw.ApplicationWindow):
                             ("At every start: add this line at the end of Windower4/scripts/init.txt", setup.LOAD)):
             row = Adw.ActionRow(title=title, subtitle=text, subtitle_selectable=True, css_classes=["property"])
             copy = Gtk.Button(icon_name="edit-copy-symbolic", valign=Gtk.Align.CENTER, tooltip_text="Copy", css_classes=["flat"])
-            copy.connect("clicked", self.copy, text)
+            copy.connect("clicked", lambda _, text=text: self.copy(text))
             row.add_suffix(copy)
             lines.append(row)
         go = Gtk.Button(label="Continue", halign=Gtk.Align.CENTER, css_classes=["pill", "suggested-action"])
@@ -100,9 +100,9 @@ class Window(Adw.ApplicationWindow):
         box.append(lines)
         box.append(go)
         return Adw.StatusPage(title="The add-on is in Windower", icon_name="object-select-symbolic", child=Adw.Clamp(child=box, maximum_size=600),
-                              description="It tells Quest Compass where you are. It only reads: it sends nothing to the game.")
+                              description="It tells Quest Compass where you are. It sends nothing to the game unless you switch that on in Settings.")
 
-    def copy(self, _button, text):
+    def copy(self, text):
         self.get_clipboard().set(text)
         self.toasts.add_toast(Adw.Toast(title="Copied"))
 

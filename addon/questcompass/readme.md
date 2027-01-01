@@ -6,8 +6,12 @@ and Linux. It shows the next step, the map and the way there.
 
 The add-on shows nothing in the game. You need the app to see anything; download it from the link above.
 
-It is read-only towards the game: it sends no packets and no commands. It also makes no network connection. It reads
-what the game client already knows, including some incoming and outgoing packets, and only writes files.
+It sends no packets and makes no network connection. It reads what the game client already knows, including some
+incoming and outgoing packets, and writes files.
+
+By default it sends no commands either. Only when you switch on Send these commands to the game in the app (off by
+default), a click there runs a Superwarp travel command, or loads or unloads FastCS: the app leaves it in `command.txt`
+and the add-on runs it. Nothing else is accepted.
 
 ## Load
 

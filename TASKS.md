@@ -62,6 +62,14 @@ The quest data, shared code and tests are copied (2026-12-31). Each item below i
     - Check in the game first (the owner): does a cutscene that starts on entering a zone set the status too? If not, time it from zone-in.
     - Tests: the timing in `tests/test_addon.lua`, the median and filtering in Python.
 
+## Asked 2027-01-01 (not started)
+- [ ] Tasks: replace the "Tick this step" button with a clickable checkbox on the current step, as in the add-on (`companion/questcompanion/lib/pages.lua`, the `check = true` row button). Clicking a ticked step goes back to it, as the add-on does. App side: `ui/index.html` (`#tick`), `ui/app.js` (the `steps` rendering), `ui/style.css` (`#steps button`).
+- [ ] Check for more things that didn't get ported properly, both ways between the app and the add-on (`AGENTS.md`: a feature goes in both forms).
+- [ ] Bottom bar: time, character and bags open the matching desktop sidebar icons (the clock window, the Character and Inventories pages). App only: `ui/app.js` `drawBar`, `PAGES`.
+
+## To test: sending commands to the game (security)
+- [ ] Test thoroughly for bugs and security holes, also in the real game (off by default, `sendCommands`): only Superwarp travel and FastCS load/unload can ever run (try to get past `COMMAND` in `questcompass/controller.py` and `allowed` in `addon/questcompass/questcompass.lua`, also from the page, with a changed `command.txt`, and against Superwarp's other subcommands and their aliases); nothing runs with the setting off, twice, late or for another character; two game windows at once; Windows.
+
 ## Active Bugs / Blockers
 - None known.
 
@@ -79,6 +87,7 @@ Ideas asked for by the owner, not planned and not to be built until asked. They 
 - Grow from a quest companion into a general companion that can do it all.
 
 ## Recently Completed
+- [2027-01-01] App add-on 0.18: Superwarp and FastCS commands have a Copy button; Send these commands to the game (Settings, off by default) makes it Send. Tests and the page in a browser; not tried in the game or the app's own window.
 - [2027-01-01] Proof of Valor shows where you have the items people take, and your signature total from chat (app, add-on 0.17 and 1.2.0). Tests; the app's page seen in headless Firefox; not tried in the game.
 - [2026-12-31] Proof of Valor lists everyone to talk to, with routes and answers on screen while you talk to them (app, add-on 0.15 and 1.1.0). Tests; the app's page seen in headless Firefox; not tried in the game.
 - [2026-12-30] Real steps for 32 more Abyssea side quests, the Altepa and Uleguerand Dominion Ops among them (`agy`, on the owner's last weekly quota). Checked by the tools; not read through or checked in the game.

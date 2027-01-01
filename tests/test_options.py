@@ -6,9 +6,10 @@ from types import SimpleNamespace
 
 from test_collect import having
 from test_guide import NAMES, ROOT, ZONES, guide
-from questcompass import models
+from questcompass import models, travel
 from questcompass.collect import DEFAULT
-from questcompass.controller import MOUNTS, Controller, Dirs
+from questcompass.controller import COMMAND, MOUNTS, Controller, Dirs
+from questcompass.gamemaps import ADDON_DATA
 
 
 def control(test):
@@ -72,6 +73,43 @@ class Settings(unittest.TestCase):
                          [True, True, True, False, False])
         self.assertIn(102, MOUNTS)          # La Theine Plateau
         self.assertNotIn(230, MOUNTS)       # Southern San d'Oria
+
+
+class Commands(unittest.TestCase):
+    def test_copy_unless_switched_on(self):
+        made, copied, said = control(self), [], []
+        made.front.copy, made.front.toast = copied.append, lambda text, **_: said.append(text)
+        self.assertFalse(made.settings()["sendCommands"])
+        for text in ("//hp por 1", "//lua unload fastcs", "//hp set", "//sg all x", "//hp a por", "//sg p x", "//hp w ALL por", "//hp por set", "//lua load other", "//hp a;input /shutdown"):
+            made.on_message({"command": text})
+        self.assertEqual((copied, said), (["//hp por 1", "//lua unload fastcs"], []))
+        made.change_settings({"sendCommands": True})
+        made.on_message({"command": "//hp por 1"})
+        self.assertEqual((len(copied), said), (2, ["The game is not running"]))
+
+    def test_send(self):
+        made, said = control(self), []
+        made.front.toast = lambda text, **_: said.append(text)
+        windower = made.dirs.cache / "windower"
+        (windower / ADDON_DATA).mkdir(parents=True)
+        made.state["send_commands"], made.maps, made.install = True, True, (None, windower)
+        made.files = SimpleNamespace(read=lambda: ({}, {"character": 7}, True))
+        made.on_message({"command": "//hp por 1"})
+        file = windower / ADDON_DATA / "command.txt"
+        self.assertRegex(file.read_text(), r"^\d+ 7 //hp por 1\n$")
+        made.sent = 0, made.sent[1]
+        made.check_sent()
+        self.assertFalse(file.exists())     # not taken: taken back
+        self.assertIn("did not take", said[-1])
+
+    def test_every_superwarp_command_is_allowed(self):
+        ways, refused = guide.Guide(ROOT / "quests", ZONES, NAMES).ways, set()
+        for p in ways.points.values():
+            zone = p.get("zone")
+            command = travel.superwarp(p["kind"], p, zone, NAMES.get(zone, "x"))
+            if command and not COMMAND.fullmatch(command):
+                refused.add(command)
+        self.assertEqual(refused, set())
 
 
 class Floor(unittest.TestCase):

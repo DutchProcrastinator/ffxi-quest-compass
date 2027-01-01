@@ -365,6 +365,8 @@ function drawText(v) {
   write("text", v.text);
   $("length").textContent = v.length || "";
   $("unload").hidden = !v.fastcs;
+  part("unload", v.fastcs && [v.sendCommands], () => $("unload").replaceChildren("FastCS can get in the way here. Before the cutscene: ",
+    ...command("//lua unload fastcs", v.sendCommands), " Afterwards: ", ...command("//lua load fastcs", v.sendCommands)));
   $("noquote").hidden = !v.noQuote;
   $("quote").hidden = !v.quote;
   part("quote", v.quote, () => {
@@ -622,11 +624,18 @@ function drawClaims(v) {
 }
 
 // Only the chosen way is shown (the fastest, unless you picked another), until "More routes" is pressed.
+// A command for the game, with a button that copies it, or sends it when Settings says so.
+function command(text, sends) {
+  const button = make("button", sends ? "Send" : "Copy", "command");
+  button.setAttribute("aria-label", `${sends ? "Send to the game" : "Copy"}: ${text}`);
+  button.onclick = () => !sends && window.qcCopy ? window.qcCopy(text) : send({command: text});
+  return [make("code", text), " ", button];
+}
 let allRoutes = false, routesTo = null;
 function drawTravel(v) {
   $("travel").hidden = !v.travel;
   if (v.travel && v.travel.to !== routesTo) { routesTo = v.travel.to; allRoutes = false; }
-  part("travel", v.travel && [v.travel, allRoutes], () => {
+  part("travel", v.travel && [v.travel, allRoutes, v.sendCommands], () => {
     const t = v.travel;
     if (!t) return;
     const focused = document.activeElement?.dataset?.option, helped = document.activeElement?.dataset?.key;
@@ -644,10 +653,10 @@ function drawTravel(v) {
         card.setAttribute("aria-current", "true");
         card.tabIndex = -1;
         const list = make("ul");
-        list.append(...o.legs.map(([where, what, command]) => {
+        list.append(...o.legs.map(([where, what, typed]) => {
           const li = make("li");
           li.append(make("b", where), ": ", ...linked(what));
-          if (command) li.append(" ", make("code", command));
+          if (typed) li.append(" ", ...command(typed, v.sendCommands));
           return li;
         }));
         card.append(o.legs.length ? list : make("b", o.name), make("span", note));
@@ -737,7 +746,7 @@ window.openPage = name => {
   else if (view) { jump(); zoom(view); }
 };
 // Checkboxes that are nothing but a setting of the same name.
-const SETTINGS = [["zoomroute", "zoomRoute"], ["zoomclose", "zoomClose"], ["onfoot", "dangersOnFoot"], ["superwarp", "superwarp"], ["fastcs", "fastcs"], ["warpcheck", "warpRing"], ["timing", "timing"]];
+const SETTINGS = [["zoomroute", "zoomRoute"], ["zoomclose", "zoomClose"], ["onfoot", "dangersOnFoot"], ["superwarp", "superwarp"], ["fastcs", "fastcs"], ["sendcommands", "sendCommands"], ["warpcheck", "warpRing"], ["timing", "timing"]];
 window.showSettings = now => {
   $("wording").value = now.wording;
   $("notify").checked = now.notify;

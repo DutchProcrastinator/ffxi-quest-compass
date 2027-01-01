@@ -27,10 +27,11 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ]]
 
 -- Quest Compass: tells the desktop app where you are and how far your quests are.
--- Read-only: it sends nothing to the game or the server, only writes files in its data folder.
+-- It sends nothing to the game or the server and only uses files in its data folder. One exception, off unless the player
+-- switches it on in the app: a click there leaves a Superwarp or FastCS command in command.txt, which is run here.
 _addon.name = 'QuestCompass'
 _addon.author = 'quest-compass'
-_addon.version = '0.17'
+_addon.version = '0.18'
 _addon.commands = {'questcompass', 'qc'}
 
 local POSITION_DELAY, HEARTBEAT, PROGRESS_DELAY = 0.2, 2, 1
@@ -44,6 +45,7 @@ local ZONE_OUT, BAGS_DONE = 0x00B, 0x01D
 local EVENT = 4                                                                          -- the player's status in a cutscene or menu
 local TIMED = 20                                                                         -- answers to cutscenes kept for the app
 local WARP_RING = 28540
+local COMMAND_AGE = 5                                                                      -- seconds a request stays good
 -- What a step can ask you to gather at.
 local POINTS = {['Harvesting Point'] = true, ['Mining Point'] = true, ['Logging Point'] = true, ['Excavation Point'] = true}
 local LOADING_LIMIT = 60                                                                -- seconds, in case the game never says the bags are in
@@ -104,6 +106,38 @@ local function write(name, text)
         file:close()
     end
     return file ~= nil
+end
+
+-- "a" and "p" are Superwarp's short words for all and party.
+-- What the app may ask for: Superwarp's travel commands, never for other characters or to set a home point, and FastCS.
+local function allowed(text)
+    if text == '//lua load fastcs' or text == '//lua unload fastcs' or text == '//ew enter' or text == '//ew exit' then
+        return true
+    end
+    local system, rest = text:match("^//(%l%l) ([%w '%[%]%(%)%.#%-]+)$")
+    if not ({hp = true, sg = true, wp = true, po = true, ca = true, un = true})[system] then return false end
+    for word in rest:lower():gmatch('%S+') do
+        if word == 'all' or word == 'a' or word == 'party' or word == 'p' or word == 'set' then return false end
+    end
+    return true
+end
+
+-- A request is "when character command". Removed before it is run, so it runs once.
+local function run_request()
+    local file = io.open(folder .. 'command.txt', 'r')
+    if not file then return end
+    local line = file:read('*l') or ''
+    file:close()
+    local stamp, id, text = line:match('^(%d+) (%d+) (.-)\r?$')
+    local player = windower.ffxi.get_player()
+    if not player or tonumber(id) ~= player.id then return end      -- for another character's game
+    if not os.remove(folder .. 'command.txt') then return end
+    if math.abs(os.time() - tonumber(stamp)) > COMMAND_AGE or not allowed(text) then return end
+    if text:match('^//lua ') then
+        windower.send_command(text:sub(3))
+    else
+        windower.send_command('input ' .. text)
+    end
 end
 
 local function u16(data, at)
@@ -597,6 +631,7 @@ windower.register_event('prerender', function()
     if now >= next_position then
         next_position = now + POSITION_DELAY
         watch_status(now)
+        run_request()
         if now >= next_points then
             next_points = now + 1
             points = windower.ffxi.get_info().logged_in and read_points() or ''

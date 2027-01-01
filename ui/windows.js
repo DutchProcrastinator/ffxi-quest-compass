@@ -14,6 +14,9 @@
   window.addEventListener("error", event => window.qcErrors.push(String(event.message)));
   say({hello: true});
 
+  // A copy needs the click itself here, so the page does it.
+  window.qcCopy = text => navigator.clipboard.writeText(text).then(() => window.toast("Copied"));
+
   window.toast = (text, sticky) => {
     let box = document.getElementById("toasts");
     if (!box) {
@@ -80,7 +83,7 @@
     button(main, "Choose folder…", () => say({folder: true}));
   };
   window.showLoading = command => {
-    const main = screen("The add-on is in Windower", "It tells Quest Compass where you are. It only reads: it sends nothing to the game.");
+    const main = screen("The add-on is in Windower", "It tells Quest Compass where you are. It sends nothing to the game unless you switch that on in Settings.");
     for (const [title, text] of [["Now: type this in the game", "//" + command],
       ["At every start: add this line at the end of Windower's scripts\\init.txt", command]])
       row(main, title, text, "Copy", () => navigator.clipboard.writeText(text).then(() => window.toast("Copied")));

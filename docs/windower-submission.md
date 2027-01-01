@@ -17,12 +17,12 @@ guide that runs in its own window on Windows and Linux and shows the next step, 
 
 The add-on writes position and progress to JSON files in its `data` folder, and the app reads them.
 
-- Read-only: it injects and sends no packets, sends no commands to the game and opens no network connection.
+- It injects and sends no packets and opens no network connection. It sends no commands to the game, unless the player
+  switches that on in the app (off by default): then only Superwarp travel commands and FastCS load or unload, on a click.
 - It reads incoming packets, and the outgoing menu answer (0x05B) to see which cutscenes and menus you finished.
 - Without the app it shows nothing. The app is a separate download (GPL-3.0); only the add-on (BSD 3-clause) is in this
   pull request.
-- The app can show Superwarp commands as text for teleport steps. You type them yourself; neither the app nor this
-  add-on sends them.
+- The app shows Superwarp commands for teleport steps, with a button that copies them.
 - Tested in the game with Wings of the Goddess only.
 - The code was written with AI (Claude).
 

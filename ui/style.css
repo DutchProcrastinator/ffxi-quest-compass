@@ -118,6 +118,7 @@ a.completed::after{content:" âœ“";color:var(--ok)}a.underway::after{content:" â—
 .opt>b,.opt>span{display:block}.opt>span{color:var(--mute);font-size:13.5px}
 .opt ul{list-style:none;margin:0 0 4px;padding:0;color:var(--mute)}
 .opt li{padding:0 0 6px}.opt li b{color:var(--ink);font-weight:600}
+button.command{padding:0 8px;font-size:12.5px}
 /* A Superwarp command: one click selects it all, to copy into the game. */
 .opt code{display:inline-block;padding:0 7px;border-radius:6px;background:var(--panel);color:var(--ink);user-select:all;cursor:text;overflow-wrap:anywhere}
 #steps{list-style:none;margin:12px 0;padding:0}

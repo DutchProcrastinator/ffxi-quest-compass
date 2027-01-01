@@ -1,5 +1,6 @@
 -- Run: luajit tests/test_addon.lua   (stand-in for Windower; writes to a temporary folder)
 local handlers, now = {}, 100
+local ran = {}
 local folder = os.getenv('QC_TMP') .. '/'
 os.clock = function() return now end
 local inventory = {{id = 2521, count = 1}, {id = 0, count = 0}, {id = 2521, count = 2}, max = 80}
@@ -11,6 +12,7 @@ windower = {
     addon_path = folder, dir_exists = function() return true end, create_dir = function() end,
     register_event = function(name, f) handlers[name] = f end, add_to_chat = function() end,
     packets = {last_incoming = function() end},
+    send_command = function(text) ran[#ran + 1] = text end,
     ffxi = {
         get_info = function() return {logged_in = logged_in, zone = 87, time = 754} end,
         get_mob_array = function() return {} end,
@@ -72,6 +74,19 @@ assert(read('progress.json'):find('"currencies":{"2":[1700000000,', 1, true))
 -- The teleporters too, until the game sends them again.
 assert(read('progress.json'):find('"teleports":"03' .. ('00'):rep(63) .. '"', 1, true))
 handlers['incoming chunk'](0x063, '\0\0\0\0\6\0\68\0' .. '\7' .. ('\0'):rep(63))
+-- The app's commands: once each, only Superwarp and FastCS, fresh and for this character.
+local function request(text, character, age)
+    local f = assert(io.open(folder .. 'data/command.txt', 'w'))
+    f:write(('%d %d %s\n'):format(os.time() - (age or 0), character or 7, text))
+    f:close()
+    now = now + 0.3; handlers.prerender()
+end
+request('//hp por 1'); request('//lua unload fastcs'); request('//ew exit')
+for _, text in ipairs({'//hp set', '//hp all por', '//hp a por', '//sg p x', '//hp w ALL por', '//hp por set', '//lua load other', '//hp a;input /shutdown', '/shutdown'}) do request(text) end
+request('//sg por', 7, 60); request('//sg por', 8)
+same(table.concat(ran, '|'), 'input //hp por 1|lua unload fastcs|input //ew exit')
+assert(io.open(folder .. 'data/command.txt'), "another character's request stays")
+os.remove(folder .. 'data/command.txt')
 -- The signature count comes from the chat, not from what another player says.
 handlers['incoming text']('\30\2You have gathered 24 signatures for the north-bound petition!\30\1')
 handlers['incoming text']('Somebody : You have gathered 99 signatures for the north-bound petition!')

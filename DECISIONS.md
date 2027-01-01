@@ -1,5 +1,6 @@
 # DECISIONS.md — Architecture Decision Log
 
+- [2027-01-01] The app can send Superwarp and FastCS commands, off by default, else their button copies them — asked by the owner. Through `command.txt` in the add-on's folder, checked by both sides; replaces "shown, never sent" (2026-12-28) and "the app sends nothing". The in-game add-on keeps its own buttons, on by default, and has no Copy.
 - [2026-12-31] `quest-companion` was merged into this repository as `companion/`, with its history, and the repository renamed from `quest-compass` to `ffxi-quest-compass` — asked by the owner. The old repository is archived. Its releases up to 1.0.2 stay there; newer ones are tagged `companion-vVERSION` here, never marked latest. Older entries naming `source/` mean the top level; "the sibling" means the other form.
 - [2027-01-01] Quests of which only one can be done name each other in `instead`; taking one passes over the other. Quests the game never marks completed (The Swarm, A Moonlight Requite, Ad Infinitum) are `open`, so neither the whole story nor an expansion waits for them — from the Chronicle add-on's forum thread and issues; not checked in the game.
 

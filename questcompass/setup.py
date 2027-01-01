@@ -2,6 +2,7 @@
 import json
 import os
 import re
+import time
 from pathlib import Path
 
 from .gamemaps import ADDON_DATA, GAME, WINDOWER
@@ -78,6 +79,15 @@ def install_addon(windower):
     part.write_bytes(ours)
     os.replace(part, target)
     return "new" if there is None else "updated"
+
+
+def send_command(windower, character, text):
+    """Leaves a command for the add-on of this character to run, in its own folder. Returns the file; the add-on removes it."""
+    file = Path(windower) / ADDON_DATA / "command.txt"
+    part = file.with_suffix(".part")
+    part.write_text(f"{int(time.time())} {character} {text}\n", encoding="utf8")
+    os.replace(part, file)
+    return file
 
 
 def quoted(path):

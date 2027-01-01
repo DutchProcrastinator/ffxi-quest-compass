@@ -5,6 +5,7 @@ choose_folder(), toast(text, sticky=False), subtitle(text), later(function, valu
 locate(folder) returning what to keep in the config for it, and add_menu_entry()."""
 import json
 import os
+import re
 import struct
 import sys
 import threading
@@ -27,6 +28,9 @@ BONUSES = {249: "experience point", 579: "capacity point"}     # the game's stat
 GONE_AFTER = 10                                                 # seconds: after a zone change the game may send the effects late
 SETTLE = 5                                                      # seconds after arriving, for the game to send what you wear
 PAGES = ("log", "ports", "tour", "currencies", "guides", "settings", "profile", "inventory", "equipment", "upgrades")
+# The only commands the page may copy or send: Superwarp's travel commands, and FastCS off or on. The add-on checks again.
+COMMAND = re.compile(r"//(?!.* (?i:all|a|party|p|set)(?: |$))(?:(?:hp|sg|wp|po|ca|un) [A-Za-z0-9 '\[\]().#-]+|ew (?:enter|exit)|lua (?:un)?load fastcs)")
+PICKUP = 3          # seconds for the add-on to take a command
 TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".webp": "image/webp"}
 
 
@@ -88,6 +92,7 @@ class Controller:
         self.res, self.icons, self.banners = None, {}, {}    # Windower's lists, and the pictures read so far
         self.pictures = {}          # model number -> picture of a monster
         self.has_superwarp = self.has_fastcs = False
+        self.sent = None            # (when, file) of a command the add-on has not taken yet
         self.tour_key, self.tour_plan, self.tour_to = None, None, None      # what the plan was made for; (rows, lost); its next stop
         self.seen = None            # (progress, events) the page was last filled with
         self.destination = None     # (zone, spot or teleporter) of a route the player asked for, or the name of an item to buy
@@ -171,7 +176,8 @@ class Controller:
                 "dangers": self.state.get("dangers", True) is not False, "stepIcons": self.state.get("step_icons") is True,
                 "dangersOnFoot": self.state.get("dangers_on_foot") is True, "zoomRoute": self.state.get("zoom_route") is True,
                 "zoomClose": self.state.get("zoom_close") is True, "superwarp": self.state.get("superwarp", True) is not False,
-                "fastcs": self.state.get("fastcs", True) is not False, "warpRing": self.state.get("warp_ring", True) is not False,
+                "fastcs": self.state.get("fastcs", True) is not False,
+                "sendCommands": self.state.get("send_commands") is True, "warpRing": self.state.get("warp_ring", True) is not False,
                 "timing": self.state.get("timing", True) is not False,
                 "speedNote": pace.note(self.state.get("reading", {}), self.state.get("timing", True) is not False)}
 
@@ -179,7 +185,8 @@ class Controller:
         if change.get("wording") in ("own", "wiki"):
             self.state["wording"] = change["wording"]
         for name, key in (("dangersOnFoot", "dangers_on_foot"), ("zoomRoute", "zoom_route"), ("zoomClose", "zoom_close"),
-                          ("superwarp", "superwarp"), ("fastcs", "fastcs"), ("warpRing", "warp_ring"), ("timing", "timing")):
+                          ("superwarp", "superwarp"), ("fastcs", "fastcs"), ("sendCommands", "send_commands"),
+                          ("warpRing", "warp_ring"), ("timing", "timing")):
             if name in change:
                 self.state[key] = bool(change[name])
         if "stepIcons" in change:
@@ -253,6 +260,9 @@ class Controller:
             found = self.guide.link_maps(name, step.get("spots", ()), *(self.place or (None, None))[:2], words=words)
             if found:
                 self.call("showMaps", name, found)
+            return
+        if "command" in message:
+            self.command(str(message["command"]))
             return
         moved = any(k in message for k in ("quest", "expansion", "destination", "go", "claim", "tour", "rewind", "peek", "nation"))
         sought = "seller" in message and self.maps and bool(self.guide.sold(str(message["seller"])))
@@ -348,6 +358,40 @@ class Controller:
             if not self.is_demo:
                 save(self.dirs.state, self.state)
         self.tick()
+
+    def command(self, text):
+        """A command's button: copies it, or, when the player chose so in Settings, sends it to the game through the add-on."""
+        if not COMMAND.fullmatch(text):
+            return
+        if self.state.get("send_commands") is not True:
+            self.front.copy(text)
+            return
+        if self.is_demo:
+            self.front.toast("The demo sends nothing")
+            return
+        alive = False
+        if self.maps and not self.offline:
+            _, progress, alive = self.files.read()
+        if not alive or not progress.get("character"):
+            self.front.toast("The game is not running")
+            return
+        try:
+            self.sent = time.monotonic(), setup.send_command(self.install[1], progress["character"], text)
+        except OSError as error:
+            self.front.toast(f"Can't send the command: {error.strerror or error}")
+            return
+        self.front.toast(f"Sent {text}")
+
+    def check_sent(self):
+        """Says when the add-on did not take a command, and takes it back."""
+        if not self.sent or time.monotonic() - self.sent[0] < PICKUP:
+            return
+        file, self.sent = self.sent[1], None
+        try:
+            file.unlink()
+        except OSError:
+            return          # taken
+        self.front.toast("The add-on did not take the command. In the game: //lua reload questcompass", sticky=True)
 
     def remember(self):
         """Keeps where the player is, for "Go back" after a click on a link."""
@@ -577,6 +621,7 @@ class Controller:
         return quest
 
     def tick(self):
+        self.check_sent()
         if self.offline:
             self.look_for_game()
         if self.maps and self.ready:
@@ -670,6 +715,7 @@ class Controller:
                                ticked=self.guide.extras_ticked(quest, memory),
                                dangers=self.state.get("dangers", True) is not False and not on_foot, bags=self.about("items").get("bags"),
                                icons=self.state.get("step_icons") is True, gathered=gathered)
+        view["sendCommands"] = self.state.get("send_commands") is True
         view["zoomRoute"], view["zoomClose"] = self.state.get("zoom_route") is True, self.state.get("zoom_close") is True
         view["back"] = bool(self.back)
         view["picked"] = memory.get("quest") == quest["id"]
