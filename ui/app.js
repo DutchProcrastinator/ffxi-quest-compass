@@ -892,9 +892,9 @@ function tile(item, label) {
   return box;
 }
 
-let bags = null, advice = null, split = [], sells = [];
+let bags = null, advice = null, split = [], sells = [], junk = [];
 const closed = new Set();
-window.showInventory = list => { bags = list.bags; advice = list.advice; split = list.split; sells = list.sells || []; priceChoice(list.prices); drawBags(); };
+window.showInventory = list => { bags = list.bags; advice = list.advice; split = list.split; sells = list.sells || []; junk = list.junk || []; $("junk").checked = Boolean(list.junkOn); priceChoice(list.prices); drawBags(); };
 // The server to show Auction House prices of, off until chosen, and from how much an item gets a blue border.
 function priceChoice(p) {
   const fill = (id, first, values, title, chosen) => {
@@ -904,6 +904,7 @@ function priceChoice(p) {
   };
   fill("ahserver", [new Option("Off", "")], p.servers, v => v, p.server);
   fill("ahlimit", [], p.limits, v => `${v.toLocaleString("en")} gil`, p.limit);
+  $("ahdaily").checked = p.daily;
   $("ahnote").textContent = p.note;
   $("ahnote").hidden = !p.note;
 }
@@ -943,6 +944,9 @@ function drawBags() {
   const dear = sells.filter(i => !words || i.name.toLowerCase().includes(words));
   if (dear.length) found.unshift(stackList("sells", "Sells well on the Auction House", `${dear.length} item${dear.length > 1 ? "s" : ""}`,
     dear, i => [i.price, i.where], words));
+  const useless = junk.filter(i => !words || i.name.toLowerCase().includes(words));
+  if (useless.length) found.unshift(stackList("junk", "Items to sell or drop", `${useless.length} item${useless.length > 1 ? "s" : ""}`,
+    useless, i => [i.why, i.where], words));
   const apart = split.filter(i => !words || i.name.toLowerCase().includes(words));
   if (apart.length) {
     const slots = apart.reduce((sum, i) => sum + i.slots, 0);
@@ -1494,7 +1498,8 @@ $("goexpansion").onclick = () => {
 for (const name of ["log", "ports", "upgrades", "guides", "settings", "profile"]) $(`go${name}`).onclick = () => send({page: name});
 for (const tab of $("tabs").children) tab.onclick = () => send({page: tab.dataset.page});
 $("itemfilter").oninput = drawBags;
-for (const id of ["ahserver", "ahlimit"]) $(id).onchange = () => send({prices: {server: $("ahserver").value, limit: Number($("ahlimit").value) || null}});
+for (const id of ["ahserver", "ahlimit", "ahdaily"]) $(id).onchange = () => send({prices: {server: $("ahserver").value, limit: Number($("ahlimit").value) || null, daily: $("ahdaily").checked}});
+$("junk").onchange = () => send({junk: $("junk").checked});
 $("currenciesall").onchange = drawCurrencies;
 $("upgradesall").onchange = drawUpgrades;
 for (const place of ["inventory", "storage"]) $(`keep${place}`).onchange = event => send({keep: {[place]: event.target.checked}});

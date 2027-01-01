@@ -1,7 +1,7 @@
 """Auction House prices: reading FFXIAH's category pages and marking what sells for a lot."""
 import unittest
 
-from questcompass import prices
+from questcompass import prices, upgrades
 
 
 def row(number, gil, rate, stack=False):
@@ -38,6 +38,28 @@ class Prices(unittest.TestCase):
         self.assertEqual([(i["id"], i["where"]) for i in page["sells"]],       # dearest first, without what to keep
                          [(2, "1 in Inventory"), (1, "2 in Inventory, 1 in Mog Sack")])
         self.assertEqual(page["sells"][0]["price"], "50,000 gil each (about 1 sold a week)")
+
+    def test_daily(self):
+        kinds = {"single": [90000, 0.5], "stack": [20000, 2.0]}
+        self.assertEqual(prices.worth(kinds, 10000, True), (20000, "20,000 gil a stack (about 2 sold a day)"))
+        self.assertIsNone(prices.worth(kinds, 50000, True))
+
+    def test_junk(self):
+        lists = {"items": {1: {"en": "Orc Mask"}, 2: {"en": "Cure II", "flags": upgrades.SCROLL},
+                           3: {"en": "Cure III", "flags": upgrades.SCROLL}, 4: {"en": "Cipher: Zeid", "flags": upgrades.NO_SALE},
+                           5: {"en": "Snow Gem"}, 6: {"en": "Bone Chip"}},
+                 "spells": {2: {"en": "Cure II"}, 3: {"en": "Cure III"}, 900: {"en": "Zeid"}}}
+        rows = [{"id": n, "name": lists["items"][n]["en"], "count": 1} for n in range(1, 7)]
+        rows[4]["sell"] = "Auction House."      # sells for a lot: not junk
+        page = {"bags": [{"key": "inventory", "name": "Inventory", "items": rows}]}
+        found = upgrades.junk(page, lambda kind: lists[kind], {"spells": [2], "trusts": [900]}, None, {"1": 0, "5": 3987})
+        self.assertEqual([(i["name"], i["why"]) for i in found],
+                         [("Cipher: Zeid", "You know this already. Drop it: no shop buys it."),
+                          ("Cure II", "You know this already. Sell it to a shop."),
+                          ("Orc Mask", "No known use. Drop it: no shop buys it.")])
+
+    def test_junk_list_is_shipped(self):
+        self.assertGreater(len(upgrades.unused()), 10)
 
 
 if __name__ == "__main__":

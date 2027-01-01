@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 from urllib.parse import quote
 
+from . import prices
 from .guide import BAGS, has_bit
 from .profile import plain
 from .wiki import BASE, url
@@ -14,6 +15,8 @@ from .wiki import BASE, url
 SKILL_TABLE = Path(__file__).resolve().parent / "skills.json"
 # What quests and upgrades ask for each item, from BG Wiki (its licence, not GPL); companion/tools/build_uses.py.
 USES = Path(__file__).resolve().parent.parent / "bg-wiki" / "items" / "uses.json"
+JUNK = Path(__file__).resolve().parent / "junk.json"
+SCROLL, NO_SALE = 0x80, 0x1000      # item flags in Windower's list
 
 # Gear sets by job, from BG Wiki (its licence, not GPL); companion/tools/build_gearsets.py.
 GEAR = Path(__file__).resolve().parent.parent / "bg-wiki" / "items" / "gearsets.json"
@@ -508,6 +511,53 @@ def mark_kept(page, guide, res, progress, held, asked_for=None):
         if item["id"] in kept:
             item["keep"] = kept[item["id"]]
     return page | {"advice": gather(page["bags"], kept)}
+
+
+def unused(path=JUNK):
+    """{item number as text: what a shop pays, 0 for none} for the items nothing is known to use."""
+    try:
+        return json.loads(path.read_text(encoding="utf8"))["items"]
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+def junk(page, res, about, known_prices=None, listed=None):
+    """The items of the inventory page that only take up space: those nothing is known to use, and scrolls and
+    ciphers of what you have learned. Never one to keep or one that sells for a lot, so mark those first.
+    about: the add-on's profile.json; without it no scroll is judged."""
+    listed = unused() if listed is None else listed
+    learned = set(about.get("spells") or ()) | set(about.get("trusts") or ())
+    spells = {plain(s.get("en", "")): number for number, s in res("spells").items()}
+    found = {}
+    for bag in page["bags"]:
+        if bag["key"] == "temporary":
+            continue
+        for item in bag["items"]:
+            if "keep" in item or "sell" in item:
+                continue
+            entry = res("items").get(item["id"], {})
+            name = entry.get("en", "")
+            spell = None
+            if entry.get("flags", 0) & SCROLL:
+                spell = spells.get(plain(name))
+            elif name.startswith("Cipher: "):
+                spell = spells.get(plain(name[8:]))
+            if spell in learned:
+                why = "You know this already. " + ("Drop it: no shop buys it." if entry.get("flags", 0) & NO_SALE else "Sell it to a shop.")
+            elif str(item["id"]) in listed:
+                price = listed[str(item["id"])]
+                why = f"No known use. Sell to a shop for {price:,} gil each." if price else "No known use. Drop it: no shop buys it."
+            else:
+                continue
+            market = (known_prices or {}).get(str(item["id"]))
+            value = market and prices.worth(market, 0)
+            if value:
+                why += f" Auction House: {value[1]}."
+            where = found.setdefault(item["id"], (item, why, {}))[2]
+            where[bag["name"]] = where.get(bag["name"], 0) + item["count"]
+    return sorted((item | {"count": sum(where.values()), "why": why,
+                           "where": ", ".join(f"{count} in {bag}" for bag, count in where.items())}
+                   for item, why, where in found.values()), key=lambda row: row["name"])
 
 
 def upgrades(guide, res, progress, about, held, places=None):

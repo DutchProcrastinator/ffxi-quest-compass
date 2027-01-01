@@ -7,6 +7,7 @@ Written 2027-01-01. How things work: `docs/notes.md`. Older work: "Recently Comp
 - Companion 1.5.5: Settings always shows Reset read speed, as the app does; it was hidden when no timed cutscene was inside the limits (`lib/pages.lua`). Test; not tried in the game.
 - App and Companion 1.5.4: the teleports route takes a new order that is less than a second quicker (`questcompass/collect.py`, `lib/collect.lua`). Tests; not tried in the game.
 - The app's inventory page: blue border and a list for items that sell for a lot, priced by FFXIAH's medians for a chosen server (`questcompass/prices.py`), off until chosen. Looked at in a browser with demo data; a real read of Asura worked (10,726 items, 64 s). Not seen in the app's window.
+- Same page: "only what sells once a day", and "Items to sell or drop" (`upgrades.junk`; `junk.json` from `tools/build_junk.py SERVER`, where SERVER is `sql/` and `scripts/` copied out of the `landsandboat/server` image with `podman cp`).
 - App: the gathering spots stay, faint, on the last map after logout (`questcompass/controller.py`). Test; not seen in the window.
 - App: a character switch or a new session no longer keeps the step you were reading ahead, the map you picked or the travel option you chose (`questcompass/controller.py`). Tests; not tried in the game.
 - Companion 1.5.3: a timed cutscene is no longer lost when you zone or log out before its words are counted (`lib/pace.lua`). Tests; not tried in the game.

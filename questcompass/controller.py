@@ -319,7 +319,11 @@ class Controller:
             self.state["ah_server"] = server if server in prices.SERVERS else None
             if limit in prices.LIMITS:
                 self.state["ah_limit"] = limit
+            self.state["ah_daily"] = bool(wanted.get("daily"))
             self.price_failed.pop(server, None)      # chosen again: try again now
+            self.keep()
+        if "junk" in message and self.maps:
+            self.state["junk"] = bool(message["junk"])
             self.keep()
         if "option" in message:
             self.option = str(message["option"])
@@ -836,10 +840,12 @@ class Controller:
         server, limit = self.state.get("ah_server"), self.state.get("ah_limit", prices.LIMIT)
         if server not in prices.SERVERS:
             server = None
+        daily, wanted = self.state.get("ah_daily") is True, self.state.get("junk") is True
         known, note = self.price_list(server) if server else (None, "")
         if known:
-            page = prices.mark_sells(page, known, limit)
-        return page | {"prices": {"server": server or "", "limit": limit, "note": note,
+            page = prices.mark_sells(page, known, limit, daily)
+        page["junk"] = upgrades.junk(page, self.res, self.about("profile"), known) if wanted else []
+        return page | {"junkOn": wanted, "prices": {"server": server or "", "limit": limit, "daily": daily, "note": note,
                                   "servers": list(prices.SERVERS), "limits": list(prices.LIMITS)}}
 
     def price_list(self, server):

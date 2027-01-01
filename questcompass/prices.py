@@ -56,9 +56,11 @@ def often(rate):
     return f"about {round(rate * 7)} sold a week" if rate * 7 >= 1 else "rarely sold"
 
 
-def worth(kinds, limit):
-    """What an item sells for when that is at least limit, as one of it or as a stack: (gil, words), else None."""
-    sold = {kind: kinds[kind] for kind in ("single", "stack") if kind in kinds and kinds[kind][1] > 0}
+def worth(kinds, limit, daily=False):
+    """What an item sells for when that is at least limit, as one of it or as a stack: (gil, words), else None.
+    daily: only count what is sold at least once a day."""
+    sold = {kind: kinds[kind] for kind in ("single", "stack")
+            if kind in kinds and (kinds[kind][1] >= 1 if daily else kinds[kind][1] > 0)}
     if not sold or max(price for price, _ in sold.values()) < limit:
         return None
     words = ", ".join(f"{price:,} gil {'a stack' if kind == 'stack' else 'each'} ({often(rate)})"
@@ -66,13 +68,13 @@ def worth(kinds, limit):
     return max(price for price, _ in sold.values()), words
 
 
-def mark_sells(page, prices, limit):
+def mark_sells(page, prices, limit, daily=False):
     """The inventory page with "sell" (what it goes for) on every item that sells for a lot, and "sells": those
     of them you may sell, dearest first, with the bags that hold them."""
     held = {}
     for bag in page["bags"]:
         for item in bag["items"]:
-            value = worth(prices.get(str(item["id"]), {}), limit)
+            value = worth(prices.get(str(item["id"]), {}), limit, daily)
             if not value:
                 continue
             item["sell"] = f"Auction House: {value[1]}."
@@ -83,7 +85,7 @@ def mark_sells(page, prices, limit):
                      "where": ", ".join(f"{count} in {name}" for name, count in where.items())}
              for (_, words), item, where in sorted(held.values(), key=lambda row: (-row[0][0], row[1]["name"]))]
     for item in page.get("split", ()):
-        value = worth(prices.get(str(item["id"]), {}), limit)
+        value = worth(prices.get(str(item["id"]), {}), limit, daily)
         if value:
             item["sell"] = f"Auction House: {value[1]}."
     return page | {"sells": sells}
