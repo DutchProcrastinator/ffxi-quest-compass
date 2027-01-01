@@ -2,6 +2,7 @@
 Written 2027-01-01. How things work: `docs/notes.md`. Older work: "Recently Completed" in `TASKS.md`.
 
 ## Completed
+- Companion 1.5.2: a missing mob list no longer crashes the gathering point scan (`lib/scan.lua`). Tests; not tried in the game.
 - Companion 1.5.1: the talk overlay follows who you talk to; it kept the first NPC while the status stayed 4 (`lib/talk.lua`). Tests; not tried in the game.
 - Companion 1.4.1 and the app: no key items at all no longer ticks a `not_key_item` step (`questcompass/guide.py`, `lib/story.lua`). Holding progress while zoning was already in. Not tried in the game.
 - App add-on 0.23: loaded during a cutscene, it keeps the `progress.json` it finds for the same character until the scene ends. Not tried in the game.
@@ -24,7 +25,7 @@ Written 2027-01-01. How things work: `docs/notes.md`. Older work: "Recently Comp
 - Map squares now sit on the grid lines when zoomed in (add-on 1.2.1).
 
 ## Current State
-- All committed and pushed; tests pass. Release `companion-v1.4.1` is out.
+- All committed and pushed; tests pass. Release `companion-v1.5.2` is out.
 - The installed app (`~/.local/opt/quest-compass`) and the in-game add-on in Windower's `addons` folder are up to date. The owner still has to restart the app and `//lua reload questcompass` / `questcompanion`.
 - Not tried in the game: all of the above (above all the signature chat line as `incoming text` gives it, and whether an NPC stays targeted while you answer), and most features ported on 2026-12-31 and 2027-01-01 (see `TASKS.md`). Not seen in the app's own window.
 - Traced cliff: the Stone Monument and the exit at (-104, -428) in Sauromugue Champaign [S] have no walking way, in both forms (`ISLANDS`).

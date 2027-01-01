@@ -25,7 +25,7 @@ end
 function scan.look(zone, name)
     of, live = {zone, name}, {}
     local here, added = known(zone, name), false
-    for _, mob in pairs(windower.ffxi.get_mob_array()) do
+    for _, mob in pairs(windower.ffxi.get_mob_array() or {}) do
         if mob.name == name and mob.valid_target and (mob.x ~= 0 or mob.y ~= 0) then
             local key = ('%.0f %.0f'):format(mob.x, mob.y)
             local floor = floors.at(zone, mob.x, mob.y, mob.z or 0)

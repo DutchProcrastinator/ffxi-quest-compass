@@ -2410,6 +2410,11 @@ do
     assert(#points == 2)
     for _, spot in ipairs(points) do assert(spot.live == (spot.floor == 2)) end
     floors.at = at
+    -- No mob list: nothing is loaded, and the saved spots stay.
+    mobs = nil
+    assert(scan.look(81, 'Logging Point'))
+    points = scan.points()
+    assert(#points == 2 and not points[1].live and not points[2].live)
     os.remove(file)
     ffxi.get_mob_array = array
 end
