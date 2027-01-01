@@ -288,7 +288,7 @@ local function gear_sets(who)
         end
         local one = row(variant ~= '' and name .. ', ' .. variant or name, false, ('%d of %d'):format(have, #items), note, owned,
                         nil, links.url(found.page))
-        one.gear = true
+        one.gear, one.from = true, found.from
         rows[#rows + 1] = one
     end
     return section('gear', 'Gear sets: ' .. job.en, rows, "The item level 119 sets BG Wiki's contributors calculated for "

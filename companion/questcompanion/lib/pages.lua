@@ -946,10 +946,47 @@ local function character_now(app)
             stored = app.holdings(), slots = bags and app.slots()}
 end
 
+-- The way to who has a piece: the map window of that name, in the zone BG Wiki gives.
+local function show_source(app, kind, name, zone)
+    for _, row in ipairs(search.find(name, app.zone)) do
+        if row.kind == kind and row.name == name then
+            local zones = search.zones(row, app.zone)
+            local at = zones[1] and zones[1].zone
+            for _, known in ipairs(zones) do
+                if known.name == zone then at = known.zone end
+            end
+            if at then return app.show_found(row, at) end
+        end
+    end
+end
+
+-- Where a piece comes from: each source, with the quest or the map.
+local function source_rows(app, rows, name, sources)
+    for _, source in ipairs(sources or {}) do
+        local said, why, kind, key, zone = source[1], source[2], source[3], source[4], source[5]
+        add(rows, {text = said, size = 9, indent = 30, tight = true})
+        if why ~= '' then add(rows, {text = why, color = 'mute', size = 9, indent = 30, tight = true}) end
+        if kind == 'quest' then
+            add(rows, {buttons = {{'Open quest', function() app.open(key) end}}})
+        elseif kind ~= '' then
+            add(rows, {buttons = {{'Where and how to get there', function() show_source(app, kind, key, zone) end}}})
+        end
+    end
+    if not sources then add(rows, {text = "Where it comes from is not in the guide's data.", color = 'mute', size = 9, indent = 30}) end
+    add(rows, {buttons = {{'BG Wiki', function() app.open_url(links.url(name)) end}}})
+end
+
 local function gear_rows(app, rows, found)
     if found.need ~= '' then add(rows, {text = found.need, color = 'mute', size = 9, indent = 20, tight = true}) end
     for _, item in ipairs(found.items) do
-        add(rows, {text = item[1], right = item[2] and 'have' or '', color = item[2] and 'ok' or 'mute', size = 9, indent = 20, tight = true})
+        local name, base = item[1], (item[1]:gsub(' %(.*%)$', ''))
+        local key = 'piece ' .. found.name .. ' ' .. name
+        add(rows, {text = (app.view.open[key] and '- ' or '+ ') .. name, right = item[2] and 'have' or '',
+                   color = item[2] and 'ok' or 'mute', size = 9, indent = 20, tight = true, call = function()
+            app.view.open[key] = not app.view.open[key]
+            app.redraw()
+        end})
+        if app.view.open[key] then source_rows(app, rows, base, found.from[base]) end
     end
     add(rows, {buttons = {{'BG Wiki', function() app.open_url(found.wiki) end}}})
 end

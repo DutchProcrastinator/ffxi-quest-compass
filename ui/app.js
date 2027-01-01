@@ -941,8 +941,8 @@ window.showEquipment = e => {
 let upgrades = null;
 const unfolded = new Set();
 window.showUpgrades = list => { upgrades = list; drawUpgrades(); };
-function upgrade(r) {
-  if (r.gear) return gearSet(r);
+function upgrade(r, from) {
+  if (r.gear) return gearSet(r, from);
   const item = make("li", undefined, r.done ? "done" : r.done === false ? "" : "unknown"), head = make("div"), name = make("b", r.name);
   if (r.route) {       // a map you miss: its name leads to where it is got
     const link = make("a", r.name);
@@ -977,8 +977,38 @@ function upgrade(r) {
   item.append(row);
   return item;
 }
+// One place a piece comes from: the quest, or the way to who has it.
+function gearSource([said, note, kind, key, zone]) {
+  const item = make("li", said);
+  if (note) item.append(make("p", note));
+  if (kind) {
+    const button = make("button", kind === "quest" ? "Open quest" : "Where and how to get there");
+    button.setAttribute("aria-label", `${button.textContent}: ${said}`);
+    button.onclick = kind === "quest" ? () => { send({quest: key, page: ""}); document.querySelector("main").scrollTop = 0; }
+      : () => send({look: [kind, key, zone || null]});
+    item.append(button);
+  }
+  return item;
+}
+// A piece of a set: closed to its name, open to where it comes from.
+function gearPiece([name, owned], set, from) {
+  const item = make("li"), box = make("details"), head = make("summary"), list = make("ul");
+  const key = `piece ${set} ${name}`, about = from?.[name] ?? {from: []};
+  head.dataset.key = key;
+  head.className = owned ? "ok" : "";
+  head.append(make("b", `${owned ? "✓" : "○"} ${name}`));
+  box.open = unfolded.has(key);
+  head.onclick = () => unfolded[box.open ? "delete" : "add"](key);
+  list.append(...about.from.map(gearSource));
+  const link = make("a", "BG Wiki");
+  link.href = about.wiki;
+  link.setAttribute("aria-label", `BG Wiki: ${name}`);
+  box.append(head, about.from.length ? list : make("p", "Where it comes from is not in the guide's data."), link);
+  item.append(box);
+  return item;
+}
 // A gear set: closed to its name and how many pieces you have.
-function gearSet(r) {
+function gearSet(r, from) {
   const item = make("li"), box = make("details"), head = make("summary"), list = make("ul"), key = `gear ${r.name}`;
   head.dataset.key = key;
   head.append(make("b", r.name), make("span", r.note));
@@ -986,7 +1016,7 @@ function gearSet(r) {
   head.onclick = () => unfolded[box.open ? "delete" : "add"](key);
   box.append(head);
   if (r.need) box.append(make("p", r.need));
-  for (const [name, owned] of r.items) list.append(make("li", `${owned ? "✓" : "○"} ${name}`, owned ? "ok" : ""));
+  list.append(...r.items.map(piece => gearPiece(piece, r.name, from)));
   const link = make("a", "BG Wiki");
   link.href = r.wiki;
   link.setAttribute("aria-label", `BG Wiki: ${r.name}`);
@@ -1012,7 +1042,7 @@ function drawUpgrades() {
     if (s.note) box.append(make("p", s.note, "note"));
     const rows = s.rows.filter(r => all || !s.counted || !r.done);
     const list = make("ul");
-    list.append(...rows.map(upgrade));
+    list.append(...rows.map(r => upgrade(r, s.from)));
     box.append(rows.length ? list : make("p", "Nothing missing.", "note"));
     return box;
   });
