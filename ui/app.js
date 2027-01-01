@@ -786,8 +786,8 @@ window.openPage = name => {
     $(page).querySelector(".bar").after(tabs);
     for (const tab of tabs.children) tab.toggleAttribute("aria-current", tab.dataset.page === page);
   }
-  if (page) (onTab && !tabs.hidden ? tabs.querySelector("[aria-current]") : $(`${page}back`)).focus();
-  else if (view) { jump(); zoom(view); }
+  if (onTab && !tabs.hidden) tabs.querySelector("[aria-current]").focus();
+  if (!page && view) { jump(); zoom(view); }
 };
 // Checkboxes that are nothing but a setting of the same name.
 const SETTINGS = [["zoomroute", "zoomRoute"], ["zoomclose", "zoomClose"], ["onfoot", "dangersOnFoot"], ["superwarp", "superwarp"], ["fastcs", "fastcs"], ["sendcommands", "sendCommands"], ["warpcheck", "warpRing"], ["ringcheck", "rings"], ["timing", "timing"], ["countslow", "countSlow"], ["countfast", "countFast"]];
@@ -1421,7 +1421,6 @@ $("goexpansion").onclick = () => {
   list.style.left = `${button.getBoundingClientRect().right + 10}px`;
   (list.querySelector("[aria-current]") ?? list.firstChild)?.focus();
 };
-for (const name of PAGES) $(`${name}back`).onclick = () => send({page: ""});
 for (const name of ["log", "ports", "upgrades", "guides", "settings", "profile"]) $(`go${name}`).onclick = () => send({page: name});
 for (const tab of $("tabs").children) tab.onclick = () => send({page: tab.dataset.page});
 $("itemfilter").oninput = drawBags;
