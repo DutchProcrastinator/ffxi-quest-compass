@@ -15,6 +15,7 @@ Written 2026-12-31. How things work and what was found out: `docs/notes.md` (loo
 - Windower (`Windower4/`) and the game are below the `drive_c` named in `~/.config/quest-compass/config.json`.
 
 ## Completed
+- Fixed (2027-01-01): a long "Who to talk to" list pushed the map off the window; Route worked but showed nothing. The list and the step are now capped and scroll (`ui/style.css`). Seen in the built-in browser with made-up rows, not in the app's window.
 - Who to talk to (a step's `talk`, Proof of Valor so far), app (add-on 0.15) and in-game add-on 1.1.0: a route to each person, and their answers on screen while you talk to them (`lib/talk.lua`, `drawTalk` in `ui/app.js`). Not tried in the game: whether the NPC stays targeted during the conversation and the status is 4 there.
 - Add-on 1.0.5 and the app: only one of an exclusive quest pair is asked for, and quests the game never completes no longer hold up the story (`instead`, `open` in `quests/`). From Chronicle's forum and issues. Not tried in the game.
 - The Log page (quests under way, Records of Eminence; add-on 0.14), Go back after any link, and the Upgrades page's "Don't sell" lists and map sellers, ported from `../quest-companion` (step 3 of 5). Not tried in the game or in the app's window; the demo was clicked through in a browser at 800 and 1280 pixels.

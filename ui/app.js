@@ -67,7 +67,7 @@ let scrolled = [], restore = null;
 function follow(message) {
   scrolled.push(scrolls().map(box => box.scrollTop));
   send({...message, link: true, ...page && {page: ""}});
-  document.querySelector("main").scrollTop = 0;
+  document.querySelector("main").scrollTop = $("todo").scrollTop = 0;
 }
 $("goback").onclick = () => { restore = scrolled.pop() ?? null; send({back: true}); };
 // The window with a map: every place where a monster appears, or what the player searched for.
