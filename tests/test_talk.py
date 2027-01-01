@@ -44,3 +44,9 @@ class Talk(unittest.TestCase):
         self.assertIn("not seen yet", self.guide.tally(step, {}))
         self.assertEqual(self.guide.tally(step, {"petition": 12}), "Signatures: 12 of 20 needed.")
         self.assertEqual(self.guide.tally(step, {"petition": 35}), "Signatures: 35, enough to hand in.")
+
+    def test_tally_is_marked_when_enough(self):
+        marked = lambda **progress: self.guide.view({}, progress, quest="proof-of-valor")["tallied"]
+        self.assertFalse(marked())
+        self.assertFalse(marked(petition=19))
+        self.assertTrue(marked(petition=20))

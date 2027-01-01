@@ -343,6 +343,7 @@ function signs(found) {
 function drawTalk(v) {
   $("tally").hidden = !v.tally;
   write("tally", v.tally || "");
+  $("tally").classList.toggle("ok", v.tallied);
   $("talk").hidden = !v.talk?.length;
   part("talk", v.talk, () => $("talk").replaceChildren(make("b", "Who to talk to"), ...(v.talk || []).map(one => {
     const row = make("div"), text = make("span", `${one.label}, ${one.gives}`);

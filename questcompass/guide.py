@@ -1272,6 +1272,11 @@ class Guide:
             return f"{tally['name']}: not seen yet. The game tells the total in chat after the next one."
         return f"{tally['name']}: {count} of {tally['need']} needed." if count < tally["need"] else f"{tally['name']}: {count}, enough to hand in."
 
+    def tallied(self, step, progress):
+        """Whether that count is enough to hand in."""
+        tally = step.get("tally")
+        return bool(tally) and progress.get(tally["key"], 0) >= tally["need"]
+
     # Everything the window needs
 
     def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None, destination=None, wording=None, undone=(), floor=None, now=None, times=None, peek=None, dangers=True, ticked=0, bags=None, icons=False, gathered=None, timer=None):
@@ -1336,9 +1341,11 @@ class Guide:
             me, cell = None, cell_name(*to_map(maps[floor], position["x"], position["y"]))
 
         level = next(iter(progress.get("jobs", {}).values()), None)     # the add-on writes the main job first
+        counting = steps[current] if current < len(steps) else step     # the count is of the step you are on
         out = {
             "spots": pointed(step), "note": step.get("note", ""),       # for maps opened from a link
-            "talk": talk, "talking": talking, "tally": self.tally(steps[current] if current < len(steps) else step, progress),
+            "talk": talk, "talking": talking, "tally": self.tally(counting, progress),
+            "tallied": self.tallied(counting, progress),
             "dangers": self.search.dangers(zone, level, chosen) if dangers and entry else [],
             "nation": {"original": self.home_of(progress), "wotg": self.campaign}.get(self.expansion(quest)),     # None: it plays no part
             "id": quest["id"], "picked": picked in self.by_id, "label": quest["label"], "wiki": url(quest.get("page", quest["name"])),
