@@ -15,6 +15,7 @@ Written 2026-12-31. How things work and what was found out: `docs/notes.md` (loo
 - Windower (`Windower4/`) and the game are below the `drive_c` named in `~/.config/quest-compass/config.json`.
 
 ## Completed
+- Proof of Valor (2027-01-01): item lines per person (`needs`) and the signature count from chat (`tally`), app (add-on 0.17) and in-game add-on 1.2.0. Not tried in the game: the chat line as `incoming text` gives it, above all.
 - Fixed (2027-01-01): a long "Who to talk to" list pushed the map off the window; Route worked but showed nothing. The list and the step are now capped and scroll (`ui/style.css`). Seen in the built-in browser with made-up rows, not in the app's window.
 - Who to talk to (a step's `talk`, Proof of Valor so far), app (add-on 0.15) and in-game add-on 1.1.0: a route to each person, and their answers on screen while you talk to them (`lib/talk.lua`, `drawTalk` in `ui/app.js`). Not tried in the game: whether the NPC stays targeted during the conversation and the status is 4 there.
 - Add-on 1.0.5 and the app: only one of an exclusive quest pair is asked for, and quests the game never completes no longer hold up the story (`instead`, `open` in `quests/`). From Chronicle's forum and issues. Not tried in the game.

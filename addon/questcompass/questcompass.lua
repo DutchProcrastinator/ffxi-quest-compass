@@ -30,7 +30,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 -- Read-only: it sends nothing to the game or the server, only writes files in its data folder.
 _addon.name = 'QuestCompass'
 _addon.author = 'quest-compass'
-_addon.version = '0.16'
+_addon.version = '0.17'
 _addon.commands = {'questcompass', 'qc'}
 
 local POSITION_DELAY, HEARTBEAT, PROGRESS_DELAY = 0.2, 2, 1
@@ -93,6 +93,7 @@ local session                       -- when you logged in or the add-on was load
 local arrived                       -- when you last came into a zone
 local scene                         -- when the cutscene you are in began, as os.clock
 local last_status
+local petition                      -- signatures for the north-bound petition, as the game last said in chat
 local timed = {}                    -- {when, event, seconds} of your latest answers, for your reading speed
 local points, next_points = '', 0   -- gathering points loaded around you, as JSON
 
@@ -184,6 +185,7 @@ local function keep_logs(id)
         if file then
             for line in file:lines() do
                 local kind, flags = line:match('^q (%d+) (%x+)')
+                petition = petition or tonumber(line:match('^p (%d+)'))
                 local done = line:match('^e (%x+)')
                 local limit, points, max = line:match('^m (%d+) (%d+) (%d+)')
                 kind = tonumber(kind)
@@ -203,6 +205,7 @@ local function keep_logs(id)
     local lines = {}
     for kind, flags in pairs(quests) do lines[#lines + 1] = ('q %d %s\n'):format(kind, flags) end
     if eminence then lines[#lines + 1] = 'e ' .. eminence .. '\n' end
+    if petition then lines[#lines + 1] = ('p %d\n'):format(petition) end
     if merits then lines[#lines + 1] = ('m %d %d %d\n'):format(merits.limit, merits.points, merits.max) end
     if records.active then lines[#lines + 1] = 'a ' .. records.active .. '\n' end
     if records.bytes then lines[#lines + 1] = 'b ' .. records.bytes .. '\n' end
@@ -370,6 +373,7 @@ local function progress()
     end
     if #held > 0 then more = more .. (',"currencies":{%s}'):format(table.concat(held, ',')) end
     if restored and not zoned then more = more .. ',"kept":true' end
+    if petition then more = more .. (',"petition":%d'):format(petition) end
     if unity ~= nil then more = more .. ',"unity":' .. tostring(unity) end
     if records.active or next(records.done) then more = more .. ',"records":' .. json(records) end
 
@@ -554,6 +558,12 @@ windower.register_event('incoming chunk', function(id, data)
     elseif CURRENCIES[id] then save_money(CURRENCIES[id], hex(data)) end
 end)
 
+-- The number of signatures is only told in chat. What a player says starts with their name, so it doesn't count.
+windower.register_event('incoming text', function(text)
+    local plain = text:gsub('[\30\31].', ''):gsub('%c', ' ')
+    petition = tonumber(plain:match('^%s*You have gathered (%d+) signatures? for the north%-bound petition')) or petition
+end)
+
 -- The game answers a cutscene or menu when it ends. Automated answers come halfway.
 windower.register_event('outgoing chunk', function(id, data, modified, injected)
     if id ~= DIALOG_CHOICE or #data < 20 then return end
@@ -577,7 +587,7 @@ windower.register_event('logout', function()
     gil, bag, experience = nil, nil, nil
     money, money_of = {}, nil
     status, masters, merits, eminence, played, last_profile, last_items = {}, nil, nil, nil, nil, nil, nil
-    loading, zoned, kept_of, kept_text, restored = nil, nil, nil, nil, nil
+    loading, zoned, kept_of, kept_text, restored, petition = nil, nil, nil, nil, nil, nil
     records = {done = {}}
     session, arrived, scene, last_status, timed, points = nil, nil, nil, nil, {}, ''
 end)

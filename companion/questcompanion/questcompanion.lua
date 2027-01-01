@@ -3,7 +3,7 @@
 -- FastCS, only when you click the button for it. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '1.1.0'
+_addon.version = '1.2.0'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local db = require('lib/db')
@@ -167,10 +167,15 @@ function app.holdings(wanted)
 end
 
 -- Where the items of a quest's Bring lines are.
-local function find_items(bring)
+local function find_items(details)
     local wanted = {}
-    if #bring == 0 then return wanted end
-    for _, entry in ipairs(bring) do wanted[entry.item] = true end
+    for _, entry in ipairs(details.bring) do wanted[entry.item] = true end
+    for _, step in ipairs(details.steps) do
+        for _, one in ipairs(step.talk or {}) do
+            for _, need in ipairs(one.needs or {}) do wanted[need.item] = true end
+        end
+    end
+    if not next(wanted) then return wanted end
     local found = app.holdings(wanted)
     for id in pairs(wanted) do found[id] = found[id] or {} end
     return found
@@ -189,11 +194,14 @@ local function progress_signature()
     end
     local step = details.steps[shown + 1]
     if step and step.after and app.progress.events[step.after.event] then parts[#parts + 1] = step.after.event end
-    local bring = details.bring
-    app.stored = find_items(bring)
-    for _, entry in ipairs(bring) do
-        for _, place in ipairs(app.stored[entry.item]) do parts[#parts + 1] = entry.item .. ':' .. place[1] .. ':' .. place[2] end
+    app.stored = find_items(details)
+    local ids = {}
+    for id in pairs(app.stored) do ids[#ids + 1] = id end
+    table.sort(ids)
+    for _, id in ipairs(ids) do
+        for _, place in ipairs(app.stored[id]) do parts[#parts + 1] = id .. ':' .. place[1] .. ':' .. place[2] end
     end
+    parts[#parts + 1] = memory.petition
     -- A wait counts down and ends on its own.
     local head, more = waits.warning(quest, shown, memory, os.time())
     parts[#parts + 1] = head
@@ -1446,6 +1454,18 @@ windower.register_event('incoming chunk', function(id, data)
     -- Your counts go up as you fight: only the page that shows them is drawn again.
     if recorded and app.view.page == 'log' then dirty = shown end
     if travels or recorded then keep() end
+end)
+
+-- The number of signatures is only told in chat. What a player says starts with their name, so it doesn't count.
+windower.register_event('incoming text', function(text)
+    local plain = text:gsub('[\30\31].', ''):gsub('%c', ' ')
+    local count = tonumber(plain:match('^%s*You have gathered (%d+) signatures? for the north%-bound petition'))
+    if not count or not windower.ffxi.get_player() then return end
+    load_memory()
+    if memory.petition ~= count then
+        memory.petition, dirty = count, shown
+        keep()
+    end
 end)
 
 -- A cutscene or menu is answered when it ends, which tells that a step was done. Automated answers come halfway.

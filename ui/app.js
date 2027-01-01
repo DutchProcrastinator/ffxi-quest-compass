@@ -325,6 +325,8 @@ function signs(found) {
 
 // Who the step says to talk to, and what to say to the one you are talking to.
 function drawTalk(v) {
+  $("tally").hidden = !v.tally;
+  write("tally", v.tally || "");
   $("talk").hidden = !v.talk?.length;
   part("talk", v.talk, () => $("talk").replaceChildren(make("b", "Who to talk to"), ...(v.talk || []).map(one => {
     const row = make("div"), text = make("span", `${one.label}, ${one.gives}`);
@@ -334,7 +336,12 @@ function drawTalk(v) {
       go.onclick = () => follow({destination: one.route});
       row.append(go);
     }
-    row.append(text, ...one.say.map(line => make("small", line)));
+    row.append(text, ...(one.needs || []).map(need => {
+      const line = make("small");
+      line.append(`${need.count > 1 ? `${need.count} × ` : ""}`, anchor(need.name, need.url),
+        make("span", ` ${need.where}`, `where ${need.ready ? "ok" : need.missing ? "" : "elsewhere"}`));
+      return line;
+    }), ...one.say.map(line => make("small", line)));
     return row;
   })));
   $("talking").hidden = !v.talking;

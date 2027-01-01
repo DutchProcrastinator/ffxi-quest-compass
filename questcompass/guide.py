@@ -133,13 +133,13 @@ BAGS = (("safe", "Mog Safe"), ("storage", "Storage"), ("temporary", "Temporary")
 
 def brought(entry, progress, bags):
     """Where an item a step asks for is. bags: the add-on's list of every bag, None or empty when not known.
-    "ready": it is in your inventory, where trades take it from; a single tool that can break is not enough yet."""
+    "ready": enough of it is in your inventory, where trades take it from; a single tool that can break is not enough yet."""
     inventory = progress.get("items", {}).get(str(entry["item"]), 0)
     held = [(inventory, "your inventory")] if inventory else []
     for key, name in BAGS:
         if count := sum(n for item, n in (bags or {}).get(key, {}).get("items", ()) if item == entry["item"]):
             held.append((count, name))
-    return {"count": inventory, "ready": inventory > (1 if entry.get("several") else 0),
+    return {"count": inventory, "ready": inventory >= entry.get("count", 2 if entry.get("several") else 1),
             "where": ", ".join(f"{count} in {name}" for count, name in held) or ("not in any of your bags" if bags else "not in your inventory"),
             "missing": not held}
 
@@ -1196,7 +1196,7 @@ class Guide:
                 if s.get("wait", {}).get("after") == quest["id"]]
         return f"Wait ahead: {'; '.join(out)}." if out else ""
 
-    def talk(self, step, position):
+    def talk(self, step, position, progress=None, bags=None):
         """(who the step says to talk to, the one of them you are talking to now). route: [link name, number] of the way there."""
         zone, out, talking = step.get("zone"), [], None
         for entry in step.get("talk", ()):
@@ -1206,12 +1206,25 @@ class Guide:
             label = spot["label"]
             name = label.split(",")[0]
             number = next((i for i, to in enumerate(self.routes.get(name, [])) if tuple(to) == (zone, entry["spot"])), None)
-            one = {"name": name, "label": label, "gives": entry["gives"], "say": entry.get("say", []),
+            # Any one of these is what they take.
+            needs = [{"name": need["name"], "url": self.links.get(need["name"]) or url(need["name"]), "count": need.get("count", 1)}
+                     | {k: v for k, v in brought(need, progress or {}, bags).items() if k != "count"} for need in entry.get("needs", ())]
+            one = {"name": name, "label": label, "gives": entry["gives"], "say": entry.get("say", []), "needs": needs,
                    "route": None if number is None else [name, number]}
             out.append(one)
             if one["say"] and position.get("talking") == name and position.get("zone") == zone:
                 talking = one
         return out, talking
+
+    def tally(self, step, progress):
+        """The line about a count the game only tells in chat, which the add-on keeps."""
+        tally = step.get("tally")
+        if not tally:
+            return None
+        count = progress.get(tally["key"])
+        if count is None:
+            return f"{tally['name']}: not seen yet. The game tells the total in chat after the next one."
+        return f"{tally['name']}: {count} of {tally['need']} needed." if count < tally["need"] else f"{tally['name']}: {count}, enough to hand in."
 
     # Everything the window needs
 
@@ -1245,7 +1258,7 @@ class Guide:
             peek = None
         shown = current if peek is None else peek      # the step in view
         step = steps[shown] if shown < len(steps) else {}
-        talk, talking = self.talk(step, position)      # before the step is swapped for a route of your own
+        talk, talking = self.talk(step, position, progress, bags)      # before the step is swapped for a route of your own
         if not talking and current < len(steps):
             talking = self.talk(steps[current], position)[1]
         # Finished, and something optional left to do: its place is where the route goes.
@@ -1279,7 +1292,7 @@ class Guide:
         level = next(iter(progress.get("jobs", {}).values()), None)     # the add-on writes the main job first
         out = {
             "spots": pointed(step), "note": step.get("note", ""),       # for maps opened from a link
-            "talk": talk, "talking": talking,
+            "talk": talk, "talking": talking, "tally": self.tally(steps[current] if current < len(steps) else step, progress),
             "dangers": self.search.dangers(zone, level, chosen) if dangers and entry else [],
             "nation": {"original": self.home_of(progress), "wotg": self.campaign}.get(self.expansion(quest)),     # None: it plays no part
             "id": quest["id"], "picked": picked in self.by_id, "label": quest["label"], "wiki": url(quest.get("page", quest["name"])),

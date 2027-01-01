@@ -72,7 +72,11 @@ assert(read('progress.json'):find('"currencies":{"2":[1700000000,', 1, true))
 -- The teleporters too, until the game sends them again.
 assert(read('progress.json'):find('"teleports":"03' .. ('00'):rep(63) .. '"', 1, true))
 handlers['incoming chunk'](0x063, '\0\0\0\0\6\0\68\0' .. '\7' .. ('\0'):rep(63))
+-- The signature count comes from the chat, not from what another player says.
+handlers['incoming text']('\30\2You have gathered 24 signatures for the north-bound petition!\30\1')
+handlers['incoming text']('Somebody : You have gathered 99 signatures for the north-bound petition!')
 now = 130; handlers.prerender()
+assert(read('progress.json'):find('"petition":24', 1, true))
 same(read('teleports-7.txt'), '07' .. ('00'):rep(63))
 -- The profile and the bags, from the packets and from Windower.
 local function packet(length, fields)

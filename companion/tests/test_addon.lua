@@ -951,6 +951,11 @@ scene(88, 3)
 scene(83, 101)
 wait()
 assert(select(2, quest_title()).events['83:101'])
+-- The signature count comes from the chat, and is kept.
+events['incoming text']('You have gathered 24 signatures for the north-bound petition!')
+events['incoming text']('Somebody : You have gathered 99 signatures for the north-bound petition!')
+assert(select(2, quest_title()).petition == 24)
+
 key_items = {919}
 wait()
 need('Speak to Engelhart to finish')

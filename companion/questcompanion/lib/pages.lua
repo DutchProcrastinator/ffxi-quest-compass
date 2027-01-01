@@ -291,6 +291,14 @@ function pages.quest(app)
             add(rows, note('No text for this step.'))
         end
         advised = (text .. ' ' .. quoted):lower():find('fast ?cs') ~= nil
+        -- The count is of the step you are on, also while you read another.
+        local tally = (details.steps[current + 1] or step).tally
+        if tally then
+            local count = memory[tally.key]
+            local line = not count and 'not seen yet. The game tells the total in chat after the next one.'
+                or count < tally.need and ('%d of %d needed.'):format(count, tally.need) or ('%d, enough to hand in.'):format(count)
+            add(rows, {text = tally.name .. ': ' .. line, color = count and count >= tally.need and 'ok' or 'claim', wrap = true})
+        end
         if step.talk then
             add(rows, head('Who to talk to'))
             for _, entry in ipairs(step.talk) do
@@ -298,7 +306,20 @@ function pages.quest(app)
                 if spot then
                     local function go() app.go_to_talk(step.zone, entry.spot) end
                     add(rows, {text = spot.label .. ', ' .. entry.gives, buttons = {{'Route', go}}, call = go, wrap = true,
-                               tight = entry.say ~= nil})
+                               tight = entry.say ~= nil or entry.needs ~= nil})
+                    -- Any one of these is what they take.
+                    for number, need in ipairs(entry.needs or {}) do
+                        local where, inventory = {}, 0
+                        for _, place in ipairs(app.stored and app.stored[need.item] or {}) do
+                            if place[1] == 'inventory' then inventory = place[2] end
+                            where[#where + 1] = place[2] .. ' in ' .. (place[1] == 'inventory' and 'your inventory' or place[1])
+                        end
+                        local name, calls = app.named(need.name)
+                        add(rows, {text = (need.count and need.count .. ' × ' or '') .. name .. ': ' ..
+                                          (#where > 0 and table.concat(where, ', ') or 'not in any of your bags'), links = calls,
+                                   color = #where == 0 and 'mute' or inventory >= (need.count or 1) and 'ok' or 'claim',
+                                   size = 9, indent = 10, wrap = true, tight = number < #entry.needs or entry.say ~= nil})
+                    end
                     for index, say in ipairs(entry.say or {}) do
                         add(rows, {text = say, color = 'mute', size = 9, indent = 10, tight = index < #entry.say})
                     end

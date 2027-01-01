@@ -243,5 +243,9 @@ main{display:grid;grid-template:"quest todo" minmax(0,auto) "quest map" minmax(2
 #talk > div { display: flow-root; margin-top: 0.5em; }
 #talk button { float: right; margin-left: 0.5em; }
 #talk small { display: block; opacity: 0.75; }
+#talk .where { color: inherit; }
+#talk .elsewhere { color: var(--claim); }
+#talk .ok { color: var(--ok); }
+#tally { color: var(--claim); }
 #talking { position: fixed; top: 0.5em; left: 50%; transform: translateX(-50%); z-index: 20; width: min(92vw, 28em);
   padding: 0.6em 0.9em; border: 2px solid var(--claim); border-radius: 0.5em; background: var(--panel); color: var(--ink); }
