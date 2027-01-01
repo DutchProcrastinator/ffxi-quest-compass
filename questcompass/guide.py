@@ -719,6 +719,14 @@ class Guide:
         of = NATIONS.get(series_of(quest)) if "mission" in quest else None
         return of is not None and NATIONS.get(self.home, nation(logs)) not in (None, of)
 
+    def other_campaign(self, quest):
+        """Is this a Wings of the Goddess quest of a nation's line that is not the one followed?"""
+        return quest["id"] in CAMPAIGN_QUEST and CAMPAIGN_QUEST[quest["id"]][0] != self.campaign
+
+    def theirs(self, quest, logs):
+        """Another nation's mission or campaign quest: not part of this player's story."""
+        return self.other_nation(quest, logs) or self.other_campaign(quest)
+
     def home_of(self, progress):
         """The nation whose missions are followed, "" while unknown."""
         return self.home or next((name for name, n in NATIONS.items() if n == nation(progress.get("quests", {}))), "")
@@ -764,7 +772,7 @@ class Guide:
         Such a mission is still shown where one expansion is picked."""
         known = {}
         logs = progress.get("quests", {})
-        story = [q for q in self.quests if expansion in (None, self.expansion(q)) and not self.other_nation(q, logs)] or self.quests
+        story = [q for q in self.quests if expansion in (None, self.expansion(q)) and not self.theirs(q, logs)] or self.quests
         # The order of the whole story starts with Wings of the Goddess, for a player who is in it. One who has not
         # finished its first mission, such as a new character, gets the expansions in the order they came out.
         first = self.by_id.get("cavernous-maws")
@@ -777,7 +785,7 @@ class Guide:
         """For the sidebar: how far the player is in each expansion, and which one this quest is from."""
         out = []
         for name, title, short, _ in EXPANSIONS:
-            story = [q for q in self.quests if self.expansion(q) == name and not self.other_nation(q, progress.get("quests", {}))]
+            story = [q for q in self.quests if self.expansion(q) == name and not self.theirs(q, progress.get("quests", {}))]
             if story:
                 done = {q["id"] for q in story if self.completed(q, progress)}
                 required = self.required(story)
@@ -1222,7 +1230,8 @@ class Guide:
             return f"a new {DAYS[wait['day']][0]}" + (" and a zone change" if wait.get("zone") else "")
         out = [f"step {i + 1} needs {need(s['wait'])}" for i, s in enumerate(quest["steps"]) if i > current and "wait" in s]
         known = {}
-        after = next((q for q in self.quests if q["order"] > quest["order"] and not self.passed(q, progress, known)), None)
+        after = next((q for q in self.quests if q["order"] > quest["order"] and not self.other_campaign(q)
+                      and not self.passed(q, progress, known)), None)
         out += [f"after this quest, {after['name']} needs {need(s['wait'])}" for s in (after["steps"] if after else ())
                 if s.get("wait", {}).get("after") == quest["id"]]
         return f"Wait ahead: {'; '.join(out)}." if out else ""
@@ -1328,7 +1337,9 @@ class Guide:
             "nation": {"original": self.home_of(progress), "wotg": self.campaign}.get(self.expansion(quest)),     # None: it plays no part
             "id": quest["id"], "picked": picked in self.by_id, "label": quest["label"], "wiki": url(quest.get("page", quest["name"])),
             "list": [{"id": q["id"], "name": f"{q['label']}: {q['name']}", "done": self.completed(q, progress),
-                      "wait": self.waits_for(q, times, now)} for q in self.quests if self.expansion(q) == self.expansion(quest)],
+                      "wait": self.waits_for(q, times, now)} for q in self.quests
+                     # One opened from a link stays in the list, also another nation's.
+                     if self.expansion(q) == self.expansion(quest) and (q is quest or not self.other_campaign(q))],
             "expansions": self.expansions(quest, progress), "progressed": self.progressed(progress),
             "clock": vana_time(now), "timers": timers(now), "stats": stats(progress),
             "wait": None if destination else self.wait(quest, shown, times, now), "peek": peek,

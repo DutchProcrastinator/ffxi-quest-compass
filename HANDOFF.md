@@ -2,6 +2,7 @@
 Written 2027-01-01. How things work: `docs/notes.md`. Older work: "Recently Completed" in `TASKS.md`.
 
 ## Completed
+- Other nations' Wings of the Goddess quests are left out of the app's next quest, list, counts and wait-ahead line (`other_campaign` in `questcompass/guide.py`). Not seen in the window.
 - Walking time moved into the goal's label on the map (app, companion 1.3.1). Add-on label not looked at in the game.
 - Countdown on timed steps and the square under the mouse on maps (app, add-on 0.20, companion 1.3.0). Not tried in the game.
 - Same-zone teleports and mounted travel times (app, add-on 1.2.7; `shortcuts` in `questcompass/travel.py` and `lib/travel.lua`). Not seen in the window or the game.

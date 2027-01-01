@@ -377,6 +377,30 @@ do      -- a mission's text names the quests of the chosen line
     assert(told('sandoria', "Bastok's quests come next") == "San d'Oria's quests come next")
     assert(story.told(text, story.by_id['fire-in-the-hole'], {campaign = 'sandoria'}, {quests = {}}) == text)
 end
+do      -- done with everything in Wings of the Goddess but the other nations' lines: never sent to those
+    local theirs, bits, progress = {}, {}, {quests = {}, events = {}, key_items = {}, items = {}}
+    for _, id in ipairs({'gifts-of-the-griffon', 'the-tigress-stirs'}) do theirs[story.by_id[id].campaign] = true end
+    for _, quest in ipairs(story.list()) do
+        local done = quest.completed
+        if quest.exp == 'wotg' and done and not theirs[quest.campaign] then
+            bits[done.log] = bits[done.log] or {}
+            bits[done.log][done.bit] = true
+        end
+    end
+    for log, set in pairs(bits) do
+        local flags = {}
+        for byte = 0, 127 do
+            local value = 0
+            for bit = 0, 7 do if set[byte * 8 + bit] then value = value + 2 ^ bit end end
+            flags[#flags + 1] = ('%02x'):format(value)
+        end
+        progress.quests[tostring(log)] = table.concat(flags)
+    end
+    local memory = {expansion = 'wotg', ticks = {}}
+    local nextq = story.next(memory, progress)
+    assert(not theirs[nextq.campaign], nextq.id)
+    assert(not story.mine(story.by_id['gifts-of-the-griffon'], memory, progress))
+end
 local pages = require('lib/pages')
 local nothing = {quests = {}, events = {}, key_items = {}, items = {}}
 local app = {memory = {ticks = {}, marks = {}, logs = {}, events = {}}, view = {open = {}, scroll = {}}, res = require('resources'),

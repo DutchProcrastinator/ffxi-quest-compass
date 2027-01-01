@@ -905,6 +905,8 @@ class GuideTest(unittest.TestCase):
             if quest["id"] == "cavernous-maws":     # not in Wings of the Goddess yet: the expansions in order of release
                 self.assertEqual(self.guide.expansion(self.guide.current(state)), "original")
                 self.assertEqual(self.guide.current(state, "wotg")["id"], quest["id"])
+            elif self.guide.other_campaign(quest):      # another nation's line in Wings of the Goddess
+                self.assertNotEqual(self.guide.current(state)["id"], quest["id"])
             elif series in nations and self.guide.finished(state):    # one nation's 9-2 is enough: the others are passed over
                 self.assertNotEqual(self.guide.current(state)["id"], quest["id"])
             else:
@@ -1052,7 +1054,8 @@ class GuideTest(unittest.TestCase):
         state = {"quests": logs(3) | {"65535": (bytes(28) + (1 + 108).to_bytes(4, "little")).hex()}}
         self.assertEqual(guide_.current(state), guide_.current(state, "wotg"))
         self.assertEqual(guide_.current(state, "rov")["id"], "made-up-1")
-        for quest, on, done, total in (("cait-sith", "wotg", 3, len(wings)), ("made-up-1", "rov", 1, 2)):
+        mine = [q for q in wings if not guide_.other_campaign(q)]       # the other nations' quests don't count
+        for quest, on, done, total in (("cait-sith", "wotg", 3, len(mine)), ("made-up-1", "rov", 1, 2)):
             view = guide_.view({}, state, quest=quest)
             self.assertEqual([(e["id"], e["done"], e["total"]) for e in view["expansions"] if e["on"]], [(on, done, total)])
             self.assertEqual((sum(q["done"] for q in view["list"]), len(view["list"])), (done, total))
@@ -1083,6 +1086,34 @@ class GuideTest(unittest.TestCase):
         self.guide.join("bastok")
         self.assertEqual(self.guide.by_id["cait-sith"]["requires"], ["back-to-the-beginning", "burden-of-suspicion"])
         self.assertEqual(self.guide.current(done)["id"], "the-queen-of-the-dance")
+
+    def test_other_nations_campaigns_are_left_out(self):
+        """A player done with everything in Wings of the Goddess but the other nations' quests is not sent to those."""
+        theirs = {q for name in ("sandoria", "windurst") for q in guide.CAMPAIGNS[name]}
+        bits = {}
+        for quest in self.guide.quests:
+            if self.guide.expansion(quest) == "wotg" and quest["id"] not in theirs and "completed" in quest:
+                bits.setdefault(quest["completed"]["log"], set()).add(quest["completed"]["bit"])
+        state = {"quests": {str(log): sum(1 << bit for bit in done).to_bytes(128, "little").hex() for log, done in bits.items()}}
+        quest = self.guide.current(state, "wotg")
+        self.assertNotIn(quest["id"], theirs)
+        view = self.guide.view({"zone": 87}, state, quest=quest["id"])
+        self.assertFalse(theirs & {q["id"] for q in view["list"]})
+        wotg = next(e for e in view["expansions"] if e["id"] == "wotg")
+        self.assertEqual(wotg["done"], wotg["total"])
+        # One opened anyway is in the list, so the picker can show it.
+        view = self.guide.view({"zone": 87}, state, quest="gifts-of-the-griffon")
+        self.assertIn("gifts-of-the-griffon", {q["id"] for q in view["list"]})
+
+    def test_wait_ahead_skips_other_campaigns(self):
+        """The next quest in order can be a third nation's: its waits are not yours."""
+        self.guide.join("sandoria")
+        made = {q["id"]: q for q in self.guide.quests}
+        before, other = made["gifts-of-the-griffon"], made["the-tigress-stirs"]
+        other["order"] = before["order"] + .5
+        self.guide.quests.sort(key=lambda q: q["order"])
+        other["steps"][0]["wait"] = {"day": "game", "after": before["id"]}
+        self.assertNotIn(other["name"], self.guide.ahead(before, 0, {"quests": {}}))
 
     def test_first_quest_counts_for_every_nation(self):
         done = {"quests": logs(1, (), (7,))}
