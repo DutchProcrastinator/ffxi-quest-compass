@@ -879,7 +879,7 @@ class Guide:
 
     def hold(self, running, progress, events, memory):
         """A quest finished while you were on it stays until its optional steps are ticked. running: the id of the one
-        you were on. Returns the quest to stay on for them, else None."""
+        you were on. Returns the quest to stay on for them, else None: also while another expansion or nation is followed."""
         quest = self.by_id.get(running)
         if quest and quest.get("extras") and memory.get("after") != running and self.extras_ticked(quest, memory) < len(quest["extras"]) \
                 and self.step(quest, progress, events, memory["manual"].get(running, 0), memory["undone"].get(running, ()))[0] == len(quest["steps"]):
@@ -887,7 +887,7 @@ class Guide:
             if memory.get("quest") == running:
                 memory["quest"] = None
         held = self.by_id.get(memory.get("after"))
-        if held and memory.get("expansion") not in (None, self.expansion(held)):
+        if held and (memory.get("expansion") not in (None, self.expansion(held)) or self.theirs(held, progress.get("quests", {}))):
             return None
         return held
 

@@ -1115,6 +1115,20 @@ class GuideTest(unittest.TestCase):
         other["steps"][0]["wait"] = {"day": "game", "after": before["id"]}
         self.assertNotIn(other["name"], self.guide.ahead(before, 0, {"quests": {}}))
 
+    def test_extras_hold_ends_with_a_change_of_nation(self):
+        """Optional steps left over hold their quest only while its nation is the one followed."""
+        done, memory = {"quests": logs(3, nation=1)}, {"manual": {}, "undone": {}, "after": "bonds-of-mythril"}
+        self.assertEqual(self.guide.hold(None, done, (), memory)["id"], "bonds-of-mythril")
+        self.guide.join("sandoria")
+        self.assertIsNone(self.guide.hold(None, done, (), memory))
+        self.guide.join("bastok")       # and back: still there
+        self.assertEqual(self.guide.hold(None, done, (), memory)["id"], "bonds-of-mythril")
+        mission = "xarcabard-land-of-truths"        # a Bastok mission
+        memory["after"] = mission
+        self.assertEqual(self.guide.hold(None, done, (), memory)["id"], mission)
+        self.guide.home = "sandoria"
+        self.assertIsNone(self.guide.hold(None, done, (), memory))
+
     def test_first_quest_counts_for_every_nation(self):
         done = {"quests": logs(1, (), (7,))}
         self.guide.join("windurst")

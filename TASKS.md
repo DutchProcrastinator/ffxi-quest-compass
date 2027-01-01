@@ -100,6 +100,7 @@ Ideas asked for by the owner, not planned and not to be built until asked. They 
 - Grow from a quest companion into a general companion that can do it all.
 
 ## Recently Completed
+- [2027-01-01] Optional steps left over no longer hold their quest after the followed nation changes; switching back brings them back (app, add-on 1.3.5). Tests; not seen in the window or the game.
 - [2027-01-01] Add-on 1.3.3: the wait-ahead line no longer looks at another nation's Wings of the Goddess quest, which hid the wait after Better Part of Valor. Tests; not seen in the game.
 - [2027-01-01] App: another nation's Wings of the Goddess quests are no longer picked as next, listed or counted (the add-on already left them out). Tests; not seen in the window.
 - [2027-01-01] The app's "Tick this step" button is now a checkbox on the current step, as in the add-on; a click anywhere on a ticked optional step unticks it. Tests; the page seen in a browser at narrow and wide sizes (demo), not in the GTK or Windows window.

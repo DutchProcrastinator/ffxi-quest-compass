@@ -379,7 +379,11 @@ end
 function story.current(memory, progress)
     story.list()
     local held = memory.after and story.by_id[memory.after]
-    if held and memory.expansion and memory.expansion ~= held.exp then held = nil end
+    if held then        -- not while another expansion or nation is followed
+        local mine = memory.home or NATION_NAMES[nation(progress.quests) or -1]
+        if (memory.expansion and memory.expansion ~= held.exp) or (held.nation and mine and held.nation ~= mine)
+                or (held.campaign and held.campaign ~= story.campaign(memory, progress)) then held = nil end
+    end
     return memory.quest and story.by_id[memory.quest] or held or story.next(memory, progress)
 end
 

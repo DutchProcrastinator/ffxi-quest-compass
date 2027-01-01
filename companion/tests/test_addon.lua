@@ -422,6 +422,19 @@ do      -- the next quest after one of your line is not another nation's, so its
     local ahead = waits.ahead(valor, valor.steps - 1, memory, progress)
     assert(ahead == 'Wait ahead: after this quest, Fires of Discontent needs a new game day and a zone change.', ahead)
 end
+do      -- optional steps left over hold their quest only while its nation is the one followed
+    local progress = {quests = {['65535'] = '01000000' .. ('00'):rep(28)}, events = {}, key_items = {}, items = {}}
+    local memory = {ticks = {}, after = 'bonds-of-mythril'}
+    assert(story.current(memory, progress).id == 'bonds-of-mythril')
+    memory.campaign = 'sandoria'
+    assert(story.current(memory, progress).id ~= 'bonds-of-mythril')
+    memory.campaign = 'bastok'      -- and back: still there
+    assert(story.current(memory, progress).id == 'bonds-of-mythril')
+    memory.after = 'xarcabard-land-of-truths'       -- a Bastok mission
+    assert(story.current(memory, progress).id == memory.after)
+    memory.home = 'sandoria'
+    assert(story.current(memory, progress).id ~= memory.after)
+end
 local pages = require('lib/pages')
 local nothing = {quests = {}, events = {}, key_items = {}, items = {}}
 local app = {memory = {ticks = {}, marks = {}, logs = {}, events = {}}, view = {open = {}, scroll = {}}, res = require('resources'),
