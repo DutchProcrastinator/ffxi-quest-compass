@@ -3,7 +3,7 @@
   "label": "Mission 22",
   "order": 31,
   "about": "Wings of the Goddess mission.",
-  "checked": false,
+  "checked": true,
   "mission": 21,
   "current": {"log": 128},
   "completed": {"log": 216, "bit": 85},
