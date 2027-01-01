@@ -196,7 +196,7 @@ class Order:
         claimed = bytearray(self.count)
         for stop in new[:first]:
             claimed[stop] = 1
-        last, room, out = new[first - 1] if first else self.count, sum(legs[first:]) - 1, legs[:first]
+        last, room, out = new[first - 1] if first else self.count, sum(legs[first:]) - 1e-6, legs[:first]       # the margin: equal totals can differ in the last digit
         for stop in new[first:]:
             seconds = self.leg(last, stop, claimed)
             room -= seconds

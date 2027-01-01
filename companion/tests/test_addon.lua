@@ -2591,4 +2591,16 @@ do
     assert(at({}) == at({[1171] = true}), 'empty key items tick not_key_item')
 end
 
+-- The teleports route: a new order that is less than a second quicker counts, one that takes as long doesn't.
+do
+    local collect = require('lib/collect')
+    local order = collect.order({{0, 5}, {5, 0}, {20, 19.6}}, {{}, {}, {}}, {}, 2, 0)
+    local found = order:compare({1, 2}, {20, 5}, {2, 1})
+    assert(found and found[1] == 19.6 and found[2] == 5)
+    order.times[3] = {20, 20}
+    assert(order:compare({1, 2}, {20, 5}, {2, 1}) == nil)
+    order.times = {{0, 0.3}, {0.2, 0}, {0.1, 0.2}}      -- 0.1 + 0.3 and 0.2 + 0.2 differ in the last digit
+    assert(order:compare({1, 2}, {0.1, 0.3}, {2, 1}) == nil)
+end
+
 print('ok')

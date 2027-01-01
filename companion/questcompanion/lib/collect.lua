@@ -172,7 +172,7 @@ function Order:compare(order, legs, new)
         if order[index] ~= new[index] then first = index break end
     end
     if not first then return nil end
-    local claimed, room, out = {}, -1, {}
+    local claimed, room, out = {}, -1e-6, {}       -- the margin: equal totals can differ in the last digit
     for index = 1, first - 1 do claimed[new[index]], out[index] = true, legs[index] end
     for index = first, #legs do room = room + legs[index] end
     local last = first > 1 and new[first - 1] or self.count + 1

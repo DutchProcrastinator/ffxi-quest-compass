@@ -74,6 +74,14 @@ class CollectTest(unittest.TestCase):
         self.assertEqual(order.legs([0, 2, 1]), [5, 500, 55])
         self.assertEqual(order.legs([2, 1, 0]), [400, 900, 10])         # 0 is not claimed yet when it goes to 1
 
+    def test_small_wins_count(self):
+        order = Order([[0, 5], [5, 0], [20, 19.6]], [[]] * 3, [None] * 2, 0)
+        self.assertEqual(order.compare([0, 1], [20, 5], [1, 0]), [19.6, 5])
+        order.times[-1] = [20, 20]
+        self.assertIsNone(order.compare([0, 1], [20, 5], [1, 0]))          # as long is not quicker
+        order.times = [[0, 0.3], [0.2, 0], [0.1, 0.2]]                    # 0.1 + 0.3 and 0.2 + 0.2 differ in the last digit
+        self.assertIsNone(order.compare([0, 1], [0.1, 0.3], [1, 0]))
+
     def test_no_way(self):
         times = [[0, NEVER, 10], [NEVER, 0, NEVER], [10, NEVER, 0], [5, NEVER, 20]]
         found, lost = Order(times, [[]] * 4, [None] * 3, 0).best()
