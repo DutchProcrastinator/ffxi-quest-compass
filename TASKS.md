@@ -10,7 +10,10 @@
 
 ## Auction House routes
 - [ ] Check in the game and the app's window (2027-01-02): click Flint Stone in Songbirds in a Snowstorm, then Distilled Water and "Auction House instead".
-- [ ] A name in the plural ("Flint Stones") is not linked; the step's Bring line is.
+- [ ] Link item names written in the plural (Black Pearls, Giant Bird Feathers, Hippogryph Tailfeathers, Ice Arrows, La Theine Cabbages, Flint Stones), in both forms; `tools/build_shops.py` has to match them too.
+- [ ] Promotion: Second Lieutenant says "Mamool Ja Helmet"; the game calls it "Mamool Ja Helm", so it is not linked.
+- [ ] Faded Crystal, Hoptoad and Kupipi's Dilemma's two Rolanberries have no Auction House category in LandSandBoat: check in the game, or give them another source in `places.json`.
+- [ ] Items only mentioned in step texts or BG Wiki's words (not asked for or tested) can still open only the wiki.
 
 ## To port to the app
 The quest data, shared code and tests are copied (2026-12-31). Each item below is in the add-on; its `companion/README.md` and `DECISIONS.md` say how it behaves. Not ported: what the add-on leaves out on purpose.
