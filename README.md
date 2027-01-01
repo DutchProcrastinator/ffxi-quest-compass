@@ -21,6 +21,7 @@ The screenshots show the demo. The maps in them are Final Fantasy XI's, © Squar
 
 ## What it does
 - Shows your position and direction on the zone's map. It uses your own game's maps, including XIPivot overlays such as Remapster.
+- Under the map, a walking time for the way on it: on a mount where one can be called, running elsewhere. Worked out from the length of the way (8 and 5 yalms a second, and a little extra); gear that makes you faster is not counted.
 - The mouse wheel zooms a map (twice, four and eight times, around the point under the mouse), and with nowhere to go on it a zoomed map follows you. Zoom to route on the map, or Zoom map to your route in Settings, shows only the part with you, the goal and the way between; Keep zooming in as you get closer goes further. A zoomed map gives your square and the squares in view, bottom left.
 - Ticks off quest steps by itself, from your key items, inventory, quest and mission log and finished cutscenes. You can also tick a step by hand, and undo ticks one step at a time, also the app's own. During a cutscene or menu, and while zoning, progress stays as it was, so a finished step's words can still be read.
 - Click a step to read it ahead or look back, with its place and the way there; your progress stays as it is. Continue from here goes on from that step, back or ahead.

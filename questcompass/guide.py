@@ -18,6 +18,10 @@ from .travel import CLAIM, KINDS, UNSURE, WARP, Travel, superwarp
 from .wiki import TERMS, links, texts, url
 
 LIFT = 3       # yalms: some zone lines stand a little below the ground
+RUN, MOUNT = 5, 8                   # yalms per second on foot without gear, and on a mount (BG Wiki: Movement Speed)
+ALONG, STRAIGHT = 1.1, 1.4          # a path is a bit longer than the measured line, and much longer than a straight one
+# Zones where a mount can be called, from the server emulator (companion/tools/build_mounts.py).
+MOUNTS = frozenset(json.loads(Path(__file__).with_name("mounts.json").read_text(encoding="utf8")))
 MENU_PATH = ("home", "guide")      # teleporters worded as the path through their menu: Survival Guide > Norvallen > Batallia Downs
 
 # What a step can wait for: name, seconds, and how to say the length. Both start counting at midnight in Japan, 1 January 2002.
@@ -441,6 +445,15 @@ class Roads:
                 if other not in done:
                     heapq.heappush(queue, (cost + length, other, point))
         return straight
+
+
+def eta(way, mounted, guess):
+    """How long walking a route takes, in words. way: its points in the game."""
+    yalms = sum(math.dist(a[:len(b)], b[:len(a)]) for a, b in zip(way, way[1:]))
+    seconds = yalms / (MOUNT if mounted else RUN) * (STRAIGHT if guess else ALONG)
+    minutes, rest = divmod(max(5, 5 * round(seconds / 5)), 60)
+    words = " ".join(f"{n} {unit}" for n, unit in ((minutes, "min"), (rest, "s")) if n)
+    return f"ETA {words} {'on a mount' if mounted else 'on foot'}"
 
 
 def last_seen(position, last):
@@ -1305,7 +1318,7 @@ class Guide:
             "needs": [self.by_id[r]["name"] for r in quest.get("requires", []) if not self.passed(self.by_id[r], progress)]
             if current == 0 and ("mission" in quest or not self.active(quest, progress.get("quests", {}))) else [],
             "quest": quest["name"], "about": quest["about"], "zone": zone, "zoneName": self.name(zone) if zone else "",
-            "maps": len(maps), "map": chosen, "me": me, "cell": cell, "target": None, "route": [], "guess": False, "box": None, "travel": None,
+            "maps": len(maps), "map": chosen, "me": me, "cell": cell, "target": None, "route": [], "eta": "", "guess": False, "box": None, "travel": None,
             "current": current, "undo": current > 0 and not self.completed(quest, progress), "destination": label if destination else "",
             "steps": [{"title": s["title"], "note": s["note"], "spots": pointed(s),
                        "wait": "" if "wait" not in s or self.dawned(quest, i, times, now) else s["wait"].get("day", "hours"),
@@ -1407,4 +1420,7 @@ class Guide:
                 way = self.roads.get(zone, Roads()).route(here, tuple(target["world"]))
                 out["route"] = [to_map(entry, *point[:2]) for point in way]
                 out["guess"] = zone not in self.roads       # a straight line, because the ground here isn't known
+        if out["route"]:        # to the end of the way, also where that is on another floor
+            way = self.roads.get(zone, Roads()).route(tuple(position[k] for k in "xyz" if k in position), tuple(target["world"]))
+            out["eta"] = eta(way, zone in MOUNTS, zone not in self.roads)
         return out

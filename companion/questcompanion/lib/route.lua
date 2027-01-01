@@ -1,6 +1,7 @@
 -- Where the step in view takes you and how to get there: the part of quest-compass's view that concerns travel
 -- (questcompass/guide.py). route.plan is slow at times, so the add-on runs it as a coroutine.
 local budget = require('lib/budget')
+local db = require('lib/db')
 local floors = require('lib/floors')
 local map = require('lib/map')
 local roads = require('lib/roads')
@@ -10,6 +11,9 @@ local travel = require('lib/travel')
 local route = {}
 local LIFT = 3                                      -- yalms: some zone lines stand a little below the ground
 local MENU_PATH = {home = true, guide = true}       -- worded as the path through their menu
+local RUN, MOUNT = 5, 8                   -- yalms per second on foot without gear, and on a mount (BG Wiki: Movement Speed)
+local ALONG, STRAIGHT = 1.1, 1.4          -- a path is a bit longer than the measured line, and much longer than a straight one
+local rideable                            -- the zones where a mount can be called, from guide.db
 local known = {}                                    -- place in a zone with more maps -> its map
 
 local function maps_of(zone) return map.zone(zone) or {} end
@@ -24,6 +28,18 @@ function route.duration(seconds)
     local minutes = math.max(1, math.floor(seconds / 60 + 0.5))
     if minutes >= 60 then return ('%d h %d min'):format(math.floor(minutes / 60), minutes % 60) end
     return minutes .. ' min'
+end
+
+-- How long walking a route takes, in words. way: its points in the game.
+local function eta(way, mounted, guess)
+    local yalms = 0
+    for index = 2, #way do yalms = yalms + roads.dist(way[index - 1], way[index]) end
+    local seconds = yalms / (mounted and MOUNT or RUN) * (guess and STRAIGHT or ALONG)
+    seconds = math.max(5, 5 * math.floor(seconds / 5 + 0.5))
+    local minutes, rest, words = math.floor(seconds / 60), seconds % 60, {}
+    if minutes > 0 then words[#words + 1] = minutes .. ' min' end
+    if rest > 0 then words[#words + 1] = rest .. ' s' end
+    return ('ETA %s %s'):format(table.concat(words, ' '), mounted and 'on a mount' or 'on foot')
 end
 
 -- Which map of its zone a teleporter or exit is on; nil when there is none, or the ground doesn't say.
@@ -328,6 +344,8 @@ function route.plan(env)
         local me = {env.x, env.north, env.height or 0}
         out.walk = lines and lines:route(me, target.world) or {me, target.world}
         out.guess = not lines       -- a straight line, because the ground here isn't known
+        rideable = rideable or db.read('mounts') or {}
+        out.eta = eta(out.walk, rideable[zone], out.guess)
         -- On another floor: the first part of the way, up to where it leaves this map.
         if out.floor and target.map ~= out.floor then
             local part = {me}

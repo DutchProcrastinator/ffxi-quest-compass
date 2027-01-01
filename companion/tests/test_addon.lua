@@ -167,6 +167,9 @@ events.prerender()
 local x, y, w, h = window()
 assert(w == 440 and h == 720 and x == 1920 - 440 - 20 and y == 40, said)
 
+-- Under the map: how long the way takes.
+frames()
+need('ETA ')
 -- The map: converted, with you on it.
 local shown_map = assert(image('87-1.bmp'), 'no map')
 local file = assert(io.open(shown_map.set_texture[1], 'rb'))

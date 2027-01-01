@@ -1123,6 +1123,8 @@ function drawMap(v) {
   $("r1").setAttribute("d", line);
   $("r2").setAttribute("d", line);
   $("r2").classList.toggle("guess", v.guess);
+  $("eta").hidden = !v.eta;
+  $("eta").textContent = v.eta;
   zoom(v);
 }
 

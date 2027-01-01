@@ -3,7 +3,7 @@
 -- FastCS, only when you click the button for it. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '1.2.5'
+_addon.version = '1.2.6'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local db = require('lib/db')
@@ -910,6 +910,14 @@ local function draw_map(x, y, room, size)
     return size
 end
 
+-- How long the way on the map takes, under it. Returns the room it took.
+local function draw_eta(x, y, room)
+    local plan = app.current_plan()
+    if not (plan and plan.eta and #way_on(plan, live.floor) > 0) then return 0 end
+    ui.text(x + math.max(0, math.floor((room - ui.width(plan.eta, 9)) / 2)), y, plan.eta, 'mute', 9)
+    return 18
+end
+
 -- The quickest way in a few words, over the map: a click shows the others.
 local function draw_way(x, y, room)
     local plan = app.current_plan()
@@ -960,7 +968,7 @@ local function draw_quest(x, y, room, bottom)
             ui.text(10, 21, ui.fit(name, width - 20, 10, true), 'ink', 10, true, false, does)
         end
         draw_way(left + 10, tall - 34, size - 90)
-        y = heading(tall + 8, room) + 2
+        y = heading(tall + 8 + draw_eta(x, tall + 4, room), room) + 2
         local details = story.details(quest)
         if details and #details.steps > 1 then
             local _, done = story.step(quest, app.memory, app.progress)
@@ -983,9 +991,11 @@ local function draw_quest(x, y, room, bottom)
         heading(y + 23, room)
         y = y + tall + 6
         local size = math.floor(math.min(width - 10, (bottom - y) * 0.6))
-        skin.box(0, y, width, size + 10)
+        local under = plan and plan.eta and 18 or 0       -- the box is drawn before what stands in it
+        skin.box(0, y, width, size + 10 + under)
         draw_map(math.floor((width - size) / 2), y + 5, width - 10, size)
-        y = y + size + 16
+        draw_eta(x, y + size + 8, room)
+        y = y + size + under + 16
         skin.box(0, y, width, bottom + 6 - y)
         return y + 8, room
     end
@@ -993,7 +1003,8 @@ local function draw_quest(x, y, room, bottom)
     ui.text(x, y, ui.fit(eyebrow, room, 9), 'mute', 9)
     y = heading(y + 16, room) + 4
     local size = math.floor(math.min(room, (bottom - y) * 0.6))
-    y = y + draw_map(x + math.floor((room - size) / 2), y, room, size) + 8
+    y = y + draw_map(x + math.floor((room - size) / 2), y, room, size) + 4
+    y = y + draw_eta(x, y, room) + 4
     if draw_way(x, y, room) then y = y + 34 end
     return y, room
 end
@@ -1149,7 +1160,7 @@ end
 -- What shows of a plan in the window: when this changes it is drawn again. The dots are moved without that.
 local function looks(plan)
     if not plan then return '' end
-    local parts = {plan.key, plan.head or '', plan.note or '', plan.floor or '', plan.target and plan.target.label or ''}
+    local parts = {plan.key, plan.head or '', plan.note or '', plan.floor or '', plan.eta or '', plan.target and plan.target.label or ''}
     local t = plan.travel
     if t then
         for _, part in ipairs({t.chosen, t.to, t.warp or '', t.wait or '', t.locked or ''}) do parts[#parts + 1] = part end

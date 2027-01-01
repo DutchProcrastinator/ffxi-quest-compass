@@ -17,12 +17,10 @@ from . import banners, currencies, demo, gathering, items, models, pace, profile
 from .gamemaps import ADDON_DATA, SUPERWARP, GameMaps, OfflineMaps, SavedMaps, find_ignoring_case
 from .collect import DEFAULT
 from .floors import REACH
-from .guide import CAMPAIGNS, EXPANSIONS, Guide, last_seen, series_of, set_game_clock
+from .guide import CAMPAIGNS, EXPANSIONS, Guide, last_seen, series_of, set_game_clock, MOUNTS
 from .travel import CLAIM, KINDS, WARP
 
 ROOT = Path(__file__).resolve().parent.parent
-# Zones where a mount can be called, from the server emulator (companion/tools/build_mounts.py).
-MOUNTS = frozenset(json.loads(Path(__file__).with_name("mounts.json").read_text(encoding="utf8")))
 TICK_MS, SILENT_AFTER, LOOK_AGAIN = 200, 8, 5      # seconds, the last two
 BONUSES = {249: "experience point", 579: "capacity point"}     # the game's status effects for them: Dedication, Commitment
 GONE_AFTER = 10                                                 # seconds: after a zone change the game may send the effects late
