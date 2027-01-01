@@ -19,7 +19,7 @@
 #steps li{background:var(--panel);margin-bottom:4px}
 #steps li:hover,#steps .now{background:var(--raise)}
 #steps li>button:first-child{border-color:transparent;background:var(--raise);color:var(--mute);font-weight:700}
-#steps li>.done,#steps .done>button:first-child{color:var(--ok)}
+#steps .done>button:first-child{color:var(--ok)}
 #steps .now>button:first-child{background:var(--go);color:var(--bg)}
 
 /* Crystal and Cartographer: the buttons in a row at the bottom. */
