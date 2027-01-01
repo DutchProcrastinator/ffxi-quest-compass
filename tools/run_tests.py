@@ -3,6 +3,7 @@
 
     python3 -B tools/run_tests.py                          everything, before a push
     python3 -B tools/run_tests.py test_talk test_records   only these test files, while working
+    python3 -B tools/run_tests.py --python                 the Python tests alone (the Windows build)
 """
 import os
 import subprocess
@@ -45,7 +46,8 @@ def run(command, env):
 
 
 def main():
-    files = {Path(name).stem for name in sys.argv[1:]}
+    only_python = "--python" in sys.argv
+    files = {Path(name).stem for name in sys.argv[1:] if name != "--python"}
     start = time.monotonic()
     env = os.environ | {"PYTHONPATH": os.pathsep.join((str(TESTS), str(ROOT)))}
     python = [sys.executable, "-B", "-m", "unittest"]
@@ -53,7 +55,7 @@ def main():
     if files - {name.split(".")[0] for name in jobs}:
         sys.exit(f"No such test file: {', '.join(sorted(files - {n.split('.')[0] for n in jobs}))}")
     with tempfile.TemporaryDirectory() as folder:
-        if not files:
+        if not files and not only_python:
             (Path(folder) / "data").mkdir()
             jobs["add-on of the app"] = (["luajit", "tests/test_addon.lua"], env | {"QC_TMP": folder})
             jobs["add-on in the game"] = (["luajit", "companion/tests/test_addon.lua"], env)

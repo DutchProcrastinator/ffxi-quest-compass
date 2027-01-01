@@ -9,7 +9,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "tests")]
 
 from questcompass import guide, patches                             # noqa: E402
 from questcompass.guide import brought                              # noqa: E402
-from test_guide import NAMES, ZONES, GuideTest, progress            # noqa: E402
+from test_guide import NAMES, ROOT, ZONES, progress            # noqa: E402
 
 QUEST = "a-good-pair-of-crocs"
 
@@ -60,7 +60,10 @@ class Shops(unittest.TestCase):
         self.assertEqual(view["head"], f"Go to {item} from {self.guide.destination_label(zone, spot)}, {note}")
 
 
-class Signs(GuideTest):
+class Signs(unittest.TestCase):
+    def setUp(self):
+        self.guide = guide.Guide(ROOT / "quests", ZONES, NAMES)
+
     def test_off_by_default(self):
         self.assertNotIn("signs", self.guide.view({"zone": 87}, progress(), quest=QUEST)["steps"][0])
 
@@ -81,6 +84,5 @@ class Signs(GuideTest):
             self.assertEqual(step["signs"].get("travel", False), travel)
 
 
-del GuideTest       # its tests run from test_guide.py
 if __name__ == "__main__":
     unittest.main()

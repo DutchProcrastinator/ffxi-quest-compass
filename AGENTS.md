@@ -53,7 +53,7 @@ The notice covers the wiki's work; it doesn't change the rule on game images. BG
 - By eye, after a change to the page: `./quest-compass --demo`, at a narrow and a wide size.
 
 ## Wrap-up
-Verify first. Keep `README.md`, `TASKS.md`, `DECISIONS.md` and `HANDOFF.md` current. Make small commits after verified changes and push to `main`.
+Verify first. Keep `README.md`, `TASKS.md`, `DECISIONS.md` and `HANDOFF.md` current. Make small commits after verified changes and push to `main`. After a push that changes the app, update the installed copy in `~/.local/opt/quest-compass` if it is there (`HANDOFF.md`, "Updating the installed copy"), and ask the owner to restart it.
 
 ## Before every commit and push
 The owner tests the quests they play. Run `python3 -B tools/newly_completed.py`: in each file it lists, set `"checked": true`, copy it to the sibling, include that in both commits, then run it with `--seen`. Quests completed before the app guided them are not tested: leave them.

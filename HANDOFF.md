@@ -28,7 +28,7 @@ Maintained again, beside `companion/` (see `AGENTS.md`). The add-on's quest data
 
 ## Current State
 - Everything is committed and pushed.
-- Installed copy was last updated to `21241ba`, so it lacks the 32 new quests; the owner still has to restart the app. Add-on 0.13 needs `//lua reload questcompass`.
+- Installed copy updated to `ac87db4` on 2027-01-01 (add-on 0.16); the owner still has to restart the app and `//lua reload questcompass`.
 - The cooldown line was seen in a browser only, not in the app's window or against a real cooldown.
 - Not checked in the game: 110 Abyssea side quests (`agy`, not read through either; some texts name the square next to the one on the map), the San d'Oria and Windurst nation quests (the two Castle Oztroja [S] Iron Grilles show as H-7, the step text says E-7 and G-9), the travel times for a second teleport.
 - Not seen in the app's own window: the Upgrades and Guides pages, "View map", the sidebar check marks. The new-day notification fix is not seen with a real wait.
