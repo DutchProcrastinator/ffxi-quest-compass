@@ -478,6 +478,18 @@ local function icon(name)
 end
 icon('tour') need('Teleports route')
 icon('upgrades') need('Missing') need('Storage')
+if wiki then      -- a gear set opens to its pieces, and a piece to where it comes from
+    logged_in.jobs.WAR = 99
+    icon('upgrades') icon('upgrades')
+    press('+ Gear sets: Warrior')
+    press('+ Disaster, Mid buff')
+    press('+ Moonshade Earring')
+    need('Quest or mission: Lest We Forget') need('Open quest')
+    press('- Moonshade Earring')
+    press('- Disaster, Mid buff')
+    press('- Gear sets: Warrior')
+    logged_in.jobs.WAR = 75
+end
 icon('settings')
 if wiki then
     press("BG Wiki's words")
@@ -1855,6 +1867,7 @@ do
         local gear
         for _, found in ipairs(upgrades.sections(game)) do gear = found.id == 'gear' and found or gear end
         assert(gear.name == 'Gear sets: Warrior' and gear.rows[1].gear and gear.rows[1].note:find('^1 of '))
+        assert(gear.rows[1].from['Nyame Mail'][1][1]:find('Pilgrim Moogle', 1, true))
         game.player.main_job_id, game.player.jobs, game.stored = 7, {PLD = 75, WAR = 0}, nil
     end
 

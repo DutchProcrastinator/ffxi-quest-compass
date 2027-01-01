@@ -231,10 +231,11 @@ def weapon_skills(who):
 
 
 def gear_table(path=GEAR):
-    """{job short name: {"page", "sets": [[name, variant, note, [item]]]}}."""
+    """{"jobs": {short name: {"page", "sets": [[name, variant, note, [item]]]}},
+    "from": {item: [[what it is, notes, kind, key, zone]]}}."""
     try:
-        return json.loads(path.read_text(encoding="utf8"))["jobs"]
-    except (OSError, ValueError, KeyError):
+        return json.loads(path.read_text(encoding="utf8"))
+    except (OSError, ValueError):
         return {}
 
 
@@ -244,7 +245,8 @@ def gear_sets(who, table=None):
     job = who.res("jobs").get(main) if main else None
     if not job or who.levels.get(plain(job.get("ens", "")), 0) < TOP_LEVEL:
         return None
-    found = (gear_table() if table is None else table).get(job.get("ens"))
+    table = gear_table() if table is None else table
+    found = table.get("jobs", {}).get(job.get("ens"))
     if not found:
         return None
     ids = {}        # every id of a name: each stage of a weapon has its own
@@ -252,16 +254,22 @@ def gear_sets(who, table=None):
         for key in ("en", "enl"):
             ids.setdefault(plain(entry.get(key, "")), set()).add(number)
     have = set(stored(who.progress, who.held))
-    rows = []
+    zones = {plain(name): zone for zone, name in sorted(getattr(who.guide, "names", {}).items(), reverse=True)}
+    rows, came = [], {}
     for name, variant, note, items in found["sets"]:
-        # What is in brackets, a weapon's stage or a cape's augment, is not part of the item's name.
-        owned = [[item, bool(have & ids.get(plain(re.sub(r" \(.*\)$", "", item)), set()))] for item in items]
+        owned = []
+        for item in items:
+            # What is in brackets, a weapon's stage or a cape's augment, is not part of the item's name.
+            base = re.sub(r" \(.*\)$", "", item)
+            came[item] = {"wiki": url(base), "from": [[said, why, kind, key, zones.get(plain(zone))]
+                                                      for said, why, kind, key, zone in table.get("from", {}).get(base, [])]}
+            owned.append([item, bool(have & ids.get(plain(base), set()))])
         rows.append(row(", ".join(filter(None, [name, variant])), False, f"{sum(o for _, o in owned)} of {len(owned)}",
                         note, owned, wiki=url(found["page"])) | {"gear": True})
-    return section("gear", f"Gear sets: {job['en']}", rows,
+    return {"from": came} | section("gear", f"Gear sets: {job['en']}", rows,
                    "The item level 119 sets BG Wiki's contributors calculated for the most damage, not for staying alive. "
                    "Ticked: you have an item of that name in some bag; its augments and stage are not checked. "
-                   "Change your main job to see another job's sets.", False)
+                   "Click a piece to see where it comes from. Change your main job to see another job's sets.", False)
 
 
 def skill_table():

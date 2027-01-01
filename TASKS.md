@@ -4,7 +4,7 @@
 - The owner's check of the Upgrades page in the game (step 43).
 - The checks in the game that are still open; old expansions wait for a server emulator.
 
-- [ ] Check the gear sets on the Upgrades page in the game and in the app's window (2027-01-01).
+- [ ] Check the gear sets on the Upgrades page in the game and in the app's window, also the pieces' sources and their maps (2027-01-01).
 
 ## To port to the app
 The quest data, shared code and tests are copied (2026-12-31). Each item below is in the add-on; its `companion/README.md` and `DECISIONS.md` say how it behaves. Not ported: what the add-on leaves out on purpose.

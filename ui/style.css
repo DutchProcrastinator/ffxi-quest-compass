@@ -167,7 +167,8 @@ input:focus-visible,summary:focus-visible{outline:2px solid var(--me);outline-of
 #records details p{margin:0 0 6px 20px}
 #upgrades details{border-top:1px solid var(--line)}
 #upgrades summary{display:flex;justify-content:space-between;gap:10px;padding:11px 2px;cursor:default}
-#upgrades summary::before{content:"›";color:var(--mute);flex:none;width:10px;transition:transform .15s}#upgrades details[open] summary::before{transform:rotate(90deg)}
+#upgrades summary::before{content:"›";color:var(--mute);flex:none;width:10px;transition:transform .15s}#upgrades details[open]>summary::before{transform:rotate(90deg)}
+#upgrades details details{margin-left:16px}#upgrades details details summary{padding:5px 2px}#upgrades details details b{font-weight:400}
 #upgrades summary b{flex:1;font-weight:600}#upgrades summary span,#upgrades li>div>span{color:var(--mute);font-size:13px}
 #upgrades ul{list-style:none;margin:0 0 12px;padding:0}
 #upgrades li{padding:7px 0;border-top:1px solid var(--line)}

@@ -77,6 +77,8 @@ class UpgradesTest(unittest.TestCase):
     def test_gear_sets(self):
         table = {"WAR": {"page": "All Jobs Gear Sets/Warrior", "sets": [["Savage Blade", "Mid buff", "2000 TP",
                                                                        ["Cermet Chunk (STR)", "Darksteel Ingot"]]]}}
+        table = {"jobs": table, "from": {"Cermet Chunk": [["Monster: Ou, Henge", "", "monster", "Ou", "Henge"]]}}
+        self.guide.names = {292: "Henge"}
         def found(level):
             who = upgrades.Character(self.guide, self.res, {}, {"main_job": 1, "jobs": {"WAR": level}},
                                      {"bags": {"safe": {"items": [[1, 1]]}}})
@@ -86,9 +88,13 @@ class UpgradesTest(unittest.TestCase):
         row = section["rows"][0]
         self.assertEqual((section["name"], row["name"], row["note"]), ("Gear sets: Warrior", "Savage Blade, Mid buff", "1 of 2"))
         self.assertEqual(row["items"], [["Cermet Chunk (STR)", True], ["Darksteel Ingot", False]])
+        self.assertEqual(section["from"]["Cermet Chunk (STR)"]["from"], [["Monster: Ou, Henge", "", "monster", "Ou", 292]])
+        self.assertEqual(section["from"]["Darksteel Ingot"]["from"], [])
 
     def test_gear_sets_data(self):
-        table = upgrades.gear_table()
+        data = upgrades.gear_table()
+        table = data["jobs"]
+        self.assertGreater(len(data["from"]), 300)
         self.assertEqual(len(table), 22)
         for job, found in table.items():
             self.assertTrue(found["sets"] and all(items for *_, items in found["sets"]), job)
