@@ -13,7 +13,7 @@ import time
 from pathlib import Path
 from typing import NamedTuple
 
-from . import banners, currencies, demo, gathering, items, models, pace, profile, records, setup, upgrades
+from . import banners, currencies, demo, gathering, items, models, pace, prices, profile, records, setup, upgrades
 from .gamemaps import ADDON_DATA, SUPERWARP, GameMaps, OfflineMaps, SavedMaps, find_ignoring_case
 from .collect import DEFAULT
 from .floors import REACH
@@ -110,6 +110,8 @@ class Controller:
         self.arrival, self.warp = None, False       # the arrival looked at; the Warp Ring warning is showing
         self.notifier = notifier
         self.maps, self.install = None, None
+        self.prices = {}            # server -> what was read of its Auction House: {"when", "items"}
+        self.pricing, self.price_failed = None, {}      # the server being read; server -> (when, why) it failed
 
     def use_folder(self, folder):
         """A folder the player chose: opens the game when it is complete, and adds the app to the menu."""
@@ -309,6 +311,14 @@ class Controller:
             for place, on in message["keep"].items():
                 if place in ("inventory", "storage"):
                     self.memory()[f"keep_{place}"] = bool(on)
+            self.keep()
+        if "prices" in message and self.maps:
+            wanted = message["prices"]
+            server, limit = wanted.get("server"), wanted.get("limit")
+            self.state["ah_server"] = server if server in prices.SERVERS else None
+            if limit in prices.LIMITS:
+                self.state["ah_limit"] = limit
+            self.price_failed.pop(server, None)      # chosen again: try again now
             self.keep()
         if "option" in message:
             self.option = str(message["option"])
@@ -816,7 +826,60 @@ class Controller:
         """What the profile, inventory or equipment page shows."""
         held = self.about("profile" if self.page == "profile" else "items")
         page = getattr(profile, self.page)(self.res, held)
-        return upgrades.mark_kept(page, self.guide, self.res, progress, held) if self.page == "inventory" else page
+        if self.page != "inventory":
+            return page
+        return self.priced(upgrades.mark_kept(page, self.guide, self.res, progress, held))
+
+    def priced(self, page):
+        """The inventory page with the Auction House's prices, when the player chose a server."""
+        server, limit = self.state.get("ah_server"), self.state.get("ah_limit", prices.LIMIT)
+        if server not in prices.SERVERS:
+            server = None
+        known, note = self.price_list(server) if server else (None, "")
+        if known:
+            page = prices.mark_sells(page, known, limit)
+        return page | {"prices": {"server": server or "", "limit": limit, "note": note,
+                                  "servers": list(prices.SERVERS), "limits": list(prices.LIMITS)}}
+
+    def price_list(self, server):
+        """(prices or None, what to say about them). Reads FFXIAH in the background when the list is old."""
+        if self.is_demo:
+            return demo.PRICES, "Made-up prices."
+        path = self.dirs.cache / f"prices-{prices.SERVERS[server]}.json"
+        if server not in self.prices:
+            self.prices[server] = load(path)
+        known = self.prices[server]
+        failed = self.price_failed.get(server)
+        if (time.time() - known.get("when", 0) > prices.KEPT and not self.pricing
+                and (not failed or time.time() - failed[0] > prices.RETRY)):
+            self.pricing = server
+
+            def ready(found):
+                items, why = found
+                self.pricing = None
+                if items:
+                    self.prices[server] = {"when": time.time(), "items": items}
+                    self.price_failed.pop(server, None)
+                    save(path, self.prices[server])
+                else:
+                    self.price_failed[server] = time.time(), why
+                self.tick()
+
+            def read():
+                try:
+                    found = prices.fetch(server), ""
+                except (OSError, ValueError) as error:
+                    found = None, str(error)
+                self.front.later(ready, found)
+            threading.Thread(target=read, daemon=True).start()
+        note = f"Prices from FFXIAH, {time.strftime('%d %B', time.localtime(known['when']))}." if known.get("items") else ""
+        if self.pricing == server:
+            note = f"{note} Getting prices from FFXIAH, about a minute.".strip()
+        elif server in self.price_failed:
+            note = f"{note} Could not get prices: {self.price_failed[server][1]}".strip()
+        elif self.pricing:
+            note = f"{note} Waiting for the prices of {self.pricing} first.".strip()
+        return known.get("items"), note
 
     def about(self, name):
         """The add-on's profile or bags, in the demo made-up ones."""

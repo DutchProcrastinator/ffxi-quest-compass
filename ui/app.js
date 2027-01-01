@@ -871,8 +871,9 @@ window.showProfile = c => {
 // An item's icon from the game, with its name and description on hover or focus.
 function tile(item, label) {
   const box = make("button", undefined, "item"), hide = () => $("tip").hidePopover();
-  box.setAttribute("aria-label", `${label ? `${label}: ` : ""}${item ? item.name : "empty"}${item?.count > 1 ? `, ${item.count}` : ""}${item?.keep ? `. ${item.keep}` : ""}`);
+  box.setAttribute("aria-label", `${label ? `${label}: ` : ""}${item ? item.name : "empty"}${item?.count > 1 ? `, ${item.count}` : ""}${item?.keep ? `. ${item.keep}` : ""}${item?.sell ? `. ${item.sell}` : ""}`);
   if (!item) return box;
+  box.classList.toggle("sell", Boolean(item.sell));
   box.classList.toggle("keep", Boolean(item.keep));
   const icon = make("img");
   icon.src = `item/${item.id}.png`;
@@ -881,7 +882,7 @@ function tile(item, label) {
   box.append(icon);
   if (item.count > 1) box.append(make("small", item.count));
   box.onmouseenter = box.onfocus = box.onclick = () => {
-    $("tip").replaceChildren(make("b", item.name), ...item.text ? [make("p", item.text)] : [], ...item.keep ? [make("p", item.keep)] : []);
+    $("tip").replaceChildren(make("b", item.name), ...item.text ? [make("p", item.text)] : [], ...item.keep ? [make("p", item.keep)] : [], ...item.sell ? [make("p", item.sell)] : []);
     $("tip").showPopover();
     beside($("tip"), box);
   };
@@ -889,9 +890,36 @@ function tile(item, label) {
   return box;
 }
 
-let bags = null, advice = null, split = [];
+let bags = null, advice = null, split = [], sells = [];
 const closed = new Set();
-window.showInventory = list => { bags = list.bags; advice = list.advice; split = list.split; drawBags(); };
+window.showInventory = list => { bags = list.bags; advice = list.advice; split = list.split; sells = list.sells || []; priceChoice(list.prices); drawBags(); };
+// The server to show Auction House prices of, off until chosen, and from how much an item gets a blue border.
+function priceChoice(p) {
+  const fill = (id, first, values, title, chosen) => {
+    const list = $(id);
+    if (list.length !== first.length + values.length) list.replaceChildren(...first, ...values.map(v => new Option(title(v), v)));
+    list.value = chosen;
+  };
+  fill("ahserver", [new Option("Off", "")], p.servers, v => v, p.server);
+  fill("ahlimit", [], p.limits, v => `${v.toLocaleString("en")} gil`, p.limit);
+  $("ahnote").textContent = p.note;
+  $("ahnote").hidden = !p.note;
+}
+// A list above the bags: each item's picture, name and the lines of what there is to say about it.
+function stackList(key, title, count, rows, lines, words) {
+  const box = make("details"), head = make("summary"), list = make("ul");
+  head.append(make("b", title), make("span", count));
+  box.open = Boolean(words) || !closed.has(key);
+  head.onclick = () => { if (!words) closed[box.open ? "add" : "delete"](key); };
+  list.append(...rows.map(i => {
+    const row = make("li"), text = make("div");
+    text.append(make("b", i.name), ...lines(i).map(line => make("small", line)));
+    row.append(tile(i), text);
+    return row;
+  }));
+  box.append(head, list);
+  return box;
+}
 function drawBags() {
   if (!bags) return;
   $("tip").hidePopover();
@@ -910,21 +938,13 @@ function drawBags() {
     box.append(head, grid);
     return [box];
   });
+  const dear = sells.filter(i => !words || i.name.toLowerCase().includes(words));
+  if (dear.length) found.unshift(stackList("sells", "Sells well on the Auction House", `${dear.length} item${dear.length > 1 ? "s" : ""}`,
+    dear, i => [i.price, i.where], words));
   const apart = split.filter(i => !words || i.name.toLowerCase().includes(words));
   if (apart.length) {
-    const box = make("details"), head = make("summary"), list = make("ul");
     const slots = apart.reduce((sum, i) => sum + i.slots, 0);
-    head.append(make("b", "Stacks in more than one bag"), make("span", `frees ${slots} slot${slots > 1 ? "s" : ""}`));
-    box.open = Boolean(words) || !closed.has("split");
-    head.onclick = () => { if (!words) closed[box.open ? "add" : "delete"]("split"); };
-    list.append(...apart.map(i => {
-      const row = make("li"), text = make("div");
-      text.append(make("b", i.name), make("small", i.where));
-      row.append(tile(i), text);
-      return row;
-    }));
-    box.append(head, list);
-    found.unshift(box);
+    found.unshift(stackList("split", "Stacks in more than one bag", `frees ${slots} slot${slots > 1 ? "s" : ""}`, apart, i => [i.where], words));
   }
   $("bags").replaceChildren(...found.length ? found : [make("p", "Nothing found.", "note")]);
 }
@@ -1472,6 +1492,7 @@ $("goexpansion").onclick = () => {
 for (const name of ["log", "ports", "upgrades", "guides", "settings", "profile"]) $(`go${name}`).onclick = () => send({page: name});
 for (const tab of $("tabs").children) tab.onclick = () => send({page: tab.dataset.page});
 $("itemfilter").oninput = drawBags;
+for (const id of ["ahserver", "ahlimit"]) $(id).onchange = () => send({prices: {server: $("ahserver").value, limit: Number($("ahlimit").value) || null}});
 $("currenciesall").onchange = drawCurrencies;
 $("upgradesall").onchange = drawUpgrades;
 for (const place of ["inventory", "storage"]) $(`keep${place}`).onchange = event => send({keep: {[place]: event.target.checked}});

@@ -46,6 +46,11 @@ def about(name):
             "equipment": {"main": 16535, "head": 12497, "body": 12576, "legs": 12832, "feet": 13014, "left_ring": 13454}}
 
 
+# Made-up Auction House prices for the inventory page: {item: {"single" or "stack": [gil, sales a day]}}.
+PRICES = {"4096": {"single": [900, 12.0], "stack": [120000, 40.0]}, "4112": {"single": [1500, 5.0]},
+          "640": {"single": [2000, 3.0], "stack": [240000, 1.5]}, "13454": {"single": [250000, 0.2]},
+          "4148": {"single": [300, 2.0]}}
+
 CURRENT, COMPLETED, BIT = "136", "200", "00" * 1 + "10" + "00" * 30
 NONE = "00" * 32
 DONE_BEFORE, DONE_AFTER = "80" + "00" * 31, "8010" + "00" * 30      # The Fighting Fourth; and this quest
