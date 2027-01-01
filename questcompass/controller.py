@@ -387,9 +387,12 @@ class Controller:
             return
         alive = False
         if self.maps and not self.offline:
-            _, progress, alive = self.files.read()
+            position, progress, alive = self.files.read()
         if not alive or not progress.get("character"):
             self.front.toast("The game is not running")
+            return
+        if position.get("logged_in") is False:      # the character is the last one's: nothing is left for the next login
+            self.front.toast("Log in to a character first")
             return
         try:
             self.sent = time.monotonic(), setup.send_command(self.install[1], progress["character"], text)

@@ -108,6 +108,11 @@ class Commands(unittest.TestCase):
         made.check_sent()
         self.assertFalse(file.exists())     # not taken: taken back
         self.assertIn("did not take", said[-1])
+        # Logged out, the last character's progress is still there: nothing is left for the next login.
+        made.files = SimpleNamespace(read=lambda: ({"logged_in": False, "zone": 0}, {"character": 7}, True))
+        made.on_message({"command": "//hp por 1"})
+        self.assertFalse(file.exists())
+        self.assertEqual(said[-1], "Log in to a character first")
 
     def test_every_superwarp_command_is_allowed(self):
         ways, refused = guide.Guide(ROOT / "quests", ZONES, NAMES).ways, set()
