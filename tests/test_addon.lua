@@ -193,5 +193,26 @@ status = 0
 now = 261; handlers.prerender()
 assert(read('progress.json'):find('"timed":[[1700000100,"88:3",20.0]]', 1, true), read('progress.json'))
 assert(not read('progress.json'):find('warp_ring', 1, true))
+-- Loaded during a cutscene: what the file has of this character stays until it ends. A file of another character, or
+-- none, is written at once: the app would have nothing of you.
+local function started_in_a_scene(file)
+    os.remove(folder .. 'data/progress.json')
+    if file then
+        local f = assert(io.open(folder .. 'data/progress.json', 'w'))
+        f:write(file); f:close()
+    end
+    status, handlers = 4, {}
+    dofile('addon/questcompass/questcompass.lua')
+    handlers.load(); now = now + 10; handlers.prerender()
+end
+local own = '{"character":7,"quests":{}}'
+started_in_a_scene(own)
+same(read('progress.json'), own)
+status = 0; now = now + 10; handlers.prerender()
+assert(read('progress.json'):find('"key_items":', 1, true), 'after the scene')
+for _, file in ipairs({'{"character":77,"quests":{}}', false}) do
+    started_in_a_scene(file)
+    assert(read('progress.json'):find('{"character":7,"key_items":', 1, true), 'nothing of you: ' .. tostring(file))
+end
 os.time = clock
 print('add-on ok')

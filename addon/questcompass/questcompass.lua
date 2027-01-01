@@ -8,7 +8,7 @@
 -- switches it on in the app: a click there leaves a Superwarp or FastCS command in command.txt, which is run here.
 _addon.name = 'QuestCompass'
 _addon.author = 'quest-compass'
-_addon.version = '0.22'
+_addon.version = '0.23'
 _addon.commands = {'questcompass', 'qc'}
 
 local POSITION_DELAY, HEARTBEAT, PROGRESS_DELAY = 0.2, 2, 1
@@ -544,6 +544,15 @@ local function read_zone_in(data)
     if #data >= 164 then played = u32(data, 161) end
 end
 
+-- Whether the app has progress of this character from before: progress.json starts with the character.
+local function written_for(id)
+    local file = io.open(folder .. 'progress.json')
+    if not file then return false end
+    local start = file:read(32) or ''
+    file:close()
+    return start:find('{"character":' .. id .. ',', 1, true) == 1
+end
+
 windower.register_event('load', function()
     if not windower.dir_exists(folder) then windower.create_dir(folder) end
     local data = windower.packets.last_incoming(QUEST_LOG)
@@ -645,7 +654,8 @@ windower.register_event('prerender', function()
         -- The game can send what finishes a step when its cutscene starts, and the step may say what to pick in it. So
         -- during a cutscene or menu the app keeps what it had.
         local player = windower.ffxi.get_player()
-        if last_progress and player and player.status == EVENT then return end
+        -- Also what it had from before this add-on was loaded. With nothing of you there, a mid-scene one beats none.
+        if player and player.status == EVENT and (last_progress or written_for(player.id)) then return end
         local text = progress()
         if text and text ~= last_progress and write('progress.json', text) then last_progress = text end
     end

@@ -1,5 +1,6 @@
 # DECISIONS.md — Architecture Decision Log
 
+- [2027-01-01] An add-on loaded during a cutscene: the app's keeps the file it finds, if it is of the same character, and else writes at once. The in-game one reads at once: it has nothing from before, and an empty window for the scene is worse.
 - [2027-01-01] Names in the add-on's step list titles are not links, unlike the app: a click on a row reads that step, and Windower's text can't tell the two apart reliably. The notes under them are links.
 - [2027-01-01] The app offers "Load FastCS" after its step only when it sent the unload itself: a copied command may never have been run.
 - [2027-01-01] The app's inventory page lists stacks in more than one bag, only where combining them frees a slot (full stacks and gear are left out). App only — asked by the owner; the add-on has no inventory page.
