@@ -10,3 +10,5 @@ jobs:
     with:
       test-directory: tests
       pip-install: "pillow==13.0.0 pyyaml"
+  shell:
+    uses: DutchProcrastinator/workflows/.github/workflows/shell-check.yml@v1
