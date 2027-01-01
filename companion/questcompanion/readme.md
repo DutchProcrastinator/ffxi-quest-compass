@@ -9,6 +9,8 @@ The window opens once your character is in a zone. `//qcm` shows it, `//qcm off`
 All commands and pages: <https://github.com/DutchProcrastinator/ffxi-quest-compass>
 
 - Under the map: how long the walk takes, mounted where a mount can be called.
+- The square under the mouse lights up and shows its name.
+- A step against the clock counts down on the map from when you get in.
 - Read-only: it injects and sends no packets and opens no network connection. It sends nothing to the game, except a
   Superwarp command when you click its button. When you click its FastCS button, it has Windower unload or load
   that add-on.

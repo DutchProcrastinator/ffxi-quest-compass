@@ -26,7 +26,7 @@
       "cutscene": "136:18",
       "zone": 136,
       "spot": "pawprints-g9",
-      "head": "Enter Everbloom Hollow and reach the exit",
+      "timer": {"minutes": 30, "zone": 86}, "head": "Enter Everbloom Hollow and reach the exit",
       "text": "Examine the Regal Pawprints again to enter Everbloom Hollow. You have 30 minutes to reach the exit, with log warnings at 10, 5, and 1 minute left. Use Ratstail Explosives at ??? points to blow open walls; kill Goblin Reavers and check the ??? they leave for more (you can hold up to 3). Go northwest and hug the right wall to blast H/I-9 and H-8, restock explosives from a Goblin Reaver, then blast I-9 and check the dead-end ??? at J-7 twice to get and place Firesand. Loop back through H-8 to hit the green switch at H-7/I-7, return through the opened J-7 wall to Map 2 with at least 2 explosives, blast G-8/9 and I-9, and use the blue ??? to exit. If you fail, get another Aroma bug from the Regal Pawprints at H-10 (once per game day)."
     }
   ]

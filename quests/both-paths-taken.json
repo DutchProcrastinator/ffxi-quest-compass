@@ -13,6 +13,6 @@
     {"title": "Defeat Disjoined One at Transcendental Radiance", "note": "Empyreal Paradox, where the last cutscene leaves you, or through a Dimensional Portal. Battlefield, 15 minutes.",
      "done": [{"completed": true}],
      "places": [[102, "dimensional-portal"], [108, "dimensional-portal"], [117, "dimensional-portal"]],
-     "head": "Examine the Transcendental Radiance", "text": "Walk forward to the Transcendental Radiance and examine it to enter the battlefield against the Disjoined One. The time limit is 15 minutes, and it is soloable with five Trusts. If Iroha falls, she uses Reraise after 15 seconds and can do so several times. Your Siren's plume becomes a motionless plume when you enter and disappears after the fight. If you fail or leave Empyreal Paradox, you can return through the Dimensional Portal at any teleport Crag while on this mission."}
+     "timer": {"minutes": 15, "zone": 36, "battlefield": true}, "head": "Examine the Transcendental Radiance", "text": "Walk forward to the Transcendental Radiance and examine it to enter the battlefield against the Disjoined One. The time limit is 15 minutes, and it is soloable with five Trusts. If Iroha falls, she uses Reraise after 15 seconds and can do so several times. Your Siren's plume becomes a motionless plume when you enter and disappears after the fight. If you fail or leave Empyreal Paradox, you can return through the Dimensional Portal at any teleport Crag while on this mission."}
   ]
 }

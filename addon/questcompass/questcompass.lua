@@ -8,7 +8,7 @@
 -- switches it on in the app: a click there leaves a Superwarp or FastCS command in command.txt, which is run here.
 _addon.name = 'QuestCompass'
 _addon.author = 'quest-compass'
-_addon.version = '0.19'
+_addon.version = '0.20'
 _addon.commands = {'questcompass', 'qc'}
 
 local POSITION_DELAY, HEARTBEAT, PROGRESS_DELAY = 0.2, 2, 1
@@ -31,6 +31,7 @@ local BAGS = {'inventory', 'safe', 'safe2', 'storage', 'locker', 'satchel', 'sac
 local SLOTS = {'main', 'sub', 'range', 'ammo', 'head', 'neck', 'left_ear', 'right_ear', 'body', 'hands', 'left_ring',
                'right_ring', 'back', 'waist', 'legs', 'feet'}
 local BONUSES = {[249] = true, [579] = true}                                          -- Dedication (EXP), Commitment (capacity points)
+local BATTLEFIELD = 254                                                                  -- the status while in one
 local FIRST_TRUST = 896                                                                 -- the spell ids of alter egos start here
 
 -- Teleporters that show what is open only in their menu, as zone:menu. The player opens it, the add-on reads along.
@@ -315,8 +316,13 @@ local function position()
     local player = windower.ffxi.get_player()
     local other = player and player.status == 4 and windower.ffxi.get_mob_by_target('t')
     local talking = other and other.name and (',"talking":"%s"'):format((other.name:gsub('[%c"\\]', ''))) or ''
-    return ('"logged_in":true,"zone":%d,"x":%.2f,"y":%.2f,"z":%.2f,"facing":%.3f%s%s%s')
-        :format(info.zone, me.x, me.y, me.z, me.facing or 0, clock, talking, points)
+    -- In a battlefield, so the app can time it.
+    local battlefield = ''
+    for _, id in ipairs(player and player.buffs or {}) do
+        if id == BATTLEFIELD then battlefield = ',"battlefield":true' end
+    end
+    return ('"logged_in":true,"zone":%d,"x":%.2f,"y":%.2f,"z":%.2f,"facing":%.3f%s%s%s%s')
+        :format(info.zone, me.x, me.y, me.z, me.facing or 0, clock, talking, battlefield, points)
 end
 
 local function progress()

@@ -715,6 +715,10 @@ class Controller:
                     memory["hours"] = wanted
                     self.keep()
             self.notifier.update(self.state.get("notify", True) is not False, quest["id"], place[2], due)
+        timer = self.guide.timer(memory.get("timer"), quest, place[2], position, time.time())
+        if timer != memory.get("timer"):
+            memory["timer"] = timer
+            self.keep()
         self.guide.superwarp = self.has_superwarp and self.state.get("superwarp", True) is not False
         self.guide.fastcs = self.has_fastcs and self.state.get("fastcs", True) is not False
         on_foot = self.state.get("dangers_on_foot") is True and place[0] in MOUNTS
@@ -722,7 +726,7 @@ class Controller:
                                None if self.peek is not None else destination, self.state.get("wording"), undone, floor, times=times, peek=self.peek,
                                ticked=self.guide.extras_ticked(quest, memory),
                                dangers=self.state.get("dangers", True) is not False and not on_foot, bags=self.about("items").get("bags"),
-                               icons=self.state.get("step_icons") is True, gathered=gathered)
+                               icons=self.state.get("step_icons") is True, gathered=gathered, timer=timer)
         view["sendCommands"] = self.state.get("send_commands") is True
         view["zoomRoute"], view["zoomClose"] = self.state.get("zoom_route") is True, self.state.get("zoom_close") is True
         view["back"] = bool(self.back)

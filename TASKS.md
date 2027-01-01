@@ -22,6 +22,8 @@ The quest data, shared code and tests are copied (2026-12-31). Each item below i
 - [x] Warp Ring still equipped warning (2027-01-01). Not tried in the game.
 
 ## Immediate Next Steps
+44. Check in the game (the owner): the countdown in Everbloom Hollow (does it start at the right moment, and does it match the log's 10, 5 and 1 minute warnings?), the countdown in a battlefield, and the square under the mouse in the add-on's two maps.
+45. Only eight steps have a `timer`. Add one to other steps with a time limit once their zone is known (escorts, assaults, Omen fights).
 43. Check the Upgrades page in the game (the owner), after restarting the app and `//lua reload questcompass` (add-on 0.13): are storage, jobs, weapon skills, Trusts, mounts and maps right for your character, are the skill caps the same as in the game's menu, and do the listed spells make sense?
 - Windower pull request open (https://github.com/Windower/Lua/pull/2626): answer what they ask, see `docs/windower-submission.md`. The owner has tested the app in the game with Wings of the Goddess only.
 2. Check the teleporter menus in-game (the owner): use the Runic Portal in Whitegate, ask a Campaign Arbiter for a teleport, and talk to your nation's outpost teleporter and a Unity teleporter: each list under My teleporters should fill in. Outposts are the least certain, they come only from the emulator. Not tested yet; the rest of this check was (2026-12-28).

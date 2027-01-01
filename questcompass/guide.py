@@ -1147,6 +1147,26 @@ class Guide:
                     times.pop(key, None)        # the tick was taken back
         return times != before
 
+    def timer(self, kept, quest, number, position, now):
+        """The run against the clock you are in, to keep: {"step": "quest:number", "minutes", "start": seconds since 1970},
+        None when you are in none. It starts when you are first seen inside and ends when you are out again."""
+        zone = position.get("zone")
+        if not zone or position.get("logged_in") is False:
+            return kept         # between zones
+
+        def inside(key):
+            name, _, index = key.partition(":")
+            steps = self.by_id[name]["steps"] if name in self.by_id else []
+            limit = steps[int(index)].get("timer") if int(index) < len(steps) else None
+            if limit and zone == limit["zone"] and (not limit.get("battlefield") or position.get("battlefield")):
+                return limit
+
+        if kept and inside(kept["step"]):
+            return kept
+        key = f"{quest['id']}:{number}"
+        if limit := inside(key):
+            return {"step": key, "minutes": limit["minutes"], "start": int(now)}
+
     def dawned(self, quest, number, times, now):
         """Whether the new day a step waited for has started; for hours, whether it is within them now."""
         wait = quest["steps"][number]["wait"]
@@ -1240,7 +1260,7 @@ class Guide:
 
     # Everything the window needs
 
-    def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None, destination=None, wording=None, undone=(), floor=None, now=None, times=None, peek=None, dangers=True, ticked=0, bags=None, icons=False, gathered=None):
+    def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None, destination=None, wording=None, undone=(), floor=None, now=None, times=None, peek=None, dangers=True, ticked=0, bags=None, icons=False, gathered=None, timer=None):
         """now: seconds since 1970, for the time until a new day; the clock when left out.
         floor: the map the player is on, None when not known. number: the map the player chose to look at.
         wording: "wiki" shows BG Wiki's words for the step where there are any; so does a step without text of its own.
@@ -1312,7 +1332,8 @@ class Guide:
                       "wait": self.waits_for(q, times, now)} for q in self.quests if self.expansion(q) == self.expansion(quest)],
             "expansions": self.expansions(quest, progress), "progressed": self.progressed(progress),
             "clock": vana_time(now), "timers": timers(now), "stats": stats(progress),
-            "wait": None if destination else self.wait(quest, shown, times, now), "peek": peek, "ahead": self.ahead(quest, current, progress),
+            "wait": None if destination else self.wait(quest, shown, times, now), "peek": peek,
+            "timer": {"ends": timer["start"] + 60 * timer["minutes"], "minutes": timer["minutes"]} if timer else None, "ahead": self.ahead(quest, current, progress),
             "needs": [self.by_id[r]["name"] for r in quest.get("requires", []) if not self.passed(self.by_id[r], progress)]
             if current == 0 and ("mission" in quest or not self.active(quest, progress.get("quests", {}))) else [],
             "quest": quest["name"], "about": quest["about"], "zone": zone, "zoneName": self.name(zone) if zone else "",
@@ -1370,8 +1391,10 @@ class Guide:
         if minutes := self.cutscene_minutes(step):
             out["length"] = reading(minutes, quest.get("stub"), bool(self.speed))
         # A step can name only its zone: once there, there is nowhere to point.
-        # A battle in a zone of its own: there you are where the step wants you.
-        if not goal or not zone or destination and arrived or goal == zone and not spot or not destination and step.get("battle") == zone:
+        # A battle or timed run in a zone of its own: there you are where the step wants you.
+        limit = step.get("timer", {})
+        inside = limit.get("zone") == zone and not limit.get("battlefield")
+        if not goal or not zone or destination and arrived or goal == zone and not spot or not destination and (step.get("battle") == zone or inside):
             return out
         via, stay = False, False        # a teleport to a place in this zone; one from where you stand
         if not here:

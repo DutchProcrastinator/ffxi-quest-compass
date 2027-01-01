@@ -3,7 +3,7 @@
 -- FastCS, only when you click the button for it. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '1.2.7'
+_addon.version = '1.3.0'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local db = require('lib/db')
@@ -605,7 +605,40 @@ local function place_coords(me)
     ui.set_text(live.coords, zoom.coords(live.zoom, x, y))
 end
 
+-- How long is left of a run against the clock, as "17:20 left, 12:40 of 30:00".
+local function timer_text()
+    local run = memory and memory.timer
+    if not run then return end
+    local all = run.minutes * 60
+    local left = math.max(0, run.start + all - os.time())
+    local function clock_of(seconds) return ('%d:%02d'):format(math.floor(seconds / 60), seconds % 60) end
+    return (left > 0 and clock_of(left) .. ' left' or 'Time is up') .. ('  \194\183  %s of %d:00 gone'):format(clock_of(all - left), run.minutes),
+           left <= 300, (all - left) / all
+end
+
+-- The mouse at x, y over the map: lights up the square under it and names it.
+local function hover_square(x, y)
+    if not live.hover then return end
+    local name, at_x, at_y, wide, high = zoom.cell(live.zoom, x - left - live.map_x, y - top - live.map_y, live.map_size)
+    if name then
+        ui.place(live.hover, live.map_x + at_x, live.map_y + at_y)
+        ui.size(live.hover, wide, high)
+        ui.set_text(live.hover_name, name)
+        ui.place(live.hover_name, live.map_x + at_x + math.max(0, (wide - ui.width(name, 11, true)) / 2),
+                 live.map_y + at_y + math.max(0, high / 2 - 9))
+    end
+    ui.show(live.hover, name ~= nil)
+    ui.show(live.hover_name, name ~= nil)
+end
+
 local function place_me()
+    if live.timer then
+        local text, _, gone = timer_text()
+        if text then
+            ui.set_text(live.timer, text)
+            ui.size(live.timer_bar, math.max(1, math.floor(live.map_size * gone)), 4)
+        end
+    end
     if not live.me then return end
     local me = windower.ffxi.get_mob_by_target('me')
     place_ring(me)
@@ -891,6 +924,16 @@ local function draw_map(x, y, room, size)
     end
     live.me = ui.image(x, y, 20, 20, arrow(windower.ffxi.get_mob_by_target('me')), 255, area)
     live.floors = #maps > 1
+    live.hover = ui.rect(x, y, 1, 1, {60, 150, 255}, 80)
+    live.hover_name = ui.text(x, y, ' ', {255, 255, 255}, 11, true, true)
+    ui.show(live.hover, false)
+    ui.show(live.hover_name, false)
+    local run, late, gone = timer_text()
+    if run then
+        live.timer = ui.text(x + 4, y + 4, run, late and {255, 122, 92} or {255, 194, 77}, 11, true, true)
+        ui.rect(x, y + size - 4, size, 4, {20, 24, 29})
+        live.timer_bar = ui.rect(x, y + size - 4, math.max(1, math.floor(size * gone)), 4, late and {255, 122, 92} or {255, 194, 77})
+    end
     local coords = zoom.coords(view_of)
     if coords then live.coords = ui.text(x + 4, y + size - 18, coords, {255, 255, 255}, 9, false, true) end
     place_me()
@@ -1143,6 +1186,35 @@ local function watch_waits()
     end
 end
 
+-- Starts the clock of a run against time when you are first seen inside, and stops it when you are out again. A step's
+-- timer: {minutes, zone, battlefield = the game's status of that name says when it starts}.
+local BATTLEFIELD = 254
+local was_late
+local function watch_timer()
+    if not (memory_of and app.progress and app.quest) then return end
+    local zone, player = windower.ffxi.get_info().zone, windower.ffxi.get_player()
+    if not (zone and zone > 0 and player and player.buffs) then return end      -- between zones
+    local fighting = false
+    for _, id in ipairs(player.buffs) do fighting = fighting or id == BATTLEFIELD end
+    local function inside(quest, number)
+        local step = quest and story.step_at(quest, memory, app.progress, number)
+        local limit = step and step.timer
+        if limit and zone == limit.zone and (not limit.battlefield or fighting) then return limit end
+    end
+    local run = memory.timer
+    if not (run and inside(story.by_id[run.quest], run.step)) then
+        local number = story.step(app.quest, memory, app.progress)
+        local limit = inside(app.quest, number)
+        if limit or run then
+            memory.timer = limit and {quest = app.quest.id, step = number, minutes = limit.minutes, start = os.time()} or nil
+            keep()
+            dirty = shown
+        end
+    end
+    local _, late = timer_text()
+    if late ~= was_late then was_late, dirty = late, shown end      -- the colour changes
+end
+
 -- Warns when the bonus of an experience or capacity ring has run out, and of a Warp Ring left on.
 local function watch_ring()
     local player = windower.ffxi.get_player()
@@ -1391,6 +1463,7 @@ windower.register_event('prerender', function()
             choose_quest()
         end
         watch_waits()
+        watch_timer()
         watch_ring()
     end
     if pace.work() then dirty = shown end
@@ -1444,7 +1517,10 @@ windower.register_event('mouse', function(kind, x, y, delta, blocked)
     -- The map window comes first, unless the guide is being dragged.
     if not (drag or held) and side.mouse(kind, x, y, delta, blocked) then return true end
     if blocked or not shown then return end
-    if kind == 0 and not drag and not minimized then point_at(x, y) end
+    if kind == 0 and not drag and not minimized then
+        point_at(x, y)
+        hover_square(x, y)
+    end
     if kind == 0 and drag then
         drag_to(x, y)
         return true

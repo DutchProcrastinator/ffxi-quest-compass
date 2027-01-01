@@ -44,7 +44,7 @@
       ],
       "zone": 164,
       "spot": "wooden-crates",
-      "head": "Examine the Wooden Crates and defeat the Orcish Turret",
+      "timer": {"minutes": 30, "zone": 129}, "head": "Examine the Wooden Crates and defeat the Orcish Turret",
       "text": "Head east to Map 2 of Garlaige Citadel [S] and examine the Wooden Crates at H-9 for a cutscene, then have the party leader examine them again to enter Ghoyu's Reverie. Buffs wear on entry, and you have 30 minutes to find and defeat the Orcish Turret in the south around H-10 along the western walls. Watch out for heavy poison from Noxious Spray; you do not need to destroy the Effluvial Flasks or other enemies, and the fight is trivial at level 99. Winning warps you out into a cutscene. If you fail, talk to Diordinne and wait a game day to get another Number eight shelter key."
     },
     {

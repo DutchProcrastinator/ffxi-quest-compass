@@ -185,6 +185,15 @@ for _, object in pairs(prims) do
 end
 assert(square and math.abs(square.set_position[1] - image('87-1.bmp').set_position[1] - 240.5 * scale) < 0.01)
 
+-- The mouse over the map lights up the square under it and names it; away from the map it is gone.
+do
+    local at = image('87-1.bmp').set_position
+    mouse(0, at[1] + 240.5 * scale + 2, at[2] + 240.5 * scale + 2)
+    assert(labelled('H-8') or labelled('H-7'), 'no name for the square under the mouse')
+    mouse(0, at[1] - 5, at[2] - 5)
+    assert(not labelled('H-8') and not labelled('H-7'))
+end
+
 -- The wheel over the map shows a part of it, around the point under the mouse; you and the square stay on their places.
 do
     local function centre() local at = image('me4.png').set_position return at[1] + 10, at[2] + 10 end
@@ -2381,6 +2390,29 @@ do
     talk.watch(4, 88, ask)
     assert(not said())
     windower.ffxi.get_mob_by_target, story.places = mob, places
+end
+
+-- A step against the clock: it starts when you are first seen inside, and stops when you are out.
+do
+    local find, here = require('lib/story'), windower.ffxi.get_info
+    local zone = 87
+    windower.ffxi.get_info = function() return {zone = zone, time = 720} end
+    command('find', 'dungeons', 'and', 'dancers')
+    press('Dungeons and Dancers (')
+    wheel(20)
+    tick()
+    local buffs = logged_in.buffs
+    logged_in.buffs = {}
+    zone = 86
+    local clock = os.clock
+    local later = clock() + 100
+    os.clock = function() later = later + 2 return later end
+    frames(5)
+    need('of 30:00 gone')
+    zone = 87
+    frames(5)
+    assert(not text('of 30:00 gone'), 'still counting outside')
+    logged_in.buffs, os.clock, windower.ffxi.get_info = buffs, clock, here
 end
 
 print('ok')

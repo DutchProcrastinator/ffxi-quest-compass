@@ -73,7 +73,7 @@
       ],
       "zone": 61,
       "spot": "navukgo-execution-chamber",
-      "head": "Defeat Shamarhaan in Navukgo Execution Chamber",
+      "timer": {"minutes": 10, "zone": 64, "battlefield": true}, "head": "Defeat Shamarhaan in Navukgo Execution Chamber",
       "text": "Inside Navukgo Execution Chamber, trade the Puppetmaster's Testimony to the Decorative Bronze Gate to begin the solo battle (10-minute time limit, level 75 cap). Shamarhaan fights alongside his automaton Valkeng; bring Shamarhaan down to about 20% HP to win. If you have Rhapsody in Umber, you can summon Trust Magic. If you lose, return through the entrance in Mount Zhayolm or trade the testimony to Shamarhaan again. Have a free inventory slot for a scroll of Instant Warp; winning raises your level cap from 70 to 75 and awards the title Master of Manipulation."
     }
   ]

@@ -51,7 +51,7 @@
     {
       "title": "Defeat Laila",
       "note": "Burning Circle, Qu'Bia Arena. Battle.",
-      "head": "Trade the testimony to the Burning Circle and fight Laila",
+      "timer": {"minutes": 10, "zone": 206, "battlefield": true}, "head": "Trade the testimony to the Burning Circle and fight Laila",
       "text": "In Qu'Bia Arena, trade the Dancer's Testimony to the Burning Circle to start the battle. You have 10 minutes to bring Laila down to about 25% HP. With the key item Rhapsody in Umber you can call Trust Magic. One testimony is good for up to three attempts, then you need a new one.",
       "zone": 204,
       "spot": "qubia-arena",

@@ -102,7 +102,7 @@
       "done": [],
       "zone": 96,
       "spot": "warding-door",
-      "head": "Examine the Warding Door for battle",
+      "timer": {"minutes": 30, "zone": 96, "battlefield": true}, "head": "Examine the Warding Door for battle",
       "text": "Summon Trusts before examining the Warding Door at E/F-7, because the battle starts immediately with no cutscene. You have 30 minutes to defeat five enemies: Count Furfur (Dark Knight), two Count Murmur (Warriors), and two Tartalo (Ahriman Black Mages that cast -ga spells including Sleepga). Up to six players may enter, and the fight is easy at level 99."
     },
     {

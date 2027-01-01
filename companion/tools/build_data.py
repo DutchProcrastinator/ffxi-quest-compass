@@ -191,7 +191,7 @@ def main():
                       "steps": [{"title": s["title"], "note": s["note"], "head": s["head"], "text": s["text"],
                                  "zone": s.get("zone"), "spot": s.get("spot"), "talk": s.get("talk"), "tally": s.get("tally"), "battle": s.get("battle"), "fight": s.get("fight"),
                                  "places": s.get("places"), "from": {int(z): n for z, n in s.get("from", {}).items()} or None,
-                                 "done": s["done"], "cutscene": s.get("cutscene"), "any_order": s.get("any_order"), "after": s.get("after"), "scan": {int(z): n for z, n in s.get("scan", {}).items()} or None} for s in quest["steps"]]})
+                                 "done": s["done"], "timer": s.get("timer"), "cutscene": s.get("cutscene"), "any_order": s.get("any_order"), "after": s.get("after"), "scan": {int(z): n for z, n in s.get("scan", {}).items()} or None} for s in quest["steps"]]})
         page = pages.get(quest["id"])
         texts.append(page and {"page": page["page"], "url": wiki.url(page["page"]), "changed": page["changed"] or None,
                                "steps": page["steps"]})

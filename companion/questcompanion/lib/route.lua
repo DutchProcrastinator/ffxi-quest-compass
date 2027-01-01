@@ -301,7 +301,9 @@ function route.plan(env)
         out.head = arrived and 'You are in ' .. out.label or 'Go to ' .. out.label
         if arrived then return out end
     end
-    if not step or zone == 0 or not destination and step.battle == zone then return out end
+    local limit = step and step.timer
+    local inside = limit and limit.zone == zone and not limit.battlefield      -- a timed run in a zone of its own
+    if not step or zone == 0 or not destination and (step.battle == zone or inside) then return out end
     local goal, name = goal_of(env, step, zone)
     if not goal then return out end
     out.goal = goal

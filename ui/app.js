@@ -292,6 +292,22 @@ function write(id, text) {
   part(id, text, () => $(id).replaceChildren(...linked(text)));
 }
 
+// The run against the clock: counted down here, so it moves between the app's updates.
+function drawTimer() {
+  const limit = view?.timer;
+  $("timer").hidden = !limit;
+  if (!limit) return;
+  const all = limit.minutes * 60, left = Math.max(0, Math.ceil(limit.ends - Date.now() / 1000));
+  const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  const [time, words, bar] = $("timer").children;
+  time.textContent = left ? `${clock(left)} left` : "Time is up";
+  words.textContent = `${clock(all - left)} of ${limit.minutes}:00 gone`;
+  bar.max = all;
+  bar.value = all - left;
+  $("timer").classList.toggle("late", left <= 300);
+}
+setInterval(drawTimer, 1000);
+
 // Marks for quests and steps that need a new day.
 const WAITS = {game: ["⏳", "= you have to wait for a new game day"], earth: ["📅", "= you have to wait for a new real day (midnight in Japan)"],
   hours: ["🕐", "= this works only at some hours of the game's day"]};
@@ -355,6 +371,7 @@ function drawText(v) {
   part("clock", v.clock, () => { $("timesclock").textContent = v.clock; });
   drawTimes(v.timers);
   drawBar(v);
+  drawTimer();
   write("head", v.head);
   $("wait").hidden = !v.wait;
   if (v.wait) {
@@ -1199,6 +1216,28 @@ function wheelZoom(svg, view, draw) {
     if (view.turn(closer, part(at.x - x), part(at.y - y))) draw();
   }, {passive: false});
 }
+// The square under the mouse, with its name: a zoomed map has its letters and numbers out of view.
+function hoverSquare(svg) {
+  const rect = svg.querySelector(".hover"), name = svg.querySelector(".hovername");
+  const hide = () => { rect.style.display = name.style.display = "none"; };
+  const move = event => {
+    const matrix = svg.getScreenCTM().inverse(), at = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix);
+    const column = Math.floor((at.x - 16) / 32), row = Math.floor((at.y - 16) / 32);
+    if (column < 0 || column > 14 || row < 0 || row > 14) return hide();
+    const x = 16.5 + 32 * column, y = 16.5 + 32 * row;
+    rect.setAttribute("x", x);
+    rect.setAttribute("y", y);
+    name.textContent = `${String.fromCharCode(65 + column)}-${row + 1}`;
+    // matrix.a: map pixels for one of the screen's, so the name keeps its size when zoomed.
+    name.setAttribute("transform", `translate(${x + 16} ${y + 16}) scale(${matrix.a})`);
+    rect.style.display = name.style.display = "inline";
+  };
+  svg.addEventListener("pointermove", move);
+  svg.addEventListener("pointerleave", hide);
+  svg.addEventListener("wheel", event => requestAnimationFrame(() => move(event)), {passive: true});      // after the zoom
+}
+hoverSquare($("svg"));
+hoverSquare($("spawnmap"));
 wheelZoom($("svg"), mapZoom, () => { jump(); zoom(view); });
 wheelZoom($("spawnmap"), spawnZoom, () => markSpawns());
 

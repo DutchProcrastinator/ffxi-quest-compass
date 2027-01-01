@@ -91,6 +91,10 @@ local function draw_map(at_x, at_y, place)
         end
     end
     live.entry, live.x, live.y = entry, at_x, at_y
+    live.hover = ui.rect(at_x, at_y, 1, 1, {60, 150, 255}, 80)
+    live.hover_name = ui.text(at_x, at_y, ' ', {255, 255, 255}, 11, true, true)
+    ui.show(live.hover, false)
+    ui.show(live.hover_name, false)
     live.me = ui.image(at_x, at_y, 20, 20, arrow(nil), 255, {x = at_x - 10, y = at_y - 10, width = size + 20, height = size + 20})
     ui.show(live.me, false)
     local coords = zoom.coords(map_zoom)
@@ -234,6 +238,23 @@ function side.open(name, url, places, beside, monster)
     side.draw()
 end
 
+-- The mouse at mouse_x, mouse_y: lights up the square of the map under it and names it.
+local function hover(mouse_x, mouse_y)
+    if not live.hover then return end
+    local name, left, top, wide, high = zoom.cell(map_zoom, mouse_x - x - live.x, mouse_y - y - live.y, size)
+    local was = ui.use(surface)
+    if name then
+        ui.place(live.hover, live.x + left, live.y + top)
+        ui.size(live.hover, wide, high)
+        ui.set_text(live.hover_name, name)
+        ui.place(live.hover_name, live.x + left + math.max(0, (wide - ui.width(name, 11, true)) / 2),
+                 live.y + top + math.max(0, high / 2 - 9))
+    end
+    ui.show(live.hover, name ~= nil)
+    ui.show(live.hover_name, name ~= nil)
+    ui.use(was)
+end
+
 -- As the add-on's mouse event; true when the event was for this window.
 function side.mouse(kind, at_x, at_y, delta, blocked)
     if kind == 2 and held then
@@ -262,6 +283,7 @@ function side.mouse(kind, at_x, at_y, delta, blocked)
         end
         return true
     end
+    if kind == 0 then hover(at_x, at_y) end
     local dx, dy = at_x - x, at_y - y
     if dx < 0 or dy < 0 or dx >= width() or dy >= height() then return false end
     if kind == 10 then

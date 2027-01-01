@@ -541,6 +541,20 @@ class GuideTest(unittest.TestCase):
         self.assertTrue(ride["route"] and ride["eta"])
         self.assertIsNone(view({"x": spot[0] + 20, "y": spot[1], "z": spot[2]})["travel"])
 
+    def test_timer(self):
+        """The clock starts when you are first seen inside, stays, and stops when you are out."""
+        dance, dancer = self.guide.by_id["dungeons-and-dancers"], self.guide.by_id["a-furious-finale"]
+        view = self.guide.view({"zone": 86, "x": 0, "y": 0, "z": 0}, {}, quest="dungeons-and-dancers", manual=1)
+        self.assertEqual((view["head"], view["travel"]), (dance["steps"][1]["head"], None))       # no way out of the maze
+        self.assertIsNone(self.guide.timer(None, dance, 1, {"zone": 136}, 100))
+        run = self.guide.timer(None, dance, 1, {"zone": 86}, 100)
+        self.assertEqual(run, {"step": "dungeons-and-dancers:1", "minutes": 30, "start": 100})
+        self.assertEqual(self.guide.timer(run, dancer, 0, {"zone": 86}, 200), run)             # also while another quest is in view
+        self.assertEqual(self.guide.timer(run, dance, 1, {"zone": 0}, 200), run)
+        self.assertIsNone(self.guide.timer(run, dance, 1, {"zone": 136}, 300))
+        self.assertIsNone(self.guide.timer(None, dancer, 3, {"zone": 206}, 100))               # the arena, not yet in the fight
+        self.assertEqual(self.guide.timer(None, dancer, 3, {"zone": 206, "battlefield": True}, 100)["minutes"], 10)
+
     def test_free_teleport_beats_a_slightly_faster_paid_one(self):
         # From Windurst Woods the guide in Tavnazia is a few seconds quicker than Port Windurst's, but costs a home point fee.
         way = self.guide.ways.options((241, 110, -100), (81, None, None), {"teleports": "ff" * 56, "key_items": [2884]}, {"home-68": False})[0]
