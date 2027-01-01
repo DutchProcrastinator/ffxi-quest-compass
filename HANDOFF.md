@@ -4,7 +4,7 @@ Written 2027-01-01. How things work: `docs/notes.md`. Older work: "Recently Comp
 ## Completed
 - Reading speed can be typed in Settings, and two switches count what is below 50 or above 400 words a minute (app, add-on 1.2.5). Not tried in the game: typing the number in the add-on.
 - Cutscenes slower than 50 words a minute no longer count towards reading speed (add-on 1.2.3, app). Animation waits now count in the estimates (add-on 1.2.4, app; `docs/notes.md`, "Cutscene length"). Not checked in the game: time a long, animation-heavy scene to check the unit.
-- Command buttons in the app (add-on 0.18): Copy, or Send to the game when the player switches it on (`COMMAND` in `questcompass/controller.py`, `allowed` in `questcompass.lua`). Not tried in the game; the owner wants it tested hard (see `TASKS.md`).
+- Command buttons in the app (add-on 0.18): Copy, or Send to the game when the player switches it on (`COMMAND` in `questcompass/controller.py`, `allowed` in `questcompass.lua`). The owner confirmed it works in the game; they still want it tested hard (see `TASKS.md`).
 - Proof of Valor (app add-on 0.17, in-game add-on 1.2.0 to 1.2.2): where you have the items people take (`needs` under a step's `talk`), the signature total read from chat (`tally`), and the people in walking order (quizzes, single signatures, trades; shortest route within each group, not nearest-next). Files: `quests/proof-of-valor.json`, `questcompass/guide.py`, `ui/`, `addon/questcompass/`, `companion/questcompanion/`.
 - Map squares now sit on the grid lines when zoomed in (add-on 1.2.1).
 

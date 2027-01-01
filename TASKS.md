@@ -91,7 +91,7 @@ Ideas asked for by the owner, not planned and not to be built until asked. They 
 
 ## Recently Completed
 - [2027-01-01] Reading speed: type your own in Settings, and two switches (off by default) count cutscenes below 50 or above 400 words a minute (app, add-on 1.2.5). Tests; the app's page seen in a browser; not tried in the game.
-- [2027-01-01] App add-on 0.18: Superwarp and FastCS commands have a Copy button; Send these commands to the game (Settings, off by default) makes it Send. Tests and the page in a browser; not tried in the game or the app's own window.
+- [2027-01-01] App add-on 0.18: Superwarp and FastCS commands have a Copy button; Send these commands to the game (Settings, off by default) makes it Send. Tests and the page in a browser; the owner confirmed it works in the game. The security testing is still open.
 - [2027-01-01] Proof of Valor shows where you have the items people take, and your signature total from chat (app, add-on 0.17 and 1.2.0). Tests; the app's page seen in headless Firefox; not tried in the game.
 - [2026-12-31] Proof of Valor lists everyone to talk to, with routes and answers on screen while you talk to them (app, add-on 0.15 and 1.1.0). Tests; the app's page seen in headless Firefox; not tried in the game.
 - [2026-12-30] Real steps for 32 more Abyssea side quests, the Altepa and Uleguerand Dominion Ops among them (`agy`, on the owner's last weekly quota). Checked by the tools; not read through or checked in the game.
