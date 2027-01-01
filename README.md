@@ -1,4 +1,4 @@
-# Vana'Suite
+![Vana'Suite: your all-in-one companion for Vana'diel](docs/banner.webp)
 
 A collection of tools for Final Fantasy XI that follow your character, in the game or in a window beside it. It started as a quest and mission guide; more tools are added over time.
 
