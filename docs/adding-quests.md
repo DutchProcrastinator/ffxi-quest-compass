@@ -24,7 +24,7 @@ A file with `"stub": true` has one step and only BG Wiki's words. Replace it wit
 4. Add missing spots to `quests/places.json`.
 5. If you added a spot, run `tools/build_roads.py` for its zone (see the top of that file; a new zone goes in `DRAWN`, to get lines to draw).
 6. Add new people, monsters and items named in your texts to `TERMS` in `questcompass/wiki.py`, if they have a wiki page.
-7. Run `tools/build_wiki.py <name>` for BG Wiki's own words. A quest with more than one step needs its lines in `LOCAL` in that file first; `tools/build_wiki.py --lines <name>` prints them with their numbers.
+7. Run `tools/build_wiki.py <name>` for BG Wiki's own words. A quest with more than one step needs its lines in `LOCAL` in that file first; `tools/build_wiki.py --lines <name>` prints them with their numbers. Then run `tools/build_longer.py`, so no short name is linked inside a longer one.
 8. Run the checks below and fix what they find.
 9. Report.
 

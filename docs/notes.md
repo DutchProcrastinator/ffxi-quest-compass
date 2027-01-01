@@ -177,6 +177,7 @@ Add-on 0.8 writes `profile.json` and `items.json` every 10 seconds when changed;
 - Skill caps: `skills.json` (LandSandBoat `data/skills.yaml`, branch `base`), of main and support job at the levels in effect, plus 2 per merit level and 1 per master level (main job). Automaton skills are left out. Not compared with the game's menu.
 - Spells: Windower's `res/spells.lua`: `levels` is job to level, a number over 99 is job points spent; `unlearnable` ones are left out. Some listed ones may still be out of reach.
 - Links without a sure page go through `Special:Search`, which jumps to the page when it exists.
+- A short name is not linked inside a longer one: `tools/build_longer.py` lists the BG Wiki titles and NPC and monster names that hold a link name and appear in the texts (`questcompass/longer.json`), and both matchers pass over them whole. Left linked: a possessive ("Amchuchu's Laboratory"), a title before the name ("Lady Lilith"), "+1" items, and "Tenshodo H.Q.".
 
 ## Currencies
 The quest logs (0x056) are sent only on a zone change, so the add-on keeps them in `data/logs-<character>.txt` with the Records of Eminence and merit points; `progress.json` has `kept` while some still come from that file. Zoning: 0x00B (zone out) until 0x01D with byte 5 = 1 (all bags in); not checked in the game.
