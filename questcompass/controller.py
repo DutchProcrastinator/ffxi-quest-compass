@@ -18,6 +18,7 @@ from .gamemaps import ADDON_DATA, SUPERWARP, GameMaps, OfflineMaps, SavedMaps, f
 from .collect import DEFAULT
 from .floors import REACH
 from .guide import CAMPAIGNS, EXPANSIONS, Guide, last_seen, series_of, set_game_clock, MOUNTS
+from .shapes import checked
 from .travel import CLAIM, KINDS, WARP
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -73,7 +74,7 @@ class GameFiles:
             if stamp != self.stamps.get(name):
                 found = load(path)
                 if found:
-                    self.data[name], self.stamps[name] = found, stamp
+                    self.data[name], self.stamps[name] = checked(name, found), stamp
         age = time.time() - self.stamps.get("position", 0) / 1e9
         return self.data["position"], self.data["progress"], age < SILENT_AFTER
 

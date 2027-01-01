@@ -2,6 +2,7 @@
 Written 2027-01-01. How things work: `docs/notes.md`. Older work: "Recently Completed" in `TASKS.md`.
 
 ## Completed
+- App: a value of the wrong type in the add-on's files is left out where they are read (`questcompass/shapes.py`: name a new key's shape there to have it checked). Tests; not seen in the window.
 - Companion 1.5.5: Settings always shows Reset read speed, as the app does; it was hidden when no timed cutscene was inside the limits (`lib/pages.lua`). Test; not tried in the game.
 - App and Companion 1.5.4: the teleports route takes a new order that is less than a second quicker (`questcompass/collect.py`, `lib/collect.lua`). Tests; not tried in the game.
 - The app's inventory page: blue border and a list for items that sell for a lot, priced by FFXIAH's medians for a chosen server (`questcompass/prices.py`), off until chosen. Looked at in a browser with demo data; a real read of Asura worked (10,726 items, 64 s). Not seen in the app's window.
