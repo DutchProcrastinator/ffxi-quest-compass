@@ -3,7 +3,7 @@
 -- FastCS, only when you click the button for it. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '1.5.9'
+_addon.version = '1.5.10'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local db = require('lib/db')
@@ -48,7 +48,7 @@ local app = {view = {page = 'quest', scroll = {}, open = {}}, res = nil, zone = 
 local width, height = 440, 720
 local left, top                  -- nil until first shown
 local shown, minimized, restore = false, false, nil
-local drag                       -- {what = 'move' or 'size', x, y}: the mouse's offset
+local drag                       -- {what = 'move', 'size' or 'map', x, y}: the mouse's offset, or where it went down
 local held = false               -- a press on the window: its release is not for the game
 local dirty = false              -- draw again at the next frame
 local live = {}                  -- what changes while the window stands: the arrow and the way, or the frame
@@ -134,7 +134,8 @@ local function read_progress()
     for _, item in pairs(windower.ffxi.get_items(0) or {}) do
         if type(item) == 'table' and item.id and item.id > 0 then items[item.id] = (items[item.id] or 0) + item.count end
     end
-    app.progress = {quests = copy(memory.logs), events = copy(memory.events), key_items = key_items, items = items}
+    app.progress = {quests = copy(memory.logs), events = copy(memory.events), key_items = key_items, items = items,
+                    zone = windower.ffxi.get_info().zone}
     character.add(app.progress, memory)
 end
 
@@ -1374,7 +1375,11 @@ local function grab(x, y)
         draw()
     else
         local call = ui.find(x, y, 'call')
-        if call then call() end
+        local mx, my = live.map_size and dx - live.map_x, live.map_size and dy - live.map_y
+        if call then call()
+        elseif mx and mx >= 0 and my >= 0 and mx < live.map_size and my < live.map_size and live.zoom.times > 1 then
+            drag = {what = 'map', x = x, y = y, from_x = live.zoom.x, from_y = live.zoom.y}
+        end
     end
     return true
 end
@@ -1382,7 +1387,12 @@ end
 local function drag_to(x, y)
     restore = nil
     local screen_width, screen_height = screen()
-    if drag.what == 'move' then
+    if drag.what == 'map' then     -- drawn again with the next frame
+        local size = live.map_size
+        if size and zoom.drag(live.zoom, drag.from_x, drag.from_y, (x - drag.x) / size, (y - drag.y) / size) then
+            dirty = true
+        end
+    elseif drag.what == 'move' then
         local wide = minimized and MINIMIZED_WIDTH or width
         left = math.max(0, math.min(x - drag.x, screen_width - wide))
         top = math.max(0, math.min(y - drag.y, screen_height - (minimized and TITLE or height)))

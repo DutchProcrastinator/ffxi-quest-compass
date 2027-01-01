@@ -11,7 +11,10 @@ function zoom.new() return {times = 1, x = 0, y = 0} end
 
 -- Before drawing: another map is shown whole.
 function zoom.on(view, key)
-    if view.key ~= key then view.key, view.times, view.x, view.y, view.fit, view.held, view.mine = key, 1, 0, 0, nil, nil, nil end
+    if view.key ~= key then
+        view.key, view.times, view.x, view.y = key, 1, 0, 0
+        view.fit, view.held, view.mine, view.panned = nil, nil, nil, nil
+    end
 end
 
 -- A notch in (closer) or out, at across, down: where the mouse is on the drawn map, from 0 to 1.
@@ -30,7 +33,22 @@ function zoom.turn(view, closer, across, down)
         return math.max(0, math.min(512 - new, math.floor(at / (new / 8) + 0.5) * (new / 8)))
     end
     view.x, view.y, view.times = from(view.x, across), from(view.y, down), times
-    view.mine = nil
+    view.mine, view.panned = nil, nil
+    return true
+end
+
+-- Dragged: from x, y, the part's top left corner when the mouse went down, by across, down of the drawn map, as the
+-- mouse moved (1 is its whole width). In eighths of the part, as the wheel. It stays there, as after the wheel, and no
+-- longer follows you. True when what is shown changes.
+function zoom.drag(view, x, y, across, down)
+    if view.times == 1 then return false end
+    local part = 512 / view.times
+    local function corner(from, by)
+        return math.max(0, math.min(512 - part, math.floor((from - by * part) / (part / 8) + 0.5) * (part / 8)))
+    end
+    local new_x, new_y = corner(x, across), corner(y, down)
+    if new_x == view.x and new_y == view.y then return false end
+    view.x, view.y, view.held, view.panned = new_x, new_y, true, true
     return true
 end
 
@@ -40,7 +58,7 @@ end
 -- picture doesn't change at every step. True when what is shown changes.
 function zoom.frame(view, goal, points, close)
     local fresh = view.fit ~= goal     -- another goal: framed as closely as can be
-    if fresh then view.fit, view.held = goal, nil end
+    if fresh then view.fit, view.held, view.panned = goal, nil, nil end
     if view.held then return false end
     local left, top, right, bottom = 512, 512, 0, 0
     for _, point in ipairs(points) do
@@ -70,14 +88,15 @@ end
 function zoom.unframe(view)
     if not view.fit then return false end
     local changed = view.times ~= 1
-    view.times, view.x, view.y, view.fit, view.held, view.mine = 1, 0, 0, nil, nil, nil
+    view.times, view.x, view.y = 1, 0, 0
+    view.fit, view.held, view.mine, view.panned = nil, nil, nil, nil
     return changed
 end
 
 -- Keeps you, at x, y on the map, in the middle half of a zoomed part. A part the wheel was zoomed to elsewhere stays
 -- until you walk into it. True when what is shown changes.
 function zoom.follow(view, x, y)
-    if view.times == 1 then return false end
+    if view.times == 1 or view.panned then return false end
     local part = 512 / view.times
     view.mine = view.mine or x >= view.x and y >= view.y and x <= view.x + part and y <= view.y + part
     if not view.mine then return false end

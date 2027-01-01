@@ -584,6 +584,12 @@ class GuideTest(unittest.TestCase):
         self.assertIsNone(self.guide.timer(None, dancer, 3, {"zone": 206}, 100))               # the arena, not yet in the fight
         self.assertEqual(self.guide.timer(None, dancer, 3, {"zone": 206, "battlefield": True}, 100)["minutes"], 10)
 
+    def test_done_by_being_in_a_zone(self):
+        """Distorter of Time: the way to the pawprints, until you are in the fight they take you into."""
+        quest = self.guide.by_id["distorter-of-time"]
+        self.assertEqual(self.guide.step(quest, {"zone": 136}, [])[0], 0)
+        self.assertEqual(self.guide.step(quest, {"zone": 93}, [])[0], 1)
+
     def test_free_teleport_beats_a_slightly_faster_paid_one(self):
         # From Windurst Woods the guide in Tavnazia is a few seconds quicker than Port Windurst's, but costs a home point fee.
         way = self.guide.ways.options((241, 110, -100), (81, None, None), {"teleports": "ff" * 56, "key_items": [2884]}, {"home-68": False})[0]

@@ -326,6 +326,20 @@ do
     shows(128, 192, 64)
 end
 
+-- A zoomed map is dragged, within the map, and then no longer follows you or frames until another goal.
+do
+    local zoom = require('lib/zoom')
+    local view = zoom.new()
+    assert(not zoom.drag(view, 0, 0, 0.5, 0.5), 'the whole map moved')
+    zoom.frame(view, 'goal', {{300, 300}, {310, 310}})
+    local from_x, from_y = view.x, view.y
+    assert(zoom.drag(view, from_x, from_y, 0.5, -0.5) and view.x == from_x - 64 and view.y == from_y + 64, view.x)
+    assert(not zoom.follow(view, view.x + 1, view.y + 1) and not zoom.frame(view, 'goal', {{10, 10}}), 'moved back')
+    zoom.drag(view, from_x, from_y, 9, 9)
+    assert(view.x == 0 and view.y == 0, 'dragged off the map')
+    assert(zoom.frame(view, 'other', {{300, 300}}), 'a new goal frames again')
+end
+
 -- //qcm next goes round the zone's maps, here with a second one made up.
 do
     local maps = require('lib/map').zone(87)

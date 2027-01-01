@@ -1,7 +1,7 @@
 -- The quests and missions from guide.db, and how far the player is in them.
 -- A port of quest-compass's questcompass/guide.py: keep the two the same.
 --
--- progress: {quests = {log = hex flags}, key_items = {id = true}, items = {id = count}, events = {'zone:event' = true}}
+-- progress: {quests = {log = hex flags}, key_items = {id = true}, items = {id = count}, events = {'zone:event' = true}, zone = id}
 -- as far as the game has sent it. memory: the player's choices and ticks.
 local db = require('lib/db')
 
@@ -463,6 +463,7 @@ local function met(quest, test, progress)
         elseif key == 'count' then holds = test.item ~= nil
         elseif key == 'not_item' then holds = next(progress.items) ~= nil and not progress.items[value]
         elseif key == 'event' then holds = progress.events[value] == true
+        elseif key == 'in_zone' then holds = progress.zone == value
         end
         if not holds then return false end
     end

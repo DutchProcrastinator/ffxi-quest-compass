@@ -717,6 +717,8 @@ class Controller:
         destination = self.destination or stop and stop["to"]
         if (stop and stop["to"]) != self.tour_to:
             self.tour_to, self.option, self.number = stop and stop["to"], None, None
+        if playing:
+            progress = {**progress, "zone": position["zone"]}      # for steps done by being somewhere
         before = self.running
         quest = self.follow(progress, memory, events)
         self.seen = progress, events

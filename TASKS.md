@@ -105,6 +105,8 @@ Ideas asked for by the owner, not planned and not to be built until asked. They 
 - Grow from a quest companion into a general companion that can do it all.
 
 ## Recently Completed
+- [2027-01-01] App and Companion 1.5.10: a zoomed map can be dragged. Tried in the app's page in a browser with demo data, not in its window or the game.
+- [2027-01-01] *Distorter of Time* is two steps: the way to the Regal Pawprints, and the fight. The first ticks itself while you are in Ruhotz Silvermines (`in_zone`). Tests; not tried in the game.
 - [2027-01-01] Companion 1.5.6 and the app: a short name is no longer a link inside a longer one (Lion in Lion Springs, Walnut in Walnut Door). Tests; not seen in the window or the game.
 - [2027-01-01] Companion 1.5.8 and the app: ways to travel are worked out from where you stand, not kept from a nearby spot. Tests; not tried in the game.
 - [2027-01-01] Companion 1.5.7 and the app: gear sets no longer show owned Arc. Braccae +4 and Plun. Poulaines +4 as missing. Tests; not tried in the game.

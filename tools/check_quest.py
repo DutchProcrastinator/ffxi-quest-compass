@@ -48,7 +48,7 @@ QUEST_LOGS = {80: (144, "SANDORIA", "sandoria"), 88: (152, "BASTOK", "bastok"), 
               104: (168, "JEUNO", "jeuno"), 112: (176, "OTHER_AREAS", "otherAreas"), 120: (184, "OUTLANDS", "outlands"),
               128: (192, "AHT_URHGAN", "ahtUrhgan"), 136: (200, "CRYSTAL_WAR", "crystalWar"),
               224: (232, "ABYSSEA", "abyssea"), 240: (248, "ADOULIN", "adoulin")}
-TESTS = {"active", "completed", "key_item", "not_key_item", "item", "count", "not_item", "event"}
+TESTS = {"active", "completed", "key_item", "not_key_item", "item", "count", "not_item", "event", "in_zone"}
 
 
 def key(name):

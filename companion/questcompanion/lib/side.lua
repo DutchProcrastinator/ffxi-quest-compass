@@ -276,7 +276,9 @@ function side.mouse(kind, at_x, at_y, delta, blocked)
     if blocked or not shown then return false end
     if kind == 0 and drag then
         local screen_width, screen_height = screen()
-        if drag.what == 'move' then
+        if drag.what == 'map' then      -- drawn again with the next frame
+            if zoom.drag(map_zoom, drag.from_x, drag.from_y, (at_x - drag.x) / size, (at_y - drag.y) / size) then zoomed = true end
+        elseif drag.what == 'move' then
             x = math.max(0, math.min(at_x - drag.x, screen_width - width()))
             y = math.max(0, math.min(at_y - drag.y, screen_height - height()))
             local was = ui.use(surface)
@@ -313,7 +315,11 @@ function side.mouse(kind, at_x, at_y, delta, blocked)
         local was = ui.use(surface)
         local call = ui.find(at_x, at_y, 'call')
         ui.use(was)
-        if call then call() end
+        if call then call()
+        elseif live.x and not shown.big and map_zoom.times > 1 and dx >= live.x and dy >= live.y
+                and dx < live.x + size and dy < live.y + size then
+            drag = {what = 'map', x = at_x, y = at_y, from_x = map_zoom.x, from_y = map_zoom.y}
+        end
     end
     return true
 end

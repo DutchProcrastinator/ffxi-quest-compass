@@ -1296,9 +1296,9 @@ function zoomer() {
   const LEVELS = [1, 2, 4, 8];
   const clamp = (value, most) => Math.max(0, Math.min(most, value));
   return {
-    key: null, times: 1, x: 0, y: 0, fit: null, held: false, mine: null,
+    key: null, times: 1, x: 0, y: 0, fit: null, held: false, mine: null, panned: false,
     box() { return [this.x, this.y, 512 / this.times, 512 / this.times]; },
-    reset() { Object.assign(this, {times: 1, x: 0, y: 0, fit: null, held: false, mine: null}); },
+    reset() { Object.assign(this, {times: 1, x: 0, y: 0, fit: null, held: false, mine: null, panned: false}); },
     // Before drawing: another map is shown whole.
     on(key) { if (this.key !== key) { this.reset(); this.key = key; } },
     next(closer) { return closer ? LEVELS.find(level => level > this.times) : LEVELS.findLast(level => level < this.times); },
@@ -1309,14 +1309,21 @@ function zoomer() {
       this.held = true;       // the wheel goes before framing, until there is another goal
       const old = 512 / this.times, part = 512 / times;
       const from = (corner, at) => clamp(Math.floor((corner + at * old - at * part) / (part / 8) + 0.5) * (part / 8), 512 - part);
-      Object.assign(this, {x: from(this.x, across), y: from(this.y, down), times, mine: null});
+      Object.assign(this, {x: from(this.x, across), y: from(this.y, down), times, mine: null, panned: false});
+      return true;
+    },
+    // Dragged: the part's top left corner. It stays there, as after the wheel, and no longer follows you.
+    drag(x, y) {
+      if (this.times === 1) return false;
+      const most = 512 - 512 / this.times;
+      Object.assign(this, {x: clamp(x, most), y: clamp(y, most), held: true, panned: true});
       return true;
     },
     // The smallest part that holds all the points, a quarter of the map at the smallest; with close, down to an eighth.
     // It stays while the points are well inside it and it is not much too large.
     frame(goal, points, close) {
       const fresh = this.fit !== goal;
-      if (fresh) { this.fit = goal; this.held = false; }
+      if (fresh) { this.fit = goal; this.held = false; this.panned = false; }
       if (this.held || !points.length) return;
       const xs = points.map(p => clamp(p[0], 512)), ys = points.map(p => clamp(p[1], 512));
       const left = Math.min(...xs), right = Math.max(...xs), top = Math.min(...ys), bottom = Math.max(...ys);
@@ -1332,7 +1339,7 @@ function zoomer() {
     unframe() { if (this.fit !== null) this.reset(); },
     // Keeps you in the middle half of a zoomed part. A part zoomed to elsewhere stays until you walk into it.
     follow([x, y]) {
-      if (this.times === 1) return;
+      if (this.times === 1 || this.panned) return;
       const part = 512 / this.times;
       this.mine = this.mine || x >= this.x && y >= this.y && x <= this.x + part && y <= this.y + part;
       if (!this.mine) return;
@@ -1360,6 +1367,29 @@ function wheelZoom(svg, view, draw) {
     if (view.turn(closer, part(at.x - x), part(at.y - y))) draw();
   }, {passive: false});
 }
+// A zoomed map is moved by dragging it.
+function dragPan(svg, view, draw) {
+  let from = null;
+  svg.addEventListener("pointerdown", event => {
+    if (event.button || view.times === 1) return;
+    event.preventDefault();       // no text is selected on the way
+    // a: map pixels for one of the screen's.
+    from = {id: event.pointerId, at: [event.clientX, event.clientY], corner: [view.x, view.y], a: svg.getScreenCTM().inverse().a, moved: false};
+  });
+  svg.addEventListener("pointermove", event => {
+    if (from?.id !== event.pointerId) return;
+    const dx = event.clientX - from.at[0], dy = event.clientY - from.at[1];
+    if (!from.moved && Math.hypot(dx, dy) < 4) return;       // a click that shook
+    if (!from.moved) {
+      from.moved = true;
+      svg.setPointerCapture(event.pointerId);
+      svg.classList.add("dragging");
+    }
+    if (view.drag(from.corner[0] - dx * from.a, from.corner[1] - dy * from.a)) draw();
+  });
+  const end = () => { from = null; svg.classList.remove("dragging"); };
+  for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) svg.addEventListener(type, end);
+}
 // The square under the mouse, with its name: a zoomed map has its letters and numbers out of view.
 function hoverSquare(svg) {
   const rect = svg.querySelector(".hover"), name = svg.querySelector(".hovername");
@@ -1384,6 +1414,8 @@ hoverSquare($("svg"));
 hoverSquare($("spawnmap"));
 wheelZoom($("svg"), mapZoom, () => { jump(); zoom(view); });
 wheelZoom($("spawnmap"), spawnZoom, () => markSpawns());
+dragPan($("svg"), mapZoom, () => { jump(); zoom(view); });
+dragPan($("spawnmap"), spawnZoom, () => markSpawns());
 
 function zoom(v) {
   mapZoom.on(`${v.zone} ${v.map}`);

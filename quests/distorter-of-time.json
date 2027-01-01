@@ -10,10 +10,14 @@
   "requires": ["dungeons-and-dancers"],
   "finished": "Next is The Will of the World.",
   "steps": [
-    {"title": "Defeat Cait Sith Ceithir", "note": "Regal Pawprints, H-7. 30-minute battle in Ruhotz Silvermines.",
+    {"title": "Examine the Regal Pawprints", "note": "Regal Pawprints, H-7. Takes you into Ruhotz Silvermines.",
+     "done": [{"in_zone": 93}],
+     "zone": 136, "spot": "pawprints-2",
+     "head": "Examine the Regal Pawprints", "text": "Go north from the Campaign Arbiter to the bottom right of H-7, drop through the hole in the ground, and examine the Regal Pawprints. You are taken straight into Ruhotz Silvermines for the fight, so be ready before you touch them. If you failed before, first get another Umbra bug once per game day from the Regal Pawprints under the tree root at H-10, then climb two ramps and head northwest back to H-7."},
+    {"title": "Defeat Cait Sith Ceithir", "note": "30-minute battle in Ruhotz Silvermines.",
      "done": [{"completed": true}],
      "cutscene": "136:19",
-     "zone": 136, "spot": "pawprints-2",
-     "head": "Enter the battle at the Regal Pawprints", "text": "Go north from the Campaign Arbiter to the bottom right of H-7, drop through the hole in the ground, and examine the Regal Pawprints to enter Ruhotz Silvermines immediately for a 30-minute fight. Cait Sith Ceithir is a Black Mage who uses Mewing Lullaby, Eerie Eye, Divine Favor, Regal Scratch, and Level ? Holy, and periodically summons Atomos to drain your stats and transfer them to itself. Lilisette fights with you and can be healed and buffed, and the battle fails if she dies. If you fail, get another Umbra bug once per game day from the Regal Pawprints under the tree root at H-10, then climb two ramps and head northwest back to H-7. Winning returns you to Beaucedine Glacier [S] for the closing cutscene."}
+     "timer": {"minutes": 30, "zone": 93},
+     "head": "Defeat Cait Sith Ceithir", "text": "You have 30 minutes. Cait Sith Ceithir is a Black Mage who uses Mewing Lullaby, Eerie Eye, Divine Favor, Regal Scratch, and Level ? Holy, and periodically summons Atomos to drain your stats and transfer them to itself. Lilisette fights with you and can be healed and buffed, and the battle fails if she dies. Winning returns you to Beaucedine Glacier [S] for the closing cutscene."}
   ]
 }

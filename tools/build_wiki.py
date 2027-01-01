@@ -44,6 +44,7 @@ PICK = {
 }
 # From the local copy, in the same way.
 LOCAL = {
+    "distorter-of-time": (25, ["0 2", "1 3-24"]),
     "beginnings": (19, ["0-6", "7-13", "14", "15", "16", "17", "18"]),
     "raebrimms-rebirth": (23, ["0", "1-2", "3-9", "10-17", "18"]),
     "calm-before-the-storm": (27, ["0-6", "7-17", "18-23", "24-25", "26"]),

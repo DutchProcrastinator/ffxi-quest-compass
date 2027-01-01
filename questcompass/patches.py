@@ -295,7 +295,7 @@ def bring(quest):
 BATTLES = {"in-a-haze-of-glory": {1: 129},              # Ghoyu's Reverie
            "a-nation-on-the-brink": {1: 86},            # Everbloom Hollow
            "bonds-that-never-die": {6: 86},
-           "distorter-of-time": {0: 93},                # Ruhotz Silvermines
+           "distorter-of-time": {1: 93},                # Ruhotz Silvermines
            "yggdrasil-beckons": {1: 271, 3: 264},       # Cirdas Caverns [U], Yorcia Weald [U]
            "maiden-of-the-dusk": {2: 182},              # Walk of Echoes
            "when-wills-collide": {1: 182}}

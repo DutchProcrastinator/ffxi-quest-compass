@@ -43,6 +43,7 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 | Names in texts as links, with view map, route and BG Wiki | yes, see Links |
 | Spawn maps of the monsters a step names | yes, in a window of their own |
 | Zooming a map with the mouse wheel | yes: twice, four and eight times, around the point under the mouse |
+| Dragging a zoomed map | yes, with the left mouse button |
 | A zoomed map follows you | yes: with nowhere to go on the map, it moves along so you stay on it |
 | Zoom map to your route | yes, switch on under Settings: only the part with you, the goal and the way between |
 | Keep zooming in as you get closer | yes, under that setting: up to eight times, in smaller steps |

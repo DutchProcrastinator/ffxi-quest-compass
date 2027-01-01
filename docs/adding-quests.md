@@ -68,6 +68,7 @@ A step has:
   - `{"key_item": id}`, `{"not_key_item": id}`, `{"item": id}`, `{"not_item": id}`: what the player holds.
     For a minimum quantity, use `{"item": id, "count": 3}`. The default is one.
     Never use a `not_` test alone: it is also true before the player ever had the thing, and then the guide skips to that step. Put the event before it in the same `{}`: `{"event": "zone:number", "not_item": id}`.
+  - `{"in_zone": id}`: you are in that zone now. Only for a step that takes you into a battle zone of its own; it counts again once you are out.
   - `{"completed": true}`: only for the last step, and then as the only test.
 
 `until` counts steps from 0; the checker counts them from 1 in its messages.

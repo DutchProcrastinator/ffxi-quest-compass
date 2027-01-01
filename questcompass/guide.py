@@ -835,6 +835,7 @@ class Guide:
             "count": lambda v: "item" in test,
             "not_item": lambda v: "items" in progress and str(v) not in progress["items"],
             "event": lambda v: v in events,
+            "in_zone": lambda v: progress.get("zone") == v,      # only while you are there
         }
         return all(checks[key](value) for key, value in test.items())
 
