@@ -132,7 +132,7 @@
       "zone": 170,
       "spot": "moon-spiral",
       "head": "Clear the battlefield at Full Moon Fountain",
-      "text": "Go to Full Moon Fountain through Toraimarai Canal (Home Point #1 is fastest) and enter the battlefield at the Moon Spiral. Trusts are allowed, and the fight is easy at level 99. First defeat four Ace Cardians, then defeat a Wyvern and a Manticore while keeping Ajido-Marujido alive; if he dies, you lose."
+      "text": "Go to Full Moon Fountain through Toraimarai Canal (Home Point #1 is fastest) and enter the battlefield at the Moon Spiral. Trusts are allowed, and the fight is easy at level 99. First defeat four Ace Cardians, then defeat a Wyvern and a Manticore while keeping Ajido-Marujido alive; if he dies, you lose. If its cutscenes do not play, unload FastCS and run at 30 FPS."
     },
     {
       "title": "Return to Door:Vestal Chamber in Heavens Tower",

@@ -1413,7 +1413,8 @@ class Guide:
             own = "" if out["quote"] else own
         out |= {"head": words["head"], "text": own}
         # The step says FastCS gets in its way, and the player has it: show how to unload it.
-        said = f"{own} {out['quote']['text'] if out['quote'] else ''}"
+        # Both wordings count: BG Wiki's words may leave out what the step's own say.
+        said = f"{words['text']} {out['quote']['text'] if out['quote'] else ''}"
         out["fastcs"] = self.fastcs and bool(re.search(r"fast ?cs", said, re.I))
         if minutes := self.cutscene_minutes(step):
             out["length"] = reading(minutes, quest.get("stub"), bool(self.speed))

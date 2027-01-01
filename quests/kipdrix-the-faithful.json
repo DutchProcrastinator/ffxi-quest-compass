@@ -57,7 +57,7 @@
         }
       ],
       "head": "Enter and win the battlefield",
-      "text": "Examine the Throne Room door again to enter the battlefield Kipdrix the Faithful. You fight an Orcish Warchief (PLD, Blind aura), a Yagudo Inquisitor (SAM, Addle aura), and a Topaz Quadav (WHM, Slow aura); they use their one-hour abilities, can be enfeebled including Silence and Sleep, and each aura fades when its owner dies. Magh Bihu and Dazbog help once you draw your weapon. Keep your frame rate at 30 FPS or lower before the cutscene after the fight, as higher frame rates can bug or crash the game. After the cutscene you exit into Xarcabard and receive 20,000 gil.",
+      "text": "Examine the Throne Room door again to enter the battlefield Kipdrix the Faithful. You fight an Orcish Warchief (PLD, Blind aura), a Yagudo Inquisitor (SAM, Addle aura), and a Topaz Quadav (WHM, Slow aura); they use their one-hour abilities, can be enfeebled including Silence and Sleep, and each aura fades when its owner dies. Magh Bihu and Dazbog help once you draw your weapon. Keep your frame rate at 30 FPS or lower before the cutscene after the fight, as higher frame rates can bug or crash the game. Unload FastCS if you use it. After the cutscene you exit into Xarcabard and receive 20,000 gil.",
       "zone": 165,
       "spot": "throne-room"
     }

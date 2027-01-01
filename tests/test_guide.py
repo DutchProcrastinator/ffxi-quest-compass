@@ -271,6 +271,14 @@ class GuideTest(unittest.TestCase):
         guide.set_game_clock(10, guide.DAY_ZERO - 10 * 2.4)     # across midnight
         self.assertEqual(guide.vana_time(guide.DAY_ZERO), "00:20")
 
+    def test_fastcs_in_both_wordings(self):
+        """The button follows the step's own words, also when BG Wiki's are shown and say nothing about it."""
+        self.guide.fastcs = True
+        self.addCleanup(setattr, self.guide, "fastcs", False)
+        for wording in ("own", "wiki"):
+            seen = self.guide.view({"zone": 80}, {"quests": logs()}, quest="the-will-of-the-world", manual=0, wording=wording)
+            self.assertTrue(seen["fastcs"], wording)
+
     def test_wait(self):
         """A step that needs a new day says so, and the quest before it warns."""
         state = {"quests": logs(1, (), (7,))}
