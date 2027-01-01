@@ -723,13 +723,14 @@ window.openPage = name => {
   else if (view) { jump(); zoom(view); }
 };
 // Checkboxes that are nothing but a setting of the same name.
-const SETTINGS = [["zoomroute", "zoomRoute"], ["zoomclose", "zoomClose"], ["onfoot", "dangersOnFoot"], ["superwarp", "superwarp"], ["fastcs", "fastcs"]];
+const SETTINGS = [["zoomroute", "zoomRoute"], ["zoomclose", "zoomClose"], ["onfoot", "dangersOnFoot"], ["superwarp", "superwarp"], ["fastcs", "fastcs"], ["warpcheck", "warpRing"], ["timing", "timing"]];
 window.showSettings = now => {
   $("wording").value = now.wording;
   $("notify").checked = now.notify;
   $("savemaps").checked = now.saveMaps;
   $("dangerous").checked = now.dangers;
   $("stepicons").checked = now.stepIcons;
+  $("speednote").textContent = now.speedNote;
   for (const [id, key] of SETTINGS) $(id).checked = now[key];
   $("zoomclosepick").hidden = !now.zoomRoute;
 };
@@ -1074,7 +1075,17 @@ function drawMap(v) {
     second.textContent = high ? "● Above your level" : "";
   });
 
+  // Gathering points seen around you: bright when loaded now, faint when only remembered, and how far you see them.
+  part("scan", v.scan, () => $("scan").replaceChildren(...v.scan.map(p => {
+    const mark = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    for (const [name, value] of Object.entries({x: -5.5, y: -5.5, width: 11, height: 11})) mark.setAttribute(name, value);
+    mark.classList.toggle("gone", !p.live);
+    return mark;
+  })));
+
   const show = (id, on) => { $(id).style.display = on ? "" : "none"; };
+  show("range", v.range);
+  if (v.range) { $("range").setAttribute("cx", v.me.at[0]); $("range").setAttribute("cy", v.me.at[1]); $("range").setAttribute("r", v.range); }
   show("me", v.me); show("goal", v.target); show("tag", v.target); show("box", v.box); show("r1", v.route.length); show("r2", v.route.length);
   if (v.me) {
     // Turn the short way round, and jump instead of glide on a zone change.
@@ -1210,6 +1221,7 @@ function markers(v, [left, top, size]) {
   $("svg").style.setProperty("--scale", scale);
   if (v.me) $("me").style.transform = `translate(${v.me.at[0]}px,${v.me.at[1]}px) rotate(${turn}deg) scale(${scale})`;
   v.dangers.forEach((d, i) => $("dangers").children[i].setAttribute("transform", `translate(${d.at[0]} ${d.at[1]}) scale(${scale})`));
+  v.scan.forEach((p, i) => $("scan").children[i].setAttribute("transform", `translate(${p.at[0]} ${p.at[1]}) scale(${scale})`));
   v.claims.filter(c => c.at).forEach((c, i) => $("spots").children[i].setAttribute("transform", `translate(${c.at[0]} ${c.at[1]}) scale(${scale})`));
   if (!v.target) return;
   const [x, y] = v.target.at, width = $("tagtext").getComputedTextLength() + 10;
@@ -1243,6 +1255,8 @@ window.show = v => {
   $("notice").textContent = v.notice || "";
   $("bonus").hidden = !v.bonus;
   write("bonustext", v.bonus || "");
+  $("warpring").hidden = !v.warp;
+  write("warptext", v.warp || "");
   drawSide();
   $("nationpick").hidden = v.nation == null;
   $("nation").value = v.nation || "";
@@ -1258,6 +1272,8 @@ window.show = v => {
   restore = null;
 };
 $("bonus").lastElementChild.onclick = () => send({bonusSeen: true});
+$("warpring").lastElementChild.onclick = () => send({warpSeen: true});
+$("resetspeed").onclick = () => send({resetSpeed: true});
 $("fit").onclick = () => {
   if (!view) return;
   const on = !view.zoomRoute && mapZoom.times === 1;

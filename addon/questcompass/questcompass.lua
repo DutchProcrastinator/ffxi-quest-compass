@@ -30,7 +30,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 -- Read-only: it sends nothing to the game or the server, only writes files in its data folder.
 _addon.name = 'QuestCompass'
 _addon.author = 'quest-compass'
-_addon.version = '0.15'
+_addon.version = '0.16'
 _addon.commands = {'questcompass', 'qc'}
 
 local POSITION_DELAY, HEARTBEAT, PROGRESS_DELAY = 0.2, 2, 1
@@ -41,6 +41,11 @@ local CURRENCIES = {[0x113] = 1, [0x118] = 2}                                   
 local ZONE_IN, JOB_INFO, EMINENCE_LOG, MERITS = 0x00A, 0x01B, 0x112, 2
 local RECORDS_SET, RECORD_BYTES = 0x111, 0x110       -- the Records of Eminence you have set, and what some of them wait for
 local ZONE_OUT, BAGS_DONE = 0x00B, 0x01D
+local EVENT = 4                                                                          -- the player's status in a cutscene or menu
+local TIMED = 20                                                                         -- answers to cutscenes kept for the app
+local WARP_RING = 28540
+-- What a step can ask you to gather at.
+local POINTS = {['Harvesting Point'] = true, ['Mining Point'] = true, ['Logging Point'] = true, ['Excavation Point'] = true}
 local LOADING_LIMIT = 60                                                                -- seconds, in case the game never says the bags are in
 local BAGS = {'inventory', 'safe', 'safe2', 'storage', 'locker', 'satchel', 'sack', 'case', 'wardrobe', 'wardrobe2',
               'wardrobe3', 'wardrobe4', 'wardrobe5', 'wardrobe6', 'wardrobe7', 'wardrobe8', 'temporary'}
@@ -84,6 +89,12 @@ local status, masters, merits, eminence, played = {}, nil, nil, nil, nil   -- wh
 local records = {done = {}}         -- Records of Eminence: active and bytes as hex, of_unity, and which are done per 1024
 local last_profile, last_items
 local next_position, next_beat, next_progress, next_belongings = 0, 0, 0, 0
+local session                       -- when you logged in or the add-on was loaded: what you picked in the app ends there
+local arrived                       -- when you last came into a zone
+local scene                         -- when the cutscene you are in began, as os.clock
+local last_status
+local timed = {}                    -- {when, event, seconds} of your latest answers, for your reading speed
+local points, next_points = '', 0   -- gathering points loaded around you, as JSON
 
 local function write(name, text)
     local file = io.open(folder .. name, 'w')
@@ -258,6 +269,27 @@ local function read_belongings()
     bag = info and {info.count, info.max}
 end
 
+-- The gathering points the game has loaded around you (about 50 yalms).
+local function read_points()
+    local found = {}
+    for _, mob in pairs(windower.ffxi.get_mob_array() or {}) do
+        if POINTS[mob.name] and mob.valid_target and (mob.x ~= 0 or mob.y ~= 0) then
+            found[#found + 1] = ('["%s",%.0f,%.0f,%.0f]'):format(mob.name, mob.x, mob.y, mob.z or 0)
+        end
+    end
+    table.sort(found)
+    return #found > 0 and ',"points":[' .. table.concat(found, ',') .. ']' or ''
+end
+
+-- A cutscene is timed from the moment your status turns to it.
+local function watch_status(now)
+    local player = windower.ffxi.get_player()
+    local status = player and player.status
+    if not status or status == last_status then return end
+    last_status = status
+    scene = status == EVENT and now or nil
+end
+
 local function position()
     local info = windower.ffxi.get_info()
     local me = info.logged_in and windower.ffxi.get_mob_by_target('me')
@@ -269,8 +301,8 @@ local function position()
     local player = windower.ffxi.get_player()
     local other = player and player.status == 4 and windower.ffxi.get_mob_by_target('t')
     local talking = other and other.name and (',"talking":"%s"'):format((other.name:gsub('[%c"\\]', ''))) or ''
-    return ('"logged_in":true,"zone":%d,"x":%.2f,"y":%.2f,"z":%.2f,"facing":%.3f%s%s')
-        :format(info.zone, me.x, me.y, me.z, me.facing or 0, clock, talking)
+    return ('"logged_in":true,"zone":%d,"x":%.2f,"y":%.2f,"z":%.2f,"facing":%.3f%s%s%s')
+        :format(info.zone, me.x, me.y, me.z, me.facing or 0, clock, talking, points)
 end
 
 local function progress()
@@ -340,6 +372,22 @@ local function progress()
     if restored and not zoned then more = more .. ',"kept":true' end
     if unity ~= nil then more = more .. ',"unity":' .. tostring(unity) end
     if records.active or next(records.done) then more = more .. ',"records":' .. json(records) end
+
+    session = session or os.time()
+    more = more .. (',"session":%d'):format(session)
+    if arrived then more = more .. (',"arrived":%d'):format(arrived) end
+    -- Still on after you arrived somewhere: the app warns for it.
+    local equipment = (windower.ffxi.get_items() or {}).equipment or {}
+    for _, slot in ipairs({'left_ring', 'right_ring'}) do
+        local index = equipment[slot]
+        local item = index and index > 0 and windower.ffxi.get_items(equipment[slot .. '_bag'], index)
+        if item and item.id == WARP_RING then more = more .. ',"warp_ring":true' break end
+    end
+    if #timed > 0 then
+        local answers = {}
+        for i, answer in ipairs(timed) do answers[i] = ('[%d,"%s",%.1f]'):format(answer[1], answer[2], answer[3]) end
+        more = more .. (',"timed":[%s]'):format(table.concat(answers, ','))
+    end
 
     return ('{"character":%d,"key_items":[%s],"items":{%s},"quests":{%s},"events":[%s],"teleports":"%s","menus":{%s},"jobs":{%s},"gear":[%s]%s}'):format(
         player.id, table.concat(key_items, ','), table.concat(items, ','),
@@ -500,20 +548,27 @@ windower.register_event('incoming chunk', function(id, data)
     elseif id == EMINENCE_LOG then read_eminence(data)
     elseif id == RECORDS_SET then read_records(data)
     elseif id == RECORD_BYTES then read_record_bytes(data)
-    elseif id == ZONE_IN then read_zone_in(data); zoned = true
+    elseif id == ZONE_IN then read_zone_in(data); zoned, arrived = true, os.time()
     elseif id == ZONE_OUT then loading = os.clock() + LOADING_LIMIT
     elseif id == BAGS_DONE and #data >= 5 and data:byte(5) == 1 then loading, next_belongings = nil, 0
     elseif CURRENCIES[id] then save_money(CURRENCIES[id], hex(data)) end
 end)
 
 -- The game answers a cutscene or menu when it ends. Automated answers come halfway.
-windower.register_event('outgoing chunk', function(id, data)
+windower.register_event('outgoing chunk', function(id, data, modified, injected)
     if id ~= DIALOG_CHOICE or #data < 20 then return end
     local key = ('%d:%d'):format(u16(data, 17), u16(data, 19))
     asked = ARBITERS[key] and u16(data, 9) == ARBITER_TELEPORT and key or nil
     if data:byte(15) ~= 0 then return end
     events[#events + 1] = key
     if #events > 50 then table.remove(events, 1) end
+    -- Your answer ends the event. Another may follow without you getting up, so the next is timed from here.
+    if scene and not injected then
+        local now = os.clock()
+        timed[#timed + 1] = {os.time(), key, now - scene}
+        if #timed > TIMED then table.remove(timed, 1) end
+        scene = last_status == EVENT and now or nil
+    end
 end)
 
 windower.register_event('logout', function()
@@ -524,12 +579,18 @@ windower.register_event('logout', function()
     status, masters, merits, eminence, played, last_profile, last_items = {}, nil, nil, nil, nil, nil, nil
     loading, zoned, kept_of, kept_text, restored = nil, nil, nil, nil, nil
     records = {done = {}}
+    session, arrived, scene, last_status, timed, points = nil, nil, nil, nil, {}, ''
 end)
 
 windower.register_event('prerender', function()
     local now = os.clock()
     if now >= next_position then
         next_position = now + POSITION_DELAY
+        watch_status(now)
+        if now >= next_points then
+            next_points = now + 1
+            points = windower.ffxi.get_info().logged_in and read_points() or ''
+        end
         local text = position()
         if text ~= last_position or now >= next_beat then
             last_position, next_beat = text, now + HEARTBEAT
@@ -548,6 +609,10 @@ windower.register_event('prerender', function()
             if about and about ~= last_profile and write('profile.json', about) then last_profile = about end
             if held and held ~= last_items and write('items.json', held) then last_items = held end
         end
+        -- The game can send what finishes a step when its cutscene starts, and the step may say what to pick in it. So
+        -- during a cutscene or menu the app keeps what it had.
+        local player = windower.ffxi.get_player()
+        if last_progress and player and player.status == EVENT then return end
         local text = progress()
         if text and text ~= last_progress and write('progress.json', text) then last_progress = text end
     end

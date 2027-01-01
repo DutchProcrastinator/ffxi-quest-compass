@@ -9,6 +9,7 @@ import sys
 
 # File numbers of the zone's scripts and English dialog: below zone 256, and from there on.
 EVENTS, TEXTS = (5820, 84735), (6420, 85335)
+TICKS = 60      # a second, in the pauses of a script (instruction 0x1C)
 # Bytes of each instruction, from atom0s/XiEvents. A dict: the length depends on the byte after the instruction.
 LENGTHS = dict(enumerate((
     1, 3, 8, 5, 3, 3, 3, 5, 5, 5, 5, 3, 3, 5, 5, 5,            # 0x00
@@ -111,9 +112,10 @@ def count_words(text):
 
 
 def said(blocks, event):
-    """Numbers of the dialog the event can show."""
+    """Numbers of the dialog the event can show, and the seconds it stands still on the way."""
     todo = [(actor, starts[i]) for actor, (ids, starts, _, _) in blocks.items() for i, n in enumerate(ids) if n == event]
     seen, found, variables, asked = set(), set(), {}, set()
+    waits = {}      # actor -> ticks of its pauses, each instruction once
     while todo:
         actor, at = todo.pop()
         if (actor, at) in seen:
@@ -129,6 +131,8 @@ def said(blocks, event):
         try:
             op = number(code, at, 1)
             length = LENGTHS.get(op)
+            if op == 0x1C:
+                waits[actor] = waits.get(actor, 0) + (value(at + 1) or 0)
             if isinstance(length, dict):
                 length = length.get(number(code, at + 1, 1), length[None])
             if op in SAYS and (op != 0xB0 or not number(code, at + 1, 1)):
@@ -159,7 +163,8 @@ def said(blocks, event):
                 todo.append((actor, at + length))
         except IndexError:
             pass        # ran off the end of the script
-    return found.union(*(variables.get(name, ()) for name in asked))
+    # The actors wait side by side, so the one that waits longest, mostly the scene's director.
+    return found.union(*(variables.get(name, ()) for name in asked)), max(waits.values(), default=0) / TICKS
 
 
 class Cutscenes:
@@ -167,10 +172,10 @@ class Cutscenes:
         """files: {file number: path below the game's folder}."""
         self.game, self.files = game, files
         self.zone = None, None      # zone, its (scripts, dialog)
-        self.known = {}             # (zone, event) -> words
+        self.known = {}             # (zone, event) -> (words, pause)
 
     def words(self, zone, event):
-        """Words of dialog the event can show, or None when the game's files don't say."""
+        """Words of dialog the event can show and the seconds of its pauses, or None when the game's files don't say."""
         if (zone, event) not in self.known:
             try:
                 if self.zone[0] != zone:
@@ -178,7 +183,9 @@ class Cutscenes:
                     scripts, texts = ((self.game / self.files[(a if low else b) + zone]).read_bytes() for a, b in (EVENTS, TEXTS))
                     self.zone = zone, (read_events(scripts), read_texts(texts))
                 blocks, texts = self.zone[1]
-                self.known[zone, event] = sum(count_words(texts[i]) for i in said(blocks, event) if i < len(texts)) or None
+                found, pause = said(blocks, event)
+                total = sum(count_words(texts[i]) for i in found if i < len(texts))
+                self.known[zone, event] = (total, pause) if total else None
             except (KeyError, IndexError, OSError, ValueError, struct.error) as error:
                 print(f"Dialog of zone {zone}: {error!r}", file=sys.stderr)
                 self.known[zone, event] = None

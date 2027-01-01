@@ -13,6 +13,7 @@ windower = {
     packets = {last_incoming = function() end},
     ffxi = {
         get_info = function() return {logged_in = logged_in, zone = 87, time = 754} end,
+        get_mob_array = function() return {} end,
         get_mob_by_target = function() return {x = -80, y = -125.3, z = -4, facing = 1.5} end,
         get_player = function() return logged_in and {id = 7, name = 'Tester "x"', jobs = {WHM = 99}, main_job_id = 3, main_job_level = 99, sub_job_id = 4, sub_job_level = 49, buffs = {579, 33, 249}} or nil end,
         get_spells = function() return {[122] = true, [123] = false, [1] = true, [900] = true} end,
@@ -54,10 +55,12 @@ local clock = os.time
 os.time = function() return 1700000000 end
 handlers['incoming chunk'](0x118, '\24\1\0\0\5\0\0\0')
 os.time = clock
+os.time = function() return 1700000005 end
 handlers.prerender()
+os.time = clock
 same(read('position.json'), '{"logged_in":true,"zone":87,"x":-80.00,"y":-125.30,"z":-4.00,"facing":1.500,"time":754}')
 same(read('progress.json'), '{"character":7,"key_items":[5,919],"items":{"2521":3},"quests":{"136":"0010' .. ('00'):rep(30) .. '"},"events":["88:3"],"teleports":"03' .. ('00'):rep(63)
-    .. '","menus":{"50:101":"01' .. ('00'):rep(31) .. '","87:458":"05' .. ('00'):rep(31) .. '"},"jobs":{"3":99,"4":49},"gear":[26177],"warps":{"28540":1009811400},"bonus":[249,579],"spells":[122],"gil":1234567,"bag":[2,80],"exp":[10000,20000],"currencies":{"2":[1700000000,"1801000005000000"]},"unity":true}')
+    .. '","menus":{"50:101":"01' .. ('00'):rep(31) .. '","87:458":"05' .. ('00'):rep(31) .. '"},"jobs":{"3":99,"4":49},"gear":[26177],"warps":{"28540":1009811400},"bonus":[249,579],"spells":[122],"gil":1234567,"bag":[2,80],"exp":[10000,20000],"currencies":{"2":[1700000000,"1801000005000000"]},"unity":true,"session":1700000005}')
 logged_in = false; now = 110
 handlers.logout(); handlers.prerender()
 same(read('position.json'), '{"logged_in":false,"zone":87}')
@@ -139,4 +142,35 @@ handlers.load(); now = 220; handlers.prerender()
 for _, want in ipairs({'"active":"0cf00000', '"0":"0201', '"bytes":"0500000000000000"', '"of_unity":6'}) do
     assert(read('progress.json'):find(want, 1, true), 'after a reload: ' .. want)
 end
+-- A cutscene holds the progress, and your answer to it says how long it took. A Warp Ring on, the zone-in and the
+-- gathering points around you are told too.
+local status, worn = 0, 28540
+local player, items = windower.ffxi.get_player, windower.ffxi.get_items
+windower.ffxi.get_player = function() local p = player(); p.status = status; return p end
+windower.ffxi.get_items = function(bag, index)
+    if not bag then return {gil = 1, equipment = {right_ring = 1, right_ring_bag = 8}} end
+    if index then return {id = worn, count = 1} end
+    return items(bag)
+end
+windower.ffxi.get_mob_array = function()
+    return {{name = 'Mining Point', valid_target = true, x = 10.2, y = -20.6, z = 3}, {name = 'Goblin', valid_target = true, x = 1, y = 1},
+            {name = 'Logging Point', valid_target = false, x = 5, y = 5}}
+end
+os.time = function() return 1700000100 end
+handlers['incoming chunk'](0x00A, ('\0'):rep(200))
+now = 230; handlers.prerender()
+assert(read('position.json'):find(',"points":[["Mining Point",10,-21,3]]', 1, true), read('position.json'))
+for _, want in ipairs({'"arrived":1700000100', '"warp_ring":true'}) do assert(read('progress.json'):find(want, 1, true), want) end
+status, before = 4, read('progress.json')
+now = 240; handlers.prerender()
+worn = 1
+now = 250; handlers.prerender()
+same(read('progress.json'), before)
+now = 252; handlers['outgoing chunk'](0x05B, choice(0), nil, true)         -- an add-on's answer is not yours
+now = 260; handlers['outgoing chunk'](0x05B, choice(0), nil, false)
+status = 0
+now = 261; handlers.prerender()
+assert(read('progress.json'):find('"timed":[[1700000100,"88:3",20.0]]', 1, true), read('progress.json'))
+assert(not read('progress.json'):find('warp_ring', 1, true))
+os.time = clock
 print('add-on ok')

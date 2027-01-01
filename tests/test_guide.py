@@ -857,7 +857,10 @@ class GuideTest(unittest.TestCase):
                     self.assertEqual(self.guide.current(state, expansion)["id"], quest["id"])
                 seen.append(quest["id"])
                 continue
-            if series in nations and self.guide.finished(state):    # one nation's 9-2 is enough: the others are passed over
+            if quest["id"] == "cavernous-maws":     # not in Wings of the Goddess yet: the expansions in order of release
+                self.assertEqual(self.guide.expansion(self.guide.current(state)), "original")
+                self.assertEqual(self.guide.current(state, "wotg")["id"], quest["id"])
+            elif series in nations and self.guide.finished(state):    # one nation's 9-2 is enough: the others are passed over
                 self.assertNotEqual(self.guide.current(state)["id"], quest["id"])
             else:
                 self.assertEqual(self.guide.current(state)["id"], quest["id"])

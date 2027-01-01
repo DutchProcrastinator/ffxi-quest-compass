@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 from typing import NamedTuple
 
-from . import banners, currencies, demo, items, models, profile, records, setup, upgrades
+from . import banners, currencies, demo, gathering, items, models, pace, profile, records, setup, upgrades
 from .gamemaps import ADDON_DATA, SUPERWARP, GameMaps, OfflineMaps, SavedMaps, find_ignoring_case
 from .collect import DEFAULT
 from .floors import REACH
@@ -25,6 +25,7 @@ MOUNTS = frozenset(json.loads(Path(__file__).with_name("mounts.json").read_text(
 TICK_MS, SILENT_AFTER, LOOK_AGAIN = 200, 8, 5      # seconds, the last two
 BONUSES = {249: "experience point", 579: "capacity point"}     # the game's status effects for them: Dedication, Commitment
 GONE_AFTER = 10                                                 # seconds: after a zone change the game may send the effects late
+SETTLE = 5                                                      # seconds after arriving, for the game to send what you wear
 PAGES = ("log", "ports", "tour", "currencies", "guides", "settings", "profile", "inventory", "equipment", "upgrades")
 TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".webp": "image/webp"}
 
@@ -98,6 +99,7 @@ class Controller:
         self.saved, self.offline, self.looked = SavedMaps(dirs.saved), False, 0      # offline: the game's folder is not there
         self.running, self.finished = None, None    # the quest under way; the one just finished
         self.gone = {}              # (character, bonus) -> since when it is missing
+        self.arrival, self.warp = None, False       # the arrival looked at; the Warp Ring warning is showing
         self.notifier = notifier
         self.maps, self.install = None, None
 
@@ -169,13 +171,15 @@ class Controller:
                 "dangers": self.state.get("dangers", True) is not False, "stepIcons": self.state.get("step_icons") is True,
                 "dangersOnFoot": self.state.get("dangers_on_foot") is True, "zoomRoute": self.state.get("zoom_route") is True,
                 "zoomClose": self.state.get("zoom_close") is True, "superwarp": self.state.get("superwarp", True) is not False,
-                "fastcs": self.state.get("fastcs", True) is not False}
+                "fastcs": self.state.get("fastcs", True) is not False, "warpRing": self.state.get("warp_ring", True) is not False,
+                "timing": self.state.get("timing", True) is not False,
+                "speedNote": pace.note(self.state.get("reading", {}), self.state.get("timing", True) is not False)}
 
     def change_settings(self, change):
         if change.get("wording") in ("own", "wiki"):
             self.state["wording"] = change["wording"]
         for name, key in (("dangersOnFoot", "dangers_on_foot"), ("zoomRoute", "zoom_route"), ("zoomClose", "zoom_close"),
-                          ("superwarp", "superwarp"), ("fastcs", "fastcs")):
+                          ("superwarp", "superwarp"), ("fastcs", "fastcs"), ("warpRing", "warp_ring"), ("timing", "timing")):
             if name in change:
                 self.state[key] = bool(change[name])
         if "stepIcons" in change:
@@ -304,6 +308,11 @@ class Controller:
             self.change_tour(message["tour"])
         if "settings" in message:
             self.change_settings(message["settings"])
+        if message.get("warpSeen"):
+            self.warp = False
+        if message.get("resetSpeed"):      # what was timed; the answers already seen stay seen
+            self.state.setdefault("reading", {})["samples"] = []
+            self.keep()
         if "bonusSeen" in message and self.maps:
             self.memory()["lost"] = []
             self.keep()
@@ -509,6 +518,44 @@ class Controller:
         ran = "bonuses have" if len(lost) > 1 else "bonus has"
         return f"Your {names} {ran} run out. Use your ring again if you want it." if names else ""
 
+    def watch_warp(self, progress, playing, now):
+        """The warning for a Warp Ring still on after you arrived somewhere, or ""."""
+        arrival = playing and "arrived" in progress and (progress.get("character"), progress["arrived"]) or None
+        if arrival != self.arrival:
+            self.warp = False
+            if not arrival or now - arrival[1] >= SETTLE:
+                self.arrival, self.warp = arrival, bool(arrival) and progress.get("warp_ring") is True
+        elif not progress.get("warp_ring"):
+            self.warp = False
+        return "Your Warp Ring is still equipped." if self.warp and self.state.get("warp_ring", True) is not False else ""
+
+    def new_session(self, progress, memory):
+        """A quest or expansion you picked lasts until you log out, or the add-on is loaded again."""
+        session = progress.get("session")
+        if not session or memory.get("session") == session:
+            return
+        if "session" in memory:
+            memory.pop("quest", None)
+            memory.pop("expansion", None)
+            self.back = []
+        memory["session"] = session
+        self.keep()
+
+    def read_speed(self, progress):
+        """Takes over the cutscenes the add-on timed, and gives the guide your reading speed."""
+        timing, kept = self.state.get("timing", True) is not False, self.state.setdefault("reading", {})
+        if pace.take(kept, progress.get("timed", []), self.guide.dialog, timing):
+            self.keep()
+        self.guide.speed = pace.speed(kept) if timing else None
+
+    def gathered(self, zone, position):
+        """The gathering points seen in this zone, with those loaded now."""
+        kept = self.state.setdefault("gathered", {})
+        added, live = gathering.spots(kept, zone, position.get("points", []) if position.get("zone") == zone else [], self.maps.floor)
+        if added:
+            self.keep()
+        return gathering.listing(kept, zone, live)
+
     def follow(self, progress, memory, events=()):
         """The quest to show: the player's choice until it is finished, else the next one in the expansion they chose, or in the whole story."""
         guide = self.guide
@@ -558,6 +605,11 @@ class Controller:
 
         playing = alive and not self.is_demo and bool(position.get("zone")) and position.get("logged_in") is not False
         bonus = self.watch_bonus(progress, memory, playing)
+        warp = self.watch_warp(progress, playing, time.time())
+        if not self.is_demo:
+            self.new_session(progress, memory)
+            self.read_speed(progress)
+        gathered = self.gathered(position["zone"], position) if playing else None
         logged_out = alive and position.get("logged_in") is False      # at the title screen or the character list
         if not alive or logged_out:      # the last map stays in view until a character is in the game
             position = last_seen({"zone": 0} if logged_out else position, memory.get("last"))
@@ -617,11 +669,11 @@ class Controller:
                                None if self.peek is not None else destination, self.state.get("wording"), undone, floor, times=times, peek=self.peek,
                                ticked=self.guide.extras_ticked(quest, memory),
                                dangers=self.state.get("dangers", True) is not False and not on_foot, bags=self.about("items").get("bags"),
-                               icons=self.state.get("step_icons") is True)
+                               icons=self.state.get("step_icons") is True, gathered=gathered)
         view["zoomRoute"], view["zoomClose"] = self.state.get("zoom_route") is True, self.state.get("zoom_close") is True
         view["back"] = bool(self.back)
         view["picked"] = memory.get("quest") == quest["id"]
-        view["bonus"] = bonus
+        view["bonus"], view["warp"] = bonus, warp
         view["finished"] = f"{self.finished['name']} is finished. {self.finished['finished']}" if self.finished else ""
         view["tour"] = None if self.peek is not None else stop and stop | {"aside": bool(self.destination)}
         if self.page:

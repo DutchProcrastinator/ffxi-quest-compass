@@ -15,8 +15,8 @@ a{color:inherit;text-decoration:underline dotted var(--me);text-underline-offset
 a:hover{color:var(--me);text-decoration-style:solid}
 a:focus-visible{outline:2px solid var(--me);outline-offset:2px;border-radius:2px}
 #notice{padding:9px 16px;background:#4a3417;color:#ffe3b0}
-#bonus{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:9px 16px;background:var(--claim);color:#2b1c00;font-weight:600}
-#bonus button{flex:none;color:var(--ink);font-weight:400}
+#bonus,#warpring{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:9px 16px;background:var(--claim);color:#2b1c00;font-weight:600}
+#bonus button,#warpring button{flex:none;color:var(--ink);font-weight:400}
 #shell{flex:1;min-height:0;display:flex}
 #side{flex:none;width:56px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:8px 6px;overflow-y:auto;border-right:1px solid var(--line)}
 #top,#apps{display:flex;flex-direction:column;gap:4px}
@@ -89,6 +89,9 @@ a.completed::after{content:" âœ“";color:var(--ok)}a.underway::after{content:" â—
 #svg{width:100%;height:100%;display:block}
 #dangers .high{r:3.5px;fill:#e2571e;fill-opacity:.8;stroke:#fff;stroke-width:1}
 #dangers .nm{fill:#8b2fc9;stroke:#fff;stroke-width:1.5;stroke-linejoin:round}
+#scan rect{fill:#3ceb5a;stroke:#14181d;stroke-width:1.5}
+#scan .gone{opacity:.45}
+#range{fill:none;stroke:#3ceb5a;stroke-width:calc(2px*var(--scale,1));stroke-dasharray:calc(3px*var(--scale,1)) calc(4px*var(--scale,1))}
 #dangerkey{position:absolute;left:8px;top:8px;margin:0;display:flex;flex-wrap:wrap;gap:2px 10px;padding:3px 8px;border-radius:6px;background:#14181dd9;font-size:12px;pointer-events:none}
 #coords{position:absolute;left:8px;bottom:10px;margin:0;padding:3px 8px;border-radius:6px;background:#14181dd9;font-size:12px;pointer-events:none}
 #coords[hidden]{display:none}

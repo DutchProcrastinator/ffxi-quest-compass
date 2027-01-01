@@ -15,10 +15,10 @@ The quest data, shared code and tests are copied (2026-12-31). Each item below i
 - [x] Routes: switch a kind of travel or Warp off; Superwarp and FastCS settings (2027-01-01; the app shows the commands, it sends none). Not tried in the game.
 - [x] Map: wheel zoom, follow you, zoom to the route, floor choice within 2.5 yalms, mounts setting for dangers; wheel zoom and coordinates on the monster maps too (2027-01-01). Not tried in the game or in the app's window.
 - [x] Search: monster pictures (2027-01-01, `questcompass/models.py`). Not tried in the app's window.
-- [ ] Gathering scan (needs the app's add-on to report the points).
-- [ ] Cutscene times at your own reading speed.
-- [ ] Progress: held during cutscenes and zoning; story order until Wings of the Goddess; a picked expansion ends at logout; optional steps.
-- [ ] Warp Ring still equipped warning.
+- [x] Gathering scan (2027-01-01, `questcompass/gathering.py`, add-on 0.16). Not tried in the game.
+- [x] Cutscene times at your own reading speed, with the scripts' pauses (2027-01-01, `questcompass/pace.py`, add-on 0.16). Not tried in the game.
+- [x] Progress: held during cutscenes and zoning; story order until Wings of the Goddess; a picked quest or expansion ends at logout; optional steps (the last already with the data patches). Not tried in the game.
+- [x] Warp Ring still equipped warning (2027-01-01). Not tried in the game.
 
 ## Immediate Next Steps
 43. Check the Upgrades page in the game (the owner), after restarting the app and `//lua reload questcompass` (add-on 0.13): are storage, jobs, weapon skills, Trusts, mounts and maps right for your character, are the skill caps the same as in the game's menu, and do the listed spells make sense?

@@ -12,6 +12,7 @@ from . import patches
 from .collect import Collector
 from . import models
 from .gamemaps import cell_center, cell_name, to_map
+from .gathering import RANGE
 from .search import Search
 from .travel import CLAIM, KINDS, UNSURE, WARP, Travel, superwarp
 from .wiki import TERMS, links, texts, url
@@ -143,10 +144,11 @@ def brought(entry, progress, bags):
             "missing": not held}
 
 
-def reading(words, stub=False):
-    """How long a cutscene's dialog takes to read, at 200 words a minute. A stub's one step has the whole quest."""
-    length = "Under a minute" if words < 150 else f"About {max(1, round(words / 200))} min"
-    return f"{length} of dialog {'in one of the cutscenes of this quest' if stub else 'to read'}."
+def reading(minutes, stub=False, own=False):
+    """The line about a step's cutscene. A stub's one step has the whole quest. own: at your own reading speed."""
+    length = "Under a minute" if minutes < 0.75 else f"About {max(1, int(minutes + 0.5))} min"
+    where = "in one of the cutscenes of this quest" if stub else "of cutscene"
+    return f"{length} {where}{(',' if stub else '') + ' at your speed' if own else ''}."
 
 
 def scenes(step):
@@ -480,7 +482,8 @@ class Guide:
         self.ways.reaches = self.reaches
         self.floor = lambda zone, x, north, height: None        # which map a position is on; the app sets it
         self.collector = Collector(self.ways)
-        self.dialog = lambda zone, event: None      # words in a cutscene; the app sets it
+        self.dialog = lambda zone, event: None      # words and pauses of a cutscene; the app sets it
+        self.speed = None       # words a minute you read, once enough cutscenes are timed
         self.known = {}         # place in a zone with more maps -> its map
         self.ways.length = lambda zone, start, goal: self.roads[zone].length(start, goal) if zone in self.roads else None
         files = sorted(Path(folder).glob("*.json"))
@@ -751,6 +754,12 @@ class Guide:
         known = {}
         logs = progress.get("quests", {})
         story = [q for q in self.quests if expansion in (None, self.expansion(q)) and not self.other_nation(q, logs)] or self.quests
+        # The order of the whole story starts with Wings of the Goddess, for a player who is in it. One who has not
+        # finished its first mission, such as a new character, gets the expansions in the order they came out.
+        first = self.by_id.get("cavernous-maws")
+        if expansion is None and first and not self.completed(first, progress):
+            rank = [e[0] for e in EXPANSIONS]
+            story = sorted(story, key=lambda q: rank.index(self.expansion(q)))
         return next((q for q in story if not ((expansion is None or "mission" not in q) and q.get("open")) and not self.passed(q, progress, known)), story[-1])
 
     def expansions(self, quest, progress):
@@ -1058,12 +1067,18 @@ class Guide:
             self.bought = key, next(r for r in found if list(r[:2]) == list(best))
         return self.bought[1]
 
-    def words_said(self, step):
-        """The words in a step's cutscene, 0 when not known. Any of them may be the one that plays, so the longest.
+    def cutscene_minutes(self, step):
+        """How long a step's cutscene takes: its dialog at your speed, else 200 words a minute, and its pauses. 0 when
+        not known. Any of them may be the one that plays, so the longest.
         A list in "cutscene" is scenes that play one after the other: those count together."""
         runs = [[test["event"]] for test in step.get("done", []) if "event" in test]
         runs += [scenes(step)] if "cutscene" in step else []
-        return max((sum(self.dialog(*map(int, event.split(":"))) or 0 for event in run) for run in runs), default=0)
+        speed = self.speed or 200
+
+        def minutes(event):
+            words, pause = self.dialog(*map(int, event.split(":"))) or (0, 0)
+            return words / speed + pause / 60
+        return max((sum(map(minutes, run)) for run in runs), default=0)
 
     def signs(self, quest, current, done, zone, progress, bags, times, now):
         """The signs beside each step: another zone than the step before (the step you are on: than the one you are in),
@@ -1074,8 +1089,8 @@ class Guide:
             if "zone" in step or "places" in step:
                 before = step.get("zone")
             found = {"travel": bool(came and step.get("zone") and step["zone"] != came), "fight": bool(step.get("fight"))}
-            if count := self.words_said(step):
-                found["time"] = "<1 min" if count < 150 else f"{max(1, int(count / 200 + 0.5))} min"
+            if minutes := self.cutscene_minutes(step):
+                found["time"] = "<1 min" if minutes < 0.75 else f"{max(1, int(minutes + 0.5))} min"
             if i not in done:       # what is behind you needs nothing more
                 asked = [b for b in quest.get("bring", []) if b["until"] == i]
                 if asked:
@@ -1200,7 +1215,7 @@ class Guide:
 
     # Everything the window needs
 
-    def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None, destination=None, wording=None, undone=(), floor=None, now=None, times=None, peek=None, dangers=True, ticked=0, bags=None, icons=False):
+    def view(self, position, progress, events=(), manual=0, option=None, number=None, marks=None, quest=None, destination=None, wording=None, undone=(), floor=None, now=None, times=None, peek=None, dangers=True, ticked=0, bags=None, icons=False, gathered=None):
         """now: seconds since 1970, for the time until a new day; the clock when left out.
         floor: the map the player is on, None when not known. number: the map the player chose to look at.
         wording: "wiki" shows BG Wiki's words for the step where there are any; so does a step without text of its own.
@@ -1211,6 +1226,7 @@ class Guide:
         ticked: how many of the quest's optional steps are ticked.
         destination can also be the name of an item: the route then leads to the seller that is quickest to reach.
         bags: the add-on's list of what is in every bag. icons: put signs beside each step.
+        gathered: the gathering points seen in this zone, see gathering.listing.
         dangers: mark the Notorious Monsters and the monsters above your level on the map."""
         now, times = time.time() if now is None else now, times or {}
         picked, quest = quest, self.by_id.get(quest) or self.current(progress)
@@ -1289,6 +1305,13 @@ class Guide:
             "claims": self.claims(zone, progress, marks or {}, destination, chosen),
             "logKnown": self.active(quest, progress.get("quests", {})) is not None, "quote": None, "noQuote": False,
         }
+        # A step that gathers marks the points seen around you, and how far you see them.
+        found = (gathered or {}).get(step.get("scan", {}).get(str(zone)))
+        out["scan"], out["range"] = [], 0
+        if entry and step.get("scan", {}).get(str(zone)):
+            out["scan"] = [{"at": to_map(entry, x, y), "live": live} for x, y, level, live in found or () if level in (None, chosen)]
+            if me:
+                out["range"] = abs(to_map(entry, RANGE, 0)[0] - to_map(entry, 0, 0)[0])
         if icons:
             out["steps"] = [s | {"signs": signs} for s, signs in zip(out["steps"], self.signs(quest, current, done, zone, progress, bags, times, now))]
         # Reading ahead: how long is left only counts once that step is reached.
@@ -1319,8 +1342,8 @@ class Guide:
         # The step says FastCS gets in its way, and the player has it: show how to unload it.
         said = f"{own} {out['quote']['text'] if out['quote'] else ''}"
         out["fastcs"] = self.fastcs and bool(re.search(r"fast ?cs", said, re.I))
-        if count := self.words_said(step):
-            out["length"] = reading(count, quest.get("stub"))
+        if minutes := self.cutscene_minutes(step):
+            out["length"] = reading(minutes, quest.get("stub"), bool(self.speed))
         # A step can name only its zone: once there, there is nowhere to point.
         # A battle in a zone of its own: there you are where the step wants you.
         if not goal or not zone or destination and arrived or goal == zone and not spot or not destination and step.get("battle") == zone:

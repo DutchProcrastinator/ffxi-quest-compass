@@ -3,7 +3,7 @@ Written 2026-12-31. How things work and what was found out: `docs/notes.md` (loo
 
 ## Merged (2026-12-31)
 - `quest-companion` is now `companion/` here, the repository and folder are `ffxi-quest-compass`, paths below naming `../quest-companion` or `source/` mean `companion/` and the top level.
-- Porting step 4 (route switches, map zoom, monster pictures) is done (2027-01-01), not tried in the game or in the app's window; step 5 (the other items under "To port to the app" in `TASKS.md`) is next.
+- Porting is done: steps 4 and 5 (2027-01-01, app add-on 0.16) finished the list under "To port to the app" in `TASKS.md`. Neither was tried in the game or in the app's window. The owner has to restart the app and `//lua reload questcompass`, then check: a finished step stays during its cutscene; green squares on a mining step; the Warp Ring bar after zoning with it on; a timed cutscene counted under Settings.
 - A zoomed map shows your square and the squares in view, app and add-on 1.0.4. Not tried in the game or in the app's window.
 - The owner's next check for the add-on: try it in the game.
 - The owner's standing yes: publish a GitHub release for each new version.
@@ -24,7 +24,7 @@ Written 2026-12-31. How things work and what was found out: `docs/notes.md` (loo
 - Before that: routes turn where walkable lines cross, the reading time of a step's cutscene (`questcompass/cutscenes.py`, `docs/notes.md` "Cutscene length"), Warp Ring and Cudgel cooldown under the ways. Older work: "Recently Completed" in `TASKS.md`.
 
 ## Active again (2026-12-31)
-Maintained again, beside `companion/` (see `AGENTS.md`). The add-on's quest data, shared code and tests since the split are copied in. Its features are still to port: `TASKS.md`, "To port from quest-companion". The notes below are from 2026-12-30. Windower pull request 2626 is closed.
+Maintained again, beside `companion/` (see `AGENTS.md`). The add-on's quest data, shared code and tests since the split are copied in. Its features were ported by 2027-01-01. The notes below are from 2026-12-30. Windower pull request 2626 is closed.
 
 ## Current State
 - Everything is committed and pushed.

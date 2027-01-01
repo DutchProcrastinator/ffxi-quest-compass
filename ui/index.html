@@ -3,6 +3,7 @@
 <link rel="stylesheet" href="style.css"></head><body>
 <p id="notice" role="status" hidden></p>
 <div id="bonus" role="alert" hidden><span id="bonustext"></span><button>OK</button></div>
+<div id="warpring" role="alert" hidden><span id="warptext"></span><button>OK</button></div>
 <div id="shell">
 <nav id="side" aria-label="Expansions and tools">
 <div id="top">
@@ -29,6 +30,8 @@
 <rect id="box" width="32" height="32"/>
 <path id="r1"/><path id="r2"/>
 <g id="dangers"></g>
+<circle id="range" r="0"/>
+<g id="scan"></g>
 <g id="spots"></g>
 <g id="goal"><circle class="ping" r="10"/><circle class="pin" r="5"/></g>
 <g id="tag"><rect id="tagbox" y="-11" height="16" rx="2.5"/><text id="tagtext" x="5" y="1"/></g>
@@ -138,6 +141,9 @@
 <label class="check"><input id="superwarp" type="checkbox">Show Superwarp's command at teleports</label>
 <label class="check"><input id="fastcs" type="checkbox">Say how to unload FastCS at cutscenes</label>
 <label class="check"><input id="notify" type="checkbox">Notify when a new day starts</label>
+<label class="check"><input id="warpcheck" type="checkbox">Warn when Warp Ring is still equipped</label>
+<label class="check"><input id="timing" type="checkbox">Time cutscenes for reading times</label>
+<p class="note"><span id="speednote"></span> <button id="resetspeed">Reset read speed</button></p>
 <label class="check"><input id="dangerous" type="checkbox">Mark dangerous monsters on the map</label>
 <label class="check"><input id="onfoot" type="checkbox">Only mark them where you can't ride</label>
 <label class="check"><input id="savemaps" type="checkbox">Save maps for offline use</label>

@@ -37,7 +37,7 @@ def var(i):
 
 class Script(unittest.TestCase):
     def said(self, *blocks, event=1):
-        return cutscenes.said(cutscenes.read_events(scripts(*blocks)), event)
+        return cutscenes.said(cutscenes.read_events(scripts(*blocks)), event)[0]
 
     def test_both_branches_and_a_call(self):
         code = (b"\x02" + var(0) + ref(3) + b"\0" + struct.pack("<H", 12)       # 0: if, else to 12
@@ -50,6 +50,12 @@ class Script(unittest.TestCase):
         first = b"\x29\x08" + struct.pack("<I", 7) + b"\x01" + b"\x03" + var(2) + ref(0) + b"\x1d" + var(2) + b"\x00"
         other = b"\x00\x2b" + struct.pack("<I", 7) + ref(0) + b"\x00"       # part 1 of actor 7 starts at 1
         self.assertEqual(self.said(block(5, {1: 0}, [20], first), block(7, {8: 0, 9: 1}, [21], other)), {20, 21})
+
+    def test_pauses_of_the_actor_that_waits_longest(self):
+        director = b"\x1c" + ref(0) + b"\x1c" + ref(0) + b"\x29\x08" + struct.pack("<I", 7) + b"\x00\x00"
+        other = b"\x1c" + ref(0) + b"\x00"
+        found = cutscenes.said(cutscenes.read_events(scripts(block(5, {1: 0}, [90], director), block(7, {9: 0}, [60], other))), 1)
+        self.assertEqual(found, (set(), 3.0))
 
     def test_other_events_are_left_out(self):
         code = b"\x1d" + ref(0) + b"\x00\x1d" + ref(1) + b"\x00"
@@ -70,14 +76,16 @@ class Words(unittest.TestCase):
             Path(folder, "s").write_bytes(scripts(block(5, {1: 0}, [1], b"\x1d" + ref(0) + b"\x23\x00")))
             Path(folder, "t").write_bytes(dialog(b"Not this.", b"Three words here."))
             found = cutscenes.Cutscenes(Path(folder), {5820 + 3: "s", 6420 + 3: "t"})
-            self.assertEqual(found.words(3, 1), 3)
+            self.assertEqual(found.words(3, 1), (3, 0))
             self.assertIsNone(found.words(3, 2))
             self.assertIsNone(found.words(4, 1))
 
     def test_reading_time(self):
-        self.assertEqual(reading(40), "Under a minute of dialog to read.")
-        self.assertEqual(reading(640), "About 3 min of dialog to read.")
-        self.assertEqual(reading(640, True), "About 3 min of dialog in one of the cutscenes of this quest.")
+        self.assertEqual(reading(0.2), "Under a minute of cutscene.")
+        self.assertEqual(reading(3.2), "About 3 min of cutscene.")
+        self.assertEqual(reading(3.2, True), "About 3 min in one of the cutscenes of this quest.")
+        self.assertEqual(reading(3.2, False, True), "About 3 min of cutscene at your speed.")
+        self.assertEqual(reading(3.2, True, True), "About 3 min in one of the cutscenes of this quest, at your speed.")
 
 
 if __name__ == "__main__":
