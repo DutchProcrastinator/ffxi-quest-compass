@@ -1011,10 +1011,37 @@ function pages.settings(app)
                                                     ui.scale == scale, 48})
     end
     local speed, timed, least = pace.measured()
+    local own = pace.own(memory.reading_wpm)
     local timing
-    if memory.timing == false then timing = 'Off: reading times count 200 words a minute.'
+    if own then
+        local measured = memory.timing ~= false and speed and (' Measured: %d.'):format(speed + 0.5) or ''
+        timing = ('Reading times count %d words a minute, as you set.'):format(own) .. measured
+    elseif memory.timing == false then timing = 'Off: reading times count 200 words a minute.'
     elseif speed then timing = ('Your speed: %d words a minute, from your last %d cutscenes.'):format(speed + 0.5, timed)
     else timing = ('%d of %d cutscenes timed. Until then reading times count 200 words a minute.'):format(timed, least) end
+    local function limits() pace.options(memory.reading_wpm, memory.count_slow, memory.count_fast) end
+    -- A setting that is off unless switched on.
+    local function opt_in(text, key)
+        local function switch(value)
+            return function()
+                memory[key] = value
+                limits()
+                app.changed()
+            end
+        end
+        return {text = text, wrap = true, buttons = {{'On', switch(true), memory[key] == true, 40},
+                                                     {'Off', switch(nil), not memory[key], 40}}}
+    end
+    local typing = field.focused()
+    local typed = typing and (app.view.wpm or '') .. '_' or own and tostring(own) or 'Measured'
+    local speed_row = {text = 'Your reading speed', wrap = true, buttons = {{typed, app.type_speed, typing, 90}}}
+    if own and not typing then
+        speed_row.buttons[2] = {'Clear', function()
+            memory.reading_wpm = nil
+            limits()
+            app.changed()
+        end}
+    end
     local rows = {
         head('Window'),
         {text = 'Style', buttons = styles},
@@ -1028,6 +1055,11 @@ function pages.settings(app)
         note("In the list of steps: two arrows for another zone, swords for a battle, a bag for something to bring (green once you have it), an hourglass for a wait and a clock with the cutscene's length."),
         toggle('Time cutscenes for reading times', 'timing', function() pace.set(memory.timing ~= false) end),
         note(timing),
+        speed_row,
+        opt_in('Count cutscenes slower than 50 words a minute', 'count_slow'),
+        opt_in('Count cutscenes faster than 400 words a minute', 'count_fast'),
+        note(typing and 'Words a minute, 10 to 2000. The game gets no keys until you press Enter or Esc, or click.'
+             or 'Type your speed, or have very slow or fast reading counted too.'),
     }
     if story.has_words() then
         for index, row in ipairs(rows) do

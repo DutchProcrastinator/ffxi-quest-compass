@@ -1623,7 +1623,7 @@ end
 do
     events.login()
     events.prerender()
-    command('size', '440', '840')
+    command('size', '440', '1060')
     local at = assert(image('settings-mythril.png') or image('settings-mythril-on.png'), 'settings').set_position
     click(at[1] + 5, at[2] + 5)
     for _, setting in ipairs({{'Show dangers on map', 'dangers'}, {'Warn on new day when waiting', 'notify'},
@@ -1983,6 +1983,17 @@ do
     store.save(file, {{400, 1, true}, {400, 3600, true}, {400, 60}, {400, 60, true}})     -- impossible times, and those with pauses in
     pace.init(file)
     assert(select(2, pace.measured()) == 1)
+    pace.options(nil, true, false)      -- a slow reader: {400, 3600} counts
+    assert(select(2, pace.measured()) == 2)
+    pace.options(nil, true, true)
+    assert(select(2, pace.measured()) == 3)
+    pace.set(true)
+    pace.options('100')                 -- your own speed goes before the measured one, also when not timing
+    pace.set(false)
+    assert(cutscenes.length(step) == 'About 4 min of cutscene at your speed.', cutscenes.length(step))
+    assert(pace.own('5') == nil and pace.own('abc') == nil and pace.own(150.7) == 150)
+    pace.options()
+    assert(cutscenes.length(step) == 'About 2 min of cutscene.')
 end
 
 -- Through the game's own events: status 4 to the answer that ends it.

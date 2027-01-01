@@ -746,7 +746,7 @@ window.openPage = name => {
   else if (view) { jump(); zoom(view); }
 };
 // Checkboxes that are nothing but a setting of the same name.
-const SETTINGS = [["zoomroute", "zoomRoute"], ["zoomclose", "zoomClose"], ["onfoot", "dangersOnFoot"], ["superwarp", "superwarp"], ["fastcs", "fastcs"], ["sendcommands", "sendCommands"], ["warpcheck", "warpRing"], ["timing", "timing"]];
+const SETTINGS = [["zoomroute", "zoomRoute"], ["zoomclose", "zoomClose"], ["onfoot", "dangersOnFoot"], ["superwarp", "superwarp"], ["fastcs", "fastcs"], ["sendcommands", "sendCommands"], ["warpcheck", "warpRing"], ["timing", "timing"], ["countslow", "countSlow"], ["countfast", "countFast"]];
 window.showSettings = now => {
   $("wording").value = now.wording;
   $("notify").checked = now.notify;
@@ -754,6 +754,7 @@ window.showSettings = now => {
   $("dangerous").checked = now.dangers;
   $("stepicons").checked = now.stepIcons;
   $("speednote").textContent = now.speedNote;
+  if (document.activeElement !== $("wpm")) $("wpm").value = now.wpm ?? "";
   for (const [id, key] of SETTINGS) $(id).checked = now[key];
   $("zoomclosepick").hidden = !now.zoomRoute;
 };
@@ -1339,6 +1340,7 @@ $("notify").onchange = event => send({settings: {notify: event.target.checked}})
 $("stepicons").onchange = event => send({settings: {stepIcons: event.target.checked}});
 $("dangerous").onchange = event => send({settings: {dangers: event.target.checked}});
 for (const [id, key] of SETTINGS) $(id).onchange = event => send({settings: {[key]: event.target.checked}});
+$("wpm").onchange = event => send({settings: {wpm: event.target.value}});
 $("savemaps").onchange = event => send({settings: {saveMaps: event.target.checked}});
 $("folder").onclick = () => send({folder: true});
 $("gotour").onclick = $("portstour").onclick = $("triplist").onclick = () => send({page: "tour"});

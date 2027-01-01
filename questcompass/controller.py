@@ -179,16 +179,26 @@ class Controller:
                 "fastcs": self.state.get("fastcs", True) is not False,
                 "sendCommands": self.state.get("send_commands") is True, "warpRing": self.state.get("warp_ring", True) is not False,
                 "timing": self.state.get("timing", True) is not False,
-                "speedNote": pace.note(self.state.get("reading", {}), self.state.get("timing", True) is not False)}
+                "wpm": pace.own(self.state.get("reading_wpm")),
+                "countSlow": self.state.get("count_slow") is True, "countFast": self.state.get("count_fast") is True,
+                "speedNote": pace.note(self.state.get("reading", {}), self.state.get("timing", True) is not False,
+                                       pace.own(self.state.get("reading_wpm")), *self.limits())}
+
+    def limits(self):
+        """Whether cutscenes read slower, and faster, than the limits count too."""
+        return self.state.get("count_slow") is True, self.state.get("count_fast") is True
 
     def change_settings(self, change):
         if change.get("wording") in ("own", "wiki"):
             self.state["wording"] = change["wording"]
         for name, key in (("dangersOnFoot", "dangers_on_foot"), ("zoomRoute", "zoom_route"), ("zoomClose", "zoom_close"),
                           ("superwarp", "superwarp"), ("fastcs", "fastcs"), ("sendCommands", "send_commands"),
-                          ("warpRing", "warp_ring"), ("timing", "timing")):
+                          ("warpRing", "warp_ring"), ("timing", "timing"),
+                          ("countSlow", "count_slow"), ("countFast", "count_fast")):
             if name in change:
                 self.state[key] = bool(change[name])
+        if "wpm" in change:     # empty or not a speed: measured again
+            self.state["reading_wpm"] = pace.own(change["wpm"])
         if "stepIcons" in change:
             self.state["step_icons"] = bool(change["stepIcons"])
         if "dangers" in change:
@@ -588,9 +598,9 @@ class Controller:
     def read_speed(self, progress):
         """Takes over the cutscenes the add-on timed, and gives the guide your reading speed."""
         timing, kept = self.state.get("timing", True) is not False, self.state.setdefault("reading", {})
-        if pace.take(kept, progress.get("timed", []), self.guide.dialog, timing):
+        if pace.take(kept, progress.get("timed", []), self.guide.dialog, timing, *self.limits()):
             self.keep()
-        self.guide.speed = pace.speed(kept) if timing else None
+        self.guide.speed = pace.own(self.state.get("reading_wpm")) or (pace.speed(kept, *self.limits()) if timing else None)
 
     def gathered(self, zone, position):
         """The gathering points seen in this zone, with those loaded now."""

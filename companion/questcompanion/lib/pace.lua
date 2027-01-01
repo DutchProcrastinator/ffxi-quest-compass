@@ -1,5 +1,6 @@
 -- How fast you get through cutscenes: each is timed from its start to your last answer, its scripted pauses are
--- taken off, and the median words a minute of the rest, over the last 50, says how fast you read. The add-on's own, not in quest-compass.
+-- taken off, and the median words a minute of the rest, over the last 50, says how fast you read. You can also set your
+-- speed yourself, or count what is outside the limits below. As questcompass/pace.py in Quest Compass.
 local cutscenes = require('lib/cutscenes')
 local store = require('lib/store')
 
@@ -10,36 +11,58 @@ local SHORT = 50                -- words: an event with less is a menu or a few 
 -- Words a minute nobody reads: the scene was skipped, or it was a menu whose many lines are mostly never shown.
 local MOST = 400
 local SLOWEST = 50              -- words a minute: below this you were away from the game, not reading
+local OWN = {10, 2000}          -- words a minute you can set yourself
 local EVENT = 4                 -- the player's status in a cutscene or menu
 
 local path, samples             -- {words, seconds without pauses, true} of the latest cutscenes, oldest first
 local on = false
+local manual, slow, fast        -- your own speed, and whether what is outside the limits counts too
 local status, start             -- as last seen, and when this cutscene began
 local pending = {}              -- timed, its words not counted yet
 
 local function readable(sample)
     if sample[2] <= 0 then return false end
     local words_a_minute = sample[1] / sample[2] * 60
-    return words_a_minute >= SLOWEST and words_a_minute <= MOST
+    return (slow or words_a_minute >= SLOWEST) and (fast or words_a_minute <= MOST)
+end
+
+-- The words a minute of the saved cutscenes that count.
+local function counted()
+    local speeds = {}
+    for _, sample in ipairs(samples) do
+        if readable(sample) then speeds[#speeds + 1] = sample[1] / sample[2] * 60 end
+    end
+    return speeds
 end
 
 local function speed()
-    if #samples < LEAST then return nil end
-    local speeds = {}
-    for index, sample in ipairs(samples) do speeds[index] = sample[1] / sample[2] * 60 end
+    local speeds = counted()
+    if #speeds < LEAST then return nil end
     table.sort(speeds)
     local middle = (#speeds + 1) / 2
     return (speeds[math.floor(middle)] + speeds[math.ceil(middle)]) / 2
 end
 
-local function apply() cutscenes.speed = on and speed() or nil end
+local function apply() cutscenes.speed = manual or on and speed() or nil end
+
+-- A speed you typed, nil when it isn't one.
+function pace.own(value)
+    value = tonumber(value)
+    return value and value >= OWN[1] and value <= OWN[2] and math.floor(value) or nil
+end
+
+-- own: your speed, or nil to measure it. slower, faster: also count what is outside the limits.
+function pace.options(own, slower, faster)
+    manual, slow, fast = pace.own(own), slower == true, faster == true
+    if samples then apply() end
+end
 
 -- One file for every character: it is you who reads.
 function pace.init(file)
     path, samples = file, {}
     for _, sample in ipairs(store.load(file)) do
-        -- Earlier versions counted the pauses as reading (no third value), and kept impossible times too.
-        if sample[3] and readable(sample) then samples[#samples + 1] = sample end
+        -- Earlier versions counted the pauses as reading (no third value).
+        if sample[3] and sample[2] > 0 then samples[#samples + 1] = sample end
     end
 end
 
@@ -50,7 +73,7 @@ function pace.set(value)
 end
 
 -- Words a minute (nil until enough are timed), how many are timed, and how many are needed.
-function pace.measured() return speed(), #samples, LEAST end
+function pace.measured() return speed(), #counted(), LEAST end
 
 -- Throws away what was timed, also what still waits for its words.
 function pace.reset()

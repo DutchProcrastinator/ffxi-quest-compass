@@ -3,7 +3,7 @@
 -- FastCS, only when you click the button for it. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '1.2.4'
+_addon.version = '1.2.5'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local db = require('lib/db')
@@ -96,6 +96,7 @@ local function load_memory()
         if id then store.save(folder .. 'memory-' .. id .. '.lua', memory) end
     end
     app.memory, stale = memory, true
+    pace.options(memory.reading_wpm, memory.count_slow, memory.count_fast)
     pace.set(memory.timing ~= false)
     ui.scale = memory.scale or 1
     local window = memory.window
@@ -399,6 +400,18 @@ function app.type_search()
         -- Also called when the typing ends: what you scrolled to stays.
         if text ~= app.view.find then app.view.find, app.view.found, app.view.scroll.find = text, nil, 0 end
         dirty = shown
+    end)
+end
+
+-- The field of your reading speed, in the settings. Taken over when the typing ends; empty is measured again.
+function app.type_speed()
+    app.view.wpm = nil
+    field.focus(tostring(memory.reading_wpm or ''), function(text)
+        app.view.wpm, dirty = text, shown
+        if field.focused() then return end
+        if text == '' then memory.reading_wpm = nil else memory.reading_wpm = pace.own(text) or memory.reading_wpm end
+        pace.options(memory.reading_wpm, memory.count_slow, memory.count_fast)
+        app.changed()
     end)
 end
 

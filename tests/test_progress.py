@@ -80,6 +80,14 @@ class Pace(unittest.TestCase):
         self.assertEqual(pace.note(reading, True), "Your speed: 150 words a minute, from your last 5 cutscenes.")
         pace.take(reading, [[9, "1:7", 70]], count, False)
         self.assertEqual(len(reading["samples"]), 5)
+        # Very slow or fast readers: what is outside the limits counts when you say so.
+        pace.take(reading, [[10, "1:7", 3010]], count, True, slow=True)
+        self.assertEqual((len(pace.kept(reading)), len(pace.kept(reading, slow=True))), (5, 6))
+        pace.take(reading, [[11, "1:6", 11]], count, True, fast=True)
+        self.assertEqual(len(pace.kept(reading, fast=True)), 6)
+        self.assertEqual((pace.own("100"), pace.own(""), pace.own(5000)), (100, None, None))
+        self.assertEqual(pace.note(reading, False, 100), "Reading times count 100 words a minute, as you set.")
+        self.assertEqual(pace.note(reading, True, 100), "Reading times count 100 words a minute, as you set. Measured: 150.")
 
 
 class Gathering(unittest.TestCase):
