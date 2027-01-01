@@ -155,4 +155,4 @@ The layout of the game's cutscene scripts, used to count their dialog, comes fro
 ## Project notes
 `AGENTS.md` (rules), `TASKS.md` (to do), `DECISIONS.md` (choices), `HANDOFF.md` (where work stopped).
 
-License: GPL-3.0-or-later, except the Windower add-on in `addon/` (BSD 3-clause, see the top of its file), `questcompass/locks.json` (BSD 3-clause, from Chronicle), the maps in `docs/screenshots/` (© Square Enix) and the texts in `bg-wiki/`: [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)
+License: GPL-3.0-or-later, except `questcompass/locks.json` (BSD 3-clause, from Chronicle), the maps in `docs/screenshots/` (© Square Enix) and the texts in `bg-wiki/`: [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)
