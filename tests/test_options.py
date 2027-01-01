@@ -74,6 +74,13 @@ class Settings(unittest.TestCase):
         self.assertIn(102, MOUNTS)          # La Theine Plateau
         self.assertNotIn(230, MOUNTS)       # Southern San d'Oria
 
+    def test_style(self):
+        made = control(self)
+        self.assertEqual(made.settings()["style"], "mythril")
+        made.change_settings({"style": "crystal"})
+        made.change_settings({"style": "neon"})
+        self.assertEqual(made.settings()["style"], "crystal")
+
 
 class Commands(unittest.TestCase):
     def test_copy_unless_switched_on(self):

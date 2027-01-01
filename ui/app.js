@@ -403,6 +403,7 @@ function drawText(v) {
   });
   drawTalk(v);
   drawTrip(v);
+  $("eyebrow").textContent = v.quest ? `${v.label} - ${v.quest}` : "";
   part("name", [v.label, v.quest], () => $("name").replaceChildren(`${v.label}: `, anchor(v.quest, v.wiki)));
   $("about").textContent = v.about;
   $("finished").hidden = !v.finished;
@@ -439,8 +440,10 @@ function drawText(v) {
     $("readback").textContent = v.current < v.steps.length ? `Back to step ${v.current + 1}` : "Back to the end";
   }
   $("steps").hidden = !!v.bare;
-  // The step's own words stand above the map, so the list doesn't say them again; a route of your own takes their place.
+  // The step's own words stand beside the map, so the list doesn't say them again; a route of your own takes their place.
   $("steps").classList.toggle("elsewhere", !!(v.destination || v.tour && !v.tour.aside));
+  // Cartographer's bar under the step's name: a part for each step.
+  part("stepbar", v.steps.map(s => s.state), () => $("stepbar").replaceChildren(...v.steps.length > 1 ? v.steps.map(s => make("i", undefined, s.state)) : []));
   part("steps", [v.steps, v.extras], () => {
   const focused = document.activeElement?.dataset?.key;
   $("steps").replaceChildren(...v.steps.map((s, i) => {
@@ -775,6 +778,11 @@ window.openPage = name => {
 // Checkboxes that are nothing but a setting of the same name.
 const SETTINGS = [["zoomroute", "zoomRoute"], ["zoomclose", "zoomClose"], ["onfoot", "dangersOnFoot"], ["superwarp", "superwarp"], ["fastcs", "fastcs"], ["sendcommands", "sendCommands"], ["warpcheck", "warpRing"], ["timing", "timing"], ["countslow", "countSlow"], ["countfast", "countFast"]];
 window.showSettings = now => {
+  if (document.documentElement.dataset.style !== now.style) {
+    document.documentElement.dataset.style = now.style;
+    window.onresize();      // the map changed size
+  }
+  $("style").value = now.style;
   $("wording").value = now.wording;
   $("notify").checked = now.notify;
   $("savemaps").checked = now.saveMaps;
@@ -1390,6 +1398,7 @@ $("itemfilter").oninput = drawBags;
 $("currenciesall").onchange = drawCurrencies;
 $("upgradesall").onchange = drawUpgrades;
 for (const place of ["inventory", "storage"]) $(`keep${place}`).onchange = event => send({keep: {[place]: event.target.checked}});
+$("style").onchange = event => send({settings: {style: event.target.value}});
 $("wording").onchange = event => send({settings: {wording: event.target.value}});
 $("nation").onchange = event => send({nation: event.target.value});
 $("notify").onchange = event => send({settings: {notify: event.target.checked}});

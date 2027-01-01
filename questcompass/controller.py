@@ -25,6 +25,7 @@ TICK_MS, SILENT_AFTER, LOOK_AGAIN = 200, 8, 5      # seconds, the last two
 BONUSES = {249: "experience point", 579: "capacity point"}     # the game's status effects for them: Dedication, Commitment
 GONE_AFTER = 10                                                 # seconds: after a zone change the game may send the effects late
 SETTLE = 5                                                      # seconds after arriving, for the game to send what you wear
+STYLES = ("mythril", "crystal", "cartographer")                  # the looks of the window, as the add-on's
 PAGES = ("log", "ports", "tour", "currencies", "guides", "settings", "profile", "inventory", "equipment", "upgrades")
 # The only commands the page may copy or send: Superwarp's travel commands, and FastCS off or on. The add-on checks again.
 COMMAND = re.compile(r"//(?!.* (?i:all|a|party|p|set)(?: |$))(?:(?:hp|sg|wp|po|ca|un) [A-Za-z0-9 '\[\]().#-]+|ew (?:enter|exit)|lua (?:un)?load fastcs)")
@@ -169,7 +170,8 @@ class Controller:
 
     def settings(self):
         """What the settings page shows."""
-        return {"wording": "wiki" if self.state.get("wording") == "wiki" else "own",
+        return {"style": self.state.get("style") if self.state.get("style") in STYLES else "mythril",
+                "wording": "wiki" if self.state.get("wording") == "wiki" else "own",
                 "saveMaps": self.state.get("save_maps", True) is not False, "notify": self.state.get("notify", True) is not False,
                 "dangers": self.state.get("dangers", True) is not False, "stepIcons": self.state.get("step_icons") is True,
                 "dangersOnFoot": self.state.get("dangers_on_foot") is True, "zoomRoute": self.state.get("zoom_route") is True,
@@ -187,6 +189,8 @@ class Controller:
         return self.state.get("count_slow") is True, self.state.get("count_fast") is True
 
     def change_settings(self, change):
+        if change.get("style") in STYLES:
+            self.state["style"] = change["style"]
         if change.get("wording") in ("own", "wiki"):
             self.state["wording"] = change["wording"]
         for name, key in (("dangersOnFoot", "dangers_on_foot"), ("zoomRoute", "zoom_route"), ("zoomClose", "zoom_close"),
