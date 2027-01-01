@@ -91,6 +91,13 @@ class Pace(unittest.TestCase):
         self.assertEqual(pace.note(reading, False, 100), "Reading times count 100 words a minute, as you set.")
         self.assertEqual(pace.note(reading, True, 100), "Reading times count 100 words a minute, as you set. Measured: 150.")
 
+    def test_a_timing_that_cannot_be_counted_yet_waits(self):
+        reading, timed = {}, [[1, "1:1", 60]]
+        self.assertFalse(pace.take(reading, timed, lambda zone, event: None, True))     # the game's files aren't there
+        self.assertTrue(pace.take(reading, timed, lambda zone, event: (100, 0), True))
+        self.assertEqual(reading["samples"], [[100, 60]])
+        self.assertFalse(pace.take(reading, timed, lambda zone, event: (100, 0), True))
+
 
 class Gathering(unittest.TestCase):
     def test_spots_are_kept_with_their_floor(self):

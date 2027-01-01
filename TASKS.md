@@ -101,6 +101,7 @@ Ideas asked for by the owner, not planned and not to be built until asked. They 
 - Grow from a quest companion into a general companion that can do it all.
 
 ## Recently Completed
+- [2027-01-01] App: a timed cutscene whose words cannot be counted yet (no game files) is tried again; it was marked as seen and lost. Tests; not seen in the window or the game.
 - [2027-01-01] App: a typed reading speed of 150.0 or 150.5 is taken as 150, as in the add-on; it cleared the set speed. Tests; not seen in the window.
 - [2027-01-01] App and its add-on (0.22): only Superwarp travel lines can be copied or sent; `//hp missing`, `warp`/`w`, `help`, `//ca return`, `//po assault` and the like are refused. Tests; not tried in the game.
 - [2027-01-01] App: Send is refused while no character is logged in; it wrote `command.txt` for the last one. Tests; not seen in the window or the game.

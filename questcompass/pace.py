@@ -40,18 +40,25 @@ def speed(reading, slow=False, fast=False):
 
 def take(reading, timed, count, on, slow=False, fast=False):
     """Takes over the answers the add-on timed, each once. reading: what is kept, {"samples", "seen"}.
-    timed: [when, "zone:event", seconds] of the latest ones. count(zone, event): (words, seconds of pauses) or None.
+    timed: [when, "zone:event", seconds] of the latest ones. count(zone, event): (words, seconds of pauses), or None
+    when it can't tell (without the game's files): those are tried again the next time.
     on: False marks them as seen only. Returns whether reading changed."""
     seen = reading.get("seen", [])
-    new = [entry for entry in timed if f"{entry[0]}/{entry[1]}" not in seen]
-    for when, key, seconds in new:
-        words, pause = (on and count(*map(int, key.split(":")))) or (0, 0)
+    taken = []
+    for when, key, seconds in timed:
+        if f"{when}/{key}" in seen:
+            continue
+        counted = count(*map(int, key.split(":"))) if on else (0, 0)
+        if counted is None:
+            continue
+        taken.append(f"{when}/{key}")
+        words, pause = counted
         seconds -= pause
         if words >= SHORT and readable(words, seconds, slow, fast):
             reading["samples"] = [*reading.get("samples", ()), [words, seconds]][-KEPT:]
-    if new:
-        reading["seen"] = [*seen, *(f"{when}/{key}" for when, key, _ in new)][-KEPT:]
-    return bool(new)
+    if taken:
+        reading["seen"] = [*seen, *taken][-KEPT:]
+    return bool(taken)
 
 
 def note(reading, on, manual=None, slow=False, fast=False):
