@@ -3,7 +3,7 @@
 -- FastCS, only when you click the button for it. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '1.5.8'
+_addon.version = '1.5.9'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local db = require('lib/db')
@@ -655,7 +655,8 @@ end
 -- The mouse at x, y over the map: lights up the square under it and names it.
 local function hover_square(x, y)
     if not live.hover then return end
-    local name, at_x, at_y, wide, high = zoom.cell(live.zoom, x - left - live.map_x, y - top - live.map_y, live.map_size)
+    local name, at_x, at_y, wide, high = zoom.cell(live.zoom, x - left - live.map_x, y - top - live.map_y, live.map_size,
+                                              live.shift)
     if name then
         ui.place(live.hover, live.map_x + at_x, live.map_y + at_y)
         ui.size(live.hover, wide, high)
@@ -903,7 +904,7 @@ local function draw_map(x, y, room, size)
 
     local view_of = map_zoom
     zoom.on(view_of, zone .. ' ' .. floor)
-    live.zoom = view_of
+    live.zoom, live.shift = view_of, map.shift(path)
     local goal_x, goal_y, square
     if spot and spot.map == floor then
         goal_x, goal_y = map.to_map(entry, spot.world[1], spot.world[2])
@@ -926,7 +927,8 @@ local function draw_map(x, y, room, size)
     end)
     if skin.name == 'cartographer' then skin.shade(x, y, size, 70) end
     if square then
-        local at_x, at_y, wide, high = zoom.square(view_of, 16.5 + 32 * square[1], 16.5 + 32 * square[2], 32, size)
+        local at_x, at_y, wide, high = zoom.square(view_of, 16.5 + live.shift[1] + 32 * square[1],
+                                                   16.5 + live.shift[2] + 32 * square[2], 32, size)
         if at_x then ui.rect(x + at_x, y + at_y, wide, high, {255, 40, 40}, 90) end
     end
     -- All of the line comes before the stripes, so these are drawn on top.

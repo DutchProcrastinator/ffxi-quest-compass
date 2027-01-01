@@ -107,13 +107,13 @@ function zoom.square(view, x, y, side, size)
 end
 
 -- The square under a place px, py on the drawn map of size pixels: its name, and x, y, width, height of what is in view
--- of it. Nil outside the map and its squares.
-function zoom.cell(view, px, py, size)
+-- of it. Nil outside the map and its squares. shift: map.shift of the picture.
+function zoom.cell(view, px, py, size, shift)
     if px < 0 or py < 0 or px >= size or py >= size then return end
     local scale = view.times * size / 512
     local column, row = math.floor((px / scale + view.x - 16) / 32), math.floor((py / scale + view.y - 16) / 32)
     if column < 0 or column > 14 or row < 0 or row > 14 then return end
-    local x, y, wide, high = zoom.square(view, 16.5 + 32 * column, 16.5 + 32 * row, 32, size)
+    local x, y, wide, high = zoom.square(view, 16.5 + shift[1] + 32 * column, 16.5 + shift[2] + 32 * row, 32, size)
     if x then return string.char(65 + column) .. '-' .. (row + 1), x, y, wide, high end
 end
 

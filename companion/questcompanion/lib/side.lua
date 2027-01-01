@@ -77,8 +77,9 @@ local function draw_map(at_x, at_y, place)
             if zoom.turn(map_zoom, by < 0, across, down) then zoomed = true end
         end)
     end
+    local shift = map.shift(path)
     for _, box in ipairs(place.boxes) do
-        local box_x, box_y, wide, high = zoom.square(map_zoom, box[1], box[2], 32, size)
+        local box_x, box_y, wide, high = zoom.square(map_zoom, box[1] + shift[1], box[2] + shift[2], 32, size)
         if box_x then ui.rect(at_x + box_x, at_y + box_y, wide, high, {255, 40, 40}, 90) end
     end
     -- A dark rim, so a dot shows on any map.
@@ -90,7 +91,7 @@ local function draw_map(at_x, at_y, place)
             ui.rect(dot_x - DOT / 2, dot_y - DOT / 2, DOT, DOT, 'claim')
         end
     end
-    live.entry, live.x, live.y = entry, at_x, at_y
+    live.entry, live.x, live.y, live.shift = entry, at_x, at_y, shift
     live.hover = ui.rect(at_x, at_y, 1, 1, {60, 150, 255}, 80)
     live.hover_name = ui.text(at_x, at_y, ' ', {255, 255, 255}, 11, true, true)
     ui.show(live.hover, false)
@@ -249,7 +250,7 @@ end
 -- The mouse at mouse_x, mouse_y: lights up the square of the map under it and names it.
 local function hover(mouse_x, mouse_y)
     if not live.hover then return end
-    local name, left, top, wide, high = zoom.cell(map_zoom, mouse_x - x - live.x, mouse_y - y - live.y, size)
+    local name, left, top, wide, high = zoom.cell(map_zoom, mouse_x - x - live.x, mouse_y - y - live.y, size, live.shift)
     local was = ui.use(surface)
     if name then
         ui.place(live.hover, live.x + left, live.y + top)

@@ -85,6 +85,33 @@ def decode(data):
     return image.convert("RGB").transpose(Image.Transpose.FLIP_TOP_BOTTOM)
 
 
+def grid_shift(image):
+    """[across, down]: how far from where squares are drawn this picture's grid lines are, of the 512 of a
+    map. 0 where they are centred at 16.5 + 32n, as on the game's own maps and most others; -0.5 where they
+    are at 16 + 32n, such as on Remapster's map pack, and -1 on a few maps of other packs. Read from the
+    picture, so any pack is right."""
+    grey = image.convert("L")
+    width, height = grey.size
+    if width < 512:     # no map is
+        return [0, 0]
+    pixels, times = grey.load(), width / 512
+
+    def light(at, vertical):
+        """How light the picture is across a line at this place of 512, away from the edges."""
+        exact = at * times - 0.5
+        first, part, total = int(exact), exact - int(exact), 0
+        for other in range(int(40 * times), int(470 * times), max(1, int(3 * times))):
+            a, b = (pixels[x, other] if vertical else pixels[other, x] for x in (first, first + 1))
+            total += a + (b - a) * part
+        return total
+
+    def shift(vertical):
+        darkness = {move: sum(light(16.5 + move + 32 * n, vertical) for n in range(1, 14)) for move in (0, -0.5, -1)}
+        return min(darkness, key=darkness.get)       # the usual place, when nothing tells them apart
+
+    return [shift(True), shift(False)]
+
+
 def find_ignoring_case(root, relative):
     path = Path(root)
     for part in relative.split("/"):

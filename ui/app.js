@@ -71,6 +71,23 @@ function follow(message) {
   document.querySelector("main").scrollTop = $("todo").scrollTop = 0;
 }
 $("goback").onclick = () => { restore = scrolled.pop() ?? null; send({back: true}); };
+// Map packs don't all draw the grid lines in the same place: the app reads it from each picture, and the
+// squares, drawn where the game's own maps have the lines, move with it.
+const grids = {};       // "zone-map" to how far; null while asked
+function lineUp(svg, zone, number) {
+  const key = `${zone}-${number}`;
+  if (number != null && grids[key] === undefined) {
+    grids[key] = null;
+    send({grid: [zone, number]});
+  }
+  for (const part of svg.querySelectorAll("#box,#spawnboxes,.hover")) part.setAttribute("transform", `translate(${(grids[key] ?? [0, 0]).join(" ")})`);
+}
+window.setGrid = (key, shift) => {
+  grids[key] = shift;
+  if (view) lineUp($("svg"), view.zone, view.map);
+  if (hunt) lineUp($("spawnmap"), hunt.zone, hunt.map);
+};
+
 // The window with a map: every place where a monster appears, or what the player searched for.
 let hunt = null;
 function openSpawns(name, address) {
@@ -154,6 +171,7 @@ function drawSpawns(place) {
   $("spawnroute").hidden = !place.send;
   $("spawnroute").textContent = `Route to ${place.to}`;
   $("spawnroute").onclick = () => { $("spawns").close(); follow(place.send); };
+  lineUp($("spawnmap"), place.zone, place.map);
   markSpawns();
 }
 // Dots and your arrow keep their size on screen. The arrow follows you while the map is open.
@@ -1262,6 +1280,7 @@ function drawMap(v) {
   zone = v.zone;
   if (v.target) $("tagtext").textContent = v.target.label;
   if (v.box) { $("box").setAttribute("x", v.box[0]); $("box").setAttribute("y", v.box[1]); }
+  lineUp($("svg"), v.zone, v.image ? v.map : null);
   const line = v.route.length ? "M" + v.route.map(p => p.join(" ")).join("L") : "";
   $("r1").setAttribute("d", line);
   $("r2").setAttribute("d", line);

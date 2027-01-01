@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 from . import banners, currencies, demo, gathering, items, models, pace, prices, profile, records, setup, upgrades
-from .gamemaps import ADDON_DATA, SUPERWARP, GameMaps, OfflineMaps, SavedMaps, find_ignoring_case
+from .gamemaps import ADDON_DATA, SUPERWARP, GameMaps, OfflineMaps, SavedMaps, find_ignoring_case, grid_shift
 from .collect import DEFAULT
 from .floors import REACH
 from .guide import CAMPAIGNS, EXPANSIONS, Guide, last_seen, series_of, set_game_clock, MOUNTS
@@ -93,6 +93,7 @@ class Controller:
         self.floor = None, None     # zone, and which of its maps the player is on
         self.page, self.page_shown = "", None       # "ports", "tour", "currencies", "guides", "settings" or "" for the main page, and what it showed last
         self.res, self.icons, self.banners = None, {}, {}    # Windower's lists, and the pictures read so far
+        self.grids = {}     # a map's file to where its grid lines are
         self.pictures = {}          # model number -> picture of a monster
         self.has_superwarp = self.has_fastcs = False
         self.fastcs_off = False     # unloaded with our button, and not loaded again since
@@ -263,6 +264,10 @@ class Controller:
         if "search" in message and self.maps:       # needs nothing from the rest of the page
             text = str(message["search"])
             self.call("showFound", text, self.guide.search.find(text, self.place and self.place[0]))
+            return
+        if "grid" in message and self.maps:
+            zone, number = message["grid"]
+            self.call("setGrid", f"{zone}-{number}", self.grid(zone, number))
             return
         if "look" in message and self.maps:
             kind, name, zone = message["look"]
@@ -925,6 +930,20 @@ class Controller:
         except (KeyError, IndexError, OSError, ValueError) as error:
             print(f"Map of zone {zone}: {error}", file=sys.stderr)
             return None
+
+    def grid(self, zone, number):
+        """Where the grid lines of the map shown are, as gamemaps.grid_shift says."""
+        path = self.map_file(zone, number)
+        if not path:
+            return [0, 0]
+        if path not in self.grids:
+            from PIL import Image
+            try:
+                self.grids[path] = grid_shift(Image.open(path))
+            except (OSError, ValueError) as error:
+                print(f"Grid of zone {zone}: {error!r}", file=sys.stderr)
+                return [0, 0]
+        return self.grids[path]
 
     def close(self, **window):
         """window: what to remember of it (width, height, maximized)."""

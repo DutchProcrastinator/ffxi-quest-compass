@@ -10,13 +10,28 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from questcompass.gamemaps import GameMaps, OfflineMaps, SavedMaps   # noqa: E402
+from questcompass.gamemaps import GameMaps, OfflineMaps, SavedMaps, grid_shift   # noqa: E402
 
 
 def picture(color, size=64):
     """A map file of one color, as the game stores them: a header, 256 colors and a number for each pixel."""
     palette = bytes((color[2], color[1], color[0], 0)) * 256
     return b"m_087_00" + struct.pack("<3i", 40, size, size) + bytes(28) + bytes(4) + palette + bytes(size * size)
+
+
+class GridTest(unittest.TestCase):
+    def test_read_from_the_picture(self):
+        """The game's maps have their grid lines half a pixel past 16 + 32n, some packs right on it."""
+        for size, across, down, shift in ((512, [16], [16], [0, 0]), (2048, [65, 66], [65, 66], [0, 0]),
+                                          (2048, [63, 64], [63, 64], [-0.5, -0.5]), (512, [16], [15], [0, -1])):
+            image = Image.new("RGB", (size, size), (200, 180, 140))
+            for n in range(14):
+                for at in across:
+                    image.paste((90, 70, 40), (at + n * size // 16, 0, at + n * size // 16 + 1, size))
+                for at in down:
+                    image.paste((90, 70, 40), (0, at + n * size // 16, size, at + n * size // 16 + 1))
+            self.assertEqual(grid_shift(image), shift, (size, across, down))
+        self.assertEqual(grid_shift(Image.new("RGB", (512, 512))), [0, 0])
 
 
 class SavedMapsTest(unittest.TestCase):

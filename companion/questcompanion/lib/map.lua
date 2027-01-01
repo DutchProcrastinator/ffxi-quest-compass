@@ -129,6 +129,56 @@ local function convert(data)
     return head .. palette .. pixels, 'bmp'
 end
 
+-- [across, down] of a converted picture, as gamemaps.grid_shift in the app: how far from 16.5 + 32n of the
+-- 512 of a map its grid lines are. Fewer places along each line are looked at, as this is on the game's thread.
+local function grid_shift(image, kind)
+    local dds = kind == 'dds'
+    local width, height = u32(image, dds and 17 or 19), u32(image, dds and 13 or 23)
+    if width < 512 then return {0, 0} end      -- no map is
+    local times = width / 512
+    local function light(color)     -- two bytes of five, six and five bits
+        return math.floor(color / 2048) * 2.43 + math.floor(color / 32) % 64 * 2.35 + color % 32 * 0.94
+    end
+    local function grey(x, y)
+        if dds then     -- blocks of 4 by 4 pixels: two colours, and for each pixel how they are mixed
+            local at = 129 + (math.floor(y / 4) * width / 4 + math.floor(x / 4)) * 16 + 8
+            local first, second = light(u16(image, at)), light(u16(image, at + 2))
+            local which = math.floor(image:byte(at + 4 + y % 4) / 4 ^ (x % 4)) % 4
+            if which == 0 then return first end
+            if which == 1 then return second end
+            if which == 2 then return (2 * first + second) / 3 end
+            return (first + 2 * second) / 3
+        end
+        local color = image:byte(1079 + (height - 1 - y) * width + x)
+        local blue, green, red = image:byte(55 + color * 4, 57 + color * 4)
+        return 0.299 * red + 0.587 * green + 0.114 * blue
+    end
+    local function shift(vertical)
+        local best, darkest
+        for _, move in ipairs({0, -0.5, -1}) do     -- the usual place first: it stays when nothing differs
+            local total = 0
+            for n = 1, 13 do
+                local exact = (16.5 + move + 32 * n) * times - 0.5
+                local first = math.floor(exact)
+                local part = exact - first
+                for other = math.floor(40 * times), math.floor(470 * times) - 1, math.floor(5 * times) do
+                    local a = vertical and grey(first, other) or grey(other, first)
+                    local b = vertical and grey(first + 1, other) or grey(other, first + 1)
+                    total = total + a + (b - a) * part
+                end
+            end
+            if not darkest or total < darkest then best, darkest = move, total end
+        end
+        return best
+    end
+    return {shift(true), shift(false)}
+end
+
+-- Where the grid lines of a picture map.image gave are: what to add to where a square is drawn.
+function map.shift(path)
+    return type(written[path]) == 'table' and written[path] or {0, 0}
+end
+
 -- The zone's maps from the game's table, nil when the table can't be found.
 function map.zone(zone)
     zones = zones or map_table()
@@ -151,7 +201,7 @@ function map.image(zone, floor, folder)
     if not file then return nil, 'can\'t write ' .. path end
     file:write(image)
     file:close()
-    written[path] = true
+    written[path] = grid_shift(image, kind)
     return path
 end
 

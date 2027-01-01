@@ -217,4 +217,4 @@ The add-on writes `bonus` to `progress.json`: which of the status effects 249 (D
 
 It is now `companion/`, which is to take over as much of this app as possible; `prototypes/qcmap/` is left as it was tried.
 
-- Map grid: on the game's map images (51 measured, 2027-01-01) the grid lines are centred at 16.5 + 32n of 512, not 16 + 32n. Squares are drawn there (`guide.square`, `links.square`); which square a position is in is still counted from 16.
+- Map grid: on the game's map images (51 measured, 2027-01-01) the grid lines are centred at 16.5 + 32n of 512, not 16 + 32n. Squares are placed there (`guide.square`, `links.square`), then moved by what is read from the picture shown (`gamemaps.grid_shift`, `map.shift` in the add-on): XIPivot packs differ. Remapster's `remapster-maps` has them at 16 + 32n (all 622 files), its older `Remapster` pack as the game; a few maps of XIVision and ffxi-maps-upscaled have them at 15.5, across or down.

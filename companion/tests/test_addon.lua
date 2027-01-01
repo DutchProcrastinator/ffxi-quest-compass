@@ -252,6 +252,29 @@ do
     assert(cut:sub(129) == blocks[11] .. blocks[12] .. blocks[15] .. blocks[16])
 end
 
+-- Where a picture's grid lines are is read from it: Remapster's map pack has them half a pixel from the game's.
+do
+    local map = require('lib/map')
+    local function le32(value) return string.char(value % 256, math.floor(value / 256) % 256, 0, 0) end
+    local grid_shift
+    for number = 1, 20 do
+        local name, value = debug.getupvalue(map.image, number)
+        if name == 'grid_shift' then grid_shift = value end
+    end
+    local function bmp(at)      -- 512 by 512, dark lines through pixel at + 32n
+        local row, rows = {}, {}
+        for x = 0, 511 do row[x + 1] = (x - at) % 32 == 0 and '\1' or '\0' end
+        row = table.concat(row)
+        for line = 0, 511 do rows[line + 1] = (511 - line - at) % 32 == 0 and ('\1'):rep(512) or row end
+        return 'BM' .. ('\0'):rep(16) .. le32(512) .. le32(512) .. ('\0'):rep(28) .. ('\200'):rep(4) .. ('\40'):rep(1020)
+            .. table.concat(rows)
+    end
+    for at, shift in pairs({[16] = 0, [15] = -1}) do
+        local found = grid_shift(bmp(at), 'bmp')
+        assert(found[1] == shift and found[2] == shift, at .. ': ' .. found[1] .. ' ' .. found[2])
+    end
+end
+
 -- Framing: the smallest part that holds the way, kept while it fits, and left alone after the wheel.
 do
     local zoom = require('lib/zoom')
