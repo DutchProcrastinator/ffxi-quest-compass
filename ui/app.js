@@ -1406,6 +1406,8 @@ $("spawns").onclick = event => { if (event.target === $("spawns")) $("spawns").c
 $("spawnimg").onerror = () => { $("spawnmap").style.display = "none"; $("spawnnomap").hidden = false; };
 $("gofind").onclick = openFind;
 $("bartime").onclick = () => $("times").showModal();
+$("barjob").onclick = () => send({page: "profile"});
+$("barbag").onclick = () => send({page: "inventory"});
 $("timesclose").onclick = () => $("times").close();
 $("times").onclick = event => { if (event.target === $("times")) $("times").close(); };
 $("findtext").oninput = ask;
