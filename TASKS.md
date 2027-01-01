@@ -84,6 +84,7 @@ The quest data, shared code and tests are copied (2026-12-31). Each item below i
 ## Asked 2027-01-01 (not started)
 - [x] Check for more things that didn't get ported properly, both ways (2027-01-01): small gaps ported (app add-on 0.21, companion 1.3.5); the rest is under "To port" above. Not tried in the game.
 - [ ] "Data gathering" button: collect the quests the player has completed into a file, and one button opens a GitHub issue in the browser with the text already pasted, so the player only submits it. Each entry: quest id, name and a checksum, so the owner can match quests without mix-ups. Open questions before building: the issue's URL length limit (a long list may need a file instead), whether a character name or id goes in (no: `AGENTS.md`, and the owner's privacy rule), and where the file is kept. Both forms.
+- [ ] Arrow that points the right way in 3D, like Zygor's for WoW: it turns with the character and points at the next step's place, in the game's 3D view if possible. Both forms. Ask the owner about the look before building.
 - [ ] About button: an About entry (in the app's settings or sidebar, and in the add-on's Settings page) with the version, the licence, BG Wiki's credit and licence link (CC BY-NC-SA 3.0, as `AGENTS.md` requires), and the project's links. Ask the owner what else goes on it before building. Both forms.
 
 ## To test: sending commands to the game (security)
