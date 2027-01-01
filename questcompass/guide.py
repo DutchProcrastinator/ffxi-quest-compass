@@ -14,14 +14,12 @@ from . import models
 from .gamemaps import cell_center, cell_name, to_map
 from .gathering import RANGE
 from .search import Search
-from .travel import CLAIM, KINDS, UNSURE, WARP, Travel, superwarp
+from .travel import CLAIM, KINDS, MOUNTS, UNSURE, WARP, Travel, superwarp
 from .wiki import TERMS, links, texts, url
 
 LIFT = 3       # yalms: some zone lines stand a little below the ground
 RUN, MOUNT = 5, 8                   # yalms per second on foot without gear, and on a mount (BG Wiki: Movement Speed)
 ALONG, STRAIGHT = 1.1, 1.4          # a path is a bit longer than the measured line, and much longer than a straight one
-# Zones where a mount can be called, from the server emulator (companion/tools/build_mounts.py).
-MOUNTS = frozenset(json.loads(Path(__file__).with_name("mounts.json").read_text(encoding="utf8")))
 MENU_PATH = ("home", "guide")      # teleporters worded as the path through their menu: Survival Guide > Norvallen > Batallia Downs
 
 # What a step can wait for: name, seconds, and how to say the length. Both start counting at midnight in Japan, 1 January 2002.
@@ -977,10 +975,10 @@ class Guide:
         return {"text": f"{len(rows)} left, about {duration(sum(s for _, s in rows))}", "next": f"Next: {self.claim_name(p)} in {self.name(p['zone'])}. {CLAIM[p['kind']]}",
                 "id": p["id"], "own": p["own"], "mark": p["kind"] != "spell", "to": (p["zone"], p["id"] if self.claim_spot(p["zone"], p["id"]) else None)}
 
-    def travel(self, zone, goal, position, spot, progress, marks):
+    def travel(self, zone, goal, position, spot, progress, marks, ways=None):
         start = (zone, position.get("x"), position.get("y"))
         out, warp = [], (self.ways.warp(progress) or ("Warp",))[0]
-        for way in self.ways.options(start, (goal, *(spot["world"][:2] if spot else (None, None))), progress, marks):
+        for way in ways or self.ways.options(start, (goal, *(spot["world"][:2] if spot else (None, None))), progress, marks):
             lines, target, names, came = [], None, [], None
             for number, (node, kind, point, to) in enumerate(way["legs"]):
                 here, there = zone if node == "start" else self.ways.nodes[node][0], self.ways.nodes[to][0]
@@ -1024,7 +1022,7 @@ class Guide:
             minutes = max(1, round(way["seconds"] / 60))
             unsure = way["unsure"]
             out.append({
-                "id": way["id"], "name": ", then ".join(names) or "On foot", "note": f"About {minutes} min",
+                "id": way["id"], "name": ", then ".join(names) or way.get("name", "On foot"), "note": f"About {minutes} min",
                 "cost": self.ways.cost(way["legs"], progress), "legs": lines, "target": target,
                 "ask": unsure and {"id": unsure["own"], "name": f"{KINDS[unsure['kind']][1]}: {self.ways.title(unsure)}".removeprefix(": "),
                                    "check": self.ways.check(unsure)}})
@@ -1375,6 +1373,7 @@ class Guide:
         # A battle in a zone of its own: there you are where the step wants you.
         if not goal or not zone or destination and arrived or goal == zone and not spot or not destination and step.get("battle") == zone:
             return out
+        via, stay = False, False        # a teleport to a place in this zone; one from where you stand
         if not here:
             aim = self.spot(goal, spot)
             options = self.travel(zone, goal, position, aim, progress, marks or {})
@@ -1403,9 +1402,20 @@ class Guide:
                                            progress, marks or {}, out["travel"]["options"])
             out["travel"] |= {"warp": unknown or cooling, "wait": wait}
             target = options[option]["target"] if options else None
+        elif goal == zone and (aim := self.spot(zone, here)) and (short := self.ways.shortcuts(
+                (zone, position.get("x"), position.get("y")), (zone, *aim["world"][:2]), progress, marks or {})):
+            # Already in the zone, but a teleport there beats going all the way yourself.
+            options = self.travel(zone, zone, position, aim, progress, marks or {}, short)
+            option = next((i for i, o in enumerate(options) if o["id"] == option), 0)
+            out["travel"] = {"to": aim["label"], "chosen": option, "off": False, "warp": "", "wait": "",
+                             "options": [{k: v for k, v in o.items() if k != "target"} for o in options]}
+            if options[option]["target"]:
+                target, via = options[option]["target"], True
+            else:
+                stay = bool(short[option]["legs"])
         if target and me and floor is not None and target.get("map", 0) != floor:
             # On another floor: the first part of the way, up to where it leaves this map.
-            what = "It" if here else target["label"].split(",")[0]
+            what = "It" if here and not via else target["label"].split(",")[0]
             out["text"] = f"{what} is on map {target.get('map', 0) + 1} of {len(maps)}; you are on map {floor + 1}. {out['text']}".strip()
             if zone in self.roads and "z" in position:
                 way = self.roads[zone].route(tuple(position[k] for k in "xyz"), tuple(target["world"]))
@@ -1415,7 +1425,7 @@ class Guide:
             goal_at = tuple(target["at"])
             out["target"] = {"at": goal_at, "label": target["label"]}
             out["box"] = square(goal_at)
-            if me:
+            if me and not stay:
                 here = tuple(position[k] for k in "xyz" if k in position)
                 way = self.roads.get(zone, Roads()).route(here, tuple(target["world"]))
                 out["route"] = [to_map(entry, *point[:2]) for point in way]

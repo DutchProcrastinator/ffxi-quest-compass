@@ -2,6 +2,7 @@
 Written 2027-01-01. How things work: `docs/notes.md`. Older work: "Recently Completed" in `TASKS.md`.
 
 ## Completed
+- Same-zone teleports and mounted travel times (app, add-on 1.2.7; `shortcuts` in `questcompass/travel.py` and `lib/travel.lua`). Not seen in the window or the game.
 - Walking time (ETA) under the map, mounted or on foot (app, add-on 1.2.6; `eta` in `questcompass/guide.py` and `lib/route.lua`). The owner's Beaucedine walk matched. Add-on line not looked at in the game. Travel times for ways still count running only.
 - Reading speed can be typed in Settings, and two switches count what is below 50 or above 400 words a minute (app, add-on 1.2.5). Not tried in the game: typing the number in the add-on.
 - Cutscenes slower than 50 words a minute no longer count towards reading speed (add-on 1.2.3, app). Animation waits now count in the estimates (add-on 1.2.4, app; `docs/notes.md`, "Cutscene length"). Not checked in the game: time a long, animation-heavy scene to check the unit.
@@ -10,7 +11,7 @@ Written 2027-01-01. How things work: `docs/notes.md`. Older work: "Recently Comp
 - Map squares now sit on the grid lines when zoomed in (add-on 1.2.1).
 
 ## Current State
-- All committed and pushed; tests pass. Release `companion-v1.2.6` is out.
+- All committed and pushed; tests pass. Release `companion-v1.2.7` is out.
 - The installed app (`~/.local/opt/quest-compass`) and the in-game add-on in Windower's `addons` folder are up to date. The owner still has to restart the app and `//lua reload questcompass` / `questcompanion`.
 - Not tried in the game: all of the above (above all the signature chat line as `incoming text` gives it, and whether an NPC stays targeted while you answer), and most features ported on 2026-12-31 and 2027-01-01 (see `TASKS.md`). Not seen in the app's own window.
 - Traced cliff: the Stone Monument and the exit at (-104, -428) in Sauromugue Champaign [S] have no walking way, in both forms (`ISLANDS`).

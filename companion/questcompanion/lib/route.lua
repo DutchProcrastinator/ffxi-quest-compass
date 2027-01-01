@@ -1,7 +1,6 @@
 -- Where the step in view takes you and how to get there: the part of quest-compass's view that concerns travel
 -- (questcompass/guide.py). route.plan is slow at times, so the add-on runs it as a coroutine.
 local budget = require('lib/budget')
-local db = require('lib/db')
 local floors = require('lib/floors')
 local map = require('lib/map')
 local roads = require('lib/roads')
@@ -13,7 +12,6 @@ local LIFT = 3                                      -- yalms: some zone lines st
 local MENU_PATH = {home = true, guide = true}       -- worded as the path through their menu
 local RUN, MOUNT = 5, 8                   -- yalms per second on foot without gear, and on a mount (BG Wiki: Movement Speed)
 local ALONG, STRAIGHT = 1.1, 1.4          -- a path is a bit longer than the measured line, and much longer than a straight one
-local rideable                            -- the zones where a mount can be called, from guide.db
 local known = {}                                    -- place in a zone with more maps -> its map
 
 local function maps_of(zone) return map.zone(zone) or {} end
@@ -165,11 +163,11 @@ local function hint(here, there, came)
 end
 
 -- The ways to a goal, each in words. goal: {zone, x, north}.
-local function ways(env, zone, goal)
+local function ways(env, zone, goal, list)
     local name, out = travel.zone_name, {}
     local warp = travel.warp(env.progress) or 'Warp'
     local data = travel.load()
-    for _, way in ipairs(travel.options({zone, env.x, env.north}, goal, env.progress, env.marks)) do
+    for _, way in ipairs(list or travel.options({zone, env.x, env.north}, goal, env.progress, env.marks)) do
         local lines, names, target, came = {}, {}, nil, nil
         for number, leg in ipairs(way.legs) do
             local node, kind, point, to = leg.from, leg.kind, leg.point, leg.to
@@ -222,7 +220,7 @@ local function ways(env, zone, goal)
         end
         local unsure = way.unsure
         out[#out + 1] = {
-            id = way.id, name = names[1] and table.concat(names, ', then ') or 'On foot',
+            id = way.id, name = names[1] and table.concat(names, ', then ') or way.name or 'On foot',
             note = ('About %d min'):format(math.max(1, math.floor(way.seconds / 60 + 0.5))),
             cost = travel.cost(way.legs, env.progress), legs = lines, target = target, seconds = way.seconds, unsure = unsure and true,
             ask = unsure and {id = unsure.own, check = travel.check(unsure),
@@ -315,6 +313,7 @@ function route.plan(env)
     local apart = target and env.x and not travel.reaches(zone, {env.x, env.north}, target.world)
     if apart then here, target = nil, nil end
     if goal == zone and not name then return out end
+    local stay          -- a teleport from where you stand: no way to draw
     if not here then
         local aim = route.spot(goal, name)
         local to = {goal, aim and aim.world[1], aim and aim.world[2]}
@@ -337,15 +336,28 @@ function route.plan(env)
         end
         out.travel.wait = warp_wait(env, zone, to, options)
         target = options[chosen] and options[chosen].target
+    elseif goal == zone and target and env.x then
+        -- Already in the zone, but a teleport there beats going all the way yourself.
+        local to = {zone, target.world[1], target.world[2]}
+        local short = travel.shortcuts({zone, env.x, env.north}, to, env.progress, env.marks)
+        if short then
+            local options = ways(env, zone, to, short)
+            local chosen = 1
+            for index, option in ipairs(options) do
+                if option.id == env.option then chosen = index end
+            end
+            out.travel = {to = target.label, chosen = chosen, options = options}
+            if options[chosen].target then target, here = options[chosen].target, nil
+            else stay = short[chosen].legs[1] ~= nil end
+        end
     end
     out.target = target
-    if target and env.x then
+    if target and env.x and not stay then
         local lines = travel.roads(zone)
         local me = {env.x, env.north, env.height or 0}
         out.walk = lines and lines:route(me, target.world) or {me, target.world}
         out.guess = not lines       -- a straight line, because the ground here isn't known
-        rideable = rideable or db.read('mounts') or {}
-        out.eta = eta(out.walk, rideable[zone], out.guess)
+        out.eta = eta(out.walk, travel.mounted(zone), out.guess)
         -- On another floor: the first part of the way, up to where it leaves this map.
         if out.floor and target.map ~= out.floor then
             local part = {me}

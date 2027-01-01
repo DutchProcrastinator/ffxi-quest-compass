@@ -11,6 +11,10 @@ from .patches import CHANGED
 
 RUN = 5 / 1.4               # yalms per second in a straight line, with a margin because paths are never straight
 PATH = 5 / 1.1              # and along a measured path, with a margin for steering
+RIDE = 8 / 5                # a mount is that much faster than running (BG Wiki: Movement Speed)
+SAVE = 30                   # seconds a teleport must save over going there yourself, in the same zone
+# Zones where a mount can be called, from the server emulator (companion/tools/build_mounts.py).
+MOUNTS = frozenset(json.loads(Path(__file__).with_name("mounts.json").read_text(encoding="utf8")))
 GAP = 600                   # seconds extra where the measured ground has no way: no proof, but a poor bet
 LINE, MENU, CAST = 10, 20, 40   # seconds for a zone line, a teleporter with its menu, a spell or scroll
 UNSURE = 180                # an unconfirmed teleporter must save this much to be suggested first
@@ -338,7 +342,7 @@ class Travel:
         return self.walks[key]
 
     def seconds(self, zone, a, b):
-        """Time to walk between two points (x, north) of a zone, None when you can't: measured, else along the lines, else a guess."""
+        """Time to walk or ride between two points (x, north) of a zone, None when you can't: measured, else along the lines, else a guess."""
         if None in a or None in b:
             return 0
         if not self.reaches(zone, a, b):
@@ -346,10 +350,10 @@ class Travel:
         yalms = self.measured.get(zone, {}).get((a, b))
         if yalms is None:
             yalms = self.length(zone, a, b)
-        straight = math.dist(a, b)
+        straight, faster = math.dist(a, b), RIDE if zone in MOUNTS else 1
         if yalms is None:
-            return straight / RUN
-        return straight / RUN + GAP if yalms == math.inf else max(yalms, straight) / PATH
+            return straight / RUN / faster
+        return straight / RUN / faster + GAP if yalms == math.inf else max(yalms, straight) / PATH / faster
 
     def _search(self, start, goal, allowed, marks, banned, cheap):
         """Best way by time and gil from start to goal, both (zone, x, north) with x None when unknown."""
@@ -458,6 +462,19 @@ class Travel:
             self.cache.clear()
         self.cache[key] = best
         return best
+
+    def shortcuts(self, start, goal, progress, marks):
+        """For a goal in the zone you are in: the ways with a teleport that clearly beat going there yourself,
+        with going there last. Nothing when there are none."""
+        if None in start or None in goal:
+            return []
+        walk = self.seconds(start[0], start[1:], goal[1:])
+        if walk is None or walk <= SAVE:
+            return []
+        faster = [w for w in self.options(start, goal, progress, marks) if not w["unsure"] and w["seconds"] <= walk - SAVE
+                  and any(kind != "line" for _, kind, _, _ in w["legs"])]
+        return faster and faster + [{"id": "walk", "name": "Ride there" if start[0] in MOUNTS else "Walk there",
+                                     "legs": [], "seconds": walk, "paid": 0, "unsure": None}]
 
     def cheap(self, progress):
         """What home points and survival guides are divided by."""

@@ -422,9 +422,13 @@ class GuideTest(unittest.TestCase):
         """Measured where there is a mesh, over the lines from anywhere else, and a guess in the other zones."""
         ways, inf = self.guide.ways, math.inf
         ways.measured = {88: {((0, 0), (300, 0)): 900, ((300, 0), (0, 0)): inf}}
-        self.assertAlmostEqual(ways.seconds(88, (0, 0), (300, 0)), 900 / travel.PATH)
-        self.assertAlmostEqual(ways.seconds(88, (300, 0), (0, 0)), 300 / travel.RUN + travel.GAP)      # a gap is no proof
-        self.assertAlmostEqual(ways.seconds(105, (0, 0), (0, 100)), self.guide.roads[105].length((0, 0), (0, 100)) / travel.PATH)
+        self.assertIn(88, travel.MOUNTS)
+        self.assertNotIn(241, travel.MOUNTS)
+        self.assertAlmostEqual(ways.seconds(241, (0, 0), (0, 100)), self.guide.roads[241].length((0, 0), (0, 100)) / travel.PATH
+                               if 241 in self.guide.roads else 100 / travel.RUN)
+        self.assertAlmostEqual(ways.seconds(88, (0, 0), (300, 0)), 900 / travel.PATH / travel.RIDE)      # on a mount
+        self.assertAlmostEqual(ways.seconds(88, (300, 0), (0, 0)), 300 / travel.RUN / travel.RIDE + travel.GAP)      # a gap is no proof
+        self.assertAlmostEqual(ways.seconds(105, (0, 0), (0, 100)), self.guide.roads[105].length((0, 0), (0, 100)) / travel.PATH / travel.RIDE)
         self.assertAlmostEqual(ways.seconds(1, (0, 0), (0, 100)), 100 / travel.RUN)
         self.assertEqual(ways.seconds(88, (None, None), (300, 0)), 0)
         self.assertIsNone(ways.seconds(82, (257, 326), tuple(ways.points["guide-64"]["at"])))          # walls are certain
@@ -518,6 +522,24 @@ class GuideTest(unittest.TestCase):
         # The player's mark wins over the game.
         names = [w["name"] for w in ways(87, 83, everything, all_no | {"guide-65": False})]
         self.assertFalse(any(n.startswith("Survival Guide") and n.endswith("Vunkerl Inlet [S]") for n in names))
+
+    def test_teleport_within_the_zone(self):
+        """A long way in the zone you are in: a teleport that clearly beats it is offered first, going there yourself last."""
+        self.guide = guide.Guide(ROOT / "quests", ZONES | {136: ZONES[87]}, NAMES)       # any map will do for this zone
+        spot = self.raw["zones"]["136"]["spots"]["pawprints-g9"]["world"]
+        far = {"x": 17.3, "y": -654.2, "z": -2.8}                       # the entrance from Batallia Downs [S]
+        marks = {p["own"]: False for p in self.guide.ways.points.values()} | {"guide-75": True, "home-23": True, "home-26": True}
+        marks |= {travel.WARP: "home-26"}
+        state = {"teleports": "00" * 64, "warps": {"28540": 0}, "key_items": [2884]}      # cheap home points and guides
+        def view(at, option=None, own=marks):
+            return self.guide.view({"zone": 136} | at, state, quest="dungeons-and-dancers", option=option, marks=own)
+        found = view(far)
+        ways = found["travel"]["options"]
+        self.assertEqual((ways[0]["legs"][-1][1].split()[0], ways[-1]["name"]), ("Survival", "Ride there"))
+        self.assertEqual((found["travel"]["chosen"], found["route"], found["eta"]), (0, [], ""))       # you warp: nothing to walk here
+        ride = view(far, option="walk")
+        self.assertTrue(ride["route"] and ride["eta"])
+        self.assertIsNone(view({"x": spot[0] + 20, "y": spot[1], "z": spot[2]})["travel"])
 
     def test_free_teleport_beats_a_slightly_faster_paid_one(self):
         # From Windurst Woods the guide in Tavnazia is a few seconds quicker than Port Windurst's, but costs a home point fee.

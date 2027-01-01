@@ -7,6 +7,9 @@ local roads = require('lib/roads')
 local RUN = 5 / 1.4             -- yalms per second in a straight line, with a margin because paths are never straight
 local PATH = 5 / 1.1            -- and along a measured path, with a margin for steering
 local GAP = 600                 -- seconds extra where the measured ground has no way
+local RIDE = 8 / 5              -- a mount is that much faster than running (BG Wiki: Movement Speed)
+local SAVE = 30                 -- seconds a teleport must save over going there yourself, in the same zone
+local rideable                  -- the zones where a mount can be called, from guide.db
 local LINE, MENU, CAST = 10, 20, 40
 local UNSURE, HASSLE, GIL = 180, 10, 10
 local WARP = 'warp'
@@ -167,7 +170,12 @@ local function walks(zone)
     return measured[zone]
 end
 
--- Time to walk between two points {x, north} of a zone, nil when you can't: measured, else along the lines, else a guess.
+function travel.mounted(zone)
+    rideable = rideable or db.read('mounts') or {}
+    return rideable[zone] == true
+end
+
+-- Time to walk or ride between two points {x, north} of a zone, nil when you can't: measured, else along the lines, else a guess.
 function travel.seconds(zone, a, b)
     if not (a[1] and a[2] and b[1] and b[2]) then return 0 end
     if not travel.reaches(zone, a, b) then return nil end
@@ -176,10 +184,10 @@ function travel.seconds(zone, a, b)
         local lines = travel.roads(zone)
         yalms = lines and lines:length(a, b)
     end
-    local straight = roads.dist(a, b)
-    if not yalms then return straight / RUN end
-    if yalms == math.huge then return straight / RUN + GAP end
-    return math.max(yalms, straight) / PATH
+    local straight, faster = roads.dist(a, b), travel.mounted(zone) and RIDE or 1
+    if not yalms then return straight / RUN / faster end
+    if yalms == math.huge then return straight / RUN / faster + GAP end
+    return math.max(yalms, straight) / PATH / faster
 end
 
 -- What this character has -------------------------------------------------------------------------------------------
@@ -580,6 +588,24 @@ function travel.options(start, goal, progress, marks)
     if cached > 200 then cache, cached = {}, 0 end
     cache[key], cached = best, cached + 1
     return best
+end
+
+-- For a goal in the zone you are in: the ways with a teleport that clearly beat going there yourself, with going
+-- there last. Nil when there are none.
+function travel.shortcuts(start, goal, progress, marks)
+    if not (start[2] and start[3] and goal[2] and goal[3]) then return nil end
+    local walk = travel.seconds(start[1], {start[2], start[3]}, {goal[2], goal[3]})
+    if not walk or walk <= SAVE then return nil end
+    local out = {}
+    for _, way in ipairs(travel.options(start, goal, progress, marks)) do
+        local teleport
+        for _, leg in ipairs(way.legs) do teleport = teleport or leg.kind ~= 'line' end
+        if teleport and not way.unsure and way.seconds <= walk - SAVE then out[#out + 1] = way end
+    end
+    if not out[1] then return nil end
+    out[#out + 1] = {id = 'walk', name = travel.mounted(start[1]) and 'Ride there' or 'Walk there', legs = {},
+                     seconds = walk, paid = 0}
+    return out
 end
 
 local function thousands(value)
