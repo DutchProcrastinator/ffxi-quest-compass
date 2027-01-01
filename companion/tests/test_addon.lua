@@ -29,10 +29,11 @@ put('FFXiMain.dll', ('\0'):rep(32) .. anchor .. entry(88, 1) .. entry(82, 1) .. 
 put('VTABLE.DAT', ('\0'):rep(5312) .. '\1\1' .. ('\0'):rep(593) .. '\1' .. ('\0'):rep(599) .. '\1')
 put('FTABLE.DAT', ('\0'):rep(5312 * 2) .. le16(3) .. le16(6) .. ('\0'):rep(593 * 2) .. le16(4) .. ('\0'):rep(599 * 2) .. le16(5))
 -- One actor with event 1, which says line 0 (0x1D with constant 0) and ends, and event 2, which first
--- waits a minute (0x1C with constant 1, 3600 ticks).
+-- waits a minute (0x1C with constant 1, 3600 ticks). Event 3 first waits for animation 'cam1' of file 5012 + 301.
 local say = '\29' .. le16(32768) .. '\0'
-local script = le32(5) .. le32(2) .. le16(0) .. le16(4) .. le16(1) .. le16(2) .. le32(2) .. le32(0) .. le32(3600)
-    .. le32(11) .. say .. '\28' .. le16(32769) .. say
+local script = le32(5) .. le32(3) .. le16(0) .. le16(4) .. le16(11) .. le16(1) .. le16(2) .. le16(3)
+    .. le32(3) .. le32(0) .. le32(3600) .. le32(301)
+    .. le32(30) .. say .. '\28' .. le16(32769) .. say .. '\160' .. le16(32770) .. le32(5) .. le32(5) .. 'cam1' .. say
 put('ROM/0/4.DAT', le32(1) .. le32(#script) .. script)
 local dialog = le32(4) .. ('word '):rep(400)
 put('ROM/0/5.DAT', le32(#dialog) .. dialog:gsub('.', function(c) return string.char((c:byte() + 128) % 256) end))
@@ -1226,6 +1227,15 @@ assert(row == 'About 6 min of cutscene.', row)
 -- Scripted pauses count too.
 assert(cutscenes.length({done = {}, cutscene = '87:2'}) == nil and cutscenes.work(1))
 assert(cutscenes.length({done = {}, cutscene = '87:2'}) == 'About 3 min of cutscene.')
+do      -- two minutes of animation, from file 5313
+    local file = assert(io.open(root .. '/game/ROM/0/6.DAT', 'rb'))
+    local image = file:read('*a')
+    file:close()
+    put('ROM/0/6.DAT', 'cam1' .. le32(3 * 128 + 7) .. ('\0'):rep(36) .. le32(7200))
+    assert(cutscenes.length({done = {}, cutscene = '87:3'}) == nil and cutscenes.work(1))
+    assert(cutscenes.length({done = {}, cutscene = '87:3'}) == 'About 4 min of cutscene.')
+    put('ROM/0/6.DAT', image)
+end
 -- A zone without files says nothing, and is not tried again.
 assert(cutscenes.length({done = {}, cutscene = '99:1'}) == nil and cutscenes.work(1))
 assert(cutscenes.length({done = {}, cutscene = '99:1'}) == nil and not cutscenes.work(1))

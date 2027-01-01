@@ -2,13 +2,13 @@
 Written 2027-01-01. How things work: `docs/notes.md`. Older work: "Recently Completed" in `TASKS.md`.
 
 ## Completed
-- Cutscenes slower than 50 words a minute no longer count towards reading speed (add-on 1.2.3, app). Animation waits probed: `docs/notes.md`, "Cutscene length".
+- Cutscenes slower than 50 words a minute no longer count towards reading speed (add-on 1.2.3, app). Animation waits now count in the estimates (add-on 1.2.4, app; `docs/notes.md`, "Cutscene length"). Not checked in the game: time a long, animation-heavy scene to check the unit.
 - Command buttons in the app (add-on 0.18): Copy, or Send to the game when the player switches it on (`COMMAND` in `questcompass/controller.py`, `allowed` in `questcompass.lua`). Not tried in the game; the owner wants it tested hard (see `TASKS.md`).
 - Proof of Valor (app add-on 0.17, in-game add-on 1.2.0 to 1.2.2): where you have the items people take (`needs` under a step's `talk`), the signature total read from chat (`tally`), and the people in walking order (quizzes, single signatures, trades; shortest route within each group, not nearest-next). Files: `quests/proof-of-valor.json`, `questcompass/guide.py`, `ui/`, `addon/questcompass/`, `companion/questcompanion/`.
 - Map squares now sit on the grid lines when zoomed in (add-on 1.2.1).
 
 ## Current State
-- All committed and pushed; tests pass. Release `companion-v1.2.3` is out.
+- All committed and pushed; tests pass. Release `companion-v1.2.4` is out.
 - The installed app (`~/.local/opt/quest-compass`) and the in-game add-on in Windower's `addons` folder are up to date. The owner still has to restart the app and `//lua reload questcompass` / `questcompanion`.
 - Not tried in the game: all of the above (above all the signature chat line as `incoming text` gives it, and whether an NPC stays targeted while you answer), and most features ported on 2026-12-31 and 2027-01-01 (see `TASKS.md`). Not seen in the app's own window.
 - Traced cliff: the Stone Monument and the exit at (-104, -428) in Sauromugue Champaign [S] have no walking way, in both forms (`ISLANDS`).

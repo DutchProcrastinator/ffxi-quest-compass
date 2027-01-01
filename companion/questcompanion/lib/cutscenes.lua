@@ -1,4 +1,4 @@
--- How long a cutscene takes: its dialog and scripted pauses, from the game's event scripts. Nothing is written there.
+-- How long a cutscene takes: its dialog, scripted pauses and awaited animations, from the game's files. Nothing is written there.
 -- A port of quest-compass's questcompass/cutscenes.py: keep the reading of dialog the same. Unlike there, pauses
 -- are added up too, and only what an event needs is decoded, as this runs on the game's thread.
 local map = require('lib/map')
@@ -7,7 +7,11 @@ local budget = require('lib/budget')
 local cutscenes = {}
 -- File numbers of the zone's scripts and English dialog: below zone 256, and from there on.
 local EVENTS, TEXTS = {5820, 84735}, {6420, 85335}
-local TICKS = 60        -- a second, in the scripts' pauses (0x1C counts down by the frame delay)
+local TICKS = 60        -- a second, in the scripts' pauses (0x1C) and, as far as we know, in animations
+-- The instructions that wait for a camera move or animation from a file to end, and the file number they count from.
+local ANIMATIONS = {[0x55] = 30704, [0xA0] = 5012, [0xA2] = 51183, [0xBC] = 56685, [0xC6] = 67355, [0xCE] = 70435,
+                    [0xD1] = 70691, [0xD6] = 102449}
+local SCHEDULER = 7     -- the kind of chunk in such a file that says what happens when, and for how long
 
 -- Bytes of each instruction, from atom0s/XiEvents. 0: unknown, ends that path. A table: the length depends on the
 -- byte after the instruction, [-1] when that byte isn't listed.
@@ -160,10 +164,44 @@ local function count_words(text)
     return count
 end
 
--- Numbers of the dialog the event can show, and the seconds it stands still on the way.
+local lengths = {}      -- file number -> {name = ticks} of its animations
+
+-- Ticks of an animation, 0 when the game's files don't say. Only the chunks' headers are read.
+local function length_of(number_of_file, name)
+    local found = lengths[number_of_file]
+    if not found then
+        budget.pause()
+        found = {}
+        local relative = map.file(number_of_file)
+        local file = relative and io.open(windower.ffxi_path .. relative, 'rb')
+        if file then
+            local at = 0
+            while true do
+                file:seek('set', at)
+                local head = file:read(48)
+                if not head or #head < 16 then break end
+                local info = number(head, 4, 4)
+                local size = math.floor(info / 128) % 524288 * 16
+                if size < 16 then break end
+                local chunk = head:sub(1, 4)
+                if info % 128 == SCHEDULER and size >= 48 and #head == 48 and not found[chunk] then
+                    found[chunk] = number(head, 44, 4)
+                end
+                at = at + size
+            end
+            file:close()
+        end
+        lengths[number_of_file] = found
+    end
+    return found[name] or 0
+end
+
+-- Numbers of the dialog the event can show, and the seconds it stands still on the way: for its pauses, and for
+-- the animations it waits for.
 local function said(zone, event)
     local todo, seen, found, variables, asked = {}, {}, {}, {}, {}
     local waits = {}                -- actor -> ticks of its pauses, each instruction once
+    local animations = {}           -- {actor, file number, name} of each instruction that waits for one
     local function follow(actor, at) todo[#todo + 1] = {actor, at} end
     for actor in pairs(zone.blocks) do
         budget.pause()
@@ -191,6 +229,11 @@ local function said(zone, event)
                 local op = number(code, at, 1)
                 local length = LENGTHS[op]
                 if op == 0x1C then waits[actor] = (waits[actor] or 0) + (value(at + 1) or 0) end
+                if ANIMATIONS[op] and value(at + 1) and at + 15 <= #code then
+                    local index = value(at + 1)
+                    if op == 0x55 and index >= 300 then index = index + (index >= 600 and 39643 or 25937) end
+                    animations[#animations + 1] = {actor, ANIMATIONS[op] + index, code:sub(at + 12, at + 15)}
+                end
                 if type(length) == 'table' then length = length[number(code, at + 1, 1)] or length[-1] end
                 if SAYS[op] and (op ~= 0xB0 or number(code, at + 1, 1) == 0) then
                     local text = value(at + SAYS[op])
@@ -217,6 +260,10 @@ local function said(zone, event)
     end
     for name in pairs(asked) do
         for text in pairs(variables[name] or {}) do found[text] = true end
+    end
+    -- Outside the pcall above: reading their files pauses.
+    for _, wait in ipairs(animations) do
+        waits[wait[1]] = (waits[wait[1]] or 0) + length_of(wait[2], wait[3])
     end
     -- The actors wait side by side, so the one that waits longest, mostly the scene's director.
     local ticks = 0
@@ -276,7 +323,7 @@ function cutscenes.work(slice)
     return true
 end
 
--- Reading at your own speed once lib/pace.lua knows it, else at 200 words a minute, and the pauses.
+-- Reading at your own speed once lib/pace.lua knows it, else at 200 words a minute, and the pauses and animations.
 local function minutes_of(words, pause) return words / (cutscenes.speed or 200) + pause / 60 end
 
 -- The line about a step's cutscene. A stub's one step has the whole quest.
@@ -288,7 +335,7 @@ local function reading(minutes, stub)
     return length .. (stub and ' in one of the cutscenes of this quest.' or ' of cutscene.')
 end
 
--- Words of dialog of an event and the seconds of its pauses: false when there is none to tell, nil while it is
+-- Words of dialog of an event and the seconds of its pauses and animations: false when there is none to tell, nil while it is
 -- being counted.
 function cutscenes.count(key)
     local found = known[key]

@@ -57,6 +57,19 @@ class Script(unittest.TestCase):
         found = cutscenes.said(cutscenes.read_events(scripts(block(5, {1: 0}, [90], director), block(7, {9: 0}, [60], other))), 1)
         self.assertEqual(found, (set(), 3.0))
 
+    def test_animations_waited_for(self):
+        wait = b"\x55" + ref(0) + struct.pack("<2I", 5, 5) + b"cam1"
+        asked = []
+        found = cutscenes.said(cutscenes.read_events(scripts(block(5, {1: 0}, [310], wait + b"\x00"))), 1,
+                               lambda file, name: asked.append((file, name)) or 120)
+        self.assertEqual((found[1], asked), (2.0, [(30704 + 310 + 25937, b"cam1")]))
+
+    def test_lengths_of_animations(self):
+        def chunk(name, kind, ticks):
+            return name + struct.pack("<I", 3 << 7 | kind) + bytes(36) + struct.pack("<I", ticks)
+        data = chunk(b"cam1", 6, 5) + chunk(b"cam1", 7, 90) + chunk(b"cam2", 7, 30) + b"cut"
+        self.assertEqual(cutscenes.read_lengths(data), {b"cam1": 90, b"cam2": 30})
+
     def test_other_events_are_left_out(self):
         code = b"\x1d" + ref(0) + b"\x00\x1d" + ref(1) + b"\x00"
         self.assertEqual(self.said(block(5, {1: 0, 2: 4}, [10, 11], code), event=2), {11})

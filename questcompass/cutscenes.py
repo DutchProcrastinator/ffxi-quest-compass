@@ -9,7 +9,10 @@ import sys
 
 # File numbers of the zone's scripts and English dialog: below zone 256, and from there on.
 EVENTS, TEXTS = (5820, 84735), (6420, 85335)
-TICKS = 60      # a second, in the pauses of a script (instruction 0x1C)
+TICKS = 60      # a second, in the pauses of a script (instruction 0x1C) and, as far as we know, in animations
+# The instructions that wait for a camera move or animation from a file to end, and the file number they count from.
+ANIMATIONS = {0x55: 30704, 0xA0: 5012, 0xA2: 51183, 0xBC: 56685, 0xC6: 67355, 0xCE: 70435, 0xD1: 70691, 0xD6: 102449}
+SCHEDULER = 7       # the kind of chunk in such a file that says what happens when, and for how long
 # Bytes of each instruction, from atom0s/XiEvents. A dict: the length depends on the byte after the instruction.
 LENGTHS = dict(enumerate((
     1, 3, 8, 5, 3, 3, 3, 5, 5, 5, 5, 3, 3, 5, 5, 5,            # 0x00
@@ -111,11 +114,34 @@ def count_words(text):
     return len(re.findall(rb"[A-Za-z0-9]+(?:'[A-Za-z]+)*", text))
 
 
-def said(blocks, event):
-    """Numbers of the dialog the event can show, and the seconds it stands still on the way."""
+def animation_file(op, value):
+    """Number of the file with the animation an instruction waits for."""
+    if op == 0x55 and value >= 300:
+        value += 39643 if value >= 600 else 25937
+    return ANIMATIONS[op] + value
+
+
+def read_lengths(data):
+    """{name: ticks} of the animations in one file."""
+    found, at = {}, 0
+    while at + 16 <= len(data):
+        info = number(data, at + 4, 4)
+        size = (info >> 7 & 0x7FFFF) * 16
+        if size < 16:
+            break
+        if info & 0x7F == SCHEDULER and size >= 48 and at + 48 <= len(data):
+            found.setdefault(data[at:at + 4], number(data, at + 44, 4))
+        at += size
+    return found
+
+
+def said(blocks, event, length_of=lambda file, name: 0):
+    """Numbers of the dialog the event can show, and the seconds it stands still on the way: for its pauses, and
+    for the animations it waits for, whose ticks length_of(file number, name) gives."""
     todo = [(actor, starts[i]) for actor, (ids, starts, _, _) in blocks.items() for i, n in enumerate(ids) if n == event]
     seen, found, variables, asked = set(), set(), {}, set()
     waits = {}      # actor -> ticks of its pauses, each instruction once
+    animations = []     # (actor, file number, name) of each instruction that waits for one
     while todo:
         actor, at = todo.pop()
         if (actor, at) in seen:
@@ -133,6 +159,8 @@ def said(blocks, event):
             length = LENGTHS.get(op)
             if op == 0x1C:
                 waits[actor] = waits.get(actor, 0) + (value(at + 1) or 0)
+            elif op in ANIMATIONS and value(at + 1) is not None and at + 15 <= len(code):
+                animations.append((actor, animation_file(op, value(at + 1)), code[at + 11:at + 15]))
             if isinstance(length, dict):
                 length = length.get(number(code, at + 1, 1), length[None])
             if op in SAYS and (op != 0xB0 or not number(code, at + 1, 1)):
@@ -163,6 +191,8 @@ def said(blocks, event):
                 todo.append((actor, at + length))
         except IndexError:
             pass        # ran off the end of the script
+    for actor, file, name in animations:
+        waits[actor] = waits.get(actor, 0) + length_of(file, name)
     # The actors wait side by side, so the one that waits longest, mostly the scene's director.
     return found.union(*(variables.get(name, ()) for name in asked)), max(waits.values(), default=0) / TICKS
 
@@ -173,9 +203,19 @@ class Cutscenes:
         self.game, self.files = game, files
         self.zone = None, None      # zone, its (scripts, dialog)
         self.known = {}             # (zone, event) -> (words, pause)
+        self.lengths = {}           # file number -> {name: ticks} of its animations
+
+    def length(self, file, name):
+        """Ticks of an animation, 0 when the game's files don't say."""
+        if file not in self.lengths:
+            try:
+                self.lengths[file] = read_lengths((self.game / self.files[file]).read_bytes())
+            except (KeyError, IndexError, OSError):
+                self.lengths[file] = {}
+        return self.lengths[file].get(name, 0)
 
     def words(self, zone, event):
-        """Words of dialog the event can show and the seconds of its pauses, or None when the game's files don't say."""
+        """Words of dialog the event can show and the seconds of its pauses and animations, or None when the game's files don't say."""
         if (zone, event) not in self.known:
             try:
                 if self.zone[0] != zone:
@@ -183,7 +223,7 @@ class Cutscenes:
                     scripts, texts = ((self.game / self.files[(a if low else b) + zone]).read_bytes() for a, b in (EVENTS, TEXTS))
                     self.zone = zone, (read_events(scripts), read_texts(texts))
                 blocks, texts = self.zone[1]
-                found, pause = said(blocks, event)
+                found, pause = said(blocks, event, self.length)
                 total = sum(count_words(texts[i]) for i in found if i < len(texts))
                 self.known[zone, event] = (total, pause) if total else None
             except (KeyError, IndexError, OSError, ValueError, struct.error) as error:
