@@ -5,11 +5,11 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from questcompass import currencies, gathering, guide, profile, records
-from questcompass.travel import MENUS, Travel
+from vanasuite import currencies, gathering, guide, profile, records
+from vanasuite.travel import MENUS, Travel
 
 try:
-    from questcompass import app     # needs GTK; opens no window
+    from vanasuite import app     # needs GTK; opens no window
 except (ImportError, ValueError):
     app = None
 

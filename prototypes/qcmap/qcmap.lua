@@ -1,7 +1,7 @@
--- QCMap: a test of showing the game's own map in the game, with a square highlighted. Not part of Quest Compass.
+-- QCMap: a test of showing the game's own map in the game, with a square highlighted. Not part of Vana'Suite.
 -- Read-only towards the game: it sends nothing, and writes only the map images in its own data folder.
 _addon.name = 'QCMap'
-_addon.author = 'quest-compass'
+_addon.author = 'vana-suite'
 _addon.version = '0.1'
 _addon.commands = {'qcmap', 'qcm'}
 
@@ -51,7 +51,7 @@ local function le32(value)
     return le16(value % 65536) .. le16(math.floor(value / 65536))
 end
 
--- The same table questcompass/gamemaps.py reads, marked by two neighbouring entries.
+-- The same table vanasuite/gamemaps.py reads, marked by two neighbouring entries.
 local function map_table()
     local dll = read(windower.ffxi_path .. 'FFXiMain.dll')
     if not dll then return nil end

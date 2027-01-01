@@ -23,7 +23,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from questcompass import gamemaps   # noqa: E402
+from vanasuite import gamemaps   # noqa: E402
 
 LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 NEAR, NEAR_EXIT = 8, 15         # yalms a spot may be from a person or thing (some mark where to stand), and from a zone line
@@ -323,7 +323,7 @@ class Check:
 def map_table(folder):
     """The game's own map table, or nothing without the game."""
     if not folder:
-        config = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "quest-compass/config.json"
+        config = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "vana-suite/config.json"
         folder = json.loads(config.read_text(encoding="utf8")).get("drive_c") if config.exists() else None
     dll = folder and Path(folder) / gamemaps.GAME / "FFXiMain.dll"
     return gamemaps.find_map_table(dll.read_bytes()) if dll and dll.exists() else {}

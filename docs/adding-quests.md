@@ -23,7 +23,7 @@ A file with `"stub": true` has one step and only BG Wiki's words. Replace it wit
 3. Write `quests/<name-in-lowercase-with-dashes>.json`. Use `quests/better-part-of-valor.json` as the example for a quest, `quests/cait-sith.json` for a mission.
 4. Add missing spots to `quests/places.json`.
 5. If you added a spot, run `tools/build_roads.py` for its zone (see the top of that file; a new zone goes in `DRAWN`, to get lines to draw).
-6. Add new people, monsters and items named in your texts to `TERMS` in `questcompass/wiki.py`, if they have a wiki page.
+6. Add new people, monsters and items named in your texts to `TERMS` in `vanasuite/wiki.py`, if they have a wiki page.
 7. Run `tools/build_wiki.py <name>` for BG Wiki's own words. A quest with more than one step needs its lines in `LOCAL` in that file first; `tools/build_wiki.py --lines <name>` prints them with their numbers. Then run `tools/build_longer.py`, so no short name is linked inside a longer one.
 8. Run the checks below and fix what they find.
 9. Report.
@@ -43,7 +43,7 @@ A file with `"stub": true` has one step and only BG Wiki's words. Replace it wit
 | `finished` | What the player received and what comes next. |
 | `steps` | One for each thing the player does. |
 
-Not in the quest file but in `questcompass/patches.py`: optional steps after a quest, items to keep, battles in a zone of their own, steps that only work at some game hours, hunt spots, and doors, walls and shut gates.
+Not in the quest file but in `vanasuite/patches.py`: optional steps after a quest, items to keep, battles in a zone of their own, steps that only work at some game hours, hunt spots, and doors, walls and shut gates.
 
 ### How many steps
 Split the quest yourself: one step for each thing the player does. Before writing, list those things from the wiki page, and the script if there is one:
@@ -152,11 +152,11 @@ Short: files changed, what the checks printed, each `LOOK` explained, where the 
 ## Starting an agent
 For the owner. An agent in a sandbox may not see folders outside the project. With `agy`, give them by name:
 ```
-agy --model gemini-4-neon-low --mode auto --add-dir ~/.local/share/bg-wiki --add-dir ~/.config/quest-compass --add-dir SERVER --add-dir NAVMESHES --add-dir DRIVE_C \
+agy --model gemini-4-neon-low --mode auto --add-dir ~/.local/share/bg-wiki --add-dir ~/.config/vana-suite --add-dir SERVER --add-dir NAVMESHES --add-dir DRIVE_C \
   -p 'Read AGENTS.md and docs/adding-quests.md and follow them to add one quest: "Quest Name". SERVER is ..., the navigation meshes are in ...'
 ```
 `DRIVE_C` is the folder with the game, as chosen in the app; without it map squares are not checked. In a trial on 2026-12-27 Gemini Neon Low did this well in about two minutes per quest; Hydrogen Low made mistakes in the order of the steps, and Neon High was stopped after four minutes without a file.
 
 ## Who to talk to
 
-A step that sends the player to several people may list them: `"talk": [{"spot": "farouel", "gives": "up to 6 signatures", "say": ["Smilodons"]}]`. `spot` is in the step's zone in `places.json`, its label starting with the person's name, which must be a link name (`TERMS` in `questcompass/wiki.py`). `say` shows on screen while you talk to them; leave it out when there is nothing to choose or hand over. `needs` lists the items they take, any one of them: `[{"item": 4545, "name": "Gysahl Greens", "count": 297}]`; the guide shows where you have them. A step's `"tally": {"key": "petition", "name": "Signatures", "need": 20}` shows a count the game tells only in chat; each `key` needs its chat line read in both add-ons.
+A step that sends the player to several people may list them: `"talk": [{"spot": "farouel", "gives": "up to 6 signatures", "say": ["Smilodons"]}]`. `spot` is in the step's zone in `places.json`, its label starting with the person's name, which must be a link name (`TERMS` in `vanasuite/wiki.py`). `say` shows on screen while you talk to them; leave it out when there is nothing to choose or hand over. `needs` lists the items they take, any one of them: `[{"item": 4545, "name": "Gysahl Greens", "count": 297}]`; the guide shows where you have them. A step's `"tally": {"key": "petition", "name": "Signatures", "need": 20}` shows a count the game tells only in chat; each `key` needs its chat line read in both add-ons.

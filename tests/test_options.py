@@ -9,10 +9,10 @@ from types import SimpleNamespace
 
 from test_collect import having
 from test_guide import NAMES, ROOT, ZONES, guide
-from questcompass import models, travel
-from questcompass.collect import DEFAULT
-from questcompass.controller import COMMAND, MOUNTS, Controller, Dirs
-from questcompass.gamemaps import ADDON_DATA
+from vanasuite import models, travel
+from vanasuite.collect import DEFAULT
+from vanasuite.controller import COMMAND, MOUNTS, Controller, Dirs
+from vanasuite.gamemaps import ADDON_DATA
 
 
 def control(test):
@@ -146,7 +146,7 @@ class Commands(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("luajit"), "needs luajit")
     def test_the_add_on_allows_them_too(self):
-        source = (ROOT / "addon/questcompass/questcompass.lua").read_text(encoding="utf8")
+        source = (ROOT / "addon/vanasuitelink/vanasuitelink.lua").read_text(encoding="utf8")
         check = re.search(r"^local FIXED = .*?^local function allowed\(text\).*?^end$", source, re.M | re.S)[0]
         check += "\nfor line in io.lines() do if not allowed(line) then print(line) end end\n"
         done = subprocess.run(["luajit", "-e", check], input="".join(c + "\n" for c in self.generated()),

@@ -58,7 +58,7 @@ def main():
         if not files and not only_python:
             (Path(folder) / "data").mkdir()
             jobs["add-on of the app"] = (["luajit", "tests/test_addon.lua"], env | {"QC_TMP": folder})
-            jobs["add-on in the game"] = (["luajit", "companion/tests/test_addon.lua"], env)
+            jobs["add-on in the game"] = (["luajit", "ingame/tests/test_addon.lua"], env)
             jobs["page script"] = (["node", "--check", "ui/app.js"], env)
         with ThreadPoolExecutor(os.cpu_count()) as pool:
             results = dict(zip(jobs, pool.map(lambda job: run(*job), jobs.values())))

@@ -1,4 +1,4 @@
-"""Makes the row mounts of questcompanion/guide.db and questcompass/mounts.json, the zones where a mount can be called, from a LandSandBoat checkout (GPL-3.0):
+"""Makes the row mounts of vanasuite/guide.db and vanasuite/mounts.json, the zones where a mount can be called, from a LandSandBoat checkout (GPL-3.0):
 
   git clone --depth 1 --filter=blob:none --sparse https://github.com/LandSandBoat/server.git FOLDER
   git -C FOLDER sparse-checkout set data/zones data/enums
@@ -12,7 +12,7 @@ from pathlib import Path
 import yaml
 
 import database
-APP = Path(__file__).resolve().parents[2] / "questcompass" / "mounts.json"     # the app's copy
+APP = Path(__file__).resolve().parents[2] / "vanasuite" / "mounts.json"     # the app's copy
 LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 

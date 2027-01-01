@@ -1,6 +1,6 @@
 import unittest
 
-from questcompass.notify import Notifier
+from vanasuite.notify import Notifier
 
 DUE = (1_800_000_000, "A new day has dawned", "You can continue A Quest.")
 

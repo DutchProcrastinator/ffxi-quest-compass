@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes questcompass/currencies.json: where each currency stands in the two packets the game sends for its Currencies menus.
+"""Writes vanasuite/currencies.json: where each currency stands in the two packets the game sends for its Currencies menus.
 The layout comes from Windower's packet library (addons/libs/packets/fields.lua, BSD licence).
 
 tools/build_currencies.py FOLDER-OF-WINDOWER
@@ -9,7 +9,7 @@ import re
 import sys
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "questcompass" / "currencies.json"
+OUT = Path(__file__).resolve().parent.parent / "vanasuite" / "currencies.json"
 SIZES = {"signed int": 4, "unsigned short": 2, "unsigned char": 1, "char": 1}
 LENGTHS = {"1": (0x113, 0xFC), "2": (0x118, 0xA0)}     # menu: packet, its length
 SKIP = ("_", "Daily Tally")

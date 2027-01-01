@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make questcompass/junk.json, the items nothing is known to use, for the inventory page's "sell or drop" list, from
+"""Make vanasuite/junk.json, the items nothing is known to use, for the inventory page's "sell or drop" list, from
 a LandSandBoat checkout (GPL-3.0) and the local BG Wiki.
 
     python3 -B tools/build_junk.py SERVER [FOLDER]
@@ -70,7 +70,7 @@ def main(server, folder):
                 pages.setdefault(number, []).append(text)
     out = {str(n): found[n][1] for n in sorted(pages) if not any(USED.search(t) for t in pages[n])}
     rows = ",\n".join(f'  "{number}": {price}' for number, price in out.items())
-    (ROOT / "questcompass/junk.json").write_text(
+    (ROOT / "vanasuite/junk.json").write_text(
         '{\n"about": "Items nothing is known to use: {item: what a shop pays, 0 for none}. From LandSandBoat (GPL-3.0), '
         'checked against BG Wiki. Made by tools/build_junk.py; don\'t edit.",\n"items": {\n' + rows + "\n}\n}\n", encoding="utf8")
     print(f"{len(found)} without a use on the server, {len(pages)} with a wiki page, {len(out)} listed")

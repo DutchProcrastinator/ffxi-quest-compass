@@ -14,7 +14,7 @@ __pycache__/
 *.webp
 # Except screenshots of the demo
 !docs/screenshots/*.png
-addon/questcompass/data/
+addon/vanasuitelink/data/
 dist/
 build/
 *.local.md

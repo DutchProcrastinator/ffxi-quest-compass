@@ -10,7 +10,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from questcompass.gamemaps import GameMaps, OfflineMaps, SavedMaps, grid_shift   # noqa: E402
+from vanasuite.gamemaps import GameMaps, OfflineMaps, SavedMaps, grid_shift   # noqa: E402
 
 
 def picture(color, size=64):

@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 from test_guide import NAMES, ROOT, ZONES, guide
 from test_options import control
-from questcompass.guide import MARKER
+from vanasuite.guide import MARKER
 
 
 class Marks(unittest.TestCase):

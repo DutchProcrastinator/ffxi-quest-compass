@@ -1,7 +1,7 @@
 """Auction House prices: reading FFXIAH's category pages and marking what sells for a lot."""
 import unittest
 
-from questcompass import prices, upgrades
+from vanasuite import prices, upgrades
 
 
 def row(number, gil, rate, stack=False):

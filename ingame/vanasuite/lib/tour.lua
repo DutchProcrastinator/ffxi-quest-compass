@@ -1,5 +1,5 @@
 -- The fastest missing teleports route as the window uses it: your choices, the plan, and the next stop.
--- A port of that part of questcompass/controller.py and guide.py.
+-- A port of that part of vanasuite/controller.py and guide.py.
 local budget = require('lib/budget')
 local collect = require('lib/collect')
 local route = require('lib/route')

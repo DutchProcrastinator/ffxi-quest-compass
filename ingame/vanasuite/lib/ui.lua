@@ -19,7 +19,7 @@ local items = {}        -- {kind = 'prim' or 'text', name, x, y, ...}, in the or
 local hits = {}         -- {x, y, width, height, call, wheel}
 local spare = {}        -- key -> the objects of the last drawing that have not been taken again
 local count, highest = 0, 0
-local prefix = 'questcompanion_'
+local prefix = 'vanasuite_'
 local current = {}
 
 function ui.surface(name)
@@ -182,7 +182,7 @@ end
 -- In a text, a name between OPEN and CLOSE is a link; JOIN stands for a space in it, so it is not wrapped apart.
 local OPEN, CLOSE, JOIN = '\2', '\3', '\31'
 local LINK = OPEN .. '([^' .. CLOSE .. ']*)' .. CLOSE .. '?'
--- Behind a quest you finished or are on, inside its link (markQuests in quest-compass's ui/app.js). Arial has no
+-- Behind a quest you finished or are on, inside its link (markQuests in vana-suite's ui/app.js). Arial has no
 -- U+2713 or U+25C6, so a root sign and the card diamond. DONE starts the check mark's own colour.
 local DONE = '\4'
 local CHECK = DONE .. '\226\136\154'

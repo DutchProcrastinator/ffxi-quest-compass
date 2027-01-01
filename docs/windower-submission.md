@@ -1,18 +1,18 @@
 # Submitting the add-on to Windower
 
-Sent on 2026-12-29: https://github.com/Windower/Lua/pull/2626, waiting for Windower's answer. It comes from the branch `questcompass` in
-`~/Documents/Projects/ffxi/windower-lua` (clone of Windower/Lua, base `dev`, remote `fork`), with `addons/questcompass/` and
+Sent on 2026-12-29: https://github.com/Windower/Lua/pull/2626, waiting for Windower's answer. It comes from the branch `vanasuite` in
+`~/Documents/Projects/ffxi/windower-lua` (clone of Windower/Lua, base `dev`, remote `fork`), with `addons/vanasuitelink/` and
 its entry in `addons/addons.xml`.
 
-Changes Windower asks for: make them in `addon/questcompass/` here, raise the version, copy the folder to that branch,
-commit and `git push fork questcompass`. After it is accepted: say in `README.md` that the launcher's Addons tab has it,
+Changes Windower asks for: make them in `addon/vanasuitelink/` here, raise the version, copy the folder to that branch,
+commit and `git push fork vanasuite`. After it is accepted: say in `README.md` that the launcher's Addons tab has it,
 and send every later add-on change to Windower too.
 
 ## Title
-[questcompass] new addon
+[vanasuite] new addon
 
 ## Text
-Adds QuestCompass, the game side of [Quest Compass](https://github.com/DutchProcrastinator/ffxi-quest-compass), a quest
+Adds VanaSuite, the game side of [Vana'Suite](https://github.com/DutchProcrastinator/vana-suite), a quest
 guide that runs in its own window on Windows and Linux and shows the next step, the map and the way there.
 
 The add-on writes position and progress to JSON files in its `data` folder, and the app reads them.

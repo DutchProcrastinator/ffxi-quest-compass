@@ -1,6 +1,6 @@
 -- How fast you get through cutscenes: each is timed from its start to your last answer, its scripted pauses are
 -- taken off, and the median words a minute of the rest, over the last 50, says how fast you read. You can also set your
--- speed yourself, or count what is outside the limits below. As questcompass/pace.py in Quest Compass.
+-- speed yourself, or count what is outside the limits below. As vanasuite/pace.py in Vana'Suite.
 local cutscenes = require('lib/cutscenes')
 local store = require('lib/store')
 

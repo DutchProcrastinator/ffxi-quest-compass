@@ -4,8 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from questcompass import banners
-from questcompass.guide import EXPANSIONS
+from vanasuite import banners
+from vanasuite.guide import EXPANSIONS
 
 
 def texture(name, width, height, blocks):

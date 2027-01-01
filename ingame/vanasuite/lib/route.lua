@@ -1,5 +1,5 @@
--- Where the step in view takes you and how to get there: the part of quest-compass's view that concerns travel
--- (questcompass/guide.py). route.plan is slow at times, so the add-on runs it as a coroutine.
+-- Where the step in view takes you and how to get there: the part of vana-suite's view that concerns travel
+-- (vanasuite/guide.py). route.plan is slow at times, so the add-on runs it as a coroutine.
 local budget = require('lib/budget')
 local floors = require('lib/floors')
 local map = require('lib/map')

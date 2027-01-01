@@ -3,9 +3,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from questcompass import records
-from questcompass.guide import EXPANSIONS, Guide
-from questcompass.profile import Resources
+from vanasuite import records
+from vanasuite.guide import EXPANSIONS, Guide
+from vanasuite.profile import Resources
 
 ROOT = Path(__file__).resolve().parent.parent
 NAMES = '''return {

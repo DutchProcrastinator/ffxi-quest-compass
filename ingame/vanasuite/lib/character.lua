@@ -1,4 +1,4 @@
--- What the game tells about the teleporters and the ways to travel you have, as quest-compass's add-on reads it.
+-- What the game tells about the teleporters and the ways to travel you have, as vana-suite's add-on reads it.
 -- Read-only: it only looks at what the game sends and what you send it.
 local travel = require('lib/travel')
 

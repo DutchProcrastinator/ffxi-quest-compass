@@ -1,6 +1,6 @@
 """How fast you get through cutscenes: the add-on times each from its start to your answer, its scripted pauses are
 taken off, and the median words a minute of the rest, over the last 50, says how fast you read. You can also set your
-speed yourself, or count what is outside the limits below. As lib/pace.lua in Quest Companion."""
+speed yourself, or count what is outside the limits below. As lib/pace.lua in Vana'Suite."""
 
 KEPT, LEAST = 50, 5     # cutscenes counted, and how many are needed before they say anything
 SHORT = 50              # words: an event with less is a menu or a few lines, not a cutscene

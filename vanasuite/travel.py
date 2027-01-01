@@ -14,7 +14,7 @@ RUN = 5 / 1.4               # yalms per second in a straight line, with a margin
 PATH = 5 / 1.1              # and along a measured path, with a margin for steering
 RIDE = 8 / 5                # a mount is that much faster than running (BG Wiki: Movement Speed)
 SAVE = 30                   # seconds a teleport must save over going there yourself, in the same zone
-# Zones where a mount can be called, from the server emulator (companion/tools/build_mounts.py).
+# Zones where a mount can be called, from the server emulator (ingame/tools/build_mounts.py).
 MOUNTS = frozenset(json.loads(Path(__file__).with_name("mounts.json").read_text(encoding="utf8")))
 GAP = 600                   # seconds extra where the measured ground has no way: no proof, but a poor bet
 LINE, MENU, CAST = 10, 20, 40   # seconds for a zone line, a teleporter with its menu, a spell or scroll

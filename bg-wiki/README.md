@@ -5,7 +5,7 @@ This folder is for text copied from [BG Wiki](https://www.bg-wiki.com/ffxi/). Th
 `tools/build_wiki.py` makes them from a local copy of BG Wiki ([wiki-dumps](https://github.com/ffxi-dev/wiki-dumps)). The first 18 come from the pages in the Windower add-on [Chronicle](https://github.com/jintawk/ffxi-chronicle), which carries BG Wiki's walkthroughs with every visible word kept. Which lines go with which step is in its tables `LOCAL` and `PICK`; a quest with one step gets the whole page.
 
 ## Items quests and upgrades ask for
-`items/uses.json`: for each item, the names of the quests and upgrades that ask for it, from BG Wiki's "used in quests" tables and quest headers, for the Upgrades page's "Don't sell" lists. Changed: only those names are kept. Made by `tools/build_uses.py` in quest-companion, which writes it for both projects.
+`items/uses.json`: for each item, the names of the quests and upgrades that ask for it, from BG Wiki's "used in quests" tables and quest headers, for the Upgrades page's "Don't sell" lists. Changed: only those names are kept. Made by `tools/build_uses.py` in vanasuite, which writes it for both projects.
 
 ## One file per quest
 Named like the file in `quests/`, for example `better-part-of-valor.json`:

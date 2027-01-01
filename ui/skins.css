@@ -1,4 +1,4 @@
-/* The three styles of the add-on (companion/questcompanion/lib/skin.lua): Mythril, which is also what shows before the
+/* The three styles of the add-on (ingame/vanasuite/lib/skin.lua): Mythril, which is also what shows before the
    setting is known, Crystal and Cartographer. Colours and shapes only, on top of style.css. */
 :root{--bg:#12161c;--panel:#1a2029;--raise:#262f3b;--line:#2a323d;--ink:#e9e6dd;--mute:#8b96a3;--go:#ff7a5c;--me:#6db6ff;--ok:#8ccf9b;--claim:#ffc24d;
 --place:var(--ui)}

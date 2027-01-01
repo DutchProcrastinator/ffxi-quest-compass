@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 import build_longer                                                 # noqa: E402
-from questcompass import demo, gamemaps, guide, patches, travel, wiki   # noqa: E402
+from vanasuite import demo, gamemaps, guide, patches, travel, wiki   # noqa: E402
 
 ZONES = {87: [(0, .8, -424, -208, 156)], 88: [(0, .2, -248, -328, 157)], 83: [(0, .2, -264, -264, 152)],
          89: [(0, .2, -224, -288, 158)], 105: [(0, .2, 0, 0, 1), (1, .4, 0, 0, 2)]}

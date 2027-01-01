@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from questcompass import guide, patches, travel   # noqa: E402
+from vanasuite import guide, patches, travel   # noqa: E402
 
 NIGHT = guide.DAY_ZERO                      # 00:00 in the game
 HOUR = guide.DAYS["game"][1] / 24

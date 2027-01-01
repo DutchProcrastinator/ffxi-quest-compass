@@ -3,7 +3,7 @@ local ui = require('lib/ui')
 local story = require('lib/story')
 
 local talk = {}
-local surface = ui.surface('questcompanion_talk_')
+local surface = ui.surface('vanasuite_talk_')
 local WIDTH, TOP = 380, 60
 local shown               -- the name of the one the overlay is for, while it is up
 

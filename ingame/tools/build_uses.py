@@ -1,4 +1,4 @@
-"""Makes the row uses of questcompanion/bg-wiki/words.db: what quests and upgrades ask for each item, for the Upgrades page's list of
+"""Makes the row uses of vanasuite/bg-wiki/words.db: what quests and upgrades ask for each item, for the Upgrades page's list of
 items not to sell. From BG Wiki's "used in quests" tables and quest headers, and from the guide's own Bring lines.
 
     python3 tools/build_uses.py [FOLDER]      FOLDER holds bg-wiki.jsonl.gz, by default ~/.local/share/bg-wiki
@@ -11,7 +11,7 @@ from pathlib import Path
 
 import database
 from build_data import ROOT, SOURCE, lua
-from questcompass import patches
+from vanasuite import patches
 
 # The usage tables' types that are a quest or mission, and those that are an upgrade. Left out: monsters,
 # battlefields, events, gardening and such. A table without a type mostly lists quests.
@@ -74,7 +74,7 @@ def write_shared(out):
     path = SOURCE / "bg-wiki" / "items" / "uses.json"
     path.parent.mkdir(exist_ok=True)
     path.write_text('{\n"about": "From BG Wiki (https://www.bg-wiki.com), CC BY-NC-SA 3.0, changed: only item and quest names. Not GPL. '
-                    'Made by companion/tools/build_uses.py.",\n"items": {\n' + rows + "\n}\n}\n", encoding="utf8")
+                    'Made by ingame/tools/build_uses.py.",\n"items": {\n' + rows + "\n}\n}\n", encoding="utf8")
 
 
 def main(folder):

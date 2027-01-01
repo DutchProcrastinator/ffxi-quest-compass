@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-from questcompass.controller import Controller, Dirs
+from vanasuite.controller import Controller, Dirs
 
 
 class Back(unittest.TestCase):

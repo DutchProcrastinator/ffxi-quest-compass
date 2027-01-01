@@ -4,9 +4,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from questcompass import controller, currencies, gathering, pace, profile, records
-from questcompass.guide import Guide, stats
-from questcompass.upgrades import upgrades
+from vanasuite import controller, currencies, gathering, pace, profile, records
+from vanasuite.guide import Guide, stats
+from vanasuite.upgrades import upgrades
 
 ROOT = Path(__file__).resolve().parent.parent
 

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Make questcompass/maps.json, where each of the game's maps is bought or obtained, for the Upgrades page.
+"""Make vanasuite/maps.json, where each of the game's maps is bought or obtained, for the Upgrades page.
 
   python3 -B tools/build_maps.py SERVER [WIKI], then tools/build_data.py
 
 SERVER is a LandSandBoat checkout (see tools/build_shops.py), for where the NPCs stand. WIKI is the folder of the local copy
 of BG Wiki (tools/search_wiki.py), for who sells which map and for what. Only those facts are taken, no text.
-The maps' names and the zones' come from Windower, found through ~/.config/quest-compass/config.json.
+The maps' names and the zones' come from Windower, found through ~/.config/vana-suite/config.json.
 """
 import json
 import re
@@ -55,7 +55,7 @@ def sellers(wikitext):
 def main():
     server = Path(sys.argv[1])
     wiki = Path(sys.argv[2]) if len(sys.argv) > 2 else search_wiki.FOLDER
-    drive = Path(json.loads((Path.home() / ".config/quest-compass/config.json").read_text(encoding="utf8"))["drive_c"])
+    drive = Path(json.loads((Path.home() / ".config/vana-suite/config.json").read_text(encoding="utf8"))["drive_c"])
     res = drive / "Windower4" / "res"
     maps = [m[1].replace('\\"', '"') for m in re.finditer(
         r'en="((?:[^"\\]|\\.)*)",[^}]*category="Magical Maps"', (res / "key_items.lua").read_text(encoding="utf8"))]
@@ -98,7 +98,7 @@ def main():
     build_shops.set_maps([row for found in out.values() for row in found if "world" in row])
     rows = ",\n".join(f"  {json.dumps(name)}: [\n" + ",\n".join(f"    {json.dumps(row)}" for row in out[name]) + "\n  ]"
                       for name in sorted(out))
-    (build_data.SOURCE / "questcompass" / "maps.json").write_text(
+    (build_data.SOURCE / "vanasuite" / "maps.json").write_text(
         "{\n\"about\": \"Made by tools/build_maps.py: who sells each map (BG Wiki) and where they stand (LandSandBoat, "
         f"a server emulator). Check in the game.\",\n\"maps\": {{\n{rows}\n}}}}\n", encoding="utf8")
     print(f"{len(out)} maps with a source, of {len(maps)}")

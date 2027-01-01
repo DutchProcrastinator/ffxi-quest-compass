@@ -5,8 +5,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from questcompass import setup
-from questcompass.gamemaps import GAME
+from vanasuite import setup
+from vanasuite.gamemaps import GAME
 
 
 class Setup(unittest.TestCase):
@@ -22,7 +22,7 @@ class Setup(unittest.TestCase):
         return drive
 
     def addon(self, drive):
-        return drive / "Windower4/addons/questcompass/questcompass.lua"
+        return drive / "Windower4/addons/vanasuitelink/vanasuitelink.lua"
 
     def test_finds_games(self):
         lumoria, wine = self.game("disk/ffxi/pfx/drive_c"), self.game(".wine/drive_c")
@@ -59,7 +59,27 @@ class Setup(unittest.TestCase):
         self.addon(drive).write_text("_addon.version = '99.10'")
         self.assertIsNone(setup.install_addon(windower))
         self.assertIn("99.10", self.addon(drive).read_text())
-        self.assertEqual({p.name for p in self.addon(drive).parent.iterdir()}, {"data", "questcompass.lua"})
+        self.assertEqual({p.name for p in self.addon(drive).parent.iterdir()}, {"data", "vanasuitelink.lua"})
+
+    def test_takes_over_the_old_names(self):
+        drive = self.game("drive_c")
+        old = drive / "Windower4/addons/questcompass/data"
+        old.mkdir(parents=True)
+        (old / "menus-Someone.txt").write_text("1")
+        (old / "command.txt").write_text("2")
+        setup.install_addon(drive / "Windower4")
+        data = self.addon(drive).parent / "data"
+        self.assertEqual([p.name for p in data.iterdir()], ["menus-Someone.txt"])
+
+        kept, new = self.home / "c" / setup.OLD_NAME, self.home / "c/vana-suite"
+        kept.mkdir(parents=True)
+        (kept / "config.json").write_text("old")
+        setup.move_old(new)
+        self.assertEqual(((new / "config.json").read_text(), kept.exists()), ("old", False))
+        kept.mkdir()
+        (kept / "config.json").write_text("older")
+        setup.move_old(new)
+        self.assertEqual((new / "config.json").read_text(), "old")
 
     @unittest.skipIf(os.name == "nt", "the Linux app menu")
     def test_menu_entry(self):
@@ -69,7 +89,7 @@ class Setup(unittest.TestCase):
         setup.add_menu_entry(self.home)
         self.assertGreater(theme.stat().st_mtime, 1)  # or an old icon cache hides the icon
         entry = (self.home / f"applications/{setup.APP_ID}.desktop").read_text()
-        self.assertIn(f'Exec="{setup.ROOT}/quest-compass"\n', entry)
+        self.assertIn(f'Exec="{setup.ROOT}/vana-suite"\n', entry)
         self.assertTrue((self.home / f"icons/hicolor/scalable/apps/{setup.APP_ID}.svg").stat().st_size)
         self.assertEqual(setup.quoted("/a b/100%/$x"), r'"/a b/100%%/\\$x"')
 

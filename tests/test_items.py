@@ -7,8 +7,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "tests")]
 
-from questcompass import guide, patches                             # noqa: E402
-from questcompass.guide import brought                              # noqa: E402
+from vanasuite import guide, patches                             # noqa: E402
+from vanasuite.guide import brought                              # noqa: E402
 from test_guide import NAMES, ROOT, ZONES, progress            # noqa: E402
 
 QUEST = "a-good-pair-of-crocs"
@@ -38,8 +38,8 @@ class Where(unittest.TestCase):
 class Shops(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        sold = json.loads((ROOT / "questcompass" / "shops.json").read_text(encoding="utf8"))["items"]
-        counters = json.loads((ROOT / "questcompass" / "shops.json").read_text(encoding="utf8"))["counters"]
+        sold = json.loads((ROOT / "vanasuite" / "shops.json").read_text(encoding="utf8"))["items"]
+        counters = json.loads((ROOT / "vanasuite" / "shops.json").read_text(encoding="utf8"))["counters"]
         rows = [*(row for found in sold.values() for row in found), *counters]
         zones = {}
         for row in rows:

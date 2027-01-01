@@ -1,4 +1,4 @@
--- The warning for a ring's bonus that ran out (watch_bonus in quest-compass's questcompass/controller.py), and
+-- The warning for a ring's bonus that ran out (watch_bonus in vana-suite's vanasuite/controller.py), and
 -- the one for a Warp Ring still on after you arrived somewhere (the add-on's own).
 local ring = {}
 

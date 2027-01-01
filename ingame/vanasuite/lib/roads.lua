@@ -1,4 +1,4 @@
--- Walkable lines of one zone, as in the Roads class of quest-compass (questcompass/guide.py).
+-- Walkable lines of one zone, as in the Roads class of vana-suite (vanasuite/guide.py).
 -- A point is {x, north, height down}. The lines come already cut where they cross, see tools/build_data.py.
 local budget = require('lib/budget')
 

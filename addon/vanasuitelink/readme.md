@@ -1,7 +1,7 @@
-# Quest Compass
+# Vana'Suite
 
 Writes where your character is and how far your quests are to files, for
-[Quest Compass](https://github.com/DutchProcrastinator/ffxi-quest-compass): a quest guide in a window of its own, on Windows
+[Vana'Suite](https://github.com/DutchProcrastinator/vana-suite): a quest guide in a window of its own, on Windows
 and Linux. It shows the next step, the map and the way there.
 
 The add-on shows nothing in the game. You need the app to see anything; download it from the link above.
@@ -15,11 +15,11 @@ and the add-on runs it. Nothing else is accepted.
 
 ## Load
 
-    //lua load questcompass
+    //lua load vanasuitelink
 
 ## Commands
 
-    //qc              says whether your position was written yet (also //questcompass)
+    //qc              says whether your position was written yet (also //vanasuite)
 
 ## Files
 

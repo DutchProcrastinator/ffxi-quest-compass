@@ -13,12 +13,12 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 import fake_game                                        # noqa: E402
-from questcompass import setup, windows                  # noqa: E402
-from questcompass.controller import Controller           # noqa: E402
-from questcompass.currencies import day                  # noqa: E402
-from questcompass.gamemaps import SavedMaps             # noqa: E402
-from questcompass.notify import WindowsNotifier          # noqa: E402
-from questcompass.server import Server                   # noqa: E402
+from vanasuite import setup, windows                  # noqa: E402
+from vanasuite.controller import Controller           # noqa: E402
+from vanasuite.currencies import day                  # noqa: E402
+from vanasuite.gamemaps import SavedMaps             # noqa: E402
+from vanasuite.notify import WindowsNotifier          # noqa: E402
+from vanasuite.server import Server                   # noqa: E402
 
 
 class Front:
@@ -85,7 +85,7 @@ class Locate(Folders):
 
     def test_folders(self):
         dirs = windows.dirs({"APPDATA": "a", "LOCALAPPDATA": "b"})
-        self.assertEqual((dirs.config, dirs.state), (Path("a/quest-compass/config.json"), Path("b/quest-compass/state.json")))
+        self.assertEqual((dirs.config, dirs.state), (Path("a/vana-suite/config.json"), Path("b/vana-suite/state.json")))
 
 
 class WholeApp(Folders):
@@ -105,12 +105,12 @@ class WholeApp(Folders):
         self.assertEqual(front.screens[-1], "loading")
         self.assertTrue(front.menu)
         self.assertEqual(json.loads(control.dirs.config.read_text()), {"windower": str(self.windower), "game": str(self.game)})
-        self.assertTrue((self.windower / "addons/questcompass/questcompass.lua").is_file())
+        self.assertTrue((self.windower / "addons/vanasuitelink/vanasuitelink.lua").is_file())
 
     def test_follows_the_add_ons_files(self):
         front, control = self.controller({"windower": str(self.windower), "game": str(self.game)})
         control.open_game()
-        data = self.windower / "addons/questcompass/data"
+        data = self.windower / "addons/vanasuitelink/data"
         (data / "position.json").write_text(json.dumps({"logged_in": True, "zone": 87, "x": 0, "y": 0, "z": 0, "facing": 0}))
         (data / "progress.json").write_text(json.dumps({"character": 1}))
         control.on_message({"ready": True})
@@ -124,7 +124,7 @@ class WholeApp(Folders):
     def test_keeps_the_map_until_a_character_is_in_the_game(self):
         front, control = self.controller({"windower": str(self.windower), "game": str(self.game)})
         control.open_game()
-        data = self.windower / "addons/questcompass/data"
+        data = self.windower / "addons/vanasuitelink/data"
         (data / "position.json").write_text(json.dumps({"logged_in": True, "zone": 87, "x": 0, "y": 0, "z": 0, "facing": 0}))
         (data / "progress.json").write_text(json.dumps({"character": 1}))
         control.on_message({"ready": True})
@@ -139,7 +139,7 @@ class WholeApp(Folders):
     def test_keeps_the_gathering_marks_after_logout(self):
         front, control = self.controller({"windower": str(self.windower), "game": str(self.game)})
         control.open_game()
-        data = self.windower / "addons/questcompass/data"
+        data = self.windower / "addons/vanasuitelink/data"
         (data / "position.json").write_text(json.dumps({"logged_in": True, "zone": 87, "x": 0, "y": 0, "z": 0, "facing": 0,
                                                         "points": [["Mining Point", 10, 20, 0]]}))
         (data / "progress.json").write_text(json.dumps({"character": 1}))
@@ -155,7 +155,7 @@ class WholeApp(Folders):
     def test_warns_when_a_ring_bonus_runs_out(self):
         front, control = self.controller({"windower": str(self.windower), "game": str(self.game)})
         control.open_game()
-        data = self.windower / "addons/questcompass/data"
+        data = self.windower / "addons/vanasuitelink/data"
         (data / "position.json").write_text(json.dumps({"logged_in": True, "zone": 87, "x": 0, "y": 0, "z": 0, "facing": 0}))
         control.on_message({"ready": True})
         progress = {"character": 1, "bonus": [249]}

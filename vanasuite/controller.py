@@ -144,7 +144,7 @@ class Controller:
             self.front.toast(f"Can't copy the add-on: {error.strerror}", sticky=True)
             return False
         if done == "updated":
-            self.front.toast("Add-on updated. In the game: //lua reload questcompass", sticky=True)
+            self.front.toast("Add-on updated. In the game: //lua reload vanasuitelink", sticky=True)
         return done == "new"
 
     def open_game(self):
@@ -443,7 +443,7 @@ class Controller:
             file.unlink()
         except OSError:
             return          # taken
-        self.front.toast("The add-on did not take the command. In the game: //lua reload questcompass", sticky=True)
+        self.front.toast("The add-on did not take the command. In the game: //lua reload vanasuitelink", sticky=True)
 
     def remember(self):
         """Keeps where the player is, for "Go back" after a click on a link."""
@@ -859,7 +859,7 @@ class Controller:
         view["notice"] = (
             "Demo: a made-up trip, not your game." if self.is_demo else
             "The game's folder is not there. These are your saved maps and the last known state." if self.offline else
-            "Waiting for the game. In FFXI, type: //lua load questcompass" if not self.files.stamps.get("position") else
+            "Waiting for the game. In FFXI, type: //lua load vanasuitelink" if not self.files.stamps.get("position") else
             "The game stopped reporting. This is the last known state." if not alive else
             "Log in to a character to start." if not place[0] else
             "Log in to a character. This is the last known state." if logged_out else

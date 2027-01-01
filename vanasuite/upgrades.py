@@ -13,12 +13,12 @@ from .profile import plain
 from .wiki import BASE, url
 
 SKILL_TABLE = Path(__file__).resolve().parent / "skills.json"
-# What quests and upgrades ask for each item, from BG Wiki (its licence, not GPL); companion/tools/build_uses.py.
+# What quests and upgrades ask for each item, from BG Wiki (its licence, not GPL); ingame/tools/build_uses.py.
 USES = Path(__file__).resolve().parent.parent / "bg-wiki" / "items" / "uses.json"
 JUNK = Path(__file__).resolve().parent / "junk.json"
 SCROLL, NO_SALE = 0x80, 0x1000      # item flags in Windower's list
 
-# Gear sets by job, from BG Wiki (its licence, not GPL); companion/tools/build_gearsets.py.
+# Gear sets by job, from BG Wiki (its licence, not GPL); ingame/tools/build_gearsets.py.
 GEAR = Path(__file__).resolve().parent.parent / "bg-wiki" / "items" / "gearsets.json"
 
 # Storage (BG Wiki, Inventory 101 and Mog Locker).

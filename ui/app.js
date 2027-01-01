@@ -1298,7 +1298,7 @@ function drawMap(v) {
 }
 
 // The part of a map in view: the wheel shows a half, a quarter or an eighth, around the point under the mouse, and it can
-// frame a way by itself, with parts of more sizes. The same as companion/questcompanion/lib/zoom.lua, on the map's own
+// frame a way by itself, with parts of more sizes. The same as ingame/vanasuite/lib/zoom.lua, on the map's own
 // 512 pixels; x, y is the top left of the part.
 function zoomer() {
   const LEVELS = [1, 2, 4, 8];

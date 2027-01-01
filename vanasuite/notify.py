@@ -7,7 +7,7 @@ import time
 
 from .setup import APP_ID
 
-UNIT = "quest-compass-newday"
+UNIT = "vana-suite-newday"
 
 
 def run(command, env=None):
@@ -35,7 +35,7 @@ class Notifier:
         stamp = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime(when))
         # No desktop-entry hint: GNOME then ties the notification to the app and drops it as soon as notify-send exits.
         return self.run(["systemd-run", "--user", "--collect", "--quiet", f"--unit={UNIT}", f"--on-calendar={stamp}",
-                         "--timer-property=AccuracySec=1s", "--", "notify-send", "--app-name=Quest Compass", f"--icon={APP_ID}",
+                         "--timer-property=AccuracySec=1s", "--", "notify-send", "--app-name=Vana'Suite", f"--icon={APP_ID}",
                          "--", title, text])
 
     def update(self, on, quest, step, due):
@@ -64,7 +64,7 @@ $ErrorActionPreference = 'Stop'
 [void][Windows.Data.Xml.Dom.XmlDocument, Windows.Data.Xml.Dom.XmlDocument, ContentType = WindowsRuntime]
 $key = "HKCU:\Software\Classes\AppUserModelId\$env:QC_APP"
 if (-not (Test-Path $key)) { [void](New-Item $key -Force) }
-Set-ItemProperty $key DisplayName 'Quest Compass'
+Set-ItemProperty $key DisplayName 'Vana''Suite'
 $notifier = [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($env:QC_APP)
 foreach ($old in $notifier.GetScheduledToastNotifications()) { $notifier.RemoveFromSchedule($old) }
 if ($env:QC_AT) {

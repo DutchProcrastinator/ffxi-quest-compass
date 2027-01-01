@@ -1,5 +1,6 @@
 """What is particular to Windows: the folders, where the game and Windower are, the Start menu. No GUI code."""
 import os
+import sys
 from pathlib import Path
 
 from .controller import Dirs
@@ -12,8 +13,8 @@ GAME_BELOW = ("", "FINAL FANTASY XI", "SquareEnix/FINAL FANTASY XI", "PlayOnline
 
 
 def dirs(env=os.environ):
-    roaming = Path(env.get("APPDATA") or Path.home() / "AppData/Roaming") / "quest-compass"
-    local = Path(env.get("LOCALAPPDATA") or Path.home() / "AppData/Local") / "quest-compass"
+    roaming = Path(env.get("APPDATA") or Path.home() / "AppData/Roaming") / "vana-suite"
+    local = Path(env.get("LOCALAPPDATA") or Path.home() / "AppData/Local") / "vana-suite"
     return Dirs(roaming / "config.json", local / "state.json", local / "cache", local / "maps")
 
 
@@ -87,7 +88,7 @@ def locate(folder, config, find=find_game):
 SHORTCUT = """
 $ErrorActionPreference = 'Stop'
 $menu = [Environment]::GetFolderPath('Programs')
-$link = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $menu 'Quest Compass.lnk'))
+$link = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $menu 'Vana''Suite.lnk'))
 $link.TargetPath = $env:QC_TARGET
 $link.WorkingDirectory = Split-Path $env:QC_TARGET
 $link.Description = 'Live quest guide for Final Fantasy XI'
@@ -96,6 +97,17 @@ $link.Save()
 
 
 def add_menu_entry(target):
-    """Adds Quest Compass, as it stands in its folder, to the Start menu."""
+    """Adds Vana'Suite, as it stands in its folder, to the Start menu."""
     if not run(POWERSHELL, {"QC_SCRIPT": SHORTCUT, "QC_TARGET": str(target)}):
         raise OSError("can't make the Start menu shortcut")
+
+
+def replace_old_entry(target):
+    """The Start menu shortcut under the old name becomes one under the new."""
+    old = Path(os.environ.get("APPDATA") or Path.home() / "AppData/Roaming") / "Microsoft/Windows/Start Menu/Programs/Quest Compass.lnk"
+    if old.is_file() and getattr(sys, "frozen", False):
+        try:
+            add_menu_entry(target)
+            old.unlink()
+        except OSError:
+            pass

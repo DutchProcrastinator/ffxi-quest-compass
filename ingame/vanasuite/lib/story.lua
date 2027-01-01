@@ -1,5 +1,5 @@
 -- The quests and missions from guide.db, and how far the player is in them.
--- A port of quest-compass's questcompass/guide.py: keep the two the same.
+-- A port of vana-suite's vanasuite/guide.py: keep the two the same.
 --
 -- progress: {quests = {log = hex flags}, key_items = {id = true}, items = {id = count}, events = {'zone:event' = true}, zone = id}
 -- as far as the game has sent it. memory: the player's choices and ticks.

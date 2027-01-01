@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from questcompass import demo, items, profile
+from vanasuite import demo, items, profile
 
 LISTS = {
     "jobs": '[0] = {id=0,en="None",ens="NON"},\n    [1] = {id=1,en="Warrior",ens="WAR"},\n    [13] = {id=13,en="Ninja",ens="NIN"},',

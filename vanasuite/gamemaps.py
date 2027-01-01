@@ -18,7 +18,7 @@ GAME = "Program Files (x86)/PlayOnline/SquareEnix/FINAL FANTASY XI"
 # Below Windower's folder. In a Wine prefix that is drive_c/WINDOWER, and the game is drive_c/GAME.
 WINDOWER = "Windower4"
 XIPIVOT = "addons/XIPivot/data"
-ADDON_DATA = "addons/questcompass/data"
+ADDON_DATA = "addons/vanasuitelink/data"
 SUPERWARP = "addons/superwarp/superwarp.lua"    # another add-on, not ours
 IMAGE = re.compile(rb"m_(.{3})_(\d\d)\x28\0\0\0", re.S)
 # Two neighbouring entries, Bastok Markets [S] and North Gustaberg [S], mark the table.

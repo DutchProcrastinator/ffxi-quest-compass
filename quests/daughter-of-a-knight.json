@@ -9,7 +9,7 @@
   "completed": {"log": 216, "bit": 73},
   "requires": ["dancers-in-distress"],
   "bring": [{"item": 2728, "name": "Cernunnos Bulb", "until": 3}],
-  "finished": "You received the bottle of treant tonic. Missions after this one are not in Quest Compass yet.",
+  "finished": "You received the bottle of treant tonic. Missions after this one are not in Vana'Suite yet.",
   "steps": [
     {"title": "Talk to Amaura", "note": "Southern San d'Oria in the present, G-6",
      "done": [{"event": "230:935"}],

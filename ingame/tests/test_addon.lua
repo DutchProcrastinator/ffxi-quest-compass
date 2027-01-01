@@ -1,6 +1,6 @@
 -- Runs the add-on against a stand-in for Windower and a made-up game folder (no game data): luajit tests/test_addon.lua
 local repo = arg[0]:match('^(.*)tests/') or './'
-local addon = repo .. 'questcompanion/'
+local addon = repo .. 'vanasuite/'
 package.path = addon .. '?.lua;' .. package.path
 local sqlite3 = dofile(repo .. 'tests/sqlite3.lua')
 package.preload.sqlite3 = function() return sqlite3 end
@@ -98,7 +98,7 @@ local function objects(made)
     end})
 end
 windower.prim, windower.text = objects(prims), objects(texts)
-dofile(addon .. 'questcompanion.lua')
+dofile(addon .. 'vanasuite.lua')
 local own_story = package.loaded['lib/story']       -- the add-on's own: a later test loads it anew
 
 local function command(...) events['addon command'](...) end
@@ -149,7 +149,7 @@ local function image(ending)
 end
 -- The window's own rectangles: the background and the title bar.
 local function window()
-    local back, title = prims.questcompanion_1, prims.questcompanion_2
+    local back, title = prims.vanasuite_1, prims.vanasuite_2
     return back.set_position[1], back.set_position[2], back.set_size[1], back.set_size[2], title
 end
 local function wheel(times)
@@ -762,7 +762,7 @@ if os.getenv('QC_DUMP') then
     local of = image('87-1.bmp')
     local out = assert(io.open(os.getenv('QC_DUMP'), 'w'))
     for index = 1, 5000 do
-        local o = prims['questcompanion_' .. index]
+        local o = prims['vanasuite_' .. index]
         if o and visible(o) and o.set_size[1] <= 6 then
             out:write(('%d %d %d %d,%d,%d\n'):format(o.set_position[1] - of.set_position[1], o.set_position[2] - of.set_position[2],
                                                     o.set_size[1], o.set_color[2], o.set_color[3], o.set_color[4]))
@@ -1178,7 +1178,7 @@ assert(not text('Coming days'))
 
 -- Drag the title bar: everything moves along.
 x, y = window()
-local title_text = need('Quest Companion')
+local title_text = need("Vana'Suite")
 mouse(1, x + 30, y + 10)
 assert(mouse(0, x - 470, y + 60) == true)
 mouse(2, x - 470, y + 60)
@@ -1373,7 +1373,7 @@ end
 assert(cutscenes.length({done = {}, cutscene = '99:1'}) == nil and cutscenes.work(1))
 assert(cutscenes.length({done = {}, cutscene = '99:1'}) == nil and not cutscenes.work(1))
 
--- Names in texts are links, as in quest-compass.
+-- Names in texts are links, as in vana-suite.
 do
     local links = require('lib/links')
     local ui = require('lib/ui')
@@ -2020,7 +2020,7 @@ do
     logged_in.id = 7
     events.login() events.prerender()
     side.open('a', nil, places, {1000, 440, 40})
-    local first = prims.questcompanion_map_1.set_position
+    local first = prims.vanasuite_map_1.set_position
     assert(side.mouse(10, first[1] + 200, first[2] + 200, 1, false))
     side.work()
     assert(image('87-1-2x-128-128.bmp'), 'first character zoomed in')
@@ -2028,7 +2028,7 @@ do
     logged_in.id = 8
     events.login() events.prerender()
     side.open('a', nil, places, {1000, 440, 40})
-    local at = prims.questcompanion_map_1.set_position
+    local at = prims.vanasuite_map_1.set_position
     assert(image('87-1.bmp'), 'second character sees the whole map')
     assert(at[1] == 100 and at[2] == 200, at[1] .. ' ' .. at[2])
     events.logout()

@@ -2,8 +2,8 @@
 import json, re, subprocess, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, ".")
-from questcompass import gamemaps
-drive = Path(json.loads((Path.home()/".config/quest-compass/config.json").read_text())["drive_c"])
+from vanasuite import gamemaps
+drive = Path(json.loads((Path.home()/".config/vana-suite/config.json").read_text())["drive_c"])
 maps = gamemaps.GameMaps(drive/gamemaps.GAME, drive/gamemaps.WINDOWER, tempfile.mkdtemp()).zones
 old = json.loads(subprocess.check_output(["git", "show", "HEAD:./quests/places.json"]))["zones"]
 f = Path("quests/places.json"); text = f.read_text(); new = json.loads(text)["zones"]

@@ -1,5 +1,5 @@
 -- How long a cutscene takes: its dialog, scripted pauses and awaited animations, from the game's files. Nothing is written there.
--- A port of quest-compass's questcompass/cutscenes.py: keep the reading of dialog the same. Unlike there, pauses
+-- A port of vana-suite's vanasuite/cutscenes.py: keep the reading of dialog the same. Unlike there, pauses
 -- are added up too, and only what an event needs is decoded, as this runs on the game's thread.
 local map = require('lib/map')
 local budget = require('lib/budget')

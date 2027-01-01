@@ -1,4 +1,4 @@
-"""The Quest Compass window on Linux (GTK 4). What it does is in controller.py."""
+"""The Vana'Suite window on Linux (GTK 4). What it does is in controller.py."""
 import argparse
 import json
 import sys
@@ -17,15 +17,15 @@ from .notify import Notifier   # noqa: E402
 from .wiki import BASE, LICENCE   # noqa: E402
 
 APP_ID = setup.APP_ID
-DIRS = Dirs(Path(GLib.get_user_config_dir()) / "quest-compass" / "config.json",
-            Path(GLib.get_user_state_dir()) / "quest-compass" / "state.json",
-            Path(GLib.get_user_cache_dir()) / "quest-compass",
-            Path(GLib.get_user_data_dir()) / "quest-compass" / "maps")
+DIRS = Dirs(Path(GLib.get_user_config_dir()) / "vana-suite" / "config.json",
+            Path(GLib.get_user_state_dir()) / "vana-suite" / "state.json",
+            Path(GLib.get_user_cache_dir()) / "vana-suite",
+            Path(GLib.get_user_data_dir()) / "vana-suite" / "maps")
 
 
 class Window(Adw.ApplicationWindow):
     def __init__(self, app, config, is_demo):
-        super().__init__(application=app, title="Quest Compass")
+        super().__init__(application=app, title="Vana'Suite")
         self.control = Controller(self, DIRS, config, is_demo, Notifier())
         state = self.control.state
         self.set_default_size(state.get("width", 480), state.get("height", 1000))
@@ -33,7 +33,7 @@ class Window(Adw.ApplicationWindow):
             self.maximize()
         self.set_size_request(320, 400)
 
-        self.heading = Adw.WindowTitle(title="Quest Compass")
+        self.heading = Adw.WindowTitle(title="Vana'Suite")
         header = Adw.HeaderBar(title_widget=self.heading)
         self.web = WebKit.WebView(vexpand=True)
         manager = self.web.get_user_content_manager()
@@ -69,7 +69,7 @@ class Window(Adw.ApplicationWindow):
         found = [] if self.control.is_demo else setup.find_games(Path.home())
         what = "Choose the folder of the Wine prefix with FFXI and Windower."
         if not self.control.is_demo:
-            what += " Quest Compass then copies its add-on to Windower4/addons/questcompass and adds itself to your app menu."
+            what += " Vana'Suite then copies its add-on to Windower4/addons/vanasuitelink and adds itself to your app menu."
         self.setup.set_description(GLib.markup_escape_text(f"{problem} {what}" if problem else what))
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
         if found:
@@ -104,7 +104,7 @@ class Window(Adw.ApplicationWindow):
         box.append(lines)
         box.append(go)
         return Adw.StatusPage(title="The add-on is in Windower", icon_name="object-select-symbolic", child=Adw.Clamp(child=box, maximum_size=600),
-                              description="It tells Quest Compass where you are. It sends nothing to the game unless you switch that on in Settings.")
+                              description="It tells Vana'Suite where you are. It sends nothing to the game unless you switch that on in Settings.")
 
     def copy(self, text):
         self.get_clipboard().set(text)
@@ -194,7 +194,15 @@ class App(Adw.Application):
 
 
 def main():
-    parser = argparse.ArgumentParser(prog="quest-compass", description="Live quest guide for Final Fantasy XI.")
+    parser = argparse.ArgumentParser(prog="vana-suite", description="Live quest guide for Final Fantasy XI.")
     parser.add_argument("--demo", action="store_true", help="show a made-up trip, without the game")
     parser.add_argument("--drive-c", metavar="FOLDER", help="use this drive_c folder this time")
-    return App(parser.parse_args()).run([sys.argv[0]])
+    options = parser.parse_args()
+    if not options.demo:
+        setup.move_old(DIRS.config.parent, DIRS.state.parent, DIRS.cache, DIRS.saved.parent,
+                       Path(GLib.get_user_data_dir()) / "vana-suite")
+        try:
+            setup.replace_old_entry(GLib.get_user_data_dir())
+        except OSError:
+            pass
+    return App(options).run([sys.argv[0]])

@@ -9,7 +9,7 @@ pages_of = lambda t: lit(t, r"\nPAGES = (\{.*?\})[ \t]*\n\n")
 terms_of = lambda t: [x.strip() for x in re.search(r'TERMS = """(.*?)"""', t, re.S)[1].replace("\n", " ").split(",")]
 local_of = lambda t: lit(t, r"\nLOCAL = (\{.*?\n\})")
 # What gets written builds on the project, which may have moved on since the queue took its copy of the repo.
-base_wiki = (P / "questcompass/wiki.py").read_text(); have = terms_of(base_wiki); old_pages = pages_of(base_wiki)
+base_wiki = (P / "vanasuite/wiki.py").read_text(); have = terms_of(base_wiki); old_pages = pages_of(base_wiki)
 base_local = local_of((P / "tools/build_wiki.py").read_text())
 base = load(B / "quests/places.json"); places = load(P / "quests/places.json")
 new, terms, pages, local, files, nolocal = [], [], {}, {}, {}, []
@@ -56,7 +56,7 @@ for job in sorted((R / "jobs").iterdir()):
             else: made.pop(k, None)
         text = json.dumps(made, indent=2, ensure_ascii=False) + "\n"
     files[i] = text
-    wiki = (job / "questcompass/wiki.py").read_text()
+    wiki = (job / "vanasuite/wiki.py").read_text()
     terms += [t for t in terms_of(wiki) if t not in have and t not in terms]
     for k, v in pages_of(wiki).items():
         if k not in old_pages:
@@ -85,7 +85,7 @@ for z in sorted(add, key=int):
     else:
         e = t.index('\n  },\n  "sources"'); t = t[:e] + f',\n    "{z}": {{"spots": {{\n      {body}}}}}' + t[e:]
 json.loads(t); f.write_text(t)
-w = P / "questcompass/wiki.py"; s = w.read_text()
+w = P / "vanasuite/wiki.py"; s = w.read_text()
 raw = re.search(r'TERMS = """(.*?)"""', s, re.S)[1]
 s = s.replace(raw, "\n".join(textwrap.wrap(", ".join(terms_of(s) + terms), 128, break_on_hyphens=False)), 1)
 rows, line = [], ""

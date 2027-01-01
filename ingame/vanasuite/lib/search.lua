@@ -1,5 +1,5 @@
 -- Finds zones, monsters, people and quests by a part of their name, and says where they are
--- (quest-compass's questcompass/search.py).
+-- (vana-suite's vanasuite/search.py).
 local map = require('lib/map')
 local db = require('lib/db')
 local story = require('lib/story')

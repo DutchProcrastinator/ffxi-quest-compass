@@ -1,5 +1,5 @@
--- Names in the guide's texts that can be clicked, and what each offers: a port of the links of quest-compass
--- (questcompass/wiki.py, guide.py and ui/app.js): keep them the same.
+-- Names in the guide's texts that can be clicked, and what each offers: a port of the links of vana-suite
+-- (vanasuite/wiki.py, guide.py and ui/app.js): keep them the same.
 local map = require('lib/map')
 local db = require('lib/db')
 local story = require('lib/story')

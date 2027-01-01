@@ -1,4 +1,4 @@
--- The pages of quest-compass's window (ui/index.html and ui/app.js), each as a list of rows for ui.list.
+-- The pages of vana-suite's window (ui/index.html and ui/app.js), each as a list of rows for ui.list.
 -- app holds what they need: memory, progress, quest, view, res, go(page), open(quest), changed(), redraw().
 local ui = require('lib/ui')
 local db = require('lib/db')
@@ -308,7 +308,7 @@ function pages.quest(app)
                 and heading .. ' there.'
             if text ~= '' and not (memory.wording == 'wiki' and quoted ~= '') then
                 add(rows, linked(app, {text = there and there .. ' ' .. text or text, color = 'mute'}))
-                if memory.wording == 'wiki' then add(rows, note("No BG Wiki text for this step. This is Quest Compass's own.")) end
+                if memory.wording == 'wiki' then add(rows, note("No BG Wiki text for this step. This is Vana'Suite's own.")) end
             elseif quoted ~= '' then
                 if there then add(rows, linked(app, {text = there, color = 'mute'})) end
                 wiki_rows(app, rows, words, quoted)
@@ -495,7 +495,7 @@ function pages.quest(app)
     return rows
 end
 
--- What a name in a text offers (openMenu in quest-compass's ui/app.js).
+-- What a name in a text offers (openMenu in vana-suite's ui/app.js).
 function pages.link(app)
     local found, progress = app.view.link, app.progress
     local name, rows = found.name, {}

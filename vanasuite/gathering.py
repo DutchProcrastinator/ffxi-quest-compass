@@ -1,5 +1,5 @@
 """Gathering points the add-on has seen loaded around you (about 50 yalms). Every spot is kept, for all characters:
-the points move between set spots, so an old one is still worth a look. As lib/scan.lua in Quest Companion."""
+the points move between set spots, so an old one is still worth a look. As lib/scan.lua in Vana'Suite."""
 
 RANGE = 50      # yalms
 

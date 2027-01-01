@@ -4,9 +4,9 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-from questcompass import gathering, pace
-from questcompass.controller import Controller, Dirs
-from questcompass.guide import EXPANSIONS, Guide
+from vanasuite import gathering, pace
+from vanasuite.controller import Controller, Dirs
+from vanasuite.guide import EXPANSIONS, Guide
 
 ROOT = Path(__file__).resolve().parent.parent
 # Mission 1 of Wings of the Goddess done.

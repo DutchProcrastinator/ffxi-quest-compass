@@ -3,7 +3,7 @@
 
 Unpacks it, marks it as downloaded, and runs it against a made-up game (tools/fake_game.py): the first start, a later
 start with the add-on's files, and the demo. What each run showed goes to FOLDER/*.json, with a picture of the screen.
-Changes this user's Quest Compass settings and Start menu: for the build's machine."""
+Changes this user's Vana'Suite settings and Start menu: for the build's machine."""
 import json
 import os
 import subprocess
@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 import fake_game                                            # noqa: E402
-from questcompass import notify, windows                     # noqa: E402
+from vanasuite import notify, windows                     # noqa: E402
 
 COUNT = """
 [void][Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime]
@@ -47,11 +47,11 @@ def main(package, out):
     out.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(package) as packed:
         packed.extractall(out / "unpacked")
-    app = out / "unpacked/quest-compass"
+    app = out / "unpacked/vana-suite"
     for file in app.rglob("*"):
         if file.is_file():
             Path(f"{file}:Zone.Identifier").write_text("[ZoneTransfer]\nZoneId=3\n")
-    exe = app / "quest-compass.exe"
+    exe = app / "vana-suite.exe"
     game, windower = fake_game.make(out / "made-up")
     where = "--game", str(game), "--windower", str(windower)
     dirs = windows.dirs()
@@ -60,9 +60,9 @@ def main(package, out):
     assert demo["screen"] == "guide" and "Demo" in demo["page"]["text"] and demo["map"][0] == "image/png", demo
 
     first = start(exe, out, "first-start", *where)
-    assert first["screen"] == "loading" and "lua load questcompass" in first["page"]["text"], first
-    data = windower / "addons/questcompass/data"
-    assert (data.parent / "questcompass.lua").is_file()
+    assert first["screen"] == "loading" and "lua load vanasuitelink" in first["page"]["text"], first
+    data = windower / "addons/vanasuitelink/data"
+    assert (data.parent / "vanasuitelink.lua").is_file()
 
     (data / "position.json").write_text(json.dumps({"logged_in": True, "zone": 87, "x": 0, "y": 0, "z": 0, "facing": 0}))
     (data / "progress.json").write_text(json.dumps({"character": 1}))

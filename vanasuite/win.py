@@ -1,4 +1,4 @@
-"""The Quest Compass window on Windows (WebView2, through pywebview). What it does is in controller.py."""
+"""The Vana'Suite window on Windows (WebView2, through pywebview). What it does is in controller.py."""
 import argparse
 import ctypes
 import json
@@ -18,7 +18,7 @@ from .notify import WindowsNotifier
 from .server import Server
 from .wiki import BASE, LICENCE
 
-TITLE = "Quest Compass"
+TITLE = "Vana'Suite"
 
 
 class Window:
@@ -95,7 +95,7 @@ class Window:
         else:
             text = "Choose Windower's folder, the one with Windower.exe."
             if not demo:
-                text += " Quest Compass then copies its add-on to addons\\questcompass there and adds itself to the Start menu."
+                text += " Vana'Suite then copies its add-on to addons\\vanasuitelink there and adds itself to the Start menu."
         found = [] if demo else [str(folder) for folder in windows.find_windowers()]
         self.show_screen("setup", {"text": f"{problem} {text}" if problem else text, "found": found})
 
@@ -173,8 +173,8 @@ class Window:
 
         def started():
             if webview.renderer != "edgechromium":      # an older engine can't show the page
-                ctypes.windll.user32.MessageBoxW(None, "Quest Compass needs the Microsoft Edge WebView2 Runtime. "
-                                                 "Get it from Microsoft, then start Quest Compass again.", TITLE, 0x10)
+                ctypes.windll.user32.MessageBoxW(None, "Vana'Suite needs the Microsoft Edge WebView2 Runtime. "
+                                                 "Get it from Microsoft, then start Vana'Suite again.", TITLE, 0x10)
                 self.window.destroy()
                 return
             worker.start()
@@ -221,7 +221,7 @@ class Window:
 def already_running():
     """Holds a name for as long as the app runs."""
     kernel = ctypes.WinDLL("kernel32", use_last_error=True)
-    kernel.CreateMutexW(None, False, "Local\\QuestCompass")
+    kernel.CreateMutexW(None, False, "Local\\VanaSuite")
     return ctypes.get_last_error() == 183       # ERROR_ALREADY_EXISTS
 
 
@@ -230,15 +230,18 @@ def main():
     if sys.stderr is None:      # started without a console: keep what goes wrong
         dirs.cache.mkdir(parents=True, exist_ok=True)
         sys.stdout = sys.stderr = open(dirs.cache / "log.txt", "w", encoding="utf8", buffering=1)
-    parser = argparse.ArgumentParser(prog="quest-compass", description="Live quest guide for Final Fantasy XI.")
+    parser = argparse.ArgumentParser(prog="vana-suite", description="Live quest guide for Final Fantasy XI.")
     parser.add_argument("--demo", action="store_true", help="show a made-up trip, without the game")
     parser.add_argument("--game", metavar="FOLDER", help="use this FINAL FANTASY XI folder this time")
     parser.add_argument("--windower", metavar="FOLDER", help="use this Windower folder this time")
     parser.add_argument("--check", metavar="FILE", help=argparse.SUPPRESS)
     options = parser.parse_args()
     if not options.demo and already_running():
-        ctypes.windll.user32.MessageBoxW(None, "Quest Compass is already running.", TITLE, 0x40)
+        ctypes.windll.user32.MessageBoxW(None, "Vana'Suite is already running.", TITLE, 0x40)
         return 0
+    if not options.demo:
+        setup.move_old(dirs.config.parent, dirs.state.parent)
+        windows.replace_old_entry(sys.executable)
     config = load(dirs.config)
     config |= {name: value for name, value in (("game", options.game), ("windower", options.windower)) if value}
     if not config.get("game") and (game := windows.find_game()):

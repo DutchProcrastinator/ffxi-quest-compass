@@ -1,5 +1,5 @@
--- The Upgrades page: what the character can still get, with the next step for each (quest-compass's
--- questcompass/upgrades.py). A row's done is true, false, or nil while the game has not said.
+-- The Upgrades page: what the character can still get, with the next step for each (vana-suite's
+-- vanasuite/upgrades.py). A row's done is true, false, or nil while the game has not said.
 local story = require('lib/story')
 local db = require('lib/db')
 local links = require('lib/links')

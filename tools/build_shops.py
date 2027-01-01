@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Make questcompass/shops.json: the NPCs that sell what the steps ask for or name, which of those items can
+"""Make vanasuite/shops.json: the NPCs that sell what the steps ask for or name, which of those items can
 be on the Auction House, and where its counters are. From a LandSandBoat checkout (GPL-3.0).
 
   git clone --depth 1 --filter=blob:none --sparse https://github.com/LandSandBoat/server.git FOLDER
   git -C FOLDER sparse-checkout set data scripts
 
-  python3 -B tools/build_shops.py FOLDER (then companion/tools/build_data.py)
+  python3 -B tools/build_shops.py FOLDER (then ingame/tools/build_data.py)
 
 Item names come from Windower's list, and in zones with more maps the game's files say which one a shop is
 on: the game folder is found through
-~/.config/quest-compass/config.json ({"drive_c": ...}).
+~/.config/vana-suite/config.json ({"drive_c": ...}).
 """
 import json
 import re
@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from questcompass import gamemaps, patches, wiki                                  # noqa: E402
+from vanasuite import gamemaps, patches, wiki                                  # noqa: E402
 NATIONS = {"SANDORIA": "San d'Oria", "BASTOK": "Bastok", "WINDURST": "Windurst"}
 DAYS = {"FIRESDAY": "Firesday", "EARTHSDAY": "Earthsday", "WATERSDAY": "Watersday", "WINDSDAY": "Windsday",
         "ICEDAY": "Iceday", "LIGHTNINGDAY": "Lightningday", "LIGHTSDAY": "Lightsday", "DARKSDAY": "Darksday"}
@@ -36,7 +36,7 @@ def zone_key(name):
 
 
 def game_folder():
-    return Path(json.loads((Path.home() / ".config/quest-compass/config.json").read_text(encoding="utf8"))["drive_c"])
+    return Path(json.loads((Path.home() / ".config/vana-suite/config.json").read_text(encoding="utf8"))["drive_c"])
 
 
 def item_names():
@@ -185,7 +185,7 @@ def main():
     set_maps([row for found in out.values() for row in found] + at)
     rows = ",\n".join(f"  {json.dumps(name)}: [\n" + ",\n".join(f"    {json.dumps(row)}" for row in out[name]) + "\n  ]"
                       for name in sorted(out))
-    (ROOT / "questcompass" / "shops.json").write_text(
+    (ROOT / "vanasuite" / "shops.json").write_text(
         "{\n\"about\": \"Made by tools/build_shops.py from LandSandBoat, a server emulator: check in the game.\",\n"
         f"\"items\": {{\n{rows}\n}},\n\"auction\": {json.dumps(listed)},\n"
         "\"counters\": [\n" + ",\n".join(f"  {json.dumps(row)}" for row in at) + "\n]}\n", encoding="utf8")

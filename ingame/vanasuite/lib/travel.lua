@@ -1,5 +1,5 @@
 -- The fastest way to another zone, over zone lines and the teleporters this character has.
--- A port of questcompass/travel.py; its data is in guide.db.
+-- A port of vanasuite/travel.py; its data is in guide.db.
 local budget = require('lib/budget')
 local db = require('lib/db')
 local roads = require('lib/roads')

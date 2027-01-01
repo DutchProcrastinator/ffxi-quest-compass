@@ -1,4 +1,4 @@
--- Vana'diel's clock, day and moon, and the real resets, as in quest-compass (questcompass/guide.py).
+-- Vana'diel's clock, day and moon, and the real resets, as in vana-suite (vanasuite/guide.py).
 local clock = {}
 
 local DAY_ZERO = 1009810800

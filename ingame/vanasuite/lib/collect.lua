@@ -1,4 +1,4 @@
--- The fastest order to claim the teleporters this character misses. A port of questcompass/collect.py.
+-- The fastest order to claim the teleporters this character misses. A port of vanasuite/collect.py.
 -- Planning takes long: the add-on runs plan as a coroutine, and budget.pause gives up the frame.
 local budget = require('lib/budget')
 local roads = require('lib/roads')

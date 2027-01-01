@@ -1,8 +1,8 @@
-# Quest Companion
+# Vana'Suite
 
-A Windower 4 add-on for Final Fantasy XI that brings [Quest Compass](https://github.com/DutchProcrastinator/ffxi-quest-compass#readme) into the game: as much of it as can be ported.
+A Windower 4 add-on for Final Fantasy XI that brings [Vana'Suite](https://github.com/DutchProcrastinator/vana-suite#readme) into the game: as much of it as can be ported.
 
-The window shows what Quest Compass's does: the current step, the zone's map, and the quest and its steps below it. Under Settings you can set its size, text included (80% to 150%), and pick one of three styles:
+The window shows what Vana'Suite's does: the current step, the zone's map, and the quest and its steps below it. Under Settings you can set its size, text included (80% to 150%), and pick one of three styles:
 
 | Style | Looks like |
 |---|---|
@@ -19,7 +19,7 @@ What the game already shows you, such as your character, bags, equipment and cur
 The map is the one your own game shows, XIPivot overlays included. The add-on only reads: it sends nothing to the game or the server, except a Superwarp command when you click its button. It unloads or loads the FastCS add-on only when you click for that too. While you type in the search field it tells Windower to keep the keyboard from the game.
 
 ## What is carried over
-| Part of Quest Compass | In the add-on |
+| Part of Vana'Suite | In the add-on |
 |---|---|
 | Step text, step list, ticking, reading ahead, choosing a quest or expansion | yes |
 | Progress from your quest logs, key items, inventory and cutscenes | yes, see Progress |
@@ -38,7 +38,7 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 | Guides | left out: a page of links adds nothing |
 | Quests and missions under way, Records of Eminence | the add-on's own, see Log |
 | Settings | size, style, step text, dangers on the map, warnings, timing of cutscenes, extra step icons |
-| Routes, fastest way, teleporters to claim, ring cooldowns, Superwarp commands | yes, see Routes. Quest Compass copies the commands, also for FastCS, or sends them when you switch that on |
+| Routes, fastest way, teleporters to claim, ring cooldowns, Superwarp commands | yes, see Routes. Vana'Suite copies the commands, also for FastCS, or sends them when you switch that on |
 | Fastest missing teleports route | yes, see Teleports route |
 | Names in texts as links, with view map, route and BG Wiki | yes, see Links |
 | Spawn maps of the monsters a step names | yes, in a window of their own |
@@ -56,12 +56,12 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 ## Install
 Windower and add-ons are third-party tools, which Square Enix's terms do not allow: use them at your own risk.
 
-Download `questcompanion-VERSION.zip` from the newest **Quest Companion** release on the [releases page](https://github.com/DutchProcrastinator/ffxi-quest-compass/releases)
-and unpack it. Copy the folder `questcompanion` into Windower's `addons` folder, then type in the game:
+Download `vanasuite-VERSION.zip` from the newest **Vana'Suite** release on the [releases page](https://github.com/DutchProcrastinator/vana-suite/releases)
+and unpack it. Copy the folder `vanasuite` into Windower's `addons` folder, then type in the game:
 
-    //lua load questcompanion
+    //lua load vanasuite
 
-To load it every time, add `lua load questcompanion` to Windower's `scripts/init.txt`. The window opens by itself once your character is in a zone.
+To load it every time, add `lua load vanasuite` to Windower's `scripts/init.txt`. The window opens by itself once your character is in a zone.
 
 ## Use
 | Command | Does |
@@ -101,7 +101,7 @@ Records shows your Records of Eminence: those complete but not claimed (when a r
 The names come from Windower's own resources, your progress from what the game sends when you change zones.
 
 ## Links
-Names of zones, monsters, people, items, quests and missions in the texts are coloured: click one. As in Quest Compass, you get what it offers: open that quest, a route there, View map, or its BG Wiki page. A name with only a wiki page opens your browser right away, and a monster whose spawns are known shows them on a map. A quest or mission named in a text has a √ behind it when you finished it, and a ♦ while you are on it.
+Names of zones, monsters, people, items, quests and missions in the texts are coloured: click one. As in Vana'Suite, you get what it offers: open that quest, a route there, View map, or its BG Wiki page. A name with only a wiki page opens your browser right away, and a monster whose spawns are known shows them on a map. A quest or mission named in a text has a √ behind it when you finished it, and a ♦ while you are on it.
 
 Maps open in a second window, which stays open beside the guide: you are on it while it shows your map, `<` and `>` go through the zones or floors, and you can route from it. Drag its title bar to move it, its corner to resize it. `//qcm off` closes both windows.
 
@@ -138,7 +138,7 @@ Where a step asks for items, a line below each says which of your bags holds it 
 On a step where you log, mine, harvest or excavate, run around its zone with the map open. The add-on marks each gathering point your game has loaded, about 50 yalms around you, with a green square; a dotted circle shows that range. The square turns faint when the point is no longer loaded, and stays: points move between set spots, so it is worth another look. The spots are kept in the add-on's `data/points.lua`, for all characters. It only reads what the game has sent; you gather yourself. Steps not yet written have no scan.
 
 ## Routes
-When the step is in another zone, the quickest way is listed below the map: zone lines, home points, survival guides, waypoints, spells, maws, ships and the other teleporters you have. The first walk is drawn on the map as Quest Compass's line with stripes, with longer stripes where it is only a straight guess. "More routes" shows the alternatives, and "Route" at a teleporter you can claim here leads you to it. If you have the Superwarp add-on, its command is shown with each teleport, with a Superwarp button that types it in chat and sends it. Stand by the teleporter before you click. You can switch the button off in Settings.
+When the step is in another zone, the quickest way is listed below the map: zone lines, home points, survival guides, waypoints, spells, maws, ships and the other teleporters you have. The first walk is drawn on the map as Vana'Suite's line with stripes, with longer stripes where it is only a straight guess. "More routes" shows the alternatives, and "Route" at a teleporter you can claim here leads you to it. If you have the Superwarp add-on, its command is shown with each teleport, with a Superwarp button that types it in chat and sends it. Stand by the teleporter before you click. You can switch the button off in Settings.
 
 If you have the FastCS add-on, a step that says it gets in the way of a cutscene has an "Unload FastCS" button, and after that "Load FastCS" stays on the page until you press it. Windower does not tell add-ons which others are loaded, so the button shows when FastCS is installed, loaded or not. You can switch the "Unload FastCS" button off in Settings.
 
@@ -155,7 +155,7 @@ The Route page puts the teleporters you do not have yet in the quickest order to
 - Keep the map window and the guide apart: where they overlap, texts of one show through the other.
 
 ## Development
-Lua 5.1 as in Windower; test with `luajit companion/tests/test_addon.lua` (commands here are run from `companion/` unless they say otherwise). The quest data and the code that reads it are at the top of the repository, shared with the Quest Compass app. The add-on's data and icons are made from it with `python3 tools/build_data.py` and `python3 tools/build_icons.py` (ImageMagick). The monsters' model numbers are made with `tools/build_models.py` from a LandSandBoat checkout. Who sells what a step asks for or names, and what the Auction House takes, is made with `../tools/build_shops.py`, also from a LandSandBoat checkout; where the maps come from, with `tools/build_maps.py`, from that and a local copy of BG Wiki. What records wait for is made with `luajit tools/build_locks.lua <Windower>/addons/chronicle`. The items not to sell are made with `python3 tools/build_uses.py`. Both also write the files Quest Compass reads, in `../questcompass/` and `../bg-wiki/`. `python3 tools/build_release.py` puts the release zip in `dist/`. Test the data with `python3 -B -m unittest discover tests` at the top. See `AGENTS.md`, `TASKS.md`, `DECISIONS.md` and `HANDOFF.md` at the top.
+Lua 5.1 as in Windower; test with `luajit ingame/tests/test_addon.lua` (commands here are run from `ingame/` unless they say otherwise). The quest data and the code that reads it are at the top of the repository, shared with the Vana'Suite app. The add-on's data and icons are made from it with `python3 tools/build_data.py` and `python3 tools/build_icons.py` (ImageMagick). The monsters' model numbers are made with `tools/build_models.py` from a LandSandBoat checkout. Who sells what a step asks for or names, and what the Auction House takes, is made with `../tools/build_shops.py`, also from a LandSandBoat checkout; where the maps come from, with `tools/build_maps.py`, from that and a local copy of BG Wiki. What records wait for is made with `luajit tools/build_locks.lua <Windower>/addons/chronicle`. The items not to sell are made with `python3 tools/build_uses.py`. Both also write the files Vana'Suite reads, in `../vanasuite/` and `../bg-wiki/`. `python3 tools/build_release.py` puts the release zip in `dist/`. Test the data with `python3 -B -m unittest discover tests` at the top. See `AGENTS.md`, `TASKS.md`, `DECISIONS.md` and `HANDOFF.md` at the top.
 
 ## Licence
-GPL-3.0-or-later, see `../LICENSE`, except `questcompanion/bg-wiki/` and `../bg-wiki/`: text from [BG Wiki](https://www.bg-wiki.com) under CC BY-NC-SA 3.0, noncommercial use only (see the README there). Positions come from [LandSandBoat](https://github.com/LandSandBoat/server); the walking lines and distances are computed from its navigation meshes, [xiNavmeshes](https://github.com/LandSandBoat/xiNavmeshes) (GPL-2.0). How teleporter menus list what is open comes from [Superwarp](https://github.com/AkadenTK/superwarp). What opens a Record of Eminence (the `locks` row of `questcompanion/guide.db`) comes from [Chronicle](https://github.com/jintawk/ffxi-chronicle) by jintawk, BSD 3-clause (notice in the file). © 2026 DutchProcrastinator. Final Fantasy XI and its maps belong to Square Enix.
+GPL-3.0-or-later, see `../LICENSE`, except `vanasuite/bg-wiki/` and `../bg-wiki/`: text from [BG Wiki](https://www.bg-wiki.com) under CC BY-NC-SA 3.0, noncommercial use only (see the README there). Positions come from [LandSandBoat](https://github.com/LandSandBoat/server); the walking lines and distances are computed from its navigation meshes, [xiNavmeshes](https://github.com/LandSandBoat/xiNavmeshes) (GPL-2.0). How teleporter menus list what is open comes from [Superwarp](https://github.com/AkadenTK/superwarp). What opens a Record of Eminence (the `locks` row of `vanasuite/guide.db`) comes from [Chronicle](https://github.com/jintawk/ffxi-chronicle) by jintawk, BSD 3-clause (notice in the file). © 2026 DutchProcrastinator. Final Fantasy XI and its maps belong to Square Enix.

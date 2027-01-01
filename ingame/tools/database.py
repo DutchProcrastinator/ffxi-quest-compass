@@ -1,5 +1,5 @@
-"""The add-on's data is in SQLite databases, one Lua table per row: questcompanion/guide.db and, for BG Wiki's text
-with its own licence, questcompanion/bg-wiki/words.db. lib/db.lua reads them.
+"""The add-on's data is in SQLite databases, one Lua table per row: vanasuite/guide.db and, for BG Wiki's text
+with its own licence, vanasuite/bg-wiki/words.db. lib/db.lua reads them.
 
   python3 tools/database.py GUIDE_ROW < table.lua     puts one row in guide.db
 """
@@ -8,7 +8,7 @@ import sys
 from contextlib import closing
 from pathlib import Path
 
-ADDON = Path(__file__).resolve().parent.parent / "questcompanion"
+ADDON = Path(__file__).resolve().parent.parent / "vanasuite"
 GUIDE, WORDS = ADDON / "guide.db", ADDON / "bg-wiki" / "words.db"
 
 

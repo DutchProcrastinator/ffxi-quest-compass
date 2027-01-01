@@ -1,7 +1,7 @@
 """The currencies page: numbers out of the game's two packets."""
 import unittest
 
-from questcompass.currencies import TABLE, listing
+from vanasuite.currencies import TABLE, listing
 
 
 def packet(menu, **amounts):

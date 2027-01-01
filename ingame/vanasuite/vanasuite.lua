@@ -1,10 +1,10 @@
--- Quest Companion: Quest Compass's window inside the game.
+-- Vana'Suite: the guide's window inside the game.
 -- Read-only towards the game, and writes only in its own data folder. It types a Superwarp command in chat, or unloads and loads
 -- FastCS, only when you click the button for it. Windower blocks the keyboard while you type in the search field (lib/field.lua).
-_addon.name = 'QuestCompanion'
-_addon.author = 'quest-companion'
-_addon.version = '1.7.1'
-_addon.commands = {'questcompanion', 'qcm'}
+_addon.name = 'VanaSuite'
+_addon.author = 'vanasuite'
+_addon.version = '2.0.0'
+_addon.commands = {'vanasuite', 'vs', 'qcm'}
 
 local db = require('lib/db')
 local ui = require('lib/ui')
@@ -44,6 +44,29 @@ local ICONS = {'find', 'log', 'tour', 'ports', 'upgrades', 'settings'}
 
 local folder = windower.addon_path .. 'data/'
 local icons = windower.addon_path .. 'icons/'
+-- What the add-on remembered under its old name is copied once.
+do
+    local old = windower.addon_path .. '../questcompanion/data/'
+    for _, name in ipairs(windower.get_dir and windower.get_dir(old) or {}) do
+        if name:match('%.lua$') or name:match('%.lua%.new$') then
+            local there = io.open(folder .. name, 'rb')
+            if there then
+                there:close()
+            else
+                local from = io.open(old .. name, 'rb')
+                if from then
+                    windower.create_dir(folder)
+                    local to = io.open(folder .. name, 'wb')
+                    if to then
+                        to:write(from:read('*a'))
+                        to:close()
+                    end
+                    from:close()
+                end
+            end
+        end
+    end
+end
 local memory, memory_of          -- what is kept, and for which character
 local app = {view = {page = 'quest', scroll = {}, open = {}}, res = nil, zone = 0}
 local width, height = 440, 720
@@ -69,7 +92,7 @@ local next_plan = 0
 local touring                    -- the teleports route being planned (a coroutine)
 local next_tour = 0
 local failed                     -- the last error of planning, said once
--- The way on the map is a cream line with red stripes, as in quest-compass. Windower draws no slanted lines,
+-- The way on the map is a cream line with red stripes, as in vana-suite. Windower draws no slanted lines,
 -- so it is made of small squares: at most so many for the line and for its stripes.
 local LINE, STRIPES = 260, 220
 
@@ -78,7 +101,7 @@ travel.zone_name = function(id) return pages.zone_name(app, id) end
 local draw, show
 
 local function say(text)
-    windower.add_to_chat(207, 'Quest Companion: ' .. text)
+    windower.add_to_chat(207, "Vana'Suite: " .. text)
 end
 
 -- What is kept, of the character who is logged in.
@@ -373,7 +396,7 @@ function app.open_url(url)
     windower.open_url(url)
     say('opened in your browser.')
 end
--- What a click on a name does (openMenu, openSpawns and anchor in quest-compass's ui/app.js). as_quest: the
+-- What a click on a name does (openMenu, openSpawns and anchor in vana-suite's ui/app.js). as_quest: the
 -- name means the quest here, so it can be opened; nil to leave it to the words.
 function app.follow(name, as_quest)
     if as_quest and #links.quests(name, app.quest.id) > 0 then
@@ -529,7 +552,7 @@ local function press(button)
     draw()
 end
 
--- Where the goal's name goes, as quest-compass places its tag: of the places around the goal, the one that covers
+-- Where the goal's name goes, as vana-suite places its tag: of the places around the goal, the one that covers
 -- the least of the goal, you and the way. {right, down} of the goal to the text's baseline; 0 is centred on it.
 local NAME_AT = {{10, -12}, {-10, -12}, {10, 18}, {-10, 18}, {0, -15}, {0, 21}, {0, -34}, {0, 40}}
 
@@ -793,7 +816,7 @@ local MARKS = 200        -- so many dangers on the map at most
 local rideable           -- the zones where a mount can be called, from guide.db
 local map_zoom = zoom.new()
 
--- Notorious Monsters and the monsters that can be above your level, as quest-compass marks them.
+-- Notorious Monsters and the monsters that can be above your level, as vana-suite marks them.
 local function draw_dangers(zone, floor)
     if not memory or memory.dangers == false then return end
     if memory.dangers_on_foot then
@@ -1217,7 +1240,7 @@ draw = function()
                 at = 22
                 if not minimized and not sizing then ui.rect(1, TITLE - 1, width - 2, 1, 'line') end
             end
-            ui.text(at, 7, 'Quest Companion', skin.name == 'crystal' and 'go' or 'ink', 10, true)
+            ui.text(at, 7, "Vana'Suite", skin.name == 'crystal' and 'go' or 'ink', 10, true)
         end
         for index, button in ipairs(BUTTONS) do
             ui.text(wide - index * CONTROL + 7, 7, button[2], over_map and 'ink' or 'mute')

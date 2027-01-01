@@ -1,10 +1,10 @@
-"""Makes the row models of questcompanion/guide.db and questcompass/models.json, the model each monster looks like, from a LandSandBoat checkout (GPL-3.0):
+"""Makes the row models of vanasuite/guide.db and vanasuite/models.json, the model each monster looks like, from a LandSandBoat checkout (GPL-3.0):
 
   git clone --depth 1 --filter=blob:none --sparse https://github.com/LandSandBoat/server.git FOLDER
   git -C FOLDER sparse-checkout set data/zones
   python3 -I tools/build_models.py FOLDER
 
-Needs PyYAML. The names are those of quest-compass's quests/search.json. Monsters built from equipment parts, as
+Needs PyYAML. The names are those of vana-suite's quests/search.json. Monsters built from equipment parts, as
 people are, have no single model and are left out."""
 import collections
 import json
@@ -16,7 +16,7 @@ import yaml
 import database
 
 ROOT = Path(__file__).resolve().parent.parent
-APP = ROOT.parent / "questcompass" / "models.json"     # the app's copy
+APP = ROOT.parent / "vanasuite" / "models.json"     # the app's copy
 LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 

@@ -1,4 +1,4 @@
--- The expansions' title banners, from the game's own menu files (quest-compass's questcompass/banners.py).
+-- The expansions' title banners, from the game's own menu files (vana-suite's vanasuite/banners.py).
 -- The pictures are compressed as DDS files hold them, so their blocks are only cut and copied, not decoded.
 local banners = {}
 

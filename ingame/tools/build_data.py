@@ -1,6 +1,6 @@
-"""Makes questcompanion/guide.db and questcompanion/bg-wiki/words.db from the data at the top of the repository: python3 tools/build_data.py
+"""Makes vanasuite/guide.db and vanasuite/bg-wiki/words.db from the data at the top of the repository: python3 tools/build_data.py
 
-The order of the story, the expansions and the teleporter list come from quest-compass's own code."""
+The order of the story, the expansions and the teleporter list come from vana-suite's own code."""
 import json
 import sys
 from pathlib import Path
@@ -10,8 +10,8 @@ SOURCE = ROOT.parent
 sys.path.insert(0, str(SOURCE))
 
 import database                                                                   # noqa: E402
-from questcompass import patches, travel, wiki                                        # noqa: E402
-from questcompass.guide import (CAMPAIGNS, DEFAULT_CAMPAIGN, EXPANSIONS, NATIONS, Guide, Roads, joined,     # noqa: E402
+from vanasuite import patches, travel, wiki                                        # noqa: E402
+from vanasuite.guide import (CAMPAIGNS, DEFAULT_CAMPAIGN, EXPANSIONS, NATIONS, Guide, Roads, joined,     # noqa: E402
                                 series_of)
 
 CHUNK = 50      # quests per file, so only a small part is loaded at a time
@@ -35,7 +35,7 @@ def write(rows, name, value, header):
 
 
 def mine(text):
-    """quest-compass's words about itself, said of the add-on."""
+    """vana-suite's words about itself, said of the add-on."""
     return text.replace("The app ", "The add-on ").replace("the app ", "the add-on ")
 
 
@@ -61,7 +61,7 @@ def write_roads(db, roads):
         walls = [(*a[:2], *b[:2]) for wall in lines.get("walls", []) for a, b in zip(wall, wall[1:])]
         write(db, f"roads/{zone}", {"points": numbers(points), "segments": numbers(segments), "drops": numbers(drops),
                                        "walls": numbers(walls)},
-              "Walkable lines, from quest-compass; computed from LandSandBoat's navigation meshes (xiNavmeshes, GPL-2.0).")
+              "Walkable lines, from vana-suite; computed from LandSandBoat's navigation meshes (xiNavmeshes, GPL-2.0).")
 
 
 def write_travel(db, ways):
@@ -82,7 +82,7 @@ def write_travel(db, ways):
         "escha": {z: True for z in travel.ESCHA}, "adoulin": {z: True for z in travel.ADOULIN},
         "superwarp": {k: [s, n, number] if number is not None else [s, n] for k, (s, n, number) in travel.SUPERWARP.items()},
         "short": travel.SHORT,
-    }, "Teleporters and zone lines, from quest-compass (GPL-3.0-or-later; positions from LandSandBoat).")
+    }, "Teleporters and zone lines, from vana-suite (GPL-3.0-or-later; positions from LandSandBoat).")
 
     walks = json.loads((SOURCE / "quests" / "walks.json").read_text(encoding="utf8"))["zones"]
     for zone in patches.CHANGED:
@@ -90,31 +90,31 @@ def write_travel(db, ways):
     write(db, "walks", {int(z): {"from": numbers(w["from"]), "to": numbers(w["to"]),
                                       "yalms": numbers([[-1 if y is None else y for y in row] for row in w["yalms"]])}
                              for z, w in walks.items()},
-          "Yalms on foot, from quest-compass; computed from LandSandBoat's navigation meshes (xiNavmeshes, GPL-2.0).")
+          "Yalms on foot, from vana-suite; computed from LandSandBoat's navigation meshes (xiNavmeshes, GPL-2.0).")
     write_roads(db, roads)
 
 
 def map_sources():
     """{map name: where it is bought or obtained}, from tools/build_maps.py."""
-    return json.loads((SOURCE / "questcompass" / "maps.json").read_text(encoding="utf8"))["maps"]
+    return json.loads((SOURCE / "vanasuite" / "maps.json").read_text(encoding="utf8"))["maps"]
 
 
 def shops():
     """{item: the NPCs that sell it}, from tools/build_shops.py."""
-    return json.loads((SOURCE / "questcompass" / "shops.json").read_text(encoding="utf8"))["items"]
+    return json.loads((SOURCE / "vanasuite" / "shops.json").read_text(encoding="utf8"))["items"]
 
 
 def auction(places):
     """The Auction House: its counters as {zone, spot, note}, the items only it has a place for, and those an NPC
     sells too."""
-    sold = json.loads((SOURCE / "questcompass" / "shops.json").read_text(encoding="utf8"))
+    sold = json.loads((SOURCE / "vanasuite" / "shops.json").read_text(encoding="utf8"))
     counters = [[c["zone"], c["spot"], "Auction House"] for c in sold["counters"]]
     listed = set(sold["auction"]) - set(places["sources"])
     return counters, sorted(listed - set(sold["items"])), sorted(listed & set(sold["items"]))
 
 
 def write_links(db, guide):
-    """The names that become links (questcompass/wiki.py and guide.py). Zone names are the game's, added in the add-on."""
+    """The names that become links (vanasuite/wiki.py and guide.py). Zone names are the game's, added in the add-on."""
     places = json.loads((SOURCE / "quests" / "places.json").read_text(encoding="utf8"))
     spawns = json.loads((SOURCE / "quests" / "spawns.json").read_text(encoding="utf8"))
     counters, only, either = auction(places)
@@ -127,14 +127,14 @@ def write_links(db, guide):
         "sources": places["sources"] | {item: counters for item in only} | {item: [[s["zone"], s["spot"], s["note"]] for s in
                                                [s for s in found if "only while" not in s["note"]] or found]
                                         for item, found in shops().items()},
-    }, "Names that are links, from quest-compass (GPL-3.0-or-later; positions from LandSandBoat).")
+    }, "Names that are links, from vana-suite (GPL-3.0-or-later; positions from LandSandBoat).")
 
 
 PAST = {*range(80, 86), *range(87, 93), *range(94, 100), 136, 137, 138, 155, 156, 164, 171, 175}     # the [S] zones
 
 
 def write_search(db, guide):
-    """What the search field finds, and where monsters and people are (questcompass/search.py). A file per zone,
+    """What the search field finds, and where monsters and people are (vanasuite/search.py). A file per zone,
     and one of names, which is all that is read while you search."""
     data = json.loads((SOURCE / "quests" / "search.json").read_text(encoding="utf8"))
     notorious, campaign = set(data["notorious"]), set(data["campaign"])
@@ -156,7 +156,7 @@ def write_search(db, guide):
                     entry[name] = numbers(places)
                     where.append(f"{zone}:0:0:{len(places)}")
             rows.append(f"{name}\t{','.join(where)}")
-    header = "Monsters and people, from quest-compass (GPL-3.0-or-later; positions from LandSandBoat)."
+    header = "Monsters and people, from vana-suite (GPL-3.0-or-later; positions from LandSandBoat)."
     for zone, found in zones.items():
         write(db, f"zones/{zone}", found, header)
     write(db, "found", {"monsters": "\n".join(index["m"]), "people": "\n".join(index["p"]),
@@ -207,17 +207,17 @@ def main():
         texts.append(page and {"page": page["page"], "url": wiki.url(page["page"]), "changed": page["changed"] or None,
                                "steps": page["steps"]})
 
-    write(db, "quests", index, "Every quest and mission in story order, from quest-compass (GPL-3.0-or-later).")
+    write(db, "quests", index, "Every quest and mission in story order, from vana-suite (GPL-3.0-or-later).")
     for first in range(0, len(quests), CHUNK):
         number = first // CHUNK + 1
-        write(db, f"steps{number}", steps[first:first + CHUNK], "Quest steps from quest-compass (GPL-3.0-or-later).")
+        write(db, f"steps{number}", steps[first:first + CHUNK], "Quest steps from vana-suite (GPL-3.0-or-later).")
         write(words, f"words{number}", {i + 1: t for i, t in enumerate(texts[first:first + CHUNK]) if t},
               f"Text from BG Wiki (https://www.bg-wiki.com), {licence['name']}, {licence.get('url', '')}. Not GPL.")
 
     spots = {int(zone): {name: {"world": s["world"], "map": s.get("map", 0) + 1, "label": s["label"]}
                          for name, s in place["spots"].items()}
              for zone, place in json.loads((SOURCE / "quests" / "places.json").read_text(encoding="utf8"))["zones"].items()}
-    counter_spots = json.loads((SOURCE / "questcompass" / "shops.json").read_text(encoding="utf8"))["counters"]
+    counter_spots = json.loads((SOURCE / "vanasuite" / "shops.json").read_text(encoding="utf8"))["counters"]
     for found in [*shops().values(), counter_spots]:
         for s in found:
             spots.setdefault(s["zone"], {})[s["spot"]] = {"world": s["world"], "map": s.get("map", 0) + 1, "label": s["label"]}
@@ -227,16 +227,16 @@ def main():
                 spots.setdefault(s["zone"], {})[s["spot"]] = {"world": s["world"], "map": s.get("map", 0) + 1, "label": s["label"]}
     write(db, "maps", {name: [{1: s["zone"], 2: s.get("spot", ""), "note": s["note"]} for s in found] for name, found in map_sources().items()},
           "Where each map is bought or obtained: zone, spot, price or how (BG Wiki's facts; positions from LandSandBoat).")
-    write(db, "places", spots, "Places the steps point at, from quest-compass (GPL-3.0-or-later; positions from LandSandBoat).")
+    write(db, "places", spots, "Places the steps point at, from vana-suite (GPL-3.0-or-later; positions from LandSandBoat).")
 
     write_travel(db, ways)
     write_links(db, guide)
     write_search(db, guide)
-    write(db, "skills", json.loads((SOURCE / "questcompass" / "skills.json").read_text(encoding="utf8")),
-          "Skill ranks of the jobs and caps by level, from quest-compass (GPL-3.0-or-later).")
+    write(db, "skills", json.loads((SOURCE / "vanasuite" / "skills.json").read_text(encoding="utf8")),
+          "Skill ranks of the jobs and caps by level, from vana-suite (GPL-3.0-or-later).")
     write(db, "ports", {
         "expansions": [{"id": i, "name": name, "short": short} for i, name, short, _ in EXPANSIONS],
-    }, "The expansions, from quest-compass (GPL-3.0-or-later).")
+    }, "The expansions, from vana-suite (GPL-3.0-or-later).")
 
     # Made by tools/build_models.py and build_mounts.py, which need a LandSandBoat checkout, by build_locks.lua, which
     # needs the Chronicle add-on, and by build_uses.py and build_gearsets.py, which need the wiki dump: those rows stay.
@@ -244,7 +244,7 @@ def main():
     database.put(database.WORDS, words, keep={"uses", *(n for n in database.read(database.WORDS) if n.startswith("gear_"))})
     (database.WORDS.parent / "README.md").write_text(
         "# Text from BG Wiki\n\n`words.db` holds text and names from [BG Wiki](https://www.bg-wiki.com), copied by "
-        f"Quest Compass,\nunder [{licence['name']}]({licence.get('url', '')}). Credit is BG Wiki and its editors; each entry\n"
+        f"Vana'Suite,\nunder [{licence['name']}]({licence.get('url', '')}). Credit is BG Wiki and its editors; each entry\n"
         "names its page and says what was changed. They are **not** under this project's GPL: noncommercial use only,\n"
         "and share alike. Delete this folder to have the add-on without them.\n", encoding="utf8")
     print(f"{len(quests)} quests, {sum(map(lambda t: bool(t), texts))} with BG Wiki text")

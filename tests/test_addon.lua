@@ -32,7 +32,7 @@ windower = {
     },
 }
 _addon = {}
-dofile('addon/questcompass/questcompass.lua')
+dofile('addon/vanasuitelink/vanasuitelink.lua')
 local function read(name) local f = assert(io.open(folder .. 'data/' .. name)); local t = f:read('*a'); f:close(); return t end
 local function same(a, b) if a ~= b then error(('\n got %s\nwant %s'):format(a, b), 2) end end
 
@@ -138,7 +138,7 @@ now = 180; handlers.prerender()
 same(read('progress.json'), before)
 -- A reload keeps the quest logs until a zone change.
 bag_size, handlers = 80, {}
-dofile('addon/questcompass/questcompass.lua')
+dofile('addon/vanasuitelink/vanasuitelink.lua')
 handlers.load(); now = 190; handlers.prerender()
 assert(read('progress.json'):find('"136":"0010', 1, true))
 assert(read('progress.json'):find('"kept":true', 1, true))
@@ -158,7 +158,7 @@ for _, want in ipairs({'"active":"0cf00000', '"0":"0201', '"bytes":"050000000000
     assert(read('progress.json'):find(want, 1, true), want)
 end
 handlers = {}
-dofile('addon/questcompass/questcompass.lua')
+dofile('addon/vanasuitelink/vanasuitelink.lua')
 handlers.load(); now = 220; handlers.prerender()
 for _, want in ipairs({'"active":"0cf00000', '"0":"0201', '"bytes":"0500000000000000"', '"of_unity":6'}) do
     assert(read('progress.json'):find(want, 1, true), 'after a reload: ' .. want)
@@ -202,7 +202,7 @@ local function started_in_a_scene(file)
         f:write(file); f:close()
     end
     status, handlers = 4, {}
-    dofile('addon/questcompass/questcompass.lua')
+    dofile('addon/vanasuitelink/vanasuitelink.lua')
     handlers.load(); now = now + 10; handlers.prerender()
 end
 local own = '{"character":7,"quests":{}}'

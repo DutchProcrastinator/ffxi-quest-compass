@@ -8,9 +8,13 @@ from pathlib import Path
 from .gamemaps import ADDON_DATA, GAME, WINDOWER
 
 ROOT = Path(__file__).resolve().parent.parent
-APP_ID = "io.github.quest_compass.QuestCompass"
-ADDON = Path("addon/questcompass/questcompass.lua")
-LOAD = "lua load questcompass"
+APP_ID = "io.github.vana_suite.VanaSuite"
+ADDON = Path("addon/vanasuitelink/vanasuitelink.lua")
+LOAD = "lua load vanasuitelink"
+# The names until 2027-01: what was kept under them is taken over.
+OLD_APP_ID = "io.github.quest_compass.QuestCompass"
+OLD_NAME = "quest-compass"
+OLD_ADDON = "questcompass"
 LUMORIA = ".var/app/net.windower.Lumoria/config/lumoria/prefixes.json", ".config/lumoria/prefixes.json"
 PREFIXES = (".wine", "Games/*", ".local/share/wineprefixes/*", ".local/share/bottles/bottles/*",
             ".var/app/com.usebottles.bottles/data/bottles/bottles/*", ".local/share/Steam/steamapps/compatdata/*",
@@ -73,12 +77,46 @@ def install_addon(windower):
     except FileNotFoundError:
         there = None
     (folder / "data").mkdir(parents=True, exist_ok=True)
+    take_over(folder.parent / OLD_ADDON / "data", folder / "data")
     if there is not None and (version(there) >= version(ours)):
         return None
     part = folder / f".{ADDON.name}.part"
     part.write_bytes(ours)
     os.replace(part, target)
     return "new" if there is None else "updated"
+
+
+def take_over(old, new):
+    """Copies what the add-on remembered under its old name; what is there already stays."""
+    for file in Path(old).glob("*.txt"):
+        if file.name != "command.txt" and not (new / file.name).exists():
+            (new / file.name).write_bytes(file.read_bytes())
+
+
+def move_old(*folders):
+    """Moves what the app kept under its old name to these folders of its own. What is there already stays."""
+    for new in map(Path, folders):
+        old = new.parent / OLD_NAME
+        if old.is_dir():
+            try:
+                if not new.exists():
+                    old.rename(new)
+                    continue
+                for entry in old.iterdir():
+                    if not (new / entry.name).exists():
+                        entry.rename(new / entry.name)
+            except OSError:
+                pass
+
+
+def replace_old_entry(data):
+    """The app menu entry under the old name becomes one under the new."""
+    data = Path(data)
+    old = data / f"applications/{OLD_APP_ID}.desktop"
+    if old.is_file():
+        add_menu_entry(data)
+        old.unlink()
+        (data / f"icons/hicolor/scalable/apps/{OLD_APP_ID}.svg").unlink(missing_ok=True)
 
 
 def send_command(windower, character, text):
@@ -97,7 +135,7 @@ def quoted(path):
 
 
 def add_menu_entry(data):
-    """Adds Quest Compass, as it stands in this folder, to the app menu. data is the user's data folder."""
+    """Adds Vana'Suite, as it stands in this folder, to the app menu. data is the user's data folder."""
     data = Path(data)
     icon = data / f"icons/hicolor/scalable/apps/{APP_ID}.svg"
     entry = data / f"applications/{APP_ID}.desktop"
@@ -107,9 +145,9 @@ def add_menu_entry(data):
     os.utime(data / "icons/hicolor")  # an icon-theme.cache older than this folder is ignored; otherwise it hides the new icon
     entry.write_text(f"""[Desktop Entry]
 Type=Application
-Name=Quest Compass
+Name=Vana'Suite
 Comment=Live quest guide for Final Fantasy XI
-Exec={quoted(ROOT / "quest-compass")}
+Exec={quoted(ROOT / "vana-suite")}
 Icon={APP_ID}
 Categories=Game;
 StartupWMClass={APP_ID}

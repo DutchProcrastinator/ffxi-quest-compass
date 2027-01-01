@@ -6,8 +6,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from questcompass import guide   # noqa: E402
-from questcompass.search import LIMIT, plain   # noqa: E402
+from vanasuite import guide   # noqa: E402
+from vanasuite.search import LIMIT, plain   # noqa: E402
 
 ZONES = {87: [(0, .8, -424, -208, 156)], 82: [(0, .2, -264, -256, 151)], 89: [(0, .2, -224, -288, 158)],
          26: [(1, .4, -160, -256, 197), (2, .4, -304, -336, 198), (3, .4, -144, -176, 199)]}

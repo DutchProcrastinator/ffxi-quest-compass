@@ -1,5 +1,5 @@
 -- What you put on a map yourself: a click on a square takes it through three colours and off again, a double click
--- puts your marker there, with a route to it (mark_square and place_marker in questcompass/controller.py).
+-- puts your marker there, with a route to it (mark_square and place_marker in vanasuite/controller.py).
 local ui = require('lib/ui')
 local map = require('lib/map')
 local zoom = require('lib/zoom')

@@ -4,7 +4,7 @@ import random
 import unittest
 
 from test_guide import NAMES, ROOT, ZONES, guide
-from questcompass.collect import DEFAULT, NEVER, Order
+from vanasuite.collect import DEFAULT, NEVER, Order
 
 
 def having(missing=()):

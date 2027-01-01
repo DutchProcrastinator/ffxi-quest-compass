@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
-from questcompass.guide import Guide
+from vanasuite.guide import Guide
 from tests.test_guide import NAMES, ZONES
 
 QUESTS = Path(__file__).resolve().parent.parent / "quests"

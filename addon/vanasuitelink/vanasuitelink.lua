@@ -1,15 +1,15 @@
--- Copyright © 2026, quest-compass
+-- Copyright © 2026, vana-suite
 -- SPDX-License-Identifier: GPL-3.0-or-later
 -- This program is free software under the GNU General Public License, version 3 or later, without any warranty:
 -- https://www.gnu.org/licenses/gpl-3.0.html
 
--- Quest Compass: tells the desktop app where you are and how far your quests are.
+-- Vana'Suite: tells the desktop app where you are and how far your quests are.
 -- It sends nothing to the game or the server and only uses files in its data folder. One exception, off unless the player
 -- switches it on in the app: a click there leaves a Superwarp or FastCS command in command.txt, which is run here.
-_addon.name = 'QuestCompass'
-_addon.author = 'quest-compass'
-_addon.version = '0.23'
-_addon.commands = {'questcompass', 'qc'}
+_addon.name = 'VanaSuiteLink'
+_addon.author = 'vana-suite'
+_addon.version = '1.0'
+_addon.commands = {'vanasuitelink', 'vsl', 'qc'}
 
 local POSITION_DELAY, HEARTBEAT, PROGRESS_DELAY = 0.2, 2, 1
 local QUEST_LOG, DIALOG_CHOICE, STATUS_DATA, TELEPORTS = 0x056, 0x05B, 0x063, 6
@@ -662,5 +662,5 @@ windower.register_event('prerender', function()
 end)
 
 windower.register_event('addon command', function()
-    windower.add_to_chat(207, 'Quest Compass: ' .. (last_position and 'sending your position to the app.' or 'nothing sent yet.'))
+    windower.add_to_chat(207, "Vana'Suite: " .. (last_position and 'sending your position to the app.' or 'nothing sent yet.'))
 end)

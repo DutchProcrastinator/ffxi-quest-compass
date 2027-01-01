@@ -1,12 +1,12 @@
-# Quest Companion
+# Vana'Suite
 
 A quest and mission guide inside Final Fantasy XI: the step you are on, its place on the game's own map, and the
 way there with the teleporters you have. Progress is read from your quest logs, key items, inventory and cutscenes.
 
-    //lua load questcompanion
+    //lua load vanasuite
 
 The window opens once your character is in a zone. `//qcm` shows it, `//qcm off` closes it.
-All commands and pages: <https://github.com/DutchProcrastinator/ffxi-quest-compass>
+All commands and pages: <https://github.com/DutchProcrastinator/vana-suite>
 
 - Under the goal's name on the map: how long the walk takes, mounted where a mount can be called.
 - The square under the mouse lights up and shows its name.

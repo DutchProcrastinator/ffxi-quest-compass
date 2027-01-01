@@ -1,4 +1,4 @@
--- Waiting for a new game day or real day (time_waits and on in quest-compass's questcompass/guide.py), or for
+-- Waiting for a new game day or real day (time_waits and on in vana-suite's vanasuite/guide.py), or for
 -- the hours of the game's day at which a step works: a wait with from and to instead of day.
 -- times (memory.waits): wait key -> when its start was first seen, in seconds since 1970.
 local clock = require('lib/clock')

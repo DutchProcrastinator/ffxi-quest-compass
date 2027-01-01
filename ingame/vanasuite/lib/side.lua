@@ -11,7 +11,7 @@ local marks = require('lib/marks')
 local side = {}
 local TITLE, EDGE, GRIP, BELOW = 30, 8, 14, 116     -- BELOW: the room for the words and buttons under the map
 local SMALLEST, DOT = 240, 6
-local surface = ui.surface('questcompanion_map_')
+local surface = ui.surface('vanasuite_map_')
 local app                       -- as in the add-on: res, zone, memory
 local folder, icons
 local shown                     -- {name, url, places, index, monster, big}

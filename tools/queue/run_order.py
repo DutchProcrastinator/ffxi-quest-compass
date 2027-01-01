@@ -6,7 +6,7 @@ import argparse, json, re, shutil, subprocess, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-ROOT = Path("/root/quest-compass-agy")
+ROOT = Path("/root/vana-suite-agy")
 REPO, SERVER, JOBS = ROOT / "repo", ROOT / "server", ROOT / "jobs"
 MODEL = "gemini-4-neon-low"
 # SSH_CONNECTION: without it agy does not find its login under systemd.

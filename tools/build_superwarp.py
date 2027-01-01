@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """tools/build_superwarp.py SUPERWARP_FOLDER
 
-Writes questcompass/superwarp.json: the shortest part of each zone name that the Superwarp add-on still takes for that
+Writes vanasuite/superwarp.json: the shortest part of each zone name that the Superwarp add-on still takes for that
 zone, per teleport system. Reads the zone names from the add-on's own map files. Needs luajit.
 """
 import json
@@ -57,7 +57,7 @@ def main():
                               capture_output=True, text=True, check=True).stdout
         zones = dict(line.split("\t") for line in text.splitlines())
         out[system] = {plain(name): [shortest(name, list(zones)), one == "1"] for name, one in sorted(zones.items())}
-    target = Path(__file__).resolve().parent.parent / "questcompass/superwarp.json"
+    target = Path(__file__).resolve().parent.parent / "vanasuite/superwarp.json"
     target.write_text(json.dumps(out, separators=(",", ":"), sort_keys=True) + "\n", encoding="utf8")
 
 

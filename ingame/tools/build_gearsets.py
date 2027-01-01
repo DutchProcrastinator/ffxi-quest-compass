@@ -1,7 +1,7 @@
 """Makes the gear sets of the Upgrades page from BG Wiki's "All Jobs Gear Sets" pages: bg-wiki/items/gearsets.json for the app
-and the rows gear_<job> of questcompanion/bg-wiki/words.db for the add-on.
+and the rows gear_<job> of vanasuite/bg-wiki/words.db for the add-on.
 
-    python3 companion/tools/build_gearsets.py [FOLDER]      FOLDER holds bg-wiki.jsonl.gz, by default ~/.local/share/bg-wiki
+    python3 ingame/tools/build_gearsets.py [FOLDER]      FOLDER holds bg-wiki.jsonl.gz, by default ~/.local/share/bg-wiki
 """
 import gzip
 import json
@@ -12,7 +12,7 @@ from pathlib import Path
 import database
 from build_data import ROOT, SOURCE, lua
 from build_uses import plain, templates, title
-from questcompass.guide import Guide
+from vanasuite.guide import Guide
 
 PAGES = "All Jobs Gear Sets/"
 JOBS = {"Warrior": "WAR", "Monk": "MNK", "White Mage": "WHM", "Black Mage": "BLM", "Red Mage": "RDM", "Thief": "THF",
@@ -167,7 +167,7 @@ def main(folder):
     rows = ",\n".join(f"  {json.dumps(job)}: {json.dumps(jobs[job], ensure_ascii=False)}" for job in sorted(jobs))
     path = SOURCE / "bg-wiki" / "items" / "gearsets.json"
     froms = ",\n".join(f"  {json.dumps(item, ensure_ascii=False)}: {json.dumps(found, ensure_ascii=False)}" for item, found in came.items())
-    path.write_text(f'{{\n"about": {json.dumps(about + " Made by companion/tools/build_gearsets.py.")},\n"jobs": {{\n{rows}\n}},\n'
+    path.write_text(f'{{\n"about": {json.dumps(about + " Made by ingame/tools/build_gearsets.py.")},\n"jobs": {{\n{rows}\n}},\n'
                     f'"from": {{\n{froms}\n}}\n}}\n', encoding="utf8")
     for found in jobs.values():
         names = {item_name(i) for *_, items in found["sets"] for i in items}

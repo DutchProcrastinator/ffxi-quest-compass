@@ -1,11 +1,11 @@
-"""Makes questcompanion/icons/ from quest-compass's sidebar drawings, with ImageMagick: python3 tools/build_icons.py"""
+"""Makes vanasuite/icons/ from vana-suite's sidebar drawings, with ImageMagick: python3 tools/build_icons.py"""
 import re
 import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT.parent / "ui" / "index.html"
-OUT = ROOT / "questcompanion" / "icons"
+OUT = ROOT / "vanasuite" / "icons"
 SIZE = 24
 
 
@@ -46,7 +46,7 @@ def fade(name, top, bottom):
 OUT.mkdir(exist_ok=True)
 # The sidebar's drawings, idle and chosen, in each style that shows icons.
 TINTS = {"mythril": ("#737f8d", "#ff7a5c"), "cartographer": ("#8b939c", "#ffc24d")}
-# The log has no button in quest-compass: its drawing is the add-on's own, a list.
+# The log has no button in vana-suite: its drawing is the add-on's own, a list.
 LOG = '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'
 drawings = re.findall(r'<button id="go(\w+)"[^>]*><svg viewBox="0 0 24 24"[^>]*>(.*?)</svg>', PAGE.read_text(encoding="utf8"))
 for name, drawing in drawings + [("log", LOG)]:

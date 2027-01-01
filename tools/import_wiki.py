@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_quest import ROOT, Server, key   # noqa: E402
-from questcompass import gamemaps           # noqa: E402
+from vanasuite import gamemaps           # noqa: E402
 from search_wiki import FOLDER, pages       # noqa: E402
 
 QUESTS = ROOT / "quests"
@@ -432,7 +432,7 @@ def main():
     parser.add_argument("--drive-c", type=Path)
     options = parser.parse_args()
     drive_c = options.drive_c
-    config = Path("~/.config/quest-compass/config.json").expanduser()
+    config = Path("~/.config/vana-suite/config.json").expanduser()
     if not drive_c and config.exists():
         found = json.loads(config.read_text(encoding="utf8")).get("drive_c")
         drive_c = Path(found) if found else None

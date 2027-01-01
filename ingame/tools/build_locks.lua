@@ -1,4 +1,4 @@
--- Makes the row locks of questcompanion/guide.db and questcompass/locks.json (for the app), what has to be
+-- Makes the row locks of vanasuite/guide.db and vanasuite/locks.json (for the app), what has to be
 -- done before the game offers a Record of Eminence, from the files of the Chronicle add-on (https://github.com/jintawk/ffxi-chronicle, BSD 3-clause).
 -- Run: luajit tools/build_locks.lua <Windower>/addons/chronicle
 local chronicle = assert(arg[1], 'name the folder of the chronicle add-on')
@@ -52,8 +52,8 @@ local lines, needed, told = {}, {}, {}
 for _, line in ipairs(notice) do lines[#lines + 1] = quoted((line:gsub('^%-%- ?', ''))) end
 for _, id in ipairs(sorted(gates)) do needed[#needed + 1] = ('"%d": [%s]'):format(id, gates[id]) end
 for _, id in ipairs(sorted(unlocks)) do told[#told + 1] = ('"%d": %s'):format(id, quoted(unlocks[id])) end
-local json = assert(io.open((arg[0]:match('^(.*)/') or '.') .. '/../../questcompass/locks.json', 'w'))
-json:write('{\n"about": "Made by companion/tools/build_locks.lua from the Chronicle add-on. gates: what a record waits for, ',
+local json = assert(io.open((arg[0]:match('^(.*)/') or '.') .. '/../../vanasuite/locks.json', 'w'))
+json:write('{\n"about": "Made by ingame/tools/build_locks.lua from the Chronicle add-on. gates: what a record waits for, ',
            'as kind * 65536 + value. hidden: records no menu shows, and how to set them.",\n"notice": [\n', table.concat(lines, ',\n'),
            '\n],\n"gates": {\n', table.concat(needed, ',\n'), '\n},\n"hidden": {\n', table.concat(told, ',\n'), '\n}\n}\n')
 json:close()

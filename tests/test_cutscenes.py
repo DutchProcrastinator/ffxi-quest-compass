@@ -3,8 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from questcompass import cutscenes
-from questcompass.guide import reading
+from vanasuite import cutscenes
+from vanasuite.guide import reading
 
 
 def block(actor, events, constants, code):

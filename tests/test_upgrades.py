@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from questcompass import profile, upgrades
+from vanasuite import profile, upgrades
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -104,7 +104,7 @@ class UpgradesTest(unittest.TestCase):
         names = {item.split(" (")[0] for found in table.values() for *_, items in found["sets"] for item in items}
         self.assertFalse(names & {"Arc. Bracca +4", "Plun. Poulaines +5"})
         self.assertLessEqual({"Arc. Braccae +4", "Plun. Poulaines +4"}, names)
-        with contextlib.closing(sqlite3.connect(ROOT / "companion" / "questcompanion" / "bg-wiki" / "words.db")) as db:
+        with contextlib.closing(sqlite3.connect(ROOT / "ingame" / "vanasuite" / "bg-wiki" / "words.db")) as db:
             addon = "".join(body for body, in db.execute("SELECT body FROM data WHERE name LIKE 'gear!_%' ESCAPE '!'"))
         self.assertTrue("Arc. Braccae +4" in addon and "Arc. Bracca +4" not in addon and "Plun. Poulaines +5" not in addon)
 

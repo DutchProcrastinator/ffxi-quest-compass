@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """tools/build_skills.py SKILLS_YAML
 
-Writes questcompass/skills.json: per combat and magic skill the rank of each job, and per rank the cap at every level.
+Writes vanasuite/skills.json: per combat and magic skill the rank of each job, and per rank the cap at every level.
 SKILLS_YAML is data/skills.yaml of LandSandBoat's server (branch base).
 """
 import json
@@ -35,7 +35,7 @@ def main():
     used = {letter for jobs in table["ranks"].values() for letter in jobs.values()}
     if short or used - table["caps"].keys() or not table["ranks"]:
         sys.exit("The file is not as expected.")
-    target = Path(__file__).resolve().parent.parent / "questcompass/skills.json"
+    target = Path(__file__).resolve().parent.parent / "vanasuite/skills.json"
     target.write_text(json.dumps(table, separators=(",", ":")) + "\n", encoding="utf8")
     print(f"{target.name}: {len(table['ranks'])} skills")
 

@@ -1,4 +1,5 @@
 # HANDOFF.md
+Renamed to Vana'Suite (2027-01-02): repo `vana-suite`, package `vanasuite/`, app add-on `addon/vanasuitelink`, in-game add-on `ingame/vanasuite` (2.0.0), releases `vanasuite-v…`. Older lines below use the old names. The old project folder name is a symlink. The `agy` server's `repo/` needs `git pull` before a run; jobs written before it use `questcompass/` paths.
 Written 2027-01-02. How things work: `docs/notes.md`. Older work: "Recently Completed" in `TASKS.md`.
 
 ## Completed
@@ -47,7 +48,7 @@ Written 2027-01-02. How things work: `docs/notes.md`. Older work: "Recently Comp
 
 ## Where things are
 - The owner's standing yes: a GitHub release for each new add-on version.
-- Windower (`Windower4/`) and the game are below the `drive_c` named in `~/.config/quest-compass/config.json`.
+- Windower (`Windower4/`) and the game are below the `drive_c` named in `~/.config/vana-suite/config.json`.
 - Test server: `~/Documents/Projects/ffxi/lsb-test-server/server.sh start|stop|status|logs <name>|gm <character>`; Windower profile "Test server".
 - The owner's in-game check list for the add-on: `companion/TESTING.local.md` (not committed).
 - The GitHub fork `Lua` stays: it carries the open now-playing pull request. Windower pull request 2626 is closed.

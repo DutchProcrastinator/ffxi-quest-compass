@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make questcompass/longer.json: longer names in the guide's texts that hold a link name, so the short one is not
+"""Make vanasuite/longer.json: longer names in the guide's texts that hold a link name, so the short one is not
 linked inside them ("Walnut" in "Walnut Door", "Twitherym" in "Twitherym Wings").
 
     tools/build_longer.py [WIKI FOLDER]
@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
-from questcompass.guide import Guide  # noqa: E402
+from vanasuite.guide import Guide  # noqa: E402
 from search_wiki import FOLDER, pages  # noqa: E402
 
 # Places that neither source has a name for.
@@ -94,7 +94,7 @@ def main():
     titles |= {*search["monsters"], *search["people"], *MORE}
     found = longer(texts(), set(guide.links), guide.quest_links, titles)
     about = "Made by tools/build_longer.py: longer names (BG Wiki titles, LandSandBoat) that no short link is made inside."
-    (ROOT / "questcompass" / "longer.json").write_text(
+    (ROOT / "vanasuite" / "longer.json").write_text(
         json.dumps({"about": about, "names": found}, ensure_ascii=False, indent=0) + "\n", encoding="utf8")
     print(len(found), "longer names")
 

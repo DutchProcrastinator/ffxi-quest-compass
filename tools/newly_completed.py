@@ -14,14 +14,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from questcompass import setup                                  # noqa: E402
-from questcompass.controller import ADDON_DATA, load, save      # noqa: E402
-from questcompass.gamemaps import GameMaps                      # noqa: E402
-from questcompass.guide import Guide                            # noqa: E402
+from vanasuite import setup                                  # noqa: E402
+from vanasuite.controller import ADDON_DATA, load, save      # noqa: E402
+from vanasuite.gamemaps import GameMaps                      # noqa: E402
+from vanasuite.guide import Guide                            # noqa: E402
 
 
 def folder(variable, default):
-    return Path(os.environ.get(variable) or Path.home() / default) / "quest-compass"
+    return Path(os.environ.get(variable) or Path.home() / default) / "vana-suite"
 
 
 def main():

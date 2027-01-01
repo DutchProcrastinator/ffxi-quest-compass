@@ -1,4 +1,4 @@
--- Which map of a zone belongs to a position, from the ground in the game's own zone files (questcompass/floors.py).
+-- Which map of a zone belongs to a position, from the ground in the game's own zone files (vanasuite/floors.py).
 -- Read-only. The ground is stored as pieces: a mesh, where it stands, and the number of the map the game shows there.
 local budget = require('lib/budget')
 local map = require('lib/map')

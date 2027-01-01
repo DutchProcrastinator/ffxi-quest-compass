@@ -1,6 +1,6 @@
 """A still picture of a monster, drawn from the game's own model files and kept in memory only. Nothing is written.
 
-A port of companion/questcompanion/lib/model.lua. The formats are as in github.com/teschnei/lotus-ffxi (ffxi/dat/os2,
+A port of ingame/vanasuite/lib/model.lua. The formats are as in github.com/teschnei/lotus-ffxi (ffxi/dat/os2,
 sk2, mo2 and dxt3). No GUI code."""
 import io
 import json
@@ -10,7 +10,7 @@ from pathlib import Path
 
 SIZE, EDGE = 256, 8
 YAW, PITCH = math.radians(-60), math.radians(12)      # turned a little from facing you
-# Which model each monster has, made from the server emulator by companion/tools/build_models.py.
+# Which model each monster has, made from the server emulator by ingame/tools/build_models.py.
 MODELS = json.loads(Path(__file__).with_name("models.json").read_text(encoding="utf8"))
 
 

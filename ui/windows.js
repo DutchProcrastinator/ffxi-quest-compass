@@ -1,5 +1,5 @@
 "use strict";
-// Windows only (questcompass/win.py): makes the page talk to the app the way app.js expects, and adds what GTK does outside the page.
+// Windows only (vanasuite/win.py): makes the page talk to the app the way app.js expects, and adds what GTK does outside the page.
 (() => {
   const waiting = [];
   let api = null;
@@ -83,7 +83,7 @@
     button(main, "Choose folder…", () => say({folder: true}));
   };
   window.showLoading = command => {
-    const main = screen("The add-on is in Windower", "It tells Quest Compass where you are. It sends nothing to the game unless you switch that on in Settings.");
+    const main = screen("The add-on is in Windower", "It tells Vana'Suite where you are. It sends nothing to the game unless you switch that on in Settings.");
     for (const [title, text] of [["Now: type this in the game", "//" + command],
       ["At every start: add this line at the end of Windower's scripts\\init.txt", command]])
       row(main, title, text, "Copy", () => navigator.clipboard.writeText(text).then(() => window.toast("Copied")));

@@ -1,7 +1,7 @@
 """The bar at the bottom: what it says about the character."""
 import unittest
 
-from questcompass.guide import stats
+from vanasuite.guide import stats
 
 
 class Bar(unittest.TestCase):

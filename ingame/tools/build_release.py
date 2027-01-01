@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make the release zip, dist/questcompanion-VERSION.zip (not committed). Publishes nothing.
+"""Make the release zip, dist/vanasuite-VERSION.zip (not committed). Publishes nothing.
 
   python3 tools/build_release.py
 """
@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ADDON = ROOT / "questcompanion"
+ADDON = ROOT / "vanasuite"
 DIST = ROOT / "dist"
 
 
@@ -21,12 +21,12 @@ def files():
 
 
 def main():
-    version = re.search(r"_addon\.version = '([^']+)'", (ADDON / "questcompanion.lua").read_text()).group(1)
+    version = re.search(r"_addon\.version = '([^']+)'", (ADDON / "vanasuite.lua").read_text()).group(1)
     shutil.rmtree(DIST, ignore_errors=True)
     DIST.mkdir()
-    with zipfile.ZipFile(DIST / f"questcompanion-{version}.zip", "w", zipfile.ZIP_DEFLATED) as release:
+    with zipfile.ZipFile(DIST / f"vanasuite-{version}.zip", "w", zipfile.ZIP_DEFLATED) as release:
         for path in files():
-            release.write(path, Path("questcompanion") / path.relative_to(ADDON))
+            release.write(path, Path("vanasuite") / path.relative_to(ADDON))
     print(f"{version}: {DIST.relative_to(ROOT)}/")
 
 
