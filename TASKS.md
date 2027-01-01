@@ -21,6 +21,16 @@ The quest data, shared code and tests are copied (2026-12-31). Each item below i
 - [x] Cutscene times at your own reading speed, with the scripts' pauses (2027-01-01, `questcompass/pace.py`, add-on 0.16). Not tried in the game.
 - [x] Progress: held during cutscenes and zoning; story order until Wings of the Goddess; a picked quest or expansion ends at logout; optional steps (the last already with the data patches). Not tried in the game.
 - [x] Warp Ring still equipped warning (2027-01-01). Not tried in the game.
+- [ ] A size setting for the window and its text (the add-on has 80% to 150%).
+- [ ] Mark a map square (the add-on's `//qcm h-7`).
+- [ ] Cutscenes answered while the app is closed are forgotten after a relog: the app's add-on keeps the last 50 in memory only (the in-game one saves them all per character). The timed ones for reading speed likewise.
+- [ ] Settings per character, as in the add-on; the app keeps one set for all. Ask the owner whether they want this.
+
+## To port to the add-on
+- [ ] A "Zoom to route" button on the map (there is the setting and the wheel).
+- [ ] Gathering points seen are only recorded for the current step's kind, with the quest page open in that zone; the app records all four kinds whenever you play.
+- [ ] A countdown shows on the map only, so a zone without a map would have none (the app shows it above the step's text). Not checked whether a timed zone lacks a map.
+- [ ] Enter and the arrow keys don't pick a search result.
 
 ## Immediate Next Steps
 44. Check in the game (the owner): the countdown in a timed battlefield or instance (does it start at the right moment, and does it match the log's time warnings? Everbloom Hollow itself was finished before the timer existed), and the square under the mouse in the add-on's two maps.
@@ -66,7 +76,7 @@ The quest data, shared code and tests are copied (2026-12-31). Each item below i
     - Tests: the timing in `tests/test_addon.lua`, the median and filtering in Python.
 
 ## Asked 2027-01-01 (not started)
-- [ ] Check for more things that didn't get ported properly, both ways between the app and the add-on (`AGENTS.md`: a feature goes in both forms).
+- [x] Check for more things that didn't get ported properly, both ways (2027-01-01): small gaps ported (app add-on 0.21, companion 1.3.5); the rest is under "To port" above. Not tried in the game.
 - [ ] "Data gathering" button: collect the quests the player has completed into a file, and one button opens a GitHub issue in the browser with the text already pasted, so the player only submits it. Each entry: quest id, name and a checksum, so the owner can match quests without mix-ups. Open questions before building: the issue's URL length limit (a long list may need a file instead), whether a character name or id goes in (no: `AGENTS.md`, and the owner's privacy rule), and where the file is kept. Both forms.
 - [ ] About button: an About entry (in the app's settings or sidebar, and in the add-on's Settings page) with the version, the licence, BG Wiki's credit and licence link (CC BY-NC-SA 3.0, as `AGENTS.md` requires), and the project's links. Ask the owner what else goes on it before building. Both forms.
 
