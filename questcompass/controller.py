@@ -12,13 +12,16 @@ import time
 from pathlib import Path
 from typing import NamedTuple
 
-from . import banners, currencies, demo, items, profile, records, setup, upgrades
-from .gamemaps import ADDON_DATA, SUPERWARP, GameMaps, OfflineMaps, SavedMaps
+from . import banners, currencies, demo, items, models, profile, records, setup, upgrades
+from .gamemaps import ADDON_DATA, SUPERWARP, GameMaps, OfflineMaps, SavedMaps, find_ignoring_case
 from .collect import DEFAULT
+from .floors import REACH
 from .guide import CAMPAIGNS, EXPANSIONS, Guide, last_seen, series_of, set_game_clock
-from .travel import CLAIM, WARP
+from .travel import CLAIM, KINDS, WARP
 
 ROOT = Path(__file__).resolve().parent.parent
+# Zones where a mount can be called, from the server emulator (companion/tools/build_mounts.py).
+MOUNTS = frozenset(json.loads(Path(__file__).with_name("mounts.json").read_text(encoding="utf8")))
 TICK_MS, SILENT_AFTER, LOOK_AGAIN = 200, 8, 5      # seconds, the last two
 BONUSES = {249: "experience point", 579: "capacity point"}     # the game's status effects for them: Dedication, Commitment
 GONE_AFTER = 10                                                 # seconds: after a zone change the game may send the effects late
@@ -82,6 +85,8 @@ class Controller:
         self.floor = None, None     # zone, and which of its maps the player is on
         self.page, self.page_shown = "", None       # "ports", "tour", "currencies", "guides", "settings" or "" for the main page, and what it showed last
         self.res, self.icons, self.banners = None, {}, {}    # Windower's lists, and the pictures read so far
+        self.pictures = {}          # model number -> picture of a monster
+        self.has_superwarp = self.has_fastcs = False
         self.tour_key, self.tour_plan, self.tour_to = None, None, None      # what the plan was made for; (rows, lost); its next stop
         self.seen = None            # (progress, events) the page was last filled with
         self.destination = None     # (zone, spot or teleporter) of a route the player asked for, or the name of an item to buy
@@ -139,9 +144,10 @@ class Controller:
             self.guide = Guide(ROOT / "quests", self.maps.zones, self.maps.names)
             self.guide.floor = self.maps.floor
             self.guide.dialog = self.maps.dialog
-            self.guide.superwarp = bool(windower) and (windower / SUPERWARP).is_file()
+            self.has_superwarp = bool(windower) and (windower / SUPERWARP).is_file()
+            self.has_fastcs = bool(windower) and find_ignoring_case(windower, "addons/fastcs/fastcs.lua") is not None
             self.files = GameFiles(self.saved.folder if self.offline else windower / ADDON_DATA)
-            self.res, self.icons, self.banners = profile.Resources(windower or Path()), {}, {}
+            self.res, self.icons, self.banners, self.pictures = profile.Resources(windower or Path()), {}, {}, {}
             self.keep_table()
             self.trip = self.seen = None
             self.front.load_page()
@@ -160,11 +166,18 @@ class Controller:
         """What the settings page shows."""
         return {"wording": "wiki" if self.state.get("wording") == "wiki" else "own",
                 "saveMaps": self.state.get("save_maps", True) is not False, "notify": self.state.get("notify", True) is not False,
-                "dangers": self.state.get("dangers", True) is not False, "stepIcons": self.state.get("step_icons") is True}
+                "dangers": self.state.get("dangers", True) is not False, "stepIcons": self.state.get("step_icons") is True,
+                "dangersOnFoot": self.state.get("dangers_on_foot") is True, "zoomRoute": self.state.get("zoom_route") is True,
+                "zoomClose": self.state.get("zoom_close") is True, "superwarp": self.state.get("superwarp", True) is not False,
+                "fastcs": self.state.get("fastcs", True) is not False}
 
     def change_settings(self, change):
         if change.get("wording") in ("own", "wiki"):
             self.state["wording"] = change["wording"]
+        for name, key in (("dangersOnFoot", "dangers_on_foot"), ("zoomRoute", "zoom_route"), ("zoomClose", "zoom_close"),
+                          ("superwarp", "superwarp"), ("fastcs", "fastcs")):
+            if name in change:
+                self.state[key] = bool(change[name])
         if "stepIcons" in change:
             self.state["step_icons"] = bool(change["stepIcons"])
         if "dangers" in change:
@@ -298,6 +311,8 @@ class Controller:
             self.front.choose_folder()
         if "marks" in message and self.maps:
             self.mark(message["marks"])
+        if "use" in message and self.maps:
+            self.use(*message["use"])
         if "map" in message:
             self.number = int(message["map"])
         if "extra" in message and self.maps:
@@ -377,6 +392,18 @@ class Controller:
         if not self.is_demo:
             save(self.dirs.state, self.state)
 
+    def use(self, kind, on):
+        """Whether routes may go by this kind of travel, or Warp. Off stays off until switched on again."""
+        if kind == WARP or kind in KINDS:
+            memory = self.memory()
+            unused = set(memory.get("unused", ())) - {kind} | (set() if on else {kind})
+            memory["unused"] = sorted(unused)
+            self.keep()
+
+    def marks(self, memory):
+        """What the player says about teleporters, and the ways of travel they switched off."""
+        return memory.get("marks", {}) | {"unused": memory.get("unused", [])}
+
     def show_page(self, page):
         self.page, self.page_shown = page if page in PAGES else "", None
         if self.page == "tour" and self.maps and not self.tour()["on"]:
@@ -417,7 +444,7 @@ class Controller:
         have = frozenset(name for name, (state, _) in guide.ways.owned(progress, marks).items() if state)
         start = self.start(position)
         # A place that becomes known, or another home point to warp to: plan again.
-        key = getattr(self, "character", None), frozenset(p["id"] for p in stops), have, start is None, marks.get(WARP)
+        key = getattr(self, "character", None), frozenset(p["id"] for p in stops), have, start is None, marks.get(WARP), tuple(marks["unused"])
         if key != self.tour_key:
             if self.tour_key and self.tour_key[0] == key[0] and self.tour_plan:
                 self.tour_plan = tuple([r for r in part if (r[0] if isinstance(r, tuple) else r)["id"] in key[1]] for part in self.tour_plan)
@@ -538,7 +565,7 @@ class Controller:
             self.destination, self.option, self.number = None, None, None      # claimed: back to the quest
         self.guide.join(memory.get("campaign") or self.guide.campaign_of(progress))
         self.guide.home = memory.get("home")
-        marks, choice = memory.get("marks", {}), self.tour()
+        marks, choice = self.marks(memory), self.tour()
         missing = self.plan_tour(position, progress, marks) if choice["on"] or self.page == "tour" else []
         stop = self.guide.tour_stop(self.tour_plan) if choice["on"] else None
         destination = self.destination or stop and stop["to"]
@@ -560,11 +587,7 @@ class Controller:
             if self.place and place[1:] != self.place[1:]:
                 self.peek = None        # the quest moved on: show where it is now
             self.place, self.option = place, None
-        floor = self.maps.floor(place[0], *(position[k] for k in "xyz")) if all(k in position for k in "xyz") else None
-        if floor is None and self.floor[0] == place[0]:
-            floor = self.floor[1]       # between floors, or on ground without a map: stay on the last one
-        elif floor is None and self.state.get("floor", [None])[0] == place[0]:
-            floor = self.state["floor"][1]      # back in view after logging out
+        floor = self.floor_of(place[0], position)
         if (place[0], floor) != self.floor:
             self.floor, self.number = (place[0], floor), None
             if not self.is_demo and place[0]:
@@ -587,11 +610,15 @@ class Controller:
                     memory["hours"] = wanted
                     self.keep()
             self.notifier.update(self.state.get("notify", True) is not False, quest["id"], place[2], due)
-        view = self.guide.view(position, progress, events, manual, self.option, self.number, memory.get("marks"), quest["id"],
+        self.guide.superwarp = self.has_superwarp and self.state.get("superwarp", True) is not False
+        self.guide.fastcs = self.has_fastcs and self.state.get("fastcs", True) is not False
+        on_foot = self.state.get("dangers_on_foot") is True and place[0] in MOUNTS
+        view = self.guide.view(position, progress, events, manual, self.option, self.number, marks, quest["id"],
                                None if self.peek is not None else destination, self.state.get("wording"), undone, floor, times=times, peek=self.peek,
                                ticked=self.guide.extras_ticked(quest, memory),
-                               dangers=self.state.get("dangers", True) is not False, bags=self.about("items").get("bags"),
+                               dangers=self.state.get("dangers", True) is not False and not on_foot, bags=self.about("items").get("bags"),
                                icons=self.state.get("step_icons") is True)
+        view["zoomRoute"], view["zoomClose"] = self.state.get("zoom_route") is True, self.state.get("zoom_close") is True
         view["back"] = bool(self.back)
         view["picked"] = memory.get("quest") == quest["id"]
         view["bonus"] = bonus
@@ -637,6 +664,19 @@ class Controller:
         self.front.subtitle(view["zoneName"] + cell)
         self.front.evaluate(f"show({json.dumps(view)})")
 
+    def floor_of(self, zone, position):
+        """The map the player is on, None when not known. At the edge of a ledge there can be no ground right under them,
+        only that of another floor far down: then they are still on the map they were on."""
+        at = [position[k] for k in "xyz"] if all(k in position for k in "xyz") else None
+        floor = self.maps.floor(zone, *at, REACH) if at else None
+        if floor is not None:
+            return floor
+        if self.floor[0] == zone and self.floor[1] is not None:
+            return self.floor[1]
+        if self.state.get("floor", [None])[0] == zone and self.state["floor"][1] is not None:
+            return self.state["floor"][1]      # back in view after logging out
+        return self.maps.floor(zone, *at) if at else None      # without one to keep, what lies below has to do
+
     def character_page(self):
         """What the profile, inventory or equipment page shows."""
         return getattr(profile, self.page)(self.res, self.about("profile" if self.page == "profile" else "items"))
@@ -654,6 +694,13 @@ class Controller:
                 print(f"Icon of item {number}: {error}", file=sys.stderr)
                 return None
         return self.icons[number]
+
+    def picture(self, number):
+        """A monster's model drawn from the game's files, as PNG, or None."""
+        if number not in self.pictures:
+            data = self.maps.dat(models.file_number(number)) if isinstance(self.maps, GameMaps) else None
+            self.pictures[number] = data and models.picture(data)
+        return self.pictures[number]
 
     def banner(self, expansion):
         """An expansion's banner from the game's files, as PNG, or None."""
@@ -687,6 +734,11 @@ class Controller:
             data = self.icon(int(path[5:].removesuffix(".png")))
             if data is None:
                 raise ValueError("no icon")
+            return data, TYPES[".png"]
+        if path.startswith("model/"):
+            data = self.picture(int(path[6:].removesuffix(".png")))
+            if data is None:
+                raise ValueError("no picture")
             return data, TYPES[".png"]
         if path.startswith("banner/"):
             data = self.banner(path[7:].removesuffix(".png"))

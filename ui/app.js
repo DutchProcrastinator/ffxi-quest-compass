@@ -1,7 +1,7 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const send = message => window.webkit.messageHandlers.compass.postMessage(JSON.stringify(message));
-let fit = false, view = null, zone = null, turn = 0;
+let view = null, zone = null, turn = 0;
 const drawn = {};
 
 // Rebuild a part of the page only when it changed, so focus and scrolling stay put.
@@ -76,7 +76,7 @@ function openSpawns(name, address) {
   const places = spawns[name];
   const draw = number => {
     const place = places[number], [low, high] = place.level;
-    drawSpawns({...place, map: 0, text: `${place.zoneName}, level ${low === high ? low : `${low} to ${high}`}. ${place.dots.length} spawn points, most at ${place.squares.join(", ")}. Not checked in the game.`,
+    drawSpawns({...place, name, map: 0, text: `${place.zoneName}, level ${low === high ? low : `${low} to ${high}`}. ${place.dots.length} spawn points, most at ${place.squares.join(", ")}. Not checked in the game.`,
       send: place.route && {destination: place.route}});
   };
   // Start with the zone you are in.
@@ -102,7 +102,7 @@ window.showMaps = (name, maps) => {
 window.showPlace = found => {
   const draw = number => {
     const m = found.maps[number];
-    drawSpawns({...m, zone: found.zone, zoneName: found.zones.find(([id]) => id === found.zone)[1], to: m.route?.label,
+    drawSpawns({...m, name: found.name, picture: found.picture, zone: found.zone, zoneName: found.zones.find(([id]) => id === found.zone)[1], to: m.route?.label,
       send: m.route && {go: m.route.to}});
   };
   options("spawnzone", found.zones.map(([id, name]) => [name, id]), found.zone, zone => send({look: [found.kind, found.name, zone]}));
@@ -126,6 +126,13 @@ function startSpawns(name, address) {
 }
 function drawSpawns(place) {
   hunt = place;
+  const picture = $("spawnpicture");
+  picture.hidden = !place.picture;
+  if (place.picture) {
+    picture.setAttribute("aria-label", `Picture of ${place.name}`);
+    picture.classList.remove("big");
+    $("spawnpictureimg").src = `model/${place.picture}.png`;
+  }
   $("spawntext").textContent = place.text;
   $("spawnmap").setAttribute("aria-label", `Map of ${place.zoneName}` + (place.dots.length ? ` with ${place.dots.length} places` : ""));
   $("spawnmap").style.display = place.map === null ? "none" : "";
@@ -151,7 +158,13 @@ function drawSpawns(place) {
 // Dots and your arrow keep their size on screen. The arrow follows you while the map is open.
 function markSpawns() {
   if (!$("spawns").open) return;
-  const scale = 512 / ($("spawnmap").clientWidth || 512), me = view?.zone === hunt.zone && view.map === hunt.map && view.me;
+  spawnZoom.on(`${hunt.zone} ${hunt.map} ${hunt.name}`);
+  const box = spawnZoom.box();
+  $("spawnmap").setAttribute("viewBox", box.join(" "));
+  const scale = box[2] / ($("spawnmap").clientWidth || 512), me = view?.zone === hunt.zone && view.map === hunt.map && view.me;
+  const text = coords(me, $("spawnmap"), box);
+  $("spawncoords").hidden = !text || $("spawnmap").style.display === "none";
+  $("spawncoords").textContent = text;
   $("spawndots").style.setProperty("--scale", scale);
   $("spawnme").style.display = me ? "" : "none";
   if (me) $("spawnme").setAttribute("transform", `translate(${me.at.join(" ")}) rotate(${me.turn}) scale(${scale})`);
@@ -344,6 +357,7 @@ function drawText(v) {
   }
   write("text", v.text);
   $("length").textContent = v.length || "";
+  $("unload").hidden = !v.fastcs;
   $("noquote").hidden = !v.noQuote;
   $("quote").hidden = !v.quote;
   part("quote", v.quote, () => {
@@ -604,7 +618,7 @@ function drawTravel(v) {
     const focused = document.activeElement?.dataset?.option, helped = document.activeElement?.dataset?.key;
     $("tip").hidePopover();
     const nodes = [make("h3", `${allRoutes ? "Ways" : "Way"} to ${t.to}`)];
-    if (!t.options.length) nodes.push(make("p", "No route known from here yet."));
+    if (!t.options.length) nodes.push(make("p", t.off ? "No route with what you have switched on." : "No route known from here yet."));
     t.options.forEach((o, i) => {
       const chosen = i === t.chosen;
       if (!chosen && !allRoutes) return;
@@ -678,6 +692,19 @@ function choice(id, have, name, marked = true) {
   return box;
 }
 
+// On or Off: whether routes may go by this kind of travel.
+function use(kind, off, name) {
+  const box = make("span", undefined, "choice");
+  [["On", true], ["Off", false]].forEach(([text, on]) => {
+    const button = make("button", text);
+    button.setAttribute("aria-pressed", on !== off);
+    button.setAttribute("aria-label", `${name} in routes: ${text}`);
+    button.dataset.key = `use ${kind} ${text}`;
+    button.onclick = () => send({use: [kind, on]});
+    box.append(button);
+  });
+  return box;
+}
 let ports = null;
 const opened = new Set();
 window.openPage = name => {
@@ -695,12 +722,16 @@ window.openPage = name => {
   if (page) (onTab && !tabs.hidden ? tabs.querySelector("[aria-current]") : $(`${page}back`)).focus();
   else if (view) { jump(); zoom(view); }
 };
+// Checkboxes that are nothing but a setting of the same name.
+const SETTINGS = [["zoomroute", "zoomRoute"], ["zoomclose", "zoomClose"], ["onfoot", "dangersOnFoot"], ["superwarp", "superwarp"], ["fastcs", "fastcs"]];
 window.showSettings = now => {
   $("wording").value = now.wording;
   $("notify").checked = now.notify;
   $("savemaps").checked = now.saveMaps;
   $("dangerous").checked = now.dangers;
   $("stepicons").checked = now.stepIcons;
+  for (const [id, key] of SETTINGS) $(id).checked = now[key];
+  $("zoomclosepick").hidden = !now.zoomRoute;
 };
 // What the character has, as of the last time the game's menus were opened.
 let currencies = null;
@@ -926,6 +957,8 @@ function drawPorts() {
   $("portsnote").textContent = "Routes only count on what you have. " + (ports.read
     ? "Most are read from the game, some only after you open the teleporter's menu once. Your own marks count first."
     : "The game has not sent your teleporters yet. Change zones once, or mark them yourself.");
+  const off = kind => ports.unused.includes(kind);
+  part("usewarp", ports.unused, () => $("usewarp").replaceChildren(make("span", "Use Warp in routes (ring, spell or scroll)"), use("warp", off("warp"), "Warp")));
   part("warp", [ports.homes, ports.warp], () => {
     $("warp").replaceChildren(...[["Not set", ""], ...ports.homes].map(([name, id]) => { const o = make("option", name); o.value = id; return o; }));
     $("warp").value = ports.warp;
@@ -935,7 +968,7 @@ function drawPorts() {
     if (!rows.length) return [];
     const box = make("details"), head = make("summary"), have = g.rows.filter(r => r.have).length, open = g.rows.filter(r => r.have === null).length;
     head.dataset.key = g.kind;
-    head.append(make("b", g.name), make("span", `${have} of ${g.rows.length}` + (open ? `, ${open} not marked` : "")));
+    head.append(make("b", g.name), make("span", (off(g.kind) ? "off, " : "") + `${have} of ${g.rows.length}` + (open ? `, ${open} not marked` : "")));
     box.open = Boolean(words) || opened.has(g.kind);
     head.onclick = () => { if (!words) opened[box.open ? "delete" : "add"](g.kind); };
     const all = make("div", undefined, "row");
@@ -952,7 +985,9 @@ function drawPorts() {
       row.append(name, choice(r.id, r.have, r.name, !r.game));
       return row;
     }));
-    box.append(head, make("p", g.about), all, list);
+    const routes = make("div", undefined, "use");
+    routes.append(make("span", "Use in routes"), use(g.kind, off(g.kind), g.name));
+    box.append(head, make("p", g.about), routes, all, list);
     return [box];
   }));
   if (!$("groups").children.length) $("groups").replaceChildren(make("p", "Nothing found."));
@@ -1056,38 +1091,115 @@ function drawMap(v) {
   zoom(v);
 }
 
+// The part of a map in view: the wheel shows a half, a quarter or an eighth, around the point under the mouse, and it can
+// frame a way by itself, with parts of more sizes. The same as companion/questcompanion/lib/zoom.lua, on the map's own
+// 512 pixels; x, y is the top left of the part.
+function zoomer() {
+  const LEVELS = [1, 2, 4, 8];
+  const clamp = (value, most) => Math.max(0, Math.min(most, value));
+  return {
+    key: null, times: 1, x: 0, y: 0, fit: null, held: false, mine: null,
+    box() { return [this.x, this.y, 512 / this.times, 512 / this.times]; },
+    reset() { Object.assign(this, {times: 1, x: 0, y: 0, fit: null, held: false, mine: null}); },
+    // Before drawing: another map is shown whole.
+    on(key) { if (this.key !== key) { this.reset(); this.key = key; } },
+    next(closer) { return closer ? LEVELS.find(level => level > this.times) : LEVELS.findLast(level => level < this.times); },
+    // A notch in or out, at across, down: where the mouse is on the part in view, from 0 to 1.
+    turn(closer, across, down) {
+      const times = this.next(closer);
+      if (!times) return false;
+      this.held = true;       // the wheel goes before framing, until there is another goal
+      const old = 512 / this.times, part = 512 / times;
+      const from = (corner, at) => clamp(Math.floor((corner + at * old - at * part) / (part / 8) + 0.5) * (part / 8), 512 - part);
+      Object.assign(this, {x: from(this.x, across), y: from(this.y, down), times, mine: null});
+      return true;
+    },
+    // The smallest part that holds all the points, a quarter of the map at the smallest; with close, down to an eighth.
+    // It stays while the points are well inside it and it is not much too large.
+    frame(goal, points, close) {
+      const fresh = this.fit !== goal;
+      if (fresh) { this.fit = goal; this.held = false; }
+      if (this.held || !points.length) return;
+      const xs = points.map(p => clamp(p[0], 512)), ys = points.map(p => clamp(p[1], 512));
+      const left = Math.min(...xs), right = Math.max(...xs), top = Math.min(...ys), bottom = Math.max(...ys);
+      const [least, step, margin, edge, slack, corners] = close ? [64, 32, 8, 4, 0, 4] : [128, 64, 32, 8, 64, 2];
+      const side = Math.max(least, Math.min(512, Math.ceil((Math.max(right - left, bottom - top) + 2 * margin) / step) * step));
+      const now = 512 / this.times;
+      const inside = (from, to, corner) => (corner === 0 || from >= corner + edge) && (corner + now >= 512 || to <= corner + now - edge);
+      if (!fresh && now >= least && now <= side + slack && inside(left, right, this.x) && inside(top, bottom, this.y)) return;
+      const corner = (from, to) => clamp(Math.floor((from + to - side) / 2 / (step / corners) + 0.5) * (step / corners), 512 - side);
+      Object.assign(this, {x: corner(left, right), y: corner(top, bottom), times: 512 / side});
+    },
+    // No more framing: a framed map is shown whole again.
+    unframe() { if (this.fit !== null) this.reset(); },
+    // Keeps you in the middle half of a zoomed part. A part zoomed to elsewhere stays until you walk into it.
+    follow([x, y]) {
+      if (this.times === 1) return;
+      const part = 512 / this.times;
+      this.mine = this.mine || x >= this.x && y >= this.y && x <= this.x + part && y <= this.y + part;
+      if (!this.mine) return;
+      const corner = (from, at) => at >= from + part / 4 && at <= from + part * 3 / 4 ? from
+        : clamp(Math.floor((at - part / 2) / (part / 8) + 0.5) * (part / 8), 512 - part);
+      Object.assign(this, {x: corner(this.x, x), y: corner(this.y, y)});
+    },
+  };
+}
+const mapZoom = zoomer(), spawnZoom = zoomer();
+// The wheel over a map zooms it instead of scrolling the page, until there is nothing more to zoom.
+function wheelZoom(svg, view, draw) {
+  let turned = 0, last = 0;
+  svg.addEventListener("wheel", event => {
+    const closer = event.deltaY < 0;
+    if (!event.deltaY || !view.next(closer)) return;
+    event.preventDefault();
+    turned = turned * event.deltaY < 0 ? event.deltaY : turned + event.deltaY * (event.deltaMode ? 40 : 1);
+    // A notch of a mouse is one step; a touchpad sends many small ones.
+    if (Math.abs(turned) < 40 || event.timeStamp - last < 120) return;
+    turned = 0;
+    last = event.timeStamp;
+    const at = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse()), [x, y, side] = view.box();
+    const part = value => Math.max(0, Math.min(1, value / side));
+    if (view.turn(closer, part(at.x - x), part(at.y - y))) draw();
+  }, {passive: false});
+}
+wheelZoom($("svg"), mapZoom, () => { jump(); zoom(view); });
+wheelZoom($("spawnmap"), spawnZoom, () => markSpawns());
+
 function zoom(v) {
-  const points = [...v.route, ...(v.me ? [v.me.at] : []), ...(v.box ? [v.box, [v.box[0] + 32, v.box[1] + 32]] : [])];
-  let box = [0, 0, 512, 512];
-  if (fit && points.length) {
-    const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
-    const left = Math.min(...xs), right = Math.max(...xs), top = Math.min(...ys), bottom = Math.max(...ys);
-    const size = Math.min(512, Math.max(right - left, bottom - top, 110) + 60);
-    const place = (a, b) => Math.max(0, Math.min(512 - size, (a + b) / 2 - size / 2));
-    box = [place(left, right), place(top, bottom), size, size];
+  mapZoom.on(`${v.zone} ${v.map}`);
+  const goal = v.target?.at;
+  if (!v.zoomRoute) mapZoom.unframe();
+  else {
+    const points = [...v.route, ...(v.box ? [v.box, [v.box[0] + 32, v.box[1] + 32]] : [])];
+    if (goal) points.push(goal);
+    if (!points.length) mapZoom.unframe();
+    else mapZoom.frame(goal ? goal.map(Math.round).join(" ") : v.box ? v.box.join(",") : "way", v.me ? [...points, v.me.at] : points, v.zoomClose);
   }
+  // With nowhere to go on this map, a zoomed one follows you.
+  if (v.me && !goal && !v.box && !v.route.length) mapZoom.follow(v.me.at);
+  const box = mapZoom.box();
   $("svg").setAttribute("viewBox", box.join(" "));
-  $("fit").textContent = fit ? "Whole map" : "Zoom to route";
+  $("fit").textContent = v.zoomRoute || mapZoom.times > 1 ? "Whole map" : "Zoom to route";
   markers(v, box);
-  const text = coords(v, box);
+  const text = coords(v.me, $("svg"), box);
   $("coords").hidden = !v.image || !text;
   $("coords").textContent = text;
 }
 
 // What a zoomed map says in its corner: your square and the squares in view, as "(G-7) · F-H 4-6". A square is in view
 // when its middle is. Nothing for the whole map, whose own letters and numbers show.
-function coords(v, [left, top, size]) {
+function coords(me, svg, [left, top, size]) {
   if (size >= 512) return "";
   const letter = i => String.fromCharCode(65 + i), number = i => String(i + 1);
   // The frame isn't always square: it shows more of the map along its longer side.
-  const width = $("svg").clientWidth || 1, height = $("svg").clientHeight || 1, scale = size / Math.min(width, height);
+  const width = svg.clientWidth || 1, height = svg.clientHeight || 1, scale = size / Math.min(width, height);
   const span = (from, side, name) => {
     const extra = (side * scale - size) / 2;
     const first = Math.max(0, Math.ceil((from - extra - 32) / 32)), last = Math.min(14, Math.floor((from + size + extra - 32) / 32));
     return first === last ? name(first) : `${name(first)}-${name(last)}`;
   };
   const seen = `${span(left, width, letter)} ${span(top, height, number)}`;
-  const [across, down] = v.me ? v.me.at.map(at => Math.floor((at - 16) / 32)) : [-1, -1];
+  const [across, down] = me ? me.at.map(at => Math.floor((at - 16) / 32)) : [-1, -1];
   return across >= 0 && across <= 14 && down >= 0 && down <= 14 ? `(${letter(across)}-${number(down)}) · ${seen}` : seen;
 }
 
@@ -1146,7 +1258,17 @@ window.show = v => {
   restore = null;
 };
 $("bonus").lastElementChild.onclick = () => send({bonusSeen: true});
-$("fit").onclick = () => { fit = !fit; jump(); if (view) zoom(view); };
+$("fit").onclick = () => {
+  if (!view) return;
+  const on = !view.zoomRoute && mapZoom.times === 1;
+  mapZoom.reset();
+  view.zoomRoute = on;
+  jump();
+  zoom(view);
+  send({settings: {zoomRoute: on}});
+};
+$("spawnpicture").onclick = () => $("spawnpicture").classList.toggle("big");
+$("spawnpictureimg").onerror = () => { $("spawnpicture").hidden = true; };
 $("floor").onchange = event => send({map: Number(event.target.value)});
 $("pick").onchange = event => send({quest: event.target.value});
 $("tick").onclick = () => send({manual: view.current + 1});
@@ -1177,6 +1299,7 @@ $("nation").onchange = event => send({nation: event.target.value});
 $("notify").onchange = event => send({settings: {notify: event.target.checked}});
 $("stepicons").onchange = event => send({settings: {stepIcons: event.target.checked}});
 $("dangerous").onchange = event => send({settings: {dangers: event.target.checked}});
+for (const [id, key] of SETTINGS) $(id).onchange = event => send({settings: {[key]: event.target.checked}});
 $("savemaps").onchange = event => send({settings: {saveMaps: event.target.checked}});
 $("folder").onclick = () => send({folder: true});
 $("gotour").onclick = $("portstour").onclick = $("triplist").onclick = () => send({page: "tour"});

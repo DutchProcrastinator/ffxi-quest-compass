@@ -65,7 +65,12 @@ a.completed::after{content:" âœ“";color:var(--ok)}a.underway::after{content:" â—
 .day[data-element=ice]{--element:#9fe3f2}.day[data-element=lightning]{--element:#c58cf2}.day[data-element=light]{--element:#f5f2e6}.day[data-element=dark]{--element:#7a6f86}
 #times .note{font-size:13px}
 #spawntext{margin:4px 0 10px;color:var(--mute)}
-#spawnmap{display:block;width:100%;aspect-ratio:1;margin-bottom:12px;background:#0e1114}
+#spawnframe{position:relative;margin-bottom:12px}
+#spawnmap{display:block;width:100%;aspect-ratio:1;background:#0e1114}
+#spawnpicture{position:absolute;top:0;right:0;width:40%;aspect-ratio:1;padding:0;background:#14181ddc}
+#spawnpicture.big{width:100%}#spawnpicture[hidden]{display:none}#spawnpicture img{display:block;width:100%;height:100%}
+#spawncoords{position:absolute;left:8px;bottom:8px;margin:0;padding:3px 8px;border-radius:6px;background:#14181dd9;font-size:12px;pointer-events:none}
+#spawncoords[hidden]{display:none}
 #spawndots circle{r:calc(4px*var(--scale,1));fill:#d9341c;fill-opacity:.85;stroke:#fff;stroke-width:calc(1.2px*var(--scale,1))}
 #find{width:min(560px,calc(100vw - 24px));margin-top:min(9vh,80px);padding:10px;color:var(--ink);background:var(--panel);border:1px solid var(--mute);border-radius:10px}
 #findtext{width:100%;padding:9px 12px;font-size:16px}
@@ -224,6 +229,11 @@ main{display:grid;grid-template:"quest todo" auto "quest map" minmax(0,1fr) "que
 .full .gauge i{background:var(--ok)}.full small,.far .over{color:var(--ok)}
 #tabs{margin-block:12px}#tabs [aria-current]{border-color:var(--go);box-shadow:inset 0 -3px var(--go)}
 @media(prefers-reduced-motion:reduce){.ping{animation:none;r:12px;opacity:.7}#me,#games img{transition:none}}
+
+/* Ways of travel switched on or off, and what to type for FastCS */
+.use{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;margin-block:8px}
+#unload{color:#ffe3b0}#unload code{user-select:all;cursor:text;background:var(--raise);border-radius:6px;padding:0 7px}
+#unload[hidden]{display:none}
 
 /* Who to talk to, and what to say to the one you are talking to */
 #talk > div { display: flow-root; margin-top: 0.5em; }

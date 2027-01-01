@@ -10,6 +10,7 @@ from pathlib import Path
 
 from . import patches
 from .collect import Collector
+from . import models
 from .gamemaps import cell_center, cell_name, to_map
 from .search import Search
 from .travel import CLAIM, KINDS, UNSURE, WARP, Travel, superwarp
@@ -458,6 +459,7 @@ class Guide:
     def __init__(self, folder, zones, names):
         self.zones, self.names = zones, names
         self.superwarp = False      # show the Superwarp add-on's commands: the player has it
+        self.fastcs = False         # the same for FastCS, on steps where it gets in the way
         places = json.loads((Path(folder) / "places.json").read_text(encoding="utf8"))
         self.places, self.hints = places["zones"], places["hints"]
         self.ways = Travel(folder, names, places["avoid"], places["entrances"] + patches.doors())
@@ -631,6 +633,7 @@ class Guide:
                 route = [name, spot] if spot is not None else [self.name(zone), 0] if self.name(zone) in self.routes else None
                 out.setdefault(name, []).append({
                     "zone": zone, "zoneName": self.name(zone), "level": place["level"], "dots": dots, "squares": squares,
+                    "picture": models.of(name, zone),
                     "route": route, "to": self.destination_label(*self.routes[route[0]][route[1]]) if route else ""})
         return out
 
@@ -1007,7 +1010,7 @@ class Guide:
     def warp_wait(self, start, goal, progress, marks, options):
         """(for the home point hint, for under the ways): what to say while the ring or cudgel is on cooldown."""
         wait = self.ways.cooldown(progress)
-        if not wait:
+        if not wait or WARP in marks.get("unused", ()):
             return "", ""
         name, item, seconds = wait
         again = f"{name}: ready again in {duration(math.ceil(seconds / 60) * 60)}"
@@ -1313,6 +1316,9 @@ class Guide:
             out["noQuote"] = not out["quote"]
             own = "" if out["quote"] else own
         out |= {"head": words["head"], "text": own}
+        # The step says FastCS gets in its way, and the player has it: show how to unload it.
+        said = f"{own} {out['quote']['text'] if out['quote'] else ''}"
+        out["fastcs"] = self.fastcs and bool(re.search(r"fast ?cs", said, re.I))
         if count := self.words_said(step):
             out["length"] = reading(count, quest.get("stub"))
         # A step can name only its zone: once there, there is nowhere to point.
@@ -1337,9 +1343,11 @@ class Guide:
             else:
                 out["text"] = f"{words['head']} there. {own}".strip() if options else own
             out["travel"] = {"to": self.spot(goal, spot)["label"] if round_trip else self.name(goal), "chosen": option,
-                             "options": [{k: v for k, v in o.items() if k != "target"} for o in options]}
+                             "options": [{k: v for k, v in o.items() if k != "target"} for o in options],
+                             "off": bool((marks or {}).get("unused"))}
             # A warp that is ready but leads to an unknown place can't be in the list.
-            warp = self.ways.warp(progress) if "warps" in progress and (marks or {}).get(WARP) not in self.ways.arrive else None
+            warp = (self.ways.warp(progress) if "warps" in progress and (marks or {}).get(WARP) not in self.ways.arrive
+                    and WARP not in (marks or {}).get("unused", ()) else None)
             unknown = f"{warp[0]}: ready, but the app doesn't know your home point." if warp else ""
             cooling, wait = self.warp_wait((zone, position.get("x"), position.get("y")), (goal, *(aim["world"][:2] if aim else (None, None))),
                                            progress, marks or {}, out["travel"]["options"])

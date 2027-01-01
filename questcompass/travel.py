@@ -319,7 +319,7 @@ class Travel:
                     rows.append({"id": p["own"], "name": self.title(p), "have": state, "game": game})
             groups.append({"kind": kind, "name": name, "about": ABOUT[kind], "rows": sorted(rows, key=lambda r: r["name"])})
         homes = sorted(((self.title(p), p["id"]) for p in self.by_kind["home"]))
-        return {"groups": groups, "warp": marks.get(WARP, ""), "homes": homes}
+        return {"groups": groups, "warp": marks.get(WARP, ""), "homes": homes, "unused": sorted(marks.get("unused", ()))}
 
     # Finding the way
 
@@ -425,14 +425,15 @@ class Travel:
         # Near a wall, a rounded position can lie on the other side.
         apart = tuple(self.reaches(start[0], start[1:], self.nodes[n][1:]) for n in self.by_zone.get(start[0], ()))
         cheap = self.cheap(progress)
-        key = (rough, apart, goal, tuple(owned.values()), marks.get(WARP), cheap, self.open)
+        unused = frozenset(marks.get("unused", ()))        # ways of travel the player switched off
+        key = (rough, apart, goal, tuple(owned.values()), marks.get(WARP), cheap, self.open, unused)
         if key in self.cache:
             return self.cache[key]
         found = {}
         for sure in (True, False):
             allowed = (lambda p: owned[p["own"]][0]) if sure else (lambda p: owned[p["own"]][0] is not False)
-            banned = set()
-            while len(banned) < 6:
+            banned, bans = set(unused), 0
+            while bans < 6:
                 result = self._search(start, goal, allowed, marks, banned, cheap)
                 if not result:
                     break
@@ -446,6 +447,7 @@ class Travel:
                 if not first:
                     break
                 banned.add(first)
+                bans += 1
         ways = sorted(found.values(), key=lambda o: o["seconds"] + o["paid"] + (UNSURE if o["unsure"] else 0) + HASSLE * sum(k != "line" for _, k, _, _ in o["legs"]))
         sure = [o for o in ways if not o["unsure"]]
         # Asking about a teleporter is only worth it when it would beat what is certain.

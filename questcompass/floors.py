@@ -10,6 +10,7 @@ KEY = bytes.fromhex("E2E506A9ED26F44215F4817F")     # start of the 256 bytes in 
 CELL = 4                                            # yalms; the ground is listed per square of this size
 FLAGS = 164                                         # place of the flags, after three matrices
 STEP = 1.5                                          # the feet may be this far below the ground, on slopes and stairs
+REACH = 2.5                                         # ground further than this below your own feet isn't what you stand on
 
 
 def zone_file(zone):
@@ -91,8 +92,9 @@ class Floors:
             self.cells[column, row] = found
         return self.cells[column, row]
 
-    def at(self, x, north, height):
-        """Number of the map at a position (height counts down), or None where there is no ground below."""
+    def at(self, x, north, height, reach=None):
+        """Number of the map at a position (height counts down), or None where there is no ground below.
+        reach: how far below the position the ground may be; any distance when None."""
         column, row = int(x // CELL) + self.width // 2, int(north // CELL) + self.height // 2
         best = None
         for number, (a, b, c) in self.triangles(column, row):
@@ -104,6 +106,6 @@ class Floors:
             if min(u, v, 1 - u - v) < -1e-4:
                 continue
             below = u * a[2] + v * b[2] + (1 - u - v) * c[2] - height
-            if below >= -STEP and (best is None or below < best[0]):
+            if below >= -STEP and (reach is None or below <= reach) and (best is None or below < best[0]):
                 best = below, number
         return best[1] if best else None

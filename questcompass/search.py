@@ -4,6 +4,7 @@ import math
 from collections import Counter
 from pathlib import Path
 
+from . import models
 from .gamemaps import cell_name, to_map
 from .wiki import url
 
@@ -104,7 +105,7 @@ class Search:
         if zone not in zones:
             zone = here if here in zones else max(zones, key=lambda z: len(zones[z]))
         order = sorted(zones, key=lambda z: (self.guide.name(z), z))
-        return {"kind": kind, "name": name, "wiki": None if name in self.pageless else url(name), "zone": zone,
+        return {"picture": models.of(name, zone) if kind == "monster" else None, "kind": kind, "name": name, "wiki": None if name in self.pageless else url(name), "zone": zone,
                 "zones": [[z, self.guide.name(z)] for z in order], "maps": self.maps(kind, name, zone)}
 
     def places(self, kind, name, zone):

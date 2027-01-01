@@ -38,16 +38,16 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 | Guides | left out: a page of links adds nothing |
 | Quests and missions under way, Records of Eminence | the add-on's own, see Log |
 | Settings | size, style, step text, dangers on the map, warnings, timing of cutscenes, extra step icons |
-| Routes, fastest way, teleporters to claim, ring cooldowns, Superwarp commands | yes, see Routes |
+| Routes, fastest way, teleporters to claim, ring cooldowns, Superwarp commands | yes, see Routes. Quest Compass shows the commands to type, also for FastCS, and has no buttons that send them |
 | Fastest missing teleports route | yes, see Teleports route |
 | Names in texts as links, with view map, route and BG Wiki | yes, see Links |
 | Spawn maps of the monsters a step names | yes, in a window of their own |
-| Zooming a map with the mouse wheel | the add-on's own: twice, four and eight times, around the point under the mouse |
-| A zoomed map follows you | the add-on's own: with nowhere to go on the map, it moves along so you stay on it |
-| Zoom map to your route | the add-on's own, switch on under Settings: only the part with you, the goal and the way between |
-| Keep zooming in as you get closer | the add-on's own, under that setting: up to eight times, in smaller steps |
+| Zooming a map with the mouse wheel | yes: twice, four and eight times, around the point under the mouse |
+| A zoomed map follows you | yes: with nowhere to go on the map, it moves along so you stay on it |
+| Zoom map to your route | yes, switch on under Settings: only the part with you, the goal and the way between |
+| Keep zooming in as you get closer | yes, under that setting: up to eight times, in smaller steps |
 | Coordinates on a zoomed map | yes: your square and the squares in view, bottom left, as `(G-7) · F-H 4-6` |
-| Pictures of monsters | the add-on's own, see Search |
+| Pictures of monsters | yes, see Search |
 | Upgrades | yes, see Upgrades |
 | Item icons | left out: they belong to the bag and equipment pages |
 | Desktop notifications | a chat line in the game instead |

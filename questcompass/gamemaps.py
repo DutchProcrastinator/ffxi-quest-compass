@@ -185,8 +185,9 @@ class GameMaps:
         self.names = self._zone_names()
         self.dialog = Cutscenes(self.game, self.files).words
 
-    def floor(self, zone, x, north, height):
-        """Which of the zone's maps belongs to this position, or None when the game's files don't say."""
+    def floor(self, zone, x, north, height, reach=None):
+        """Which of the zone's maps belongs to this position, or None when the game's files don't say.
+        reach: how far below the position the ground may be; any distance when None."""
         numbers = [entry[0] for entry in self.zones.get(zone, [])]
         if len(numbers) < 2 or not self.keys:
             return None
@@ -197,7 +198,7 @@ class GameMaps:
                 print(f"Floors of zone {zone}: {error!r}", file=sys.stderr)
                 ground = None
             self.floors = zone, ground
-        number = self.floors[1] and self.floors[1].at(x, north, height)
+        number = self.floors[1] and self.floors[1].at(x, north, height, reach)
         return numbers.index(number) if number in numbers else None
 
     def _file_table(self):
@@ -230,6 +231,19 @@ class GameMaps:
             return []
         folders = (find_ignoring_case(base / "DATs", name.strip()) for name in names.split(",") if name.strip())
         return [folder for folder in folders if folder]
+
+    def dat(self, number):
+        """The contents of a game file by its number, from an overlay if one has it, or None."""
+        relative = self.files.get(number)
+        if not relative:
+            return None
+        for path in [*(find_ignoring_case(o, relative) for o in self.overlays()), self.game / relative]:
+            if path and path.is_file():
+                try:
+                    return path.read_bytes()
+                except OSError:
+                    return None
+        return None
 
     def file_for(self, zone, entry):
         """The image the game shows for this map, or None."""

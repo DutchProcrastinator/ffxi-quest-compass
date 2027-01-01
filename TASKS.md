@@ -12,9 +12,9 @@ The quest data, shared code and tests are copied (2026-12-31). Each item below i
 - [x] Records of Eminence and the list of quests under way (2026-12-31, the Log page; `questcompass/records.py`, add-on 0.14). Not tried in the game.
 - [x] Links: check marks behind finished and current quests (were there already; now also under the ways to travel); Go back after any link (2026-12-31). Not tried in the game.
 - [x] Upgrades: the "Don't sell" lists; maps you miss lead to their seller (2026-12-31). Not tried in the game.
-- [ ] Routes: switch a kind of travel or Warp off; Superwarp and FastCS settings.
-- [ ] Map: wheel zoom, follow you, zoom to the route, floor choice within 2.5 yalms, mounts setting for dangers.
-- [ ] Search: monster pictures.
+- [x] Routes: switch a kind of travel or Warp off; Superwarp and FastCS settings (2027-01-01; the app shows the commands, it sends none). Not tried in the game.
+- [x] Map: wheel zoom, follow you, zoom to the route, floor choice within 2.5 yalms, mounts setting for dangers; wheel zoom and coordinates on the monster maps too (2027-01-01). Not tried in the game or in the app's window.
+- [x] Search: monster pictures (2027-01-01, `questcompass/models.py`). Not tried in the app's window.
 - [ ] Gathering scan (needs the app's add-on to report the points).
 - [ ] Cutscene times at your own reading speed.
 - [ ] Progress: held during cutscenes and zoning; story order until Wings of the Goddess; a picked expansion ends at logout; optional steps.

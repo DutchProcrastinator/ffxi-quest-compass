@@ -22,7 +22,7 @@
 <nav id="tabs" class="row" aria-label="Your character" hidden><button data-page="profile">Character</button><button data-page="inventory">Inventories</button><button data-page="equipment">Equipment</button><button data-page="currencies">Currencies</button></nav>
 <main>
 <aside id="talking" role="status" hidden></aside>
-<section id="todo"><button id="goback" hidden>Go back</button><p id="finished" role="status" hidden></p><div id="reading" hidden><span></span><div class="row"><button id="resume">Continue from here</button><button id="readback">Back</button></div></div><div id="trip" hidden><div id="tripname"></div><div class="row"><button id="triphave">I have it</button><button id="tripskip">Skip</button><button id="triplist">All stops</button><button id="tripback"></button></div></div><h1 id="head"></h1><div id="wait" hidden><b></b><span></span></div><p id="text"></p><p id="length"></p><figure id="quote" hidden></figure><p id="noquote" hidden>No BG Wiki text for this step. This is Quest Compass's own.</p><div id="talk" hidden></div><div id="optional" hidden><b>Optional, now it is finished</b><p></p></div><p id="bring"></p><div id="claims" role="status" hidden></div></section>
+<section id="todo"><button id="goback" hidden>Go back</button><p id="finished" role="status" hidden></p><div id="reading" hidden><span></span><div class="row"><button id="resume">Continue from here</button><button id="readback">Back</button></div></div><div id="trip" hidden><div id="tripname"></div><div class="row"><button id="triphave">I have it</button><button id="tripskip">Skip</button><button id="triplist">All stops</button><button id="tripback"></button></div></div><h1 id="head"></h1><div id="wait" hidden><b></b><span></span></div><p id="text"></p><p id="length"></p><p id="unload" hidden>FastCS can get in the way here. Before the cutscene, type <code>//lua unload fastcs</code> in the game, and afterwards <code>//lua load fastcs</code>.</p><figure id="quote" hidden></figure><p id="noquote" hidden>No BG Wiki text for this step. This is Quest Compass's own.</p><div id="talk" hidden></div><div id="optional" hidden><b>Optional, now it is finished</b><p></p></div><p id="bring"></p><div id="claims" role="status" hidden></div></section>
 <section id="map">
 <svg id="svg" viewBox="0 0 512 512" role="img">
 <image id="img" width="512" height="512"/>
@@ -47,6 +47,7 @@
 <div class="bar"><button id="portsback">Back</button><h1 id="portshead">My teleporters</h1></div>
 <p id="portsnote" class="note"></p>
 <button id="portstour">Fastest missing teleports route</button>
+<div id="usewarp" class="use"></div>
 <label class="field">Warp takes me to<select id="warp"></select></label>
 <label class="field">Search<input id="filter" type="search" placeholder="Place or teleporter"></label>
 <div id="groups"></div>
@@ -131,8 +132,14 @@
 <label class="field">Step text<select id="wording"><option value="own">Quest Compass's own</option><option value="wiki">BG Wiki's exact words</option></select></label>
 <label class="check"><input id="stepicons" type="checkbox">Extra step icons</label>
 <p class="note">In the list of steps: two arrows for another zone, swords for a battle, a bag for something to bring (green once you have it), an hourglass for a wait and a clock with the cutscene's length.</p>
+<label class="check"><input id="zoomroute" type="checkbox">Zoom map to your route</label>
+<label class="check" id="zoomclosepick"><input id="zoomclose" type="checkbox">Keep zooming in as you get closer</label>
+<p class="note">The mouse wheel zooms a map, whatever these say.</p>
+<label class="check"><input id="superwarp" type="checkbox">Show Superwarp's command at teleports</label>
+<label class="check"><input id="fastcs" type="checkbox">Say how to unload FastCS at cutscenes</label>
 <label class="check"><input id="notify" type="checkbox">Notify when a new day starts</label>
 <label class="check"><input id="dangerous" type="checkbox">Mark dangerous monsters on the map</label>
+<label class="check"><input id="onfoot" type="checkbox">Only mark them where you can't ride</label>
 <label class="check"><input id="savemaps" type="checkbox">Save maps for offline use</label>
 <button id="folder">Choose game folder…</button>
 </section>
@@ -149,8 +156,9 @@
 <h2 id="spawnhead"></h2><p id="spawntext"></p>
 <label class="field" id="spawnpick">Zone<select id="spawnzone"></select></label>
 <label class="field" id="spawnfloorpick">Map<select id="spawnfloor"></select></label>
-<svg id="spawnmap" viewBox="0 0 512 512" role="img"><image id="spawnimg" width="512" height="512"/><g id="spawnboxes"></g><g id="spawndots"></g>
+<div id="spawnframe"><svg id="spawnmap" viewBox="0 0 512 512" role="img"><image id="spawnimg" width="512" height="512"/><g id="spawnboxes"></g><g id="spawndots"></g>
 <g id="spawnme"><path d="M0-9 6 7 0 3.3-6 7Z"/></g></svg>
+<button id="spawnpicture" hidden><img id="spawnpictureimg" alt=""></button><p id="spawncoords" hidden></p></div>
 <p id="spawnnomap" hidden>No map of this zone.</p>
 <div class="row"><button id="spawnroute"></button><a id="spawnwiki">Open BG Wiki</a><button id="spawnclose">Close</button></div>
 </dialog>

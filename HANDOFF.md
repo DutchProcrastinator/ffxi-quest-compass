@@ -3,7 +3,7 @@ Written 2026-12-31. How things work and what was found out: `docs/notes.md` (loo
 
 ## Merged (2026-12-31)
 - `quest-companion` is now `companion/` here, the repository and folder are `ffxi-quest-compass`, paths below naming `../quest-companion` or `source/` mean `companion/` and the top level.
-- Porting steps 4 and 5 (`TASKS.md`, "To port to the app") are paused until the owner says.
+- Porting step 4 (route switches, map zoom, monster pictures) is done (2027-01-01), not tried in the game or in the app's window; step 5 (the other items under "To port to the app" in `TASKS.md`) is next.
 - A zoomed map shows your square and the squares in view, app and add-on 1.0.4. Not tried in the game or in the app's window.
 - The owner's next check for the add-on: try it in the game.
 - The owner's standing yes: publish a GitHub release for each new version.

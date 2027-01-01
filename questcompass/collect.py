@@ -41,7 +41,8 @@ class Collector:
         ways, owned = self.ways, self.ways.owned(progress, marks)
         ways.open = ways.opened(progress)
         anywhere, start = start is None, start or (None, None, None)
-        have, links = (lambda p: owned[p["own"]][0] is True), {}
+        unused = set(marks.get("unused", ()))      # ways of travel the player switched off
+        have, links = (lambda p: owned[p["own"]][0] is True and p["kind"] not in unused), {}
         nodes = [ways.nodes.index((p["zone"], *p["at"])) for p in stops]
         last = [{node: seconds for node in ways.by_zone[p["zone"]] if (seconds := ways.seconds(p["zone"], ways.nodes[node][1:], tuple(p["at"]))) is not None} for p in stops]
         # Also by way of an exit or teleporter close by: the measured ground may start there, and not where you arrive.
@@ -53,7 +54,7 @@ class Collector:
             first += [(0, self.hubs[kind]) for kind in DEFAULT if kind in self.hubs]
         # Spells and Warp only count for the way to the first stop: later they may be used up or on cooldown.
         first += [(CAST, ways.arrive[p["id"]]) for p in ways.by_kind["spell"] if have(p)]
-        if marks.get(WARP) in ways.arrive and ways.warp(progress):
+        if WARP not in unused and marks.get(WARP) in ways.arrive and ways.warp(progress):
             first.append((CAST, ways.arrive[marks[WARP]]))
         rows = [self._reach([(0, node)], have, links) for node in nodes] + [self._reach(first, have, links)]
         times = [[min((NEVER, *(row[node] + seconds for seconds, node in entry if node in row))) for entry in entries] for row in rows]

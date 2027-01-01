@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = "quests", "ui", "addon", "bg-wiki", "questcompass/currencies.json", "questcompass/superwarp.json", "questcompass/skills.json", "questcompass/shops.json", "questcompass/maps.json", "questcompass/locks.json"
+DATA = "quests", "ui", "addon", "bg-wiki", "questcompass/currencies.json", "questcompass/superwarp.json", "questcompass/skills.json", "questcompass/shops.json", "questcompass/maps.json", "questcompass/locks.json", "questcompass/models.json", "questcompass/mounts.json"
 # Windows marks what came from the internet, and .NET then won't load it without this.
 CONFIG = """<?xml version="1.0" encoding="utf-8"?>
 <configuration><runtime><loadFromRemoteSources enabled="true"/></runtime></configuration>
