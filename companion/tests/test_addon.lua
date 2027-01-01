@@ -1948,10 +1948,10 @@ do
     scene_of(60)
     assert(pace.measured() == 400)
     assert(cutscenes.length(step) == 'About 1 min of cutscene at your speed.', cutscenes.length(step))
-    scene_of(36000)             -- away from the keyboard: the median does not move
+    scene_of(36000)             -- away from the keyboard: not counted
     scene_of(5)                 -- skipped: nobody reads that fast, so not counted
     scene_of(60, '99:1')        -- an event the game's files don't say
-    assert(pace.measured() == 400 and select(2, pace.measured()) == 6)
+    assert(pace.measured() == 400 and select(2, pace.measured()) == 5)
     for _ = 1, 50 do scene_of(240) end
     assert(pace.measured() == 100 and select(2, pace.measured()) == 50 and #store.load(file) == 50)
     assert(cutscenes.length(step) == 'About 4 min of cutscene at your speed.', cutscenes.length(step))
@@ -1970,7 +1970,7 @@ do
     pace.set(false)             -- switched off: nothing timed, 200 words a minute again
     scene_of(60)
     assert(cutscenes.length(step) == 'About 2 min of cutscene.' and store.load(file)[50][2] == 75)
-    store.save(file, {{400, 1, true}, {400, 60}, {400, 60, true}})     -- impossible times, and those with pauses in
+    store.save(file, {{400, 1, true}, {400, 3600, true}, {400, 60}, {400, 60, true}})     -- impossible times, and those with pauses in
     pace.init(file)
     assert(select(2, pace.measured()) == 1)
 end

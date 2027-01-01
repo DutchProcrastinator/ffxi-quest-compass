@@ -9,6 +9,7 @@ local KEPT, LEAST = 50, 5       -- cutscenes counted, and how many are needed be
 local SHORT = 50                -- words: an event with less is a menu or a few lines, not a cutscene
 -- Words a minute nobody reads: the scene was skipped, or it was a menu whose many lines are mostly never shown.
 local MOST = 400
+local SLOWEST = 50              -- words a minute: below this you were away from the game, not reading
 local EVENT = 4                 -- the player's status in a cutscene or menu
 
 local path, samples             -- {words, seconds without pauses, true} of the latest cutscenes, oldest first
@@ -16,7 +17,11 @@ local on = false
 local status, start             -- as last seen, and when this cutscene began
 local pending = {}              -- timed, its words not counted yet
 
-local function readable(sample) return sample[2] > 0 and sample[1] / sample[2] * 60 <= MOST end
+local function readable(sample)
+    if sample[2] <= 0 then return false end
+    local words_a_minute = sample[1] / sample[2] * 60
+    return words_a_minute >= SLOWEST and words_a_minute <= MOST
+end
 
 local function speed()
     if #samples < LEAST then return nil end

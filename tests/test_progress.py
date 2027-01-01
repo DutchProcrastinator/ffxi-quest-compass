@@ -75,6 +75,8 @@ class Pace(unittest.TestCase):
         pace.take(reading, timed + [[6, "1:6", 11], [7, "1:8", 60], [8, "2:1", 60]], count, True)
         self.assertEqual((len(reading["samples"]), pace.speed(reading)), (5, 150))
         self.assertFalse(pace.take(reading, timed, count, True))        # each once
+        away = {"samples": [[400, 3600], *reading["samples"]]}          # left standing: never counted
+        self.assertEqual((pace.speed(away), len(pace.kept(away))), (150, 5))
         self.assertEqual(pace.note(reading, True), "Your speed: 150 words a minute, from your last 5 cutscenes.")
         pace.take(reading, [[9, "1:7", 70]], count, False)
         self.assertEqual(len(reading["samples"]), 5)
