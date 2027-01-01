@@ -3,7 +3,7 @@
 "App" is the desktop app with its add-on `vanasuitelink`; "add-on" is the in-game add-on `vanasuite`. Entries under "Recently Completed" keep the names of their time (Quest Compass, Companion).
 
 ## Current Focus
-- The owner's answers on the items under "Asked, not started".
+- The items under "Asked, not started".
 
 ## Auction House routes
 - [ ] Check in the game and the app's window (2027-01-02): click Flint Stone in Songbirds in a Snowstorm, then Distilled Water and "Auction House instead".
@@ -13,9 +13,9 @@
 - [ ] Items only mentioned in step texts or BG Wiki's words (not asked for or tested) can still open only the wiki.
 
 ## Asked, not started
-- [ ] "Data gathering" button: collect the quests the player has completed into a file, and one button opens a GitHub issue in the browser with the text already pasted, so the player only submits it. Each entry: quest id, name and a checksum, so the owner can match quests without mix-ups. Open questions: the issue's URL length limit (a long list may need a file instead) and where the file is kept. No character name or id (`AGENTS.md`). Both forms.
-- [ ] Arrow that points the right way in 3D, like Zygor's for WoW: it turns with the character and points at the next step's place, in the game's 3D view if possible. Both forms. Ask the owner about the look before building.
-- [ ] About button: an About entry (in the app's settings or sidebar, and in the add-on's Settings page) with the version, the licence, BG Wiki's credit and licence link (CC BY-NC-SA 3.0, as `AGENTS.md` requires), and the project's links. Ask the owner what else goes on it before building. Both forms.
+- [ ] "Data gathering" button, both forms: save the quests the player has completed to a file in our own data folder (the app's, or the add-on's `data/`), and open a GitHub issue in the browser for the player to submit. Decided (2027-01-02): a list too long for the prefilled link is attached as the file. Each entry: quest id, name and a checksum, so the owner can match quests without mix-ups. No character name or id (`AGENTS.md`).
+- [ ] Arrow that points to the next step's place, like Zygor's for WoW, turning with the character. Both forms. Decided (2027-01-02): first see what is possible, then choose the look.
+- [ ] About button, both forms: version, licence, BG Wiki's credit and licence link (CC BY-NC-SA 3.0, as `AGENTS.md` requires), the project's links, and "Report a problem" (opens a GitHub issue).
 
 ## To port to the app
 - [ ] A size setting for the window and its text (the add-on has 80% to 150%).
