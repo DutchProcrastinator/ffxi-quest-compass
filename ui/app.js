@@ -465,7 +465,14 @@ function drawText(v) {
   });
   $("undo").hidden = !v.undo || reading;
   $("tick").hidden = reading;
-  $("tick").disabled = v.current >= v.steps.length;
+  $("tick").disabled = !nextTick(v);
+}
+
+// What "Tick this step" does: the current step, or once the quest is finished the optional step that is next.
+function nextTick(v) {
+  if (v.current < v.steps.length) return {manual: v.current + 1};
+  const extra = v.extras.findIndex(e => e.state === "now");
+  return extra < 0 ? null : {extra: extra + 1};
 }
 
 // The bar at the bottom: what matters while you play. What isn't known yet takes no room. The rest is on the Character page.
@@ -1294,7 +1301,7 @@ $("spawnpicture").onclick = () => $("spawnpicture").classList.toggle("big");
 $("spawnpictureimg").onerror = () => { $("spawnpicture").hidden = true; };
 $("floor").onchange = event => send({map: Number(event.target.value)});
 $("pick").onchange = event => send({quest: event.target.value});
-$("tick").onclick = () => send({manual: view.current + 1});
+$("tick").onclick = () => send(nextTick(view));
 $("undo").onclick = () => send({undo: true});
 $("resume").onclick = () => send({rewind: view.peek});
 $("readback").onclick = () => send({peek: null});
