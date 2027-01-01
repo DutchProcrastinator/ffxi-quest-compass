@@ -873,9 +873,10 @@ window.showProfile = c => {
 // An item's icon from the game, with its name and description on hover or focus.
 function tile(item, label) {
   const box = make("button", undefined, "item"), hide = () => $("tip").hidePopover();
-  box.setAttribute("aria-label", `${label ? `${label}: ` : ""}${item ? item.name : "empty"}${item?.count > 1 ? `, ${item.count}` : ""}${item?.keep ? `. ${item.keep}` : ""}${item?.sell ? `. ${item.sell}` : ""}`);
+  box.setAttribute("aria-label", `${label ? `${label}: ` : ""}${item ? item.name : "empty"}${item?.count > 1 ? `, ${item.count}` : ""}${item?.keep ? `. ${item.keep}` : ""}${item?.sell ? `. ${item.sell}` : ""}${item?.junk ? `. ${item.junk}` : ""}`);
   if (!item) return box;
   box.classList.toggle("sell", Boolean(item.sell));
+  box.classList.toggle("junk", Boolean(item.junk));
   box.classList.toggle("keep", Boolean(item.keep));
   const icon = make("img");
   icon.src = `item/${item.id}.png`;
@@ -884,7 +885,7 @@ function tile(item, label) {
   box.append(icon);
   if (item.count > 1) box.append(make("small", item.count));
   box.onmouseenter = box.onfocus = box.onclick = () => {
-    $("tip").replaceChildren(make("b", item.name), ...item.text ? [make("p", item.text)] : [], ...item.keep ? [make("p", item.keep)] : [], ...item.sell ? [make("p", item.sell)] : []);
+    $("tip").replaceChildren(make("b", item.name), ...item.text ? [make("p", item.text)] : [], ...item.keep ? [make("p", item.keep)] : [], ...item.sell ? [make("p", item.sell)] : [], ...item.junk ? [make("p", item.junk)] : []);
     $("tip").showPopover();
     beside($("tip"), box);
   };

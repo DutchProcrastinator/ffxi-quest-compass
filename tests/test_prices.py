@@ -58,6 +58,8 @@ class Prices(unittest.TestCase):
                           ("Cure II", "You know this already. Sell it to a shop."),
                           ("Orc Mask", "No known use. Drop it: no shop buys it.")])
 
+        self.assertEqual([i["id"] for i in rows if "junk" in i], [1, 2, 4])
+
     def test_junk_list_is_shipped(self):
         self.assertGreater(len(upgrades.unused()), 10)
 

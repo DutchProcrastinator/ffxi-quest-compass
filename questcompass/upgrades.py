@@ -553,8 +553,12 @@ def junk(page, res, about, known_prices=None, listed=None):
             value = market and prices.worth(market, 0)
             if value:
                 why += f" Auction House: {value[1]}."
+            item["junk"] = why
             where = found.setdefault(item["id"], (item, why, {}))[2]
             where[bag["name"]] = where.get(bag["name"], 0) + item["count"]
+    for item in page.get("split", ()):
+        if item["id"] in found:
+            item["junk"] = found[item["id"]][1]
     return sorted((item | {"count": sum(where.values()), "why": why,
                            "where": ", ".join(f"{count} in {bag}" for bag, count in where.items())}
                    for item, why, where in found.values()), key=lambda row: row["name"])
