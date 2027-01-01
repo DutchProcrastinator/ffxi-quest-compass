@@ -4,6 +4,7 @@ The window (front) gives: evaluate(script), load_page(), show_screen("loading" o
 choose_folder(), toast(text, sticky=False), subtitle(text), later(function, value) to run on the thread that calls us,
 locate(folder) returning what to keep in the config for it, and add_menu_entry()."""
 import json
+import math
 import os
 import re
 import struct
@@ -17,7 +18,7 @@ from . import banners, currencies, demo, gathering, items, models, pace, prices,
 from .gamemaps import ADDON_DATA, SUPERWARP, GameMaps, OfflineMaps, SavedMaps, find_ignoring_case, grid_shift
 from .collect import DEFAULT
 from .floors import REACH
-from .guide import CAMPAIGNS, EXPANSIONS, Guide, last_seen, series_of, set_game_clock, MOUNTS
+from .guide import CAMPAIGNS, EXPANSIONS, Guide, last_seen, series_of, set_game_clock, MOUNTS, MARKER
 from .shapes import checked
 from .travel import CLAIM, KINDS, WARP
 
@@ -58,6 +59,8 @@ def save(path, data):
     part.write_text(json.dumps(data, indent=1), encoding="utf8")
     os.replace(part, path)
 
+SQUARE_COLOURS = 3
+
 
 class GameFiles:
     """The add-on's two files. A file caught half-written is ignored until the next look."""
@@ -91,6 +94,7 @@ class Controller:
         self.state = load(dirs.state)
         self.option, self.number, self.place, self.last = None, None, None, None
         self.floor = None, None     # zone, and which of its maps the player is on
+        self.height = None          # the player's, of the ground below a marker that has none of its own
         self.page, self.page_shown = "", None       # "ports", "tour", "currencies", "guides", "settings" or "" for the main page, and what it showed last
         self.res, self.icons, self.banners = None, {}, {}    # Windower's lists, and the pictures read so far
         self.grids = {}     # a map's file to where its grid lines are
@@ -289,13 +293,15 @@ class Controller:
         if "command" in message:
             self.command(str(message["command"]))
             return
-        moved = any(k in message for k in ("quest", "expansion", "destination", "go", "claim", "tour", "rewind", "peek", "nation"))
+        if "square" in message and self.maps:
+            self.mark_square(*message["square"])
+        moved = any(k in message for k in ("quest", "expansion", "destination", "go", "claim", "tour", "rewind", "peek", "nation", "marker"))
         sought = "seller" in message and self.maps and bool(self.guide.sold(str(message["seller"])))
         if sought or moved and message.get("link") and message.get("destination", True) is not None:
             self.remember()
         elif moved:
             self.back = []      # gone elsewhere: nothing to go back to
-        if any(k in message for k in ("quest", "expansion", "destination", "go", "claim", "tour", "rewind")):
+        if any(k in message for k in ("quest", "expansion", "destination", "go", "claim", "tour", "rewind", "marker")):
             self.peek = None
         if "peek" in message and self.maps:
             self.peek = None if message["peek"] is None else int(message["peek"])
@@ -343,6 +349,8 @@ class Controller:
             zone, name = message["go"]
             if zone in self.guide.ways.by_zone and (name is None or self.guide.search.spot(zone, name)):
                 self.destination, self.option, self.number = (zone, name), None, None
+        if "marker" in message and self.maps:
+            self.place_marker(*message["marker"])
         if "claim" in message and self.maps:
             zone, name = message["claim"]
             self.destination = (zone, name) if self.guide.claim_spot(zone, name) else None
@@ -574,6 +582,47 @@ class Controller:
             if not before or before[0] != position["zone"]:
                 save(self.dirs.state, self.state)
 
+    def mark_square(self, zone, number, column, row):
+        """A click on a square: the next colour, and after the last one none."""
+        if not (0 <= column < 15 and 0 <= row < 15):
+            return
+        squares = self.memory().setdefault("squares", {})
+        marked = squares.setdefault(f"{zone}-{number}", {})
+        name = f"{chr(65 + column)}-{row + 1}"
+        marked[name] = (marked.get(name, 0) + 1) % (SQUARE_COLOURS + 1)
+        if not marked[name]:
+            del marked[name]
+        if not marked:
+            del squares[f"{zone}-{number}"]
+        self.keep()
+
+    def place_marker(self, zone, number, px, py, near):
+        """A double click at px, py of a map: the marker goes there, with a route to it. On the marker itself
+        (near: how close counts) it is removed, or when the route goes elsewhere it leads there again."""
+        if number not in range(len(self.guide.zones.get(zone, ()))):
+            return
+        memory = self.memory()
+        marker = memory.get("marker")
+        mine = (zone, MARKER)
+        if marker and (marker["zone"], marker["map"]) == (zone, number) and math.dist(marker["at"], (px, py)) <= near:
+            if self.destination == mine:
+                del memory["marker"]
+                self.destination = None
+            else:
+                self.destination = mine
+        else:
+            _, scale, dx, dy, _ = self.guide.zones[zone][number]
+            height = self.maps.height(zone, (px + dx) / scale, -(py + dy) / scale, number)
+            if height is None and self.place and self.floor == (zone, number):
+                height = self.height      # no ground found: about as high as you are on that map
+            memory["marker"] = self.guide.marker_spot(zone, number, px, py, height)
+            self.destination = mine
+        self.guide.marker = memory.get("marker")
+        self.option = None
+        if self.place and zone == self.place[0]:
+            self.number = number        # the map it was placed on stays in view
+        self.keep()
+
     def memory(self, character=None):
         """What the game does not keep: finished cutscenes, steps ticked by hand and ticks taken back."""
         if character is not None and str(character) != getattr(self, "character", None):
@@ -711,6 +760,7 @@ class Controller:
             self.destination, self.option, self.number = None, None, None      # claimed: back to the quest
         self.guide.join(memory.get("campaign") or self.guide.campaign_of(progress))
         self.guide.home = memory.get("home")
+        self.guide.marker = memory.get("marker")
         marks, choice = self.marks(memory), self.tour()
         missing = self.plan_tour(position, progress, marks) if choice["on"] or self.page == "tour" else []
         stop = self.guide.tour_stop(self.tour_plan) if choice["on"] else None
@@ -736,6 +786,7 @@ class Controller:
                 self.peek = None        # the quest moved on: show where it is now
             self.place, self.option = place, None
         floor = self.floor_of(place[0], position)
+        self.height = position.get("z")
         if (place[0], floor) != self.floor:
             self.floor, self.number = (place[0], floor), None
             if not self.is_demo and place[0]:
@@ -774,6 +825,8 @@ class Controller:
         view["fastcsOff"] = self.fastcs_off and view["sendCommands"]
         view["zoomRoute"], view["zoomClose"] = self.state.get("zoom_route") is True, self.state.get("zoom_close") is True
         view["back"] = bool(self.back)
+        view["squares"] = {key: dict(value) for key, value in memory.get("squares", {}).items()}      # a copy, to see it change
+        view["marker"] = memory.get("marker")
         view["picked"] = memory.get("quest") == quest["id"]
         view["expansion"] = memory.get("expansion")     # None: the whole story
         view["bonus"], view["warp"] = bonus, warp

@@ -51,6 +51,8 @@ class FloorsTest(unittest.TestCase):
         self.assertEqual(maps.floor(26, 1, 2, -20), 1)
         self.assertIsNone(maps.floor(26, 1, 2, 0))      # number 0 is no map here
         self.assertIsNone(maps.floor(87, 1, 2, 0))      # one map: nothing to choose
+        self.assertEqual([maps.height(26, 1, 2, index) for index in (0, 1)], [None, -20])
+        self.assertIsNone(maps.height(26, -3, 2, 0))    # no ground there
 
 
 if __name__ == "__main__":

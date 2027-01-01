@@ -27,7 +27,7 @@ The quest data, shared code and tests are copied (2026-12-31). Each item below i
 - [x] Progress: held during cutscenes and zoning; story order until Wings of the Goddess; a picked quest or expansion ends at logout; optional steps (the last already with the data patches). Not tried in the game.
 - [x] Warp Ring still equipped warning (2027-01-01). Not tried in the game.
 - [ ] A size setting for the window and its text (the add-on has 80% to 150%).
-- [ ] Mark a map square (the add-on's `//qcm h-7`).
+- [ ] Mark one square for a moment by its name (the add-on's `//qcm h-7`). Marking by a click is in both (2027-01-01).
 - [ ] Cutscenes answered while the app is closed are forgotten after a relog: the app's add-on keeps the last 50 in memory only (the in-game one saves them all per character). The timed ones for reading speed likewise.
 - [ ] Settings per character, as in the add-on; the app keeps one set for all. Ask the owner whether they want this.
 
@@ -38,6 +38,7 @@ The quest data, shared code and tests are copied (2026-12-31). Each item below i
 - [ ] Enter and the arrow keys don't pick a search result.
 
 ## Immediate Next Steps
+46. Check in the game (the owner): click squares through the three colours, double-click a marker in this zone, on another floor and from the map window, walk its route, and double-click it away.
 44. Check in the game (the owner): the countdown in a timed battlefield or instance (does it start at the right moment, and does it match the log's time warnings? Everbloom Hollow itself was finished before the timer existed), and the square under the mouse in the add-on's two maps.
 45. Only eight steps have a `timer`. Add one to other steps with a time limit once their zone is known (escorts, assaults, Omen fights).
 43. Check the Upgrades page in the game (the owner), after restarting the app and `//lua reload questcompass` (add-on 0.13): are storage, jobs, weapon skills, Trusts, mounts and maps right for your character, are the skill caps the same as in the game's menu, and do the listed spells make sense?

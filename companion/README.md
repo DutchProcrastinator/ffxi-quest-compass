@@ -72,12 +72,14 @@ To load it every time, add `lua load questcompanion` to Windower's `scripts/init
 | `//qcm records <name>` | search all records |
 | `//qcm find fire in the hole` | searches quests, missions, zones, monsters and NPCs |
 | `//qcm go batallia downs` | shows the way to a zone; `//qcm go` follows the quest again |
-| `//qcm h-7` | marks square H-7 on the map |
+| `//qcm h-7` | marks square H-7 on the map, until you change zones |
 | `//qcm next` | the zone's next map, in zones with more than one |
 | `//qcm size 440 720` | changes the window's size, in pixels |
 | `//qcm scale 130` | makes everything larger or smaller, text included (80 to 150) |
 | `//qcm pos 100 100` | moves it |
 | `//qcm off` | closes it |
+
+On a map, a click marks a square: yellow, green, blue, then off again. A double click puts your own marker there, with a route to it, also from another zone; a double click on the marker removes it. Marks are kept per character.
 
 With the mouse: click the sidebar, tabs or icons, rows and buttons, scroll lists with the wheel, drag the title bar to move the window and the lower right corner to resize it (an empty frame while you drag; the contents are drawn when you let go). The buttons in the title bar minimize (`_`), maximize or restore (`O`) and close (`X`).
 

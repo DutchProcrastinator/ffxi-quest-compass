@@ -109,3 +109,18 @@ class Floors:
             if below >= -STEP and (reach is None or below <= reach) and (best is None or below < best[0]):
                 best = below, number
         return best[1] if best else None
+
+    def height_at(self, x, north, number):
+        """How high the ground of a map is at a place (counting down), or None where that map has none there.
+        Where there is more than one, the highest."""
+        column, row = int(x // CELL) + self.width // 2, int(north // CELL) + self.height // 2
+        found = []
+        for other, (a, b, c) in self.triangles(column, row):
+            area = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
+            if other != number or abs(area) < 1e-6:
+                continue
+            u = ((b[1] - c[1]) * (x - c[0]) + (c[0] - b[0]) * (north - c[1])) / area
+            v = ((c[1] - a[1]) * (x - c[0]) + (a[0] - c[0]) * (north - c[1])) / area
+            if min(u, v, 1 - u - v) >= -1e-4:
+                found.append(u * a[2] + v * b[2] + (1 - u - v) * c[2])
+        return min(found, default=None)

@@ -186,6 +186,9 @@ class OfflineMaps:
     def floor(self, *_):
         return None         # the ground is in the game's files
 
+    def height(self, *_):
+        return None
+
     def dialog(self, *_):
         return None         # so are the cutscenes
 
@@ -218,6 +221,16 @@ class GameMaps:
         numbers = [entry[0] for entry in self.zones.get(zone, [])]
         if len(numbers) < 2 or not self.keys:
             return None
+        ground = self.ground(zone)
+        number = ground and ground.at(x, north, height, reach)
+        return numbers.index(number) if number in numbers else None
+
+    def height(self, zone, x, north, index):
+        """How high the ground is at a place on one of the zone's maps, None when the game's files don't say."""
+        ground = self.ground(zone) if self.keys else None
+        return ground and ground.height_at(x, north, self.zones[zone][index][0])
+
+    def ground(self, zone):
         if self.floors[0] != zone:
             try:
                 ground = Floors((self.game / self.files[zone_file(zone)]).read_bytes(), self.keys)
@@ -225,8 +238,7 @@ class GameMaps:
                 print(f"Floors of zone {zone}: {error!r}", file=sys.stderr)
                 ground = None
             self.floors = zone, ground
-        number = self.floors[1] and self.floors[1].at(x, north, height, reach)
-        return numbers.index(number) if number in numbers else None
+        return self.floors[1]
 
     def _file_table(self):
         table = {}

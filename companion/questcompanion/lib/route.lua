@@ -93,6 +93,7 @@ route.place, route.map_of = place, map_of
 
 function route.spot(zone, name)
     if not (zone and name) then return nil end
+    if name == 'marker' then return route.marker and route.marker.zone == zone and route.marker or nil end
     if name:find(':', 1, true) then return require('lib/search').spot(zone, name) end
     local spot = (story.places()[zone] or {})[name]
     if spot and maps_of(zone)[spot.map] then return spot end

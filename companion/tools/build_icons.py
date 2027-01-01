@@ -96,6 +96,10 @@ for step in range(16):
     png(OUT / f"me{step}.png", ("-11 -11 22 22", arrow), 20)
 pin = '<path d="M0-6 6 0 0 6-6 0Z" fill="#ffc24d" stroke="#2b1c00" stroke-width="1.4" stroke-linejoin="round"/>'
 png(OUT / "goal.png", ("-7 -7 14 14", pin), 14)
+# Your own marker on a map: its point is at the bottom.
+marker = ('<path d="M0 0C-2-5-7-8-7-13a7 7 0 0 1 14 0C7-8 2-5 0 0Z" fill="#e0218a" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>'
+          '<circle cy="-13" r="2.5" fill="#fff"/>')
+png(OUT / "marker.png", ("-11 -21 22 22", marker), 22)
 # The extra step icons: a clock, and two arrows chasing each other.
 clock = ('<circle cx="0" cy="0" r="6" fill="none" stroke="#a9b0b3" stroke-width="1.6"/>'
          '<path d="M0-3.5V0L2.5 1.8" fill="none" stroke="#eee9dc" stroke-width="1.6" stroke-linecap="round"/>')

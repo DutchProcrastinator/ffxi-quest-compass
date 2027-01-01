@@ -80,7 +80,7 @@ function lineUp(svg, zone, number) {
     grids[key] = null;
     send({grid: [zone, number]});
   }
-  for (const part of svg.querySelectorAll("#box,#spawnboxes,.hover")) part.setAttribute("transform", `translate(${(grids[key] ?? [0, 0]).join(" ")})`);
+  for (const part of svg.querySelectorAll("#box,#spawnboxes,.hover,.squares")) part.setAttribute("transform", `translate(${(grids[key] ?? [0, 0]).join(" ")})`);
 }
 window.setGrid = (key, shift) => {
   grids[key] = shift;
@@ -185,6 +185,8 @@ function markSpawns() {
   $("spawncoords").hidden = !text || $("spawnmap").style.display === "none";
   $("spawncoords").textContent = text;
   $("spawndots").style.setProperty("--scale", scale);
+  $("spawnmap").style.setProperty("--scale", scale);
+  drawMarks($("spawnmap"), hunt.zone, hunt.map, scale);
   $("spawnme").style.display = me ? "" : "none";
   if (me) $("spawnme").setAttribute("transform", `translate(${me.at.join(" ")}) rotate(${me.turn}) scale(${scale})`);
 }
@@ -1410,6 +1412,45 @@ function hoverSquare(svg) {
   svg.addEventListener("pointerleave", hide);
   svg.addEventListener("wheel", event => requestAnimationFrame(() => move(event)), {passive: true});      // after the zoom
 }
+// The squares you marked and your own marker, on whichever of the two maps shows theirs. size: map pixels in view.
+function drawMarks(svg, zone, number, scale) {
+  const make = tag => document.createElementNS("http://www.w3.org/2000/svg", tag);
+  const marked = view?.squares?.[`${zone}-${number}`] ?? {};
+  svg.querySelector(".squares").replaceChildren(...Object.entries(marked).map(([name, colour]) => {
+    const rect = make("rect"), [column, row] = name.split("-");
+    for (const [key, value] of Object.entries({x: 16.5 + 32 * (column.charCodeAt(0) - 65), y: 16.5 + 32 * (row - 1), width: 32, height: 32}))
+      rect.setAttribute(key, value);
+    rect.setAttribute("class", `c${colour}`);
+    return rect;
+  }));
+  const marker = view?.marker, pin = svg.querySelector(".marker"), here = marker?.zone === zone && marker?.map === number;
+  pin.style.display = here ? "" : "none";
+  if (here) pin.setAttribute("transform", `translate(${marker.at.join(" ")}) scale(${scale})`);
+}
+// A click on a square marks it; a double click puts your marker there, with a route to it. place: the map shown.
+function marking(svg, place) {
+  let down = null, waiting = 0;
+  const at = event => new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  const still = event => down && Math.hypot(event.clientX - down[0], event.clientY - down[1]) < 4;     // else a drag
+  svg.addEventListener("pointerdown", event => { down = event.button ? null : [event.clientX, event.clientY]; });
+  svg.addEventListener("click", event => {
+    clearTimeout(waiting);
+    const shown = place();
+    if (!shown || !still(event) || event.detail > 1) return;
+    const {x, y} = at(event), column = Math.floor((x - 16) / 32), row = Math.floor((y - 16) / 32);
+    if (column >= 0 && column <= 14 && row >= 0 && row <= 14)
+      waiting = setTimeout(() => send({square: [...shown, column, row]}), 350);     // a second click may follow
+  });
+  svg.addEventListener("dblclick", event => {
+    clearTimeout(waiting);
+    const shown = place();
+    if (!shown || !still(event)) return;
+    const {x, y} = at(event);
+    send({marker: [...shown, x, y, 18 * svg.getScreenCTM().inverse().a]});     // within 18 pixels of its point is on it
+  });
+}
+marking($("svg"), () => view?.image ? [view.zone, view.map] : null);
+marking($("spawnmap"), () => hunt?.map != null ? [hunt.zone, hunt.map] : null);
 hoverSquare($("svg"));
 hoverSquare($("spawnmap"));
 wheelZoom($("svg"), mapZoom, () => { jump(); zoom(view); });
@@ -1460,6 +1501,7 @@ function markers(v, [left, top, size]) {
   const side = Math.min($("svg").clientWidth, $("svg").clientHeight) || 480;
   const scale = size / side * 0.95;
   $("svg").style.setProperty("--scale", scale);
+  drawMarks($("svg"), v.zone, v.image ? v.map : null, scale);
   if (v.me) $("me").style.transform = `translate(${v.me.at[0]}px,${v.me.at[1]}px) rotate(${turn}deg) scale(${scale})`;
   v.dangers.forEach((d, i) => $("dangers").children[i].setAttribute("transform", `translate(${d.at[0]} ${d.at[1]}) scale(${scale})`));
   v.scan.forEach((p, i) => $("scan").children[i].setAttribute("transform", `translate(${p.at[0]} ${p.at[1]}) scale(${scale})`));

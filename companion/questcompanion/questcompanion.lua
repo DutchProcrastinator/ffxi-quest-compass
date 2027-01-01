@@ -3,7 +3,7 @@
 -- FastCS, only when you click the button for it. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '1.5.11'
+_addon.version = '1.6.0'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local db = require('lib/db')
@@ -33,6 +33,7 @@ local pace = require('lib/pace')
 local scan = require('lib/scan')
 local talk = require('lib/talk')
 local floors = require('lib/floors')
+local marks = require('lib/marks')
 
 local TITLE, CONTROL = 30, 22            -- height of the title bar, width of its buttons
 local SIDE, TABS, FOOT = 46, 30, 44      -- the sidebar (Mythril), the tabs below (Crystal), the icons below (Cartographer)
@@ -97,6 +98,7 @@ local function load_memory()
         if id then store.save(folder .. 'memory-' .. id .. '.lua', memory) end
     end
     app.memory, stale = memory, true
+    route.marker = memory.marker
     pace.options(memory.reading_wpm, memory.count_slow, memory.count_fast)
     pace.set(memory.timing ~= false)
     ui.scale = memory.scale or 1
@@ -296,6 +298,25 @@ function app.go_to(destination)
     app.view.scroll.quest, next_plan = 0, 0
     if not destination then app.view.back = nil end
     app.go('quest')
+end
+-- Something was marked on a map: both windows are drawn again.
+function app.marked()
+    side.draw()
+    draw()
+end
+
+-- After a double click on a map: to: the destination of your marker, nil when it was removed.
+function app.route_to_marker(to, floor)
+    app.plan, job = nil, nil        -- the marker can have moved, which the plan's key doesn't tell
+    app.go_to(to)
+    local me = windower.ffxi.get_mob_by_target('me')
+    local zone = to and to.zone
+    -- The map it was put on stays in view.
+    if zone == app.zone and #(map.zone(zone) or {}) > 1 and me and floors.mine(zone, me.x, me.y, me.z) ~= floor then
+        app.view.floor = floor
+        draw()
+    end
+    side.draw()
 end
 function app.choose_way(id)
     app.view.option, app.view.routes, app.view.scroll.quest, next_plan = id, nil, 0, 0
@@ -927,6 +948,7 @@ local function draw_map(x, y, room, size)
         if zoom.turn(view_of, by < 0, (at_x - left - x) / size, (at_y - top - y) / size) then dirty = true end
     end)
     if skin.name == 'cartographer' then skin.shade(x, y, size, 70) end
+    marks.squares(view_of, zone, floor, live.shift, x, y, size)
     if square then
         local at_x, at_y, wide, high = zoom.square(view_of, 16.5 + live.shift[1] + 32 * square[1],
                                                    16.5 + live.shift[2] + 32 * square[2], 32, size)
@@ -972,6 +994,7 @@ local function draw_map(x, y, room, size)
         end
         place_route()       -- again, for the name's place
     end
+    marks.pin(view_of, zone, floor, x, y, size)
     live.me = ui.image(x, y, 20, 20, arrow(windower.ffxi.get_mob_by_target('me')), 255, area)
     live.floors = #maps > 1
     live.hover = ui.rect(x, y, 1, 1, {60, 150, 255}, 80)
@@ -1377,8 +1400,9 @@ local function grab(x, y)
         local call = ui.find(x, y, 'call')
         local mx, my = live.map_size and dx - live.map_x, live.map_size and dy - live.map_y
         if call then call()
-        elseif mx and mx >= 0 and my >= 0 and mx < live.map_size and my < live.map_size and live.zoom.times > 1 then
-            drag = {what = 'map', x = x, y = y, from_x = live.zoom.x, from_y = live.zoom.y}
+        elseif mx and mx >= 0 and my >= 0 and mx < live.map_size and my < live.map_size then
+            -- A drag moves a zoomed map; a click that stays where it was marks.
+            drag = {what = 'map', x = x, y = y, from_x = live.zoom.x, from_y = live.zoom.y, px = mx, py = my}
         end
     end
     return true
@@ -1389,7 +1413,8 @@ local function drag_to(x, y)
     local screen_width, screen_height = screen()
     if drag.what == 'map' then     -- drawn again with the next frame
         local size = live.map_size
-        if size and zoom.drag(live.zoom, drag.from_x, drag.from_y, (x - drag.x) / size, (y - drag.y) / size) then
+        drag.moved = drag.moved or math.abs(x - drag.x) + math.abs(y - drag.y) >= 4
+        if size and drag.moved and zoom.drag(live.zoom, drag.from_x, drag.from_y, (x - drag.x) / size, (y - drag.y) / size) then
             dirty = true
         end
     elseif drag.what == 'move' then
@@ -1523,6 +1548,7 @@ windower.register_event('prerender', function()
     local drawn, why = model.work(0.006)
     if drawn then side.draw() end
     side.work()
+    marks.work(os.clock())
     if why then failure('the picture', why) end
     if not shown then
         cutscenes.work(0.004)       -- a timed cutscene's words are counted also then
@@ -1558,6 +1584,9 @@ end)
 windower.register_event('mouse', function(kind, x, y, delta, blocked)
     if kind == 2 and held then
         local was = drag and drag.what
+        if was == 'map' and not drag.moved and live.map_size then
+            marks.click(app.zone, live.floor, live.zoom, drag.px, drag.py, live.map_size, os.clock())
+        end
         held, drag = false, nil
         if waiting.move then waiting.move = nil ui.move(left, top) end
         if was == 'size' then draw() end
@@ -1653,6 +1682,8 @@ windower.register_event('logout', function()
     side.close()
     side.forget()
     map_zoom = zoom.new()
+    marks.forget()
+    route.marker = nil
     hide()
     field.release()
     memory, memory_of, app.memory, left, top, ui.scale = nil, nil, nil, nil, nil, 1
@@ -1681,3 +1712,4 @@ end)
 pace.init(folder .. 'reading.lua')
 scan.init(folder .. 'points.lua')
 side.init(app, folder, icons)
+marks.init(app, icons)

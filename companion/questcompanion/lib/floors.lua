@@ -182,9 +182,7 @@ end
 
 -- Which of the zone's maps (1 for the first) belongs to a position; nil when the game's files don't say.
 -- reach: how far below the position the ground may be; any distance when not given.
-function floors.at(zone, x, north, height, reach)
-    local maps = map.zone(zone)
-    if not maps or #maps < 2 then return nil end
+local function ground_of(zone)
     -- No pcall around these: Lua 5.1 can't yield through one. A zone file that fails is not tried again.
     local reader = loading[zone]
     -- Another job can be half way through this zone, or was dropped there: then it is read again, not given up.
@@ -202,12 +200,43 @@ function floors.at(zone, x, north, height, reach)
             if other == zone then table.remove(order, index) order[#order + 1] = zone break end
         end
     end
-    local ground = kept[zone]
+    return kept[zone] or nil
+end
+
+function floors.at(zone, x, north, height, reach)
+    local maps = map.zone(zone)
+    if not maps or #maps < 2 then return nil end
+    local ground = ground_of(zone)
     if not ground then return nil end
     local number = number_at(ground, x, north, height, reach)
     for index, entry in ipairs(maps) do
         if entry[1] == number then return index end
     end
+end
+
+-- How high the ground is at a place on one of the zone's maps (counting down), nil where that map has none there.
+-- Where there is more than one, the highest.
+function floors.height(zone, x, north, floor)
+    local maps = map.zone(zone)
+    local entry = maps and maps[floor]
+    local ground = entry and ground_of(zone)
+    if not ground then return nil end
+    local column = math.floor(x / CELL) + math.floor(ground.width / 2)
+    local row = math.floor(north / CELL) + math.floor(ground.height / 2)
+    local highest
+    for _, t in ipairs(triangles(ground, column, row)) do
+        local a, b, c = t[2], t[3], t[4]
+        local area = (b[2] - c[2]) * (a[1] - c[1]) + (c[1] - b[1]) * (a[2] - c[2])
+        if t[1] == entry[1] and math.abs(area) >= 1e-6 then
+            local u = ((b[2] - c[2]) * (x - c[1]) + (c[1] - b[1]) * (north - c[2])) / area
+            local v = ((c[2] - a[2]) * (x - c[1]) + (a[1] - c[1]) * (north - c[2])) / area
+            if math.min(u, v, 1 - u - v) >= -1e-4 then
+                local down = u * a[3] + v * b[3] + (1 - u - v) * c[3]
+                if not highest or down < highest then highest = down end
+            end
+        end
+    end
+    return highest
 end
 
 -- The map you are on. At the edge of a ledge there can be no ground right under you, only that of another floor far

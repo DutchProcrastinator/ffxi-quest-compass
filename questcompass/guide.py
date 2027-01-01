@@ -309,6 +309,7 @@ def pointed(step):
     return [[z, s] for z, s in marked if z and s]
 
 
+MARKER = "marker"           # the spot name of the player's own marker
 CELL, FLOOR = 32, 1.5      # yalms: the grid crossings are looked up in; lines further apart in height do not meet
 
 
@@ -502,6 +503,7 @@ class Guide:
         self.dialog = lambda zone, event: None      # words and pauses of a cutscene; the app sets it
         self.speed = None       # words a minute you read, once enough cutscenes are timed
         self.known = {}         # place in a zone with more maps -> its map
+        self.marker = None      # the character's, as marker_spot made it
         self.ways.length = lambda zone, start, goal: self.roads[zone].length(start, goal) if zone in self.roads else None
         files = sorted(Path(folder).glob("*.json"))
         self.quests = [json.loads(f.read_text(encoding="utf8")) | {"id": f.stem} for f in files if f.name not in ("places.json", "roads.json", "search.json", "spawns.json", "travel.json", "walks.json")]
@@ -1062,7 +1064,19 @@ class Guide:
             return "", ""           # as long and as dear either way
         return "", f"{again}. With it the trip takes about {then}" + (f"; the way above about {now}." if now else ".")
 
+    def marker_spot(self, zone, number, px, py, height=None):
+        """The player's own marker, placed at px, py of one of the zone's maps. height: of the ground there, which tells
+        floors apart; None when not known."""
+        _, scale, dx, dy, _ = self.zones[zone][number]
+        world = [(px + dx) / scale, -(py + dy) / scale]
+        if len(self.zones[zone]) > 1:
+            world.append(0 if height is None else height)
+        cell = cell_name(px, py)
+        return {"zone": zone, "map": number, "at": [px, py], "world": world, "label": f"your marker, {cell}" if cell else "your marker"}
+
     def spot(self, zone, name):
+        if name == MARKER:
+            return self.marker if self.marker and self.marker["zone"] == zone else None
         return self.places.get(str(zone), {}).get("spots", {}).get(name) or self.claim_spot(zone, name) or (self.search.spot(zone, name) if name and ":" in name else None)
 
     def goal(self, step, zone, position, progress, marks):

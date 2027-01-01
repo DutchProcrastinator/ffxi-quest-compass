@@ -27,6 +27,7 @@
 <section id="map">
 <svg id="svg" viewBox="0 0 512 512" role="img">
 <image id="img" width="512" height="512"/>
+<g class="squares"></g>
 <rect class="hover" width="32" height="32"/>
 <rect id="box" width="32" height="32"/>
 <path id="r1"/><path id="r2"/>
@@ -36,6 +37,7 @@
 <g id="spots"></g>
 <g id="goal"><circle class="ping" r="10"/><circle class="pin" r="5"/></g>
 <g id="tag"><rect id="tagbox" y="-11" height="16" rx="2.5"/><text id="tagtext" x="5" y="1"/><text id="etatext" x="5" y="15"/></g>
+<g class="marker" style="display:none"><path d="M0 0C-2-5-7-8-7-13a7 7 0 0 1 14 0C7-8 2-5 0 0Z"/><circle cy="-13" r="2.5"/></g>
 <g id="me"><path d="M0-9 6 7 0 3.3-6 7Z"/></g>
 <text class="hovername"/>
 </svg>
@@ -179,7 +181,8 @@
 <h2 id="spawnhead"></h2><p id="spawntext"></p>
 <label class="field" id="spawnpick">Zone<select id="spawnzone"></select></label>
 <label class="field" id="spawnfloorpick">Map<select id="spawnfloor"></select></label>
-<div id="spawnframe"><svg id="spawnmap" viewBox="0 0 512 512" role="img"><image id="spawnimg" width="512" height="512"/><rect class="hover" width="32" height="32"/><g id="spawnboxes"></g><g id="spawndots"></g>
+<div id="spawnframe"><svg id="spawnmap" viewBox="0 0 512 512" role="img"><image id="spawnimg" width="512" height="512"/><g class="squares"></g><rect class="hover" width="32" height="32"/><g id="spawnboxes"></g><g id="spawndots"></g>
+<g class="marker" style="display:none"><path d="M0 0C-2-5-7-8-7-13a7 7 0 0 1 14 0C7-8 2-5 0 0Z"/><circle cy="-13" r="2.5"/></g>
 <g id="spawnme"><path d="M0-9 6 7 0 3.3-6 7Z"/></g><text class="hovername"/></svg>
 <button id="spawnpicture" hidden><img id="spawnpictureimg" alt=""></button><p id="spawncoords" hidden></p></div>
 <p id="spawnnomap" hidden>No map of this zone.</p>

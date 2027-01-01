@@ -6,6 +6,7 @@ local map = require('lib/map')
 local floors = require('lib/floors')
 local model = require('lib/model')
 local zoom = require('lib/zoom')
+local marks = require('lib/marks')
 
 local side = {}
 local TITLE, EDGE, GRIP, BELOW = 30, 8, 14, 116     -- BELOW: the room for the words and buttons under the map
@@ -78,6 +79,7 @@ local function draw_map(at_x, at_y, place)
         end)
     end
     local shift = map.shift(path)
+    marks.squares(map_zoom, place.zone, place.map, shift, at_x, at_y, size)
     for _, box in ipairs(place.boxes) do
         local box_x, box_y, wide, high = zoom.square(map_zoom, box[1] + shift[1], box[2] + shift[2], 32, size)
         if box_x then ui.rect(at_x + box_x, at_y + box_y, wide, high, {255, 40, 40}, 90) end
@@ -91,6 +93,7 @@ local function draw_map(at_x, at_y, place)
             ui.rect(dot_x - DOT / 2, dot_y - DOT / 2, DOT, DOT, 'claim')
         end
     end
+    marks.pin(map_zoom, place.zone, place.map, at_x, at_y, size)
     live.entry, live.x, live.y, live.shift = entry, at_x, at_y, shift
     live.hover = ui.rect(at_x, at_y, 1, 1, {60, 150, 255}, 80)
     live.hover_name = ui.text(at_x, at_y, ' ', {255, 255, 255}, 11, true, true)
@@ -268,6 +271,10 @@ end
 function side.mouse(kind, at_x, at_y, delta, blocked)
     if kind == 2 and held then
         local was = drag and drag.what
+        if was == 'map' and not drag.moved and shown and live.x then
+            local place = shown.places[shown.index]
+            marks.click(place.zone, place.map, map_zoom, drag.px, drag.py, size, os.clock())
+        end
         held, drag = false, nil
         if was == 'size' then side.draw() end
         if was then keep() end
@@ -277,7 +284,8 @@ function side.mouse(kind, at_x, at_y, delta, blocked)
     if kind == 0 and drag then
         local screen_width, screen_height = screen()
         if drag.what == 'map' then      -- drawn again with the next frame
-            if zoom.drag(map_zoom, drag.from_x, drag.from_y, (at_x - drag.x) / size, (at_y - drag.y) / size) then zoomed = true end
+            drag.moved = drag.moved or math.abs(at_x - drag.x) + math.abs(at_y - drag.y) >= 4
+            if drag.moved and zoom.drag(map_zoom, drag.from_x, drag.from_y, (at_x - drag.x) / size, (at_y - drag.y) / size) then zoomed = true end
         elseif drag.what == 'move' then
             x = math.max(0, math.min(at_x - drag.x, screen_width - width()))
             y = math.max(0, math.min(at_y - drag.y, screen_height - height()))
@@ -316,9 +324,10 @@ function side.mouse(kind, at_x, at_y, delta, blocked)
         local call = ui.find(at_x, at_y, 'call')
         ui.use(was)
         if call then call()
-        elseif live.x and not shown.big and map_zoom.times > 1 and dx >= live.x and dy >= live.y
+        elseif live.x and not shown.big and dx >= live.x and dy >= live.y
                 and dx < live.x + size and dy < live.y + size then
-            drag = {what = 'map', x = at_x, y = at_y, from_x = map_zoom.x, from_y = map_zoom.y}
+            drag = {what = 'map', x = at_x, y = at_y, from_x = map_zoom.x, from_y = map_zoom.y,
+                    px = dx - live.x, py = dy - live.y}
         end
     end
     return true

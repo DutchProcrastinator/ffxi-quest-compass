@@ -2655,4 +2655,63 @@ do
     assert(order:compare({1, 2}, {0.1, 0.3}, {2, 1}) == nil)
 end
 
+-- A click on a square takes it through three colours and off; a double click puts your marker there, with a route.
+do
+    local marks, route = require('lib/marks'), require('lib/route')
+    os.execute('mkdir -p "' .. windower.addon_path .. 'data"')     -- an earlier test takes it away
+    events.logout()
+    events.login()
+    events.prerender()
+    command('go', '')
+    frames()
+    local shown = assert(image('87-1.bmp'), 'no map')
+    local at, size = shown.set_position, shown.set_size[1]
+    local function on_map(px, py) return at[1] + px * size / 512, at[2] + py * size / 512 end
+    local function kept() return require('lib/store').load(windower.addon_path .. 'data/memory-' .. logged_in.id .. '.lua') end
+    local x, y = on_map(112, 112)       -- the middle of square D-4
+    for _, colour in ipairs({1, 2, 3, 0}) do
+        click(x, y)
+        assert((((kept().squares or {})['87-1'] or {})['D-4'] or 0) ~= colour, 'marked before a second click could come')
+        marks.work(os.clock() + 1)
+        assert((((kept().squares or {})['87-1'] or {})['D-4'] or 0) == colour, 'colour ' .. colour)
+    end
+    local function double(px, py)
+        local mx, my = on_map(px, py)
+        click(mx, my)
+        click(mx, my)
+        frames()
+    end
+    double(112, 112)
+    local marker = assert(kept().marker, 'no marker')
+    assert(marker.label == 'your marker, D-4' and marker.map == 1 and marker.zone == 87, marker.label)
+    assert(math.abs(marker.world[1] - (112 - 256) / 0.8) < 2 and math.abs(marker.world[2] - (256 - 112) / 0.8) < 2)
+    assert(route.spot(87, 'marker') and not route.spot(88, 'marker'))
+    need('your marker, D-4')
+    assert(image('marker.png'), 'no pin')
+    assert(not (kept().squares or {})['87-1'], 'a double click marked the square')
+    at, size = image('87-1.bmp').set_position, image('87-1.bmp').set_size[1]
+    double(112, 112)
+    assert(not kept().marker, 'the marker stays')
+    assert(not text('your marker'))
+    -- The map window takes the same clicks.
+    command('off')
+    events.prerender()
+    command('go', '')
+    frames()
+    local gx, gy, gw = window()
+    require('lib/side').open('Somewhere', nil, {{zone = 87, map = 1, dots = {}, boxes = {}, text = 'x'}}, {gx, gw, gy})
+    local other
+    for _, object in pairs(prims) do
+        if object.set_texture and object.set_texture[1]:find('87-1.bmp', 1, true) and object.set_position[1] < gx then other = object end
+    end
+    assert(other, 'no map in the window')
+    local x2, y2 = other.set_position[1] + 112 * other.set_size[1] / 512, other.set_position[2] + 112 * other.set_size[1] / 512
+    click(x2, y2)
+    marks.work(os.clock() + 1)
+    assert(kept().squares['87-1']['D-4'] == 1, 'the window does not mark')
+    click(x2, y2)
+    click(x2, y2)
+    assert(kept().marker and kept().marker.label == 'your marker, D-4', 'no marker from the window')
+end
+
 print('ok')

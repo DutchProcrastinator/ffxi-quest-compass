@@ -3,6 +3,7 @@ Written 2027-01-01. How things work: `docs/notes.md`. Older work: "Recently Comp
 
 ## Completed
 - Companion 1.5.11 and the app: FastCS advice in the own words of `distant-beliefs`, `kipdrix-the-faithful`, `moon-reading` and `traitor-in-the-midst` (steps 3, 4), so they get the Unload button; the app no longer hides it with BG Wiki's words on. The buttons need FastCS in Windower's `addons` folder; the owner's does not have it. Tests; not seen in the window or the game.
+- Companion 1.6.0 and the app: click a square to mark it (three colours), double-click to place your own marker with a route (`mark_square`, `place_marker` in `questcompass/controller.py`; `lib/marks.lua`). Tests, and the app's page in a browser with the demo; not seen in the app's window or the game.
 - Companion 1.5.9 and the app: marked squares follow the grid lines of the map pack in use, read from each map picture (`docs/notes.md`, "Map grid"). Checked on every map of the owner's packs and in tests; not seen in the window or the game.
 - Companion 1.5.6 and the app: a short name is not linked inside a longer one (`tools/build_longer.py`, `questcompass/longer.json`; run it after adding quests). Tests; not seen in the window or the game.
 - Companion 1.5.8 and the app: a route is no longer reused from a nearby start, where a walk to a teleporter could differ a lot (the start as it is in the cache key, `travel.py`, `lib/travel.lua`). An uncached search is about 12 ms in Lua, over 4 ms frames, now on every plan while you move. Tests; not tried in the game.
@@ -38,7 +39,7 @@ Written 2027-01-01. How things work: `docs/notes.md`. Older work: "Recently Comp
 - Map squares now sit on the grid lines when zoomed in (add-on 1.2.1).
 
 ## Current State
-- All committed and pushed; tests pass. Release `companion-v1.5.5` is out.
+- All committed and pushed; tests pass. Release `companion-v1.6.0` is out.
 - The installed app (`~/.local/opt/quest-compass`) and the in-game add-on in Windower's `addons` folder are up to date. The owner still has to restart the app and `//lua reload questcompass` / `questcompanion`.
 - Not tried in the game: all of the above (above all the signature chat line as `incoming text` gives it, and whether an NPC stays targeted while you answer), and most features ported on 2026-12-31 and 2027-01-01 (see `TASKS.md`). Not seen in the app's own window.
 - Traced cliff: the Stone Monument and the exit at (-104, -428) in Sauromugue Champaign [S] have no walking way, in both forms (`ISLANDS`).
