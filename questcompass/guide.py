@@ -13,6 +13,7 @@ from .collect import Collector
 from . import models
 from .gamemaps import cell_center, cell_name, to_map
 from .gathering import RANGE
+from .hexes import unhex
 from .search import Search
 from .travel import CLAIM, KINDS, MOUNTS, UNSURE, WARP, Travel, superwarp
 from .wiki import TERMS, links, texts, url
@@ -206,8 +207,8 @@ def duration(seconds):
 
 def has_bit(quests, log, bit):
     """True or False, or None while the game has not sent this quest log."""
-    flags = quests.get(str(log))
-    return None if flags is None else bool(int(flags[bit // 8 * 2:bit // 8 * 2 + 2], 16) >> bit % 8 & 1)
+    flags = unhex(quests.get(str(log)))
+    return bool(flags[bit // 8] >> bit % 8 & 1) if bit // 8 < len(flags) else None
 
 
 # Where the current mission of a series stands: log, first byte, and what the game adds to the number and multiplies it by.
@@ -270,8 +271,8 @@ def series_of(quest):
 
 def nation(quests):
     """The player's nation (NATIONS), None while unknown."""
-    flags = quests.get("65535")
-    return None if flags is None else int.from_bytes(bytes.fromhex(flags)[:4], "little")
+    flags = unhex(quests.get("65535"))
+    return int.from_bytes(flags[:4], "little") if len(flags) >= 4 else None
 
 
 def current_mission(quests, series):
@@ -279,10 +280,10 @@ def current_mission(quests, series):
     if SERIES[series] is None:
         return None
     log, at, more, times = SERIES[series]
-    flags = quests.get(str(log))
-    if flags is None:
+    flags = unhex(quests.get(str(log)))
+    if len(flags) < at + 4:
         return None
-    value = int.from_bytes(bytes.fromhex(flags)[at:at + 4], "little")
+    value = int.from_bytes(flags[at:at + 4], "little")
     if series in NIBBLES:
         value = value >> NIBBLES[series] & 15
     if series in NATIONS and (value == 65535 or NATIONS[series] != nation(quests)):

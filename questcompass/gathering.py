@@ -8,7 +8,7 @@ def spots(kept, zone, points, floor):
     """Adds the loaded points to kept, {zone: {name: {key: [x, y, floor]}}}. points: [name, x, y, z] of each.
     floor(zone, x, y, z): the map a position is on, or None. Returns (whether kept changed, the loaded keys by name)."""
     added, live = False, {}
-    for name, x, y, z in points:
+    for name, x, y, z in (p for p in points if len(p) == 4):
         known, key, level = kept.setdefault(str(zone), {}).setdefault(name, {}), f"{x} {y}", floor(zone, x, y, z)
         if key in known and level is not None and known[key][2] not in (None, level):
             key = f"{key} {level}"      # the same place on another floor

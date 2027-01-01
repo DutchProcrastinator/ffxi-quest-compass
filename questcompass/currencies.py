@@ -3,6 +3,8 @@ import json
 import time
 from pathlib import Path
 
+from .hexes import unhex
+
 TABLE = json.loads((Path(__file__).parent / "currencies.json").read_text(encoding="utf8"))
 MENUS = {"1": "Currencies", "2": "Currencies 2"}        # their names in the game
 
@@ -24,7 +26,7 @@ def listing(progress):
     for menu, title in MENUS.items():
         when, packet = progress.get("currencies", {}).get(menu, (None, ""))
         seen.append({"menu": title, "at": when and day(when)})
-        data = bytes.fromhex(packet)
+        data = unhex(packet)
         for at, size, name, group in TABLE["menus"][menu]:
             amount = read(data, at, size)
             if amount is not None:

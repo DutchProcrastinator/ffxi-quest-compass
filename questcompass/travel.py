@@ -7,6 +7,7 @@ import time
 from itertools import count
 from pathlib import Path
 
+from .hexes import unhex
 from .patches import CHANGED
 
 RUN = 5 / 1.4               # yalms per second in a straight line, with a margin because paths are never straight
@@ -202,7 +203,7 @@ class Travel:
 
     def owned(self, progress, marks):
         """{own id: (True, False or None when unknown, read from the game?)}"""
-        raw, held = bytes.fromhex(progress.get("teleports", "")), progress.get("key_items")
+        raw, held = unhex(progress.get("teleports", "")), progress.get("key_items")
         masks = {"home": raw[0:16], "guide": raw[16:32], "waypoint": raw[32:48], "maw": raw[52:56]} | self._menus(progress.get("menus", {}))
         unity = marks["unity"] if isinstance(marks.get("unity"), bool) else progress.get("unity")
         out = {}
@@ -216,7 +217,7 @@ class Travel:
                 state = False if unity is False else True if unity and "bit" not in p else None
             elif p["kind"] == "spell":
                 state = self._spell(p, progress)
-            elif "bit" in p and masks.get(p["kind"]):
+            elif "bit" in p and p["bit"] // 8 < len(masks.get(p["kind"], b"")):
                 state = bool(masks[p["kind"]][p["bit"] // 8] >> p["bit"] % 8 & 1)
             elif "key" in p and held is not None:
                 state = p["key"] in held
@@ -245,7 +246,7 @@ class Travel:
         """{kind: bits of the open places} from the menus the player opened."""
         out = {}
         for kind, (keys, start) in MENUS.items():
-            for data in (bytes.fromhex(menus[k]) for k in sorted(keys) if k in menus):
+            for data in (unhex(menus[k]) for k in sorted(keys) if k in menus):
                 if len(data) < 32 or kind == "outpost" and data[20] != data[21]:    # another nation's teleporter
                     continue
                 # For outposts a bit means closed, and only your own nation's teleporter counts. The others' menus are

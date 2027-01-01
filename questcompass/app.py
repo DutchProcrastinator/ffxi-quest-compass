@@ -2,6 +2,7 @@
 import argparse
 import json
 import sys
+import traceback
 from pathlib import Path
 
 import gi
@@ -55,7 +56,10 @@ class Window(Adw.ApplicationWindow):
         GLib.timeout_add(TICK_MS, self.tick)
 
     def tick(self):
-        self.control.tick()
+        try:        # an error that gets out ends the timer, and the window stops following the game
+            self.control.tick()
+        except Exception:
+            traceback.print_exc()
         return True
 
     # First start

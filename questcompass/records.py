@@ -7,6 +7,8 @@ import json
 import re
 from pathlib import Path
 
+from .hexes import unhex
+
 LOCKS = Path(__file__).resolve().parent / "locks.json"
 # Of the 64 slots of the active ones, those the game lists: the limited-time one, one special and your own 30.
 SLOTS = [63, 42, *range(30)]
@@ -27,7 +29,7 @@ def active(records):
     """[{"id", "count", "timed"}] of the records you have set, the limited-time one first. None while not sent."""
     if not records.get("active"):
         return None
-    data = bytes.fromhex(records["active"])
+    data = unhex(records["active"])
     found = []
     for slot in SLOTS:
         value = int.from_bytes(data[slot * 4:slot * 4 + 4], "little")
@@ -38,11 +40,9 @@ def active(records):
 
 def done(records, number):
     """Whether a record was ever completed, None while the game has not sent that part."""
-    flags = (records.get("done") or {}).get(str(number // QUARTER))
-    if not flags:
-        return None
+    flags = unhex((records.get("done") or {}).get(str(number // QUARTER)))
     at = number % QUARTER
-    return bool(bytes.fromhex(flags)[at // 8] >> at % 8 & 1)
+    return bool(flags[at // 8] >> at % 8 & 1) if at // 8 < len(flags) else None
 
 
 def locked(records, gates):
@@ -55,8 +55,8 @@ def locked(records, gates):
         opened = True
         if kind == 1:
             opened = done(records, value) is not False
-        elif kind == 6 and records.get("bytes"):
-            opened = bytes.fromhex(records["bytes"])[value // 256] == value % 256
+        elif kind == 6 and len(data := unhex(records.get("bytes"))) > value // 256:
+            opened = data[value // 256] == value % 256
         elif kind == 7 and records.get("of_unity") is not None:
             opened = records["of_unity"] == value
         if not opened:

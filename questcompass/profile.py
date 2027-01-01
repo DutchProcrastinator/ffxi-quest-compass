@@ -3,6 +3,8 @@ import re
 import time
 from pathlib import Path
 
+from .hexes import unhex
+
 
 BAGS = [("inventory", "Inventory"), ("satchel", "Mog Satchel"), ("sack", "Mog Sack"), ("case", "Mog Case"),
         ("wardrobe", "Mog Wardrobe"), *[(f"wardrobe{n}", f"Mog Wardrobe {n}") for n in range(2, 9)],
@@ -76,7 +78,7 @@ def ascension(eminence):
     """[(slot, level)] from the finished records; level 0 is a slot still closed. None when the game has not sent them."""
     if not eminence:
         return None
-    data = bytes.fromhex(eminence)
+    data = unhex(eminence)
 
     def done(record):
         at, bit = divmod(record - EMINENCE_FIRST, 8)
