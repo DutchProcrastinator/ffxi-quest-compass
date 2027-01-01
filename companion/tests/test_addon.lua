@@ -2112,19 +2112,20 @@ do
     logged_in.id = 7
     events.login() events.prerender()
     pace.init(root .. '/pace-2.lua')
-    local function timed(injected)
-        local function pass(status)
-            logged_in.status = status
-            local from = os.clock()
-            while os.clock() - from < 0.11 do end
-            events.prerender()
-        end
+    local function pass(status)
+        logged_in.status = status
+        local from = os.clock()
+        while os.clock() - from < 0.11 do end
+        events.prerender()
+    end
+    local function timed(injected, before_counted)
         pass(0)
         pass(4)
         local clock = os.clock
         os.clock = function() return clock() + 120 end      -- two minutes of reading
         events['outgoing chunk'](0x05B, ('\0'):rep(16) .. '\87\0\1\0', nil, injected)
         os.clock = clock
+        if before_counted then before_counted() end
         frames(5)
         return select(2, pace.measured())
     end
@@ -2139,6 +2140,22 @@ do
     need('0 of 5 cutscenes timed')
     assert(not text('Reset read speed') and pace.measured() == nil)
     assert(#require('lib/store').load(root .. '/pace-2.lua') == 0)
+    -- Zoning or logging out before the words are counted doesn't lose the timing. The reading speed is yours,
+    -- one for every character.
+    assert(timed(nil, function() events['zone change'](87) end) == 1)
+    assert(timed(nil, events.logout) == 2)
+    -- A cutscene still running at logout is not timed for who logs in next.
+    logged_in.id = 7
+    events.login() events.prerender()
+    pass(0)
+    pass(4)
+    events.logout()
+    logged_in.id = 8
+    events.login() events.prerender()
+    events['outgoing chunk'](0x05B, ('\0'):rep(16) .. '\87\0\1\0', nil, false)
+    frames(5)
+    assert(select(2, pace.measured()) == 2)
+    logged_in.id = 7
     events.logout()
 end
 

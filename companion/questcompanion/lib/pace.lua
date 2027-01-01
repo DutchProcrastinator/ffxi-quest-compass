@@ -67,7 +67,7 @@ function pace.init(file)
 end
 
 function pace.set(value)
-    if not value then start, pending = nil, {} end
+    if not value then start = nil end
     on = value
     apply()
 end
@@ -113,8 +113,10 @@ function pace.work()
     return true
 end
 
+-- Zoning or logging out: the cutscene under way is not timed. What is timed already stays until its words are
+-- counted: the reading speed is yours, one for every character.
 function pace.forget()
-    status, start, pending = nil, nil, {}
+    status, start = nil, nil
 end
 
 return pace
