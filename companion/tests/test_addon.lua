@@ -2138,7 +2138,13 @@ do
     need('2 of 5 cutscenes timed')
     press('Reset read speed')
     need('0 of 5 cutscenes timed')
-    assert(not text('Reset read speed') and pace.measured() == nil)
+    assert(pace.measured() == nil and #require('lib/store').load(root .. '/pace-2.lua') == 0)
+    -- Reset stays when nothing saved is inside the limits: only slow ones here, and counting them is off.
+    require('lib/store').save(root .. '/pace-2.lua', {{400, 3600, true}})
+    pace.init(root .. '/pace-2.lua')
+    command('off') command('') icon('settings')      -- drawn again
+    need('0 of 5 cutscenes timed')
+    press('Reset read speed')
     assert(#require('lib/store').load(root .. '/pace-2.lua') == 0)
     -- Zoning or logging out before the words are counted doesn't lose the timing. The reading speed is yours,
     -- one for every character.

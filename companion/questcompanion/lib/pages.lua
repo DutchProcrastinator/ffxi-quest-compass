@@ -1149,13 +1149,12 @@ function pages.settings(app)
             end
         end
     end
-    if timed > 0 then
-        add(rows, {text = '', buttons = {{'Reset read speed', function()
+    add(rows,
+        -- Always there, as in the app: what is saved but outside the limits isn't counted, and is reset too.
+        {text = '', buttons = {{'Reset read speed', function()
             pace.reset()
             app.changed()
-        end}}})
-    end
-    add(rows,
+        end}}},
         gap(),
         head('Map'),
         {text = 'Zoom map to your route', wrap = true,

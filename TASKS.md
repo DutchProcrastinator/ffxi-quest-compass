@@ -104,6 +104,7 @@ Ideas asked for by the owner, not planned and not to be built until asked. They 
 - Grow from a quest companion into a general companion that can do it all.
 
 ## Recently Completed
+- [2027-01-01] Companion 1.5.5: Settings always shows Reset read speed, also when nothing timed is inside the limits. Test; not tried in the game.
 - [2027-01-01] Companion 1.5.4 and the app: the teleports route no longer drops a new order that saves a second or less. Tests; not tried in the game.
 - [2027-01-01] Companion 1.5.3: zoning or logging out keeps a timed cutscene that still waits for its words. Tests; not tried in the game.
 - [2027-01-01] Companion 1.5.1: talking to another NPC replaces (or removes) the overlay of the first one. Tests; not tried in the game.
