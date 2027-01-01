@@ -381,10 +381,9 @@ do      -- done with everything in Wings of the Goddess but the other nations' l
     local theirs, bits, progress = {}, {}, {quests = {}, events = {}, key_items = {}, items = {}}
     for _, id in ipairs({'gifts-of-the-griffon', 'the-tigress-stirs'}) do theirs[story.by_id[id].campaign] = true end
     for _, quest in ipairs(story.list()) do
-        local done = quest.completed
-        if quest.exp == 'wotg' and done and not theirs[quest.campaign] then
-            bits[done.log] = bits[done.log] or {}
-            bits[done.log][done.bit] = true
+        if quest.exp == 'wotg' and quest.done_bit and not theirs[quest.campaign] then
+            bits[quest.done_log] = bits[quest.done_log] or {}
+            bits[quest.done_log][quest.done_bit] = true
         end
     end
     for log, set in pairs(bits) do
@@ -396,6 +395,7 @@ do      -- done with everything in Wings of the Goddess but the other nations' l
         end
         progress.quests[tostring(log)] = table.concat(flags)
     end
+    assert(story.completed(story.by_id['bonds-of-mythril'], progress))
     local memory = {expansion = 'wotg', ticks = {}}
     local nextq = story.next(memory, progress)
     assert(not theirs[nextq.campaign], nextq.id)
