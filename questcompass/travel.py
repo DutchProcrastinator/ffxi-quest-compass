@@ -426,12 +426,10 @@ class Travel:
         self.open = self.opened(progress)
         if not self.warp(progress):         # on cooldown, or nothing to warp with
             marks = {k: v for k, v in marks.items() if k != WARP}
-        rough = (start[0], *(None if v is None else round(v / 15) * 15 for v in start[1:]))
-        # Near a wall, a rounded position can lie on the other side.
-        apart = tuple(self.reaches(start[0], start[1:], self.nodes[n][1:]) for n in self.by_zone.get(start[0], ()))
         cheap = self.cheap(progress)
         unused = frozenset(marks.get("unused", ()))        # ways of travel the player switched off
-        key = (rough, apart, goal, tuple(owned.values()), marks.get(WARP), cheap, self.open, unused)
+        # The start as it is: a few yalms can change the walk to a teleporter, and so the way, by a lot.
+        key = (start, goal, tuple(owned.values()), marks.get(WARP), cheap, self.open, unused)
         if key in self.cache:
             return self.cache[key]
         found = {}

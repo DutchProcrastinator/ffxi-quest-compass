@@ -523,13 +523,9 @@ function travel.options(start, goal, progress, marks)
         end
         marks = rest
     end
-    local function rough(value) return value and math.floor(value / 15 + 0.5) * 15 end
-    local key = {start[1], tostring(rough(start[2])), tostring(rough(start[3])), goal[1], tostring(goal[2]), tostring(goal[3]),
+    -- The start as it is: a few yalms can change the walk to a teleporter, and so the way, by a lot.
+    local key = {start[1], tostring(start[2]), tostring(start[3]), goal[1], tostring(goal[2]), tostring(goal[3]),
                  tostring(marks[WARP]), cheapness(progress)}
-    -- Near a wall, a rounded position can lie on the other side.
-    for _, at in ipairs(by_zone[start[1]] or {}) do
-        key[#key + 1] = travel.reaches(start[1], {start[2], start[3]}, {nodes[at][2], nodes[at][3]}) and '1' or '0'
-    end
     for _, p in ipairs(every()) do key[#key + 1] = tostring(owned[p.own].have) end
     for name in pairs(open) do key[#key + 1] = name end
     local unused = {}

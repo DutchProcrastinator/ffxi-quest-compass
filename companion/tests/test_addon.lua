@@ -880,6 +880,12 @@ for _, pair in ipairs({{231, 233}, {239, 242}, {257, 284}, {257, 283}, {108, 15}
     end
 end
 
+do      -- a few yalms can make the walk to a home point much shorter: a nearby start gets its own way
+    local function seconds(x, y) return travel.options({239, x, y}, {230}, all, {})[1].seconds end
+    local far = seconds(-20, -20)
+    assert(seconds(-13, -19) < far - 30, 'kept the way from a nearby start')
+end
+
 -- Porters inside Delkfutt's Tower, which have no zone line.
 for _, goal in ipairs({157, 179}) do
     assert(travel.options({230}, {goal}, all, {})[1], 'no way to ' .. goal)

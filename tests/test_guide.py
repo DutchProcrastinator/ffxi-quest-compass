@@ -589,6 +589,13 @@ class GuideTest(unittest.TestCase):
         way = self.guide.ways.options((241, 110, -100), (81, None, None), {"teleports": "ff" * 56, "key_items": [2884]}, {"home-68": False})[0]
         self.assertEqual([p["id"] for _, _, p, _ in way["legs"]], ["home-23", "guide-63"])
 
+    def test_a_nearby_start_gets_its_own_way(self):
+        # In Windurst Walls, a few yalms make the walk to the home point much shorter.
+        def seconds(x, y):
+            return self.guide.ways.options((239, x, y), (230, None, None), {"teleports": "ff" * 56}, {})[0]["seconds"]
+        far = seconds(-20, -20)
+        self.assertLess(seconds(-13, -19), far - 30)
+
     def test_two_teleports_beat_a_long_walk(self):
         # From Windurst Woods: not the home point in Bastok Markets [S] and the walk to its exit, but Port Windurst's guide.
         goal = (88, *self.raw["zones"]["88"]["spots"]["bastok"]["world"][:2])

@@ -2,6 +2,7 @@
 Written 2027-01-01. How things work: `docs/notes.md`. Older work: "Recently Completed" in `TASKS.md`.
 
 ## Completed
+- Companion 1.5.8 and the app: a route is no longer reused from a nearby start, where a walk to a teleporter could differ a lot (the start as it is in the cache key, `travel.py`, `lib/travel.lua`). An uncached search is about 12 ms in Lua, over 4 ms frames, now on every plan while you move. Tests; not tried in the game.
 - Companion 1.5.7 and the app: gear sets ask for `Arc. Braccae +4` and `Plun. Poulaines +4`, the game's names; BG Wiki's sets still use the old ones (`RENAMED` in `companion/tools/build_gearsets.py`). Tests; not tried in the game.
 - App: a value of the wrong type in the add-on's files is left out where they are read (`questcompass/shapes.py`: name a new key's shape there to have it checked). Tests; not seen in the window.
 - Companion 1.5.5: Settings always shows Reset read speed, as the app does; it was hidden when no timed cutscene was inside the limits (`lib/pages.lua`). Test; not tried in the game.
