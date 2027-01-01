@@ -52,7 +52,7 @@ Written 2027-01-02. How things work: `docs/notes.md`. Older work: "Recently Comp
 - Test server: `~/Documents/Projects/ffxi/lsb-test-server/server.sh start|stop|status|logs <name>|gm <character>`; Windower profile "Test server".
 - The owner's in-game check list for the add-on: `companion/TESTING.local.md` (not committed).
 - The GitHub fork `Lua` stays: it carries the open now-playing pull request. Windower pull request 2626 is closed.
-- Updating the installed copy: `tools/build_release.sh FOLDER`, keep the old one aside (`cp -a`), unpack over it with `unzip` (Python's `zipfile` drops the executable bit), `test -x` the launcher.
+- Updating the installed copy: `tools/build_release.sh FOLDER`, keep the old one aside (`cp -a`), unpack over it with `unzip` (Python's `zipfile` drops the executable bit), `test -x` the launcher. Once the new version is in place, delete every old copy in `~/.local/opt/` (the one set aside too): the owner's standing rule.
 - With more than one session at work, use a git worktree per change and rebase on `main`.
 
 ## `agy` queue
