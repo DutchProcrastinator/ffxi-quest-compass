@@ -48,11 +48,9 @@ The owner checked BG Wiki's copyright notice (2026-12-27): a Creative Commons li
 The notice covers the wiki's work; it doesn't change the rule on game images. BG Wiki refuses automated reading (403): don't get around it. Use the local copy above, which the owner approved.
 
 ## Verify
-- `python3 -B -m unittest discover tests`
-- `luajit companion/tests/test_addon.lua`
-- `T=$(mktemp -d); mkdir "$T/data"; QC_TMP=$T luajit tests/test_addon.lua`
-- `node --check ui/app.js`
-- By eye: `./quest-compass --demo`, at a narrow and a wide size.
+- While working, only the test files for what you changed: `python3 -B tools/run_tests.py test_talk test_records`.
+- Once, right before a push: `python3 -B tools/run_tests.py` (all Python and Lua tests and the page script, side by side, about a minute). Don't run it again unless code changed since.
+- By eye, after a change to the page: `./quest-compass --demo`, at a narrow and a wide size.
 
 ## Wrap-up
 Verify first. Keep `README.md`, `TASKS.md`, `DECISIONS.md` and `HANDOFF.md` current. Make small commits after verified changes and push to `main`.
