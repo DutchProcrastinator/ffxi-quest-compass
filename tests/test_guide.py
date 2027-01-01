@@ -86,7 +86,8 @@ def logs(mission=1, active=(), completed=(), rhapsodies=None, adoulin=None, ques
 
 
 def progress(key_items=(), claw=0, active=True, completed=False):
-    return {"key_items": list(key_items), "items": {"2521": claw} if claw else {},
+    # 385, map of Davoi: a character who has played always holds some key item.
+    return {"key_items": [385, *key_items], "items": {"2521": claw} if claw else {},
             "quests": {"136": ON if active else OFF, "200": ON if completed else OFF}}
 
 
@@ -101,6 +102,15 @@ class LastSeenTest(unittest.TestCase):
     def test_keeps_what_was_reported(self):
         self.assertEqual(guide.last_seen({"zone": 88}, [87, 1.0, 2.0]), {"zone": 88})
         self.assertEqual(guide.last_seen({"zone": 0}, None), {"zone": 0})
+
+
+class EmptyKeyItemsTest(unittest.TestCase):
+    def test_no_key_items_is_not_a_handed_over_one(self):
+        g = guide.Guide(ROOT / "quests", ZONES, NAMES)
+        quest = g.by_id["what-price-loyalty"]
+        state = {"items": {}, "quests": {"136": logs(active=[50])["136"]}}
+        for held, step in (({"key_items": [1171]}, 1), ({"key_items": []}, 1), ({}, 1), ({"key_items": [385]}, 2)):
+            self.assertEqual(g.step(quest, state | held, [])[0], step, held)
 
 
 class GuideTest(unittest.TestCase):

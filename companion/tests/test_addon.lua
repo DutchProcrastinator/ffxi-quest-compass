@@ -2514,4 +2514,15 @@ do
     frames(5)
 end
 
+-- No key items at all is the game not having said yet, not a key item handed over.
+do
+    local story = own_story
+    local quest = story.by_id['what-price-loyalty']
+    local function at(key_items)
+        return (story.step(quest, {ticks = {}, marks = {}}, {quests = {['136'] = ('00'):rep(6) .. '04' .. ('00'):rep(25), ['200'] = ('00'):rep(32)}, events = {}, key_items = key_items, items = {}}))
+    end
+    assert(at({[1171] = true}) == at({[385] = true}) - 1)
+    assert(at({}) == at({[1171] = true}), 'empty key items tick not_key_item')
+end
+
 print('ok')

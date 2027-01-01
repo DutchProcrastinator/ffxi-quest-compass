@@ -1,5 +1,6 @@
 # DECISIONS.md — Architecture Decision Log
 
+- [2027-01-01] A `not_key_item` test does not hold while the key items read as empty or are missing, as `not_item` with empty bags: the game has not sent them yet. Both forms.
 - [2027-01-01] The app's pages (Log, Upgrades, Guides and the rest) have no Back button either, asked by the owner: the expansion's button leads to the quest, as in the add-on. Go back after a link, "Back to the quest" and the Back of a step being reread stay.
 - [2027-01-01] Gear sets on the Upgrades page come from BG Wiki's All Jobs Gear Sets pages only, for the main job at 99: one source, under a licence that allows copying, for all 22 jobs. Player guides elsewhere were not copied. A piece counts as owned by name; augments and stages are not read.
 - [2027-01-01] An add-on loaded during a cutscene: the app's keeps the file it finds, if it is of the same character, and else writes at once. The in-game one reads at once: it has nothing from before, and an empty window for the scene is worse.
