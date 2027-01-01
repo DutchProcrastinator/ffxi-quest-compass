@@ -115,6 +115,8 @@ A monster's map window has its picture in the corner; click it to make it larger
 ## Upgrades
 What your character can still get: storage, jobs and level cap, quested weapon skills, skills below their cap, spells, Trusts, mounts, maps and craft levels, with the next quest to do. Master levels arrive when you change zones. Click a map you miss and the guide leads you to the quickest NPC to reach that sells it, with the price, or else to where it is obtained. In some zones, Abyssea among them, the map shows no walking line to the vendor. Who sells what comes from BG Wiki and where they stand from the server emulator: check in the game.
 
+Once your main job is level 99, **Gear sets** lists the item level 119 sets for it from BG Wiki's [All Jobs Gear Sets](https://www.bg-wiki.com/ffxi/All_Jobs_Gear_Sets), by Kastra with the community's help. Open a set to see its pieces; those you have in any bag are marked. The sets are calculated for the most damage, not for staying alive, and augments and weapon stages are not checked.
+
 ## Progress
 The add-on reads your quest and mission logs, so it shows the first thing you still have to do, and steps tick as you play. Change zones once after loading it the first time: that is when the game sends the logs. They and your teleporters are then kept per character and used until the game sends them again. Cutscenes are only noticed while the add-on runs. Nothing moves on during a cutscene or menu: a finished step or quest stays on screen until it is over, so what it says to pick there can still be read.
 

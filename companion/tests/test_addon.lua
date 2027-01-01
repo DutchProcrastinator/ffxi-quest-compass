@@ -1848,6 +1848,15 @@ do
     assert(by_id.crafts.rows[1].note == 'level 3' and not by_id.crafts.counted)
     assert(#by_id.maps.rows == 1 and by_id.maps.rows[1].name == 'Map of Norg')      -- not an instance's map
     assert(by_id.maps.rows[1].places[1].note:find('gil', 1, true))
+    assert(not by_id.gear)                                                      -- level 75
+    if wiki then      -- gear sets, from level 99
+        res.items[600] = {en = 'Knobkierrie'}
+        game.player.main_job_id, game.player.jobs, game.stored = 1, {WAR = 99}, {[600] = {{'Mog Safe', 1}}}
+        local gear
+        for _, found in ipairs(upgrades.sections(game)) do gear = found.id == 'gear' and found or gear end
+        assert(gear.name == 'Gear sets: Warrior' and gear.rows[1].gear and gear.rows[1].note:find('^1 of '))
+        game.player.main_job_id, game.player.jobs, game.stored = 7, {PLD = 75, WAR = 0}, nil
+    end
 
     if not wiki then
         game.stored = {[503] = {{'inventory', 4}}}

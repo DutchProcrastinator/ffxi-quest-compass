@@ -74,6 +74,25 @@ class UpgradesTest(unittest.TestCase):
         quests, _ = upgrades.keeping(who, {}, asked)
         self.assertEqual([r["name"] for r in quests["rows"]], ["Darksteel Ingot"])
 
+    def test_gear_sets(self):
+        table = {"WAR": {"page": "All Jobs Gear Sets/Warrior", "sets": [["Savage Blade", "Mid buff", "2000 TP",
+                                                                       ["Cermet Chunk (STR)", "Darksteel Ingot"]]]}}
+        def found(level):
+            who = upgrades.Character(self.guide, self.res, {}, {"main_job": 1, "jobs": {"WAR": level}},
+                                     {"bags": {"safe": {"items": [[1, 1]]}}})
+            return upgrades.gear_sets(who, table)
+        self.assertIsNone(found(98))
+        section = found(99)
+        row = section["rows"][0]
+        self.assertEqual((section["name"], row["name"], row["note"]), ("Gear sets: Warrior", "Savage Blade, Mid buff", "1 of 2"))
+        self.assertEqual(row["items"], [["Cermet Chunk (STR)", True], ["Darksteel Ingot", False]])
+
+    def test_gear_sets_data(self):
+        table = upgrades.gear_table()
+        self.assertEqual(len(table), 22)
+        for job, found in table.items():
+            self.assertTrue(found["sets"] and all(items for *_, items in found["sets"]), job)
+
     def bag(self, key, size, *ids):
         return {"key": key, "name": key, "size": size, "items": [{"id": i} for i in ids]}
 

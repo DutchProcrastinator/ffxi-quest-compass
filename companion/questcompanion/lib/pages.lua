@@ -946,6 +946,14 @@ local function character_now(app)
             stored = app.holdings(), slots = bags and app.slots()}
 end
 
+local function gear_rows(app, rows, found)
+    if found.need ~= '' then add(rows, {text = found.need, color = 'mute', size = 9, indent = 20, tight = true}) end
+    for _, item in ipairs(found.items) do
+        add(rows, {text = item[1], right = item[2] and 'have' or '', color = item[2] and 'ok' or 'mute', size = 9, indent = 20, tight = true})
+    end
+    add(rows, {buttons = {{'BG Wiki', function() app.open_url(found.wiki) end}}})
+end
+
 local function upgrade_rows(app, rows, found, all)
     local head_row = {text = found.name, right = found.note, indent = 10, tight = true,
                       color = found.done and 'ok' or found.done == nil and 'mute' or 'ink'}
@@ -1002,7 +1010,11 @@ function pages.upgrades(app)
             for _, row in ipairs(found.rows) do
                 if view.all_upgrades or not found.counted or not row.done then
                     shown = shown + 1
-                    upgrade_rows(app, rows, row)
+                    if row.gear then      -- closed to its name and how many pieces you have
+                        fold(app, 'gear ' .. row.name, row.name, row.note, rows, function() gear_rows(app, rows, row) end)
+                    else
+                        upgrade_rows(app, rows, row)
+                    end
                 end
             end
             if shown == 0 then add(rows, note('Nothing missing.')) end

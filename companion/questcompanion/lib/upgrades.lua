@@ -72,6 +72,7 @@ local function quest_row(who, name, done, id, note, need, items, wiki, first)
 end
 
 local item_ids, items_of
+local named, named_of      -- item name to every id of it
 
 -- {item name, whether it is in the inventory}
 local function carried(who, names)
@@ -254,6 +255,45 @@ local function weapon_skills(who)
     end
     return section('weaponskills', 'Weapon skills', rows,
                    'Only those from quests, one quest at a time. Merit, relic, mythic and other weapon skills are not listed.')
+end
+
+-- BG Wiki's gear sets for the main job once it is level 99, with which pieces are in any bag.
+local function gear_sets(who)
+    local job = who.player.main_job_id and who.res.jobs[who.player.main_job_id]
+    if not job or (job_level(who, job.ens) or 0) < TOP_LEVEL then return nil end
+    local found = db.wiki('gear_' .. job.ens)
+    if not found then return nil end
+    if named_of ~= who.res then      -- every id of a name: each stage of a weapon has its own
+        named_of, named = who.res, {}
+        for id, item in pairs(who.res.items) do
+            for _, key in ipairs({'en', 'enl'}) do
+                local word = plain(item[key] or '')
+                named[word] = named[word] or {}
+                table.insert(named[word], id)
+            end
+        end
+    end
+    local rows = {}
+    for _, set in ipairs(found.sets) do
+        local name, variant, note, items = set[1], set[2], set[3], set[4]
+        local owned, have = {}, 0
+        for index, item in ipairs(items) do
+            -- What is in brackets, a weapon's stage or a cape's augment, is not part of the item's name.
+            local there = false
+            for _, id in ipairs(named[plain((item:gsub(' %(.*%)$', '')))] or {}) do
+                if who.stored[id] then there = true break end
+            end
+            owned[index] = {item, there}
+            if there then have = have + 1 end
+        end
+        local one = row(variant ~= '' and name .. ', ' .. variant or name, false, ('%d of %d'):format(have, #items), note, owned,
+                        nil, links.url(found.page))
+        one.gear = true
+        rows[#rows + 1] = one
+    end
+    return section('gear', 'Gear sets: ' .. job.en, rows, "The item level 119 sets BG Wiki's contributors calculated for "
+                   .. "the most damage, not for staying alive. Ticked: you have an item of that name in some bag; its augments "
+                   .. "and stage are not checked. Change your main job to see another job's sets.", false)
 end
 
 -- Combat and magic skills of the job and support job that are below their cap. nil when unknown.
@@ -529,6 +569,7 @@ function upgrades.sections(game)
     for _, found in ipairs(keeping(who)) do add(found) end
     add(storage(who))
     add(jobs(who))
+    add(gear_sets(who))
     add(weapon_skills(who))
     add(skill_caps(who))
     for _, found in ipairs(spells(who)) do add(found) end

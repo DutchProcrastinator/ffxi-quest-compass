@@ -227,9 +227,9 @@ def main():
     }, "The expansions, from quest-compass (GPL-3.0-or-later).")
 
     # Made by tools/build_models.py and build_mounts.py, which need a LandSandBoat checkout, by build_locks.lua, which
-    # needs the Chronicle add-on, and by build_uses.py, which needs the wiki dump: those rows stay.
+    # needs the Chronicle add-on, and by build_uses.py and build_gearsets.py, which need the wiki dump: those rows stay.
     database.put(database.GUIDE, db, keep={"models", "mounts", "locks"})
-    database.put(database.WORDS, words, keep={"uses"})
+    database.put(database.WORDS, words, keep={"uses", *(n for n in database.read(database.WORDS) if n.startswith("gear_"))})
     (database.WORDS.parent / "README.md").write_text(
         "# Text from BG Wiki\n\n`words.db` holds text and names from [BG Wiki](https://www.bg-wiki.com), copied by "
         f"Quest Compass,\nunder [{licence['name']}]({licence.get('url', '')}). Credit is BG Wiki and its editors; each entry\n"

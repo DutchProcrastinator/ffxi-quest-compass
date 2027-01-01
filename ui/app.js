@@ -942,6 +942,7 @@ let upgrades = null;
 const unfolded = new Set();
 window.showUpgrades = list => { upgrades = list; drawUpgrades(); };
 function upgrade(r) {
+  if (r.gear) return gearSet(r);
   const item = make("li", undefined, r.done ? "done" : r.done === false ? "" : "unknown"), head = make("div"), name = make("b", r.name);
   if (r.route) {       // a map you miss: its name leads to where it is got
     const link = make("a", r.name);
@@ -974,6 +975,23 @@ function upgrade(r) {
     row.append(link);
   }
   item.append(row);
+  return item;
+}
+// A gear set: closed to its name and how many pieces you have.
+function gearSet(r) {
+  const item = make("li"), box = make("details"), head = make("summary"), list = make("ul"), key = `gear ${r.name}`;
+  head.dataset.key = key;
+  head.append(make("b", r.name), make("span", r.note));
+  box.open = unfolded.has(key);
+  head.onclick = () => unfolded[box.open ? "delete" : "add"](key);
+  box.append(head);
+  if (r.need) box.append(make("p", r.need));
+  for (const [name, owned] of r.items) list.append(make("li", `${owned ? "✓" : "○"} ${name}`, owned ? "ok" : ""));
+  const link = make("a", "BG Wiki");
+  link.href = r.wiki;
+  link.setAttribute("aria-label", `BG Wiki: ${r.name}`);
+  box.append(list, link);
+  item.append(box);
   return item;
 }
 function drawUpgrades() {

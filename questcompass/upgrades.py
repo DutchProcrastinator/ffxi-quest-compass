@@ -3,6 +3,7 @@
 A row: {"name", "done": True, False or None (the game has not said), "note", "need", "items": [[name, carried]],
 "quest": id of the quest that gives it, or None, "wiki": address or None}."""
 import json
+import re
 from pathlib import Path
 from urllib.parse import quote
 
@@ -13,6 +14,9 @@ from .wiki import BASE, url
 SKILL_TABLE = Path(__file__).resolve().parent / "skills.json"
 # What quests and upgrades ask for each item, from BG Wiki (its licence, not GPL); companion/tools/build_uses.py.
 USES = Path(__file__).resolve().parent.parent / "bg-wiki" / "items" / "uses.json"
+
+# Gear sets by job, from BG Wiki (its licence, not GPL); companion/tools/build_gearsets.py.
+GEAR = Path(__file__).resolve().parent.parent / "bg-wiki" / "items" / "gearsets.json"
 
 # Storage (BG Wiki, Inventory 101 and Mog Locker).
 GOBBIEBAG = [("i", ["Dhalmel Leather", "Steel Ingot", "Linen Cloth", "Peridot"]),
@@ -224,6 +228,40 @@ def weapon_skills(who):
         rows.append(who.quest_row(name, who.finished(quest), quest, note, "Also needs level 71.", wiki=url(name)))
     return section("weaponskills", "Weapon skills", rows,
                    "Only those from quests, one quest at a time. Merit, relic, mythic and other weapon skills are not listed.")
+
+
+def gear_table(path=GEAR):
+    """{job short name: {"page", "sets": [[name, variant, note, [item]]]}}."""
+    try:
+        return json.loads(path.read_text(encoding="utf8"))["jobs"]
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+def gear_sets(who, table=None):
+    """BG Wiki's sets for the main job once it is level 99, with which pieces are in any bag. None else."""
+    main = who.about.get("main_job")
+    job = who.res("jobs").get(main) if main else None
+    if not job or who.levels.get(plain(job.get("ens", "")), 0) < TOP_LEVEL:
+        return None
+    found = (gear_table() if table is None else table).get(job.get("ens"))
+    if not found:
+        return None
+    ids = {}        # every id of a name: each stage of a weapon has its own
+    for number, entry in who.res("items").items():
+        for key in ("en", "enl"):
+            ids.setdefault(plain(entry.get(key, "")), set()).add(number)
+    have = set(stored(who.progress, who.held))
+    rows = []
+    for name, variant, note, items in found["sets"]:
+        # What is in brackets, a weapon's stage or a cape's augment, is not part of the item's name.
+        owned = [[item, bool(have & ids.get(plain(re.sub(r" \(.*\)$", "", item)), set()))] for item in items]
+        rows.append(row(", ".join(filter(None, [name, variant])), False, f"{sum(o for _, o in owned)} of {len(owned)}",
+                        note, owned, wiki=url(found["page"])) | {"gear": True})
+    return section("gear", f"Gear sets: {job['en']}", rows,
+                   "The item level 119 sets BG Wiki's contributors calculated for the most damage, not for staying alive. "
+                   "Ticked: you have an item of that name in some bag; its augments and stage are not checked. "
+                   "Change your main job to see another job's sets.", False)
 
 
 def skill_table():
@@ -472,7 +510,7 @@ def upgrades(guide, res, progress, about, held, places=None):
         return {"known": False, "sections": [], "missing": [], "places": places}
     who = Character(guide, res, progress, about, held)
     skills, magic = skill_caps(who), spells(who)
-    sections = [*keeping(who, places), storage(who), jobs(who), weapon_skills(who), skills, *(magic or []), trusts(who), mounts(who), maps(who), crafts(who)]
+    sections = [*keeping(who, places), storage(who), jobs(who), gear_sets(who), weapon_skills(who), skills, *(magic or []), trusts(who), mounts(who), maps(who), crafts(who)]
     missing = [] if about else ["your character's details"]
     if about and magic is None:
         missing.append("your spells (add-on 0.13)")
