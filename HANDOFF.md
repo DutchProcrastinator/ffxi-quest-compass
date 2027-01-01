@@ -31,3 +31,6 @@ Written 2027-01-01. How things work: `docs/notes.md`. Older work: "Recently Comp
 ## Next Step
 The owner checks Proof of Valor in the game; fix what is wrong in `quests/proof-of-valor.json`, `questcompass/guide.py` or `companion/questcompanion/questcompanion.lua`.
 Then: the Upgrades page check (step 43 in `TASKS.md`) and the owner's other in-game checks there.
+
+## CI
+- 2027-01-01: the Python tests also run on every push and pull request with the shared workflow (`.github/workflows/test.yml`), beside `build.yml`.
