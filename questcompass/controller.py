@@ -91,6 +91,7 @@ class Controller:
         self.res, self.icons, self.banners = None, {}, {}    # Windower's lists, and the pictures read so far
         self.pictures = {}          # model number -> picture of a monster
         self.has_superwarp = self.has_fastcs = False
+        self.fastcs_off = False     # unloaded with our button, and not loaded again since
         self.sent = None            # (when, file) of a command the add-on has not taken yet
         self.tour_key, self.tour_plan, self.tour_to = None, None, None      # what the plan was made for; (rows, lost); its next stop
         self.seen = None            # (progress, events) the page was last filled with
@@ -178,6 +179,7 @@ class Controller:
                 "zoomClose": self.state.get("zoom_close") is True, "superwarp": self.state.get("superwarp", True) is not False,
                 "fastcs": self.state.get("fastcs", True) is not False,
                 "sendCommands": self.state.get("send_commands") is True, "warpRing": self.state.get("warp_ring", True) is not False,
+                "rings": self.state.get("rings", True) is not False,
                 "timing": self.state.get("timing", True) is not False,
                 "wpm": pace.own(self.state.get("reading_wpm")),
                 "countSlow": self.state.get("count_slow") is True, "countFast": self.state.get("count_fast") is True,
@@ -195,7 +197,7 @@ class Controller:
             self.state["wording"] = change["wording"]
         for name, key in (("dangersOnFoot", "dangers_on_foot"), ("zoomRoute", "zoom_route"), ("zoomClose", "zoom_close"),
                           ("superwarp", "superwarp"), ("fastcs", "fastcs"), ("sendCommands", "send_commands"),
-                          ("warpRing", "warp_ring"), ("timing", "timing"),
+                          ("warpRing", "warp_ring"), ("rings", "rings"), ("timing", "timing"),
                           ("countSlow", "count_slow"), ("countFast", "count_fast")):
             if name in change:
                 self.state[key] = bool(change[name])
@@ -364,6 +366,8 @@ class Controller:
             memory["quest"] = message.get("quest") if message.get("quest") in self.guide.by_id else None
             if message.get("expansion") in [e[0] for e in EXPANSIONS]:
                 memory["expansion"] = message["expansion"]
+            elif "expansion" in message and message["expansion"] is None:     # the whole story
+                memory.pop("expansion", None)
             self.tour()["on"] = False
             self.running, self.finished, self.destination = None, None, None
             memory.pop("running", None)
@@ -392,6 +396,8 @@ class Controller:
         except OSError as error:
             self.front.toast(f"Can't send the command: {error.strerror or error}")
             return
+        if text.endswith(" fastcs"):
+            self.fastcs_off = text == "//lua unload fastcs"
         self.front.toast(f"Sent {text}")
 
     def check_sent(self):
@@ -572,7 +578,7 @@ class Controller:
             self.gone = {}
         names = " and ".join(BONUSES[b] for b in sorted(lost))
         ran = "bonuses have" if len(lost) > 1 else "bonus has"
-        return f"Your {names} {ran} run out. Use your ring again if you want it." if names else ""
+        return f"Your {names} {ran} run out. Use your ring again if you want it." if names and self.state.get("rings", True) is not False else ""
 
     def watch_warp(self, progress, playing, now):
         """The warning for a Warp Ring still on after you arrived somewhere, or ""."""
@@ -594,6 +600,7 @@ class Controller:
             memory.pop("quest", None)
             memory.pop("expansion", None)
             self.back = []
+            self.fastcs_off = False     # a restart of the game loads it again
         memory["session"] = session
         self.keep()
 
@@ -732,9 +739,11 @@ class Controller:
                                dangers=self.state.get("dangers", True) is not False and not on_foot, bags=self.about("items").get("bags"),
                                icons=self.state.get("step_icons") is True, gathered=gathered, timer=timer)
         view["sendCommands"] = self.state.get("send_commands") is True
+        view["fastcsOff"] = self.fastcs_off and view["sendCommands"]
         view["zoomRoute"], view["zoomClose"] = self.state.get("zoom_route") is True, self.state.get("zoom_close") is True
         view["back"] = bool(self.back)
         view["picked"] = memory.get("quest") == quest["id"]
+        view["expansion"] = memory.get("expansion")     # None: the whole story
         view["bonus"], view["warp"] = bonus, warp
         view["finished"] = f"{self.finished['name']} is finished. {self.finished['finished']}" if self.finished else ""
         view["tour"] = None if self.peek is not None else stop and stop | {"aside": bool(self.destination)}
@@ -769,6 +778,8 @@ class Controller:
             "The game stopped reporting. This is the last known state." if not alive else
             "Log in to a character to start." if not place[0] else
             "Log in to a character. This is the last known state." if logged_out else
+            "The game does not tell how far you are in this one: tick steps yourself."
+            if not view["logKnown"] and self.guide.by_id[view["id"]].get("series") == "tvr" else
             "Change zones once, so the game sends your quest log." if not view["logKnown"] else
             "Showing what was known before the add-on was reloaded. Change zones to refresh." if progress.get("kept") else "")
         if view == self.last:

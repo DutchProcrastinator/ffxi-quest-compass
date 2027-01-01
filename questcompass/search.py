@@ -23,12 +23,17 @@ def levels(low, high):
     return "" if not high else f"level {low}" if low == high else f"level {low} to {high}"
 
 
+# The past zones, [S], where Campaign battles are fought.
+PAST = {*range(80, 86), *range(87, 93), *range(94, 100), 136, 137, 138, 155, 156, 164, 171, 175}
+
+
 class Search:
     def __init__(self, folder, guide):
         self.guide = guide
         data = json.loads((Path(folder) / "search.json").read_text(encoding="utf8"))
         self.pageless = set(data["pageless"])
         self.notorious, self.monsters_in = set(data.get("notorious", [])), {}
+        self.campaign = set(data.get("campaign", []))
         zones = {}
         for zone, name in guide.names.items():
             if zone in guide.zones or name in guide.routes:
@@ -84,6 +89,8 @@ class Search:
         if zone not in self.monsters_in:
             found = self.monsters_in[zone] = []
             for name, zones in self.found["monster"].items():
+                if zone in PAST and name in self.campaign:
+                    continue        # fought in Campaign battles: not a danger on the way
                 for x, north, height in zones.get(zone, [])[2:]:
                     found.append((name, zones[zone][0], zones[zone][1], (x, north), height))
         out = []

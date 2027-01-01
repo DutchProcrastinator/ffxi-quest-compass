@@ -8,7 +8,7 @@
 -- switches it on in the app: a click there leaves a Superwarp or FastCS command in command.txt, which is run here.
 _addon.name = 'QuestCompass'
 _addon.author = 'quest-compass'
-_addon.version = '0.20'
+_addon.version = '0.21'
 _addon.commands = {'questcompass', 'qc'}
 
 local POSITION_DELAY, HEARTBEAT, PROGRESS_DELAY = 0.2, 2, 1
@@ -24,7 +24,7 @@ local TIMED = 20                                                                
 local WARP_RING = 28540
 local COMMAND_AGE = 5                                                                      -- seconds a request stays good
 -- What a step can ask you to gather at.
-local POINTS = {['Harvesting Point'] = true, ['Mining Point'] = true, ['Logging Point'] = true, ['Excavation Point'] = true}
+local POINTS = {['Harvesting Point'] = true, ['Mining Point'] = true, ['Logging Point'] = true, ['Excavation Point'] = true, ['Excavation Site'] = true}
 local LOADING_LIMIT = 60                                                                -- seconds, in case the game never says the bags are in
 local BAGS = {'inventory', 'safe', 'safe2', 'storage', 'locker', 'satchel', 'sack', 'case', 'wardrobe', 'wardrobe2',
               'wardrobe3', 'wardrobe4', 'wardrobe5', 'wardrobe6', 'wardrobe7', 'wardrobe8', 'temporary'}

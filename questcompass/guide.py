@@ -1337,7 +1337,8 @@ class Guide:
             "nation": {"original": self.home_of(progress), "wotg": self.campaign}.get(self.expansion(quest)),     # None: it plays no part
             "id": quest["id"], "picked": picked in self.by_id, "label": quest["label"], "wiki": url(quest.get("page", quest["name"])),
             "list": [{"id": q["id"], "name": f"{q['label']}: {q['name']}", "done": self.completed(q, progress),
-                      "wait": self.waits_for(q, times, now)} for q in self.quests
+                      "wait": self.waits_for(q, times, now),
+                      "active": self.active(q, progress.get("quests", {})) is True} for q in self.quests
                      # One opened from a link stays in the list, also another nation's.
                      if self.expansion(q) == self.expansion(quest) and (q is quest or not self.other_campaign(q))],
             "expansions": self.expansions(quest, progress), "progressed": self.progressed(progress),
@@ -1360,6 +1361,7 @@ class Guide:
             "optional": extra["text"] if extra else "",
             "claims": self.claims(zone, progress, marks or {}, destination, chosen),
             "logKnown": self.active(quest, progress.get("quests", {})) is not None, "quote": None, "noQuote": False,
+            "gathers": bool(step.get("scan")),
         }
         # A step that gathers marks the points seen around you, and how far you see them.
         found = (gathered or {}).get(step.get("scan", {}).get(str(zone)))
@@ -1426,7 +1428,7 @@ class Guide:
                 out["text"] = f"{words['head']} there. {own}".strip() if options else own
             out["travel"] = {"to": self.spot(goal, spot)["label"] if round_trip else self.name(goal), "chosen": option,
                              "options": [{k: v for k, v in o.items() if k != "target"} for o in options],
-                             "off": bool((marks or {}).get("unused"))}
+                             "off": bool((marks or {}).get("unused")), "locked": "" if options else self.locked(goal, progress)}
             # A warp that is ready but leads to an unknown place can't be in the list.
             warp = (self.ways.warp(progress) if "warps" in progress and (marks or {}).get(WARP) not in self.ways.arrive
                     and WARP not in (marks or {}).get("unused", ()) else None)

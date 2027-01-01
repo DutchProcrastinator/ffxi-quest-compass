@@ -381,9 +381,13 @@ function drawText(v) {
   }
   write("text", v.text);
   $("length").textContent = v.length || "";
-  $("unload").hidden = !v.fastcs;
-  part("unload", v.fastcs && [v.sendCommands], () => $("unload").replaceChildren("FastCS can get in the way here. Before the cutscene: ",
-    ...command("//lua unload fastcs", v.sendCommands), " Afterwards: ", ...command("//lua load fastcs", v.sendCommands)));
+  $("unload").hidden = !v.fastcs && !v.fastcsOff;
+  // Unloaded from here: the button to load it stays, also when the step that asked for it is done.
+  part("unload", (v.fastcs || v.fastcsOff) && [v.sendCommands, v.fastcsOff], () => $("unload").replaceChildren(
+    ...v.fastcsOff ? ["FastCS is unloaded. ", ...command("//lua load fastcs", true)]
+      : ["FastCS can get in the way here. Before the cutscene: ", ...command("//lua unload fastcs", v.sendCommands),
+         " Afterwards: ", ...command("//lua load fastcs", v.sendCommands)]));
+  $("gathers").hidden = !v.gathers;
   $("noquote").hidden = !v.noQuote;
   $("quote").hidden = !v.quote;
   part("quote", v.quote, () => {
@@ -415,7 +419,7 @@ function drawText(v) {
   write("ahead", v.ahead);
   part("pick", [v.list, v.picked, v.id], () => {
     $("pick").replaceChildren(...[{id: "", name: "Next in the story"}, ...v.list].map(q => {
-      const option = make("option", (q.done ? "✓ " : q.wait ? `${WAITS[q.wait][0]} ` : "") + q.name);
+      const option = make("option", (q.done ? "✓ " : q.active ? "> " : "") + (q.wait && !q.done ? `${WAITS[q.wait][0]} ` : "") + q.name);
       option.value = q.id;
       if (q.wait && !q.done) option.title = WAITS[q.wait][1].slice(2);
       return option;
@@ -560,7 +564,7 @@ const PAGES = ["log", "ports", "tour", "currencies", "guides", "settings", "prof
 // One icon in the sidebar, with tabs between them.
 const CHARACTER = ["profile", "inventory", "equipment", "currencies"];
 function drawSide() {
-  part("games", [view?.expansions, page], () => {
+  part("games", [view?.expansions, view?.expansion, page], () => {
     const focused = document.activeElement?.dataset?.key;
     const on = view?.expansions.find(e => e.on), now = $("goexpansion");
     now.textContent = on?.short ?? "All";
@@ -568,7 +572,17 @@ function drawSide() {
     now.setAttribute("aria-label", on ? `${on.name}, ${on.done} of ${on.total} done. Choose an expansion` : "Choose an expansion");
     if (page) now.removeAttribute("aria-current");
     else now.setAttribute("aria-current", "page");
-    $("games").replaceChildren(...(view?.expansions ?? []).map(e => {
+    const whole = make("button"), choose = expansion => {
+      $("games").hidePopover();
+      if (expansion !== undefined) send({expansion});
+      if (page) send({page: ""});
+      document.querySelector("main").scrollTop = 0;
+    };
+    whole.dataset.key = "game whole";
+    whole.append(make("b", "The whole story"));
+    if (view && !view.expansion) whole.setAttribute("aria-current", "true");
+    whole.onclick = () => choose(view?.expansion ? null : undefined);
+    $("games").replaceChildren(...view ? [whole] : [], ...(view?.expansions ?? []).map(e => {
       const button = make("button"), art = make("img");
       const bar = make("span", undefined, "gauge"), far = make("span", undefined, "far"), full = e.done === e.total;
       button.dataset.key = `game ${e.id}`;
@@ -586,7 +600,7 @@ function drawSide() {
       far.classList.toggle("full", full);
       button.append(make("b", e.name), far, art);
       // The one you are in: only back from a tool's page, so your chosen quest stays.
-      button.onclick = () => { $("games").hidePopover(); if (!e.on) send({expansion: e.id}); if (page) send({page: ""}); document.querySelector("main").scrollTop = 0; };
+      button.onclick = () => choose(e.on ? undefined : e.id);
       return button;
     }));
     if (focused) $("games").querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus();
@@ -671,7 +685,7 @@ function drawTravel(v) {
     const focused = document.activeElement?.dataset?.option, helped = document.activeElement?.dataset?.key;
     $("tip").hidePopover();
     const nodes = [make("h3", `${allRoutes ? "Ways" : "Way"} to ${t.to}`)];
-    if (!t.options.length) nodes.push(make("p", t.off ? "No route with what you have switched on." : "No route known from here yet."));
+    if (!t.options.length) nodes.push(make("p", t.locked || (t.off ? "No route with what you have switched on." : "No route known from here yet.")));
     t.options.forEach((o, i) => {
       const chosen = i === t.chosen;
       if (!chosen && !allRoutes) return;
@@ -776,7 +790,7 @@ window.openPage = name => {
   else if (view) { jump(); zoom(view); }
 };
 // Checkboxes that are nothing but a setting of the same name.
-const SETTINGS = [["zoomroute", "zoomRoute"], ["zoomclose", "zoomClose"], ["onfoot", "dangersOnFoot"], ["superwarp", "superwarp"], ["fastcs", "fastcs"], ["sendcommands", "sendCommands"], ["warpcheck", "warpRing"], ["timing", "timing"], ["countslow", "countSlow"], ["countfast", "countFast"]];
+const SETTINGS = [["zoomroute", "zoomRoute"], ["zoomclose", "zoomClose"], ["onfoot", "dangersOnFoot"], ["superwarp", "superwarp"], ["fastcs", "fastcs"], ["sendcommands", "sendCommands"], ["warpcheck", "warpRing"], ["ringcheck", "rings"], ["timing", "timing"], ["countslow", "countSlow"], ["countfast", "countFast"]];
 window.showSettings = now => {
   if (document.documentElement.dataset.style !== now.style) {
     document.documentElement.dataset.style = now.style;

@@ -38,7 +38,7 @@ The map is the one your own game shows, XIPivot overlays included. The add-on on
 | Guides | left out: a page of links adds nothing |
 | Quests and missions under way, Records of Eminence | the add-on's own, see Log |
 | Settings | size, style, step text, dangers on the map, warnings, timing of cutscenes, extra step icons |
-| Routes, fastest way, teleporters to claim, ring cooldowns, Superwarp commands | yes, see Routes. Quest Compass shows the commands to type, also for FastCS, and has no buttons that send them |
+| Routes, fastest way, teleporters to claim, ring cooldowns, Superwarp commands | yes, see Routes. Quest Compass copies the commands, also for FastCS, or sends them when you switch that on |
 | Fastest missing teleports route | yes, see Teleports route |
 | Names in texts as links, with view map, route and BG Wiki | yes, see Links |
 | Spawn maps of the monsters a step names | yes, in a window of their own |
