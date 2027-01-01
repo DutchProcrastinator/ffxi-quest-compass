@@ -426,7 +426,7 @@ local pages = require('lib/pages')
 local nothing = {quests = {}, events = {}, key_items = {}, items = {}}
 local app = {memory = {ticks = {}, marks = {}, logs = {}, events = {}}, view = {open = {}, scroll = {}}, res = require('resources'),
              zone = 87, progress = nothing, quest = story.list()[1],
-             current_plan = function() end, destination = function() end, holdings = function() return {} end,
+             current_plan = function() end, destination = function() end, holdings = function() return {} end, slots = function() return {} end,
              linked = function(words) return words, {} end, named = function(name) return name, {} end}
 app.view.link = {name = 'Test Zone'}
 for name, page in pairs(pages) do
@@ -1870,6 +1870,23 @@ do
     assert(upgrades.sections(game)[1].rows[1].note == 'x4')
     game.places = {inventory = false, storage = false}
     assert(upgrades.sections(game)[1].id ~= 'keep-upgrades')
+    -- Where to gather them: the bag with the least else in it that has room.
+    local function bag(name, size, ...) return {name = name, size = size, items = {...}} end
+    local function gather(...)
+        game.slots = {...}
+        return upgrades.gather(game)
+    end
+    assert(gather(bag('inventory', 30, 503, 503, 9), bag('Mog Satchel', 80, 503, 8, 8), bag('Mog Safe', 60),
+                  bag('Wardrobe', 80, 503), bag('Temporary', 10, 503))
+           == "Keep what's in the Don't sell lists in one bag: move 3 items to the Mog Safe, which has nothing else in it."
+              .. ' Gear in your wardrobes can stay there.')
+    assert(gather(bag('inventory', 30, 503, 503), bag('Mog Sack', 1), bag('Mog Case', 30, 8))
+               :find('move 2 items to the Mog Case, which has 1 other item in it.', 1, true))
+    assert(gather(bag('inventory', 30, 503, 503, 503), bag('Mog Sack', 2), bag('Mog Case', 1))
+               :find('The Mog Sack has the most room: 2 free.', 1, true))
+    assert(gather(bag('Mog Sack', 30, 503)):find('is in the Mog Sack.', 1, true))
+    assert(not gather(bag('inventory', 30, 9), bag('Mog Sack', 30)))
+    assert(not gather(bag('inventory', 30, 503)))
     end
 end
 command('records')

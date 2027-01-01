@@ -371,6 +371,28 @@ def uses(path=USES):
         return {}
 
 
+def wanting(who, entry, asked_for):
+    """(unfinished quests and missions, upgrades) that ask for an item, and the first of those quests the guide has."""
+    found = asked_for.get(plain(entry.get("en", ""))) or asked_for.get(plain(entry.get("enl", ""))) or []
+    asked, upgraded, quest = [], [], None
+    for use in found:
+        name, what = use[0], use[1] if len(use) > 1 else None
+        known = who.guide.by_id.get(what) if isinstance(what, str) else None
+        if what is True:
+            upgraded.append(name)
+        elif not (known and who.guide.completed(known, who.progress)):
+            asked.append(name)
+            quest = quest or (what if known else None)
+    return asked, upgraded, quest
+
+
+def named(wanted):
+    """The first four, sorted."""
+    wanted = sorted(wanted)
+    more = f" and {len(wanted) - 4} more" if len(wanted) > 4 else ""
+    return f"{', '.join(wanted[:4])}{more}"
+
+
 def keeping(who, places, asked_for=None):
     """What you have that an unfinished quest or mission, or an upgrade, asks for, so you don't sell it or throw it
     away. Two sections; an item both ask for is in both. places leaves out the inventory or the storage (every other
@@ -382,28 +404,61 @@ def keeping(who, places, asked_for=None):
         entry = who.res("items").get(number) if held else None
         if not entry:
             continue
-        found = asked_for.get(plain(entry.get("en", ""))) or asked_for.get(plain(entry.get("enl", ""))) or []
-        asked, upgraded, quest = [], [], None
-        for use in found:
-            name, what = use[0], use[1] if len(use) > 1 else None
-            known = who.guide.by_id.get(what) if isinstance(what, str) else None
-            if what is True:
-                upgraded.append(name)
-            elif not (known and who.guide.completed(known, who.progress)):
-                asked.append(name)
-                quest = quest or (what if known else None)
+        asked, upgraded, quest = wanting(who, entry, asked_for)
         for rows, wanted, opened in ((quests, asked, quest), (others, upgraded, None)):
             if not wanted:
                 continue
-            wanted = sorted(wanted)
-            more = f" and {len(wanted) - 4} more" if len(wanted) > 4 else ""
-            need = f"For {', '.join(wanted[:4])}{more}. In {', '.join(bag for bag, _ in held)}."
+            need = f"For {named(wanted)}. In {', '.join(bag for bag, _ in held)}."
             rows.append(row(entry["en"], False, f"x{sum(count for _, count in held)}", need, quest=opened,
                             wiki=url(entry.get("enl") or entry["en"])))
     return [section("keep", "Don't sell: quests and missions", sorted(quests, key=lambda r: r["name"]),
                     "What you have that an unfinished quest or mission asks for. A finished one no longer counts, also one you can repeat.", False),
             section("keep-upgrades", "Don't sell: upgrades", sorted(others, key=lambda r: r["name"]),
                     "What you have that an upgrade asks for, whether you still want that upgrade or not. Crafting is not looked at.", False)]
+
+
+# The bags anything can be put in, besides the inventory. Wardrobes take gear only, and temporary items stay put.
+STORAGE = ("satchel", "sack", "case", "safe", "safe2", "storage", "locker")
+
+
+def gather(bags, kept):
+    """Which storage bag to put every item not to sell in, as a line for the page, or None. bags: as profile.inventory
+    gives them; kept: the item ids. The one with the least else in it that has room for them all."""
+    slots = [(bag["key"], item["id"] in kept) for bag in bags for item in bag["items"]]
+    loose = sum(keep for key, keep in slots if key == "inventory" or key in STORAGE)
+    stores = sorted((b for b in bags if b["key"] in STORAGE), key=lambda b: STORAGE.index(b["key"]))
+    if not loose or not stores:
+        return None
+    inside = {b["key"]: sum(i["id"] in kept for i in b["items"]) for b in stores}
+    free = lambda b: b["size"] - len(b["items"])
+    fits = [b for b in stores if free(b) >= loose - inside[b["key"]]]
+    if not fits:
+        most = max(stores, key=free)
+        room = f"The {most['name']} has the most room: {free(most)} free." if free(most) > 0 else "They are all full."
+        return f"No storage bag has room for everything you shouldn't sell (red border). {room}"
+    best = min(fits, key=lambda b: (len(b["items"]) - inside[b["key"]], loose - inside[b["key"]]))
+    moves, others = loose - inside[best["key"]], len(best["items"]) - inside[best["key"]]
+    wardrobe = any(keep and key.startswith("wardrobe") for key, keep in slots)
+    stay = " Gear in your wardrobes can stay there." if wardrobe else ""
+    if not moves:
+        return f"Everything you shouldn't sell (red border) is in the {best['name']}.{stay}"
+    holds = f"{others} other item{'s' if others > 1 else ''}" if others else "nothing else"
+    return (f"Keep what you shouldn't sell (red border) in one bag: move {moves} item{'s' if moves > 1 else ''} "
+            f"to the {best['name']}, which has {holds} in it.{stay}")
+
+
+def mark_kept(page, guide, res, progress, held, asked_for=None):
+    """The inventory page with "keep" (what asks for it) on every item not to sell, and where to gather them."""
+    asked_for = uses() if asked_for is None else asked_for
+    who = Character(guide, res, progress, {}, held)
+    kept = {}
+    for bag in page["bags"]:
+        for item in bag["items"]:
+            entry = who.res("items").get(item["id"])
+            asked, upgraded, _ = wanting(who, entry, asked_for) if entry else ([], [], None)
+            if asked or upgraded:
+                item["keep"] = kept[item["id"]] = f"Don't sell: for {named(asked + upgraded)}."
+    return page | {"advice": gather(page["bags"], kept)}
 
 
 def upgrades(guide, res, progress, about, held, places=None):

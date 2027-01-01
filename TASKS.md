@@ -12,6 +12,7 @@ The quest data, shared code and tests are copied (2026-12-31). Each item below i
 - [x] Extra step icons (setting, 2026-12-31). Not tried in the game.
 - [x] Records of Eminence and the list of quests under way (2026-12-31, the Log page; `questcompass/records.py`, add-on 0.14). Not tried in the game.
 - [x] Links: check marks behind finished and current quests (were there already; now also under the ways to travel); Go back after any link (2026-12-31). Not tried in the game.
+- [x] Inventory: red border on items not to sell, and which storage bag to gather them in (app; add-on 1.3.4 gives the advice on its Upgrades page) (2027-01-01). Not tried in the game or in the app's window.
 - [x] Upgrades: the "Don't sell" lists; maps you miss lead to their seller (2026-12-31). Not tried in the game.
 - [x] Routes: switch a kind of travel or Warp off; Superwarp and FastCS settings (2027-01-01; the app shows the commands, it sends none). Not tried in the game.
 - [x] Map: wheel zoom, follow you, zoom to the route, floor choice within 2.5 yalms, mounts setting for dangers; wheel zoom and coordinates on the monster maps too (2027-01-01). Not tried in the game or in the app's window.
@@ -66,7 +67,6 @@ The quest data, shared code and tests are copied (2026-12-31). Each item below i
 
 ## Asked 2027-01-01 (not started)
 - [ ] Check for more things that didn't get ported properly, both ways between the app and the add-on (`AGENTS.md`: a feature goes in both forms).
-- [ ] Inventory: in the desktop app's inventory page, give items that must not be sold (the "Don't sell" lists) a red border, and recommend moving them all into one storage bag, an empty or almost empty one if possible. Both forms (`AGENTS.md`): the app (`questcompass/guide.py`, `ui/`) and the add-on's inventory page (`companion/questcompanion/lib/pages.lua`), same session.
 - [ ] "Data gathering" button: collect the quests the player has completed into a file, and one button opens a GitHub issue in the browser with the text already pasted, so the player only submits it. Each entry: quest id, name and a checksum, so the owner can match quests without mix-ups. Open questions before building: the issue's URL length limit (a long list may need a file instead), whether a character name or id goes in (no: `AGENTS.md`, and the owner's privacy rule), and where the file is kept. Both forms.
 - [ ] About button: an About entry (in the app's settings or sidebar, and in the add-on's Settings page) with the version, the licence, BG Wiki's credit and licence link (CC BY-NC-SA 3.0, as `AGENTS.md` requires), and the project's links. Ask the owner what else goes on it before building. Both forms.
 

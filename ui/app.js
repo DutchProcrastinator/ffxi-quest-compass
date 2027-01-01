@@ -849,8 +849,9 @@ window.showProfile = c => {
 // An item's icon from the game, with its name and description on hover or focus.
 function tile(item, label) {
   const box = make("button", undefined, "item"), hide = () => $("tip").hidePopover();
-  box.setAttribute("aria-label", `${label ? `${label}: ` : ""}${item ? item.name : "empty"}${item?.count > 1 ? `, ${item.count}` : ""}`);
+  box.setAttribute("aria-label", `${label ? `${label}: ` : ""}${item ? item.name : "empty"}${item?.count > 1 ? `, ${item.count}` : ""}${item?.keep ? `. ${item.keep}` : ""}`);
   if (!item) return box;
+  box.classList.toggle("keep", Boolean(item.keep));
   const icon = make("img");
   icon.src = `item/${item.id}.png`;
   icon.alt = "";
@@ -858,7 +859,7 @@ function tile(item, label) {
   box.append(icon);
   if (item.count > 1) box.append(make("small", item.count));
   box.onmouseenter = box.onfocus = box.onclick = () => {
-    $("tip").replaceChildren(make("b", item.name), ...item.text ? [make("p", item.text)] : []);
+    $("tip").replaceChildren(make("b", item.name), ...item.text ? [make("p", item.text)] : [], ...item.keep ? [make("p", item.keep)] : []);
     $("tip").showPopover();
     beside($("tip"), box);
   };
@@ -866,12 +867,14 @@ function tile(item, label) {
   return box;
 }
 
-let bags = null;
+let bags = null, advice = null;
 const closed = new Set();
-window.showInventory = list => { bags = list.bags; drawBags(); };
+window.showInventory = list => { bags = list.bags; advice = list.advice; drawBags(); };
 function drawBags() {
   if (!bags) return;
   $("tip").hidePopover();
+  $("gather").textContent = advice || "";
+  $("gather").hidden = !advice;
   if (!bags.length) return $("bags").replaceChildren(make("p", UNSEEN, "note"));
   const words = $("itemfilter").value.trim().toLowerCase();
   const found = bags.flatMap(bag => {

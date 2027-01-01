@@ -399,6 +399,22 @@ end
 
 local uses                -- bg-wiki/words.db's uses: what asks for each item, by its name
 
+-- (unfinished quests and missions, upgrades) that ask for an item, and the first of those quests the guide has.
+local function wanting(who, item)
+    local found = item and (uses[plain(item.en or '')] or uses[plain(item.enl or '')])
+    local asked, upgraded, quest = {}, {}, nil
+    for _, use in ipairs(found or {}) do
+        local asks = type(use[2]) == 'string' and story.by_id[use[2]]
+        if use[2] == true then
+            upgraded[#upgraded + 1] = use[1]
+        elseif not (asks and story.completed(asks, who.progress)) then
+            asked[#asked + 1] = use[1]
+            quest = quest or asks and use[2]
+        end
+    end
+    return asked, upgraded, quest
+end
+
 -- What you have that an unfinished quest or mission, or an upgrade, asks for, so you don't sell it or throw it
 -- away. Two sections; an item both ask for is in both. who.places leaves out the inventory or the storage (every
 -- other bag) when false.
@@ -413,17 +429,7 @@ local function keeping(who)
             if shown[place[1] == 'inventory' and 'inventory' or 'storage'] ~= false then held[#held + 1] = place end
         end
         local item = held[1] and who.res.items[id]
-        local found = item and (uses[plain(item.en or '')] or uses[plain(item.enl or '')])
-        local asked, upgraded, quest = {}, {}, nil
-        for _, use in ipairs(found or {}) do
-            local asks = type(use[2]) == 'string' and story.by_id[use[2]]
-            if use[2] == true then
-                upgraded[#upgraded + 1] = use[1]
-            elseif not (asks and story.completed(asks, who.progress)) then
-                asked[#asked + 1] = use[1]
-                quest = quest or asks and use[2]
-            end
-        end
+        local asked, upgraded, quest = wanting(who, item)
         local function add(rows, wanted, open)
             if not wanted[1] then return end
             local total, places = 0, {}
@@ -446,6 +452,63 @@ local function keeping(who)
                     .. 'mission asks for. A finished one no longer counts, also one you can repeat.', false),
             section('keep-upgrades', "Don't sell: upgrades", others, 'What you have that an upgrade asks for, whether '
                     .. 'you still want that upgrade or not. Crafting is not looked at.', false)}
+end
+
+-- The bags anything can be put in, besides the inventory. Wardrobes take gear only, and temporary items stay put.
+local STORAGE = {'Mog Satchel', 'Mog Sack', 'Mog Case', 'Mog Safe', 'Mog Safe 2', 'Storage', 'Mog Locker'}
+
+-- Which storage bag to put every item in the Don't sell lists in, as a line for the page, nil when there is nothing to
+-- say. game: {res, progress, slots}; slots: every bag as {name, size, items = {item id of each slot}}. The one with the
+-- least else in it that has room for them all.
+function upgrades.gather(game)
+    story.list()
+    if uses == nil then uses = db.wiki('uses') or false end
+    if not uses or not game.slots then return end
+    local known = {}
+    local function kept(id)
+        if known[id] == nil then
+            local asked, upgraded = wanting(game, game.res.items[id])
+            known[id] = asked[1] ~= nil or upgraded[1] ~= nil
+        end
+        return known[id]
+    end
+    local bags, loose, wardrobe = {}, 0, false
+    for _, bag in ipairs(game.slots) do
+        local inside = 0
+        for _, id in ipairs(bag.items) do
+            if kept(id) then inside = inside + 1 end
+        end
+        bags[bag.name] = {name = bag.name, inside = inside, others = #bag.items - inside, free = bag.size - #bag.items}
+        if bag.name == 'inventory' then loose = loose + inside end
+        if bag.name:find('^Wardrobe') and inside > 0 then wardrobe = true end
+    end
+    local stores = {}
+    for _, name in ipairs(STORAGE) do
+        if bags[name] then
+            stores[#stores + 1] = bags[name]
+            loose = loose + bags[name].inside
+        end
+    end
+    if loose == 0 or not stores[1] then return end
+    local best, most
+    for _, bag in ipairs(stores) do
+        local moves = loose - bag.inside
+        if not most or bag.free > most.free then most = bag end
+        if bag.free >= moves and (not best or bag.others < best.others
+                                  or bag.others == best.others and moves < loose - best.inside) then
+            best = bag
+        end
+    end
+    if not best then
+        local room = most.free > 0 and ('The %s has the most room: %d free.'):format(most.name, most.free) or 'They are all full.'
+        return "No storage bag has room for everything in the Don't sell lists. " .. room
+    end
+    local moves = loose - best.inside
+    local stay = wardrobe and ' Gear in your wardrobes can stay there.' or ''
+    if moves == 0 then return ("Everything in the Don't sell lists is in the %s.%s"):format(best.name, stay) end
+    local holds = best.others == 0 and 'nothing else' or ('%d other item%s'):format(best.others, best.others > 1 and 's' or '')
+    return ("Keep what's in the Don't sell lists in one bag: move %d item%s to the %s, which has %s in it.%s")
+        :format(moves, moves > 1 and 's' or '', best.name, holds, stay)
 end
 
 -- The sections of the page. game: {res, folder, progress, player, spells, bags, masters, master, stored, places}: bags are the

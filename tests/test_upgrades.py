@@ -74,6 +74,34 @@ class UpgradesTest(unittest.TestCase):
         quests, _ = upgrades.keeping(who, {}, asked)
         self.assertEqual([r["name"] for r in quests["rows"]], ["Darksteel Ingot"])
 
+    def bag(self, key, size, *ids):
+        return {"key": key, "name": key, "size": size, "items": [{"id": i} for i in ids]}
+
+    def test_gather(self):
+        bag = self.bag
+        # The one with the least else in it wins, before the one needing the fewest moves.
+        found = upgrades.gather([bag("inventory", 30, 1, 2, 9), bag("satchel", 80, 1, 8, 8), bag("safe", 60),
+                                 bag("wardrobe", 80, 2), bag("temporary", 10, 1)], {1, 2})
+        self.assertEqual(found, "Keep what you shouldn't sell (red border) in one bag: move 3 items to the safe, "
+                                "which has nothing else in it. Gear in your wardrobes can stay there.")
+        # Too little room passes a bag over.
+        found = upgrades.gather([bag("inventory", 30, 1, 2), bag("sack", 1), bag("case", 30, 8)], {1, 2})
+        self.assertIn("move 2 items to the case, which has 1 other item in it.", found)
+        found = upgrades.gather([bag("inventory", 30, 1, 2, 3), bag("sack", 2), bag("case", 1)], {1, 2, 3})
+        self.assertIn("No storage bag has room", found)
+        self.assertIn("The sack has the most room: 2 free.", found)
+        self.assertIn("is in the sack.", upgrades.gather([bag("sack", 30, 1)], {1}))
+        self.assertIsNone(upgrades.gather([bag("inventory", 30, 9), bag("sack", 30)], {1}))
+        self.assertIsNone(upgrades.gather([bag("inventory", 30, 1)], {1}))
+        self.assertIsNone(upgrades.gather([bag("wardrobe", 80, 1), bag("sack", 30)], {1}))
+
+    def test_inventory_marks_what_not_to_sell(self):
+        held = {"bags": {"inventory": {"size": 30, "items": [[1, 1], [2, 1]]}, "sack": {"size": 30, "items": []}}}
+        page = upgrades.mark_kept(profile.inventory(self.res, held), self.guide, self.res, {}, held,
+                                  {"cermetchunk": [["Mog Locker", True], ["A Quest"]]})
+        self.assertEqual([i.get("keep") for i in page["bags"][0]["items"]], ["Don't sell: for A Quest, Mog Locker.", None])
+        self.assertIn("move 1 item to the Mog Sack", page["advice"])
+
     def test_uses_are_shipped(self):
         found = upgrades.uses()
         self.assertGreater(len(found), 1000)

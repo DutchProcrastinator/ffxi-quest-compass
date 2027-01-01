@@ -4,6 +4,7 @@ Written 2027-01-01. How things work: `docs/notes.md`. Older work: "Recently Comp
 ## Completed
 - Add-on 1.3.3: the wait-ahead line leaves out other nations' Wings of the Goddess quests (`story.after` in `lib/story.lua`). Not seen in the game.
 - Other nations' Wings of the Goddess quests are left out of the app's next quest, list, counts and wait-ahead line (`other_campaign` in `questcompass/guide.py`). Not seen in the window.
+- Items not to sell: red border on the app's inventory page and advice on the bag to gather them in (`gather` in `questcompass/upgrades.py` and `lib/upgrades.lua`; the add-on shows it on Upgrades, companion 1.3.4). Looked at in a browser with demo bags; not in the app's window or the game.
 - Walking time moved into the goal's label on the map (app, companion 1.3.1). Add-on label not looked at in the game.
 - Countdown on timed steps and the square under the mouse on maps (app, add-on 0.20, companion 1.3.0). Not tried in the game.
 - Same-zone teleports and mounted travel times (app, add-on 1.2.7; `shortcuts` in `questcompass/travel.py` and `lib/travel.lua`). Not seen in the window or the game.

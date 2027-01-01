@@ -3,7 +3,7 @@
 -- FastCS, only when you click the button for it. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '1.3.3'
+_addon.version = '1.3.4'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local db = require('lib/db')
@@ -162,6 +162,23 @@ function app.holdings(wanted)
         for id, number in pairs(count) do
             found[id] = found[id] or {}
             table.insert(found[id], {STORES[bag], number})
+        end
+    end
+    return found
+end
+
+-- Every bag you have, slot by slot: {{name, size, items = {item id, ...}}, ...}.
+function app.slots()
+    local found = {}
+    for bag = 0, #STORES do
+        local info = windower.ffxi.get_bag_info(bag)
+        local size = info and info.enabled ~= false and info.max or 0
+        if size > 0 then
+            local items = {}
+            for _, item in pairs(windower.ffxi.get_items(bag) or {}) do
+                if type(item) == 'table' and item.id and item.id > 0 then items[#items + 1] = item.id end
+            end
+            found[#found + 1] = {name = STORES[bag], size = size, items = items}
         end
     end
     return found

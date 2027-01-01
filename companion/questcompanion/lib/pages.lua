@@ -915,7 +915,7 @@ local function character_now(app)
     if bags.inventory == 0 then bags = nil end      -- while zoning
     return {res = app.res, progress = app.progress, player = player,
             spells = windower.ffxi.get_spells and windower.ffxi.get_spells(), bags = bags, master = app.memory.master,
-            stored = app.holdings()}
+            stored = app.holdings(), slots = bags and app.slots()}
 end
 
 local function upgrade_rows(app, rows, found, all)
@@ -957,6 +957,8 @@ function pages.upgrades(app)
     if story.has_words() then add(rows, {text = "Don't sell", buttons = {place('In inventory', 'keep_inventory'), place('In storage', 'keep_storage')}}) end
     game.places = {inventory = app.memory.keep_inventory ~= false, storage = app.memory.keep_storage ~= false}
     if not next(app.progress.quests) then add(rows, note('The game has not sent your quest log yet: change zones once.')) end
+    local gather = upgrades.gather(game)
+    if gather then add(rows, note(gather)) end
     for _, found in ipairs(upgrades.sections(game)) do
         local have, open = 0, 0
         for _, row in ipairs(found.rows) do

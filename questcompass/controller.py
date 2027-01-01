@@ -742,7 +742,7 @@ class Controller:
             elif self.page == "currencies":
                 listing = currencies.listing(progress)
             elif self.page in ("profile", "inventory", "equipment"):
-                listing = self.character_page()
+                listing = self.character_page(progress)
             elif self.page == "upgrades":
                 places = {place: memory.get(f"keep_{place}", True) for place in ("inventory", "storage")}
                 listing = upgrades.upgrades(self.guide, self.res, progress, self.about("profile"), self.about("items"), places)
@@ -787,9 +787,11 @@ class Controller:
             return self.state["floor"][1]      # back in view after logging out
         return self.maps.floor(zone, *at) if at else None      # without one to keep, what lies below has to do
 
-    def character_page(self):
+    def character_page(self, progress):
         """What the profile, inventory or equipment page shows."""
-        return getattr(profile, self.page)(self.res, self.about("profile" if self.page == "profile" else "items"))
+        held = self.about("profile" if self.page == "profile" else "items")
+        page = getattr(profile, self.page)(self.res, held)
+        return upgrades.mark_kept(page, self.guide, self.res, progress, held) if self.page == "inventory" else page
 
     def about(self, name):
         """The add-on's profile or bags, in the demo made-up ones."""

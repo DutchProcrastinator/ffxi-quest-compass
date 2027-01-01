@@ -1,5 +1,6 @@
 # DECISIONS.md — Architecture Decision Log
 
+- [2027-01-01] Items not to sell on the app's inventory page have a red border and a line naming one storage bag to gather them in: the one with the least else in it that has room for all. Wardrobes (worn gear) and temporary items are not moved. The add-on has no inventory page (2026-12-30), so no border there; it gives the same line on its Upgrades page.
 - [2027-01-01] `questcompass.lua` is GPL-3.0-or-later like the rest — asked by the owner; BSD was only for the Windower submission, which is gone. Replaces the 2026-12-29 decision.
 - [2027-01-01] The app can send Superwarp and FastCS commands, off by default, else their button copies them — asked by the owner. Through `command.txt` in the add-on's folder, checked by both sides; replaces "shown, never sent" (2026-12-28) and "the app sends nothing". The in-game add-on keeps its own buttons, on by default, and has no Copy.
 - [2026-12-31] `quest-companion` was merged into this repository as `companion/`, with its history, and the repository renamed from `quest-compass` to `ffxi-quest-compass` — asked by the owner. The old repository is archived. Its releases up to 1.0.2 stay there; newer ones are tagged `companion-vVERSION` here, never marked latest. Older entries naming `source/` mean the top level; "the sibling" means the other form.
