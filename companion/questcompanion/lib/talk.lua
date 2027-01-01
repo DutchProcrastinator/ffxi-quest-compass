@@ -5,11 +5,11 @@ local story = require('lib/story')
 local talk = {}
 local surface = ui.surface('questcompanion_talk_')
 local WIDTH, TOP = 380, 60
-local shown = false
+local shown               -- the name of the one the overlay is for, while it is up
 
 local function clear()
     if not shown then return end
-    shown = false
+    shown = nil
     local was = ui.use(surface)
     ui.clear()
     ui.use(was)
@@ -29,17 +29,17 @@ local function draw(name, entry)
     for index, line in ipairs(lines) do ui.text(10, 10 + 20 * index, line, 'ink', 11) end
     ui.finish()
     ui.use(was)
-    shown = true
+    shown = name
 end
 
 -- status 4 is a conversation or cutscene. step: a function giving the step you are on, asked only then.
 function talk.watch(status, zone, step)
     if status ~= 4 then return clear() end
-    if shown then return end
+    local target = windower.ffxi.get_mob_by_target('t')
+    if not target or target.name == shown then return end
+    clear()             -- someone else: what is up isn't for them
     local now = step()
     if not now or not now.talk or now.zone ~= zone then return end
-    local target = windower.ffxi.get_mob_by_target('t')
-    if not target then return end
     for _, entry in ipairs(now.talk) do
         local spot = (story.places()[zone] or {})[entry.spot]
         if entry.say and spot and spot.label:match('^[^,]*') == target.name then return draw(target.name, entry) end

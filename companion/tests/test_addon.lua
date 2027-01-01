@@ -2487,6 +2487,19 @@ do
     name = 'Farouel'
     talk.watch(4, 88, ask)
     assert(not said())
+    -- The next one you talk to replaces what is up, even when the status never left 4.
+    step.talk[3] = {spot = 'other', gives = 'up to 8', say = {'Gnole Claw'}}
+    story.places = function() return {[87] = {quiz = {label = 'Farouel, K-7'}, knight = {label = 'Andagge, H-9'}, other = {label = 'Vichauxdat, I-8'}}} end
+    name = 'Vichauxdat'
+    talk.watch(4, 87, ask)
+    assert(text('Vichauxdat, up to 8') and not said())
+    name = 'Farouel'
+    talk.watch(4, 87, ask)
+    assert(said() and not text('Gnole Claw'))
+    name = 'Andagge'            -- nothing to say to them: nothing left up
+    talk.watch(4, 87, ask)
+    assert(not said())
+    talk.watch(0, 87, ask)
     windower.ffxi.get_mob_by_target, story.places = mob, places
 end
 

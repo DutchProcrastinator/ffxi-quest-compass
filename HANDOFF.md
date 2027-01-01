@@ -2,6 +2,7 @@
 Written 2027-01-01. How things work: `docs/notes.md`. Older work: "Recently Completed" in `TASKS.md`.
 
 ## Completed
+- Companion 1.5.1: the talk overlay follows who you talk to; it kept the first NPC while the status stayed 4 (`lib/talk.lua`). Tests; not tried in the game.
 - Companion 1.4.1 and the app: no key items at all no longer ticks a `not_key_item` step (`questcompass/guide.py`, `lib/story.lua`). Holding progress while zoning was already in. Not tried in the game.
 - App add-on 0.23: loaded during a cutscene, it keeps the `progress.json` it finds for the same character until the scene ends. Not tried in the game.
 - App add-on 0.22: the command allowlists (`COMMAND` in `questcompass/controller.py`, `allowed` in `questcompass.lua`) take only Superwarp travel lines and FastCS. Not tried in the game.
