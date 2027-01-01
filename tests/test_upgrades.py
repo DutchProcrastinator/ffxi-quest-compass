@@ -1,4 +1,6 @@
+import contextlib
 import json
+import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
@@ -98,6 +100,13 @@ class UpgradesTest(unittest.TestCase):
         self.assertEqual(len(table), 22)
         for job, found in table.items():
             self.assertTrue(found["sets"] and all(items for *_, items in found["sets"]), job)
+        # Renamed in the game since the wiki's sets were written: owned pieces are matched by name.
+        names = {item.split(" (")[0] for found in table.values() for *_, items in found["sets"] for item in items}
+        self.assertFalse(names & {"Arc. Bracca +4", "Plun. Poulaines +5"})
+        self.assertLessEqual({"Arc. Braccae +4", "Plun. Poulaines +4"}, names)
+        with contextlib.closing(sqlite3.connect(ROOT / "companion" / "questcompanion" / "bg-wiki" / "words.db")) as db:
+            addon = "".join(body for body, in db.execute("SELECT body FROM data WHERE name LIKE 'gear!_%' ESCAPE '!'"))
+        self.assertTrue("Arc. Braccae +4" in addon and "Arc. Bracca +4" not in addon and "Plun. Poulaines +5" not in addon)
 
     def bag(self, key, size, *ids):
         return {"key": key, "name": key, "size": size, "items": [{"id": i} for i in ids]}

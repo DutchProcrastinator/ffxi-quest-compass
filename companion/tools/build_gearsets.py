@@ -21,6 +21,8 @@ JOBS = {"Warrior": "WAR", "Monk": "MNK", "White Mage": "WHM", "Black Mage": "BLM
         "Dancer": "DNC", "Scholar": "SCH", "Geomancer": "GEO", "Rune Fencer": "RUN"}
 SLOTS = ("Main", "Sub", "Range", "Ammo", "Head", "Neck", "Ear1", "Ear2", "Body", "Hands", "Ring1", "Ring2", "Back", "Waist",
          "Legs", "Feet")
+# Names the sets still use for what the game has renamed since (July 2025).
+RENAMED = {"Arc. Bracca +4": "Arc. Braccae +4", "Plun. Poulaines +5": "Plun. Poulaines +4"}
 
 
 def fields(template):
@@ -51,6 +53,7 @@ def gear_sets(text):
             items = []
             for slot in SLOTS:
                 item = title(got.get(slot, ""))
+                item = RENAMED.get(item, item)
                 if item:
                     augment = words(got.get(f"{slot}Aug", ""))
                     items.append(f"{item} ({augment})" if augment else item)
