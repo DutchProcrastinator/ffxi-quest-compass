@@ -3,7 +3,7 @@
 -- FastCS, only when you click the button for it. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '1.3.0'
+_addon.version = '1.3.1'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local db = require('lib/db')
@@ -482,6 +482,8 @@ local function place_name(on)
     local goal = live.goal
     if not goal then return end
     local size, wide = live.map_size, ui.width(goal.label, 9) + 6
+    local more = 0      -- the walking time stands under the name
+    if goal.eta then wide, more = math.max(wide, ui.width(goal.eta_label, 9) + 6), 16 end
     local keep = {{goal.x, goal.y, 6, 1000}}
     local me = windower.ffxi.get_mob_by_target('me')
     if me then
@@ -501,15 +503,16 @@ local function place_name(on)
     for _, at in ipairs(NAME_AT) do
         local beside = at[1] > 0 and goal.x + at[1] or at[1] < 0 and goal.x + at[1] - wide or goal.x - wide / 2
         local x = math.max(0, math.min(size - wide - 4, beside))
-        local y = math.max(14, math.min(size - 7, goal.y + at[2]))
+        local y = math.max(14, math.min(size - 7 - more, goal.y + at[2] - (at[2] < 0 and more or 0)))
         local cost = 0
         for _, point in ipairs(keep) do
             local px, py, r = point[1], point[2], point[3]
-            if px > x - r and px < x + wide + r and py > y - 11 - r and py < y + 5 + r then cost = cost + point[4] end
+            if px > x - r and px < x + wide + r and py > y - 11 - r and py < y + 5 + more + r then cost = cost + point[4] end
         end
         if not least or cost < least then best_x, best_y, least = x, y, cost end
     end
     ui.place(goal.item, live.map_x + best_x, live.map_y + best_y - 11)
+    if goal.eta then ui.place(goal.eta, live.map_x + best_x, live.map_y + best_y + 5) end
 end
 
 -- The way's points that are on this map: to the target on it, or up to where it leaves your floor.
@@ -920,6 +923,9 @@ local function draw_map(x, y, room, size)
         ui.image(x + goal_x - 7, y + goal_y - 7, 14, 14, icons .. 'goal.png')
         live.goal = {x = goal_x, y = goal_y, label = spot.label,
                      item = ui.text(x, y, spot.label, {255, 255, 255}, 9, false, true)}
+        if plan and plan.eta and #way_on(plan, floor) > 0 then
+            live.goal.eta_label, live.goal.eta = plan.eta, ui.text(x, y, plan.eta, {255, 255, 255}, 9, false, true)
+        end
         place_route()       -- again, for the name's place
     end
     live.me = ui.image(x, y, 20, 20, arrow(windower.ffxi.get_mob_by_target('me')), 255, area)
@@ -951,14 +957,6 @@ local function draw_map(x, y, room, size)
         ui.show(live.tip, false)
     end
     return size
-end
-
--- How long the way on the map takes, under it. Returns the room it took.
-local function draw_eta(x, y, room)
-    local plan = app.current_plan()
-    if not (plan and plan.eta and #way_on(plan, live.floor) > 0) then return 0 end
-    ui.text(x + math.max(0, math.floor((room - ui.width(plan.eta, 9)) / 2)), y, plan.eta, 'mute', 9)
-    return 18
 end
 
 -- The quickest way in a few words, over the map: a click shows the others.
@@ -1011,7 +1009,7 @@ local function draw_quest(x, y, room, bottom)
             ui.text(10, 21, ui.fit(name, width - 20, 10, true), 'ink', 10, true, false, does)
         end
         draw_way(left + 10, tall - 34, size - 90)
-        y = heading(tall + 8 + draw_eta(x, tall + 4, room), room) + 2
+        y = heading(tall + 8, room) + 2
         local details = story.details(quest)
         if details and #details.steps > 1 then
             local _, done = story.step(quest, app.memory, app.progress)
@@ -1034,11 +1032,9 @@ local function draw_quest(x, y, room, bottom)
         heading(y + 23, room)
         y = y + tall + 6
         local size = math.floor(math.min(width - 10, (bottom - y) * 0.6))
-        local under = plan and plan.eta and 18 or 0       -- the box is drawn before what stands in it
-        skin.box(0, y, width, size + 10 + under)
+        skin.box(0, y, width, size + 10)
         draw_map(math.floor((width - size) / 2), y + 5, width - 10, size)
-        draw_eta(x, y + size + 8, room)
-        y = y + size + under + 16
+        y = y + size + 16
         skin.box(0, y, width, bottom + 6 - y)
         return y + 8, room
     end
@@ -1047,7 +1043,7 @@ local function draw_quest(x, y, room, bottom)
     y = heading(y + 16, room) + 4
     local size = math.floor(math.min(room, (bottom - y) * 0.6))
     y = y + draw_map(x + math.floor((room - size) / 2), y, room, size) + 4
-    y = y + draw_eta(x, y, room) + 4
+    y = y + 4
     if draw_way(x, y, room) then y = y + 34 end
     return y, room
 end

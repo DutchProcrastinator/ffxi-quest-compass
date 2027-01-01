@@ -1140,8 +1140,7 @@ function drawMap(v) {
   $("r1").setAttribute("d", line);
   $("r2").setAttribute("d", line);
   $("r2").classList.toggle("guess", v.guess);
-  $("eta").hidden = !v.eta;
-  $("eta").textContent = v.eta;
+  $("etatext").textContent = v.eta;
   zoom(v);
 }
 
@@ -1289,7 +1288,10 @@ function markers(v, [left, top, size]) {
   v.scan.forEach((p, i) => $("scan").children[i].setAttribute("transform", `translate(${p.at[0]} ${p.at[1]}) scale(${scale})`));
   v.claims.filter(c => c.at).forEach((c, i) => $("spots").children[i].setAttribute("transform", `translate(${c.at[0]} ${c.at[1]}) scale(${scale})`));
   if (!v.target) return;
-  const [x, y] = v.target.at, width = $("tagtext").getComputedTextLength() + 10;
+  // The walking time stands under the name, in the same label, which is then taller.
+  const [x, y] = v.target.at, width = Math.max($("tagtext").getComputedTextLength(), $("etatext").getComputedTextLength()) + 10;
+  const more = v.eta ? 14 : 0;
+  $("tagbox").setAttribute("height", 16 + more);
   $("goal").setAttribute("transform", `translate(${x} ${y}) scale(${scale})`);
   $("tagbox").setAttribute("width", width);
   // Of the places around the goal, take the one that covers the least of the route and of you.
@@ -1300,10 +1302,11 @@ function markers(v, [left, top, size]) {
       return Array.from({length: n + 1}, (_, k) => ({at: [from[0] + (to[0] - from[0]) * k / n, from[1] + (to[1] - from[1]) * k / n], r: 2, weight: 1}));
     })];
   const [tagX, tagY] = [[10, -12], [-10, -12], [10, 18], [-10, 18], [0, -15], [0, 21], [0, -34], [0, 40]].map(([dx, dy]) => {
+    if (dy < 0) dy -= more;
     const beside = dx > 0 ? x + dx * scale : dx < 0 ? x + dx * scale - w : x - w / 2;
-    const tx = Math.max(left, Math.min(last, beside)), ty = Math.max(top + 14 * scale, Math.min(top + size - 7 * scale, y + dy * scale));
+    const tx = Math.max(left, Math.min(last, beside)), ty = Math.max(top + 14 * scale, Math.min(top + size - (7 + more) * scale, y + dy * scale));
     const cost = keep.reduce((sum, {at: [px, py], r, weight}) => sum + weight *
-      (px > tx - r * scale && px < tx + w + r * scale && py > ty - (11 + r) * scale && py < ty + (5 + r) * scale), 0);
+      (px > tx - r * scale && px < tx + w + r * scale && py > ty - (11 + r) * scale && py < ty + (5 + more + r) * scale), 0);
     return [tx, ty, cost];
   }).reduce((best, next) => next[2] < best[2] ? next : best);
   $("tag").setAttribute("transform", `translate(${tagX} ${tagY}) scale(${scale})`);

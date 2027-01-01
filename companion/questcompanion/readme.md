@@ -8,7 +8,7 @@ way there with the teleporters you have. Progress is read from your quest logs, 
 The window opens once your character is in a zone. `//qcm` shows it, `//qcm off` closes it.
 All commands and pages: <https://github.com/DutchProcrastinator/ffxi-quest-compass>
 
-- Under the map: how long the walk takes, mounted where a mount can be called.
+- Under the goal's name on the map: how long the walk takes, mounted where a mount can be called.
 - The square under the mouse lights up and shows its name.
 - A step against the clock counts down on the map from when you get in.
 - Read-only: it injects and sends no packets and opens no network connection. It sends nothing to the game, except a

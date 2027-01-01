@@ -21,7 +21,7 @@ The screenshots show the demo. The maps in them are Final Fantasy XI's, © Squar
 
 ## What it does
 - Shows your position and direction on the zone's map. It uses your own game's maps, including XIPivot overlays such as Remapster.
-- Under the map, a walking time for the way on it: on a mount where one can be called, running elsewhere. Worked out from the length of the way (8 and 5 yalms a second, and a little extra); gear that makes you faster is not counted.
+- Under the goal's name on the map, a walking time for the way on it: on a mount where one can be called, running elsewhere. Worked out from the length of the way (8 and 5 yalms a second, and a little extra); gear that makes you faster is not counted.
 - Also when the target is in the zone you are in: if warping and teleporting back is at least 30 seconds quicker than going there yourself, that way is offered first, with Ride there or Walk there last. Only teleporters you surely have count. Travel times count a mount where one can be called.
 - A step against the clock, such as a battlefield or the maze of Dungeons and Dancers, counts down from when you get in: time left, time gone and a bar. Only the steps that say so in their data; not tried in the game.
 - The mouse wheel zooms a map (twice, four and eight times, around the point under the mouse), and with nowhere to go on it a zoomed map follows you. The square under the mouse lights up and shows its name. Zoom to route on the map, or Zoom map to your route in Settings, shows only the part with you, the goal and the way between; Keep zooming in as you get closer goes further. A zoomed map gives your square and the squares in view, bottom left.

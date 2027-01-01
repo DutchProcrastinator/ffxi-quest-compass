@@ -2,6 +2,7 @@
 Written 2027-01-01. How things work: `docs/notes.md`. Older work: "Recently Completed" in `TASKS.md`.
 
 ## Completed
+- Walking time moved into the goal's label on the map (app, companion 1.3.1). Add-on label not looked at in the game.
 - Countdown on timed steps and the square under the mouse on maps (app, add-on 0.20, companion 1.3.0). Not tried in the game.
 - Same-zone teleports and mounted travel times (app, add-on 1.2.7; `shortcuts` in `questcompass/travel.py` and `lib/travel.lua`). Not seen in the window or the game.
 - Walking time (ETA) under the map, mounted or on foot (app, add-on 1.2.6; `eta` in `questcompass/guide.py` and `lib/route.lua`). The owner's Beaucedine walk matched. Add-on line not looked at in the game. Travel times for ways still count running only.
