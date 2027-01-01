@@ -6,7 +6,7 @@ Written 2027-01-01. How things work: `docs/notes.md`. Older work: "Recently Comp
 - App and Companion 1.5.4: the teleports route takes a new order that is less than a second quicker (`questcompass/collect.py`, `lib/collect.lua`). Tests; not tried in the game.
 - The app's inventory page: blue border and a list for items that sell for a lot, priced by FFXIAH's medians for a chosen server (`questcompass/prices.py`), off until chosen. Looked at in a browser with demo data; a real read of Asura worked (10,726 items, 64 s). Not seen in the app's window.
 - App: the gathering spots stay, faint, on the last map after logout (`questcompass/controller.py`). Test; not seen in the window.
-- App: a character switch or a new session no longer keeps the step you were reading ahead and the map you picked (`questcompass/controller.py`). Tests; not tried in the game.
+- App: a character switch or a new session no longer keeps the step you were reading ahead, the map you picked or the travel option you chose (`questcompass/controller.py`). Tests; not tried in the game.
 - Companion 1.5.3: a timed cutscene is no longer lost when you zone or log out before its words are counted (`lib/pace.lua`). Tests; not tried in the game.
 - Companion 1.5.2: a missing mob list no longer crashes the gathering point scan (`lib/scan.lua`). Tests; not tried in the game.
 - Companion 1.5.1: the talk overlay follows who you talk to; it kept the first NPC while the status stayed 4 (`lib/talk.lua`). Tests; not tried in the game.
