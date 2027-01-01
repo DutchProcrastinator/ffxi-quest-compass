@@ -214,3 +214,5 @@ The add-on writes `bonus` to `progress.json`: which of the status effects 249 (D
 `prototypes/qcmap/` is a test add-on of its own, not packed with the app: it shows the game's map in the game with a square highlighted, to see if the app could live in-game. Copy the folder to Windower's `addons`, `//lua load qcmap`, `//qcm H-7`. Tried on 2026-12-30 with a stand-in for Windower only: all 627 maps of one game folder, with XIPivot overlays, came out the same as the app's. The owner tried it in the game the same day and it works: Windower loads the upscaled 2048-pixel map (DDS), the square and the position dot are in the right place, about 33 ms per map. Other add-ons' text is drawn over it. The game's own 512-pixel BMP was not seen there. It doesn't pick the map by floor (`//qcm next` does).
 
 It is now `companion/`, which is to take over as much of this app as possible; `prototypes/qcmap/` is left as it was tried.
+
+- Map grid: on the game's map images (51 measured, 2027-01-01) the grid lines are centred at 16.5 + 32n of 512, not 16 + 32n. Squares are drawn there (`guide.square`, `links.square`); which square a position is in is still counted from 16.

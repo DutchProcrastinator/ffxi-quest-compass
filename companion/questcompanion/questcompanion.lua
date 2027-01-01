@@ -3,7 +3,7 @@
 -- FastCS, only when you click the button for it. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'QuestCompanion'
 _addon.author = 'quest-companion'
-_addon.version = '1.2.0'
+_addon.version = '1.2.1'
 _addon.commands = {'questcompanion', 'qcm'}
 
 local db = require('lib/db')
@@ -844,7 +844,7 @@ local function draw_map(x, y, room, size)
     end)
     if skin.name == 'cartographer' then skin.shade(x, y, size, 70) end
     if square then
-        local at_x, at_y, wide, high = zoom.square(view_of, 16 + 32 * square[1], 16 + 32 * square[2], 32, size)
+        local at_x, at_y, wide, high = zoom.square(view_of, 16.5 + 32 * square[1], 16.5 + 32 * square[2], 32, size)
         if at_x then ui.rect(x + at_x, y + at_y, wide, high, {255, 40, 40}, 90) end
     end
     -- All of the line comes before the stripes, so these are drawn on top.

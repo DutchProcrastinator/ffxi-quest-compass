@@ -179,7 +179,7 @@ local square
 for _, object in pairs(prims) do
     if object.set_color[1] == 90 then square = object end
 end
-assert(square and math.abs(square.set_position[1] - image('87-1.bmp').set_position[1] - 240 * scale) < 0.01)
+assert(square and math.abs(square.set_position[1] - image('87-1.bmp').set_position[1] - 240.5 * scale) < 0.01)
 
 -- The wheel over the map shows a part of it, around the point under the mouse; you and the square stay on their places.
 do

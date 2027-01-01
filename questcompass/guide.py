@@ -453,8 +453,9 @@ def last_seen(position, last):
 
 
 def square(at):
-    """The corner of the map square a position is in."""
-    return tuple(16 + int((v - 16) // 32) * 32 for v in at)
+    """The corner of the map square a position is in, to draw it: on the game's maps the grid lines are
+    centred half a pixel past the multiples of 32 plus 16."""
+    return tuple(16.5 + int((v - 16) // 32) * 32 for v in at)
 
 
 class Guide:

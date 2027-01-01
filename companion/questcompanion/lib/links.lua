@@ -169,8 +169,9 @@ function links.address(name)
     return quest and quest.url or links.url(name)
 end
 
+-- The corner to draw a square at: the maps' grid lines are centred half a pixel past it.
 local function square(x, y)
-    return {16 + math.floor((x - 16) / 32) * 32, 16 + math.floor((y - 16) / 32) * 32}
+    return {16.5 + math.floor((x - 16) / 32) * 32, 16.5 + math.floor((y - 16) / 32) * 32}
 end
 
 local function cell_name(x, y)
