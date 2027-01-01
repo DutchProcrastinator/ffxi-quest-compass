@@ -86,6 +86,8 @@ class Pace(unittest.TestCase):
         pace.take(reading, [[11, "1:6", 11]], count, True, fast=True)
         self.assertEqual(len(pace.kept(reading, fast=True)), 6)
         self.assertEqual((pace.own("100"), pace.own(""), pace.own(5000)), (100, None, None))
+        self.assertEqual([pace.own(typed) for typed in ("150.0", "150.5", "2000.5", "9.9", "nan", "inf")],
+                         [150, 150, None, None, None, None])
         self.assertEqual(pace.note(reading, False, 100), "Reading times count 100 words a minute, as you set.")
         self.assertEqual(pace.note(reading, True, 100), "Reading times count 100 words a minute, as you set. Measured: 150.")
 

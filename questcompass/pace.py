@@ -16,12 +16,12 @@ def readable(words, seconds, slow=False, fast=False):
 
 
 def own(value):
-    """A speed you typed, None when it isn't one."""
+    """A speed you typed, None when it isn't one. A fraction is cut off: 150.5 is 150."""
     try:
-        value = int(value)
+        value = float(value)
     except (TypeError, ValueError):
         return None
-    return value if OWN[0] <= value <= OWN[1] else None
+    return int(value) if OWN[0] <= value <= OWN[1] else None
 
 
 def kept(reading, slow=False, fast=False):

@@ -2079,6 +2079,7 @@ do
     pace.set(false)
     assert(cutscenes.length(step) == 'About 4 min of cutscene at your speed.', cutscenes.length(step))
     assert(pace.own('5') == nil and pace.own('abc') == nil and pace.own(150.7) == 150)
+    assert(pace.own('150.0') == 150 and pace.own('150.5') == 150 and pace.own('2000.5') == nil and pace.own('9.9') == nil)
     pace.options()
     assert(cutscenes.length(step) == 'About 2 min of cutscene.')
 end
