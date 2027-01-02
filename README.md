@@ -6,6 +6,10 @@ A collection of tools for Final Fantasy XI that follow your character, in the ga
 
 The screenshot shows the demo. The map in it is Final Fantasy XI's, © Square Enix, and doesn't fall under this project's licence.
 
+![The guide in the game: the walking route on the map and the step below it](docs/screenshots/in-game.webp)
+
+The guide in the game. The game is © Square Enix, and the map is from the Remapster map overlay, © its makers; neither falls under this project's licence.
+
 ## Tools
 
 | Tool | What it does |
@@ -82,6 +86,6 @@ Final Fantasy XI belongs to Square Enix, which is not involved in this project.
 
 Game data comes from [LandSandBoat](https://github.com/LandSandBoat/server). Text from [BG Wiki](https://www.bg-wiki.com/ffxi/) stays under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/), see [`bg-wiki/README.md`](bg-wiki/README.md).
 
-License: GPL-3.0-or-later, except `vanasuite/locks.json` (BSD 3-clause, from [Chronicle](https://github.com/jintawk/ffxi-chronicle)), the maps in `docs/screenshots/` (© Square Enix) and the texts in `bg-wiki/`.
+License: GPL-3.0-or-later, except `vanasuite/locks.json` (BSD 3-clause, from [Chronicle](https://github.com/jintawk/ffxi-chronicle)), the images in `docs/screenshots/` (© Square Enix and, for the map in `in-game.webp`, the makers of Remapster) and the texts in `bg-wiki/`.
 
 `AGENTS.md` (rules), `TASKS.md` (to do), `DECISIONS.md` (choices), `HANDOFF.md` (where work stopped).

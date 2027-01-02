@@ -14,6 +14,8 @@ __pycache__/
 *.webp
 # Except screenshots of the demo
 !docs/screenshots/*.png
+# and the one real in-game shot (DECISIONS.md)
+!docs/screenshots/in-game.webp
 # and the banner, which is not a game image
 !docs/banner.webp
 addon/vanasuitelink/data/

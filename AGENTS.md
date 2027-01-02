@@ -23,7 +23,7 @@ Read `HANDOFF.md`, `TASKS.md` and `DECISIONS.md` before exploring or editing.
 - Code on the game's thread: spread slow work over frames. It sends nothing to the game, except a Superwarp command when its button is clicked. Write only in its own `data/`.
 
 ## Rules
-- Never commit game images, DATs, add-on output, character names or ids. Only exception: screenshots of the demo in `docs/screenshots/`, with the game's own maps, not an overlay's.
+- Never commit game images, DATs, add-on output, character names or ids. Only exception: screenshots of the demo in `docs/screenshots/`, with the game's own maps, not an overlay's; and `in-game.webp` (`DECISIONS.md`).
 - No names, usernames or home folder paths in committed files: use `~` or an argument.
 - Never write to the game's folders, except the add-on's own folder through `vanasuite/setup.py` (the add-on, and `data/command.txt`), after the player chose the game folder. Raise `_addon.version` with every change to the add-on: the app doesn't replace a higher version.
 - The `vanasuite` add-on sends no packets. Its only commands: Superwarp travel and FastCS load/unload, on a click, off by default (`sendCommands`). Ask the owner before widening that list.
