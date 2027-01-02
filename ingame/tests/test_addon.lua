@@ -2722,4 +2722,36 @@ do
     assert(kept().marker and kept().marker.label == 'your marker, D-4', 'no marker from the window')
 end
 
+do      -- Settings: About, and Data gathering, which saves the list and opens a new issue
+    local report = require('lib/report')
+    local done
+    for _, quest in ipairs(require('lib/story').list()) do
+        if quest.done_bit then done = quest break end
+    end
+    log(done.done_log, set_bits(done.done_bit))
+    frames()
+    command('')
+    icon('settings')
+    frames()
+    os.execute('mkdir -p "' .. windower.addon_path .. 'data"')
+    read_on('Report completed quests')
+    press('Report completed quests')
+    frames()
+    local file = io.open(windower.addon_path .. 'data/' .. report.file)
+    if file then
+        local saved = file:read('*a')
+        file:close()
+        assert(saved:find(done.id .. ' | ' .. done.name .. ' | ' .. done.sum .. '\n', 1, true), saved)
+        assert(opened:find(report.bug, 1, true) == 1 and #opened <= report.longest, opened)
+    end
+    assert(file, 'no list saved')
+    local short, filled = report.address('a b')
+    assert(filled and short:find('body=a%20b', 1, true), short)
+    local long, whole = report.address(('x'):rep(report.longest))
+    assert(not whole and #long <= report.longest, long)
+    read_on('Report a problem')
+    press('Report a problem')
+    assert(opened == report.bug, opened)
+end
+
 print('ok')

@@ -17,6 +17,7 @@ from typing import NamedTuple
 from . import banners, currencies, demo, gathering, items, models, pace, prices, profile, records, setup, upgrades
 from .gamemaps import ADDON_DATA, SUPERWARP, GameMaps, OfflineMaps, SavedMaps, find_ignoring_case, grid_shift
 from .collect import DEFAULT
+from . import report
 from .floors import REACH
 from .guide import CAMPAIGNS, EXPANSIONS, Guide, last_seen, series_of, set_game_clock, MOUNTS, MARKER
 from .shapes import checked
@@ -90,6 +91,7 @@ class GameFiles:
 class Controller:
     def __init__(self, front, dirs, config, is_demo, notifier):
         self.front, self.dirs = front, dirs
+        self.report_note = ""
         self.config, self.is_demo = config, is_demo
         self.state = load(dirs.state)
         self.option, self.number, self.place, self.last = None, None, None, None
@@ -182,7 +184,8 @@ class Controller:
 
     def settings(self):
         """What the settings page shows."""
-        return {"style": self.state.get("style") if self.state.get("style") in STYLES else "mythril",
+        return {"version": report.version(ROOT), "reportNote": self.report_note,
+                "style": self.state.get("style") if self.state.get("style") in STYLES else "mythril",
                 "wording": "wiki" if self.state.get("wording") == "wiki" else "own",
                 "saveMaps": self.state.get("save_maps", True) is not False, "notify": self.state.get("notify", True) is not False,
                 "dangers": self.state.get("dangers", True) is not False, "stepIcons": self.state.get("step_icons") is True,
@@ -363,6 +366,8 @@ class Controller:
             self.change_tour(message["tour"])
         if "settings" in message:
             self.change_settings(message["settings"])
+        if message.get("report"):
+            self.report()
         if message.get("warpSeen"):
             self.warp = False
         if message.get("resetSpeed"):      # what was timed; the answers already seen stay seen
@@ -433,6 +438,36 @@ class Controller:
         if text.endswith(" fastcs"):
             self.fastcs_off = text == "//lua unload fastcs"
         self.front.toast(f"Sent {text}")
+
+    def report(self):
+        """Saves the list of completed quests and opens a new GitHub issue with it, for the player to submit."""
+        if self.is_demo:
+            self.report_note = "The demo has no quests of yours to report."
+            return
+        progress = self.seen[0] if self.seen else {}
+        if not self.maps or not progress.get("quests"):
+            self.report_note = "The game has not sent your quest logs yet: change zones once."
+            return
+        rows = [(q["id"], q["name"], report.checksum(ROOT / "quests" / f"{q['id']}.json"))
+                for q in sorted(self.guide.quests, key=lambda q: (q["order"], q["id"])) if self.guide.completed(q, progress)]
+        if not rows:
+            self.report_note = "No completed quests found."
+            return
+        text = report.listing(rows, f"the app, version {report.version(ROOT)}")
+        path = self.dirs.saved.parent / report.FILE
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf8")
+        except OSError as error:
+            self.report_note = f"Can't save the list: {error.strerror or error}"
+            return
+        link, filled = report.address(text)
+        if not filled:
+            self.front.open_url(path.parent.as_uri())
+        self.front.open_url(link)
+        self.report_note = (f"{len(rows)} quests, saved as {path}. " +
+                            ("Submit the issue in your browser." if filled else
+                             "Drag that file into the issue in your browser, then submit it."))
 
     def check_sent(self):
         """Says when the add-on did not take a command, and takes it back."""

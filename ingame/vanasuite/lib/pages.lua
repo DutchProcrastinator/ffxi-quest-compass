@@ -16,6 +16,7 @@ local pace = require('lib/pace')
 local links = require('lib/links')
 local records = require('lib/records')
 local field = require('lib/field')
+local report = require('lib/report')
 
 local pages = {}
 
@@ -1191,7 +1192,21 @@ function pages.settings(app)
         head('Add-on buttons'),
         toggle('Superwarp button at teleports', 'superwarp_button'),
         toggle('Unload FastCS button at cutscenes', 'fastcs_button'),
-        note('Shown only if you have that add-on.'))
+        note('Shown only if you have that add-on.'),
+        gap(),
+        head('Data gathering'),
+        note('Help check the guide: send the quests you have completed. The list is saved, and a new issue opens on GitHub for you to submit; it is public, under your GitHub account. No character name or id is in it.'),
+        {text = '', buttons = {{'Report completed quests', app.report}}})
+    if app.report_note then add(rows, note(app.report_note)) end
+    local function link(text, url) return {text, function() app.open_url(url) end} end
+    add(rows,
+        gap(),
+        head('About'),
+        note(("Vana'Suite in game, version %s. Free software under the GPL-3.0 licence."):format(_addon.version)),
+        note("Step texts marked as BG Wiki's are from BG Wiki, some with changes, under CC BY-NC-SA 3.0. BG Wiki does not endorse this project."),
+        {text = '', buttons = {link('BG Wiki', 'https://www.bg-wiki.com/ffxi/Main_Page'),
+                               link('Its licence', 'https://creativecommons.org/licenses/by-nc-sa/3.0/')}},
+        {text = '', buttons = {link('Project page', report.project), link('Report a problem', report.bug)}})
     return rows, 'Settings'
 end
 

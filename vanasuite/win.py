@@ -12,7 +12,7 @@ from pathlib import Path
 
 import webview
 
-from . import setup, windows
+from . import report, setup, windows
 from .controller import TICK_MS, Controller, load
 from .notify import WindowsNotifier
 from .server import Server
@@ -41,7 +41,7 @@ class Window:
             self.up = True
             self.show()
         elif "open" in message:
-            if str(message["open"]).startswith((BASE, LICENCE)):
+            if str(message["open"]).startswith((BASE, LICENCE, report.PROJECT)):
                 webbrowser.open(message["open"])
         elif "top" in message:
             self.control.state["on_top"] = self.window.on_top = bool(message["top"])
@@ -63,6 +63,9 @@ class Window:
     def add_menu_entry(self):
         if getattr(sys, "frozen", False):
             windows.add_menu_entry(sys.executable)
+
+    def open_url(self, address):
+        webbrowser.open(address)
 
     def evaluate(self, script):
         if self.up and self.screen == "guide":

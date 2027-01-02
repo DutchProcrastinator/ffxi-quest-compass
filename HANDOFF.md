@@ -60,7 +60,7 @@ Written 2027-01-02. How things work: `docs/notes.md`. Older work: "Recently Comp
 - No stubs left, so nothing to run. The runner is in `/root/quest-compass-agy` on the small-scripts container.
 
 ## Next Step
-Build the About button and "Data gathering" (answers are in `TASKS.md`, "Asked, not started") once the owner says so; see what an arrow can do. Open in-game checks are under "Waiting on the owner or others" there.
+The owner tries Report completed quests and About (in-game add-on 2.1.0, and the app). Then: see what an arrow to the next step can do (`TASKS.md`, "Asked, not started").
 
 ## CI
 - 2027-01-01: the Python tests also run on every push and pull request with the shared workflow (`.github/workflows/test.yml`), beside `build.yml`.

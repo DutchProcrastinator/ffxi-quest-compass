@@ -3,7 +3,10 @@
 "App" is the desktop app with its add-on `vanasuitelink`; "add-on" is the in-game add-on `vanasuite`. Entries under "Recently Completed" keep the names of their time (Quest Compass, Companion).
 
 ## Current Focus
-- The items under "Asked, not started".
+- The owner tries Report completed quests and About in both forms (in the game: after `//lua reload vanasuite`).
+
+## Check in the game (the owner)
+- [ ] Settings, Report completed quests, in the app and in the game: does the browser open the new issue, does the folder open with the file, and is the list right? Do the About links open?
 
 ## Auction House routes
 - [ ] Check in the game and the app's window (2027-01-02): click Flint Stone in Songbirds in a Snowstorm, then Distilled Water and "Auction House instead".
@@ -13,9 +16,7 @@
 - [ ] Items only mentioned in step texts or BG Wiki's words (not asked for or tested) can still open only the wiki.
 
 ## Asked, not started
-- [ ] "Data gathering" button, both forms: save the quests the player has completed to a file in our own data folder (the app's, or the add-on's `data/`), and open a GitHub issue in the browser for the player to submit. Decided (2027-01-02): a list too long for the prefilled link is attached as the file. Each entry: quest id, name and a checksum, so the owner can match quests without mix-ups. No character name or id (`AGENTS.md`).
 - [ ] Arrow that points to the next step's place, like Zygor's for WoW, turning with the character. Both forms. Decided (2027-01-02): first see what is possible, then choose the look.
-- [ ] About button, both forms: version, licence, BG Wiki's credit and licence link (CC BY-NC-SA 3.0, as `AGENTS.md` requires), the project's links, and "Report a problem" (opens a GitHub issue).
 
 ## To port to the app
 - [ ] A size setting for the window and its text (the add-on has 80% to 150%).
@@ -61,6 +62,7 @@ Ideas asked for by the owner, not planned and not to be built until asked.
 - Grow from a quest guide into a general companion that can do it all.
 
 ## Recently Completed
+- [2027-01-02] Data gathering and About in Settings, both forms (add-on 2.1.0). Tests; the app's page seen in headless Firefox; not tried in the app's window or the game.
 - [2027-01-02] The owner checked in the game: the Upgrades page, Auction House prices, "Items to sell or drop", gear sets, teleporter menus, maps and markers, timers, waits, routes, doors and warnings.
 - [2027-01-02] No quest files are stubs any more (all have their own steps; most are not checked in the game).
 - [2027-01-01] App and Companion 1.5.10: a zoomed map can be dragged. Tried in the app's page in a browser with demo data, not in its window or the game.

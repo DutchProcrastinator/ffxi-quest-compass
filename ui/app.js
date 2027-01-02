@@ -826,6 +826,8 @@ window.showSettings = now => {
   }
   $("style").value = now.style;
   $("wording").value = now.wording;
+  $("version").textContent = now.version;
+  $("reportnote").textContent = now.reportNote;
   $("notify").checked = now.notify;
   $("savemaps").checked = now.saveMaps;
   $("dangerous").checked = now.dangers;
@@ -1613,6 +1615,7 @@ for (const [id, key] of SETTINGS) $(id).onchange = event => send({settings: {[ke
 $("wpm").onchange = event => send({settings: {wpm: event.target.value}});
 $("savemaps").onchange = event => send({settings: {saveMaps: event.target.checked}});
 $("folder").onclick = () => send({folder: true});
+$("report").onclick = () => send({report: true});
 $("gotour").onclick = $("portstour").onclick = $("triplist").onclick = () => send({page: "tour"});
 $("touragain").onclick = () => send({tour: {again: true}});
 $("warp").onchange = event => send({marks: {warp: event.target.value || null}});

@@ -11,7 +11,7 @@ gi.require_version("Adw", "1")
 gi.require_version("WebKit", "6.0")
 from gi.repository import Adw, Gio, GLib, Gtk, WebKit   # noqa: E402
 
-from . import setup   # noqa: E402
+from . import report, setup   # noqa: E402
 from .controller import TICK_MS, Controller, Dirs, load   # noqa: E402
 from .notify import Notifier   # noqa: E402
 from .wiki import BASE, LICENCE   # noqa: E402
@@ -124,8 +124,8 @@ class Window(Adw.ApplicationWindow):
             uri = decision.get_navigation_action().get_request().get_uri()
             if not uri.startswith("compass://app/"):
                 decision.ignore()
-                if uri.startswith((BASE, LICENCE)):
-                    Gtk.UriLauncher(uri=uri).launch(self, None, None)
+                if uri.startswith((BASE, LICENCE, report.PROJECT)):
+                    self.open_url(uri)
                 return True
         return False
 
@@ -137,6 +137,9 @@ class Window(Adw.ApplicationWindow):
 
     def add_menu_entry(self):
         setup.add_menu_entry(GLib.get_user_data_dir())
+
+    def open_url(self, address):
+        Gtk.UriLauncher(uri=address).launch(self, None, None)
 
     def evaluate(self, script):
         self.web.evaluate_javascript(script, -1, None, None, None, None)

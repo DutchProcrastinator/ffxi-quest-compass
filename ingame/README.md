@@ -144,6 +144,9 @@ If you have the FastCS add-on, a step that says it gets in the way of a cutscene
 
 The add-on reads your teleporters when the game sends them, on changing zones, and keeps them. Some lists only come when you open that teleporter's menu, and the add-on needs to know where your Warp Ring, spell or scroll takes you: under My teleporters, press Change, or Warp at a home point. Don't want routes to use a way of travel? Under My teleporters, press Off at Use Warp in routes, or open a kind and press Off at Use in routes. It stays off for that character until you press On, for the teleports route too. Times are estimates, and positions come from a server emulator, so details can differ from the game.
 
+## Data gathering and About
+Report completed quests under Data gathering in Settings saves a list of the quests you have completed (each one's id, name and a checksum of its steps) and opens a new GitHub issue with it, which you submit yourself; it is public, under your GitHub account. No character name or id is in it. A long list can't be filled in, so the folder with the saved file opens too: drag the file into the issue. Settings also has About, with the version, the licences and Report a problem. Not tried in the game.
+
 ## Teleports route
 The Route page puts the teleporters you do not have yet in the quickest order to claim them. Pick which kinds count, then Start: the window leads you to the next one, and moves on when you have it. You can skip stops and put them back. Planning takes some seconds when much is missing.
 

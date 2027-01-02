@@ -10,7 +10,7 @@ SOURCE = ROOT.parent
 sys.path.insert(0, str(SOURCE))
 
 import database                                                                   # noqa: E402
-from vanasuite import patches, travel, wiki                                        # noqa: E402
+from vanasuite import patches, report, travel, wiki                                        # noqa: E402
 from vanasuite.guide import (CAMPAIGNS, DEFAULT_CAMPAIGN, EXPANSIONS, NATIONS, Guide, Roads, joined,     # noqa: E402
                                 series_of)
 
@@ -185,6 +185,7 @@ def main():
                       "nation": series if series in NATIONS else None, "campaign": campaign_of.get(quest["id"]),
                       "steps": len(quest["steps"]), "extras": len(quest.get("extras", [])) or None,
                       "stub": quest.get("stub") or None,
+                      "sum": report.checksum(SOURCE / "quests" / f"{quest['id']}.json"),    # which version of its steps
                       # Where the game's quest logs say how far you are, see lib/story.lua.
                       "series": series if mission else None, "mission": quest.get("mission"), "next": quest.get("next"),
                       "open": quest.get("open") or None, "finale": quest.get("finale") or None, "log": None if mission else now["log"], "bit": now.get("bit"),

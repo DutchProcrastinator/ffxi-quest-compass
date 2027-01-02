@@ -263,3 +263,4 @@
 
 ## 2027-01-02: the project is Vana'Suite
 A collection of tools, starting with the quest and mission helper. One name for the app and the in-game add-on. No apostrophe in file, folder and command names. The old commands `//qc` and `//qcm` stay. Settings and progress are taken over from the old names.
+- [2027-01-02] Data gathering: the list is filled into the new issue up to 2000 characters of address (what Windows passes on to a browser), else the player attaches `completed-quests.txt`, which is `.txt` for GitHub to take it. The checksum is of a quest's `steps` in `quests/`, so a report says which version was played; the add-on gets it built into `guide.db`. Decided with the owner.

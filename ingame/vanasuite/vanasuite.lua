@@ -3,7 +3,7 @@
 -- FastCS, only when you click the button for it. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'VanaSuite'
 _addon.author = 'vanasuite'
-_addon.version = '2.0.0'
+_addon.version = '2.1.0'
 _addon.commands = {'vanasuite', 'vs', 'qcm'}
 
 local db = require('lib/db')
@@ -13,6 +13,7 @@ local skin = require('lib/skin')
 local map = require('lib/map')
 local clock = require('lib/clock')
 local story = require('lib/story')
+local report = require('lib/report')
 local store = require('lib/store')
 local pages = require('lib/pages')
 local budget = require('lib/budget')
@@ -395,6 +396,27 @@ end
 function app.open_url(url)
     windower.open_url(url)
     say('opened in your browser.')
+end
+-- The Data gathering button: saves the completed quests and opens a new issue with them, for the player to submit.
+function app.report()
+    local function note(text)
+        app.report_note = text
+        app.changed()
+    end
+    if not (app.progress and next(app.progress.quests or {})) then
+        return note('The game has not sent your quest logs yet: change zones once.')
+    end
+    local text, count = report.listing(app.progress, _addon.version)
+    if count == 0 then return note('No completed quests found.') end
+    local file = io.open(folder .. report.file, 'w')
+    if not file then return note("Can't save the list.") end
+    file:write(text)
+    file:close()
+    local link, filled = report.address(text)
+    if not filled then windower.open_url(folder) end
+    app.open_url(link)
+    note(('%d quests, saved in the add-on\'s data folder. %s'):format(count, filled and 'Submit the issue in your browser.'
+         or 'Drag ' .. report.file .. ' into the issue in your browser, then submit it.'))
 end
 -- What a click on a name does (openMenu, openSpawns and anchor in vana-suite's ui/app.js). as_quest: the
 -- name means the quest here, so it can be opened; nil to leave it to the words.
