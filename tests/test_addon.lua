@@ -81,12 +81,12 @@ local function request(text, character, age)
     f:close()
     now = now + 0.3; handlers.prerender()
 end
-request('//hp por 1'); request('//lua unload fastcs'); request('//ew exit')
+request('//hp por 1'); request('//lua unload fastcs'); request('//ew exit'); request('//vanasuite')
 for _, text in ipairs({'//hp set', '//hp all por', '//hp a por', '//sg p x', '//hp w ALL por', '//hp por set', '//lua load other', '//hp a;input /shutdown', '/shutdown',
     '//hp missing', '//hp warp por 1', '//hp w por 1', '//hp Help', '//sg missing', '//un missing', '//ca return', '//ca port 1',
     '//po assault', '//po return x', '//hp  missing', '//ew domain'}) do request(text) end
 request('//sg por', 7, 60); request('//sg por', 8)
-same(table.concat(ran, '|'), 'input //hp por 1|lua unload fastcs|input //ew exit')
+same(table.concat(ran, '|'), 'input //hp por 1|lua unload fastcs|input //ew exit|lua load vanasuite; wait 1; vanasuite')
 assert(io.open(folder .. 'data/command.txt'), "another character's request stays")
 os.remove(folder .. 'data/command.txt')
 -- The signature count comes from the chat, not from what another player says.

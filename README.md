@@ -74,7 +74,7 @@ New tools are added to the table above when they are ready to use.
 
 ## What is sent to the game
 
-The tools only read. The one exception is a command you click, and in the separate window that is off until you switch it on: [Superwarp](https://github.com/AkadenTK/superwarp) travel, and loading or unloading FastCS. Superwarp is another maker's add-on that sends packets to the server, which Square Enix does not allow.
+The tools only read. The one exception is a command you click: [Superwarp](https://github.com/AkadenTK/superwarp) travel, and loading or unloading FastCS, both off in the separate window until you switch them on, and that window's Open companion in-game button under About, which loads the in-game version and opens it. Superwarp is another maker's add-on that sends packets to the server, which Square Enix does not allow.
 
 ## Credits and licence
 

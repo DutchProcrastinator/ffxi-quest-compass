@@ -1,5 +1,6 @@
 # DECISIONS.md — Architecture Decision Log
 
+- [2027-01-02] The app's About has Open companion in-game (`lua load vanasuite; wait 1; vanasuite`, through `command.txt`) — asked by the owner. It sends also with Send these commands to the game off, as the button is for nothing else. It does not install the in-game version: without it, it says where to get it. App only: inside the game the companion is already open.
 - [2027-01-02] An item no NPC sells but the Auction House takes leads straight to an Auction Counter, and one with both has a button to switch (asked by the owner): the Songbirds Flint Stone only opened BG Wiki. What can be listed is LandSandBoat's `auction` category without its `no_auction` flag; stock and price are not known. Items with their own places in `places.json` keep those.
 - [2027-01-01] A short link name inside a longer one is not linked. The longer names come from BG Wiki's titles and the NPC and monster names, not from new links, which would add pages nobody checked. Possessives, "Lady"/"President" and "Tenshodo H.Q." stay linked: they mean the same one.
 - [2027-01-01] A `not_key_item` test does not hold while the key items read as empty or are missing, as `not_item` with empty bags: the game has not sent them yet. Both forms.

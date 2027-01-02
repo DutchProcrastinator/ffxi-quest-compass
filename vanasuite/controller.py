@@ -30,11 +30,14 @@ GONE_AFTER = 10                                                 # seconds: after
 SETTLE = 5                                                      # seconds after arriving, for the game to send what you wear
 STYLES = ("mythril", "crystal", "cartographer")                  # the looks of the window, as the add-on's
 PAGES = ("log", "ports", "tour", "currencies", "guides", "settings", "profile", "inventory", "equipment", "upgrades")
-# The only commands the page may copy or send: what travel.superwarp() makes, and FastCS off or on. The add-on checks again.
+# The only commands the page may copy or send: what travel.superwarp() makes, FastCS off or on, and
+# the in-game version's own. The add-on checks again.
 # A first word such as "missing" or "return" makes Superwarp do something else than travel to a place.
-COMMAND = re.compile(r"//(?:ca port|po return|ew (?:enter|exit)|lua (?:un)?load fastcs|"
+COMMAND = re.compile(r"//(?:ca port|po return|ew (?:enter|exit)|lua (?:un)?load fastcs|vanasuite|"
                      r"(?!.* (?i:all|a|party|p|set)(?: |$))(?!ca (?i:port)(?: |$))(?:hp|sg|wp|po|ca|un) "
                      r"(?!(?i:missing|help|warp|w|return|assault|domain|enter|exit)(?: |$))[A-Za-z][A-Za-z0-9 '\[\]().#-]*)")
+OPEN_INGAME = "//vanasuite"        # About's button: the add-on loads the in-game version and opens it
+INGAME = "addons/vanasuite/vanasuite.lua"
 PICKUP = 3          # seconds for the add-on to take a command
 TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".webp": "image/webp"}
 
@@ -412,10 +415,12 @@ class Controller:
         self.tick()
 
     def command(self, text):
-        """A command's button: copies it, or, when the player chose so in Settings, sends it to the game through the add-on."""
+        """A command's button: copies it, or, when the player chose so in Settings, sends it to the game through the add-on.
+        About's button for the in-game version always sends: it is there for nothing else."""
         if not COMMAND.fullmatch(text):
             return
-        if self.state.get("send_commands") is not True:
+        opens = text == OPEN_INGAME
+        if not opens and self.state.get("send_commands") is not True:
             self.front.copy(text)
             return
         if self.is_demo:
@@ -430,6 +435,9 @@ class Controller:
         if position.get("logged_in") is False:      # the character is the last one's: nothing is left for the next login
             self.front.toast("Log in to a character first")
             return
+        if opens and not find_ignoring_case(self.install[1], INGAME):
+            self.front.toast("The in-game version is not in Windower's addons folder: get it under Releases")
+            return
         try:
             self.sent = time.monotonic(), setup.send_command(self.install[1], progress["character"], text)
         except OSError as error:
@@ -437,7 +445,7 @@ class Controller:
             return
         if text.endswith(" fastcs"):
             self.fastcs_off = text == "//lua unload fastcs"
-        self.front.toast(f"Sent {text}")
+        self.front.toast("Opening the companion in the game" if opens else f"Sent {text}")
 
     def report(self):
         """Saves the list of completed quests and opens a new GitHub issue with it, for the player to submit."""

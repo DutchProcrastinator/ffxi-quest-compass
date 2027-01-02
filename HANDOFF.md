@@ -3,6 +3,7 @@ Renamed to Vana'Suite (2027-01-02): repo `vana-suite`, package `vanasuite/`, app
 Written 2027-01-02. How things work: `docs/notes.md`. Older work: "Recently Completed" in `TASKS.md`.
 
 ## Completed
+- App: About has Open companion in-game (link add-on 1.1: `lua load vanasuite; wait 1; vanasuite`). Tests, and the page in a browser; not tried in the game. Needs `//lua reload vanasuitelink` there after the app has updated it.
 - Companion 1.7.1 and the app: items that can be listed on the Auction House lead to an Auction Counter when no NPC sells them; NPC items have "Auction House instead" (`tools/build_shops.py` on a sparse LandSandBoat clone with `data` and `scripts`, then `companion/tools/build_data.py`). Tests, and the trip bar in a browser; not seen in the app's window or the game.
 - Companion 1.5.11 and the app: FastCS advice in the own words of `distant-beliefs`, `kipdrix-the-faithful`, `moon-reading` and `traitor-in-the-midst` (steps 3, 4), so they get the Unload button; the app no longer hides it with BG Wiki's words on. The buttons need FastCS in Windower's `addons` folder; the owner's does not have it. Tests; not seen in the window or the game.
 - Companion 1.6.0 and the app: click a square to mark it (three colours), double-click to place your own marker with a route (`mark_square`, `place_marker` in `questcompass/controller.py`; `lib/marks.lua`). Tests, and the app's page in a browser with the demo; not seen in the app's window or the game.
@@ -60,7 +61,7 @@ Written 2027-01-02. How things work: `docs/notes.md`. Older work: "Recently Comp
 - No stubs left, so nothing to run. The runner is in `/root/quest-compass-agy` on the small-scripts container.
 
 ## Next Step
-The owner tries Report completed quests and About (in-game add-on 2.1.0, and the app). Then: see what an arrow to the next step can do (`TASKS.md`, "Asked, not started").
+The owner tries Open companion in-game, Report completed quests and About (in-game add-on 2.1.0, and the app). Then: see what an arrow to the next step can do (`TASKS.md`, "Asked, not started").
 
 ## CI
 - 2027-01-01: the Python tests also run on every push and pull request with the shared workflow (`.github/workflows/test.yml`), beside `build.yml`.

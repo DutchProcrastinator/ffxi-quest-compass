@@ -11,7 +11,8 @@ incoming and outgoing packets, and writes files.
 
 By default it sends no commands either. Only when you switch on Send these commands to the game in the app (off by
 default), a click there runs a Superwarp travel command, or loads or unloads FastCS: the app leaves it in `command.txt`
-and the add-on runs it. Nothing else is accepted.
+and the add-on runs it. One button sends without that setting: Open companion in-game, under About, which loads the in-game
+version and opens it. Nothing else is accepted.
 
 ## Load
 
@@ -19,7 +20,7 @@ and the add-on runs it. Nothing else is accepted.
 
 ## Commands
 
-    //qc              says whether your position was written yet (also //vanasuite)
+    //qc              says whether your position was written yet (also //vsl)
 
 ## Files
 

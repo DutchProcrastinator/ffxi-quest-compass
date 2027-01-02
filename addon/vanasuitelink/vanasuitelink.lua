@@ -8,7 +8,7 @@
 -- switches it on in the app: a click there leaves a Superwarp or FastCS command in command.txt, which is run here.
 _addon.name = 'VanaSuiteLink'
 _addon.author = 'vana-suite'
-_addon.version = '1.0'
+_addon.version = '1.1'
 _addon.commands = {'vanasuitelink', 'vsl', 'qc'}
 
 local POSITION_DELAY, HEARTBEAT, PROGRESS_DELAY = 0.2, 2, 1
@@ -86,9 +86,10 @@ local function write(name, text)
     return file ~= nil
 end
 
--- What the app may ask for: Superwarp's travel commands, never for other characters or to set a home point, and FastCS.
+-- What the app may ask for: Superwarp's travel commands, never for other characters or to set a home point, FastCS, and
+-- loading and opening the in-game version (//vanasuite).
 local FIXED = {['//ca port'] = true, ['//po return'] = true, ['//ew enter'] = true, ['//ew exit'] = true,
-    ['//lua load fastcs'] = true, ['//lua unload fastcs'] = true}
+    ['//lua load fastcs'] = true, ['//lua unload fastcs'] = true, ['//vanasuite'] = true}
 -- As the first word these make Superwarp do something else than travel to a place.
 local OTHER = {missing = true, help = true, warp = true, w = true, ['return'] = true, assault = true, domain = true,
     enter = true, exit = true}
@@ -116,7 +117,10 @@ local function run_request()
     if not player or tonumber(id) ~= player.id then return end      -- for another character's game
     if not os.remove(folder .. 'command.txt') then return end
     if math.abs(os.time() - tonumber(stamp)) > COMMAND_AGE or not allowed(text) then return end
-    if text:match('^//lua ') then
+    if text == '//vanasuite' then
+        -- The wait gives a freshly loaded add-on time to take its command.
+        windower.send_command('lua load vanasuite; wait 1; vanasuite')
+    elseif text:match('^//lua ') then
         windower.send_command(text:sub(3))
     else
         windower.send_command('input ' .. text)

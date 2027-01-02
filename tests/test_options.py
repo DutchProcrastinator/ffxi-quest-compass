@@ -117,6 +117,23 @@ class Commands(unittest.TestCase):
         self.assertFalse(file.exists())
         self.assertEqual(said[-1], "Log in to a character first")
 
+    def test_open_ingame(self):
+        made, said = control(self), []
+        made.front.toast = lambda text, **_: said.append(text)
+        windower = made.dirs.cache / "windower"
+        (windower / ADDON_DATA).mkdir(parents=True)
+        made.maps, made.install = True, (None, windower)
+        made.files = SimpleNamespace(read=lambda: ({}, {"character": 7}, True))
+        file = windower / ADDON_DATA / "command.txt"
+        made.on_message({"command": "//vanasuite"})     # sends also with the commands switched off
+        self.assertFalse(file.exists())
+        self.assertIn("not in Windower", said[-1])
+        (windower / "addons/vanasuite").mkdir()
+        (windower / "addons/vanasuite/vanasuite.lua").touch()
+        made.on_message({"command": "//vanasuite"})
+        self.assertRegex(file.read_text(), r"^\d+ 7 //vanasuite\n$")
+        self.assertEqual(said[-1], "Opening the companion in the game")
+
     def generated(self):
         """Every command a route can show: each point, arriving in its own zone and in each zone Superwarp knows."""
         ways = guide.Guide(ROOT / "quests", ZONES, NAMES).ways

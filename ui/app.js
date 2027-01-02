@@ -1616,6 +1616,7 @@ $("wpm").onchange = event => send({settings: {wpm: event.target.value}});
 $("savemaps").onchange = event => send({settings: {saveMaps: event.target.checked}});
 $("folder").onclick = () => send({folder: true});
 $("report").onclick = () => send({report: true});
+$("openingame").onclick = () => send({command: "//vanasuite"});
 $("gotour").onclick = $("portstour").onclick = $("triplist").onclick = () => send({page: "tour"});
 $("touragain").onclick = () => send({tour: {again: true}});
 $("warp").onchange = event => send({marks: {warp: event.target.value || null}});
