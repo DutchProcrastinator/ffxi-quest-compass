@@ -39,7 +39,7 @@ A file with `"stub": true` has one step and only BG Wiki's words. Replace it wit
 | `requires` | The quest files that must be finished first: see `check` in the script's first section. `getCurrentMission(...) >= X` means the mission before X. |
 | `instead` | Optional: the quest files that rule this one out, for quests of which only one can be done. Set it in both. |
 | `open` | Optional: `true` where the game never marks the quest completed, so the story does not wait for it. |
-| `bring` | Optional: `[{"item": id, "name": "...", "until": step}]`. `until` is the last step, counted from 0, at which the player still needs it. |
+| `bring` | Optional: `[{"item": id, "name": "...", "until": step}]`. `until` is the last step, counted from 0, at which the player still needs it. When any of several things you equip will do (a fishing rod), add `"any": "fishing rod"` and `"others": {"id": "name", ...}`; `item` and `name` are then the one to get without any. |
 | `finished` | What the player received and what comes next. |
 | `steps` | One for each thing the player does. |
 

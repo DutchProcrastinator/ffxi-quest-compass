@@ -2322,7 +2322,7 @@ do
         end
         return count
     end
-    local details = own_story.details
+    local details, made_bring = own_story.details, nil
     assert(details(own_story.by_id['the-price-of-valor']).bring[1].several)
     own_story.details = function(quest)
         local made = {}
@@ -2334,7 +2334,7 @@ do
             for key, value in pairs(step) do made.steps[index][key] = value end
             made.steps[index].scan = {[87] = 'Logging Point'}
         end
-        made.bring = {{item = 500, name = 'Test Item', ['until'] = 99, several = 'It can break on any try.'}}
+        made.bring = made_bring or {{item = 500, name = 'Test Item', ['until'] = 99, several = 'It can break on any try.'}}
         return made
     end
     events.login()
@@ -2346,6 +2346,12 @@ do
     need('Run around with the map')
     assert(marks() == 1, 'no mark for the logging point: ' .. marks())
     assert(ringed > 0, 'no circle for the range')
+    command('off')
+    -- Any of several will do: without one, the line says which to get.
+    made_bring = {{item = 60000, name = 'Test Rod', any = 'fishing rod', others = {['60001'] = 'Other Rod'}, ['until'] = 99}}
+    command('')
+    frames(50)
+    need('Bring any fishing rod. To get one: Test Rod')
     command('off')
     events.logout()
     story.step_at, ffxi.get_mob_array, own_story.details = step_at, array, details

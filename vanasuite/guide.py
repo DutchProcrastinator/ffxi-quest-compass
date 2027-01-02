@@ -136,15 +136,30 @@ BAGS = (("safe", "Mog Safe"), ("storage", "Storage"), ("temporary", "Temporary")
 
 def brought(entry, progress, bags):
     """Where an item a step asks for is. bags: the add-on's list of every bag, None or empty when not known.
-    "ready": enough of it is in your inventory, where trades take it from; a single tool that can break is not enough yet."""
-    inventory = progress.get("items", {}).get(str(entry["item"]), 0)
-    held = [(inventory, "your inventory")] if inventory else []
+    "ready": enough of it is in your inventory, where trades take it from; a single tool that can break is not enough yet.
+    With "others" ({id: name}) any of them does: something you equip, so a wardrobe is as good as your inventory,
+    and "have" is the name of the one you have."""
+    wanted = {entry["item"]: entry["name"], **{int(i): name for i, name in entry.get("others", {}).items()}}
+    held = []       # (count, item, bag's key, bag's name)
+    for item in wanted:
+        if count := progress.get("items", {}).get(str(item), 0):
+            held.append((count, item, "inventory", "your inventory"))
     for key, name in BAGS:
-        if count := sum(n for item, n in (bags or {}).get(key, {}).get("items", ()) if item == entry["item"]):
-            held.append((count, name))
-    return {"count": inventory, "ready": inventory >= entry.get("count", 2 if entry.get("several") else 1),
-            "where": ", ".join(f"{count} in {name}" for count, name in held) or ("not in any of your bags" if bags else "not in your inventory"),
-            "missing": not held}
+        for item in wanted:
+            if count := sum(n for found, n in (bags or {}).get(key, {}).get("items", ()) if found == item):
+                held.append((count, item, key, name))
+    inventory = sum(count for count, _, key, _ in held if key == "inventory")
+    if "others" in entry:
+        ready = any(key == "inventory" or key.startswith("wardrobe") for _, _, key, _ in held)
+        rows = [f"{wanted[item]} in {name}" for _, item, _, name in held]
+    else:
+        ready = inventory >= entry.get("count", 2 if entry.get("several") else 1)
+        rows = [f"{count} in {name}" for count, _, _, name in held]
+    out = {"count": inventory, "ready": ready, "missing": not held,
+           "where": ", ".join(rows) or ("not in any of your bags" if bags else "not in your inventory")}
+    if "others" in entry and held:
+        out["have"] = wanted[held[0][1]]
+    return out
 
 
 def reading(minutes, stub=False, own=False):
@@ -1133,6 +1148,12 @@ class Guide:
             return words / speed + pause / 60
         return max((sum(map(minutes, run)) for run in runs), default=0)
 
+    def bring_row(self, entry, progress, bags):
+        found = brought(entry, progress, bags)
+        name = found.pop("have", entry["name"])
+        return {"name": name, "either": bool(entry.get("either")), "url": self.links.get(name) or url(name),
+                "several": entry.get("several") or "", "any": entry.get("any", "")} | found
+
     def signs(self, quest, current, done, zone, progress, bags, times, now):
         """The signs beside each step: another zone than the step before (the step you are on: than the one you are in),
         a battle, something to bring, a wait, and how long the cutscene takes."""
@@ -1400,8 +1421,7 @@ class Guide:
             "steps": [{"title": s["title"], "note": s["note"], "spots": pointed(s),
                        "wait": "" if "wait" not in s or self.dawned(quest, i, times, now) else s["wait"].get("day", "hours"),
                        "state": "done" if i in done else "now" if i == current else "", "read": i == peek} for i, s in enumerate(steps)],
-            "bring": [{"name": b["name"], "either": bool(b.get("either")), "url": self.links.get(b["name"]) or url(b["name"]),
-                       "several": b.get("several") or ""} | brought(b, progress, bags) for b in quest.get("bring", []) if current <= b["until"]],
+            "bring": [self.bring_row(b, progress, bags) for b in quest.get("bring", []) if current <= b["until"]],
             # Shown from the start, ticked only once the quest is finished.
             "extras": [{"title": e["title"], "text": e["text"], "spots": pointed(e),
                         "state": "done" if i < ticked else "now" if i == ticked and current == len(steps) else ""} for i, e in enumerate(extras)],

@@ -404,7 +404,10 @@
       "colossal-footprint": {"world": [82.1, 139.2, -19.0], "label": "Colossal Footprint, I-7"},
       "rocky-perch": {"world": [-106.3, -365.0, 0.3], "label": "Rocky Perch, G-10"},
       "charred-firewood": {"world": [83.3, 175.2, -58.5], "label": "Charred Firewood, I-7"},
-      "compressed-snow": {"world": [46.4, -370.2, -0.8], "label": "Compressed Snow, H-10"}}},
+      "compressed-snow": {"world": [46.4, -370.2, -0.8], "label": "Compressed Snow, H-10"},
+      "pond-g10": {"world": [-104.0, -362.0, 0.3], "label": "Pond, G-10"},
+      "pond-j7": {"world": [256.7, 204.0, 0.1], "label": "Pond, J-7"},
+      "pond-h9": {"world": [18.0, -80.0, -59.6], "label": "Pond, H-9"}}},
     "138": {"spots": {
       "xarcabard": {"world": [415.0, -20.0, -16.6], "label": "To Xarcabard [S], J-8"},
       "glint": {"world": [179.4, 100.0, -24.1], "label": "Peculiar Glint, G-7"},

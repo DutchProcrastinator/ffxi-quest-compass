@@ -245,6 +245,17 @@ class GuideTest(unittest.TestCase):
         self.assertEqual(len(self.guide.view({"zone": 87}, progress(), quest=VALOR)["bring"]), 1)
         self.assertEqual(self.guide.view({"zone": 87}, progress([919]), quest=VALOR)["bring"], [])
 
+    def test_any_fishing_rod(self):
+        """Any rod does, from a wardrobe too; without one the line names a rod that can be bought."""
+        def rod(bags):
+            view = self.guide.view({"zone": 136}, progress(), quest="songbirds-in-a-snowstorm", bags=bags)
+            return next(row for row in view["bring"] if row["any"] == "fishing rod")
+        none = rod({"safe": {"items": []}})
+        self.assertEqual((none["name"], none["missing"], none["ready"]), ("Willow Fishing Rod", True, False))
+        worn = rod({"wardrobe2": {"items": [[17015, 1]]}})
+        self.assertEqual((worn["name"], worn["ready"], worn["where"]), ("Halcyon Rod", True, "Halcyon Rod in Wardrobe 2"))
+        self.assertFalse(rod({"safe": {"items": [[17391, 1]]}})["ready"])
+
     def test_until_a_new_day(self):
         self.assertEqual(guide.until("game", guide.DAY_ZERO), "58 min")
         self.assertEqual(guide.until("game", guide.DAY_ZERO + 3456 * 9 + 3400), "1 min")

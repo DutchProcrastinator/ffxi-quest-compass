@@ -3,7 +3,7 @@
 -- FastCS, only when you click the button for it. Windower blocks the keyboard while you type in the search field (lib/field.lua).
 _addon.name = 'VanaSuite'
 _addon.author = 'vanasuite'
-_addon.version = '2.1.0'
+_addon.version = '2.1.1'
 _addon.commands = {'vanasuite', 'vs', 'qcm'}
 
 local db = require('lib/db')
@@ -221,7 +221,10 @@ end
 -- Where the items of a quest's Bring lines are.
 local function find_items(details)
     local wanted = {}
-    for _, entry in ipairs(details.bring) do wanted[entry.item] = true end
+    for _, entry in ipairs(details.bring) do
+        wanted[entry.item] = true
+        for id in pairs(entry.others or {}) do wanted[tonumber(id)] = true end
+    end
     for _, step in ipairs(details.steps) do
         for _, one in ipairs(step.talk or {}) do
             for _, need in ipairs(one.needs or {}) do wanted[need.item] = true end

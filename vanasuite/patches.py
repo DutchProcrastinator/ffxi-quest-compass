@@ -281,7 +281,7 @@ GATHER["the-price-of-valor"] = BREAKS + " Bonds That Never Die, the next quest, 
 
 def bring(quest):
     """What a step asks you to carry: the quest file's list, then BRING's."""
-    rows = [{"name": b["name"], "item": b["item"], "until": b["until"]} for b in quest.get("bring", [])]
+    rows = [{key: b[key] for key in ("name", "item", "until", "any", "others") if key in b} for b in quest.get("bring", [])]
     for step, either, items in BRING.get(quest["id"], []):
         assert step < len(quest["steps"]), "BRING: no such step in " + quest["id"]
         rows += [{"name": name, "item": item, "until": step, "either": either or None} for item, name in items]

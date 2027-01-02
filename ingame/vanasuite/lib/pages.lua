@@ -250,6 +250,36 @@ local function travel_rows(app, rows)
 end
 
 -- The quest under the map: the step, the picker, the steps and their ticks (#todo and #quest).
+-- Where a Bring line's item is: places as app.holdings gives them, whether that is enough, the words for each and,
+-- when any of several will do ("others", {id = name}), the name of the one you have.
+local function brought(app, bring)
+    local names = {[bring.item] = bring.name}
+    for id, name in pairs(bring.others or {}) do names[tonumber(id)] = name end
+    local ids = {}
+    for id in pairs(names) do ids[#ids + 1] = id end
+    table.sort(ids, function(a, b)
+        if (a == bring.item) ~= (b == bring.item) then return a == bring.item end
+        return a < b
+    end)
+    local found = {}
+    for _, id in ipairs(ids) do
+        for _, place in ipairs(app.stored and app.stored[id] or {}) do found[#found + 1] = {place[1], place[2], names[id]} end
+    end
+    table.sort(found, function(a, b) return a[1] == 'inventory' and b[1] ~= 'inventory' end)     -- the inventory first
+    local where, ready = {}, false
+    for _, place in ipairs(found) do
+        local bag = place[1] == 'inventory' and 'your inventory' or place[1]
+        where[#where + 1] = (bring.others and place[3] or place[2]) .. ' in ' .. bag
+        -- Something you equip: a wardrobe is as good as your inventory.
+        if bring.others and (place[1] == 'inventory' or place[1]:find('^Wardrobe')) then ready = true end
+    end
+    if not bring.others then
+        -- Only what is in the inventory can be traded; a single tool that can break is not enough yet.
+        ready = found[1] ~= nil and found[1][1] == 'inventory' and (not bring.several or found[1][2] > 1)
+    end
+    return {where = where, ready = ready, have = bring.others and found[1] and found[1][3] or nil}
+end
+
 function pages.quest(app)
     local rows, memory, view, progress = {}, app.memory, app.view, app.progress
     local quest = app.quest
@@ -360,17 +390,16 @@ function pages.quest(app)
         if length and not away then add(rows, note(length)) end
         for _, bring in ipairs(details.bring) do
             if current <= bring['until'] then
-                local places = app.stored and app.stored[bring.item] or {}
-                local name, calls = app.named(bring.name)
+                local found = brought(app, bring)
+                local name, calls = app.named(found.have or bring.name)
                 local many = bring.several and 'Bring several: '
-                add(rows, {text = (many or bring.either and 'Bring one of: ' or 'Bring: ') .. name, links = calls})
-                -- A line of its own: bag names are long. Only what is in the inventory can be traded.
-                local where = {}
-                for _, place in ipairs(places) do where[#where + 1] = place[2] .. ' in ' .. (place[1] == 'inventory' and 'your inventory' or place[1]) end
-                -- A single tool that can break is not enough yet.
-                local ready = places[1] and places[1][1] == 'inventory' and (not many or places[1][2] > 1)
-                add(rows, {text = #where > 0 and table.concat(where, ', ') or 'not in any of your bags',
-                           color = #where == 0 and 'mute' or ready and 'ok' or 'claim', size = 9})
+                local before = many or bring.either and 'Bring one of: ' or 'Bring: '
+                if bring.any then before = 'Bring any ' .. bring.any .. (#found.where > 0 and ': ' or '. To get one: ') end
+                add(rows, {text = before .. name, links = calls, wrap = bring.any and true or nil})
+                -- A line of its own: bag names are long.
+                add(rows, {text = #found.where > 0 and table.concat(found.where, ', ') or 'not in any of your bags',
+                           color = #found.where == 0 and 'mute' or found.ready and 'ok' or 'claim', size = 9,
+                           wrap = bring.any and true or nil})
                 if many then add(rows, note(bring.several)) end
             end
         end
@@ -420,9 +449,7 @@ function pages.quest(app)
         local asked = false
         for _, entry in ipairs(details.bring) do
             if entry['until'] == number then
-                local place = app.stored and app.stored[entry.item] and app.stored[entry.item][1]
-                -- As on the Bring line: a single tool that can break is not enough yet.
-                local ready = place and place[1] == 'inventory' and (not entry.several or place[2] > 1) or false
+                local ready = brought(app, entry).ready
                 asked, either = true, either or entry.either
                 all, any = all and ready, any or ready
             end

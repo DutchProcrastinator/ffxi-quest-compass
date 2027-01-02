@@ -451,7 +451,8 @@ function drawText(v) {
   part("bring", v.bring, () => $("bring").replaceChildren(...v.bring.map(b => {
     const line = make("span");
     // A line of its own: bag names are long. Only what is in the inventory can be traded.
-    line.append(b.several ? "Bring several: " : b.either ? "Bring one of: " : "Bring: ", anchor(b.name, b.url),
+    const any = b.any && `Bring any ${b.any}${b.missing ? ". To get one: " : ": "}`;
+    line.append(any || (b.several ? "Bring several: " : b.either ? "Bring one of: " : "Bring: "), anchor(b.name, b.url),
       make("span", b.where, `where ${b.ready ? "ok" : b.missing ? "" : "elsewhere"}`));
     if (b.several) line.append(make("small", b.several));
     return line;

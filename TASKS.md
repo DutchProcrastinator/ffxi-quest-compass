@@ -6,6 +6,7 @@
 - The owner tries Report completed quests and About in both forms (in the game: after `//lua reload vanasuite`).
 
 ## Check in the game (the owner)
+- [ ] Songbirds in a Snowstorm (2027-01-02): are the spots at the three ponds (G-10, J-7, H-9) on the shore and fishable, and does the "Bring any fishing rod" line find your rod? Both forms (in the game 2.1.1).
 - [ ] Settings, Report completed quests, in the app and in the game: does the browser open the new issue, does the folder open with the file, and is the list right? Do the About links open?
 
 ## Auction House routes

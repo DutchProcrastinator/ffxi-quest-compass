@@ -20,6 +20,13 @@
       "item": 768,
       "name": "Flint Stone",
       "until": 10
+    },
+    {
+      "item": 17391,
+      "name": "Willow Fishing Rod",
+      "any": "fishing rod",
+      "others": {"17011": "Ebisu Fishing Rod", "19321": "Ebisu F. Rod +1", "17014": "Hume Fishing Rod", "17015": "Halcyon Rod", "17380": "Mithran Fish. Rod", "17381": "Comp. Fishing Rod", "17382": "S.H. Fishing Rod", "17383": "Clothespole", "17384": "Carbon Fish. Rod", "17385": "Glass Fiber F. Rod", "17386": "Lu Shang's F. Rod", "19320": "Lu Sh. F. Rod +1", "17387": "Tarutaru F. Rod", "17388": "Fastwater F. Rod", "17389": "Bamboo Fish. Rod", "17390": "Yew Fishing Rod"},
+      "until": 7
     }
   ],
   "finished": "Quest complete.",
@@ -112,6 +119,7 @@
         }
       ],
       "zone": 136,
+      "spot": "pond-g10",
       "head": "Fish up a Paladin lobster",
       "text": "Equip any fishing rod and a Goliath Worm. Fish at the pond at G-10, or at the ocean in Beaucedine Glacier [S], until you obtain the Paladin lobster key item. It can be caught with 0 fishing skill."
     },
@@ -125,6 +133,7 @@
         }
       ],
       "zone": 136,
+      "spot": "pond-j7",
       "head": "Fish up a Scutum crab",
       "text": "Equip any fishing rod and a Goliath Worm. Fish at the pond at J-7, or at the ocean in Beaucedine Glacier [S], until you obtain the Scutum crab key item. It can be caught with 0 fishing skill."
     },
@@ -138,6 +147,7 @@
         }
       ],
       "zone": 136,
+      "spot": "pond-h9",
       "head": "Fish up a Lance fish",
       "text": "Equip any fishing rod and a Goliath Worm. Fish at the pond at H-9, or at the ocean in Beaucedine Glacier [S], until you obtain the Lance fish key item. It can be caught with 0 fishing skill."
     },
